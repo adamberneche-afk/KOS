@@ -3,7 +3,7 @@
 // 4 can be re-rated once the student has 5 pieces MET across it and its
 // linked competencies, with 2 linked pieces MET per primary piece NOT_MET.
 // Primary and linked ("secondary") come from each assignment's milestones:
-// milestone 1 is the primary, milestones 2 and 3 its secondaries. 30b's
+// milestone 1 is the primary, milestones 2, 3 and 4 its secondaries. 30b's
 // LessonPrimarySecondary tab and evidence_role column were never made or
 // written, so before this no student could ever be eligible.
 //
@@ -24,6 +24,7 @@ const ME = '1234567@ccpsnet.net';
 //   A1: primary P, secondaries S1 and S2
 //   A2: primary P, secondary S3
 //   A3: primary S1, secondary P   (P and S1 swap roles here)
+//   A4: primary Q, secondary S5 on milestone 4 only
 // Student workspaces C1..C5 map to them through StudentAssignments; A2's
 // workspace is named by the assignment ID itself (no StudentAssignments row).
 function fixture(sandbox, evidence, opts) {
@@ -39,10 +40,11 @@ function fixture(sandbox, evidence, opts) {
   sandbox.SpreadsheetApp._registry.set(matrixSs.getId(), matrixSs);
   const tm = matrixSs.insertSheet('TeacherMatrix');
   tm.appendRow(new Array(21).fill('h'));
-  const mrow = (id, p, s2, s3) => { const r = new Array(21).fill(''); r[0] = id; r[15] = p; r[16] = s2; r[17] = s3; tm.appendRow(r); };
+  const mrow = (id, p, s2, s3, s4) => { const r = new Array(21).fill(''); r[0] = id; r[15] = p; r[16] = s2; r[17] = s3; r[18] = s4 || ''; tm.appendRow(r); };
   mrow('A1', 'P', 'S1', 'S2');
   mrow('A2', 'P', 'S3', '');
   mrow('A3', 'S1', 'P', '');
+  mrow('A4', 'Q', '', '', 'S5');
   const reg = ss.insertSheet('MatrixRegistry');
   reg.appendRow(['h', 'teacher_email', 'matrix_ss_id']);
   reg.appendRow(['', TEACHER, matrixSs.getId()]);
@@ -104,6 +106,7 @@ test('roles come from the milestones: linked competencies, and each workspace\'s
   const roles = env.exported.scrRetryRoles_(env.ss, env.cfg);
   assert.deepEqual(roles.linked.P, ['S1', 'S2', 'S3']);
   assert.deepEqual(roles.linked.S1, ['P']);
+  assert.deepEqual(roles.linked.Q, ['S5'], 'milestone 4 counts as a secondary');
   assert.equal(roles.byConfig.C1.primary, 'P');
   assert.equal(roles.byConfig.A2.primary, 'P', 'a workspace named by its assignment ID');
   assert.equal(roles.byConfig.C3.primary, 'S1');
