@@ -610,7 +610,7 @@ function _fmsFindRosterName_(text, roster) {
 // a word's edges and a possessive dropped. "Ana’s" → "ana", "'Bo'" → "bo",
 // "Smith-Jones" → "smith", "jones"; "O'Brien" stays "o'brien".
 function _fmsNameTokens_(text) {
-  return String(text || "").toLowerCase().replace(/[‘’ʼ]/g, "'").split(/[^a-z']+/)
+  return _fmsFold_(text).replace(/[‘’ʼ]/g, "'").split(/[^a-z']+/) // 60b: "José" → "jose"
     .map(function (w) { return w.replace(/^'+/, "").replace(/'s$/, "").replace(/'+$/, ""); })
     .filter(Boolean);
 }
@@ -626,7 +626,7 @@ function _fmsIsSystemSender_(email) {
 }
 
 function _fmsSafetyTripwire_(text) {
-  return _fmsHasAny_(text, FMS_SAFETY_TERMS);
+  return _fmsHasAny_(text, FMS_SAFETY_TERMS.concat(FMS_SAFETY_TERMS_ES)); // English and Spanish (60b)
 }
 
 // ── Backfill: system senders logged before 2026-10-20 ───────────────────────
@@ -747,9 +747,9 @@ function _fmsRedact_(text, ctx) {
   t = t.replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, "[EMAIL]");
   t = t.replace(/(\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}/g, "[PHONE]");
   t = t.replace(/\b\d{5,}\b/g, "[NUMBER]");
-  return t.replace(/[A-Za-z'\u2018\u2019\u02BC]+/g, function (word) {
-    const m = /^(['\u2018\u2019\u02BC]*)(.*?)((?:['\u2018\u2019\u02BC][sS])?['\u2018\u2019\u02BC]*)$/.exec(word);
-    const tag = ctx.names[m[2].toLowerCase().replace(/[\u2018\u2019\u02BC]/g, "'")];
+  return t.replace(/[\p{L}\p{M}'\u2018\u2019\u02BC]+/gu, function (word) { // any letter, accented too
+    const m = /^(['\u2018\u2019\u02BC]*)(.*?)((?:['\u2018\u2019\u02BC][sS])?['\u2018\u2019\u02BC]*)$/u.exec(word);
+    const tag = ctx.names[_fmsFold_(m[2]).replace(/[\u2018\u2019\u02BC]/g, "'")];
     return tag ? m[1] + tag + m[3] : word;
   });
 }
@@ -1003,9 +1003,9 @@ function _fmsLeaks_(text, ctx) {
   // A name the roster doesn't hold (a parent, a sibling): a title, or a
   // capitalized word mid-sentence that isn't a day, a month or a known term.
   if (/\b(Mr|Mrs|Ms|Miss|Dr|Coach)\.?\s+[A-Z]/.test(t)) return true;
-  const caps = t.match(/(?:^|[^.!?]\s)([A-Z][a-z']+)/g) || [];
+  const caps = t.match(/(?:^|[^.!?]\s)(\p{Lu}[\p{Ll}\p{M}']+)/gu) || []; // "Óscar" too
   for (let i = 0; i < caps.length; i++) {
-    const w = caps[i].replace(/^.*?([A-Z][a-z']+)$/, "$1");
+    const w = caps[i].replace(/^.*?(\p{Lu}[\p{Ll}\p{M}']+)$/u, "$1");
     if (i === 0 && t.indexOf(w) === 0) continue; // the sentence's first word
     if (FMS_ALLOWED_CAPS.indexOf(w) === -1) return true;
   }
@@ -1019,8 +1019,8 @@ function _fmsGrounded_(ask, promptText) {
   const marker = "MESSAGE TO TRIAGE:";
   const at = String(promptText || "").lastIndexOf(marker);
   if (at === -1) return false;
-  const source = " " + promptText.slice(at + marker.length).toLowerCase().replace(/[^a-z]+/g, " ") + " ";
-  const words = String(ask).toLowerCase().split(/[^a-z]+/);
+  const source = " " + _fmsFold_(promptText.slice(at + marker.length)).replace(/[^a-z]+/g, " ") + " ";
+  const words = _fmsFold_(ask).split(/[^a-z]+/);
   for (let i = 0; i < words.length; i++) {
     const w = words[i];
     if (w.length < 4 || FMS_STOPWORDS.indexOf(w) !== -1) continue;
@@ -1353,7 +1353,7 @@ function _fmsApplyNicknames_(roster) {
 // the redactor and the leak check.
 function _fmsNameParts_(name) {
   const clean = function (t) {
-    return String(t).toLowerCase().replace(/[^a-z' -]+/g, " ").split(/\s+/).filter(Boolean);
+    return _fmsFold_(t).replace(/[^a-z' -]+/g, " ").split(/\s+/).filter(Boolean); // 60b
   };
   const n = String(name).trim();
   const comma = n.indexOf(",");
@@ -1823,7 +1823,7 @@ function _fmsEndsWith_(s, suffix) { return s.length >= suffix.length && s.slice(
 // Whole-word phrase match. Curly apostrophes read as straight, and quotes
 // at a word's edges are dropped, so 'suicide' and ‘suicide’ both match.
 function _fmsHasAny_(text, terms) {
-  const t = " " + String(text).toLowerCase().replace(/[\u2018\u2019\u02BC]/g, "'").replace(/[^a-z'-]+/g, " ")
+  const t = " " + _fmsFold_(text).replace(/[\u2018\u2019\u02BC]/g, "'").replace(/[^a-z'-]+/g, " ")
     .split(" ").map(function (w) { return w.replace(/^'+|'+$/g, ""); }).join(" ") + " ";
   for (let i = 0; i < terms.length; i++) if (t.indexOf(" " + terms[i] + " ") !== -1) return true;
   return false;
