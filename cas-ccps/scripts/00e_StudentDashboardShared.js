@@ -225,10 +225,10 @@ function reflectionMatrixRow_(cfg, studentConfigId, teacherEmail) {
   if (!reg) return null;
   const lower = String(teacherEmail || "").trim().toLowerCase();
   const regRow = reg.getDataRange().getValues().slice(1).filter(function (r) {
-    return String(r[1] || "").trim().toLowerCase() === lower && String(r[2] || "").trim();
+    return String(r[MR.TEACHER_EMAIL] || "").trim().toLowerCase() === lower && String(r[MR.MATRIX_SS_ID] || "").trim();
   })[0];
   if (!regRow) return null;
-  const tm = SpreadsheetApp.openById(String(regRow[2]).trim()).getSheetByName(TABS.teacherMatrix);
+  const tm = SpreadsheetApp.openById(String(regRow[MR.MATRIX_SS_ID]).trim()).getSheetByName(TABS.teacherMatrix);
   if (!tm) return null;
   // TeacherMatrix columns: TM above.
   const row = tm.getDataRange().getValues().slice(1).filter(function (r) {

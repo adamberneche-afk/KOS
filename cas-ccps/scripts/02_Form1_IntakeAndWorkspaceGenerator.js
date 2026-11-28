@@ -522,11 +522,10 @@ function fetchAssignment_(cfg, unitConfigId) {
     }
 
     const regData = registry.getDataRange().getValues();
-    // Registry columns: 0:TeacherName 1:TeacherEmail 2:MatrixSsId 3:Created
     // Each teacher's matrix is registered once — scan registry (small) first,
     // then open only the one matching matrix
     for (let r = 1; r < regData.length; r++) {
-      const matrixSsId = String(regData[r][2]).trim();
+      const matrixSsId = String(regData[r][MR.MATRIX_SS_ID]).trim();
       if (!matrixSsId) continue;
 
       try {

@@ -6,6 +6,13 @@ This file holds the current plan of record's era; `node tools/archive/search.js 
 searches the archived ones entry by entry.
 <!-- /archive:pointer -->
 
+### INCUBATOR's columns have names (2026-11-28)
+
+Sprint 1.3. `4_Vector_Router.gs` read and wrote INCUBATOR by column number
+(reads, cell writes, the decay loop, the pin, the two listings);
+`INCUBATOR_COLS` now names them, held to the header 5 creates the tab with
+by `incubator-decay.test.js`. No behavior changes.
+
 ### Studio's text dates are read (2026-11-28)
 
 Sprint 1.2 (`meta/SPRINTS_2026-12.md`; an outside bugs audit named the wrong

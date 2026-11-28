@@ -51,3 +51,14 @@ test('_applyIncubatorDecay_: two runs a half-life apart compound correctly', () 
   exported._applyIncubatorDecay_(sheet, new Date(now + 28 * DAY).toISOString());
   assert.equal(scoreOf(sheet), 0.5);
 });
+
+// Sprint 1.3: 4 reads and writes INCUBATOR through INCUBATOR_COLS, not
+// column numbers; the map must match the header 5 creates the tab with.
+test('INCUBATOR_COLS names the header the tab is created with', () => {
+  const { exported, sandbox } = loadGasFiles(FILES, ['INCUBATOR_COLS', '_getOrCreateSheet', 'CFG']);
+  const ss = sandbox.SpreadsheetApp.create('BRAIN_TRUST_INDEX');
+  const sheet = exported._getOrCreateSheet(ss, exported.CFG.INCUBATOR_SHEET);
+  const header = sheet.rows[0].map((h) => String(h).toUpperCase());
+  Object.keys(exported.INCUBATOR_COLS).forEach((k) => assert.equal(header[exported.INCUBATOR_COLS[k]], k, k));
+  assert.equal(Object.keys(exported.INCUBATOR_COLS).length, header.length);
+});

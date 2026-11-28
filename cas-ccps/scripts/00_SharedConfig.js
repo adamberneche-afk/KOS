@@ -1517,17 +1517,17 @@ function scrRetryRoles_(ss, cfg) {
   const seen = {};
   if (reg && reg.getLastRow() > 1) {
     reg.getDataRange().getValues().slice(1).forEach(function (r) {
-      const id = String(r[2] || "").trim();
+      const id = String(r[MR.MATRIX_SS_ID] || "").trim();
       if (!id || seen[id]) return;
       seen[id] = true;
       try {
         const tm = SpreadsheetApp.openById(id).getSheetByName(TABS.teacherMatrix);
         if (!tm || tm.getLastRow() < 2) return;
         tm.getDataRange().getValues().slice(1).forEach(function (row) {
-          const assignmentId = String(row[0] || "").trim();
-          const primary = String(row[15] || "").trim();
-          if (!assignmentId || !primary) return;
-          const secondaries = [row[16], row[17]].map(function (x) { return String(x || "").trim(); })
+          const assignmentId = String(row[TM.CONFIG_ID] || "").trim();
+          const primary = String(row[TM.MILESTONE_1_COMPETENCY_ID] || "").trim();
+          if (!assignmentId || !primary) return; // secondaries: milestones 2 and 3 (4 has never counted)
+          const secondaries = [row[TM.MILESTONE_2_COMPETENCY_ID], row[TM.MILESTONE_3_COMPETENCY_ID]].map(function (x) { return String(x || "").trim(); })
             .filter(function (x) { return x && x !== primary; });
           byAssignment[assignmentId] = { primary: primary, secondaries: secondaries };
           const list = out.linked[primary] = out.linked[primary] || [];
@@ -2093,10 +2093,10 @@ const LCTX_HEADERS = [
 // 50 each kept a copy until then. tests/cas-ccps/tab-columns.test.js holds
 // each map and its header row in step.
 //
-// TeacherMatrix: Flow 1 writes it (16's setup writes the first TM_BASE_WIDTH
-// headers); 08 confirms its drafts, 37 reads it for Flow 2, 53 seeds and
-// refreshes it. The M5 competency IDs (15-18), M6's lesson unit (19) and the
-// student objectives (20, 53) were appended, so no reader's column moved.
+// MatrixRegistry (16's setup writes it): one row per teacher's TeacherMatrix spreadsheet.
+const MR = { TEACHER_NAME: 0, TEACHER_EMAIL: 1, MATRIX_SS_ID: 2, CREATED: 3 };
+// TeacherMatrix: Flow 1 writes it (16's setup writes the first TM_BASE_WIDTH headers); 08 confirms
+// its drafts, 37 reads it for Flow 2, 53 seeds and refreshes it. Columns after 14 were appended.
 const TM = {
   CONFIG_ID: 0, UNIT_NAME: 1, TIER: 2, PERSONA: 3,
   MILESTONE_1: 4, MILESTONE_2: 5, MILESTONE_3: 6, MILESTONE_4: 7,

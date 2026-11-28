@@ -441,43 +441,45 @@ function _computeMatrixRowChecksum_(sessionUid, scores) {
  * @param  {string} timestamp  ISO-ish timestamp string for this session.
  * @returns {string[]} List of theme names logged.
  */
+// INCUBATOR's columns, as 5's _getOrCreateSheet header names them (a test holds the two in step).
+const INCUBATOR_COLS = { THEME: 0, FIRST_DETECTED: 1, LAST_TOUCHED: 2, SESSION_COUNT: 3, CUMULATIVE_SCORE: 4, RAW_SCORE_LOG: 5, STATUS: 6, CORE_FACT: 7 };
 function _logToIncubator(sheet, unknown, sessionUid, timestamp) {
   const logged = [];
   if (!Object.keys(unknown).length) return logged;
 
   const data = sheet.getLastRow() > 1
-    ? sheet.getRange(2, 1, sheet.getLastRow() - 1, 7).getValues()
+    ? sheet.getRange(2, 1, sheet.getLastRow() - 1, INCUBATOR_COLS.STATUS + 1).getValues()
     : [];
 
   Object.entries(unknown).forEach(([theme, score]) => {
-    const idx = data.findIndex(r => String(r[0]) === theme);
+    const idx = data.findIndex(r => String(r[INCUBATOR_COLS.THEME]) === theme);
 
     if (idx >= 0) {
       const prev = data[idx];
       // Both terminal statuses mean "already graduated, stop touching this
       // row" — PROMOTED via the algorithmic threshold below, PROMOTED_MANUAL
       // via pinThemeToCore()'s Council/operator override.
-      if (String(prev[6]) === 'PROMOTED' || String(prev[6]) === 'PROMOTED_MANUAL') return;
+      if (String(prev[INCUBATOR_COLS.STATUS]) === 'PROMOTED' || String(prev[INCUBATOR_COLS.STATUS]) === 'PROMOTED_MANUAL') return;
 
-      const n = (parseInt(prev[3]) || 0) + 1;
-      const cumulative = parseFloat((parseFloat(prev[4]) || 0) + score);
+      const n = (parseInt(prev[INCUBATOR_COLS.SESSION_COUNT]) || 0) + 1;
+      const cumulative = parseFloat((parseFloat(prev[INCUBATOR_COLS.CUMULATIVE_SCORE]) || 0) + score);
 
       let log = [];
-      try { log = JSON.parse(prev[5] || '[]'); } catch (_) { log = []; }
+      try { log = JSON.parse(prev[INCUBATOR_COLS.RAW_SCORE_LOG] || '[]'); } catch (_) { log = []; }
       log.push({ session_id: sessionUid, raw_score: score });
 
       const sr = idx + 2;  // 1-indexed, skip header
-      sheet.getRange(sr, 3).setValue(timestamp);                       // Last_Touched
-      sheet.getRange(sr, 4).setValue(n);                                // Session_Count
-      sheet.getRange(sr, 5).setValue(parseFloat(cumulative.toFixed(4))); // Cumulative_Score
-      sheet.getRange(sr, 6).setValue(JSON.stringify(log));              // Raw_Score_Log
-      sheet.getRange(sr, 7).setValue('INCUBATING');                     // re-activate if it had DECAYED
+      sheet.getRange(sr, INCUBATOR_COLS.LAST_TOUCHED + 1).setValue(timestamp);                       // Last_Touched
+      sheet.getRange(sr, INCUBATOR_COLS.SESSION_COUNT + 1).setValue(n);                                // Session_Count
+      sheet.getRange(sr, INCUBATOR_COLS.CUMULATIVE_SCORE + 1).setValue(parseFloat(cumulative.toFixed(4))); // Cumulative_Score
+      sheet.getRange(sr, INCUBATOR_COLS.RAW_SCORE_LOG + 1).setValue(JSON.stringify(log));              // Raw_Score_Log
+      sheet.getRange(sr, INCUBATOR_COLS.STATUS + 1).setValue('INCUBATING');                     // re-activate if it had DECAYED
 
-      data[idx][2] = timestamp;
-      data[idx][3] = n;
-      data[idx][4] = cumulative;
-      data[idx][5] = JSON.stringify(log);
-      data[idx][6] = 'INCUBATING';
+      data[idx][INCUBATOR_COLS.LAST_TOUCHED] = timestamp;
+      data[idx][INCUBATOR_COLS.SESSION_COUNT] = n;
+      data[idx][INCUBATOR_COLS.CUMULATIVE_SCORE] = cumulative;
+      data[idx][INCUBATOR_COLS.RAW_SCORE_LOG] = JSON.stringify(log);
+      data[idx][INCUBATOR_COLS.STATUS] = 'INCUBATING';
     } else {
       const log = [{ session_id: sessionUid, raw_score: score }];
       sheet.appendRow([
@@ -513,7 +515,7 @@ function _applyIncubatorDecay_(sheet, timestamp) {
   if (sheet.getLastRow() <= 1) return;
 
   const now  = new Date(timestamp).getTime() || Date.now();
-  const data = sheet.getRange(2, 1, sheet.getLastRow() - 1, 7).getValues();
+  const data = sheet.getRange(2, 1, sheet.getLastRow() - 1, INCUBATOR_COLS.STATUS + 1).getValues();
 
   // The stored score is already decayed up to the last run, so each run may
   // only decay the time since then. Decaying from Last_Touched every run
@@ -523,7 +525,7 @@ function _applyIncubatorDecay_(sheet, timestamp) {
   const lastDecayMs = Number(props.getProperty('KOS_INCUBATOR_LAST_DECAY_MS')) || 0;
 
   data.forEach((row, i) => {
-    const [, , lastTouched, , cumulative, , status] = row;
+    const lastTouched = row[INCUBATOR_COLS.LAST_TOUCHED], cumulative = row[INCUBATOR_COLS.CUMULATIVE_SCORE], status = row[INCUBATOR_COLS.STATUS];
     if (status === 'PROMOTED' || status === 'PROMOTED_MANUAL' || status === 'DECAYED') return;
 
     const lastMs        = Math.max(new Date(lastTouched).getTime() || now, lastDecayMs);
@@ -532,9 +534,9 @@ function _applyIncubatorDecay_(sheet, timestamp) {
     const decayed        = parseFloat((parseFloat(cumulative) || 0) * decayFactor);
     const sr             = i + 2;
 
-    sheet.getRange(sr, 5).setValue(parseFloat(decayed.toFixed(4)));  // Cumulative_Score
+    sheet.getRange(sr, INCUBATOR_COLS.CUMULATIVE_SCORE + 1).setValue(parseFloat(decayed.toFixed(4)));
     if (decayed < CFG.INCUBATOR_DECAY_FLOOR) {
-      sheet.getRange(sr, 7).setValue('DECAYED');
+      sheet.getRange(sr, INCUBATOR_COLS.STATUS + 1).setValue('DECAYED');
     }
   });
 
@@ -710,16 +712,16 @@ function pinThemeToCore(themeName, note) {
     // shouldn't lose its accumulated raw-score log just because an
     // operator pinned it before it got there on its own.
     const data = incubSheet.getLastRow() > 1
-      ? incubSheet.getRange(2, 1, incubSheet.getLastRow() - 1, 7).getValues()
+      ? incubSheet.getRange(2, 1, incubSheet.getLastRow() - 1, INCUBATOR_COLS.STATUS + 1).getValues()
       : [];
-    const idx = data.findIndex(r => String(r[0]) === theme);
-    const rawLogJson = idx >= 0 ? data[idx][5] : '[]';
+    const idx = data.findIndex(r => String(r[INCUBATOR_COLS.THEME]) === theme);
+    const rawLogJson = idx >= 0 ? data[idx][INCUBATOR_COLS.RAW_SCORE_LOG] : '[]';
 
     _addThemeColumnToMatrix_(matrixSheet, theme, rawLogJson);
 
     if (idx >= 0) {
-      incubSheet.getRange(idx + 2, 7).setValue('PROMOTED_MANUAL');
-      if (fact) incubSheet.getRange(idx + 2, 8).setValue(fact);
+      incubSheet.getRange(idx + 2, INCUBATOR_COLS.STATUS + 1).setValue('PROMOTED_MANUAL');
+      if (fact) incubSheet.getRange(idx + 2, INCUBATOR_COLS.CORE_FACT + 1).setValue(fact);
     } else {
       // No incubator history at all — a genuinely new Core theme declared
       // outright, never previously observed as a signal. Still file an
@@ -802,12 +804,12 @@ function _readPinnedCoreFacts_(ss) {
   const incubSheet = ss.getSheetByName(CFG.INCUBATOR_SHEET);
   if (!incubSheet || incubSheet.getLastRow() <= 1) return [];
   return incubSheet
-    .getRange(2, 1, incubSheet.getLastRow() - 1, 8)
+    .getRange(2, 1, incubSheet.getLastRow() - 1, INCUBATOR_COLS.CORE_FACT + 1)
     .getValues()
-    .filter(r => r[6] === 'PROMOTED_MANUAL')
+    .filter(r => r[INCUBATOR_COLS.STATUS] === 'PROMOTED_MANUAL')
     .map(r => ({
-      theme: String(r[0]),
-      fact:  String(r[7] || '').trim() || String(r[0]),
+      theme: String(r[INCUBATOR_COLS.THEME]),
+      fact:  String(r[INCUBATOR_COLS.CORE_FACT] || '').trim() || String(r[INCUBATOR_COLS.THEME]),
     }));
 }
 
@@ -986,12 +988,12 @@ function getVectorState() {
           // Both terminal statuses have graduated to a real vector column
           // above — PROMOTED (algorithmic) and PROMOTED_MANUAL (pinThemeToCore
           // Council override).
-          if (r[6] !== 'PROMOTED' && r[6] !== 'PROMOTED_MANUAL') {
+          if (r[INCUBATOR_COLS.STATUS] !== 'PROMOTED' && r[INCUBATOR_COLS.STATUS] !== 'PROMOTED_MANUAL') {
             incubating.push({
-              name:             String(r[0]),
-              sessions:         parseInt(r[3]) || 0,
-              cumulative_score: parseFloat((parseFloat(r[4]) || 0).toFixed(2)),
-              status:           String(r[6] || 'INCUBATING'),
+              name:             String(r[INCUBATOR_COLS.THEME]),
+              sessions:         parseInt(r[INCUBATOR_COLS.SESSION_COUNT]) || 0,
+              cumulative_score: parseFloat((parseFloat(r[INCUBATOR_COLS.CUMULATIVE_SCORE]) || 0).toFixed(2)),
+              status:           String(r[INCUBATOR_COLS.STATUS] || 'INCUBATING'),
             });
           }
         });

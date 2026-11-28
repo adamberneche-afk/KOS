@@ -1317,10 +1317,10 @@ function _dashMatrixUnitNames_(ss, cfg, teacherEmail) {
   const reg = ss.getSheetByName(TABS.matrixRegistry);
   if (!reg || reg.getLastRow() < 2) return names;
   const regRow = reg.getDataRange().getValues().slice(1).filter(function (r) {
-    return String(r[1] || "").trim().toLowerCase() === teacherEmail && String(r[2] || "").trim();
+    return String(r[MR.TEACHER_EMAIL] || "").trim().toLowerCase() === teacherEmail && String(r[MR.MATRIX_SS_ID] || "").trim();
   })[0];
   if (!regRow) return names;
-  const tm = SpreadsheetApp.openById(String(regRow[2]).trim()).getSheetByName(TABS.teacherMatrix);
+  const tm = SpreadsheetApp.openById(String(regRow[MR.MATRIX_SS_ID]).trim()).getSheetByName(TABS.teacherMatrix);
   if (!tm || tm.getLastRow() < 2) return names;
   tm.getRange(2, 1, tm.getLastRow() - 1, 2).getValues().forEach(function (r) {
     const id = String(r[0] || "").trim(), name = String(r[1] || "").trim();

@@ -404,7 +404,7 @@ function repairCompetencyIdDates(apply) {
   more.push(competencyIdDateRepair_(ss.getSheetByName(TABS.flowInput), apply,
     { cols: [16, 17, 18, 19], label: "FlowInput" }));
   const reg = ss.getSheetByName(TABS.matrixRegistry);
-  const ids = reg && reg.getLastRow() > 1 ? reg.getRange(2, 3, reg.getLastRow() - 1, 1).getValues().map(function (r) { return String(r[0]).trim(); }) : [];
+  const ids = reg && reg.getLastRow() > 1 ? reg.getRange(2, MR.MATRIX_SS_ID + 1, reg.getLastRow() - 1, 1).getValues().map(function (r) { return String(r[0]).trim(); }) : [];
   ids.filter(function (id, k, all) { return id && all.indexOf(id) === k; }).forEach(function (id, n) {
     try {
       more.push(competencyIdDateRepair_(SpreadsheetApp.openById(id).getSheetByName(TABS.teacherMatrix), apply,

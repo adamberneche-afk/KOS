@@ -2153,3 +2153,14 @@ leak check, the grounding check and the keyword matcher. The safety tripwire
 reads Spanish too (`FMS_SAFETY_TERMS_ES`, stored folded). Tests on made-up
 accented names fail on the old code and pass on the new. A home-language
 column (UX-010b) waits on the operator.
+
+## Column numbers where names exist, 2026-11-28
+
+Sprint 1.3 (bugs audit item 3, checked against the code). No behavior
+changes. `scrRetryRoles_` (00) read TeacherMatrix columns 15–17 by number
+beside `TM`'s names; 52's roster import read the Ledger by number beside
+`LEDGER`'s; MatrixRegistry had no map at all and five readers used 1 and 2.
+00 now has `MR`, and those readers use `MR`, `TM` and `LEDGER`. The retry's
+secondaries stay milestones 2 and 3: milestone 4 has never counted, which
+the code now says (the operator's call whether it should). 02's TeacherMatrix
+block still reads by number; it moves when 02 is next edited.
