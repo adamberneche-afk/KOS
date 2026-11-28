@@ -329,3 +329,37 @@ test('touch screens get 44px targets; the teacher\'s student names are at least 
   assert.match(teacher, /@media \(pointer: coarse\)\{header button,header select,header \[role="menuitem"\]\{min-height:44px !important\}\}/);
   assert.match(teacher, /\.name-link\{[^}]*padding:4px 2px;margin:-4px -2px;min-height:24px/);
 });
+
+// The audit's item 5 (2026-11-28): a sweep of every teacher-visible string,
+// not a list of phrases. System names stay in the Terms panel, which maps
+// them, and in messages that tell an admin which setting to change.
+// Cuts every span from `open` to `close` out of `s` (plain string search,
+// not a regex: this reads a page, it sanitizes nothing).
+function cutSpans(s, open, close, keep) {
+  let out = '';
+  let at = 0;
+  for (;;) {
+    const a = s.indexOf(open, at);
+    if (a === -1) return out + s.slice(at);
+    const b = s.indexOf(close, a + open.length);
+    out += s.slice(at, a) + (keep || '');
+    if (b === -1) return out;
+    at = b + close.length;
+  }
+}
+
+test('no system jargon in a teacher-visible string outside the Terms panel', () => {
+  const { teacher } = pages();
+  let html = cutSpans(teacher, '<dialog id="cas-terms"', '</dialog>');
+  html = cutSpans(cutSpans(html, '<!--', '-->'), '/*', '*/').split('\n')
+    .filter((line) => !/^\s*\/\//.test(line)).join('\n');
+  const strings = [...html.matchAll(/(["'`])((?:\\.|(?!\1)[^\\\n])*)\1/g)].map((m) => m[2]);
+  const text = cutSpans(cutSpans(cutSpans(html, '<script', '</script>'), '<style', '</style>'), '<', '>', '\n').split('\n');
+  const JARGON = /\bFlow \d\b|time trigger|\bshadow\b|LessonSchedule tab|Lesson Context logged|shadow-profile/i;
+  const ADMIN = /Ask your admin|Script Property|_CONFIG|STUDENT_DASHBOARD_URL|Terms used on this dashboard/;
+  const words = (s) => cutSpans(s, '<', '>', ' '); // a string's words, not its markup (box-shadow)
+  const hits = strings.concat(text).map(words).filter((s) => /[a-z]{3,} [a-z]{2,}/i.test(s) && JARGON.test(s) && !ADMIN.test(s));
+  assert.deepEqual(hits, []);
+  assert.match(teacher, /_wsLight\("Feedback checker", d\.health\.flow2\)/);
+  assert.match(teacher, /showToast\("✅ Competency rating recorded — " \+ scrLabel\(res\.finalRating\)\)/);
+});

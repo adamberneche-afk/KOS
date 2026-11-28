@@ -26,7 +26,7 @@ Students get a lesson's document only when that lesson has a start date. Set the
 2. **Set or change a start date**: Type or pick a date in the Starts column, then press Enter or leave the box. The row says **Saved ✓**, or why it was not saved. A date in the next 2 days, in the past, or on the current lesson asks you to confirm first. A lesson runs from its start date until the next one starts. **Hold** (under the status) keeps the nightly rollout from making or sharing that lesson's student documents, whatever its date, until you press **Release**; the row says **Held: no student docs**. Documents students already have stay shared, so holding a lesson that has started asks first.
 3. **Let the nightly rollout do the rest**: Each night, the rollout enrolls students from the Canvas roster, makes each student's document for lessons starting within 2 days, and shares it with the student the night before the lesson. You don't register students one at a time.
 
-> ⚠️ **Read the Last rollout column.** A ⚠ line there means a step failed, for example an old Canvas roster export. Tell your admin. A course marked “rollout in shadow (changes nothing)” is only practising: it makes no documents yet.
+> ⚠️ **Read the Last rollout column.** A ⚠ line there means a step failed, for example an old Canvas roster export. Tell your admin. A course marked “rollout a trial run (changes nothing)” is only practising: it makes no documents yet.
 
 Need to change what a lesson says, or add one? Use **Edit** or **+ New lesson** in 📅 Lessons. That makes a draft, which is reviewed before students see it. See the Teacher Reference Guide.
 

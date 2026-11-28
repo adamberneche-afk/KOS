@@ -121,6 +121,8 @@ function scrAppendRetryDecision_(decisionLogSheet, decisionId, studentEmail, com
 const CAS_TEACHER_TERMS = [
   ["Competencies done", "For each course, the competencies you have rated 1 to 3 (limited supervision or better) in Competency ratings, out of every competency in the course (the CompetencyRegistry tab). Only your own confirmed ratings count."],
   ["Check", "One AI evaluation of a submission against the assignment’s criteria (Flow 2). A student can be checked many times."],
+  ["Feedback checker", "The AI step that checks a submission and writes its feedback (Flow 2 in Studio). Its light on the waiting strip turns red when it has work and hasn’t answered for a while."],
+  ["Turn-in checker", "The AI step that reads a student’s answer about their feedback and decides on a turn-in code (Flow 6 in Studio)."],
   ["Passed / Not passing yet", "Whether the latest check met the assignment’s criteria. “Passed before” means an earlier check passed and the latest needs revision."],
   ["Waiting to be checked", "Submitted and in line for its check."],
   ["Being checked now", "The check is running."],
@@ -133,7 +135,7 @@ const CAS_TEACHER_TERMS = [
   ["Student Context", "One document per student that gathers their lessons, checks and warm-ups, updated weekly."],
   ["More ▾", "The header’s menu of the tools used less often: ✉ Parent Reports, 🎓 Competency ratings, 📅 Lessons, ⚙ Settings, 👁 View as a student and ❓ Terms. Student Context, 🎟 Turn-in codes, ↻ Refresh and the year menu stay in the header."],
   ["Current lesson", "The lesson whose start date in 📅 Lessons is the latest on or before today, per course."],
-  ["Rollout", "The nightly job that makes and shares each lesson’s student documents from its start date (2 days ahead)."],
+  ["Rollout", "The nightly job that makes and shares each lesson’s student documents from its start date (2 days ahead). As a trial run (its ⚙ Settings switch off) it only reports what it would do and changes nothing."],
   ["Feedback as a comment", "Where a student’s feedback goes: a comment on the document, or written into it. Set per course in ⚙ Settings."],
   ["⚙ Settings", "Turns each feature on or off per course (feedback as a comment, warm-ups on the Student Dashboard, the nightly lesson rollout, the reflection on Submit, the warm-up style lock, parent reports ready on Fridays) and sets the marking period end dates. Changes wait for Save changes, closing with unsaved changes asks first, and each saved change is kept in the SettingsLog tab."],
   ["3-Odd / 3-Even", "The two halves of period 3, which meet on alternate (odd or even) calendar dates."],

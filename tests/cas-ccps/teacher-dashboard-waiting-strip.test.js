@@ -192,8 +192,8 @@ test('the page: asks at once, then once a minute while in view; the strip lists 
   assert.match(h, /aria-expanded="false" aria-controls="ws-list"/);
   assert.match(h, /<ul id="ws-list" hidden>/);
   assert.match(h, /Cy · Period 3 · Lesson C1 · 40 min \(check stopped\)<button type="button" data-ws="0" onclick="waitGrant\(this\)">Give a code/);
-  assert.match(h, /ws-light ws-red[^>]*><span class="ws-dot" aria-hidden="true"><\/span>Feedback \(Flow 2\): 2 waiting, no answer for 25 min/);
-  assert.match(h, /ws-light ws-ok[^>]*>.*Turn-in check \(Flow 6\): 1 being checked/);
+  assert.match(h, /ws-light ws-red[^>]*><span class="ws-dot" aria-hidden="true"><\/span>Feedback checker: 2 waiting, no answer for 25 min/);
+  assert.match(h, /ws-light ws-ok[^>]*>.*Turn-in checker: 1 being checked/);
   assert.match(pg.els['wait-strip-live'].textContent, /^Feedback checks have work but no answer for 10 minutes/);
 
   // Give a code: the panel's grant tab, this student and assignment chosen.
