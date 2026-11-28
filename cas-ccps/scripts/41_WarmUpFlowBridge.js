@@ -463,6 +463,7 @@ function wfbBuildFlow3Fields_(lesson, profile, opts) {
     competencyTexts: wfbFormatCompetencyTexts_(lesson),
     competencyGaps: wfbFormatList_(wfbNamedCompetencies_(profile.competency_gaps, texts)),
     competenciesCovered: wfbFormatList_(wfbCoveredCompetencies_(lesson, profile, texts)),
+    writingGrade: String((opts && opts.writingGrade) || RL_DEFAULT_GRADE), // 41c
     evaluationSignals: wfbFormatEvaluationSignals_(profile.evaluation_signals),
     avgEngagementScore: String(profile.avg_engagement_score != null ? profile.avg_engagement_score : 0),
     extraCreditCount: String(profile.extra_credit_count != null ? profile.extra_credit_count : 0),
@@ -698,11 +699,8 @@ function buildWarmUpFlowInputs() {
         }
         if (archetype) {
           result.flow3++;
-          // FIX (P0-02): nothing used to write the chosen archetype back, so
-          // 23's shadow matrix never saw one and every student got BRIDGE
-          // from the early-unit rule forever. Written once, here, where the
-          // choice is made; 25's full-row writes re-read the row first, so
-          // they keep it.
+          // The chosen archetype, for 23's shadow matrix: written once, where
+          // the choice is made (25's full-row writes re-read the row first).
           if (!String(row[WQ.ARCHETYPE] || "").trim()) {
             wqSheet.getRange(i + 2, WQ.ARCHETYPE + 1).setValue(archetype);
           }
@@ -762,7 +760,8 @@ function wfbBuildFlow3Row_(sheet, row, queueId, baselineN) {
   const f = baselineN && WFB_BASELINE_SKILLS[baselineN]
     ? wfbBuildBaselineFields_(lesson, profile, baselineN)
     : wfbBuildFlow3Fields_(lesson, profile,
-      { lockEnabled: lockEnabled, competencyTexts: wfbCompetencyTexts_() });
+      { lockEnabled: lockEnabled, competencyTexts: wfbCompetencyTexts_(),
+        writingGrade: rlPromptGradeFor_(lesson.course_name, row[WQ.STUDENT_EMAIL]) });
   sheet.appendRow([
     new Date(), queueId, "READY",
     f.mode, f.archetype, f.firstName, f.warmupAnchor,
@@ -819,14 +818,10 @@ function wfbBuildFlow4Row_(sheet, row, queueId, tb) {
 
 // Each flow's prompt placeholder -> the field that fills it.
 //
-// FIX (P0-01, meta/PRD_CAS_RESEARCH_PIVOT.md): the fields used to be handed
-// to substituteFlowPrompt_() as-is. It only upper-cases keys, so camelCase
-// `warmupAnchor` never matched `{warmup_anchor}` and only {archetype} and
-// {objective} were ever filled — Studio, bound to the PromptText chip, would
-// have sent Gemini the rest as literal text. The names also differ beyond
-// case (competencyTexts fills {competency_texts_formatted}), which is why
-// this is an explicit map rather than a case conversion. A placeholder added
-// to the spec without a row here fails warmup-flow-bridge.test.js.
+// An explicit map, not a case conversion: substituteFlowPrompt_() only
+// upper-cases keys, and names differ beyond case (competencyTexts fills
+// {competency_texts_formatted}). A placeholder added to the spec without a
+// row here fails warmup-flow-bridge.test.js.
 const WFB_PROMPT_VARS = {
   3: {
     warmup_anchor: "warmupAnchor",
@@ -850,6 +845,7 @@ const WFB_PROMPT_VARS = {
     archetype: "archetype",
     competencies_addressed_count: "competenciesAddressedCount",
     competencies_covered_formatted: "competenciesCovered",
+    writing_grade: "writingGrade",
     total_competencies: "totalCompetencies",
     baseline_competency: "baselineCompetency",
     baseline_skill: "baselineSkill",
@@ -1322,6 +1318,7 @@ function wfbApplyFlow3_(wqSheet, found, queueId, raw, forcedFallback) {
   if (courseName && warmUpTextBoxFor_(courseName)) {
     const delivered = wfbDeliverToTextBox_(wqSheet, found, queueId, raw, bridge);
     if (fallback) delivered.fallback = fallback;
+    else if (delivered.ok) rlRecordWarmUp_(wqSheet, queueId, courseName, row[WQ.STUDENT_EMAIL], raw);
     return delivered;
   }
 
@@ -1373,6 +1370,7 @@ function wfbApplyFlow3_(wqSheet, found, queueId, raw, forcedFallback) {
   wqSheet.getRange(found.sheetRow, WQ.STATUS + 1).setValue("DELIVERED");
   stampWarmUpTiming_(wqSheet, found.sheetRow, WQ.DELIVERED_AT, new Date());
   SpreadsheetApp.flush();
+  if (!fallback) rlRecordWarmUp_(wqSheet, queueId, courseName, row[WQ.STUDENT_EMAIL], raw);
   return fallback ? { ok: true, fallback: fallback } : { ok: true };
 }
 

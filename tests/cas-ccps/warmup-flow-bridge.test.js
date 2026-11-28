@@ -33,7 +33,7 @@ const CC = path.join(__dirname, '..', '..', 'cas-ccps', 'scripts');
 const FILES = [
   path.join(CC, '00_SharedConfig.js'), path.join(CC, '00c_CentralLedgerShared.js'), path.join(CC, '00d_TeacherDashboardShared.js'), path.join(CC, '00e_StudentDashboardShared.js'), path.join(CC, '80_WarmUpPoints.js'),
   path.join(CC, '25_WarmUpWriter.js'),
-  path.join(CC, '41_WarmUpFlowBridge.js'),
+  path.join(CC, '41_WarmUpFlowBridge.js'), path.join(CC, '41c_WarmUpReadingLevel.js'),
   // checkFlow2Binding reads FI, which lives in 37. Same GAS project, so it
   // is in scope in production (gas-lint Check K).
   path.join(CC, '32_CompetencyRubricImporter.js'), path.join(CC, '37_FlowInputBuilder.js'), path.join(CC, '68_LessonParts.js'), path.join(CC, '03_QueueBridge.js'),
@@ -270,6 +270,16 @@ test('Modes A and B ask for the connection and carry the covered list; no BRIDGE
   }
 });
 
+test("Modes A and B ask for the student's writing grade, grade 9 until it is known (41c)", () => {
+  const { exported } = loadWithPrompts();
+  for (const anchor of ['an anchor', '']) {
+    const known = exported.wfbPromptFor_(3, exported.wfbBuildFlow3Fields_({ warmup_anchor: anchor }, {}, { writingGrade: '7' }));
+    assert.match(known, /about grade 7, the level they write at, and never more than two grades above it/);
+    const unknown = exported.wfbPromptFor_(3, exported.wfbBuildFlow3Fields_({ warmup_anchor: anchor }, {}));
+    assert.match(unknown, /about grade 9,/);
+  }
+});
+
 test('every materialized field is a string, since the sheet stores literals', () => {
   const { exported } = load();
   const fields = exported.wfbBuildFlow3Fields_(
@@ -420,9 +430,9 @@ test('Flow 3 headers cover every field wfbBuildFlow3Fields_ produces', () => {
   // "fully substituted" test below checks. No column of its own: one would
   // widen a live tab Studio is bound to, and keep a student's words in a
   // second cell.
-  // competenciesCovered (the connection's list) likewise reaches Studio only
+  // competenciesCovered (the connection's list) and writingGrade (41c) reach Studio only
   // inside PromptText.
-  const noColumn = ['priorResponse', 'competenciesCovered'];
+  const noColumn = ['priorResponse', 'competenciesCovered', 'writingGrade'];
   Object.keys(exported.wfbBuildFlow3Fields_({}, {})).filter((k) => noColumn.indexOf(k) === -1).forEach((key) => {
     assert.ok(headers.indexOf(key.toLowerCase()) !== -1,
       'field "' + key + '" has no column in WFB_FLOW3_HEADERS');
