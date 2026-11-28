@@ -193,6 +193,16 @@
       "fixture": "installVectorItemFixture",
       "_note": "2026-11-02: labels the operator's own recorded items (settled and session decisions, lessons, open decisions) by theme and kind, by item ID only; 25_VectorDocs.gs compiles the VECTOR_* docs (the Registrar's Stage 2 standard) from the items labelled PRINCIPLE or CONSTRAINT, word for word. runVectorItemLabeler (hourly) harvests, recompiles and batches."
     },
+    "kos-personal:cog-review": {
+      "project": "kos-personal",
+      "materialize": "triggerSmpReview",
+      "harvest": "runSmpReview",
+      "canary": "runSmpReviewCanary",
+      "binding": "checkSmpReviewBinding",
+      "liveness": "checkSmpReviewLiveness",
+      "fixture": "installSmpReviewFixture",
+      "_note": "2026-11-28: a Seven Bridges review (SMP-002) of one SMP draft, one Studio run per cog (CFG.PERSONAS), each with its persona (29_CogPersonasData.gs), the draft and the SMPs in force; verdicts reach COG_REGISTRY through submitCogVerdict(). Claude Code registers an SMP only after a complete, unhalted review (meta/SMP_PROCESS.md)."
+    },
     "cas-ccps:family-mail": {
       "project": "cas-ccps:family-sentinel",
       "materialize": "scanFamilyMail",

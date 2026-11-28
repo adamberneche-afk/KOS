@@ -316,7 +316,7 @@ dependencies, like the rest of `tools/`.
   - `generate-flow-prompts.js` regenerates `40_FlowPrompts.js`.
   - Every builder above takes `--check`, as does `generate-family-mail-prompt.js`; `generate-flow-prompts.js` doesn't, and `import-lesson-drafts.js` takes `check`, `apply` or `verify` and a drafts file instead.
 - **kos-personal:**
-  - `build-notebook-personas.js` writes the notebook persona editions in `kos-personal/rtp-core-router/notebook-sources/` (`--check`).
+  - `build-notebook-personas.js` writes the notebook persona editions in `kos-personal/rtp-core-router/notebook-sources/`; `build-cog-personas.js` writes `29_CogPersonasData.gs` from them for the Cog Review (both `--check`).
   - `generate-flow-prompts.js` regenerates `16_FlowPrompts.gs`.
 - **leader-hub:** `generate-ai-prompts.js` regenerates `AiPrompts.gs`.
 

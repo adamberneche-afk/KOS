@@ -53,6 +53,8 @@ const SOURCES = [
   // The Vector Item Labeler (25_VectorDocs.gs): labels the operator's own
   // items by theme and kind for the compiled VECTOR_* docs.
   { mdFile: 'VECTOR_ITEM_LABEL_PROMPT.md', constName: 'VECTOR_ITEM_LABEL_SYSTEM_PROMPT', trailerKey: 'single' },
+  // The Cog Review (30_SmpReview.gs): one cog's verdict on one SMP draft.
+  { mdFile: 'COG_REVIEW_PROMPT.md', constName: 'COG_REVIEW_SYSTEM_PROMPT', trailerKey: 'single' },
 ];
 
 const START_MARKER = '## 1. IDENTITY & SCOPE';

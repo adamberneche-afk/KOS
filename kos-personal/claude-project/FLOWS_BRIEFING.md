@@ -115,6 +115,25 @@ harvested labels and every morning.
 - *Check:* `checkVectorItemLiveness()`.
 - *Code:* `kos-personal/25_VectorDocs.gs`.
 
+**The Cog Review (SMP changes).** A Seven Bridges review of one SMP
+draft, with no advisor conversations to run by hand.
+- *Starts:* a row you write to `SMP_DRAFTS` on the operator's word.
+  `runSmpReview()` (every 10 minutes) starts its review: a stimulus doc,
+  the `Council_ID` on the draft row, and one Studio run per cog, each with
+  only its own persona (the same notebook editions you load), the draft
+  and the SMPs in force. No cog sees another's verdict.
+- *You read:* `SMP_REVIEWS` (one row per review: `COMPLETE` with the
+  count and whether it halted, or `NEEDS_ATTENTION`) and `COG_REGISTRY`
+  (each cog's verdict and reason), or the web app's advisor panel review
+  with the Council ID.
+- *Then:* once the operator approves a complete review that did not halt,
+  the closeout's `SMP DECISION:` line, and Claude Code writes the
+  register.
+- *Stuck:* a draft row with no `Council_ID` after 10 minutes (the trigger
+  is not installed), or a review still `IN_REVIEW` after an hour (the flow
+  is not built or not on).
+- *Code:* `kos-personal/30_SmpReview.gs`.
+
 ## The family mail signal (cas-ccps's Family Mail Sentinel)
 
 **The Family Mail Sentinel.** Says how urgent student and parent mail is

@@ -6,6 +6,23 @@ This file holds the current plan of record's era; `node tools/archive/search.js 
 searches the archived ones entry by entry.
 <!-- /archive:pointer -->
 
+### SMP changes reviewed by the cogs, each alone (2026-11-28)
+
+The operator's decision: no SMP row is added by hand. Every change to
+`SMP_REGISTER` is planned in the RTP, reviewed by the Seven Bridges
+council, and written by Claude Code (`meta/SMP_PROCESS.md`, "The review
+path"; in force once its own SMP is registered). The council had been six
+advisor conversations run by hand per review. `30_SmpReview.gs` makes it a
+Studio flow, `KOS - Cog Review`: the RTP writes a draft to `SMP_DRAFTS`
+(its Drive connector is read-only, its Sheets connector is not), and
+`runSmpReview()` (every 10 minutes, the 20th trigger) gives each cog its
+own run with only its persona, the draft and the SMPs in force, so no cog
+can see another's verdict. Verdicts go to `COG_REGISTRY` through
+`submitCogVerdict()`; `SMP_REVIEWS` records each review's count and
+whether it halted. The personas are the notebook editions the advisors
+load, generated into `29_CogPersonasData.gs`. SMP-020 was registered the
+same day, the last row written the old way.
+
 ### Three swallowed failures now say so (2026-11-23)
 
 The second pass over silent catches (cas-ccps HISTORY, same date). The
