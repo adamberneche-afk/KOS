@@ -212,12 +212,12 @@ function enrollCanvasRoster_(opts) {
   const ledger = ss.getSheetByName(cfg.tabs.ledger);
   if (ledger && ledger.getLastRow() > 1) {
     ledger.getRange(2, 1, ledger.getLastRow() - 1, 19).getValues().forEach(r => {
-      if (String(r[8] || "").trim().toLowerCase() !== teacherEmail) return;
-      if (String(r[12] || "").trim() === "ARCHIVED") return;
-      if (!sameSchoolYearTerm_(r[18], term)) return;
-      const account = String(r[1] || "").trim().toLowerCase();
+      if (String(r[LEDGER.TEACHER_EMAIL] || "").trim().toLowerCase() !== teacherEmail) return;
+      if (String(r[LEDGER.STATUS] || "").trim() === "ARCHIVED") return;
+      if (!sameSchoolYearTerm_(r[LEDGER.ACADEMIC_YEAR], term)) return;
+      const account = String(r[LEDGER.GOOGLE_ID] || "").trim().toLowerCase();
       inTerm[account] = true;
-      const assignment = assignments.byStudent[String(r[2] || "").trim()];
+      const assignment = assignments.byStudent[String(r[LEDGER.CONFIG_ID] || "").trim()];
       if (assignment === configId) enrolled[account] = true;
       if (!assignment) unrecorded[account] = true;
     });
@@ -488,14 +488,14 @@ function relabelRosterPeriods_(opts) {
   const ledger = ss.getSheetByName(cfg.tabs.ledger);
   if (ledger && ledger.getLastRow() > 1) {
     ledger.getRange(2, 1, ledger.getLastRow() - 1, 19).getValues().forEach((r, i) => {
-      if (String(r[8] || "").trim().toLowerCase() !== teacherEmail) return;
-      if (String(r[12] || "").trim() === "ARCHIVED") return;
-      if (!sameSchoolYearTerm_(r[18], term)) return;
-      const account = String(r[1] || "").trim().toLowerCase();
+      if (String(r[LEDGER.TEACHER_EMAIL] || "").trim().toLowerCase() !== teacherEmail) return;
+      if (String(r[LEDGER.STATUS] || "").trim() === "ARCHIVED") return;
+      if (!sameSchoolYearTerm_(r[LEDGER.ACADEMIC_YEAR], term)) return;
+      const account = String(r[LEDGER.GOOGLE_ID] || "").trim().toLowerCase();
       if (!(account in sectionOf)) { result.notInCanvas++; return; }
       const period = overrides[account] || sectionMap[sectionOf[account]] || "";
       if (!period) { result.unmapped++; return; }
-      const current = String(r[11] || "").trim();
+      const current = String(r[LEDGER.PERIOD] || "").trim();
       if (current === period) { result.unchanged++; return; }
       const move = (current || "(blank)") + " → " + period;
       result.moves[move] = (result.moves[move] || 0) + 1;
@@ -595,11 +595,11 @@ function seedPeriodOverrides_(opts) {
   const ledger = ss.getSheetByName(cfg.tabs.ledger);
   if (ledger && ledger.getLastRow() > 1) {
     ledger.getRange(2, 1, ledger.getLastRow() - 1, 19).getValues().forEach(r => {
-      if (String(r[8] || "").trim().toLowerCase() !== teacherEmail) return;
-      if (String(r[12] || "").trim() === "ARCHIVED") return;
-      if (!sameSchoolYearTerm_(r[18], term)) return;
-      const account = String(r[1] || "").trim().toLowerCase();
-      const period = String(r[11] || "").trim();
+      if (String(r[LEDGER.TEACHER_EMAIL] || "").trim().toLowerCase() !== teacherEmail) return;
+      if (String(r[LEDGER.STATUS] || "").trim() === "ARCHIVED") return;
+      if (!sameSchoolYearTerm_(r[LEDGER.ACADEMIC_YEAR], term)) return;
+      const account = String(r[LEDGER.GOOGLE_ID] || "").trim().toLowerCase();
+      const period = String(r[LEDGER.PERIOD] || "").trim();
       if (!(account in sectionOf) || !period) return;
       if (existing[account]) {
         if (existing[account] === period) result.alreadyListed++; else result.disagree++;
@@ -681,12 +681,12 @@ function repairRosterDuplicates_(opts) {
   const byUnit = {};
   if (registry && registry.getLastRow() > 1) {
     registry.getRange(2, 1, registry.getLastRow() - 1, 3).getValues().forEach(r => {
-      if (String(r[1] || "").trim().toLowerCase() !== teacherEmail || !String(r[2] || "").trim()) return;
-      const tm = SpreadsheetApp.openById(String(r[2]).trim()).getSheetByName(cfg.tabs.teacherMatrix);
+      if (String(r[MR.TEACHER_EMAIL] || "").trim().toLowerCase() !== teacherEmail || !String(r[MR.MATRIX_SS_ID] || "").trim()) return;
+      const tm = SpreadsheetApp.openById(String(r[MR.MATRIX_SS_ID]).trim()).getSheetByName(cfg.tabs.teacherMatrix);
       if (!tm || tm.getLastRow() < 2) return;
       tm.getRange(2, 1, tm.getLastRow() - 1, 15).getValues().forEach(m => {
-        if (String(m[11]).trim() !== "LIVE") return;
-        byUnit[String(m[1]).trim() + "|" + _cybCourseCode_(m[14])] = String(m[0]).trim();
+        if (String(m[TM.STATUS]).trim() !== "LIVE") return;
+        byUnit[String(m[TM.UNIT_NAME]).trim() + "|" + _cybCourseCode_(m[TM.COURSE_NAME])] = String(m[TM.CONFIG_ID]).trim();
       });
     });
   }
@@ -697,23 +697,23 @@ function repairRosterDuplicates_(opts) {
   const data = ledger.getRange(2, 1, ledger.getLastRow() - 1, width).getValues();
   const groups = {};
   data.forEach((r, i) => {
-    if (String(r[8] || "").trim().toLowerCase() !== teacherEmail) return;
-    if (String(r[12] || "").trim() === "ARCHIVED") return;
-    if (!sameSchoolYearTerm_(r[18], term)) return;
-    const sid = String(r[2] || "").trim();
-    const account = String(r[1] || "").trim().toLowerCase();
+    if (String(r[LEDGER.TEACHER_EMAIL] || "").trim().toLowerCase() !== teacherEmail) return;
+    if (String(r[LEDGER.STATUS] || "").trim() === "ARCHIVED") return;
+    if (!sameSchoolYearTerm_(r[LEDGER.ACADEMIC_YEAR], term)) return;
+    const sid = String(r[LEDGER.CONFIG_ID] || "").trim();
+    const account = String(r[LEDGER.GOOGLE_ID] || "").trim().toLowerCase();
     let assignment = assignments.byStudent[sid] || "";
     const recorded = !!assignment;
     if (!assignment) {
       let name = "";
-      try { name = DriveApp.getFileById(String(r[3]).trim()).getName(); } catch (e) { name = ""; }
-      assignment = byUnit[name.split(" — ")[0].trim() + "|" + _cybCourseCode_(r[10])] || "";
+      try { name = DriveApp.getFileById(String(r[LEDGER.FILE_ID]).trim()).getName(); } catch (e) { name = ""; }
+      assignment = byUnit[name.split(" — ")[0].trim() + "|" + _cybCourseCode_(r[LEDGER.COURSE_NAME])] || "";
     }
     if (!assignment) { result.unresolved++; return; }
     const key = account + "|" + assignment;
-    (groups[key] = groups[key] || []).push({ row: i + 2, at: new Date(r[0]).getTime() || 0, sid: sid,
-      account: account, fileId: String(r[3]).trim(), assignment: assignment, recorded: recorded,
-      notes: String(r[14] || ""),
+    (groups[key] = groups[key] || []).push({ row: i + 2, at: new Date(r[LEDGER.TIMESTAMP]).getTime() || 0, sid: sid,
+      account: account, fileId: String(r[LEDGER.FILE_ID]).trim(), assignment: assignment, recorded: recorded,
+      notes: String(r[LEDGER.NOTES] || ""),
       submitted: String(r[LEDGER.SUBMISSION_TS] || "").trim() !== "" || Number(r[LEDGER.CHECK_COUNT] || 0) > 0 });
   });
 

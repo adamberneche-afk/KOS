@@ -15,7 +15,7 @@ const SCRIPTS = path.join(__dirname, '..', '..', 'cas-ccps', 'scripts');
 const x = loadGasFiles([path.join(SCRIPTS, '00_SharedConfig.js'), path.join(SCRIPTS, '00c_CentralLedgerShared.js'), path.join(SCRIPTS, '00d_TeacherDashboardShared.js'), path.join(SCRIPTS, '00e_StudentDashboardShared.js')],
   ['LEDGER', 'LEDGER_HEADERS', 'LEDGER_BASE_WIDTH', 'LEDGER_COL_COUNT', 'LEDGER_LATER_HEADERS',
     'WQ', 'WQ_HEADERS', 'WQ_BASE_WIDTH', 'TM', 'TM_HEADERS', 'TM_BASE_WIDTH',
-    'RBQ', 'RBQ_HEADERS', 'RVQ', 'RVQ_HEADERS', 'LCTX', 'LCTX_HEADERS', 'PG', 'PG_HEADERS']).exported;
+    'RBQ', 'RBQ_HEADERS', 'RVQ', 'RVQ_HEADERS', 'LCTX', 'LCTX_HEADERS', 'PG', 'PG_HEADERS', 'MR']).exported;
 
 // Each LEDGER key and the header it names.
 const NAMES = {
@@ -205,4 +205,17 @@ test('tab names: no "tabs.x || literal" fallback, no file redeclaring a TABS nam
   Object.entries(owners).filter(([, fs2]) => fs2.length > 1)
     .forEach(([n, fs2]) => found.push('"' + n + '" declared in ' + fs2.join(', ')));
   assert.deepEqual(found, [], 'use 00_SharedConfig.js\'s TABS');
+});
+
+test('MatrixRegistry: MR names the columns 16\'s setup writes, and the readers use it', () => {
+  const setup = fs.readFileSync(path.join(SCRIPTS, '16_UnifiedManualSetup.js'), 'utf8');
+  const m = /insertSheet\(TABS\.matrixRegistry\), \[\s*([^\]]+)\]/.exec(setup);
+  const headers = m[1].split(',').map((h) => h.trim().replace(/"/g, ''));
+  assert.deepEqual(headers, ['TeacherName', 'TeacherEmail', 'MatrixSsId', 'Created']);
+  const camel = (k) => k.toLowerCase().replace(/_(\w)/g, (_, c) => c.toUpperCase()).replace(/^\w/, (c) => c.toUpperCase());
+  Object.keys(x.MR).forEach((k) => assert.equal(headers[x.MR[k]].toLowerCase(), camel(k).toLowerCase(), k));
+  // The readers this PR moved off positions (Sprint 1.3).
+  for (const f of ['00_SharedConfig.js', '00e_StudentDashboardShared.js', '13_StudentDashboard.js', '52_CanvasRosterImport.js']) {
+    assert.match(fs.readFileSync(path.join(SCRIPTS, f), 'utf8'), /MR\.MATRIX_SS_ID/, f);
+  }
 });
