@@ -36,16 +36,15 @@ and read its run-time line (Executions, `[S13] page data`); run
 | 2.4 | **Last week's parent report** | UX-012 (reduced) | Done: a student's page builds last week's report on request (36b, 36c) and logs its copy under last week. A past week's report now stops at that week's Sunday (29's `windowEnd`). The recipient stays blank by design. | — |
 
 **Operator, this sprint:** `reportWarmUpReadingLevel()` about 12-12 and
-the regenerate decision; decisions A, B (3.2) and the retry-preview home
-(3.3) before Sprint 3.
+the regenerate decision.
 
 ## Sprint 3 — needs decisions from Sprints 1–2 (Dec 14–18)
 
 | # | Item | From | Scope | Needs |
 |---|---|---|---|---|
 | 3.1 | **A family contact log** | UX-013 | A teacher-dashboard panel writing a Ledger tab (date, student, how, note; guardian contact as free text, never from rosters), with a retention entry in 57 (it is an education record). The sentinel reads the tab by ID; it can't call the dashboard's code. | — |
-| 3.2 | **Waiting family threads stay visible** | UX-011 | After 3.1: threads waiting past the 7-day scan window stay listed with their age, up to a bound, with a line when the bound cuts; a logged contact clears one. Archiving closes a thread (A, the operator, 11-28). | B: how far back |
-| 3.3 | **SCR retry thresholds, previewed** | UX-009a | `previewScrRetryThresholds()` (30b) is read-only and counts only, but 30b isn't in the Teacher Dashboard's project. | Move its helpers to shared code, or show the preview in the Ledger instead |
+| 3.2 | **Waiting family threads stay visible** | UX-011 | After 3.1: threads waiting past the 7-day scan window stay listed with their age, up to 30 days, with a line when the bound cuts; a logged contact clears one. Archiving closes a thread. (A and B, the operator, 11-28.) | — |
+| 3.3 | **SCR retry thresholds, previewed** | UX-009a | Done, in the Ledger (the operator, 11-28): Admin Controls › 🎯 Preview Re-Rating Thresholds shows `previewScrRetryThresholds()`' counts in a dialog, beside `_CONFIG` where the thresholds are set. | — |
 | 3.4 | **Student page caching** | bugs audit 2 | Only if 1.4's run time says so. | 1.4's measurement |
 
 ## Sprint 4 — kos-personal (January, after the break)

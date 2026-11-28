@@ -2240,3 +2240,13 @@ domain still counts too, since dropping it could only lose mail. Gmail
 search can't match seven digits, so the RTP's instructions now skip a
 student account's mail unopened. The "7 digits @ccpsnet" comments in 15b,
 29 and 36 were right and stay.
+
+## The re-rating threshold preview, in the Ledger, 2026-11-28
+
+Sprint 3.3 (UX-009a). `previewScrRetryThresholds()` (30b) counted, at the
+two re-rating thresholds and one step either side, how many ratings of 3
+or 4 would be ready; it ran only from the editor, into the log. The
+operator chose the Ledger over the Teacher Dashboard: the thresholds are
+set in its `_CONFIG` tab, so the preview sits beside the setting. Admin
+Controls › 🎯 Preview Re-Rating Thresholds shows the counts in a dialog
+(`showScrRetryThresholdPreview`), counts only, and changes nothing.

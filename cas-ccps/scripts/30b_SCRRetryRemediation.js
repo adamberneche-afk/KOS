@@ -105,7 +105,8 @@ function checkRetryEligibility_(studentEmail, competencyId, cache) {
 }
 
 // ---------------------------------------------------------------------------
-// previewScrRetryThresholds -- run from the editor (2026-11-01). The two
+// previewScrRetryThresholds -- Admin Controls › Preview Re-Rating
+// Thresholds shows it (showScrRetryThresholdPreview), or run it here. The two
 // thresholds are provisional; this shows how they play out on the real
 // ratings before anyone tunes them (SCR_RETRY_MIN_MET and
 // SCR_RETRY_LINKED_PER_MISS in the Ledger's _CONFIG tab). For every rating
@@ -153,4 +154,23 @@ function previewScrRetryThresholds() {
       ", not yet " + r.notYet + ", no linked competency " + r.noLinked + ".");
   });
   return { candidates: candidates.length, rows: rows };
+}
+
+// Admin Controls › 🎯 Preview Re-Rating Thresholds: the preview's counts in a
+// dialog, beside the _CONFIG tab where the two thresholds are set.
+function showScrRetryThresholdPreview() {
+  const ui = SpreadsheetApp.getUi();
+  ui.alert("Re-rating thresholds", scrRetryPreviewText_(previewScrRetryThresholds()), ui.ButtonSet.OK);
+}
+
+// The dialog's text, from previewScrRetryThresholds' result. Counts only.
+function scrRetryPreviewText_(p) {
+  if (!p || p.error || !(p.rows || []).length) return (p && p.error) || "Nothing to preview.";
+  const line = function (r) {
+    return r.minMet + " pieces meeting it, " + r.linkedPerMiss + " linked per miss: " + r.ready + " ready to re-rate, " +
+      r.eligibleNotBetter + " eligible but no better, " + r.notYet + " not yet, " + r.noLinked + " with no linked competency.";
+  };
+  return p.candidates + " rating" + (p.candidates === 1 ? "" : "s") + " of 3 or 4.\n\nNow: " + line(p.rows[0]) +
+    "\n\nOne step either way:\n" + p.rows.slice(1).map(function (r) { return "• " + line(r); }).join("\n") +
+    "\n\nTo change them, edit SCR_RETRY_MIN_MET and SCR_RETRY_LINKED_PER_MISS in the _CONFIG tab. Nothing was changed.";
 }

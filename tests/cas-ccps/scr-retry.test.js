@@ -300,3 +300,17 @@ test('30b: previewScrRetryThresholds counts at the current values and one step e
   assert.equal(r.rows.length, 5);
   assert.doesNotMatch(logs.join('\n'), /@|1234567/, 'counts only');
 });
+
+// Sprint 3.3: the preview in the Ledger (Admin Controls), beside _CONFIG.
+test('the re-rating threshold preview reads as counts, now and one step either way', () => {
+  const { scrRetryPreviewText_ } = loadGasFiles([S('00_SharedConfig.js'), S('00c_CentralLedgerShared.js'), S('00d_TeacherDashboardShared.js'), S('00e_StudentDashboardShared.js'), S('30_SCRSuggestionEngine.js'), S('30b_SCRRetryRemediation.js')],
+    ['scrRetryPreviewText_']).exported;
+  const row = (minMet, linkedPerMiss, ready) => ({ minMet, linkedPerMiss, ready, eligibleNotBetter: 1, notYet: 2, noLinked: 0 });
+  const t = scrRetryPreviewText_({ candidates: 4, rows: [row(5, 2, 1), row(4, 2, 2), row(6, 2, 0)] });
+  assert.match(t, /^4 ratings of 3 or 4\.\n\nNow: 5 pieces meeting it, 2 linked per miss: 1 ready to re-rate, 1 eligible but no better, 2 not yet, 0 with no linked competency\./);
+  assert.match(t, /One step either way:\n• 4 pieces meeting it, 2 linked per miss: 2 ready to re-rate[^\n]*\n• 6 pieces meeting it/);
+  assert.match(t, /SCR_RETRY_MIN_MET and SCR_RETRY_LINKED_PER_MISS in the _CONFIG tab\. Nothing was changed\.$/);
+  assert.doesNotMatch(t, /@/, 'no addresses');
+  assert.equal(scrRetryPreviewText_({ error: 'SCRSuggestions tab not found.' }), 'SCRSuggestions tab not found.');
+  assert.match(scrRetryPreviewText_({ candidates: 1, rows: [row(5, 2, 0)] }), /^1 rating of 3 or 4\./);
+});
