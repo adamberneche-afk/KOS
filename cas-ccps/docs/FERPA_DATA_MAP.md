@@ -522,8 +522,9 @@ Claude Project reads: course, period, source, category, the ask, hours
 waiting and a repeat-contact count. Sensitive categories (accommodation,
 health, discipline, family situation, safety) show only "sensitive" and the
 wait. No name, address or message text. The Project's own mail search
-excludes the `KOS/Family` label, `student.ccpsnet.net` and Canvas, so Claude
-does not open these messages; mail that arrives between two 15-minute scans
+excludes the `KOS/Family` label, `student.ccpsnet.net` and Canvas, and skips
+a student account's mail (seven digits at `ccpsnet.net`), so Claude does not
+open these messages; mail that arrives between two 15-minute scans
 is the remaining gap (`docs/FAMILY_MAIL_SENTINEL.md`).
 
 **The one send outside the domain.** For a safety message, the sentinel

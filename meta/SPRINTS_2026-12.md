@@ -23,8 +23,8 @@ decision; the rest can be built as soon as the sprint starts.
 | 1.4 | **The student page's Ledger read, bounded** | bugs audit 2 | Each page view reads five whole tabs, nothing cached. Its four Ledger reads now stop at `LEDGER_COL_COUNT`, and the page logs `[S13] page data: <ms> ms, <n> cards` (counts only), so the next step is measured. | — |
 
 **Operator, this sprint:** open the Student Dashboard once after the push
-and read its run-time line (Executions, `[S13] page data`); confirm
-the two student domains (2.3); run `checkCasServerSignIn()` (parked list).
+and read its run-time line (Executions, `[S13] page data`); run
+`checkCasServerSignIn()` (parked list).
 
 ## Sprint 2 — students and families, small (Dec 8–12)
 
@@ -32,7 +32,7 @@ the two student domains (2.3); run `checkCasServerSignIn()` (parked list).
 |---|---|---|---|---|
 | 2.1 | **Word count on the warm-up answer box** | UX-006 (the revision dropped it wrongly) | Done: the answer box counts words live against the rubric's 30, as the reply box counts against 10; 13's page is three lines shorter. | — |
 | 2.2 | **Don't lose unsaved writing** | UX-005 (guard only) | Built: leaving asks first while a warm-up answer, reply or reflection holds typed, unsaved text. No browser storage. Whether the browser shows the question inside Apps Script's frame can only be seen live: the operator checks it after the push. | Live check |
-| 2.3 | **Student domains** | UX-001 | Stale "7 digits @ccpsnet" comments (36, 15b) and the RTP's mail exclusion, which covers only the mail domain. Code is already config-driven. | The two domains (1's operator step) |
+| 2.3 | **Student domains** | UX-001 | Done: one domain, `ccpsnet.net` (the operator). The "7 digits @ccpsnet" comments were right. The gap was mail: students write from their account, which the sentinel took for staff (unsigned mail was missed) and the RTP's search didn't exclude. The sentinel now treats a student account as a student sender (60b), and the RTP skips one unopened. | — |
 | 2.4 | **Last week's parent report** | UX-012 (reduced) | Done: a student's page builds last week's report on request (36b, 36c) and logs its copy under last week. A past week's report now stops at that week's Sunday (29's `windowEnd`). The recipient stays blank by design. | — |
 
 **Operator, this sprint:** `reportWarmUpReadingLevel()` about 12-12 and
@@ -44,7 +44,7 @@ the regenerate decision; decisions A, B (3.2) and the retry-preview home
 | # | Item | From | Scope | Needs |
 |---|---|---|---|---|
 | 3.1 | **A family contact log** | UX-013 | A teacher-dashboard panel writing a Ledger tab (date, student, how, note; guardian contact as free text, never from rosters), with a retention entry in 57 (it is an education record). The sentinel reads the tab by ID; it can't call the dashboard's code. | — |
-| 3.2 | **Waiting family threads stay visible** | UX-011 | After 3.1: threads waiting past the 7-day scan window stay listed with their age, up to a bound, with a line when the bound cuts; a logged contact clears one. | A: archive = handled (today) or not; B: how far back |
+| 3.2 | **Waiting family threads stay visible** | UX-011 | After 3.1: threads waiting past the 7-day scan window stay listed with their age, up to a bound, with a line when the bound cuts; a logged contact clears one. Archiving closes a thread (A, the operator, 11-28). | B: how far back |
 | 3.3 | **SCR retry thresholds, previewed** | UX-009a | `previewScrRetryThresholds()` (30b) is read-only and counts only, but 30b isn't in the Teacher Dashboard's project. | Move its helpers to shared code, or show the preview in the Ledger instead |
 | 3.4 | **Student page caching** | bugs audit 2 | Only if 1.4's run time says so. | 1.4's measurement |
 

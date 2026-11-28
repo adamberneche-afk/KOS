@@ -2223,3 +2223,20 @@ showed a gap: 29's `getWeeklyAssignments_` had a start and no end, so a
 past week's report would have listed this week's work too; it now takes
 `windowEnd`, which 36 always passes. Both 07 files stay at their budgets
 (the card is an include, like 82).
+
+## Student accounts are student mail, 2026-11-28
+
+Sprint 2.3 (UX-001). The operator settled the domains: `ccpsnet.net` is
+the only one. Students write from their account, seven digits at
+`ccpsnet.net`, and the code assumed a separate `student.ccpsnet.net` for
+their mail. So the Family Mail Sentinel (60) took a student's mail for a
+staff colleague's: listed only when it named a rostered student, so an
+unsigned message from a student was neither listed nor labeled
+`KOS/Family`, and the RTP's mail search, which excludes that label and
+`student.ccpsnet.net`, could open it. 60b's `_fmsIsStudentSender_` now
+counts a student account (`STUDENT_ID_PATTERN` at `STUDENT_EMAIL_DOMAIN`)
+as a student sender, checked before the staff domain; the student mail
+domain still counts too, since dropping it could only lose mail. Gmail
+search can't match seven digits, so the RTP's instructions now skip a
+student account's mail unopened. The "7 digits @ccpsnet" comments in 15b,
+29 and 36 were right and stay.
