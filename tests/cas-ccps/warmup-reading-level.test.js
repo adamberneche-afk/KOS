@@ -1,6 +1,7 @@
-// 41c_WarmUpReadingLevel.js: the Flesch-Kincaid grade of a warm-up and of a
-// class's answers, the writing grade Flow 3's prompt asks for, and the log
-// that compares them (numbers only).
+// 41c_WarmUpReadingLevel.js: the Flesch-Kincaid grade of a warm-up and of
+// each student's own answers, the writing grade Flow 3's prompt asks for
+// (the student's, else the class's, else grade 9), and the log that
+// compares them (numbers only).
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -14,7 +15,8 @@ const FILES = [
 ];
 const EXPOSE = [
   'readingGrade_', 'rlSyllables_', 'rlMedian_', 'rlWritingGradesFromRows_', 'rlReportFromRows_',
-  'RL_GAP_GRADES', 'RL_MIN_ANSWERS', 'RL_DEFAULT_GRADE', 'WQ', 'schoolCourseOf_',
+  'rlWritingGradeOf_', 'RL_GAP_GRADES', 'RL_STUDENT_MIN', 'RL_STUDENT_LAST', 'RL_CLASS_MIN',
+  'RL_DEFAULT_GRADE', 'WQ', 'schoolCourseOf_',
 ];
 const load = () => loadGasFiles(FILES, EXPOSE).exported;
 
@@ -41,43 +43,75 @@ test('the grade rises with long sentences and long words; short texts have none'
   assert.equal(readingGrade_('one two three four\nfive six seven eight').sentences, 2, 'a line break ends a sentence');
 });
 
-test("a class's writing grade: the median of its answers in the window, once there are enough", () => {
+const COURSE = 'Sports & Entertainment Marketing';
+const NOW = new Date('2026-11-28T12:00:00');
+const EASY = 'I think the team should pick the brand that the fans like because they will buy more of it.';
+const HARD = 'Considering promotional sponsorship opportunities, organizations evaluate demographic engagement ' +
+  'alongside merchandising profitability before committing substantial institutional resources.';
+
+function wqRow(ex, email, answer, date) {
+  const r = [];
+  r[ex.WQ.STUDENT_EMAIL] = email;
+  r[ex.WQ.RESPONSE_TEXT] = answer;
+  r[ex.WQ.LESSON_DATE] = new Date(date);
+  r[ex.WQ.LESSON_CTX_SNAP] = JSON.stringify({ course_name: COURSE });
+  return r;
+}
+
+test("each student's writing grade is their own: two students in one period, far apart", () => {
   const ex = load();
-  const WQ = ex.WQ;
-  const now = new Date('2026-11-28T12:00:00');
-  const courseName = 'Sports & Entertainment Marketing';
-  const code = ex.schoolCourseOf_(courseName);
-  assert.ok(code, 'the fixture course name resolves to a course');
-  const row = (answer, date) => {
-    const r = [];
-    r[WQ.RESPONSE_TEXT] = answer;
-    r[WQ.LESSON_DATE] = new Date(date);
-    r[WQ.LESSON_CTX_SNAP] = JSON.stringify({ course_name: courseName });
-    return r;
-  };
-  const answer = 'I think the team should pick the brand that the fans already like because they will buy more stuff from it.';
   const rows = [];
-  for (let i = 0; i < ex.RL_MIN_ANSWERS; i++) rows.push(row(answer, '2026-11-20'));
-  rows.push(row('Too short.', '2026-11-20'));
-  rows.push(row(answer + ' ' + answer, '2026-09-01')); // outside the window
-  const grades = ex.rlWritingGradesFromRows_(rows, now);
-  assert.equal(grades[code].answers, ex.RL_MIN_ANSWERS);
-  assert.equal(grades[code].grade, ex.readingGrade_(answer).grade);
-  assert.deepEqual(ex.rlWritingGradesFromRows_(rows.slice(1), now), {}, 'one answer short: no grade yet');
+  for (let i = 0; i < ex.RL_STUDENT_MIN; i++) {
+    rows.push(wqRow(ex, 'A@school.test', EASY, '2026-11-2' + i));
+    rows.push(wqRow(ex, 'b@school.test', HARD, '2026-11-2' + i));
+  }
+  const g = ex.rlWritingGradesFromRows_(rows, NOW);
+  assert.equal(g.students['a@school.test'].grade, ex.readingGrade_(EASY).grade, 'keyed by lower-cased email');
+  assert.equal(g.students['b@school.test'].grade, ex.readingGrade_(HARD).grade);
+  assert.ok(g.students['b@school.test'].grade - g.students['a@school.test'].grade > 4, 'the two stay apart');
+  const a = ex.rlWritingGradeOf_(g, COURSE, 'a@school.test');
+  assert.deepEqual([a.basis, a.answers], ['student', ex.RL_STUDENT_MIN]);
 });
 
-test('the report counts warm-ups more than the gap above their class', () => {
+test("a student's grade uses only their most recent answers in the window, and needs enough of them", () => {
+  const ex = load();
+  const rows = [];
+  for (let i = 0; i < ex.RL_STUDENT_LAST; i++) rows.push(wqRow(ex, 'c@school.test', EASY, '2026-11-' + (10 + i)));
+  for (let i = 0; i < 5; i++) rows.push(wqRow(ex, 'c@school.test', HARD, '2026-10-0' + (1 + i))); // older: dropped
+  rows.push(wqRow(ex, 'c@school.test', HARD, '2026-01-05')); // outside the window
+  rows.push(wqRow(ex, 'c@school.test', 'Too short.', '2026-11-27'));
+  const g = ex.rlWritingGradesFromRows_(rows, NOW);
+  assert.equal(g.students['c@school.test'].grade, ex.readingGrade_(EASY).grade);
+  assert.equal(g.students['c@school.test'].answers, ex.RL_STUDENT_LAST);
+  const few = ex.rlWritingGradesFromRows_(rows.slice(0, ex.RL_STUDENT_MIN - 1), NOW);
+  assert.equal(few.students['c@school.test'], undefined, 'too few answers: no grade of their own');
+});
+
+test('a student without enough answers falls back to the class, then to grade 9', () => {
+  const ex = load();
+  const rows = [];
+  for (let i = 0; i < ex.RL_CLASS_MIN; i++) rows.push(wqRow(ex, 's' + i + '@school.test', EASY, '2026-11-20'));
+  const g = ex.rlWritingGradesFromRows_(rows, NOW);
+  const cls = ex.rlWritingGradeOf_(g, COURSE, 'new@school.test');
+  assert.deepEqual([cls.basis, cls.grade, cls.answers], ['class', ex.readingGrade_(EASY).grade, ex.RL_CLASS_MIN]);
+  const none = ex.rlWritingGradeOf_(ex.rlWritingGradesFromRows_([], NOW), COURSE, 'new@school.test');
+  assert.deepEqual([none.basis, none.grade], ['default', ex.RL_DEFAULT_GRADE]);
+});
+
+test('the report: the spread of grades written for, how many by the student, how many over the gap', () => {
   const { rlReportFromRows_, RL_GAP_GRADES } = load();
-  const now = new Date('2026-11-28T12:00:00');
   const d = new Date('2026-11-25');
   const lines = rlReportFromRows_([
-    [d, 'Q1', '8175', 9.0, 7.0, 40, ''],
-    [d, 'Q2', '8175', 11.5, 7.0, 40, 2.5],
-    [new Date('2026-10-01'), 'Q3', '8175', 14, 7.0, 40, 5], // older than 14 days
-    [d, 'Q4', '8177', 8.0, '', 0, ''],
-  ], now);
+    [d, 'Q1', '8175', 7.0, 6.0, 'student', 5, ''],
+    [d, 'Q2', '8175', 12.5, 6.5, 'student', 4, 4],
+    [d, 'Q3', '8175', 10.0, 11.0, 'class', 30, ''],
+    [new Date('2026-10-01'), 'Q4', '8175', 14, 5, 'student', 5, 7], // older than 14 days
+    [d, 'Q5', '8177', 8.0, 9, 'default', 0, ''],
+  ], NOW);
   assert.deepEqual(lines, [
-    '8175: 2 warm-ups, median grade 10.3; class writes at grade 7; 1 more than ' + RL_GAP_GRADES + ' grades above',
-    '8177: 1 warm-ups, median grade 8; class writes at (too few answers yet); 0 more than ' + RL_GAP_GRADES + ' grades above',
+    '8175: 3 warm-ups, median grade 10; written for grades 6 to 11 (2 by the student\'s own writing); 1 more than ' +
+      RL_GAP_GRADES + ' grades above their student',
+    '8177: 1 warm-ups, median grade 8; written for grades 9 to 9 (0 by the student\'s own writing); 0 more than ' +
+      RL_GAP_GRADES + ' grades above their student',
   ]);
 });

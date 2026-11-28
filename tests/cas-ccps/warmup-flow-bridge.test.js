@@ -270,11 +270,11 @@ test('Modes A and B ask for the connection and carry the covered list; no BRIDGE
   }
 });
 
-test("Modes A and B ask for the class's writing grade, grade 9 until it is known (41c)", () => {
+test("Modes A and B ask for the student's writing grade, grade 9 until it is known (41c)", () => {
   const { exported } = loadWithPrompts();
   for (const anchor of ['an anchor', '']) {
     const known = exported.wfbPromptFor_(3, exported.wfbBuildFlow3Fields_({ warmup_anchor: anchor }, {}, { writingGrade: '7' }));
-    assert.match(known, /about grade 7, the level its students write at, and never more than two grades above it/);
+    assert.match(known, /about grade 7, the level they write at, and never more than two grades above it/);
     const unknown = exported.wfbPromptFor_(3, exported.wfbBuildFlow3Fields_({ warmup_anchor: anchor }, {}));
     assert.match(unknown, /about grade 9,/);
   }

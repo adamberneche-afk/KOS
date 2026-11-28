@@ -68,7 +68,7 @@ shares each project's global scope.
 | `40_FlowPrompts.js` | central-ledger |  | One deployable home for every Studio Flow's system prompt, so changing a prompt is a `clasp push` plus one function run instead of a hand-paste into each flow's Ask Gemini step. |
 | `41_WarmUpFlowBridge.js` | central-ledger |  | Flows 3 and 4's Apps Script half: builds each flat input row for Studio and harvests the output. |
 | `41b_WarmUpContextFixture.js` | central-ledger |  | An A/B test of Flow 3 warm-ups with and without the student's Student Context, never delivered to a student. |
-| `41c_WarmUpReadingLevel.js` | central-ledger |  | Keeps a warm-up's reading level within RL_GAP_GRADES of the level its class writes at. |
+| `41c_WarmUpReadingLevel.js` | central-ledger |  | Keeps each student's warm-up within RL_GAP_GRADES of the level that student writes at. |
 | `42_FlowBuildSpec.js` | central-ledger |  | Generates the sheet an operator builds a Studio Flow from, from the constants the code reads. |
 | `43_DeployVersionMarker_CentralLedger.js` | central-ledger |  | The Central Ledger project's deploy-version marker: the commit it was last pushed from, reported by 00's _reportDeployVersion_. |
 | `44_DeployVersionMarker_UnifiedManual.js` | unified-manual |  | The Unified Manual project's deploy-version marker: the commit it was last pushed from, reported by 00's _reportDeployVersion_. |

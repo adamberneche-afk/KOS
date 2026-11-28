@@ -761,7 +761,7 @@ function wfbBuildFlow3Row_(sheet, row, queueId, baselineN) {
     ? wfbBuildBaselineFields_(lesson, profile, baselineN)
     : wfbBuildFlow3Fields_(lesson, profile,
       { lockEnabled: lockEnabled, competencyTexts: wfbCompetencyTexts_(),
-        writingGrade: rlPromptGradeFor_(lesson.course_name) });
+        writingGrade: rlPromptGradeFor_(lesson.course_name, row[WQ.STUDENT_EMAIL]) });
   sheet.appendRow([
     new Date(), queueId, "READY",
     f.mode, f.archetype, f.firstName, f.warmupAnchor,
@@ -1318,7 +1318,7 @@ function wfbApplyFlow3_(wqSheet, found, queueId, raw, forcedFallback) {
   if (courseName && warmUpTextBoxFor_(courseName)) {
     const delivered = wfbDeliverToTextBox_(wqSheet, found, queueId, raw, bridge);
     if (fallback) delivered.fallback = fallback;
-    else if (delivered.ok) rlRecordWarmUp_(wqSheet, queueId, courseName, raw);
+    else if (delivered.ok) rlRecordWarmUp_(wqSheet, queueId, courseName, row[WQ.STUDENT_EMAIL], raw);
     return delivered;
   }
 
@@ -1370,7 +1370,7 @@ function wfbApplyFlow3_(wqSheet, found, queueId, raw, forcedFallback) {
   wqSheet.getRange(found.sheetRow, WQ.STATUS + 1).setValue("DELIVERED");
   stampWarmUpTiming_(wqSheet, found.sheetRow, WQ.DELIVERED_AT, new Date());
   SpreadsheetApp.flush();
-  if (!fallback) rlRecordWarmUp_(wqSheet, queueId, courseName, raw);
+  if (!fallback) rlRecordWarmUp_(wqSheet, queueId, courseName, row[WQ.STUDENT_EMAIL], raw);
   return fallback ? { ok: true, fallback: fallback } : { ok: true };
 }
 

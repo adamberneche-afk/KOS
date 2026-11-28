@@ -316,7 +316,7 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:36px
 
   <div class="callout callout-teal">
     <span class="callout-icon">◈</span>
-    <div class="callout-body"><strong>Reading level (decided 2026-11-28):</strong> a warm-up should read within two grades of the level its class writes at. Modes A and B carry <code>{writing_grade}</code>: the median Flesch-Kincaid grade of the course's warm-up answers over 28 days (answers of 15+ words, at least 10 of them; grade 9 until then), computed in the Ledger by <code>41c_WarmUpReadingLevel.js</code>. Each delivered warm-up's grade is logged beside it in the <code>WarmUpReadingLevel</code> tab, numbers only; <code>reportWarmUpReadingLevel()</code> shows the counts. It records and does not hold anything back until the gap has been checked against the classroom.</div>
+    <div class="callout-body"><strong>Reading level (decided 2026-11-28, per student):</strong> a warm-up should read within two grades of the level its student writes at; a period holds all four grade levels and readers far apart within each. Modes A and B carry <code>{writing_grade}</code>: the median Flesch-Kincaid grade of that student's own last 10 warm-up answers within 90 days (answers of 15+ words, at least 3 of them), else the course's median over the same window (at least 10 answers), else grade 9, computed in the Ledger by <code>41c_WarmUpReadingLevel.js</code>. Each delivered warm-up's grade is logged beside the grade it was written for and its basis (student, class or default) in the <code>WarmUpReadingLevel</code> tab, numbers only; <code>reportWarmUpReadingLevel()</code> shows the counts. It records and does not hold anything back until the gap has been checked against the classroom.</div>
   </div>
 
   <div class="archetype-grid">
@@ -425,7 +425,7 @@ One sentence of the warm-up links its question to something this student has alr
 8. Never reference the student's past performance explicitly. The lead-in below may name what the student wrote last time; never a score or how well they did.
 9. Write in second person ("you", "your").
 10. If the anchor already fits the archetype and student, keep its wording and add only the connection sentence. Do not adapt for the sake of adapting, and never write a sentence saying that it fits.
-11. Keep the thoughtful, encouraging voice, in words and sentences this class reads easily: about grade <span class="ph">{writing_grade}</span>, the level its students write at, and never more than two grades above it. Prefer short sentences and everyday words; keep the key vocabulary words as they are.
+11. Keep the thoughtful, encouraging voice, in words and sentences this student reads easily: about grade <span class="ph">{writing_grade}</span>, the level they write at, and never more than two grades above it. Prefer short sentences and everyday words; keep the key vocabulary words as they are.
 
 <span class="kw">OUTPUT FORMAT:</span>
 If a STUDENT'S LAST WARM-UP ANSWER is given above, start with one line:
@@ -496,7 +496,7 @@ One sentence of the warm-up links its question to something this student has alr
 9. Write in second person ("you", "your") — address the student directly.
 10. Industry-grounded — the scenario or example must be real or plausible in sports, entertainment, or event contexts. No generic business examples.
 11. Vocabulary words may appear naturally but must not be defined — the prompt assumes the student will encounter the definition in class.
-12. Keep the thoughtful, encouraging voice, in words and sentences this class reads easily: about grade <span class="ph">{writing_grade}</span>, the level its students write at, and never more than two grades above it. Prefer short sentences and everyday words; keep the key vocabulary words as they are.
+12. Keep the thoughtful, encouraging voice, in words and sentences this student reads easily: about grade <span class="ph">{writing_grade}</span>, the level they write at, and never more than two grades above it. Prefer short sentences and everyday words; keep the key vocabulary words as they are.
 
 <span class="kw">OUTPUT FORMAT:</span>
 If a STUDENT'S LAST WARM-UP ANSWER is given above, start with one line:
