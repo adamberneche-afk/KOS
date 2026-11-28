@@ -2086,3 +2086,17 @@ left out, since no lesson measures them. `81_FragileConcepts.js` and its
 card (`81_FragileConceptsCard.html`) are new files because both 07 files
 are at their size budgets; 00's evidence reader now returns each row's
 `evaluated_at` for the school-year filter.
+
+## The Teacher Dashboard in plain words, 2026-11-28
+
+The Teacher Dashboard audit's item 5. A sweep of every teacher-visible
+string, not a list of phrases, now holds it (`dashboard-plain-words.test.js`):
+no Flow numbers, "time trigger", "shadow" or tab names outside the Terms
+panel, which maps each plain name to the system's, and the admin messages
+that name the setting to change. Rewritten: the waiting strip's lights
+("Feedback checker", "Turn-in checker"), the rollout's "in shadow" ("a
+trial run"), the lesson schedule's tab name, Student Context's "time
+trigger" and "shadow-profile confidence", the lesson form's "SCR
+competency record", and the rating toast, which said "/5" on a scale where
+1 is highest and now prints the rating's words. SCR itself stays: it is
+Virginia's name for the Student Competency Record.

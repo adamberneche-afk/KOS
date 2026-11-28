@@ -451,7 +451,7 @@ footer{text-align:center;padding:16px;font-size:12px;color:var(--text-secondary)
              wrNextStep captions (💡, blue, 12px, margin-top:4px) — this
              checklist is what feeds SCR competency evidence and the warm-up
              readiness signal, not a form field with no visible purpose. -->
-        <div style="font-size:12px;color:#1557b0;margin-top:4px">💡 Checking these off is what lets the system connect this lesson to a student's SCR competency record and personalized warm-up readiness.</div>
+        <div style="font-size:12px;color:#1557b0;margin-top:4px">💡 Checking these off is what lets the system connect this lesson to a student's competency record and personalized warm-up readiness.</div>
       </div>
     </div>
 
@@ -1188,7 +1188,7 @@ function renderScoreReviewModal(configId, suggestedScore) {
   } else {
     html += '<p style="font-size:13px;color:var(--text-secondary);margin-bottom:14px">' +
       'This submission passed all automated checks, but was evaluated before AI scoring was ' +
-      'added to Flow 2 — assign a score directly below.</p>';
+      'added to the feedback checker — assign a score directly below.</p>';
   }
 
   html += '<div class="field" style="margin-bottom:10px">' +
@@ -1539,7 +1539,7 @@ function _lsRolloutText(l) {
   let t = l.rollout.steps.map(function(s) {
     return esc(s.step.charAt(0) + s.step.slice(1).toLowerCase()) + ' ' + esc(String(s.count));
   }).join(' · ');
-  if (l.rollout.mode === "SHADOW") t += ' <span style="color:var(--text-secondary)">(shadow)</span>';
+  if (l.rollout.mode === "SHADOW") t += ' <span style="color:var(--text-secondary)">(trial run)</span>';
   if (l.rollout.problems.length) {
     t += '<div style="color:#b3261e">⚠ ' + l.rollout.problems.map(esc).join('; ') + '</div>';
   }
@@ -1562,14 +1562,14 @@ function renderLessonSchedule(data) {
   let html = '';
   if (data.error) html += '<p style="color:#b3261e;font-size:13px">' + esc(data.error) + '</p>';
   html += '<p style="font-size:13px;color:var(--text-secondary)">A lesson runs from its start date until the next ' +
-    'one starts. Type or pick a date, then press Enter or leave the box: it saves to the LessonSchedule tab. The nightly rollout makes a ' +
+    'one starts. Type or pick a date, then press Enter or leave the box: it saves to the lesson schedule. The nightly rollout makes a ' +
     'lesson\'s documents when it starts within ' + esc(String(data.leadDays)) + ' days and shares them the night before. ' +
     (data.rolloutRunAt ? 'Rollout column: the run of ' + esc(data.rolloutRunAt) + '.' : 'The rollout has not run yet.') + '</p>';
-  if (!data.courses.length) html += '<p style="font-size:13px">No lessons in the LessonSchedule tab yet.</p>';
+  if (!data.courses.length) html += '<p style="font-size:13px">No lessons on the schedule yet.</p>';
   data.courses.forEach(function(c) {
     html += '<h3 style="font-size:15px;margin:16px 0 6px">' + esc(c.code) +
       ' <span style="font-weight:400;font-size:12px;color:var(--text-secondary)">rollout ' +
-      (c.rolloutMode === "APPLY" ? 'on' : c.rolloutMode === "SHADOW" ? 'in shadow (changes nothing)' : 'not seen yet') +
+      (c.rolloutMode === "APPLY" ? 'on' : c.rolloutMode === "SHADOW" ? 'a trial run (changes nothing)' : 'not seen yet') +
       '</span> <button style="font-size:12px" data-ld="new" data-course="' + esc(c.code) + '">+ New lesson</button>' +
       ' <button style="font-size:12px" data-ld="agenda" data-course="' + esc(c.code) + '">Today\'s agenda</button>' +
       ' <span id="ag-' + esc(c.code) + '" style="font-size:12px;font-weight:400"></span></h3>' +
@@ -2997,7 +2997,7 @@ function _handleScrDecisionResult(res, i) {
     }
     return;
   }
-  showToast("✅ SCR rating recorded — " + res.finalRating + "/5");
+  showToast("✅ Competency rating recorded — " + scrLabel(res.finalRating));
   _scrQueue.splice(i, 1);
   renderScrReviewModal({ success: true, suggestions: _scrQueue });
 }
@@ -3456,9 +3456,9 @@ function renderTeacherRoster(result) {
   const view = document.getElementById("student-context-view");
   let html = '<button type="button" class="wr-stat" id="context-back-btn" onclick="backToDashboard()" style="margin-bottom:12px">← Back to dashboard</button>';
   html += '<h2 style="font-size:16px;margin-bottom:12px;">Student Context — Full Roster</h2>';
-  html += '<p style="font-size:12px;color:var(--text-secondary);margin-bottom:4px;">Generated ' + esc(result.generatedAt) + ' · Updates weekly via time trigger, not live.</p>';
+  html += '<p style="font-size:12px;color:var(--text-secondary);margin-bottom:4px;">Generated ' + esc(result.generatedAt) + ' · Updated once a week, not live.</p>';
   // What this roster feeds, said where the teacher looks.
-  html += '<p style="font-size:12px;color:#1557b0;margin-bottom:16px;">💡 This feeds every student’s warm-up personalization and shadow-profile confidence — the more Lesson Context logged, the richer this gets.</p>';
+  html += '<p style="font-size:12px;color:#1557b0;margin-bottom:16px;">💡 This feeds each student’s personalized warm-ups: the more lessons you log, the better they fit.</p>';
   _scData = result;
   const people = _pickerPeople(result.roster.map(s => ({ key: String(s.email).toLowerCase(), name: s.name })), _scCourse);
   if (_scStudent && !people.some(p => p.key === _scStudent)) _scStudent = "";
@@ -4319,8 +4319,8 @@ function _wsLight(label, h) {
     esc(label + ": " + words + dup) + '</span>';
 }
 function waitStripHtml(d) {
-  let h = '<div class="ws-lights" aria-label="Checkers">' + _wsLight("Feedback (Flow 2)", d.health.flow2) +
-    _wsLight("Turn-in check (Flow 6)", d.health.flow6) + '</div>';
+  let h = '<div class="ws-lights" aria-label="Checkers">' + _wsLight("Feedback checker", d.health.flow2) +
+    _wsLight("Turn-in checker", d.health.flow6) + '</div>';
   const n = d.over.length;
   h += '<div class="ws-wait">' + (d.queueUnreadable ? esc("The review queue couldn't be read, so some waiting students may be missing. ") : "");
   if (!n) {
