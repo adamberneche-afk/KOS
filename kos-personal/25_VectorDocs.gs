@@ -154,8 +154,7 @@ function _viItemId_(source, session, text) {
 }
 
 function _vdTime_(v) {
-  const t = new Date(v).getTime();
-  return isNaN(t) ? 0 : t;
+  return sheetTimeMsOrZero_(v); // a flow's text "Now." too (31)
 }
 
 /** DECISION_REGISTER rows: [{status, sessionUid, at, decision, note, resolvedAt}]. */

@@ -86,8 +86,7 @@ function _smrRows_(sheet, width) {
 }
 
 function _smrTime_(v) {
-  const t = v instanceof Date ? v.getTime() : new Date(String(v)).getTime();
-  return isNaN(t) ? 0 : t;
+  return sheetTimeMsOrZero_(v); // a flow's text "Now." too (31)
 }
 
 // The register's rules in force, one line each, for the cogs. Pure over

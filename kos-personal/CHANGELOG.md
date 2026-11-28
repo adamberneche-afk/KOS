@@ -6,6 +6,17 @@ This file holds the current plan of record's era; `node tools/archive/search.js 
 searches the archived ones entry by entry.
 <!-- /archive:pointer -->
 
+### Studio's text dates are read (2026-11-28)
+
+Sprint 1.2 (`meta/SPRINTS_2026-12.md`; an outside bugs audit named the wrong
+sites and missed these). A Studio flow's "add row" step can write "Now." as
+text, "October 20, 2026 at 3:29 AM EDT", which `new Date()` reads as NaN.
+kos-personal read Returned_At raw in four places: STUDIO_RETURN's pruning
+(12) skipped such a row forever, so harvested rows piled up; the Registrar's
+last-return time (24), the Labeler's liveness (25) and the Cog Review's (30)
+read it as nothing. `31_SheetTimestamp.gs` now holds cas-ccps's parser,
+synced from `shared/sheet-timestamp/` (`tools/flow-harness-sync/sync-sheet-timestamp.js`).
+
 ### SMP changes reviewed by the cogs, each alone (2026-11-28)
 
 The operator's decision: no SMP row is added by hand. Every change to
