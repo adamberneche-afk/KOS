@@ -19,11 +19,11 @@ decision; the rest can be built as soon as the sprint starts.
 |---|---|---|---|---|
 | 1.1 | **Accented names escape the family-mail redaction** | UX-010a | `_fmsNameParts_` drops non-ASCII letters ("José Peña" → "jos", "pe", "a"; checked); "Inés" and "Noé" leave only short words, never redacted; the redactor's word match and the leak check's capital-word backstop miss Á/Ó/É names. One folding helper (lowercase, strip diacritics) used on both sides at all six sites in 60 (`_fmsNameParts_`, `_fmsNameTokens_`, `_fmsRedact_`, the leak check, `_fmsGrounded_`, `_fmsHasAny_`), in a new file since 60 is at budget; Spanish safety terms stored folded; tests with made-up accented names. | — |
 | 1.2 | **kos-personal reads Studio's text dates as nothing** | bugs audit 1 (the sites it named were wrong; these it missed) | `Returned_At` is written by Studio flows and parsed raw at `12_StudioReturnHarvest.gs:725` (harvested rows never pruned), `24_RegistrarFlows.gs:439` and `25_VectorDocs.gs:156`. One parser for the Studio text form ("October 20, 2026 at 3:29 AM EDT"), shared with CAS's `sheetTimestampMs_` through `shared/` or a named second-copy pair; a test. | — |
-| 1.3 | **Column numbers where names exist** | bugs audit 3 | `scrRetryRoles_` reads TeacherMatrix `row[15..17]` beside `TM.*`; 52's Ledger reads beside `LEDGER.*`; kos-personal's INCUBATOR has no column map (`4_Vector_Router.gs`). Behavior unchanged. | Whether milestone 4 is meant to count in the SCR retry (it never has) |
-| 1.4 | **The student page's Ledger read, bounded** | bugs audit 2 | Each page view reads five whole tabs, nothing cached. Bound the Ledger read to `LEDGER_COL_COUNT` (00 already asks for it) and log the page's run time, counts only, so the next step is measured. | — |
+| 1.3 | **Column numbers where names exist** | bugs audit 3 | Done: #585; milestone 4 counts in the SCR retry since #586 (the operator's answer). | — |
+| 1.4 | **The student page's Ledger read, bounded** | bugs audit 2 | Each page view reads five whole tabs, nothing cached. Its four Ledger reads now stop at `LEDGER_COL_COUNT`, and the page logs `[S13] page data: <ms> ms, <n> cards` (counts only), so the next step is measured. | — |
 
-**Operator, this sprint:** answer 1.3's milestone question; open the
-Student Dashboard once after the push and read its run-time line; confirm
+**Operator, this sprint:** open the Student Dashboard once after the push
+and read its run-time line (Executions, `[S13] page data`); confirm
 the two student domains (2.3); run `checkCasServerSignIn()` (parked list).
 
 ## Sprint 2 — students and families, small (Dec 8–12)

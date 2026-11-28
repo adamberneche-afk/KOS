@@ -549,8 +549,15 @@ function dashDemoFixture_(now) {
 }
 
 // ---------------------------------------------------------------------------
-// getStudentDashboardData — called client-side via google.script.run
+// getStudentDashboardData — called client-side via google.script.run. It
+// logs its run time and card count (counts only), so caching is measured.
 // ---------------------------------------------------------------------------
+function getStudentDashboardData(termFilter) {
+  const startedMs = Date.now(), out = _dashData_(termFilter);
+  Logger.log("[S13] page data: " + (Date.now() - startedMs) + " ms, " + (out.assignments || []).length + " cards");
+  return out;
+}
+
 // The page shows the current marking period only (F16, approved
 // 2026-11-14): a row whose term (the Ledger's AcademicYear, "2627_MP2")
 // is another marking period is left out, so the term selector is gone and
@@ -561,7 +568,7 @@ function dashDemoFixture_(now) {
 // turn-in code the teacher granted this student (grantTurnInCode). Outside a
 // marking period (summer, a CURRENT_TERM set to another year) nothing is
 // left out. Closed-term work keeps its evidence in the Competencies tab.
-function getStudentDashboardData(termFilter) {
+function _dashData_(termFilter) {
   const googleId = Session.getActiveUser().getEmail();
 
   if (!googleId) {
@@ -576,7 +583,7 @@ function getStudentDashboardData(termFilter) {
   const scope = _dashTermScope_(now);
   const ss    = SpreadsheetApp.openById(cfg.ledgerSsId);
   const sheet = ss.getSheetByName(cfg.tabs.ledger);
-  const data  = sheet.getDataRange().getValues();
+  const data  = sheet.getRange(1, 1, Math.max(1, sheet.getLastRow()), LEDGER_COL_COUNT).getValues();
 
   // Same staging-pipeline lookup the teacher dashboard already uses —
   // without it, a student whose work is actively mid-evaluation looked
@@ -1950,7 +1957,7 @@ function handleStudentDocRequest_(googleId, req) {
 // match, so a student can only ever reach their own row.
 function findOwnLedgerRow_(cfg, googleId, fileId, configId) {
   const sheet = SpreadsheetApp.openById(cfg.ledgerSsId).getSheetByName(cfg.tabs.ledger);
-  const data  = sheet.getDataRange().getValues();
+  const data  = sheet.getRange(1, 1, Math.max(1, sheet.getLastRow()), LEDGER_COL_COUNT).getValues();
   for (let i = 1; i < data.length; i++) {
     if (String(data[i][LEDGER.GOOGLE_ID]).toLowerCase() === googleId.toLowerCase() &&
         String(data[i][LEDGER.CONFIG_ID]) === configId &&
@@ -1978,7 +1985,7 @@ function queueSubmission_(cfg, googleId, fileId, configId, feedbackDocId) {
 function stampSubmissionTs_(cfg, googleId, fileId, configId, when) {
   try {
     const sheet = SpreadsheetApp.openById(cfg.ledgerSsId).getSheetByName(cfg.tabs.ledger);
-    const data  = sheet.getDataRange().getValues();
+    const data  = sheet.getRange(1, 1, Math.max(1, sheet.getLastRow()), LEDGER_COL_COUNT).getValues();
     for (let i = 1; i < data.length; i++) {
       if (String(data[i][LEDGER.GOOGLE_ID]).toLowerCase() === googleId.toLowerCase() &&
           String(data[i][LEDGER.CONFIG_ID]) === configId &&
@@ -2037,11 +2044,8 @@ const DASH_NO_SUBMIT_STATUSES = {
 };
 
 function submitMyWork(fileId, configId, answers) {
-  // Anything thrown used to reach the page as a failed call, which shows
-  // "didn't answer… try again" and was recorded nowhere but Executions
-  // (the second failed submission, 2026-10-15). Caught here, it is counted
-  // in SubmitFailures like the other system-side failures and the student
-  // is told to tell the teacher.
+  // Anything thrown is counted in SubmitFailures like the other
+  // system-side failures, and the student is told to tell the teacher.
   try {
     return _dashSubmit_(fileId, configId, answers);
   } catch (e) {
@@ -2187,9 +2191,8 @@ function _dashSubmitChecks_(fileId, configId) {
     dashRecordFailure_(cfg, "NO_QUEUE");
     return { ok: false, error: "NO_QUEUE" };
   }
-  // ReviewQueue's columns: 00's RVQ. STAGED is still in
-  // line: the bridge has taken it but no evaluation has landed. A second
-  // submit then used to pass and stamp a new SubmissionTS.
+  // ReviewQueue's columns: 00's RVQ. STAGED is still in line: the bridge
+  // has taken it but no evaluation has landed.
   const pending = queue.getDataRange().getValues().slice(1).some(r =>
     String(r[RVQ.FILE_ID]).trim() === fileId && DASH_OPEN_QUEUE_STATUSES[String(r[RVQ.STATUS]).trim()]);
   if (pending) return { ok: false, error: "ALREADY_QUEUED" };
@@ -2426,24 +2429,20 @@ function resolveStudentStatus_(status, pipeline, feedbackInComments, lastResult)
   // showed EVALUATING NOW.
   if (pipeline === "IN_PROCESS") return "Being checked now…";
   // In line for its evaluation (submitted, not yet taken up): see
-  // getStudentDashboardData's queuedFiles. Before 2026-10-22 a submitted
-  // assignment read "Not started yet" here (walk-through finding 2).
+  // _dashData_'s queuedFiles.
   if (pipeline === "QUEUED" || pipeline === "PENDING_INFERENCE") return "Waiting for feedback…";
   switch (status) {
     case "ACTIVE":              return "Not started yet";
     case "PENDING": case "STAGED": return "Waiting for feedback…";
     case "COMPLETE": {
       // The latest evaluation's result (LEDGER.LAST_RESULT, written by 37)
-      // says whether the work passed; until 2026-10-22 a passed assignment
-      // read the same as one needing revision (finding 8).
+      // says whether the work passed.
       const where = feedbackInComments ? "open your document and click Comments" : "check your document";
       if (lastResult === "PASSED") return "Passed ✓ — feedback is ready: " + where;
       if (lastResult === "NEEDS_REVISION") return "Feedback ready — revise, then submit again: " + where;
       return "Feedback is ready: " + where;
     }
-    // Where every passing turn-in lands (04_Form2_TurnInGate.js) until the
-    // teacher confirms its score. It used to fall through to "Status
-    // unavailable", flagged as an issue, on every submitted assignment.
+    // Where every passing turn-in lands until the teacher confirms its score.
     case "PENDING_TEACHER_REVIEW": return "Turned in — waiting for your teacher";
     case "COMPLIANT":           return "Done ✓ — your teacher confirmed it";
     // 03 emails the teacher for both (2026-10-22, UX audit fix-first 4), so
@@ -2562,7 +2561,7 @@ function _dashWaitingStatus_(cards) {
 
   const cfg = getConfig_();
   const ss = SpreadsheetApp.openById(cfg.ledgerSsId);
-  const data = ss.getSheetByName(cfg.tabs.ledger).getDataRange().getValues();
+  const ls = ss.getSheetByName(cfg.tabs.ledger), data = ls.getRange(1, 1, Math.max(1, ls.getLastRow()), LEDGER_COL_COUNT).getValues();
   const who = googleId.toLowerCase();
   const own = {};
   for (let i = 1; i < data.length; i++) {

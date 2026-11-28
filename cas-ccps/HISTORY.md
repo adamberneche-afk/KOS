@@ -2174,3 +2174,15 @@ too. In the repo's data, 27 of 36 unit assignments carry a milestone-4
 competency set, none equal to milestone 1's; lessons carry none, so they
 are unchanged. Flow 2's harvest already recorded milestones 1–4. The
 Teacher Dashboard's explanation says "milestones 2–4". A test holds it.
+
+## The student page's Ledger read, bounded and timed, 2026-11-28
+
+Sprint 1.4 (bugs audit item 2). The Student Dashboard read the whole
+Ledger with `getDataRange()` in four places (the page's data, the
+student's own row, the submission stamp, the card refresh), so one stray
+value far to the right widened every page view's read. All four now read
+to `LEDGER_COL_COUNT`, as 00 asks. `getStudentDashboardData` now wraps
+`_dashData_` and logs `[S13] page data: <ms> ms, <n> cards`, counts only,
+so Sprint 3.4 (caching) is decided on a measured run time. The other
+tabs it reads are unchanged. 13 drops below its size budget by shedding
+dated comments, and the budget is lowered to match.

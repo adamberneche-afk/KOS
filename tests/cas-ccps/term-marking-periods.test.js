@@ -155,3 +155,31 @@ test('getStudentDashboardData: in MP2, MP1 work is off the page and the start of
   ss.getSheetByName('Ledger').getRange(2, exported.LEDGER.ACADEMIC_YEAR + 1).setValue('');
   assert.equal(exported.getStudentDashboardData().assignments.length, 1);
 });
+
+// Sprint 1.4: the page reads the Ledger's own columns only, so a stray
+// value far to the right can't widen every view's read, and it logs its run
+// time and card count (counts only) so caching is decided on a measurement.
+test('getStudentDashboardData: reads the Ledger to LEDGER_COL_COUNT and logs its run time', () => {
+  const session = {
+    getActiveUser() { return { getEmail() { return 'Amy@ccpsnet.net'; } }; },
+    getEffectiveUser() { return { getEmail() { return 'admin@ccpsnet.net'; } }; },
+    getScriptTimeZone() { return 'America/New_York'; },
+  };
+  const logs = [];
+  const { exported, sandbox } = loadGasFiles([S('00_SharedConfig.js'), S('00c_CentralLedgerShared.js'), S('00d_TeacherDashboardShared.js'), S('00e_StudentDashboardShared.js'), S('13_StudentDashboard.js'), S('13c_StudentDashboardLessons.js'), S('71_TurnInCodes.js'), S('71b_TurnInStudent.js')],
+    ['getStudentDashboardData', 'LEDGER', 'LEDGER_COL_COUNT'], { Session: session, Logger: { log: (m) => logs.push(String(m)) } });
+  const width = exported.LEDGER_COL_COUNT + 15;
+  const ss = ledgerWithTwoMarkingPeriods(sandbox, exported.LEDGER, width);
+  const ledger = ss.getSheetByName('Ledger');
+  ledger.getRange(2, width).setValue('stray');
+  const widths = [];
+  const getRange = ledger.getRange.bind(ledger);
+  ledger.getRange = function (r, c, n, m) { if (m !== undefined) widths.push(c + m - 1); return getRange.apply(null, arguments); };
+  ledger.getDataRange = () => { throw new Error('the whole sheet was read'); };
+  sandbox.PropertiesService.getScriptProperties().setProperty('MARKING_PERIOD_ENDS', '2627_MP1=2020-01-01,2627_MP2=2099-12-31');
+  exported.getStudentDashboardData();
+  assert.ok(widths.length > 0, 'the Ledger was read');
+  assert.ok(widths.every((w) => w <= exported.LEDGER_COL_COUNT), 'never past LEDGER_COL_COUNT: ' + widths.join(','));
+  const line = logs.find((l) => l.startsWith('[S13] page data: '));
+  assert.match(line || '', /^\[S13\] page data: \d+ ms, 0 cards$/);
+});
