@@ -9,6 +9,11 @@ why this repo exists at all.
 Older handoffs and finished plans are in `archive/` (`node tools/archive/search.js`,
 or `archive/INDEX.md`); 4.4 of `AUDIT_STRUCTURE_2026-11-20.md` filed the last batch.
 
+- **`SPRINTS_2026-12.md`** — December's work in four sprints, laid out
+  2026-11-28 from outside proposals checked against the code: privacy and
+  silent failures, small student and family items, the items that need
+  the operator's decisions, then kos-personal; what is parked and what was
+  not pursued, with why.
 - **`CI_FLOOR.md`** — the CI checks copied from the Mothership hub's floor
   (doc-link-check, doc-placeholder-check, secrets-doctor) and how the hub
   reads this repo; moved out of the root README 2026-11-21.
