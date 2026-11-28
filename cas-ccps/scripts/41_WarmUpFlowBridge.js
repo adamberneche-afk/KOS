@@ -5,82 +5,21 @@
  * PURPOSE: Flows 3 and 4's Apps Script half: builds each flat input row for Studio and harvests the output.
  * =============================================================================
  *
- * Ports Flows 3, 4 and 5 off the five custom Workspace Studio steps they
- * depend on, using the same two-phase pattern 37_FlowInputBuilder.js
- * established for Flow 2: Apps Script materializes a flat literal input row,
- * Studio makes only the model call, Apps Script harvests the output.
- *
- * WHY. All 8 steps in cas-ccps/studio-steps/ are unreachable on this account
- * — a Workspace Add-on needs a standard, non-default Cloud project and GCP is
- * switched off org-wide by the district. HISTORY.md records the whole
- * confirmation; tools/gas-lint/gcp-map.json holds the declaration. Flow 2 was
- * redesigned around that wall already; these three were the remaining
- * exposure, named as such in that declaration's own `if_unavailable`.
- *
- * WHICH STEPS THIS REPLACES, AND WHICH HALF OF EACH FLOW MOVES:
- *
- *   Flow 5 (Bridging)         retired 2026-11-01 (merged into Flow 3); its
- *                             code here was removed 2026-11-20
- *   Flow 3 (Warm-Up Generate) input : SelectWarmUpArchetypeStep
- *                             output: CreateWarmUpDocStep
- *   Flow 4 (Warm-Up Scoring)  input : ExtractWarmUpPromptTextStep
- *                             output: FinalizeWarmUpScoreStep
- *
- * Everything else in all three flows was already native and is untouched:
- * the Sheets trigger and the Gemini call itself.
- *
- * CORRECTION: this used to also claim "the Docs read" was untouched. It
- * isn't, for any of the three — Flow 4's input row already carries
- * evaluateWarmUpDoc_()'s extracted promptText/responseText as flat columns
- * (wfbBuildFlow4Row_ below), and Flows 3/5 read everything from JSON
- * snapshots already sitting on the WarmUpQueue row (wfbBuildFlow3Row_,
- * wfbBuildFlow5Row_). None of the three Studio Flows do their own document
- * read at all — Apps Script materializes that before Studio ever runs, the
- * same shape 37_FlowInputBuilder.js established for Flow 2's rubric/prompt
- * half. An operator building any of these three from the stale claim would
- * wire an unnecessary (and wrong) Docs-connector step that has nothing to
- * bind to.
- *
- * HOW MUCH OF THIS IS GENUINELY NEW CODE: much less than 5 steps' worth,
- * because three of the five were duplicating Apps Script that already exists
- * in this same project — and each said so in its own header:
- *
- *   - ExtractWarmUpPromptTextStep re-implemented what
- *     evaluateWarmUpDoc_() (25_WarmUpWriter.js) already does: read the doc
- *     and pull the exact text between the Zone 1 delimiters. Reused, not
- *     ported.
- *   - FinalizeWarmUpScoreStep's three write-backs each state they "mirror
- *     writeFinalScores_() / writeFeedbackToDoc_() / writeRegistryScores_()
- *     exactly". Those live in 25_WarmUpWriter.js, in this project, so the
- *     harvest calls them. A second copy is what drift is made of.
- *   - ExtractBridgeInputsStep is three field reads off one parsed JSON blob.
- *
- * That leaves SelectWarmUpArchetypeStep's decision logic and
- * CreateWarmUpDocStep's document construction as the only substantial ports.
- * Both are reproduced faithfully below, including the interpretive choices
- * their headers flag as such — the archetype evaluation ORDER (PROVOCATION →
- * PARADOX → CONCRETE SCENARIO → BRIDGE, which differs from the spec table's
- * listing order), the "persistent gap" reading (a gap tag recurring across 2+
- * evaluation_signals entries), and the exact zone markers, font sizes and
- * colours the doc structure depends on. Those markers are not decoration:
- * evaluateWarmUpDoc_() finds the response by searching for them, so a changed
- * string silently breaks Flow 4.
- *
- * A REAL BUG THIS REMOVES, not just a wall it works around.
- * pollForFlow4Result_() (25_WarmUpWriter.js, since removed) blocked on
- * Utilities.sleep(15000) twelve times — three minutes of wall clock per row,
- * inside a trigger. Ten students would need thirty minutes of sleeping, well
- * past any Apps Script execution limit, so Flow 4 could never have scaled
- * past a handful of rows even with the custom step working. It turns out
- * nothing ever called it — 35_FlowPreflightAndCanary.js had already noted it
- * as unused — so this port does not have to unwire anything; a note at its
- * definition now says plainly that it must stay dead, and why.
- *
- * What runWarmUpEvaluation() does is park each response at PENDING_EVAL via
- * writePreEvalScores_, which is exactly the state this file collects. It
- * used to call callFlow4_(), a stub that always returned null, and count
- * that as an error on every row; the stub and its unreachable scoring path
- * have been removed.
+ * Same two-phase pattern as 37_FlowInputBuilder.js (Flow 2): Apps Script
+ * materializes a flat literal input row, Studio makes only the model call,
+ * Apps Script harvests the output. Studio's custom steps are unreachable on
+ * this account (no GCP; tools/gas-lint/gcp-map.json), so this file does what
+ * SelectWarmUpArchetypeStep / CreateWarmUpDocStep (Flow 3) and
+ * ExtractWarmUpPromptTextStep / FinalizeWarmUpScoreStep (Flow 4) were to do.
+ * No Studio Flow reads a document: everything it needs is in its input row.
+ * Flow 4's prompt and response text come from evaluateWarmUpDoc_(), and its
+ * write-backs are 25_WarmUpWriter.js's own writeFinalScores_() /
+ * writeFeedbackToDoc_() / writeRegistryScores_(). The archetype evaluation
+ * ORDER (PROVOCATION → PARADOX → CONCRETE SCENARIO) is the spec's prose
+ * order, not its table's; the warm-up doc's zone markers are what
+ * evaluateWarmUpDoc_() searches for, so changing one breaks Flow 4.
+ * runWarmUpEvaluation() parks each response at PENDING_EVAL, which is the
+ * state this file collects. HISTORY.md has the port's history.
  *
  * THE TABS, AND WHY NOT NEW WarmUpQueue COLUMNS. WarmUpQueue is 21 columns
  * read by 00's WQ in Scripts 23, 24 and 25 (WQ_BASE_WIDTH, 21, is the
@@ -180,8 +119,11 @@ const WFB_ARCHETYPES = {
   PROVOCATION: "PROVOCATION",
   PARADOX: "PARADOX",
   CONCRETE_SCENARIO: "CONCRETE_SCENARIO",
-  BRIDGE: "BRIDGE",
 };
+// BRIDGE is not an archetype: every Mode A and B warm-up carries a connection
+// sentence (the spec's "The connection"), fed by wfbCoveredCompetencies_().
+// A BRIDGE recorded on an older row or in a shadow matrix reads as the
+// low-friction default, CONCRETE SCENARIO.
 const WFB_SHADOW_CROSS_CONFIDENCE_THRESHOLD = 0.75;
 const WFB_SHADOW_WITHIN_CONFIDENCE_EARLY_UNIT_THRESHOLD = 0.3;
 
@@ -190,8 +132,8 @@ const WFB_SHADOW_WITHIN_CONFIDENCE_EARLY_UNIT_THRESHOLD = 0.3;
  * overrides first (definite, then early-unit), the decision table second,
  * then a fixed fallback.
  *
- * The evaluation ORDER here (PROVOCATION → PARADOX → CONCRETE SCENARIO →
- * BRIDGE) deliberately differs from the order the spec's decision TABLE
+ * The evaluation ORDER here (PROVOCATION → PARADOX → CONCRETE SCENARIO)
+ * deliberately differs from the order the spec's decision TABLE
  * lists them in; the spec states the evaluation order separately, in prose,
  * and that is the one that governs. Preserved rather than tidied, because
  * "tidying" it silently changes which prompt a student gets.
@@ -215,7 +157,7 @@ function wfbSelectArchetype_(lesson, profile, opts) {
 
   if (shadowEntry && typeof shadowEntry.within_confidence === "number" &&
       shadowEntry.within_confidence < WFB_SHADOW_WITHIN_CONFIDENCE_EARLY_UNIT_THRESHOLD) {
-    return WFB_ARCHETYPES.BRIDGE;
+    return WFB_ARCHETYPES.CONCRETE_SCENARIO;
   }
 
   const signals = profile.evaluation_signals || [];
@@ -239,15 +181,12 @@ function wfbSelectArchetype_(lesson, profile, opts) {
       allStrengths.indexOf("application") !== -1) {
     return WFB_ARCHETYPES.CONCRETE_SCENARIO;
   }
-  if (gaps.length > 0) {
-    return WFB_ARCHETYPES.BRIDGE;
+  // Nothing above matched: CONCRETE SCENARIO, the lowest-friction angle, for
+  // a student with new material or any evaluation history; PARADOX only for
+  // one with neither.
+  if (gaps.length > 0 || allGaps.length > 0 || allStrengths.length > 0) {
+    return WFB_ARCHETYPES.CONCRETE_SCENARIO;
   }
-
-  // Only reachable when every competency is already addressed AND none of the
-  // three conditions above matched — a case the spec's fallback language
-  // ("BRIDGE, then CONCRETE SCENARIO, then PARADOX") doesn't precisely
-  // anticipate, since BRIDGE is ruled out by definition here.
-  if (allGaps.length > 0 || allStrengths.length > 0) return WFB_ARCHETYPES.CONCRETE_SCENARIO;
   return WFB_ARCHETYPES.PARADOX;
 }
 
@@ -257,11 +196,10 @@ function wfbSelectArchetype_(lesson, profile, opts) {
 // underscore.
 function wfbNormalizeArchetypeName_(raw) {
   const upper = String(raw).toUpperCase().replace(/\s+/g, "_");
-  if (upper === "CONCRETE" || upper === "CONCRETE_SCENARIO") return WFB_ARCHETYPES.CONCRETE_SCENARIO;
   if (upper === "PARADOX") return WFB_ARCHETYPES.PARADOX;
-  if (upper === "BRIDGE") return WFB_ARCHETYPES.BRIDGE;
   if (upper === "PROVOCATION") return WFB_ARCHETYPES.PROVOCATION;
-  return WFB_ARCHETYPES.BRIDGE; // safest default for an unrecognized value
+  // CONCRETE SCENARIO itself, the retired BRIDGE, and anything unrecognized.
+  return WFB_ARCHETYPES.CONCRETE_SCENARIO;
 }
 
 function wfbUnionIndicatorTags_(signals, key) {
@@ -305,6 +243,40 @@ function wfbFormatCompetencyTexts_(lesson) {
     lines.push("- " + (items[i].id || "") + ": " + (items[i].text || ""));
   }
   return lines.join("\n");
+}
+
+// Competency IDs as their registry text ("8175-14: Explain ..."), so the
+// model can name a competency rather than read a bare code.
+function wfbNamedCompetencies_(ids, texts) {
+  const out = [];
+  const list = ids || [];
+  for (let i = 0; i < list.length; i++) {
+    const id = String(list[i]);
+    out.push(texts && texts[id] ? id + ": " + texts[id] : id);
+  }
+  return out;
+}
+
+// What the connection sentence may name: up to WFB_COVERED_MAX competencies
+// the student has already covered, the ones numbered closest to this
+// lesson's first. competencies_addressed is sorted by ID (33), not by date,
+// so nearness in the course's task numbering stands in for relatedness.
+const WFB_COVERED_MAX = 4;
+function wfbCoveredCompetencies_(lesson, profile, texts) {
+  const covered = (profile.competencies_addressed || []).map(String);
+  if (!covered.length) return [];
+  const numOf = (id) => { const m = String(id).match(/(\d+)\s*$/); return m ? Number(m[1]) : NaN; };
+  const prefixOf = (id) => String(id).replace(/\d+\s*$/, "");
+  const today = (lesson.competency_ids || []).map(String);
+  const target = today.length ? today[0] : "";
+  const tNum = numOf(target), tPrefix = prefixOf(target);
+  const ranked = covered.filter((id) => today.indexOf(id) === -1).map((id, i) => {
+    const sameCourse = target && prefixOf(id) === tPrefix;
+    const d = sameCourse && !isNaN(tNum) && !isNaN(numOf(id)) ? Math.abs(numOf(id) - tNum) : Infinity;
+    return { id: id, d: d, i: i };
+  });
+  ranked.sort((a, b) => (a.d - b.d) || (b.i - a.i));
+  return wfbNamedCompetencies_(ranked.slice(0, WFB_COVERED_MAX).map((r) => r.id), texts);
 }
 
 function wfbFormatList_(arr) {
@@ -471,6 +443,7 @@ function wfbBuildFlow3Fields_(lesson, profile, opts) {
     lesson.warmup_anchor !== "") ? "A" : "B";
   const addressed = (profile.competencies_addressed || []).length;
   const gapCount = (profile.competency_gaps || []).length;
+  const texts = (opts && opts.competencyTexts) || {};
 
   return {
     mode: mode,
@@ -488,7 +461,8 @@ function wfbBuildFlow3Fields_(lesson, profile, opts) {
     vocabulary: lesson.vocabulary || "",
     priorConnection: lesson.prior_connection || "",
     competencyTexts: wfbFormatCompetencyTexts_(lesson),
-    competencyGaps: wfbFormatList_(profile.competency_gaps),
+    competencyGaps: wfbFormatList_(wfbNamedCompetencies_(profile.competency_gaps, texts)),
+    competenciesCovered: wfbFormatList_(wfbCoveredCompetencies_(lesson, profile, texts)),
     evaluationSignals: wfbFormatEvaluationSignals_(profile.evaluation_signals),
     avgEngagementScore: String(profile.avg_engagement_score != null ? profile.avg_engagement_score : 0),
     extraCreditCount: String(profile.extra_credit_count != null ? profile.extra_credit_count : 0),
@@ -752,6 +726,21 @@ function buildWarmUpFlowInputs() {
   return result;
 }
 
+// The registry's competency texts, read once per execution (00's map is
+// itself cached for six hours). A failed read leaves the prompt with bare
+// IDs, which is logged: the warm-up still builds.
+let _wfbCompetencyTexts_ = null;
+function wfbCompetencyTexts_() {
+  if (_wfbCompetencyTexts_) return _wfbCompetencyTexts_;
+  try {
+    _wfbCompetencyTexts_ = getCompetencyTextMap_(wfbLedger_().ss.getSheetByName(TABS.competencyRegistry));
+  } catch (e) {
+    Logger.log("[WFB] competency texts unavailable, prompts carry IDs only: " + e.message);
+    _wfbCompetencyTexts_ = {};
+  }
+  return _wfbCompetencyTexts_;
+}
+
 // baselineN: a competency 1–22 for a baseline warm-up (Mode C), or 0.
 function wfbBuildFlow3Row_(sheet, row, queueId, baselineN) {
   let lesson, profile;
@@ -772,7 +761,8 @@ function wfbBuildFlow3Row_(sheet, row, queueId, baselineN) {
   const lockEnabled = pivotFlagFor_("PIVOT_ARCHETYPE_LOCK", courseCode);
   const f = baselineN && WFB_BASELINE_SKILLS[baselineN]
     ? wfbBuildBaselineFields_(lesson, profile, baselineN)
-    : wfbBuildFlow3Fields_(lesson, profile, { lockEnabled: lockEnabled });
+    : wfbBuildFlow3Fields_(lesson, profile,
+      { lockEnabled: lockEnabled, competencyTexts: wfbCompetencyTexts_() });
   sheet.appendRow([
     new Date(), queueId, "READY",
     f.mode, f.archetype, f.firstName, f.warmupAnchor,
@@ -859,6 +849,7 @@ const WFB_PROMPT_VARS = {
     shadow_archetype_note: "shadowArchetypeNote",
     archetype: "archetype",
     competencies_addressed_count: "competenciesAddressedCount",
+    competencies_covered_formatted: "competenciesCovered",
     total_competencies: "totalCompetencies",
     baseline_competency: "baselineCompetency",
     baseline_skill: "baselineSkill",
@@ -2243,16 +2234,9 @@ function _wfbDiagnoseReturnRow_(row, knownIds) {
  * literal holds something long and JSON-shaped. That is the signature of an
  * output write bound to the wrong column.
  *
- * FIX (found during live redeployment — confirmed directly, not assumed):
- * this check used to treat any row with non-empty GeminiFullOutput as fully
- * healthy and skip it entirely. That misses the exact failure a real Studio
- * build just produced: the Flow's update-row step wrote GeminiFullOutput
- * correctly but left ReadyStatus at "READY" instead of also setting it to
- * "EVALUATED" — harvestFlowInputResults() only ever processes rows already
- * at EVALUATED (nothing else in this codebase makes that transition), so
- * the row sits with real output, forever unharvested, and this check
- * previously called it fine. Now flagged as its own category,
- * `stuckAtReady`, before the existing mis-bound-output heuristic runs.
+ * A row whose GeminiFullOutput is filled but whose ReadyStatus is still
+ * READY is flagged as `stuckAtReady`: harvestFlowInputResults() processes
+ * only EVALUATED rows, so it would sit unharvested.
  */
 function checkFlow2Binding() {
   const ctx = wfbLedger_();
@@ -2379,7 +2363,7 @@ function runWarmUpFlowCanary() {
       { warmup_anchor: "an anchor", course_name: "CAS", pacing_stage: 2 },
       { student_name: "Test Student", competency_gaps: ["c1"], avg_engagement_score: 1.0 });
     step("Flow 3 fields materialize, Mode A when an anchor is present",
-      fields.mode === "A" && fields.firstName === "Test" && fields.archetype === "BRIDGE",
+      fields.mode === "A" && fields.firstName === "Test" && fields.archetype === "CONCRETE_SCENARIO",
       JSON.stringify({ mode: fields.mode, archetype: fields.archetype }));
 
     const modeB = wfbBuildFlow3Fields_({ course_name: "CAS" }, { student_name: "X" });

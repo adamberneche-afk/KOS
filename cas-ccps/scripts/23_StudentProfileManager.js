@@ -674,9 +674,12 @@ function updateShadowMatrix_(studentEmail, existing, warmupScores, wqData) {
       });
     }
 
-    // Recompute best_archetype — highest average engagement by archetype
+    // Recompute best_archetype — highest average engagement by archetype.
+    // BRIDGE is no longer chosen (every warm-up carries a connection), so
+    // its older entries count toward confidence but can't be suggested.
     const byArchetype = {};
     for (const h of unitData.archetype_history) {
+      if (h.archetype === "BRIDGE") continue;
       if (!byArchetype[h.archetype]) byArchetype[h.archetype] = [];
       byArchetype[h.archetype].push(h.engagement);
     }

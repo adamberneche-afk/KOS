@@ -746,14 +746,13 @@ function checkShadowMatrixInterrupts_(ss, cfg) {
 
   // ── Build digest email ────────────────────────────────────────────────────
   // Plain words (2026-10-22), matching the Teacher Dashboard's "ready for
-  // fully personalized feedback": the archetype names (PROVOCATION, BRIDGE,
-  // ...) are the warm-up engine's, so each is described by what the
+  // fully personalized feedback": the archetype names (PROVOCATION,
+  // PARADOX, ...) are the warm-up engine's, so each is described by what the
   // student's warm-ups will look like.
   const WARMUP_STYLE_WORDS = {
     PROVOCATION:       "a bold claim to argue with",
     PARADOX:           "a puzzle where two true things seem to clash",
-    CONCRETE_SCENARIO: "a real-life situation to work through",
-    BRIDGE:            "a link from what they already know"
+    CONCRETE_SCENARIO: "a real-life situation to work through"
   };
   const rows = interrupts.map(item =>
     "  " + item.studentName + " — unit " + item.unitId +

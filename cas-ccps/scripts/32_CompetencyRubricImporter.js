@@ -33,7 +33,6 @@
 //   skill_questions          — JSON array string (min 1, avg ~5)
 //
 // ARCHETYPE → SKILL QUESTION MAPPING (heuristic, not a hard rule):
-//   BRIDGE           → skill_questions[0]  — definitional/foundational
 //   CONCRETE SCENARIO → skill_questions[1]  — application in work context
 //   PARADOX          → skill_questions[2]  — improvement/problem-solving
 //   PROVOCATION      → skill_questions[3]  — systems/resource thinking
@@ -286,7 +285,6 @@ function getRubricsForLesson_(compIds) {
 // the VDOE framework's process/skill question ordering convention.
 //
 // Default mapping (heuristic — Flow 3 may override):
-//   Position 0 → BRIDGE           (definitional — "What is X?")
 //   Position 1 → CONCRETE_SCENARIO (application — "How does one...")
 //   Position 2 → PARADOX          (improvement — "How might one improve...")
 //   Position 3 → PROVOCATION      (systems — "What resources/factors...")
@@ -298,7 +296,6 @@ function _buildArchetypeQuestionMap_(questions) {
   if (!questions || questions.length === 0) return {};
   const q = questions;
   return {
-    BRIDGE:            q[0]                     || q[q.length - 1],
     CONCRETE_SCENARIO: q[1]  || q[0]            || q[q.length - 1],
     PARADOX:           q[2]  || q[1]  || q[0]   || q[q.length - 1],
     PROVOCATION:       q[3]  || q[2]  || q[1]   || q[q.length - 1]

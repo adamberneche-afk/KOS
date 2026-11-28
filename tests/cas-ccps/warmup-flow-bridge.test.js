@@ -43,6 +43,7 @@ const EXPOSE = [
   'wfbSelectArchetype_', 'wfbBuildFlow3Fields_', 'wfbNormalizeArchetypeName_',
   'wfbUnionIndicatorTags_', 'wfbHasPersistentGap_', 'wfbFormatCompetencyTexts_',
   'wfbFormatList_', 'wfbFormatEvaluationSignals_', 'wfbStripFence_',
+  'wfbCoveredCompetencies_', 'wfbNamedCompetencies_',
   'wfbNormalizeDateIso_', 'wfbFormatReadableDate_', 'pivotFlagFor_', 'checkShadowMatrixInterrupts_',
   '_wfbDiagnoseReturnRow_', 'checkFlowBinding', 'checkFlow2Binding', '_wfbIsCanaryLeftover_', 'wfbRecentBindingCounts_', 'removeWarmUpFlowFixtures',
   'WFB_ARCHETYPES', 'WFB_TRIGGER_STATUS', 'WFB_RET',
@@ -99,7 +100,7 @@ test('the override threshold is a floor, not a ceiling', () => {
     competency_gaps: ['g1'],
   }, LOCK_ON);
   assert.equal(at(0.75), 'PARADOX', '0.75 exactly must override');
-  assert.equal(at(0.74), 'BRIDGE', 'below it, the decision table decides');
+  assert.equal(at(0.74), 'CONCRETE_SCENARIO', 'below it, the decision table decides');
 });
 
 test('a free-text shadow archetype is normalized, spaces and casing included', () => {
@@ -111,16 +112,17 @@ test('a free-text shadow archetype is normalized, spaces and casing included', (
   assert.equal(n('CONCRETE'), 'CONCRETE_SCENARIO');
   assert.equal(n('paradox'), 'PARADOX');
   assert.equal(n('PROVOCATION'), 'PROVOCATION');
-  assert.equal(n('something new'), 'BRIDGE', 'an unrecognized value falls back to BRIDGE');
+  assert.equal(n('BRIDGE'), 'CONCRETE_SCENARIO', 'the retired BRIDGE reads as CONCRETE SCENARIO');
+  assert.equal(n('something new'), 'CONCRETE_SCENARIO', 'an unrecognized value falls back to CONCRETE SCENARIO');
 });
 
-test('a low within-unit confidence forces BRIDGE (early in a unit)', () => {
+test('a low within-unit confidence forces CONCRETE SCENARIO (early in a unit)', () => {
   const { exported } = load();
   assert.equal(exported.wfbSelectArchetype_({}, {
     unit_current: 'U1',
     shadow_matrix: { U1: { within_confidence: 0.2 } },
     avg_engagement_score: 3, extra_credit_count: 5, evaluation_signals: [],
-  }), 'BRIDGE');
+  }), 'CONCRETE_SCENARIO');
 });
 
 test('PROVOCATION is evaluated FIRST, ahead of the table listing order', () => {
@@ -173,25 +175,35 @@ test('CONCRETE SCENARIO needs the mirror-image signal profile of PARADOX', () =>
   }), 'CONCRETE_SCENARIO');
 });
 
-test('any remaining competency gap falls to BRIDGE', () => {
+test('any remaining competency gap falls to CONCRETE SCENARIO', () => {
   const { exported } = load();
   assert.equal(exported.wfbSelectArchetype_({}, {
     avg_engagement_score: 0, competency_gaps: ['c1', 'c2'], evaluation_signals: [],
-  }), 'BRIDGE');
+  }), 'CONCRETE_SCENARIO');
 });
 
-test('a brand-new student with no history gets BRIDGE', () => {
+test('a brand-new student with no history gets CONCRETE SCENARIO', () => {
   const { exported } = load();
-  // The spec states this outcome directly. It arrives via the gaps check,
-  // because a new student has every competency technically outstanding.
-  assert.equal(exported.wfbSelectArchetype_({}, { competency_gaps: ['c1'] }), 'BRIDGE');
+  // Via the gaps check: a new student has every competency outstanding.
+  assert.equal(exported.wfbSelectArchetype_({}, { competency_gaps: ['c1'] }), 'CONCRETE_SCENARIO');
 });
 
-test('the fallback tail is reachable and never returns BRIDGE', () => {
+test('BRIDGE is never chosen: three archetypes only', () => {
   const { exported } = load();
-  // No gaps at all AND none of the three conditions matched — the rare case
-  // the spec's fallback wording does not quite anticipate, since BRIDGE is
-  // excluded by definition once gaps.length === 0.
+  const profiles = [
+    {}, { competency_gaps: ['c1'] },
+    { unit_current: 'U1', shadow_matrix: { U1: { within_confidence: 0.1 } } },
+    { unit_current: 'U1', shadow_matrix: { U1: { cross_confidence: 0.9, best_archetype: 'BRIDGE' } } },
+  ];
+  for (const p of profiles) {
+    assert.notEqual(exported.wfbSelectArchetype_({}, p, LOCK_ON), 'BRIDGE');
+  }
+  assert.deepEqual(Object.keys(exported.WFB_ARCHETYPES).sort(), ['CONCRETE_SCENARIO', 'PARADOX', 'PROVOCATION']);
+});
+
+test('the fallback tail: no gaps, no history → PARADOX', () => {
+  const { exported } = load();
+  // No gaps at all AND none of the three conditions matched.
   assert.equal(exported.wfbSelectArchetype_({}, {
     competency_gaps: [], avg_engagement_score: 0,
     evaluation_signals: [{ indicators: { gaps: ['recall'] } }],
@@ -227,6 +239,35 @@ test('totalCompetencies is addressed + gaps, both counted', () => {
   });
   assert.equal(fields.competenciesAddressedCount, '2');
   assert.equal(fields.totalCompetencies, '3');
+});
+
+test('the connection: covered competencies, nearest the lesson first, as registry text', () => {
+  const { exported } = load();
+  const texts = { '8175-3': 'Explain branding', '8175-9': 'Identify sponsors', '8175-12': 'Plan an event', '8177-11': 'Other course' };
+  const covered = exported.wfbCoveredCompetencies_(
+    { competency_ids: ['8175-11'] },
+    { competencies_addressed: ['8175-3', '8175-9', '8175-11', '8175-12', '8177-11'] }, texts);
+  // Today's own competency is left out; same course and nearest number first.
+  assert.deepEqual(covered, [
+    '8175-12: Plan an event', '8175-9: Identify sponsors', '8175-3: Explain branding', '8177-11: Other course',
+  ]);
+  assert.deepEqual(exported.wfbCoveredCompetencies_({}, {}, texts), [], 'nothing covered, nothing to name');
+  assert.equal(exported.wfbCoveredCompetencies_({}, {
+    competencies_addressed: ['a1', 'a2', 'a3', 'a4', 'a5', 'a6'] }, {}).length, 4, 'at most four');
+  assert.deepEqual(exported.wfbNamedCompetencies_(['x', '8175-3'], texts), ['x', '8175-3: Explain branding'],
+    'an ID with no registry text stays a bare ID');
+});
+
+test('Modes A and B ask for the connection and carry the covered list; no BRIDGE archetype', () => {
+  const { exported } = loadWithPrompts(); // defined with the prompt tests below
+  for (const anchor of ['an anchor', '']) {
+    const f = exported.wfbBuildFlow3Fields_({ warmup_anchor: anchor, competency_ids: ['8175-11'] },
+      { competencies_addressed: ['8175-9'] }, { competencyTexts: { '8175-9': 'Identify sponsors' } });
+    const prompt = exported.wfbPromptFor_(3, f);
+    assert.match(prompt, /THE CONNECTION — every warm-up/);
+    assert.match(prompt, /Already covered \(closest to this warm-up first\): 8175-9: Identify sponsors/);
+    assert.doesNotMatch(prompt, /BRIDGE/);
+  }
 });
 
 test('every materialized field is a string, since the sheet stores literals', () => {
@@ -379,7 +420,9 @@ test('Flow 3 headers cover every field wfbBuildFlow3Fields_ produces', () => {
   // "fully substituted" test below checks. No column of its own: one would
   // widen a live tab Studio is bound to, and keep a student's words in a
   // second cell.
-  const noColumn = ['priorResponse'];
+  // competenciesCovered (the connection's list) likewise reaches Studio only
+  // inside PromptText.
+  const noColumn = ['priorResponse', 'competenciesCovered'];
   Object.keys(exported.wfbBuildFlow3Fields_({}, {})).filter((k) => noColumn.indexOf(k) === -1).forEach((key) => {
     assert.ok(headers.indexOf(key.toLowerCase()) !== -1,
       'field "' + key + '" has no column in WFB_FLOW3_HEADERS');
