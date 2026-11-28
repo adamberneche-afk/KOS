@@ -31,7 +31,7 @@ the two student domains (2.3); run `checkCasServerSignIn()` (parked list).
 | # | Item | From | Scope | Needs |
 |---|---|---|---|---|
 | 2.1 | **Word count on the warm-up answer box** | UX-006 (the revision dropped it wrongly) | Done: the answer box counts words live against the rubric's 30, as the reply box counts against 10; 13's page is three lines shorter. | — |
-| 2.2 | **Don't lose unsaved writing** | UX-005 (guard only) | A leave-page warning while a reflection or reply holds unsaved text, cleared on save. No browser storage: the operator ruled it out (10-22) and a test enforces it. Check first that the warning fires inside the HtmlService frame. | — |
+| 2.2 | **Don't lose unsaved writing** | UX-005 (guard only) | Built: leaving asks first while a warm-up answer, reply or reflection holds typed, unsaved text. No browser storage. Whether the browser shows the question inside Apps Script's frame can only be seen live: the operator checks it after the push. | Live check |
 | 2.3 | **Student domains** | UX-001 | Stale "7 digits @ccpsnet" comments (36, 15b) and the RTP's mail exclusion, which covers only the mail domain. Code is already config-driven. | The two domains (1's operator step) |
 | 2.4 | **Last week's parent report** | UX-012 (reduced) | Build last week's report when it wasn't copied (`_weekWindow_` takes a date). The "what to do this week" block already exists; the recipient stays blank by design. | — |
 

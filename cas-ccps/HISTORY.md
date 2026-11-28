@@ -2196,3 +2196,16 @@ counts as the student types ("12 of 30 words for full length points",
 then "30 words ✓"), split on spaces as 25 counts. One counter serves both
 boxes, so the page is three lines shorter; the score line's "30+" reads
 the same constant.
+
+## Leaving with unsaved writing asks first, 2026-11-28
+
+Sprint 2.2 (UX-005, the guard only). A student who typed a warm-up
+answer, an extra-credit reply or a reflection and then closed or left the
+Student Dashboard lost the text without a word. The page now registers a
+`beforeunload` guard that asks first while any of those holds typed,
+unsaved text; a save, a sent reflection or a cancel clears it. Nothing is
+kept in the browser (the operator's rule of 2026-10-22). The page runs in
+Apps Script's sandboxed frame, where a browser shows this question only
+if the frame allows dialogs and the student has interacted with it; that
+can't be seen from the repo, so the operator checks it live after the
+push. If it doesn't show, the guard does nothing and costs nothing.

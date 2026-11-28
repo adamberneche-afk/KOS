@@ -326,6 +326,7 @@ function page() {
     document: { getElementById: (id) => els[id] || (els[id] = el()), addEventListener() {}, querySelectorAll: () => [] },
     google: { script: { run: new Proxy({}, { get: () => function () { return this; } }) } },
     console, setTimeout() {}, setInterval() {}, navigator: {},
+    listeners: {}, addEventListener(type, fn) { ctx.listeners[type] = fn; },
   };
   ctx.window = ctx;
   vm.createContext(ctx);
@@ -399,6 +400,23 @@ test("the answer box counts words live, against the rubric's 30 for full length 
   const counter = ctx.document.getElementById('wu-n-answer-Q-ANS');
   ctx.wuDraft({ value: Array(30).fill('word').join(' '), getAttribute: () => 'answer:Q-ANS' });
   assert.equal(counter.textContent, '30 words ✓');
+});
+
+test('leaving with unsaved writing asks first; saved or empty boxes do not (Sprint 2.2)', () => {
+  const { ctx } = page();
+  const leave = () => { const e = { returnValue: undefined, prevented: false, preventDefault() { this.prevented = true; } }; ctx.listeners.beforeunload(e); return e; };
+  assert.equal(typeof ctx.listeners.beforeunload, 'function', 'the guard is registered');
+  assert.equal(leave().prevented, false, 'nothing typed: no question');
+  ctx.wuDraft({ value: '   ', getAttribute: () => 'answer:Q1' });
+  assert.equal(leave().prevented, false, 'only spaces: no question');
+  ctx.wuDraft({ value: 'Because it is cold', getAttribute: () => 'answer:Q1' });
+  const e = leave();
+  assert.equal(e.prevented, true, 'a typed warm-up answer asks first');
+  assert.equal(e.returnValue, '');
+  vm.runInContext('_wuDrafts = {}; _reflect["F1"] = { answers: ["", "I asked my partner"] };', ctx);
+  assert.equal(leave().prevented, true, 'a typed reflection asks first');
+  vm.runInContext('delete _reflect["F1"];', ctx);
+  assert.equal(leave().prevented, false, 'once sent or cancelled, no question');
 });
 
 test('a failed refresh says so; the next render clears it', () => {
