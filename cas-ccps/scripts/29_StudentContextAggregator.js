@@ -320,6 +320,7 @@ function _turnInScoreOrNull_(cell) {
 // parent most wants to know, and would be invisible if this filtered on
 // SubmissionTS alone.
 // ---------------------------------------------------------------------------
+// opts.windowEnd, when given, drops rows after it (a past week's report).
 // opts.teacherEmail / opts.schoolYear, when given, keep only that teacher's
 // rows from that school year (student-data access policy: a teacher sees
 // only their own students' work, this year's only).
@@ -344,6 +345,7 @@ function getWeeklyAssignments_(ledgerSheet, windowStart, opts) {
       : (fallbackTs instanceof Date) ? fallbackTs : null;
 
     if (!effectiveTs || effectiveTs < windowStart) continue;
+    if (o.windowEnd instanceof Date && effectiveTs > o.windowEnd) continue;
 
     const entry = {
       courseName: String(row[LEDGER.COURSE_NAME] || "").trim(),

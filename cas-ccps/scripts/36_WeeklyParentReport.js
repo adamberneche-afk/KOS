@@ -511,7 +511,7 @@ function generateWeeklyParentReports(now, onlyEmail) {
 
   const window = _weekWindow_(now);
   const assignmentsByStudent = getWeeklyAssignments_(ledgerSheet, window.start,
-    { teacherEmail: teacher, schoolYear: schoolYear });
+    { teacherEmail: teacher, schoolYear: schoolYear, windowEnd: window.end });
   const decisionsByStudent = _readConfirmedCompetencyDecisions_(cfg, teacher);
   const ctx = {
     titles: _prLessonTitles_(),
@@ -614,14 +614,15 @@ function recordParentReportCopied(studentEmail, now, copied) {
   const report = generated.reports.filter(function (r) {
     return String(r.studentEmail).toLowerCase() === String(studentEmail || "").toLowerCase();
   })[0];
-  if (!report) return { success: false, error: "No report for this student this week." };
+  if (!report) return { success: false, error: "No report for this student that week." };
 
   const sheet = _getParentReportLogSheet_(cfg);
   _ensureParentReportArchiveColumn_(sheet);
-  const stamp = now || new Date();
+  const c = copied || {};
+  // copied.at: when it was copied, for a past week's report (now picks the week).
+  const stamp = c.at || now || new Date();
   const teacherEmail = Session.getActiveUser().getEmail();
   const existingRow = _findParentReportRow_(sheet, report.studentEmail, report.weekStart);
-  const c = copied || {};
   const subject = String(c.subject || weeklyParentReportSubject_(report)).slice(0, 500);
   const text = String(c.text || renderWeeklyParentReportText_(report)).slice(0, PRL_TEXT_MAX);
   if (existingRow > 0) {

@@ -823,7 +823,7 @@ function studentPanelInner(students) {
   if (data.reportError) report += '<p style="font-size:13px;color:#b3261e">' + esc(data.reportError) + '</p>';
   else if (!data.report) report += '<p style="font-size:13px;color:var(--text-secondary)">No report for this student this week. A student whose account does not match the district student-ID format gets none; ✉ Parent Reports says how many.</p>';
   else report += parentReportCard(data.report, "student");
-  report += pastReportsHtml(data.pastReports || []);
+  report += lastWeekReportHtml(data) + pastReportsHtml(data.pastReports || []);
   report += '</div>';
   let ctx = '<div><h4>Student Context</h4>';
   if (data.contextError) ctx += '<p style="font-size:13px;color:#b3261e">' + esc(data.contextError) + '</p>';
@@ -921,8 +921,7 @@ function confirmRetry(i) {
     .withFailureHandler(function (e) { msg.style.color = "#d93025"; msg.textContent = (e && e.message) || "Could not save — try again."; })
     .teacherConfirmScrRetry(r.studentEmail, r.competencyId);
 }
-// Past weeks' parent reports, as copied (36), one at a time with
-// older/newer. Only reports copied since 2026-10-28 have their text.
+// Past weeks' parent reports, as copied (36), one at a time with older/newer.
 function pastReportsHtml(list) {
   if (!list.length) return '<p style="font-size:12.5px;color:var(--text-secondary);margin-top:10px">Past reports: none yet. A report is kept here once you copy it.</p>';
   if (_prPast > list.length - 1) _prPast = list.length - 1;
@@ -4363,6 +4362,7 @@ loadData();
 <?!= warmUpPointsPanel ?>
 <?!= fragileCard ?>
 <?!= doneForYouLine ?>
+<?!= lastWeekReportCard ?>
 <?!= termsPanel ?>
 </body>
 </html>

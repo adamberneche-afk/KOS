@@ -27,7 +27,7 @@ const SCRIPTS = path.join(__dirname, '..', '..', 'cas-ccps', 'scripts');
 
 function renderDashboard() {
   const { exported } = loadGasFiles(
-    [path.join(SCRIPTS, '00_SharedConfig.js'), path.join(SCRIPTS, '00c_CentralLedgerShared.js'), path.join(SCRIPTS, '00d_TeacherDashboardShared.js'), path.join(SCRIPTS, '00e_StudentDashboardShared.js'), path.join(SCRIPTS, '80_WarmUpPoints.js'), path.join(SCRIPTS, '07_TeacherDashboard.js'), path.join(SCRIPTS, '80b_WarmUpPointsPanel.js'), path.join(SCRIPTS, '81_FragileConcepts.js'), path.join(SCRIPTS, '82_DoneForYou.js')],
+    [path.join(SCRIPTS, '00_SharedConfig.js'), path.join(SCRIPTS, '00c_CentralLedgerShared.js'), path.join(SCRIPTS, '00d_TeacherDashboardShared.js'), path.join(SCRIPTS, '00e_StudentDashboardShared.js'), path.join(SCRIPTS, '80_WarmUpPoints.js'), path.join(SCRIPTS, '07_TeacherDashboard.js'), path.join(SCRIPTS, '80b_WarmUpPointsPanel.js'), path.join(SCRIPTS, '81_FragileConcepts.js'), path.join(SCRIPTS, '82_DoneForYou.js'), path.join(SCRIPTS, '36b_LastWeekParentReport.js')],
     ['buildDashboardHtml_', 'buildMyContextHtml_'],
   );
   return exported;
@@ -321,6 +321,9 @@ test('⚙ Settings asks before closing or leaving with changes not saved; Discar
 function renderedRoster(students, lessonView) {
   const html = renderDashboard().buildDashboardHtml_();
   const context = firstContextWith(html, ['render', 'setLessonView', 'backToDashboard']);
+  // The page's blocks share one scope in a browser: the student page calls
+  // 36c's lastWeekReportHtml.
+  extractInlineScripts(html).filter((c) => c.includes('function lastWeekReportHtml')).forEach((c) => vm.runInContext(c, context));
   const els = {};
   const el = (id) => (els[id] = els[id] || {
     id, style: {}, value: 'ALL', innerHTML: '', options: [], classList: { add() {}, remove() {} },
@@ -482,6 +485,31 @@ const detail = () => ({
   context: { docUrl: 'https://docs.google.com/document/d/abc/edit', lastUpdatedAt: 'Oct 26',
     weeks: [{ label: 'Week of October 26, 2026', bookmark: 'id.abc123', items: [{ text: 'Warm-Up Reflections', heading: true }, { text: 'Tickets.', heading: false }] },
       { label: 'Week of October 19, 2026', items: [{ text: 'Completed Assignments', heading: true }] }] },
+});
+
+test("the student page offers last week's report, builds it on request, and copies it to last week", () => {
+  const { context, els } = renderedRoster(filterRoster3());
+  const calls = { keys: [] };
+  context.google = { script: { run: runStub(calls) } };
+  context.openStudent('amy@example.invalid');
+  calls.success(detail());
+  const panel = () => els['student-panel'].innerHTML;
+  assert.match(panel(), /onclick="loadLastWeekReport\('amy@example.invalid'\)">Last week's report<\/button>/);
+  const lw = {};
+  context.google = { script: { run: new Proxy({}, { get: (_, name) => name === 'withSuccessHandler' ? function (f) { lw.ok = f; return this; }
+    : name === 'withFailureHandler' ? function () { return this; } : function (key) { lw.called = name; lw.key = key; } }) } };
+  context.loadLastWeekReport('amy@example.invalid');
+  assert.deepEqual([lw.called, lw.key], ['getLastWeekParentReport', 'amy@example.invalid']);
+  assert.match(panel(), /Building last week's report/);
+  lw.ok({ success: true, weekStart: 'October 19, 2026', weekEnd: 'October 25, 2026', report: {
+    studentEmail: 'amy@example.invalid', studentName: 'Amy', itemCount: 1, openCount: 0, progressCount: 0,
+    subject: 'Weekly progress for Amy, week of October 19', preview: 'Last week text', copiedAt: '' } });
+  assert.match(panel(), /Last week's parent report/);
+  assert.match(panel(), /Week of October 19, 2026 – October 25, 2026\. Stages and ratings as they stand today\./);
+  assert.match(panel(), /data-pr-copy="text" data-pr-i="lw"/);
+  assert.match(panel(), /id="pr-text-lw"[^>]*>Last week text</);
+  lw.ok({ success: false, error: 'Last week\'s report could not be built.' });
+  assert.match(panel(), /Last week&#39;s report could not be built\./, 'a failed build says so, escaped');
 });
 
 test('a name in the list opens that student\'s page: report and Student Context by week', () => {
