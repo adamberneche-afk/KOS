@@ -99,7 +99,8 @@ test('View as a student keeps its URL and opens in a new tab; unset, it still sa
 
 test('menu items are 44px tall on a touch screen, and the phone header is tighter', () => {
   const page = html();
-  assert.match(page, /@media \(pointer: coarse\)\{header button,header select,header \[role="menuitem"\]\{min-height:44px !important\}\}/);
+  // Touch screens and phones (2026-11-28): every control the layout test counts.
+  assert.match(page, /@media \(pointer: coarse\), \(max-width:600px\)\{\s*header button,header select,header \[role=\"menuitem\"\],\.main select,\.wr-stat,\.name-link,\.doc-link,\.student-row button,\.skip-link\{min-height:44px !important\}/);
   assert.match(page, /#more-menu\[hidden\]\{display:none\}/);
   assert.match(page, /@media \(max-width:600px\)\{\s*header\{padding:10px 12px;gap:8px\}/);
 });

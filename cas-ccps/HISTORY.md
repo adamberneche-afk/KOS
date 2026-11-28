@@ -2121,3 +2121,18 @@ Baseline: no sideways scrolling at either width; the first student row at
 header, strips, filters and cards before any student); 46 phone controls
 under 44 px. `teacher-dashboard-layout.test.js` holds those numbers as a
 ratchet. It needs a browser, so CI skips it.
+
+## The Teacher Dashboard on a phone, 2026-11-28
+
+The audit's layout items (3, 4, 11 and 2C in part), held to the measured
+baseline. On a 390-pixel phone the first student row moved from 1,209 px
+to 843 px, about the bottom of the first screen: the seven summary cards are
+one row that scrolls sideways (a fourth card peeks in to say so), the
+fragile-three card starts folded (open on wider screens), and the waiting
+strip takes no room while it has nothing to say. On touch screens and
+phones every button, menu and link the audit counted is at least 44 px
+tall (46 were under it; none now). The desktop is unchanged but for the
+card's fold. The header still wraps on a phone: one sideways-scrolling row
+would clip the More ▾ menu. The operator kept the repo at no npm
+dependencies (11-28), so the layout test runs where a browser is
+installed, not in CI.
