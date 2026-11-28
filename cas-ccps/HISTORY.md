@@ -2136,3 +2136,20 @@ card's fold. The header still wraps on a phone: one sideways-scrolling row
 would clip the More ▾ menu. The operator kept the repo at no npm
 dependencies (11-28), so the layout test runs where a browser is
 installed, not in CI.
+
+## Accented names no longer escape the family-mail redaction, 2026-11-28
+
+Sprint 1.1 (`meta/SPRINTS_2026-12.md`; UX-010a of an outside UX pack,
+checked against the code). The sentinel compared lower-case a-z words, so an
+accented letter was deleted: a rostered "José Peña" became "jos", "pe" and
+"a", and a message saying "Jose" or "José" reached Gemini unredacted. "Inés"
+and "Noé" left only short words the redactor skips by design, so they were
+never redacted, and the leak check's capital-word backstop couldn't see a
+name starting with Á, Ó or É. `60b_FamilyMailFold.js` adds `_fmsFold_`
+(lower case, accents removed), used on both sides at every comparison in 60:
+the roster's names, nicknames and the sender's, the message's words, the
+redactor (which now matches any letter and looks the word up folded), the
+leak check, the grounding check and the keyword matcher. The safety tripwire
+reads Spanish too (`FMS_SAFETY_TERMS_ES`, stored folded). Tests on made-up
+accented names fail on the old code and pass on the new. A home-language
+column (UX-010b) waits on the operator.

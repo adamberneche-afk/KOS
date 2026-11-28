@@ -28,6 +28,7 @@ const SCRIPTS = path.join(REPO, 'cas-ccps', 'scripts');
 const PATHS = [
   path.join(SCRIPTS, '00_SharedConfig.js'), path.join(SCRIPTS, '00c_CentralLedgerShared.js'), path.join(SCRIPTS, '00d_TeacherDashboardShared.js'), path.join(SCRIPTS, '00e_StudentDashboardShared.js'),
   path.join(SCRIPTS, '60_FamilyMailSentinel.js'),
+  path.join(SCRIPTS, '60b_FamilyMailFold.js'),
   path.join(SCRIPTS, '61_FamilyMailPrompt.js'),
   path.join(SCRIPTS, '62_DeployVersionMarker_FamilySentinel.js'),
 ];
@@ -1224,4 +1225,55 @@ test('_fmsSignalDoc_: a passing error throws and keeps the doc; a missing doc is
   exported._fmsSignalDoc_();
   assert.equal(made, 1, 'a deleted doc is made again');
   assert.notEqual(props.getProperty('FAMILY_SIGNAL_DOC_ID'), 'old-doc');
+});
+
+
+// ── Accented names (60b, 2026-11-28) ─────────────────────────────────────────
+// Made-up names. Before folding, "José Peña" read as "jos", "pe", "a": a
+// message saying "Jose" (or "José") went to Gemini unredacted, "Inés" and
+// "Noé" left only short words that are never redacted, and the leak check's
+// capital-word backstop couldn't see a name starting Á, Ó or É.
+const ACCENTED = [
+  { email: 'jp@example.org', name: 'José Peña', course: '8175', period: '2' },
+  { email: 'ir@example.org', name: 'Inés Ruiz', course: '8175', period: '2' },
+  { email: 'nd@example.org', name: 'Noé Díaz', course: '8177', period: '4' },
+  { email: 'on@example.org', name: 'Oscar Nunez', course: '8177', period: '4' },
+];
+
+test('an accented name is redacted written with or without its accents, and the roster may have either', () => {
+  const fx = setUp([], { roster: ACCENTED });
+  const { out } = redactWith(fx, 'José and Jose Peña, Pena again, Inés, Ines, Noé, Noe Díaz, Óscar Núñez and Oscar Nunez.');
+  assert.doesNotMatch(out, /jos|pe[nñ]a|in[eé]s|no[eé]|d[ií]az|[oó]scar|n[uú][nñ]ez/i);
+  assert.doesNotMatch(out, /\]é|\]e\b/, 'no letter left behind a tag ("[STUDENT]é")');
+  assert.equal((out.match(/\[STUDENT\]/g) || []).length, 13, 'every one of the 13 names');
+});
+
+test('the leak check catches an accented name in an ask, rostered or not', () => {
+  const fx = setUp([], { roster: ACCENTED });
+  const { ctx } = redactWith(fx, '');
+  for (const ask of ['Reply about jose and the project.', 'Reply about José and the project.', 'Call ines today.',
+    'Follow up with noé tomorrow.', 'Ask about the Pena family.']) {
+    assert.equal(fx.exported._fmsLeaks_(ask, ctx), true, ask);
+  }
+  // A name the roster doesn't hold, capitalized mid-sentence with an accent.
+  assert.equal(fx.exported._fmsLeaks_('Reply to the parent and Álvaro about it.', ctx), true);
+  assert.equal(fx.exported._fmsLeaks_('Reply to the parent about the quiz.', ctx), false);
+});
+
+test('an accented first name with a parent word finds the student', () => {
+  const fx = setUp([], { roster: ACCENTED });
+  const roster = fx.exported._fmsLoadRoster_();
+  assert.equal(fx.exported._fmsFindRosterName_('My son Jose missed class.', roster).first.email, 'jp@example.org');
+  assert.equal(fx.exported._fmsFindRosterName_('Noé Díaz was out.', roster).full.email, 'nd@example.org');
+  assert.equal(fx.exported._fmsFindRosterName_('Óscar Núñez was out.', roster).full.email, 'on@example.org');
+});
+
+test('the safety tripwire reads Spanish, with or without accents, as whole words', () => {
+  const fx = setUp([], { roster: ACCENTED });
+  for (const t of ['Mi hijo dice que quiere hacerse daño, no, que quiere dañarme.', 'Lo acosan: es acoso en la escuela.',
+    'Me preocupa, habló de suicidio.', 'Dice que no está segura en casa.', 'Tenía un cuchillo en la mochila.']) {
+    assert.equal(fx.exported._fmsSafetyTripwire_(t), true, t);
+  }
+  assert.equal(fx.exported._fmsSafetyTripwire_('La tarea de marketing sobre el abusolutamente nada.'), false, 'whole words only');
+  assert.equal(fx.exported._fmsSafetyTripwire_('Gracias por la reunión del martes.'), false);
 });
