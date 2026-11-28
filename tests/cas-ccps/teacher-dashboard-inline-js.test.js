@@ -27,7 +27,7 @@ const SCRIPTS = path.join(__dirname, '..', '..', 'cas-ccps', 'scripts');
 
 function renderDashboard() {
   const { exported } = loadGasFiles(
-    [path.join(SCRIPTS, '00_SharedConfig.js'), path.join(SCRIPTS, '00c_CentralLedgerShared.js'), path.join(SCRIPTS, '00d_TeacherDashboardShared.js'), path.join(SCRIPTS, '00e_StudentDashboardShared.js'), path.join(SCRIPTS, '80_WarmUpPoints.js'), path.join(SCRIPTS, '07_TeacherDashboard.js'), path.join(SCRIPTS, '80b_WarmUpPointsPanel.js')],
+    [path.join(SCRIPTS, '00_SharedConfig.js'), path.join(SCRIPTS, '00c_CentralLedgerShared.js'), path.join(SCRIPTS, '00d_TeacherDashboardShared.js'), path.join(SCRIPTS, '00e_StudentDashboardShared.js'), path.join(SCRIPTS, '80_WarmUpPoints.js'), path.join(SCRIPTS, '07_TeacherDashboard.js'), path.join(SCRIPTS, '80b_WarmUpPointsPanel.js'), path.join(SCRIPTS, '81_FragileConcepts.js')],
     ['buildDashboardHtml_', 'buildMyContextHtml_'],
   );
   return exported;

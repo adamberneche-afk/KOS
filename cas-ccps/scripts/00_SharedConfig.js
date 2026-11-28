@@ -1550,7 +1550,7 @@ function scrRetryRoles_(ss, cfg) {
 }
 
 // Active CompetencyEvidence rows with a valid outcome, as { email (lower
-// case), comp, outcome, configId, key } (key: evidenceAssignmentKey_).
+// case), comp, outcome, configId, key, at } (key: evidenceAssignmentKey_).
 // onlyEmail keeps one student's.
 function scrRetryEvidence_(ss, cfg, onlyEmail) {
   const sheet = ss.getSheetByName(TABS.competencyEvidence);
@@ -1558,7 +1558,7 @@ function scrRetryEvidence_(ss, cfg, onlyEmail) {
   const data = sheet.getDataRange().getValues();
   const h = data[0].map(function (x) { return String(x).trim(); });
   const iEmail = h.indexOf("student_email"), iComp = h.indexOf("competency_id"), iOut = h.indexOf("outcome");
-  const iConfig = h.indexOf("config_id"), iFile = h.indexOf("student_file_id"), iArch = h.indexOf("archive_status");
+  const iConfig = h.indexOf("config_id"), iFile = h.indexOf("student_file_id"), iArch = h.indexOf("archive_status"), iAt = h.indexOf("evaluated_at");
   if (iEmail === -1 || iComp === -1 || iOut === -1) return [];
   const only = onlyEmail ? String(onlyEmail).trim().toLowerCase() : "";
   const rows = [];
@@ -1570,7 +1570,7 @@ function scrRetryEvidence_(ss, cfg, onlyEmail) {
     const outcome = String(r[iOut] || "").trim();
     if (VALID_OUTCOMES.indexOf(outcome) === -1) continue;
     rows.push({ email: email, comp: String(r[iComp] || "").trim(), outcome: outcome,
-      configId: iConfig === -1 ? "" : String(r[iConfig] || "").trim(), key: evidenceAssignmentKey_(r, iConfig, iFile, i) });
+      configId: iConfig === -1 ? "" : String(r[iConfig] || "").trim(), key: evidenceAssignmentKey_(r, iConfig, iFile, i), at: iAt === -1 ? "" : r[iAt] });
   }
   return rows;
 }

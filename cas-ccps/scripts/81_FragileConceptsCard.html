@@ -1,0 +1,49 @@
+<!-- The fragile three (81_FragileConcepts.js): per course, the competencies
+     the class has met least this school year, each with three or more
+     pieces of evidence. Placed above the student list; counts only. -->
+<script>
+function loadFragileConcepts() {
+  google.script.run
+    .withSuccessHandler(renderFragileConcepts)
+    .withFailureHandler(function () { renderFragileConcepts({ success: false }); })
+    .getFragileConcepts();
+}
+
+function renderFragileConcepts(d) {
+  let card = document.getElementById("fragile-card");
+  if (!card) {
+    card = document.createElement("section");
+    card.id = "fragile-card";
+    card.setAttribute("aria-labelledby", "fragile-title");
+    card.style.cssText = "background:#fff8e1;border-bottom:1px solid #f1e3b4;padding:10px 24px;font-size:13px";
+    const main = document.getElementById("main");
+    if (main && main.parentNode) main.parentNode.insertBefore(card, main);
+  }
+  if (!d || !d.success) { card.style.display = "none"; return; }
+  const shown = d.courses.filter(function (c) { return c.concepts.length; });
+  if (!shown.length) {
+    const waiting = d.courses.some(function (c) { return c.tooFew; });
+    card.style.display = waiting ? "" : "none";
+    card.innerHTML = '<h2 id="fragile-title" style="font-size:13px;margin:0">Where the class is shakiest</h2>' +
+      '<p style="margin:2px 0 0;color:var(--text-secondary)">Not enough evidence yet: a competency shows here once it has ' +
+      esc(String(d.minEvidence)) + ' pieces of evidence this school year.</p>';
+    return;
+  }
+  let h = '<h2 id="fragile-title" style="font-size:13px;margin:0 0 4px">Where the class is shakiest</h2>' +
+    '<p style="margin:0 0 6px;color:var(--text-secondary)">The competencies met least this school year, each with at least ' +
+    esc(String(d.minEvidence)) + ' pieces of evidence (one per student per assignment, at its best check).</p>';
+  shown.forEach(function (c) {
+    h += '<div style="margin-top:4px"><strong>' + esc(c.course) + '</strong><ol style="margin:2px 0 0 20px;padding:0">';
+    c.concepts.forEach(function (k) {
+      h += '<li>' + esc(k.text) + ' <span style="color:var(--text-secondary)">— ' + k.met + ' of ' + k.pieces + ' met' +
+        (k.partly ? ', ' + k.partly + ' partly' : '') + (k.notMet ? ', ' + k.notMet + ' not yet' : '') +
+        ' · ' + k.students + ' student' + (k.students === 1 ? '' : 's') + '</span></li>';
+    });
+    h += '</ol></div>';
+  });
+  card.style.display = "";
+  card.innerHTML = h;
+}
+
+loadFragileConcepts();
+</script>

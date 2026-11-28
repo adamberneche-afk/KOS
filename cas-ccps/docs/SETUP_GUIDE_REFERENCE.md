@@ -26,7 +26,7 @@ what the project is bound to (`tools/clasp-sync/DEPLOYMENT_RUNBOOK.md` §3.2b).
 | `master-student-template` | Master Student Template Google Doc (container-bound) | docs | 3 | push (HEAD is what runs) | yes |
 | `rubric-response-sheet` | Rubric Response Sheet (cloned per teacher) | sheets | 4 | push (HEAD is what runs) | yes |
 | `student-dashboard` | Standalone web app | standalone | 15 | promote (web app: push, version, move each listed deployment) | yes |
-| `teacher-dashboard` | Standalone web app | standalone | 23 | promote (web app: push, version, move each listed deployment) | yes |
+| `teacher-dashboard` | Standalone web app | standalone | 24 | promote (web app: push, version, move each listed deployment) | yes |
 | `teacher-matrix-sheet` | Teacher Matrix Sheet (cloned per teacher) | sheets | 4 | push (HEAD is what runs) | yes |
 | `unified-manual` | Assignment System Manual Google Doc (container-bound) — the setup wizard's own project | docs | 6 | push (HEAD is what runs) | yes |
 
@@ -37,7 +37,7 @@ Files per project (a file listed under more than one project is pasted into each
 - `master-student-template`: `00_SharedConfig.js`, `01_StudentDoc_ContainerScript.js`, `45_DeployVersionMarker_MasterStudentTemplate.js`
 - `rubric-response-sheet`: `00_SharedConfig.js`, `05_TeacherIntakePipeline.js`, `19_ClonedSheetConfig.js`, `46_DeployVersionMarker_RubricResponseSheet.js`
 - `student-dashboard`: `00_SharedConfig.js`, `00b_ScriptOwnerGuard.js`, `00e_StudentDashboardShared.js`, `13_StudentDashboard.js`, `13b_StudentDashboardDemoLessons.js`, `13c_StudentDashboardLessons.js`, `13d_StudentDashboardReview.js`, `49_DeployVersionMarker_StudentDashboard.js`, `63_DocHeader.js`, `71_TurnInCodes.js`, `71b_TurnInStudent.js`, `75_FormReader.js`, `77_SlidesReader.js`, `78_SheetReader.js`, `80_WarmUpPoints.js`
-- `teacher-dashboard`: `00_SharedConfig.js`, `00b_ScriptOwnerGuard.js`, `00d_TeacherDashboardShared.js`, `07_TeacherDashboard.js`, `22_LessonContextHandler.js`, `23_StudentProfileManager.js`, `26_CompetencyAlignmentLog.js`, `27_LessonFrameGenerator.js`, `29_StudentContextAggregator.js`, `31_PacingGuideManager.js`, `32_CompetencyRubricImporter.js`, `36_WeeklyParentReport.js`, `48_DeployVersionMarker_TeacherDashboard.js`, `55b_LessonAssignmentData.js`, `65_LessonDrafts.js`, `66_LessonDoc.js`, `67_AgendaDeck.js`, `68_LessonParts.js`, `71_TurnInCodes.js`, `73_TurnInTeacherPanel.js`, `74_TurnInCanvasCheck.js`, `80_WarmUpPoints.js`, `80b_WarmUpPointsPanel.js`
+- `teacher-dashboard`: `00_SharedConfig.js`, `00b_ScriptOwnerGuard.js`, `00d_TeacherDashboardShared.js`, `07_TeacherDashboard.js`, `22_LessonContextHandler.js`, `23_StudentProfileManager.js`, `26_CompetencyAlignmentLog.js`, `27_LessonFrameGenerator.js`, `29_StudentContextAggregator.js`, `31_PacingGuideManager.js`, `32_CompetencyRubricImporter.js`, `36_WeeklyParentReport.js`, `48_DeployVersionMarker_TeacherDashboard.js`, `55b_LessonAssignmentData.js`, `65_LessonDrafts.js`, `66_LessonDoc.js`, `67_AgendaDeck.js`, `68_LessonParts.js`, `71_TurnInCodes.js`, `73_TurnInTeacherPanel.js`, `74_TurnInCanvasCheck.js`, `80_WarmUpPoints.js`, `80b_WarmUpPointsPanel.js`, `81_FragileConcepts.js`
 - `teacher-matrix-sheet`: `00_SharedConfig.js`, `08_TeacherConfirmationStep.js`, `19_ClonedSheetConfig.js`, `47_DeployVersionMarker_TeacherMatrixSheet.js`
 - `unified-manual`: `00_SharedConfig.js`, `16_UnifiedManualSetup.js`, `19_ClonedSheetConfig.js`, `20_SetupCheckpoint.js`, `28_Module2Setup.js`, `44_DeployVersionMarker_UnifiedManual.js`
 

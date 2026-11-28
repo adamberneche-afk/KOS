@@ -2072,3 +2072,17 @@ in one PR:
   label came from the PacingGuide tab while the lesson picker and warm-ups
   follow LessonSchedule, so the two could disagree. It now reads "Today's
   lesson" per course from LessonSchedule (`_spmScheduledLessonsLabel_`, 23).
+
+## The fragile three, 2026-11-28
+
+The Teacher Dashboard audit's 1A, the first step toward a class view: a
+card above the student list naming, per course, the three competencies
+the class has met least this school year. The operator set the floor at
+three pieces of evidence (11-28), so one early result can't put a
+competency on the card. Pieces are counted as the SCR rule counts them:
+one per student per assignment, at its best outcome. A competency all of
+whose pieces are MET is never fragile; DECA and work-based learning are
+left out, since no lesson measures them. `81_FragileConcepts.js` and its
+card (`81_FragileConceptsCard.html`) are new files because both 07 files
+are at their size budgets; 00's evidence reader now returns each row's
+`evaluated_at` for the school-year filter.

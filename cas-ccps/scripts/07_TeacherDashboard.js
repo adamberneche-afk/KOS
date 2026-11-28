@@ -2511,13 +2511,13 @@ function buildDashboardHtml_(cfg) {
     CLIENT_SAFE_DOC_URL_JS: CLIENT_SAFE_DOC_URL_JS,
     CLIENT_WORDS_JS: CLIENT_WORDS_JS,
     warmUpPointsPanel: warmUpPointsPanelHtml_(),
+    fragileCard: fragileCardHtml_(),
     termsPanel: casTermsPanelHtml_("Terms used on this dashboard", "What each word and number means. The sheets and Studio flows use the system's own names (Flow 2, SCRSuggestions, LessonSchedule).", CAS_TEACHER_TERMS),
   });
 }
 
 // ---------------------------------------------------------------------------
-// buildMyContextHtml_ — NEW (Say/Do Ledger cas-ccps finding #9). A small,
-// self-contained page for a non-teacher caller (a student). Deliberately
+// buildMyContextHtml_: a small, self-contained page for a non-teacher caller (a student). Deliberately
 // shares no markup/CSS/JS with buildDashboardHtml_() above — no dashboard
 // stats, no Lesson Context modal, no term filter, no "+ New Lesson"
 // button, none of it meaningful to this audience. Calls getMyStudentContext()
