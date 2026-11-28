@@ -2033,3 +2033,15 @@ standard practice. Now:
   corrected claim about Docs reads, the never-called pollForFlow4Result_
   that slept three minutes a row, the stub callFlow4_) to stay in budget;
   this entry and the 2026-10 archive keep it.
+
+## Warm-ups read at the class's writing level, 2026-11-28
+
+The operator, after D21: the reading level should match the writing level
+closely enough not to add friction, within 2 grades. `41c` computes the
+Flesch-Kincaid grade of each delivered warm-up and the class's writing grade
+(the median of the course's warm-up answers over 28 days, in the Ledger),
+and Modes A and B now ask for that grade (`{writing_grade}`, grade 9 until a
+course has ten answers). It logs first: the `WarmUpReadingLevel` tab holds
+numbers only, and `reportWarmUpReadingLevel()` counts the warm-ups more than
+2 grades above. Holding one back waits until those counts have been checked
+against the classroom, since a student's run-on sentences inflate the grade.

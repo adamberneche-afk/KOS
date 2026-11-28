@@ -11,7 +11,7 @@ const { loadGasFiles } = require('../harness/gas-sandbox');
 
 const CC = path.join(__dirname, '..', '..', 'cas-ccps', 'scripts');
 const FILES = ['00_SharedConfig.js', '00c_CentralLedgerShared.js', '00d_TeacherDashboardShared.js', '00e_StudentDashboardShared.js',
-  '80_WarmUpPoints.js', '24_WarmUpBridge.js', '25_WarmUpWriter.js', '40_FlowPrompts.js', '41_WarmUpFlowBridge.js', '41b_WarmUpContextFixture.js',
+  '80_WarmUpPoints.js', '24_WarmUpBridge.js', '25_WarmUpWriter.js', '40_FlowPrompts.js', '41_WarmUpFlowBridge.js', '41b_WarmUpContextFixture.js', '41c_WarmUpReadingLevel.js',
   '32_CompetencyRubricImporter.js', '37_FlowInputBuilder.js', '68_LessonParts.js', '03_QueueBridge.js'].map((f) => path.join(CC, f));
 const EXPOSE = ['previewWarmUpContextFixture', 'installWarmUpContextFixture', 'checkWarmUpContextFixture',
   'removeWarmUpContextFixture', 'harvestWarmUpFlowReturns', 'wcfScore_', 'LEDGER', 'WQ', 'WQ_BASE_WIDTH', 'WFB_FLOW3_HEADERS',

@@ -171,6 +171,7 @@ ADAPTATION CONSTRAINTS — follow all of these without exception:
 8. Never reference the student's past performance explicitly. The lead-in below may name what the student wrote last time; never a score or how well they did.
 9. Write in second person ("you", "your").
 10. If the anchor already fits the archetype and student, keep its wording and add only the connection sentence. Do not adapt for the sake of adapting, and never write a sentence saying that it fits.
+11. Keep the thoughtful, encouraging voice, in words and sentences this class reads easily: about grade {writing_grade}, the level its students write at, and never more than two grades above it. Prefer short sentences and everyday words; keep the key vocabulary words as they are.
 
 OUTPUT FORMAT:
 If a STUDENT'S LAST WARM-UP ANSWER is given above, start with one line:
@@ -234,6 +235,7 @@ WRITING CONSTRAINTS — follow all of these without exception:
 9. Write in second person ("you", "your") — address the student directly.
 10. Industry-grounded — the scenario or example must be real or plausible in sports, entertainment, or event contexts. No generic business examples.
 11. Vocabulary words may appear naturally but must not be defined — the prompt assumes the student will encounter the definition in class.
+12. Keep the thoughtful, encouraging voice, in words and sentences this class reads easily: about grade {writing_grade}, the level its students write at, and never more than two grades above it. Prefer short sentences and everyday words; keep the key vocabulary words as they are.
 
 OUTPUT FORMAT:
 If a STUDENT'S LAST WARM-UP ANSWER is given above, start with one line:
