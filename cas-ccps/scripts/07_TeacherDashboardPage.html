@@ -6,13 +6,8 @@
 <title>Teacher Dashboard</title>
 <style>
 /* ── RESET + BASE ── */
-/* FIXED (Say/Do Ledger cas-ccps finding #14): #80868b (used throughout
-   this file for secondary/meta text) is ~3.68:1 against white — below
-   WCAG AA's 4.5:1 minimum for normal text. #5f6368 (already used
-   elsewhere in this same file for the identical "muted meta text" role)
-   is ~6.05:1 — verified passing — so both are consolidated into this one
-   token instead of two inconsistent shades of "muted," one of which
-   silently failed contrast. */
+/* Muted meta text: #5f6368 (about 6:1 on white), not #80868b (3.68:1, under
+   WCAG AA's 4.5:1), one token for every "muted" use. */
 :root{--text-secondary:#5f6368}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:"Google Sans",Roboto,Arial,sans-serif;background:#f8f9fa;color:#202124;font-size:14px}
@@ -4379,6 +4374,7 @@ loadData();
 </script>
 <?!= warmUpPointsPanel ?>
 <?!= fragileCard ?>
+<?!= doneForYouLine ?>
 <?!= termsPanel ?>
 </body>
 </html>
