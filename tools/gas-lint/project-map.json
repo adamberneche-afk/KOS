@@ -32,7 +32,8 @@
       "kos-personal/27_FidelitySample.gs",
       "kos-personal/28_GeminiBrief.gs",
       "kos-personal/29_CogPersonasData.gs",
-      "kos-personal/30_SmpReview.gs"
+      "kos-personal/30_SmpReview.gs",
+      "kos-personal/31_SheetTimestamp.gs"
     ],
     "html": [
       "kos-personal/8_WebApp_UI.html"

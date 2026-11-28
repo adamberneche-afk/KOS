@@ -436,7 +436,7 @@ function checkRegistrarFlowLiveness() {
       const rel = _rgParseReleaseId_(r[RG_RETURN_COLS.RELEASE_ID]);
       if (!rel) return;
       returned[String(r[RG_RETURN_COLS.RELEASE_ID]).trim()] = true;
-      const at = new Date(r[RG_RETURN_COLS.RETURNED_AT]).getTime();
+      const at = sheetTimestampMs_(r[RG_RETURN_COLS.RETURNED_AT]); // the flow's text "Now." too (31)
       if (!isNaN(at) && (!lastAt[rel.stage] || at > lastAt[rel.stage])) lastAt[rel.stage] = at;
     });
   }

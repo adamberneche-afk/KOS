@@ -722,8 +722,8 @@ function _srPruneHarvested_(sheet) {
   let pruned = 0;
   for (let i = data.length - 1; i >= 0; i--) {
     if (String(data[i][SR_COLS.HARVEST_STATUS] || '').trim() !== 'HARVESTED') continue;
-    const at = new Date(data[i][SR_COLS.RETURNED_AT]).getTime();
-    if (!at || at > cutoff) continue;
+    const at = sheetTimestampMs_(data[i][SR_COLS.RETURNED_AT]); // the flow's text "Now." too (31)
+    if (!at || isNaN(at) || at > cutoff) continue;
     sheet.deleteRow(i + 2);
     pruned++;
   }

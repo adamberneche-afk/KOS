@@ -11,6 +11,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { blockUpdates, runBlockSync } = require('../lib/block-sync.js');
 
 const ROOT = path.join(__dirname, '..', '..');
 const CANONICAL = 'shared/deploy-report/deploy-version-report.js';
@@ -46,36 +47,14 @@ function renderBlock() {
   return BEGIN + '\n' + body.trimEnd() + '\n' + END;
 }
 
-// { file: newText } for every target whose block differs; throws when a target
-// has no BEGIN/END pair (the one-time manual step: put the two lines in first).
+// { file: newText } for every target whose block differs (tools/lib/block-sync.js).
 function computeUpdates() {
-  const block = renderBlock();
-  const updates = {};
-  for (const rel of TARGETS) {
-    const text = fs.readFileSync(path.join(ROOT, rel), 'utf8');
-    const a = text.indexOf(BEGIN), b = text.indexOf(END);
-    if (a < 0 || b < a || text.indexOf(BEGIN, a + 1) >= 0) throw new Error(rel + ': needs exactly one BEGIN/END deploy-version report pair');
-    const next = text.slice(0, a) + block + text.slice(b + END.length);
-    if (next !== text) updates[rel] = next;
-  }
-  return updates;
+  return blockUpdates(ROOT, TARGETS, BEGIN, END, renderBlock(), 'deploy-version report');
 }
 
 function main(argv) {
-  const updates = computeUpdates();
-  const stale = Object.keys(updates);
-  if (argv.includes('--check')) {
-    if (stale.length) {
-      console.error('Deploy-version report copies differ from ' + CANONICAL + ': ' + stale.join(', ') +
-        '\nRun node tools/flow-harness-sync/sync-deploy-report.js');
-      return 1;
-    }
-    console.log('Deploy-version report: ' + TARGETS.length + ' copies match ' + CANONICAL + '.');
-    return 0;
-  }
-  stale.forEach((rel) => fs.writeFileSync(path.join(ROOT, rel), updates[rel]));
-  console.log(stale.length ? 'Updated ' + stale.join(', ') : 'All ' + TARGETS.length + ' copies already match.');
-  return 0;
+  return runBlockSync(argv, ROOT, TARGETS, computeUpdates(), CANONICAL, 'Deploy-version report',
+    'node tools/flow-harness-sync/sync-deploy-report.js');
 }
 
 if (require.main === module) process.exit(main(process.argv.slice(2)));

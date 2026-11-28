@@ -16,7 +16,7 @@ const { loadGasFiles } = require('../harness/gas-sandbox');
 
 const ROOT = path.join(__dirname, '..', '..');
 const KP = path.join(ROOT, 'kos-personal');
-const FILES = ['1_Config_And_Deploy.gs', '5_Error_And_Utilities.gs', '2_Ingestion_Sensors.gs', '6_Governance.gs',
+const FILES = ['1_Config_And_Deploy.gs', '5_Error_And_Utilities.gs', '31_SheetTimestamp.gs', '2_Ingestion_Sensors.gs', '6_Governance.gs',
   '12_StudioReturnHarvest.gs', '22_BriefingDocs.gs', '29_CogPersonasData.gs', '30_SmpReview.gs'].map((f) => path.join(KP, f));
 const EXPOSE = ['CFG', 'COG_PERSONAS', 'triggerSmpReview', 'runSmpReview', '_smrRows_',
   '_smrParseVerdict_', 'getSmpReviewStatus', 'checkSmpReviewBinding', 'checkSmpReviewLiveness',

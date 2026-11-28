@@ -28,7 +28,7 @@ is to run the same command without it, then commit what changed.
 | [`html-lint/`](./html-lint/check.js) | inline `<script>` syntax check | CI | `node tools/html-lint/check.js leader-hub/student-leader-hub.html` |
 | [`deploy-drift/`](./deploy-drift/) | is what's live actually what git expects? | its own workflow | `node tools/deploy-drift/check.js` |
 | [`watchdog/`](./watchdog/check.js) | scheduled-job watchdog | its own workflow | `node tools/watchdog/check.js` |
-| [`flow-harness-sync/`](./flow-harness-sync/) | cross-project sync of what must be identical | by hand; tests check it | `node tools/flow-harness-sync/sync-plausibility-phrases.js`, `sync-deploy-report.js` (`--check`) |
+| [`flow-harness-sync/`](./flow-harness-sync/) | cross-project sync of what must be identical | by hand; tests check it | `node tools/flow-harness-sync/sync-plausibility-phrases.js`, `sync-deploy-report.js`, `sync-sheet-timestamp.js` (`--check`) |
 | [`leaderhub-build/`](./leaderhub-build/) | assembles `student-leader-hub.html` | by hand; tests check it | `node tools/leaderhub-build/build.js` (`--check`) |
 | [`cas-ccps/`](./cas-ccps/), [`kos-personal/`](./kos-personal/), [`leader-hub/`](./leader-hub/) | the lesson, rubric, prompt, cartridge and dashboard generators | by hand; tests check each output | the generator itself, e.g. `node tools/cas-ccps/build-lesson-assignments.js` (`--check`) |
 | [`notebook-codebase/`](./notebook-codebase/build.js) | the repo as Gemini notebook sources | by hand | `node tools/notebook-codebase/build.js` |
@@ -40,8 +40,7 @@ What CI runs, in order, is `.github/workflows/gas-lint.yml`.
 
 ## [`tools/lib/`](./lib/) — what the tools share
 
-Structure audit 3.9 (2026-11-21): the tools had re-solved the same jobs in
-their own files. A new tool takes these from here instead of writing its own.
+Structure audit 3.9 (2026-11-21): the tools had re-solved the same jobs in their own files. A new tool takes these from here.
 
 - `zip.js`: the one zip reader (zip64, bounds-checked, a size cap, `ZipError`
   with a reason and never content) and the deterministic writer. Used by the
@@ -58,6 +57,7 @@ their own files. A new tool takes these from here instead of writing its own.
 - `declarations.js`: the lexer-based declaration finder (moved from
   `tests/harness/cut-declarations.js`, which re-exports it), so gas-lint's
   second-copy check reads function bodies the way the tests cut them.
+- `block-sync.js`: copying one canonical Apps Script block between BEGIN and END lines into several files (the deploy report, the timestamp parser).
 - `prompt-constants.js`: `escapeForTemplateLiteral` and
   `replaceTemplateConstant`, for every prompt generator (cas-ccps's and
   leader-hub's each had a copy). The replacement is passed as a function, so
@@ -105,7 +105,7 @@ similar per system, not genuinely identical, stays separate. Second
 instance (2026-11-21, structure audit 3.8): `sync-deploy-report.js` copies
 `shared/deploy-report/deploy-version-report.js`, the deploy-version report
 and its permission check, into cas-ccps's 00, kos-personal's 17 and
-leader-hub's `DeployVersionReport.gs`.
+leader-hub's `DeployVersionReport.gs`. Third (Sprint 1.2): `sync-sheet-timestamp.js`, the Studio-aware timestamp parser, into cas-ccps's 00 and kos-personal's 31.
 
 ## [`tools/coverage-gaps/`](./coverage-gaps/) — scheduled functions with zero test coverage
 

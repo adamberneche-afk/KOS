@@ -21,7 +21,7 @@ const path = require('path');
 const { loadGasFiles } = require('../harness/gas-sandbox');
 
 const KP = path.join(__dirname, '..', '..', 'kos-personal');
-const FILES = ['1_Config_And_Deploy.gs', '5_Error_And_Utilities.gs', '4_Vector_Router.gs', '6_Governance.gs',
+const FILES = ['1_Config_And_Deploy.gs', '5_Error_And_Utilities.gs', '31_SheetTimestamp.gs', '4_Vector_Router.gs', '6_Governance.gs',
   '22_BriefingDocs.gs', '25_VectorDocs.gs', '11_Registrar_CogRelay.gs', '12_StudioReturnHarvest.gs',
   '24_RegistrarFlows.gs'].map((f) => path.join(KP, f));
 const EXPOSE = ['compileVectorDocs', 'compileVectorDocs_', 'checkVectorDocs', 'runRegistrarMicrobatch', 'CFG',

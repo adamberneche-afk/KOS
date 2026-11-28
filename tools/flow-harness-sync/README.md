@@ -121,6 +121,22 @@ project can have.
   `tools/deploy-drift/stamp.js` and by `run.js` at push, so that change
   belongs with the deploy path, not here.
 
+## Third instance: the sheet timestamp parser (code)
+
+Sprint 1.2 (2026-11-28). A Studio flow writes "Now." as text ("October 20,
+2026 at 3:29 AM EDT"), which `new Date()` reads as NaN. cas-ccps had a parser
+(`sheetTimestampMs_`) since 2026-10-21; kos-personal had none, so a
+harvested STUDIO_RETURN row with a text date was never pruned.
+
+- Canonical source: `shared/sheet-timestamp/sheet-timestamp.js`.
+- Generator: `sync-sheet-timestamp.js` replaces the block between its BEGIN
+  and END lines in cas-ccps `00_SharedConfig.js` and kos-personal
+  `31_SheetTimestamp.gs`. It and `sync-deploy-report.js` share
+  `tools/lib/block-sync.js`, the block-replacing half both had needed.
+- Tests: `tests/tools/sheet-timestamp-sync.test.js` (the copies match; no
+  parser outside the block) and `tests/kos-personal/sheet-timestamp.test.js`
+  (the text form, pruning).
+
 ## Adding a new managed constant to an existing sync script
 
 Add the value to the canonical JSON, add a render call for it in the
