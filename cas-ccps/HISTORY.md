@@ -2048,3 +2048,27 @@ first: the `WarmUpReadingLevel` tab holds numbers only, with the basis
 warm-ups more than 2 grades above their student. Holding one back waits
 until those counts have been checked against the classroom, since a
 student's run-on sentences inflate the grade.
+
+## The Teacher Dashboard audit's quick wins, 2026-11-28
+
+The operator's external audit of the Teacher Dashboard (11-20 snapshot),
+checked claim by claim against the code on 11-27; its sound small items,
+in one PR:
+- **One name.** The page called itself "Assignment Dashboard" in its tab
+  and header and "Teacher Dashboard" everywhere else; now the second.
+- **Landmarks.** `lang="en"` (also set by script, in case HtmlService drops
+  the tag's own), the student list a `<main>`, and a skip link to it.
+- **One badge.** A row the pipeline holds (queued, being checked, couldn't
+  be checked, waiting for review) no longer also says "Not checked yet".
+- **A render error says so.** Student Context's loader caught server
+  failures only; an error while drawing the roster left the spinner. Now it
+  says what failed, with Try again.
+- **The vocabulary placeholder** was an English-class example ("irony");
+  now a marketing one.
+- **Turn-in notices in plain words.** They named `TURN_IN_CODE_COURSES`, a
+  setting the dashboard can't change; they now say it is a one-time setup
+  step.
+- **One source for today's lesson.** The readiness panel's "Pacing guide:"
+  label came from the PacingGuide tab while the lesson picker and warm-ups
+  follow LessonSchedule, so the two could disagree. It now reads "Today's
+  lesson" per course from LessonSchedule (`_spmScheduledLessonsLabel_`, 23).

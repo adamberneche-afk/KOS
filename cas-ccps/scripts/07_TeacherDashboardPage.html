@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Assignment Dashboard</title>
+<title>Teacher Dashboard</title>
 <style>
 /* ── RESET + BASE ── */
 /* FIXED (Say/Do Ledger cas-ccps finding #14): #80868b (used throughout
@@ -19,6 +19,7 @@ body{font-family:"Google Sans",Roboto,Arial,sans-serif;background:#f8f9fa;color:
 
 /* ── HEADER ── */
 header{background:#1967d2;color:white;padding:16px 24px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.skip-link{position:absolute;left:-9999px;top:8px;z-index:1000;background:#fff;color:#1557b0;padding:8px 12px;border-radius:4px;font-weight:600}.skip-link:focus{left:8px}
 header h1{font-size:18px;font-weight:500;flex:1}
 #refresh-btn{background:rgba(0,0,0,0.22);border:1px solid rgba(255,255,255,0.7);color:white;padding:7px 14px;border-radius:6px;cursor:pointer;font-size:13px;min-height:34px}
 /* The header's tool buttons (2026-10-22): they had no style at all, so they rendered as grey browser buttons 19px tall. */
@@ -288,9 +289,10 @@ footer{text-align:center;padding:16px;font-size:12px;color:var(--text-secondary)
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to the student list</a>
 
 <header>
-  <h1>📊 Assignment Dashboard</h1>
+  <h1>📊 Teacher Dashboard</h1>
   <!-- ── M2: New Lesson button ── -->
   <!-- Hidden until loadData() confirms M2_ENABLED — see the m2Enabled toggle below. -->
   <!-- Logs a lesson taught today; 📅 Lessons' "+ New lesson" drafts a new
@@ -355,7 +357,7 @@ footer{text-align:center;padding:16px;font-size:12px;color:var(--text-secondary)
 <div id="wait-strip" class="wait-strip" hidden></div>
 <div id="wait-strip-live" class="tic-sr" role="status" aria-live="polite"></div>
 <div id="loading" role="status" aria-live="polite"><div class="spinner"></div><p>Loading class data…</p></div>
-<div id="main" class="main" style="display:none"></div>
+<main id="main" class="main" tabindex="-1" style="display:none"></main>
 <!-- ── M4: Student Context view — shown instead of #main while active ── -->
 <div id="student-context-view" class="main" style="display:none"></div>
 <footer id="footer"></footer>
@@ -421,7 +423,7 @@ footer{text-align:center;padding:16px;font-size:12px;color:var(--text-secondary)
       <!-- Key vocabulary -->
       <div class="field">
         <label for="f-vocab">Key vocabulary</label>
-        <input type="text" id="f-vocab" placeholder="irony, dramatic irony, situational irony  (comma-separated, optional)">
+        <input type="text" id="f-vocab" placeholder="sponsorship, target market, brand loyalty  (comma-separated, optional)">
         <div class="hint">Separate terms with commas.</div>
       </div>
 
@@ -595,6 +597,7 @@ footer{text-align:center;padding:16px;font-size:12px;color:var(--text-secondary)
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
+if (document.documentElement) document.documentElement.lang = "en"; // HtmlService may not keep the tag's own lang
 // ── DASHBOARD ───────────────────────────────────────────────────────────────
 
 // ── renderWarmUpReadiness ────────────────────────────────────────────────
@@ -612,15 +615,11 @@ function renderWarmUpReadiness(r) {
   // Current unit
   const unitEl = document.getElementById("wr-unit");
   if (unitEl) unitEl.textContent = r.currentUnit
-    ? "Pacing guide: " + r.currentUnit
-    : "📅 No active unit";
+    ? "Today's lesson: " + r.currentUnit
+    : "📅 No lesson scheduled today";
 
-  // NEW (Say/Do Ledger cas-ccps finding #13): each stat below is now a
-  // clickable filter into the roster instead of a static number — see
-  // applyWrFilter()/clearWrFilter(). Made a real <button> (not just a
-  // styled span) whenever its count is > 0, so it's keyboard-reachable
-  // and reads as interactive, not just decorated text. (Until 2026-10-22
-  // the markup used spans, so no stat was ever wired: a test pins buttons.)
+  // Each stat with a count is a <button> filtering the roster to those
+  // students (applyWrFilter()/clearWrFilter()); a test pins the buttons.
   function wrButton(el, count, label, bucket) {
     if (!el) return;
     if (!count) { el.style.display = "none"; el.onclick = null; return; }
@@ -2138,12 +2137,12 @@ function renderTurnInPanel(focusTab) {
   }
   let h = '<p class="tic-intro">Students get a turn-in code by answering the question about their feedback, and paste it into the Canvas assignment. Here you can give a code yourself, open an assignment after its marking period, and check the codes students pasted in Canvas.</p>';
   if (!_tic.studentsSeeCodes) {
-    h += '<p class="tic-note">Students don’t see turn-in codes yet (the TURN_IN_CODE_COURSES setting is off). Everything here still works.</p>';
+    h += '<p class="tic-note">Students don’t see turn-in codes yet. Turning them on is a one-time setup step, not a dashboard setting. Everything here still works.</p>';
   } else if (_tic.switchOn && _tic.switchOn.length) {
-    h += '<p class="tic-note">Students see turn-in codes on: ' + esc(_tic.switchOn.join(", ")) + ' (the TURN_IN_CODE_COURSES setting, courses and lessons).</p>';
+    h += '<p class="tic-note">Students see turn-in codes on: ' + esc(_tic.switchOn.join(", ")) + '.</p>';
   }
   if (_tic.switchIgnored && _tic.switchIgnored.length) {
-    h += '<p class="tic-note">Ignored in the TURN_IN_CODE_COURSES setting (not a course or a lesson CAS knows): ' + esc(_tic.switchIgnored.join(", ")) + '.</p>';
+    h += '<p class="tic-note">The turn-in code setup names something CAS doesn’t know as a course or lesson, so it is skipped: ' + esc(_tic.switchIgnored.join(", ")) + '.</p>';
   }
   h += '<div class="tic-tabs" role="tablist" aria-label="Turn-in codes">';
   TIC_TABS.forEach(function (t) {
@@ -3352,7 +3351,7 @@ If you expect to see students here:
           ${reviewNextStep}
           ${s.flagReason ? `<div class="flag-reason" style="font-size:13px;color:#b3261e;margin-top:4px">${esc(s.flagReason)}</div>` : ""}
         </div>
-        <div class="badges"><div class="status-badge ${EVAL_BADGE[s.evalState] || 'badge-unknown'}">${esc(EVAL_LABEL[s.evalState] || s.evalState)}</div>${pipelineBadge}</div>
+        <div class="badges">${pipelineBadge && s.evalState === "NOT_CHECKED" ? "" : `<div class="status-badge ${EVAL_BADGE[s.evalState] || 'badge-unknown'}">${esc(EVAL_LABEL[s.evalState] || s.evalState)}</div>`}${pipelineBadge}</div>
       </div>`;
     });
     html += "</div>";
@@ -3436,7 +3435,10 @@ function showStudentContext() {
         view.innerHTML = '<p style="color:#b3261e;padding:24px;">' + esc(result.error) + '</p>';
         return;
       }
-      renderTeacherRoster(result);
+      try { renderTeacherRoster(result); } catch (e) {
+        view.innerHTML = '<p role="alert" style="color:#b3261e;padding:24px;">The roster loaded but couldn’t be shown: ' + esc(e.message || e) +
+          ' <button type="button" onclick="showStudentContext()">Try again</button></p>';
+      }
     })
     .withFailureHandler(function(e) {
       view.innerHTML = '<p style="color:#b3261e;padding:24px;">Could not load roster: ' + esc(e.message || e) + '</p>';
@@ -3457,10 +3459,7 @@ function renderTeacherRoster(result) {
   let html = '<button type="button" class="wr-stat" id="context-back-btn" onclick="backToDashboard()" style="margin-bottom:12px">← Back to dashboard</button>';
   html += '<h2 style="font-size:16px;margin-bottom:12px;">Student Context — Full Roster</h2>';
   html += '<p style="font-size:12px;color:var(--text-secondary);margin-bottom:4px;">Generated ' + esc(result.generatedAt) + ' · Updates weekly via time trigger, not live.</p>';
-  // NEW (Say/Do Ledger cas-ccps finding #10): in-context payoff caption,
-  // same convention used elsewhere in this file — this roster is the
-  // aggregated view of every student doc's context (lesson history,
-  // evaluation/warm-up activity), not just a read-only listing.
+  // What this roster feeds, said where the teacher looks.
   html += '<p style="font-size:12px;color:#1557b0;margin-bottom:16px;">💡 This feeds every student’s warm-up personalization and shadow-profile confidence — the more Lesson Context logged, the richer this gets.</p>';
   _scData = result;
   const people = _pickerPeople(result.roster.map(s => ({ key: String(s.email).toLowerCase(), name: s.name })), _scCourse);
@@ -3471,11 +3470,7 @@ function renderTeacherRoster(result) {
     html += '<p style="color:var(--text-secondary);">No student docs yet. They are created automatically the first week a student has a completed assignment or warm-up response.</p>';
   } else {
     result.roster.filter(s => shownKeys.has(String(s.email).toLowerCase())).forEach(function(s) {
-      // FIXED (Say/Do Ledger cas-ccps finding #15): was a bare color-only
-      // dot (green/gray) with no text label — reuses the same
-      // .status-badge/.badge-* text+color convention every other status
-      // indicator on this dashboard already uses, instead of a second,
-      // bespoke color-only pattern.
+      // A text badge, not a color-only dot (the page's .status-badge convention).
       const activityBadge = s.hasRecentActivity
         ? '<span class="status-badge badge-compliant">Active</span>'
         : '<span class="status-badge badge-not-started">No recent activity</span>';
