@@ -1476,9 +1476,9 @@ function computeSuggestion_(counts) {
 //
 // Primary and secondary come from each assignment's milestones (the
 // operator's decision, 2026-11-01): milestone 1's competency is the
-// assignment's primary, milestones 2 and 3 its secondaries, as every
-// assignment's definition of done says. A competency's linked secondaries
-// are the secondaries of every assignment where it is the primary. This
+// assignment's primary, milestones 2, 3 and 4 its secondaries. A
+// competency's linked secondaries are the secondaries of every assignment
+// where it is the primary. This
 // replaced 30b's LessonPrimarySecondary tab and an evidence_role column,
 // neither of which was ever made or written.
 // ---------------------------------------------------------------------------
@@ -1526,8 +1526,8 @@ function scrRetryRoles_(ss, cfg) {
         tm.getDataRange().getValues().slice(1).forEach(function (row) {
           const assignmentId = String(row[TM.CONFIG_ID] || "").trim();
           const primary = String(row[TM.MILESTONE_1_COMPETENCY_ID] || "").trim();
-          if (!assignmentId || !primary) return; // secondaries: milestones 2 and 3 (4 has never counted)
-          const secondaries = [row[TM.MILESTONE_2_COMPETENCY_ID], row[TM.MILESTONE_3_COMPETENCY_ID]].map(function (x) { return String(x || "").trim(); })
+          if (!assignmentId || !primary) return;
+          const secondaries = [row[TM.MILESTONE_2_COMPETENCY_ID], row[TM.MILESTONE_3_COMPETENCY_ID], row[TM.MILESTONE_4_COMPETENCY_ID]].map(function (x) { return String(x || "").trim(); })
             .filter(function (x) { return x && x !== primary; });
           byAssignment[assignmentId] = { primary: primary, secondaries: secondaries };
           const list = out.linked[primary] = out.linked[primary] || [];

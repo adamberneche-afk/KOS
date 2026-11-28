@@ -2164,3 +2164,13 @@ beside `TM`'s names; 52's roster import read the Ledger by number beside
 secondaries stay milestones 2 and 3: milestone 4 has never counted, which
 the code now says (the operator's call whether it should). 02's TeacherMatrix
 block still reads by number; it moves when 02 is next edited.
+
+## Milestone 4 counts in the SCR retry, 2026-11-28
+
+The operator's answer to Sprint 1.3's question: milestone 4 counts.
+`scrRetryRoles_` (00) now takes milestones 2, 3 and 4 as an assignment's
+secondaries, so a rating of 3 or 4 can be re-rated on milestone-4 evidence
+too. In the repo's data, 27 of 36 unit assignments carry a milestone-4
+competency set, none equal to milestone 1's; lessons carry none, so they
+are unchanged. Flow 2's harvest already recorded milestones 1–4. The
+Teacher Dashboard's explanation says "milestones 2–4". A test holds it.
