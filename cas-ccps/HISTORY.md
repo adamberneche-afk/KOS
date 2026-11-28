@@ -2209,3 +2209,17 @@ Apps Script's sandboxed frame, where a browser shows this question only
 if the frame allows dialogs and the student has interacted with it; that
 can't be seen from the repo, so the operator checks it live after the
 push. If it doesn't show, the guard does nothing and costs nothing.
+
+## Last week's parent report, 2026-11-28
+
+Sprint 2.4 (UX-012, reduced). A week whose report the teacher didn't
+copy in time had no way back: the dashboard built only the current week.
+A student's page now has "Last week's report" under this week's: 36b asks
+36 for the week a week ago, and the card (36c) shows it the way this
+week's shows, with its stages and confirmed ratings as they stand today.
+Copying it logs the copy under last week in ParentReportLog, at the time
+of the copy (`recordParentReportCopied` takes `copied.at`). Building it
+showed a gap: 29's `getWeeklyAssignments_` had a start and no end, so a
+past week's report would have listed this week's work too; it now takes
+`windowEnd`, which 36 always passes. Both 07 files stay at their budgets
+(the card is an include, like 82).

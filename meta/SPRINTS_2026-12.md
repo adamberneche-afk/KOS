@@ -33,7 +33,7 @@ the two student domains (2.3); run `checkCasServerSignIn()` (parked list).
 | 2.1 | **Word count on the warm-up answer box** | UX-006 (the revision dropped it wrongly) | Done: the answer box counts words live against the rubric's 30, as the reply box counts against 10; 13's page is three lines shorter. | — |
 | 2.2 | **Don't lose unsaved writing** | UX-005 (guard only) | Built: leaving asks first while a warm-up answer, reply or reflection holds typed, unsaved text. No browser storage. Whether the browser shows the question inside Apps Script's frame can only be seen live: the operator checks it after the push. | Live check |
 | 2.3 | **Student domains** | UX-001 | Stale "7 digits @ccpsnet" comments (36, 15b) and the RTP's mail exclusion, which covers only the mail domain. Code is already config-driven. | The two domains (1's operator step) |
-| 2.4 | **Last week's parent report** | UX-012 (reduced) | Build last week's report when it wasn't copied (`_weekWindow_` takes a date). The "what to do this week" block already exists; the recipient stays blank by design. | — |
+| 2.4 | **Last week's parent report** | UX-012 (reduced) | Done: a student's page builds last week's report on request (36b, 36c) and logs its copy under last week. A past week's report now stops at that week's Sunday (29's `windowEnd`). The recipient stays blank by design. | — |
 
 **Operator, this sprint:** `reportWarmUpReadingLevel()` about 12-12 and
 the regenerate decision; decisions A, B (3.2) and the retry-preview home

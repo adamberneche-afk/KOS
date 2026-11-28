@@ -684,3 +684,50 @@ test('an item is named by its lesson, not the Ledger\'s course name; a legacy ro
   ], [], { start: new D(), end: new D() }, { titles: { 'CAS-8175-L05': 'Sponsorship Revenue' }, assignmentOf: { W1: 'CAS-8175-L05' } });
   assert.deepEqual(built.thisWeek.map((i) => i.label), ['Sponsorship Revenue', 'Legacy unit', 'Coursework']);
 });
+
+// ── Last week's report (36b, Sprint 2.4) ─────────────────────────────────
+
+test("last week's report: built for the week before this one, and its copy is logged under that week at the copy's time", () => {
+  const TEACHER = 'teacher@example.com'; // the sandbox's signed-in user, so the dashboard gate passes
+  const { exported, sandbox } = loadGasFiles(PATHS.concat([path.join(SCRIPTS, '07_TeacherDashboard.js'), path.join(SCRIPTS, '36b_LastWeekParentReport.js')]),
+    ['getLastWeekParentReport', 'teacherCopiedLastWeekParentReport', 'lastWeekRef_', '_weekWindow_']);
+  const D = sandbox.Date;
+  const lastWeekTs = new D(Date.now() - 7 * 86400000);
+  const thisWeekTs = new D(Date.now());
+  const fx = setUpFixture(sandbox, exported, {
+    teacherEmail: TEACHER,
+    ledgerRows: [
+      (sb) => ledgerRow(sb, { timestamp: lastWeekTs, googleId: '1234567@ccpsnet.net', name: 'Alice Smith', teacherEmail: TEACHER, configId: 'CFG-LAST' }),
+      (sb) => ledgerRow(sb, { timestamp: thisWeekTs, googleId: '1234567@ccpsnet.net', name: 'Alice Smith', teacherEmail: TEACHER, configId: 'CFG-NOW' }),
+    ],
+  });
+  const lastWeek = exported._weekWindow_(exported.lastWeekRef_(new D()));
+  const thisWeek = exported._weekWindow_(new D());
+  assert.equal(thisWeek.start.getTime() - lastWeek.start.getTime() > 6 * 86400000, true, 'the week before this one');
+
+  const res = exported.getLastWeekParentReport('1234567@ccpsnet.net');
+  assert.equal(res.success, true);
+  assert.equal(res.report.itemCount, 1, "only last week's assignment");
+  assert.match(res.report.subject, /Alice/);
+  assert.equal(res.report.copiedAt, '', 'not copied yet');
+
+  const before = Date.now();
+  const copied = exported.teacherCopiedLastWeekParentReport('1234567@ccpsnet.net', 'S last', 'T last');
+  assert.equal(copied.success, true);
+  const rows = fx.ss.getSheetByName('ParentReportLog').getDataRange().getValues();
+  assert.equal(rows.length, 2);
+  assert.equal(rows[1][3].getTime(), lastWeek.start.getTime(), "logged under last week");
+  assert.ok(rows[1][7].getTime() >= before, 'copied_at is the copy time, not a day last week');
+  assert.deepEqual([rows[1][12], rows[1][13]], ['S last', 'T last']);
+  assert.notEqual(exported.getLastWeekParentReport('1234567@ccpsnet.net').report.copiedAt, '', 'and now shows as copied');
+});
+
+test("last week's report: another signed-in user gets nothing", () => {
+  const session = { getActiveUser() { return { getEmail() { return 'someone@ccpsnet.net'; } }; },
+    getEffectiveUser() { return { getEmail() { return 'teacher@example.com'; } }; }, getScriptTimeZone() { return 'America/New_York'; } };
+  const { exported, sandbox } = loadGasFiles(PATHS.concat([path.join(SCRIPTS, '07_TeacherDashboard.js'), path.join(SCRIPTS, '36b_LastWeekParentReport.js')]),
+    ['getLastWeekParentReport', 'teacherCopiedLastWeekParentReport'], { Session: session });
+  setUpFixture(sandbox, {}, { teacherEmail: 'teacher@example.com' });
+  assert.equal(exported.getLastWeekParentReport('1234567@ccpsnet.net').success, false);
+  assert.equal(exported.teacherCopiedLastWeekParentReport('1234567@ccpsnet.net', 's', 't').success, false);
+});
