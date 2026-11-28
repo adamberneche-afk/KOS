@@ -363,6 +363,7 @@ let _submitMsgs = {};
 let _reflect = {};
 const REFLECT_MIN_WORDS = <?!= REFLECTION_MIN_WORDS ?>;
 const EC_MIN_WORDS = <?!= DASH_EC_MIN_WORDS ?>;
+const WU_FULL_WORDS = 30; // 25's rubric: full length points at 30+ words
 
 // ── Demo mode (13's "Demo mode"): set by the server, never by the page ──
 // The demo page asks the server for one thing, getDemoDashboardData (the
@@ -1675,9 +1676,7 @@ function _wuBox(kind, w, saved, label, rows) {
     '<textarea id="wu-' + kind + '-' + esc(w.queueId) + '" class="wu-text" rows="' + rows + '" data-key="' + esc(key) + '" oninput="wuDraft(this)">' + esc(value || "") + '</textarea>' +
     '<div class="card-actions"><button class="submit-btn" data-kind="' + kind + '" data-queue="' + esc(w.queueId) + '" onclick="saveWarmUp(this)">' +
     (kind === "answer" ? (saved ? "Update answer" : "Save answer") : (saved ? "Update reply" : "Save reply")) + '</button></div>' +
-    (kind === "reply"
-      ? '<div id="wu-n-' + esc(w.queueId) + '" class="wu-note">' + _wuReplyCount(value) + '</div>'
-      : '') +
+    '<div id="wu-n-' + kind + '-' + esc(w.queueId) + '" class="wu-note" aria-live="polite">' + _wuCount(kind, value) + '</div>' +
     '<div id="wu-msg-' + kind + '-' + esc(w.queueId) + '" class="submit-msg ' + (msg ? (msg.ok ? "ok" : "err") : "") + '" role="status">' + (msg ? esc(msg.text) : "") + '</div>';
 }
 
@@ -1714,7 +1713,7 @@ function _wuPrevious(w, label) {
       '<span class="wu-parts">Length ' + esc(w.score.length) + '/' + esc(w.score.lengthMax) +
       ' · Grammar ' + esc(w.score.grammar) + '/' + esc(w.score.grammarMax) +
       ' · Engagement ' + esc(w.score.engagement) + '/' + esc(w.score.engagementMax) +
-      ' (30+ words for full length)</span></div>';
+      ' (' + WU_FULL_WORDS + '+ words for full length)</span></div>';
   }
   if (w.feedback) h += '<div class="wu-feedback">' + esc(w.feedback) + '</div>';
   if (!w.textBox) h += _wuOpenLink(w);
@@ -1753,18 +1752,16 @@ function wuWords(text) {
   return t ? t.split(/\s+/).length : 0;
 }
 
-function _wuReplyCount(text) {
-  const n = wuWords(text);
-  return n >= EC_MIN_WORDS ? n + " words ✓" : n + " of " + EC_MIN_WORDS + " words needed for extra credit";
+function _wuCount(kind, text) {
+  const n = wuWords(text), min = kind === "reply" ? EC_MIN_WORDS : WU_FULL_WORDS;
+  return n >= min ? n + " words ✓" : n + " of " + min + (kind === "reply" ? " words needed for extra credit" : " words for full length points");
 }
 
 function wuDraft(el) {
   const key = el.getAttribute("data-key");
   _wuDrafts[key] = el.value;
-  if (key.indexOf("reply:") === 0) {
-    const n = document.getElementById("wu-n-" + key.slice(6));
-    if (n) n.textContent = _wuReplyCount(el.value);
-  }
+  const n = document.getElementById("wu-n-" + key.replace(":", "-"));
+  if (n) n.textContent = _wuCount(key.split(":")[0], el.value);
 }
 
 function saveWarmUp(btn) {
