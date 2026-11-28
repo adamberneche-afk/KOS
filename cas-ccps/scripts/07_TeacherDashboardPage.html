@@ -31,15 +31,21 @@ header button:not([role="menuitem"]):focus-visible,header select:focus-visible{o
 #more-menu [role="menuitem"] span[aria-hidden]{width:20px;text-align:center}
 #more-menu [role="menuitem"]:hover,#more-menu [role="menuitem"]:focus{background:#e8f0fe;color:#1557b0;outline:none}
 #more-menu [role="menuitem"]:focus-visible{outline:2px solid #1557b0;outline-offset:-2px}
-/* Touch screens (2026-11-07): the header's buttons and menus at least 44px
-   tall. !important because #refresh-btn and others set their own height.
-   It covers the More ▾ items too (#385). */
-@media (pointer: coarse){header button,header select,header [role="menuitem"]{min-height:44px !important}}
-/* Phones: the title on its own line, the tools tighter under it. */
+/* Touch screens and phones: every control at least 44px tall (WCAG 2.5.5);
+   !important because #refresh-btn and others set their own height. */
+@media (pointer: coarse), (max-width:600px){
+  header button,header select,header [role="menuitem"],.main select,.wr-stat,.name-link,.doc-link,.student-row button,.skip-link{min-height:44px !important}
+  .name-link,.doc-link,.wr-stat{display:inline-flex;align-items:center}
+}
+/* Phones: the title on its own line; the summary cards one row that scrolls sideways. */
 @media (max-width:600px){
   header{padding:10px 12px;gap:8px}
   header h1{flex:1 0 100%;font-size:17px}
   header button:not([role="menuitem"]){padding-left:10px !important;padding-right:10px !important}
+  .main .summary-grid{display:flex;overflow-x:auto;gap:8px;margin-bottom:16px}
+  .main .summary-card{flex:0 0 96px;padding:10px 6px}
+  #warmup-readiness-panel{gap:4px 16px !important;padding:8px 12px !important}
+  .main .summary-card .count{font-size:22px}
 }
 #term-filter option{color:#202124;background:#fff}
 #refresh-btn:hover{background:rgba(0,0,0,0.35)}
@@ -59,6 +65,7 @@ header button:not([role="menuitem"]):focus-visible,header select:focus-visible{o
 .main{padding:20px 24px}
 /* Who is waiting, and is the checker answering (2026-11-14) */
 .wait-strip{background:#fff;border-bottom:1px solid #e8eaed;padding:10px 24px;font-size:13.5px;display:flex;flex-wrap:wrap;gap:6px 24px;align-items:flex-start}
+.wait-strip:empty{display:none}
 .ws-lights{display:flex;gap:16px;flex-wrap:wrap}
 .ws-light{display:inline-flex;align-items:center;gap:6px}
 .ws-dot{width:12px;height:12px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.25)}
@@ -75,11 +82,7 @@ header button:not([role="menuitem"]):focus-visible,header select:focus-visible{o
 .summary-card .label{font-size:12px;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.5px}
 .card-compliant .count{color:#137333}.card-pending .count{color:#b45f06}
 .card-flagged .count{color:#b3261e}.card-total .count{color:#1557b0}
-/* NEW (Say/Do Ledger cas-ccps finding #1): Pending Review is a distinct
-   color (purple, matching .badge-evaluated's family) from both the
-   "in progress" (amber) and "needs attention" (red) cards — it isn't
-   trouble, it's a fast, deliberate step the teacher takes. Clickable, like
-   the warm-up-readiness stats already are — see .card-pending-review:hover. */
+/* Pending Review is purple: a quick, deliberate step, not trouble (amber, red). */
 .card-pending-review .count{color:#7627bb}
 .card-passed .count{color:#137333}.card-passed-before .count{color:#00796b}
 .card-not-passing .count{color:#b45f06}.card-not-checked .count{color:#5f6368}
@@ -366,11 +369,7 @@ footer{text-align:center;padding:16px;font-size:12px;color:var(--text-secondary)
 
     <div class="modal-body">
       <div class="form-error" id="form-error" role="alert" aria-live="assertive"></div>
-      <!-- NEW (Say/Do Ledger cas-ccps finding #8): in-modal payoff banner —
-           populated in openModal() from the already-loaded dashboard's
-           warm-up readiness data (no extra round-trip). Hidden entirely if
-           that data isn't available yet (M2 not enabled, or dashboard hasn't
-           loaded) rather than showing a confusing placeholder. -->
+      <!-- Filled by openModal() from the loaded readiness data; hidden until there is some. -->
       <div id="lesson-payoff-hint" role="status" aria-live="polite" style="display:none;background:#e8f0fe;color:#1557b0;padding:10px 14px;border-radius:6px;font-size:13px;margin-bottom:16px"></div>
       <div id="draft-stale-hint" role="status" aria-live="polite" style="display:none;background:#e8f0fe;color:#1557b0;padding:10px 14px;border-radius:6px;font-size:13px;margin-bottom:16px"></div>
 
@@ -381,14 +380,7 @@ footer{text-align:center;padding:16px;font-size:12px;color:var(--text-secondary)
           <input type="date" id="f-date" aria-required="true">
         </div>
         <div class="field">
-          <!-- FIXED (Say/Do Ledger cas-ccps finding #8): logging the exact
-               same lesson for 3 periods used to mean filling out this whole
-               form 3 separate times. A teacher can now enter several periods
-               at once here (comma-separated) and submitLesson() below fires
-               one submission per period automatically — same underlying
-               data model as before (one LessonContext row per period), just
-               without re-typing the objective/activity/vocabulary/
-               competencies 3 times. -->
+          <!-- Several periods at once (comma-separated): submitLesson() sends one LessonContext row per period. -->
           <label for="f-period">Period(s) / class</label>
           <input type="text" id="f-period" placeholder="e.g. Period 3, or Period 1, Period 3, Period 5  (optional)">
           <div class="hint">Teaching the same lesson to several periods today? List them separated by commas — one lesson log is created for each.</div>
@@ -441,11 +433,7 @@ footer{text-align:center;padding:16px;font-size:12px;color:var(--text-secondary)
           <!-- Course tabs injected here by loadCompetencies() -->
         </div>
         <div class="hint" id="comp-hint" style="margin-top:6px"></div>
-        <!-- NEW (Say/Do Ledger cas-ccps finding #10): in-context payoff
-             caption, same convention as the warm-up readiness panel's
-             wrNextStep captions (💡, blue, 12px, margin-top:4px) — this
-             checklist is what feeds SCR competency evidence and the warm-up
-             readiness signal, not a form field with no visible purpose. -->
+        <!-- What the checklist feeds, said where the teacher fills it. -->
         <div style="font-size:12px;color:#1557b0;margin-top:4px">💡 Checking these off is what lets the system connect this lesson to a student's competency record and personalized warm-up readiness.</div>
       </div>
     </div>

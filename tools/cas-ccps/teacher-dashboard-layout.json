@@ -1,5 +1,5 @@
 {
   "_comment": "The Teacher Dashboard's measured layout (tools/cas-ccps/render-teacher-dashboard.js, on its fixture class). A ratchet: tests/cas-ccps/teacher-dashboard-layout.test.js fails when a measurement gets worse than this, and a change that improves one lowers its number here. firstRowTop allows FONT_SLACK_PX for fonts that differ between machines.",
-  "desktop": { "overflowPx": 0, "firstRowTop": 560 },
-  "phone": { "overflowPx": 0, "firstRowTop": 1209, "smallTargets": 46 }
+  "desktop": { "overflowPx": 0, "firstRowTop": 548 },
+  "phone": { "overflowPx": 0, "firstRowTop": 843, "smallTargets": 0 }
 }
