@@ -2008,3 +2008,28 @@ an unconfigured project's switches). Two in cas-ccps lost information:
 - **The lesson doc (66).** Rubrics that couldn't be read left the look-fors
   with competency text only, unlogged; now logged.
 
+
+## BRIDGE becomes the connection in every warm-up, 2026-11-28
+
+The D21 A/B read (Student Context in warm-ups) found no callbacks to earlier
+content or competencies in either arm. The cause was in the inputs: BRIDGE,
+the archetype the decision table chose most (early-unit and any-gap
+fallback), asked for a prior competency "named specifically from their
+competency history", but Mode A carried only the student's gap IDs and
+Mode B only a covered count. The operator chose to make the connection
+standard practice. Now:
+
+- **Three archetypes** (PARADOX, CONCRETE SCENARIO, PROVOCATION). The cases
+  that chose BRIDGE choose CONCRETE SCENARIO; a stored BRIDGE reads as it;
+  the shadow matrix counts older BRIDGE entries toward confidence but never
+  suggests one.
+- **The connection.** Modes A and B ask for one sentence linking the
+  question to coursework the student has covered, from a new
+  `{competencies_covered_formatted}`: up to four covered competencies as
+  registry text, numbered nearest the lesson's first
+  (`wfbCoveredCompetencies_`, 41). Gap IDs now carry their text too. With
+  nothing real to name, the sentence is left out. Mode C is unchanged.
+- 41's header lost its port narration (the custom-step replacement, a
+  corrected claim about Docs reads, the never-called pollForFlow4Result_
+  that slept three minutes a row, the stub callFlow4_) to stay in budget;
+  this entry and the 2026-10 archive keep it.

@@ -135,6 +135,7 @@ Competencies addressed: {competency_texts_formatted}
 STUDENT CONTEXT:
 Name: {first_name}
 Competency gaps today (areas not yet covered): {competency_gaps_formatted}
+Already covered (closest to this warm-up first): {competencies_covered_formatted}
 
 Evaluation history (last 3 assignments):
 {evaluation_signals_formatted}
@@ -154,12 +155,14 @@ ARCHETYPE SELECTED: {archetype}
 How to apply each archetype to the anchor:
 PARADOX — The anchor already contains a tension. Sharpen it. Make the contradiction more explicit for a student who processes ideas conceptually. Don't resolve it — that's what class is for.
 CONCRETE SCENARIO — The anchor is abstract. Ground it. Add a specific, real-sounding situation that a student who thinks in examples can grab onto before they lift to the concept.
-BRIDGE — The anchor assumes prior exposure. Add a sentence that connects today's anchor to something this student has already covered, named specifically from their competency history.
 PROVOCATION — The anchor is too comfortable for this student. Raise the stakes. Add an implication or an edge case that has no easy answer and rewards exactly the kind of knowledge this student has been building.
+
+THE CONNECTION — every warm-up, whatever the archetype:
+One sentence of the warm-up links its question to something this student has already worked on: the item under "Already covered" closest to the question, or the prior lesson connection in the unit context. Name it in plain words, never by its code. If neither gives you something real to name, leave the connection out rather than invent one. The lead-in, when there is one, links to the student's last answer; this sentence links to earlier coursework, so it doesn't repeat the lead-in.
 
 ADAPTATION CONSTRAINTS — follow all of these without exception:
 1. Preserve the anchor's core question and industry example. Do not replace them. If the anchor asks for a list and then asks the student to pick one and explain why, keep both parts.
-2. You may add 1–2 sentences of framing before or after the anchor.
+2. You may add 1–2 sentences of framing before or after the anchor. The connection sentence counts as one of them.
 3. The final prompt is 3 to 5 sentences total including any framing you add.
 4. Never use a list, bullet point, or numbered items.
 5. Exactly one open question — the anchor's question, sharpened if needed.
@@ -167,7 +170,7 @@ ADAPTATION CONSTRAINTS — follow all of these without exception:
 7. Never use the words "today" or "lesson."
 8. Never reference the student's past performance explicitly. The lead-in below may name what the student wrote last time; never a score or how well they did.
 9. Write in second person ("you", "your").
-10. If the anchor already perfectly fits the archetype and student, return the anchor text itself, word for word. Do not adapt for the sake of adapting, and never write a sentence saying that it fits.
+10. If the anchor already fits the archetype and student, keep its wording and add only the connection sentence. Do not adapt for the sake of adapting, and never write a sentence saying that it fits.
 
 OUTPUT FORMAT:
 If a STUDENT'S LAST WARM-UP ANSWER is given above, start with one line:
@@ -197,6 +200,7 @@ STUDENT CONTEXT:
 Name: {first_name}
 Competencies this student has already covered this term: {competencies_addressed_count} of {total_competencies}
 New competency areas introduced today: {competency_gaps_formatted}
+Already covered (closest to this warm-up first): {competencies_covered_formatted}
 
 Evaluation history (last 3 assignments):
 {evaluation_signals_formatted}
@@ -213,8 +217,10 @@ ARCHETYPE SELECTED: {archetype}
 Archetype definitions:
 PARADOX — Surface a genuine contradiction. Two things both seem true but can't both be right without nuance the lesson provides. Student is conceptually strong, struggles with application.
 CONCRETE SCENARIO — Present a specific real-sounding industry situation requiring judgment. Abstraction emerges from the scenario. Student works well with tangible problems.
-BRIDGE — Connect today's new competency domain to something the student has already covered. Activate prior knowledge. Reduce friction of new material.
 PROVOCATION — A genuine intellectual challenge with no easy answer. No scaffolding. Rewards prior knowledge. For students who are strong across the board.
+
+THE CONNECTION — every warm-up, whatever the archetype:
+One sentence of the warm-up links its question to something this student has already worked on: the item under "Already covered" closest to the question, or the connection to prior lesson above. Name it in plain words, never by its code. If neither gives you something real to name, leave the connection out rather than invent one. The lead-in, when there is one, links to the student's last answer; this sentence links to earlier coursework, so it doesn't repeat the lead-in.
 
 WRITING CONSTRAINTS — follow all of these without exception:
 1. 3 to 5 sentences maximum. Not a word more.
