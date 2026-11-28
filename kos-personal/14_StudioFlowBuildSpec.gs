@@ -53,6 +53,7 @@ function syncStudioFlowBuildSpec() {
   _sfbsAppendReturnSurface_(rows);
   _sfbsAppendRegistrarFlows_(rows);
   _sfbsAppendVectorItemFlow_(rows);
+  _sfbsAppendCogReviewFlow_(rows);
 
   let sheet = ss.getSheetByName(SFBS_TAB);
   if (!sheet) sheet = ss.insertSheet(SFBS_TAB);
@@ -203,6 +204,33 @@ function _sfbsAppendVectorItemFlow_(rows) {
   });
 }
 
+// The Cog Review (30_SmpReview.gs): one input tab, one return tab, one run
+// per cog. Headers come from SMR_INPUT_HEADERS / SMR_RETURN_HEADERS.
+function _sfbsAppendCogReviewFlow_(rows) {
+  const f = 'Cog Review';
+  rows.push([f, 'trigger', SMR_INPUT_TAB, '', '', '30_SmpReview.gs',
+    'Name the flow "KOS - Cog Review". Trigger on Status = READY, the only condition (meta/FLOW_DOCTRINE.md ' +
+    'rule 14). One row is one cog: never batch rows into one run. triggerSmpReview() creates the tab with its headers.']);
+  SMR_INPUT_HEADERS.forEach(function (header, col) {
+    rows.push([f, 'read', SMR_INPUT_TAB, col + 1, header, '30_SmpReview.gs',
+      header === 'SourceText' ? 'The Gemini step\'s variable: @trigger.SourceText, the cog\'s persona, the draft and ' +
+        'the SMPs in force. No Drive or Docs step.' :
+      header === 'Review_ID' ? 'Carry it, unchanged, into the return row\'s Review_ID.' : '']);
+  });
+  rows.push([f, 'prompt', '', '', '', 'COG_REVIEW_PROMPT.md',
+    'Bind the Ask Gemini step\'s System Prompt as two chips back to back: the COG_REVIEW_SYSTEM_PROMPT ' +
+    'row\'s PromptText from the FlowPrompts tab (syncFlowPrompts()), then @trigger.SourceText. Nothing typed.']);
+  rows.push([f, 'trigger (write)', SMR_RETURN_TAB, '', '', 'the flow\'s own last step',
+    'Native "add row to sheet": NOT a trigger to build. runSmpReview() harvests it.']);
+  SMR_RETURN_HEADERS.forEach(function (header, col) {
+    rows.push([f, 'write', SMR_RETURN_TAB, col + 1, header,
+      col <= SMR_RET.OUTPUT_JSON ? 'the Flow' : 'runSmpReview(): leave EMPTY',
+      header === 'Review_ID' ? '@trigger.Review_ID, unchanged; checkSmpReviewBinding() checks it.' :
+      header === 'Output_JSON' ? 'The Ask Gemini step\'s output.' :
+      header === 'Returned_At' ? 'The run\'s date and time (not @trigger.Timestamp).' : '']);
+  });
+}
+
 // Column-index maps carry their own constant names (TIMESTAMP, PAYLOAD_UID,
 // ...), not the sheet's real header text — these translate one to the
 // other, derived from the same _getOrCreateSheet H-map headers
@@ -235,6 +263,7 @@ function checkStudioFlowBuildSpec() {
   _sfbsAppendReturnSurface_(expected);
   _sfbsAppendRegistrarFlows_(expected);
   _sfbsAppendVectorItemFlow_(expected);
+  _sfbsAppendCogReviewFlow_(expected);
 
   const actual = sheet.getDataRange().getValues();
   const keyOf = function (r) { return [r[0], r[1], r[2], r[3], r[4]].join('|'); };

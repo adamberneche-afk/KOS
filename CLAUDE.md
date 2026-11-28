@@ -173,6 +173,27 @@ text in the repo); a material one is also a Needs-you line. The daily
 primer reports what waits on whom and what's overdue; the weekly review
 carries the counts.
 
+## SMP register writes (decided 2026-11-28; in force once registered)
+
+Claude Code is the only writer of `SMP_REGISTER` once the rule's own SMP
+(expected SMP-021) is registered; until then this section describes the
+path that rule is going through. The steps and columns are in
+`meta/SMP_PROCESS.md`, "The review path". When a log's closeout carries
+`SMP DECISION: <Draft_ID> (council <Council_ID>): register`, write the
+change through the Sheets connector only if all of these hold:
+
+- an exchange in that log shows the operator approving it (not the RTP
+  alone);
+- the council reviewed the latest `SMP_DRAFTS` row for that `Draft_ID`;
+- its `SMP_REVIEWS` row says `COMPLETE` and `Halted` is `NO`;
+- `COG_REGISTRY` holds one verdict per cog for that council.
+
+Write only that change: a new row numbered one past the register's highest,
+or the named SMP's own cells, with the council and session date in
+`Notes`; never another row or tab. Report it in `KOS_CODE_REPLY`. A failed
+check, a halted review or a `NEEDS_ATTENTION` review goes to Needs you,
+unwritten. The Sunday run never writes the register.
+
 ## The logs as data about the RTP itself
 
 The logs also show how the RTP harness behaves

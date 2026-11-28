@@ -30,7 +30,9 @@
       "kos-personal/25_VectorDocs.gs",
       "kos-personal/26_WeeklyReview.gs",
       "kos-personal/27_FidelitySample.gs",
-      "kos-personal/28_GeminiBrief.gs"
+      "kos-personal/28_GeminiBrief.gs",
+      "kos-personal/29_CogPersonasData.gs",
+      "kos-personal/30_SmpReview.gs"
     ],
     "html": [
       "kos-personal/8_WebApp_UI.html"

@@ -20,6 +20,7 @@ const FILES = [
   path.join(KP, '14_StudioFlowBuildSpec.gs'),
   path.join(KP, '24_RegistrarFlows.gs'),
   path.join(KP, '25_VectorDocs.gs'),
+  path.join(KP, '30_SmpReview.gs'),
 ];
 
 const EXPOSE = [

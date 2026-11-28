@@ -63,11 +63,11 @@ function extractPromptBody(mdText) {
   return mdText.slice(startIdx, endIdx).trim();
 }
 
-test('syncFlowPrompts: writes a FlowPrompts tab with all six prompts', () => {
+test('syncFlowPrompts: writes a FlowPrompts tab with all seven prompts', () => {
   const { exported, sandbox } = load();
   indexSpreadsheet(exported, sandbox);
   const result = exported.syncFlowPrompts();
-  assert.equal(result.rows, 6); // + the Registrar's two (D14) and the Vector Item Labeler's
+  assert.equal(result.rows, 7); // + the Registrar's two (D14), the Vector Item Labeler's and the Cog Review's
 
   const ss = indexSpreadsheet(exported, sandbox);
   const sheet = ss.getSheetByName(exported.FP_TAB);

@@ -44,6 +44,7 @@ Next steps:
 - {action} (owner: {who}; by: {date or "unscheduled"})
 - DECISION (Claude Code): {build work the operator approved this session} (by: {date or "unscheduled"})
 - Proposed (Claude Code): {build work RTP suggests and the operator did not approve} (by: {date or "unscheduled"})
+- SMP DECISION: {Draft_ID} (council {Council_ID}): register — only when the operator approved a complete review that did not halt
 Code review:
 - {item from KOS_CODE_REPLY}: {agree | disagree}: {one sentence, with the source checked} — or "none"
 Alignment:
@@ -69,6 +70,10 @@ Alignment:
   `DECISION (Claude Code):` only for work the operator approved in this
   session; anything RTP suggested is `Proposed (Claude Code):`. Claude
   Code builds only the first; a Proposed item waits for the operator.
+- **An SMP change is registered only through `SMP DECISION:`.** Write the
+  line once the operator approved, in an exchange, a review `SMP_REVIEWS`
+  shows as COMPLETE and not halted, naming the draft and its council.
+  Claude Code checks both before it writes the register.
 - **Code review answers each Pushback or Needs-you item in Claude Code's
   reply once.** One round: anything still disputed goes to the operator,
   not to another round.

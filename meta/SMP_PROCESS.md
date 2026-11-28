@@ -16,6 +16,7 @@ had filed nine different proposals as "SMP-001").
 | **Full text**, when an SMP has more than its one-line rule | `01.3_SMP_PROPOSALS` in Drive, one Google Doc per SMP, named `SMP-NNN_TITLE` | The operator (or the KOS Project, when directed under SMP-018) |
 | **What the Project reads** | `KOS_SMP_REGISTER`, a Google Doc rewritten every morning from the tab by `generateBriefingDocs_()` (`kos-personal/22_BriefingDocs.gs`) | Apps Script only |
 | **Proposals not yet filed** | `Blackboard` tab, rows tagged `SMP-NEW`, status `STAGED_FOR_REVIEW` | The pipeline (`3_Queue_Processor.gs`), from session logs |
+| **Drafts under review** | `SMP_DRAFTS` tab (one row per draft; a revision is a new row) and `SMP_REVIEWS` (one row per review) in BRAIN_TRUST_INDEX | The RTP writes a draft under SMP-018; `30_SmpReview.gs` the rest |
 
 An SMP that isn't in `SMP_REGISTER` is not in force, whatever a session,
 persona doc or older document says. SMPs are **not** stored as files in the
@@ -52,6 +53,48 @@ by before), `Notes`. The header row is `CFG.SMP_REGISTER_HEADERS`
 
 To retire an SMP, set its status to `SUPERSEDED` (say by what in `Notes`)
 or `DROPPED`. Never reuse a number.
+
+## The review path (proposed 2026-11-28; in force once registered)
+
+The operator decided on 2026-11-28 that no register row is added by hand:
+every change to `SMP_REGISTER`, a new SMP, a changed rule, or a status or
+note change, is planned in the RTP, passes a Seven Bridges review, and is
+written by Claude Code. The rule is itself an SMP, so it takes force only
+once its own draft has passed this path and Claude Code has registered it
+(the next number, expected SMP-021). Until then the steps above stand.
+SMP-020 was the last row written the old way (2026-11-28, by Claude Code on
+the operator's direction).
+
+1. **Planned in the RTP.** The session plans the change. On the
+   operator's word (the SMP-018 gate) the RTP writes it as a row of
+   `SMP_DRAFTS`: `Draft_ID` (`SMP-NEW-<SHORT-NAME>` for a new SMP,
+   `SMP-0NN-<CHANGE>` for a change to one), `Title`, `Draft_Text` (what
+   changes, the rule as it would read, and for a status change what
+   supersedes it), `Written_At`; `Council_ID` left empty. A revision is a
+   new row with the same `Draft_ID`.
+2. **Reviewed by the cogs.** Within 10 minutes `runSmpReview()`
+   (`kos-personal/30_SmpReview.gs`) starts the review: a stimulus doc, the
+   `Council_ID` on the draft row, and one Studio run per cog
+   (`KOS - Cog Review`), each with only its own persona, the draft and the
+   SMPs in force. Verdicts reach `COG_REGISTRY`; `SMP_REVIEWS` says
+   `COMPLETE` with the count and whether it halted (3 or more FLAG or VETO,
+   SMP-002), or `NEEDS_ATTENTION` when a cog never answered properly.
+3. **Decided in the RTP.** In a later session the RTP reads the verdicts
+   with the operator, and the closeout carries
+   `SMP DECISION: <Draft_ID> (council <Council_ID>): register` once the
+   operator approves it in an exchange. A halted review is not registered:
+   the draft is revised (a new row, a new review) or dropped.
+4. **Registered by Claude Code.** Reading that log, Claude Code checks
+   the approving exchange, that the council reviewed the latest row for
+   that `Draft_ID`, that `SMP_REVIEWS` says `COMPLETE` and not halted, and
+   that `COG_REGISTRY` holds one verdict per cog. Then it writes only that
+   change: a new row with the next number from the register, or the named
+   SMP's own cells, with the council and session date in `Notes`, and
+   reports it in `KOS_CODE_REPLY`. Anything that fails a check goes to
+   Needs you, unwritten.
+
+Under this path the RTP no longer writes `SMP_REGISTER` (SMP-018 narrowed),
+and `nextSmpId()` goes (the PR that registers SMP-021 deletes it).
 
 ## The renumbering of 2026-10-12
 
