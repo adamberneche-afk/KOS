@@ -2100,3 +2100,13 @@ trigger" and "shadow-profile confidence", the lesson form's "SCR
 competency record", and the rating toast, which said "/5" on a scale where
 1 is highest and now prints the rating's words. SCR itself stays: it is
 Virginia's name for the Student Competency Record.
+
+## The "done for you" line, 2026-11-28
+
+The Teacher Dashboard audit's 13A: the dashboard never showed the work it
+saved. A line above the fragile-three card now says what the checkers did
+without the teacher in the latest week with any: pieces of feedback (with
+the usual minutes from submit), personalized warm-ups, and turn-in answers
+checked. It reads FlowMeasures, which 69b rewrites every night and which
+already leaves fixtures and canaries out of its job counts. `82_DoneForYou.js`
+and `82_DoneForYouLine.html`, new files for the 07 budgets as with 81.

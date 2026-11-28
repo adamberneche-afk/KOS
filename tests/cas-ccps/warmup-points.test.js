@@ -14,7 +14,7 @@ const { extractInlineScripts } = require('../../tools/html-lint/check.js');
 
 const S = (f) => path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', f);
 const FILES = ['00_SharedConfig.js', '00c_CentralLedgerShared.js', '00d_TeacherDashboardShared.js', '00e_StudentDashboardShared.js',
-  '80_WarmUpPoints.js', '07_TeacherDashboard.js', '80b_WarmUpPointsPanel.js', '81_FragileConcepts.js'].map(S);
+  '80_WarmUpPoints.js', '07_TeacherDashboard.js', '80b_WarmUpPointsPanel.js', '81_FragileConcepts.js', '82_DoneForYou.js'].map(S);
 const EXPOSE = ['warmUpPointsTally_', 'studentWarmUpPoints_', 'warmUpPointsPayload_', 'getWarmUpPoints', 'buildDashboardHtml_', 'LEDGER'];
 const TEACHER = 'teacher@example.com'; // the sandbox's default Session user
 const A = 'a@ccpsnet.net';

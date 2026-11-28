@@ -193,15 +193,9 @@ function _isAuthorizedTeacher_(cfg) {
     viewerEmail.toLowerCase() === cfg.teacherEmail.toLowerCase());
 }
 
-// FIXED (Say/Do Ledger cas-ccps finding #9): doGet() used to build and
-// send the exact same teacher-shaped HTML (dashboard stats, Lesson
-// Context modal, "+ New Lesson" button, term filter — none of it
-// meaningful or reachable for a student) to every caller, and relied on
-// the CLIENT discovering after the fact, via a failed server call, that
-// it should fall back to a different view. The identity check now
-// happens here, before any HTML is built, so a non-teacher caller never
-// has teacher-shaped markup built for them at all — just the small,
-// focused page their own role actually needs.
+// The identity check happens before any HTML is built: the teacher gets
+// the dashboard, anyone else only the small page their own role needs
+// (buildMyContextHtml_), never teacher-shaped markup.
 function doGet() {
   const cfg  = getConfig_();
   const html = _isAuthorizedTeacher_(cfg) ? buildDashboardHtml_(cfg) : buildMyContextHtml_();
@@ -2512,6 +2506,7 @@ function buildDashboardHtml_(cfg) {
     CLIENT_WORDS_JS: CLIENT_WORDS_JS,
     warmUpPointsPanel: warmUpPointsPanelHtml_(),
     fragileCard: fragileCardHtml_(),
+    doneForYouLine: doneForYouLineHtml_(),
     termsPanel: casTermsPanelHtml_("Terms used on this dashboard", "What each word and number means. The sheets and Studio flows use the system's own names (Flow 2, SCRSuggestions, LessonSchedule).", CAS_TEACHER_TERMS),
   });
 }

@@ -1,0 +1,21 @@
+<!-- "Done for you" (82_DoneForYou.js): what the checkers did without the
+     teacher in the latest week with any work. Counts only. -->
+<script>
+function renderDoneForYou(d) {
+  if (!d || !d.success || !d.week) return;
+  const parts = [];
+  if (d.feedback) parts.push(d.feedback + " piece" + (d.feedback === 1 ? "" : "s") + " of feedback" +
+    (d.medianMin ? " (usually " + d.medianMin + " minute" + (d.medianMin === 1 ? "" : "s") + " after submitting)" : ""));
+  if (d.warmups) parts.push(d.warmups + " personalized warm-up" + (d.warmups === 1 ? "" : "s"));
+  if (d.turnIns) parts.push(d.turnIns + " turn-in answer" + (d.turnIns === 1 ? "" : "s") + " checked");
+  if (!parts.length) return;
+  const when = d.week === "this" ? "this week" : d.week === "last" ? "last week" : "the week of " + d.week;
+  const line = document.createElement("p");
+  line.id = "done-for-you";
+  line.style.cssText = "margin:0;padding:8px 24px;background:#e8f5e9;border-bottom:1px solid #c8e6c9;font-size:13px;color:#1b5e20";
+  line.textContent = "✓ Done for you " + when + ": " + parts.join(", ") + ".";
+  const before = document.getElementById("fragile-card") || document.getElementById("main");
+  if (before && before.parentNode) before.parentNode.insertBefore(line, before);
+}
+google.script.run.withSuccessHandler(renderDoneForYou).getDoneForYou();
+</script>
