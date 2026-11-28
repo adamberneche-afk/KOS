@@ -28,7 +28,8 @@ kind Claude must not read. The sentinel lets the KOS Claude Project's
                                  rewrite KOS_FAMILY_SIGNAL ──▶ read by the KOS Claude Project
 ```
 
-**Family mail** is mail from a student (`@student.ccpsnet.net`), from an
+**Family mail** is mail from a student (their account, seven digits at
+`ccpsnet.net`, or the student mail domain if one is set), from an
 address in the sheet's `FamilyContacts` tab or the Central Ledger's
 `ParentReportLog`, a colleague's or Canvas's mail that names a rostered
 student, an outside sender naming a rostered student, or any reply in a
@@ -95,7 +96,7 @@ archive shows up at the next run, within 15 minutes (2026-11-08, L4).
 | `FamilyMailInput` tab | The redacted text, only until Gemini answers (or 48 hours from when it was first queued), then deleted. A row Studio drops is written again after 30 minutes, at most twice; the old row is marked `RETRIED`. |
 | `FamilyMailLog` tab | Message and thread IDs, course, period, category, urgency, the one-line ask, whether it needs a reply. No names, no text. Kept 30 days. |
 | `KOS_FAMILY_SIGNAL` doc, and so Claude | Course, period, source, category, ask, hours waiting, repeat-contact count. Sensitive categories (accommodation, health, discipline, family situation, safety) show none of those, only "sensitive" and the wait. |
-| The KOS Project's own mail search | Nothing labeled `KOS/Family`, nothing from `student.ccpsnet.net` or Canvas. |
+| The KOS Project's own mail search | Nothing labeled `KOS/Family`, nothing from `student.ccpsnet.net` or Canvas; a student account's mail skipped unopened. |
 | ntfy (safety pushes only) | "A family message needs you now. Open Gmail, label KOS/Family/Now." and a count. Nothing else. |
 
 The ask is withheld when it names a rostered student or the sender, uses a
@@ -107,10 +108,11 @@ labeled yet. After an outage, or on the first run, one scan reads at most
 300 messages (5 list pages, 2 minutes); it then leaves the scan mark
 (`FAMILY_SENTINEL_LAST_SCAN_AT`) where it was and records
 `FAMILY_SENTINEL_SCAN_PENDING` (two timestamps), and the next runs read new
-mail first, then the rest. The KOS Project still excludes `student.ccpsnet.net` and Canvas
-by sender, and is told to count, not read, anything else about a student.
-A Gmail filter can close the gap for students: `from:student.ccpsnet.net` →
-apply label `KOS/Family`.
+mail first, then the rest. The KOS Project still excludes Canvas by sender,
+skips a student account's mail (seven digits at `ccpsnet.net`) unopened,
+and is told to count, not read, anything else about a student. Gmail's
+search and filters can't match a seven-digit sender, so no filter closes
+that gap for student accounts.
 
 ## Safety
 

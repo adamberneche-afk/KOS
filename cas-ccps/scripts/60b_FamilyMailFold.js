@@ -3,7 +3,7 @@
 // BOUND TO: Family Mail Sentinel (cas-ccps:family-sentinel)
 // TRIGGERS: none.
 //
-// PURPOSE: Accent folding for the sentinel's name and keyword matching, and its Spanish safety terms.
+// PURPOSE: The sentinel's matching helpers: accent folding, its Spanish safety terms, and who counts as a student sender.
 //
 // 60's matchers compare lower-case a-z words. Without folding, an accented
 // letter was dropped: "José Peña" read as "jos", "pe", "a", so the redactor
@@ -36,3 +36,17 @@ const FMS_SAFETY_TERMS_ES = [
   "un cuchillo", "acoso", "acosado", "acosada", "lo molestan", "la molestan",
   "sobredosis", "se escapo", "huyo de casa",
 ];
+
+// Whether mail is from a student: a student account (STUDENT_ID_PATTERN at
+// STUDENT_EMAIL_DOMAIN, "1234567@ccpsnet.net"), or the student mail domain
+// when one is set (STUDENT_MAIL_DOMAIN). Checked before the staff domain,
+// which a student account shares.
+function _fmsIsStudentSender_(from) {
+  const p = schoolProfile_();
+  const f = String(from || "").trim().toLowerCase();
+  const at = f.lastIndexOf("@");
+  if (at < 1) return false;
+  const domain = f.slice(at + 1);
+  if (p.studentMailDomain && domain === p.studentMailDomain) return true;
+  return domain === p.studentEmailDomain && new RegExp("^(?:" + p.studentIdPattern + ")$").test(f.slice(0, at));
+}

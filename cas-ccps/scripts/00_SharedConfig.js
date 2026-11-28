@@ -483,8 +483,8 @@ function warmUpCourseCode_(courseName) {
 //   STUDENT_EMAIL_DOMAIN "ccpsnet.net": students' account domain.
 //   STUDENT_ID_PATTERN   "\\d{7}": a student account's part before the @, as
 //                        a regular expression (seven digits).
-//   STUDENT_MAIL_DOMAIN  "student.ccpsnet.net": the domain students' mail
-//                        comes from (the Family Mail Sentinel, 60).
+//   STUDENT_MAIL_DOMAIN  "student.ccpsnet.net": a separate student mail domain,
+//                        if any (60); a student account always counts.
 //   STAFF_MAIL_DOMAIN    "ccpsnet.net": the district's staff mail (60).
 //   EARLY_RELEASE_DAYS   the 2026-27 early-release dates, "yyyy-MM-dd,...".
 //   SCHOOL_DAYS_OFF      "" : extra weekdays without school, "yyyy-MM-dd,...",

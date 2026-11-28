@@ -35,7 +35,8 @@ when a value is unset:
   what a student account looks like (29's `_studentIdPattern_()`,
   `studentIdRegex_()`).
 - `STUDENT_MAIL_DOMAIN` and `STAFF_MAIL_DOMAIN`: the Family Mail Sentinel's
-  student and staff mail.
+  student and staff mail. A student account (`STUDENT_ID_PATTERN` at
+  `STUDENT_EMAIL_DOMAIN`) is student mail whatever these say.
 - `EARLY_RELEASE_DAYS`, `SCHOOL_DAYS_OFF` and `BELL_SCHEDULE` (JSON: class
   minutes per schedule, labels, and a rotation by weekday): the calendar.
   They feed `bellScheduleFor_()`, the lesson doc and agenda deck, the

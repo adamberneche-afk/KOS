@@ -50,8 +50,9 @@ the live Project runs the 2026-11-09 paste.
   calendar (school, Canvas due dates and a personal calendar if one is
   subscribed) and the mail that needs the operator. Mail can carry student
   information, so every mail search excludes the `KOS/Family` label,
-  `student.ccpsnet.net` and Canvas, and anything about a student that still
-  turns up is counted, never read or quoted.
+  `student.ccpsnet.net` and Canvas, a student account's mail (seven digits
+  at `ccpsnet.net`) is skipped unopened, and anything about a student that
+  still turns up is counted, never read or quoted.
 - **Student and parent mail, without the mail.** It is the most urgent mail,
   so `start` gives it first, from the `KOS_FAMILY_SIGNAL` doc: one line per
   thread waiting on the operator (course, period, category, a one-line ask,

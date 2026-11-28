@@ -89,7 +89,7 @@ shares each project's global scope.
 | `57_RetentionSchedule.js` | central-ledger |  | The one statement of how long each kind of student record is kept, and a read-only check that says, per record, how many rows are past it. |
 | `58_LessonRollout.js` | central-ledger |  | The nightly lesson rollout: releases, seeds and enrolls each lesson's student docs on schedule. |
 | `60_FamilyMailSentinel.js` | family-sentinel |  | Finds family mail in the inbox, labels it so Claude doesn't read it, and reports only how urgent it is. |
-| `60b_FamilyMailFold.js` | family-sentinel |  | Accent folding for the sentinel's name and keyword matching, and its Spanish safety terms. |
+| `60b_FamilyMailFold.js` | family-sentinel |  | The sentinel's matching helpers: accent folding, its Spanish safety terms, and who counts as a student sender. |
 | `61_FamilyMailPrompt.js` | family-sentinel | `generate-family-mail-prompt.js` | The Family Mail Sentinel's triage prompt (60). |
 | `62_DeployVersionMarker_FamilySentinel.js` | family-sentinel |  | The Family Mail Sentinel project's deploy-version marker: the commit it was last pushed from, reported by 00's _reportDeployVersion_. |
 | `63_DocHeader.js` | central-ledger, student-dashboard |  | The assignment doc's page header: who and what, a dashboard link, and the feedback line. |

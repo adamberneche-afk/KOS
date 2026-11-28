@@ -41,7 +41,7 @@
 // next run (2026-11-08, L4).
 //
 // WHAT COUNTS AS FAMILY MAIL (_fmsDetectFamily_):
-//   student   — from the student mail domain (STUDENT_MAIL_DOMAIN; @student.ccpsnet.net).
+//   student   — from a student account ("1234567@ccpsnet.net"; 60b's _fmsIsStudentSender_).
 //   parent    — from an address in the FamilyContacts tab (the teacher fills
 //               it in) or the Central Ledger's ParentReportLog (rows from
 //               before 2026-10-23; teachers now send reports themselves).
@@ -166,10 +166,7 @@ const FMS_ITEM_PREFIX = "FMS-";
 const FMS_FIXTURE_PREFIX = "FMS-FIXTURE-";
 const FMS_CANARY_PREFIX = "FMS-CANARY-";
 
-// The school's student and staff mail domains, "@..." (00's schoolProfile_:
-// STUDENT_MAIL_DOMAIN, STAFF_MAIL_DOMAIN; @student.ccpsnet.net and
-// @ccpsnet.net by default).
-function _fmsStudentDomain_() { return "@" + schoolProfile_().studentMailDomain; }
+// The district's staff mail domain, "@..." (00's schoolProfile_: STAFF_MAIL_DOMAIN).
 function _fmsDistrictDomain_() { return "@" + schoolProfile_().staffMailDomain; }
 const FMS_CANVAS_DOMAIN = "instructure.com";
 
@@ -569,7 +566,7 @@ function _fmsDetectFamily_(msg, roster, contacts, operator) {
     };
   }
 
-  if (_fmsEndsWith_(from, _fmsStudentDomain_())) return hit("student", roster.byEmail[from] || named.full || null);
+  if (_fmsIsStudentSender_(from)) return hit("student", roster.byEmail[from] || named.full || null);
   if (contacts[from]) return hit("parent", roster.byEmail[contacts[from]] || named.full || null);
   if (_fmsEndsWith_(from, _fmsDistrictDomain_())) return named.full ? hit("staff", named.full) : null;
   if (_fmsEndsWith_(from, "." + FMS_CANVAS_DOMAIN) || _fmsEndsWith_(from, "@" + FMS_CANVAS_DOMAIN)) {

@@ -1277,3 +1277,36 @@ test('the safety tripwire reads Spanish, with or without accents, as whole words
   assert.equal(fx.exported._fmsSafetyTripwire_('La tarea de marketing sobre el abusolutamente nada.'), false, 'whole words only');
   assert.equal(fx.exported._fmsSafetyTripwire_('Gracias por la reunión del martes.'), false);
 });
+
+// ── Student accounts (Sprint 2.3) ───────────────────────────────────────────
+// Students write from their account, a seven-digit ID at the district domain
+// (the operator: ccpsnet.net is the only domain). That address also ends in
+// the staff domain, so it is checked first, and a student who doesn't sign
+// their name is still student mail. The student mail domain still counts.
+
+test('a student account is a student sender; a staff address and lookalikes are not', () => {
+  const { exported } = loadGasFiles(PATHS, ['_fmsIsStudentSender_']);
+  const is = exported._fmsIsStudentSender_;
+  const at = (local, domain) => [local, domain].join('@'); // built, so no address sits in the repo's text
+  assert.equal(is(at('1234567', 'ccpsnet.net')), true);
+  assert.equal(is(' ' + at('1234567', 'CCPSNET.NET') + ' '), true, 'case and spaces');
+  assert.equal(is('jrivers@student.ccpsnet.net'), true, 'the student mail domain still counts');
+  assert.equal(is(at('pat.lee', 'ccpsnet.net')), false, 'a staff address');
+  assert.equal(is(at('123456', 'ccpsnet.net')), false, 'six digits');
+  assert.equal(is(at('12345678', 'ccpsnet.net')), false, 'eight digits');
+  assert.equal(is(at('1234567', 'example.com')), false, 'another domain');
+  assert.equal(is(at('1234567', 'ccpsnet.net.example.com')), false);
+  assert.equal(is(''), false);
+});
+
+test('mail from a student account is student mail, even unsigned', () => {
+  const msg = {
+    id: 'm-id', threadId: 't-id', internalDate: now - 1 * HOUR,
+    from: ['7654321', 'ccpsnet.net'].join('@'), subject: 'quiz', body: 'When is the quiz due?',
+  };
+  const fx = setUp([msg]);
+  fx.exported.scanFamilyMail();
+  const LOG = fx.exported.FMS_LOG;
+  assert.equal(logByMessage(fx.ss, LOG, 'm-id')[LOG.SOURCE], 'student');
+  assert.deepEqual(fx.gmail.labelNames('t-id'), ['KOS/Family'], 'labeled, so the RTP never opens it');
+});
