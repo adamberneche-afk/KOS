@@ -31,7 +31,7 @@
       "why": "Client code still held in a server string for the page (the walkthrough). Moving it into 13_StudentDashboardPage.html is the fix."
     },
     "cas-ccps/scripts/13_StudentDashboardPage.html": {
-      "lines": 2188,
+      "lines": 2185,
       "why": "The Student Dashboard's whole page (audit 4.5). Split by tab when next reworked."
     },
     "cas-ccps/scripts/15b_StudioFlowPrompts_Flow2_Revised.js#literal": {

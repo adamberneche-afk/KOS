@@ -2186,3 +2186,13 @@ to `LEDGER_COL_COUNT`, as 00 asks. `getStudentDashboardData` now wraps
 so Sprint 3.4 (caching) is decided on a measured run time. The other
 tabs it reads are unchanged. 13 drops below its size budget by shedding
 dated comments, and the budget is lowered to match.
+
+## A word count on the warm-up answer box, 2026-11-28
+
+Sprint 2.1 (UX-006). Warm-ups are answered in the Student Dashboard's
+text box, but only the extra-credit reply showed a word count, though
+25's rubric gives full length points at 30+ words. The answer box now
+counts as the student types ("12 of 30 words for full length points",
+then "30 words ✓"), split on spaces as 25 counts. One counter serves both
+boxes, so the page is three lines shorter; the score line's "30+" reads
+the same constant.

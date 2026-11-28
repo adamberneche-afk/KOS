@@ -386,9 +386,19 @@ test('extra credit: the reply box counts words as 25 does, and says when a reply
   assert.match(h, /4 of 10 words needed for extra credit/);
   assert.ok(!h.includes('Your reply is saved and checked overnight'), 'a 4-word reply is not called counted');
   assert.equal(ctx.wuWords('  one   two\nthree — four  '), 5, 'split on spaces, like 25');
-  const counter = ctx.document.getElementById('wu-n-' + prev.queueId);
+  const counter = ctx.document.getElementById('wu-n-reply-' + prev.queueId);
   ctx.wuDraft({ value: 'one two three four five six seven eight nine ten', getAttribute: () => 'reply:' + prev.queueId });
   assert.equal(counter.textContent, '10 words ✓');
+});
+
+test("the answer box counts words live, against the rubric's 30 for full length points (Sprint 2.1)", () => {
+  const { ctx } = page();
+  const w = { queueId: 'Q-ANS', textBox: true, isToday: true, dateLabel: 'Wed, Oct 21', warmup: 'Why pay $5 for water?', canAnswer: true, answer: 'Because it is cold' };
+  const h = ctx._wuCurrent(w);
+  assert.match(h, /id="wu-n-answer-Q-ANS"[^>]*>4 of 30 words for full length points</);
+  const counter = ctx.document.getElementById('wu-n-answer-Q-ANS');
+  ctx.wuDraft({ value: Array(30).fill('word').join(' '), getAttribute: () => 'answer:Q-ANS' });
+  assert.equal(counter.textContent, '30 words ✓');
 });
 
 test('a failed refresh says so; the next render clears it', () => {
