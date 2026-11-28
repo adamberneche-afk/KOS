@@ -27,6 +27,7 @@ function onOpen() {
     // Roadmap 2.2 — reactivateCompetencyEvidence() is also defined in
     // 30_SCRSuggestionEngine.js, same central-ledger project.
     .addItem("♻️ Reactivate Competency Evidence",      "reactivateCompetencyEvidence")
+    .addItem("🎯 Preview Re-Rating Thresholds",       "showScrRetryThresholdPreview")
     .addToUi();
 }
 
