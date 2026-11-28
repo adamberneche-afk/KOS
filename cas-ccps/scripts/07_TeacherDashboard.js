@@ -207,7 +207,7 @@ function doGet() {
   const html = _isAuthorizedTeacher_(cfg) ? buildDashboardHtml_(cfg) : buildMyContextHtml_();
   return HtmlService
     .createHtmlOutput(html)
-    .setTitle("Assignment Dashboard")
+    .setTitle("Teacher Dashboard")
     .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
 }
 

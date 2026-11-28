@@ -776,7 +776,7 @@ function _spAnsweredWarmUp_(score) {
 //                                  dashboard's two stat lines never double-
 //                                  count the same student
 //     locked:               N,  // have cross_confidence >= 0.75 (email sent)
-//     currentUnit:          "S1-U2 — Business Structure & Organization"
+//     currentUnit:          "8175: L12 … · 8177: L09 …" (today's lesson per course, LessonSchedule)
 //   }
 // ---------------------------------------------------------------------------
 function buildShadowMatrixSummary_(ss, cfg) {
@@ -792,7 +792,6 @@ function buildShadowMatrixSummary_(ss, cfg) {
   const data         = spSheet.getDataRange().getValues();
   const teacherEmail = cfg.teacherEmail.toLowerCase();
   const todayStr     = localYmd_(new Date());
-  const currentUnit  = resolveUnitForDate_(todayStr); // Script 31
 
   let total = 0, withEval = 0, withWarmup = 0, withConf = 0, locked = 0;
   // NEW (Say/Do Ledger cas-ccps finding #13): per-bucket student emails,
@@ -865,10 +864,21 @@ function buildShadowMatrixSummary_(ss, cfg) {
     withWarmupEmails: withWarmupEmails,
     withConfEmails:   withConfEmails,
     lockedEmails:     lockedEmails,
-    currentUnit: currentUnit
-      ? (currentUnit.unit_id + " — " + currentUnit.unit_name)
-      : ""
+    currentUnit: _spmScheduledLessonsLabel_(ss, todayStr)
   };
+}
+
+// Today's lesson per course, from LessonSchedule, which the dashboard's
+// lesson picker and the warm-ups follow: "8175: L12 … · 8177: L09 …", or ""
+// when nothing has started.
+function _spmScheduledLessonsLabel_(ss, todayStr) {
+  const rows = lessonScheduleRows_(ss, Session.getScriptTimeZone());
+  return Object.keys(rows).sort().map(function (code) {
+    let at = null;
+    rows[code].forEach(function (r) { if (r.start <= todayStr) at = r; });
+    const a = at && LESSON_ASSIGNMENTS[at.key];
+    return a ? code + ": " + a.unitName : "";
+  }).filter(String).join(" · ");
 }
 
 // ---------------------------------------------------------------------------

@@ -12,7 +12,7 @@ Lessons, student documents and enrollment run by themselves each night. This gui
 
 Bookmark the Teacher Dashboard link your admin gave you. You can also open it from your Teacher Manual: `⚙️ Assignment System → 📊 Open My Dashboard`.
 
-It opens on **📊 Assignment Dashboard**, showing the current lesson for each course. The page doesn't update by itself: press **↻ Refresh** to see the latest.
+It opens on **📊 Teacher Dashboard**, showing the current lesson for each course. The page doesn't update by itself: press **↻ Refresh** to see the latest.
 
 > ❓ **Not sure what a word means?** Press **More ▾** in the header, then **❓ Terms**. The same list is at the end of this guide.
 
