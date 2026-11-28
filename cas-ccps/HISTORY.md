@@ -2110,3 +2110,14 @@ the usual minutes from submit), personalized warm-ups, and turn-in answers
 checked. It reads FlowMeasures, which 69b rewrites every night and which
 already leaves fixtures and canaries out of its job counts. `82_DoneForYou.js`
 and `82_DoneForYouLine.html`, new files for the 07 budgets as with 81.
+
+## The Teacher Dashboard's layout, measured, 2026-11-28
+
+The audit's 16C, before any layout change: `render-teacher-dashboard.js`
+builds the real page, answers its server calls from a made-up class, and
+measures it in the pre-installed Chromium at 1280 and 390 pixels wide.
+Baseline: no sideways scrolling at either width; the first student row at
+560 px on a desktop and 1,209 px on a phone (about a screen and a half of
+header, strips, filters and cards before any student); 46 phone controls
+under 44 px. `teacher-dashboard-layout.test.js` holds those numbers as a
+ratchet. It needs a browser, so CI skips it.
