@@ -7,5 +7,977 @@
     "**Live activities and role-plays.** Parts done in class with others (a negotiation, a role-play, an event) can only be checked through what the student writes about them, and a student who was absent can't do them. The teacher's unlock (\"Open Part n now\" on the Teacher Dashboard) is the way past one; the lessons below name each case.",
     "**Optional competencies as primaries.** Where the teacher plan marks a competency \"(Optional)\" but it is the only fit for a part, the draft makes it that part's primary, so the student must meet it to go on (named in the lessons where it happens)."
   ],
-  "_8110-deca-leadership-and-digital-safety": "Not drafted in parts: its Part 1 is DECA, which is rated outside CAS (the operator, 2026-11-29), so none of the lesson's three rated competencies (16, 22, 34) fits it, and a part needs a primary. It stays one assignment with milestones 34, 16 and 22. The operator decides: keep Part 1 as unrated DECA work, or drop it from the prompt."
+  "_8110-deca-leadership-and-digital-safety": "Not drafted in parts: its Part 1 is DECA, which is rated outside CAS (the operator, 2026-11-29), so none of the lesson's three rated competencies (16, 22, 34) fits it, and a part needs a primary. It stays one assignment with milestones 34, 16 and 22. The operator decides: keep Part 1 as unrated DECA work, or drop it from the prompt.",
+  "8110-value-is-personal": {
+    "status": "draft 1, 2026-11-29",
+    "why": "Part 1 tells goods from services through features and benefits (63), with why value depends on the buyer as critical thinking (2). Part 2 is product utility (66). Part 3 defines marketing (39), with the marketing concept (47) as secondary and its history (48), its service to the public (41), the business (42) and the economy (65) and the big picture (11) as bonuses. Every lesson competency is covered.",
+    "concerns": [],
+    "parts": [
+      {
+        "title": "Features and Benefits",
+        "marker": "Part 1:",
+        "workFile": "doc",
+        "primary": "8110-63",
+        "secondary": [],
+        "tertiary": [
+          "8110-2"
+        ],
+        "criteria": {
+          "8110-63": "You say what makes one product a good and the other a service, and give three features of each with the benefit each one gives you.",
+          "8110-2": "You name a different kind of customer and explain why the benefit that matters most to them shows value depends on who is buying."
+        },
+        "vocabulary": [
+          "feature",
+          "benefit",
+          "good",
+          "service",
+          "value"
+        ]
+      },
+      {
+        "title": "Name That Utility",
+        "marker": "Part 2:",
+        "workFile": "doc",
+        "primary": "8110-66",
+        "secondary": [],
+        "tertiary": [],
+        "criteria": {
+          "8110-66": "For your good, you explain how a business added each of the five utilities (form, place, time, possession, information), each one specific to that product."
+        },
+        "vocabulary": [
+          "economic utility",
+          "form utility",
+          "place utility",
+          "time utility",
+          "possession utility",
+          "information utility"
+        ]
+      },
+      {
+        "title": "Marketing Creates Value",
+        "marker": "Part 3:",
+        "workFile": "doc",
+        "primary": "8110-39",
+        "secondary": [
+          "8110-47"
+        ],
+        "tertiary": [
+          "8110-11",
+          "8110-41",
+          "8110-42",
+          "8110-48",
+          "8110-65"
+        ],
+        "criteria": {
+          "8110-39": "You define marketing in your own words as creating value for customers.",
+          "8110-47": "You explain the marketing concept: satisfying customers' needs and wants while earning a profit.",
+          "8110-48": "You say how businesses came to put the customer first.",
+          "8110-41": "You give one way marketing helps customers.",
+          "8110-42": "You give one way marketing helps the business itself.",
+          "8110-65": "You give one way marketing helps the economy.",
+          "8110-11": "Your examples connect one business's choices to customers and the economy."
+        },
+        "vocabulary": [
+          "marketing",
+          "marketing concept"
+        ]
+      }
+    ]
+  },
+  "8110-fix-these-slides": {
+    "status": "draft 1, 2026-11-29",
+    "why": "Part 1 explains each slide's problems in writing (21), worked through the whole deck independently (3). Part 2 uses the slide tools to fix it (50), with creative fixes (1) as a bonus. Part 3 presents (7), with speaker notes that add to the slide (21) as secondary. Every lesson competency is covered.",
+    "concerns": [
+      "Parts 2 and 3 are done in the student's copy of the teacher's deck; the CAS document holds the link. A Slides work file would let Phase 4's Slides reader check the deck itself, but it would start empty rather than from the teacher's copy, so the drafts keep doc."
+    ],
+    "parts": [
+      {
+        "title": "Find the Problems",
+        "marker": "Part 1:",
+        "workFile": "doc",
+        "primary": "8110-21",
+        "secondary": [],
+        "tertiary": [
+          "8110-3"
+        ],
+        "criteria": {
+          "8110-21": "For each slide, you name its problems and explain why each one makes the slide harder to follow.",
+          "8110-3": "You work through every slide in the deck."
+        },
+        "vocabulary": [
+          "slide design",
+          "contrast",
+          "font",
+          "visual hierarchy"
+        ]
+      },
+      {
+        "title": "Fix the Deck",
+        "marker": "Part 2:",
+        "workFile": "doc",
+        "primary": "8110-50",
+        "secondary": [],
+        "tertiary": [
+          "8110-1"
+        ],
+        "criteria": {
+          "8110-50": "You fix every slide with the slide tools (fewer words, readable contrast, a clear title, images that explain) and add the link to your fixed deck.",
+          "8110-1": "At least one fix is your own idea rather than simply deleting content."
+        },
+        "vocabulary": [
+          "slide design",
+          "contrast",
+          "visual hierarchy"
+        ]
+      },
+      {
+        "title": "Say It, Don't Read It",
+        "marker": "Part 3:",
+        "workFile": "doc",
+        "primary": "8110-7",
+        "secondary": [
+          "8110-21"
+        ],
+        "tertiary": [],
+        "criteria": {
+          "8110-7": "You present one slide to a partner in under a minute and write one thing your partner said worked.",
+          "8110-21": "Each slide's speaker notes have two or three sentences that add to the slide instead of repeating it."
+        },
+        "vocabulary": [
+          "speaker notes",
+          "audience",
+          "presentation"
+        ]
+      }
+    ]
+  },
+  "8110-functions-of-marketing": {
+    "status": "draft 1, 2026-11-29",
+    "why": "Part 1 finds the seven marketing functions in Maya's case (44), with the partner check as collaboration (10). Part 2 sorts the case into the marketing mix (43). Part 3 is how the functions depend on each other in one process (40), with the what-if as critical thinking (2). Every lesson competency is covered.",
+    "concerns": [],
+    "parts": [
+      {
+        "title": "Spot the Functions",
+        "marker": "Part 1:",
+        "workFile": "doc",
+        "primary": "8110-44",
+        "secondary": [],
+        "tertiary": [
+          "8110-10"
+        ],
+        "criteria": {
+          "8110-44": "For each of the seven functions, you name it and quote or describe the part of Maya's case where it happens.",
+          "8110-10": "You add at least one example you found with your partner."
+        },
+        "vocabulary": [
+          "marketing functions",
+          "marketing-information management",
+          "product/service management",
+          "pricing",
+          "financing",
+          "distribution",
+          "promotion",
+          "selling"
+        ]
+      },
+      {
+        "title": "The Four Ps",
+        "marker": "Part 2:",
+        "workFile": "doc",
+        "primary": "8110-43",
+        "secondary": [],
+        "tertiary": [],
+        "criteria": {
+          "8110-43": "You sort Maya's decisions into product, price, place and promotion, and name the function or functions behind each P."
+        },
+        "vocabulary": [
+          "marketing mix",
+          "product",
+          "price",
+          "place",
+          "promotion"
+        ]
+      },
+      {
+        "title": "What If One Failed?",
+        "marker": "Part 3:",
+        "workFile": "doc",
+        "primary": "8110-40",
+        "secondary": [
+          "8110-2"
+        ],
+        "tertiary": [],
+        "criteria": {
+          "8110-40": "You explain how skipping one function would have affected at least two of the others.",
+          "8110-2": "You describe a chain of effects on Maya's company in 3–4 sentences, not a single consequence."
+        },
+        "vocabulary": [
+          "marketing functions"
+        ]
+      }
+    ]
+  },
+  "8110-the-failure-presentation": {
+    "status": "draft 1, 2026-11-29",
+    "why": "Part 1 plans independent research with sources (3) and meets the checkpoint (14). Part 2 is which marketing functions failed (44), with the trend (49) and technology (45) behind it as secondary. Part 3 is what the company should have done (13), drawn from the evidence (2), and presented (7). Every lesson competency is covered.",
+    "concerns": [
+      "Parts 2 and 3 are built in the student's slides; the CAS document holds the link, as in The Failure Presentation's plan."
+    ],
+    "parts": [
+      {
+        "title": "Pick and Plan",
+        "marker": "Part 1:",
+        "workFile": "doc",
+        "primary": "8110-3",
+        "secondary": [],
+        "tertiary": [
+          "8110-14"
+        ],
+        "criteria": {
+          "8110-3": "You name the product or campaign, the company and the year, explain in 3–4 sentences what it was for and who it was for, and list at least two sources.",
+          "8110-14": "You submit your slides by the checkpoint date."
+        },
+        "vocabulary": [
+          "marketing failure",
+          "source",
+          "checkpoint"
+        ]
+      },
+      {
+        "title": "What Went Wrong",
+        "marker": "Part 2:",
+        "workFile": "doc",
+        "primary": "8110-44",
+        "secondary": [
+          "8110-49",
+          "8110-45"
+        ],
+        "tertiary": [],
+        "criteria": {
+          "8110-44": "You explain which one or two marketing functions failed, with evidence from your sources.",
+          "8110-49": "You say whether a trend played a part, and how.",
+          "8110-45": "You say whether a new technology played a part, and how."
+        },
+        "vocabulary": [
+          "trend",
+          "technology",
+          "evidence"
+        ]
+      },
+      {
+        "title": "The Lesson",
+        "marker": "Part 3:",
+        "workFile": "doc",
+        "primary": "8110-13",
+        "secondary": [
+          "8110-2"
+        ],
+        "tertiary": [
+          "8110-7"
+        ],
+        "criteria": {
+          "8110-13": "You explain what the company should have done differently as things changed, and what it did next.",
+          "8110-2": "Your advice follows from the evidence in Part 2.",
+          "8110-7": "You present in 2–3 minutes with speaker notes for every slide."
+        },
+        "vocabulary": [
+          "adaptability"
+        ]
+      }
+    ]
+  },
+  "8110-economics-basics": {
+    "status": "draft 1, 2026-11-29",
+    "why": "Part 1 is the nature of economics, scarcity and opportunity cost (62). Part 2 is supply and demand (69) with the schedule's math (19). Part 3 is private enterprise (67), profit worked out as revenue minus costs (68), and the business cycle as the big picture (11). Every lesson competency is covered.",
+    "concerns": [],
+    "parts": [
+      {
+        "title": "Scarcity and Choices",
+        "marker": "Part 1:",
+        "workFile": "doc",
+        "primary": "8110-62",
+        "secondary": [],
+        "tertiary": [],
+        "criteria": {
+          "8110-62": "You explain scarcity with an example from your own time or money, and name the opportunity cost of a choice you made this week."
+        },
+        "vocabulary": [
+          "scarcity",
+          "opportunity cost"
+        ]
+      },
+      {
+        "title": "The Granola Bar Market",
+        "marker": "Part 2:",
+        "workFile": "doc",
+        "primary": "8110-69",
+        "secondary": [
+          "8110-19"
+        ],
+        "tertiary": [],
+        "criteria": {
+          "8110-69": "You state the law of demand and the law of supply and find the equilibrium price and quantity ($2 and 200 bars).",
+          "8110-19": "You show the math for the shortage at $1 (200), the surplus at $3 (200) and the weekly revenue at equilibrium ($400)."
+        },
+        "vocabulary": [
+          "supply",
+          "demand",
+          "law of supply",
+          "law of demand",
+          "equilibrium price",
+          "shortage",
+          "surplus"
+        ]
+      },
+      {
+        "title": "Private Enterprise and the Business Cycle",
+        "marker": "Part 3:",
+        "workFile": "doc",
+        "primary": "8110-67",
+        "secondary": [
+          "8110-68"
+        ],
+        "tertiary": [
+          "8110-11"
+        ],
+        "criteria": {
+          "8110-67": "Using one local business, you explain ownership, competition, the profit motive and risk in a sentence each.",
+          "8110-68": "You estimate a month's profit from a revenue and a cost, showing revenue minus costs.",
+          "8110-11": "You name the phase of the business cycle you think the economy is in, with one sign of it."
+        },
+        "vocabulary": [
+          "private enterprise",
+          "profit motive",
+          "risk",
+          "profit",
+          "business cycle"
+        ]
+      }
+    ]
+  },
+  "8110-boycott-case-studies": {
+    "status": "draft 1, 2026-11-29",
+    "why": "Parts 1 and 2 each analyze one boycott with the course's nine questions: critical thinking (2) leads in the first, third parties (11) in the second, with careful reading and writing (21) and respect for the people and histories involved (8). Part 3 is buyers' power over sellers (70), with what buyers gain from competition (65) as a bonus. Every lesson competency is covered.",
+    "concerns": [],
+    "parts": [
+      {
+        "title": "First Case",
+        "marker": "Part 1:",
+        "workFile": "doc",
+        "primary": "8110-2",
+        "secondary": [],
+        "tertiary": [
+          "8110-8",
+          "8110-21"
+        ],
+        "criteria": {
+          "8110-2": "You answer all nine questions and explain why you think the boycott succeeded or failed.",
+          "8110-8": "You describe the people and the cause with respect for their history.",
+          "8110-21": "Each answer is a clear sentence or two drawn from the case reading."
+        },
+        "vocabulary": [
+          "boycott",
+          "substitute",
+          "buyer",
+          "seller"
+        ]
+      },
+      {
+        "title": "Second Case",
+        "marker": "Part 2:",
+        "workFile": "doc",
+        "primary": "8110-11",
+        "secondary": [
+          "8110-2"
+        ],
+        "tertiary": [],
+        "criteria": {
+          "8110-11": "You name the third parties the second boycott helped and harmed, and how.",
+          "8110-2": "You answer all nine questions for the second boycott and explain its outcome."
+        },
+        "vocabulary": [
+          "third party",
+          "substitute"
+        ]
+      },
+      {
+        "title": "Buyers and Sellers",
+        "marker": "Part 3:",
+        "workFile": "doc",
+        "primary": "8110-70",
+        "secondary": [],
+        "tertiary": [
+          "8110-65"
+        ],
+        "criteria": {
+          "8110-70": "You explain how buyers' choices and the substitutes available affected the sellers in each boycott.",
+          "8110-65": "You say what one boycott shows about the power buyers have when sellers compete for them."
+        },
+        "vocabulary": [
+          "competition",
+          "buyer",
+          "seller"
+        ]
+      }
+    ]
+  },
+  "8110-company-valuation-journal": {
+    "status": "draft 1, 2026-11-29",
+    "why": "Part 1 is consumer versus capital goods (64) and how the company profits (68). Part 2 is the journal's math (19), kept every day on the student's own (3, 14). Part 3 explains the biggest move (2) through supply and demand for shares (69). Every lesson competency is covered.",
+    "concerns": [
+      "The journal is a week of entries in one part; a student who misses a day can't make it up from the same day's prices, so the teacher may accept a later lookup."
+    ],
+    "parts": [
+      {
+        "title": "The Company",
+        "marker": "Part 1:",
+        "workFile": "doc",
+        "primary": "8110-64",
+        "secondary": [
+          "8110-68"
+        ],
+        "tertiary": [],
+        "criteria": {
+          "8110-64": "You say what your company sells and whether its products are consumer or capital goods and services.",
+          "8110-68": "You explain how the company makes a profit."
+        },
+        "vocabulary": [
+          "consumer goods",
+          "capital goods",
+          "profit"
+        ]
+      },
+      {
+        "title": "The Journal",
+        "marker": "Part 2:",
+        "workFile": "doc",
+        "primary": "8110-19",
+        "secondary": [],
+        "tertiary": [
+          "8110-3",
+          "8110-14"
+        ],
+        "criteria": {
+          "8110-19": "Each day you record the open and close and the change in dollars and percent, correctly calculated.",
+          "8110-3": "You record one news event and a prediction each day, and score yesterday's prediction.",
+          "8110-14": "You have an entry for every school day of the week."
+        },
+        "vocabulary": [
+          "share",
+          "stock exchange",
+          "stock price",
+          "percent change",
+          "prediction"
+        ]
+      },
+      {
+        "title": "What Moved the Price",
+        "marker": "Part 3:",
+        "workFile": "doc",
+        "primary": "8110-2",
+        "secondary": [
+          "8110-69"
+        ],
+        "tertiary": [],
+        "criteria": {
+          "8110-2": "You explain what news or expectation about profit caused your week's biggest price move.",
+          "8110-69": "You explain the move through supply and demand for the company's shares."
+        },
+        "vocabulary": [
+          "stock price",
+          "profit"
+        ]
+      }
+    ]
+  },
+  "8110-whats-in-a-name": {
+    "status": "draft 1, 2026-11-29",
+    "why": "Part 1 builds a brand name and explains its fit (46). Part 2 is the original logo concept and tagline (1). Part 3 fits the brand to its target market (72). Every lesson competency is covered.",
+    "concerns": [],
+    "parts": [
+      {
+        "title": "The Name",
+        "marker": "Part 1:",
+        "workFile": "doc",
+        "primary": "8110-46",
+        "secondary": [],
+        "tertiary": [],
+        "criteria": {
+          "8110-46": "You name your product and a brand name built from your random word, and explain in 2–3 sentences why the name fits."
+        },
+        "vocabulary": [
+          "brand",
+          "brand name"
+        ]
+      },
+      {
+        "title": "The Look",
+        "marker": "Part 2:",
+        "workFile": "doc",
+        "primary": "8110-1",
+        "secondary": [],
+        "tertiary": [],
+        "criteria": {
+          "8110-1": "You describe or draw an original logo concept, choose one main color, and write a tagline of seven words or fewer."
+        },
+        "vocabulary": [
+          "logo",
+          "tagline"
+        ]
+      },
+      {
+        "title": "The Promise",
+        "marker": "Part 3:",
+        "workFile": "doc",
+        "primary": "8110-72",
+        "secondary": [],
+        "tertiary": [
+          "8110-46"
+        ],
+        "criteria": {
+          "8110-72": "You name your target market and explain how your name, logo, color and tagline each fit those customers.",
+          "8110-46": "You write your brand promise in one sentence."
+        },
+        "vocabulary": [
+          "brand promise",
+          "target market"
+        ]
+      }
+    ]
+  },
+  "8110-product-development-and-the-mousetrap": {
+    "status": "draft 1, 2026-11-29",
+    "why": "Part 1 is the development steps, with a product from another marketing area (91). Part 2 analyzes today's mousetraps (2). Part 3 is the original design (1) placed in the marketing mix (43). Every lesson competency is covered.",
+    "concerns": [],
+    "parts": [
+      {
+        "title": "The Steps",
+        "marker": "Part 1:",
+        "workFile": "doc",
+        "primary": "8110-91",
+        "secondary": [],
+        "tertiary": [],
+        "criteria": {
+          "8110-91": "You explain each of the seven steps of product development in a sentence and name a product from a different marketing area that went through them."
+        },
+        "vocabulary": [
+          "product development",
+          "idea generation",
+          "idea screening",
+          "concept testing",
+          "prototype",
+          "test marketing",
+          "commercialization"
+        ]
+      },
+      {
+        "title": "Today's Mousetraps",
+        "marker": "Part 2:",
+        "workFile": "doc",
+        "primary": "8110-2",
+        "secondary": [],
+        "tertiary": [],
+        "criteria": {
+          "8110-2": "You describe at least three types of mousetrap, each with one benefit customers get and one drawback they still face."
+        },
+        "vocabulary": [
+          "benefit",
+          "drawback"
+        ]
+      },
+      {
+        "title": "A Better Mousetrap",
+        "marker": "Part 3:",
+        "workFile": "doc",
+        "primary": "8110-1",
+        "secondary": [
+          "8110-43"
+        ],
+        "tertiary": [],
+        "criteria": {
+          "8110-1": "You describe or sketch an original mousetrap that solves a drawback from Part 2, and say who would buy it.",
+          "8110-43": "You give it a price and say where you would sell it and how you would promote it."
+        },
+        "vocabulary": [
+          "marketing mix"
+        ]
+      }
+    ]
+  },
+  "8110-the-taste-test": {
+    "status": "draft 1, 2026-11-29",
+    "why": "Part 1 evaluates the two samples (2). Part 2 is national brand versus private label (46). Part 3 is each brand's customers (72). Every lesson competency is covered.",
+    "concerns": [
+      "The taste test needs the teacher's two samples and an allergy check; a student who observes instead of tasting describes what a classmate reports."
+    ],
+    "parts": [
+      {
+        "title": "The Samples",
+        "marker": "Part 1:",
+        "workFile": "doc",
+        "primary": "8110-2",
+        "secondary": [],
+        "tertiary": [],
+        "criteria": {
+          "8110-2": "In about 150 words each, you describe both samples and name the qualities that matter most to a customer buying sugar."
+        },
+        "vocabulary": [
+          "quality"
+        ]
+      },
+      {
+        "title": "Your Guess",
+        "marker": "Part 2:",
+        "workFile": "doc",
+        "primary": "8110-46",
+        "secondary": [],
+        "tertiary": [],
+        "criteria": {
+          "8110-46": "You decide which sample was the national brand and which the private label, and explain how you came to that conclusion."
+        },
+        "vocabulary": [
+          "national brand",
+          "private label",
+          "store brand"
+        ]
+      },
+      {
+        "title": "Why Stores Sell Both",
+        "marker": "Part 3:",
+        "workFile": "doc",
+        "primary": "8110-72",
+        "secondary": [],
+        "tertiary": [
+          "8110-46"
+        ],
+        "criteria": {
+          "8110-72": "You explain which customer would choose each brand and why.",
+          "8110-46": "You explain each brand's value proposition and why a store sells its own brand next to the national one."
+        },
+        "vocabulary": [
+          "value proposition",
+          "brand loyalty"
+        ]
+      }
+    ]
+  },
+  "8110-the-revolutionary-product": {
+    "status": "draft 1, 2026-11-29",
+    "why": "Part 1 is independent research from sources (3, 21). Part 2 is how the product's technology changed its market (45). Part 3 is the trend that grew from it (49), presented (7). Every lesson competency is covered.",
+    "concerns": [
+      "Parts 2 and 3 are built in the student's slides; the CAS document holds the link."
+    ],
+    "parts": [
+      {
+        "title": "The Product",
+        "marker": "Part 1:",
+        "workFile": "doc",
+        "primary": "8110-3",
+        "secondary": [],
+        "tertiary": [
+          "8110-21"
+        ],
+        "criteria": {
+          "8110-3": "You name the product, who first developed it and when, and what it was like at first, with at least two sources.",
+          "8110-21": "Your description is clear and drawn from your sources."
+        },
+        "vocabulary": [
+          "innovation",
+          "source"
+        ]
+      },
+      {
+        "title": "How It Changed Things",
+        "marker": "Part 2:",
+        "workFile": "doc",
+        "primary": "8110-45",
+        "secondary": [],
+        "tertiary": [],
+        "criteria": {
+          "8110-45": "You explain how the product and its technology changed its market, which later products came from it, and whether it started a new company or industry."
+        },
+        "vocabulary": [
+          "technology",
+          "market",
+          "revolutionary"
+        ]
+      },
+      {
+        "title": "Taken for Granted",
+        "marker": "Part 3:",
+        "workFile": "doc",
+        "primary": "8110-49",
+        "secondary": [],
+        "tertiary": [
+          "8110-7"
+        ],
+        "criteria": {
+          "8110-49": "You explain whether people take the product for granted now, and one current trend that grew from it.",
+          "8110-7": "You present in 2–3 minutes with speaker notes for every slide."
+        },
+        "vocabulary": [
+          "trend"
+        ]
+      }
+    ]
+  },
+  "8110-channel-it": {
+    "status": "draft 1, 2026-11-29",
+    "why": "Part 1 maps channels and the intermediaries' roles (44). Part 2 weighs the Ortegas' options (2), placing the product (43) after a partner discussion (10). Part 3 is physical distribution (44). Every lesson competency is covered.",
+    "concerns": [],
+    "parts": [
+      {
+        "title": "Map the Channels",
+        "marker": "Part 1:",
+        "workFile": "doc",
+        "primary": "8110-44",
+        "secondary": [],
+        "tertiary": [],
+        "criteria": {
+          "8110-44": "For two products, you describe the channel each took from producer to you and what each intermediary did."
+        },
+        "vocabulary": [
+          "channel of distribution",
+          "producer",
+          "consumer",
+          "intermediary",
+          "wholesaler",
+          "retailer",
+          "agent",
+          "direct channel",
+          "indirect channel"
+        ]
+      },
+      {
+        "title": "Ridge Valley Hot Sauce",
+        "marker": "Part 2:",
+        "workFile": "doc",
+        "primary": "8110-2",
+        "secondary": [
+          "8110-43"
+        ],
+        "tertiary": [
+          "8110-10"
+        ],
+        "criteria": {
+          "8110-2": "For each of the Ortegas' three options, you give one benefit and one drawback in cost, control or reach.",
+          "8110-43": "You recommend where the Ortegas should sell and explain why.",
+          "8110-10": "You use an idea from your partner discussion."
+        },
+        "vocabulary": [
+          "channel of distribution",
+          "intermediary"
+        ]
+      },
+      {
+        "title": "When the Channel Breaks",
+        "marker": "Part 3:",
+        "workFile": "doc",
+        "primary": "8110-44",
+        "secondary": [],
+        "tertiary": [],
+        "criteria": {
+          "8110-44": "You describe one transportation or storage problem with your recommended channel and how the Ortegas could prevent it."
+        },
+        "vocabulary": [
+          "physical distribution",
+          "transportation",
+          "storage"
+        ]
+      }
+    ]
+  },
+  "8110-anatomy-of-an-ad": {
+    "status": "draft 1, 2026-11-29",
+    "why": "Part 1 is advertising and the parts of a print ad (71). Part 2 is the original zoo ad (1), with clear copy (21). Part 3 fits the ad to its audience (74). Every lesson competency is covered.",
+    "concerns": [],
+    "parts": [
+      {
+        "title": "Label an Ad",
+        "marker": "Part 1:",
+        "workFile": "doc",
+        "primary": "8110-71",
+        "secondary": [],
+        "tertiary": [],
+        "criteria": {
+          "8110-71": "You add a print ad you found, label all six parts and say what each part does in that ad."
+        },
+        "vocabulary": [
+          "advertising",
+          "print advertisement",
+          "headline",
+          "subheadline",
+          "illustration",
+          "body copy",
+          "signature",
+          "slogan"
+        ]
+      },
+      {
+        "title": "The Zoo Ad",
+        "marker": "Part 2:",
+        "workFile": "doc",
+        "primary": "8110-1",
+        "secondary": [
+          "8110-21"
+        ],
+        "tertiary": [],
+        "criteria": {
+          "8110-1": "You create an original print ad for the Richmond Metro Zoo that uses all six parts.",
+          "8110-21": "Your headline and body copy are clear and free of errors."
+        },
+        "vocabulary": [
+          "print advertisement",
+          "headline",
+          "body copy"
+        ]
+      },
+      {
+        "title": "Who It's For",
+        "marker": "Part 3:",
+        "workFile": "doc",
+        "primary": "8110-74",
+        "secondary": [],
+        "tertiary": [],
+        "criteria": {
+          "8110-74": "You name your ad's target market and explain how your headline, illustration and body copy fit those customers."
+        },
+        "vocabulary": [
+          "target market"
+        ]
+      }
+    ]
+  },
+  "8110-the-promotional-mix": {
+    "status": "draft 1, 2026-11-29",
+    "why": "Part 1 researches the company with sources (15) and its customers (72). Part 2 is the six promotion types (71) and promotion's place among the four Ps (43). Part 3 is mass marketing (75) against targeted promotion (72). Every lesson competency is covered.",
+    "concerns": [],
+    "parts": [
+      {
+        "title": "The Company",
+        "marker": "Part 1:",
+        "workFile": "doc",
+        "primary": "8110-15",
+        "secondary": [
+          "8110-72"
+        ],
+        "tertiary": [],
+        "criteria": {
+          "8110-15": "You name a Virginia Fortune 500 company and what it sells, and list the sources you used.",
+          "8110-72": "You describe the company's main customers."
+        },
+        "vocabulary": [
+          "promotion"
+        ]
+      },
+      {
+        "title": "Six Elements",
+        "marker": "Part 2:",
+        "workFile": "doc",
+        "primary": "8110-71",
+        "secondary": [],
+        "tertiary": [
+          "8110-43"
+        ],
+        "criteria": {
+          "8110-71": "You give one real, specific example of each of the six elements of the promotional mix and say what each does for the company.",
+          "8110-43": "You say how the company's promotion connects to its product, price or place."
+        },
+        "vocabulary": [
+          "promotional mix",
+          "advertising",
+          "sales promotion",
+          "public relations",
+          "personal selling",
+          "direct marketing",
+          "e-marketing"
+        ]
+      },
+      {
+        "title": "Mass or Targeted?",
+        "marker": "Part 3:",
+        "workFile": "doc",
+        "primary": "8110-75",
+        "secondary": [
+          "8110-72"
+        ],
+        "tertiary": [],
+        "criteria": {
+          "8110-75": "You explain which two of your examples reach a mass market, and why.",
+          "8110-72": "You explain which two reach a target market, and recommend one new promotion the company could add."
+        },
+        "vocabulary": [
+          "mass marketing",
+          "target market"
+        ]
+      }
+    ]
+  },
+  "8110-the-media-plan": {
+    "status": "draft 1, 2026-11-29",
+    "why": "Part 1 chooses media for the concert's audience (74), naming the target market (72), with the media as types of promotion (71) and the work shared with a partner (10). Part 2 is the budget's math (19). Part 3 is the original mock-ups (1) made with design tools (18). Every lesson competency is covered.",
+    "concerns": [
+      "Partners submit the same plan; each student's document holds it. The budget depends on the costs in the teacher's Budget Template, which the feedback can't see, so the criterion checks that the totals add up and stay within $20,000."
+    ],
+    "parts": [
+      {
+        "title": "The Plan",
+        "marker": "Part 1:",
+        "workFile": "doc",
+        "primary": "8110-74",
+        "secondary": [
+          "8110-72"
+        ],
+        "tertiary": [
+          "8110-10",
+          "8110-71"
+        ],
+        "criteria": {
+          "8110-74": "For each medium you use, you write about 75 words on why it is the best way to reach your concert's market.",
+          "8110-72": "You name your artist and the concert's target market.",
+          "8110-71": "Your media include at least two different types of promotion.",
+          "8110-10": "You plan the campaign with your partner."
+        },
+        "vocabulary": [
+          "media plan",
+          "medium",
+          "reach",
+          "target market"
+        ]
+      },
+      {
+        "title": "The Budget",
+        "marker": "Part 2:",
+        "workFile": "doc",
+        "primary": "8110-19",
+        "secondary": [],
+        "tertiary": [],
+        "criteria": {
+          "8110-19": "You list each medium, its cost per ad, how many times it runs and its total, and everything adds up to $20,000 or less, with your math shown."
+        },
+        "vocabulary": [
+          "budget",
+          "frequency"
+        ]
+      },
+      {
+        "title": "The Creative",
+        "marker": "Part 3:",
+        "workFile": "doc",
+        "primary": "8110-1",
+        "secondary": [],
+        "tertiary": [
+          "8110-18"
+        ],
+        "criteria": {
+          "8110-1": "You create one original mock-up for each medium you use and add them, with the link to your compiled plan.",
+          "8110-18": "Your mock-ups are made with a design tool suited to each medium."
+        },
+        "vocabulary": [
+          "mock-up",
+          "advertising"
+        ]
+      }
+    ]
+  }
 }

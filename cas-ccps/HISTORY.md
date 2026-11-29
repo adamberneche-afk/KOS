@@ -2547,3 +2547,12 @@ the rebuilt 8110 are written, 23 from the operator's course and three
 kept from the package, covering all 94 competencies rated in CAS; none
 reuses an 8175/8177 activity. Next: tiers, criteria and parts redrafted
 for the review batch.
+
+## 8110's parts drafts, Units 1–4, 2026-11-29
+
+The rebuilt lessons' parts for the review batch, in `PARTS_DRAFTS.json` and
+the teacher's copy `LESSON_PARTS.md`: 15 lessons, three parts each, every
+one passing the parts checker (built as if approved, with the `REVIEW/`
+tiers). Every part's work file is a doc; where the work is a slide deck or
+a partner's shared plan, the concerns say so. The DECA lesson stays one
+assignment, as noted before.
