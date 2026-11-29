@@ -112,6 +112,36 @@
     "8110-72": "I can identify the target market for an event.",
     "8110-74": "I can choose media that reach a specific target market and explain why."
   },
+  "8110-selling-and-the-elevator-pitch": {
+    "8110-7": "I can deliver a clear elevator pitch of 60 seconds or less.",
+    "8110-76": "I can name the traits of an effective salesperson and why each helps.",
+    "8110-77": "I can explain why selling matters to businesses and the economy.",
+    "8110-78": "I can prepare the product knowledge a sale needs.",
+    "8110-80": "I can prepare for a customer before the sale.",
+    "8110-81": "I can open a sale with a friendly approach.",
+    "8110-82": "I can ask open-ended questions to find a customer's needs.",
+    "8110-83": "I can turn a product's features into benefits for the customer.",
+    "8110-84": "I can answer a customer's objection with a reason.",
+    "8110-85": "I can close a sale by asking for the purchase."
+  },
+  "8110-customer-service-and-payment": {
+    "8110-6": "I can calm and resolve a customer's complaint.",
+    "8110-8": "I can treat every customer with respect, even when they are upset.",
+    "8110-9": "I can use the LAST method to recover from a service problem.",
+    "8110-19": "I can calculate sales tax, a total and the change due.",
+    "8110-79": "I can explain how customer service brings customers back.",
+    "8110-86": "I can suggest an item that fits what the customer is buying.",
+    "8110-87": "I can write a follow-up that builds a relationship with a customer.",
+    "8110-88": "I can compare cash, debit, credit and mobile payments.",
+    "8110-89": "I can process a cash purchase and count back the change."
+  },
+  "8110-pricing-strategy-scavenger-hunt": {
+    "8110-2": "I can recommend a pricing strategy for a new product and explain why.",
+    "8110-19": "I can calculate a markup and a markdown.",
+    "8110-43": "I can explain how price fits among the four Ps.",
+    "8110-68": "I can explain how a price covers costs and leaves a profit.",
+    "8110-69": "I can explain how demand affects a price."
+  },
   "8110-me-in-a-bag-and-personal-swot": {
     "8110-1": "I can generate original, creative ideas and solutions for marketing projects.",
     "8110-3": "I can take initiative and direct my own work to meet project milestones independently.",
@@ -176,40 +206,6 @@
     "8110-55": "I can demonstrate professional camera, audio, etiquette, and focus habits during teleconferencing/web conferencing.",
     "8110-59": "I can compose a clear, courteous, properly formatted professional email message.",
     "8110-60": "I can identify and apply the elements of clear, concise, error-free business writing."
-  },
-  "8110-pricing-strategies-and-markup": {
-    "8110-2": "I can analyze business scenarios critically and defend practical, evidence-based solutions.",
-    "8110-19": "I can accurately apply business math to pricing, markup, sales tax, change, and profit calculations.",
-    "8110-43": "I can identify and apply all four components of the marketing mix (Product, Price, Place, Promotion).",
-    "8110-68": "I can explain the concept of profit and how revenue and expenses determine business viability.",
-    "8110-69": "I can explain how supply and demand interact to create shortages, surpluses, and equilibrium prices."
-  },
-  "8110-customer-service-and-sales-prep": {
-    "8110-6": "I can resolve workplace or customer disagreements calmly and constructively.",
-    "8110-8": "I can show respect for diverse perspectives, teammates, and customers in every interaction.",
-    "8110-9": "I can deliver courteous, helpful customer service that builds trust and loyalty.",
-    "8110-76": "I can explain the personal and professional traits of an effective, ethical salesperson.",
-    "8110-77": "I can explain the importance of selling to businesses, customers, and the broader economy.",
-    "8110-78": "I can analyze the product/service knowledge needed to answer customer questions in a routine sale.",
-    "8110-79": "I can explain the concept of customer service and how it drives repeat business and loyalty."
-  },
-  "8110-six-step-sales-roleplay": {
-    "8110-7": "I can listen actively and speak clearly during discussions, role-plays, and presentations.",
-    "8110-9": "I can deliver courteous, helpful customer service that builds trust and loyalty.",
-    "8110-80": "I can prepare product facts, displays, and store readiness during the pre-approach before greeting customers.",
-    "8110-81": "I can approach a customer naturally using an appropriate greeting, service, or merchandise opening.",
-    "8110-82": "I can ask open-ended questions and listen closely to determine a customer's wants and needs.",
-    "8110-83": "I can present product or service features clearly as meaningful customer benefits.",
-    "8110-84": "I can address and overcome common customer objections calmly using honest proof.",
-    "8110-85": "I can recognize buying signals and close a sale smoothly using an appropriate closing technique.",
-    "8110-87": "I can apply post-sale follow-up and relationship-building strategies to retain customers."
-  },
-  "8110-suggestion-selling-and-cash-lab": {
-    "8110-9": "I can deliver courteous, helpful customer service that builds trust and loyalty.",
-    "8110-19": "I can accurately apply business math to pricing, markup, sales tax, change, and profit calculations.",
-    "8110-86": "I can use suggestion selling to recommend helpful related items or upgrades that fit the customer's purchase.",
-    "8110-88": "I can identify and compare cash, debit, credit, and digital payment methods.",
-    "8110-89": "I can process a cash purchase accurately and count back exact change to the customer."
   },
   "8110-market-research-survey-and-infographic": {
     "8110-1": "I can generate original, creative ideas and solutions for marketing projects.",

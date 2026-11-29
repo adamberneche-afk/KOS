@@ -2506,3 +2506,14 @@ business plan uses) and the Media Plan (the concert at the Altria, kept by
 the operator's decision, with the course's checkpoints). They replace the
 package's distribution, promotional mix and digital campaign lessons.
 Coverage of the 94 competencies rated in CAS holds.
+
+## 8110 rebuilt, Unit 5: Selling, Service and Pricing, 2026-11-29
+
+Three lessons: Selling and the Elevator Pitch (the operator's Methods of
+Selling, Selling Process and elevator pitch for an item worth $5–15;
+8175's L24 and L26 are the step-ups), Customer Service and Payment (a gap
+the course had no unit for, adapted from the 8110 package's two lessons,
+its cash-register numbers kept and checked) and the Pricing Strategy
+Scavenger Hunt (the operator's assignment, with new markup numbers). They
+replace the package's four selling, service and pricing lessons. Coverage
+of the 94 competencies rated in CAS holds.
