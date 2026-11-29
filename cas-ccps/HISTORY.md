@@ -2556,3 +2556,14 @@ one passing the parts checker (built as if approved, with the `REVIEW/`
 tiers). Every part's work file is a doc; where the work is a slide deck or
 a partner's shared plan, the concerns say so. The DECA lesson stays one
 assignment, as noted before.
+
+## 8110's parts drafts, Units 5–7, and the review batch ready, 2026-11-29
+
+Ten more lessons drafted in parts (25 in all, every one passing the parts
+checker): the interview simulation is seven parts, one per question plus
+the plan and the follow-up, and the Business Plan seven, one per section.
+With this the review batch is complete: 26 draft prompts, their tiers and
+"I can" criteria in `8110/REVIEW/`, and the parts in `LESSON_PARTS.md`, for
+the operator to approve together. One concern is new: the interview
+simulation needs Flow 2's feedback to play the interviewer, which the
+lesson's persona has to say.
