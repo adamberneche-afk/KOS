@@ -220,7 +220,7 @@ so the builder can split them.
 as the foundation 8175/8177 build on: see
 [`D20_8110_SCOPE_2026-11.md`](./D20_8110_SCOPE_2026-11.md). #614 was closed;
 the package's lessons and Unit 1's parts drafts are replaced when the new
-lessons land. All 26 lessons are written (three kept from the package); parts drafts for Units 1–4 are in `PARTS_DRAFTS.json`, Units 5–7 next, then the review batch.
+lessons land. All 26 lessons are written (three kept from the package); parts drafts for all 25 lessons in parts are in `PARTS_DRAFTS.json` (the DECA lesson stays one assignment). The review batch is ready: the prompts in `8110/prompts/`, the tiers and criteria in `8110/REVIEW/`, the parts in `LESSON_PARTS.md`.
 
 ## Still needed from the operator
 - **The review batch** (prompts, parts drafts, tiers), when it is ready.
