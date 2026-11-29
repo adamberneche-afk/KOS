@@ -16,6 +16,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('path');
+const fs = require('fs');
 const { loadGasFiles } = require('../harness/gas-sandbox');
 
 const CONFIG_PATH = path.join(__dirname, '..', '..', 'kos-personal', '1_Config_And_Deploy.gs');
@@ -222,4 +223,33 @@ test('getVectorState: a manually-pinned theme disappears from the incubating lis
     !state.incubating.some(v => v.name === 'SIDELINED'),
     'a PROMOTED_MANUAL row must not still read as "incubating" in the Diagnostics tab'
   );
+});
+
+// Sprint 4.3 (UX-020 items 2-3): the web app asks for the fact a pin protects,
+// and copies the webhook with the secret's place marked.
+test('pinThemeToCore: the typed fact is kept as text, up to 300 characters', () => {
+  const { exported, sandbox } = load();
+  const ss = setUp(sandbox);
+  exported.pinThemeToCore('weekends', '  No client calls on weekends.  ');
+  exported.pinThemeToCore('formula', '=IMPORTXML("x")');
+  exported.pinThemeToCore('long', 'x'.repeat(400));
+  const rows = ss.getSheetByName('INCUBATOR').getDataRange().getValues().slice(1);
+  const fact = (t) => rows.find((r) => r[0] === t)[7];
+  assert.equal(fact('WEEKENDS'), 'No client calls on weekends.');
+  assert.equal(fact('FORMULA'), '\'=IMPORTXML("x")', 'a leading = is not a formula');
+  assert.equal(fact('LONG').length, 300);
+});
+
+test('the web app asks for the fact beside each pin button and sends it; the webhook copies with a secret placeholder', () => {
+  const ui = fs.readFileSync(path.join(__dirname, '..', '..', 'kos-personal', '8_WebApp_UI.html'), 'utf8');
+  const render = ui.slice(ui.indexOf('function renderIncubating('), ui.indexOf('function loadWebhookUrl('));
+  assert.match(render, /<input type="text" id="' \+ btnId \+ '-fact" maxlength="300" placeholder="The fact to protect/);
+  assert.match(render, /aria-label="The fact to protect for /);
+  const pin = ui.slice(ui.indexOf('function handlePinToCore('), ui.indexOf('// ── Shared confirm-tap helper'));
+  assert.match(pin, /document\.getElementById\(btnId \+ '-fact'\)/);
+  assert.match(pin, /callServer\('pinThemeToCore', \[theme, fact\]/);
+  assert.match(ui, /const WEBHOOK_SECRET_PLACEHOLDER = '\?secret=PASTE_KOS_WEBHOOK_SHARED_SECRET';/);
+  const copy = ui.slice(ui.indexOf('function copyWebhookUrl('), ui.indexOf('function _fallbackCopy('));
+  assert.match(copy, /const txt = webhookUrl \+ WEBHOOK_SECRET_PLACEHOLDER;/);
+  assert.match(copy, /replace PASTE_KOS_WEBHOOK_SHARED_SECRET with your secret/);
 });

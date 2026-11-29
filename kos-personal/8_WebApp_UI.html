@@ -1191,6 +1191,7 @@ let currentTab   = 'ingest';
 // deployConfirm/deployTimer/councilConfirm/councilTimer removed — their
 // state now lives in _confirmTapState (finding #7's shared helper).
 let inboundFolderUrl = null;  // cached on first load
+const WEBHOOK_SECRET_PLACEHOLDER = '?secret=PASTE_KOS_WEBHOOK_SHARED_SECRET';
 let webhookUrl = null;        // cached on first load — immutable for the deployment's lifetime, no need to refetch every Diagnostics open
 
 // ── GAS bridge — falls back to dev stubs when loaded outside GAS
@@ -2886,16 +2887,12 @@ function renderIncubating(res) {
     return '<div class="vec-row" style="margin-bottom:6px">' +
       '<div class="vec-hdr">' +
       '<span class="vec-name" style="font-size:12px">' + esc(plainTopic(v.name)) + '</span>' +
-      // FIXED: was toFixed(2) on one side and toFixed(1) on the other for
-      // the same score/threshold unit (e.g. "1.85 / 3.0") — matched to the
-      // more precise of the two rather than dropping precision.
       '<span class="vec-score" style="font-size:12px">' + v.cumulative_score.toFixed(2) + ' / ' + threshold.toFixed(2) + '</span>' +
       '</div>' +
       '<div class="bar-bg" style="height:4px"><div class="bar-fill" style="width:' + pct + '%;background:var(--text3)"></div></div>' +
-      // Manual "pin to Core" override (KOS/CAS roadmap synthesis 2.1) — a
-      // theme name lives in data-theme, not inlined into the onclick string,
-      // so nothing here needs JS-string escaping on top of esc()'s HTML
-      // escaping.
+      // Pin to Core: the fact it protects, then the button (the theme in data-theme, never in the onclick).
+      '<input type="text" id="' + btnId + '-fact" maxlength="300" placeholder="The fact to protect, e.g. No client calls after 6pm" ' +
+        'aria-label="The fact to protect for ' + esc(plainTopic(v.name)) + '" style="margin-top:4px;width:100%;box-sizing:border-box;font-size:12px">' +
       '<button class="btn btn-sm" id="' + btnId + '" ' +
         'style="margin-top:4px;padding:4px 10px;font-size:12px" ' +
         'data-theme="' + esc(v.name) + '" onclick="handlePinToCore(this)">' +
@@ -2928,14 +2925,15 @@ function loadWebhookUrl() {
 
 function copyWebhookUrl() {
   if (!webhookUrl) { loadWebhookUrl(); return; }
-  const txt = document.getElementById('webhook-url').textContent;
+  // Copied with the secret's place marked: a post without it is refused.
+  const txt = webhookUrl + WEBHOOK_SECRET_PLACEHOLDER;
   const showConfirm = (label, ok) => {
     // Confirm right next to the box the user tapped — showDiagStatus()
     // writes into #diag-status at the top of the tab, which isn't visible
     // without scrolling back up from here at the bottom of Diagnostics.
     const el = document.getElementById('webhook-copy-confirm');
     if (!el) return;
-    el.textContent = label;
+    el.textContent = ok ? '✓ Copied: replace PASTE_KOS_WEBHOOK_SHARED_SECRET with your secret' : label;
     el.style.color = ok ? 'var(--success)' : 'var(--danger)';
     el.style.display = 'inline';
     setTimeout(() => { el.style.display = 'none'; }, 2200);
@@ -3134,8 +3132,10 @@ function handlePinToCore(btn) {
       btn.disabled = true;
       btn.className = 'btn btn-sm';
       btn.innerHTML = '<i class="ti ti-loader-2"></i>Pinning…';
-      showDiagStatus('Making "' + plainTopic(theme) + '" a core fact…', undefined, gen);
-      callServer('pinThemeToCore', [theme], (res) => {
+      const factEl = document.getElementById(btnId + '-fact');
+      const fact = factEl ? factEl.value.trim() : '';
+      showDiagStatus('Making "' + plainTopic(theme) + '" a core fact' + (fact ? '' : ' (no fact written: only the topic is kept)') + '…', undefined, gen);
+      callServer('pinThemeToCore', [theme, fact], (res) => {
         btn.disabled = false;
         const isError = res && res.success === false;
         showDiagStatus((res && res.message) || String(res), isError ? 'danger' : undefined, gen);

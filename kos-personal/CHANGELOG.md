@@ -6,6 +6,18 @@ This file holds the current plan of record's era; `node tools/archive/search.js 
 searches the archived ones entry by entry.
 <!-- /archive:pointer -->
 
+### Pin to Core asks what to protect; the webhook copies with its secret's place (2026-11-29)
+
+Sprint 4.3 (UX-020 items 2-3). `pinThemeToCore` always took the fact a pin
+protects, but the web app never asked for it, so every pin kept only a
+topic label, and the Alignment persona had nothing to check a decision
+against. Each "Make it a core fact" button now has a box for the fact
+(optional, up to 300 characters, kept as text so a leading `=` is not a
+formula). Copying the webhook link now copies it with
+`?secret=PASTE_KOS_WEBHOOK_SHARED_SECRET` on the end, since a post
+without the secret is refused, and the confirmation says to replace it.
+The proposal's two-column layout is left out.
+
 ### Data quality in the web app (2026-11-29)
 
 Sprint 4.1 (UX-016 + UX-018; `meta/SPRINTS_2026-12.md`). The primer's

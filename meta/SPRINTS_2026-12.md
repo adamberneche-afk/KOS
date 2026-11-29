@@ -55,7 +55,7 @@ kos-personal is "maintenance" in the plan; these need the operator's go.
 |---|---|---|---|---|
 | 4.1 | **Data quality in the web app** | UX-016 + UX-018 | Done (the operator's go, 11-29): `getDataQuality()` (32) runs the primer's `_primerDataQuality_` once per page load, feeding a "Needs you" item and a banner over Topic focus (32b). Not inside `getVectorState()`. The build_state "telemetry" is out: the code documents it as made up. | — |
 | 4.2 | **The Cog Review in the advisor panel** | UX-019 (premise outdated by #574) | Show a review's draft, its status (COMPLETE, NEEDS_ATTENTION, halted) and each advisor's role line from the persona docs. | Whether the manual six-conversation review stays |
-| 4.3 | **Pin to Core asks what to protect; webhook copy** | UX-020 items 2–3 | A "fact to protect" field in the UI (the server already takes it, optional), and the webhook copied with a `?secret=` placeholder. No two-column layout. | Go-ahead |
+| 4.3 | **Pin to Core asks what to protect; webhook copy** | UX-020 items 2–3 | Done (the operator's go, 11-29): a "fact to protect" box by each pin button, sent to `pinThemeToCore` (kept as text, up to 300 characters); the webhook copied with a `?secret=` placeholder. No two-column layout. | — |
 | 4.4 | **A routine-tasks sidebar in the Ledger** | UX-014 | One "⚙️ Admin Controls" item: the morning, weekly and after-push checks in order, preview before apply, reusing the existing previews. No approval code in a tab: the retention approval stays a Script Property on purpose. | List of the previews it calls |
 
 ## Parked
