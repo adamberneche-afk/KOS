@@ -210,8 +210,8 @@ day headings; DECA and WBL lines removed; the builder now reads a
 "Days 1–2" heading), with a pacing guide in 8177's shape. Their prompts are
 drafts, so nothing builds; the draft tiers and criteria wait in
 `8110/REVIEW/`. Still to come before the review batch: the parts drafts
-(through `PARTS_DRAFTS.json` and its tools), a unit at a time. Unit 1 is
-drafted (three lessons; the DECA lesson stays one assignment, its Part 1
+(through `PARTS_DRAFTS.json` and its tools), a unit at a time. Units 1–4
+are drafted (11 lessons; the DECA lesson stays one assignment, its Part 1
 being DECA). The prompts' "Part n:" markers were unbolded, as 8177's are,
 so the builder can split them.
 

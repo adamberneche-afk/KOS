@@ -221,5 +221,560 @@
         ]
       }
     ]
+  },
+  "8110-business-structures-and-pest": {
+    "status": "draft 1, 2026-11-29",
+    "why": "Part 1's PEST analysis is planning within an industry (23), with the big picture (11) as a bonus: outside factors turned into a plan. Part 2 is management (24), the four functions inside one company. Part 3 compares ownership by who carries the debts and shares the profits, so financial responsibility (25) leads, with the boba-shop recommendation as critical thinking (2). Every lesson competency is covered: 23, 11 (Part 1), 24 (Part 2), 25, 2 (Part 3).",
+    "concerns": [
+      "Financial responsibility (25) is read from the ownership comparison (liability, shared profits, royalties). The task doesn't say \"money\" outright; a phrase asking who pays the debts in each structure would make it explicit."
+    ],
+    "parts": [
+      {
+        "title": "PEST Analysis",
+        "marker": "Part 1:",
+        "workFile": "doc",
+        "primary": "8110-23",
+        "secondary": [],
+        "tertiary": [
+          "8110-11"
+        ],
+        "criteria": {
+          "8110-23": "For one industry, you name one real political, economic, social and technological factor, and write a two-sentence response saying how a business in it should plan for them.",
+          "8110-11": "Your response connects factors outside the business to a decision inside it."
+        },
+        "vocabulary": [
+          "PEST analysis",
+          "strategic planning"
+        ]
+      },
+      {
+        "title": "Management Inside an Organization",
+        "marker": "Part 2:",
+        "workFile": "doc",
+        "primary": "8110-24",
+        "secondary": [],
+        "tertiary": [],
+        "criteria": {
+          "8110-24": "You explain how managers at a growing sneaker company use at least three of the four management functions (planning, organizing, leading, controlling), with an example of each."
+        },
+        "vocabulary": [
+          "management functions"
+        ]
+      },
+      {
+        "title": "The 4 Types of Ownership",
+        "marker": "Part 3:",
+        "workFile": "doc",
+        "primary": "8110-25",
+        "secondary": [
+          "8110-2"
+        ],
+        "tertiary": [],
+        "criteria": {
+          "8110-25": "For each of the four types of ownership you give one advantage and one disadvantage, including who carries the debts and who shares the profits.",
+          "8110-2": "You recommend one structure for two friends growing a boba shop to 10 locations and defend it with the advantages and disadvantages you listed."
+        },
+        "vocabulary": [
+          "sole proprietorship",
+          "partnership",
+          "corporation",
+          "franchise",
+          "limited liability",
+          "unlimited liability",
+          "royalties"
+        ]
+      }
+    ]
+  },
+  "8110-industry-issues-and-the-sports-fan": {
+    "status": "draft 1, 2026-11-29",
+    "why": "Part 1 is how the business runs day to day: workers' technical skills (26) lead, with the technologies underneath (27) as secondary. Part 2 is labor issues (28), with the manager's fair, workable fix as critical thinking (2). Part 3's three actions are health, safety and the environment (30), with community impact (29) as secondary. Every lesson competency is covered: 26, 27 (Part 1), 28, 2 (Part 2), 30, 29 (Part 3).",
+    "concerns": [
+      "Part 1 also asks for two revenue streams and two expenses (financial responsibility), but competency 25 isn't in this lesson (it is in Business Structures and PEST), so that half of Part 1 isn't rated here. Keep it as context, or move it out of the task."
+    ],
+    "parts": [
+      {
+        "title": "Operations: Skills and Technology",
+        "marker": "Part 1:",
+        "workFile": "doc",
+        "primary": "8110-26",
+        "secondary": [
+          "8110-27"
+        ],
+        "tertiary": [],
+        "criteria": {
+          "8110-26": "For one venue, arena or retail chain, you name two technical or production skills its workers need to run it day to day.",
+          "8110-27": "You name two technologies the operation depends on and say what each one does for it."
+        },
+        "vocabulary": [
+          "financial responsibility",
+          "revenue",
+          "expenses",
+          "technical skills",
+          "production",
+          "underlying technology"
+        ]
+      },
+      {
+        "title": "Labor Issues",
+        "marker": "Part 2:",
+        "workFile": "doc",
+        "primary": "8110-28",
+        "secondary": [],
+        "tertiary": [
+          "8110-2"
+        ],
+        "criteria": {
+          "8110-28": "You identify two realistic labor issues (such as scheduling, wages, burnout or safety training) and explain in three or four sentences how a responsible manager would solve them.",
+          "8110-2": "Each solution is practical for the business and fair to the workers."
+        },
+        "vocabulary": [
+          "labor issues",
+          "scheduling"
+        ]
+      },
+      {
+        "title": "Health, Safety, Environment and Community",
+        "marker": "Part 3:",
+        "workFile": "doc",
+        "primary": "8110-30",
+        "secondary": [
+          "8110-29"
+        ],
+        "tertiary": [],
+        "criteria": {
+          "8110-30": "You propose one concrete action for health and safety and one for environmental sustainability.",
+          "8110-29": "You propose one concrete action that improves the business's effect on its community."
+        },
+        "vocabulary": [
+          "health and safety",
+          "sustainability",
+          "community impact",
+          "CSR"
+        ]
+      }
+    ]
+  },
+  "8110-target-market-persona-and-mass-marketing": {
+    "status": "draft 1, 2026-11-29",
+    "why": "Part 1 defines a target market on all four bases (72). Part 2 builds a customer profile (73), with an original, believable persona as creativity (1). Part 3 is mass marketing (75), with why each approach fits its product as the big picture (11). Every lesson competency is covered: 72 (Part 1), 73, 1 (Part 2), 75, 11 (Part 3).",
+    "concerns": [
+      "Part 2's persona isn't tied to Part 1's brand in the task. Asking for a persona of that brand's target market would make Part 2 build on Part 1."
+    ],
+    "parts": [
+      {
+        "title": "Market Segmentation",
+        "marker": "Part 1:",
+        "workFile": "doc",
+        "primary": "8110-72",
+        "secondary": [],
+        "tertiary": [],
+        "criteria": {
+          "8110-72": "For one real brand or product, you define its target market on all four bases: demographic, geographic, psychographic and behavioral."
+        },
+        "vocabulary": [
+          "market segmentation",
+          "target market",
+          "demographic",
+          "geographic",
+          "psychographic",
+          "behavioral"
+        ]
+      },
+      {
+        "title": "Customer Persona",
+        "marker": "Part 2:",
+        "workFile": "doc",
+        "primary": "8110-73",
+        "secondary": [],
+        "tertiary": [
+          "8110-1"
+        ],
+        "criteria": {
+          "8110-73": "Your persona has a name, age, daily routine, favorite apps, a shopping frustration and a one-sentence buyer quote.",
+          "8110-1": "Your persona is original and specific enough to read like a real person."
+        },
+        "vocabulary": [
+          "customer persona"
+        ]
+      },
+      {
+        "title": "Target vs. Mass Marketing",
+        "marker": "Part 3:",
+        "workFile": "doc",
+        "primary": "8110-75",
+        "secondary": [],
+        "tertiary": [
+          "8110-11"
+        ],
+        "criteria": {
+          "8110-75": "You explain mass marketing in two or three sentences, then compare one mass-market staple with one niche product in three or four sentences.",
+          "8110-11": "Your comparison says why each approach fits its product."
+        },
+        "vocabulary": [
+          "mass marketing",
+          "niche market"
+        ]
+      }
+    ]
+  },
+  "8110-island-economy-and-goods-vs-services": {
+    "status": "draft 1, 2026-11-29",
+    "why": "Part 1 is the nature of economics (62), scarcity on the island, with goods versus services (63) as secondary. Part 2 classifies resources, and its capital example is where consumer and capital goods are told apart (64). Part 3 defends a system, so critical thinking (2) leads, with marketing's benefits to the islanders (65) as secondary and the team's decision (10) as a bonus. Every lesson competency is covered: 62, 63 (Part 1), 64 (Part 2), 2, 65, 10 (Part 3).",
+    "concerns": [
+      "Consumer versus capital goods (64) has no line of its own; it is read from Part 2's capital resource. A clause asking whether the island's good is bought by consumers or used to make other goods would make it explicit.",
+      "Collaboration (10) shows only if the island is built in teams, and economic benefits of marketing (65) only if the defense names one. Both are bonuses."
+    ],
+    "parts": [
+      {
+        "title": "Scarcity, Goods and Services",
+        "marker": "Part 1:",
+        "workFile": "doc",
+        "primary": "8110-62",
+        "secondary": [
+          "8110-63"
+        ],
+        "tertiary": [],
+        "criteria": {
+          "8110-62": "You explain scarcity in two or three sentences and name two resources your island is short of.",
+          "8110-63": "You list three goods (tangible) and three services (intangible) your island produces, each in the right list."
+        },
+        "vocabulary": [
+          "scarcity",
+          "trade-off",
+          "opportunity cost",
+          "goods",
+          "services"
+        ]
+      },
+      {
+        "title": "The 4 Economic Resources",
+        "marker": "Part 2:",
+        "workFile": "doc",
+        "primary": "8110-64",
+        "secondary": [],
+        "tertiary": [],
+        "criteria": {
+          "8110-64": "For one island good or service, you give a concrete example of each resource (natural, human, capital, entrepreneurship), and your capital example is something used to make other goods, not something consumers buy."
+        },
+        "vocabulary": [
+          "natural resources",
+          "human resources",
+          "capital resources",
+          "entrepreneurship"
+        ]
+      },
+      {
+        "title": "Choosing Your Economic System",
+        "marker": "Part 3:",
+        "workFile": "doc",
+        "primary": "8110-2",
+        "secondary": [
+          "8110-65"
+        ],
+        "tertiary": [
+          "8110-10"
+        ],
+        "criteria": {
+          "8110-2": "You define the four economic systems in one sentence each and defend your island's choice in three or four sentences, with reasons from its resources.",
+          "8110-65": "Your defense names at least one benefit the system brings islanders as buyers, such as more choice or lower prices.",
+          "8110-10": "You say how your team reached the choice together."
+        },
+        "vocabulary": [
+          "traditional economy",
+          "command economy",
+          "market economy",
+          "mixed economy"
+        ]
+      }
+    ]
+  },
+  "8110-supply-demand-and-private-enterprise": {
+    "status": "draft 1, 2026-11-29",
+    "why": "Part 1's pricing lab is supply and demand (69), with the math (19) as secondary. Part 2 is private enterprise (67), with the profit motive as the concept of profit (68). Part 3 is competition's effect on buyers (70), with real examples that show the difference as critical thinking (2). Every lesson competency is covered: 69, 19 (Part 1), 67, 68 (Part 2), 70, 2 (Part 3).",
+    "concerns": [
+      "The math has single right answers (equilibrium $100; shortage and surplus 60 pairs; weekly revenue $12,000). The criterion names them so Flow 2 can check them; change them if the schedule changes."
+    ],
+    "parts": [
+      {
+        "title": "Supply and Demand Pricing Lab",
+        "marker": "Part 1:",
+        "workFile": "doc",
+        "primary": "8110-69",
+        "secondary": [
+          "8110-19"
+        ],
+        "tertiary": [],
+        "criteria": {
+          "8110-69": "You state the law of demand and the law of supply and find the equilibrium price from the schedule ($100).",
+          "8110-19": "You show the math: the shortage at $80 (60 pairs), the surplus at $120 (60 pairs) and the weekly revenue at equilibrium ($12,000)."
+        },
+        "vocabulary": [
+          "supply",
+          "demand",
+          "law of supply",
+          "law of demand",
+          "equilibrium",
+          "surplus",
+          "shortage"
+        ]
+      },
+      {
+        "title": "Characteristics of Private Enterprise",
+        "marker": "Part 2:",
+        "workFile": "doc",
+        "primary": "8110-67",
+        "secondary": [],
+        "tertiary": [
+          "8110-68"
+        ],
+        "criteria": {
+          "8110-67": "Using one realistic small business, you explain freedom of ownership, competition, the profit motive and risk in one or two sentences each.",
+          "8110-68": "You explain profit as what is left after costs, and why the chance of it leads owners to take the risk."
+        },
+        "vocabulary": [
+          "private enterprise",
+          "profit motive",
+          "risk"
+        ]
+      },
+      {
+        "title": "The Power of Competition",
+        "marker": "Part 3:",
+        "workFile": "doc",
+        "primary": "8110-70",
+        "secondary": [],
+        "tertiary": [
+          "8110-2"
+        ],
+        "criteria": {
+          "8110-70": "You give one real example of price competition and one of non-price competition, and explain in two or three sentences how competition benefits buyers.",
+          "8110-2": "Your two examples are real and show the difference between the two kinds."
+        },
+        "vocabulary": [
+          "competition",
+          "price competition",
+          "non-price competition"
+        ]
+      }
+    ]
+  },
+  "8110-seven-functions-and-maslow": {
+    "status": "draft 1, 2026-11-29",
+    "why": "Part 1 maps all seven marketing functions (44), with how they connect as one process (40) as a bonus. Part 2 is the marketing mix (43): each Maslow appeal carried by a brand's product, price, place or promotion, with clear writing (21) as a bonus. Part 3 is adaptability (13), adapting functions to a new trend, with collaboration (10) as a bonus. Every lesson competency is covered: 44, 40 (Part 1), 43, 21 (Part 2), 13, 10 (Part 3).",
+    "concerns": [
+      "The marketing mix (43) is read from Part 2 only if the student says which of the four Ps carries the appeal; the task doesn't ask. A clause asking for it would make 43 measurable.",
+      "Collaboration (10) shows only if the trend is discussed with a classmate first; the criterion asks the student to say so."
+    ],
+    "parts": [
+      {
+        "title": "The 7 Functions of Marketing",
+        "marker": "Part 1:",
+        "workFile": "doc",
+        "primary": "8110-44",
+        "secondary": [],
+        "tertiary": [
+          "8110-40"
+        ],
+        "criteria": {
+          "8110-44": "For one real company, you give a concrete example of each of the seven functions of marketing.",
+          "8110-40": "Your examples show how the functions connect as one process, from planning a product to selling it."
+        },
+        "vocabulary": [
+          "seven functions of marketing",
+          "distribution",
+          "financing",
+          "marketing information management",
+          "pricing",
+          "product/service management",
+          "promotion",
+          "selling"
+        ]
+      },
+      {
+        "title": "Maslow's Hierarchy in Advertising",
+        "marker": "Part 2:",
+        "workFile": "doc",
+        "primary": "8110-43",
+        "secondary": [],
+        "tertiary": [
+          "8110-21"
+        ],
+        "criteria": {
+          "8110-43": "For three levels of Maslow's hierarchy, you name a real brand aimed at each, explain its appeal in one or two sentences, and say which part of the marketing mix carries it.",
+          "8110-21": "Each explanation is clear and specific to its brand."
+        },
+        "vocabulary": [
+          "Maslow's hierarchy",
+          "physiological",
+          "esteem",
+          "self-actualization"
+        ]
+      },
+      {
+        "title": "Adapting to a Trend",
+        "marker": "Part 3:",
+        "workFile": "doc",
+        "primary": "8110-13",
+        "secondary": [],
+        "tertiary": [
+          "8110-10"
+        ],
+        "criteria": {
+          "8110-13": "You pick one recent shopping trend and explain in three or four sentences how a company must adapt at least two of the seven functions to it.",
+          "8110-10": "You name one idea from a classmate that changed your answer, and say how."
+        },
+        "vocabulary": [
+          "adaptability"
+        ]
+      }
+    ]
+  },
+  "8110-workplace-communication-and-etiquette": {
+    "status": "draft 1, 2026-11-29",
+    "why": "Part 1 is the elements of effective communication (51). Part 2's makeover is nonverbal communication (56), with listening and speaking (7) as secondary and constructive criticism (61) and professional address (52) as bonuses. Part 3 is conflict resolution (6), with etiquette as professionalism (20) secondary and phone (57) and online (58) etiquette as bonuses. Every lesson competency is covered: 51 (Part 1), 56, 7, 61, 52 (Part 2), 6, 20, 57, 58 (Part 3).",
+    "concerns": [
+      "Online etiquette (58) is a secondary in the lesson's tiers but shows here only if the student's four etiquette rules include one for email, chat or video, and phone etiquette (57) only if one covers phones. A line asking for one of each would make both measurable."
+    ],
+    "parts": [
+      {
+        "title": "The Communication Process and Barriers",
+        "marker": "Part 1:",
+        "workFile": "doc",
+        "primary": "8110-51",
+        "secondary": [],
+        "tertiary": [],
+        "criteria": {
+          "8110-51": "You explain sender, message, channel, receiver and feedback with one workplace example, then list three barriers with a practical fix for each."
+        },
+        "vocabulary": [
+          "communication process",
+          "sender",
+          "receiver",
+          "channel",
+          "feedback",
+          "communication barrier"
+        ]
+      },
+      {
+        "title": "Active Listening Makeover",
+        "marker": "Part 2:",
+        "workFile": "doc",
+        "primary": "8110-56",
+        "secondary": [
+          "8110-7"
+        ],
+        "tertiary": [
+          "8110-61",
+          "8110-52"
+        ],
+        "criteria": {
+          "8110-56": "You name two nonverbal errors (such as sighing, crossed arms or eyes on the phone) and explain the effect each has on the other person.",
+          "8110-7": "You name two verbal errors and rewrite the exchange using active listening, such as paraphrasing what the other person said.",
+          "8110-61": "Your critique names the behavior and a better one, not the person.",
+          "8110-52": "Your rewrite addresses the other person professionally and without jargon."
+        },
+        "vocabulary": [
+          "verbal communication",
+          "nonverbal communication",
+          "active listening",
+          "paraphrasing"
+        ]
+      },
+      {
+        "title": "Etiquette and Conflict Resolution",
+        "marker": "Part 3:",
+        "workFile": "doc",
+        "primary": "8110-6",
+        "secondary": [
+          "8110-20"
+        ],
+        "tertiary": [
+          "8110-57",
+          "8110-58"
+        ],
+        "criteria": {
+          "8110-6": "You write a calm three- or four-sentence \"I\" statement that resolves a teammate's missed deadline.",
+          "8110-20": "You list four essential rules of workplace etiquette.",
+          "8110-57": "At least one rule is about using a phone at work.",
+          "8110-58": "At least one rule is about email, chat or video meetings."
+        },
+        "vocabulary": [
+          "workplace etiquette",
+          "conflict resolution"
+        ]
+      }
+    ]
+  },
+  "8110-phone-conferencing-and-business-writing": {
+    "status": "draft 1, 2026-11-29",
+    "why": "Part 1 is handling a telephone call (53), with video conferencing (55) as secondary and the message taken (54) and clear speaking (7) as bonuses. Part 2 composes an email (59), with error-free writing (21) as a bonus. Part 3's memo is the elements of business writing (60), with its professional tone (20) as a bonus. Every lesson competency is covered: 53, 55, 54, 7 (Part 1), 59, 21 (Part 2), 60, 20 (Part 3).",
+    "concerns": [],
+    "parts": [
+      {
+        "title": "Phone and Video Etiquette",
+        "marker": "Part 1:",
+        "workFile": "doc",
+        "primary": "8110-53",
+        "secondary": [
+          "8110-55"
+        ],
+        "tertiary": [
+          "8110-54",
+          "8110-7"
+        ],
+        "criteria": {
+          "8110-53": "Your six-line script handles a caller asking for a manager who is unavailable, courteously from greeting to close.",
+          "8110-55": "You list four rules of video conferencing etiquette.",
+          "8110-54": "The message you take has all five details the call needs, such as the caller's name, number, time, reason and the action wanted.",
+          "8110-7": "Your lines are clear to say aloud and confirm back what the caller said."
+        },
+        "vocabulary": [
+          "telephone etiquette",
+          "video conferencing",
+          "mute etiquette"
+        ]
+      },
+      {
+        "title": "A Professional Email",
+        "marker": "Part 2:",
+        "workFile": "doc",
+        "primary": "8110-59",
+        "secondary": [],
+        "tertiary": [
+          "8110-21"
+        ],
+        "criteria": {
+          "8110-59": "Your email has a clear subject line, a salutation, the request (a $150 Instagram ad budget for Friday's grand opening) and a professional sign-off.",
+          "8110-21": "The email is complete and has no spelling or grammar errors."
+        },
+        "vocabulary": [
+          "professional email",
+          "subject line",
+          "salutation",
+          "sign-off",
+          "proofreading"
+        ]
+      },
+      {
+        "title": "An Internal Business Memo",
+        "marker": "Part 3:",
+        "workFile": "doc",
+        "primary": "8110-60",
+        "secondary": [],
+        "tertiary": [
+          "8110-20"
+        ],
+        "criteria": {
+          "8110-60": "Your memo uses the TO, FROM, DATE and SUBJECT format and announces the Saturday 8:30 a.m. pre-shift huddle with three bulleted agenda items.",
+          "8110-20": "The memo is concise and its tone is professional."
+        },
+        "vocabulary": [
+          "business writing",
+          "concise",
+          "business memo"
+        ]
+      }
+    ]
   }
 }

@@ -2458,3 +2458,12 @@ can't split on; they are now plain, as 8177's are. Unit 1's three
 lessons are drafted. The DECA lesson isn't: its Part 1 is DECA, rated
 outside CAS, so no rated competency can be its primary; it stays one
 assignment, and the operator decides whether Part 1 stays as unrated work.
+
+## 8110's parts drafts: Units 2–4, 2026-11-29
+
+Eight more lessons drafted in `PARTS_DRAFTS.json` (11 in all, every one
+passing the parts checker), three parts each but the last. Each draft's
+concerns name what the operator decides in the review batch, mostly a
+competency the task reads only indirectly (financial responsibility in
+the ownership comparison, consumer versus capital goods, the marketing
+mix, online etiquette) where one added clause would make it measurable.
