@@ -2532,3 +2532,18 @@ follow-up question, and a thank-you email. They replace the package's
 personal SWOT, ethics workshop, WBL pathways and résumé-and-interview
 lessons, and Unit 1's two parts drafts for them. Coverage of the 94
 competencies rated in CAS holds.
+
+## 8110 rebuilt, the last unit: the BHM Entrepreneur, DECA and the Business Plan, 2026-11-29
+
+The BHM Entrepreneur (the operator's Valentine and infographic, placed in
+February), the package's Safety, Information Security and DECA lesson
+(kept for a gap, and moved to the end of Unit 1, as the course had
+students join DECA at the start of the year) and the Business Plan (the
+course's year-end project, section by section with the Everfi Venture
+launch and the final exam presentation, carrying the industry
+competencies 23–30, the customer profile and current IT systems). They
+replace the package's last five lessons. With this, all 26 lessons of
+the rebuilt 8110 are written, 23 from the operator's course and three
+kept from the package, covering all 94 competencies rated in CAS; none
+reuses an 8175/8177 activity. Next: tiers, criteria and parts redrafted
+for the review batch.

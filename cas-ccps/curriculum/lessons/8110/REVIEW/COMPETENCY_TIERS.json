@@ -56,6 +56,15 @@
     ],
     "why": "Explaining which marketing functions failed (44) anchors the project; the trend (49) and technology (45) behind the failure are the secondary milestones, supported by the evidence-based lesson drawn (2), adaptability (13), independent research (3), meeting the checkpoint (14) and presenting (7)."
   },
+  "8110-deca-leadership-and-digital-safety": {
+    "primary": "8110-34",
+    "secondary": [
+      "8110-16",
+      "8110-22"
+    ],
+    "tertiary": [],
+    "why": "Internet safety and acceptable use (34) anchors the lesson; information security (16) and workplace safety (22) are the secondary milestones. DECA (31-33) is rated outside CAS (the operator, 2026-11-29), so the lesson teaches it but does not rate it."
+  },
   "8110-economics-basics": {
     "primary": "8110-69",
     "secondary": [
@@ -305,90 +314,42 @@
     ],
     "why": "Taking part in the mock interview, answering and revising five questions (100), anchors the lesson; the characteristics of a successful interview (99) and the follow-up (101) are the secondary milestones, supported by ethical work behavior (94), honesty (4) and work ethic (5) in the answers, professionalism (20), clear writing (21) and the spoken partner round (7)."
   },
-  "8110-deca-leadership-and-digital-safety": {
-    "primary": "8110-34",
-    "secondary": [
-      "8110-16",
-      "8110-22"
-    ],
-    "tertiary": [],
-    "why": "Internet safety and acceptable use (34) anchors the lesson; information security (16) and workplace safety (22) are the secondary milestones. DECA (31-33) is rated outside CAS (the operator, 2026-11-29), so the lesson teaches it but does not rate it."
-  },
-  "8110-business-structures-and-pest": {
-    "primary": "8110-23",
-    "secondary": [
-      "8110-24",
-      "8110-25"
-    ],
-    "tertiary": [
-      "8110-2",
-      "8110-11"
-    ],
-    "why": "Examining aspects of planning within an industry/organization (23) anchors the PEST/organizational analysis; management (24) and financial responsibility (25) are the two secondary milestones, supported by critical thinking (2) and big-picture thinking (11)."
-  },
-  "8110-industry-issues-and-the-sports-fan": {
-    "primary": "8110-26",
-    "secondary": [
-      "8110-28",
-      "8110-30"
-    ],
-    "tertiary": [
-      "8110-2",
-      "8110-27",
-      "8110-29"
-    ],
-    "why": "Examining technical and production skills (26) anchors the industry audit; labor issues (28) and health, safety, and environmental issues (30) are the secondary milestones, supported by principles of technology (27), community issues (29), and critical thinking (2)."
-  },
-  "8110-target-market-persona-and-mass-marketing": {
+  "8110-bhm-entrepreneur": {
     "primary": "8110-72",
     "secondary": [
-      "8110-73",
-      "8110-75"
-    ],
-    "tertiary": [
-      "8110-1",
-      "8110-11"
-    ],
-    "why": "Explaining the concept of a target market (72) anchors segmentation; creating a customer profile (73) and explaining mass marketing (75) are the two secondary milestones, supported by creativity (1) and big-picture thinking (11)."
-  },
-  "8110-market-research-survey-and-infographic": {
-    "primary": "8110-50",
-    "secondary": [
       "8110-15",
-      "8110-45"
-    ],
-    "tertiary": [
-      "8110-1",
-      "8110-2",
-      "8110-3",
-      "8110-16",
-      "8110-17",
-      "8110-18",
       "8110-21"
     ],
-    "why": "Using technology to perform marketing tasks (50) anchors the survey-to-infographic project; information literacy (15) and effects of technology on marketing (45) are the secondary milestones, supported by IT systems (17), occupational tools (18), information security (16), creativity (1), critical thinking (2), initiative (3), and writing (21)."
+    "tertiary": [
+      "8110-1",
+      "8110-8",
+      "8110-49"
+    ],
+    "why": "The business's target market (72), in the infographic, anchors the lesson; researching with sources (15) and telling the journey clearly (21) are the secondary milestones, supported by an original card and infographic (1), respect for the entrepreneur's history (8) and the trend the business started (49)."
   },
-  "8110-build-that-business-capstone": {
-    "primary": "8110-43",
+  "8110-the-business-plan": {
+    "primary": "8110-23",
     "secondary": [
-      "8110-46",
-      "8110-71"
+      "8110-25",
+      "8110-73"
     ],
     "tertiary": [
       "8110-1",
-      "8110-2",
       "8110-3",
-      "8110-7",
-      "8110-10",
-      "8110-11",
+      "8110-12",
+      "8110-13",
+      "8110-17",
       "8110-18",
       "8110-19",
       "8110-20",
-      "8110-21",
-      "8110-42",
-      "8110-67",
-      "8110-73"
+      "8110-24",
+      "8110-26",
+      "8110-27",
+      "8110-28",
+      "8110-29",
+      "8110-30",
+      "8110-71"
     ],
-    "why": "Synthesizing all four components of the marketing mix (43) anchors the Build-That-Business capstone; branding (46) and promotional strategy (71) are the secondary milestones, integrating customer profiling (73), private enterprise (67), marketing as organizational service (42), financial math (19), tech/slides (18), and workplace readiness skills (1, 2, 3, 7, 10, 11, 20, 21)."
+    "why": "Planning a business within its industry (23) anchors the project; its financial responsibility, from start-up costs to projected profit (25), and the target customer's profile (73) are the secondary milestones. The other sections carry the rest of the industry competencies (management 24, skills and technology 26–27, labor 28, community 29, health, safety and the environment 30) and the year's skills: the idea and its pitch (1, 13), the promotional mix (71), the spreadsheet's math and tools (19, 17, 18), working section by section (3) and the professional final presentation (20, 12)."
   }
 }

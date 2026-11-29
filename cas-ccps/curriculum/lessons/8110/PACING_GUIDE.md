@@ -1,4 +1,4 @@
-<!-- in the shape of 8177's guide (the builder orders lessons by its "Lesson:" lines). The order of meta/D20_8110_SCOPE_2026-11.md, unit by unit as each is written; the 8110 package's lessons follow until they are replaced. 2026-11-29 -->
+<!-- in the shape of 8177's guide (the builder orders lessons by its "Lesson:" lines). The order of meta/D20_8110_SCOPE_2026-11.md (every lesson written 2026-11-29); two package lessons kept for gaps -->
 
 # **Master Pacing Guide: 8110 Marketing Exploration**
 
@@ -17,6 +17,8 @@
   - *Lesson:* **Functions of Marketing**: the seven functions, Maya's Mighty Lunchbox. 2 Class Periods; primary 8110-44.
 
   - *Lesson:* **The Failure Presentation**: when marketing goes wrong. 3 Class Periods; primary 8110-44.
+
+  - *Lesson:* **DECA Leadership and Digital Safety**: kept from the 8110 package; DECA is rated outside CAS. 2 Class Periods; primary 8110-34.
 
   - **Unit 2 — Economics**
 
@@ -56,6 +58,12 @@
 
 ## **Quarter 3**
 
+  - **February — Black History Month**
+
+<!-- end list -->
+
+  - *Lesson:* **BHM Entrepreneur**: the Black History Month entrepreneur. 2 Class Periods; primary 8110-72.
+
   - **Unit 5 — Selling, Service and Pricing**
 
 <!-- end list -->
@@ -80,52 +88,10 @@
 
   - *Lesson:* **Interview Skills**: the interview simulation. 3 Class Periods; primary 8110-100.
 
-## **The 8110 package's lessons, until replaced**
+## **Quarter 4**
 
-  - **Weeks 1–5: Unit 1 — Foundations of Marketing, Ethics & DECA**
-
-<!-- end list -->
-
-  - *Lesson:* **DECA Leadership and Digital Safety**: DECA Leadership, Citizenship, Workplace Safety & Information Security. 2 Class Periods; primary 8110-34, secondaries none.
-
-  - **Weeks 6–9: Unit 2 — All Aspects of Industry & Target Markets**
+  - **Unit 7 — The Business Plan**
 
 <!-- end list -->
 
-  - *Lesson:* **Business Structures and PEST**: All Aspects of Industry — Business Structures & PEST Analysis. 2 Class Periods; primary 8110-23, secondaries 8110-24, 8110-25.
-
-  - *Lesson:* **Industry Issues and the Sports Fan**: Industry Operations, Labor, Finance, Safety & Community Impact. 2 Class Periods; primary 8110-26, secondaries 8110-28, 8110-30.
-
-  - *Lesson:* **Target Market Persona and Mass Marketing**: Market Segmentation, Target Market Personas & Mass Marketing. 2 Class Periods; primary 8110-72, secondaries 8110-73, 8110-75.
-
-  - **Weeks 10–13: Unit 3 — Economic Fundamentals & Marketing Functions**
-
-<!-- end list -->
-
-  - **Weeks 14–16: Unit 4 — Workplace Communication & Business Writing**
-
-<!-- end list -->
-
-  - **Weeks 17–22: Unit 5 — Marketing Mix: Product, Price & Place**
-
-<!-- end list -->
-
-  - **Weeks 23–26: Unit 6 — Promotion, Advertising & Digital Marketing**
-
-<!-- end list -->
-
-  - **Weeks 27–29: Unit 7 — Selling, Customer Service & Cash Handling**
-
-<!-- end list -->
-
-  - **Weeks 30–32: Unit 8 — Marketing Information Management & Digital Research**
-
-<!-- end list -->
-
-  - *Lesson:* **Market Research Survey and Infographic**: Digital Market Research — Survey Design, Data Privacy & Infographic Report. 2 Class Periods; primary 8110-50, secondaries 8110-15, 8110-45.
-
-  - **Weeks 33–36: Unit 9 — Work-Based Learning, Career Readiness & Capstone**
-
-<!-- end list -->
-
-  - *Lesson:* **Build That Business Capstone**: "Build That Business" Course Capstone — Full Marketing Plan & Shark-Tank Pitch. 4 Class Periods; primary 8110-43, secondaries 8110-46, 8110-71.
+  - *Lesson:* **The Business Plan**: one section a week, presented as the final exam. 10 Class Periods over about six weeks; primary 8110-23.
