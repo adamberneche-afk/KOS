@@ -120,12 +120,48 @@ builder's two parsers (tools), and the course words in the prompts (40).
 Then D20 proper: the 8110 competency import (step 3), the lessons a unit at a
 time (step 4), Canvas and go-live (step 5).
 
+## Checked against the operator's files (2026-11-29)
+
+Two files the operator supplied, read outside the repo and not added to it:
+VDOE's 8110 Student Competency Record (the 2022 workbook: a competency list
+and a blank class sheet, no student data), and the 8110 curriculum package
+(v3, the same file the 11-28 review read).
+
+**Settled by them:**
+- **The course:** Marketing Exploration (8110), 36 weeks (a year-long
+  course), 101 competencies: 97 required, 4 optional (36, 38, 48, 49).
+- **The package's registry is VDOE's word for word:** all 101 IDs and texts
+  match the workbook.
+- **Competencies 1–38 are identical to 8175's** (text and number), so item
+  3's 1–22 skills table serves 8110 unchanged.
+- **The package covers all 101 in its 24 lessons,** with a year-long pacing
+  guide (quarters, units, a primary and secondaries per lesson).
+
+**Still open, after them:**
+- **The rubrics:** the package's standards and indicators are templates
+  ("Defines core marketing terminology accurately in order to…"); the
+  repo's come from VDOE's framework (each task's own indicators). The
+  workbook lists tasks only, so VDOE's 8110 framework (the CTE Resource
+  Center page or its `.docx`) is still needed. Its skill questions also use
+  the BRIDGE archetype, retired in #572.
+- **DECA and work-based learning:** in 8175 and 8177, competencies 31–33 and
+  35–38 are rated outside lessons; the package teaches 31–34 and 35–38 in
+  two lessons instead. 36 and 38 (reflecting on and taking part in a WBL
+  experience) can't be shown by a lesson. The operator decides which, if
+  any, are rated outside lessons for 8110.
+- **The lesson format:** the package's plans ("1. Lesson Overview",
+  "2. VDOE Competency Alignment") match neither builder format (item 5).
+- **The 24 prompts, the parts drafts and the tiers** go to the operator for
+  approval as drafts, as every lesson's have.
+- **The start:** a 36-week course starting mid-year, or the next school
+  year; the periods; the word its Canvas course name uses.
+
 ## Needed from the operator before Phase A
 - Lift D20's hold (Phase A changes nothing visible, but it is the work).
-- The VDOE code (8110?), the start term, the periods, the word that names
-  it in its Canvas course name, and VDOE's framework `.docx`.
-- Whether 8110's workplace-readiness competencies are numbered 1–22 like the
-  other two (item 3), and which of its competencies are DECA or work-based
-  learning.
+- The start (mid-year or next school year), the periods, the word that
+  names it in its Canvas course name, and VDOE's 8110 framework (for the
+  rubrics' indicators). The code (8110) and the numbering are settled.
+- Which of 8110's DECA and work-based-learning competencies are rated
+  outside lessons.
 - How the live PacingGuide sheet is edited (by hand or only by import), for
   the migration in Phase A's PR 3.
