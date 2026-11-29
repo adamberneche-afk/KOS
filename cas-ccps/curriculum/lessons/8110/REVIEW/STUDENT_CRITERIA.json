@@ -142,22 +142,53 @@
     "8110-68": "I can explain how a price covers costs and leaves a profit.",
     "8110-69": "I can explain how demand affects a price."
   },
-  "8110-me-in-a-bag-and-personal-swot": {
-    "8110-1": "I can generate original, creative ideas and solutions for marketing projects.",
-    "8110-3": "I can take initiative and direct my own work to meet project milestones independently.",
+  "8110-workplace-communication-and-etiquette": {
+    "8110-6": "I can resolve workplace or customer disagreements calmly and constructively.",
     "8110-7": "I can listen actively and speak clearly during discussions, role-plays, and presentations.",
-    "8110-8": "I can show respect for diverse perspectives, teammates, and customers in every interaction.",
-    "8110-12": "I can plan realistic academic, personal, and career steps using self-assessment tools.",
-    "8110-21": "I can read business texts carefully and write clear, organized, error-free documents.",
-    "8110-92": "I can identify my own personal interests, personality traits, and strengths for career planning."
-  },
-  "8110-professionalism-and-ethics-workshop": {
-    "8110-4": "I can make honest, principled decisions in workplace and marketing scenarios.",
-    "8110-5": "I can demonstrate dependability, effort, and accountability across class and team tasks.",
-    "8110-10": "I can collaborate effectively with team members to achieve a shared project goal.",
-    "8110-14": "I can manage my time, tasks, and resources efficiently to meet deadlines.",
     "8110-20": "I can maintain professional attitude, appearance, courtesy, and follow-through.",
-    "8110-94": "I can identify ethical work behaviors and explain how integrity protects workplace trust."
+    "8110-51": "I can identify the core elements of effective workplace communication (sender, message, channel, receiver, feedback).",
+    "8110-52": "I can address coworkers, supervisors, and customers in a respectful, professional manner.",
+    "8110-56": "I can explain how nonverbal cues like eye contact, posture, and tone affect workplace interactions.",
+    "8110-57": "I can explain the importance of mobile technology etiquette in professional settings.",
+    "8110-58": "I can explain essential rules of netiquette and professionalism in any online environment.",
+    "8110-61": "I can explain constructive criticism and give or receive workplace feedback professionally."
+  },
+  "8110-phone-conferencing-and-business-writing": {
+    "8110-7": "I can listen actively and speak clearly during discussions, role-plays, and presentations.",
+    "8110-20": "I can maintain professional attitude, appearance, courtesy, and follow-through.",
+    "8110-21": "I can read business texts carefully and write clear, organized, error-free documents.",
+    "8110-53": "I can demonstrate professional handling of incoming and outgoing business telephone calls.",
+    "8110-54": "I can listen accurately and transcribe a complete, clear phone or spoken workplace message.",
+    "8110-55": "I can demonstrate professional camera, audio, etiquette, and focus habits during teleconferencing/web conferencing.",
+    "8110-59": "I can compose a clear, courteous, properly formatted professional email message.",
+    "8110-60": "I can identify and apply the elements of clear, concise, error-free business writing."
+  },
+  "8110-personality-trading-cards": {
+    "8110-1": "I can design original trading cards that show who I am.",
+    "8110-12": "I can name one step I can take this year toward a career.",
+    "8110-90": "I can name career opportunities in marketing.",
+    "8110-92": "I can identify my own interests, personality traits and skills.",
+    "8110-93": "I can compare two careers against my traits and interests."
+  },
+  "8110-dream-job-resume-and-cover-letter": {
+    "8110-12": "I can plan the path from a first job to a dream job.",
+    "8110-15": "I can find a career's requirements and cite my sources.",
+    "8110-21": "I can write a clear, error-free résumé and letter.",
+    "8110-95": "I can use job search resources to research a job's requirements.",
+    "8110-96": "I can write a one-page résumé.",
+    "8110-97": "I can write a cover letter that points to my résumé.",
+    "8110-98": "I can complete a job application accurately."
+  },
+  "8110-interview-skills": {
+    "8110-4": "I can answer interview questions honestly.",
+    "8110-5": "I can show my work ethic with a real example.",
+    "8110-7": "I can answer an interview question aloud clearly.",
+    "8110-20": "I can write a professional thank-you message after an interview.",
+    "8110-21": "I can write clear, specific interview answers.",
+    "8110-94": "I can name ethical behaviors employers look for.",
+    "8110-99": "I can describe what makes an interview successful.",
+    "8110-100": "I can answer common interview questions and improve each answer from feedback.",
+    "8110-101": "I can follow up after an interview."
   },
   "8110-deca-leadership-and-digital-safety": {
     "8110-16": "I can protect logins, devices, and sensitive customer or survey data responsibly.",
@@ -186,27 +217,6 @@
     "8110-73": "I can create a detailed, realistic customer profile using demographic, geographic, and psychographic traits.",
     "8110-75": "I can explain mass marketing and identify when broad reach works better than niche targeting."
   },
-  "8110-workplace-communication-and-etiquette": {
-    "8110-6": "I can resolve workplace or customer disagreements calmly and constructively.",
-    "8110-7": "I can listen actively and speak clearly during discussions, role-plays, and presentations.",
-    "8110-20": "I can maintain professional attitude, appearance, courtesy, and follow-through.",
-    "8110-51": "I can identify the core elements of effective workplace communication (sender, message, channel, receiver, feedback).",
-    "8110-52": "I can address coworkers, supervisors, and customers in a respectful, professional manner.",
-    "8110-56": "I can explain how nonverbal cues like eye contact, posture, and tone affect workplace interactions.",
-    "8110-57": "I can explain the importance of mobile technology etiquette in professional settings.",
-    "8110-58": "I can explain essential rules of netiquette and professionalism in any online environment.",
-    "8110-61": "I can explain constructive criticism and give or receive workplace feedback professionally."
-  },
-  "8110-phone-conferencing-and-business-writing": {
-    "8110-7": "I can listen actively and speak clearly during discussions, role-plays, and presentations.",
-    "8110-20": "I can maintain professional attitude, appearance, courtesy, and follow-through.",
-    "8110-21": "I can read business texts carefully and write clear, organized, error-free documents.",
-    "8110-53": "I can demonstrate professional handling of incoming and outgoing business telephone calls.",
-    "8110-54": "I can listen accurately and transcribe a complete, clear phone or spoken workplace message.",
-    "8110-55": "I can demonstrate professional camera, audio, etiquette, and focus habits during teleconferencing/web conferencing.",
-    "8110-59": "I can compose a clear, courteous, properly formatted professional email message.",
-    "8110-60": "I can identify and apply the elements of clear, concise, error-free business writing."
-  },
   "8110-market-research-survey-and-infographic": {
     "8110-1": "I can generate original, creative ideas and solutions for marketing projects.",
     "8110-2": "I can analyze business scenarios critically and defend practical, evidence-based solutions.",
@@ -218,28 +228,6 @@
     "8110-21": "I can read business texts carefully and write clear, organized, error-free documents.",
     "8110-45": "I can explain how digital technology transforms the speed, reach, and measurement of marketing.",
     "8110-50": "I can use digital tools and platforms to execute real marketing tasks and analyze results."
-  },
-  "8110-wbl-pathways-and-job-applications": {
-    "8110-3": "I can take initiative and direct my own work to meet project milestones independently.",
-    "8110-12": "I can plan realistic academic, personal, and career steps using self-assessment tools.",
-    "8110-21": "I can read business texts carefully and write clear, organized, error-free documents.",
-    "8110-90": "I can identify diverse career opportunities and pathways across the marketing industry.",
-    "8110-93": "I can analyze possible marketing career choices based on duties, education, outlook, and personal fit.",
-    "8110-95": "I can identify reliable job search resources such as job boards, networking, and company career sites.",
-    "8110-98": "I can complete a job application accurately, neatly, and completely with appropriate references."
-  },
-  "8110-dream-job-resume-and-mock-interview": {
-    "8110-4": "I can make honest, principled decisions in workplace and marketing scenarios.",
-    "8110-5": "I can demonstrate dependability, effort, and accountability across class and team tasks.",
-    "8110-7": "I can listen actively and speak clearly during discussions, role-plays, and presentations.",
-    "8110-12": "I can plan realistic academic, personal, and career steps using self-assessment tools.",
-    "8110-20": "I can maintain professional attitude, appearance, courtesy, and follow-through.",
-    "8110-21": "I can read business texts carefully and write clear, organized, error-free documents.",
-    "8110-96": "I can develop a clean, well-organized résumé using strong action verbs and truthful details.",
-    "8110-97": "I can develop a tailored, persuasive cover letter that connects my skills to a specific role.",
-    "8110-99": "I can identify the key preparation, communication, and etiquette traits of successful interviews.",
-    "8110-100": "I can participate in a mock employment interview with poise, clear examples, and thoughtful questions.",
-    "8110-101": "I can complete a timely, courteous post-interview follow-up message to reinforce my candidacy."
   },
   "8110-build-that-business-capstone": {
     "8110-1": "I can generate original, creative ideas and solutions for marketing projects.",

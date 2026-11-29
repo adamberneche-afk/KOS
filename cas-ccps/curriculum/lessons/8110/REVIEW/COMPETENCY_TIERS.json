@@ -232,32 +232,78 @@
     ],
     "why": "Price and profit (68) anchor the lesson; the markup and markdown math (19) and price as one of the four Ps, through the strategies (43), are the secondary milestones, supported by demand's effect on price (69) and the reasoned recommendation (2)."
   },
-  "8110-me-in-a-bag-and-personal-swot": {
+  "8110-workplace-communication-and-etiquette": {
+    "primary": "8110-51",
+    "secondary": [
+      "8110-56",
+      "8110-58"
+    ],
+    "tertiary": [
+      "8110-6",
+      "8110-7",
+      "8110-20",
+      "8110-52",
+      "8110-57",
+      "8110-61"
+    ],
+    "why": "Identifying elements of effective communication (51) anchors the lesson; nonverbal communication (56) and online etiquette (58) are the secondary milestones, supported by addressing others professionally (52), mobile etiquette (57), constructive criticism (61), conflict resolution (6), listening/speaking (7), and professionalism (20)."
+  },
+  "8110-phone-conferencing-and-business-writing": {
+    "primary": "8110-59",
+    "secondary": [
+      "8110-53",
+      "8110-55"
+    ],
+    "tertiary": [
+      "8110-7",
+      "8110-20",
+      "8110-21",
+      "8110-54",
+      "8110-60"
+    ],
+    "why": "Composing an email message (59) anchors the business communication lab; handling incoming/outgoing phone calls (53) and teleconferencing/web conferencing (55) are the secondary milestones, supported by transcribing a message (54), elements of effective business writing (60), listening/speaking (7), professionalism (20), and reading/writing (21); the resignation letter (Part 4) adds business writing (60) and professionalism (20)."
+  },
+  "8110-personality-trading-cards": {
     "primary": "8110-92",
     "secondary": [
-      "8110-7",
-      "8110-12"
+      "8110-90",
+      "8110-93"
     ],
     "tertiary": [
       "8110-1",
-      "8110-3",
-      "8110-8",
-      "8110-21"
+      "8110-12"
     ],
-    "why": "Identifying personal interests, personality traits, and skills (92) anchors the SWOT and showcase; listening/speaking (7) and career/life management (12) are the two core secondary milestones, supported by creativity (1), initiative (3), respect for diversity (8), and writing (21)."
+    "why": "Identifying one's own interests, traits and skills (92) anchors the lesson; marketing career opportunities (90) and analyzing two of them (93) are the secondary milestones, with original cards (1) and a next step this year (12) as bonuses."
   },
-  "8110-professionalism-and-ethics-workshop": {
-    "primary": "8110-94",
+  "8110-dream-job-resume-and-cover-letter": {
+    "primary": "8110-96",
     "secondary": [
-      "8110-4",
-      "8110-20"
+      "8110-97",
+      "8110-95"
     ],
     "tertiary": [
-      "8110-5",
-      "8110-10",
-      "8110-14"
+      "8110-12",
+      "8110-15",
+      "8110-21",
+      "8110-98"
     ],
-    "why": "Identifying ethical work behavior (94) anchors the workshop; integrity (4) and professionalism (20) are the two secondary milestones, reinforced by work ethic (5), collaboration (10), and time/resource management (14)."
+    "why": "The résumé (96) anchors the project; the cover letter (97) and the research with job search resources (95) are the secondary milestones, supported by the sample application (98), citing sources (15), clear writing (21) and planning a path (12)."
+  },
+  "8110-interview-skills": {
+    "primary": "8110-100",
+    "secondary": [
+      "8110-99",
+      "8110-101"
+    ],
+    "tertiary": [
+      "8110-4",
+      "8110-5",
+      "8110-7",
+      "8110-20",
+      "8110-21",
+      "8110-94"
+    ],
+    "why": "Taking part in the mock interview, answering and revising five questions (100), anchors the lesson; the characteristics of a successful interview (99) and the follow-up (101) are the secondary milestones, supported by ethical work behavior (94), honesty (4) and work ethic (5) in the answers, professionalism (20), clear writing (21) and the spoken partner round (7)."
   },
   "8110-deca-leadership-and-digital-safety": {
     "primary": "8110-34",
@@ -305,37 +351,6 @@
     ],
     "why": "Explaining the concept of a target market (72) anchors segmentation; creating a customer profile (73) and explaining mass marketing (75) are the two secondary milestones, supported by creativity (1) and big-picture thinking (11)."
   },
-  "8110-workplace-communication-and-etiquette": {
-    "primary": "8110-51",
-    "secondary": [
-      "8110-56",
-      "8110-58"
-    ],
-    "tertiary": [
-      "8110-6",
-      "8110-7",
-      "8110-20",
-      "8110-52",
-      "8110-57",
-      "8110-61"
-    ],
-    "why": "Identifying elements of effective communication (51) anchors the lesson; nonverbal communication (56) and online etiquette (58) are the secondary milestones, supported by addressing others professionally (52), mobile etiquette (57), constructive criticism (61), conflict resolution (6), listening/speaking (7), and professionalism (20)."
-  },
-  "8110-phone-conferencing-and-business-writing": {
-    "primary": "8110-59",
-    "secondary": [
-      "8110-53",
-      "8110-55"
-    ],
-    "tertiary": [
-      "8110-7",
-      "8110-20",
-      "8110-21",
-      "8110-54",
-      "8110-60"
-    ],
-    "why": "Composing an email message (59) anchors the business communication lab; handling incoming/outgoing phone calls (53) and teleconferencing/web conferencing (55) are the secondary milestones, supported by transcribing a message (54), elements of effective business writing (60), listening/speaking (7), professionalism (20), and reading/writing (21)."
-  },
   "8110-market-research-survey-and-infographic": {
     "primary": "8110-50",
     "secondary": [
@@ -352,38 +367,6 @@
       "8110-21"
     ],
     "why": "Using technology to perform marketing tasks (50) anchors the survey-to-infographic project; information literacy (15) and effects of technology on marketing (45) are the secondary milestones, supported by IT systems (17), occupational tools (18), information security (16), creativity (1), critical thinking (2), initiative (3), and writing (21)."
-  },
-  "8110-wbl-pathways-and-job-applications": {
-    "primary": "8110-90",
-    "secondary": [
-      "8110-98",
-      "8110-93"
-    ],
-    "tertiary": [
-      "8110-3",
-      "8110-12",
-      "8110-21",
-      "8110-95"
-    ],
-    "why": "Identifying career opportunities in marketing (90) anchors career exploration; completing a job application (98) and analyzing career choices (93) are the secondary milestones, supported by job search resources (95), initiative (3), career management (12), and writing (21). Work-based learning (35-38) is rated outside CAS (the operator, 2026-11-29)."
-  },
-  "8110-dream-job-resume-and-mock-interview": {
-    "primary": "8110-96",
-    "secondary": [
-      "8110-97",
-      "8110-100"
-    ],
-    "tertiary": [
-      "8110-4",
-      "8110-5",
-      "8110-7",
-      "8110-12",
-      "8110-20",
-      "8110-21",
-      "8110-99",
-      "8110-101"
-    ],
-    "why": "Developing a résumé (96) anchors the employment portfolio; developing a cover letter (97) and participating in a mock interview (100) are the secondary milestones, supported by characteristics of successful interviews (99), interview follow-up (101), integrity (4), work ethic (5), speaking/listening (7), career management (12), professionalism (20), and writing (21)."
   },
   "8110-build-that-business-capstone": {
     "primary": "8110-43",
