@@ -18,11 +18,11 @@ Project: Five-Part Promotional Mix Plan & AIDA Ad Copy Lab
 
 Complete all parts below in your CAS document.
 
-**Part 1: Role of Promotion & Full 5-Part Promotional Mix.** Explain how promotion informs, persuades, and reminds, then design one launch tactic for each of the five promotional mix elements.
+Part 1: Role of Promotion & Full 5-Part Promotional Mix. Explain how promotion informs, persuades, and reminds, then design one launch tactic for each of the five promotional mix elements.
 
-**Part 2: Comparing Advertising Media.** Compare three advertising media (e.g., TikTok Video, Local Billboards, Broadcast TV/Radio) on advantage, limitation, and audience fit.
+Part 2: Comparing Advertising Media. Compare three advertising media (e.g., TikTok Video, Local Billboards, Broadcast TV/Radio) on advantage, limitation, and audience fit.
 
-**Part 3: Creative AIDA Ad Concept.** Write a 30-second video or social ad script clearly labeled by Attention, Interest, Desire, and Action.
+Part 3: Creative AIDA Ad Concept. Write a 30-second video or social ad script clearly labeled by Attention, Interest, Desire, and Action.
 
 ## Warm-up
 

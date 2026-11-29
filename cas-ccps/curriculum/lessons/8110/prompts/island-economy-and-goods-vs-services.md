@@ -18,11 +18,11 @@ Project: "Island Economy" Blueprint
 
 Complete all parts below in your CAS document.
 
-**Part 1: Scarcity & Goods vs. Services.** Explain scarcity in 2–3 sentences, name two scarce island resources, and list three tangible goods and three intangible services your island produces.
+Part 1: Scarcity & Goods vs. Services. Explain scarcity in 2–3 sentences, name two scarce island resources, and list three tangible goods and three intangible services your island produces.
 
-**Part 2: Classifying the 4 Economic Resources.** Pick one island good or service and give one concrete example each of Natural (Land), Human (Labor), Capital, and Entrepreneurship.
+Part 2: Classifying the 4 Economic Resources. Pick one island good or service and give one concrete example each of Natural (Land), Human (Labor), Capital, and Entrepreneurship.
 
-**Part 3: Choosing Your Economic System.** Define Traditional, Command, Market, and Mixed economies in 1 sentence each, then defend the one system your island chose in 3–4 sentences.
+Part 3: Choosing Your Economic System. Define Traditional, Command, Market, and Mixed economies in 1 sentence each, then defend the one system your island chose in 3–4 sentences.
 
 ## Warm-up
 

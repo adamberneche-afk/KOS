@@ -19,11 +19,11 @@ Assignment: Industry PEST Analysis, Management & Ownership Brief
 
 Complete all parts below in your CAS document.
 
-**Part 1: Industry Planning — PEST Analysis.** Pick one major industry and identify one real-world Political, Economic, Social, and Technological factor plus a 2-sentence planning response.
+Part 1: Industry Planning — PEST Analysis. Pick one major industry and identify one real-world Political, Economic, Social, and Technological factor plus a 2-sentence planning response.
 
-**Part 2: Management Inside an Organization.** Explain how managers at a growing sneaker company apply at least three of the four management functions (Planning, Organizing, Leading, Controlling).
+Part 2: Management Inside an Organization. Explain how managers at a growing sneaker company apply at least three of the four management functions (Planning, Organizing, Leading, Controlling).
 
-**Part 3: Comparing the 4 Types of Business Ownership.** Give one advantage and one disadvantage for Sole Proprietorship, Partnership, Corporation, and Franchise, then recommend the best structure for two friends scaling a boba shop to 10 locations.
+Part 3: Comparing the 4 Types of Business Ownership. Give one advantage and one disadvantage for Sole Proprietorship, Partnership, Corporation, and Franchise, then recommend the best structure for two friends scaling a boba shop to 10 locations.
 
 ## Warm-up
 

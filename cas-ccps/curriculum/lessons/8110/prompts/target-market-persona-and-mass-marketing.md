@@ -18,11 +18,11 @@ Project: Target Market Customer Persona & Mass Marketing Comparison
 
 Complete all parts below in your CAS document.
 
-**Part 1: Market Segmentation Breakdown.** Choose one real brand/product and define its target market across Demographic, Geographic, Psychographic, and Behavioral bases.
+Part 1: Market Segmentation Breakdown. Choose one real brand/product and define its target market across Demographic, Geographic, Psychographic, and Behavioral bases.
 
-**Part 2: Build a Creative Customer Persona.** Invent a realistic Customer Persona (name, age, routine, favorite apps, shopping frustration, and a 1-sentence buyer quote).
+Part 2: Build a Creative Customer Persona. Invent a realistic Customer Persona (name, age, routine, favorite apps, shopping frustration, and a 1-sentence buyer quote).
 
-**Part 3: Target Marketing vs. Mass Marketing.** Explain mass marketing in 2–3 sentences, then compare one mass-market staple with one niche segmented product in 3–4 sentences.
+Part 3: Target Marketing vs. Mass Marketing. Explain mass marketing in 2–3 sentences, then compare one mass-market staple with one niche segmented product in 3–4 sentences.
 
 ## Warm-up
 

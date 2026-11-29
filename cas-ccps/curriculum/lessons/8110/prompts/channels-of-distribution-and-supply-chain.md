@@ -18,11 +18,11 @@ Assignment: Channel of Distribution Map & Supply Chain Contingency Plan
 
 Complete all parts below in your CAS document.
 
-**Part 1: Direct vs. Indirect Channels.** Diagram one real Direct Channel and one real Indirect Channel, listing one advantage and one disadvantage of each.
+Part 1: Direct vs. Indirect Channels. Diagram one real Direct Channel and one real Indirect Channel, listing one advantage and one disadvantage of each.
 
-**Part 2: Why Intermediaries Matter.** Explain the roles of wholesalers and retailers and give two reasons intermediaries save time and add value.
+Part 2: Why Intermediaries Matter. Explain the roles of wholesalers and retailers and give two reasons intermediaries save time and add value.
 
-**Part 3: Supply Chain Logistics & Disruption Backup Plan.** Match the best transportation mode to three shipping scenarios (fresh flowers, 10,000 overseas sneakers, daily grocery restocks) and write a 3–4 sentence storm-closure backup plan.
+Part 3: Supply Chain Logistics & Disruption Backup Plan. Match the best transportation mode to three shipping scenarios (fresh flowers, 10,000 overseas sneakers, daily grocery restocks) and write a 3–4 sentence storm-closure backup plan.
 
 ## Warm-up
 

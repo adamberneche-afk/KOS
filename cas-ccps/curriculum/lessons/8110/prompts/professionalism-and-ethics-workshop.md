@@ -19,11 +19,11 @@ Assignment: Workplace Ethics, Professionalism & Productivity Workshop
 
 Complete all parts below in your CAS document.
 
-**Part 1: Workplace Ethics & Integrity Dilemmas.** Analyze two realistic scenarios (false social media health claim; friend asking for an unpaid register skip), stating the ethical action and why the shortcut harms employee and business.
+Part 1: Workplace Ethics & Integrity Dilemmas. Analyze two realistic scenarios (false social media health claim; friend asking for an unpaid register skip), stating the ethical action and why the shortcut harms employee and business.
 
-**Part 2: Why Professional Image Matters.** Write 4–5 sentences explaining why maintaining a professional image matters across in-person appearance, respectful tone, and public digital footprint.
+Part 2: Why Professional Image Matters. Write 4–5 sentences explaining why maintaining a professional image matters across in-person appearance, respectful tone, and public digital footprint.
 
-**Part 3: Work Ethic, Team Collaboration & Productivity Plan.** List three specific habits showing strong work ethic and efficiency, plus three Team Collaboration Norms for semester projects.
+Part 3: Work Ethic, Team Collaboration & Productivity Plan. List three specific habits showing strong work ethic and efficiency, plus three Team Collaboration Norms for semester projects.
 
 ## Warm-up
 

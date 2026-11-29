@@ -18,11 +18,11 @@ Assignment: Workplace Communication, Active Listening & Etiquette Brief
 
 Complete all parts below in your CAS document.
 
-**Part 1: The Communication Process & Barriers.** Explain Sender, Message, Channel, Receiver, and Feedback with a workplace example, then list three barriers and one practical fix for each.
+Part 1: The Communication Process & Barriers. Explain Sender, Message, Channel, Receiver, and Feedback with a workplace example, then list three barriers and one practical fix for each.
 
-**Part 2: Verbal, Nonverbal & Active Listening Makeover.** Critique a distracted employee who stays on their phone, sighs, crosses arms, and uses jargon—list two verbal and two nonverbal errors, then rewrite with active listening.
+Part 2: Verbal, Nonverbal & Active Listening Makeover. Critique a distracted employee who stays on their phone, sighs, crosses arms, and uses jargon—list two verbal and two nonverbal errors, then rewrite with active listening.
 
-**Part 3: Workplace Etiquette & Conflict Resolution.** List four essential rules of workplace etiquette and write a calm 3–4 sentence 'I'-statement script to resolve a teammate's missed deadline.
+Part 3: Workplace Etiquette & Conflict Resolution. List four essential rules of workplace etiquette and write a calm 3–4 sentence 'I'-statement script to resolve a teammate's missed deadline.
 
 ## Warm-up
 

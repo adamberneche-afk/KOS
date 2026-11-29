@@ -18,11 +18,11 @@ Project: Digital Market Research Survey, Data Analysis & Infographic Brief
 
 Complete all parts below in your CAS document.
 
-**Part 1: Technology's Impact & Research Plan.** Explain how digital technology transforms market research, distinguish primary vs. secondary data, and list two data-privacy safeguards.
+Part 1: Technology's Impact & Research Plan. Explain how digital technology transforms market research, distinguish primary vs. secondary data, and list two data-privacy safeguards.
 
-**Part 2: Design a 5-Question Unbiased Digital Survey.** Write five neutral survey questions (multiple-choice, rating scale, and one open-ended) for a school spirit store product launch.
+Part 2: Design a 5-Question Unbiased Digital Survey. Write five neutral survey questions (multiple-choice, rating scale, and one open-ended) for a school spirit store product launch.
 
-**Part 3: Data Findings & Infographic Recommendation Brief.** Summarize three headline stats from class or sample data (40 responses: 65% iced coffee under $4, 25% protein snacks, 10% hoodies), pick chart types, and write a 3–4 sentence data-backed recommendation.
+Part 3: Data Findings & Infographic Recommendation Brief. Summarize three headline stats from class or sample data (40 responses: 65% iced coffee under $4, 25% protein snacks, 10% hoodies), pick chart types, and write a 3–4 sentence data-backed recommendation.
 
 ## Warm-up
 

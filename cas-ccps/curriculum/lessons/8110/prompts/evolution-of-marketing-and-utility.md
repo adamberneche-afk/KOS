@@ -18,11 +18,11 @@ Assignment: Marketing Foundations, Evolution & Economic Utility Audit
 
 Complete all parts below in your CAS document.
 
-**Part 1: Defining Marketing & Tracing Its Evolution.** Explain the concept of marketing and the marketing concept in 2–3 sentences, then trace at least three historical eras (Production, Sales, Marketing Concept, Relationship/Digital) in 1–2 sentences each.
+Part 1: Defining Marketing & Tracing Its Evolution. Explain the concept of marketing and the marketing concept in 2–3 sentences, then trace at least three historical eras (Production, Sales, Marketing Concept, Relationship/Digital) in 1–2 sentences each.
 
-**Part 2: The 5 Economic Utilities Audit.** Choose one everyday product you buy often and explain how businesses add Form, Place, Time, Possession, and Information utility to that exact product.
+Part 2: The 5 Economic Utilities Audit. Choose one everyday product you buy often and explain how businesses add Form, Place, Time, Possession, and Information utility to that exact product.
 
-**Part 3: Big-Picture Impact on Consumers & the Economy.** Write 4–5 sentences explaining two specific benefits of marketing to consumers and two ways marketing impacts the broader economy.
+Part 3: Big-Picture Impact on Consumers & the Economy. Write 4–5 sentences explaining two specific benefits of marketing to consumers and two ways marketing impacts the broader economy.
 
 ## Warm-up
 

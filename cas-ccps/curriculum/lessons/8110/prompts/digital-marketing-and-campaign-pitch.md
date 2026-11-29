@@ -18,11 +18,11 @@ Project: Digital & Social Media Campaign Plan + 90-Second 4 P's Pitch
 
 Complete all parts below in your CAS document.
 
-**Part 1: Digital & Social Channel Strategy + KPIs.** Select two digital/social channels for a brand, describing content format, audience fit, and two specific KPIs to track per channel.
+Part 1: Digital & Social Channel Strategy + KPIs. Select two digital/social channels for a brand, describing content format, audience fit, and two specific KPIs to track per channel.
 
-**Part 2: FTC Legal & Ethical Compliance Check.** Explain two FTC rules and rewrite a non-compliant influencer caption ('cured my stress overnight!' with no #ad tag) so it is truthful and properly disclosed.
+Part 2: FTC Legal & Ethical Compliance Check. Explain two FTC rules and rewrite a non-compliant influencer caption ('cured my stress overnight!' with no #ad tag) so it is truthful and properly disclosed.
 
-**Part 3: 90-Second Integrated 4 P's Pitch Outline.** Write a 5-bullet speaking outline combining Product, Price, Place, and Digital Promotion with a memorable closing line.
+Part 3: 90-Second Integrated 4 P's Pitch Outline. Write a 5-bullet speaking outline combining Product, Price, Place, and Digital Promotion with a memorable closing line.
 
 ## Warm-up
 

@@ -18,11 +18,11 @@ Project: Career Launch Portfolio — Résumé, STAR Interview Prep & Thank-You E
 
 Complete all parts below in your CAS document.
 
-**Part 1: Draft Your One-Page Résumé Outline.** Build a truthful résumé for an entry-level marketing/retail role with Header, Objective, Education, two Experience/Club entries (2 action-verb bullets each), and five Key Skills.
+Part 1: Draft Your One-Page Résumé Outline. Build a truthful résumé for an entry-level marketing/retail role with Header, Objective, Education, two Experience/Club entries (2 action-verb bullets each), and five Key Skills.
 
-**Part 2: STAR Interview Preparation.** Write polished answers to 'Tell me about yourself,' a behavioral problem-solving prompt using S-T-A-R, and one smart question to ask the hiring manager.
+Part 2: STAR Interview Preparation. Write polished answers to 'Tell me about yourself,' a behavioral problem-solving prompt using S-T-A-R, and one smart question to ask the hiring manager.
 
-**Part 3: 24-Hour Post-Interview Thank-You Email.** Draft a complete, error-free thank-you email to Mr. Alex Carter referencing one specific detail from your mock interview.
+Part 3: 24-Hour Post-Interview Thank-You Email. Draft a complete, error-free thank-you email to Mr. Alex Carter referencing one specific detail from your mock interview.
 
 ## Warm-up
 

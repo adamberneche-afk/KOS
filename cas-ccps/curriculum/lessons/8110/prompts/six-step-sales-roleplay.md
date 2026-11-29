@@ -18,11 +18,11 @@ Project: 6-Step Sales Script, Feature-Benefit Table & Live Role-Play
 
 Complete all parts below in your CAS document.
 
-**Part 1: Feature-Benefit Translation Table.** List three specific features of your chosen retail product and translate each into a clear customer benefit using '...which means...'
+Part 1: Feature-Benefit Translation Table. List three specific features of your chosen retail product and translate each into a clear customer benefit using '...which means...'
 
-**Part 2: Complete 6-Step Sales Role-Play Script.** Write a realistic Salesperson/Customer dialogue labeling Pre-Approach Note, Approach, Determining Needs (2 open-ended questions), Feature-Benefit Presentation, Overcoming an Objection, and Closing.
+Part 2: Complete 6-Step Sales Role-Play Script. Write a realistic Salesperson/Customer dialogue labeling Pre-Approach Note, Approach, Determining Needs (2 open-ended questions), Feature-Benefit Presentation, Overcoming an Objection, and Closing.
 
-**Part 3: Relationship Follow-Up Plan.** Explain why post-sale follow-up matters in 2–3 sentences and write a brief, courteous thank-you message to the buyer.
+Part 3: Relationship Follow-Up Plan. Explain why post-sale follow-up matters in 2–3 sentences and write a brief, courteous thank-you message to the buyer.
 
 ## Warm-up
 

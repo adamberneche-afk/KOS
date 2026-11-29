@@ -18,11 +18,11 @@ Assignment: "Behind the Scenes for the Sports Fan" — Industry Operations Audit
 
 Complete all parts below in your CAS document.
 
-**Part 1: Financial Responsibility & Technical Operations.** For one chosen sports venue, arena, or retail chain, list two revenue streams, two expenses, two worker technical skills, and two underlying technologies.
+Part 1: Financial Responsibility & Technical Operations. For one chosen sports venue, arena, or retail chain, list two revenue streams, two expenses, two worker technical skills, and two underlying technologies.
 
-**Part 2: Labor Issues in the Industry.** Identify two realistic labor issues (scheduling, wages, burnout, safety training) and explain in 3–4 sentences how a responsible manager should solve them.
+Part 2: Labor Issues in the Industry. Identify two realistic labor issues (scheduling, wages, burnout, safety training) and explain in 3–4 sentences how a responsible manager should solve them.
 
-**Part 3: Community, Health, Safety & Environmental Impact.** Propose one concrete action for Health & Safety, one for Environmental Sustainability, and one for Community Impact.
+Part 3: Community, Health, Safety & Environmental Impact. Propose one concrete action for Health & Safety, one for Environmental Sustainability, and one for Community Impact.
 
 ## Warm-up
 

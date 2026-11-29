@@ -18,11 +18,11 @@ Project: Product Mix Audit, Life Cycle Diagnosis & Brand Extension Blueprint
 
 Complete all parts below in your CAS document.
 
-**Part 1: Product Mix Audit.** Pick one real company, explain product/service management in 2 sentences, list three product lines (width), and list four items inside one line (depth).
+Part 1: Product Mix Audit. Pick one real company, explain product/service management in 2 sentences, list three product lines (width), and list four items inside one line (depth).
 
-**Part 2: Product Life Cycle Diagnosis.** Give one real-world example for Introduction, Growth, Maturity, and Decline, plus a 2-sentence strategy recommendation for the Decline item.
+Part 2: Product Life Cycle Diagnosis. Give one real-world example for Introduction, Growth, Maturity, and Decline, plus a 2-sentence strategy recommendation for the Decline item.
 
-**Part 3: Original Brand Extension & Packaging Concept.** Invent one new product extension with a brand name, tagline, and packaging plan covering protection, information, promotion, and convenience.
+Part 3: Original Brand Extension & Packaging Concept. Invent one new product extension with a brand name, tagline, and packaging plan covering protection, information, promotion, and convenience.
 
 ## Warm-up
 
