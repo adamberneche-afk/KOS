@@ -2517,3 +2517,18 @@ its cash-register numbers kept and checked) and the Pricing Strategy
 Scavenger Hunt (the operator's assignment, with new markup numbers). They
 replace the package's four selling, service and pricing lessons. Coverage
 of the 94 competencies rated in CAS holds.
+
+## 8110 rebuilt, Unit 6: Communication and Careers, 2026-11-29
+
+Five lessons. Two are kept from the 8110 package for areas the
+operator's course had no unit for (workplace communication; phone,
+conferencing and business writing), the second with the course's
+resignation letter as Part 4. Three are new from the course's Career
+unit: Personality Trading Cards, the Dream Job Résumé and Cover Letter
+(with a sample application) and Interview Skills, the first lesson on the
+interview simulation that replaces Google's retired Interview Warmup:
+five questions as parts, the feedback playing the interviewer with a
+follow-up question, and a thank-you email. They replace the package's
+personal SWOT, ethics workshop, WBL pathways and résumé-and-interview
+lessons, and Unit 1's two parts drafts for them. Coverage of the 94
+competencies rated in CAS holds.

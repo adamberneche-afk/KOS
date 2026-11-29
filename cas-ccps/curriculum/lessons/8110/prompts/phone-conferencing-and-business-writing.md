@@ -24,6 +24,8 @@ Part 2: Write a Professional Email. Draft a complete, error-free email to Ms. Jo
 
 Part 3: Write an Internal Business Memo. Format a complete Business Memo (TO / FROM / DATE / SUBJECT) announcing a mandatory Saturday 8:30 AM pre-shift huddle with three bulleted agenda items.
 
+Part 4: Write a Resignation Letter. Your dream job has become a nightmare, and you are leaving it professionally. Write a formal resignation letter with your contact information, the recipient's, the date and a salutation; one cordial paragraph that says you are resigning and offers two weeks to hand off your responsibilities, without going into the reasons; a closing and your signature.
+
 ## Warm-up
 
 Rewrite this sloppy email professionally: 'Subject: hey — yo did u get my assignment yet?? lmk asap thx'

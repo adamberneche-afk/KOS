@@ -1,10 +1,10 @@
-<!-- from the 8110 curriculum package (v3), converted to the builder's slug format 2026-11-29; no Drive doc yet -->
+<!-- from the 8110 curriculum package (v3), converted to the builder's slug format 2026-11-29, and kept in the rebuilt 8110 for a VDOE area the operator's course had no unit for (meta/D20_8110_SCOPE_2026-11.md); no Drive doc yet -->
 <!-- title: Lesson Plan: Workplace Communication, Active Listening, Etiquette & Overcoming Barriers -->
 
 # **Lesson Plan: Workplace Communication, Active Listening, Etiquette & Overcoming Barriers**
 
 **Course:** Marketing Exploration (8110)
-**Unit:** Unit 4 — Workplace Communication & Business Writing (Weeks 14–16)
+**Unit:** Unit 6 — Communication and Careers
 **Duration:** 2 Class Periods
 **Target Grade Level:** 9–12
 

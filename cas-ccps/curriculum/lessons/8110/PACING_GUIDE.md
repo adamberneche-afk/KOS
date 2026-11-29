@@ -66,15 +66,25 @@
 
   - *Lesson:* **Pricing Strategy Scavenger Hunt**: strategies in real ads, markup math. 2 Class Periods; primary 8110-68.
 
+  - **Unit 6 — Communication and Careers**
+
+<!-- end list -->
+
+  - *Lesson:* **Workplace Communication and Etiquette**: kept from the 8110 package. 2 Class Periods; primary 8110-51.
+
+  - *Lesson:* **Phone Conferencing and Business Writing**: kept from the 8110 package, with the resignation letter. 2–3 Class Periods; primary 8110-59.
+
+  - *Lesson:* **Personality Trading Cards**: who I am and where I could go. 2 Class Periods; primary 8110-92.
+
+  - *Lesson:* **Dream Job Resume and Cover Letter**: the future self's résumé, cover letter and an application. 3 Class Periods; primary 8110-96.
+
+  - *Lesson:* **Interview Skills**: the interview simulation. 3 Class Periods; primary 8110-100.
+
 ## **The 8110 package's lessons, until replaced**
 
   - **Weeks 1–5: Unit 1 — Foundations of Marketing, Ethics & DECA**
 
 <!-- end list -->
-
-  - *Lesson:* **Me in a Bag and Personal SWOT**: "Me in a Bag" Personal Branding & Personal SWOT Self-Assessment. 2 Class Periods; primary 8110-92, secondaries 8110-7, 8110-12.
-
-  - *Lesson:* **Professionalism and Ethics Workshop**: Workplace Professionalism, Integrity, Work Ethic & Team Norms. 2 Class Periods; primary 8110-94, secondaries 8110-4, 8110-20.
 
   - *Lesson:* **DECA Leadership and Digital Safety**: DECA Leadership, Citizenship, Workplace Safety & Information Security. 2 Class Periods; primary 8110-34, secondaries none.
 
@@ -95,10 +105,6 @@
   - **Weeks 14–16: Unit 4 — Workplace Communication & Business Writing**
 
 <!-- end list -->
-
-  - *Lesson:* **Workplace Communication and Etiquette**: Workplace Communication, Active Listening, Etiquette & Overcoming Barriers. 2 Class Periods; primary 8110-51, secondaries 8110-56, 8110-58.
-
-  - *Lesson:* **Phone Conferencing and Business Writing**: Telephone Etiquette, Virtual Conferencing & Professional Business Writing. 2 Class Periods; primary 8110-59, secondaries 8110-53, 8110-55.
 
   - **Weeks 17–22: Unit 5 — Marketing Mix: Product, Price & Place**
 
@@ -121,9 +127,5 @@
   - **Weeks 33–36: Unit 9 — Work-Based Learning, Career Readiness & Capstone**
 
 <!-- end list -->
-
-  - *Lesson:* **WBL Pathways and Job Applications**: Marketing Careers, Work-Based Learning (WBL) Pathways & Job Applications. 2 Class Periods; primary 8110-90, secondaries 8110-98.
-
-  - *Lesson:* **Dream Job Resume and Mock Interview**: Dream Job Résumé, Cover Letter, Mock Interview & Thank-You Follow-Up. 2 Class Periods; primary 8110-96, secondaries 8110-97, 8110-100.
 
   - *Lesson:* **Build That Business Capstone**: "Build That Business" Course Capstone — Full Marketing Plan & Shark-Tank Pitch. 4 Class Periods; primary 8110-43, secondaries 8110-46, 8110-71.

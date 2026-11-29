@@ -1,11 +1,11 @@
-<!-- from the 8110 curriculum package (v3), converted to the builder's slug format 2026-11-29; no Drive doc yet -->
+<!-- from the 8110 curriculum package (v3), converted to the builder's slug format 2026-11-29, and kept in the rebuilt 8110 for a VDOE area the operator's course had no unit for (meta/D20_8110_SCOPE_2026-11.md); no Drive doc yet -->
 <!-- title: Lesson Plan: Telephone Etiquette, Virtual Conferencing & Professional Business Writing -->
 
 # **Lesson Plan: Telephone Etiquette, Virtual Conferencing & Professional Business Writing**
 
 **Course:** Marketing Exploration (8110)
-**Unit:** Unit 4 — Workplace Communication & Business Writing (Weeks 14–16)
-**Duration:** 2 Class Periods
+**Unit:** Unit 6 — Communication and Careers
+**Duration:** 2 Class Periods (the second extended, or a third for the resignation letter)
 **Target Grade Level:** 9–12
 
 ## **1. Lesson Overview**
@@ -46,10 +46,13 @@ By the end of this lesson, students will be able to:
 
 ### **Day 2**
 
-#### **D. Independent Lab: Phone/Video Etiquette & Business Writing (40 min)**
+#### **D. Independent Lab: Phone/Video Etiquette & Business Writing (30 min)**
 - Students complete Parts 1–3 of the student prompt in their CAS document.
 
-#### **E. Closure (5 min)**
+#### **E. The Resignation Letter (15 min)**
+- From the operator's Career unit: when a job no longer fits, leaving professionally; the format of a resignation letter and the customary two weeks' notice (60, 20). Students write Part 4.
+
+#### **F. Closure (5 min)**
 - Peer proofread: Partners check email subject lines and memo headers for clarity and typos.
 
 ## **5. Assessment & Grading Tip**
