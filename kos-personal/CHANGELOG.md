@@ -6,6 +6,19 @@ This file holds the current plan of record's era; `node tools/archive/search.js 
 searches the archived ones entry by entry.
 <!-- /archive:pointer -->
 
+### Data quality in the web app (2026-11-29)
+
+Sprint 4.1 (UX-016 + UX-018; `meta/SPRINTS_2026-12.md`). The primer's
+data-quality flags (6's `_primerDataQuality_`: duplicate sessions, an
+unrebuilt matrix, sessions with no Vector State row) reached only the
+daily primer, so Topic focus in the web app read as sound whatever they
+said. `getDataQuality()` (32) runs the check once per page load; a flag
+shows as a "Needs you" item on the System tab and a banner over Topic
+focus listing each flag (32b, placed by `doGet`). Not inside
+`getVectorState()`, which the primer also calls. The build_state
+"telemetry" the proposal also asked for is left out: the code documents
+it as made up.
+
 ### INCUBATOR's columns have names (2026-11-28)
 
 Sprint 1.3. `4_Vector_Router.gs` read and wrote INCUBATOR by column number

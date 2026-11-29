@@ -1915,7 +1915,7 @@ function _fmtSyncTime(d) {
 // opened on Add. Each source fills its part of needsState as it loads
 // (renderQueue(), loadShadowMatrix() and the boot ping, loadCouncilPanel());
 // null means "not loaded yet", which shows nothing rather than a guess.
-const needsState = { review: null, failed: null, unknown: null, notPersonalized: null, council: null };
+const needsState = { review: null, failed: null, unknown: null, notPersonalized: null, council: null, dataQuality: null };
 // An unfinished review stops nagging after this long; a new review replaces it anyway.
 const COUNCIL_NAG_DAYS = 14;
 
@@ -1932,6 +1932,8 @@ function _needsItems_() {
     text: _plural_(s.unknown, 'item has', 'items have') + ' a status the system doesn\'t know' });
   if (s.notPersonalized) items.push({ tab: 'diag', anchor: 'btn-arm', cls: 'ni-warn', icon: 'ti-bolt',
     text: 'Personalize your advisor; new sessions wait until you do' });
+  if (s.dataQuality && s.dataQuality.flagged) items.push({ tab: 'diag', anchor: 'dq-banner', cls: 'ni-warn', icon: 'ti-alert-triangle',
+    text: _plural_(s.dataQuality.flags.length, 'data-quality flag', 'data-quality flags') + ' on Topic focus' });
   const c = s.council;
   if (c && c.success && !c.none) {
     const started = c.startedAt ? new Date(c.startedAt).getTime() : NaN;
@@ -2801,15 +2803,8 @@ function loadVectorState() {
       _diagPanelError('vec-list', (res && res.message) || 'Couldn\'t load topic focus.', 'loadVectorState', 'ti-alert-triangle');
       return;
     }
-    // FIXED (Say/Do Ledger kos-personal finding #4): getVectorState()'s
-    // "nothing processed yet" branch still returns a full vectors array
-    // (one zero-score entry per known theme, so the list always shows
-    // every category name) — checking vectors.length here was dead code,
-    // since that array is never actually empty. !res.session_uid is the
-    // real "has anything ever written to the matrix" signal (only set
-    // once a real session updates it), and is what makes res.message's
-    // state-aware text (armed vs. cold-with-sessions-queued vs.
-    // cold-with-nothing-queued — see getVectorState()) actually reachable.
+    // getVectorState() always lists every theme (zero scores before any
+    // session), so !res.session_uid is the "nothing written yet" signal.
     if (!res.vectors || res.vectors.length === 0 || !res.session_uid) {
       el.innerHTML = '<div class="empty" style="padding:8px 0">' +
         '<i class="ti ti-chart-bar" style="font-size:18px;opacity:.4"></i>' +
@@ -3764,5 +3759,6 @@ function closeTip() {
 })();
 
 </script>
+<?!= dataQualityBanner ?>
 </body>
 </html>
