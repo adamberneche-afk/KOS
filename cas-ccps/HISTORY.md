@@ -2307,3 +2307,17 @@ half the pieces met), Partly shown or Not shown yet, with its piece count
 cell where there is no evidence, which is not a gap. Computed from
 CompetencyEvidence on request and never stored, so no new record about a
 student; teacher only. Next in Thread A: the competency graph.
+
+## The competency graph, started, 2026-11-29
+
+D12, Thread A's second step. The registry had no links between single
+competencies, so nothing could say what a gap blocks or what a new
+competency can be anchored to. `cas-ccps/data/CompetencyGraph.csv` now
+holds typed links (PARALLEL, PREREQUISITE, EXTENDS), each APPROVED,
+PROPOSED or REJECTED; only approved ones will be used.
+`tools/cas-ccps/competency-graph.js` checks it (registry IDs, no
+duplicates, no loop among approved prerequisites) and lists proposals for
+review. The operator chose (11-29): links are drafted by Claude Code in
+batches by unit and approved in a session; the SOL transitive mapping's
+128 parallels entered approved in bulk. Nothing reads the graph yet:
+remediation targeting and anchor notes come once prerequisites are in.

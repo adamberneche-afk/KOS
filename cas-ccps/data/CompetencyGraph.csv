@@ -1,0 +1,129 @@
+from_id,to_id,type,status,source,note
+8177-39,8175-44,PARALLEL,APPROVED,SOL transitive mapping,Industry / Producer overview
+8177-39,8175-45,PARALLEL,APPROVED,SOL transitive mapping,Industry / Producer overview
+8177-39,8175-46,PARALLEL,APPROVED,SOL transitive mapping,Industry / Producer overview
+8177-39,8175-47,PARALLEL,APPROVED,SOL transitive mapping,Industry / Producer overview
+8177-40,8175-44,PARALLEL,APPROVED,SOL transitive mapping,Industry / Producer overview
+8177-40,8175-45,PARALLEL,APPROVED,SOL transitive mapping,Industry / Producer overview
+8177-40,8175-46,PARALLEL,APPROVED,SOL transitive mapping,Industry / Producer overview
+8177-40,8175-47,PARALLEL,APPROVED,SOL transitive mapping,Industry / Producer overview
+8177-41,8175-44,PARALLEL,APPROVED,SOL transitive mapping,Industry / Producer overview
+8177-41,8175-45,PARALLEL,APPROVED,SOL transitive mapping,Industry / Producer overview
+8177-41,8175-46,PARALLEL,APPROVED,SOL transitive mapping,Industry / Producer overview
+8177-41,8175-47,PARALLEL,APPROVED,SOL transitive mapping,Industry / Producer overview
+8177-42,8175-44,PARALLEL,APPROVED,SOL transitive mapping,Industry / Producer overview
+8177-42,8175-45,PARALLEL,APPROVED,SOL transitive mapping,Industry / Producer overview
+8177-42,8175-46,PARALLEL,APPROVED,SOL transitive mapping,Industry / Producer overview
+8177-42,8175-47,PARALLEL,APPROVED,SOL transitive mapping,Industry / Producer overview
+8177-43,8175-44,PARALLEL,APPROVED,SOL transitive mapping,Industry / Producer overview
+8177-43,8175-45,PARALLEL,APPROVED,SOL transitive mapping,Industry / Producer overview
+8177-43,8175-46,PARALLEL,APPROVED,SOL transitive mapping,Industry / Producer overview
+8177-43,8175-47,PARALLEL,APPROVED,SOL transitive mapping,Industry / Producer overview
+8177-44,8175-44,PARALLEL,APPROVED,SOL transitive mapping,Industry / Producer overview
+8177-44,8175-45,PARALLEL,APPROVED,SOL transitive mapping,Industry / Producer overview
+8177-44,8175-46,PARALLEL,APPROVED,SOL transitive mapping,Industry / Producer overview
+8177-44,8175-47,PARALLEL,APPROVED,SOL transitive mapping,Industry / Producer overview
+8177-45,8175-44,PARALLEL,APPROVED,SOL transitive mapping,Industry / Producer overview
+8177-45,8175-45,PARALLEL,APPROVED,SOL transitive mapping,Industry / Producer overview
+8177-45,8175-46,PARALLEL,APPROVED,SOL transitive mapping,Industry / Producer overview
+8177-45,8175-47,PARALLEL,APPROVED,SOL transitive mapping,Industry / Producer overview
+8177-46,8175-44,PARALLEL,APPROVED,SOL transitive mapping,Industry / Producer overview
+8177-46,8175-45,PARALLEL,APPROVED,SOL transitive mapping,Industry / Producer overview
+8177-46,8175-46,PARALLEL,APPROVED,SOL transitive mapping,Industry / Producer overview
+8177-46,8175-47,PARALLEL,APPROVED,SOL transitive mapping,Industry / Producer overview
+8177-47,8175-44,PARALLEL,APPROVED,SOL transitive mapping,Industry / Producer overview
+8177-47,8175-45,PARALLEL,APPROVED,SOL transitive mapping,Industry / Producer overview
+8177-47,8175-46,PARALLEL,APPROVED,SOL transitive mapping,Industry / Producer overview
+8177-47,8175-47,PARALLEL,APPROVED,SOL transitive mapping,Industry / Producer overview
+8177-48,8175-44,PARALLEL,APPROVED,SOL transitive mapping,Industry / Producer overview
+8177-48,8175-45,PARALLEL,APPROVED,SOL transitive mapping,Industry / Producer overview
+8177-48,8175-46,PARALLEL,APPROVED,SOL transitive mapping,Industry / Producer overview
+8177-48,8175-47,PARALLEL,APPROVED,SOL transitive mapping,Industry / Producer overview
+8177-52,8175-68,PARALLEL,APPROVED,SOL transitive mapping,Business structure
+8177-52,8175-69,PARALLEL,APPROVED,SOL transitive mapping,Business structure
+8177-53,8175-68,PARALLEL,APPROVED,SOL transitive mapping,Business structure
+8177-53,8175-69,PARALLEL,APPROVED,SOL transitive mapping,Business structure
+8177-63,8175-56,PARALLEL,APPROVED,SOL transitive mapping,Product / Branding
+8177-63,8175-57,PARALLEL,APPROVED,SOL transitive mapping,Product / Branding
+8177-63,8175-58,PARALLEL,APPROVED,SOL transitive mapping,Product / Branding
+8177-63,8175-59,PARALLEL,APPROVED,SOL transitive mapping,Product / Branding
+8177-64,8175-56,PARALLEL,APPROVED,SOL transitive mapping,Product / Branding
+8177-64,8175-57,PARALLEL,APPROVED,SOL transitive mapping,Product / Branding
+8177-64,8175-58,PARALLEL,APPROVED,SOL transitive mapping,Product / Branding
+8177-64,8175-59,PARALLEL,APPROVED,SOL transitive mapping,Product / Branding
+8177-69,8175-56,PARALLEL,APPROVED,SOL transitive mapping,Product / Branding
+8177-69,8175-57,PARALLEL,APPROVED,SOL transitive mapping,Product / Branding
+8177-69,8175-58,PARALLEL,APPROVED,SOL transitive mapping,Product / Branding
+8177-69,8175-59,PARALLEL,APPROVED,SOL transitive mapping,Product / Branding
+8177-70,8175-56,PARALLEL,APPROVED,SOL transitive mapping,Product / Branding
+8177-70,8175-57,PARALLEL,APPROVED,SOL transitive mapping,Product / Branding
+8177-70,8175-58,PARALLEL,APPROVED,SOL transitive mapping,Product / Branding
+8177-70,8175-59,PARALLEL,APPROVED,SOL transitive mapping,Product / Branding
+8177-71,8175-56,PARALLEL,APPROVED,SOL transitive mapping,Product / Branding
+8177-71,8175-57,PARALLEL,APPROVED,SOL transitive mapping,Product / Branding
+8177-71,8175-58,PARALLEL,APPROVED,SOL transitive mapping,Product / Branding
+8177-71,8175-59,PARALLEL,APPROVED,SOL transitive mapping,Product / Branding
+8177-72,8175-56,PARALLEL,APPROVED,SOL transitive mapping,Product / Branding
+8177-72,8175-57,PARALLEL,APPROVED,SOL transitive mapping,Product / Branding
+8177-72,8175-58,PARALLEL,APPROVED,SOL transitive mapping,Product / Branding
+8177-72,8175-59,PARALLEL,APPROVED,SOL transitive mapping,Product / Branding
+8177-73,8175-56,PARALLEL,APPROVED,SOL transitive mapping,Product / Branding
+8177-73,8175-57,PARALLEL,APPROVED,SOL transitive mapping,Product / Branding
+8177-73,8175-58,PARALLEL,APPROVED,SOL transitive mapping,Product / Branding
+8177-73,8175-59,PARALLEL,APPROVED,SOL transitive mapping,Product / Branding
+8177-74,8175-56,PARALLEL,APPROVED,SOL transitive mapping,Product / Branding
+8177-74,8175-57,PARALLEL,APPROVED,SOL transitive mapping,Product / Branding
+8177-74,8175-58,PARALLEL,APPROVED,SOL transitive mapping,Product / Branding
+8177-74,8175-59,PARALLEL,APPROVED,SOL transitive mapping,Product / Branding
+8177-75,8175-56,PARALLEL,APPROVED,SOL transitive mapping,Product / Branding
+8177-75,8175-57,PARALLEL,APPROVED,SOL transitive mapping,Product / Branding
+8177-75,8175-58,PARALLEL,APPROVED,SOL transitive mapping,Product / Branding
+8177-75,8175-59,PARALLEL,APPROVED,SOL transitive mapping,Product / Branding
+8177-76,8175-56,PARALLEL,APPROVED,SOL transitive mapping,Product / Branding
+8177-76,8175-57,PARALLEL,APPROVED,SOL transitive mapping,Product / Branding
+8177-76,8175-58,PARALLEL,APPROVED,SOL transitive mapping,Product / Branding
+8177-76,8175-59,PARALLEL,APPROVED,SOL transitive mapping,Product / Branding
+8177-49,8175-98,PARALLEL,APPROVED,SOL transitive mapping,Market economics
+8177-49,8175-99,PARALLEL,APPROVED,SOL transitive mapping,Market economics
+8177-49,8175-100,PARALLEL,APPROVED,SOL transitive mapping,Market economics
+8177-49,8175-101,PARALLEL,APPROVED,SOL transitive mapping,Market economics
+8177-50,8175-98,PARALLEL,APPROVED,SOL transitive mapping,Market economics
+8177-50,8175-99,PARALLEL,APPROVED,SOL transitive mapping,Market economics
+8177-50,8175-100,PARALLEL,APPROVED,SOL transitive mapping,Market economics
+8177-50,8175-101,PARALLEL,APPROVED,SOL transitive mapping,Market economics
+8177-51,8175-98,PARALLEL,APPROVED,SOL transitive mapping,Market economics
+8177-51,8175-99,PARALLEL,APPROVED,SOL transitive mapping,Market economics
+8177-51,8175-100,PARALLEL,APPROVED,SOL transitive mapping,Market economics
+8177-51,8175-101,PARALLEL,APPROVED,SOL transitive mapping,Market economics
+8177-63,8175-51,PARALLEL,APPROVED,SOL transitive mapping,Rules / Legal / Ethics
+8177-63,8175-86,PARALLEL,APPROVED,SOL transitive mapping,Rules / Legal / Ethics
+8177-64,8175-51,PARALLEL,APPROVED,SOL transitive mapping,Rules / Legal / Ethics
+8177-64,8175-86,PARALLEL,APPROVED,SOL transitive mapping,Rules / Legal / Ethics
+8177-65,8175-51,PARALLEL,APPROVED,SOL transitive mapping,Rules / Legal / Ethics
+8177-65,8175-86,PARALLEL,APPROVED,SOL transitive mapping,Rules / Legal / Ethics
+8177-66,8175-51,PARALLEL,APPROVED,SOL transitive mapping,Rules / Legal / Ethics
+8177-66,8175-86,PARALLEL,APPROVED,SOL transitive mapping,Rules / Legal / Ethics
+8177-58,8175-52,PARALLEL,APPROVED,SOL transitive mapping,Customer service
+8177-58,8175-53,PARALLEL,APPROVED,SOL transitive mapping,Customer service
+8177-58,8175-54,PARALLEL,APPROVED,SOL transitive mapping,Customer service
+8177-58,8175-55,PARALLEL,APPROVED,SOL transitive mapping,Customer service
+8177-59,8175-52,PARALLEL,APPROVED,SOL transitive mapping,Customer service
+8177-59,8175-53,PARALLEL,APPROVED,SOL transitive mapping,Customer service
+8177-59,8175-54,PARALLEL,APPROVED,SOL transitive mapping,Customer service
+8177-59,8175-55,PARALLEL,APPROVED,SOL transitive mapping,Customer service
+8177-60,8175-52,PARALLEL,APPROVED,SOL transitive mapping,Customer service
+8177-60,8175-53,PARALLEL,APPROVED,SOL transitive mapping,Customer service
+8177-60,8175-54,PARALLEL,APPROVED,SOL transitive mapping,Customer service
+8177-60,8175-55,PARALLEL,APPROVED,SOL transitive mapping,Customer service
+8177-61,8175-52,PARALLEL,APPROVED,SOL transitive mapping,Customer service
+8177-61,8175-53,PARALLEL,APPROVED,SOL transitive mapping,Customer service
+8177-61,8175-54,PARALLEL,APPROVED,SOL transitive mapping,Customer service
+8177-61,8175-55,PARALLEL,APPROVED,SOL transitive mapping,Customer service
+8177-62,8175-52,PARALLEL,APPROVED,SOL transitive mapping,Customer service
+8177-62,8175-53,PARALLEL,APPROVED,SOL transitive mapping,Customer service
+8177-62,8175-54,PARALLEL,APPROVED,SOL transitive mapping,Customer service
+8177-62,8175-55,PARALLEL,APPROVED,SOL transitive mapping,Customer service
+8177-97,8175-102,PARALLEL,APPROVED,SOL transitive mapping,Strategy / Marketing plan synthesis
+8177-97,8175-103,PARALLEL,APPROVED,SOL transitive mapping,Strategy / Marketing plan synthesis
+8177-97,8175-104,PARALLEL,APPROVED,SOL transitive mapping,Strategy / Marketing plan synthesis
+8177-97,8175-105,PARALLEL,APPROVED,SOL transitive mapping,Strategy / Marketing plan synthesis

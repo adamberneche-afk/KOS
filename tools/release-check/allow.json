@@ -8,6 +8,7 @@
   ],
   "exports": [
     { "path": "cas-ccps/data/CompetencyRegistry.csv", "why": "The courses' VDOE competencies: curriculum data the importers read." },
+    { "path": "cas-ccps/data/CompetencyGraph.csv", "why": "Links between competencies (parallel, prerequisite, extends), each approved by the teacher: curriculum data, no student data." },
     { "path": "cas-ccps/data/LessonPrimarySecondary_Seed.csv", "why": "Which competencies each lesson measures: curriculum data." },
     { "path": "cas-ccps/data/sol-correlations/8177_SOL_Official.csv", "why": "VDOE SOL correlations for 8177: standards data." },
     { "path": "cas-ccps/data/sol-correlations/8177_SOL_Transitive_Mapping.csv", "why": "SOL correlations mapped through the competencies: standards data." },
