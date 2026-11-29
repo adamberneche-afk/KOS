@@ -220,7 +220,7 @@ so the builder can split them.
 as the foundation 8175/8177 build on: see
 [`D20_8110_SCOPE_2026-11.md`](./D20_8110_SCOPE_2026-11.md). #614 was closed;
 the package's lessons and Unit 1's parts drafts are replaced when the new
-lessons land.
+lessons land. Unit 1 (four lessons) is written.
 
 ## Still needed from the operator
 - **The review batch** (prompts, parts drafts, tiers), when it is ready.

@@ -1,21 +1,60 @@
 {
   "_note": "Drafts for the operator's review batch (D20): each 8110 lesson's tiers, from the 8110 package (v3) with DECA 31-33 and WBL 35-38 removed (rated outside CAS). On approval they move into ../../COMPETENCY_TIERS.json, and the prompt is marked approved; nothing reads this file before then.",
-  "8110-evolution-of-marketing-and-utility": {
+  "8110-value-is-personal": {
     "primary": "8110-39",
     "secondary": [
-      "8110-47",
+      "8110-63",
       "8110-66"
     ],
     "tertiary": [
       "8110-2",
       "8110-11",
-      "8110-40",
       "8110-41",
       "8110-42",
+      "8110-47",
       "8110-48",
       "8110-65"
     ],
-    "why": "Defining marketing (39) anchors the lesson; explaining the marketing concept (47) and identifying types of product utility (66) are the two core secondary milestones, supported by the marketing process/cycle (40), marketing as public/organizational service (41, 42), historical development (48, Optional), economic benefits of marketing (65), and critical/big-picture thinking (2, 11)."
+    "why": "Defining marketing as creating value (39) anchors the lesson; telling goods from services through their features and benefits (63) and the five utilities (66) are the secondary milestones, supported by the marketing concept (47) and how it came about (48, optional), marketing's service to the public (41), the organization (42) and the economy (65), critical thinking (2) and the big picture (11)."
+  },
+  "8110-fix-these-slides": {
+    "primary": "8110-50",
+    "secondary": [
+      "8110-21",
+      "8110-7"
+    ],
+    "tertiary": [
+      "8110-1",
+      "8110-3"
+    ],
+    "why": "Using presentation software to do a marketing task (50) anchors the lesson; written speaker notes (21) and presenting a slide (7) are the secondary milestones, with creative fixes (1) and working through the whole deck independently (3) as bonuses."
+  },
+  "8110-functions-of-marketing": {
+    "primary": "8110-44",
+    "secondary": [
+      "8110-43",
+      "8110-40"
+    ],
+    "tertiary": [
+      "8110-2",
+      "8110-10"
+    ],
+    "why": "Identifying the seven marketing functions in the case (44) anchors the lesson; connecting them to the marketing mix (43) and to one marketing process (40) are the secondary milestones, with the what-if analysis as critical thinking (2) and the partner check as collaboration (10)."
+  },
+  "8110-the-failure-presentation": {
+    "primary": "8110-44",
+    "secondary": [
+      "8110-49",
+      "8110-45"
+    ],
+    "tertiary": [
+      "8110-2",
+      "8110-3",
+      "8110-7",
+      "8110-13",
+      "8110-14"
+    ],
+    "why": "Explaining which marketing functions failed (44) anchors the project; the trend (49) and technology (45) behind the failure are the secondary milestones, supported by the evidence-based lesson drawn (2), adaptability (13), independent research (3), meeting the checkpoint (14) and presenting (7)."
   },
   "8110-me-in-a-bag-and-personal-swot": {
     "primary": "8110-92",
@@ -115,19 +154,6 @@
       "8110-68"
     ],
     "why": "Explaining supply and demand (69) anchors the market lab; private enterprise characteristics (67) and the effect of competition on buyers and sellers (70) are the secondary milestones, supported by the concept of profit (68), applied math (19), and critical thinking (2)."
-  },
-  "8110-seven-functions-and-maslow": {
-    "primary": "8110-44",
-    "secondary": [
-      "8110-43",
-      "8110-40"
-    ],
-    "tertiary": [
-      "8110-10",
-      "8110-13",
-      "8110-21"
-    ],
-    "why": "Identifying marketing functions and their importance (44) anchors the jigsaw; components of the marketing mix (43) and the marketing process/cycle (40) are the secondary milestones, supported by collaboration (10), adaptability (13), and writing (21)."
   },
   "8110-workplace-communication-and-etiquette": {
     "primary": "8110-51",
