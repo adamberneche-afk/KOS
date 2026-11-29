@@ -161,6 +161,7 @@ function doGet(e) {
   // hardcoded client-side list, so it can't drift the way the "seven"
   // persona count already has once (see CFG.PERSONAS's own naming note).
   template.personas = CFG.PERSONAS;
+  template.dataQualityBanner = dataQualityBannerHtml_(); // 32b: the primer's flags
 
   return template.evaluate()
     .setTitle('KOS v8.0 — Active Brain Trust')
