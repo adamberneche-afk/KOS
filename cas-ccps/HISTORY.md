@@ -2338,3 +2338,16 @@ required/optional marks match VDOE's 2022 record, and tasks 1–38 match
 own paragraph). Tasks 31–34 have no questions in the export and take
 8175's for the same VDOE task, marked `skill_questions_from`. The
 package's templated rubrics are not used.
+
+## Phase A, PR 1: today's two courses, pinned, 2026-11-29
+
+D20 (hold lifted 11-29). Before CAS learns a third course, a test pins
+what the refactor must not change: for every pacing-guide unit's start and
+end date, in both courses, the unit, objective, competencies and warm-up
+anchor 31 resolves; how class names resolve to a course; the per-course
+constants (the outside-lesson competencies, the expected counts, the
+pacing headers, `SCHOOL_COURSES`); and that every course-content generator's
+committed output is current. Snapshots in `tests/cas-ccps/golden/`. Breaking
+31's "other course" rule on purpose fails it. The snapshot also records
+today's trap on purpose: "Marketing Exploration" resolves to 8175; Phase
+A's course table changes that, with the snapshot, deliberately.

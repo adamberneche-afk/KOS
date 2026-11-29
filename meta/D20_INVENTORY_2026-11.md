@@ -47,6 +47,10 @@ builder's two parsers (tools), and the course words in the prompts (40).
 ### 2. The pacing guide's per-course columns (00, 31): the largest change
 - 00's `PG` map and headers: `OBJ_8175`, `OBJ_8177`, `COMP_IDS_8175`,
   `COMP_IDS_8177` (00:2045–2061), and `division_context`.
+- 31's `resolveUnitForCourseDate_` decides "the other course" as
+  `courseCode === "8175" ? "8177" : "8175"` (found while pinning, PR 1): a
+  two-course rule with no constant to grep for. With a third course it has
+  to skip every course but this one.
 - 31 (33 code lines): reads `objective_8175/8177` and
   `competency_ids_8175/8177` (31:151–154, 301–303), and validates units as
   "8175 only", "8177 only" or both (31:197–221).
