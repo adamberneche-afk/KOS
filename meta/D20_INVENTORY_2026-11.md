@@ -204,5 +204,13 @@ and not 8175), format `slug`, DECA 31–33 and WBL 35–38 rated outside CAS,
 exist, a course with none gets no cartridge, no Covered So Far doc and
 nothing from the assignment seeder.
 
+**8110's lessons (11-29):** the package's 24 lessons are in
+`curriculum/lessons/8110/`, converted to 8177's format (competency lines,
+day headings; DECA and WBL lines removed; the builder now reads a
+"Days 1–2" heading), with a pacing guide in 8177's shape. Their prompts are
+drafts, so nothing builds; the draft tiers and criteria wait in
+`8110/REVIEW/`. Still to come before the review batch: the parts drafts
+(through `PARTS_DRAFTS.json` and its tools), a unit at a time.
+
 ## Still needed from the operator
 - **The review batch** (prompts, parts drafts, tiers), when it is ready.

@@ -2430,3 +2430,19 @@ So Far (76) and the assignment seeder (53) skip a course with no lessons,
 and a warm-up whose class resolves to no course falls back to the first
 course with lessons, as before. The golden snapshots changed only where
 8110 meant them to.
+
+## 8110's lessons, converted and waiting for review, 2026-11-29
+
+The 8110 curriculum package (v3) had all 24 lessons and their prompts, in a
+form close to 8177's. Converted into `curriculum/lessons/8110/`:
+competency lines in the builder's form (the package added each ID in
+parentheses, which the slug parser can't read), day headings split into a
+day line and its timed blocks (the parser took "Day 1 — A. …" for a day of
+its own), and the DECA (31–33) and WBL (35–38) lines removed, as those are
+rated outside CAS. The builder now also reads a "Days 1–2" heading (the
+capstone's), which no 8175 or 8177 lesson has. A pacing guide in 8177's
+shape sets the order. The package marked its prompts approved; that was
+its author's word, not the operator's, so they are drafts until the
+operator's review batch, and nothing builds. The draft tiers and "I can"
+criteria wait in `8110/REVIEW/`; the DECA and WBL lessons' tiers were
+rebalanced without the outside competencies, for the operator to check.
