@@ -65,7 +65,7 @@ test('the per-course constants', () => {
 
 test('every course-content generator\'s committed output is current', () => {
   ['build-lesson-assignments.js', 'build-unit-rubrics.js', 'build-dashboard-lessons.js', 'build-dashboard-demo-lessons.js',
-    'build-dashboard-review.js', 'build-canvas-cartridge.js', 'build-zero-shot-answers.js', 'sync-pacing-vocabulary.js']
+    'build-dashboard-review.js', 'build-canvas-cartridge.js', 'build-zero-shot-answers.js', 'sync-pacing-vocabulary.js', 'sync-course-table.js']
     .forEach((tool) => {
       assert.doesNotThrow(() => execFileSync(process.execPath, [path.join(ROOT, 'tools', 'cas-ccps', tool), '--check'], { stdio: 'pipe' }),
         tool + ' --check: its output is not what it would generate');

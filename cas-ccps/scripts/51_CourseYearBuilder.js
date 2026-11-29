@@ -49,8 +49,8 @@ const CYB_DRAFT_PREFIX = "Auto-drafted from the pacing guide: ";
 // cas-ccps/data/CompetencyRegistry.csv, CompetencyRubrics.json and
 // curriculum/PacingGuide_CAS_Context.json.
 const COURSE_DATA_EXPECTED = {
-  registry: { "8175": 113, "8177": 108 },
-  rubrics:  { "8175": 113, "8177": 108 },
+  registry: COURSE_TABLE.reduce(function (o, c) { o[c.code] = c.expected.registry; return o; }, {}),
+  rubrics:  COURSE_TABLE.reduce(function (o, c) { o[c.code] = c.expected.rubrics; return o; }, {}),
   pacingUnits: 20
 };
 
