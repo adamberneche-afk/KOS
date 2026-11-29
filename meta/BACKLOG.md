@@ -136,12 +136,30 @@ the dead-ends audit's backlog fixes):
   Phase E). After Oct 30; relates to "Second teachers
   and adoption" below.
 
-- **Thread A: cross-course mastery map, remediation and anchors.** Start
-  with the competency graph file and a teacher-approval tool.
+- **Thread A: cross-course mastery map, remediation and anchors** (D12,
+  building since 2026-11-29). Built before it: each student's Competencies
+  tab, the fragile three (`81`), the per-course completion line, the
+  warm-up connection sentence. The class map (`84`): per course, each
+  student against each competency with evidence this year. Next: the
+  competency graph (prerequisite, parallel and extends links, the
+  teacher approving each), which remediation targeting and anchor notes
+  rest on.
   [`CAS_DESIGN_THREADS_2026-10-16.md`](../archive/2026-27-Q1/meta/CAS_DESIGN_THREADS_2026-10-16.md) §1.
-- **Thread B: student-owned portfolio.** Start by hand-building the
-  manifest for one or two volunteer students. Waits on district policy for
-  exporting student work. Same doc, §2.
+- **Thread B: the exported student portfolio** (D12, held 2026-11-29). A
+  copy the student chooses to take, not a transfer: the work they pick
+  (each piece with a note on why), the teacher's confirmed ratings, their
+  Submit reflections (ReflectionLog), and a short profile written or
+  approved by them, as plain files (Markdown, JSON, a manifest) they can
+  load into their own tools. The school keeps its records; the export is
+  opt-in and revocable. What remains, in order: (1) the operator asks the
+  district and the records officer about exporting student work and
+  records, minors and third-party AI tools, and consent; (2) a
+  hand-built export for one or two volunteer students, to see whether it
+  is useful; (3) only then "add to my portfolio" on the Student
+  Dashboard, the student-triggered export with a spring reminder, and
+  credentials. Already in place: confirmed ratings (SCRDecisionLog),
+  ReflectionLog, the Competencies tab, the weekly Student Context doc.
+  Same doc, §2.
 - **Thread C, what's left.** The nightly rollout is built (2026-10-17,
   `58_LessonRollout.js`, shadow first), and the per-lesson `release` hold
   (2026-10-28, `HOLD` in `LessonSchedule`, 📅 Lessons' Hold button). Still

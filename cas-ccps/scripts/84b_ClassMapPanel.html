@@ -1,0 +1,78 @@
+<!-- The class map (84_ClassMap.js): per course, each student against each
+     competency with evidence this school year. Opened from More ▾. Read-only. -->
+<div class="modal-backdrop" id="cmap-modal-backdrop" onclick="if(event.target===this)closeClassMap()">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cmap-modal-title" style="max-width:1100px">
+    <div class="modal-header">
+      <h2 id="cmap-modal-title">Class map</h2>
+      <button class="modal-close" onclick="closeClassMap()" aria-label="Close">×</button>
+    </div>
+    <div class="modal-body" id="cmap-modal-body">
+      <p style="font-size:13px;color:var(--text-secondary)">Loading…</p>
+    </div>
+  </div>
+</div>
+<script>
+let _cmap = null;
+let _cmapCourse = "";
+let _cmapPeriod = "";
+const CMAP_STATE = {
+  SHOWN: { word: "Shown", bg: "#ceead6", fg: "#0d652d" },
+  PARTLY: { word: "Partly shown", bg: "#feefc3", fg: "#7a4f01" },
+  NOT_YET: { word: "Not shown yet", bg: "#fad2cf", fg: "#8c1d18" },
+};
+
+function openClassMap() {
+  _openPanel("cmap-modal-backdrop", closeClassMap);
+  document.getElementById("cmap-modal-body").innerHTML =
+    '<p style="font-size:13px;color:var(--text-secondary)">Loading…</p>';
+  google.script.run
+    .withSuccessHandler(function (d) { _cmap = d; renderClassMap(); })
+    .withFailureHandler(function () { _cmap = { success: false, error: "Could not load the class map. Try again." }; renderClassMap(); })
+    .getClassMap();
+}
+
+function closeClassMap() { _closePanel("cmap-modal-backdrop"); }
+function _cmapSet(which, v) { if (which === "course") { _cmapCourse = v; _cmapPeriod = ""; } else _cmapPeriod = v; renderClassMap(); }
+
+function renderClassMap() {
+  const body = document.getElementById("cmap-modal-body");
+  if (!body) return;
+  const d = _cmap || {};
+  if (!d.success) { body.innerHTML = '<p style="color:#b3261e;font-size:13px">' + esc(d.error || "Could not load.") + '</p>'; return; }
+  if (!d.courses.length) { body.innerHTML = '<p style="font-size:13px;color:var(--text-secondary)">No students this school year yet.</p>'; return; }
+  if (!d.courses.some(function (c) { return c.course === _cmapCourse; })) _cmapCourse = d.courses[0].course;
+  const c = d.courses.filter(function (x) { return x.course === _cmapCourse; })[0];
+  const periods = Array.from(new Set(c.students.map(function (s) { return s.period; }).filter(Boolean))).sort();
+  const students = c.students.filter(function (s) { return !_cmapPeriod || s.period === _cmapPeriod; });
+  let h = '<p style="font-size:12.5px;color:var(--text-secondary);margin:0 0 8px">Each student against each competency with evidence this school year: ' +
+    '<b>Shown</b> when at least half their pieces are met, <b>Partly shown</b> when some are, <b>Not shown yet</b> when none are. ' +
+    'The number is how many pieces (one per assignment, at its best check). A blank cell is no evidence yet, not a gap.</p>' +
+    '<div style="display:flex;gap:12px;flex-wrap:wrap;font-size:13px;margin-bottom:8px">' +
+    '<label>Course <select onchange="_cmapSet(\'course\', this.value)">' + d.courses.map(function (x) {
+      return '<option' + (x.course === _cmapCourse ? ' selected' : '') + '>' + esc(x.course) + '</option>'; }).join("") + '</select></label>' +
+    (periods.length > 1 ? '<label>Period <select onchange="_cmapSet(\'period\', this.value)"><option value="">All</option>' + periods.map(function (p) {
+      return '<option' + (p === _cmapPeriod ? ' selected' : '') + '>' + esc(p) + '</option>'; }).join("") + '</select></label>' : '') +
+    '</div>';
+  if (!c.competencies.length) return void (body.innerHTML = h + '<p style="font-size:13px;color:var(--text-secondary)">No evidence in ' + esc(c.course) + ' this school year yet.</p>');
+  h += '<div style="overflow:auto;max-height:65vh;border:1px solid #e8eaed;border-radius:6px"><table style="border-collapse:collapse;font-size:12px">' +
+    '<thead><tr><th scope="col" style="position:sticky;left:0;top:0;background:#fff;z-index:2;text-align:left;padding:4px 8px">Student</th>' +
+    c.competencies.map(function (k) {
+      return '<th scope="col" title="' + esc(k.text) + '" style="position:sticky;top:0;background:#fff;padding:4px 6px;white-space:nowrap">' + esc(k.id.split("-")[1] || k.id) + '</th>';
+    }).join("") + '</tr></thead><tbody>';
+  students.forEach(function (s) {
+    h += '<tr><th scope="row" style="position:sticky;left:0;background:#fff;text-align:left;padding:4px 8px;white-space:nowrap;font-weight:500">' +
+      esc(s.name) + (s.period ? ' <span style="color:var(--text-secondary)">P' + esc(s.period) + '</span>' : '') + '</th>';
+    c.competencies.forEach(function (k) {
+      const cell = s.cells[k.id];
+      if (!cell) { h += '<td style="border:1px solid #f1f3f4"></td>'; return; }
+      const st = CMAP_STATE[cell.state];
+      h += '<td title="' + esc(k.id + ": " + st.word + " (" + cell.met + " met, " + cell.partly + " partly, " + cell.notMet + " not yet)") +
+        '" style="border:1px solid #fff;text-align:center;min-width:28px;background:' + st.bg + ';color:' + st.fg + '">' +
+        '<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">' + esc(st.word) + ', </span>' + (cell.met + cell.partly + cell.notMet) + '</td>';
+    });
+    h += '</tr>';
+  });
+  h += '</tbody></table></div>';
+  body.innerHTML = h;
+}
+</script>

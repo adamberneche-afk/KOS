@@ -160,7 +160,7 @@
   "cas-ccps:teacher-dashboard": {
     "_bound_to": "Standalone web app",
     "manifest": "cas-ccps/clasp/manifests/teacher-dashboard.appsscript.json",
-    "html": ["cas-ccps/scripts/07_TeacherDashboardPage.html", "cas-ccps/scripts/07_MyContextPage.html", "cas-ccps/scripts/80b_WarmUpPointsPanel.html", "cas-ccps/scripts/81_FragileConceptsCard.html", "cas-ccps/scripts/82_DoneForYouLine.html", "cas-ccps/scripts/36c_LastWeekReportCard.html", "cas-ccps/scripts/83b_FamilyContactPanel.html"],
+    "html": ["cas-ccps/scripts/07_TeacherDashboardPage.html", "cas-ccps/scripts/07_MyContextPage.html", "cas-ccps/scripts/80b_WarmUpPointsPanel.html", "cas-ccps/scripts/81_FragileConceptsCard.html", "cas-ccps/scripts/82_DoneForYouLine.html", "cas-ccps/scripts/36c_LastWeekReportCard.html", "cas-ccps/scripts/83b_FamilyContactPanel.html", "cas-ccps/scripts/84b_ClassMapPanel.html"],
     "files": [
       "cas-ccps/scripts/00_SharedConfig.js",
       "cas-ccps/scripts/00b_ScriptOwnerGuard.js",
@@ -188,7 +188,8 @@
       "cas-ccps/scripts/81_FragileConcepts.js",
       "cas-ccps/scripts/82_DoneForYou.js",
       "cas-ccps/scripts/36b_LastWeekParentReport.js",
-      "cas-ccps/scripts/83_FamilyContactLog.js"
+      "cas-ccps/scripts/83_FamilyContactLog.js",
+      "cas-ccps/scripts/84_ClassMap.js"
     ]
   },
   "cas-ccps:student-dashboard": {

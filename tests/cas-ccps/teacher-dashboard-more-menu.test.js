@@ -14,7 +14,7 @@ const { loadGasFiles } = require('../harness/gas-sandbox');
 const { extractInlineScripts } = require('../../tools/html-lint/check.js');
 
 const SCRIPTS = path.join(__dirname, '..', '..', 'cas-ccps', 'scripts');
-const FILES = [path.join(SCRIPTS, '00_SharedConfig.js'), path.join(SCRIPTS, '00c_CentralLedgerShared.js'), path.join(SCRIPTS, '00d_TeacherDashboardShared.js'), path.join(SCRIPTS, '00e_StudentDashboardShared.js'), path.join(SCRIPTS, '80_WarmUpPoints.js'), path.join(SCRIPTS, '07_TeacherDashboard.js'), path.join(SCRIPTS, '80b_WarmUpPointsPanel.js'), path.join(SCRIPTS, '81_FragileConcepts.js'), path.join(SCRIPTS, '82_DoneForYou.js'), path.join(SCRIPTS, '36b_LastWeekParentReport.js'), path.join(SCRIPTS, '83_FamilyContactLog.js')];
+const FILES = [path.join(SCRIPTS, '00_SharedConfig.js'), path.join(SCRIPTS, '00c_CentralLedgerShared.js'), path.join(SCRIPTS, '00d_TeacherDashboardShared.js'), path.join(SCRIPTS, '00e_StudentDashboardShared.js'), path.join(SCRIPTS, '80_WarmUpPoints.js'), path.join(SCRIPTS, '07_TeacherDashboard.js'), path.join(SCRIPTS, '80b_WarmUpPointsPanel.js'), path.join(SCRIPTS, '81_FragileConcepts.js'), path.join(SCRIPTS, '82_DoneForYou.js'), path.join(SCRIPTS, '36b_LastWeekParentReport.js'), path.join(SCRIPTS, '83_FamilyContactLog.js'), path.join(SCRIPTS, '84_ClassMap.js')];
 const DEMO = 'https://script.google.com/macros/s/AKfyDEMO/exec';
 
 function html(cfg) {
@@ -41,12 +41,13 @@ function controls(header) {
   return out;
 }
 
-const MENU = ['parent-report-btn', 'scr-review-btn', 'lesson-schedule-btn', 'warmup-points-btn', 'settings-btn', 'demo-student-btn', 'cas-terms-btn'];
+const MENU = ['parent-report-btn', 'scr-review-btn', 'lesson-schedule-btn', 'warmup-points-btn', 'class-map-btn', 'settings-btn', 'demo-student-btn', 'cas-terms-btn'];
 const HANDLERS = {
   'parent-report-btn': 'openParentReportModal()',
   'scr-review-btn': 'openScrReviewModal()',
   'lesson-schedule-btn': 'openLessonScheduleModal()',
   'warmup-points-btn': 'openWarmUpPoints()',
+  'class-map-btn': 'openClassMap()',
   'settings-btn': 'openSettingsModal()',
   'cas-terms-btn': 'casOpenTerms()',
 };
