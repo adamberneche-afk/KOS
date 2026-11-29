@@ -27,7 +27,7 @@ const SCRIPTS = path.join(__dirname, '..', '..', 'cas-ccps', 'scripts');
 
 function renderDashboard() {
   const { exported } = loadGasFiles(
-    [path.join(SCRIPTS, '00_SharedConfig.js'), path.join(SCRIPTS, '00c_CentralLedgerShared.js'), path.join(SCRIPTS, '00d_TeacherDashboardShared.js'), path.join(SCRIPTS, '00e_StudentDashboardShared.js'), path.join(SCRIPTS, '80_WarmUpPoints.js'), path.join(SCRIPTS, '07_TeacherDashboard.js'), path.join(SCRIPTS, '80b_WarmUpPointsPanel.js'), path.join(SCRIPTS, '81_FragileConcepts.js'), path.join(SCRIPTS, '82_DoneForYou.js'), path.join(SCRIPTS, '36b_LastWeekParentReport.js')],
+    [path.join(SCRIPTS, '00_SharedConfig.js'), path.join(SCRIPTS, '00c_CentralLedgerShared.js'), path.join(SCRIPTS, '00d_TeacherDashboardShared.js'), path.join(SCRIPTS, '00e_StudentDashboardShared.js'), path.join(SCRIPTS, '80_WarmUpPoints.js'), path.join(SCRIPTS, '07_TeacherDashboard.js'), path.join(SCRIPTS, '80b_WarmUpPointsPanel.js'), path.join(SCRIPTS, '81_FragileConcepts.js'), path.join(SCRIPTS, '82_DoneForYou.js'), path.join(SCRIPTS, '36b_LastWeekParentReport.js'), path.join(SCRIPTS, '83_FamilyContactLog.js')],
     ['buildDashboardHtml_', 'buildMyContextHtml_'],
   );
   return exported;
@@ -322,8 +322,8 @@ function renderedRoster(students, lessonView) {
   const html = renderDashboard().buildDashboardHtml_();
   const context = firstContextWith(html, ['render', 'setLessonView', 'backToDashboard']);
   // The page's blocks share one scope in a browser: the student page calls
-  // 36c's lastWeekReportHtml.
-  extractInlineScripts(html).filter((c) => c.includes('function lastWeekReportHtml')).forEach((c) => vm.runInContext(c, context));
+  // 36c's lastWeekReportHtml and 83b's contactLogHtml.
+  extractInlineScripts(html).filter((c) => /function (lastWeekReportHtml|contactLogHtml)\b/.test(c)).forEach((c) => vm.runInContext(c, context));
   const els = {};
   const el = (id) => (els[id] = els[id] || {
     id, style: {}, value: 'ALL', innerHTML: '', options: [], classList: { add() {}, remove() {} },
@@ -469,11 +469,15 @@ test('the warm-up readiness numbers count only the filtered students', () => {
 });
 
 // ── One student's page (2026-10-27, sprint PR 2) ─────────────────────────
+// Handlers are kept per call: the student page also loads its contact log (83b).
 function runStub(calls) {
+  let ok = null, fail = null;
   const run = {
-    withSuccessHandler(cb) { calls.success = cb; return run; },
-    withFailureHandler(cb) { calls.failure = cb; return run; },
-    getStudentDetail(key) { calls.keys.push(key); },
+    withSuccessHandler(cb) { ok = cb; return run; },
+    withFailureHandler(cb) { fail = cb; return run; },
+    getStudentDetail(key) { calls.keys.push(key); calls.success = ok; calls.failure = fail; },
+    getFamilyContacts(key) { (calls.contactLoads = calls.contactLoads || []).push({ key, ok, fail }); },
+    logFamilyContact(key, contact) { (calls.contactSaves = calls.contactSaves || []).push({ key, contact, ok, fail }); },
   };
   return run;
 }
@@ -485,6 +489,55 @@ const detail = () => ({
   context: { docUrl: 'https://docs.google.com/document/d/abc/edit', lastUpdatedAt: 'Oct 26',
     weeks: [{ label: 'Week of October 26, 2026', bookmark: 'id.abc123', items: [{ text: 'Warm-Up Reflections', heading: true }, { text: 'Tickets.', heading: false }] },
       { label: 'Week of October 19, 2026', items: [{ text: 'Completed Assignments', heading: true }] }] },
+});
+
+test('the student page logs a family contact: loads the log, keeps a draft, saves, and says what went wrong', () => {
+  const { context, els } = renderedRoster(filterRoster3());
+  const calls = { keys: [] };
+  context.google = { script: { run: runStub(calls) } };
+  context.openStudent('amy@example.invalid');
+  calls.success(detail());
+  const panel = () => els['student-panel'].innerHTML;
+  assert.equal(calls.contactLoads.length, 1);
+  assert.equal(calls.contactLoads[0].key, 'amy@example.invalid');
+  assert.match(panel(), /Family contacts<\/h4><p[^>]*>Loading the contact log/);
+  const how = ['Phone call', 'Email', 'Other'];
+  calls.contactLoads[0].ok({ success: true, how, contacts: [
+    { date: 'Nov 20, 2026', how: 'Phone call', guardian: 'mother', note: 'Talked about the <b>project</b>' }] });
+  assert.equal(calls.contactLoads.length, 1, 'loaded once, not on every render');
+  assert.match(panel(), /<li><strong>Nov 20, 2026<\/strong> · Phone call · mother<br>Talked about the &lt;b&gt;project&lt;\/b&gt;<\/li>/);
+  assert.match(panel(), /<option>Phone call<\/option><option>Email<\/option><option>Other<\/option>/);
+
+  // What's typed survives a re-render (another panel loading).
+  context.fclDraft({ id: 'fcl-note', value: 'Asked about the <quiz>' });
+  context.fclDraft({ id: 'fcl-how', value: 'Email' });
+  context._refreshStudentPanel();
+  assert.match(panel(), /oninput="fclDraft\(this\)">Asked about the &lt;quiz&gt;<\/textarea>/);
+  assert.match(panel(), /<option selected>Email<\/option>/);
+
+  // Save: the typed contact goes to the server; a refusal keeps it and says why.
+  Object.assign(els['fcl-date'] = els['fcl-date'] || {}, { value: '2026-11-21' });
+  Object.assign(els['fcl-how'] = els['fcl-how'] || {}, { value: 'Email' });
+  Object.assign(els['fcl-guardian'] = els['fcl-guardian'] || {}, { value: 'father' });
+  Object.assign(els['fcl-note'] = els['fcl-note'] || {}, { value: 'Asked about the quiz' });
+  els['fcl-save'] = { disabled: false, textContent: 'Log this contact' };
+  els['fcl-msg'] = { style: {}, textContent: '' };
+  context.saveFamilyContact();
+  assert.deepEqual(JSON.parse(JSON.stringify(calls.contactSaves[0].contact)),
+    { date: '2026-11-21', how: 'Email', guardian: 'father', note: 'Asked about the quiz' });
+  assert.equal(els['fcl-save'].disabled, true);
+  calls.contactSaves[0].ok({ success: false, error: 'The date is in the future.' });
+  assert.equal(els['fcl-save'].disabled, false);
+  assert.equal(els['fcl-msg'].textContent, 'The date is in the future.');
+  assert.match(panel(), /Asked about the &lt;quiz&gt;/, 'the draft is kept');
+
+  // A saved contact clears the form and shows the new list.
+  context.saveFamilyContact();
+  calls.contactSaves[1].ok({ success: true, how, contacts: [
+    { date: 'Nov 21, 2026', how: 'Email', guardian: 'father', note: 'Asked about the quiz' }] });
+  assert.match(panel(), /Logged\./);
+  assert.match(panel(), /<li><strong>Nov 21, 2026<\/strong> · Email · father<br>Asked about the quiz<\/li>/);
+  assert.doesNotMatch(panel(), /&lt;quiz&gt;/, 'the draft is cleared');
 });
 
 test("the student page offers last week's report, builds it on request, and copies it to last week", () => {

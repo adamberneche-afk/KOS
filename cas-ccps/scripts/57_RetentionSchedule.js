@@ -18,7 +18,7 @@
 //             5 years. Ledger, StudentAssignments, StudentDocRegistry,
 //             CompetencyEvidence, SCRDecisionLog, ParentReportLog,
 //             EvaluationLog, ReflectionLog, PartUnlocks, FormSnapshots, TurnInCodes,
-//             TurnInChecks, TurnInOverrides, TurnInCanvasRuns.
+//             TurnInChecks, TurnInOverrides, TurnInCanvasRuns, FamilyContactLog.
 //   WORKING — queues, Flow inputs and profiles that feed the system but
 //             are not the record: 1 year. WarmUpQueue and the rest below.
 // A student's workspace Doc (or form, or deck) follows its Ledger row; a
@@ -124,6 +124,10 @@ function _retentionSchedule_() {
     // Dashboard project, not this one.
     { label: "TurnInCanvasRuns", tier: RETENTION_TIER_RECORD, years: _ledgerRetentionYears_,
       where: ledger("TurnInCanvasRuns"), dateCol: "RunAt" },
+    // The teacher's log of contacts with a family (83, from the Teacher
+    // Dashboard): an education record. A literal name, as above.
+    { label: "FamilyContactLog", tier: RETENTION_TIER_RECORD, years: _ledgerRetentionYears_,
+      where: ledger("FamilyContactLog"), dateCol: "LoggedAt" },
     { label: "ParentReportLog", tier: RETENTION_TIER_RECORD, years: _parentReportRetentionYears_,
       where: ledger(function (cfg) { return cfg.tabs.parentReportLog; }),
       dateCol: PRL.GENERATED_AT, archived: archivedIn(PRL.ARCHIVE_STATUS) },
