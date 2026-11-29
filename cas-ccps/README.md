@@ -163,7 +163,7 @@ is [`HISTORY.md`](./HISTORY.md).
 | Lessons in parts (script 68) | [`lesson-parts.md`](./docs/features/lesson-parts.md) |
 | Turn-in codes (script 71) | [`turn-in-codes.md`](./docs/features/turn-in-codes.md) |
 | Canvas roster import (script 52) | [`canvas-roster-import.md`](./docs/features/canvas-roster-import.md) |
-| The teacher's lessons and the LessonSchedule tab | [`lesson-schedule.md`](./docs/features/lesson-schedule.md) |
+| The teacher's lessons, the LessonSchedule tab and lesson pacing (`56`) | [`lesson-schedule.md`](./docs/features/lesson-schedule.md) |
 | Canvas course cartridges | [`canvas-cartridges.md`](./docs/features/canvas-cartridges.md) |
 | Where settings come from (Script Properties, the `_CONFIG` tab) | [`settings.md`](./docs/features/settings.md) |
 

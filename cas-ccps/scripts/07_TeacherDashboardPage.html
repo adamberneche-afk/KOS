@@ -1552,7 +1552,7 @@ function renderLessonSchedule(data) {
       (c.rolloutMode === "APPLY" ? 'on' : c.rolloutMode === "SHADOW" ? 'a trial run (changes nothing)' : 'not seen yet') +
       '</span> <button style="font-size:12px" data-ld="new" data-course="' + esc(c.code) + '">+ New lesson</button>' +
       ' <button style="font-size:12px" data-ld="agenda" data-course="' + esc(c.code) + '">Today\'s agenda</button>' +
-      ' <span id="ag-' + esc(c.code) + '" style="font-size:12px;font-weight:400"></span></h3>' +
+      ' <span id="ag-' + esc(c.code) + '" style="font-size:12px;font-weight:400"></span></h3>' + _lpCourseHtml(c) +
       '<table style="width:100%;border-collapse:collapse;font-size:13px">' +
       '<tr style="text-align:left;color:var(--text-secondary)"><th style="padding:4px">Lesson</th>' +
       '<th style="padding:4px">Status</th><th style="padding:4px">Starts</th><th style="padding:4px">Last rollout</th></tr>';
@@ -1572,7 +1572,7 @@ function renderLessonSchedule(data) {
         '<td style="padding:6px 4px"><input type="date" id="' + id + '" value="' + esc(l.start) + '" ' +
         'data-ls-key="' + esc(l.key) + '" aria-label="Start date for ' + esc(l.lesson) + '">' +
         (l.start ? ' <button style="font-size:12px" id="' + id + '-clear" onclick="saveLessonStartDate(\'' + jsAttr(l.key) + '\', \'\')">Clear</button>' : '') +
-        '<div id="' + id + '-msg" role="status" aria-live="polite" style="font-size:12px"></div>' +
+        _lpDaysHtml(l) + '<div id="' + id + '-msg" role="status" aria-live="polite" style="font-size:12px"></div>' +
         '</td>' +
         '<td style="padding:6px 4px">' + _lsRolloutText(l) + '</td></tr>';
     });
@@ -4354,7 +4354,6 @@ if (typeof document !== "undefined" && document.addEventListener) {
   });
 }
 loadWaitStrip();
-
 loadData();
 </script>
 <?!= warmUpPointsPanel ?>
@@ -4363,6 +4362,7 @@ loadData();
 <?!= lastWeekReportCard ?>
 <?!= familyContactPanel ?>
 <?!= classMapPanel ?>
+<?!= lessonPacingPanel ?>
 <?!= termsPanel ?>
 </body>
 </html>

@@ -179,7 +179,12 @@ and a blank class sheet, no student data), and the 8110 curriculum package
   Process/Skill Questions, the same source the 8175 and 8177 rubrics came
   from. The rubrics are built from it, not from the package's templates.
 
+**Pacing (answered 11-29):** edited in the Teacher Dashboard when needed,
+defaulting to the pacing from the course's start date; a lesson's length
+is its school days, and moving one moves the undated lessons after it. So
+PR 3 became lesson pacing on the LessonSchedule tab (56), not the 20-unit
+guide's columns as rows: the schedule overrides that guide wherever a
+lesson is dated, and 8110 runs on the schedule.
+
 ## Still needed from the operator
-- **How the live PacingGuide sheet is edited** (by hand, or only by
-  import), for the migration in Phase A's PR 3.
 - **The review batch** (prompts, parts drafts, tiers), when it is ready.

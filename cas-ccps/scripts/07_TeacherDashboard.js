@@ -1865,11 +1865,10 @@ function getLessonSchedule() {
 }
 
 /**
- * Sets (or, with "", clears) one lesson's start date. `expected` is the date
- * the panel showed, so an edit made in the sheet meanwhile isn't overwritten.
- * Without `confirmed`, a change that the rollout acts on soon returns
- * { success: false, confirm: "…" } and writes nothing.
- */
+ * Sets (or, with "", clears) one lesson's start date; with pacing on (56) the
+ * lessons after it follow. `expected` is the date the panel showed, so a sheet
+ * edit meanwhile isn't overwritten. Without `confirmed`, a change the rollout
+ * acts on soon, or one that moves other lessons, returns { confirm } unwritten. */
 function setLessonStartDate(lessonKey, dateStr, expected, confirmed) {
   const cfg = getConfig_();
   if (!_isAuthorizedTeacher_(cfg)) return { success: false, error: "Not authorized." };
@@ -1906,10 +1905,11 @@ function setLessonStartDate(lessonKey, dateStr, expected, confirmed) {
       const schedule = _tdLessonSchedule_(cfg, now);
       const c = schedule.courses.find(function (x) { return x.code === course; });
       const lesson = c ? c.lessons.find(function (l) { return l.key === key; }) : null;
-      const why = _tdScheduleChangeWarning_(schedule.today, current, date, lesson, c);
+      const why = [_tdScheduleChangeWarning_(schedule.today, current, date, lesson, c), lpShiftNote_(sheet, course, key, date)].filter(Boolean).join(" ");
       if (why) return { success: false, confirm: why };
     }
     sheet.getRange(i + 2, TD_LS.START + 1).setNumberFormat("@").setValue(date);
+    lpAfterStartDate_(sheet, String(rows[i][TD_LS.COURSE]).trim(), key, date); // 56: the lessons after it, when pacing is on
     SpreadsheetApp.flush();
     Logger.log("[Dashboard] LessonSchedule " + key + ": start " + (current || "blank") + " -> " + (date || "blank") + ".");
     return _tdLessonSchedule_(cfg, now);
@@ -1982,7 +1982,6 @@ function _tdLessonSchedule_(cfg, now) {
   if (!sheet) return { success: false, error: "No LessonSchedule tab on the Central Ledger (seedLessonSchedule, 55, makes it)." };
   const rows = sheet.getLastRow() > 1
     ? sheet.getRange(2, 1, sheet.getLastRow() - 1, TD_LS.RELEASE + 1).getValues() : [];
-  // A tab made before the release column (55) holds nothing.
   const hasRelease = String(sheet.getRange(1, TD_LS.RELEASE + 1).getValue()).trim().toLowerCase() === "release";
   const rollout = _tdLastRollout_(ss);
   // Each lesson's teacher doc (66's LessonDocs), when made.
@@ -2014,8 +2013,7 @@ function _tdLessonSchedule_(cfg, now) {
   });
   const courses = order.sort().map(function (code) {
     const lessons = byCourse[code];
-    // The current lesson: the latest start on or before today (55's rule).
-    let current = null;
+    let current = null; // the latest start on or before today (55's rule)
     lessons.forEach(function (l) {
       if (l.start && l.start <= today && (!current || l.start >= current.start)) current = l;
     });
@@ -2035,7 +2033,7 @@ function _tdLessonSchedule_(cfg, now) {
   return {
     success: true, today: today, leadDays: TD_ROLLOUT_LEAD_DAYS,
     rolloutRunAt: rollout.at ? Utilities.formatDate(rollout.at, tz, "EEE MMM d, h:mm a") : "",
-    courses: courses,
+    courses: (lpAddPacing_(sheet, courses), courses), // 56: each lesson's days and date source
   };
 }
 
@@ -2507,6 +2505,7 @@ function buildDashboardHtml_(cfg) {
     lastWeekReportCard: lastWeekReportCardHtml_(),
     familyContactPanel: familyContactPanelHtml_(),
     classMapPanel: classMapPanelHtml_(),
+    lessonPacingPanel: lessonPacingPanelHtml_(),
     termsPanel: casTermsPanelHtml_("Terms used on this dashboard", "What each word and number means. The sheets and Studio flows use the system's own names (Flow 2, SCRSuggestions, LessonSchedule).", CAS_TEACHER_TERMS),
   });
 }

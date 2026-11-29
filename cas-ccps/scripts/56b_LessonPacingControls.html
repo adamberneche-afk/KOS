@@ -1,0 +1,64 @@
+<!-- The pacing controls in the 📅 Lessons panel (56_LessonPacing.js): per
+     course, turn pacing on or re-date from a start date; per lesson, its
+     length in school days. renderLessonSchedule (07's page) calls the two
+     _lp*Html functions; the server re-dates and sends the schedule back. -->
+<script>
+const LP_DEFAULT_DAYS = <?= LP_DEFAULT_DAYS ?>;
+
+function _lpCourseHtml(c) {
+  const code = esc(c.code);
+  if (!c.pacing) {
+    return '<p style="font-size:12.5px;margin:0 0 6px">Dates are set one by one. ' +
+      '<button style="font-size:12px" onclick="lpSetCourse(\'' + jsAttr(c.code) + '\', false)">Use pacing</button> ' +
+      '<span style="color:var(--text-secondary)">Each lesson then starts when the one before it ends, so moving one date moves the undated lessons after it.</span> ' +
+      '<span id="lp-msg-' + code + '" role="status" aria-live="polite"></span></p>';
+  }
+  const first = c.lessons.length ? c.lessons[0].start : "";
+  return '<p style="font-size:12.5px;margin:0 0 6px"><label>Course starts <input type="date" id="lp-start-' + code + '" value="' + esc(first) + '"></label> ' +
+    '<button style="font-size:12px" onclick="lpSetCourse(\'' + jsAttr(c.code) + '\', true)">Re-date the course from this</button> ' +
+    '<span style="color:var(--text-secondary)">Pacing is on: a lesson starts when the one before it ends (its school days, skipping days off). A date you set stays.</span> ' +
+    '<span id="lp-msg-' + code + '" role="status" aria-live="polite"></span></p>';
+}
+
+function _lpDaysHtml(l) {
+  const id = 'lp-days-' + esc(l.key);
+  const from = l.source === "PACING" && l.start ? ' · from pacing' : l.source === "TYPED" && l.start ? ' · set by you' : '';
+  return '<div style="font-size:12px;margin-top:4px"><input type="number" min="1" max="60" step="1" id="' + id + '" value="' + esc(String(l.days || "")) + '" ' +
+    'placeholder="' + LP_DEFAULT_DAYS + '" style="width:4em" aria-label="School days for ' + esc(l.lesson) + '" ' +
+    'onchange="lpSaveDays(\'' + jsAttr(l.key) + '\', this.value)"> school days' + esc(from) + '</div>';
+}
+
+function _lpMsg(code, ok, text) {
+  const el = document.getElementById("lp-msg-" + code);
+  if (!el) return;
+  el.style.color = ok ? "#137333" : "#b3261e";
+  el.textContent = text;
+}
+
+function lpSetCourse(code, fromStart, confirmed) {
+  const box = document.getElementById("lp-start-" + code);
+  const start = fromStart && box ? box.value : "";
+  if (fromStart && !_lsWholeDate(start)) { _lpMsg(code, false, "Type the whole start date first."); return; }
+  _lpMsg(code, true, "Working…");
+  google.script.run
+    .withSuccessHandler(function(res) {
+      if (res && res.confirm) {
+        if (window.confirm(res.confirm)) { lpSetCourse(code, fromStart, true); return; }
+        _lpMsg(code, true, "Not changed.");
+        return;
+      }
+      _lsShow(res, null);
+      _lpMsg(code, !!(res && res.success), res && res.success ? "Dates updated ✓" : "Not changed: " + ((res && res.error) || "unknown error"));
+    })
+    .withFailureHandler(function(e) { _lpMsg(code, false, "Not changed: " + (e && e.message ? e.message : "unknown error") + ". Try again."); })
+    .setCoursePacing(code, start, !!confirmed);
+}
+
+function lpSaveDays(key, value) {
+  _lsMsg(key, true, "Saving…");
+  google.script.run
+    .withSuccessHandler(function(res) { _lsShow(res, key); })
+    .withFailureHandler(function(e) { _lsMsg(key, false, "Not saved: " + (e && e.message ? e.message : "unknown error") + ". Try again."); })
+    .setLessonDays(key, value);
+}
+</script>

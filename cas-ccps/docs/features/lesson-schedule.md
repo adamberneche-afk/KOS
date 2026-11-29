@@ -56,6 +56,23 @@ its 2-day lead, in the past, or on the current lesson) asks to be
 confirmed first, and a date changed in the sheet since the panel loaded is
 never overwritten. Typing in the tab still works.
 
+**Pacing** (56, since 2026-11-29; D20 Phase A). A course's dates can follow
+its pacing instead of being set one by one: each lesson's length in school
+days (the tab's `days` column) and where its date came from (`date_source`:
+`TYPED`, a date the teacher set; `PACING`, worked out). With pacing on, a
+lesson starts when the one before it ends (its start plus its days, skipping
+weekends and `NoSchoolDays`; 5 days when it has no length), in the tab's row
+order; a TYPED date stays, so moving one date moves the undated lessons after
+it, and the change asks first, naming them. Pacing is turned on per course in
+the panel (**Use pacing**), never by itself: each lesson's length is taken
+from the dates already set (the school days to the next lesson's date), a
+date the pacing reproduces is marked PACING with its value unchanged, and
+undated lessons get dates. **Course starts** re-dates the whole course from
+a new first date (a new school year, or a new course like 8110). Each lesson
+has a school-days box, and clearing a date returns that lesson to the pacing.
+Edit dates in the panel: in the sheet, a PACING date is recomputed on the
+next change, so set `date_source` to `TYPED` for a date typed there.
+
 Each lesson there also has an **Edit** button (65, since 2026-10-21; phase 1
 of `archive/2026-27-Q1/meta/LESSON_AUTHORING_PLAN_2026-10.md`). The editor starts from the
 lesson as students get it (55b, now also in the Teacher Dashboard project):
