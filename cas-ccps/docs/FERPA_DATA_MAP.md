@@ -40,7 +40,7 @@ earlier is past; a 1-year record from 2024-25 or earlier is past.
 
 | Tier | Period | Records | Script Property |
 |---|---|---|---|
-| Record: what a grade, a rating decision or a disclosure rests on, and the student's own work | 5 years | `Ledger`, `StudentAssignments`, `StudentDocRegistry`, `EvaluationLog`, `ReflectionLog`, `PartUnlocks`, `FormSnapshots` (and the snapshot doc each row names), `TurnInCodes`, `TurnInChecks`, `TurnInOverrides`, `TurnInCanvasRuns` | `LEDGER_RETENTION_YEARS` |
+| Record: what a grade, a rating decision or a disclosure rests on, and the student's own work | 5 years | `Ledger`, `StudentAssignments`, `StudentDocRegistry`, `EvaluationLog`, `ReflectionLog`, `PartUnlocks`, `FormSnapshots` (and the snapshot doc each row names), `TurnInCodes`, `TurnInChecks`, `TurnInOverrides`, `TurnInCanvasRuns`, `FamilyContactLog` | `LEDGER_RETENTION_YEARS` |
 | | 5 years | `CompetencyEvidence` | `COMPETENCY_EVIDENCE_RETENTION_YEARS` |
 | | 5 years | `SCRDecisionLog` | `SCR_RETENTION_YEARS` |
 | | 5 years | `ParentReportLog` | `PARENT_REPORT_RETENTION_YEARS` |
@@ -483,6 +483,15 @@ SCRDecisionLog once a teacher actually confirms a rating.
 | **Read by** | `exportToWorkbookGrid_()` (Script 30), via the admin-facing `exportScrDecisionLogForAudit()` menu item. The export is a pivoted grid — one tab per class, one row per student, one column per competency holding that student's latest final rating — **not** a dump of this tab's own columns; `decision_type`, `decided_by`, `suggested_rating` and `evidence_snapshot` do not appear in it. It now also carries a **Student Doc** column joined from `StudentDocRegistry`, so an auditor reading a rating can reach the work behind it. That link implies no new sharing: the doc is already shared with its own student via `addViewer()`, and the workbook is already domain-restricted at creation. |
 | **Visible to** | Admin (via export, now shared directly with specific central-office accounts on the same domain — see Extension 3 note above). Since 2026-10-27, the student's own latest final rating per competency (not the suggested rating, decision type or evidence snapshot) on the Student Dashboard's 🎓 Competencies tab and counter, and the teacher's own students' counts on the Teacher Dashboard (`readLatestScrRatings_`, 00) |
 | **Retention** | `SCR_RETENTION_YEARS` (Script Property, default 5 — see the Extension 3 note above) via `_archiveExpiredScrDecisions_()`, run automatically on every daily health check and every on-demand admin health check. A row past the window gets `archive_status` set to "ARCHIVED — pending disposition review"; actual deletion is never automatic. Deliberately has no reactivate action, unlike Ledger and CompetencyEvidence below — this status is a disposition hold on the legally-retained record itself, not a hibernate state meant to be casually reversed. |
+
+### FamilyContactLog
+| | |
+|---|---|
+| **Fields** | Contact ID, logged-at, contact date, student email, how (phone call, email, in person, video call, text message, letter or note home, other), with whom (free text the teacher types, e.g. "mother"), the note, teacher email |
+| **Why collected** | **The teacher's record of contacts with a student's family**, logged from the student's page on the Teacher Dashboard (`83_FamilyContactLog.js`, since 2026-11-28). An education record. Who was contacted is free text, never taken from a roster; no address or phone number is asked for or kept. Typed text is made safe for the sheet (`sheetSafeText_`). |
+| **Read by** | `83_FamilyContactLog.js` only: the student's page lists the teacher's own contacts with that family, newest first, up to 50. The Family Mail Sentinel is to read it by the Ledger's ID so a logged contact closes a waiting thread (Sprint 3.2). |
+| **Visible to** | The authorized teacher only, via `_isAuthorizedTeacher_()`, and only for their own students this school year; each teacher sees only the contacts they logged |
+| **Retention** | `LEDGER_RETENTION_YEARS` (RECORD tier, 5 years) in 57's schedule, by `LoggedAt`; disposition only through the approved path |
 
 ### ParentReportLog
 | | |

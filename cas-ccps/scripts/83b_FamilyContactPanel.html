@@ -1,0 +1,64 @@
+<!-- The family contact log on a student's page (83_FamilyContactLog.js):
+     a form to log a contact, and the contacts already logged, newest first. -->
+<script>
+let _fcl = null; // { key, loading } or { key, data, msg, draft }: draft keeps what's typed across re-renders
+function contactLogHtml(data) {
+  const key = data && data.studentEmail;
+  if (!key) return "";
+  if (!_fcl || _fcl.key !== key) loadFamilyContacts(key);
+  let h = '<div style="margin-top:14px"><h4>Family contacts</h4>';
+  if (_fcl.loading) return h + '<p style="font-size:13px;color:var(--text-secondary)">Loading the contact log…</p></div>';
+  const d = _fcl.data || {};
+  if (!d.success) return h + '<p style="font-size:13px;color:#b3261e">' + esc(d.error || "Could not load.") + '</p></div>';
+  const dr = _fcl.draft = _fcl.draft || {};
+  const v = function (id, dflt) { return esc(Object.prototype.hasOwnProperty.call(dr, id) ? dr[id] : dflt); };
+  const today = new Date();
+  const iso = today.getFullYear() + "-" + String(today.getMonth() + 1).padStart(2, "0") + "-" + String(today.getDate()).padStart(2, "0");
+  h += '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;font-size:12.5px">' +
+    '<label>Date<br><input id="fcl-date" type="date" value="' + v("fcl-date", iso) + '" max="' + iso + '" oninput="fclDraft(this)"></label>' +
+    '<label>How<br><select id="fcl-how" onchange="fclDraft(this)">' + (d.how || []).map(function (x) { return '<option' + (dr["fcl-how"] === x ? ' selected' : '') + '>' + esc(x) + '</option>'; }).join("") + '</select></label>' +
+    '<label>With<br><input id="fcl-guardian" type="text" maxlength="120" placeholder="e.g. mother" value="' + v("fcl-guardian", "") + '" oninput="fclDraft(this)"></label></div>' +
+    '<label for="fcl-note" style="font-size:12.5px;display:block;margin-top:6px">What was said</label>' +
+    '<textarea id="fcl-note" rows="3" maxlength="2000" style="width:100%;box-sizing:border-box" oninput="fclDraft(this)">' + v("fcl-note", "") + '</textarea>' +
+    '<button type="button" class="btn" id="fcl-save" onclick="saveFamilyContact()">Log this contact</button>' +
+    '<span id="fcl-msg" role="status" aria-live="polite" style="font-size:12.5px;margin-left:8px;color:#188038">' + esc(_fcl.msg || "") + '</span>';
+  const list = d.contacts || [];
+  h += list.length
+    ? '<ul style="font-size:13px;padding-left:18px">' + list.map(function (c) {
+        return '<li><strong>' + esc(c.date) + '</strong> · ' + esc(c.how) + (c.guardian ? ' · ' + esc(c.guardian) : '') + '<br>' + esc(c.note) + '</li>';
+      }).join("") + '</ul>'
+    : '<p style="font-size:12.5px;color:var(--text-secondary)">No contacts logged yet.</p>';
+  return h + '</div>';
+}
+function fclDraft(el) { if (_fcl) (_fcl.draft = _fcl.draft || {})[el.id] = el.value; }
+function loadFamilyContacts(key) {
+  _fcl = { key: key, loading: true };
+  const done = function (d) { if (_fcl && _fcl.key === key) { _fcl = { key: key, data: d }; _refreshStudentPanel(); } };
+  google.script.run.withSuccessHandler(done)
+    .withFailureHandler(function () { done({ success: false, error: "Could not load the contact log. Try again." }); })
+    .getFamilyContacts(key);
+}
+function saveFamilyContact() {
+  if (!_fcl || !_fcl.data) return;
+  const el = function (id) { return document.getElementById(id); };
+  const key = _fcl.key;
+  const contact = { date: el("fcl-date").value, how: el("fcl-how").value, guardian: el("fcl-guardian").value, note: el("fcl-note").value };
+  const btn = el("fcl-save"), msg = el("fcl-msg");
+  btn.disabled = true; btn.textContent = "Saving…"; msg.textContent = "";
+  const done = function (res) {
+    if (!_fcl || _fcl.key !== key) return;
+    if (res && res.success) {
+      _fcl = { key: key, data: res, msg: "Logged." };
+      _refreshStudentPanel();
+      return;
+    }
+    // A problem leaves the typed contact in the form (and in the draft).
+    btn.disabled = false; btn.textContent = "Log this contact";
+    msg.style.color = "#b3261e";
+    msg.textContent = (res && res.error) || "Couldn't save. Try again.";
+  };
+  google.script.run.withSuccessHandler(done)
+    .withFailureHandler(function () { done(null); })
+    .logFamilyContact(key, contact);
+}
+</script>

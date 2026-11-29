@@ -2250,3 +2250,17 @@ operator chose the Ledger over the Teacher Dashboard: the thresholds are
 set in its `_CONFIG` tab, so the preview sits beside the setting. Admin
 Controls › 🎯 Preview Re-Rating Thresholds shows the counts in a dialog
 (`showScrRetryThresholdPreview`), counts only, and changes nothing.
+
+## A family contact log on a student's page, 2026-11-28
+
+Sprint 3.1 (UX-013). A teacher had no place in KOS to record a call or a
+meeting with a family. A student's page on the Teacher Dashboard now has
+Family contacts: the date, how (phone call, email, in person and so on),
+with whom as free text, and a note, saved to a new Ledger tab,
+`FamilyContactLog` (83; the panel is the include 83b, like 36c). Only the
+teacher's own students this school year; each teacher sees only the
+contacts they logged; no address or number is asked for, and who was
+contacted is never taken from a roster. It is an education record, so 57
+keeps it as a RECORD (5 years). What's typed survives the panel's
+re-renders, and a refused save keeps it. The Family Mail Sentinel will
+read the tab by the Ledger's ID (3.2).
