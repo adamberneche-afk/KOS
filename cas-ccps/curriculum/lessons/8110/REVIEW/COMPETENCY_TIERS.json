@@ -96,6 +96,49 @@
     ],
     "why": "The journal's daily dollar and percent changes (19) anchor the project; consumer versus capital goods (64) and profit (68) are the secondary milestones, supported by explaining the biggest move through supply and demand for shares (69, 2) and keeping the journal every day (3, 14)."
   },
+  "8110-whats-in-a-name": {
+    "primary": "8110-46",
+    "secondary": [
+      "8110-72"
+    ],
+    "tertiary": [
+      "8110-1"
+    ],
+    "why": "Explaining branding by building one (46) anchors the lesson; fitting the brand to its target market (72) is the secondary milestone, with an original name, logo and tagline as creativity (1)."
+  },
+  "8110-product-development-and-the-mousetrap": {
+    "primary": "8110-43",
+    "secondary": [
+      "8110-91"
+    ],
+    "tertiary": [
+      "8110-1",
+      "8110-2"
+    ],
+    "why": "The product decisions of the marketing mix (43), from development steps to placing the new mousetrap in price, place and promotion, anchor the lesson; products in different marketing areas (91) are the secondary milestone, with analyzing today's traps (2) and an original design (1) as bonuses."
+  },
+  "8110-the-taste-test": {
+    "primary": "8110-46",
+    "secondary": [
+      "8110-2"
+    ],
+    "tertiary": [
+      "8110-72"
+    ],
+    "why": "Branding (46), national versus private-label, anchors the lesson; evaluating the samples and reasoning to a guess (2) is the secondary milestone, with each brand's customers as the target market (72)."
+  },
+  "8110-the-revolutionary-product": {
+    "primary": "8110-45",
+    "secondary": [
+      "8110-49"
+    ],
+    "tertiary": [
+      "8110-3",
+      "8110-7",
+      "8110-21"
+    ],
+    "why": "The effect of a product's technology on its market (45) anchors the project; the trend that grew from it (49) is the secondary milestone, supported by independent research (3), clear writing from sources (21) and presenting (7)."
+  },
   "8110-me-in-a-bag-and-personal-swot": {
     "primary": "8110-92",
     "secondary": [
@@ -199,18 +242,6 @@
       "8110-60"
     ],
     "why": "Composing an email message (59) anchors the business communication lab; handling incoming/outgoing phone calls (53) and teleconferencing/web conferencing (55) are the secondary milestones, supported by transcribing a message (54), elements of effective business writing (60), listening/speaking (7), professionalism (20), and reading/writing (21)."
-  },
-  "8110-product-planning-and-branding": {
-    "primary": "8110-46",
-    "secondary": [
-      "8110-43",
-      "8110-91"
-    ],
-    "tertiary": [
-      "8110-1",
-      "8110-2"
-    ],
-    "why": "Explaining the concept of branding (46) anchors the product/brand extension lab; components of the marketing mix (43) and identifying products/services in various marketing areas (91) are the secondary milestones, supported by creativity (1) and critical thinking (2)."
   },
   "8110-pricing-strategies-and-markup": {
     "primary": "8110-19",
