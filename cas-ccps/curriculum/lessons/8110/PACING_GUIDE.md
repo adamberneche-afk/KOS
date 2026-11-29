@@ -28,6 +28,20 @@
 
   - *Lesson:* **Company Valuation Journal**: a week of one stock. 2 Class Periods with 10 minutes a day between; primary 8110-19.
 
+## **Quarter 2**
+
+  - **Unit 3 — Product**
+
+<!-- end list -->
+
+  - *Lesson:* **Whats in a Name**: brand creation. 2 Class Periods; primary 8110-46.
+
+  - *Lesson:* **Product Development and the Mousetrap**: the better mousetrap. 2 Class Periods; primary 8110-43.
+
+  - *Lesson:* **The Taste Test**: national brands vs. private labels. 1 Class Period; primary 8110-46.
+
+  - *Lesson:* **The Revolutionary Product**: a product that changed things. 3 Class Periods; primary 8110-45.
+
 ## **The 8110 package's lessons, until replaced**
 
   - **Weeks 1–5: Unit 1 — Foundations of Marketing, Ethics & DECA**
@@ -65,8 +79,6 @@
   - **Weeks 17–22: Unit 5 — Marketing Mix: Product, Price & Place**
 
 <!-- end list -->
-
-  - *Lesson:* **Product Planning and Branding**: Product Planning, the Product Life Cycle, Branding & Packaging. 2 Class Periods; primary 8110-46, secondaries 8110-43, 8110-91.
 
   - *Lesson:* **Pricing Strategies and Markup**: Pricing Fundamentals, Pricing Strategies & Retail Markup/Markdown Math. 2 Class Periods; primary 8110-19, secondaries 8110-68, 8110-43.
 

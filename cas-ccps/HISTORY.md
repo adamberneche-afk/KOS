@@ -2483,3 +2483,14 @@ questions on two of its five cases) and the Company Valuation Journal (a
 week of one stock, outside sports and entertainment). They replace the
 package's island economy and supply-and-demand lessons. Coverage of the
 94 competencies rated in CAS holds.
+
+## 8110 rebuilt, Unit 3: Product, 2026-11-29
+
+Four lessons from the operator's Product unit: What's in a Name? (brand
+creation from a random word; 8177's Brand Board later builds the full
+identity), Product Development and the Better Mousetrap (an original
+reading on the seven development steps in place of the course's
+product readings), the Taste Test (national brand vs. private label, with
+an allergy and food-handling note) and the Revolutionary Product
+presentation. They replace the package's product planning and branding
+lesson. Coverage of the 94 competencies rated in CAS holds.

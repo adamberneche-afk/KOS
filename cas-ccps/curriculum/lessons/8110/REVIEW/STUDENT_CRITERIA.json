@@ -61,6 +61,29 @@
     "8110-68": "I can explain how a company makes a profit.",
     "8110-69": "I can explain a price move with supply and demand."
   },
+  "8110-whats-in-a-name": {
+    "8110-1": "I can create an original brand name, logo concept and tagline.",
+    "8110-46": "I can explain what a brand name, logo and tagline each do for a brand.",
+    "8110-72": "I can explain how a brand fits the customers it is for."
+  },
+  "8110-product-development-and-the-mousetrap": {
+    "8110-1": "I can design an original improvement to a product people already use.",
+    "8110-2": "I can analyze the benefits and drawbacks of products sold today.",
+    "8110-43": "I can place a new product in the marketing mix: its price, where it sells and how it's promoted.",
+    "8110-91": "I can name products and services from different marketing areas."
+  },
+  "8110-the-taste-test": {
+    "8110-2": "I can evaluate two products and explain my reasoning about which is which.",
+    "8110-46": "I can explain the difference between a national brand and a private label.",
+    "8110-72": "I can explain which customers each kind of brand is for."
+  },
+  "8110-the-revolutionary-product": {
+    "8110-3": "I can research a product's history on my own using more than one source.",
+    "8110-7": "I can present my research clearly to the class.",
+    "8110-21": "I can write clear explanations from my sources.",
+    "8110-45": "I can explain how a product's technology changed its market.",
+    "8110-49": "I can connect a current trend to the product it grew from."
+  },
   "8110-me-in-a-bag-and-personal-swot": {
     "8110-1": "I can generate original, creative ideas and solutions for marketing projects.",
     "8110-3": "I can take initiative and direct my own work to meet project milestones independently.",
@@ -125,13 +148,6 @@
     "8110-55": "I can demonstrate professional camera, audio, etiquette, and focus habits during teleconferencing/web conferencing.",
     "8110-59": "I can compose a clear, courteous, properly formatted professional email message.",
     "8110-60": "I can identify and apply the elements of clear, concise, error-free business writing."
-  },
-  "8110-product-planning-and-branding": {
-    "8110-1": "I can generate original, creative ideas and solutions for marketing projects.",
-    "8110-2": "I can analyze business scenarios critically and defend practical, evidence-based solutions.",
-    "8110-43": "I can identify and apply all four components of the marketing mix (Product, Price, Place, Promotion).",
-    "8110-46": "I can explain the concept of branding and how brand identity builds recognition and loyalty.",
-    "8110-91": "I can identify representative products and services across different marketing sectors."
   },
   "8110-pricing-strategies-and-markup": {
     "8110-2": "I can analyze business scenarios critically and defend practical, evidence-based solutions.",
