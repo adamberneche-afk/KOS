@@ -674,17 +674,15 @@ function _checkPromotionCandidates(incubSheet, matrixSheet) {
  * Called by the web app via:
  *   google.script.run
  *     .withSuccessHandler(fn)
- *     .pinThemeToCore(themeName)
+ *     .pinThemeToCore(themeName, fact)
  *
  * @param  {string} themeName  Theme to pin. Case-insensitive; stored
  *   uppercase, same normalization as every other theme name in this file.
  * @param  {string} [note]     The actual Core fact/boundary this pin
  *   asserts (e.g. "Operator will not schedule client calls after 6pm").
  *   Persisted onto the INCUBATOR row's Core_Fact column and folded into
- *   the Blackboard audit row. Not currently collected by the web app UI
- *   (see 8_WebApp_UI.html's confirm-tap wiring) — available for a future
- *   reason-input surface, or for calling this directly from the Apps
- *   Script editor with a written fact. Without it, getManuallyPinnedCoreFacts()
+ *   the Blackboard audit row. The web app asks for it beside each "Make it
+ *   a core fact" button (optional; up to 300 characters). Without it, getManuallyPinnedCoreFacts()
  *   falls back to the bare theme name — better than nothing, but not a
  *   checkable fact.
  * @returns {{success: boolean, message: string}}
@@ -692,7 +690,10 @@ function _checkPromotionCandidates(incubSheet, matrixSheet) {
 function pinThemeToCore(themeName, note) {
   const theme = String(themeName || '').toUpperCase().trim();
   if (!theme) return { success: false, message: 'No theme name given.' };
-  const fact = String(note || '').trim();
+  // The web app's "fact to protect" box (or an editor call). A leading = + - @
+  // would be read as a formula, so it is kept as text.
+  const typed = String(note || '').trim().slice(0, 300);
+  const fact = /^[=+\-@]/.test(typed) ? "'" + typed : typed;
 
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(10000)) return { success: true, message: 'System busy — try again in a moment.' };
