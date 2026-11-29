@@ -1,0 +1,51 @@
+{
+  "outsideLessons": {
+    "8175-31": "DECA",
+    "8175-32": "DECA",
+    "8175-33": "DECA",
+    "8175-35": "WBL",
+    "8175-36": "WBL",
+    "8175-37": "WBL",
+    "8175-38": "WBL",
+    "8177-31": "DECA",
+    "8177-33": "DECA",
+    "8177-35": "WBL",
+    "8177-36": "WBL",
+    "8177-37": "WBL",
+    "8177-38": "WBL"
+  },
+  "expected": {
+    "registry": {
+      "8175": 113,
+      "8177": 108
+    },
+    "rubrics": {
+      "8175": 113,
+      "8177": 108
+    },
+    "pacingUnits": 20
+  },
+  "pacingHeaders": [
+    "lesson_unit_id",
+    "stage",
+    "stage_name",
+    "lesson_unit_name",
+    "approx_start",
+    "approx_end",
+    "weeks",
+    "overlap_type",
+    "division_context",
+    "objective_8175",
+    "objective_8177",
+    "competency_ids_8175",
+    "competency_ids_8177",
+    "key_vocabulary",
+    "prior_lesson_connection",
+    "warmup_anchor",
+    "chain_node",
+    "esports_connection",
+    "vocabulary_with_definitions",
+    "studio_flow_hooks"
+  ],
+  "schoolCourses": "8175=marketing,8177=management"
+}
