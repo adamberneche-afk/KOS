@@ -2473,3 +2473,13 @@ reading in place of the LAP. Fix These Slides is the foundation 8175's
 Rule of Six challenge builds on. The pacing guide lists the new unit
 first and the package's remaining lessons after it, until each is
 replaced; coverage of the 94 competencies rated in CAS holds.
+
+## 8110 rebuilt, Unit 2: Economics, 2026-11-29
+
+Three lessons from the operator's Economics unit: Economics Basics (the
+recorded lesson, with a school-store granola bar market in place of the
+package's sneaker schedule), Boycott Case Studies (the course's nine
+questions on two of its five cases) and the Company Valuation Journal (a
+week of one stock, outside sports and entertainment). They replace the
+package's island economy and supply-and-demand lessons. Coverage of the
+94 competencies rated in CAS holds.

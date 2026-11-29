@@ -56,6 +56,46 @@
     ],
     "why": "Explaining which marketing functions failed (44) anchors the project; the trend (49) and technology (45) behind the failure are the secondary milestones, supported by the evidence-based lesson drawn (2), adaptability (13), independent research (3), meeting the checkpoint (14) and presenting (7)."
   },
+  "8110-economics-basics": {
+    "primary": "8110-69",
+    "secondary": [
+      "8110-62",
+      "8110-67"
+    ],
+    "tertiary": [
+      "8110-11",
+      "8110-19",
+      "8110-68"
+    ],
+    "why": "Supply and demand (69), worked through the granola bar market, anchors the lesson; scarcity and opportunity cost as the nature of economics (62) and private enterprise (67) are the secondary milestones, supported by profit worked out as revenue minus costs (68), the math (19) and the business cycle as the big picture (11)."
+  },
+  "8110-boycott-case-studies": {
+    "primary": "8110-70",
+    "secondary": [
+      "8110-2",
+      "8110-11"
+    ],
+    "tertiary": [
+      "8110-8",
+      "8110-21",
+      "8110-65"
+    ],
+    "why": "The effect of buyers' choices and competition on sellers (70) anchors the lesson; analyzing each case (2) and its third parties (11) are the secondary milestones, supported by reading the cases closely and writing clear answers (21), respect for the people and histories involved (8) and what buyers gain when sellers compete (65)."
+  },
+  "8110-company-valuation-journal": {
+    "primary": "8110-19",
+    "secondary": [
+      "8110-64",
+      "8110-68"
+    ],
+    "tertiary": [
+      "8110-2",
+      "8110-3",
+      "8110-14",
+      "8110-69"
+    ],
+    "why": "The journal's daily dollar and percent changes (19) anchor the project; consumer versus capital goods (64) and profit (68) are the secondary milestones, supported by explaining the biggest move through supply and demand for shares (69, 2) and keeping the journal every day (3, 14)."
+  },
   "8110-me-in-a-bag-and-personal-swot": {
     "primary": "8110-92",
     "secondary": [
@@ -128,32 +168,6 @@
       "8110-11"
     ],
     "why": "Explaining the concept of a target market (72) anchors segmentation; creating a customer profile (73) and explaining mass marketing (75) are the two secondary milestones, supported by creativity (1) and big-picture thinking (11)."
-  },
-  "8110-island-economy-and-goods-vs-services": {
-    "primary": "8110-62",
-    "secondary": [
-      "8110-63",
-      "8110-64"
-    ],
-    "tertiary": [
-      "8110-2",
-      "8110-10",
-      "8110-65"
-    ],
-    "why": "Explaining the nature of economics (62) anchors the island simulation; distinguishing goods vs. services (63) and consumer vs. capital goods/services (64) are the secondary milestones, supported by economic benefits of marketing (65), problem solving (2), and collaboration (10)."
-  },
-  "8110-supply-demand-and-private-enterprise": {
-    "primary": "8110-69",
-    "secondary": [
-      "8110-67",
-      "8110-70"
-    ],
-    "tertiary": [
-      "8110-2",
-      "8110-19",
-      "8110-68"
-    ],
-    "why": "Explaining supply and demand (69) anchors the market lab; private enterprise characteristics (67) and the effect of competition on buyers and sellers (70) are the secondary milestones, supported by the concept of profit (68), applied math (19), and critical thinking (2)."
   },
   "8110-workplace-communication-and-etiquette": {
     "primary": "8110-51",

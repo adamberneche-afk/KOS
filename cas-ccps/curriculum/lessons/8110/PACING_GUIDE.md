@@ -18,6 +18,16 @@
 
   - *Lesson:* **The Failure Presentation**: when marketing goes wrong. 3 Class Periods; primary 8110-44.
 
+  - **Unit 2 — Economics**
+
+<!-- end list -->
+
+  - *Lesson:* **Economics Basics**: scarcity, supply and demand, private enterprise. 2 Class Periods; primary 8110-69.
+
+  - *Lesson:* **Boycott Case Studies**: the power of buyers. 2 Class Periods; primary 8110-70.
+
+  - *Lesson:* **Company Valuation Journal**: a week of one stock. 2 Class Periods with 10 minutes a day between; primary 8110-19.
+
 ## **The 8110 package's lessons, until replaced**
 
   - **Weeks 1–5: Unit 1 — Foundations of Marketing, Ethics & DECA**
@@ -43,10 +53,6 @@
   - **Weeks 10–13: Unit 3 — Economic Fundamentals & Marketing Functions**
 
 <!-- end list -->
-
-  - *Lesson:* **Island Economy and Goods vs Services**: "Island Economy" Simulation — Scarcity, Resources, Goods vs. Services & Systems. 2 Class Periods; primary 8110-62, secondaries 8110-63, 8110-64.
-
-  - *Lesson:* **Supply Demand and Private Enterprise**: Supply, Demand, Equilibrium Pricing & the Private Enterprise System. 2 Class Periods; primary 8110-69, secondaries 8110-67, 8110-70.
 
   - **Weeks 14–16: Unit 4 — Workplace Communication & Business Writing**
 
