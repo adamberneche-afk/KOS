@@ -139,6 +139,54 @@
     ],
     "why": "The effect of a product's technology on its market (45) anchors the project; the trend that grew from it (49) is the secondary milestone, supported by independent research (3), clear writing from sources (21) and presenting (7)."
   },
+  "8110-channel-it": {
+    "primary": "8110-44",
+    "secondary": [
+      "8110-43"
+    ],
+    "tertiary": [
+      "8110-2",
+      "8110-10"
+    ],
+    "why": "The distribution function (44), channels and physical distribution, anchors the lesson; place in the marketing mix (43) is the secondary milestone, with weighing the Ortegas' trade-offs (2) and the partner discussion (10) as bonuses."
+  },
+  "8110-anatomy-of-an-ad": {
+    "primary": "8110-71",
+    "secondary": [
+      "8110-74"
+    ],
+    "tertiary": [
+      "8110-1",
+      "8110-21"
+    ],
+    "why": "Advertising as a type of promotion, its parts and what each does (71), anchors the lesson; fitting the zoo ad to its audience (74) is the secondary milestone, with an original ad (1) and clear copy (21) as bonuses."
+  },
+  "8110-the-promotional-mix": {
+    "primary": "8110-71",
+    "secondary": [
+      "8110-75",
+      "8110-72"
+    ],
+    "tertiary": [
+      "8110-15",
+      "8110-43"
+    ],
+    "why": "The six promotion types and their benefits (71) anchor the lesson; telling mass marketing (75) from promotion to a target market (72) are the secondary milestones, supported by finding and citing real examples (15) and promotion's place among the four Ps (43)."
+  },
+  "8110-the-media-plan": {
+    "primary": "8110-74",
+    "secondary": [
+      "8110-19",
+      "8110-72"
+    ],
+    "tertiary": [
+      "8110-1",
+      "8110-10",
+      "8110-18",
+      "8110-71"
+    ],
+    "why": "Choosing promotional methods for the concert's target market (74) anchors the project; the budget's math (19) and the target market itself (72) are the secondary milestones, supported by original mock-ups (1) made with design tools (18), working as partners (10) and the media as types of promotion (71)."
+  },
   "8110-me-in-a-bag-and-personal-swot": {
     "primary": "8110-92",
     "secondary": [
@@ -254,44 +302,6 @@
       "8110-69"
     ],
     "why": "Applying mathematical skills to job-specific tasks (19) anchors markup/markdown calculations; explaining the concept of profit (68) and the Price component of the marketing mix (43) are the secondary milestones, supported by supply and demand (69) and critical thinking (2)."
-  },
-  "8110-channels-of-distribution-and-supply-chain": {
-    "primary": "8110-44",
-    "secondary": [
-      "8110-43",
-      "8110-23"
-    ],
-    "tertiary": [
-      "8110-2",
-      "8110-10"
-    ],
-    "why": "Channel management within the marketing functions (44) anchors distribution mapping; the Place component of the marketing mix (43) and operational planning (23) are the secondary milestones, supported by problem solving (2) and collaboration (10)."
-  },
-  "8110-promotional-mix-and-advertising": {
-    "primary": "8110-71",
-    "secondary": [
-      "8110-74",
-      "8110-72"
-    ],
-    "tertiary": [
-      "8110-1",
-      "8110-21"
-    ],
-    "why": "Identifying the major types of promotion and their benefits (71) anchors the campaign lab; matching promotional methods to specific target markets (74) and applying the target market concept (72) are the secondary milestones, supported by creativity (1) and persuasive writing (21)."
-  },
-  "8110-digital-marketing-and-campaign-pitch": {
-    "primary": "8110-45",
-    "secondary": [
-      "8110-50",
-      "8110-74"
-    ],
-    "tertiary": [
-      "8110-1",
-      "8110-7",
-      "8110-18",
-      "8110-49"
-    ],
-    "why": "Explaining the effects of technology on marketing (45) anchors the digital campaign; using technology to perform marketing tasks (50) and selecting promotional methods for target markets (74) are the secondary milestones, supported by current marketing trends (49, Optional), occupational tech proficiency (18), creativity (1), and pitching (7)."
   },
   "8110-customer-service-and-sales-prep": {
     "primary": "8110-79",

@@ -84,6 +84,34 @@
     "8110-45": "I can explain how a product's technology changed its market.",
     "8110-49": "I can connect a current trend to the product it grew from."
   },
+  "8110-channel-it": {
+    "8110-2": "I can weigh the trade-offs of different channels for a small business.",
+    "8110-10": "I can discuss a case with a partner and use their ideas.",
+    "8110-43": "I can explain how place fits in the marketing mix.",
+    "8110-44": "I can describe direct and indirect channels and what each intermediary does."
+  },
+  "8110-anatomy-of-an-ad": {
+    "8110-1": "I can create an original print ad.",
+    "8110-21": "I can write clear headline and body copy.",
+    "8110-71": "I can name the six parts of a print ad and what each does.",
+    "8110-74": "I can explain how an ad's choices fit its audience."
+  },
+  "8110-the-promotional-mix": {
+    "8110-15": "I can find real examples of a company's promotions and cite my sources.",
+    "8110-43": "I can explain where promotion fits among the four Ps.",
+    "8110-71": "I can name the six elements of the promotional mix and what each does for a company.",
+    "8110-72": "I can identify the target market a promotion is aimed at.",
+    "8110-75": "I can explain when a company uses mass marketing."
+  },
+  "8110-the-media-plan": {
+    "8110-1": "I can create original mock-up ads for different media.",
+    "8110-10": "I can work with a partner to plan and build a campaign.",
+    "8110-18": "I can use design tools to make an ad mock-up.",
+    "8110-19": "I can build an ad budget that adds up and stays within $20,000.",
+    "8110-71": "I can choose types of promotion for a campaign.",
+    "8110-72": "I can identify the target market for an event.",
+    "8110-74": "I can choose media that reach a specific target market and explain why."
+  },
   "8110-me-in-a-bag-and-personal-swot": {
     "8110-1": "I can generate original, creative ideas and solutions for marketing projects.",
     "8110-3": "I can take initiative and direct my own work to meet project milestones independently.",
@@ -155,29 +183,6 @@
     "8110-43": "I can identify and apply all four components of the marketing mix (Product, Price, Place, Promotion).",
     "8110-68": "I can explain the concept of profit and how revenue and expenses determine business viability.",
     "8110-69": "I can explain how supply and demand interact to create shortages, surpluses, and equilibrium prices."
-  },
-  "8110-channels-of-distribution-and-supply-chain": {
-    "8110-2": "I can analyze business scenarios critically and defend practical, evidence-based solutions.",
-    "8110-10": "I can collaborate effectively with team members to achieve a shared project goal.",
-    "8110-23": "I can examine how an organization plans its strategy, goals, and daily operations.",
-    "8110-43": "I can identify and apply all four components of the marketing mix (Product, Price, Place, Promotion).",
-    "8110-44": "I can identify the core marketing functions and explain why each is essential to a business."
-  },
-  "8110-promotional-mix-and-advertising": {
-    "8110-1": "I can generate original, creative ideas and solutions for marketing projects.",
-    "8110-21": "I can read business texts carefully and write clear, organized, error-free documents.",
-    "8110-71": "I can identify the major types of promotion (advertising, PR, sales promotion, personal selling) and their benefits.",
-    "8110-72": "I can explain the concept of a target market and how marketers segment audiences.",
-    "8110-74": "I can select and justify promotional methods tailored to a specific target market."
-  },
-  "8110-digital-marketing-and-campaign-pitch": {
-    "8110-1": "I can generate original, creative ideas and solutions for marketing projects.",
-    "8110-7": "I can listen actively and speak clearly during discussions, role-plays, and presentations.",
-    "8110-18": "I can select and apply occupation-specific marketing tools, software, and platforms accurately.",
-    "8110-45": "I can explain how digital technology transforms the speed, reach, and measurement of marketing.",
-    "8110-49": "I can identify current marketing trends and explain how brands use them to reach audiences.",
-    "8110-50": "I can use digital tools and platforms to execute real marketing tasks and analyze results.",
-    "8110-74": "I can select and justify promotional methods tailored to a specific target market."
   },
   "8110-customer-service-and-sales-prep": {
     "8110-6": "I can resolve workplace or customer disagreements calmly and constructively.",

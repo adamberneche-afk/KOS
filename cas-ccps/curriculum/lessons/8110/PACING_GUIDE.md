@@ -42,6 +42,18 @@
 
   - *Lesson:* **The Revolutionary Product**: a product that changed things. 3 Class Periods; primary 8110-45.
 
+  - **Unit 4 — Distribution and Promotion**
+
+<!-- end list -->
+
+  - *Lesson:* **Channel It**: channels of distribution, Ridge Valley Hot Sauce. 2 Class Periods; primary 8110-44.
+
+  - *Lesson:* **Anatomy of an Ad**: the Richmond Metro Zoo ad. 2 Class Periods; primary 8110-71.
+
+  - *Lesson:* **The Promotional Mix**: a Virginia Fortune 500 company. 2 Class Periods; primary 8110-71.
+
+  - *Lesson:* **The Media Plan**: a concert at the Altria. 5 Class Periods; primary 8110-74.
+
 ## **The 8110 package's lessons, until replaced**
 
   - **Weeks 1–5: Unit 1 — Foundations of Marketing, Ethics & DECA**
@@ -82,15 +94,9 @@
 
   - *Lesson:* **Pricing Strategies and Markup**: Pricing Fundamentals, Pricing Strategies & Retail Markup/Markdown Math. 2 Class Periods; primary 8110-19, secondaries 8110-68, 8110-43.
 
-  - *Lesson:* **Channels of Distribution and Supply Chain**: Channels of Distribution, Intermediaries & Supply Chain Logistics. 2 Class Periods; primary 8110-44, secondaries 8110-43, 8110-23.
-
   - **Weeks 23–26: Unit 6 — Promotion, Advertising & Digital Marketing**
 
 <!-- end list -->
-
-  - *Lesson:* **Promotional Mix and Advertising**: The Promotional Mix, Advertising Media & AIDA Copywriting. 2 Class Periods; primary 8110-71, secondaries 8110-74, 8110-72.
-
-  - *Lesson:* **Digital Marketing and Campaign Pitch**: Digital & Social Media Marketing, FTC Ethics & Integrated 4 P's Campaign Pitch. 2 Class Periods; primary 8110-45, secondaries 8110-50, 8110-74.
 
   - **Weeks 27–29: Unit 7 — Selling, Customer Service & Cash Handling**
 
