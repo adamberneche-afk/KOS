@@ -357,8 +357,10 @@ answered; Flows 3 and 4 have returns; Flow 6's if turn-in codes are on).
 The courses run on the teacher's lessons and the `LessonSchedule` dates
 (`cas-ccps/README.md`, "The teacher's lessons and the LessonSchedule tab").
 
-1. `seedLessonSchedule()`, then type each lesson's `start_date`
-   (`YYYY-MM-DD`) in `LessonSchedule`.
+1. `seedLessonSchedule()`, then date the lessons: in the Teacher
+   Dashboard's 📅 Lessons panel, **Use pacing** and **Course starts** date a
+   course from its first day by each lesson's school days (or type each
+   `start_date`, `YYYY-MM-DD`, in `LessonSchedule`).
 2. Upload each Canvas course's gradebook export to Drive;
    `prepareRosterSections()`, then put each section's period in
    `CanvasSectionMap`.

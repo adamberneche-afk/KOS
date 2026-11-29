@@ -2378,3 +2378,18 @@ Only the questions are kept (8110's export, read from VDOE's pages, agrees
 for 24, 25 and 27), and a test holds every file to questions only. The
 live Ledger takes it when the operator re-uploads the JSON and runs
 `importCompetencyRubrics`.
+
+## Phase A, PR 3: lesson pacing, 2026-11-29
+
+The operator, 11-29: the pacing guide is edited through the Teacher
+Dashboard when needed, and defaults to the pacing as written from the
+course's start date; a lesson's length is its school days, and moving one
+lesson moves the undated ones after it. The 📅 Lessons panel already set
+each start date by hand; `56_LessonPacing.js` adds `days` and `date_source`
+to LessonSchedule and re-dates a course on each change. It is off until the
+teacher turns it on per course, because the nightly rollout acts on dates:
+turning it on takes each lesson's length from the dates already set and
+changes none of them, only dating the lessons that had none, and every
+change that moves others asks first. The older per-course columns of the
+20-unit pacing guide (31) are left as they are: the schedule overrides
+them wherever a lesson is dated, and 8110 will run on the schedule.

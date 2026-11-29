@@ -11,7 +11,7 @@ const path = require('path');
 const { loadGasFiles } = require('../harness/gas-sandbox');
 
 const S = (f) => path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', f);
-const FILES = [S('00_SharedConfig.js'), S('00c_CentralLedgerShared.js'), S('00d_TeacherDashboardShared.js'), S('00e_StudentDashboardShared.js'), S('80_WarmUpPoints.js'), S('07_TeacherDashboard.js'), S('80b_WarmUpPointsPanel.js'), S('81_FragileConcepts.js'), S('82_DoneForYou.js'), S('36b_LastWeekParentReport.js'), S('83_FamilyContactLog.js'), S('84_ClassMap.js')];
+const FILES = [S('00_SharedConfig.js'), S('00c_CentralLedgerShared.js'), S('00d_TeacherDashboardShared.js'), S('00e_StudentDashboardShared.js'), S('80_WarmUpPoints.js'), S('07_TeacherDashboard.js'), S('80b_WarmUpPointsPanel.js'), S('81_FragileConcepts.js'), S('82_DoneForYou.js'), S('36b_LastWeekParentReport.js'), S('83_FamilyContactLog.js'), S('84_ClassMap.js'), S('56_LessonPacing.js')];
 const EXPOSE = ['getLessonSchedule', 'setLessonStartDate', 'setLessonHold'];
 const TEACHER = 'teacher@example.com'; // the sandbox's default Session user
 
@@ -220,7 +220,9 @@ function fakePage() {
   const confirms = [];
   const win = { confirmAnswer: true, confirm: (q) => { confirms.push(q); return win.confirmAnswer; }, open() {}, addEventListener() {} };
   const { exported } = loadGasFiles(FILES, ['buildDashboardHtml_']);
-  const code = extractInlineScripts(exported.buildDashboardHtml_()).find((c) => c.includes('function renderLessonSchedule'));
+  const scripts = extractInlineScripts(exported.buildDashboardHtml_());
+  const code = scripts.find((c) => c.includes('function renderLessonSchedule'));
+  const pacing = scripts.find((c) => c.includes('function _lpCourseHtml')); // 56b, the pacing controls
   const store = {};
   const ctx = vm.createContext({
     document: doc, window: win, console, setTimeout, clearTimeout, Intl, Date,
@@ -231,6 +233,7 @@ function fakePage() {
   ['lesson-schedule-modal-backdrop', 'lesson-schedule-modal-body', 'main', 'loading', 'term-filter',
     'discard-confirm-backdrop', 'modal-backdrop'].forEach((id) => fakeEl(id));
   new vm.Script(code).runInContext(ctx);
+  new vm.Script(pacing).runInContext(ctx);
   calls.length = 0;
   const fire = (type, e) => (listeners[type] || []).forEach((fn) => fn(e));
   return { ctx, doc, els, fakeEl, calls, confirms, win, fire, store };
@@ -438,4 +441,25 @@ test('one panel helper: Escape closes the top panel and puts focus back; 📅 Le
   page.fire('keydown', { key: 'Escape', target: page.doc.body });
   assert.match(page.confirms[0], /Discard your unsaved changes/);
   assert.ok(page.els['lesson-schedule-modal-backdrop'].classList.contains('open'));
+});
+
+test('📅 Lessons: pacing controls (56b): Use pacing when off; when on, the course start, each lesson\'s days and where its date came from', () => {
+  const page = fakePage();
+  page.ctx.renderLessonSchedule(schedule());
+  let body = page.els['lesson-schedule-modal-body'].innerHTML;
+  assert.match(body, /lpSetCourse\('8175', false\)">Use pacing<\/button>/);
+  assert.doesNotMatch(body, /Course starts/);
+  const on = schedule();
+  on.courses[0].pacing = true;
+  Object.assign(on.courses[0].lessons[0], { days: 5, source: 'TYPED' });
+  Object.assign(on.courses[0].lessons[1], { days: '', source: 'PACING' });
+  page.ctx.renderLessonSchedule(on);
+  body = page.els['lesson-schedule-modal-body'].innerHTML;
+  assert.match(body, /<label>Course starts <input type="date" id="lp-start-8175" value="2026-11-20"><\/label>/);
+  assert.match(body, /id="lp-days-8175-L04" value="5"[^>]*aria-label="School days for Lesson 04"/);
+  assert.match(body, /school days · set by you/);
+  assert.match(body, /id="lp-days-8175-L05" value="" placeholder="5"[\s\S]*?school days · from pacing/);
+  page.calls.length = 0;
+  page.ctx.lpSaveDays('8175-L05', '3');
+  assert.deepEqual(page.calls.map((c) => [c.name, c.args]), [['setLessonDays', ['8175-L05', '3']]]);
 });

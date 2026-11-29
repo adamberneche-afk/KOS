@@ -12,7 +12,7 @@ const { loadGasFiles } = require('../harness/gas-sandbox');
 
 const S = (f) => path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', f);
 const load = () => loadGasFiles([S('00_SharedConfig.js'), S('00c_CentralLedgerShared.js'), S('00d_TeacherDashboardShared.js'),
-  S('00e_StudentDashboardShared.js'), S('80_WarmUpPoints.js'), S('07_TeacherDashboard.js'), S('84_ClassMap.js')], ['classMap_', 'getClassMap']).exported;
+  S('00e_StudentDashboardShared.js'), S('80_WarmUpPoints.js'), S('07_TeacherDashboard.js'), S('84_ClassMap.js'), S('56_LessonPacing.js')], ['classMap_', 'getClassMap']).exported;
 const plain = (x) => JSON.parse(JSON.stringify(x));
 const ev = (email, comp, key, outcome, at) => ({ email, comp, key, outcome, at: at === undefined ? '' : at });
 
@@ -59,7 +59,7 @@ test('only this school year, students sorted by name, and DECA and work-based le
 
 test('the map is the teacher\'s only', () => {
   const env = loadGasFiles([S('00_SharedConfig.js'), S('00c_CentralLedgerShared.js'), S('00d_TeacherDashboardShared.js'),
-    S('00e_StudentDashboardShared.js'), S('80_WarmUpPoints.js'), S('07_TeacherDashboard.js'), S('84_ClassMap.js')], ['getClassMap']);
+    S('00e_StudentDashboardShared.js'), S('80_WarmUpPoints.js'), S('07_TeacherDashboard.js'), S('84_ClassMap.js'), S('56_LessonPacing.js')], ['getClassMap']);
   const props = env.sandbox.PropertiesService.getScriptProperties();
   const ss = env.sandbox.SpreadsheetApp.create('Central Ledger');
   props.setProperty('CENTRAL_LEDGER_SS_ID', ss.getId());
