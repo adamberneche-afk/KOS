@@ -2366,3 +2366,15 @@ course" rule became "skip a unit marked for a different course only", so a
 third course skips both. The golden snapshots from PR 1 are unchanged,
 which is the proof that nothing behaves differently; adding 8110 is now
 one row.
+
+## Rubric skill questions: teacher resources removed, 2026-11-29
+
+Found while importing 8110's rubrics: in `data/CompetencyRubrics.json`,
+8175's and 8177's tasks 24, 25 and 27 carried the export's teacher
+resources (handouts, answer sheets, "Teacher Notes") as skill questions,
+and 8177-74 carried the section's heading; 25 lines in all. They went into
+the warm-up prompts' question maps and the lesson drafts' question lists.
+Only the questions are kept (8110's export, read from VDOE's pages, agrees
+for 24, 25 and 27), and a test holds every file to questions only. The
+live Ledger takes it when the operator re-uploads the JSON and runs
+`importCompetencyRubrics`.
