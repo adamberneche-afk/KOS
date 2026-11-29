@@ -2321,3 +2321,20 @@ review. The operator chose (11-29): links are drafted by Claude Code in
 batches by unit and approved in a session; the SOL transitive mapping's
 128 parallels entered approved in bulk. Nothing reads the graph yet:
 remediation targeting and anchor notes come once prerequisites are in.
+
+## 8110's rubrics, from VDOE's framework, 2026-11-29
+
+D20, ahead of Phase A because the source is an upload this container
+won't keep. The CTE Resource Center's site is outside this environment's
+network, so the operator supplied its Canvas export of the 8110 course:
+101 task pages in VDOE's duty-area modules, each with what a demonstration
+includes and VDOE's Process/Skill Questions, the same source 8175's and
+8177's rubrics came from. `tools/cas-ccps/import-cartridge-rubrics.js`
+writes them in the repo's rubric schema to
+`cas-ccps/data/courses/8110/CompetencyRubrics.json` (Phase A's planned
+per-course folder; nothing reads it yet). Checked: all 101 texts and the
+required/optional marks match VDOE's 2022 record, and tasks 1–38 match
+8175's rubrics except where 8175's used a placeholder (6, 18: here VDOE's
+own paragraph). Tasks 31–34 have no questions in the export and take
+8175's for the same VDOE task, marked `skill_questions_from`. The
+package's templated rubrics are not used.
