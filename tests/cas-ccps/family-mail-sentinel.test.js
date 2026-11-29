@@ -140,7 +140,7 @@ function setUp(messages, opts) {
     const tab = ss.getSheetByName('FamilyContacts');
     opts.contacts.forEach((c) => tab.appendRow(c));
   }
-  return { exported, sandbox, gmail, ss, props, pushes, urlFetch };
+  return { exported, sandbox, gmail, ss, props, pushes, urlFetch, ledgerSs };
 }
 
 function rows(ss, tab) {
@@ -1309,4 +1309,66 @@ test('mail from a student account is student mail, even unsigned', () => {
   const LOG = fx.exported.FMS_LOG;
   assert.equal(logByMessage(fx.ss, LOG, 'm-id')[LOG.SOURCE], 'student');
   assert.deepEqual(fx.gmail.labelNames('t-id'), ['KOS/Family'], 'labeled, so the RTP never opens it');
+});
+
+// ── Waiting threads stay listed (Sprint 3.2) ────────────────────────────────
+// Up to 30 days (the operator), the log's own limit; archiving or a contact
+// the teacher logged with that family afterwards (the Teacher Dashboard's
+// FamilyContactLog) closes a thread.
+
+function agedStudentThread(days) {
+  const msg = Object.assign({}, MAIL.student, { id: 'm-old', threadId: 't-old' });
+  const fx = setUp([msg]);
+  fx.exported.scanFamilyMail();
+  playFlow(fx.ss, () => ({ is_family: true, category: 'assignment_help', urgency: 2, safety: false, ask: 'The student asks about a makeup quiz.', due: '', needs_reply: true }));
+  fx.exported.harvestFamilyMailReturns();
+  // Age the message: its log row and Gmail's copy.
+  const LOG = fx.exported.FMS_LOG;
+  const log = fx.ss.getSheetByName('FamilyMailLog');
+  const r = rows(fx.ss, 'FamilyMailLog').findIndex((x) => String(x[LOG.MESSAGE_ID]) === 'm-old');
+  const then = now - days * 24 * HOUR;
+  log.getRange(r + 2, LOG.RECEIVED_AT + 1).setValue(new fx.sandbox.Date(then));
+  msg.internalDate = then;
+  return fx;
+}
+
+function logContact(fx, studentEmail, loggedAt, teacher) {
+  const tab = fx.ledgerSs.getSheetByName('FamilyContactLog') || fx.ledgerSs.insertSheet('FamilyContactLog');
+  if (tab.getLastRow() === 0) tab.appendRow(['ContactId', 'LoggedAt', 'ContactDate', 'StudentEmail', 'How', 'Guardian', 'Note', 'TeacherEmail']);
+  tab.appendRow(['c' + tab.getLastRow(), new fx.sandbox.Date(loggedAt), new fx.sandbox.Date(loggedAt), studentEmail, 'Phone call', '', 'x', teacher || OPERATOR]);
+}
+
+test('a thread waiting 10 days is still listed, with its age', () => {
+  const fx = agedStudentThread(10);
+  const result = fx.exported.writeFamilySignal();
+  assert.equal(result.waiting, 1);
+  const text = signalText(fx.sandbox, fx.props);
+  assert.match(text, /WAITING ON YOU: 1, oldest 10 days\./);
+  assert.match(text, /waiting 10 days/);
+  assert.match(text, /Threads stay listed up to 30 days, the log's limit; older mail is under KOS\/Family in Gmail\./);
+  assert.doesNotMatch(text, /2nd contact this week/, 'a 10-day-old message is not a contact this week');
+});
+
+test('a thread waiting more than 30 days is not listed', () => {
+  const fx = agedStudentThread(31);
+  assert.equal(fx.exported.writeFamilySignal().open, 0);
+});
+
+test('a contact logged after the mail closes the thread; one before it, or by another teacher, does not', () => {
+  const fx = agedStudentThread(10);
+  const jordan = ROSTER[0].email;
+  logContact(fx, jordan, now - 12 * 24 * HOUR);
+  logContact(fx, jordan, now - 1 * 24 * HOUR, 'someone.else@ccpsnet.net');
+  logContact(fx, ROSTER[1].email, now - 1 * 24 * HOUR);
+  let result = fx.exported.writeFamilySignal();
+  assert.equal(result.waiting, 1, 'an earlier contact, a colleague\'s, or another family\'s leave it waiting');
+  assert.equal(result.handled, 0);
+  logContact(fx, jordan.toUpperCase(), now - 1 * 24 * HOUR);
+  result = fx.exported.writeFamilySignal();
+  assert.equal(result.open, 0);
+  assert.equal(result.handled, 1);
+  const text = signalText(fx.sandbox, fx.props);
+  assert.match(text, /WAITING ON YOU: none\./);
+  assert.match(text, /CLOSED BY A LOGGED CONTACT: 1 \(Family contacts on the Teacher Dashboard; in neither list\)\./);
+  assert.doesNotMatch(text, /@|Rivers|Jordan/, 'no names or addresses');
 });

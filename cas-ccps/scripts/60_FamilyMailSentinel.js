@@ -27,18 +27,15 @@
 //      category, ask, hours waiting and repeat contact, and no names.
 //      The KOS Project reads that doc. It never reads the mail.
 //
-// TWO TIERS (2026-10-20). WAITING ON YOU lists threads that need a reply;
-// FOR YOUR EYES lists the rest (thanks, an FYI), with no "urgent". Gemini
-// says needs_reply; _fmsNeedsReply_() forces it true for safety, a
-// sensitive category, urgency 4 or more, a due date, a family's 2nd+
-// contact this week, or no classification (Flow down or a bad answer), and
-// a missing answer counts as true. A needs-reply message in an "eyes"
-// thread moves the thread to WAITING. A thread with no message left in
-// INBOX (archived) counts as handled and is in neither list, whichever it
-// was in: archiving is the "handled elsewhere" signal (a phone call, a
-// conference), and the KOS/Family label stays on. The doc counts those
-// threads on a FILED WITHOUT A REPLY line, so archiving shows up at the
-// next run (2026-11-08, L4).
+// TWO TIERS. WAITING ON YOU lists threads that need a reply; FOR YOUR EYES
+// the rest (thanks, an FYI), with no "urgent". Gemini says needs_reply;
+// _fmsNeedsReply_() forces it true for safety, a sensitive category, urgency
+// 4+, a due date, a family's 2nd+ contact this week, or no classification,
+// and a missing answer counts as true. A thread stays listed up to
+// FMS_WAITING_DAYS (30, the log's limit). It leaves both lists when it is
+// handled: archived in Gmail (counted on FILED WITHOUT A REPLY; the label
+// stays on), or a contact with that family logged on the Teacher Dashboard
+// after the mail came (60b's _fmsContactsLogged_; CLOSED BY A LOGGED CONTACT).
 //
 // WHAT COUNTS AS FAMILY MAIL (_fmsDetectFamily_):
 //   student   — from a student account ("1234567@ccpsnet.net"; 60b's _fmsIsStudentSender_).
@@ -69,8 +66,7 @@
 // sentinel makes, Script Property FAMILY_ALERT_NTFY_TOPIC, never in the
 // repo): one push per run however many threads, each thread once, at any
 // hour. The push is FMS_ALERT_TITLE and FMS_ALERT_TEXT with a count. No
-// name, course or word of the message goes to ntfy. (Email-to-text was the
-// first choice; AT&T, the teacher's carrier, no longer has a gateway.)
+// name, course or word of the message goes to ntfy.
 //
 // SENSITIVE categories (FMS_SENSITIVE_CATEGORIES) show no course, period or
 // ask: in a 21-student class, "IEP question, period 2" can identify a child.
@@ -87,8 +83,7 @@
 //               message, already joined here).
 //   Add row to FamilyMailReturn: Returned_At = now, Item_ID =
 //               @trigger.Item_ID, Primary_JSON = Gemini's answer.
-//   Studio sometimes drops a run ("Couldn't access the spreadsheet",
-//   2026-10-19). A READY row still unanswered after
+//   Studio sometimes drops a run. A READY row still unanswered after
 //   FMS_INPUT_RETRY_AFTER_MS is written again as a new row and the old one
 //   marked RETRIED, at most FMS_MAX_INPUT_RETRIES times, as warm-ups do (41,
 //   #193): _fmsRetryStaleInputs_().
@@ -1028,24 +1023,23 @@ function _fmsGrounded_(ask, promptText) {
 
 // ── The signal doc ───────────────────────────────────────────────────────────
 
-// Rewrites KOS_FAMILY_SIGNAL in place (same file ID every time, like the KOS
-// primer): one line per thread still waiting on the teacher, safety first,
-// then by urgency and hours waiting. Numbers are assigned fresh each run, so
-// "#3" never follows a family from one day to the next; repeat contact is
-// counted here instead. A thread is WAITING ON YOU when any message since
-// the teacher's last reply needs one (_fmsNeedsReply_), else FOR YOUR EYES;
-// an archived thread (no message in INBOX) is in neither.
+// Rewrites KOS_FAMILY_SIGNAL in place (same file ID every run): one line
+// per thread still waiting on the teacher, safety first, then by urgency and
+// wait. Numbers are fresh each run, so "#3" never follows a family. WAITING
+// ON YOU when any message since the last reply needs one, else FOR YOUR EYES.
 function writeFamilySignal(now) {
   now = now ? new Date(now) : new Date();
   const ss = _fmsSpreadsheet_();
   const logSheet = ensureTab_(ss, FMS_LOG_TAB, FMS_LOG_HEADERS);
-  const since = now.getTime() - FMS_SIGNAL_DAYS * 24 * 3600 * 1000;
+  const since = now.getTime() - FMS_SIGNAL_DAYS * 24 * 3600 * 1000;      // the week's counts
+  const listSince = now.getTime() - FMS_WAITING_DAYS * 24 * 3600 * 1000; // how long a thread stays listed
+  const at = function (r) { return new Date(r[FMS_LOG.RECEIVED_AT]).getTime(); };
   const rows = _fmsRows_(logSheet).filter(function (r) {
     const st = String(r[FMS_LOG.STATUS]);
     return r[FMS_LOG.THREAD_ID] && st !== FMS_STATUS.NOT_FAMILY && st !== FMS_STATUS.FIXTURE &&
-      st !== FMS_STATUS.SAFETY_FIXTURE &&
-      new Date(r[FMS_LOG.RECEIVED_AT]).getTime() >= since;
+      st !== FMS_STATUS.SAFETY_FIXTURE && at(r) >= listSince;
   });
+  const logged = _fmsContactsLogged_(_fmsOperatorEmail_());
 
   const byThread = {};
   const contactCount = {};
@@ -1053,22 +1047,25 @@ function writeFamilySignal(now) {
     const t = String(r[FMS_LOG.THREAD_ID]);
     (byThread[t] = byThread[t] || []).push(r);
     const k = String(r[FMS_LOG.FAMILY_KEY]);
-    contactCount[k] = (contactCount[k] || 0) + 1;
+    if (at(r) >= since) contactCount[k] = (contactCount[k] || 0) + 1;
   });
 
   const open = [];
   const replyHours = [];
-  let filed = 0;
+  let filed = 0, handled = 0;
   Object.keys(byThread).forEach(function (threadId) {
     const msgs = byThread[threadId].slice().sort(function (a, b) {
       return new Date(a[FMS_LOG.RECEIVED_AT]) - new Date(b[FMS_LOG.RECEIVED_AT]);
     });
     const state = _fmsThreadState_(threadId, msgs);
     if (!state) return;
-    if (state.replyHours !== null) replyHours.push(state.replyHours);
-    if (state.waitingSince && state.archived) filed++;
-    if (!state.waitingSince || state.archived) return;
     const latest = msgs[msgs.length - 1];
+    const thisWeek = at(latest) >= since;
+    if (state.replyHours !== null && thisWeek) replyHours.push(state.replyHours);
+    if (state.waitingSince && state.archived && thisWeek) filed++;
+    if (!state.waitingSince || state.archived) return;
+    // A contact the teacher logged with this family after the mail came: handled.
+    if (logged[String(latest[FMS_LOG.FAMILY_KEY])] >= state.waitingSince) { handled++; return; }
     const unanswered = msgs.filter(function (r) { return new Date(r[FMS_LOG.RECEIVED_AT]).getTime() >= state.waitingSince; });
     const contacts = contactCount[String(latest[FMS_LOG.FAMILY_KEY])] || 1;
     open.push({
@@ -1089,7 +1086,7 @@ function writeFamilySignal(now) {
     return b.waitingHours - a.waitingHours;
   });
 
-  const lines = _fmsSignalLines_(open, replyHours, now, filed);
+  const lines = _fmsSignalLines_(open, replyHours, now, filed, handled);
   const doc = _fmsSignalDoc_();
   const body = doc.getBody();
   // A cleared body keeps one empty paragraph: the title goes into it, so the
@@ -1110,6 +1107,7 @@ function writeFamilySignal(now) {
     waiting: open.filter(function (o) { return o.needsReply; }).length,
     eyes: open.filter(function (o) { return !o.needsReply; }).length,
     filed: filed,
+    handled: handled,
   };
 }
 
@@ -1154,8 +1152,8 @@ function _fmsThreadState_(threadId, msgs) {
 }
 
 // filed: threads archived with family mail after the teacher's last reply
-// (handled outside Gmail). Counted, never listed.
-function _fmsSignalLines_(open, replyHours, now, filed) {
+// (handled outside Gmail); handled: closed by a logged contact. Counted, never listed.
+function _fmsSignalLines_(open, replyHours, now, filed, handled) {
   const tz = Session.getScriptTimeZone();
   const lines = [
     { text: FMS_SIGNAL_TITLE },
@@ -1208,6 +1206,8 @@ function _fmsSignalLines_(open, replyHours, now, filed) {
   }
   lines.push({ text: "FILED WITHOUT A REPLY IN THE LAST " + FMS_SIGNAL_DAYS + " DAYS: " + (filed || 0) +
     " (archived in Gmail: counted as handled, in neither list)." });
+  lines.push({ text: "CLOSED BY A LOGGED CONTACT: " + (handled || 0) + " (Family contacts on the Teacher Dashboard; in neither list)." });
+  lines.push({ text: "Threads stay listed up to " + FMS_WAITING_DAYS + " days, the log's limit; older mail is under KOS/Family in Gmail." });
   return lines;
 }
 

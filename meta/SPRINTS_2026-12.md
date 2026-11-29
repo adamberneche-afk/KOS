@@ -43,7 +43,7 @@ the regenerate decision.
 | # | Item | From | Scope | Needs |
 |---|---|---|---|---|
 | 3.1 | **A family contact log** | UX-013 | Done: a student's page logs each contact (date, how, with whom as free text, a note) to the Ledger's `FamilyContactLog` (83, 83b); RECORD in 57's schedule; only the teacher's own students and contacts. | — |
-| 3.2 | **Waiting family threads stay visible** | UX-011 | After 3.1: threads waiting past the 7-day scan window stay listed with their age, up to 30 days, with a line when the bound cuts; a logged contact clears one. Archiving closes a thread. (A and B, the operator, 11-28.) | — |
+| 3.2 | **Waiting family threads stay visible** | UX-011 | Done: a thread waiting on the teacher stays listed up to 30 days (the log's limit, with a line saying so), with its age; archiving or a contact logged with that family afterwards closes it (CLOSED BY A LOGGED CONTACT). The week's figures stay on 7 days. | — |
 | 3.3 | **SCR retry thresholds, previewed** | UX-009a | Done, in the Ledger (the operator, 11-28): Admin Controls › 🎯 Preview Re-Rating Thresholds shows `previewScrRetryThresholds()`' counts in a dialog, beside `_CONFIG` where the thresholds are set. | — |
 | 3.4 | **Student page caching** | bugs audit 2 | Only if 1.4's run time says so. | 1.4's measurement |
 

@@ -141,12 +141,14 @@ without names or wording.
 - *Starts:* `runFamilySentinel()` every 15 minutes: finds family mail
   in the inbox and labels it `KOS/Family`, has a Gemini flow classify a
   redacted copy, then `writeFamilySignal()` rewrites `KOS_FAMILY_SIGNAL`.
-- *The rule, as the code has it.* Only family mail from the last 7 days
-  counts. A thread is listed only while family mail in it came after the
-  teacher's last reply, **and** some message of it is still in the inbox.
-  **Archived = handled, in neither list**, whichever list it was in
-  (NEEDS YOU NOW too); the doc's `FILED WITHOUT A REPLY` line counts
-  those. Both tiers go through the same check. Of the listed threads:
+- *The rule, as the code has it.* A thread stays listed up to 30 days
+  while family mail in it came after the teacher's last reply, **and**
+  some message of it is still in the inbox, **and** the teacher hasn't
+  logged a contact with that family since (the Teacher Dashboard's Family
+  contacts). **Archived = handled, in neither list**, whichever list it
+  was in (NEEDS YOU NOW too); the doc's `FILED WITHOUT A REPLY` line
+  counts those, and `CLOSED BY A LOGGED CONTACT` the logged ones. The
+  week's figures (repeat contact, answered, filed) cover the last 7 days. Both tiers go through the same check. Of the listed threads:
   NEEDS YOU NOW is any with a safety flag; WAITING ON YOU is any that
   needs a reply (forced for a sensitive category, urgency 4 or more, a
   due date, a family's second contact this week, or mail not yet
