@@ -2278,3 +2278,18 @@ after the mail came (60b's `_fmsContactsLogged_` reads 3.1's
 FamilyContactLog by header, keeping only a hash of the student's account
 and the time; a new CLOSED BY A LOGGED CONTACT line counts those). The
 week's figures (repeat contact, answered, filed) stay on 7 days.
+
+## The routine checks in one sidebar, 2026-11-29
+
+Sprint 4.4 (UX-014). The morning, weekly and after-a-push checks lived in
+the editor's function list, each remembered by name. Admin Controls ›
+🗒 Routine Checks now opens a sidebar listing them in order (the
+operator's list): morning (health check, evaluation health, Ledger cycle
+preview), weekly (retention check, retention disposition preview,
+Canvas cartridge preview, re-rating threshold preview) and after a push
+(deploy versions, Ledger schema, flow prompts, flow build spec, flow
+preflight, setup status). Each is an existing report or preview; the
+sidebar runs one at a time through `runRoutineCheck()` (10b), which runs
+only a name on its list and is owner-only, and shows a short summary
+with any approval code left out. The retention approval stays a Script
+Property set by hand.

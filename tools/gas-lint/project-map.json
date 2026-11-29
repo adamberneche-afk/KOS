@@ -53,6 +53,7 @@
       "cas-ccps/scripts/04_Form2_TurnInGate.js",
       "cas-ccps/scripts/06_StagingPipeline_Turnstile.js",
       "cas-ccps/scripts/10_AdminRecoveryPanel.js",
+      "cas-ccps/scripts/10b_RoutineChecks.js",
       "cas-ccps/scripts/15b_StudioFlowPrompts_Flow2_Revised.js",
       "cas-ccps/scripts/15c_Flow2DirectEvaluationService.js",
       "cas-ccps/scripts/18_FormSubmitDispatcher.js",
@@ -111,6 +112,8 @@
       "cas-ccps/scripts/79_CanvasWeeklyCartridge.js",
       "cas-ccps/scripts/79b_CanvasCartridgeData.js",
       "cas-ccps/scripts/80_WarmUpPoints.js"
+    ],
+    "html": ["cas-ccps/scripts/10c_RoutineChecksSidebar.html"
     ]
   },
   "cas-ccps:unified-manual": {
