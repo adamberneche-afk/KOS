@@ -110,6 +110,7 @@ entry with `node tools/archive/search.js --system <system>`.
 - 2026-27-Q2 · 2026-11-18 · [`meta/HANDOFF_2026-11-18.md`](2026-27-Q2/meta/HANDOFF_2026-11-18.md) — Repo-wide session handoff, replaced by a newer one
 - 2026-27-Q2 · 2026-11-19 · [`meta/HANDOFF_2026-11-19.md`](2026-27-Q2/meta/HANDOFF_2026-11-19.md) — Repo handoff, 11-19 (11-18 to 11-20, #486–#510; point-in-time)
 - 2026-27-Q2 · 2026-11-22 · [`meta/HANDOFF_2026-11-22.md`](2026-27-Q2/meta/HANDOFF_2026-11-22.md) — Session handoff for 11-20 to 11-23 (#511-#567), replaced by HANDOFF_2026-11-28.
+- 2026-27-Q2 · 2026-11-28 · [`meta/HANDOFF_2026-11-28.md`](2026-27-Q2/meta/HANDOFF_2026-11-28.md) — Handoff for 11-23 to 11-28 (#568-#574): failed reads report, D21 decided, warm-up connection sentence and reading level, the Cog Review.
 
 ## tests/
 
