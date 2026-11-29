@@ -61,6 +61,8 @@ FOR YOUR EYES: 2, oldest 9 h.
 
 ANSWERED IN THE LAST 7 DAYS: 9, median reply 6 h.
 FILED WITHOUT A REPLY IN THE LAST 7 DAYS: 3 (archived in Gmail: counted as handled, in neither list).
+CLOSED BY A LOGGED CONTACT: 1 (Family contacts on the Teacher Dashboard; in neither list).
+Threads stay listed up to 30 days, the log's limit; older mail is under KOS/Family in Gmail.
 ```
 
 Each "open" links to the Gmail thread. Numbers are reassigned every run, so
@@ -87,6 +89,18 @@ thread answered by phone or at a conference: archive it, and leave the
 KOS/Family label on (it keeps the thread out of the KOS Project's mail
 searches). The FILED WITHOUT A REPLY line counts those threads, so an
 archive shows up at the next run, within 15 minutes (2026-11-08, L4).
+
+**A logged contact closes a thread too** (since 2026-11-28). A contact the
+teacher logs with that student's family on the Teacher Dashboard (Family
+contacts, the Ledger's `FamilyContactLog`) after the thread's waiting mail
+came closes it; the CLOSED BY A LOGGED CONTACT line counts those. Only the
+teacher's own logged contacts count, matched by the student the mail was
+attributed to.
+
+**How long a thread stays listed.** Up to 30 days (the operator,
+2026-11-28), the same 30 days `FamilyMailLog` keeps its rows; older mail
+is still under `KOS/Family` in Gmail. The week's figures (repeat contact,
+ANSWERED, FILED) stay on the last 7 days.
 
 ## What reaches whom
 

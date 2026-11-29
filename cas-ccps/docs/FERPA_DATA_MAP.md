@@ -489,7 +489,7 @@ SCRDecisionLog once a teacher actually confirms a rating.
 |---|---|
 | **Fields** | Contact ID, logged-at, contact date, student email, how (phone call, email, in person, video call, text message, letter or note home, other), with whom (free text the teacher types, e.g. "mother"), the note, teacher email |
 | **Why collected** | **The teacher's record of contacts with a student's family**, logged from the student's page on the Teacher Dashboard (`83_FamilyContactLog.js`, since 2026-11-28). An education record. Who was contacted is free text, never taken from a roster; no address or phone number is asked for or kept. Typed text is made safe for the sheet (`sheetSafeText_`). |
-| **Read by** | `83_FamilyContactLog.js` only: the student's page lists the teacher's own contacts with that family, newest first, up to 50. The Family Mail Sentinel is to read it by the Ledger's ID so a logged contact closes a waiting thread (Sprint 3.2). |
+| **Read by** | `83_FamilyContactLog.js`: the student's page lists the teacher's own contacts with that family, newest first, up to 50. The Family Mail Sentinel (`60b`'s `_fmsContactsLogged_`, by the Ledger's ID): only the student's account, hashed as the mail log's family key, and the logged-at time, so a logged contact closes a waiting thread; it keeps nothing. |
 | **Visible to** | The authorized teacher only, via `_isAuthorizedTeacher_()`, and only for their own students this school year; each teacher sees only the contacts they logged |
 | **Retention** | `LEDGER_RETENTION_YEARS` (RECORD tier, 5 years) in 57's schedule, by `LoggedAt`; disposition only through the approved path |
 

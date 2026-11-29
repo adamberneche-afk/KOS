@@ -2264,3 +2264,17 @@ contacted is never taken from a roster. It is an education record, so 57
 keeps it as a RECORD (5 years). What's typed survives the panel's
 re-renders, and a refused save keeps it. The Family Mail Sentinel will
 read the tab by the Ledger's ID (3.2).
+
+## Waiting family threads stay listed, 2026-11-29
+
+Sprint 3.2 (UX-011). The family signal read only the last 7 days of
+FamilyMailLog, so a thread still waiting on the teacher after a week
+dropped off the list without being answered. It now stays listed up to
+30 days (the operator's bound, and the log's own limit, with a line in
+the doc saying so), with its age. A thread leaves both lists when it is
+handled: archived in Gmail (the operator: archiving counts as closed), or
+a contact the teacher logged with that family on the Teacher Dashboard
+after the mail came (60b's `_fmsContactsLogged_` reads 3.1's
+FamilyContactLog by header, keeping only a hash of the student's account
+and the time; a new CLOSED BY A LOGGED CONTACT line counts those). The
+week's figures (repeat contact, answered, filed) stay on 7 days.
