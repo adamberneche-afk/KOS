@@ -314,7 +314,7 @@ function _pgUnitView_(result) {
  * The pacing-guide unit that covers dateStr for this course. Units overlap
  * (S8-U2, 8177 only, runs inside S7 and S8-U1), so the first unit covering
  * the date is not always one the course takes; this skips units marked
- * "<other course> only" or with no competencies for the course. Falls back
+ * "<another course> only" or with no competencies for the course. Falls back
  * to the course's nearest earlier unit, like resolveUnitForDate_. Used by getWarmUpAnchor_ below and
  * by 51_CourseYearBuilder.js.
  */
@@ -326,13 +326,13 @@ function resolveUnitForCourseDate_(dateStr, courseCode) {
   if (scheduled) return scheduled;
   const units = _loadPacingGuide_() || [];
   const target = new Date(dateStr + "T00:00:00");
-  const other = courseCode === "8175" ? "8177" : "8175";
   let match = null;
   let fallback = null;
   units.forEach(u => {
     if (!u.approx_start || !u.approx_end) return;
     if (courseCode) {
-      if (String(u.overlap_type || "").trim() === other + " only") return;
+      const only = /^(\w+) only$/.exec(String(u.overlap_type || "").trim());
+      if (only && only[1] !== String(courseCode)) return;
       if (!String(u["competency_ids_" + courseCode] || "").trim()) return;
     }
     const start = new Date(u.approx_start + "T00:00:00");

@@ -2351,3 +2351,18 @@ committed output is current. Snapshots in `tests/cas-ccps/golden/`. Breaking
 31's "other course" rule on purpose fails it. The snapshot also records
 today's trap on purpose: "Marketing Exploration" resolves to 8175; Phase
 A's course table changes that, with the snapshot, deliberately.
+
+## Phase A, PR 2: one course table, 2026-11-29
+
+`cas-ccps/data/courses/courses.json` is the one place a course is
+described: its code, the word that finds it in a class name, its title,
+lesson format, persona, the competencies rated outside lessons (DECA,
+work-based learning) and its expected registry and rubric counts.
+`tools/cas-ccps/sync-course-table.js` writes the fields Apps Script needs
+into 00's `COURSE_TABLE`; `SCHOOL_COURSES`' default,
+`COMPETENCIES_OUTSIDE_LESSONS` and 51's expected counts are derived from it,
+and the lesson tools read the titles and personas from it. 31's "other
+course" rule became "skip a unit marked for a different course only", so a
+third course skips both. The golden snapshots from PR 1 are unchanged,
+which is the proof that nothing behaves differently; adding 8110 is now
+one row.

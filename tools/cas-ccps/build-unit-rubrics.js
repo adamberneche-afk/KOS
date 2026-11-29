@@ -29,10 +29,9 @@ const { loadDecks, findCard, cardVocabulary, cardRow, cardExtension } = require(
 
 const ROOT = path.join(__dirname, '..', '..');
 const OUT_DIR = path.join(ROOT, 'cas-ccps', 'curriculum', 'unit-rubrics');
-const COURSES = {
-  8175: 'Sports Entertainment and Event Marketing',
-  8177: 'Sports Entertainment and Event Management',
-};
+// The course table (cas-ccps/data/courses/courses.json): title and persona per course.
+const COURSE_ROWS = require('./sync-course-table.js').courses();
+const COURSES = Object.fromEntries(COURSE_ROWS.map((c) => [c.code, c.title]));
 
 function load() {
   const pacing = JSON.parse(fs.readFileSync(path.join(ROOT, 'cas-ccps/curriculum/PacingGuide_CAS_Context.json'), 'utf8')).pacing_guide;
@@ -178,11 +177,8 @@ function unitRubric(unit, code, rubrics, decks) {
   return { file: unit.lesson_unit_id + '_' + code + '.md', doc, title, objective, rubricText, promptText, assignment };
 }
 
-// The TeacherMatrix persona Flow 2 evaluates in (Flow 1 used to write one per rubric).
-const PERSONAS = {
-  8175: 'A sports and entertainment marketing director coaching a junior team member: specific, encouraging, and strict about evidence.',
-  8177: 'A sports and entertainment management executive coaching a junior manager: specific, encouraging, and strict about evidence.',
-};
+// The TeacherMatrix persona Flow 2 evaluates in, per course.
+const PERSONAS = Object.fromEntries(COURSE_ROWS.map((c) => [c.code, c.persona]));
 
 /**
  * Four TeacherMatrix milestones from a unit's competencies, in order: one

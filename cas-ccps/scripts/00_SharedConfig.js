@@ -500,14 +500,16 @@ function warmUpCourseCode_(courseName) {
 //                        schedule, 67). Each part left out keeps its default
 //                        (Clover Hill's 2026-27 schedule, below).
 //
-// What stays course-specific on purpose: the lesson and unit data (53b, 55b,
-// generated per course), the pacing guide's objective_8175 / _8177 columns
-// (31, 23, 28: that sheet's schema, until the course builder replaces it),
-// and the two courses' expected registry counts (51). The Unified Manual's
-// library ID lives in the manifests, and comes from the install registry
-// (packaging step 3).
+// The courses come from the course table (COURSE_TABLE, below); the pacing
+// guide's per-course columns stay until Phase A moves them to rows.
+// ===== BEGIN course table: generated from cas-ccps/data/courses/courses.json by tools/cas-ccps/sync-course-table.js. Edit there, then run it. =====
+const COURSE_TABLE = [
+  {"code":"8175","word":"marketing","title":"Sports Entertainment and Event Marketing","outsideLessons":{"DECA":[31,32,33],"WBL":[35,36,37,38]},"expected":{"registry":113,"rubrics":113}},
+  {"code":"8177","word":"management","title":"Sports Entertainment and Event Management","outsideLessons":{"DECA":[31,33],"WBL":[35,36,37,38]},"expected":{"registry":108,"rubrics":108}},
+];
+// ===== END course table =====
 const SCHOOL_DEFAULTS = {
-  SCHOOL_COURSES: "8175=marketing,8177=management",
+  SCHOOL_COURSES: COURSE_TABLE.map(function (c) { return c.code + "=" + c.word; }).join(","),
   STUDENT_EMAIL_DOMAIN: "ccpsnet.net",
   STUDENT_ID_PATTERN: "\\d{7}",
   STUDENT_MAIL_DOMAIN: "student.ccpsnet.net",
@@ -1386,12 +1388,10 @@ function _isCurrentSchoolYearRow_(row, currentYear) {
 // rates them directly on the student's page (07's teacherRateOutsideCompetency).
 // A test holds this list equal to the competencies no lesson names.
 // ---------------------------------------------------------------------------
-const COMPETENCIES_OUTSIDE_LESSONS = {
-  "8175-31": "DECA", "8175-32": "DECA", "8175-33": "DECA",
-  "8175-35": "WBL", "8175-36": "WBL", "8175-37": "WBL", "8175-38": "WBL",
-  "8177-31": "DECA", "8177-33": "DECA",
-  "8177-35": "WBL", "8177-36": "WBL", "8177-37": "WBL", "8177-38": "WBL",
-};
+const COMPETENCIES_OUTSIDE_LESSONS = COURSE_TABLE.reduce(function (out, c) {
+  Object.keys(c.outsideLessons).forEach(function (kind) { c.outsideLessons[kind].forEach(function (n) { out[c.code + "-" + n] = kind; }); });
+  return out;
+}, {});
 const OUTSIDE_LESSONS_LABEL = { DECA: "Through DECA", WBL: "Through work-based learning" };
 // "DECA", "WBL", or "" for a competency lessons measure.
 function competencyOutsideLessons_(competencyId) {

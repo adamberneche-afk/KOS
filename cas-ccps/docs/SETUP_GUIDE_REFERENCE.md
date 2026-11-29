@@ -171,7 +171,7 @@ run in a project, says where each value came from. `CENTRAL_LEDGER_SS_ID` is the
 | `RUBRIC_FORM_URL` | getConfig_() | — | no |
 | `RUBRIC_QUEUE_TAB` | getConfig_() | "RubricQueue" | no |
 | `SCHEDULE_DAYS` | resolved settings | — | yes |
-| `SCHOOL_COURSES` | schoolProfile_() | SCHOOL_DEFAULTS: "8175=marketing,8177=management" | yes |
+| `SCHOOL_COURSES` | schoolProfile_() | SCHOOL_DEFAULTS (the course table): "8175=marketing,8177=management" | yes |
 | `SCHOOL_DAYS_OFF` | schoolProfile_() | SCHOOL_DEFAULTS: "" | yes |
 | `SCR_RETRY_LINKED_PER_MISS` | resolved settings | — | yes |
 | `SCR_RETRY_MIN_MET` | resolved settings | — | yes |

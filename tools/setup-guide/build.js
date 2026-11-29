@@ -425,6 +425,11 @@ function scanResolverKeys(sharedFile, allFiles) {
   const school = sharedFile.consts.SCHOOL_DEFAULTS;
   if (school && school.kind === 'object') {
     Object.entries(objectFields(school.raw)).forEach(([k, v]) => add(k, 'schoolProfile_()', 'SCHOOL_DEFAULTS: ' + quote(shorten(v, 48))));
+    // SCHOOL_COURSES is computed from the course table (courses.json), not written out.
+    if (/\bSCHOOL_COURSES\s*:\s*COURSE_TABLE\b/.test(school.raw)) {
+      const table = require('../cas-ccps/sync-course-table.js').courses().map((c) => c.code + '=' + c.word).join(',');
+      add('SCHOOL_COURSES', 'schoolProfile_()', 'SCHOOL_DEFAULTS (the course table): ' + quote(shorten(table, 48)));
+    }
   }
   const shared = sharedFile.consts.SHARED_CONFIG_KEYS;
   const sharedKeys = new Set((arrayElements(shared) || {}).strings || []);
