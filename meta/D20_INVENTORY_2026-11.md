@@ -156,12 +156,27 @@ and a blank class sheet, no student data), and the 8110 curriculum package
 - **The start:** a 36-week course starting mid-year, or the next school
   year; the periods; the word its Canvas course name uses.
 
-## Needed from the operator before Phase A
-- Lift D20's hold (Phase A changes nothing visible, but it is the work).
-- The start (mid-year or next school year), the periods, the word that
-  names it in its Canvas course name, and VDOE's 8110 framework (for the
-  rubrics' indicators). The code (8110) and the numbering are settled.
-- Which of 8110's DECA and work-based-learning competencies are rated
-  outside lessons.
-- How the live PacingGuide sheet is edited (by hand or only by import), for
-  the migration in Phase A's PR 3.
+## Decided 2026-11-29 (the operator)
+
+- **The hold is lifted:** Phase A starts, then 8110.
+- **DECA and work-based learning** are rated outside CAS, as in 8175 and
+  8177: 8110's competencies 31–33 and 35–38 join
+  `COMPETENCIES_OUTSIDE_LESSONS`, whatever the package's two lessons teach.
+- **Calendar, periods, Canvas:** 8110 follows the school year 8175 and 8177
+  use; any period; any Canvas course name. So the course is found by its
+  word in a class name like the others, and nothing pins a period.
+- **One format for every course** (modular, consistent): 8110's lessons are
+  written in the builder's existing format, not a third; Phase A's course
+  table names each course's format, and new courses use the same shapes.
+- **One review batch:** the 24 prompts, the parts drafts and the tiers come
+  to the operator together, when ready.
+- **The framework:** VDOE's 8110 page on the CTE Resource Center. It can't
+  be read from this environment until `www.cteresource.org` is an allowed
+  network host; the rubrics wait for it, never filled in from memory.
+
+## Still needed from the operator
+- **Network access to `www.cteresource.org`** for this environment, so the
+  framework's indicators can be read for the rubrics.
+- **How the live PacingGuide sheet is edited** (by hand, or only by
+  import), for the migration in Phase A's PR 3.
+- **The review batch** (prompts, parts drafts, tiers), when it is ready.
