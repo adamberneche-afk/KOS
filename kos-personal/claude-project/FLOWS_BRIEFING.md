@@ -125,7 +125,8 @@ draft, with no advisor conversations to run by hand.
 - *You read:* `SMP_REVIEWS` (one row per review: `COMPLETE` with the
   count and whether it halted, or `NEEDS_ATTENTION`) and `COG_REGISTRY`
   (each cog's verdict and reason), or the web app's advisor panel review
-  with the Council ID.
+  (the draft, its status, each advisor's role and verdict). The Cog Review
+  is the only way a review starts.
 - *Then:* once the operator approves a complete review that did not halt,
   the closeout's `SMP DECISION:` line, and Claude Code writes the
   register.

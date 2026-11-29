@@ -52,7 +52,7 @@ appsscript.json            OAuth scopes, web app config                    ✅ i
 3_Queue_Processor.gs       Queue processor, processIntakePayload           ✅ in repo — getQueueMetrics() + shadow matrix hook added
 4_Vector_Router.gs         Vector routing, incubator, decay, promotion     ✅ in repo
 5_Error_And_Utilities.gs   Error log, daily digest, utilities              ✅ in repo — shadow matrix, completeOnboarding(), onboarding close-out, staging archive
-6_Governance.gs            Mutations, sweepers, Seven Bridges council      ✅ in repo — daily primer, auto-council check, getCouncilReviewForWebApp()
+6_Governance.gs            Mutations, sweepers, Seven Bridges council      ✅ in repo — daily primer, council status, getCouncilReviewForWebApp()
 7_WebApp.gs                doGet, doPost, server functions                 ✅ in repo — doGet() template-evaluates mode; getInboundFolderUrl() added
 8_WebApp_UI.html           Mobile web app (Add / Queue / System tabs)      ✅ in repo — plain words + ❓ Terms panel (GLOSSARY), "Needs you" strip and tab badges, failed items with Retry, advisor panel review; nothing stored in the browser (drafts in page memory); managed_service panel gated behind CFG.INFERENCE_MODE
 9_UI_Diagnostics.gs        HITL functions, Socratic onboarding, menu       ✅ in repo

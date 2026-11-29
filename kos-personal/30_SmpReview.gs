@@ -443,3 +443,28 @@ function runSmpReviewCanary() {
   console.log('[SmpReview] canary: ' + passed + '/' + steps.length + ' passed (the flow itself was stubbed). ' + JSON.stringify(steps));
   return { passed: passed, total: steps.length, steps: steps, stubbed: true };
 }
+
+// ── For the web app's review panel (6's getCouncilReviewForWebApp) ──
+
+// One council's SMP_REVIEWS row: { draftId, title, status, verdicts,
+// halted }, or null when the council has none.
+function smrReviewFor_(councilId) {
+  const ss = _getSystemAsset(CFG.INDEX_NAME, 'INDEX_ID', false);
+  const row = _smrRows_(ss.getSheetByName(SMR_REVIEWS_TAB), SMR_REVIEWS_HEADERS.length)
+    .filter(function (r) { return String(r[SMR_REV.COUNCIL]) === String(councilId); }).pop();
+  if (!row) return null;
+  return { draftId: String(row[SMR_REV.DRAFT_ID] || ''), title: String(row[SMR_REV.TITLE] || ''),
+    status: String(row[SMR_REV.STATUS] || ''), verdicts: String(row[SMR_REV.VERDICTS] || ''),
+    halted: String(row[SMR_REV.HALTED]) === 'YES' };
+}
+
+// What each cog does: the Role line of its persona doc's Core (29). { cog: role }.
+function smrRoleLines_() {
+  const out = {};
+  CFG.PERSONAS.forEach(function (cog) {
+    const m = /\*\*Role:\*\*\s*([^\n]+)/.exec(COG_PERSONAS[cog] || '');
+    // The first clause only: before a ';', without quotes, to the first full stop.
+    out[cog] = m ? m[1].replace(/\s*\(§[^)]*\)\.?\s*$/, '').split(';')[0].replace(/"/g, '').split('. ')[0].replace(/\.$/, '').trim() : '';
+  });
+  return out;
+}

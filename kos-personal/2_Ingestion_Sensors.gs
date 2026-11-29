@@ -701,11 +701,9 @@ function submitExternalData(text, title) {
  *
  * Records one cog's independent verdict on a shared council review
  * (SMP-002 — see 1_Config_And_Deploy.gs's scaffold doc + 6_Governance.gs's
- * compileCouncilVerdict_()/triggerSevenBridgesReview()). Sequestration in
- * the Seven Bridges design comes entirely from the product boundary
- * between separate Gemini Gem conversations — this function's only job is
- * recording a verdict the operator already has in hand after running the
- * same stimulus document through one such isolated conversation. It never
+ * compileCouncilVerdict_()). The Cog Review flow (30_SmpReview.gs) records
+ * each cog's Studio verdict through it, and the web app's verdict form
+ * records one by hand (a cog the flow couldn't review). It never
  * reads or compares against any other cog's verdict for the same council;
  * that's compileCouncilVerdict_()'s job, run only once all verdicts are in.
  *
@@ -967,9 +965,8 @@ function _chunkAndQueue(rawText, payloadType, logUUID, rawFolder, staging, ss) {
   }
 
   // SESSION_LOG row for intake traceability (non-critical). Its columns
-  // follow the sheet's header: Session_Type is SENSOR_INTAKE, which is how
-  // autoCouncilCheck() tells it from a processed session. It used to put
-  // the payload type in Session_Type and SENSOR_INTAKE in Cold_Start.
+  // follow the sheet's header: Session_Type is SENSOR_INTAKE, which tells
+  // it from a processed session.
   try {
     _getOrCreateSheet(ss, CFG.SESSION_LOG_SHEET).appendRow([
       logUUID, new Date(), 'SENSOR_INTAKE', '',

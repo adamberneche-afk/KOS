@@ -1049,9 +1049,6 @@ textarea { line-height: 1.55; }
       <button class="btn btn-sm" id="btn-primer" onclick="handlePrimer()">
         <i class="ti ti-file-text"></i>Make today's briefing
       </button>
-      <button class="btn btn-sm" id="btn-council" onclick="handleCouncil()">
-        <i class="ti ti-brain"></i>Start an advisor panel review
-      </button>
       <button class="btn btn-sm" id="btn-promote" onclick="handlePromotion()">
         <i class="ti ti-trending-up"></i>Check for topics ready to establish
       </button>
@@ -2166,6 +2163,15 @@ function lookupCouncil() {
   loadCouncilPanel(id);
 }
 
+// The Cog Review's SMP_REVIEWS status, in words.
+const REVIEW_STATUS_WORDS = { IN_REVIEW: 'In review', COMPLETE: 'Complete',
+  NEEDS_ATTENTION: 'Needs attention: an advisor\'s run failed twice. Record its verdict with Record a verdict' };
+// An advisor's role, from its persona doc, under its name.
+function _roleLine_(res, cog) {
+  const r = res.roles && res.roles[cog];
+  return r ? '<div style="font-size:12px;color:var(--text3)">' + esc(r) + '</div>' : '';
+}
+
 function renderCouncilPanel(res) {
   const el = document.getElementById('council-panel');
   if (!el) return;
@@ -2174,8 +2180,8 @@ function renderCouncilPanel(res) {
     return;
   }
   if (res.none || !res.councilId) {
-    el.innerHTML = '<div class="empty" style="padding:8px 0;text-align:left">No panel review started from this app yet. ' +
-      'Tap “Start an advisor panel review” above to start one.</div>';
+    el.innerHTML = '<div class="empty" style="padding:8px 0;text-align:left">No panel review yet. One starts when an SMP draft ' +
+      'is added to SMP_DRAFTS: each advisor reviews it in its own run (the Cog Review).</div>';
     return;
   }
   const input = document.getElementById('council-lookup');
@@ -2186,6 +2192,12 @@ function renderCouncilPanel(res) {
   const lines = [];
   lines.push('<div><span class="council-id">' + esc(id) + '</span>' +
     (res.isLatest ? ' <span class="badge badge-gray">latest</span>' : '') + '</div>');
+  const rv = res.review;
+  if (rv) {
+    lines.push('<div style="margin-top:4px">' + esc(rv.draftId) + (rv.title ? ': ' + esc(rv.title) : '') + '</div>' +
+      '<div style="font-size:12px;margin-top:2px;color:' + (rv.status === 'COMPLETE' && !rv.halted ? 'var(--success)' : rv.status === 'IN_REVIEW' ? 'var(--text2)' : 'var(--danger)') + '">' +
+      esc(REVIEW_STATUS_WORDS[rv.status] || rv.status) + (rv.halted ? ' · halted' : '') + '</div>');
+  }
   if (res.startedAt && !isNaN(new Date(res.startedAt).getTime())) {
     lines.push('<div style="font-size:12px;color:var(--text3)">Started ' + esc(_fmtSyncTime(res.startedAt)) + '</div>');
   }
@@ -2208,11 +2220,12 @@ function renderCouncilPanel(res) {
   }
   if (answered) {
     lines.push('<ul class="council-list">' + res.received.map(v =>
-      '<li>' + esc(plainAdvisor(v.cog)) + ': ' + esc(VERDICT_WORDS[v.status] || v.status) +
+      '<li>' + esc(plainAdvisor(v.cog)) + ': ' + esc(VERDICT_WORDS[v.status] || v.status) + _roleLine_(res, v.cog) +
       (v.count > 1 ? ' <span style="color:var(--warn)">(recorded ' + v.count + ' times; each counts)</span>' : '') + '</li>').join('') + '</ul>');
   }
   if (res.pending && res.pending.length) {
-    lines.push('<div style="margin-top:6px;color:var(--text2)">Still waiting on: ' + res.pending.map(p => esc(plainAdvisor(p))).join(', ') + '</div>');
+    lines.push('<div style="margin-top:6px;color:var(--text2)">Still waiting on:</div><ul class="council-list">' +
+      res.pending.map(p => '<li>' + esc(plainAdvisor(p)) + _roleLine_(res, p) + '</li>').join('') + '</ul>');
   }
   if (res.unrecognized && res.unrecognized.length) {
     lines.push('<div style="margin-top:6px;color:var(--warn)">Recorded under a name that isn\'t one of your advisors (a typo?), and still counted: ' +
@@ -3113,7 +3126,7 @@ function handlePromotion() {
 // synthesis 2.1 — "pin to Core"), for a one-off but structurally important
 // decision that shouldn't have to wait for enough sessions to
 // out-accumulate CFG.DECAY_FACTOR. Uses the same double-tap confirm as
-// handleCouncil()/handleDeploy() below — this bypasses the normal
+// handleDeploy() below — this bypasses the normal
 // promotion threshold, so it shouldn't fire on a single accidental tap.
 function handlePinToCore(btn) {
   const theme = btn.dataset.theme;
@@ -3151,12 +3164,9 @@ function handlePinToCore(btn) {
 
 // ── Shared confirm-tap helper (Say/Do Ledger kos-personal finding #7)
 // ──────────────────────────────────────────────────────────────────────
-// handleCouncil() and handleDeploy() used to each hand-roll their own
-// armed/timer/count state and 5s countdown loop — identical shape, only
-// the copy and the confirmed action differed. Consolidated into one
-// helper so the WCAG 2.2.1 (Timing Adjustable) fix below only has to be
-// written once: a bare auto-revert with no way to ask for more time
-// fails that criterion. Pausing the countdown while the button has
+// One helper for every double-tap confirm (pin, deploy), so the WCAG 2.2.1
+// (Timing Adjustable) fix below is written once: a bare auto-revert with no
+// way to ask for more time fails that criterion. Pausing the countdown while the button has
 // hover or keyboard focus is a genuine "need more time" affordance that
 // needs no extra UI of its own — anyone reading the countdown just
 // keeps their pointer/focus on it; the clock only resumes once they
@@ -3208,88 +3218,11 @@ function _confirmTap_(btnId, opts) {
   opts.onConfirm();
 }
 
-function handleCouncil() {
-  _confirmTap_('btn-council', {
-    armedClass: 'btn btn-sm btn-confirm btn-countdown',
-    armedIcon:  '<i class="ti ti-alert-triangle"></i>',
-    armedLabel: (n) => 'Tap again to confirm · ' + n + 's',
-    // FIXED: this used to pass no token and skip beginDiagAction() entirely,
-    // bypassing the generation-token race guard every other showDiagStatus()
-    // call site respects — a stray Diagnostics response landing during the
-    // 5s countdown could silently clobber (or be clobbered by) this line.
-    onArm: () => showDiagStatus('Tap "Start an advisor panel review" again within 5 seconds to confirm.', undefined, beginDiagAction()),
-    onExpire: () => {
-      resetBtn('btn-council', 'ti-brain', 'Start an advisor panel review');
-      // FIXED: the aria-live line above kept asserting "tap again within
-      // 5 seconds" indefinitely after the window actually closed — a
-      // screen-reader user (or anyone reading the status line late) had
-      // no way to tell the countdown had lapsed and the button reverted.
-      showDiagStatus('', undefined, beginDiagAction());
-    },
-    onConfirm: () => {
-      const btn = document.getElementById('btn-council');
-      btn.disabled = true;
-      btn.className = 'btn btn-sm';
-      btn.innerHTML = '<i class="ti ti-loader-2"></i>Queuing…';
-      const gen = beginDiagAction();
-      // FIXED (Say/Do Ledger kos-personal finding #1): this used to call
-      // triggerCouncilSimulation(), which asks one Studio flow to role-play
-      // ARCHITECT/AUDITOR/MUSE together in a single shared-context pass —
-      // exactly the cross-contamination BRIDGE_FIDELITY_001 forbids. The
-      // real Seven Bridges execution layer (SMP-002) is now built —
-      // triggerSevenBridgesReview() generates one stimulus doc and a fresh
-      // council ID; the operator sends that doc to each cog independently
-      // and logs each verdict via Ingest → Cog Verdict under that ID.
-      showDiagStatus('Preparing the review document…', undefined, gen);
-      callServer('triggerSevenBridgesReview', [], (res) => {
-        btn.disabled = false;
-        resetBtn('btn-council', 'ti-brain', 'Start an advisor panel review');
-        if (res && res.success && (res.busy || res.noop)) {
-          // Lock contention or "nothing changed since last run" — both routine,
-          // expected outcomes, not failures. Render neutrally instead of red.
-          showDiagStatus(res.message, undefined, gen);
-        } else if (res && res.success) {
-          showDiagStatusHtml(
-            'Review ready. Review ID <strong>' + esc(res.councilId) + '</strong>. ' +
-            (res.docUrl ? '<a class="ext-link" style="display:inline-flex" target="_blank" href="' + esc(safeUrl_(res.docUrl)) + '"><i class="ti ti-external-link"></i>Open the review document</a>. ' : '') +
-            'Give it to each advisor in its own conversation (no shared context), then record ' +
-            'each verdict under <strong>Add → Advisor verdict</strong>. The ID is filled in there for you.',
-            undefined, gen
-          );
-          const cc = document.getElementById('cogverdict-council');
-          if (cc && res.councilId) { cc.value = res.councilId; draftCogCouncil = res.councilId; scheduleIngestDraftSave(); }
-          // The status line above is replaced by the next action; the
-          // review panel below keeps the ID, the document link and who
-          // has answered.
-          const lookup = document.getElementById('council-lookup');
-          if (lookup) lookup.value = '';
-          loadCouncilPanel('');
-        } else {
-          showDiagStatus((res && res.message) || 'The review couldn\'t be started.', 'danger', gen);
-        }
-      }, (err) => {
-        btn.disabled = false;
-        resetBtn('btn-council', 'ti-brain', 'Start an advisor panel review');
-        // _coldEngineGate's TIER_2 throw leaks its internal function name, tier
-        // label, and "Socratic Onboarding" (a term this UI doesn't otherwise
-        // use — the button here says "Personalize your advisor"). Translate
-        // that one specific case; anything else still shows Server error as-is.
-        const msg = /COLD_ENGINE_TIER_2/.test(err.message)
-          ? 'Your advisor isn\'t personalized yet. Tap "Personalize your advisor" on the System tab first.'
-          : 'Error: ' + err.message;
-        showDiagStatus(msg, 'danger', gen);
-      });
-    }
-  });
-}
-
-
 function handleDeploy() {
   _confirmTap_('btn-deploy', {
     armedClass: 'btn btn-sm btn-danger btn-countdown',
     armedIcon:  '<i class="ti ti-alert-triangle"></i>',
     armedLabel: (n) => 'Tap again to re-deploy · ' + n + 's',
-    // Same aria-live convention as handleCouncil() above.
     onArm: () => showDiagStatus('Tap "Repair setup" again within 5 seconds to confirm.', undefined, beginDiagAction()),
     onExpire: () => {
       resetBtn('btn-deploy', 'ti-rocket', 'Repair setup (re-run it)');

@@ -49,7 +49,7 @@ This is where you paste session content. There are three types, picked with the 
 
 **Reference** (research / context) — An article, document, report, or dataset you want the system to file for pattern matching. Give it a descriptive title. The system processes it differently from session logs — it extracts domain signals but doesn't look for action items or decisions.
 
-**Advisor verdict** — One advisor's answer in an advisor panel review: the Review ID, the advisor, Approve / Flag a concern / Veto, and why. See "The Council Review" below.
+**Advisor verdict** — One advisor's answer in an advisor panel review: the Review ID, the advisor, Approve / Flag a concern / Veto, and why. The Cog Review records these itself; use the form only for an advisor whose run failed (the review shows Needs attention). See "The Council Review" below.
 
 What you type here is kept only in the page's memory: it survives switching tabs, but a reload or a closed tab loses an unsent paste. Nothing is stored in your browser.
 
@@ -77,7 +77,7 @@ Three more cards appear only when their count is above zero:
 This tab shows the system's internal state. You'll visit it most often to:
 - See **Getting to know you** (ambient calibration, the shadow matrix)
 - Check **Topic focus** and **Emerging topics** (the themes weighted in your work)
-- Start an **advisor panel review** when you want structured advice on a decision, and follow it in the **Advisor panel review** section
+- Follow an **advisor panel review** (the Cog Review of an SMP draft) in the **Advisor panel review** section
 - Make **today's briefing** when you want a session starter
 
 ---
@@ -233,25 +233,13 @@ The system ships six AI personas, called advisors in the app (`CFG.PERSONAS`). A
 - **CURATOR** — Organisation, synthesis, information retrieval
 - **ALIGNMENT** — Always active, monitors for boundary drift (also the cog behind the `04.5_ALIGNER_SILO` Calibration Silo folder and `CE-ALIGN` tag — same cog, older folder-naming convention)
 
-**What "Start an advisor panel review" (Run full council review) does today:** it's the real, sequestered "Seven Bridges" design (SMP-002) — no longer the older shared-context shortcut that asked one model to role-play ARCHITECT/AUDITOR/MUSE together in a single pass (that generator was **deleted** in Round 14, along with the menu item that duplicated it). The button calls `triggerSevenBridgesReview()`, which assembles **one shared stimulus document** and a fresh Council ID. Real sequestration comes from what you do next, not from anything the pipeline does automatically: send that one document to each cog independently — a separate, fresh conversation per cog, no shared context between them (the review document's own wording still says a Gemini Gem conversation, from before the Claude Project replaced the Gem) — then log each cog's verdict back under that same Council ID via **Add → Advisor verdict**. Once enough verdicts are in, `compileCouncilVerdict_()` enforces the halt-execution rule (3 or more non-APPROVED verdicts halts) and the results land in COG_REGISTRY.
+**How a panel review runs:** it is the sequestered "Seven Bridges" design (SMP-002), run by the **Cog Review** flow. A review starts when a proposal is added to the `SMP_DRAFTS` tab (planned with the Claude Project, on your word): KOS writes one stimulus document and a Review ID (Council ID in the sheets), then sends the draft to each advisor in its own Studio run, so none sees another's verdict (BRIDGE_FIDELITY_001). Each verdict lands in COG_REGISTRY, and `SMP_REVIEWS` shows the review as In review, Complete or Needs attention, and whether it halted (3 or more non-APPROVED verdicts). `meta/SMP_PROCESS.md` has the whole path.
 
-**This one rule is on you, not the software.** BRIDGE_FIDELITY_001: *a verdict produced with knowledge of another cog's verdict is VOID.* KOS cannot enforce that — your advisor conversations happen outside it, and nothing in the system can tell whether a cog saw another's answer first. What it can do, and now does, is guarantee it will only ever hand you a sequestered stimulus. If you paste two cogs into one conversation, or summarise ARCHITECT's verdict into AUDITOR's prompt, the review is void and nothing will warn you. One cog, one fresh conversation, every time.
+**When an advisor's run fails twice**, the review shows **Needs attention**. Record that advisor's verdict yourself with **Record a verdict** (Add → Advisor verdict, the ID filled in), keeping the rule: a verdict produced with knowledge of another advisor's verdict is void.
 
-**When to use it:**
-- Before a major decision that affects multiple stakeholders
-- When you've been working on something for several sessions and want a structured review
-- When you're in a planning loop and want external challenge
+The **Advisor panel review** section of the System tab keeps the latest review: the draft it reviews and its status, its Review ID with a **Copy ID** button, **Open the review document**, **Record a verdict**, and each advisor with their role, whether they have answered and what they said. To check an earlier review, type its ID in **Look up a review by its ID**.
 
-**How to trigger it:**
-Go to System → **Start an advisor panel review**. The button asks for a second tap (with a countdown) to prevent accidental triggers. After confirmation, you'll get a link to the stimulus document and a Review ID (Council ID in the sheets), which is also filled in on the verdict form — send the document to each cog's own fresh conversation, then log each verdict via **Add → Advisor verdict** using that Review ID.
-
-The **Advisor panel review** section of the System tab keeps the latest review: its Review ID with a **Copy ID** button, **Open the review document**, **Record a verdict** (opens Add → Advisor verdict with the ID filled in), and which advisors have answered and which you're still waiting on. To check an earlier review, type its ID in **Look up a review by its ID**.
-
-From the spreadsheet instead of the web app (only when the script is bound to BRAIN_TRUST_INDEX; a standalone deploy has no menu), the same thing lives under **🧠 KOS v8.0 → 📥 Ingest & Context → Generate Seven Bridges Stimulus**. Both surfaces call the same function and produce the same artifact.
-
-**The automatic trigger generates a stimulus, not a finished review.** Every 2 hours KOS checks whether 5 new sessions (configurable, `CFG.COUNCIL_AUTO_TRIGGER_SESSIONS`) have accumulated since the last review. If so, it generates a Seven Bridges stimulus document into `03.4_RAW_EXHAUST` with a fresh Council ID — and stops there. **Nothing reviews it for you.** The fan-out to each cog's own conversation and the verdict logging are still yours to do; until you do them, that document is just a file waiting in a folder. It won't fire again for another 5 sessions once one has been generated.
-
-**Picking a review back up: System → Advisor panel review in the web app, or 📊 Diagnostics → Seven Bridges — Status & Verdict in the spreadsheet menu.** Because you run a council by hand across six separate conversations, it's normal to stop partway and come back later. Enter the Review ID (Council ID) and you get the whole picture: which cogs have verdicted and what they said, **which ones you're still waiting on**, and — once everyone's in — the compiled verdict and whether the halt rule tripped. Nothing was ever lost between sittings; each verdict was written down as it arrived. This is just the view that reads it back.
+**Picking a review back up: System → Advisor panel review in the web app, or 📊 Diagnostics → Seven Bridges — Status & Verdict in the spreadsheet menu.** Enter the Review ID (Council ID) and you get the whole picture: which cogs have verdicted and what they said, **which ones you're still waiting on**, and — once everyone's in — the compiled verdict and whether the halt rule tripped. Nothing was ever lost between sittings; each verdict was written down as it arrived. This is just the view that reads it back.
 
 It also flags two things that otherwise pass silently, both consequences of the Cog field being free text:
 
@@ -288,7 +276,6 @@ New domains can be promoted from the incubator as your work evolves. If the same
 |---|---|
 | **Personalize your advisor** | First setup, or when your role/context has changed significantly |
 | **Make today's briefing** | On demand — replaces waiting for the 06:00 trigger |
-| **Start an advisor panel review** | Before major decisions, after significant project phases |
 | **Check for topics ready to establish** | When you notice your work has shifted domains |
 | **Make it a core fact** (Pin to Core) | A button under each emerging topic, not in the Actions row. On an incubator theme you've already decided is permanent, when you don't want to wait for it to recur often enough to promote itself. Write the fact it protects in the box above the button (optional, up to 300 characters; without it only the topic is kept), then tap twice; that fact becomes the asserted fact the Alignment persona checks later decisions against (Threshold D, Value-Consistency Drift) |
 | **Archive finished rows** | Periodically, when STAGING_PIPELINE has many processed rows. The first tap counts; the button then asks for a second tap and says how many rows will move. Only finished rows move to STAGING_ARCHIVE; failed rows stay in the queue so they can be retried. A nightly timer does the same at 02:00 |

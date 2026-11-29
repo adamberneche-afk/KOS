@@ -2164,10 +2164,7 @@ function dumpAllProperties() {
  * downstream inference pass) that reads the marker knows the read was
  * incomplete.
  *
- * Single source of truth for this pattern — previously reimplemented
- * inline, without a marker, in triggerSevenBridgesReview()
- * (6_Governance.gs) and in the two shared-context council generators
- * deleted in Round 14 (see CHANGELOG.md).
+ * Single source of truth for this pattern.
  * buildSessionContext()'s local readDoc() already did this correctly on
  * its own; this extracts that same logic so every caller gets it, not
  * just one (folded in from an external parallel review pass — Addendum

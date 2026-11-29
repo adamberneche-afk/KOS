@@ -52,48 +52,21 @@
 //
 // SEVEN BRIDGES — the real sequestered council review (SMP-002)
 // ─────────────────────────────────────────────────────────────
-//  triggerSevenBridgesReview()  Assembles ONE shared stimulus document
-//                        and hands it to the operator to paste into
-//                        each of CFG.PERSONAS' separate conversations
-//                        (the Claude Project since 2026-10-06; Gemini
-//                        Gems before) — real sequestration comes from
-//                        that product boundary, not from anything built
-//                        here. See the function's own header on why no
-//                        code in this repo can enforce it.
-//  autoCouncilCheck()    Time-driven entry point (every 2 hours).
-//                        Counts new SESSION_LOG rows since the last
-//                        review and delegates to
-//                        triggerSevenBridgesReview() once
-//                        CFG.COUNCIL_AUTO_TRIGGER_SESSIONS is reached.
-//                        Shares that function's SEVEN_BRIDGES_LAST_RUN
-//                        property as its own counter anchor — see its
-//                        header for why that coupling is load-bearing.
+//  Reviews are started by the Cog Review flow (30_SmpReview.gs: one
+//                        Studio run per cog for each SMP_DRAFTS row).
 //  compileCouncilVerdict_()  Reads every COG_REGISTRY row sharing a
 //                        council ID (written by submitCogVerdict() in
 //                        2_Ingestion_Sensors.gs) and enforces the
 //                        halt-execution rule (CFG.COG_HALT_THRESHOLD,
 //                        1_Config_And_Deploy.gs — 3+ non-APPROVED
 //                        verdicts halts). Called from the menu wrapper
-//                        sevenBridgesReview() (9_UI_Diagnostics.gs),
-//                        which SUPERSEDED that same function's old
-//                        static "PENDING USER APPROVAL" stub.
+//                        sevenBridgesReview() (9_UI_Diagnostics.gs).
 //  getCouncilReviewStatus()  Read-only "where is this review up to" —
 //                        wraps the above and adds the half it cannot
 //                        answer: which of CFG.PERSONAS have NOT
 //                        verdicted yet. Also surfaces duplicate and
 //                        misspelled cog names, both of which inflate
 //                        the halt count silently today. Writes nothing.
-//
-//  REMOVED: triggerCouncilSimulation() — a shared-context prompt asking
-//  one model to role-play ARCHITECT/AUDITOR/MUSE together in a single
-//  pass, exactly the cross-contamination BRIDGE_FIDELITY_001 forbids.
-//  Long marked "superseded, kept only for reference" while
-//  autoCouncilCheck() still called it every 2 hours; deleted outright
-//  rather than left callable, since every top-level GAS function is
-//  reachable via google.script.run regardless of what calls it
-//  internally. Its HITL twin, formerly generateCouncilInputPayload(),
-//  was replaced by generateSevenBridgesStimulus() (9_UI_Diagnostics.gs) —
-//  a thin wrapper over the sequestered path. See CHANGELOG.md Round 14.
 // ================================================================
 
 
@@ -560,131 +533,6 @@ function sweepRootForExhaust() {
 // ================================================================
 
 /**
- * Headless web app entry point for the real Seven Bridges design.
- * Generates ONE shared stimulus document from CURRENT_STATE and
- * PIVOTS_AND_LESSONS — the same document every cog reviews — and routes
- * it to RAW_EXHAUST. Guarded by SEVEN_BRIDGES_LAST_RUN so a fresh
- * stimulus is only minted once CURRENT_STATE has actually changed.
- *
- * ENFORCEMENT LIMIT — read this before trusting the guarantee.
- * Sequestration is NOT enforced by any code in this repository, and
- * cannot be: the actual inference happens in separate conversations
- * (Claude Project ones since 2026-10-06; Gemini Gems before) that
- * the operator drives by hand, entirely outside this codebase. Nothing
- * here can verify that a verdict was produced in isolation. What KOS
- * guarantees is narrower and worth stating plainly — it will only ever
- * PRODUCE a sequestered stimulus (the shared-context generator that
- * violated this was deleted, see CHANGELOG.md Round 14), and the
- * governing law travels with the document in bold: BRIDGE_FIDELITY_001,
- * "a verdict produced with knowledge of another cog's verdict is VOID."
- * The remaining guarantee is operator discipline — one cog per fresh
- * conversation, no cross-pasting. Every verdict gets recorded afterward
- * via submitCogVerdict() (2_Ingestion_Sensors.gs), which never feeds one
- * cog's verdict forward into another's context; aggregation happens only
- * post-hoc in compileCouncilVerdict_().
- *
- * Called by the web app via:
- *   google.script.run
- *     .withSuccessHandler(fn)
- *     .triggerSevenBridgesReview()
- *
- * @returns {Object} { success, docName, docUrl, councilId, message }
- */
-function triggerSevenBridgesReview() {
-  const lock = LockService.getScriptLock();
-  if (!lock.tryLock(10000)) {
-    return { success: true, busy: true, message: 'System busy — try again in a moment.' };
-  }
-  try {
-    _coldEngineGate('triggerSevenBridgesReview', 'TIER_2');
-
-    const props     = PropertiesService.getScriptProperties();
-    const stateId   = props.getProperty('ID_CURRENT_STATE');
-    const pivotId   = props.getProperty('ID_PIVOTS_AND_LESSONS');
-    const exhaustId = props.getProperty('ID_00_RAW_EXHAUST');
-
-    if (!stateId || !pivotId || !exhaustId) {
-      throw new Error('Core pointers missing (CURRENT_STATE, PIVOTS, RAW_EXHAUST). Run deployFullSystem().');
-    }
-
-    // SEVEN_BRIDGES_LAST_RUN is this flow's stasis guard AND, since Round
-    // 14, autoCouncilCheck()'s session-count anchor — advancing it below
-    // is what stops that 2-hourly trigger from re-firing. See its header.
-    const stateFile = DriveApp.getFileById(stateId);
-    const lastRunMs = parseInt(props.getProperty('SEVEN_BRIDGES_LAST_RUN') || '0', 10);
-    if (stateFile.getLastUpdated().getTime() <= lastRunMs) {
-      return {
-        success: true,
-        noop: true,
-        message: 'No new data in CURRENT_STATE since the last Seven Bridges review. Update the state doc first.',
-      };
-    }
-
-    const stateText = DocumentApp.openById(stateId).getBody().getText();
-    const pivotText = DocumentApp.openById(pivotId).getBody().getText();
-    const ts        = Utilities.formatDate(
-      new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd HH:mm:ss');
-    const councilId = 'SB_' + new Date().getTime();
-
-    const docName = 'CE: SEVEN_BRIDGES_STIMULUS_' + councilId;
-    const doc     = DocumentApp.create(docName);
-    const dId     = doc.getId();
-    const body    = doc.getBody();
-
-    body.appendParagraph('[🌉 SMP-002: SEVEN BRIDGES STIMULUS]')
-        .setHeading(DocumentApp.ParagraphHeading.HEADING1);
-    body.appendParagraph('Council ID: ' + councilId);
-    body.appendParagraph('Generated: ' + ts);
-    body.appendParagraph('1. THE CONTEXT (Recent Session Summary)')
-        .setHeading(DocumentApp.ParagraphHeading.HEADING2);
-    body.appendParagraph(_truncateWithMarker_(stateText, 8000));
-    body.appendParagraph('2. THE LAWS (Active Constraints & Pivots)')
-        .setHeading(DocumentApp.ParagraphHeading.HEADING2);
-    body.appendParagraph(_truncateWithMarker_(pivotText, 4000));
-    body.appendParagraph('3. REVIEW INSTRUCTIONS — READ BEFORE SENDING')
-        .setHeading(DocumentApp.ParagraphHeading.HEADING2);
-    body.appendParagraph(
-      'BRIDGE_FIDELITY_001: A verdict produced with knowledge of another ' +
-      "cog's verdict is VOID. Send this exact document to EACH cog " +
-      'independently — a fresh, separate conversation per cog, ' +
-      'with no shared context between them. Do not paste more than one ' +
-      "cog's response into the same conversation, and do not summarize " +
-      'one verdict into another cog\'s prompt.'
-    ).setBold(true);
-    body.appendParagraph(
-      'For each cog, ask it to review the Context against the Laws above ' +
-      'and respond with a verdict: APPROVED, FLAG, or VETO, plus a short ' +
-      'rationale. Then record that verdict via the web app\'s Ingest tab → ' +
-      'Cog Verdict, using Council ID ' + councilId + ' for every submission ' +
-      'from this review. 3 or more non-APPROVED verdicts halts execution.'
-    );
-
-    doc.saveAndClose();
-    DriveApp.getFileById(dId).moveTo(DriveApp.getFolderById(exhaustId));
-
-    const docUrl = DriveApp.getFileById(dId).getUrl();
-    props.setProperty('SEVEN_BRIDGES_LAST_RUN', new Date().getTime().toString());
-    _rememberCouncilReview_(councilId, docUrl);
-
-    console.log('[triggerSevenBridgesReview] Stimulus created: ' + docName + ' (council ' + councilId + ')');
-    return {
-      success: true,
-      docName,
-      docUrl,
-      councilId,
-      message: 'Stimulus document ready. Send it to each cog independently, then log each verdict under Council ID ' + councilId + '.',
-    };
-
-  } catch (e) {
-    _reportError('triggerSevenBridgesReview', e, null);
-    return { success: false, message: e.message };
-  } finally {
-    lock.releaseLock();
-  }
-}
-
-
-/**
  * Groups COG_REGISTRY rows by council ID and evaluates the 3/7 halt rule:
  * 3 or more non-APPROVED verdicts (FLAG or VETO — any status string other
  * than APPROVED, matching the real documented Final_Status vocabulary)
@@ -932,6 +780,8 @@ function getCouncilReviewForWebApp(councilId) {
     status.latestId  = reviews.length ? reviews[0].councilId : '';
     status.isLatest  = status.latestId === id;
     status.haltThreshold = CFG.COG_HALT_THRESHOLD;
+    status.review = smrReviewFor_(id); // the draft and its SMP_REVIEWS status (30)
+    status.roles  = smrRoleLines_();
     return status;
   } catch (e) {
     _reportError('getCouncilReviewForWebApp', e, null);
@@ -1356,87 +1206,6 @@ function _writeStableDoc_(folder, propKey, docName, title, stamp, blocks) {
 function _writeLatestPrimer_(folder, title, stamp, blocks) {
   return _writeStableDoc_(folder, CFG.PROP.LATEST_PRIMER_DOC_ID, 'KOS_LATEST_PRIMER', title, stamp, blocks);
 }
-
-// ================================================================
-// AUTO-COUNCIL CHECK — TIME-DRIVEN ENTRY POINT
-// ================================================================
-
-/**
- * Fires the sequestered Seven Bridges council automatically once
- * CFG.COUNCIL_AUTO_TRIGGER_SESSIONS sessions have been processed since
- * the last review, per README.md's documented auto-council trigger
- * (previously unbuilt — see reconciliation decision 1).
- *
- * FIXED (CHANGELOG.md Round 14): this used to delegate to
- * triggerCouncilSimulation(), the shared-context generator that asked one
- * model to role-play ARCHITECT/AUDITOR/MUSE together in a single pass —
- * exactly what BRIDGE_FIDELITY_001 forbids. That function claimed to be
- * "superseded, kept only for reference" while this live 2-hourly trigger
- * was its sole caller. It now delegates to triggerSevenBridgesReview(),
- * and the old function has been deleted outright.
- *
- * GUARD PROPERTY — load-bearing, do not "simplify" back to COUNCIL_LAST_RUN.
- * The session count is anchored on SEVEN_BRIDGES_LAST_RUN, the same
- * property triggerSevenBridgesReview() advances on a successful run. That
- * coupling is what makes this terminate: the callee resets the counter by
- * writing the property, so a fired review stops the next tick from firing
- * again. Anchoring on any property the callee does NOT write (as the old
- * COUNCIL_LAST_RUN pairing would, since triggerSevenBridgesReview() never
- * touches it) leaves newSessions permanently above threshold and mints a
- * fresh council ID and stimulus doc every 2 hours, forever. Sharing the
- * property with the callee also means a manual council run from the web
- * app correctly resets this counter too — you just held a review; don't
- * auto-fire another.
- *
- * The no-op path is self-limiting: if CURRENT_STATE hasn't changed, the
- * callee returns noop and generates nothing, and this simply re-checks in
- * 2 hours.
- *
- * Fires: every 2 hours via time-driven trigger (setupAllTriggers).
- */
-function autoCouncilCheck() {
-  try {
-    _coldEngineGate('autoCouncilCheck', 'TIER_1');
-
-    const props      = PropertiesService.getScriptProperties();
-    const lastRunMs  = parseInt(props.getProperty('SEVEN_BRIDGES_LAST_RUN') || '0', 10);
-    const ss         = _getSystemAsset(CFG.INDEX_NAME, 'INDEX_ID', false);
-    const sessionLog = ss.getSheetByName(CFG.SESSION_LOG_SHEET);
-
-    if (!sessionLog || sessionLog.getLastRow() <= 1) return;
-
-    const rows = sessionLog
-      .getRange(2, 1, sessionLog.getLastRow() - 1, 4)  // Session_UID..Cold_Start
-      .getValues();
-
-    const newSessions = _countSessionsSince_(rows, lastRunMs);
-
-    if (newSessions < CFG.COUNCIL_AUTO_TRIGGER_SESSIONS) {
-      console.log('[autoCouncilCheck] ' + newSessions + '/' + CFG.COUNCIL_AUTO_TRIGGER_SESSIONS + ' sessions — not yet due.');
-      return;
-    }
-
-    console.log('[autoCouncilCheck] ' + newSessions + ' sessions since last run — firing Seven Bridges review.');
-    const result = triggerSevenBridgesReview();
-
-    // FIXED: was `if (!result.success)`, which silently swallowed every
-    // declined run — busy and noop both return success:true by the
-    // convention this repo uses for routine, expected outcomes (see
-    // triggerSevenBridgesReview()'s own returns). On an unattended
-    // trigger that meant a council that never actually fired left no
-    // trace at all; the only log line was "firing", which was a lie.
-    if (!result.success || result.busy || result.noop) {
-      console.log('[autoCouncilCheck] Seven Bridges review declined: ' + result.message);
-    } else {
-      console.log('[autoCouncilCheck] Stimulus ready — council ' + result.councilId +
-        '. Send it to each cog independently, then log verdicts under that ID.');
-    }
-
-  } catch (e) {
-    _reportError('autoCouncilCheck', e, null);
-  }
-}
-
 
 // ================================================================
 // END 6_Governance.gs

@@ -84,7 +84,6 @@
 //     sendDailyErrorReport()          → 5_Error_And_Utilities.gs
 //     previewStagingArchive()         → 5_Error_And_Utilities.gs (count for the confirm)
 //     archiveStagingPipeline()        → 5_Error_And_Utilities.gs (finished rows only)
-//     triggerSevenBridgesReview()     → 6_Governance.gs
 //     getCouncilReviewForWebApp(id)   → 6_Governance.gs (review lookup; also at load)
 //     generateDailyPrimer()           → 6_Governance.gs
 //     getSystemHealth()               → this file
