@@ -187,6 +187,51 @@
     ],
     "why": "Choosing promotional methods for the concert's target market (74) anchors the project; the budget's math (19) and the target market itself (72) are the secondary milestones, supported by original mock-ups (1) made with design tools (18), working as partners (10) and the media as types of promotion (71)."
   },
+  "8110-selling-and-the-elevator-pitch": {
+    "primary": "8110-83",
+    "secondary": [
+      "8110-78",
+      "8110-85"
+    ],
+    "tertiary": [
+      "8110-7",
+      "8110-76",
+      "8110-77",
+      "8110-80",
+      "8110-81",
+      "8110-82",
+      "8110-84"
+    ],
+    "why": "Presenting features as customer benefits (83) anchors the lesson; the product knowledge sheet (78) and closing the sale (85) are the secondary milestones, supported by the script's other steps (80, 81, 82, 84), why selling matters (77), a salesperson's traits (76) and the recorded pitch (7)."
+  },
+  "8110-customer-service-and-payment": {
+    "primary": "8110-79",
+    "secondary": [
+      "8110-86",
+      "8110-89"
+    ],
+    "tertiary": [
+      "8110-6",
+      "8110-8",
+      "8110-9",
+      "8110-19",
+      "8110-87",
+      "8110-88"
+    ],
+    "why": "Customer service and why it brings customers back (79) anchors the lesson; suggestion selling (86) and processing a cash purchase (89) are the secondary milestones, supported by the LAST recovery script (9, 6, 8), the follow-up message (87), payment methods (88) and the tax and change math (19)."
+  },
+  "8110-pricing-strategy-scavenger-hunt": {
+    "primary": "8110-68",
+    "secondary": [
+      "8110-19",
+      "8110-43"
+    ],
+    "tertiary": [
+      "8110-2",
+      "8110-69"
+    ],
+    "why": "Price and profit (68) anchor the lesson; the markup and markdown math (19) and price as one of the four Ps, through the strategies (43), are the secondary milestones, supported by demand's effect on price (69) and the reasoned recommendation (2)."
+  },
   "8110-me-in-a-bag-and-personal-swot": {
     "primary": "8110-92",
     "secondary": [
@@ -290,60 +335,6 @@
       "8110-60"
     ],
     "why": "Composing an email message (59) anchors the business communication lab; handling incoming/outgoing phone calls (53) and teleconferencing/web conferencing (55) are the secondary milestones, supported by transcribing a message (54), elements of effective business writing (60), listening/speaking (7), professionalism (20), and reading/writing (21)."
-  },
-  "8110-pricing-strategies-and-markup": {
-    "primary": "8110-19",
-    "secondary": [
-      "8110-68",
-      "8110-43"
-    ],
-    "tertiary": [
-      "8110-2",
-      "8110-69"
-    ],
-    "why": "Applying mathematical skills to job-specific tasks (19) anchors markup/markdown calculations; explaining the concept of profit (68) and the Price component of the marketing mix (43) are the secondary milestones, supported by supply and demand (69) and critical thinking (2)."
-  },
-  "8110-customer-service-and-sales-prep": {
-    "primary": "8110-79",
-    "secondary": [
-      "8110-76",
-      "8110-78"
-    ],
-    "tertiary": [
-      "8110-6",
-      "8110-8",
-      "8110-9",
-      "8110-77"
-    ],
-    "why": "Explaining the concept of customer service (79) anchors the lesson; traits of an effective salesperson (76) and product/service knowledge for a routine sale (78) are the secondary milestones, supported by the importance of selling (77), customer service skills (9), conflict resolution (6), and respect for diversity (8)."
-  },
-  "8110-six-step-sales-roleplay": {
-    "primary": "8110-83",
-    "secondary": [
-      "8110-82",
-      "8110-84"
-    ],
-    "tertiary": [
-      "8110-7",
-      "8110-9",
-      "8110-80",
-      "8110-81",
-      "8110-85",
-      "8110-87"
-    ],
-    "why": "Presenting product/service features as customer benefits (83) anchors the live role-play; determining customer wants/needs (82) and overcoming objections (84) are the secondary milestones, supported by pre-approach (80), approach (81), closing (85), follow-up (87), listening/speaking (7), and customer service (9)."
-  },
-  "8110-suggestion-selling-and-cash-lab": {
-    "primary": "8110-89",
-    "secondary": [
-      "8110-86",
-      "8110-88"
-    ],
-    "tertiary": [
-      "8110-9",
-      "8110-19"
-    ],
-    "why": "Processing payment for a cash purchase (89) anchors the checkout lab; using suggestion selling (86) and identifying payment methods (88) are the secondary milestones, supported by applied math (19) and customer service (9)."
   },
   "8110-market-research-survey-and-infographic": {
     "primary": "8110-50",

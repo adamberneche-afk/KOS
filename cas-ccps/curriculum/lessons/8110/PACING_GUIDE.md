@@ -54,6 +54,18 @@
 
   - *Lesson:* **The Media Plan**: a concert at the Altria. 5 Class Periods; primary 8110-74.
 
+## **Quarter 3**
+
+  - **Unit 5 — Selling, Service and Pricing**
+
+<!-- end list -->
+
+  - *Lesson:* **Selling and the Elevator Pitch**: the steps of a sale, a $5–15 item. 3 Class Periods; primary 8110-83.
+
+  - *Lesson:* **Customer Service and Payment**: service recovery, suggestion selling, making change. 2 Class Periods; primary 8110-79.
+
+  - *Lesson:* **Pricing Strategy Scavenger Hunt**: strategies in real ads, markup math. 2 Class Periods; primary 8110-68.
+
 ## **The 8110 package's lessons, until replaced**
 
   - **Weeks 1–5: Unit 1 — Foundations of Marketing, Ethics & DECA**
@@ -92,8 +104,6 @@
 
 <!-- end list -->
 
-  - *Lesson:* **Pricing Strategies and Markup**: Pricing Fundamentals, Pricing Strategies & Retail Markup/Markdown Math. 2 Class Periods; primary 8110-19, secondaries 8110-68, 8110-43.
-
   - **Weeks 23–26: Unit 6 — Promotion, Advertising & Digital Marketing**
 
 <!-- end list -->
@@ -101,12 +111,6 @@
   - **Weeks 27–29: Unit 7 — Selling, Customer Service & Cash Handling**
 
 <!-- end list -->
-
-  - *Lesson:* **Customer Service and Sales Prep**: Customer Service Excellence, Salesperson Traits & Product Knowledge Prep. 2 Class Periods; primary 8110-79, secondaries 8110-76, 8110-78.
-
-  - *Lesson:* **Six Step Sales Roleplay**: The 6-Step Sales Process, Feature-Benefit Selling & Live Role-Play. 2 Class Periods; primary 8110-83, secondaries 8110-82, 8110-84.
-
-  - *Lesson:* **Suggestion Selling and Cash Lab**: Suggestion Selling, Payment Methods & Cash-Handling / Counting-Back Change Lab. 2 Class Periods; primary 8110-89, secondaries 8110-86, 8110-88.
 
   - **Weeks 30–32: Unit 8 — Marketing Information Management & Digital Research**
 
