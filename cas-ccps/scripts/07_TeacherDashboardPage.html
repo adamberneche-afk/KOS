@@ -319,18 +319,17 @@ footer{text-align:center;padding:16px;font-size:12px;color:var(--text-secondary)
       <!-- Weekly parent reports (36): a review list; nothing is sent until
            the teacher enters an address and presses Send on one student. -->
       <button id="parent-report-btn" type="button" role="menuitem" tabindex="-1" onclick="openParentReportModal()"><span aria-hidden="true">✉</span> Parent Reports</button>
-      <!-- SCR review (30): AI-suggested Module 5 competency ratings; nothing
-           is decided until the teacher confirms or overrides one. -->
+      <!-- SCR review (30): suggested ratings; nothing is decided until the teacher confirms one. -->
       <button id="scr-review-btn" type="button" role="menuitem" tabindex="-1" onclick="openScrReviewModal()"><span aria-hidden="true">🎓</span> Competency ratings</button>
       <!-- Lesson schedule (LessonSchedule tab, 55): start dates by course, with
            what the last nightly rollout (58) did for each lesson. -->
       <button id="lesson-schedule-btn" type="button" role="menuitem" tabindex="-1" onclick="openLessonScheduleModal()"><span aria-hidden="true">📅</span> Lessons</button>
       <button id="warmup-points-btn" type="button" role="menuitem" tabindex="-1" onclick="openWarmUpPoints()" aria-haspopup="dialog"><span aria-hidden="true">✏</span> Warm-up points</button>
+      <button id="class-map-btn" type="button" role="menuitem" tabindex="-1" onclick="openClassMap()" aria-haspopup="dialog"><span aria-hidden="true">🗺</span> Class map</button>
       <!-- ⚙ Settings (sprint PR 3): the features turned on per course and the
            marking period end dates, each a _CONFIG row (00). -->
       <button id="settings-btn" type="button" role="menuitem" tabindex="-1" onclick="openSettingsModal()"><span aria-hidden="true">⚙</span> Settings</button>
-      <!-- The Student Dashboard as a made-up student (13's demo mode): opens
-           in a new tab, and the URL can be bookmarked. -->
+      <!-- The Student Dashboard as a made-up student (13's demo mode), in a new tab. -->
       <?!= demoMenuItem ?>
       <button id="cas-terms-btn" type="button" role="menuitem" tabindex="-1" onclick="casOpenTerms()" aria-haspopup="dialog"><span aria-hidden="true">❓</span> Terms</button>
     </div>
@@ -4363,6 +4362,7 @@ loadData();
 <?!= doneForYouLine ?>
 <?!= lastWeekReportCard ?>
 <?!= familyContactPanel ?>
+<?!= classMapPanel ?>
 <?!= termsPanel ?>
 </body>
 </html>

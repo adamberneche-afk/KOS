@@ -1322,8 +1322,7 @@ function teacherConfirmScrRetry(studentEmail, competencyId) {
 // Two more google.script.run entry points, same _isAuthorizedTeacher_ gate as
 // everything else exported from this file.
 //
-// D1: KOS writes each report; the teacher copies and emails it. Nothing here
-// sends it. teacherCopiedParentReport() logs the copy (ParentReportLog).
+// D1: KOS writes each report, the teacher sends it; the copy is logged (ParentReportLog).
 
 function getWeeklyParentReports() {
   const cfg = getConfig_();
@@ -2507,6 +2506,7 @@ function buildDashboardHtml_(cfg) {
     doneForYouLine: doneForYouLineHtml_(),
     lastWeekReportCard: lastWeekReportCardHtml_(),
     familyContactPanel: familyContactPanelHtml_(),
+    classMapPanel: classMapPanelHtml_(),
     termsPanel: casTermsPanelHtml_("Terms used on this dashboard", "What each word and number means. The sheets and Studio flows use the system's own names (Flow 2, SCRSuggestions, LessonSchedule).", CAS_TEACHER_TERMS),
   });
 }

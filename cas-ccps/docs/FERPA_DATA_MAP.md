@@ -168,6 +168,12 @@ for a given student's rows, for a reopened case (an appeal, a corrected
 record). SCRDecisionLog deliberately has no equivalent reactivate action —
 its archived state is a disposition hold, not a hibernate state.
 
+The Teacher Dashboard's class map (`84_ClassMap.js`, since 2026-11-29) is a
+view of CompetencyEvidence, not a new record: each of the teacher's own
+students against each competency with evidence this school year, computed
+on request, shown to the authorized teacher only (`_isAuthorizedTeacher_()`),
+never stored. Archived rows are left out, as everywhere.
+
 For the working-data tabs with no archive marker, the schedule above sets
 the period and `checkRetentionSchedule()` reports what is past it; nothing
 marks or removes those rows yet.

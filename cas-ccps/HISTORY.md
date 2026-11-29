@@ -2293,3 +2293,17 @@ sidebar runs one at a time through `runRoutineCheck()` (10b), which runs
 only a name on its list and is owner-only, and shows a short summary
 with any approval code left out. The retention approval stays a Script
 Property set by hand.
+
+## The class map, 2026-11-29
+
+D12, Thread A (the operator: build the map and the competency graph;
+`archive/2026-27-Q1/meta/CAS_DESIGN_THREADS_2026-10-16.md` §1). The
+fragile three showed the class's three weakest competencies; nothing
+showed each student against each competency. More ▾ › 🗺 Class map (84,
+84b) now does, per course and period: a row per student, a column per
+competency with evidence this school year, each cell Shown (at least
+half the pieces met), Partly shown or Not shown yet, with its piece count
+(one per assignment at its best check, as the SCR rule counts), and no
+cell where there is no evidence, which is not a gap. Computed from
+CompetencyEvidence on request and never stored, so no new record about a
+student; teacher only. Next in Thread A: the competency graph.
