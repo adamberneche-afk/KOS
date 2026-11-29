@@ -147,15 +147,6 @@ the dead-ends audit's backlog fixes):
   (2026-10-28, `HOLD` in `LessonSchedule`, 📅 Lessons' Hold button). Still
   open: student-requested doc creation, after a few weeks of the rollout
   running live. (Persistent per-course docs: see "Dropped".) Same doc, §5.
-- **Cognitive exhaust and authenticity review.** Student process traces,
-  for assignment docs (not warm-ups). Decided 2026-10-17: nothing on the
-  student's doc, results on the Teacher Dashboard only; the county's account
-  monitoring covers policy; no students excluded. The revisionProbe ran on
-  10-18 (`cas-ccps/HISTORY.md`): paste detection from revision history isn't
-  possible, so this is the lean collector, D4 in `PLAN_2026-11.md`. The
-  Phase 4 probe (`70_WorkFileProbe.js`, run 2026-11-01, archived 2026-11-07) adds whether Forms, Slides and
-  Sheets list revisions.
-  [`CAS_COGNITIVE_EXHAUST_2026-10-16.md`](../archive/2026-27-Q1/meta/CAS_COGNITIVE_EXHAUST_2026-10-16.md).
 - **PRD research-pivot requirements past Phase 0.** Measurement, pedagogy
   and student experience. P1-02's checks block is `reportEvaluationHealth`
   (#357); the rest is parked (D16). [`PRD_CAS_RESEARCH_PIVOT.md`](./PRD_CAS_RESEARCH_PIVOT.md).
@@ -261,6 +252,13 @@ concept sets below, from outside the repo and not filed, are its inputs.
 
 Each entry: the item, the date, and why.
 
+- **The authenticity collector (D4)**, 2026-11-29 (the operator): Drive's
+  revision history merges a sitting into one revision, so typing and
+  pasting can't be told apart (the 10-18 and 11-01 probes); what's left
+  (sittings, spans, a second editor) wouldn't be read often enough to earn
+  its build. The attempt trajectory (check counts, milestone outcomes) and
+  the Submit reflection (ReflectionLog) cover the process signal.
+  [`CAS_COGNITIVE_EXHAUST_2026-10-16.md`](../archive/2026-27-Q1/meta/CAS_COGNITIVE_EXHAUST_2026-10-16.md).
 - **Persistent per-course docs** (Thread C), moved here 2026-11-01: set
   aside when lessons in parts were designed, since each part has its own
   doc.
