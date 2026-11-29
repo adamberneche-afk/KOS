@@ -7,7 +7,7 @@ const assert = require('node:assert');
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..', '..');
-const FILES = ['cas-ccps/data/CompetencyRubrics.json', 'cas-ccps/data/courses/8110/CompetencyRubrics.json'];
+const FILES = ['cas-ccps/data/CompetencyRubrics.json'];
 
 FILES.forEach((rel) => {
   test(rel + ': every skill question is a question', () => {

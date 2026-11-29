@@ -31,8 +31,9 @@ function load(props) {
 test('the defaults are today\'s school', () => {
   const x = load();
   const p = x.schoolProfile_();
-  assert.deepEqual(p.courses.map((c) => [c.code, c.word]), [['8175', 'marketing'], ['8177', 'management']]);
-  assert.deepEqual(x.schoolCourseCodes_(), ['8175', '8177']);
+  // 8110 first: "Marketing Exploration" holds "marketing" too, and the first course a name matches wins.
+  assert.deepEqual(p.courses.map((c) => [c.code, c.word]), [['8110', 'exploration'], ['8175', 'marketing'], ['8177', 'management']]);
+  assert.deepEqual(x.schoolCourseCodes_(), ['8110', '8175', '8177']);
   assert.equal(p.studentEmailDomain, 'ccpsnet.net');
   assert.equal(p.studentMailDomain, 'student.ccpsnet.net');
   assert.equal(p.staffMailDomain, 'ccpsnet.net');
@@ -46,6 +47,7 @@ test('course names: the same rule as before, in 00, 24 and 51 alike', () => {
   const x = load();
   const cases = [['8175 Marketing', '8175'], ['Sports Marketing', '8175'], ['MARKETING', '8175'],
     ['8177 Entrepreneurship', '8177'], ['Business Management', '8177'], ['Marketing Management', '8175'],
+    ['Marketing Exploration', '8110'], ['8110 Marketing Exploration P3', '8110'],
     ['Accounting', ''], ['', ''], [null, '']];
   cases.forEach(([name, code]) => {
     assert.equal(x.schoolCourseOf_(name), code, String(name));
@@ -61,7 +63,7 @@ test('SCHOOL_COURSES sets the courses; a bad value falls back to the default', (
   assert.equal(x.schoolCourseOf_('Accounting I'), '6115');
   assert.equal(x.schoolCourseOf_('6320 Graphic Design'), '6320');
   assert.equal(x.schoolCourseOf_('8175 Marketing'), '');
-  assert.deepEqual(load({ SCHOOL_COURSES: ' , =x' }).schoolCourseCodes_(), ['8175', '8177']);
+  assert.deepEqual(load({ SCHOOL_COURSES: ' , =x' }).schoolCourseCodes_(), ['8110', '8175', '8177']);
   assert.deepEqual(load({ SCHOOL_COURSES: '9000' }).schoolCourseCodes_(), ['9000'], 'the word is optional');
 });
 

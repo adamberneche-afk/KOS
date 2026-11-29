@@ -62,14 +62,53 @@ test('a task with no questions takes the same VDOE task\'s questions from anothe
   assert.equal(r[0].skill_questions.length, 2);
 });
 
-test('the 8110 rubrics in the repo have the schema 32 reads, every competency complete', () => {
-  const f = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'cas-ccps', 'data', 'courses', '8110', 'CompetencyRubrics.json'), 'utf8'));
-  const rows = f.competency_rubrics;
+const DATA = path.join(__dirname, '..', '..', 'cas-ccps', 'data');
+
+test('8110 in the library: the schema 32 reads, every competency complete, and its registry rows', () => {
+  const f = JSON.parse(fs.readFileSync(path.join(DATA, 'CompetencyRubrics.json'), 'utf8'));
+  const rows = f.competency_rubrics.filter((r) => r.course === '8110');
   assert.equal(rows.length, 101);
-  assert.deepEqual(f.metadata.optional, [36, 38, 48, 49]);
+  assert.equal(f.metadata['8110_count'], 101);
+  assert.equal(f.metadata.total, f.competency_rubrics.length);
+  assert.deepEqual(rows.filter((r) => r.required === 'O').map((r) => r.task_number), [36, 38, 48, 49]);
+  const reg = fs.readFileSync(path.join(DATA, 'CompetencyRegistry.csv'), 'utf8').split(/\r?\n/).filter((l) => l.startsWith('8110-'));
+  assert.equal(reg.length, 101);
+  assert.equal(reg[0], '8110-1,Demonstrate creativity and innovation.,Marketing Exploration,9-12,Demonstrating Personal Qualities and Abilities,,TRUE');
   rows.forEach((r, i) => {
     assert.equal(r.competency_id, '8110-' + (i + 1));
     ['duty_area', 'competency_text', 'demonstration_standard'].forEach((k) => assert.ok(r[k], r.competency_id + ' ' + k));
     assert.ok(r.demonstration_indicators.length && r.skill_questions.length, r.competency_id + ' has indicators and questions');
   });
+});
+
+test('merging a course replaces only its own rows and metadata, leaving the rest byte for byte', () => {
+  const lib = fs.readFileSync(path.join(DATA, 'CompetencyRubrics.json'), 'utf8');
+  const rows = JSON.parse(lib).competency_rubrics.filter((r) => r.course === '8110');
+  // The same rows again: nothing changes.
+  const note = JSON.parse(lib).metadata.note_8110;
+  const source = JSON.parse(lib).metadata.sources.find((s) => s.indexOf('Course 8110 ') !== -1);
+  assert.equal(imp.mergeLibrary(lib, '8110', rows, source, note), lib);
+  // One row fewer: only 8110's count, the total and its rows change.
+  const out = imp.mergeLibrary(lib, '8110', rows.slice(0, 100), source, note);
+  const a = JSON.parse(lib), b = JSON.parse(out);
+  assert.equal(b.metadata['8110_count'], 100);
+  assert.equal(b.metadata.total, a.metadata.total - 1);
+  assert.deepEqual(b.competency_rubrics.filter((r) => r.course !== '8110'), a.competency_rubrics.filter((r) => r.course !== '8110'));
+  // JSON.parse would move "8177" ahead of "8177_foundation"; the merge keeps the file's order.
+  assert.ok(out.indexOf('"8177_foundation"') !== -1 && out.indexOf('"8177_foundation"') < out.indexOf('"8177": "108 competencies'), 'metadata key order kept');
+  const reg = fs.readFileSync(path.join(DATA, 'CompetencyRegistry.csv'), 'utf8');
+  assert.equal(imp.mergeRegistry(reg, '8110', rows, 'Marketing Exploration'), reg);
+});
+
+test('merging a new course adds its count after the total and its note before note_fixes', () => {
+  const lib = fs.readFileSync(path.join(DATA, 'CompetencyRubrics.json'), 'utf8');
+  const row = Object.assign({}, JSON.parse(lib).competency_rubrics.find((r) => r.course === '8110'), { competency_id: '9999-1', course: '9999' });
+  const out = imp.mergeLibrary(lib, '9999', [row], 'Course 9999 test', 'one made-up row');
+  const m = JSON.parse(out).metadata;
+  assert.equal(m['9999_count'], 1);
+  assert.equal(m.note_9999, 'one made-up row');
+  assert.equal(m.total, JSON.parse(lib).metadata.total + 1);
+  assert.deepEqual(m.courses, ['8110', '8175', '8177', '9999']);
+  assert.ok(out.indexOf('"total": ') < out.indexOf('"9999_count": 1') && out.indexOf('"9999_count": 1') < out.indexOf('"8110_count"'));
+  assert.ok(out.indexOf('"note_9999"') < out.indexOf('"note_fixes"'));
 });

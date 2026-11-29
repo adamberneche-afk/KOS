@@ -281,19 +281,24 @@ function _asAssignment_(id, code) {
  * (55) starting in the next 7 days, so a lesson can be seeded the day before.
  */
 function _asUnits_(opts) {
+  // A course with no lessons and no unit rubrics (8110 until its lessons are written) has nothing to seed.
+  const seedable = function (code) {
+    return ((typeof LESSON_ORDER !== "undefined" && LESSON_ORDER[code]) || []).length > 0 ||
+      Object.keys(UNIT_ASSIGNMENTS).some(function (k) { return k.slice(-code.length - 1) === "_" + code; });
+  };
   const prop = opts.units ||
     String(PropertiesService.getScriptProperties().getProperty("SEED_UNITS") || "")
       .split(",").map(s => s.trim()).filter(Boolean);
   if (prop.length) {
     const all = {};
-    schoolCourseCodes_().forEach(code => { all[code] = prop; });
+    schoolCourseCodes_().filter(seedable).forEach(code => { all[code] = prop; });
     return all;
   }
   const now = opts.today || new Date();
   const today = localYmd_(now);
   const soon = localYmd_(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 7));
   const out = {};
-  schoolCourseCodes_().forEach(code => {
+  schoolCourseCodes_().filter(seedable).forEach(code => {
     const unit = resolveUnitForCourseDate_(today, code); // 31
     out[code] = unit ? [unit.lesson_unit_id] : [];
     (_lsRows_()[code] || []).forEach(r => {

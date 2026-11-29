@@ -197,7 +197,7 @@ test('checkCourseData: counts competency IDs that Sheets stored as dates', () =>
   ['CompetencyRegistry', 'CompetencyRubrics'].forEach((tab) => {
     ss.getSheetByName(tab).rows.slice(1).forEach((r) => { if (dateShaped(String(r[0]))) r[0] = sheetsDate(r[0]); });
   });
-  assert.equal(ss.getSheetByName('CompetencyRegistry').rows.filter((r) => r[0] instanceof Date).length, 24);
+  assert.equal(ss.getSheetByName('CompetencyRegistry').rows.filter((r) => r[0] instanceof Date).length, 36); // 8175's and 8177's 24, and 8110-1 to 8110-12
   const r = exported.checkCourseData();
   assert.equal(r.ok, true, r.problems.join('; '));
 });
@@ -205,12 +205,12 @@ test('checkCourseData: counts competency IDs that Sheets stored as dates', () =>
 test('importCompetencyRegistry: turns Date IDs back into text and removes the rows a past import appended again', () => {
   const { exported, ss, sandbox, props } = setup();
   const reg = ss.getSheetByName('CompetencyRegistry');
-  // The live state: the 24 date-shaped IDs stored as Dates, then appended
+  // The live state: the 36 date-shaped IDs stored as Dates, then appended
   // a second time (also as Dates) by an import that didn't recognize them.
   const mangled = reg.rows.slice(1).filter((r) => dateShaped(String(r[0])));
   mangled.forEach((r) => { r[0] = sheetsDate(r[0]); });
   mangled.forEach((r) => reg.appendRow([new Date(r[0].getTime())].concat(r.slice(1))));
-  assert.equal(reg.getLastRow() - 1, 245);
+  assert.equal(reg.getLastRow() - 1, 358);
 
   const csv = fs.readFileSync(path.join(ROOT, 'cas-ccps/data/CompetencyRegistry.csv'), 'utf8');
   const folder = sandbox.DriveApp.getFolderById(props.getProperty('TEACHER_FOLDER_ID'));
@@ -220,9 +220,9 @@ test('importCompetencyRegistry: turns Date IDs back into text and removes the ro
   exported.importCompetencyRegistry();
 
   const ids = reg.rows.slice(1).map((r) => r[0]);
-  assert.equal(ids.length, 221, 'the 24 re-appended rows are gone and nothing new is appended');
+  assert.equal(ids.length, 322, 'the 36 re-appended rows are gone and nothing new is appended');
   assert.ok(ids.every((id) => typeof id === 'string'), 'every ID is text');
-  assert.equal(new Set(ids).size, 221);
+  assert.equal(new Set(ids).size, 322);
   assert.deepEqual(ids.slice().sort(), REGISTRY.slice(1).map((r) => r[0]).sort());
   assert.equal(exported.checkCourseData().ok, true);
 });

@@ -422,9 +422,10 @@ function wfbBaselineQuestion_(n) {
     ". What did you do, and what helped you do it?";
 }
 
+function wfbHasLessons_(code) { return typeof LESSON_ORDER === "undefined" || (LESSON_ORDER[code] || []).length > 0; } // a fallback never lands on a course with no lessons yet
 function wfbBuildBaselineFields_(lesson, profile, n) {
   const sk = WFB_BASELINE_SKILLS[n];
-  const course = courseCodeFromName_(lesson.course_name) || schoolCourseCodes_()[0] || "";
+  const course = courseCodeFromName_(lesson.course_name) || schoolCourseCodes_().filter(wfbHasLessons_)[0] || "";
   return {
     mode: "C",
     archetype: WFB_ARCHETYPE_BASELINE,
@@ -775,9 +776,7 @@ function wfbBuildFlow3Row_(sheet, row, queueId, baselineN) {
     row[WQ.LESSON_DATE],
     wfbPromptFor_(3, f),
   ]);
-  // The caller records this on the WarmUpQueue row (column 19), where the
-  // shadow matrix reads it back ("BASELINE 8175-14" for a baseline one).
-  return f.archetypeCell || f.archetype;
+  return f.archetypeCell || f.archetype; // recorded on the WarmUpQueue row (column 19), read back by the shadow matrix
 }
 
 // The course name in a queue row's lesson snapshot, or "".

@@ -1,5 +1,12 @@
 {
   "outsideLessons": {
+    "8110-31": "DECA",
+    "8110-32": "DECA",
+    "8110-33": "DECA",
+    "8110-35": "WBL",
+    "8110-36": "WBL",
+    "8110-37": "WBL",
+    "8110-38": "WBL",
     "8175-31": "DECA",
     "8175-32": "DECA",
     "8175-33": "DECA",
@@ -16,10 +23,12 @@
   },
   "expected": {
     "registry": {
+      "8110": 101,
       "8175": 113,
       "8177": 108
     },
     "rubrics": {
+      "8110": 101,
       "8175": 113,
       "8177": 108
     },
@@ -47,5 +56,5 @@
     "vocabulary_with_definitions",
     "studio_flow_hooks"
   ],
-  "schoolCourses": "8175=marketing,8177=management"
+  "schoolCourses": "8110=exploration,8175=marketing,8177=management"
 }
