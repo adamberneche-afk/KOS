@@ -215,5 +215,12 @@ drafted (three lessons; the DECA lesson stays one assignment, its Part 1
 being DECA). The prompts' "Part n:" markers were unbolded, as 8177's are,
 so the builder can split them.
 
+**Changed course (11-29):** the package's lessons overlap 8175/8177, so
+8110 is being rebuilt from the operator's own Marketing Exploration course
+as the foundation 8175/8177 build on: see
+[`D20_8110_SCOPE_2026-11.md`](./D20_8110_SCOPE_2026-11.md). #614 was closed;
+the package's lessons and Unit 1's parts drafts are replaced when the new
+lessons land.
+
 ## Still needed from the operator
 - **The review batch** (prompts, parts drafts, tiers), when it is ready.

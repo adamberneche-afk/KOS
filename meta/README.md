@@ -13,7 +13,11 @@ or `archive/INDEX.md`); 4.4 of `AUDIT_STRUCTURE_2026-11-20.md` filed the last ba
   CAS assumes two courses, what is already course-agnostic, what a third
   course changes (the course list, the pacing guide's columns, per-course
   constants, the lesson builder, the prompts), a Phase A in PRs, and what
-  the operator decides first. Read-only; D20 stays on hold.
+  the operator decides first, with the decisions since (hold lifted 11-29).
+- **`D20_8110_SCOPE_2026-11.md`** — 8110's scope against 8175/8177
+  (2026-11-29): 8110 rebuilt from the operator's own Marketing Exploration
+  course as the foundation, each topic's 8175/8177 extension, and the
+  decisions it needs. Proposed; nothing built from it yet.
 - **`SPRINTS_2026-12.md`** — December's work in four sprints, laid out
   2026-11-28 from outside proposals checked against the code: privacy and
   silent failures, small student and family items, the items that need
