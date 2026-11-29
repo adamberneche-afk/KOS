@@ -139,11 +139,9 @@ and a blank class sheet, no student data), and the 8110 curriculum package
 
 **Still open, after them:**
 - **The rubrics:** the package's standards and indicators are templates
-  ("Defines core marketing terminology accurately in order to…"); the
-  repo's come from VDOE's framework (each task's own indicators). The
-  workbook lists tasks only, so VDOE's 8110 framework (the CTE Resource
-  Center page or its `.docx`) is still needed. Its skill questions also use
-  the BRIDGE archetype, retired in #572.
+  ("Defines core marketing terminology accurately in order to…"), and its
+  skill questions use the BRIDGE archetype retired in #572. Settled the same
+  day by the Canvas export (below): the rubrics come from VDOE's own pages.
 - **DECA and work-based learning:** in 8175 and 8177, competencies 31–33 and
   35–38 are rated outside lessons; the package teaches 31–34 and 35–38 in
   two lessons instead. 36 and 38 (reflecting on and taking part in a WBL
@@ -170,13 +168,14 @@ and a blank class sheet, no student data), and the 8110 curriculum package
   table names each course's format, and new courses use the same shapes.
 - **One review batch:** the 24 prompts, the parts drafts and the tiers come
   to the operator together, when ready.
-- **The framework:** VDOE's 8110 page on the CTE Resource Center. It can't
-  be read from this environment until `www.cteresource.org` is an allowed
-  network host; the rubrics wait for it, never filled in from memory.
+- **The framework:** the CTE Resource Center's Canvas export of the 8110
+  course (supplied 11-29; the site itself is outside this environment's
+  network). One page per task, all 101 matched to VDOE's record: the task,
+  its indicators (a list, or a paragraph on 11 pages) and VDOE's
+  Process/Skill Questions, the same source the 8175 and 8177 rubrics came
+  from. The rubrics are built from it, not from the package's templates.
 
 ## Still needed from the operator
-- **Network access to `www.cteresource.org`** for this environment, so the
-  framework's indicators can be read for the rubrics.
 - **How the live PacingGuide sheet is edited** (by hand, or only by
   import), for the migration in Phase A's PR 3.
 - **The review batch** (prompts, parts drafts, tiers), when it is ready.
