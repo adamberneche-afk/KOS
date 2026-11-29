@@ -27,7 +27,8 @@
 
 const fs = require('fs');
 const path = require('path');
-const { load, COURSES, milestones, evidenceLines, EXAMPLES_RULE, PERSONAS } = require('./build-unit-rubrics.js');
+const { load, COURSES, COURSE_ROWS, milestones, evidenceLines, EXAMPLES_RULE, PERSONAS } = require('./build-unit-rubrics.js');
+const courseRow = (code) => COURSE_ROWS.find((c) => c.code === String(code));
 
 const ROOT = path.join(__dirname, '..', '..');
 const LESSONS = path.join(ROOT, 'cas-ccps', 'curriculum', 'lessons');
@@ -262,48 +263,49 @@ function definitionOfDone(a, comps, grading, vocab) {
   ].join('\n');
 }
 
-function lesson8175(file, rubrics) {
-  const text = fs.readFileSync(path.join(LESSONS, '8175', file), 'utf8');
+// The "lesson-nn" format (8175's): L<NN>.md, "## LESSON NN:", a COMPETENCY ALIGNMENT list.
+function lessonNn(code, file, rubrics) {
+  const text = fs.readFileSync(path.join(LESSONS, code, file), 'utf8');
   const num = /^L(\d+)\.md$/.exec(file)[1];
-  const promptFile = path.join(LESSONS, '8175', 'prompts', file);
+  const promptFile = path.join(LESSONS, code, 'prompts', file);
   if (!fs.existsSync(promptFile)) return null;
   const p = fs.readFileSync(promptFile, 'utf8');
   if (!/status:\s*approved/.test(p)) return null;
   const heading = /^##\s*LESSON\s*\d+:\s*(.+)$/m.exec(text);
-  if (!heading) throw new Error('8175 ' + file + ': no "## LESSON NN:" heading');
+  if (!heading) throw new Error(code + ' ' + file + ': no "## LESSON NN:" heading');
   const title = strip(heading[1]);
   const comps = [];
   const compSection = section(text, /COMPETENCY ALIGNMENT/);
   compSection.split('\n').forEach((l) => {
     const m = /^\s*-\s*\*\*(\d{3}):\*\*\s*(.+)$/.exec(l);
-    if (m) comps.push(rubricFor('8175', Number(m[1]), strip(m[2]), rubrics, 'L' + num));
+    if (m) comps.push(rubricFor(code, Number(m[1]), strip(m[2]), rubrics, 'L' + num));
   });
-  if (!comps.length) throw new Error('8175 ' + file + ': no competencies');
+  if (!comps.length) throw new Error(code + ' ' + file + ': no competencies');
   comps.splice(0, comps.length, ...uniq(comps));
   const task = section(p, /^## Prompt/).trim();
-  if (!task) throw new Error('8175 prompts/' + file + ': no "## Prompt"');
+  if (!task) throw new Error(code + ' prompts/' + file + ': no "## Prompt"');
   const warm = section(p, /^## Warm-up/).trim();
   const vocab = section(p, /^## Vocabulary/).trim();
   const grading = plain(labelled(text, 'Quick Grading Tip'));
   const description = (/(?:^|\n)Description:\n\n([\s\S]*?)(?:\n\n|$)/.exec(task) || [, ''])[1];
   const a = {
-    key: '8175-L' + num, code: '8175', lessonId: 'L' + num,
+    key: code + '-L' + num, code: code, lessonId: 'L' + num,
     unitName: 'L' + num + ' ' + title,
-    subject: 'Marketing (CTE)', courseName: '8175 ' + COURSES[8175], tier: 'Tier 1 Core', persona: PERSONAS[8175],
+    subject: courseRow(code).subject, courseName: code + ' ' + COURSES[code], tier: 'Tier 1 Core', persona: PERSONAS[code],
     objective: description || title,
     warmupAnchor: warm,
     vocabulary: vocab,
     competencyIds: comps.map((r) => r.competency_id).filter(Boolean),
     approved: true,
-    source: 'lessons/8175/' + file,
+    source: 'lessons/' + code + '/' + file,
   };
   Object.assign(a, milestones(comps, title, vocab));
   a.promptText = studentPrompt(p);
-  a.plan = plan8175(text, task.split('\n')[0].replace(/^Assignment:\s*/i, '') || title, warm);
+  a.plan = planLessonNn(text, task.split('\n')[0].replace(/^Assignment:\s*/i, '') || title, warm);
   const partsDef = lessonParts()[a.key];
   if (partsDef) a.parts = buildParts(a, comps, p, partsDef);
-  const tiers8175 = competencyTiers()[a.key];
-  a.definitionOfDone = tiers8175 ? applyTiers(a, comps, tiers8175, grading, vocab) : definitionOfDone(a, comps, grading, vocab);
+  const tiers = competencyTiers()[a.key];
+  a.definitionOfDone = tiers ? applyTiers(a, comps, tiers, grading, vocab) : definitionOfDone(a, comps, grading, vocab);
   return a;
 }
 
@@ -326,7 +328,7 @@ function modeOf(text, fallback) {
 }
 const oneLine = (s) => plain(s).replace(/\s*\n+\s*/g, ' ').replace(/^- /, '').trim();
 
-function plan8175(text, title, bell) {
+function planLessonNn(text, title, bell) {
   const hook = oneLine(labelled(text, 'The Hook')).replace(/^"|"$/g, '');
   const checkout = oneLine(labelled(text, 'Checkout Slip')).replace(/^"|"$/g, '');
   const duration = strip((/\*\*Duration:\*\*\s*(.+)$/m.exec(text) || [, ''])[1]);
@@ -338,7 +340,7 @@ function plan8175(text, title, bell) {
   return { duration: duration, days: [{ label: '', blocks: blocks }] };
 }
 
-function plan8177(text, warm) {
+function planSlug(text, warm) {
   const seq = section(text, /Instructional Sequence/i);
   const days = [];
   let day = null;
@@ -651,10 +653,11 @@ function studentPrompt(p) {
     .filter(Boolean).join('\n\n');
 }
 
-function lesson8177(file, rubrics) {
-  const text = fs.readFileSync(path.join(LESSONS, '8177', file), 'utf8');
+// The "slug" format (8177's): <slug>.md, "# Lesson Plan:", timed sections, a Competency Alignment list.
+function lessonSlug(code, file, rubrics) {
+  const text = fs.readFileSync(path.join(LESSONS, code, file), 'utf8');
   const s = file.replace(/\.md$/, '');
-  const promptFile = path.join(LESSONS, '8177', 'prompts', s + '.md');
+  const promptFile = path.join(LESSONS, code, 'prompts', s + '.md');
   if (!fs.existsSync(promptFile)) return null;
   const p = fs.readFileSync(promptFile, 'utf8');
   if (!/status:\s*approved/.test(p)) return null;
@@ -664,62 +667,75 @@ function lesson8177(file, rubrics) {
   section(text, /Competency Alignment/i).split('\n').forEach((l) => {
     const m = /^\s*-\s*\*\*Competenc(?:y|ies)\s+([\d\s&,and]+):\*\*\s*(.+)$/i.exec(l);
     if (!m) return;
-    m[1].split(/[^\d]+/).filter(Boolean).forEach((n) => comps.push(rubricFor('8177', Number(n), strip(m[2]), rubrics, s)));
+    m[1].split(/[^\d]+/).filter(Boolean).forEach((n) => comps.push(rubricFor(code, Number(n), strip(m[2]), rubrics, s)));
   });
-  if (!comps.length) throw new Error('8177 ' + file + ': no competencies');
+  if (!comps.length) throw new Error(code + ' ' + file + ': no competencies');
   comps.splice(0, comps.length, ...uniq(comps));
   const objectives = plain(section(text, /Learning Objectives/i));
   const prompt = studentPrompt(p);
   const warm = section(p, /^## Warm-up/).trim();
   const vocab = section(p, /^## Vocabulary/).trim();
   const a = {
-    key: '8177-' + s, code: '8177', lessonId: s.toUpperCase(),
+    key: code + '-' + s, code: code, lessonId: s.toUpperCase(),
     unitName: title,
-    subject: 'Marketing (CTE)', courseName: '8177 ' + COURSES[8177], tier: 'Tier 1 Core', persona: PERSONAS[8177],
+    subject: courseRow(code).subject, courseName: code + ' ' + COURSES[code], tier: 'Tier 1 Core', persona: PERSONAS[code],
     objective: objectives.replace(/^By the end of this lesson, students will be able to:\s*/i, '').split('\n')[0] || title,
     warmupAnchor: warm,
     vocabulary: vocab,
     competencyIds: comps.map((r) => r.competency_id).filter(Boolean),
     approved: true,
-    source: 'lessons/8177/' + file,
+    source: 'lessons/' + code + '/' + file,
   };
   Object.assign(a, milestones(comps, title, vocab));
   a.promptText = prompt;
-  a.plan = plan8177(text, warm);
+  a.plan = planSlug(text, warm);
   const partsDef = lessonParts()[a.key];
   if (partsDef) {
     a.parts = buildParts(a, comps, p, partsDef);
   }
-  const tiers8177 = competencyTiers()[a.key];
-  a.definitionOfDone = tiers8177 ? applyTiers(a, comps, tiers8177, '', vocab) : definitionOfDone(a, comps, '', vocab);
+  const tiers = competencyTiers()[a.key];
+  a.definitionOfDone = tiers ? applyTiers(a, comps, tiers, '', vocab) : definitionOfDone(a, comps, '', vocab);
   return a;
 }
+
+// The lesson formats a course can name in the course table
+// (cas-ccps/data/courses/courses.json): its files in teaching order, and its parser.
+const FORMATS = {
+  'lesson-nn': {
+    files: (dir) => fs.readdirSync(dir).filter((f) => /^L\d+\.md$/.test(f)).sort(),
+    lesson: lessonNn,
+  },
+  // The course's PACING_GUIDE.md order where it names the lesson, then the rest alphabetically.
+  slug: {
+    files: (dir) => {
+      const files = fs.readdirSync(dir).filter((f) => /\.md$/.test(f) && f === f.toLowerCase());
+      const guide = fs.existsSync(path.join(dir, 'PACING_GUIDE.md')) ? fs.readFileSync(path.join(dir, 'PACING_GUIDE.md'), 'utf8') : '';
+      const named = [];
+      guide.replace(/Lesson:\*?\s*\*\*([^*]+)\*\*/g, (_, n) => { named.push(slug(n.replace(/\(.*?\)/g, ''))); return _; });
+      const rank = (f) => { const i = named.findIndex((n) => f.replace(/\.md$/, '').indexOf(n) === 0 || n.indexOf(f.replace(/\.md$/, '')) === 0); return i === -1 ? 999 : i; };
+      return files.sort((a, b) => (rank(a) - rank(b)) || a.localeCompare(b));
+    },
+    lesson: lessonSlug,
+  },
+};
 
 function build() {
   review.length = 0;
   const { rubrics } = load();
   const out = {};
-  const order = { 8175: [], 8177: [] };
-  const d75 = path.join(LESSONS, '8175');
-  if (fs.existsSync(d75)) {
-    fs.readdirSync(d75).filter((f) => /^L\d+\.md$/.test(f)).sort().forEach((f) => {
-      const a = lesson8175(f, rubrics);
-      if (a) { out[a.key] = a; order[8175].push(a.key); }
+  const order = {};
+  // Each course in the course table, read by its format's parser.
+  COURSE_ROWS.forEach((c) => {
+    const fmt = FORMATS[c.format];
+    if (!fmt) throw new Error('course ' + c.code + ': no lesson format "' + c.format + '" (one of ' + Object.keys(FORMATS).join(', ') + ')');
+    order[c.code] = [];
+    const dir = path.join(LESSONS, c.code);
+    if (!fs.existsSync(dir)) return;
+    fmt.files(dir).forEach((f) => {
+      const a = fmt.lesson(c.code, f, rubrics);
+      if (a) { out[a.key] = a; order[c.code].push(a.key); }
     });
-  }
-  // 8177: the pacing guide's order where it names the lesson, then the rest alphabetically.
-  const d77 = path.join(LESSONS, '8177');
-  if (fs.existsSync(d77)) {
-    const files = fs.readdirSync(d77).filter((f) => /\.md$/.test(f) && f === f.toLowerCase());
-    const guide = fs.existsSync(path.join(d77, 'PACING_GUIDE.md')) ? fs.readFileSync(path.join(d77, 'PACING_GUIDE.md'), 'utf8') : '';
-    const named = [];
-    guide.replace(/Lesson:\*?\s*\*\*([^*]+)\*\*/g, (_, n) => { named.push(slug(n.replace(/\(.*?\)/g, ''))); return _; });
-    const rank = (f) => { const i = named.findIndex((n) => f.replace(/\.md$/, '').indexOf(n) === 0 || n.indexOf(f.replace(/\.md$/, '')) === 0); return i === -1 ? 999 : i; };
-    files.sort((a, b) => (rank(a) - rank(b)) || a.localeCompare(b)).forEach((f) => {
-      const a = lesson8177(f, rubrics);
-      if (a) { out[a.key] = a; order[8177].push(a.key); }
-    });
-  }
+  });
   // Parts live apart from the lessons (LESSON_PARTS), so nothing that walks
   // the lessons meets them by accident.
   const parts = {};
@@ -828,12 +844,12 @@ function main() {
   if (have !== text) fs.writeFileSync(OUT, text);
   if (haveReview !== b0.review) fs.writeFileSync(REVIEW_FILE, b0.review);
   const b = b0;
-  console.log('Wrote ' + path.relative(ROOT, OUT) + ': ' + b.order[8175].length + ' 8175 lesson(s), ' +
-    b.order[8177].length + ' 8177 lesson(s) with an approved prompt.');
+  console.log('Wrote ' + path.relative(ROOT, OUT) + ': ' + Object.keys(b.order).map((c) => b.order[c].length + ' ' + c).join(', ') +
+    ' lesson(s) with an approved prompt.');
   if (waiting.length) console.log('Still waiting on video links (VIDEO_LINKS.json): ' + waiting.join(', '));
 }
 
 if (require.main === module) main();
-module.exports = { build, dataFile, slug, studentPrompt, videoLinks, withVideos, addVideos, VIDEO_FILE, modeOf, plan8175, plan8177, buildParts, workTemplateKey, WORK_TYPES,
+module.exports = { build, dataFile, slug, studentPrompt, videoLinks, withVideos, addVideos, VIDEO_FILE, modeOf, planLessonNn, planSlug, FORMATS, buildParts, workTemplateKey, WORK_TYPES,
   partFormChecks, FORM_QUESTION_TYPES, FORM_CHECK_KEYS, partSlideChecks, SLIDE_CHECK_COUNT_KEYS, SLIDE_CHECK_FLAG_KEYS, SLIDE_CHECK_RATIO_KEYS,
   partSheetChecks, SHEET_CHECK_KEYS };

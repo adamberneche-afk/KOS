@@ -315,4 +315,4 @@ function main() {
 }
 
 if (require.main === module) main();
-module.exports = { build, buildData, unitRubric, load, COURSES, milestones, evidenceLines, EXAMPLES_RULE, PERSONAS };
+module.exports = { build, buildData, unitRubric, load, COURSES, COURSE_ROWS, milestones, evidenceLines, EXAMPLES_RULE, PERSONAS };

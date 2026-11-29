@@ -186,5 +186,9 @@ PR 3 became lesson pacing on the LessonSchedule tab (56), not the 20-unit
 guide's columns as rows: the schedule overrides that guide wherever a
 lesson is dated, and 8110 runs on the schedule.
 
+**The lesson builder (PR 4):** each course's lesson format comes from the
+course table (`lesson-nn`, 8175's; `slug`, 8177's), and the builder and
+the drafts importer pick their parsers by it. 8110 names one of the two.
+
 ## Still needed from the operator
 - **The review batch** (prompts, parts drafts, tiers), when it is ready.

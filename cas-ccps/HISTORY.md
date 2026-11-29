@@ -2393,3 +2393,13 @@ changes none of them, only dating the lessons that had none, and every
 change that moves others asks first. The older per-course columns of the
 20-unit pacing guide (31) are left as they are: the schedule overrides
 them wherever a lesson is dated, and 8110 will run on the schedule.
+
+## Phase A, PR 4: the lesson builder by format, 2026-11-29
+
+The lesson builder had a parser per course (`lesson8175`, `lesson8177`).
+They are now the two lesson formats, `lesson-nn` and `slug`, each taking
+the course code, and the builder reads every course in the course table
+with the parser its `format` names; the drafts importer makes and edits
+lesson files the same way. The operator's rule (11-29): one format for
+every course, so 8110's lessons are written in one of these two, never a
+third. The generated data is byte-identical.

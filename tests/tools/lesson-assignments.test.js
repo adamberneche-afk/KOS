@@ -143,3 +143,10 @@ test('VIDEO_LINKS.json lists every lesson whose task sends students to a video, 
   Object.keys(links).forEach((k) => links[k].forEach((v) => assert.match(v.url, /^https:\/\//)));
   assert.deepEqual([...built.waitingVideos].sort(), Object.keys(links).filter((k) => !links[k].length).sort());
 });
+
+test('every course in the course table names a lesson format the builder has', () => {
+  const { FORMATS } = require('../../tools/cas-ccps/build-lesson-assignments.js');
+  const { courses } = require('../../tools/cas-ccps/sync-course-table.js');
+  courses().forEach((c) => assert.ok(FORMATS[c.format], c.code + ': format "' + c.format + '" is one of ' + Object.keys(FORMATS).join(', ')));
+  assert.deepEqual(Object.keys(FORMATS).sort(), ['lesson-nn', 'slug']);
+});

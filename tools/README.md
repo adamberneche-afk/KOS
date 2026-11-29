@@ -300,7 +300,7 @@ dependencies, like the rest of `tools/`.
 
 - **cas-ccps:**
   - `build-unit-rubrics.js` writes `cas-ccps/curriculum/unit-rubrics/` (a Flow 1 rubric and prompt per unit and course).
-  - `build-lesson-assignments.js` turns the teacher's lesson docs (`cas-ccps/curriculum/lessons/`) into `55b_LessonAssignmentData.js` and `lessons/COMPETENCY_REVIEW.md`.
+  - `build-lesson-assignments.js` turns the teacher's lesson docs (`cas-ccps/curriculum/lessons/`) into `55b_LessonAssignmentData.js` and `lessons/COMPETENCY_REVIEW.md`, each course by the lesson format the course table names (`lesson-nn` or `slug`).
   - `check-parts-drafts.js` builds each lesson split (`lessons/PARTS.json`, or a draft in `lessons/PARTS_DRAFTS.json` before the teacher approves it) with the lesson builder and checks it, and `render-parts-drafts.js` writes the teacher's copy of every lesson in parts, `cas-ccps/curriculum/lessons/LESSON_PARTS.md`.
   - `build-script-index.js` writes `cas-ccps/docs/SCRIPT_INDEX.md`, every script with its projects, its generator and its `PURPOSE:` line; `--check` also fails on a script with no `PURPOSE:` line or a new generated file not named `*Data.js` (tested in `tests/tools/script-index.test.js`).
   - `build-zero-shot-answers.js` writes `cas-ccps/scripts/39c_ZeroShotAnswers.js` from `cas-ccps/curriculum/zero-shot/<lesson key>.txt` (each lesson's cold answer, what a chatbot writes from the student-facing prompt alone); `--check` fails if 39c is stale.
