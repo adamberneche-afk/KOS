@@ -36,8 +36,8 @@ on 2027-06-01 (ADR-010).
 
 **Status:** reconciled — the code, the docs, and the HTML client now agree.
 Every gap the docs previously described (missing server functions,
-`STUDIO_ACTIVE` turnstile gating, the shadow matrix, the daily primer, the
-auto-council trigger) has been implemented, `10_Turnstile.gs` was rebuilt
+`STUDIO_ACTIVE` turnstile gating, the shadow matrix, the daily primer) has
+been implemented, `10_Turnstile.gs` was rebuilt
 against the real schema (original archived), and all `PERSONA_*` cog
 docs are now filed under `rtp-core-router/`. A later reupload batch added
 two backported fixes, ten governance/protocol docs, and a real optional

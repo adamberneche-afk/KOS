@@ -158,9 +158,6 @@ const CFG = {
   // ── Shadow Matrix (reconciliation decision 1 / 5_Error_And_Utilities.gs) ──
   SHADOW_VERIFY_THRESHOLD: 0.75,  // confidence to mark a shadow question VERIFIED
 
-  // ── Auto-Council (reconciliation decision 1 / 6_Governance.gs) ──
-  COUNCIL_AUTO_TRIGGER_SESSIONS: 5,  // sessions between auto-council checks
-
   // ── Drive iterator loops (gas-lint's bounded-loop-convention) ──
   // A while (it.hasNext()) loop stops at this many items or this long,
   // well inside Apps Script's 6-minute ceiling, and says so in the log.
@@ -262,7 +259,7 @@ const CFG = {
   // ── Seven Bridges (SMP-002 — Say/Do Ledger kos-personal finding #1) ──
   // Real execution layer for the sequestered-review design scaffolded (but
   // never built) at deploy time — see the SMP-002 doc content below and
-  // 6_Governance.gs's compileCouncilVerdict_()/triggerSevenBridgesReview().
+  // 6_Governance.gs's compileCouncilVerdict_().
   // "Seven Bridges" names the design's target cog count, but this
   // threshold is deliberately NOT hardcoded to 7 — PERSONAS above has 6
   // real entries today (see the NAMING NOTE just above it), and the
@@ -571,6 +568,9 @@ function executeBootstrap() {
 // buildStudioInputRows too, had this stayed two lists — still running
 // after someone believed the teardown was complete. One list now; nothing
 // left to drift between the two functions that both need it.
+// Handlers whose function is gone: setupAllTriggers() and
+// teardownAllTriggers() remove a trigger left installed for one.
+const KOS_RETIRED_TRIGGER_HANDLERS = ['autoCouncilCheck'];
 const KOS_TRIGGER_HANDLERS = [
   'sensor1_scanInboundSessions',
   'runMatrixTurnstile',
@@ -581,7 +581,6 @@ const KOS_TRIGGER_HANDLERS = [
   'sweepRootForExhaust',
   'sendDailyErrorReport',
   'generateDailyPrimer',
-  'autoCouncilCheck',
   'sensor3_externalTelemetry',
   'onGovernanceEdit',
   'runRegistrarIntake',
@@ -609,7 +608,6 @@ const KOS_TRIGGER_HANDLERS = [
  *   sweepRootForExhaust           → hourly        (time-driven)
  *   sendDailyErrorReport          → daily 08:00  (time-driven)
  *   generateDailyPrimer           → daily 06:00  (time-driven) — 6_Governance.gs
- *   autoCouncilCheck              → every 2 hours (time-driven) — 6_Governance.gs
  *   sensor3_externalTelemetry     → onChange on BRAIN_TRUST_INDEX
  *   onGovernanceEdit              → onEdit on BRAIN_TRUST_INDEX — 6_Governance.gs
  *   runRegistrarIntake            → daily 01:00  (time-driven) — 11_Registrar_CogRelay.gs
@@ -632,7 +630,7 @@ function setupAllTriggers() {
   // ── Clear existing KOS triggers ────────────────────────────
   let removed = 0;
   ScriptApp.getProjectTriggers().forEach(t => {
-    if (KOS_TRIGGER_HANDLERS.includes(t.getHandlerFunction())) {
+    if (KOS_TRIGGER_HANDLERS.includes(t.getHandlerFunction()) || KOS_RETIRED_TRIGGER_HANDLERS.includes(t.getHandlerFunction())) {
       ScriptApp.deleteTrigger(t);
       removed++;
     }
@@ -706,12 +704,6 @@ function setupAllTriggers() {
   tryInstall('generateDailyPrimer', () =>
     ScriptApp.newTrigger('generateDailyPrimer')
       .timeBased().atHour(6).everyDays(1).create()
-  );
-
-  // ── Auto-Council Check — every 2 hours (6_Governance.gs) ───
-  tryInstall('autoCouncilCheck', () =>
-    ScriptApp.newTrigger('autoCouncilCheck')
-      .timeBased().everyHours(2).create()
   );
 
   // ── Registrar Intake — 01:00 (11_Registrar_CogRelay.gs) ────
@@ -814,7 +806,7 @@ function setupAllTriggers() {
 function teardownAllTriggers() {
   let count = 0;
   ScriptApp.getProjectTriggers().forEach(t => {
-    if (KOS_TRIGGER_HANDLERS.includes(t.getHandlerFunction())) {
+    if (KOS_TRIGGER_HANDLERS.includes(t.getHandlerFunction()) || KOS_RETIRED_TRIGGER_HANDLERS.includes(t.getHandlerFunction())) {
       ScriptApp.deleteTrigger(t);
       count++;
     }

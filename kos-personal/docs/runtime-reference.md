@@ -28,7 +28,6 @@ Council cog verdict        COG_VERDICT  (submitCogVerdict(), skips PENDING_FLOW/
 | `TURNSTILE_CONCURRENCY` | 1 | Max concurrent STUDIO_ACTIVE rows |
 | `TURNSTILE_STALE_MINS` | 30 | Minutes before stuck STUDIO_ACTIVE resets |
 | `SHADOW_VERIFY_THRESHOLD` | 0.75 | Confidence to mark a shadow question VERIFIED |
-| `COUNCIL_AUTO_TRIGGER_SESSIONS` | 5 | Sessions between auto-council checks |
 | `DECISION_MULTIPLIER` / `EXPLORATORY_MULTIPLIER` | 1.5 / 1.0 | Exchange-type weight in sentence-level vector aggregation |
 | `INCUBATOR_PROMOTION_THRESHOLD` | 3.0 | Cumulative score needed to promote a theme out of the Incubator |
 | `INCUBATOR_HALF_LIFE_DAYS` | 14 | Days for an untouched Incubator theme's score to halve |
@@ -49,7 +48,6 @@ Council cog verdict        COG_VERDICT  (submitCogVerdict(), skips PENDING_FLOW/
 | `sweepRootForExhaust` | Hourly | Catches CE: / KOS: docs in Drive root |
 | `sendDailyErrorReport` | Daily 08:00 | Emails ERROR_LOG digest to admin |
 | `generateDailyPrimer` | Daily 06:00 | Creates the session starter doc; rewrites `KOS_LATEST_PRIMER` and the three briefing docs |
-| `autoCouncilCheck` | Every 2 hours | Generates a Seven Bridges stimulus when the session threshold is met — the operator still fans it out |
 | `sensor3_externalTelemetry` | onChange | Watches BRAIN_TRUST_INDEX for external data |
 | `onGovernanceEdit` | onEdit | Watches Blackboard Deploy_Trigger checkbox; deploys only a row whose Status is APPROVED, one tick at a time (a paste over several boxes deploys nothing, unticks them and toasts "Tick one row at a time; nothing was deployed") |
 | `runRegistrarIntake` | Daily 01:00 | Scans 09_Unclassified_Curriculum_Drafts for new files |
@@ -72,7 +70,7 @@ items from the Apps Script editor's **Run** menu instead:
 |---|---|
 | `openWebApp` | Logs the web app's URL |
 | `buildSessionContext` | Builds the session-context paste for a new chat |
-| `generateSevenBridgesStimulus` / `sevenBridgesReview` | The Seven Bridges stimulus, and its status and verdict |
+| `sevenBridgesReview` | A review's status and verdict (reviews start in the Cog Review flow) |
 | `consolidateInferenceChunks` | Consolidates a session's inference chunks |
 | `checkOnboardingProgress`, `auditCalibrationHealth`, `verifyFidelityClause`, `checkLicenseCompliance` | Read-only checks |
 | `dumpAllPropertiesUI` | Lists the Script Properties |

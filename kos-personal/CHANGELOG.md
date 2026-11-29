@@ -6,6 +6,30 @@ This file holds the current plan of record's era; `node tools/archive/search.js 
 searches the archived ones entry by entry.
 <!-- /archive:pointer -->
 
+### The manual advisor review is retired; the panel shows the Cog Review (2026-11-29)
+
+Sprint 4.2 (UX-019; the operator: retire the manual review). Since #574 a
+review starts by itself, one Studio run per cog, when an SMP draft is
+added (`30_SmpReview.gs`). The manual start is deleted:
+`triggerSevenBridgesReview()` (one stimulus doc for the operator to paste
+into six separate conversations), the 2-hourly `autoCouncilCheck()` that
+called it every 5 sessions (and `COUNCIL_AUTO_TRIGGER_SESSIONS`), the
+spreadsheet menu's Generate Seven Bridges Stimulus, and the web app's
+Start an advisor panel review button; with their tests
+(`auto-council-check.test.js`). `setupAllTriggers()` now installs 19
+triggers, and it and `teardownAllTriggers()` remove an `autoCouncilCheck`
+trigger left installed (`KOS_RETIRED_TRIGGER_HANDLERS`).
+`SEVEN_BRIDGES_LAST_RUN` is no longer read or written.
+
+Kept, because the Cog Review uses them: `submitCogVerdict()` (and the
+web app's verdict form, now for an advisor whose run failed),
+`compileCouncilVerdict_()`'s halt rule, `getCouncilReviewStatus()`, the
+review list the panel reads, and the menu's Seven Bridges — Status &
+Verdict. The System tab's panel now shows the draft a review is about,
+its `SMP_REVIEWS` status (In review, Complete, Needs attention; halted),
+and each advisor's role from their persona doc (`smrReviewFor_`,
+`smrRoleLines_` in 30).
+
 ### Pin to Core asks what to protect; the webhook copies with its secret's place (2026-11-29)
 
 Sprint 4.3 (UX-020 items 2-3). `pinThemeToCore` always took the fact a pin

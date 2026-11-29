@@ -658,11 +658,9 @@ class FakeDriveFile {
   // doc calls setTrashed(true) rather than this mock guessing when.
   isTrashed() { return this.trashed; }
   setTrashed(trashed) { this.trashed = !!trashed; return this; }
-  // Real Apps Script API — 6_Governance.gs's triggerSevenBridgesReview()
-  // compares CURRENT_STATE's getLastUpdated() against
-  // SEVEN_BRIDGES_LAST_RUN as its stasis guard ("has anything changed
-  // since the last review?"), so a test of that flow has to be able to
-  // both read and control it.
+  // Real Apps Script API — read by kos-personal (26_WeeklyReview.gs) to tell
+  // a fresh file from a stale one, so a test has to be able to both read and
+  // control it.
   getLastUpdated() { return this.lastUpdated; }
   // Real Apps Script API — moves the file to `folder`, removing it from
   // whatever folder currently holds it. Every doc-producing function in
@@ -786,9 +784,9 @@ class FakeParagraph {
   // DocumentApp.ElementType (mocked below).
   getType() { return 'PARAGRAPH'; }
   // Real Apps Script API — chained directly off appendParagraph() by
-  // every doc-building function in kos-personal (e.g. 6_Governance.gs's
-  // triggerSevenBridgesReview() sets HEADING1/HEADING2 on its section
-  // titles and bolds the BRIDGE_FIDELITY_001 paragraph). Chainable no-ops
+  // every doc-building function in kos-personal (e.g. 30_SmpReview.gs's
+  // _smrStartReviews_() sets HEADING1/HEADING2 on its section titles).
+  // Chainable no-ops
   // returning the paragraph: no test in this repo asserts on formatting,
   // only on the resulting text, but a file that calls them has to be able
   // to run at all. Note these live on the paragraph itself — distinct

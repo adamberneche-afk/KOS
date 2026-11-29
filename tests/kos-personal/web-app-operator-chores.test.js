@@ -144,3 +144,30 @@ test('the strip is on every tab, and the Queue and System tabs carry badges', ()
   assert.ok(boot.includes("callServer('getQueueMetrics'") && boot.includes('loadCouncilPanel()'),
     'the strip is filled at load, before any tab is opened');
 });
+
+// Sprint 4.2: reviews start only in the Cog Review flow; the panel shows the
+// draft, its SMP_REVIEWS status and each advisor's role.
+test('the advisor panel shows the draft, its status and each advisor\'s role; no button starts a review', () => {
+  assert.ok(!UI.includes('id="btn-council"'), 'the manual start button is gone');
+  assert.ok(!SCRIPT.includes('triggerSevenBridgesReview'));
+  const els = { 'council-panel': { innerHTML: '', dataset: {} }, 'council-lookup': { value: '' } };
+  const ctx = {
+    document: { getElementById: (id) => els[id] || null },
+    esc: (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'),
+    _fmtSyncTime: () => 'today', safeUrl_: (u) => u, plainAdvisor: (c) => String(c).replace(/^PERSONA_/, ''),
+    _plural_: (n, one, many) => n + ' ' + (n === 1 ? one : many), _diagPanelError() {},
+  };
+  vm.runInNewContext(between(SCRIPT, 'const VERDICT_WORDS', '\n') + '\n' +
+    between(SCRIPT, '// The Cog Review\'s SMP_REVIEWS status, in words.', 'function copyCouncilId()'), ctx);
+  ctx.renderCouncilPanel({ success: true, councilId: 'SB_SMP_7_R2', isLatest: true, expected: 6,
+    received: [{ cog: 'PERSONA_MUSE', status: 'APPROVED', count: 1 }], pending: ['PERSONA_CURATOR'],
+    review: { draftId: 'SMP-NEW-RENAME', title: 'Rename <the> vectors', status: 'NEEDS_ATTENTION', halted: false },
+    roles: { PERSONA_MUSE: 'Creative Expansion Engine', PERSONA_CURATOR: 'Schema Enforcer' } });
+  const html = els['council-panel'].innerHTML;
+  assert.match(html, /SMP-NEW-RENAME: Rename &lt;the&gt; vectors/);
+  assert.match(html, /Needs attention: an advisor's run failed twice\. Record its verdict with Record a verdict/);
+  assert.match(html, /MUSE: [^<]*<div[^>]*>Creative Expansion Engine<\/div>/);
+  assert.match(html, /Still waiting on:<\/div><ul class="council-list"><li>CURATOR<div[^>]*>Schema Enforcer<\/div><\/li>/);
+  ctx.renderCouncilPanel({ success: true, none: true });
+  assert.match(els['council-panel'].innerHTML, /No panel review yet\. One starts when an SMP draft is added to SMP_DRAFTS/);
+});

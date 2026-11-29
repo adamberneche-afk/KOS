@@ -18,7 +18,7 @@
 // Loads 1_Config_And_Deploy.gs (CFG + folder-tree shape), 5_Error_And_
 // Utilities.gs (_getSystemAsset/_isWithinSystemFolderTree_), and
 // 6_Governance.gs (applyMutation itself) — same three-file combination
-// auto-council-check.test.js already uses for this project's other
+// council-review-status.test.js already uses for this project's other
 // 6_Governance.gs coverage.
 
 const test = require('node:test');

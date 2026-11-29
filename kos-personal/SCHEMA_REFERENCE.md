@@ -26,7 +26,7 @@ The central queue. Every session chunk passes through this sheet.
 |---|---|
 | `SESSION_LOG` | Session transcript submitted via web app or Sensor 1 folder-drop |
 | `EXTERNAL_DATA` | Research or context submitted via web app Research tab |
-| `COG_STIMULUS` | Council stimulus doc — **one shared document per council run**, not one per cog. Sequestration is enforced by the operator running each persona in its own separate, fresh conversation against that shared stimulus (BRIDGE_FIDELITY_001), not by minting a doc per cog. **No `.gs` writes a STAGING_PIPELINE row with this Payload_Type**: `generateSevenBridgesStimulus()` / `triggerSevenBridgesReview()` produce the Drive doc, and verdicts come back through `submitCogVerdict()`. The value is live in the Studio prompt contract (`CURATOR_PROMPT.md` §3.3) rather than in the intake pipeline |
+| `COG_STIMULUS` | Council stimulus doc — **one shared document per council run**, not one per cog. Sequestration comes from each advisor reviewing in its own Studio run (BRIDGE_FIDELITY_001), not from a doc per cog. **No `.gs` writes a STAGING_PIPELINE row with this Payload_Type**: the Cog Review (`30_SmpReview.gs`) makes the Drive doc, and verdicts come back through `submitCogVerdict()`. The value is live in the Studio prompt contract (`CURATOR_PROMPT.md` §3.3) rather than in the intake pipeline |
 | `EXTERNAL_TELEMETRY` | Data from Sensor 3 (onChange on BRAIN_TRUST_INDEX) |
 | `VECTOR_CLASSIFY` | Sentence-level vector classification, one row per part of a session (at most 8,000 characters, `LOG-xxxxxxxx_VC01of03`); the parts are aggregated into one VECTOR_MATRIX row per session (`20_VectorClassifySessions.gs`) — see STUDIO_INTEGRATION_SPEC.md's "Inference Flow — Sentence Classification" |
 
@@ -171,8 +171,7 @@ Curator chunk (`LOG-xxxxxxxx_CH01`, `_CH02`, ...). Intake writes one
 traceability row per log: `Session_UID` is the log ID, `Session_Type` is
 `SENSOR_INTAKE`, and `Session_Summary` is `N chunk(s) created (TYPE)`.
 Intake rows written before 2026-09-29 have the payload type in
-`Session_Type` and `SENSOR_INTAKE` in `Cold_Start`. `autoCouncilCheck()`
-skips intake rows and counts a log's chunks as one session.
+`Session_Type` and `SENSOR_INTAKE` in `Cold_Start`.
 
 ---
 
@@ -720,8 +719,8 @@ All keys stored via `PropertiesService.getScriptProperties()`.
 | `KOS_INCUBATOR_LAST_DECAY_MS` | When the incubator's half-life decay last ran (`4_Vector_Router.gs`) |
 | `MORAL_DEBT_VALUE`, `MORAL_DEBT_AS_OF` | The moral debt counter (SMP-019, `23_MoralDebt.gs`) and when it was last written; the primer's `Moral debt:` line decays it from there |
 | `RELATIONAL_STREAK`, `RELATIONAL_LAST`, `RELATIONAL_AS_OF` | ALIGNMENT Threshold B's streak (`23_MoralDebt.gs`): sessions in a row whose closeout said no relational check-in; the last answer (`yes`, `no` or `unknown`, never who) and when. The primer's `Relational streak:` line |
-| `SEVEN_BRIDGES_LAST_RUN` | Unix ms timestamp of the last Seven Bridges review. Serves double duty: `triggerSevenBridgesReview()`'s stasis guard (don't mint a new stimulus unless CURRENT_STATE has changed) **and** `autoCouncilCheck()`'s session-count anchor. That coupling is deliberate and load-bearing — the callee advancing this key is what stops the 2-hourly trigger from re-firing. See `6_Governance.gs`. |
-| `KOS_COUNCIL_REVIEWS` | JSON list of the last 10 advisor panel reviews started by `triggerSevenBridgesReview()`, newest first: `{councilId, docUrl, createdAt}`. Read by `getCouncilReviewForWebApp()` for the System tab's review panel and the Needs you strip. Kept by `resetProperties()`. See `6_Governance.gs`. |
+| `SEVEN_BRIDGES_LAST_RUN` | **Legacy — no longer read or written by any code.** The manual review start's guard, retired 2026-11-29 (CHANGELOG). Safe to delete. |
+| `KOS_COUNCIL_REVIEWS` | JSON list of the last 10 advisor panel reviews started by the Cog Review (`30_SmpReview.gs`), newest first: `{councilId, docUrl, createdAt}`. Read by `getCouncilReviewForWebApp()` for the System tab's review panel and the Needs you strip. Kept by `resetProperties()`. See `6_Governance.gs`. |
 | `COUNCIL_LAST_RUN` | **Legacy — no longer read or written by any code.** Was the guard for the shared-context council generator deleted in Round 14 (see `CHANGELOG.md`). An existing stored value is a harmless orphan; there is no migration. |
 | `COUNCIL_ACTIVE_ID` | **Aspirational — never read or written by any code.** Council-in-progress state is not tracked in PropertiesService; a review's identity is the `SB_<ms>` Council ID carried in its stimulus document and stamped on each `COG_REGISTRY` row. |
 | `COUNCIL_EXPECTED_VERDICTS` | **Aspirational — never read or written by any code.** No expected-count is stored; `compileCouncilVerdict_()` groups whatever verdicts have arrived for a Council ID and tests them against `CFG.COG_HALT_THRESHOLD`. |

@@ -10,7 +10,7 @@
 > Flow's Ask-a-Gem steps (the real cause of the persona-shaped output the
 > 2026-09-21 note below blames on a prompt binding), so the rebind in
 > `STUDIO_REBIND_HANDOFF.md` was never needed (that file is closed).
-> `setupAllTriggers()` installs 20 triggers (Phase 9). The operator pushes
+> `setupAllTriggers()` installs 19 triggers (Phase 9). The operator pushes
 > with `node run.js --latest` (`tools/clasp-sync/README.md`); a hand paste
 > (Phase 3) is only for an account without clasp. The two history banners
 > that stood here (2026-09-08, 2026-09-21) are in `CHANGELOG.md`, "The guides'
@@ -275,7 +275,7 @@ The daily error digest sends to the email address stored as `KOS_ADMIN_EMAIL` in
 2. Run `setupAllTriggers()` (select it from the function dropdown → click Run)
 3. Authorize any new permission prompts
 4. Go to **Triggers** (clock icon in the left sidebar)
-5. Confirm you see 20 triggers installed
+5. Confirm you see 19 triggers installed
 
 Expected trigger list:
 - sensor1_scanInboundSessions (every 5 min)
@@ -287,7 +287,6 @@ Expected trigger list:
 - sweepRootForExhaust (hourly)
 - sendDailyErrorReport (daily)
 - generateDailyPrimer (daily)
-- autoCouncilCheck (every 2 hours)
 - sensor3_externalTelemetry (onChange on BRAIN_TRUST_INDEX)
 - onGovernanceEdit (onEdit on BRAIN_TRUST_INDEX)
 - runRegistrarIntake (daily 01:00)

@@ -14,8 +14,8 @@ see the "V5.1" note below on why that's not "7 personas") — the
 prompt-level specifications each persona's own Gemini Gem was configured
 with for the real sequestered council review ("Seven Bridges," SMP-002).
 The Claude Project reads the same personas, in their notebook editions.
-`triggerSevenBridgesReview()`/`compileCouncilVerdict_()` (both in
-`kos-personal/6_Governance.gs`) and `submitCogVerdict()`
+the Cog Review (`kos-personal/30_SmpReview.gs`), `compileCouncilVerdict_()`
+(`kos-personal/6_Governance.gs`) and `submitCogVerdict()`
 (`kos-personal/2_Ingestion_Sensors.gs`) are the actual, current execution
 layer this feeds — `9_UI_Diagnostics.gs`'s `sevenBridgesReview()` is only
 the menu wrapper that compiles verdicts already submitted, not a stimulus

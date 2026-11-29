@@ -551,13 +551,11 @@ Split the session into smaller pieces before inference. The KOS `_semanticChunke
 
 > **History, not the current council.** No code writes a `COG_STIMULUS`
 > STAGING_PIPELINE row today (`SCHEMA_REFERENCE.md`). The Seven Bridges
-> review (`triggerSevenBridgesReview()`, `6_Governance.gs`) writes **one
+> review (the Cog Review, `30_SmpReview.gs`) writes **one
 > shared stimulus document** headed `[🌉 SMP-002: SEVEN BRIDGES STIMULUS]`,
-> with a Council ID, the context, the laws and review instructions, and no
-> per-cog persona block. The operator gives it to each advisor in its own
-> fresh conversation and records each verdict on the web app's Add →
-> Advisor verdict form (`submitCogVerdict()`), which writes `COG_REGISTRY`
-> directly. The per-cog document shape below is kept as the Curator
+> with a Council ID, the proposal and the SMPs in force, and no per-cog
+> persona block; each advisor reviews the draft in its own Studio run, and
+> `submitCogVerdict()` writes each verdict to `COG_REGISTRY`. The per-cog document shape below is kept as the Curator
 > prompt's `COG_STIMULUS` contract (`CURATOR_PROMPT.md` §3.3).
 
 Council stimulus documents (Payload_Type = `COG_STIMULUS`) require isolated processing. Each cog must be processed independently — the model must not be given the verdicts of other cogs as context.
