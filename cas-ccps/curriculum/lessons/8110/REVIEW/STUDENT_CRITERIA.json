@@ -36,6 +36,31 @@
     "8110-45": "I can explain how a technology affected a product's success or failure.",
     "8110-49": "I can explain how a trend affected a product's success or failure."
   },
+  "8110-economics-basics": {
+    "8110-11": "I can explain how the business cycle affects a business I know.",
+    "8110-19": "I can calculate a shortage, a surplus and revenue from a supply and demand schedule.",
+    "8110-62": "I can explain scarcity and opportunity cost with an example from my own life.",
+    "8110-67": "I can explain ownership, competition, the profit motive and risk in private enterprise.",
+    "8110-68": "I can work out profit as revenue minus costs.",
+    "8110-69": "I can use supply and demand to find a market's equilibrium price."
+  },
+  "8110-boycott-case-studies": {
+    "8110-2": "I can analyze a boycott's goal, methods and outcome and explain why it succeeded or failed.",
+    "8110-8": "I can discuss boycotts and the people in them with respect for their histories.",
+    "8110-11": "I can identify third parties a boycott helped or harmed.",
+    "8110-21": "I can read a case study closely and answer in clear sentences.",
+    "8110-65": "I can explain what buyers gain when sellers compete for them.",
+    "8110-70": "I can explain how buyers' choices and substitutes affect sellers."
+  },
+  "8110-company-valuation-journal": {
+    "8110-2": "I can explain what caused a stock's biggest price move.",
+    "8110-3": "I can keep a daily journal on my own.",
+    "8110-14": "I can make every journal entry on time.",
+    "8110-19": "I can calculate a stock's daily change in dollars and percent.",
+    "8110-64": "I can tell consumer goods and services from capital goods and services.",
+    "8110-68": "I can explain how a company makes a profit.",
+    "8110-69": "I can explain a price move with supply and demand."
+  },
   "8110-me-in-a-bag-and-personal-swot": {
     "8110-1": "I can generate original, creative ideas and solutions for marketing projects.",
     "8110-3": "I can take initiative and direct my own work to meet project milestones independently.",
@@ -79,22 +104,6 @@
     "8110-72": "I can explain the concept of a target market and how marketers segment audiences.",
     "8110-73": "I can create a detailed, realistic customer profile using demographic, geographic, and psychographic traits.",
     "8110-75": "I can explain mass marketing and identify when broad reach works better than niche targeting."
-  },
-  "8110-island-economy-and-goods-vs-services": {
-    "8110-2": "I can analyze business scenarios critically and defend practical, evidence-based solutions.",
-    "8110-10": "I can collaborate effectively with team members to achieve a shared project goal.",
-    "8110-62": "I can explain the nature of economics, including scarcity, opportunity cost, and resource allocation.",
-    "8110-63": "I can distinguish between tangible goods and intangible services with concrete examples.",
-    "8110-64": "I can distinguish between consumer goods/services and capital goods/services in a business.",
-    "8110-65": "I can explain the economic benefits of marketing, including lower prices, innovation, and job creation."
-  },
-  "8110-supply-demand-and-private-enterprise": {
-    "8110-2": "I can analyze business scenarios critically and defend practical, evidence-based solutions.",
-    "8110-19": "I can accurately apply business math to pricing, markup, sales tax, change, and profit calculations.",
-    "8110-67": "I can explain the meaning and core characteristics of the private enterprise system.",
-    "8110-68": "I can explain the concept of profit and how revenue and expenses determine business viability.",
-    "8110-69": "I can explain how supply and demand interact to create shortages, surpluses, and equilibrium prices.",
-    "8110-70": "I can explain how price and non-price competition affect both buyers and sellers."
   },
   "8110-workplace-communication-and-etiquette": {
     "8110-6": "I can resolve workplace or customer disagreements calmly and constructively.",
