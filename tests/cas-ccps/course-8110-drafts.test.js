@@ -21,6 +21,8 @@ test('24 lessons, each with a draft prompt, so none is built yet', () => {
   lessons.forEach((s) => {
     const p = fs.readFileSync(path.join(DIR, 'prompts', s + '.md'), 'utf8');
     assert.match(p, /<!-- status: draft /, s);
+    assert.doesNotMatch(p, /\*\*Part \d+:/, s + ': a part starts "Part n:" unbolded, as the builder splits parts on it');
+    assert.match(p, /^Part 1: /m, s);
     assert.doesNotMatch(p, /status:\s*approved/, s);
   });
   const built = require('../../tools/cas-ccps/build-lesson-assignments.js').build();

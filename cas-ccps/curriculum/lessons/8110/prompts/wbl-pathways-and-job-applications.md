@@ -18,11 +18,11 @@ Assignment: Marketing Career Profile, WBL Plan & Professional Job Application
 
 Complete all parts below in your CAS document.
 
-**Part 1: Marketing Career Exploration.** Research one marketing career and document its Daily Responsibilities, Education/Certifications, three Key Skills, and typical Salary Range.
+Part 1: Marketing Career Exploration. Research one marketing career and document its Daily Responsibilities, Education/Certifications, three Key Skills, and typical Salary Range.
 
-**Part 2: Virginia Work-Based Learning (WBL) Plan.** Define three WBL types, explain two major WBL benefits, and name one WBL opportunity you want to pursue.
+Part 2: Virginia Work-Based Learning (WBL) Plan. Define three WBL types, explain two major WBL benefits, and name one WBL opportunity you want to pursue.
 
-**Part 3: Complete a Polished Sample Job Application.** Fill out all fields accurately for a Part-Time Marketing & Retail Associate role (no blanks—use N/A; include two non-family references and a 2–3 sentence interest statement).
+Part 3: Complete a Polished Sample Job Application. Fill out all fields accurately for a Part-Time Marketing & Retail Associate role (no blanks—use N/A; include two non-family references and a 2–3 sentence interest statement).
 
 ## Warm-up
 

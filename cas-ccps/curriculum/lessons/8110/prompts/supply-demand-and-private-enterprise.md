@@ -19,11 +19,11 @@ Assignment: Supply, Demand Math & Private Enterprise Analysis
 
 Complete all parts below in your CAS document.
 
-**Part 1: Supply & Demand Pricing Lab (Show Your Math).** Using the weekly sneaker schedule ($80: D=150/S=90; $100: D=120/S=120; $120: D=90/S=150), state both laws, compute shortage at $80, surplus at $120, equilibrium price, and total weekly revenue at equilibrium.
+Part 1: Supply & Demand Pricing Lab (Show Your Math). Using the weekly sneaker schedule ($80: D=150/S=90; $100: D=120/S=120; $120: D=90/S=150), state both laws, compute shortage at $80, surplus at $120, equilibrium price, and total weekly revenue at equilibrium.
 
-**Part 2: Characteristics of Private Enterprise.** Explain Freedom of Ownership, Competition, Profit Motive, and Risk in 1–2 sentences each using a realistic small business.
+Part 2: Characteristics of Private Enterprise. Explain Freedom of Ownership, Competition, Profit Motive, and Risk in 1–2 sentences each using a realistic small business.
 
-**Part 3: The Power of Competition.** Give one real example each of price competition and non-price competition, and explain in 2–3 sentences how competition benefits buyers.
+Part 3: The Power of Competition. Give one real example each of price competition and non-price competition, and explain in 2–3 sentences how competition benefits buyers.
 
 ## Warm-up
 

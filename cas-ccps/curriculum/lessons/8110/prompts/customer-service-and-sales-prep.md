@@ -18,11 +18,11 @@ Assignment: Salesperson Playbook, Product Knowledge Sheet & Service Recovery Bri
 
 Complete all parts below in your CAS document.
 
-**Part 1: Importance of Selling & Salesperson Traits.** Explain why selling matters to the economy in 2–3 sentences, then list four traits of a successful salesperson with a 1-sentence reason each builds trust.
+Part 1: Importance of Selling & Salesperson Traits. Explain why selling matters to the economy in 2–3 sentences, then list four traits of a successful salesperson with a 1-sentence reason each builds trust.
 
-**Part 2: Routine Sale Product Knowledge Prep Sheet.** Choose one real retail item and document its Name & Price, three Technical Features, Warranty/Return Policy, and one Direct Competitor comparison.
+Part 2: Routine Sale Product Knowledge Prep Sheet. Choose one real retail item and document its Name & Price, three Technical Features, Warranty/Return Policy, and one Direct Competitor comparison.
 
-**Part 3: Customer Service Recovery & Respect for Diversity.** Explain how service drives repeat business, then write a 4-step LAST recovery script for an upset shopper returning a backpack with a broken zipper.
+Part 3: Customer Service Recovery & Respect for Diversity. Explain how service drives repeat business, then write a 4-step LAST recovery script for an upset shopper returning a backpack with a broken zipper.
 
 ## Warm-up
 

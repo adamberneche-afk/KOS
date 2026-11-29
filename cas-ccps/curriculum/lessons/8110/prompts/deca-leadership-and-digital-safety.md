@@ -19,11 +19,11 @@ Assignment: DECA Leadership Plan & Workplace/Digital Safety Audit
 
 Complete all parts below in your CAS document.
 
-**Part 1: DECA Mission, Benefits & Leadership.** State DECA's purpose, explain two benefits and two responsibilities of CTSO and adult professional membership, and describe a leadership role in one DECA activity.
+Part 1: DECA Mission, Benefits & Leadership. State DECA's purpose, explain two benefits and two responsibilities of CTSO and adult professional membership, and describe a leadership role in one DECA activity.
 
-**Part 2: Physical Workplace Safety Check.** Identify three physical safety hazards in a busy retail store or school shop and write the exact prevention procedure for each.
+Part 2: Physical Workplace Safety Check. Identify three physical safety hazards in a busy retail store or school shop and write the exact prevention procedure for each.
 
-**Part 3: Internet Safety, Acceptable Use & Information Security.** Identify three Internet safety or info-security risks (phishing, weak passwords, unlocked POS screens) and the exact AUP-compliant safeguard for each.
+Part 3: Internet Safety, Acceptable Use & Information Security. Identify three Internet safety or info-security risks (phishing, weak passwords, unlocked POS screens) and the exact AUP-compliant safeguard for each.
 
 ## Warm-up
 

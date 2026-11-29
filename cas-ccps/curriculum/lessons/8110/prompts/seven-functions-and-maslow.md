@@ -17,11 +17,11 @@ Assignment: The 7 Functions of Marketing & Maslow Motivation Brief
 
 Complete all parts below in your CAS document.
 
-**Part 1: Mapping All 7 Functions of Marketing.** Choose one real company and write one concrete real-world example for each of the seven functions of marketing.
+Part 1: Mapping All 7 Functions of Marketing. Choose one real company and write one concrete real-world example for each of the seven functions of marketing.
 
-**Part 2: Maslow's Hierarchy in Advertising.** Pick three levels of Maslow's Hierarchy, name a real brand targeting each level, and explain its appeal in 1–2 sentences.
+Part 2: Maslow's Hierarchy in Advertising. Pick three levels of Maslow's Hierarchy, name a real brand targeting each level, and explain its appeal in 1–2 sentences.
 
-**Part 3: Continuous Learning & Adaptability.** Pick one recent shopping trend (mobile ordering, AI recommendations, eco-packaging) and explain in 3–4 sentences how a company must adapt at least two of the 7 functions.
+Part 3: Continuous Learning & Adaptability. Pick one recent shopping trend (mobile ordering, AI recommendations, eco-packaging) and explain in 3–4 sentences how a company must adapt at least two of the 7 functions.
 
 ## Warm-up
 

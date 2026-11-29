@@ -18,11 +18,11 @@ Assignment: Phone, Virtual Meeting & Business Writing Lab
 
 Complete all parts below in your CAS document.
 
-**Part 1: Telephone & Video Conferencing Etiquette.** Write a 6-line realistic business phone script handling a caller for an unavailable manager (including five message details), plus four rules of video conferencing etiquette.
+Part 1: Telephone & Video Conferencing Etiquette. Write a 6-line realistic business phone script handling a caller for an unavailable manager (including five message details), plus four rules of video conferencing etiquette.
 
-**Part 2: Write a Professional Email.** Draft a complete, error-free email to Ms. Jordan Rivera requesting approval for a $150 Instagram ad budget for Friday's grand opening.
+Part 2: Write a Professional Email. Draft a complete, error-free email to Ms. Jordan Rivera requesting approval for a $150 Instagram ad budget for Friday's grand opening.
 
-**Part 3: Write an Internal Business Memo.** Format a complete Business Memo (TO / FROM / DATE / SUBJECT) announcing a mandatory Saturday 8:30 AM pre-shift huddle with three bulleted agenda items.
+Part 3: Write an Internal Business Memo. Format a complete Business Memo (TO / FROM / DATE / SUBJECT) announcing a mandatory Saturday 8:30 AM pre-shift huddle with three bulleted agenda items.
 
 ## Warm-up
 

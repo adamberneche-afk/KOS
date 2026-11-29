@@ -16,6 +16,11 @@
  *
  *   node tools/cas-ccps/check-parts-drafts.js [drafts.json]
  *       prints each lesson's result; exit 1 on any problem
+ *
+ * A lesson still in review (its prompt a draft, its tiers and criteria in
+ * <course>/REVIEW/, as 8110's are) is checked as if approved: for the
+ * lessons being checked only, the draft prompt reads as approved and the
+ * REVIEW files are merged into COMPETENCY_TIERS.json and STUDENT_CRITERIA.json.
  */
 
 const fs = require('fs');
@@ -32,14 +37,33 @@ function draftsIn(file) {
   return Object.fromEntries(Object.entries(all).filter(([k]) => !k.startsWith('_')));
 }
 
-/** Builds every lesson with `drafts` read as part of PARTS.json. */
+/** A drafted lesson's REVIEW file for one of the shared lesson files, or null. */
+function reviewFile(key, name) {
+  const f = path.join(LESSONS, key.split('-')[0], 'REVIEW', name);
+  return fs.existsSync(f) ? f : null;
+}
+
+/** Builds every lesson with `drafts` read as part of PARTS.json (and a lesson in review read as approved). */
 function buildWith(drafts) {
   const builder = require('./build-lesson-assignments.js');
   const real = fs.readFileSync;
+  const keys = Object.keys(drafts);
+  const prompts = keys.map((k) => path.join(LESSONS, k.split('-')[0], 'prompts', k.split('-').slice(1).join('-') + '.md'));
+  const merged = (f, name) => {
+    const out = JSON.parse(real.call(fs, f, 'utf8'));
+    keys.forEach((k) => {
+      const r = reviewFile(k, name);
+      if (r && !out[k]) { const v = JSON.parse(real.call(fs, r, 'utf8'))[k]; if (v) out[k] = v; }
+    });
+    return JSON.stringify(out);
+  };
   fs.readFileSync = function (f, ...rest) {
-    if (path.resolve(String(f)) === PARTS_FILE) {
+    const at = path.resolve(String(f));
+    if (at === PARTS_FILE) {
       return JSON.stringify(Object.assign(JSON.parse(real.call(fs, f, 'utf8')), drafts));
     }
+    if (at === path.join(LESSONS, 'COMPETENCY_TIERS.json') || at === path.join(LESSONS, 'STUDENT_CRITERIA.json')) return merged(f, path.basename(at));
+    if (prompts.indexOf(at) !== -1) return String(real.call(fs, f, 'utf8')).replace(/<!-- status: draft [^>]*-->/, '<!-- status: approved (checked as if approved) -->');
     return real.call(fs, f, ...rest);
   };
   try {

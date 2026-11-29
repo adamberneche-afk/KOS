@@ -2446,3 +2446,15 @@ its author's word, not the operator's, so they are drafts until the
 operator's review batch, and nothing builds. The draft tiers and "I can"
 criteria wait in `8110/REVIEW/`; the DECA and WBL lessons' tiers were
 rebalanced without the outside competencies, for the operator to check.
+
+## 8110's parts drafts: Unit 1, 2026-11-29
+
+The review batch's parts go through `PARTS_DRAFTS.json`, as 8175's and
+8177's did. `check-parts-drafts.js` now checks a lesson still in review as
+if approved (its draft prompt read as approved, its `REVIEW/` tiers and
+criteria merged), for the lessons it checks only, writing nothing. The
+8110 prompts bolded their part markers (`**Part 1: …**`), which the builder
+can't split on; they are now plain, as 8177's are. Unit 1's three
+lessons are drafted. The DECA lesson isn't: its Part 1 is DECA, rated
+outside CAS, so no rated competency can be its primary; it stays one
+assignment, and the operator decides whether Part 1 stays as unrated work.

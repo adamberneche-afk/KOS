@@ -18,11 +18,11 @@ Project: "Me in a Bag" Personal Brand & Personal SWOT Self-Assessment
 
 Complete all parts below in your CAS document.
 
-**Part 1: Personal SWOT Self-Assessment.** Complete all four SWOT quadrants (Strengths, Weaknesses, Opportunities, Threats) with at least two specific bullet points each.
+Part 1: Personal SWOT Self-Assessment. Complete all four SWOT quadrants (Strengths, Weaknesses, Opportunities, Threats) with at least two specific bullet points each.
 
-**Part 2: Values, Interests & Career Direction.** List your top three workplace values and two personal interests, then write 3–4 sentences connecting them to a career or school goal.
+Part 2: Values, Interests & Career Direction. List your top three workplace values and two personal interests, then write 3–4 sentences connecting them to a career or school goal.
 
-**Part 3: "Me in a Bag" Showcase Outline.** Choose three symbolic items (background/interests, key strength, future goal) with a 2-sentence talking point each plus a one-sentence Personal Brand Tagline.
+Part 3: "Me in a Bag" Showcase Outline. Choose three symbolic items (background/interests, key strength, future goal) with a 2-sentence talking point each plus a one-sentence Personal Brand Tagline.
 
 ## Warm-up
 

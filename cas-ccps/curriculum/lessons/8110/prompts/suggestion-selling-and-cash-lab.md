@@ -18,11 +18,11 @@ Assignment: Suggestion Selling, Payment Comparison & Cash Register Math Lab
 
 Complete all parts below in your CAS document.
 
-**Part 1: Helpful Suggestion Selling.** Write a polite, natural 1-sentence suggestion-selling line for three purchases: $120 white leather sneakers, a new smartphone, and a medium iced coffee.
+Part 1: Helpful Suggestion Selling. Write a polite, natural 1-sentence suggestion-selling line for three purchases: $120 white leather sneakers, a new smartphone, and a medium iced coffee.
 
-**Part 2: Comparing Payment Methods.** Compare Cash, Debit Card, Credit Card, and Mobile Wallet by listing one advantage and one drawback for each.
+Part 2: Comparing Payment Methods. Compare Cash, Debit Card, Credit Card, and Mobile Wallet by listing one advantage and one drawback for each.
 
-**Part 3: Cash Register & Count-Back Change Lab (Show Your Math).** With 6% sales tax, calculate Sales Tax, Grand Total, Change Due, and exact Count-Back Sequence for: (1) $24.00 subtotal paid with $40.00; (2) $17.50 subtotal paid with $20.00.
+Part 3: Cash Register & Count-Back Change Lab (Show Your Math). With 6% sales tax, calculate Sales Tax, Grand Total, Change Due, and exact Count-Back Sequence for: (1) $24.00 subtotal paid with $40.00; (2) $17.50 subtotal paid with $20.00.
 
 ## Warm-up
 
