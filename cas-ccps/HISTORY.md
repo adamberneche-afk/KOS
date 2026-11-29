@@ -2494,3 +2494,15 @@ product readings), the Taste Test (national brand vs. private label, with
 an allergy and food-handling note) and the Revolutionary Product
 presentation. They replace the package's product planning and branding
 lesson. Coverage of the 94 competencies rated in CAS holds.
+
+## 8110 rebuilt, Unit 4: Distribution and Promotion, 2026-11-29
+
+Four lessons from the operator's Distribution and Promotion units: Channel
+It (the course's riddle as the hook; an original reading and an original
+case, Ridge Valley Hot Sauce, in place of the two LAPs), Anatomy of an Ad
+(the six parts; the Richmond Metro Zoo ad), the Promotional Mix (a
+Virginia Fortune 500 company across the six elements the course's
+business plan uses) and the Media Plan (the concert at the Altria, kept by
+the operator's decision, with the course's checkpoints). They replace the
+package's distribution, promotional mix and digital campaign lessons.
+Coverage of the 94 competencies rated in CAS holds.
