@@ -2458,3 +2458,18 @@ can't split on; they are now plain, as 8177's are. Unit 1's three
 lessons are drafted. The DECA lesson isn't: its Part 1 is DECA, rated
 outside CAS, so no rated competency can be its primary; it stays one
 assignment, and the operator decides whether Part 1 stays as unrated work.
+
+## 8110 rebuilt, Unit 1: Value and the Functions of Marketing, 2026-11-29
+
+The first unit of 8110 written from the operator's own Marketing
+Exploration course (`meta/D20_8110_SCOPE_2026-11.md`): Value Is Personal,
+Fix These Slides, Functions of Marketing and The Failure Presentation,
+with draft prompts, tiers and "I can" criteria. They replace the package's
+two lessons on the same ground (the evolution of marketing, the seven
+functions and Maslow), whose files, tiers and parts draft are gone. The
+course's Functions case study was not copied: its source is unclear, so
+the lesson has an original case (Maya's Mighty Lunchbox) and an original
+reading in place of the LAP. Fix These Slides is the foundation 8175's
+Rule of Six challenge builds on. The pacing guide lists the new unit
+first and the package's remaining lessons after it, until each is
+replaced; coverage of the 94 competencies rated in CAS holds.

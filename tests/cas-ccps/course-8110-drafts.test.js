@@ -1,6 +1,7 @@
 'use strict';
-// 8110's lessons (D20), converted from the 8110 curriculum package into 8177's
-// format, wait for the operator's review batch: every prompt is a draft (so
+// 8110's lessons (D20): written from the operator's Marketing Exploration course
+// (meta/D20_8110_SCOPE_2026-11.md), with the package's lessons until replaced, wait
+// for the operator's review batch: every prompt is a draft (so
 // nothing builds), the order comes from its pacing guide, no lesson or draft
 // rates DECA (31-33) or WBL (35-38), and the draft tiers and criteria cover
 // exactly the lessons, within each lesson's own competencies.
@@ -16,8 +17,7 @@ const lessons = fs.readdirSync(DIR).filter((f) => /^[a-z0-9-]+\.md$/.test(f)).ma
 const comps = (slug) => fs.readFileSync(path.join(DIR, slug + '.md'), 'utf8').split('\n')
   .map((l) => /^\s*-\s*\*\*Competency\s+(\d+):\*\*/.exec(l)).filter(Boolean).map((m) => '8110-' + m[1]);
 
-test('24 lessons, each with a draft prompt, so none is built yet', () => {
-  assert.equal(lessons.length, 24);
+test('every lesson has a draft prompt, so none is built yet', () => {
   lessons.forEach((s) => {
     const p = fs.readFileSync(path.join(DIR, 'prompts', s + '.md'), 'utf8');
     assert.match(p, /<!-- status: draft /, s);
@@ -44,8 +44,7 @@ test('the pacing guide names every lesson once, in order the builder reads', () 
   const guide = fs.readFileSync(path.join(DIR, 'PACING_GUIDE.md'), 'utf8');
   const named = [...guide.matchAll(/Lesson:\*?\s*\*\*([^*]+)\*\*/g)].map((m) => m[1].toLowerCase().replace(/&/g, ' ').replace(/[^a-z0-9]+/g, '-'));
   assert.deepEqual(named.slice().sort(), lessons.slice().sort());
-  assert.equal(named[0], 'evolution-of-marketing-and-utility');
-  assert.equal(named[23], 'build-that-business-capstone');
+  assert.equal(named[0], 'value-is-personal', 'the scope map\'s order: Value Is Personal first');
 });
 
 test('the draft tiers and criteria cover exactly the lessons, within each lesson\'s competencies', () => {

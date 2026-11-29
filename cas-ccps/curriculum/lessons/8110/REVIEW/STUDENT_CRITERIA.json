@@ -1,16 +1,40 @@
 {
   "_note": "Drafts for the operator's review batch (D20): each 8110 lesson's student criteria (the \"I can\" lines), from the 8110 package (v3) with DECA 31-33 and WBL 35-38 removed (rated outside CAS). On approval they move into ../../STUDENT_CRITERIA.json, and the prompt is marked approved; nothing reads this file before then.",
-  "8110-evolution-of-marketing-and-utility": {
-    "8110-2": "I can analyze business scenarios critically and defend practical, evidence-based solutions.",
-    "8110-11": "I can connect individual marketing decisions to larger business, consumer, and economic outcomes.",
-    "8110-39": "I can define marketing accurately in plain language using a real product or service example.",
-    "8110-40": "I can identify the key stages and components of the marketing process/cycle.",
-    "8110-41": "I can explain how marketing serves the public by informing buyers and raising standards of living.",
-    "8110-42": "I can explain how marketing serves an organization by connecting offerings to customers and driving growth.",
-    "8110-47": "I can explain how the marketing concept balances customer satisfaction with business profitability.",
-    "8110-48": "I can trace the historical eras and developments that led businesses to adopt the marketing concept.",
-    "8110-65": "I can explain the economic benefits of marketing, including lower prices, innovation, and job creation.",
-    "8110-66": "I can identify and apply form, place, time, possession, and information utility to a real product."
+  "8110-value-is-personal": {
+    "8110-2": "I can explain why one product is worth more to one customer than another.",
+    "8110-11": "I can connect what one business does to what it means for customers and the economy.",
+    "8110-39": "I can define marketing in my own words as creating value for customers.",
+    "8110-41": "I can explain one way marketing helps customers and the public.",
+    "8110-42": "I can explain one way marketing helps the business that does it.",
+    "8110-47": "I can explain the marketing concept: satisfying customers while earning a profit.",
+    "8110-48": "I can explain how businesses came to put the customer first.",
+    "8110-63": "I can tell a good from a service and name the features and benefits of each.",
+    "8110-65": "I can explain one way marketing helps the economy.",
+    "8110-66": "I can name the form, place, time, possession and information utility in a real product."
+  },
+  "8110-fix-these-slides": {
+    "8110-1": "I can find creative ways to fix a slide so it explains instead of distracts.",
+    "8110-3": "I can work through every slide of a deck on my own.",
+    "8110-7": "I can present a slide clearly in under a minute without reading it.",
+    "8110-21": "I can write speaker notes that add to a slide instead of repeating it.",
+    "8110-50": "I can use presentation software to fix a slide deck's design."
+  },
+  "8110-functions-of-marketing": {
+    "8110-2": "I can explain what would happen to a business if one marketing function were skipped.",
+    "8110-10": "I can compare my work with a partner and add what I missed.",
+    "8110-40": "I can explain how the marketing functions depend on each other in one process.",
+    "8110-43": "I can sort a business's decisions into product, price, place and promotion.",
+    "8110-44": "I can name the seven functions of marketing and find each one in a real case."
+  },
+  "8110-the-failure-presentation": {
+    "8110-2": "I can draw a lesson from a failure that follows from the evidence.",
+    "8110-3": "I can research a topic on my own using more than one source.",
+    "8110-7": "I can present my findings clearly to the class.",
+    "8110-13": "I can explain how a company should have changed its plans when things changed.",
+    "8110-14": "I can plan my time to meet a project checkpoint.",
+    "8110-44": "I can explain which marketing function failed, with evidence.",
+    "8110-45": "I can explain how a technology affected a product's success or failure.",
+    "8110-49": "I can explain how a trend affected a product's success or failure."
   },
   "8110-me-in-a-bag-and-personal-swot": {
     "8110-1": "I can generate original, creative ideas and solutions for marketing projects.",
@@ -71,14 +95,6 @@
     "8110-68": "I can explain the concept of profit and how revenue and expenses determine business viability.",
     "8110-69": "I can explain how supply and demand interact to create shortages, surpluses, and equilibrium prices.",
     "8110-70": "I can explain how price and non-price competition affect both buyers and sellers."
-  },
-  "8110-seven-functions-and-maslow": {
-    "8110-10": "I can collaborate effectively with team members to achieve a shared project goal.",
-    "8110-13": "I can adapt my approach as customer habits, tools, or project requirements evolve.",
-    "8110-21": "I can read business texts carefully and write clear, organized, error-free documents.",
-    "8110-40": "I can identify the key stages and components of the marketing process/cycle.",
-    "8110-43": "I can identify and apply all four components of the marketing mix (Product, Price, Place, Promotion).",
-    "8110-44": "I can identify the core marketing functions and explain why each is essential to a business."
   },
   "8110-workplace-communication-and-etiquette": {
     "8110-6": "I can resolve workplace or customer disagreements calmly and constructively.",

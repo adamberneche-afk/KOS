@@ -1,4 +1,4 @@
-<!-- from the 8110 curriculum package (v3) pacing table, in the shape of 8177's guide (the builder orders lessons by its "Lesson:" lines); 2026-11-29 -->
+<!-- in the shape of 8177's guide (the builder orders lessons by its "Lesson:" lines). The order of meta/D20_8110_SCOPE_2026-11.md, unit by unit as each is written; the 8110 package's lessons follow until they are replaced. 2026-11-29 -->
 
 # **Master Pacing Guide: 8110 Marketing Exploration**
 
@@ -6,11 +6,23 @@
 
 ## **Quarter 1**
 
-  - **Weeks 1–5: Unit 1 — Foundations of Marketing, Ethics & DECA**
+  - **Unit 1 — Value and the Functions of Marketing**
 
 <!-- end list -->
 
-  - *Lesson:* **Evolution of Marketing and Utility**: Evolution of Marketing, the Marketing Concept & Economic Utility. 2 Class Periods; primary 8110-39, secondaries 8110-47, 8110-66.
+  - *Lesson:* **Value Is Personal**: features, benefits and utility. 2 Class Periods; primary 8110-39.
+
+  - *Lesson:* **Fix These Slides**: presenting with purpose. 2 Class Periods; primary 8110-50.
+
+  - *Lesson:* **Functions of Marketing**: the seven functions, Maya's Mighty Lunchbox. 2 Class Periods; primary 8110-44.
+
+  - *Lesson:* **The Failure Presentation**: when marketing goes wrong. 3 Class Periods; primary 8110-44.
+
+## **The 8110 package's lessons, until replaced**
+
+  - **Weeks 1–5: Unit 1 — Foundations of Marketing, Ethics & DECA**
+
+<!-- end list -->
 
   - *Lesson:* **Me in a Bag and Personal SWOT**: "Me in a Bag" Personal Branding & Personal SWOT Self-Assessment. 2 Class Periods; primary 8110-92, secondaries 8110-7, 8110-12.
 
@@ -28,8 +40,6 @@
 
   - *Lesson:* **Target Market Persona and Mass Marketing**: Market Segmentation, Target Market Personas & Mass Marketing. 2 Class Periods; primary 8110-72, secondaries 8110-73, 8110-75.
 
-## **Quarter 2**
-
   - **Weeks 10–13: Unit 3 — Economic Fundamentals & Marketing Functions**
 
 <!-- end list -->
@@ -38,8 +48,6 @@
 
   - *Lesson:* **Supply Demand and Private Enterprise**: Supply, Demand, Equilibrium Pricing & the Private Enterprise System. 2 Class Periods; primary 8110-69, secondaries 8110-67, 8110-70.
 
-  - *Lesson:* **Seven Functions and Maslow**: The 7 Functions of Marketing & Maslow's Hierarchy of Consumer Needs. 2 Class Periods; primary 8110-44, secondaries 8110-43, 8110-40.
-
   - **Weeks 14–16: Unit 4 — Workplace Communication & Business Writing**
 
 <!-- end list -->
@@ -47,8 +55,6 @@
   - *Lesson:* **Workplace Communication and Etiquette**: Workplace Communication, Active Listening, Etiquette & Overcoming Barriers. 2 Class Periods; primary 8110-51, secondaries 8110-56, 8110-58.
 
   - *Lesson:* **Phone Conferencing and Business Writing**: Telephone Etiquette, Virtual Conferencing & Professional Business Writing. 2 Class Periods; primary 8110-59, secondaries 8110-53, 8110-55.
-
-## **Quarter 3**
 
   - **Weeks 17–22: Unit 5 — Marketing Mix: Product, Price & Place**
 
@@ -67,8 +73,6 @@
   - *Lesson:* **Promotional Mix and Advertising**: The Promotional Mix, Advertising Media & AIDA Copywriting. 2 Class Periods; primary 8110-71, secondaries 8110-74, 8110-72.
 
   - *Lesson:* **Digital Marketing and Campaign Pitch**: Digital & Social Media Marketing, FTC Ethics & Integrated 4 P's Campaign Pitch. 2 Class Periods; primary 8110-45, secondaries 8110-50, 8110-74.
-
-## **Quarter 4**
 
   - **Weeks 27–29: Unit 7 — Selling, Customer Service & Cash Handling**
 
