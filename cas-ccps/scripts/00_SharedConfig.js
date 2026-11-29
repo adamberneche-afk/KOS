@@ -500,10 +500,10 @@ function warmUpCourseCode_(courseName) {
 //                        schedule, 67). Each part left out keeps its default
 //                        (Clover Hill's 2026-27 schedule, below).
 //
-// The courses come from the course table (COURSE_TABLE, below); the pacing
-// guide's per-course columns stay until Phase A moves them to rows.
+// The courses come from the course table (COURSE_TABLE, below).
 // ===== BEGIN course table: generated from cas-ccps/data/courses/courses.json by tools/cas-ccps/sync-course-table.js. Edit there, then run it. =====
 const COURSE_TABLE = [
+  {"code":"8110","word":"exploration","title":"Marketing Exploration","docTitle":"Marketing Exploration","outsideLessons":{"DECA":[31,32,33],"WBL":[35,36,37,38]},"expected":{"registry":101,"rubrics":101}},
   {"code":"8175","word":"marketing","title":"Sports Entertainment and Event Marketing","docTitle":"Sports, Entertainment, and Event Marketing","outsideLessons":{"DECA":[31,32,33],"WBL":[35,36,37,38]},"expected":{"registry":113,"rubrics":113}},
   {"code":"8177","word":"management","title":"Sports Entertainment and Event Management","docTitle":"Sports, Entertainment, and Event Management","outsideLessons":{"DECA":[31,33],"WBL":[35,36,37,38]},"expected":{"registry":108,"rubrics":108}},
 ];

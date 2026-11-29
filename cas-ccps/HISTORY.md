@@ -2414,3 +2414,19 @@ name resolves to (40's `flowCourseTitle_`, filled by 41 when it builds the
 prompt; Flow 4 reads the course from the queue row's lesson snapshot). A
 class name that resolves to no course keeps the old wording. The prompts'
 source is still the HTML spec, regenerated into 40. This ends Phase A.
+
+## 8110 joins the course table and the competency library, 2026-11-29
+
+D20 after Phase A. 8110 (Marketing Exploration) is the course table's first
+row: its word `exploration` must be tried before 8175's `marketing`, which
+"Marketing Exploration" also holds. Its 101 rubrics moved from
+`data/courses/8110/` into `CompetencyRubrics.json` and its registry rows
+into `CompetencyRegistry.csv`, the two files the Ledger imports from Drive,
+so there is one copy. `import-cartridge-rubrics.js` now merges a course
+into them, editing the rubric file's metadata as text (JSON.parse would
+reorder its "8177"-style keys) and leaving every other course's rows byte
+for byte. With no 8110 lessons yet, the Canvas cartridge builder, Covered
+So Far (76) and the assignment seeder (53) skip a course with no lessons,
+and a warm-up whose class resolves to no course falls back to the first
+course with lessons, as before. The golden snapshots changed only where
+8110 meant them to.

@@ -433,12 +433,18 @@ function manifestXml(code, courseTitle, modules, resources) {
 // Since 2026-10-07 the courses run on the teacher's own lessons
 // (cas-ccps/curriculum/lessons/), so the cartridges carry those. buildCourse
 // (the pacing-guide units) is kept for reference and its tests.
+// The courses in the course table with at least one lesson: a course whose
+// lessons aren't written yet (8110, D20) gets no cartridge.
+function withLessons(lessons) {
+  return Object.keys(rubrics.COURSES).filter((code) => (lessons.order[code] || []).length);
+}
+
 // opts.turnIn: a --turn-in selector (parseTurnIn); none builds today's cartridges.
 function build(opts) {
   const lessons = require('./build-lesson-assignments.js').build();
   const dashboardUrl = studentDashboardUrl();
   const turnIn = opts && opts.turnIn != null ? parseTurnIn(opts.turnIn, lessons) : null;
-  return Object.keys(rubrics.COURSES).map((code) => buildLessonCourse(code, lessons, dashboardUrl, turnIn));
+  return withLessons(lessons).map((code) => buildLessonCourse(code, lessons, dashboardUrl, turnIn));
 }
 
 /** The selected assignments, in teaching order: [{ code, configId, title, parts }]. */
@@ -520,7 +526,7 @@ function gasData() {
       text: assignmentXml(asgId, a.unitName, a.promptText, null, dashboardUrl, parts, { turnIn: true }) };
   }));
   const ids = {};
-  Object.keys(rubrics.COURSES).forEach((code) => {
+  withLessons(lessons).forEach((code) => {
     ids[code] = { manifest: ident(code, 'manifest'), org: ident(code, 'org'), title: code + ' ' + rubrics.COURSES[code] };
   });
   return [

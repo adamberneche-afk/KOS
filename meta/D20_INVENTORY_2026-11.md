@@ -196,5 +196,13 @@ the class name resolves to (41 fills it; the old two-course wording when
 none resolves). Phase A is done: 8110 is a row in the course table, its
 lessons in one of the two formats, its dates by pacing.
 
+**8110 in the table and the library (after Phase A):** 8110 is the course
+table's first row (word `exploration`, so "Marketing Exploration" is 8110
+and not 8175), format `slug`, DECA 31–33 and WBL 35–38 rated outside CAS,
+101/101 expected. Its 101 competencies are in `CompetencyRegistry.csv` and
+`CompetencyRubrics.json`, the files the Ledger imports. Until its lessons
+exist, a course with none gets no cartridge, no Covered So Far doc and
+nothing from the assignment seeder.
+
 ## Still needed from the operator
 - **The review batch** (prompts, parts drafts, tiers), when it is ready.

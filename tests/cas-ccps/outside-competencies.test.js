@@ -18,12 +18,16 @@ const files = (p) => require('../../tools/gas-lint/project-map.json')[p].files.m
 const TEACHER = 'teacher@ccpsnet.net';
 const AMY = 'amy@ccpsnet.net';
 
-test('the list is exactly the competencies no lesson names', () => {
+test('the list is exactly the competencies no lesson names, in each course with lessons', () => {
   const x = loadGasFiles(files('cas-ccps:student-dashboard'), ['_dashCompetencyLessons_', 'COMPETENCIES_OUTSIDE_LESSONS']).exported;
   const ids = fs.readFileSync(path.join(ROOT, 'cas-ccps/data/CompetencyRegistry.csv'), 'utf8').split('\n').slice(1)
     .map((l) => l.split(',')[0]).filter(Boolean);
-  const none = ids.filter((id) => !x._dashCompetencyLessons_(id).length).sort();
-  assert.deepEqual(Object.keys(x.COMPETENCIES_OUTSIDE_LESSONS).sort(), none);
+  // A course with no lessons yet (8110, D20) has every competency unnamed; its list is the operator's (11-29).
+  const taught = new Set(ids.filter((id) => x._dashCompetencyLessons_(id).length).map((id) => id.split('-')[0]));
+  const none = ids.filter((id) => taught.has(id.split('-')[0]) && !x._dashCompetencyLessons_(id).length).sort();
+  assert.deepEqual(Object.keys(x.COMPETENCIES_OUTSIDE_LESSONS).filter((id) => taught.has(id.split('-')[0])).sort(), none);
+  assert.deepEqual(Object.keys(x.COMPETENCIES_OUTSIDE_LESSONS).filter((id) => id.startsWith('8110-')).sort(),
+    ['8110-31', '8110-32', '8110-33', '8110-35', '8110-36', '8110-37', '8110-38']);
   Object.entries(x.COMPETENCIES_OUTSIDE_LESSONS).forEach(([id, k]) => {
     assert.ok(['DECA', 'WBL'].includes(k), id);
     assert.equal(k, Number(id.split('-')[1]) <= 33 ? 'DECA' : 'WBL', id + ': 31-33 are DECA, 35-38 work-based learning');

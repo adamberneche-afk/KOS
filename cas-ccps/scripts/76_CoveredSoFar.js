@@ -70,7 +70,9 @@ function writeCoveredSoFar_(opts) {
   const o = opts || {};
   const today = localYmd_(o.today || new Date());
   const props = PropertiesService.getScriptProperties();
-  return schoolCourseCodes_().map(function (code) {
+  // A course whose lessons aren't written yet (8110, D20) gets no doc.
+  const hasLessons = function (code) { return typeof LESSON_ORDER === "undefined" || (LESSON_ORDER[code] || []).length > 0; };
+  return schoolCourseCodes_().filter(hasLessons).map(function (code) {
     const out = { course: code, taught: 0, written: false, created: false, error: "" };
     try {
       const content = coveredSoFarContent_(code, today);

@@ -10,8 +10,13 @@
  * schema, so 32's importer reads them the same way.
  *
  *   node tools/cas-ccps/import-cartridge-rubrics.js <export.imscc> --course 8110 [--out file]
- *       writes cas-ccps/data/courses/<course>/CompetencyRubrics.json (or --out)
- *       and prints the count, the optional tasks and the paragraph-only ones
+ *       writes the course into the library CAS imports: its rubrics into
+ *       cas-ccps/data/CompetencyRubrics.json and its rows into
+ *       CompetencyRegistry.csv, replacing the course's rows there (or, with
+ *       --out, only its rubrics to that file, for review); prints the count,
+ *       the optional tasks and the paragraph-only ones
+ *   node tools/cas-ccps/import-cartridge-rubrics.js --from-json <file> --course 8110
+ *       the same, from rubrics this tool wrote with --out
  *
  * Read only from the export; nothing is fetched. Curriculum data, no student data.
  */
@@ -21,6 +26,8 @@ const path = require('path');
 const { readZip } = require('../lib/zip');
 
 const ROOT = path.join(__dirname, '..', '..');
+const LIBRARY = path.join(ROOT, 'cas-ccps', 'data', 'CompetencyRubrics.json');
+const REGISTRY = path.join(ROOT, 'cas-ccps', 'data', 'CompetencyRegistry.csv');
 const BLOCK_TAGS = ['p', 'div', 'li', 'br', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'ul', 'ol', 'tr', 'td'];
 const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“', ndash: '–', mdash: '—', hellip: '…', eacute: 'é' };
 
@@ -196,21 +203,75 @@ function rubricsFromExport(files, course) {
   return rubrics;
 }
 
+/** A JSON value as the library writes it, indented to sit at depth levels. */
+function jsonAt(value, depth) {
+  return JSON.stringify(value, null, 2).split('\n').join('\n' + '  '.repeat(depth));
+}
+
+/**
+ * The rubric library's text with one course's rows replaced by rows (added at
+ * the end) and its metadata (sources, courses, total, <course>_count,
+ * note_<course>) brought up to date. Edited as text, not re-serialized: the
+ * metadata has keys like "8177" that JSON.parse would reorder.
+ */
+function mergeLibrary(text, course, rows, source, note) {
+  const lib = JSON.parse(text);
+  const at = text.indexOf('\n  "competency_rubrics": [');
+  if (at === -1) throw new Error('no "competency_rubrics" array in the library');
+  const all = lib.competency_rubrics.filter((r) => String(r.course) !== String(course)).concat(rows);
+  let meta = text.slice(0, at);
+  const m = lib.metadata;
+  const courses = (m.courses || []).filter((c) => c !== String(course)).concat([String(course)]).sort();
+  const sources = (m.sources || []).filter((x) => x.indexOf('Course ' + course + ' ') === -1).concat([source]);
+  meta = meta.replace(/\n {4}"sources": \[[\s\S]*?\n {4}\]/, '\n    "sources": ' + jsonAt(sources, 2))
+    .replace(/\n {4}"courses": \[[\s\S]*?\n {4}\]/, '\n    "courses": ' + jsonAt(courses, 2))
+    .replace(/\n {4}"total": \d+/, '\n    "total": ' + all.length);
+  const count = '"' + course + '_count": ' + rows.length;
+  const noteLine = '"note_' + course + '": ' + JSON.stringify(note);
+  if (meta.indexOf('"' + course + '_count":') !== -1) meta = meta.replace(new RegExp('"' + course + '_count": \\d+'), count);
+  else meta = meta.replace(/(\n {4}"total": \d+,)/, '$1\n    ' + count + ',');
+  if (meta.indexOf('"note_' + course + '":') !== -1) meta = meta.replace(new RegExp('"note_' + course + '": "(?:[^"\\\\]|\\\\.)*"'), () => noteLine);
+  else meta = meta.replace(/(\n {4}"note_fixes":)/, '\n    ' + noteLine + ',$1');
+  return meta + '\n  "competency_rubrics": ' + jsonAt(all, 1) + '\n}\n';
+}
+
+/** The registry CSV's text with one course's rows replaced (added at the end). title: the course's registry subject. */
+function mergeRegistry(text, course, rows, title) {
+  const { parseCsv, writeCsv } = require('./sync-pacing-vocabulary');
+  const eol = text.indexOf('\r\n') !== -1 ? '\r\n' : '\n';
+  const table = parseCsv(text).filter((r) => r.some((c) => c.trim()));
+  const keep = table.slice(1).filter((r) => String(r[0]).split('-')[0] !== String(course));
+  const add = rows.map((r) => [r.competency_id, r.demonstration_standard, title, '9-12', r.duty_area, '', 'TRUE']);
+  return writeCsv([table[0]].concat(keep, add), eol);
+}
+
 function main() {
   const args = process.argv.slice(2);
-  const file = args.find((a) => !a.startsWith('--') && args[args.indexOf(a) - 1] !== '--course' && args[args.indexOf(a) - 1] !== '--out');
+  const flagged = ['--course', '--out', '--from-json'];
+  const file = args.find((a) => !a.startsWith('--') && flagged.indexOf(args[args.indexOf(a) - 1]) === -1);
   const course = args[args.indexOf('--course') + 1];
-  if (!file || args.indexOf('--course') === -1 || !/^\d{4}$/.test(course || '')) {
-    console.error('Usage: node tools/cas-ccps/import-cartridge-rubrics.js <export.imscc> --course 8110 [--out file]');
+  const fromJson = args.indexOf('--from-json') !== -1 ? args[args.indexOf('--from-json') + 1] : '';
+  if ((!file && !fromJson) || args.indexOf('--course') === -1 || !/^\d{4}$/.test(course || '')) {
+    console.error('Usage: node tools/cas-ccps/import-cartridge-rubrics.js <export.imscc> --course 8110 [--out file]\n' +
+      '       node tools/cas-ccps/import-cartridge-rubrics.js --from-json <file> --course 8110');
     process.exit(2);
   }
-  const files = readZip(fs.readFileSync(file));
-  const existing = JSON.parse(fs.readFileSync(path.join(ROOT, 'cas-ccps', 'data', 'CompetencyRubrics.json'), 'utf8')).competency_rubrics;
-  const rubrics = fillQuestions(rubricsFromExport(files, course), existing);
-  const out = args.indexOf('--out') !== -1 ? args[args.indexOf('--out') + 1]
-    : path.join(ROOT, 'cas-ccps', 'data', 'courses', course, 'CompetencyRubrics.json');
-  fs.mkdirSync(path.dirname(out), { recursive: true });
+  const libText = fs.readFileSync(LIBRARY, 'utf8');
+  const rubrics = fromJson
+    ? JSON.parse(fs.readFileSync(fromJson, 'utf8')).competency_rubrics.filter((r) => String(r.course) === String(course))
+    : fillQuestions(rubricsFromExport(readZip(fs.readFileSync(file)), course), JSON.parse(libText).competency_rubrics);
   const optional = rubrics.filter((r) => r.required === 'O').map((r) => r.task_number);
+  if (args.indexOf('--out') === -1) {
+    const row = require('./sync-course-table.js').courses().find((c) => c.code === String(course));
+    if (!row) throw new Error('course ' + course + ' is not in the course table (cas-ccps/data/courses/courses.json)');
+    fs.writeFileSync(LIBRARY, mergeLibrary(libText, course, rubrics, "Canvas export of the CTE Resource Center's " + course + ' course (Course ' + course + ' ' + row.title + ')',
+      rubrics.length + ' competencies (' + optional.length + ' optional) from the export, one page per task; questions the export lacks borrowed from the same VDOE task in another course (skill_questions_from)'));
+    fs.writeFileSync(REGISTRY, mergeRegistry(fs.readFileSync(REGISTRY, 'utf8'), course, rubrics, row.title));
+    console.log('Merged ' + course + ' into ' + path.relative(ROOT, LIBRARY) + ' and ' + path.relative(ROOT, REGISTRY) + ': ' + rubrics.length + ' competencies.');
+    return;
+  }
+  const out = args[args.indexOf('--out') + 1];
+  fs.mkdirSync(path.dirname(out), { recursive: true });
   fs.writeFileSync(out, JSON.stringify({
     metadata: {
       source: "Canvas export of the CTE Resource Center's " + course + ' course (tools/cas-ccps/import-cartridge-rubrics.js)',
@@ -228,4 +289,4 @@ function main() {
 
 if (require.main === module) main();
 
-module.exports = { pageLines, pageTitle, parsePage, modules, rubricsFromExport, fillQuestions, decodeEntities };
+module.exports = { pageLines, pageTitle, parsePage, modules, rubricsFromExport, fillQuestions, decodeEntities, mergeLibrary, mergeRegistry };

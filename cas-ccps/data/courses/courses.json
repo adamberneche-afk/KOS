@@ -2,6 +2,32 @@
   "_note": "The course table (D20 Phase A): one entry per course CAS teaches. 00's COURSE_TABLE block is generated from it by tools/cas-ccps/sync-course-table.js; the lesson tools read it directly. word: what names the course in a Canvas class name (the first course a name matches wins, so a course whose word another's contains comes first). format: the lesson plan format the builder reads (lesson-nn: lessons/<code>/L<NN>.md; slug: lessons/<code>/<slug>.md). outsideLessons: competencies rated outside CAS (DECA, work-based learning). expected: the registry and rubric counts 51 checks.",
   "courses": [
     {
+      "code": "8110",
+      "word": "exploration",
+      "title": "Marketing Exploration",
+      "docTitle": "Marketing Exploration",
+      "subject": "Marketing (CTE)",
+      "format": "slug",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "outsideLessons": {
+        "DECA": [
+          31,
+          32,
+          33
+        ],
+        "WBL": [
+          35,
+          36,
+          37,
+          38
+        ]
+      },
+      "expected": {
+        "registry": 101,
+        "rubrics": 101
+      }
+    },
+    {
       "code": "8175",
       "word": "marketing",
       "title": "Sports Entertainment and Event Marketing",

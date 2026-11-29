@@ -5935,6 +5935,7 @@ const LESSON_ASSIGNMENTS = {
 
 // Each course's lessons in teaching order: LessonSchedule is seeded in this order.
 const LESSON_ORDER = {
+  "8110": [],
   "8175": [
     "8175-L01",
     "8175-L02",
