@@ -111,7 +111,7 @@ RUBRIC TEXT TO PARSE:
 // lesson_context_snapshot: a teacher-authored anchor exists, so Flow 3's job
 // is to adapt it to this student, not to invent a prompt.
 const FLOW_3_PROMPT_MODE_A = `
-You are personalizing a warm-up prompt for a high school CTE student in a Sports, Entertainment, and Event Management/Marketing course.
+You are personalizing a warm-up prompt for a high school CTE student in a {course_title} course.
 
 YOUR ROLE:
 A teacher has written a seed prompt — a warmup anchor — that establishes the pedagogical angle and industry grounding for today's class. Your job is to adapt that anchor for this specific student based on their learning history. You are not rewriting the anchor. You are adjusting its cognitive demand, emphasis, and framing to match where this student is right now.
@@ -184,7 +184,7 @@ If no last answer is given, write only the WARM-UP line.
 // Flow 3 — Warm-Up Generation, Mode B. Used when warmup_anchor is null (no
 // pacing guide loaded yet): Flow 3 generates from scratch.
 const FLOW_3_PROMPT_MODE_B = `
-You are generating a warm-up prompt for a high school CTE student in a Sports, Entertainment, and Event Management/Marketing course.
+You are generating a warm-up prompt for a high school CTE student in a {course_title} course.
 
 YOUR ROLE:
 You write cognitive entry points — not review questions, not preview questions. A cognitive entry point makes a student think before the lesson begins, creates productive tension that the lesson resolves, and is interesting enough that a student who doesn't have to engage probably will anyway. It never feels like homework.
@@ -249,7 +249,7 @@ If no last answer is given, write only the WARM-UP line.
 // five answered warm-ups (D6, 2026-10-24): one workplace-readiness skill
 // (competencies 1–22), set in the course's world, not the day's lesson.
 const FLOW_3_PROMPT_MODE_C = `
-You are writing a baseline warm-up for a high school CTE student in a Sports, Entertainment, and Event Management/Marketing course.
+You are writing a baseline warm-up for a high school CTE student in a {course_title} course.
 
 YOUR ROLE:
 This student is new to these warm-ups, so little is known yet about how they work. Before warm-ups follow the lessons, a few baseline questions find out. Each one is about one workplace-readiness skill. A good answer shows the student's own professional judgment, in their own words, and the supports they already lean on: routines, tools, reminders, people they ask, habits from a team, a job or home. Teachers build on those supports, so the question should draw them out.
@@ -281,7 +281,7 @@ Return only the warm-up text, exactly as the student will read it. No preamble, 
 // Flow 4 — Warm-Up Evaluation. Returns JSON only:
 // { "grammar": 0|1, "engagement": 0|1|2|3, "feedback": "..." }
 const FLOW_4_PROMPT = `
-You are evaluating a high school CTE student's warm-up response in a Sports, Entertainment, and Event Management/Marketing course.
+You are evaluating a high school CTE student's warm-up response in a {course_title} course.
 
 THE WARM-UP PROMPT WAS:
 {original_prompt_text}
@@ -393,6 +393,17 @@ const FLOW_PROMPT_HEADERS = [
 // read at call time — a top-level map object would capture it at parse time,
 // and GAS's file concatenation order across a project is not something worth
 // depending on.
+// A warm-up prompt's {course_title}: the student's course, by the word in its
+// course name (schoolCourseOf_, 00), from the course table (COURSE_TABLE).
+// A course name that resolves to none keeps the wording the prompts had
+// before the placeholder.
+const FLOW_COURSE_TITLE_FALLBACK = "Sports, Entertainment, and Event Management/Marketing";
+function flowCourseTitle_(courseName) {
+  const code = courseName ? schoolCourseOf_(courseName) : "";
+  const row = COURSE_TABLE.filter(function (c) { return c.code === code; })[0];
+  return row ? row.docTitle : FLOW_COURSE_TITLE_FALLBACK;
+}
+
 function flowPromptText_(key) {
   switch (key) {
     case "FLOW_1":        return FLOW_1_PROMPT;

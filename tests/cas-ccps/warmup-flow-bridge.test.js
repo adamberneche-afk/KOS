@@ -33,7 +33,7 @@ const CC = path.join(__dirname, '..', '..', 'cas-ccps', 'scripts');
 const FILES = [
   path.join(CC, '00_SharedConfig.js'), path.join(CC, '00c_CentralLedgerShared.js'), path.join(CC, '00d_TeacherDashboardShared.js'), path.join(CC, '00e_StudentDashboardShared.js'), path.join(CC, '80_WarmUpPoints.js'),
   path.join(CC, '25_WarmUpWriter.js'),
-  path.join(CC, '41_WarmUpFlowBridge.js'), path.join(CC, '41c_WarmUpReadingLevel.js'),
+  path.join(CC, '40_FlowPrompts.js'), path.join(CC, '41_WarmUpFlowBridge.js'), path.join(CC, '41c_WarmUpReadingLevel.js'),
   // checkFlow2Binding reads FI, which lives in 37. Same GAS project, so it
   // is in scope in production (gas-lint Check K).
   path.join(CC, '32_CompetencyRubricImporter.js'), path.join(CC, '37_FlowInputBuilder.js'), path.join(CC, '68_LessonParts.js'), path.join(CC, '03_QueueBridge.js'),
@@ -820,7 +820,7 @@ test('harvestWarmUpFlowReturns (Flow 3): a fabricated warm-up prompt is caught b
 
 // wfbBuildFlow3Row_ reads the course code with 24's courseCodeFromName_
 // (same GAS project, gas-lint Check K).
-const PROMPT_FILES = FILES.concat([path.join(CC, '40_FlowPrompts.js'), path.join(CC, '24_WarmUpBridge.js')]);
+const PROMPT_FILES = FILES.concat([path.join(CC, '24_WarmUpBridge.js')]);
 const PROMPT_EXPOSE = EXPOSE.concat([
   'wfbPromptFor_', 'wfbBuildFlow3Row_', 'wfbBuildFlow4Row_',
   'WFB_PROMPT_VARS', 'flowPromptPlaceholders_',
@@ -881,7 +881,8 @@ test('WFB_PROMPT_VARS names only fields the Flow 3 builder actually produces', (
   const { exported } = loadWithPrompts();
   // Modes A and B come from wfbBuildFlow3Fields_, Mode C (baseline, D6) from
   // wfbBuildBaselineFields_: every placeholder is filled by one of them.
-  const fields = Object.assign({}, exported.wfbBuildFlow3Fields_({}, {}),
+  // courseTitle is derived in wfbPromptFor_ from courseName (40's flowCourseTitle_), not a sheet column.
+  const fields = Object.assign({ courseTitle: '' }, exported.wfbBuildFlow3Fields_({}, {}),
     exported.wfbBuildBaselineFields_({}, {}, 3));
   Object.keys(exported.WFB_PROMPT_VARS[3]).forEach((p) => {
     const field = exported.WFB_PROMPT_VARS[3][p];
@@ -1101,4 +1102,19 @@ test('D6: blank lines are dropped from Flow 3 prompts and filled ones kept', () 
     pacing_unit_name: '', pacing_stage: null, course_objective: '', pacing_prior_connection: '', pacing_key_vocabulary: '',
   }), {}));
   assert.ok(!/UNIT CONTEXT:/.test(noUnit), 'a block left with only its heading goes too');
+});
+
+test('the warm-up prompts name the student\'s own course from the course table, and keep the old wording when it is unknown', () => {
+  const { exported } = loadWithPrompts();
+  const first = (flow, vars) => exported.wfbPromptFor_(flow, vars).split('\n').find((l) => l.trim());
+  assert.equal(first(3, { mode: 'A', courseName: 'Period 2 Sports Marketing' }),
+    'You are personalizing a warm-up prompt for a high school CTE student in a Sports, Entertainment, and Event Marketing course.');
+  assert.equal(first(3, { mode: 'B', courseName: 'Event Management P4' }),
+    'You are generating a warm-up prompt for a high school CTE student in a Sports, Entertainment, and Event Management course.');
+  assert.equal(first(4, { courseTitle: 'Sports, Entertainment, and Event Marketing' }),
+    'You are evaluating a high school CTE student\'s warm-up response in a Sports, Entertainment, and Event Marketing course.');
+  assert.equal(first(3, { mode: 'B', courseName: 'COURSE-NAME' }),
+    'You are generating a warm-up prompt for a high school CTE student in a Sports, Entertainment, and Event Management/Marketing course.');
+  ['FLOW_3_PROMPT_MODE_A', 'FLOW_3_PROMPT_MODE_B', 'FLOW_4_PROMPT'].forEach((k) =>
+    assert.doesNotMatch(exported[k], /Event Management\/Marketing/, k + ' names no course of its own'));
 });

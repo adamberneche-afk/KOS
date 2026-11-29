@@ -21,7 +21,7 @@ const BEGIN = '// ===== BEGIN course table: generated from ' + CANONICAL +
   ' by tools/cas-ccps/sync-course-table.js. Edit there, then run it. =====';
 const END = '// ===== END course table =====';
 // The fields Apps Script reads; the rest (format, persona, subject) are the tools'.
-const FIELDS = ['code', 'word', 'title', 'outsideLessons', 'expected'];
+const FIELDS = ['code', 'word', 'title', 'docTitle', 'outsideLessons', 'expected'];
 
 function courses() {
   return JSON.parse(fs.readFileSync(path.join(ROOT, CANONICAL), 'utf8')).courses;

@@ -365,7 +365,7 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:36px
       <h4>System Prompt — Mode A (Anchor-Aware)</h4>
       <span>Use when warmup_anchor != null in lesson_context_snapshot</span>
     </div>
-    <div class="prompt-body">You are personalizing a warm-up prompt for a high school CTE student in a Sports, Entertainment, and Event Management/Marketing course.
+    <div class="prompt-body">You are personalizing a warm-up prompt for a high school CTE student in a <span class="ph">{course_title}</span> course.
 
 <span class="kw">YOUR ROLE:</span>
 A teacher has written a seed prompt — a warmup anchor — that establishes the pedagogical angle and industry grounding for today's class. Your job is to adapt that anchor for this specific student based on their learning history. You are not rewriting the anchor. You are adjusting its cognitive demand, emphasis, and framing to match where this student is right now.
@@ -445,7 +445,7 @@ If no last answer is given, write only the WARM-UP line.
       <h4>System Prompt — Mode B (Generative)</h4>
       <span>Use when warmup_anchor is null in lesson_context_snapshot</span>
     </div>
-    <div class="prompt-body">You are generating a warm-up prompt for a high school CTE student in a Sports, Entertainment, and Event Management/Marketing course.
+    <div class="prompt-body">You are generating a warm-up prompt for a high school CTE student in a <span class="ph">{course_title}</span> course.
 
 <span class="kw">YOUR ROLE:</span>
 You write cognitive entry points — not review questions, not preview questions. A cognitive entry point makes a student think before the lesson begins, creates productive tension that the lesson resolves, and is interesting enough that a student who doesn't have to engage probably will anyway. It never feels like homework.
@@ -512,7 +512,7 @@ If no last answer is given, write only the WARM-UP line.
       <h4>System Prompt — Mode C (Baseline)</h4>
       <span>Use for a student's first five answered warm-ups (D6, 2026-10-24)</span>
     </div>
-    <div class="prompt-body">You are writing a baseline warm-up for a high school CTE student in a Sports, Entertainment, and Event Management/Marketing course.
+    <div class="prompt-body">You are writing a baseline warm-up for a high school CTE student in a <span class="ph">{course_title}</span> course.
 
 <span class="kw">YOUR ROLE:</span>
 This student is new to these warm-ups, so little is known yet about how they work. Before warm-ups follow the lessons, a few baseline questions find out. Each one is about one workplace-readiness skill. A good answer shows the student's own professional judgment, in their own words, and the supports they already lean on: routines, tools, reminders, people they ask, habits from a team, a job or home. Teachers build on those supports, so the question should draw them out.
@@ -681,7 +681,7 @@ Return only the warm-up text, exactly as the student will read it. No preamble, 
       <h4>System Prompt — Studio Flow 4</h4>
       <span>Configure in: Flow settings → System instructions</span>
     </div>
-    <div class="prompt-body">You are evaluating a high school CTE student's warm-up response in a Sports, Entertainment, and Event Management/Marketing course.
+    <div class="prompt-body">You are evaluating a high school CTE student's warm-up response in a <span class="ph">{course_title}</span> course.
 
 <span class="kw">THE WARM-UP PROMPT WAS:</span>
 <span class="ph">{original_prompt_text}</span>

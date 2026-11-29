@@ -190,5 +190,11 @@ lesson is dated, and 8110 runs on the schedule.
 course table (`lesson-nn`, 8175's; `slug`, 8177's), and the builder and
 the drafts importer pick their parsers by it. 8110 names one of the two.
 
+**The prompts (PR 5):** the four warm-up prompts name the student's
+course as `{course_title}`, the course table's `docTitle` for the course
+the class name resolves to (41 fills it; the old two-course wording when
+none resolves). Phase A is done: 8110 is a row in the course table, its
+lessons in one of the two formats, its dates by pacing.
+
 ## Still needed from the operator
 - **The review batch** (prompts, parts drafts, tiers), when it is ready.

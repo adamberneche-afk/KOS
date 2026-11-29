@@ -504,8 +504,8 @@ function warmUpCourseCode_(courseName) {
 // guide's per-course columns stay until Phase A moves them to rows.
 // ===== BEGIN course table: generated from cas-ccps/data/courses/courses.json by tools/cas-ccps/sync-course-table.js. Edit there, then run it. =====
 const COURSE_TABLE = [
-  {"code":"8175","word":"marketing","title":"Sports Entertainment and Event Marketing","outsideLessons":{"DECA":[31,32,33],"WBL":[35,36,37,38]},"expected":{"registry":113,"rubrics":113}},
-  {"code":"8177","word":"management","title":"Sports Entertainment and Event Management","outsideLessons":{"DECA":[31,33],"WBL":[35,36,37,38]},"expected":{"registry":108,"rubrics":108}},
+  {"code":"8175","word":"marketing","title":"Sports Entertainment and Event Marketing","docTitle":"Sports, Entertainment, and Event Marketing","outsideLessons":{"DECA":[31,32,33],"WBL":[35,36,37,38]},"expected":{"registry":113,"rubrics":113}},
+  {"code":"8177","word":"management","title":"Sports Entertainment and Event Management","docTitle":"Sports, Entertainment, and Event Management","outsideLessons":{"DECA":[31,33],"WBL":[35,36,37,38]},"expected":{"registry":108,"rubrics":108}},
 ];
 // ===== END course table =====
 const SCHOOL_DEFAULTS = {
