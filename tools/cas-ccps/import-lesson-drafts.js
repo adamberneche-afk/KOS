@@ -29,7 +29,8 @@
  *
  * A NEW draft (phase 2) gets its lesson files made in the shape the builder
  * reads, only when they don't exist yet, so a re-run never overwrites the
- * session's hand edits: 8175, lessons/8175/L<NN>.md and prompts/L<NN>.md;
+ * session's hand edits (by the course's format in courses.json; 8175 and 8177 shown):
+ * 8175, lessons/8175/L<NN>.md and prompts/L<NN>.md;
  * 8177, lessons/8177/<slug>.md and prompts/<slug>.md (status approved, since the draft's PR is
  * merged only after the submitter accepts it). A task left to a brief is
  * written as a marked placeholder, named in the report for the session.
@@ -49,6 +50,9 @@ const TIERS_FILE = path.join(LESSONS, 'COMPETENCY_TIERS.json');
 const DATA_55B = path.join(ROOT, 'cas-ccps', 'scripts', '55b_LessonAssignmentData.js');
 const DRAFTS_GS = path.join(ROOT, 'cas-ccps', 'scripts', '65_LessonDrafts.js');
 const RUBRICS = path.join(ROOT, 'cas-ccps', 'data', 'CompetencyRubrics.json');
+// A course's row in the course table; its format picks the lesson file shapes below.
+const courseRow = (code) => require('./sync-course-table.js').courses().find((c) => c.code === String(code)) || {};
+const isLessonNn = (code) => courseRow(code).format === 'lesson-nn';
 const MAP_FILE = path.join(LESSONS, 'COMPETENCY_MAP.json');
 const PLACEHOLDER = '[TO DRAFT FROM THE BRIEF]';
 const FIELDS = ['promptText', 'warmupAnchor', 'objective', 'vocabulary', 'competencyIds', 'primary', 'secondary', 'tertiary'];
@@ -153,15 +157,15 @@ function setLabelled(text, label, body) {
 
 /** Competency lines: { ids per line, index } in the lesson's alignment section. */
 function competencyLines(lines, course) {
-  const r = sectionRange(lines, course === '8175' ? /COMPETENCY ALIGNMENT/ : /Competency Alignment/i);
+  const r = sectionRange(lines, isLessonNn(course) ? /COMPETENCY ALIGNMENT/ : /Competency Alignment/i);
   if (!r) return null;
   const out = [];
   for (let i = r.at + 1; i < r.end; i++) {
-    const m = course === '8175'
+    const m = isLessonNn(course)
       ? /^(\s*)-\s*\*\*(\d{3}):\*\*/.exec(lines[i])
       : /^(\s*)-\s*\*\*Competenc(?:y|ies)\s+([\d\s&,and]+):\*\*/i.exec(lines[i]);
     if (!m) continue;
-    const nums = course === '8175' ? [Number(m[2])] : m[2].split(/[^\d]+/).filter(Boolean).map(Number);
+    const nums = isLessonNn(course) ? [Number(m[2])] : m[2].split(/[^\d]+/).filter(Boolean).map(Number);
     out.push({ index: i, indent: m[1], ids: nums.map((n) => course + '-' + n) });
   }
   return { range: r, items: out };
@@ -197,7 +201,7 @@ function apply(d, current, fields, report) {
       const newLines = add.map((id) => {
         const n = lineNumber(id);
         const text = String(rubricText[id] || '').replace(/\.?\s*$/, '.');
-        return course === '8175'
+        return isLessonNn(course)
           ? last.indent + '- **' + n.padStart(3, '0') + ':** ' + text
           : last.indent + '- **Competency ' + n + ':** ' + text;
       });
@@ -220,9 +224,9 @@ function apply(d, current, fields, report) {
     report.applied.push(field);
   });
 
-  // Objective: 8177's first Learning Objectives line; 8175's is part of the task.
+  // Objective: the slug format's first Learning Objectives line; the lesson-nn format's is part of the task.
   if (changed('objective')) {
-    if (course === '8175') report.hand.push({ field: 'objective', why: "8175's objective is the first paragraph of the Description in " + rel(files.prompt) + '; edit it there' });
+    if (isLessonNn(course)) report.hand.push({ field: 'objective', why: course + "'s objective is the first paragraph of the Description in " + rel(files.prompt) + '; edit it there' });
     else {
       const lines = lesson.split('\n');
       const r = sectionRange(lines, /Learning Objectives/i);
@@ -277,12 +281,12 @@ function createLesson(d, f, report) {
     report.applied.push('lesson files (already made; left as edited)');
     return;
   }
-  if (course === '8175') {
+  if (isLessonNn(course)) {
     const num = d.lessonKey.split('-L')[1];
     const title = f.title.toUpperCase();
     fs.writeFileSync(files.lesson, [
       '<!-- ' + stamp(d) + '; no Drive doc yet -->',
-      '<!-- title: 8175 | TEACH | Lesson ' + num + ': ' + title + ' -->',
+      '<!-- title: ' + course + ' | TEACH | Lesson ' + num + ': ' + title + ' -->',
       '', '## LESSON ' + num + ': ' + title, '',
       '### I. COMPETENCY ALIGNMENT', '', '**Specific Competencies Covered:**', '',
       ...f.competencyIds.map((id) => '  - **' + lineNumber(id).padStart(3, '0') + ':** ' + text[id]), '',
@@ -300,12 +304,12 @@ function createLesson(d, f, report) {
     ].join('\n'));
     report.applied.push('lesson files ' + rel(files.lesson) + ', ' + rel(files.prompt));
   } else {
-    const slug = d.lessonKey.slice('8177-'.length);
+    const slug = d.lessonKey.slice(course.length + 1);
     fs.writeFileSync(files.lesson, [
       '<!-- ' + stamp(d) + '; no Drive doc yet -->',
       '<!-- title: Lesson Plan: ' + f.title + ' -->',
       '', '# **Lesson Plan: ' + f.title + '**', '',
-      '**Course:** Sports, Entertainment, and Event Management (8177)', '',
+      '**Course:** ' + courseRow(course).docTitle + ' (' + course + ')', '',
       '## **1. Lesson Overview**', '', f.activity, '',
       '## **2. VDOE Competency Alignment**', '',
       ...f.competencyIds.map((id) => '  - **Competency ' + lineNumber(id) + ':** ' + text[id]), '',
@@ -348,7 +352,7 @@ function rebuild() {
 function compare(ctx0, d, fields, report) {
   const ctx = context(); // 55b as rebuilt
   const lesson = ctx._ldLesson_(d.lessonKey);
-  if (!lesson) throw new Fatal(d.lessonKey + ' did not build: check its files against the builder (an 8177 prompt needs "status: approved").');
+  if (!lesson) throw new Fatal(d.lessonKey + ' did not build: check its files against the builder (a prompt needs "status: approved").');
   const built = lesson.current;
   const was = ctx0._ldLesson_(d.lessonKey);
   const before = d.kind === 'NEW' ? {} : Object.assign({}, was ? was.current : {}, d.original || {});
