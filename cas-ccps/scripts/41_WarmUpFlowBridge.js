@@ -780,6 +780,11 @@ function wfbBuildFlow3Row_(sheet, row, queueId, baselineN) {
   return f.archetypeCell || f.archetype;
 }
 
+// The course name in a queue row's lesson snapshot, or "".
+function wfbSnapCourseName_(row) {
+  try { return String(JSON.parse(String(row[WQ.LESSON_CTX_SNAP] || "{}")).course_name || ""); } catch (e) { return ""; }
+}
+
 function wfbBuildFlow4Row_(sheet, row, queueId, tb) {
   const docId = String(row[WQ.DOC_ID] || "").trim();
   if (!docId && !tb) {
@@ -807,21 +812,15 @@ function wfbBuildFlow4Row_(sheet, row, queueId, tb) {
     new Date(), queueId, "READY",
     originalPrompt, responseText,
     wordCountScore, Number(row[WQ.EXTRA_CREDIT] || 0), docId,
-    wfbPromptFor_(4, {
-      originalPrompt: originalPrompt,
-      responseText: responseText,
-      wordCountScore: String(wordCountScore),
-    }),
+    wfbPromptFor_(4, { originalPrompt: originalPrompt, responseText: responseText, wordCountScore: String(wordCountScore),
+      courseTitle: flowCourseTitle_(wfbSnapCourseName_(row)) }),
   ]);
   return true;
 }
 
-// Each flow's prompt placeholder -> the field that fills it.
-//
-// An explicit map, not a case conversion: substituteFlowPrompt_() only
-// upper-cases keys, and names differ beyond case (competencyTexts fills
-// {competency_texts_formatted}). A placeholder added to the spec without a
-// row here fails warmup-flow-bridge.test.js.
+// Each flow's prompt placeholder -> the field that fills it. An explicit map:
+// names differ beyond case (competencyTexts fills {competency_texts_formatted}).
+// A placeholder added to the spec without a row here fails warmup-flow-bridge.test.js.
 const WFB_PROMPT_VARS = {
   3: {
     warmup_anchor: "warmupAnchor",
@@ -831,6 +830,7 @@ const WFB_PROMPT_VARS = {
     pacing_prior_connection: "pacingPriorConnection",
     pacing_key_vocabulary: "pacingKeyVocabulary",
     course_name: "courseName",
+    course_title: "courseTitle",
     objective: "objective",
     activity: "activity",
     vocabulary: "vocabulary",
@@ -850,15 +850,14 @@ const WFB_PROMPT_VARS = {
     baseline_competency: "baselineCompetency",
     baseline_skill: "baselineSkill",
     baseline_indicators: "baselineIndicators",
-    // The student's last warm-up answer, for Flow 3's lead-in (Flow 5's job
-    // until 2026-11-01). Blank for a first warm-up or a baseline one, and
-    // then its block drops out (wfbDropBlankLines_).
+    // The student's last warm-up answer, for Flow 3's lead-in; blank for a first or baseline one (its block then drops out).
     prior_response: "priorResponse",
   },
   4: {
     original_prompt_text: "originalPrompt",
     response_text: "responseText",
     word_count_score: "wordCountScore",
+    course_title: "courseTitle",
   },
 };
 
@@ -887,7 +886,7 @@ function wfbPromptFor_(flow, vars) {
   }
   if (!template) return "";
   const map = WFB_PROMPT_VARS[flow] || {};
-  const fields = vars || {};
+  const fields = Object.assign({ courseTitle: flowCourseTitle_((vars || {}).courseName) }, vars); // derived: no sheet column
   const resolved = {};
   Object.keys(map).forEach(function (placeholder) {
     const value = fields[map[placeholder]];

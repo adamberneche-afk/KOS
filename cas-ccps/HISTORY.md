@@ -2403,3 +2403,14 @@ with the parser its `format` names; the drafts importer makes and edits
 lesson files the same way. The operator's rule (11-29): one format for
 every course, so 8110's lessons are written in one of these two, never a
 third. The generated data is byte-identical.
+
+## Phase A, PR 5: the course in the warm-up prompts, 2026-11-29
+
+The four warm-up prompts (Flow 3's modes A, B and C, and Flow 4) opened
+with "a Sports, Entertainment, and Event Management/Marketing course",
+both courses in one phrase. They now name the student's own course,
+`{course_title}`: the course table's `docTitle` for the course the class
+name resolves to (40's `flowCourseTitle_`, filled by 41 when it builds the
+prompt; Flow 4 reads the course from the queue row's lesson snapshot). A
+class name that resolves to no course keeps the old wording. The prompts'
+source is still the HTML spec, regenerated into 40. This ends Phase A.
