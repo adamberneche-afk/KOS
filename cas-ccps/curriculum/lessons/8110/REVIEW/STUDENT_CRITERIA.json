@@ -36,6 +36,11 @@
     "8110-45": "I can explain how a technology affected a product's success or failure.",
     "8110-49": "I can explain how a trend affected a product's success or failure."
   },
+  "8110-deca-leadership-and-digital-safety": {
+    "8110-16": "I can protect logins, devices, and sensitive customer or survey data responsibly.",
+    "8110-22": "I can identify physical workplace hazards and follow safe operating practices.",
+    "8110-34": "I can identify Internet safety risks and follow acceptable use standards on school and work devices."
+  },
   "8110-economics-basics": {
     "8110-11": "I can explain how the business cycle affects a business I know.",
     "8110-19": "I can calculate a shortage, a surplus and revenue from a supply and demand schedule.",
@@ -190,61 +195,32 @@
     "8110-100": "I can answer common interview questions and improve each answer from feedback.",
     "8110-101": "I can follow up after an interview."
   },
-  "8110-deca-leadership-and-digital-safety": {
-    "8110-16": "I can protect logins, devices, and sensitive customer or survey data responsibly.",
-    "8110-22": "I can identify physical workplace hazards and follow safe operating practices.",
-    "8110-34": "I can identify Internet safety risks and follow acceptable use standards on school and work devices."
+  "8110-bhm-entrepreneur": {
+    "8110-1": "I can create an original card and infographic from my research.",
+    "8110-8": "I can tell an entrepreneur's story with respect for their history.",
+    "8110-15": "I can research a person and a business using more than one source.",
+    "8110-21": "I can write a clear account of an entrepreneur's journey.",
+    "8110-49": "I can explain a trend a business started.",
+    "8110-72": "I can identify a business's target market."
   },
-  "8110-business-structures-and-pest": {
-    "8110-2": "I can analyze business scenarios critically and defend practical, evidence-based solutions.",
-    "8110-11": "I can connect individual marketing decisions to larger business, consumer, and economic outcomes.",
-    "8110-23": "I can examine how an organization plans its strategy, goals, and daily operations.",
-    "8110-24": "I can examine how management structures, roles, and decisions coordinate an organization.",
-    "8110-25": "I can examine how an organization handles budgets, revenue, costs, and financial responsibility."
-  },
-  "8110-industry-issues-and-the-sports-fan": {
-    "8110-2": "I can analyze business scenarios critically and defend practical, evidence-based solutions.",
-    "8110-26": "I can examine the technical and production skills workers need to run daily industry operations.",
-    "8110-27": "I can examine the underlying technologies that power modern marketing and industry workflows.",
-    "8110-28": "I can examine realistic labor issues in an industry and propose fair ways to address them.",
-    "8110-29": "I can examine how an organization impacts and responds to local community issues.",
-    "8110-30": "I can examine health, safety, and environmental issues facing an industry and recommend safeguards."
-  },
-  "8110-target-market-persona-and-mass-marketing": {
-    "8110-1": "I can generate original, creative ideas and solutions for marketing projects.",
-    "8110-11": "I can connect individual marketing decisions to larger business, consumer, and economic outcomes.",
-    "8110-72": "I can explain the concept of a target market and how marketers segment audiences.",
-    "8110-73": "I can create a detailed, realistic customer profile using demographic, geographic, and psychographic traits.",
-    "8110-75": "I can explain mass marketing and identify when broad reach works better than niche targeting."
-  },
-  "8110-market-research-survey-and-infographic": {
-    "8110-1": "I can generate original, creative ideas and solutions for marketing projects.",
-    "8110-2": "I can analyze business scenarios critically and defend practical, evidence-based solutions.",
-    "8110-3": "I can take initiative and direct my own work to meet project milestones independently.",
-    "8110-15": "I can locate, evaluate, and use reliable primary and secondary information ethically.",
-    "8110-16": "I can protect logins, devices, and sensitive customer or survey data responsibly.",
-    "8110-17": "I can use current digital tools and IT systems effectively to organize and share work.",
-    "8110-18": "I can select and apply occupation-specific marketing tools, software, and platforms accurately.",
-    "8110-21": "I can read business texts carefully and write clear, organized, error-free documents.",
-    "8110-45": "I can explain how digital technology transforms the speed, reach, and measurement of marketing.",
-    "8110-50": "I can use digital tools and platforms to execute real marketing tasks and analyze results."
-  },
-  "8110-build-that-business-capstone": {
-    "8110-1": "I can generate original, creative ideas and solutions for marketing projects.",
-    "8110-2": "I can analyze business scenarios critically and defend practical, evidence-based solutions.",
-    "8110-3": "I can take initiative and direct my own work to meet project milestones independently.",
-    "8110-7": "I can listen actively and speak clearly during discussions, role-plays, and presentations.",
-    "8110-10": "I can collaborate effectively with team members to achieve a shared project goal.",
-    "8110-11": "I can connect individual marketing decisions to larger business, consumer, and economic outcomes.",
-    "8110-18": "I can select and apply occupation-specific marketing tools, software, and platforms accurately.",
-    "8110-19": "I can accurately apply business math to pricing, markup, sales tax, change, and profit calculations.",
-    "8110-20": "I can maintain professional attitude, appearance, courtesy, and follow-through.",
-    "8110-21": "I can read business texts carefully and write clear, organized, error-free documents.",
-    "8110-42": "I can explain how marketing serves an organization by connecting offerings to customers and driving growth.",
-    "8110-43": "I can identify and apply all four components of the marketing mix (Product, Price, Place, Promotion).",
-    "8110-46": "I can explain the concept of branding and how brand identity builds recognition and loyalty.",
-    "8110-67": "I can explain the meaning and core characteristics of the private enterprise system.",
-    "8110-71": "I can identify the major types of promotion (advertising, PR, sales promotion, personal selling) and their benefits.",
-    "8110-73": "I can create a detailed, realistic customer profile using demographic, geographic, and psychographic traits."
+  "8110-the-business-plan": {
+    "8110-1": "I can come up with a business idea that solves a real problem.",
+    "8110-3": "I can complete a business plan section by section on my own.",
+    "8110-12": "I can present my plan professionally as a final exam.",
+    "8110-13": "I can revise my plan from my teacher's comments.",
+    "8110-17": "I can use a spreadsheet to build financial projections.",
+    "8110-18": "I can use documents and slides tools to format and present a plan.",
+    "8110-19": "I can calculate start-up costs, operating costs, cost per unit and profit.",
+    "8110-20": "I can present my business professionally.",
+    "8110-23": "I can plan a business within its industry and market.",
+    "8110-24": "I can describe how my business is organized and managed.",
+    "8110-25": "I can project my business's costs and profit responsibly.",
+    "8110-26": "I can identify the skills my workers need.",
+    "8110-27": "I can identify the technology my business depends on.",
+    "8110-28": "I can identify a labor issue my business will need to manage.",
+    "8110-29": "I can explain how my business could affect its community.",
+    "8110-30": "I can explain how my business will handle a health, safety or environmental issue.",
+    "8110-71": "I can plan each element of the promotional mix for my business.",
+    "8110-73": "I can create a profile of my target customer."
   }
 }
