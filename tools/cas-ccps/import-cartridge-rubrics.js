@@ -228,10 +228,19 @@ function mergeLibrary(text, course, rows, source, note) {
     .replace(/\n {4}"total": \d+/, '\n    "total": ' + all.length);
   const count = '"' + course + '_count": ' + rows.length;
   const noteLine = '"note_' + course + '": ' + JSON.stringify(note);
-  if (meta.indexOf('"' + course + '_count":') !== -1) meta = meta.replace(new RegExp('"' + course + '_count": \\d+'), count);
-  else meta = meta.replace(/(\n {4}"total": \d+,)/, '$1\n    ' + count + ',');
-  if (meta.indexOf('"note_' + course + '":') !== -1) meta = meta.replace(new RegExp('"note_' + course + '": "(?:[^"\\\\]|\\\\.)*"'), () => noteLine);
-  else meta = meta.replace(/(\n {4}"note_fixes":)/, '\n    ' + noteLine + ',$1');
+  // A metadata line for this course: replaced up to its trailing comma, or added before anchor.
+  const setLine = (text, key, line, anchor, after) => {
+    const at = text.indexOf('\n    "' + key + '": ');
+    if (at !== -1) {
+      const end = text.indexOf(',\n', at + 1);
+      return text.slice(0, at) + '\n    ' + line + text.slice(end);
+    }
+    const a = text.indexOf(anchor);
+    const cut = after ? text.indexOf('\n', a + 1) : a;
+    return text.slice(0, cut) + (after ? '\n    ' + line + ',' : '\n    ' + line + ',') + text.slice(cut);
+  };
+  meta = setLine(meta, course + '_count', count, '\n    "total": ', true);
+  meta = setLine(meta, 'note_' + course, noteLine, '\n    "note_fixes":', false);
   return meta + '\n  "competency_rubrics": ' + jsonAt(all, 1) + '\n}\n';
 }
 

@@ -99,3 +99,16 @@ test('merging a course replaces only its own rows and metadata, leaving the rest
   const reg = fs.readFileSync(path.join(DATA, 'CompetencyRegistry.csv'), 'utf8');
   assert.equal(imp.mergeRegistry(reg, '8110', rows, 'Marketing Exploration'), reg);
 });
+
+test('merging a new course adds its count after the total and its note before note_fixes', () => {
+  const lib = fs.readFileSync(path.join(DATA, 'CompetencyRubrics.json'), 'utf8');
+  const row = Object.assign({}, JSON.parse(lib).competency_rubrics.find((r) => r.course === '8110'), { competency_id: '9999-1', course: '9999' });
+  const out = imp.mergeLibrary(lib, '9999', [row], 'Course 9999 test', 'one made-up row');
+  const m = JSON.parse(out).metadata;
+  assert.equal(m['9999_count'], 1);
+  assert.equal(m.note_9999, 'one made-up row');
+  assert.equal(m.total, JSON.parse(lib).metadata.total + 1);
+  assert.deepEqual(m.courses, ['8110', '8175', '8177', '9999']);
+  assert.ok(out.indexOf('"total": ') < out.indexOf('"9999_count": 1') && out.indexOf('"9999_count": 1') < out.indexOf('"8110_count"'));
+  assert.ok(out.indexOf('"note_9999"') < out.indexOf('"note_fixes"'));
+});
