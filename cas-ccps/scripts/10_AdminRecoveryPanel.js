@@ -8,6 +8,8 @@
 function onOpen() {
   SpreadsheetApp.getUi()
     .createMenu("⚙️ Admin Controls")
+    .addItem("🗒 Routine Checks",                    "showRoutineChecks")
+    .addSeparator()
     .addItem("📊 Run System Health Check",            "runSystemHealthCheck")
     .addItem("🔄 Reset Stuck Pipeline Row",           "resetStuckRow")
     .addItem("📋 Re-Queue a Failed Submission",        "requeueFailedSubmission")
