@@ -1,4 +1,4 @@
-# Lesson plan sources (8175 / 8177)
+# Lesson plan sources (8175 / 8177 / 8110)
 
 Markdown copies of the teacher's lesson-plan Google Docs, first copied 2026-10-07.
 `tools/cas-ccps/build-lesson-assignments.js` turns them into assignments, and
@@ -22,6 +22,7 @@ same day.
 |---|---|---|---|
 | `8175/` | 8175 Sports & Entertainment Marketing | the folder holding its lesson docs (find it from any lesson's title; no ID here) | `L01.md`–`L36.md`, one per "8175 \| Qn \| … \| Lesson NN: …" doc (teacher instructions + Canvas student-view assignment text), `prompts/L01.md`–`L36.md` (the student side, written in the repo 2026-10-28), and `COMPETENCY_TRACKER.md` (written in the repo; no Drive copy) |
 | `8177/` | 8177 Sports, Entertainment, and Event Management | the folder holding its lesson docs (find it from any lesson's title; no ID here) | `PACING_GUIDE.md`, `COMPETENCY_TRACKER.md`, and one `<slug>.md` per "Lesson Plan: <Name>" doc |
+| `8110/` | 8110 Marketing Exploration (D20) | none yet: written in the 8110 curriculum package (v3), converted 2026-11-29 | 24 `<slug>.md` lessons in 8177's format, `PACING_GUIDE.md` in 8177's shape (it sets the lesson order), the prompts as **drafts** (nothing builds until the operator approves the review batch), and `REVIEW/`: the draft tiers and "I can" criteria, which move into `COMPETENCY_TIERS.json` and `STUDENT_CRITERIA.json` on approval. DECA (31–33) and WBL (35–38) are rated outside CAS, so no lesson lists them |
 
 Each file starts with an HTML-comment header naming its source Google Doc (by the title on the next line: since 2026-11-15 the repo keeps no Drive IDs, so the doc is found by that title), the exact
 doc title, and the copy date (a lesson written in the repo says so instead). The body below the header is the Drive export text as

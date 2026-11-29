@@ -360,7 +360,7 @@ function planSlug(text, warm) {
     const head = strip(h[1]);
     const mins = /\((\d+)\s*(?:Minutes?|mins?)\b[^)]*\)\s*$/i.exec(head);
     const name = head.replace(/\s*\([^)]*\)\s*$/, '').replace(/^[A-Z]\.\s*/, '').trim();
-    if (/^Day\s+\d+/i.test(name)) { start(name); continue; }
+    if (/^Days?\s+\d+/i.test(name)) { start(name); continue; } // "Day 2", or "Days 1–2" (8110's capstone)
     if (!mins) continue;
     if (!day) start('');
     const body = [];

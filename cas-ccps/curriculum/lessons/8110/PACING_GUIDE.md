@@ -1,0 +1,97 @@
+<!-- from the 8110 curriculum package (v3) pacing table, in the shape of 8177's guide (the builder orders lessons by its "Lesson:" lines); 2026-11-29 -->
+
+# **Master Pacing Guide: 8110 Marketing Exploration**
+
+**Duration:** 36 Weeks (Full Academic Year), 24 lessons. Competencies 31–33 (DECA) and 35–38 (work-based learning) are rated outside CAS.
+
+## **Quarter 1**
+
+  - **Weeks 1–5: Unit 1 — Foundations of Marketing, Ethics & DECA**
+
+<!-- end list -->
+
+  - *Lesson:* **Evolution of Marketing and Utility**: Evolution of Marketing, the Marketing Concept & Economic Utility. 2 Class Periods; primary 8110-39, secondaries 8110-47, 8110-66.
+
+  - *Lesson:* **Me in a Bag and Personal SWOT**: "Me in a Bag" Personal Branding & Personal SWOT Self-Assessment. 2 Class Periods; primary 8110-92, secondaries 8110-7, 8110-12.
+
+  - *Lesson:* **Professionalism and Ethics Workshop**: Workplace Professionalism, Integrity, Work Ethic & Team Norms. 2 Class Periods; primary 8110-94, secondaries 8110-4, 8110-20.
+
+  - *Lesson:* **DECA Leadership and Digital Safety**: DECA Leadership, Citizenship, Workplace Safety & Information Security. 2 Class Periods; primary 8110-34, secondaries none.
+
+  - **Weeks 6–9: Unit 2 — All Aspects of Industry & Target Markets**
+
+<!-- end list -->
+
+  - *Lesson:* **Business Structures and PEST**: All Aspects of Industry — Business Structures & PEST Analysis. 2 Class Periods; primary 8110-23, secondaries 8110-24, 8110-25.
+
+  - *Lesson:* **Industry Issues and the Sports Fan**: Industry Operations, Labor, Finance, Safety & Community Impact. 2 Class Periods; primary 8110-26, secondaries 8110-28, 8110-30.
+
+  - *Lesson:* **Target Market Persona and Mass Marketing**: Market Segmentation, Target Market Personas & Mass Marketing. 2 Class Periods; primary 8110-72, secondaries 8110-73, 8110-75.
+
+## **Quarter 2**
+
+  - **Weeks 10–13: Unit 3 — Economic Fundamentals & Marketing Functions**
+
+<!-- end list -->
+
+  - *Lesson:* **Island Economy and Goods vs Services**: "Island Economy" Simulation — Scarcity, Resources, Goods vs. Services & Systems. 2 Class Periods; primary 8110-62, secondaries 8110-63, 8110-64.
+
+  - *Lesson:* **Supply Demand and Private Enterprise**: Supply, Demand, Equilibrium Pricing & the Private Enterprise System. 2 Class Periods; primary 8110-69, secondaries 8110-67, 8110-70.
+
+  - *Lesson:* **Seven Functions and Maslow**: The 7 Functions of Marketing & Maslow's Hierarchy of Consumer Needs. 2 Class Periods; primary 8110-44, secondaries 8110-43, 8110-40.
+
+  - **Weeks 14–16: Unit 4 — Workplace Communication & Business Writing**
+
+<!-- end list -->
+
+  - *Lesson:* **Workplace Communication and Etiquette**: Workplace Communication, Active Listening, Etiquette & Overcoming Barriers. 2 Class Periods; primary 8110-51, secondaries 8110-56, 8110-58.
+
+  - *Lesson:* **Phone Conferencing and Business Writing**: Telephone Etiquette, Virtual Conferencing & Professional Business Writing. 2 Class Periods; primary 8110-59, secondaries 8110-53, 8110-55.
+
+## **Quarter 3**
+
+  - **Weeks 17–22: Unit 5 — Marketing Mix: Product, Price & Place**
+
+<!-- end list -->
+
+  - *Lesson:* **Product Planning and Branding**: Product Planning, the Product Life Cycle, Branding & Packaging. 2 Class Periods; primary 8110-46, secondaries 8110-43, 8110-91.
+
+  - *Lesson:* **Pricing Strategies and Markup**: Pricing Fundamentals, Pricing Strategies & Retail Markup/Markdown Math. 2 Class Periods; primary 8110-19, secondaries 8110-68, 8110-43.
+
+  - *Lesson:* **Channels of Distribution and Supply Chain**: Channels of Distribution, Intermediaries & Supply Chain Logistics. 2 Class Periods; primary 8110-44, secondaries 8110-43, 8110-23.
+
+  - **Weeks 23–26: Unit 6 — Promotion, Advertising & Digital Marketing**
+
+<!-- end list -->
+
+  - *Lesson:* **Promotional Mix and Advertising**: The Promotional Mix, Advertising Media & AIDA Copywriting. 2 Class Periods; primary 8110-71, secondaries 8110-74, 8110-72.
+
+  - *Lesson:* **Digital Marketing and Campaign Pitch**: Digital & Social Media Marketing, FTC Ethics & Integrated 4 P's Campaign Pitch. 2 Class Periods; primary 8110-45, secondaries 8110-50, 8110-74.
+
+## **Quarter 4**
+
+  - **Weeks 27–29: Unit 7 — Selling, Customer Service & Cash Handling**
+
+<!-- end list -->
+
+  - *Lesson:* **Customer Service and Sales Prep**: Customer Service Excellence, Salesperson Traits & Product Knowledge Prep. 2 Class Periods; primary 8110-79, secondaries 8110-76, 8110-78.
+
+  - *Lesson:* **Six Step Sales Roleplay**: The 6-Step Sales Process, Feature-Benefit Selling & Live Role-Play. 2 Class Periods; primary 8110-83, secondaries 8110-82, 8110-84.
+
+  - *Lesson:* **Suggestion Selling and Cash Lab**: Suggestion Selling, Payment Methods & Cash-Handling / Counting-Back Change Lab. 2 Class Periods; primary 8110-89, secondaries 8110-86, 8110-88.
+
+  - **Weeks 30–32: Unit 8 — Marketing Information Management & Digital Research**
+
+<!-- end list -->
+
+  - *Lesson:* **Market Research Survey and Infographic**: Digital Market Research — Survey Design, Data Privacy & Infographic Report. 2 Class Periods; primary 8110-50, secondaries 8110-15, 8110-45.
+
+  - **Weeks 33–36: Unit 9 — Work-Based Learning, Career Readiness & Capstone**
+
+<!-- end list -->
+
+  - *Lesson:* **WBL Pathways and Job Applications**: Marketing Careers, Work-Based Learning (WBL) Pathways & Job Applications. 2 Class Periods; primary 8110-90, secondaries 8110-98.
+
+  - *Lesson:* **Dream Job Resume and Mock Interview**: Dream Job Résumé, Cover Letter, Mock Interview & Thank-You Follow-Up. 2 Class Periods; primary 8110-96, secondaries 8110-97, 8110-100.
+
+  - *Lesson:* **Build That Business Capstone**: "Build That Business" Course Capstone — Full Marketing Plan & Shark-Tank Pitch. 4 Class Periods; primary 8110-43, secondaries 8110-46, 8110-71.

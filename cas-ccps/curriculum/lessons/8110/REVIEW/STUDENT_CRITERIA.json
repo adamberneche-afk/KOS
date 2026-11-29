@@ -1,0 +1,220 @@
+{
+  "_note": "Drafts for the operator's review batch (D20): each 8110 lesson's student criteria (the \"I can\" lines), from the 8110 package (v3) with DECA 31-33 and WBL 35-38 removed (rated outside CAS). On approval they move into ../../STUDENT_CRITERIA.json, and the prompt is marked approved; nothing reads this file before then.",
+  "8110-evolution-of-marketing-and-utility": {
+    "8110-2": "I can analyze business scenarios critically and defend practical, evidence-based solutions.",
+    "8110-11": "I can connect individual marketing decisions to larger business, consumer, and economic outcomes.",
+    "8110-39": "I can define marketing accurately in plain language using a real product or service example.",
+    "8110-40": "I can identify the key stages and components of the marketing process/cycle.",
+    "8110-41": "I can explain how marketing serves the public by informing buyers and raising standards of living.",
+    "8110-42": "I can explain how marketing serves an organization by connecting offerings to customers and driving growth.",
+    "8110-47": "I can explain how the marketing concept balances customer satisfaction with business profitability.",
+    "8110-48": "I can trace the historical eras and developments that led businesses to adopt the marketing concept.",
+    "8110-65": "I can explain the economic benefits of marketing, including lower prices, innovation, and job creation.",
+    "8110-66": "I can identify and apply form, place, time, possession, and information utility to a real product."
+  },
+  "8110-me-in-a-bag-and-personal-swot": {
+    "8110-1": "I can generate original, creative ideas and solutions for marketing projects.",
+    "8110-3": "I can take initiative and direct my own work to meet project milestones independently.",
+    "8110-7": "I can listen actively and speak clearly during discussions, role-plays, and presentations.",
+    "8110-8": "I can show respect for diverse perspectives, teammates, and customers in every interaction.",
+    "8110-12": "I can plan realistic academic, personal, and career steps using self-assessment tools.",
+    "8110-21": "I can read business texts carefully and write clear, organized, error-free documents.",
+    "8110-92": "I can identify my own personal interests, personality traits, and strengths for career planning."
+  },
+  "8110-professionalism-and-ethics-workshop": {
+    "8110-4": "I can make honest, principled decisions in workplace and marketing scenarios.",
+    "8110-5": "I can demonstrate dependability, effort, and accountability across class and team tasks.",
+    "8110-10": "I can collaborate effectively with team members to achieve a shared project goal.",
+    "8110-14": "I can manage my time, tasks, and resources efficiently to meet deadlines.",
+    "8110-20": "I can maintain professional attitude, appearance, courtesy, and follow-through.",
+    "8110-94": "I can identify ethical work behaviors and explain how integrity protects workplace trust."
+  },
+  "8110-deca-leadership-and-digital-safety": {
+    "8110-16": "I can protect logins, devices, and sensitive customer or survey data responsibly.",
+    "8110-22": "I can identify physical workplace hazards and follow safe operating practices.",
+    "8110-34": "I can identify Internet safety risks and follow acceptable use standards on school and work devices."
+  },
+  "8110-business-structures-and-pest": {
+    "8110-2": "I can analyze business scenarios critically and defend practical, evidence-based solutions.",
+    "8110-11": "I can connect individual marketing decisions to larger business, consumer, and economic outcomes.",
+    "8110-23": "I can examine how an organization plans its strategy, goals, and daily operations.",
+    "8110-24": "I can examine how management structures, roles, and decisions coordinate an organization.",
+    "8110-25": "I can examine how an organization handles budgets, revenue, costs, and financial responsibility."
+  },
+  "8110-industry-issues-and-the-sports-fan": {
+    "8110-2": "I can analyze business scenarios critically and defend practical, evidence-based solutions.",
+    "8110-26": "I can examine the technical and production skills workers need to run daily industry operations.",
+    "8110-27": "I can examine the underlying technologies that power modern marketing and industry workflows.",
+    "8110-28": "I can examine realistic labor issues in an industry and propose fair ways to address them.",
+    "8110-29": "I can examine how an organization impacts and responds to local community issues.",
+    "8110-30": "I can examine health, safety, and environmental issues facing an industry and recommend safeguards."
+  },
+  "8110-target-market-persona-and-mass-marketing": {
+    "8110-1": "I can generate original, creative ideas and solutions for marketing projects.",
+    "8110-11": "I can connect individual marketing decisions to larger business, consumer, and economic outcomes.",
+    "8110-72": "I can explain the concept of a target market and how marketers segment audiences.",
+    "8110-73": "I can create a detailed, realistic customer profile using demographic, geographic, and psychographic traits.",
+    "8110-75": "I can explain mass marketing and identify when broad reach works better than niche targeting."
+  },
+  "8110-island-economy-and-goods-vs-services": {
+    "8110-2": "I can analyze business scenarios critically and defend practical, evidence-based solutions.",
+    "8110-10": "I can collaborate effectively with team members to achieve a shared project goal.",
+    "8110-62": "I can explain the nature of economics, including scarcity, opportunity cost, and resource allocation.",
+    "8110-63": "I can distinguish between tangible goods and intangible services with concrete examples.",
+    "8110-64": "I can distinguish between consumer goods/services and capital goods/services in a business.",
+    "8110-65": "I can explain the economic benefits of marketing, including lower prices, innovation, and job creation."
+  },
+  "8110-supply-demand-and-private-enterprise": {
+    "8110-2": "I can analyze business scenarios critically and defend practical, evidence-based solutions.",
+    "8110-19": "I can accurately apply business math to pricing, markup, sales tax, change, and profit calculations.",
+    "8110-67": "I can explain the meaning and core characteristics of the private enterprise system.",
+    "8110-68": "I can explain the concept of profit and how revenue and expenses determine business viability.",
+    "8110-69": "I can explain how supply and demand interact to create shortages, surpluses, and equilibrium prices.",
+    "8110-70": "I can explain how price and non-price competition affect both buyers and sellers."
+  },
+  "8110-seven-functions-and-maslow": {
+    "8110-10": "I can collaborate effectively with team members to achieve a shared project goal.",
+    "8110-13": "I can adapt my approach as customer habits, tools, or project requirements evolve.",
+    "8110-21": "I can read business texts carefully and write clear, organized, error-free documents.",
+    "8110-40": "I can identify the key stages and components of the marketing process/cycle.",
+    "8110-43": "I can identify and apply all four components of the marketing mix (Product, Price, Place, Promotion).",
+    "8110-44": "I can identify the core marketing functions and explain why each is essential to a business."
+  },
+  "8110-workplace-communication-and-etiquette": {
+    "8110-6": "I can resolve workplace or customer disagreements calmly and constructively.",
+    "8110-7": "I can listen actively and speak clearly during discussions, role-plays, and presentations.",
+    "8110-20": "I can maintain professional attitude, appearance, courtesy, and follow-through.",
+    "8110-51": "I can identify the core elements of effective workplace communication (sender, message, channel, receiver, feedback).",
+    "8110-52": "I can address coworkers, supervisors, and customers in a respectful, professional manner.",
+    "8110-56": "I can explain how nonverbal cues like eye contact, posture, and tone affect workplace interactions.",
+    "8110-57": "I can explain the importance of mobile technology etiquette in professional settings.",
+    "8110-58": "I can explain essential rules of netiquette and professionalism in any online environment.",
+    "8110-61": "I can explain constructive criticism and give or receive workplace feedback professionally."
+  },
+  "8110-phone-conferencing-and-business-writing": {
+    "8110-7": "I can listen actively and speak clearly during discussions, role-plays, and presentations.",
+    "8110-20": "I can maintain professional attitude, appearance, courtesy, and follow-through.",
+    "8110-21": "I can read business texts carefully and write clear, organized, error-free documents.",
+    "8110-53": "I can demonstrate professional handling of incoming and outgoing business telephone calls.",
+    "8110-54": "I can listen accurately and transcribe a complete, clear phone or spoken workplace message.",
+    "8110-55": "I can demonstrate professional camera, audio, etiquette, and focus habits during teleconferencing/web conferencing.",
+    "8110-59": "I can compose a clear, courteous, properly formatted professional email message.",
+    "8110-60": "I can identify and apply the elements of clear, concise, error-free business writing."
+  },
+  "8110-product-planning-and-branding": {
+    "8110-1": "I can generate original, creative ideas and solutions for marketing projects.",
+    "8110-2": "I can analyze business scenarios critically and defend practical, evidence-based solutions.",
+    "8110-43": "I can identify and apply all four components of the marketing mix (Product, Price, Place, Promotion).",
+    "8110-46": "I can explain the concept of branding and how brand identity builds recognition and loyalty.",
+    "8110-91": "I can identify representative products and services across different marketing sectors."
+  },
+  "8110-pricing-strategies-and-markup": {
+    "8110-2": "I can analyze business scenarios critically and defend practical, evidence-based solutions.",
+    "8110-19": "I can accurately apply business math to pricing, markup, sales tax, change, and profit calculations.",
+    "8110-43": "I can identify and apply all four components of the marketing mix (Product, Price, Place, Promotion).",
+    "8110-68": "I can explain the concept of profit and how revenue and expenses determine business viability.",
+    "8110-69": "I can explain how supply and demand interact to create shortages, surpluses, and equilibrium prices."
+  },
+  "8110-channels-of-distribution-and-supply-chain": {
+    "8110-2": "I can analyze business scenarios critically and defend practical, evidence-based solutions.",
+    "8110-10": "I can collaborate effectively with team members to achieve a shared project goal.",
+    "8110-23": "I can examine how an organization plans its strategy, goals, and daily operations.",
+    "8110-43": "I can identify and apply all four components of the marketing mix (Product, Price, Place, Promotion).",
+    "8110-44": "I can identify the core marketing functions and explain why each is essential to a business."
+  },
+  "8110-promotional-mix-and-advertising": {
+    "8110-1": "I can generate original, creative ideas and solutions for marketing projects.",
+    "8110-21": "I can read business texts carefully and write clear, organized, error-free documents.",
+    "8110-71": "I can identify the major types of promotion (advertising, PR, sales promotion, personal selling) and their benefits.",
+    "8110-72": "I can explain the concept of a target market and how marketers segment audiences.",
+    "8110-74": "I can select and justify promotional methods tailored to a specific target market."
+  },
+  "8110-digital-marketing-and-campaign-pitch": {
+    "8110-1": "I can generate original, creative ideas and solutions for marketing projects.",
+    "8110-7": "I can listen actively and speak clearly during discussions, role-plays, and presentations.",
+    "8110-18": "I can select and apply occupation-specific marketing tools, software, and platforms accurately.",
+    "8110-45": "I can explain how digital technology transforms the speed, reach, and measurement of marketing.",
+    "8110-49": "I can identify current marketing trends and explain how brands use them to reach audiences.",
+    "8110-50": "I can use digital tools and platforms to execute real marketing tasks and analyze results.",
+    "8110-74": "I can select and justify promotional methods tailored to a specific target market."
+  },
+  "8110-customer-service-and-sales-prep": {
+    "8110-6": "I can resolve workplace or customer disagreements calmly and constructively.",
+    "8110-8": "I can show respect for diverse perspectives, teammates, and customers in every interaction.",
+    "8110-9": "I can deliver courteous, helpful customer service that builds trust and loyalty.",
+    "8110-76": "I can explain the personal and professional traits of an effective, ethical salesperson.",
+    "8110-77": "I can explain the importance of selling to businesses, customers, and the broader economy.",
+    "8110-78": "I can analyze the product/service knowledge needed to answer customer questions in a routine sale.",
+    "8110-79": "I can explain the concept of customer service and how it drives repeat business and loyalty."
+  },
+  "8110-six-step-sales-roleplay": {
+    "8110-7": "I can listen actively and speak clearly during discussions, role-plays, and presentations.",
+    "8110-9": "I can deliver courteous, helpful customer service that builds trust and loyalty.",
+    "8110-80": "I can prepare product facts, displays, and store readiness during the pre-approach before greeting customers.",
+    "8110-81": "I can approach a customer naturally using an appropriate greeting, service, or merchandise opening.",
+    "8110-82": "I can ask open-ended questions and listen closely to determine a customer's wants and needs.",
+    "8110-83": "I can present product or service features clearly as meaningful customer benefits.",
+    "8110-84": "I can address and overcome common customer objections calmly using honest proof.",
+    "8110-85": "I can recognize buying signals and close a sale smoothly using an appropriate closing technique.",
+    "8110-87": "I can apply post-sale follow-up and relationship-building strategies to retain customers."
+  },
+  "8110-suggestion-selling-and-cash-lab": {
+    "8110-9": "I can deliver courteous, helpful customer service that builds trust and loyalty.",
+    "8110-19": "I can accurately apply business math to pricing, markup, sales tax, change, and profit calculations.",
+    "8110-86": "I can use suggestion selling to recommend helpful related items or upgrades that fit the customer's purchase.",
+    "8110-88": "I can identify and compare cash, debit, credit, and digital payment methods.",
+    "8110-89": "I can process a cash purchase accurately and count back exact change to the customer."
+  },
+  "8110-market-research-survey-and-infographic": {
+    "8110-1": "I can generate original, creative ideas and solutions for marketing projects.",
+    "8110-2": "I can analyze business scenarios critically and defend practical, evidence-based solutions.",
+    "8110-3": "I can take initiative and direct my own work to meet project milestones independently.",
+    "8110-15": "I can locate, evaluate, and use reliable primary and secondary information ethically.",
+    "8110-16": "I can protect logins, devices, and sensitive customer or survey data responsibly.",
+    "8110-17": "I can use current digital tools and IT systems effectively to organize and share work.",
+    "8110-18": "I can select and apply occupation-specific marketing tools, software, and platforms accurately.",
+    "8110-21": "I can read business texts carefully and write clear, organized, error-free documents.",
+    "8110-45": "I can explain how digital technology transforms the speed, reach, and measurement of marketing.",
+    "8110-50": "I can use digital tools and platforms to execute real marketing tasks and analyze results."
+  },
+  "8110-wbl-pathways-and-job-applications": {
+    "8110-3": "I can take initiative and direct my own work to meet project milestones independently.",
+    "8110-12": "I can plan realistic academic, personal, and career steps using self-assessment tools.",
+    "8110-21": "I can read business texts carefully and write clear, organized, error-free documents.",
+    "8110-90": "I can identify diverse career opportunities and pathways across the marketing industry.",
+    "8110-93": "I can analyze possible marketing career choices based on duties, education, outlook, and personal fit.",
+    "8110-95": "I can identify reliable job search resources such as job boards, networking, and company career sites.",
+    "8110-98": "I can complete a job application accurately, neatly, and completely with appropriate references."
+  },
+  "8110-dream-job-resume-and-mock-interview": {
+    "8110-4": "I can make honest, principled decisions in workplace and marketing scenarios.",
+    "8110-5": "I can demonstrate dependability, effort, and accountability across class and team tasks.",
+    "8110-7": "I can listen actively and speak clearly during discussions, role-plays, and presentations.",
+    "8110-12": "I can plan realistic academic, personal, and career steps using self-assessment tools.",
+    "8110-20": "I can maintain professional attitude, appearance, courtesy, and follow-through.",
+    "8110-21": "I can read business texts carefully and write clear, organized, error-free documents.",
+    "8110-96": "I can develop a clean, well-organized résumé using strong action verbs and truthful details.",
+    "8110-97": "I can develop a tailored, persuasive cover letter that connects my skills to a specific role.",
+    "8110-99": "I can identify the key preparation, communication, and etiquette traits of successful interviews.",
+    "8110-100": "I can participate in a mock employment interview with poise, clear examples, and thoughtful questions.",
+    "8110-101": "I can complete a timely, courteous post-interview follow-up message to reinforce my candidacy."
+  },
+  "8110-build-that-business-capstone": {
+    "8110-1": "I can generate original, creative ideas and solutions for marketing projects.",
+    "8110-2": "I can analyze business scenarios critically and defend practical, evidence-based solutions.",
+    "8110-3": "I can take initiative and direct my own work to meet project milestones independently.",
+    "8110-7": "I can listen actively and speak clearly during discussions, role-plays, and presentations.",
+    "8110-10": "I can collaborate effectively with team members to achieve a shared project goal.",
+    "8110-11": "I can connect individual marketing decisions to larger business, consumer, and economic outcomes.",
+    "8110-18": "I can select and apply occupation-specific marketing tools, software, and platforms accurately.",
+    "8110-19": "I can accurately apply business math to pricing, markup, sales tax, change, and profit calculations.",
+    "8110-20": "I can maintain professional attitude, appearance, courtesy, and follow-through.",
+    "8110-21": "I can read business texts carefully and write clear, organized, error-free documents.",
+    "8110-42": "I can explain how marketing serves an organization by connecting offerings to customers and driving growth.",
+    "8110-43": "I can identify and apply all four components of the marketing mix (Product, Price, Place, Promotion).",
+    "8110-46": "I can explain the concept of branding and how brand identity builds recognition and loyalty.",
+    "8110-67": "I can explain the meaning and core characteristics of the private enterprise system.",
+    "8110-71": "I can identify the major types of promotion (advertising, PR, sales promotion, personal selling) and their benefits.",
+    "8110-73": "I can create a detailed, realistic customer profile using demographic, geographic, and psychographic traits."
+  }
+}
