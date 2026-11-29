@@ -9,6 +9,11 @@ why this repo exists at all.
 Older handoffs and finished plans are in `archive/` (`node tools/archive/search.js`,
 or `archive/INDEX.md`); 4.4 of `AUDIT_STRUCTURE_2026-11-20.md` filed the last batch.
 
+- **`D20_INVENTORY_2026-11.md`** — D20's step 1 (2026-11-29): every place
+  CAS assumes two courses, what is already course-agnostic, what a third
+  course changes (the course list, the pacing guide's columns, per-course
+  constants, the lesson builder, the prompts), a Phase A in PRs, and what
+  the operator decides first. Read-only; D20 stays on hold.
 - **`SPRINTS_2026-12.md`** — December's work in four sprints, laid out
   2026-11-28 from outside proposals checked against the code: privacy and
   silent failures, small student and family items, the items that need
