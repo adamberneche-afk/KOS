@@ -178,6 +178,7 @@ const a = process.argv.slice(2);
 s.log.push({ args: a, cwd: process.cwd() });
 let code = 0;
 if (a[0] === '--version') console.log('3.0.0');
+else if (a[0] === 'show-authorized-user') console.log(s.account ? 'You are logged in as ' + s.account + '.' : 'You are not logged in.');
 else if (a[0] === 'push') {
   if (s.pushMode === 'fail') { console.error('push exploded'); code = 1; }
   else if (s.pushMode === 'unchanged') console.log('Script is already up to date.');
@@ -201,6 +202,10 @@ const fs = require('fs'); const path = require('path');
 const d = path.join('cas-ccps', '.clasp-build', process.argv[2]);
 fs.mkdirSync(d, { recursive: true });
 fs.writeFileSync(path.join(d, '43_DeployVersionMarker_X.js'), "const DEPLOY_VERSION_SHA = 'abc1234';\\n");
+if (process.argv[2] === 'unified-manual') {
+  fs.writeFileSync(path.join(d, 'appsscript.json'), JSON.stringify({ timeZone: 'America/New_York',
+    dependencies: { libraries: [{ userSymbol: 'CentralLedger', libraryId: 'TRACKED-LIB', version: '3', developmentMode: false }] } }));
+}
 console.log('built ' + process.argv[2]);
 `;
 
@@ -859,3 +864,110 @@ test('--hub runs after the KOS projects in a full run, and a KOS failure does no
   const names = [...r.out.matchAll(/^== (\S+)/gm)].map((m) => m[1]);
   assert.equal(names[names.length - 1], 'mothership-hub', 'the hub runs last');
 });
+
+// ── one registry per install (packaging step 3, 2026-11-30) ─────────────────
+
+/** A registry made by --init in the world's work folder, with central-ledger and unified-manual bound. */
+function installWorld(account, extra = {}) {
+  const w = world({ registerLeaderHub: false, state: { account: extra.claspAs === undefined ? account : extra.claspAs } });
+  fs.rmSync(w.registry, { recursive: true, force: true });
+  const r = w.run(['--init', w.registry, '--name', 'Pilot 8110', '--account', account]);
+  assert.equal(r.status, 0, r.out);
+  const bind = (p, id) => fs.writeFileSync(path.join(w.registry, 'cas-ccps', p, '.clasp.json'), JSON.stringify({ scriptId: id }));
+  bind('central-ledger', 'SCRIPT-PILOT-CL');
+  bind('unified-manual', 'SCRIPT-PILOT-UM');
+  return w;
+}
+const PILOT = ['teacher.two', 'example.org'].join('@');
+
+test('--init starts an install: install.json with the CAS projects, a note per project, nothing pushed', () => {
+  const w = world({ registerLeaderHub: false });
+  const dir = path.join(w.work, 'pilot-registry');
+  const r = w.run(['--init', dir, '--name', 'Pilot 8110', '--account', PILOT.toUpperCase()]);
+  assert.equal(r.status, 0, r.out);
+  const inst = JSON.parse(fs.readFileSync(path.join(dir, 'install.json'), 'utf8'));
+  assert.deepEqual(inst, { name: 'Pilot 8110', account: PILOT, projects: run.CAS_INSTALL_PROJECTS });
+  assert.ok(!inst.projects.includes('kos-personal') && !inst.projects.includes('leader-hub'), 'the operator\'s own systems stay out');
+  for (const p of run.CAS_INSTALL_PROJECTS.concat(['family-sentinel'])) {
+    assert.match(fs.readFileSync(path.join(dir, 'cas-ccps', p, 'README.txt'), 'utf8'), /clasp clone <scriptId>/, p);
+  }
+  assert.match(fs.readFileSync(path.join(dir, 'cas-ccps', 'unified-manual', 'README.txt'), 'utf8'), /library-version\.txt/);
+  assert.equal(w.state().log.length, 0, 'clasp not called');
+  assert.match(r.out, /refuses to push while clasp is signed in as anyone else/);
+});
+
+test('--init refuses a non-empty folder, a missing name or account, and other flags', () => {
+  const w = world();
+  assert.match(w.run(['--init', w.registry, '--name', 'X', '--account', PILOT]).out, /already exists and isn't empty/);
+  const dir = path.join(w.work, 'new');
+  assert.match(w.run(['--init', dir, '--account', PILOT]).out, /needs --name/);
+  assert.match(w.run(['--init', dir, '--name', 'X', '--account', 'not-an-email']).out, /needs --account/);
+  assert.match(w.run(['--init', dir, '--name', 'X', '--account', PILOT, '--latest']).out, /only starts a registry folder/);
+  assert.match(w.run(['--name', 'X']).out, /go with --init/);
+  assert.equal(fs.existsSync(dir), false);
+});
+
+test('an install refuses to push while clasp is signed in as another account, before any clasp call but --version', () => {
+  const other = ['someone.else', 'example.org'].join('@');
+  const w = installWorld(PILOT, { claspAs: other });
+  const r = w.run(['--registry', w.registry, '--repo-root', w.repo]);
+  assert.equal(r.status, 1);
+  assert.match(r.out, new RegExp('signed in as ' + other.replace('.', '\\.') + ', but install "Pilot 8110" belongs to'));
+  assert.match(r.out, /Nothing was pushed/);
+  assert.deepEqual(w.state().log.map((c) => c.args[0]), ['--version', 'show-authorized-user']);
+
+  const none = installWorld(PILOT, { claspAs: '' });
+  assert.match(none.run(['--registry', none.registry, '--repo-root', none.repo]).out, /clasp is not signed in/);
+});
+
+test('an install runs only its own projects; one outside it is refused', () => {
+  const w = installWorld(PILOT);
+  const r = w.run(['--registry', w.registry, '--repo-root', w.repo]);
+  assert.match(r.out, /Install: Pilot 8110/);
+  assert.doesNotMatch(r.out, /== (kos-personal|leader-hub|family-sentinel) /, 'not in install.json');
+  assert.match(r.out, /== central-ledger /);
+  assert.ok(w.calls('push').length >= 2, 'central-ledger and unified-manual pushed');
+  const refused = w.run(['--registry', w.registry, '--repo-root', w.repo, '--only', 'leader-hub']);
+  assert.equal(refused.status, 1);
+  assert.match(refused.out, /Not part of install "Pilot 8110"/);
+});
+
+test('the library pin: this install\'s Ledger and version, else left out until both exist; the tracked pin for the operator', () => {
+  const w = installWorld(PILOT);
+  const built = () => JSON.parse(fs.readFileSync(path.join(w.repo, 'cas-ccps', '.clasp-build', 'unified-manual', 'appsscript.json'), 'utf8'));
+  let r = w.run(['--registry', w.registry, '--repo-root', w.repo, '--only', 'unified-manual']);
+  assert.match(r.out, /CentralLedger library left out: put its version in .*library-version\.txt/);
+  assert.equal(built().dependencies, undefined, 'no library until the Ledger is published');
+
+  fs.writeFileSync(path.join(w.registry, 'cas-ccps', 'unified-manual', 'library-version.txt'), '# the Ledger library\n4\n');
+  r = w.run(['--registry', w.registry, '--repo-root', w.repo, '--only', 'unified-manual']);
+  assert.match(r.out, /CentralLedger library: this install's Central Ledger, version 4/);
+  assert.deepEqual(built().dependencies.libraries, [{ userSymbol: 'CentralLedger', libraryId: 'SCRIPT-PILOT-CL', version: '4', developmentMode: false }]);
+
+  fs.writeFileSync(path.join(w.registry, 'cas-ccps', 'unified-manual', 'library-version.txt'), 'v4\n');
+  assert.match(w.run(['--registry', w.registry, '--repo-root', w.repo, '--only', 'unified-manual']).out, /version number alone, got: v4/);
+
+  // The operator's registry: the tracked library is its own Ledger, no version file, no install.json.
+  const op = path.join(w.work, 'op-registry');
+  fs.mkdirSync(path.join(op, 'cas-ccps', 'central-ledger'), { recursive: true });
+  fs.mkdirSync(path.join(op, 'cas-ccps', 'unified-manual'), { recursive: true });
+  fs.writeFileSync(path.join(op, 'cas-ccps', 'central-ledger', '.clasp.json'), JSON.stringify({ scriptId: 'TRACKED-LIB' }));
+  fs.writeFileSync(path.join(op, 'cas-ccps', 'unified-manual', '.clasp.json'), JSON.stringify({ scriptId: 'SCRIPT-UM' }));
+  r = w.run(['--registry', op, '--repo-root', w.repo, '--only', 'unified-manual']);
+  assert.equal(r.status, 0, r.out);
+  assert.match(r.out, /No install\.json in the registry/);
+  assert.match(r.out, /CentralLedger library: the tracked pin \(version 3\)/);
+  assert.equal(built().dependencies.libraries[0].libraryId, 'TRACKED-LIB');
+});
+
+test('readInstall: no file is null; a bad account or an unknown project is refused', () => {
+  const dir = tmp('inst-');
+  assert.equal(run.readInstall(dir), null);
+  fs.writeFileSync(path.join(dir, 'install.json'), JSON.stringify({ name: 'X', account: 'nope' }));
+  assert.throws(() => run.readInstall(dir), /needs the "account"/);
+  fs.writeFileSync(path.join(dir, 'install.json'), JSON.stringify({ name: 'X', account: PILOT, projects: ['central-ledger', 'mystery'] }));
+  assert.throws(() => run.readInstall(dir), /not in the manifest: mystery/);
+  fs.writeFileSync(path.join(dir, 'install.json'), JSON.stringify({ name: 'X', account: PILOT }));
+  assert.deepEqual(run.readInstall(dir).projects, run.MANIFEST.map((p) => p.name), 'no list: every project');
+});
+

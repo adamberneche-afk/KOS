@@ -196,7 +196,7 @@ replaced the PowerShell `run.ps1` on 2026-10-17; `run.ps1` was removed
 on 2026-10-29, after `run.js` had pushed live.
 
 It automates the process and leaves two decisions to a human, recorded
-once in a **registry** folder that lives *outside* the checkout. The
+once in a **registry** folder that lives *outside* the checkout, one per install ([`INSTALLS.md`](./INSTALLS.md)). The
 script reads the registry (it writes only `last-build.json`, below) and
 never falls back to `clasp create`:
 

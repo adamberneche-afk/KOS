@@ -40,7 +40,12 @@ You need:
   API).
 - A checkout of this repo, and a **registry folder outside it** for the
   install's real script IDs (`tools/clasp-sync/README.md`, "run.js"). IDs
-  never go in the repo.
+  never go in the repo. Start it with `node run.js --init <folder> --name
+  "<install>" --account <the install's account>`
+  ([`tools/clasp-sync/INSTALLS.md`](../../tools/clasp-sync/INSTALLS.md)): it
+  writes the install's `install.json` and a note in each project's folder,
+  and from then on `run.js --registry <folder>` refuses to push while clasp is
+  signed in as anyone else.
 - Workspace Studio available to the account (step 8).
 
 Read first: `cas-ccps/docs/FERPA_DATA_MAP.md` (what student data goes
@@ -74,14 +79,12 @@ teacher setup for the same account.
    Setup** (`runSetupWizard()`), answer the prompts. Read the summary it
    writes into the Doc: it lists what it made and the manual steps left.
 
-**Gap (library).** `unified-manual`'s manifest depends on the library
-`CentralLedger`, pinned to the operator's Central Ledger project and
-version (reference §2). The push fails (`Invalid ID`) for anyone else. For
-this first push, remove `dependencies.libraries` from your **local** copy of
-`cas-ccps/clasp/manifests/unified-manual.appsscript.json` (never commit
-it); the Module 2 wizard's three calls into the Ledger fall back to "run
-this from the Central Ledger" (`28_Module2Setup.js`). Step 3 puts your own
-library back.
+**The library (gap closed 2026-11-30).** `unified-manual` depends on the
+library `CentralLedger`. With an `install.json` registry, `run.js` leaves the
+library out of this first push, because the install has no Ledger yet; the
+Module 2 wizard's three calls into the Ledger fall back to "run this from
+the Central Ledger" (`28_Module2Setup.js`). Step 3 adds your own library;
+nothing edits the tracked manifest.
 
 **Gap (which Ledger).** The operator's install was made the other way round
 (`tools/clasp-sync/DEPLOYMENT_RUNBOOK.md` §3.2b): every project made with
@@ -126,18 +129,16 @@ once by hand for now: `node tools/clasp-sync/sync.js teacher-dashboard`,
 then `clasp push` in `cas-ccps/.clasp-build/teacher-dashboard`, and the same
 for `student-dashboard`.
 
-Then publish the library and put it back:
+Then publish the library and point the Manual at it:
 
 1. In the `central-ledger` editor, **Deploy → New deployment → Library**.
-2. In your local `unified-manual.appsscript.json`, restore
-   `dependencies.libraries[0]` with that project's script ID and the
-   version just published (`cas-ccps/README.md`, Known gap 15).
-3. `node run.js --only unified-manual`.
-
-**Gap (library, again).** The tracked manifest names the operator's
-library, so every push from a fresh checkout needs the local edit. Step 3
-of the packaging plan (a registry per install) is where the library ID
-should move.
+2. Put the version just published, the number alone, in the registry's
+   `cas-ccps\unified-manual\library-version.txt`. `run.js` pins the library
+   to this install's Central Ledger at that version in the build
+   ([`INSTALLS.md`](../../tools/clasp-sync/INSTALLS.md)); a new library
+   version later is the same edit.
+3. `node run.js --only unified-manual`. It prints "CentralLedger library:
+   this install's Central Ledger, version N".
 
 **Check:** `node run.js` ends with no FAILED project. In the Ledger's
 editor, `showSetupStatus()` runs at all (the push landed) and
@@ -411,9 +412,9 @@ answered row; `showSetupStatus()`: the `[10]` lines are OK.
 
 ## The gaps, for packaging step 3
 
-1. **The library pin.** `unified-manual` depends on `CentralLedger` pinned
-   to the operator's project; every other install edits a local manifest
-   (steps 2 and 3).
+1. ~~**The library pin.**~~ **Closed 2026-11-30:** each install's registry
+   gives the library (`run.js`, [`INSTALLS.md`](../../tools/clasp-sync/INSTALLS.md));
+   nothing edits the tracked manifest.
 2. **The order of the first install.** Wizard first (this guide) versus
    `clasp create` everything first (the runbook, what the operator did):
    only the second has been run, and its Ledger-tab workaround was a

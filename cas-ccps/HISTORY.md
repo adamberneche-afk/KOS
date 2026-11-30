@@ -2671,3 +2671,20 @@ ask for this week's report machine-translated by Google Translate
 languages as not checked by the teacher; copying it is logged like the
 English copy. 36 never reads the field. Nothing reaches Claude, the RTP or
 a Studio flow.
+
+## The installer: one registry per install, 2026-11-30
+
+Packaging step 3, the first build after the operator lifted the pause.
+`run.js` already pushed whatever registry folder it was given; what a second
+install lacked was a way to say whose it is and its own library. `run.js
+--init` starts an install's registry: `install.json` (the install's name,
+the Google account that owns it, its seven CAS projects; kos-personal and
+leader-hub are the operator's own) and a note in each project folder saying
+what goes there. Every run against it checks `clasp show-authorized-user`
+first and stops unless clasp is signed in as that account, so a machine
+holding two installs can't push one teacher's build into another's
+projects; a run pushes only the install's projects. The CentralLedger
+library pin comes from the install's registry (its Ledger's script ID and
+`library-version.txt`) and is left out until both exist, which closes the
+setup guide's gap 1: no install edits the tracked manifest. A registry
+without `install.json`, the operator's, runs as before.

@@ -132,9 +132,158 @@ const FILLED_FILE = 'PROJECT_INSTRUCTIONS.filled.md';
 class Fatal extends Error {}
 
 // ---------------------------------------------------------------------------
+// One registry per install (packaging step 3). A registry folder is one
+// teacher's install: its <registry>\install.json names the install, the
+// Google account that owns it and the projects it has. Every run checks clasp
+// is signed in as that account before pushing anything, so a machine holding
+// two installs can't push into the wrong one. A registry without the file
+// (the operator's, made before 2026-11-30) runs as before, with a note.
+//
+// The CentralLedger library pin comes from the install too: unified-manual's
+// build gets this install's central-ledger script ID and the version in
+// <registry>\cas-ccps\unified-manual\library-version.txt (setup guide
+// step 3), so no install edits the tracked manifest. Until both exist, the
+// build leaves the library out (the setup wizard's first push, step 2).
+// ---------------------------------------------------------------------------
+const INSTALL_FILE = 'install.json';
+const LIBRARY_VERSION_FILE = 'library-version.txt';
+const LIBRARY_SYMBOL = 'CentralLedger';
+// A pilot teacher's install: CAS only (kos-personal and leader-hub are the
+// operator's own systems). family-sentinel is optional, so --init adds it
+// to the folders but not to the list; add it to install.json to use it.
+const CAS_INSTALL_PROJECTS = ['central-ledger', 'unified-manual', 'master-student-template', 'rubric-response-sheet',
+  'teacher-matrix-sheet', 'teacher-dashboard', 'student-dashboard'];
+// What goes in each new install's registry folder (setup guide steps 2, 3 and 5).
+const INIT_NOTES = {
+  'unified-manual': 'Step 2: the Unified Manual Doc\'s project (clasp create --type docs). After step 3, put the\n' +
+    "Central Ledger library's version number alone in library-version.txt.",
+  'central-ledger': "Step 3: the Ledger spreadsheet the setup wizard made (Extensions > Apps Script > Script ID).",
+  'rubric-response-sheet': "Step 3: the wizard's MASTER Rubric Response sheet.",
+  'teacher-matrix-sheet': "Step 3: the wizard's MASTER Teacher Matrix sheet.",
+  'master-student-template': 'Step 3: a new Doc, as the wizard\'s summary ("Master Student Template") says.',
+  'teacher-dashboard': 'Step 3: clasp create --type standalone. Step 5: its deployment ID in deployments.txt.',
+  'student-dashboard': 'Step 3: clasp create --type standalone. Step 5: its deployment ID in deployments.txt.',
+  'family-sentinel': 'Optional: a private sheet the teacher owns (cas-ccps/docs/FAMILY_MAIL_SENTINEL.md);\n' +
+    'add "family-sentinel" to install.json\'s projects to push it.',
+};
+const EMAIL_RE = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/;
+
+/** <registry>\install.json as { name, account, projects }, or null when the registry has none. */
+function readInstall(registry) {
+  const file = path.join(registry, INSTALL_FILE);
+  if (!fs.existsSync(file)) return null;
+  let j;
+  try { j = readJson(file); } catch (e) { throw new Fatal(`${file} is not valid JSON: ${e.message}`); }
+  const name = String(j.name || '').trim();
+  const account = String(j.account || '').trim().toLowerCase();
+  if (!name) throw new Fatal(`${file} needs a "name".`);
+  if (!EMAIL_RE.test(account) || account.match(EMAIL_RE)[0] !== account) throw new Fatal(`${file} needs the "account" that owns the install (an email address).`);
+  const known = MANIFEST.map((p) => p.name);
+  const projects = Array.isArray(j.projects) ? j.projects.map(String) : known;
+  const unknown = projects.filter((p) => !known.includes(p));
+  if (unknown.length) throw new Fatal(`${file} names projects not in the manifest: ${unknown.join(', ')}`);
+  return { name, account, projects };
+}
+
+/** The account clasp is signed in as, from `clasp show-authorized-user`, lower case; '' when none. */
+function claspAccount() {
+  const r = runClasp(['show-authorized-user'], process.cwd());
+  const m = [...r.stdout, ...r.stderr].join('\n').match(EMAIL_RE);
+  return m ? m[0].toLowerCase() : '';
+}
+
+/** Refuses (Fatal) unless clasp is signed in as the install's account. */
+function checkInstallAccount(install) {
+  const who = claspAccount();
+  if (!who) throw new Fatal(`clasp is not signed in. Run: clasp login  (as ${install.account}, the account of install "${install.name}")`);
+  if (who !== install.account) {
+    throw new Fatal(`clasp is signed in as ${who}, but install "${install.name}" belongs to ${install.account}. ` +
+      `Nothing was pushed. Run clasp logout, then clasp login as ${install.account}.`);
+  }
+}
+
+/**
+ * unified-manual's built manifest gets this install's library: the
+ * central-ledger script ID from the registry and the version in
+ * library-version.txt. With the tracked pin's own ID and no version file
+ * (the operator's install) the tracked pin stays. Otherwise, without both,
+ * the library is left out of the build, and the wizard's Ledger calls say
+ * to run them from the Ledger (setup guide step 2). Returns what it did.
+ */
+function applyLibraryPin(registry, regDir, workingDir) {
+  const manifestFile = path.join(workingDir, 'appsscript.json');
+  if (!fs.existsSync(manifestFile)) return 'no manifest in the build';
+  const manifest = readJson(manifestFile);
+  const libs = (manifest.dependencies && manifest.dependencies.libraries) || [];
+  const tracked = libs.find((l) => l.userSymbol === LIBRARY_SYMBOL);
+  let ledgerId = '';
+  const ledgerCfg = path.join(registry, 'cas-ccps', 'central-ledger', '.clasp.json');
+  if (fs.existsSync(ledgerCfg)) {
+    const id = String(readJson(ledgerCfg).scriptId || '');
+    if (id && id !== 'REPLACE_WITH_REAL_SCRIPT_ID') ledgerId = id;
+  }
+  const versionFile = path.join(regDir, LIBRARY_VERSION_FILE);
+  let version = '';
+  if (fs.existsSync(versionFile)) {
+    version = splitLines(readText(versionFile)).map((l) => l.trim()).filter((l) => l && !l.startsWith('#'))[0] || '';
+    if (!/^[1-9]\d*$/.test(version)) throw new Fatal(`${versionFile} should hold the library's version number alone, got: ${version}`);
+  }
+  let said;
+  if (ledgerId && version) {
+    const pin = { userSymbol: LIBRARY_SYMBOL, libraryId: ledgerId, version, developmentMode: false };
+    manifest.dependencies = manifest.dependencies || {};
+    manifest.dependencies.libraries = libs.filter((l) => l.userSymbol !== LIBRARY_SYMBOL).concat([pin]);
+    said = `${LIBRARY_SYMBOL} library: this install's Central Ledger, version ${version}`;
+  } else if (tracked && ledgerId && tracked.libraryId === ledgerId) {
+    return `${LIBRARY_SYMBOL} library: the tracked pin (version ${tracked.version})`;
+  } else {
+    if (!tracked) return `no ${LIBRARY_SYMBOL} library in the manifest`;
+    manifest.dependencies.libraries = libs.filter((l) => l.userSymbol !== LIBRARY_SYMBOL);
+    if (!manifest.dependencies.libraries.length) delete manifest.dependencies.libraries;
+    if (!Object.keys(manifest.dependencies).length) delete manifest.dependencies;
+    said = `${LIBRARY_SYMBOL} library left out: ` + (ledgerId
+      ? `put its version in ${versionFile} once the Ledger is published as a library (setup guide step 3)`
+      : 'central-ledger is not in the registry yet (setup guide steps 2 and 3)');
+  }
+  writeUtf8NoBom(manifestFile, JSON.stringify(manifest, null, 2) + '\n');
+  return said;
+}
+
+/** --init: a new install's registry folder. Writes nothing into an existing, non-empty folder. */
+function initInstall(opts) {
+  const dir = resolveFull(opts.init);
+  const name = String(opts.name || '').trim();
+  const account = String(opts.account || '').trim().toLowerCase();
+  if (!name) throw new Fatal('--init needs --name <install name>, e.g. --name "Pilot 8110".');
+  if (!EMAIL_RE.test(account) || account.match(EMAIL_RE)[0] !== account) {
+    throw new Fatal('--init needs --account <email>: the Google account that will own the install.');
+  }
+  if (sameOrInside(dir, resolveFull(opts.repoRoot))) throw new Fatal(`${dir} is inside the repo root: a registry lives outside it.`);
+  if (fs.existsSync(dir) && fs.readdirSync(dir).length) throw new Fatal(`${dir} already exists and isn't empty. Nothing was written.`);
+  fs.mkdirSync(dir, { recursive: true });
+  writeUtf8NoBom(path.join(dir, INSTALL_FILE), JSON.stringify({ name, account, projects: CAS_INSTALL_PROJECTS }, null, 2) + '\n');
+  for (const p of CAS_INSTALL_PROJECTS.concat(['family-sentinel'])) {
+    const d = path.join(dir, 'cas-ccps', p);
+    fs.mkdirSync(d, { recursive: true });
+    writeUtf8NoBom(path.join(d, 'README.txt'), [
+      `${p}: put this project's .clasp.json here, as from: clasp clone <scriptId>`,
+      INIT_NOTES[p],
+      'Script IDs and deployment IDs stay in this folder, never in the repo.',
+      '',
+    ].join('\n'));
+  }
+  out(`Started install "${name}" for ${account} in ${dir}`);
+  out(`  ${INSTALL_FILE}: ${CAS_INSTALL_PROJECTS.length} CAS projects (family-sentinel optional; add it there to use it)`);
+  out('  Each project folder has a README.txt saying what goes in it.');
+  out('Next: follow cas-ccps/docs/SETUP_GUIDE.md from step 1, signed in to clasp as ' + account + ',');
+  out(`  and run run.js with --registry "${dir}". It refuses to push while clasp is signed in as anyone else.`);
+  return 0;
+}
+
+// ---------------------------------------------------------------------------
 // Arguments
 // ---------------------------------------------------------------------------
-const VALUE_FLAGS = new Set(['zip', 'rollbackto', 'reporoot', 'registry', 'only', 'hub']);
+const VALUE_FLAGS = new Set(['zip', 'rollbackto', 'reporoot', 'registry', 'only', 'hub', 'init', 'name', 'account']);
 const SWITCH_FLAGS = new Set(['latest', 'headonly', 'skipscriptcheck', 'instructions', 'verify', 'help']);
 
 /**
@@ -146,7 +295,7 @@ function parseArgs(argv) {
     zip: '', latest: false, headOnly: false, rollbackTo: 0,
     repoRoot: 'KOS-main', registry: 'clasp-registry',
     skipScriptCheck: false, only: [], instructions: false, verify: false, help: false,
-    hub: '',
+    hub: '', init: '', name: '', account: '',
   };
   let lastFlag = '';
   for (let i = 0; i < argv.length; i++) {
@@ -179,6 +328,9 @@ function parseArgs(argv) {
       else if (name === 'registry') opts.registry = value;
       else if (name === 'only') opts.only.push(...splitList(value));
       else if (name === 'hub') opts.hub = value;
+      else if (name === 'init') opts.init = value;
+      else if (name === 'name') opts.name = value;
+      else if (name === 'account') opts.account = value;
       else {
         const n = Number(value);
         // Versions start at 1. A 0 used to read as "no rollback", so
@@ -214,6 +366,9 @@ function usage() {
     '  --verify              read only: is each web app\'s live deployment on the',
     '                        commit last pushed? Pushes and moves nothing',
     '  --hub <zip|dir|latest> also deploy the Mothership hub and install its triggers',
+    '  --init <dir> --name <install> --account <email>',
+    '                        start a new install\'s registry folder (CAS projects,',
+    `                        ${INSTALL_FILE}, a note in each folder); pushes nothing`,
     '',
     'Projects: ' + MANIFEST.map((p) => p.name).join(', '),
     '',
@@ -567,6 +722,13 @@ function moveTree(from, to) {
 function run(argv) {
   const opts = parseArgs(argv);
   if (opts.help) { console.log(usage()); return 0; }
+  if (opts.init) {
+    if (opts.zip || opts.latest || opts.rollbackTo || opts.headOnly || opts.only.length || opts.instructions || opts.verify || opts.hub) {
+      throw new Fatal('--init only starts a registry folder; it combines with --name, --account and --repo-root.');
+    }
+    return initInstall(opts);
+  }
+  if (opts.name || opts.account) throw new Fatal('--name and --account go with --init.');
 
   if (opts.latest && opts.zip) throw new Fatal('Pass --zip or --latest, not both.');
   if (opts.rollbackTo && (opts.headOnly || opts.zip || opts.latest)) {
@@ -620,13 +782,23 @@ function run(argv) {
   const unknown = opts.only.filter((n) => !names.includes(n));
   if (unknown.length) throw new Fatal(`Not in the manifest: ${unknown.join(', ')}`);
 
+  const install = readInstall(registry);
+  if (install) {
+    out(`Install: ${install.name} (${install.account})`);
+    const outside = opts.only.filter((n) => n !== HUB_NAME && !install.projects.includes(n));
+    if (outside.length) throw new Fatal(`Not part of install "${install.name}" (${INSTALL_FILE}): ${outside.join(', ')}`);
+  } else if (!opts.instructions) {
+    out(`No ${INSTALL_FILE} in the registry: the clasp account isn't checked against an install (run.js --init starts one).`);
+  }
+  const inInstall = (p) => !install || install.projects.includes(p.name);
+
   let targets;
   if (opts.only.length) {
     targets = MANIFEST.filter((p) => opts.only.includes(p.name));
   } else {
     const held = MANIFEST.filter((p) => p.onHold);
     if (held.length) out(`On hold, not run (name them in --only to run): ${held.map((p) => p.name).join(', ')}`);
-    targets = MANIFEST.filter((p) => !p.onHold);
+    targets = MANIFEST.filter((p) => !p.onHold && inInstall(p));
   }
 
   if (zip) updateCheckout(zip, repoRoot, registry);
@@ -667,6 +839,8 @@ function run(argv) {
   if (version.status !== 0) {
     throw new Fatal('clasp did not run. Install it with: npm install -g @google/clasp   (then: clasp login)');
   }
+  // Before anything is read or pushed: the right Google account for this install.
+  if (install) checkInstallAccount(install);
 
   const ctx = { opts, repoRoot, registry, markers: {}, links: {}, lastDeploymentLines: [] };
   if (opts.verify) return verifyDeployments(ctx, targets);
@@ -1205,6 +1379,7 @@ function invokeProject(ctx, p) {
       return 'FAILED: sync.js';
     }
     workingDir = path.join(repoRoot, 'cas-ccps', '.clasp-build', p.name);
+    if (p.name === 'unified-manual') out('  ' + applyLibraryPin(registry, regDir, workingDir));
   }
 
   try {
@@ -1384,6 +1559,7 @@ module.exports = {
   MANIFEST, Fatal, parseArgs, parseDeploymentLines, getKeepList, getMarker,
   quoteForCmd, crc32, extractZip, isoLocal, run, parseLinks, fillInstructions,
   zipCommit, readBuildCommit, buildHash, stampBuild, BUILD_COMMIT_FILE, LAST_BUILD_FILE, verifyDeployments,
+  readInstall, applyLibraryPin, INSTALL_FILE, LIBRARY_VERSION_FILE, CAS_INSTALL_PROJECTS,
 };
 
 if (require.main === module) {

@@ -23,7 +23,7 @@ is to run the same command without it, then commit what changed.
 | [`archive/`](./archive/) | the archive's catalog, indexes and search | CI (`build.js --check`) | `node tools/archive/build.js`; file a doc with `file.js`, find one with `search.js` |
 | [`student-data-scan/`](./student-data-scan/) | finds student data, says where but not what | CI, inside the release check; locally for `--roster`, `--history` | `node tools/student-data-scan/check.js` (`--roster` locally) |
 | [`release-check/`](./release-check/) | what must not ship: Drive IDs, exports, LICENSE, secrets, student data | CI | `node tools/release-check/check.js`; allow a finding in `release-check/allow.json` |
-| [`clasp-sync/`](./clasp-sync/) | bridges cas-ccps to clasp | CI (`sync.js`), the operator (`run.js`) | `node tools/clasp-sync/sync.js` builds; `node run.js --latest` deploys |
+| [`clasp-sync/`](./clasp-sync/) | bridges cas-ccps to clasp | CI (`sync.js`), the operator (`run.js`) | `node tools/clasp-sync/sync.js` builds; `node run.js --latest` deploys; `node run.js --init` starts an install ([`INSTALLS.md`](./clasp-sync/INSTALLS.md)) |
 | [`coverage-gaps/`](./coverage-gaps/) | scheduled functions with zero test coverage | CI, after the tests | `node tools/coverage-gaps/check.js` (a test for the handler it names) |
 | [`html-lint/`](./html-lint/check.js) | inline `<script>` syntax check | CI | `node tools/html-lint/check.js leader-hub/student-leader-hub.html` |
 | [`deploy-drift/`](./deploy-drift/) | is what's live actually what git expects? | its own workflow | `node tools/deploy-drift/check.js` |
