@@ -1057,7 +1057,7 @@ The "Still open" lines are questions the drafts raised, left for when each lesso
   - *(required)* You paste the link to a real posting in sports, entertainment or events that you could apply to now or soon, and list five keywords or requirements it asks for. (8175-108)
 - **Part 2** (terms: tailored résumé, keyword, action verb)
   - *(required)* Your one-page résumé has education, experience and skills; every bullet starts with an action verb, two include a number, and three of the posting's keywords are backed by something you did. (8175-110)
-  - *(not required)* Your header has no home address and uses [Your Email] and [Your Phone] in place of real ones. (8175-34)
+  - *(not required)* Your header has your name and no home address, email address or phone number. (8175-34)
 - **Part 3** (terms: cover letter, keyword)
   - *(required)* Your three paragraphs name the job and why you want it, connect two of its keywords to evidence from your résumé, and ask for an interview. (8175-110)
 - **Part 4** (terms: job application)
@@ -1066,7 +1066,7 @@ The "Still open" lines are questions the drafts raised, left for when each lesso
 
 **Still open:**
 
-- The header uses [Your Email] and [Your Phone] placeholders, so no real contact details go into the CAS doc or to the feedback model; the student adds them to the copy they send.
+- The header leaves off the email address and phone number, so no real contact details go into the CAS doc or to the feedback model; the student adds them to the copy they send.
 - Part 4 uses the teacher's sample application, as 8110's dream-job lesson does; the two can share one form.
 
 <a id="8175-L34"></a>

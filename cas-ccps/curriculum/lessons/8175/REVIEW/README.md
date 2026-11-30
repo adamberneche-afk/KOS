@@ -22,7 +22,7 @@ one the lesson already lists.
 |---|---|---|---|
 | L25 BHM Entrepreneur | Extra credit: a Valentine with three facts | How a Black entrepreneur in sports, entertainment or events built a brand; the Valentine in that brand's style; a tribute night at a Richmond team or venue (3 parts) | The journey, a Valentine and an infographic |
 | L26 Elevator Pitch | A fill-in inventory of examples | The product is you: the inventory narrowed to one organization, a recorded 30-second pitch, a networking plan (3 parts) | A 60-second pitch for a $5–15 item |
-| L33 The Paper Trail | A one-page résumé and a posting link | A real résumé tailored to a real posting's keywords, a cover letter for it, the application (4 parts); placeholders for contact details | The future self's résumé, cover letter and a sample application |
+| L33 The Paper Trail | A one-page résumé and a posting link | A real résumé tailored to a real posting's keywords, a cover letter for it, the application (4 parts); no contact details in the CAS copy | The future self's résumé, cover letter and a sample application |
 | L34 Interview Practice Plan | A video and a 100-word plan | The hiring process for one role, research into the organization and questions from it, a dated practice plan (3 parts) | The same 100-word plan, as Interview Skills Part 1 |
 | L35 Google Interview Challenge | Google Interview Warmup (the link is broken) | The interview simulation for a sports or events role: STAR answers, a role scenario, a debrief, with the interviewer's follow-up on Parts 2–4 (5 parts) | Five common questions for a part-time job |
 

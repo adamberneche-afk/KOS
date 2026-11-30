@@ -120,7 +120,7 @@
     "status": "draft 1, 2026-11-30",
     "why": "Part 1 is the real posting and its keywords, job-search resources (108). Parts 2 and 3 are the tailored résumé and the cover letter, both 110, with Internet safety (34) in the résumé's header. Part 4 is the application (111), with 34 again since it asks for personal details.",
     "concerns": [
-      "The header uses [Your Email] and [Your Phone] placeholders, so no real contact details go into the CAS doc or to the feedback model; the student adds them to the copy they send.",
+      "The header leaves off the email address and phone number, so no real contact details go into the CAS doc or to the feedback model; the student adds them to the copy they send.",
       "Part 4 uses the teacher's sample application, as 8110's dream-job lesson does; the two can share one form."
     ],
     "parts": [
@@ -149,7 +149,7 @@
         ],
         "criteria": {
           "8175-110": "Your one-page résumé has education, experience and skills; every bullet starts with an action verb, two include a number, and three of the posting's keywords are backed by something you did.",
-          "8175-34": "Your header has no home address and uses [Your Email] and [Your Phone] in place of real ones."
+          "8175-34": "Your header has your name and no home address, email address or phone number."
         },
         "vocabulary": [
           "tailored résumé",
