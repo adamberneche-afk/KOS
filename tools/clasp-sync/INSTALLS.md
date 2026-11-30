@@ -1,0 +1,57 @@
+# One registry per install
+
+`run.js` pushes whichever install its `--registry` folder describes. Since
+2026-11-30 (packaging step 3, `meta/PLAN_2026-11.md`), a registry can say
+which install it is, and `run.js` holds every push to it. One machine can
+hold the operator's install and a pilot teacher's, each in its own folder.
+
+## Start an install
+
+```
+node run.js --init C:\installs\pilot-8110 --name "Pilot 8110" --account teacher@school.example
+```
+
+It makes the folder (outside the repo, and only if it doesn't exist or is
+empty) with:
+
+- `install.json`: the install's name, the Google account that owns it, and
+  its projects: the seven CAS projects. kos-personal and leader-hub are the
+  operator's own systems and are left out; `family-sentinel` is optional
+  (add it to `projects` to push it).
+- `cas-ccps\<project>\README.txt` in each project's folder, saying what goes
+  there and at which step of `cas-ccps/docs/SETUP_GUIDE.md`.
+
+Nothing is pushed and clasp isn't called. Then follow the setup guide,
+signed in to clasp as that account, with `--registry C:\installs\pilot-8110`
+on every run.
+
+## What an install changes in a run
+
+- **The account.** Before anything is read or pushed, `run.js` asks
+  `clasp show-authorized-user` and stops unless clasp is signed in as the
+  install's account ("Nothing was pushed. Run clasp logout, then clasp
+  login as …"). This is the guard against pushing one teacher's build into
+  another's projects.
+- **The projects.** A run without `--only` runs the install's projects
+  only; `--only` naming another one is refused.
+- **The library.** `unified-manual` depends on the Central Ledger as a
+  library. Its build gets this install's `central-ledger` script ID and the
+  version in `cas-ccps\unified-manual\library-version.txt` (the version
+  number alone; `#` comments allowed), written after setup guide step 3
+  publishes the library. Until both exist the library is left out of the
+  build, which is what the setup wizard's first push (step 2) needs. No
+  install edits the tracked manifest.
+
+A registry without `install.json` (the operator's, older than this) runs as
+before: every project, no account check (`run.js` says so), and the tracked
+library pin when its ID is that registry's own Central Ledger.
+
+## Still open for packaging
+
+- **The Canvas cartridges** carry the operator's Student Dashboard URL
+  (setup guide gap 4).
+- **The order of the first install** (gap 2) is checked by running it:
+  packaging step 4, a sandbox install from the guide alone.
+
+Tests: `tests/tools/clasp-run.test.js` (`--init`, the account check, the
+project list, the library pin).
