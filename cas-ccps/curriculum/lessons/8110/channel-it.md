@@ -31,13 +31,10 @@ By the end of this lesson, students will be able to:
 
 ### **Day 1**
 
-#### **A. Warm-Up: The Farmer's Riddle (10 min)**
-- Students try the course's distribution riddle (the farmer, the chicken, the feed and the dog at the river); discuss what it has to do with moving goods safely and in the right order.
-
-#### **B. Direct Instruction: Channels of Distribution (15 min)**
+#### **A. Direct Instruction: Channels of Distribution (15 min)**
 - The prompt's Background reading: producers, wholesalers, retailers, agents; direct and indirect channels; transportation and storage (44, 43).
 
-#### **C. Independent Practice: Part 1 (25 min)**
+#### **B. Independent Practice: Part 1 (25 min)**
 - Students map channels for two products in Part 1.
 
 ### **Day 2**

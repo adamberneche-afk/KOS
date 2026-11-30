@@ -1,0 +1,46 @@
+The Revolutionary Product: The Barcode
+
+Part 1: The Product
+
+Product: The barcode (Universal Product Code, or UPC)
+
+Who developed it and when: The barcode was invented by Norman Joseph Woodland and Bernard Silver, two graduate students at Drexel Institute of Technology. They filed their patent in 1949, and it was granted in 1952. Woodland reportedly got the idea while drawing lines in the sand on a Miami beach, extending the dots and dashes of Morse code into thin and thick lines. Later, George Laurer at IBM developed the rectangular UPC design in 1973, which became the standard used in grocery stores.
+
+What it was like at first: The original barcode was shaped like a bull's-eye made of circles so it could be read from any direction. The technology to read it was huge and expensive, and it was not practical until lasers and computers improved. The first product ever scanned with a UPC barcode was a 10-pack of Wrigley's Juicy Fruit gum at Marsh Supermarket in Troy, Ohio, on June 26, 1974.
+
+Sources:
+- Smithsonian Magazine, "The Barcode: A History"
+- GS1 US (the organization that manages barcodes), "History of the UPC"
+- BBC News, "How the barcode changed retailing"
+
+I will submit my work in progress by the checkpoint date for feedback.
+
+[Link to slides]
+
+Part 2: How It Changed Things
+
+Slide 1: Title. "The Barcode: The Little Lines That Changed Shopping." Image of a barcode on a cereal box.
+Speaker notes: Almost every product you buy has a barcode, but most people never think about it. Today I'll show how this simple idea changed business forever.
+
+Slide 2: The Beginning. Woodland and Silver's 1952 patent, the bull's-eye design and the first scan in 1974.
+Speaker notes: It took more than 20 years for the barcode to become practical, because stores needed lasers and computers to read it.
+
+Slide 3: The Barcode Today. Barcodes are on nearly every product in the world, and are scanned billions of times every day. Today we also have QR codes, which can hold much more information and be read by any smartphone camera.
+Speaker notes: The barcode went from a strange experiment to something used everywhere, from grocery stores to hospitals to airline boarding passes.
+
+Slide 4: How It Changed the Market. Barcodes made checkout faster and more accurate, cut down on pricing mistakes and let stores track inventory automatically. Stores could see exactly what was selling and reorder it right away. This helped giant retailers like Walmart grow by managing huge amounts of products efficiently.
+Speaker notes: Before barcodes, cashiers typed in every price by hand, and stores counted inventory manually. The barcode made modern retail possible.
+
+Slide 5: Later Products and New Industries. Products that grew from the barcode include QR codes, self-checkout machines, RFID tags, package tracking for companies like FedEx and Amazon, and mobile payment and boarding passes. It also created a whole new industry of scanner makers and data companies, and the organization GS1 now manages barcodes worldwide.
+Speaker notes: Without the barcode, online shopping and two-day shipping would not work the way they do today.
+
+Part 3: Taken for Granted
+
+Slide 6: Do We Take It for Granted? Yes. Most people never notice barcodes, but if they disappeared, checkout lines would be slow, prices would have more errors and online orders could not be tracked. The barcode is so normal that it has become invisible.
+Current trend: Self-checkout and "scan and go" shopping apps, where customers scan their own items with their phones, grew directly from barcode technology. Contactless shopping, like Amazon's Just Walk Out stores, is the next step of this trend.
+Speaker notes: The next time you use a self-checkout, remember that it all started with lines drawn in the sand on a beach.
+
+Slide 7: Conclusion. The barcode is a revolutionary product because it changed how stores price, sell and track products, and it led to new technologies we use every day.
+Speaker notes: Thank you for listening. Are there any questions?
+
+Presentation time: about 2–3 minutes.

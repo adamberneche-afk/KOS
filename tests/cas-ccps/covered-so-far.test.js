@@ -24,6 +24,7 @@ function load(schedule) {
   sandbox.SpreadsheetApp._registry.set(ss.getId(), ss);
   const props = sandbox.PropertiesService.getScriptProperties();
   props.setProperty('CENTRAL_LEDGER_SS_ID', ss.getId());
+  props.setProperty('SCHOOL_COURSES', '8175=marketing,8177=management'); // the fixture's two courses
   const folder = sandbox.DriveApp.getRootFolder().createFolder('Teacher');
   sandbox.DriveApp._registerFolder(folder);
   props.setProperty('TEACHER_FOLDER_ID', folder.getId());

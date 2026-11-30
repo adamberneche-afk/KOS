@@ -34,13 +34,10 @@ By the end of this lesson, students will be able to:
 
 ### **Day 1**
 
-#### **A. Warm-Up: Can't Have It All (5 min)**
-- Students answer the warm-up; collect examples of choices on the board.
-
-#### **B. Recorded Lesson: Economics Basics (20 min)**
+#### **A. Recorded Lesson: Economics Basics (20 min)**
 - Students watch the teacher's recorded Economics Basics lesson and complete its Nearpod: scarcity, opportunity cost, supply and demand (62, 69).
 
-#### **C. Independent Practice: Parts 1 and 2 (25 min)**
+#### **B. Independent Practice: Parts 1 and 2 (25 min)**
 - Students complete Parts 1 and 2; check the equilibrium as a class at the end (19).
 
 ### **Day 2**

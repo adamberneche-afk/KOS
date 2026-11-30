@@ -21,7 +21,7 @@ const failing = (r) => r.lessons.filter((l) => l.problems.length).map((l) => l.k
 test('every approved lesson in parts passes the draft checks (one part per marker, a criterion per tier, ...)', () => {
   const r = check(PARTS_FILE);
   assert.deepEqual(failing(r), []);
-  assert.equal(r.lessons.length, 35);
+  assert.equal(r.lessons.length, 60); // 35 since 2026-10-28, and 8110's 25 since 2026-11-30
 });
 
 test('every draft awaiting approval builds and passes the draft checks', () => {

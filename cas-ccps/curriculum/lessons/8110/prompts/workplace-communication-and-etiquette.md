@@ -1,5 +1,5 @@
 <!-- lesson: workplace-communication-and-etiquette -->
-<!-- status: draft (from the 8110 package v3; approved by the operator in the review batch) -->
+<!-- status: approved 2026-11-30 (the operator, the 8110 review batch) -->
 
 ## Background
 

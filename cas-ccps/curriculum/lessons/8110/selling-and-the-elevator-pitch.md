@@ -38,13 +38,10 @@ By the end of this lesson, students will be able to:
 
 ### **Day 1**
 
-#### **A. Warm-Up: The Best Salesperson (5 min)**
-- Students answer the warm-up; list on the board what good salespeople did.
-
-#### **B. Direct Instruction: Methods of Selling (20 min)**
+#### **A. Direct Instruction: Methods of Selling (20 min)**
 - The teacher's "Methods of Selling" slides: why selling matters (77), traits of an effective salesperson (76), personal and other selling methods.
 
-#### **C. Independent Practice: Parts 1 and 2 (25 min)**
+#### **B. Independent Practice: Parts 1 and 2 (25 min)**
 - Students choose an item they own worth $5–15 and complete Parts 1 and 2 (78).
 
 ### **Day 2**

@@ -1,0 +1,49 @@
+Workplace Communication, Active Listening & Etiquette Brief
+
+Part 1: The Communication Process & Barriers
+
+The communication process is a two-way loop that makes sure a message is sent and understood correctly. Here is a workplace example: a store manager telling a sales associate about a new return policy.
+
+- Sender: The person who starts the communication. In this example, the store manager is the sender.
+- Message: The information being shared. The message is: "Starting Monday, customers have 60 days instead of 30 to return items with a receipt."
+- Channel: The method used to send the message. The manager sends it through a team email and also mentions it at the morning staff huddle.
+- Receiver: The person who gets the message. The sales associate is the receiver.
+- Feedback: The receiver's response that shows whether the message was understood. The associate replies, "So if a customer comes in on day 45 with a receipt, I should accept the return, right?" and the manager confirms.
+
+Three barriers and fixes:
+1. Noise: A loud stockroom or busy sales floor makes it hard to hear instructions. Fix: Move important conversations to a quiet break room or follow up in writing.
+2. Jargon: Using terms like "RTV" or "SKU reconciliation" can confuse new employees. Fix: Use plain language and explain any technical terms the first time you use them.
+3. Distractions: Checking phones or multitasking during a meeting causes people to miss key details. Fix: Set a "phones down" rule during meetings and ask the receiver to repeat back the main points.
+
+Part 2: Verbal, Nonverbal & Active Listening Makeover
+
+Scenario: A coworker approaches an employee with a question about a customer order. The employee stays on their phone, sighs loudly, crosses their arms and answers with jargon.
+
+Verbal errors:
+1. Using jargon: Saying "Just check the POS and run a TXN void, it's in the SOP" confuses the coworker instead of helping.
+2. Dismissive tone: Responding with "Ugh, what now?" and a short, impatient answer makes the coworker feel unwelcome.
+
+Nonverbal errors:
+1. Staying on the phone and avoiding eye contact shows that the employee is not paying attention and does not value the coworker's question.
+2. Sighing and crossing arms sends a closed-off, annoyed message, even if the words are polite.
+
+Rewrite with active listening:
+The employee puts the phone face down, turns toward the coworker, uncrosses their arms and makes eye contact.
+Employee: "Sure, I've got a minute. What's going on?"
+Coworker: "A customer wants to cancel an order, but I'm not sure how to do it in the register."
+Employee: "So, just to make sure I understand, the customer already paid and wants to cancel the whole order, not just one item?"
+Coworker: "Yes, the whole order."
+Employee: "Got it. Let me show you. You'll go to the transaction screen and select 'Void,' and I'll walk you through each step. Does that make sense, or would you like me to stay while you do the first one?"
+
+This version uses active listening by focusing fully, paraphrasing the problem, asking a clarifying question and checking for understanding.
+
+Part 3: Workplace Etiquette & Conflict Resolution
+
+Four essential rules of workplace etiquette:
+1. Be on time for shifts, meetings and deadlines, because it shows respect for others' time.
+2. Use professional, respectful language in person, in emails and in messages.
+3. Keep personal phone use to breaks and give coworkers and customers your full attention.
+4. Respect shared spaces by cleaning up after yourself and keeping noise down.
+
+"I"-statement script for a teammate's missed deadline:
+"Hey, Jordan, do you have a few minutes to talk about the project? I felt worried when the sales report wasn't finished by Friday, because I needed it to prepare for Monday's meeting with our manager. I know you've had a lot on your plate, so I'd like to understand what happened and see how I can help. Could we agree on a new deadline of Wednesday and check in with each other on Tuesday to make sure we're on track?"

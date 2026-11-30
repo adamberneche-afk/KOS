@@ -1,0 +1,49 @@
+Economics Basics
+
+Part 1: Scarcity and Choices
+
+Scarcity means I have limited resources, like time and money, but unlimited wants, so I can't have everything I want. For example, I only have about three free hours after school each day, and I want to practice basketball, finish my homework, hang out with friends and play video games. This week I chose to study for my biology test on Wednesday night instead of going to the movies with my friends, so the opportunity cost of my choice was the movie night with my friends.
+
+Part 2: The Granola Bar Market
+
+Law of demand: When the price of a product goes up, the quantity demanded goes down, and when the price goes down, the quantity demanded goes up. In the school store, buyers want 300 bars at $1 but only 100 bars at $3.
+
+Law of supply: When the price of a product goes up, the quantity supplied goes up, and when the price goes down, the quantity supplied goes down. The store is willing to stock 100 bars at $1 but 300 bars at $3.
+
+Equilibrium price and quantity: The equilibrium is where quantity demanded equals quantity supplied.
+At $2: buyers want 200 and the store stocks 200, so 200 = 200.
+Equilibrium price = $2.00
+Equilibrium quantity = 200 granola bars per week
+
+Shortage at $1:
+Quantity demanded − quantity supplied = 300 − 100 = 200
+There is a shortage of 200 granola bars at $1.
+
+Surplus at $3:
+Quantity supplied − quantity demanded = 300 − 100 = 200
+There is a surplus of 200 granola bars at $3.
+
+Weekly revenue at equilibrium:
+Revenue = price × quantity = $2.00 × 200 = $400.00 per week
+
+Part 3: Private Enterprise and the Business Cycle
+
+Local business: Tony's Pizzeria, a family-owned pizza restaurant near my school
+
+Ownership: Tony and his family own the pizzeria and get to make all the decisions, from the menu to the prices to who they hire.
+Competition: Tony's competes with Domino's, Papa John's and other local restaurants for customers, so it offers lunch specials and fresh ingredients to win business.
+Profit motive: Tony works long hours because he gets to keep the profit the restaurant earns after paying its bills, which encourages him to keep improving.
+Risk: Tony invested his own savings in the restaurant, so if customers stop coming or costs rise too much, he could lose his money and his business.
+
+Estimated monthly profit (made-up numbers):
+Revenue: about 3,000 pizzas × $15 = $45,000
+Costs:
+- Ingredients and supplies: $14,000
+- Employee wages: $15,000
+- Rent: $4,500
+- Utilities and insurance: $2,500
+- Advertising and delivery app fees: $2,500
+Total costs = $14,000 + $15,000 + $4,500 + $2,500 + $2,500 = $38,500
+Profit = revenue − costs = $45,000 − $38,500 = $6,500 per month
+
+Business cycle: I think the economy is currently in the expansion phase. One sign of this is that unemployment is low, around 4 percent, which means most people who want jobs have them and businesses are still hiring. However, prices have been rising and growth has slowed, which could mean the economy is getting close to a peak.

@@ -36,13 +36,10 @@ By the end of this lesson, students will be able to:
 
 ### **Day 1**
 
-#### **A. Warm-Up (5 min)**
-- Students answer the warm-up.
-
-#### **B. Interview and Job Skills Videos (20 min)**
+#### **A. Interview and Job Skills Videos (20 min)**
 - The teacher's interview skills and job skills videos; discuss what interviewers look for, including honesty and work ethic (99, 94).
 
-#### **C. Part 1 and Question 1 (25 min)**
+#### **B. Part 1 and Question 1 (25 min)**
 - Students write Part 1, then answer Part 2 and submit it for the interviewer's feedback.
 
 ### **Day 2**

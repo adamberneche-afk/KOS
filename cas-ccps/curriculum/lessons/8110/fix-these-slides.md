@@ -32,13 +32,10 @@ By the end of this lesson, students will be able to:
 
 ### **Day 1**
 
-#### **A. Warm-Up: The Worst Slide (5 min)**
-- Students answer the warm-up; the teacher collects a list of what makes slides hard to follow.
-
-#### **B. Direct Instruction: What Good Slides Do (15 min)**
+#### **A. Direct Instruction: What Good Slides Do (15 min)**
 - Use the teacher's "Presentation" slides and the class presentation rubric: one idea per slide, readable contrast, images that explain, the speaker carrying the detail (50).
 
-#### **C. Independent Practice: Parts 1 and 2 (30 min)**
+#### **B. Independent Practice: Parts 1 and 2 (30 min)**
 - Students copy the teacher's "Fix These Slides" deck, list each slide's problems (Part 1) and start fixing them (Part 2).
 
 ### **Day 2**

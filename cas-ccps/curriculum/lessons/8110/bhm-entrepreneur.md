@@ -33,13 +33,10 @@ By the end of this lesson, students will be able to:
 
 ### **Day 1**
 
-#### **A. Warm-Up (5 min)**
-- Students answer the warm-up.
-
-#### **B. Research: Part 1 (30 min)**
+#### **A. Research: Part 1 (30 min)**
 - Students choose a Black entrepreneur (from the teacher's list or their own find) and research their journey and business with at least two sources (15, 8).
 
-#### **C. The Card: Part 2 (15 min)**
+#### **B. The Card: Part 2 (15 min)**
 - Students start their Valentine's Day card with three facts from their research (1, 21).
 
 ### **Day 2**

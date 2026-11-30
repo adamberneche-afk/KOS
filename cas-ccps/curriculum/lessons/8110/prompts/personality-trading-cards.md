@@ -1,5 +1,5 @@
 <!-- lesson: personality-trading-cards -->
-<!-- status: draft (written 2026-11-29 from the operator's Marketing Exploration course; approved by the operator in the review batch) -->
+<!-- status: approved 2026-11-30 (the operator, the 8110 review batch) -->
 
 ## Background
 

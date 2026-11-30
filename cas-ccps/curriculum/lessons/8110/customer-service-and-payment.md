@@ -36,13 +36,10 @@ By the end of this lesson, students will be able to:
 
 ### **Day 1**
 
-#### **A. Warm-Up: Service You Remember (5 min)**
-- Students answer the warm-up.
-
-#### **B. Direct Instruction: Customer Service and Recovery (15 min)**
+#### **A. Direct Instruction: Customer Service and Recovery (15 min)**
 - What customer service is (79, 9); the LAST method (Listen, Apologize, Solve, Thank) for an upset customer, treating every customer with respect (8, 6).
 
-#### **C. Independent Practice: Part 1 (30 min)**
+#### **B. Independent Practice: Part 1 (30 min)**
 - Students write Part 1 and role-play the recovery with a partner.
 
 ### **Day 2**

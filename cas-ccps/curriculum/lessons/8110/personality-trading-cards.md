@@ -32,13 +32,10 @@ By the end of this lesson, students will be able to:
 
 ### **Day 1**
 
-#### **A. Warm-Up (5 min)**
-- Students answer the warm-up.
-
-#### **B. The Assessment: Part 1 (25 min)**
+#### **A. The Assessment: Part 1 (25 min)**
 - Students take the free personality assessment the teacher links (a Myers-Briggs-style type test), save their results and complete Part 1 (92).
 
-#### **C. Direct Instruction: Careers in Marketing (20 min)**
+#### **B. Direct Instruction: Careers in Marketing (20 min)**
 - The range of marketing careers: sales, advertising, social media, market research, retail management, event planning, product management (90).
 
 ### **Day 2**

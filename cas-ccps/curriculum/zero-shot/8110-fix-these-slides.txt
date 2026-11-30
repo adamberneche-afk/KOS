@@ -1,0 +1,55 @@
+Fix These Slides
+
+Part 1: Find the Problems
+
+Slide 1: Title slide ("welcome to our presentashun")
+- Spelling error in the title: it makes the presenter look careless before saying a word, and the audience starts doubting the content.
+- Yellow text on a white background: the contrast is so low the title is almost invisible from the back of the room.
+- Spinning word-art animation: it pulls attention to the motion instead of the topic.
+
+Slide 2: "History of Our Company"
+- A full paragraph of tiny 12-point text: the audience tries to read it while the speaker talks, so they end up following neither.
+- No clear main idea: five different facts compete, so nothing stands out as most important.
+- No visual hierarchy: everything is the same size and color, so the eye doesn't know where to start.
+
+Slide 3: (no title)
+- Missing title: viewers can't tell what the slide is about or how it connects to the last one.
+- Clip art of a cartoon dancing hot dog: it has nothing to do with the content and distracts from the message.
+- Four different fonts: it looks messy and unprofessional.
+
+Slide 4: "Our Sales"
+- Red text on a green background: hard to read and impossible for viewers with red-green color blindness.
+- A busy photo used as the background behind the text: the words get lost in the picture.
+- Every bullet flies in with a different sound effect: it is distracting and slows the presentation down.
+
+Slide 5: "Questions???"
+- Too many punctuation marks and all-caps text: it feels like shouting.
+- A blurry, stretched image: it looks low-quality and makes the whole deck seem rushed.
+
+Part 2: Fix the Deck
+
+I edited every slide in my copy using these design rules: one main idea per slide, a clear title, no more than about six words per line and three bullets, large fonts (at least 28 point for body text, 40 for titles), dark text on a light background, and images only when they explain something.
+
+- Slide 1: Fixed the spelling to "Welcome to Our Presentation," changed the text to dark navy on white, removed the animation and added a clean company logo.
+- Slide 2: Cut the paragraph down to three short bullets (Founded 2015, Started in a garage, Now 12 locations) and added a simple timeline graphic.
+- Slide 3: Added the title "What Makes Us Different," removed the hot dog clip art, used one font (Arial) throughout and added an icon for each point.
+- Slide 4: Changed to black text on a light gray background, replaced the photo background with a simple bar chart showing sales growth, and removed the animations.
+- Slide 5: Changed the title to "Questions?", replaced the blurry image with a sharp, high-resolution photo of the team and kept the slide simple.
+
+[Link to my fixed deck]
+
+Part 3: Say It, Don't Read It
+
+Speaker notes:
+
+Slide 1: "Thanks for being here today. In the next five minutes, I'm going to show you how our company grew from one small idea into something much bigger. By the end, I hope you'll see why our customers keep coming back."
+
+Slide 2: "Back in 2015, our founder started selling out of her garage with just $500 in savings. The timeline shows how quickly that changed. Within eight years we had opened twelve locations across the state."
+
+Slide 3: "So what makes us different? It comes down to these three things. For example, every order is checked by hand before it ships, which is why our return rate is so low."
+
+Slide 4: "This chart tells the story better than any paragraph could. Notice the big jump in 2021, which is when we launched online ordering. Sales almost doubled in a single year."
+
+Slide 5: "That's our story. I'd love to hear your questions, and if you think of one later, my email is on the handout."
+
+Partner practice: I presented Slide 4 to my partner in about 45 seconds. My partner said the chart worked really well because they could see the sales jump right away while I explained why it happened, instead of trying to read numbers off the slide.
