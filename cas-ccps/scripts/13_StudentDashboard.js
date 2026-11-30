@@ -473,7 +473,7 @@ function dashDemoFixture_(now) {
   ];
   const closesOn = iso(-1);
   const warmUps = {
-    current: _dashWarmUpView_(current, tz, today, null),
+    current: Object.assign(_dashWarmUpView_(current, tz, today, null), { cue: DASH_DEMO_WARMUP_CUE }),
     previous: _dashWarmUpView_(previous, tz, today, closesOn)
   };
   const history = [previous].concat(older).map(function (w) { return _dashWarmUpView_(w, tz, today, null); });
@@ -1427,11 +1427,7 @@ function _dashWarmUpPair_(ss, cfg, googleId, now) {
 }
 
 function getStudentWarmUps_(ss, cfg, googleId, now) {
-  const pair = _dashWarmUpPair_(ss, cfg, googleId, now);
-  return {
-    current:  pair.current ? pair.current.view : null,
-    previous: pair.previous ? pair.previous.view : null
-  };
+  return dashWarmUpsWithCue_(ss, _dashWarmUpPair_(ss, cfg, googleId, now)); // 13e: the cue on today's
 }
 
 // ── The student's own record ──────────────────────────────────────────────
@@ -3142,7 +3138,7 @@ function buildStudentDashboardHtml_(opts) {
     demoFlag: demo ? "true" : "false",
     canvasUrlJson: JSON.stringify(demo ? "" : canvasUrl),
     lessonNameCaseJson: JSON.stringify(LESSON_NAME_CASE),
-    CLIENT_ESC_JS: CLIENT_ESC_JS,
+    CLIENT_ESC_JS: CLIENT_ESC_JS + WU_CUE_CLIENT_JS, // 13e: the warm-up cue renderer uses esc
     CLIENT_SAFE_DOC_URL_JS: CLIENT_SAFE_DOC_URL_JS,
     CLIENT_WORDS_JS: CLIENT_WORDS_JS,
     turnInClientJs: turnInClientJs_(),

@@ -13,7 +13,7 @@ const { loadGasFiles } = require('../harness/gas-sandbox');
 
 const S = (f) => path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', f);
 function pages() {
-  const { exported } = loadGasFiles([S('00_SharedConfig.js'), S('00c_CentralLedgerShared.js'), S('00d_TeacherDashboardShared.js'), S('00e_StudentDashboardShared.js'), S('13_StudentDashboard.js'), S('13c_StudentDashboardLessons.js'), S('71_TurnInCodes.js'), S('71b_TurnInStudent.js'), S('07_TeacherDashboard.js'), S('80_WarmUpPoints.js'), S('80b_WarmUpPointsPanel.js'), S('81_FragileConcepts.js'), S('82_DoneForYou.js'), S('36b_LastWeekParentReport.js'), S('83_FamilyContactLog.js'), S('84_ClassMap.js'), S('56_LessonPacing.js')],
+  const { exported } = loadGasFiles([S('00_SharedConfig.js'), S('00c_CentralLedgerShared.js'), S('00d_TeacherDashboardShared.js'), S('00e_StudentDashboardShared.js'), S('13_StudentDashboard.js'), S('13e_StudentDashboardWarmUpCue.js'), S('13c_StudentDashboardLessons.js'), S('71_TurnInCodes.js'), S('71b_TurnInStudent.js'), S('07_TeacherDashboard.js'), S('80_WarmUpPoints.js'), S('80b_WarmUpPointsPanel.js'), S('81_FragileConcepts.js'), S('82_DoneForYou.js'), S('36b_LastWeekParentReport.js'), S('83_FamilyContactLog.js'), S('84_ClassMap.js'), S('56_LessonPacing.js')],
     ['buildStudentDashboardHtml_', 'buildDashboardHtml_', 'CLIENT_WORDS_JS', 'CAS_STUDENT_TERMS', 'CAS_TEACHER_TERMS']);
   return { student: exported.buildStudentDashboardHtml_(), teacher: exported.buildDashboardHtml_(), exported };
 }
@@ -144,7 +144,7 @@ test('after a successful Submit, the card says it is waiting and Submit is gone'
 // the student isn't told to report what the teacher already knows, and the
 // teacher's row says why and what to do.
 test('a failed or timed-out check reads as the system\'s problem, with a next step for the teacher', () => {
-  const { exported } = loadGasFiles([S('00_SharedConfig.js'), S('00c_CentralLedgerShared.js'), S('00d_TeacherDashboardShared.js'), S('00e_StudentDashboardShared.js'), S('13_StudentDashboard.js'), S('13c_StudentDashboardLessons.js'), S('71_TurnInCodes.js'), S('71b_TurnInStudent.js'), S('07_TeacherDashboard.js'), S('80_WarmUpPoints.js'), S('80b_WarmUpPointsPanel.js'), S('81_FragileConcepts.js'), S('82_DoneForYou.js'), S('36b_LastWeekParentReport.js'), S('83_FamilyContactLog.js'), S('84_ClassMap.js'), S('56_LessonPacing.js')],
+  const { exported } = loadGasFiles([S('00_SharedConfig.js'), S('00c_CentralLedgerShared.js'), S('00d_TeacherDashboardShared.js'), S('00e_StudentDashboardShared.js'), S('13_StudentDashboard.js'), S('13e_StudentDashboardWarmUpCue.js'), S('13c_StudentDashboardLessons.js'), S('71_TurnInCodes.js'), S('71b_TurnInStudent.js'), S('07_TeacherDashboard.js'), S('80_WarmUpPoints.js'), S('80b_WarmUpPointsPanel.js'), S('81_FragileConcepts.js'), S('82_DoneForYou.js'), S('36b_LastWeekParentReport.js'), S('83_FamilyContactLog.js'), S('84_ClassMap.js'), S('56_LessonPacing.js')],
     ['resolveStudentStatus_', '_tdFlagReason_']);
   // Plain words and a next step since 2026-11-14: the card's Try again.
   assert.match(exported.resolveStudentStatus_('ERROR_TIMEOUT'), /^Check stopped ⚠ — it took too long\. Your work is saved\. Press Try again/);
@@ -187,7 +187,7 @@ function studentData() {
     getEffectiveUser() { return { getEmail() { return 'admin@ccpsnet.net'; } }; },
     getScriptTimeZone() { return 'America/New_York'; },
   };
-  const { exported, sandbox } = loadGasFiles([S('00_SharedConfig.js'), S('00c_CentralLedgerShared.js'), S('00d_TeacherDashboardShared.js'), S('00e_StudentDashboardShared.js'), S('13_StudentDashboard.js'), S('13c_StudentDashboardLessons.js'), S('71_TurnInCodes.js'), S('71b_TurnInStudent.js')],
+  const { exported, sandbox } = loadGasFiles([S('00_SharedConfig.js'), S('00c_CentralLedgerShared.js'), S('00d_TeacherDashboardShared.js'), S('00e_StudentDashboardShared.js'), S('13_StudentDashboard.js'), S('13e_StudentDashboardWarmUpCue.js'), S('13c_StudentDashboardLessons.js'), S('71_TurnInCodes.js'), S('71b_TurnInStudent.js')],
     ['getStudentDashboardData', 'buildStudentDashboardHtml_', 'LEDGER'], { Session: session });
   const L = exported.LEDGER;
   const ss = sandbox.SpreadsheetApp.create('Central Ledger');

@@ -2630,3 +2630,21 @@ operator decided 11-30 to delete the code: `41b`, its test, and the guard in
 connection sentence and the per-student reading level that came out of the
 test stay. The Ledger's `WarmUpContextResults` tab, which holds the test's
 warm-ups, is the operator's to delete.
+
+## A line under today's warm-up says what it was built from, 2026-11-30
+
+UX-004 of the outside UX pack, parked 11-28 because a cue shown on every
+warm-up would say nothing: every warm-up has carried a connection sentence
+since #572. The operator chose (11-30) a line that names what each
+warm-up drew on, so it differs from student to student: "Made for you from
+today's lesson (the unit), your last warm-up answer and what you've already
+shown in class. Written for your reading level." Each part comes only from
+what Flow 3 was given, the queue row's own snapshots (24): the unit, the
+last answer when 24 found one, the competencies already shown. The reading
+level comes from 41c's log, claimed only when the warm-up was aimed at the
+student's own writing level (not the class's) and came out within the gap.
+It never says which competency the connection sentence used: the row
+doesn't record that. With nothing personal to say there is no line. Today's
+warm-up only; the reading-level log is read for its last 400 rows. 13 and
+its page were at their size budgets, so the code is `13e`, wired in with
+lines changed in place.
