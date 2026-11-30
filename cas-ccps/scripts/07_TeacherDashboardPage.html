@@ -815,7 +815,7 @@ function studentPanelInner(students) {
   if ((data.competencies || []).length) {
     h += '<div style="font-size:13px;margin-top:6px" title="Rated 1 to 3 (limited supervision or better) in Competency ratings">🎓 ' + competencyLine(data.competencies) + '</div>';
   }
-  h += retryPanelHtml(data) + contactLogHtml(data);
+  h += retryPanelHtml(data) + contactLogHtml(data) + homeLanguageHtml(data);
   h += outsidePanelHtml(data);
   let report = '<div><h4>This week\'s parent report</h4>';
   if (data.weekStart) report += '<p style="font-size:12.5px;color:var(--text-secondary);margin:0 0 8px">Week of ' + esc(data.weekStart) + ' – ' + esc(data.weekEnd) + '</p>';

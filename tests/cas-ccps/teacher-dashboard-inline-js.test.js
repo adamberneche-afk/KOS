@@ -27,7 +27,7 @@ const SCRIPTS = path.join(__dirname, '..', '..', 'cas-ccps', 'scripts');
 
 function renderDashboard() {
   const { exported } = loadGasFiles(
-    [path.join(SCRIPTS, '00_SharedConfig.js'), path.join(SCRIPTS, '00c_CentralLedgerShared.js'), path.join(SCRIPTS, '00d_TeacherDashboardShared.js'), path.join(SCRIPTS, '00e_StudentDashboardShared.js'), path.join(SCRIPTS, '80_WarmUpPoints.js'), path.join(SCRIPTS, '07_TeacherDashboard.js'), path.join(SCRIPTS, '80b_WarmUpPointsPanel.js'), path.join(SCRIPTS, '81_FragileConcepts.js'), path.join(SCRIPTS, '82_DoneForYou.js'), path.join(SCRIPTS, '36b_LastWeekParentReport.js'), path.join(SCRIPTS, '83_FamilyContactLog.js'), path.join(SCRIPTS, '84_ClassMap.js'), path.join(SCRIPTS, '56_LessonPacing.js')],
+    [path.join(SCRIPTS, '00_SharedConfig.js'), path.join(SCRIPTS, '00c_CentralLedgerShared.js'), path.join(SCRIPTS, '00d_TeacherDashboardShared.js'), path.join(SCRIPTS, '00e_StudentDashboardShared.js'), path.join(SCRIPTS, '80_WarmUpPoints.js'), path.join(SCRIPTS, '07_TeacherDashboard.js'), path.join(SCRIPTS, '80b_WarmUpPointsPanel.js'), path.join(SCRIPTS, '81_FragileConcepts.js'), path.join(SCRIPTS, '82_DoneForYou.js'), path.join(SCRIPTS, '36b_LastWeekParentReport.js'), path.join(SCRIPTS, '83_FamilyContactLog.js'), path.join(SCRIPTS, '85_HomeLanguage.js'), path.join(SCRIPTS, '84_ClassMap.js'), path.join(SCRIPTS, '56_LessonPacing.js')],
     ['buildDashboardHtml_', 'buildMyContextHtml_'],
   );
   return exported;
@@ -322,8 +322,8 @@ function renderedRoster(students, lessonView) {
   const html = renderDashboard().buildDashboardHtml_();
   const context = firstContextWith(html, ['render', 'setLessonView', 'backToDashboard']);
   // The page's blocks share one scope in a browser: the student page calls
-  // 36c's lastWeekReportHtml and 83b's contactLogHtml.
-  extractInlineScripts(html).filter((c) => /function (lastWeekReportHtml|contactLogHtml)\b/.test(c)).forEach((c) => vm.runInContext(c, context));
+  // 36c's lastWeekReportHtml, 83b's contactLogHtml and 85b's homeLanguageHtml.
+  extractInlineScripts(html).filter((c) => /function (lastWeekReportHtml|contactLogHtml|homeLanguageHtml)\b/.test(c)).forEach((c) => vm.runInContext(c, context));
   const els = {};
   const el = (id) => (els[id] = els[id] || {
     id, style: {}, value: 'ALL', innerHTML: '', options: [], classList: { add() {}, remove() {} },
@@ -478,6 +478,9 @@ function runStub(calls) {
     getStudentDetail(key) { calls.keys.push(key); calls.success = ok; calls.failure = fail; },
     getFamilyContacts(key) { (calls.contactLoads = calls.contactLoads || []).push({ key, ok, fail }); },
     logFamilyContact(key, contact) { (calls.contactSaves = calls.contactSaves || []).push({ key, contact, ok, fail }); },
+    getStudentHomeLanguage(key) { (calls.hlLoads = calls.hlLoads || []).push({ key, ok, fail }); },
+    setStudentHomeLanguage(key, code) { (calls.hlSaves = calls.hlSaves || []).push({ key, code, ok, fail }); },
+    translateParentReport(key) { (calls.hlTranslations = calls.hlTranslations || []).push({ key, ok, fail }); },
   };
   return run;
 }
@@ -538,6 +541,40 @@ test('the student page logs a family contact: loads the log, keeps a draft, save
   assert.match(panel(), /Logged\./);
   assert.match(panel(), /<li><strong>Nov 21, 2026<\/strong> · Email · father<br>Asked about the quiz<\/li>/);
   assert.doesNotMatch(panel(), /&lt;quiz&gt;/, 'the draft is cleared');
+});
+
+test('the student page: home language shows only with the switch on, saves, and translates on request', () => {
+  const { context, els } = renderedRoster(filterRoster3());
+  const calls = { keys: [] };
+  context.google = { script: { run: runStub(calls) } };
+  context.openStudent('amy@example.invalid');
+  calls.success(detail());
+  const panel = () => els['student-panel'].innerHTML;
+  assert.equal(calls.hlLoads.length, 1);
+  calls.hlLoads[0].ok({ success: true, enabled: false });
+  assert.doesNotMatch(panel(), /Home language/, 'off: nothing shows');
+
+  const langs = [{ code: 'es', name: 'Spanish' }, { code: 'vi', name: 'Vietnamese' }];
+  context.loadHomeLanguage('amy@example.invalid');
+  calls.hlLoads[1].ok({ success: true, enabled: true, languages: langs, language: '', languageName: '' });
+  assert.match(panel(), /<h4>Home language<\/h4>/);
+  assert.match(panel(), /<option value="">Not set<\/option><option value="es">Spanish<\/option>/);
+  assert.doesNotMatch(panel(), /Translated copy/, 'no language set: no translation offered');
+
+  context.saveHomeLanguage('es');
+  assert.deepEqual([calls.hlSaves[0].key, calls.hlSaves[0].code], ['amy@example.invalid', 'es']);
+  calls.hlSaves[0].ok({ success: true, enabled: true, languages: langs, language: 'es', languageName: 'Spanish' });
+  assert.match(panel(), /<option value="es" selected>Spanish<\/option>/);
+  assert.match(panel(), /No one has checked it: the English report is the official one\./);
+  assert.match(panel(), /Translated copy \(Spanish\)<\/button>/);
+  assert.equal(calls.hlTranslations, undefined, 'nothing is translated until asked');
+
+  els['hl-translate'] = { disabled: false, textContent: '' };
+  context.translateReport();
+  calls.hlTranslations[0].ok({ success: true, subject: 'Progreso <semanal>', text: 'Traducción automática...' });
+  assert.match(panel(), /value="Progreso &lt;semanal&gt;"/);
+  assert.match(panel(), /Traducción automática\.\.\.<\/textarea>/);
+  assert.match(panel(), /Copy translated report<\/button>/);
 });
 
 test("the student page offers last week's report, builds it on request, and copies it to last week", () => {

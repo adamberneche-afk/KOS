@@ -60,8 +60,11 @@ kos-personal is "maintenance" in the plan; these need the operator's go.
 
 ## Parked
 
-- **UX-010b, a home-language column.** New student data that can imply
-  English-learner status: the operator decides first.
+- **UX-010b, a home-language column.** Built 11-30 (the operator's
+  choice, after the report's no-unreviewed-AI rule was raised): a home
+  language on the student's page and a machine-translated copy of this
+  week's report on request, labeled as not checked, behind ⚙ Settings'
+  Home language switch, off by default (`85`, `85b`).
 - **UX-004, a personalization cue on warm-ups.** Built 11-30 (the
   operator's choice): a line under today's warm-up on the Student Dashboard
   saying what it was built from and whether it was written for the

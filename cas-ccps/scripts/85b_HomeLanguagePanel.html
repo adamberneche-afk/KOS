@@ -1,0 +1,88 @@
+<!-- A student's home language on their page (85_HomeLanguage.js): the field,
+     and this week's report machine-translated on request. Nothing shows while
+     the switch (⚙ Settings, Home language) is off for the student's courses. -->
+<script>
+let _hl = null; // { key, loading } or { key, data, msg, tr }: tr is the translated copy once asked for
+function homeLanguageHtml(data) {
+  const key = data && data.studentEmail;
+  if (!key) return "";
+  if (!_hl || _hl.key !== key) loadHomeLanguage(key);
+  if (_hl.loading) return "";
+  const d = _hl.data || {};
+  if (!d.success) return '<p style="font-size:13px;color:#b3261e;margin-top:14px">' + esc(d.error || "Could not load the home language.") + '</p>';
+  if (!d.enabled) return "";
+  let h = '<div style="margin-top:14px"><h4>Home language</h4>' +
+    '<label for="hl-lang" style="font-size:12.5px">Language spoken at home</label> ' +
+    '<select id="hl-lang" onchange="saveHomeLanguage(this.value)"><option value="">Not set</option>' +
+    (d.languages || []).map(function (l) {
+      return '<option value="' + esc(l.code) + '"' + (l.code === d.language ? ' selected' : '') + '>' + esc(l.name) + '</option>';
+    }).join("") + '</select>' +
+    '<span id="hl-msg" role="status" aria-live="polite" style="font-size:12.5px;margin-left:8px;color:#188038">' + esc(_hl.msg || "") + '</span>';
+  if (d.language && data.report) {
+    const tr = _hl.tr;
+    h += '<p style="font-size:12.5px;color:var(--text-secondary);margin:8px 0 4px">A machine translation of this week\'s report, made only when you ask. ' +
+      'No one has checked it: the English report is the official one.</p>';
+    if (!tr) {
+      h += '<button type="button" class="btn" id="hl-translate" onclick="translateReport()">Translated copy (' + esc(d.languageName) + ')</button>';
+    } else if (!tr.success) {
+      h += '<p style="font-size:13px;color:#b3261e">' + esc(tr.error || "Could not translate.") + '</p>';
+    } else {
+      h += '<input id="hl-subject" readonly value="' + esc(tr.subject) + '" aria-label="Translated subject" ' +
+          'style="width:100%;box-sizing:border-box;padding:6px 8px;border:1px solid #dadce0;border-radius:4px;font-size:13px;margin-bottom:8px">' +
+        '<textarea id="hl-text" readonly rows="10" aria-label="Translated report" ' +
+          'style="width:100%;box-sizing:border-box;font-size:12px;font-family:inherit;background:#f8f9fa;border:1px solid #dadce0;border-radius:6px;padding:10px;margin-bottom:8px">' +
+          esc(tr.text) + '</textarea>' +
+        '<button type="button" class="btn" onclick="copyTranslatedReport()">Copy translated report</button> ' +
+        '<span id="hl-copy-msg" role="status" aria-live="polite" style="font-size:12.5px;color:var(--text-secondary)"></span>';
+    }
+  }
+  return h + '</div>';
+}
+function loadHomeLanguage(key) {
+  _hl = { key: key, loading: true };
+  const done = function (d) { if (_hl && _hl.key === key) { _hl = { key: key, data: d }; _refreshStudentPanel(); } };
+  google.script.run.withSuccessHandler(done)
+    .withFailureHandler(function () { done({ success: false, error: "Could not load the home language. Try again." }); })
+    .getStudentHomeLanguage(key);
+}
+function saveHomeLanguage(code) {
+  if (!_hl || !_hl.data) return;
+  const key = _hl.key;
+  const done = function (res) {
+    if (!_hl || _hl.key !== key) return;
+    if (res && res.success) { _hl = { key: key, data: res, msg: "Saved." }; _refreshStudentPanel(); return; }
+    const msg = document.getElementById("hl-msg");
+    if (msg) { msg.style.color = "#b3261e"; msg.textContent = (res && res.error) || "Couldn't save. Try again."; }
+  };
+  google.script.run.withSuccessHandler(done).withFailureHandler(function () { done(null); })
+    .setStudentHomeLanguage(key, code);
+}
+function translateReport() {
+  if (!_hl || !_hl.data) return;
+  const key = _hl.key;
+  const btn = document.getElementById("hl-translate");
+  if (btn) { btn.disabled = true; btn.textContent = "Translating…"; }
+  const done = function (res) {
+    if (!_hl || _hl.key !== key) return;
+    _hl.tr = res || { success: false, error: "Could not translate. Try again." };
+    _refreshStudentPanel();
+  };
+  google.script.run.withSuccessHandler(done).withFailureHandler(function () { done(null); })
+    .translateParentReport(key);
+}
+// Copied as the English report is (07's _prCopy), and logged with what was copied.
+function copyTranslatedReport() {
+  const tr = _hl && _hl.tr, el = document.getElementById("hl-text"), msg = document.getElementById("hl-copy-msg");
+  if (!tr || !tr.success || !el || !msg) return;
+  const key = _hl.key;
+  _prCopy(el, function (ok) {
+    if (!ok) { msg.style.color = "#b06000"; msg.textContent = "Couldn't copy here. The text is selected: press Ctrl+C (⌘C on a Mac)."; return; }
+    msg.style.color = "#188038";
+    msg.textContent = "Translated report copied.";
+    google.script.run
+      .withSuccessHandler(function (res) { if (res && res.success) msg.textContent += " Recorded as copied " + res.copiedAt + "."; })
+      .withFailureHandler(function () {})
+      .teacherCopiedParentReport(key, tr.subject, tr.text);
+  });
+}
+</script>

@@ -18,7 +18,8 @@
 //             5 years. Ledger, StudentAssignments, StudentDocRegistry,
 //             CompetencyEvidence, SCRDecisionLog, ParentReportLog,
 //             EvaluationLog, ReflectionLog, PartUnlocks, FormSnapshots, TurnInCodes,
-//             TurnInChecks, TurnInOverrides, TurnInCanvasRuns, FamilyContactLog.
+//             TurnInChecks, TurnInOverrides, TurnInCanvasRuns, FamilyContactLog,
+//             StudentHomeLanguage.
 //   WORKING — queues, Flow inputs and profiles that feed the system but
 //             are not the record: 1 year. WarmUpQueue and the rest below.
 // A student's workspace Doc (or form, or deck) follows its Ledger row; a
@@ -128,6 +129,10 @@ function _retentionSchedule_() {
     // Dashboard): an education record. A literal name, as above.
     { label: "FamilyContactLog", tier: RETENTION_TIER_RECORD, years: _ledgerRetentionYears_,
       where: ledger("FamilyContactLog"), dateCol: "LoggedAt" },
+    // A student's home language (85, from the Teacher Dashboard): kept with
+    // the records, since it can imply English-learner status.
+    { label: "StudentHomeLanguage", tier: RETENTION_TIER_RECORD, years: _ledgerRetentionYears_,
+      where: ledger("StudentHomeLanguage"), dateCol: "SetAt" },
     { label: "ParentReportLog", tier: RETENTION_TIER_RECORD, years: _parentReportRetentionYears_,
       where: ledger(function (cfg) { return cfg.tabs.parentReportLog; }),
       dateCol: PRL.GENERATED_AT, archived: archivedIn(PRL.ARCHIVE_STATUS) },

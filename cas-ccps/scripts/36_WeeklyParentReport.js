@@ -61,6 +61,13 @@
 // for output. SCRSuggestions' column map (SCRS) isn't even in scope in the
 // dashboard project, which makes that structural rather than a promise.
 //
+// One exception, chosen by the operator (2026-11-30, UX-010b): behind the
+// HOME_LANGUAGE switch, off by default, a teacher may ask 85 for a machine
+// translation of this report into a student's home language. It is made from
+// this file's English text, only on request, and labeled in both languages
+// as not checked by the teacher; the English report stays the official one,
+// and nothing in this file reads the home language.
+//
 // ── TWO GRAINS, LABELLED AS SUCH ────────────────────────────────────────────
 // The report has two sections because the underlying data has two grains and
 // conflating them would mislead:

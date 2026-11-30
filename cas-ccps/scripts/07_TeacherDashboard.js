@@ -1559,6 +1559,7 @@ const TD_SETTINGS = [
   { key: "PARENT_REPORT_PREP", label: "Parent reports ready on Fridays",
     on: "Each Friday at 5 a.m. the week's parent reports for this course's students are logged in ParentReportLog as ready, not yet copied. Nothing is sent.",
     off: "A report is built when you open ✉ Parent Reports, and only the ones you copy are logged." },
+  { key: "HOME_LANGUAGE", label: "Home language", on: "A student's page has a Home language field, and with one set, a machine-translated copy of this week's parent report on request, labeled as not checked by you. The English report is unchanged.", off: "No home language field and no translations. Languages already set are kept, unused." },
 ];
 const TD_SETTINGS_LOG_TAB = "SettingsLog";
 const TD_SETTINGS_LOG_HEADERS = ["Timestamp", "ChangedBy", "Setting", "From", "To"];
@@ -2503,7 +2504,7 @@ function buildDashboardHtml_(cfg) {
     fragileCard: fragileCardHtml_(),
     doneForYouLine: doneForYouLineHtml_(),
     lastWeekReportCard: lastWeekReportCardHtml_(),
-    familyContactPanel: familyContactPanelHtml_(),
+    familyContactPanel: familyContactPanelHtml_() + homeLanguagePanelHtml_(), // 83b, then 85b
     classMapPanel: classMapPanelHtml_(),
     lessonPacingPanel: lessonPacingPanelHtml_(),
     termsPanel: casTermsPanelHtml_("Terms used on this dashboard", "What each word and number means. The sheets and Studio flows use the system's own names (Flow 2, SCRSuggestions, LessonSchedule).", CAS_TEACHER_TERMS),

@@ -321,7 +321,7 @@ test('⚙ Settings: each feature per course, written as one _CONFIG row, "all" w
   let res = exported.getSettings();
   assert.deepEqual(res.courses, ['8175', '8177']);
   assert.deepEqual(res.settings.map((s) => s.key), ['FEEDBACK_AS_COMMENT', 'WARMUP_TEXT_BOX', 'ROLLOUT_AUTO_APPLY',
-    'REFLECTION_ON_SUBMIT', 'PIVOT_ARCHETYPE_LOCK', 'PARENT_REPORT_PREP']);
+    'REFLECTION_ON_SUBMIT', 'PIVOT_ARCHETYPE_LOCK', 'PARENT_REPORT_PREP', 'HOME_LANGUAGE']);
   assert.deepEqual(setting(res, 'FEEDBACK_AS_COMMENT').courses.map((c) => [c.code, c.on]), [['8175', false], ['8177', false]]);
   assert.equal(setting(res, 'FEEDBACK_AS_COMMENT').value, 'off', 'the live value is sent for the panel');
 
