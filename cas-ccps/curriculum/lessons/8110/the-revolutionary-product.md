@@ -32,10 +32,7 @@ By the end of this lesson, students will be able to:
 
 ### **Day 1**
 
-#### **A. Warm-Up and Examples (10 min)**
-- Students answer the warm-up; the class brainstorms products that changed everyday life.
-
-#### **B. Research: Part 1 (40 min)**
+#### **A. Research: Part 1 (40 min)**
 - Students choose a product, find at least two sources and complete Part 1 (3, 21).
 
 ### **Day 2**

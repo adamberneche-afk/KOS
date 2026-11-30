@@ -38,16 +38,13 @@ By the end of this lesson, students will be able to:
 
 ### **Day 1**
 
-#### **A. Warm-Up: Worth More to Me (5 min)**
-- Students answer the warm-up, then share one example of something worth more to them than to a friend.
-
-#### **B. Direct Instruction: Value Is Personal (15 min)**
+#### **A. Direct Instruction: Value Is Personal (15 min)**
 - Use the teacher's "Value Is Personal" slides: features versus benefits, goods versus services, and why value depends on the customer (63).
 
-#### **C. Guided Practice: Identify Features and Benefits (15 min)**
+#### **B. Guided Practice: Identify Features and Benefits (15 min)**
 - Pairs sort a product's features into the benefits they give two different customers; review as a class.
 
-#### **D. Independent Practice: Part 1 (15 min)**
+#### **C. Independent Practice: Part 1 (15 min)**
 - Students complete Part 1 in their CAS document.
 
 ### **Day 2**

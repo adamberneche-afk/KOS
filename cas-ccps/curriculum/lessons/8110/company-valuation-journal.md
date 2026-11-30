@@ -34,7 +34,7 @@ By the end of this lesson, students will be able to:
 
 ### **Day 1**
 
-#### **A. Warm-Up and Direct Instruction (20 min)**
+#### **A. Direct Instruction (20 min)**
 - What a share of stock is; why expectations about profit move its price (68, 69); consumer versus capital goods (64).
 
 #### **B. Choose a Company: Part 1 (30 min)**

@@ -22,31 +22,31 @@ The "Still open" lines are questions the drafts raised, left for when each lesso
 
 ## Lessons
 
-- [8110-anatomy-of-an-ad](#8110-anatomy-of-an-ad) (3 parts)
-- [8110-bhm-entrepreneur](#8110-bhm-entrepreneur) (3 parts)
-- [8110-boycott-case-studies](#8110-boycott-case-studies) (3 parts)
-- [8110-channel-it](#8110-channel-it) (3 parts)
-- [8110-company-valuation-journal](#8110-company-valuation-journal) (3 parts)
-- [8110-customer-service-and-payment](#8110-customer-service-and-payment) (3 parts)
-- [8110-dream-job-resume-and-cover-letter](#8110-dream-job-resume-and-cover-letter) (4 parts)
-- [8110-economics-basics](#8110-economics-basics) (3 parts)
-- [8110-fix-these-slides](#8110-fix-these-slides) (3 parts)
-- [8110-functions-of-marketing](#8110-functions-of-marketing) (3 parts)
-- [8110-interview-skills](#8110-interview-skills) (7 parts)
-- [8110-personality-trading-cards](#8110-personality-trading-cards) (3 parts)
-- [8110-phone-conferencing-and-business-writing](#8110-phone-conferencing-and-business-writing) (4 parts)
-- [8110-pricing-strategy-scavenger-hunt](#8110-pricing-strategy-scavenger-hunt) (3 parts)
-- [8110-product-development-and-the-mousetrap](#8110-product-development-and-the-mousetrap) (3 parts)
-- [8110-selling-and-the-elevator-pitch](#8110-selling-and-the-elevator-pitch) (3 parts)
-- [8110-the-business-plan](#8110-the-business-plan) (7 parts)
-- [8110-the-failure-presentation](#8110-the-failure-presentation) (3 parts)
-- [8110-the-media-plan](#8110-the-media-plan) (3 parts)
-- [8110-the-promotional-mix](#8110-the-promotional-mix) (3 parts)
-- [8110-the-revolutionary-product](#8110-the-revolutionary-product) (3 parts)
-- [8110-the-taste-test](#8110-the-taste-test) (3 parts)
-- [8110-value-is-personal](#8110-value-is-personal) (3 parts)
-- [8110-whats-in-a-name](#8110-whats-in-a-name) (3 parts)
-- [8110-workplace-communication-and-etiquette](#8110-workplace-communication-and-etiquette) (3 parts)
+- [Anatomy of an Ad](#8110-anatomy-of-an-ad) (3 parts)
+- [The Black History Month Entrepreneur](#8110-bhm-entrepreneur) (3 parts)
+- [Boycott Case Studies: The Power of Buyers](#8110-boycott-case-studies) (3 parts)
+- [Channel It: Channels of Distribution](#8110-channel-it) (3 parts)
+- [Company Valuation Journal: A Week of One Stock](#8110-company-valuation-journal) (3 parts)
+- [Customer Service, Suggestion Selling and Payment](#8110-customer-service-and-payment) (3 parts)
+- [The Dream Job Résumé and Cover Letter](#8110-dream-job-resume-and-cover-letter) (4 parts)
+- [Economics Basics: Scarcity, Supply and Demand, and Private Enterprise](#8110-economics-basics) (3 parts)
+- [Fix These Slides: Presenting with Purpose](#8110-fix-these-slides) (3 parts)
+- [The Seven Functions of Marketing](#8110-functions-of-marketing) (3 parts)
+- [Interview Skills: The Interview Simulation](#8110-interview-skills) (7 parts)
+- [Personality Trading Cards: Who I Am and Where I Could Go](#8110-personality-trading-cards) (3 parts)
+- [Telephone Etiquette, Virtual Conferencing & Professional Business Writing](#8110-phone-conferencing-and-business-writing) (4 parts)
+- [The Pricing Strategy Scavenger Hunt](#8110-pricing-strategy-scavenger-hunt) (3 parts)
+- [Product Development and the Better Mousetrap](#8110-product-development-and-the-mousetrap) (3 parts)
+- [Selling and the Elevator Pitch](#8110-selling-and-the-elevator-pitch) (3 parts)
+- [The Business Plan](#8110-the-business-plan) (7 parts)
+- [The Failure Presentation: When Marketing Goes Wrong](#8110-the-failure-presentation) (3 parts)
+- [The Media Plan: A Concert at the Altria](#8110-the-media-plan) (3 parts)
+- [The Promotional Mix](#8110-the-promotional-mix) (3 parts)
+- [The Revolutionary Product](#8110-the-revolutionary-product) (3 parts)
+- [The Taste Test: National Brands vs. Private Labels](#8110-the-taste-test) (3 parts)
+- [Value Is Personal: Features, Benefits and Utility](#8110-value-is-personal) (3 parts)
+- [What's in a Name? Brand Creation](#8110-whats-in-a-name) (3 parts)
+- [Workplace Communication, Active Listening, Etiquette & Overcoming Barriers](#8110-workplace-communication-and-etiquette) (3 parts)
 - [L01 EVOLUTION OF MARKETING (FROM TRADE TO TIKTOK)](#8175-L01) (4 parts)
 - [L15 OLYMPONOMICS (THE COST OF GLORY)](#8175-L15) (2 parts)
 - [L16 THE PRICE IS RIGHT (PRICING STRATEGIES)](#8175-L16) (2 parts)
@@ -85,9 +85,9 @@ The "Still open" lines are questions the drafts raised, left for when each lesso
 
 <a id="8110-anatomy-of-an-ad"></a>
 
-## 8110-anatomy-of-an-ad
+## Anatomy of an Ad
 
-`8110-anatomy-of-an-ad` · draft 1, 2026-11-29
+`8110-anatomy-of-an-ad` · approved 2026-11-30 (the operator, the 8110 review batch; draft 1 of 2026-11-29)
 
 | Part | Work file | Primary (unlocks the next part) | Secondary | Tertiary |
 |---|---|---|---|---|
@@ -109,9 +109,9 @@ The "Still open" lines are questions the drafts raised, left for when each lesso
 
 <a id="8110-bhm-entrepreneur"></a>
 
-## 8110-bhm-entrepreneur
+## The Black History Month Entrepreneur
 
-`8110-bhm-entrepreneur` · draft 1, 2026-11-29
+`8110-bhm-entrepreneur` · approved 2026-11-30 (the operator, the 8110 review batch; draft 1 of 2026-11-29)
 
 | Part | Work file | Primary (unlocks the next part) | Secondary | Tertiary |
 |---|---|---|---|---|
@@ -135,9 +135,9 @@ The "Still open" lines are questions the drafts raised, left for when each lesso
 
 <a id="8110-boycott-case-studies"></a>
 
-## 8110-boycott-case-studies
+## Boycott Case Studies: The Power of Buyers
 
-`8110-boycott-case-studies` · draft 1, 2026-11-29
+`8110-boycott-case-studies` · approved 2026-11-30 (the operator, the 8110 review batch; draft 1 of 2026-11-29)
 
 | Part | Work file | Primary (unlocks the next part) | Secondary | Tertiary |
 |---|---|---|---|---|
@@ -162,9 +162,9 @@ The "Still open" lines are questions the drafts raised, left for when each lesso
 
 <a id="8110-channel-it"></a>
 
-## 8110-channel-it
+## Channel It: Channels of Distribution
 
-`8110-channel-it` · draft 1, 2026-11-29
+`8110-channel-it` · approved 2026-11-30 (the operator, the 8110 review batch; draft 1 of 2026-11-29)
 
 | Part | Work file | Primary (unlocks the next part) | Secondary | Tertiary |
 |---|---|---|---|---|
@@ -187,9 +187,9 @@ The "Still open" lines are questions the drafts raised, left for when each lesso
 
 <a id="8110-company-valuation-journal"></a>
 
-## 8110-company-valuation-journal
+## Company Valuation Journal: A Week of One Stock
 
-`8110-company-valuation-journal` · draft 1, 2026-11-29
+`8110-company-valuation-journal` · approved 2026-11-30 (the operator, the 8110 review batch; draft 1 of 2026-11-29)
 
 | Part | Work file | Primary (unlocks the next part) | Secondary | Tertiary |
 |---|---|---|---|---|
@@ -218,9 +218,9 @@ The "Still open" lines are questions the drafts raised, left for when each lesso
 
 <a id="8110-customer-service-and-payment"></a>
 
-## 8110-customer-service-and-payment
+## Customer Service, Suggestion Selling and Payment
 
-`8110-customer-service-and-payment` · draft 1, 2026-11-29
+`8110-customer-service-and-payment` · approved 2026-11-30 (the operator, the 8110 review batch; draft 1 of 2026-11-29)
 
 | Part | Work file | Primary (unlocks the next part) | Secondary | Tertiary |
 |---|---|---|---|---|
@@ -247,9 +247,9 @@ The "Still open" lines are questions the drafts raised, left for when each lesso
 
 <a id="8110-dream-job-resume-and-cover-letter"></a>
 
-## 8110-dream-job-resume-and-cover-letter
+## The Dream Job Résumé and Cover Letter
 
-`8110-dream-job-resume-and-cover-letter` · draft 1, 2026-11-29
+`8110-dream-job-resume-and-cover-letter` · approved 2026-11-30 (the operator, the 8110 review batch; draft 1 of 2026-11-29)
 
 | Part | Work file | Primary (unlocks the next part) | Secondary | Tertiary |
 |---|---|---|---|---|
@@ -280,9 +280,9 @@ The "Still open" lines are questions the drafts raised, left for when each lesso
 
 <a id="8110-economics-basics"></a>
 
-## 8110-economics-basics
+## Economics Basics: Scarcity, Supply and Demand, and Private Enterprise
 
-`8110-economics-basics` · draft 1, 2026-11-29
+`8110-economics-basics` · approved 2026-11-30 (the operator, the 8110 review batch; draft 1 of 2026-11-29)
 
 | Part | Work file | Primary (unlocks the next part) | Secondary | Tertiary |
 |---|---|---|---|---|
@@ -306,9 +306,9 @@ The "Still open" lines are questions the drafts raised, left for when each lesso
 
 <a id="8110-fix-these-slides"></a>
 
-## 8110-fix-these-slides
+## Fix These Slides: Presenting with Purpose
 
-`8110-fix-these-slides` · draft 1, 2026-11-29
+`8110-fix-these-slides` · approved 2026-11-30 (the operator, the 8110 review batch; draft 1 of 2026-11-29)
 
 | Part | Work file | Primary (unlocks the next part) | Secondary | Tertiary |
 |---|---|---|---|---|
@@ -336,9 +336,9 @@ The "Still open" lines are questions the drafts raised, left for when each lesso
 
 <a id="8110-functions-of-marketing"></a>
 
-## 8110-functions-of-marketing
+## The Seven Functions of Marketing
 
-`8110-functions-of-marketing` · draft 1, 2026-11-29
+`8110-functions-of-marketing` · approved 2026-11-30 (the operator, the 8110 review batch; draft 1 of 2026-11-29)
 
 | Part | Work file | Primary (unlocks the next part) | Secondary | Tertiary |
 |---|---|---|---|---|
@@ -361,9 +361,9 @@ The "Still open" lines are questions the drafts raised, left for when each lesso
 
 <a id="8110-interview-skills"></a>
 
-## 8110-interview-skills
+## Interview Skills: The Interview Simulation
 
-`8110-interview-skills` · draft 1, 2026-11-29
+`8110-interview-skills` · approved 2026-11-30 (the operator, the 8110 review batch; draft 1 of 2026-11-29)
 
 | Part | Work file | Primary (unlocks the next part) | Secondary | Tertiary |
 |---|---|---|---|---|
@@ -407,9 +407,9 @@ The "Still open" lines are questions the drafts raised, left for when each lesso
 
 <a id="8110-personality-trading-cards"></a>
 
-## 8110-personality-trading-cards
+## Personality Trading Cards: Who I Am and Where I Could Go
 
-`8110-personality-trading-cards` · draft 1, 2026-11-29
+`8110-personality-trading-cards` · approved 2026-11-30 (the operator, the 8110 review batch; draft 1 of 2026-11-29)
 
 | Part | Work file | Primary (unlocks the next part) | Secondary | Tertiary |
 |---|---|---|---|---|
@@ -436,9 +436,9 @@ The "Still open" lines are questions the drafts raised, left for when each lesso
 
 <a id="8110-phone-conferencing-and-business-writing"></a>
 
-## 8110-phone-conferencing-and-business-writing
+## Telephone Etiquette, Virtual Conferencing & Professional Business Writing
 
-`8110-phone-conferencing-and-business-writing` · draft 1, 2026-11-29
+`8110-phone-conferencing-and-business-writing` · approved 2026-11-30 (the operator, the 8110 review batch; draft 1 of 2026-11-29)
 
 | Part | Work file | Primary (unlocks the next part) | Secondary | Tertiary |
 |---|---|---|---|---|
@@ -467,9 +467,9 @@ The "Still open" lines are questions the drafts raised, left for when each lesso
 
 <a id="8110-pricing-strategy-scavenger-hunt"></a>
 
-## 8110-pricing-strategy-scavenger-hunt
+## The Pricing Strategy Scavenger Hunt
 
-`8110-pricing-strategy-scavenger-hunt` · draft 1, 2026-11-29
+`8110-pricing-strategy-scavenger-hunt` · approved 2026-11-30 (the operator, the 8110 review batch; draft 1 of 2026-11-29)
 
 | Part | Work file | Primary (unlocks the next part) | Secondary | Tertiary |
 |---|---|---|---|---|
@@ -492,9 +492,9 @@ The "Still open" lines are questions the drafts raised, left for when each lesso
 
 <a id="8110-product-development-and-the-mousetrap"></a>
 
-## 8110-product-development-and-the-mousetrap
+## Product Development and the Better Mousetrap
 
-`8110-product-development-and-the-mousetrap` · draft 1, 2026-11-29
+`8110-product-development-and-the-mousetrap` · approved 2026-11-30 (the operator, the 8110 review batch; draft 1 of 2026-11-29)
 
 | Part | Work file | Primary (unlocks the next part) | Secondary | Tertiary |
 |---|---|---|---|---|
@@ -516,9 +516,9 @@ The "Still open" lines are questions the drafts raised, left for when each lesso
 
 <a id="8110-selling-and-the-elevator-pitch"></a>
 
-## 8110-selling-and-the-elevator-pitch
+## Selling and the Elevator Pitch
 
-`8110-selling-and-the-elevator-pitch` · draft 1, 2026-11-29
+`8110-selling-and-the-elevator-pitch` · approved 2026-11-30 (the operator, the 8110 review batch; draft 1 of 2026-11-29)
 
 | Part | Work file | Primary (unlocks the next part) | Secondary | Tertiary |
 |---|---|---|---|---|
@@ -550,9 +550,9 @@ The "Still open" lines are questions the drafts raised, left for when each lesso
 
 <a id="8110-the-business-plan"></a>
 
-## 8110-the-business-plan
+## The Business Plan
 
-`8110-the-business-plan` · draft 1, 2026-11-29
+`8110-the-business-plan` · approved 2026-11-30 (the operator, the 8110 review batch; draft 1 of 2026-11-29)
 
 | Part | Work file | Primary (unlocks the next part) | Secondary | Tertiary |
 |---|---|---|---|---|
@@ -601,9 +601,9 @@ The "Still open" lines are questions the drafts raised, left for when each lesso
 
 <a id="8110-the-failure-presentation"></a>
 
-## 8110-the-failure-presentation
+## The Failure Presentation: When Marketing Goes Wrong
 
-`8110-the-failure-presentation` · draft 1, 2026-11-29
+`8110-the-failure-presentation` · approved 2026-11-30 (the operator, the 8110 review batch; draft 1 of 2026-11-29)
 
 | Part | Work file | Primary (unlocks the next part) | Secondary | Tertiary |
 |---|---|---|---|---|
@@ -633,9 +633,9 @@ The "Still open" lines are questions the drafts raised, left for when each lesso
 
 <a id="8110-the-media-plan"></a>
 
-## 8110-the-media-plan
+## The Media Plan: A Concert at the Altria
 
-`8110-the-media-plan` · draft 1, 2026-11-29
+`8110-the-media-plan` · approved 2026-11-30 (the operator, the 8110 review batch; draft 1 of 2026-11-29)
 
 | Part | Work file | Primary (unlocks the next part) | Secondary | Tertiary |
 |---|---|---|---|---|
@@ -664,9 +664,9 @@ The "Still open" lines are questions the drafts raised, left for when each lesso
 
 <a id="8110-the-promotional-mix"></a>
 
-## 8110-the-promotional-mix
+## The Promotional Mix
 
-`8110-the-promotional-mix` · draft 1, 2026-11-29
+`8110-the-promotional-mix` · approved 2026-11-30 (the operator, the 8110 review batch; draft 1 of 2026-11-29)
 
 | Part | Work file | Primary (unlocks the next part) | Secondary | Tertiary |
 |---|---|---|---|---|
@@ -690,9 +690,9 @@ The "Still open" lines are questions the drafts raised, left for when each lesso
 
 <a id="8110-the-revolutionary-product"></a>
 
-## 8110-the-revolutionary-product
+## The Revolutionary Product
 
-`8110-the-revolutionary-product` · draft 1, 2026-11-29
+`8110-the-revolutionary-product` · approved 2026-11-30 (the operator, the 8110 review batch; draft 1 of 2026-11-29)
 
 | Part | Work file | Primary (unlocks the next part) | Secondary | Tertiary |
 |---|---|---|---|---|
@@ -719,9 +719,9 @@ The "Still open" lines are questions the drafts raised, left for when each lesso
 
 <a id="8110-the-taste-test"></a>
 
-## 8110-the-taste-test
+## The Taste Test: National Brands vs. Private Labels
 
-`8110-the-taste-test` · draft 1, 2026-11-29
+`8110-the-taste-test` · approved 2026-11-30 (the operator, the 8110 review batch; draft 1 of 2026-11-29)
 
 | Part | Work file | Primary (unlocks the next part) | Secondary | Tertiary |
 |---|---|---|---|---|
@@ -747,9 +747,9 @@ The "Still open" lines are questions the drafts raised, left for when each lesso
 
 <a id="8110-value-is-personal"></a>
 
-## 8110-value-is-personal
+## Value Is Personal: Features, Benefits and Utility
 
-`8110-value-is-personal` · draft 1, 2026-11-29
+`8110-value-is-personal` · approved 2026-11-30 (the operator, the 8110 review batch; draft 1 of 2026-11-29)
 
 | Part | Work file | Primary (unlocks the next part) | Secondary | Tertiary |
 |---|---|---|---|---|
@@ -777,9 +777,9 @@ The "Still open" lines are questions the drafts raised, left for when each lesso
 
 <a id="8110-whats-in-a-name"></a>
 
-## 8110-whats-in-a-name
+## What's in a Name? Brand Creation
 
-`8110-whats-in-a-name` · draft 1, 2026-11-29
+`8110-whats-in-a-name` · approved 2026-11-30 (the operator, the 8110 review batch; draft 1 of 2026-11-29)
 
 | Part | Work file | Primary (unlocks the next part) | Secondary | Tertiary |
 |---|---|---|---|---|
@@ -801,9 +801,9 @@ The "Still open" lines are questions the drafts raised, left for when each lesso
 
 <a id="8110-workplace-communication-and-etiquette"></a>
 
-## 8110-workplace-communication-and-etiquette
+## Workplace Communication, Active Listening, Etiquette & Overcoming Barriers
 
-`8110-workplace-communication-and-etiquette` · draft 1, 2026-11-29
+`8110-workplace-communication-and-etiquette` · approved 2026-11-30 (the operator, the 8110 review batch; draft 1 of 2026-11-29)
 
 | Part | Work file | Primary (unlocks the next part) | Secondary | Tertiary |
 |---|---|---|---|---|

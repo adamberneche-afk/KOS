@@ -24,7 +24,8 @@ const plain = (v) => JSON.parse(JSON.stringify(v));
 test('the lessons lookup (13c) is current with 55b and STUDENT_CRITERIA.json, and small', () => {
   assert.equal(fs.readFileSync(lookup.TARGET_PATH, 'utf8'), lookup.expected(),
     'run: node tools/cas-ccps/build-dashboard-lessons.js');
-  assert.ok(fs.statSync(lookup.TARGET_PATH).size < 100 * 1024, 'stays small');
+  // 150 KB for three courses' lessons (100 KB was set for two); the 2 MB 55b stays out, below.
+  assert.ok(fs.statSync(lookup.TARGET_PATH).size < 150 * 1024, 'stays small');
   const files = require('../../tools/gas-lint/project-map.json')['cas-ccps:student-dashboard'].files;
   assert.ok(files.includes('cas-ccps/scripts/13c_StudentDashboardLessons.js'));
   assert.ok(!files.some((f) => /55b_/.test(f)), 'the 2 MB lesson data stays out');

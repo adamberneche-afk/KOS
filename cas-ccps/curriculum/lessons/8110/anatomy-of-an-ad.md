@@ -31,13 +31,10 @@ By the end of this lesson, students will be able to:
 
 ### **Day 1**
 
-#### **A. Warm-Up: The Ad You Remember (5 min)**
-- Students answer the warm-up.
-
-#### **B. Direct Instruction: The Parts of an Ad (15 min)**
+#### **A. Direct Instruction: The Parts of an Ad (15 min)**
 - The teacher's Anatomy of an Ad guided notes: the six parts, and advertising as one type of promotion (71).
 
-#### **C. Part 1 (30 min)**
+#### **B. Part 1 (30 min)**
 - Students find a print ad online (vintage ads are fine), label all six parts and explain each.
 
 ### **Day 2**

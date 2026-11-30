@@ -31,13 +31,10 @@ By the end of this lesson, students will be able to:
 
 ### **Day 1**
 
-#### **A. Warm-Up: Fix It (5 min)**
-- Students answer the warm-up.
-
-#### **B. Direct Instruction: Developing a Product (15 min)**
+#### **A. Direct Instruction: Developing a Product (15 min)**
 - The prompt's Background reading: the seven steps of product development, and products in different marketing areas (91).
 
-#### **C. Independent Practice: Parts 1 and 2 (30 min)**
+#### **B. Independent Practice: Parts 1 and 2 (30 min)**
 - Students complete Part 1, then research today's mousetraps for Part 2 (2).
 
 ### **Day 2**

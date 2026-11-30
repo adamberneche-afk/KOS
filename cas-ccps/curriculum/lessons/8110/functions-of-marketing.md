@@ -32,16 +32,13 @@ By the end of this lesson, students will be able to:
 
 ### **Day 1**
 
-#### **A. Warm-Up: Before It Reached You (5 min)**
-- Students answer the warm-up; collect the steps they name on the board.
-
-#### **B. Direct Instruction: The Seven Functions (20 min)**
+#### **A. Direct Instruction: The Seven Functions (20 min)**
 - Use the teacher's "Functions of Marketing" slides with the prompt's Background reading; sort the warm-up's steps into the seven functions (44).
 
-#### **C. Guided Practice: Spot the Function (10 min)**
+#### **B. Guided Practice: Spot the Function (10 min)**
 - Quick round (the teacher's "Spot the Function" quiz): name the function in each short example.
 
-#### **D. Independent Practice: Part 1 (15 min)**
+#### **C. Independent Practice: Part 1 (15 min)**
 - Students read Maya's case and start Part 1.
 
 ### **Day 2**

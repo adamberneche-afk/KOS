@@ -35,7 +35,7 @@ const unitCourse = (code) => {
 
 test('the committed cartridges match the generator', () => {
   const onDisk = fs.readdirSync(DIR).filter((f) => f.endsWith('.imscc')).sort();
-  assert.deepEqual(onDisk, ['8175.imscc', '8177.imscc'], 'run: node tools/cas-ccps/build-canvas-cartridge.js');
+  assert.deepEqual(onDisk, ['8110.imscc', '8175.imscc', '8177.imscc'], 'run: node tools/cas-ccps/build-canvas-cartridge.js');
   built.forEach((c) => assert.ok(fs.readFileSync(path.join(DIR, c.name)).equals(writeZip(c.entries)),
     c.name + ' is out of date; run: node tools/cas-ccps/build-canvas-cartridge.js'));
 });

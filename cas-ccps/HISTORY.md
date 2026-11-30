@@ -2567,3 +2567,20 @@ With this the review batch is complete: 26 draft prompts, their tiers and
 the operator to approve together. One concern is new: the interview
 simulation needs Flow 2's feedback to play the interviewer, which the
 lesson's persona has to say.
+
+## 8110 approved, 2026-11-30
+
+The operator approved the 8110 review batch as a whole. Its 26 prompts are
+marked approved; the `REVIEW/` tiers and "I can" criteria moved into
+`COMPETENCY_TIERS.json` and `STUDENT_CRITERIA.json` and the folder is gone;
+the 25 parts drafts moved into `PARTS.json`. 8110 now builds: 55b, the
+Student Dashboard's lookups (13c, 13d), the weekly cartridge data (79b)
+and an 8110 Canvas cartridge, and each lesson has a zero-shot cold answer
+for 39d. Approving surfaced what only built lessons show: the lessons'
+own warm-up blocks duplicated the builder's (one too many for a 30-minute
+period; removed), two package "I can" lines said "demonstrate", one
+warm-up asked for a list without a reason, the Student Dashboard lookup's
+size cap was for two courses (now 150 KB for three), and the notebook's
+third cas-ccps source passed Gemini's 500,000-word cap (split three ways,
+55b's own part about 420,000). The fixtures that model two courses
+(Covered So Far, the assignment seeder) now say so with SCHOOL_COURSES.

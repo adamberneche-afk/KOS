@@ -813,5 +813,357 @@
       "8177-62"
     ],
     "why": "Parts 1, 2 and 4 together (setting quotas, designing a contest and supporting a struggling rep) evidence the planning, leading and controlling functions of a manager (41); Part 1 (plans needed for $60,000 and each rep's quota with the math shown) evidences job-specific math (19), and Part 3 (the three-rule code of ethics and the problem each rule prevents) evidences ethical issues in the industry (63)."
+  },
+  "8110-value-is-personal": {
+    "primary": "8110-39",
+    "secondary": [
+      "8110-63",
+      "8110-66"
+    ],
+    "tertiary": [
+      "8110-2",
+      "8110-11",
+      "8110-41",
+      "8110-42",
+      "8110-47",
+      "8110-48",
+      "8110-65"
+    ],
+    "why": "Defining marketing as creating value (39) anchors the lesson; telling goods from services through their features and benefits (63) and the five utilities (66) are the secondary milestones, supported by the marketing concept (47) and how it came about (48, optional), marketing's service to the public (41), the organization (42) and the economy (65), critical thinking (2) and the big picture (11)."
+  },
+  "8110-fix-these-slides": {
+    "primary": "8110-50",
+    "secondary": [
+      "8110-21",
+      "8110-7"
+    ],
+    "tertiary": [
+      "8110-1",
+      "8110-3"
+    ],
+    "why": "Using presentation software to do a marketing task (50) anchors the lesson; written speaker notes (21) and presenting a slide (7) are the secondary milestones, with creative fixes (1) and working through the whole deck independently (3) as bonuses."
+  },
+  "8110-functions-of-marketing": {
+    "primary": "8110-44",
+    "secondary": [
+      "8110-43",
+      "8110-40"
+    ],
+    "tertiary": [
+      "8110-2",
+      "8110-10"
+    ],
+    "why": "Identifying the seven marketing functions in the case (44) anchors the lesson; connecting them to the marketing mix (43) and to one marketing process (40) are the secondary milestones, with the what-if analysis as critical thinking (2) and the partner check as collaboration (10)."
+  },
+  "8110-the-failure-presentation": {
+    "primary": "8110-44",
+    "secondary": [
+      "8110-49",
+      "8110-45"
+    ],
+    "tertiary": [
+      "8110-2",
+      "8110-3",
+      "8110-7",
+      "8110-13",
+      "8110-14"
+    ],
+    "why": "Explaining which marketing functions failed (44) anchors the project; the trend (49) and technology (45) behind the failure are the secondary milestones, supported by the evidence-based lesson drawn (2), adaptability (13), independent research (3), meeting the checkpoint (14) and presenting (7)."
+  },
+  "8110-deca-leadership-and-digital-safety": {
+    "primary": "8110-34",
+    "secondary": [
+      "8110-16",
+      "8110-22"
+    ],
+    "tertiary": [],
+    "why": "Internet safety and acceptable use (34) anchors the lesson; information security (16) and workplace safety (22) are the secondary milestones. DECA (31-33) is rated outside CAS (the operator, 2026-11-29), so the lesson teaches it but does not rate it."
+  },
+  "8110-economics-basics": {
+    "primary": "8110-69",
+    "secondary": [
+      "8110-62",
+      "8110-67"
+    ],
+    "tertiary": [
+      "8110-11",
+      "8110-19",
+      "8110-68"
+    ],
+    "why": "Supply and demand (69), worked through the granola bar market, anchors the lesson; scarcity and opportunity cost as the nature of economics (62) and private enterprise (67) are the secondary milestones, supported by profit worked out as revenue minus costs (68), the math (19) and the business cycle as the big picture (11)."
+  },
+  "8110-boycott-case-studies": {
+    "primary": "8110-70",
+    "secondary": [
+      "8110-2",
+      "8110-11"
+    ],
+    "tertiary": [
+      "8110-8",
+      "8110-21",
+      "8110-65"
+    ],
+    "why": "The effect of buyers' choices and competition on sellers (70) anchors the lesson; analyzing each case (2) and its third parties (11) are the secondary milestones, supported by reading the cases closely and writing clear answers (21), respect for the people and histories involved (8) and what buyers gain when sellers compete (65)."
+  },
+  "8110-company-valuation-journal": {
+    "primary": "8110-19",
+    "secondary": [
+      "8110-64",
+      "8110-68"
+    ],
+    "tertiary": [
+      "8110-2",
+      "8110-3",
+      "8110-14",
+      "8110-69"
+    ],
+    "why": "The journal's daily dollar and percent changes (19) anchor the project; consumer versus capital goods (64) and profit (68) are the secondary milestones, supported by explaining the biggest move through supply and demand for shares (69, 2) and keeping the journal every day (3, 14)."
+  },
+  "8110-whats-in-a-name": {
+    "primary": "8110-46",
+    "secondary": [
+      "8110-72"
+    ],
+    "tertiary": [
+      "8110-1"
+    ],
+    "why": "Explaining branding by building one (46) anchors the lesson; fitting the brand to its target market (72) is the secondary milestone, with an original name, logo and tagline as creativity (1)."
+  },
+  "8110-product-development-and-the-mousetrap": {
+    "primary": "8110-43",
+    "secondary": [
+      "8110-91"
+    ],
+    "tertiary": [
+      "8110-1",
+      "8110-2"
+    ],
+    "why": "The product decisions of the marketing mix (43), from development steps to placing the new mousetrap in price, place and promotion, anchor the lesson; products in different marketing areas (91) are the secondary milestone, with analyzing today's traps (2) and an original design (1) as bonuses."
+  },
+  "8110-the-taste-test": {
+    "primary": "8110-46",
+    "secondary": [
+      "8110-2"
+    ],
+    "tertiary": [
+      "8110-72"
+    ],
+    "why": "Branding (46), national versus private-label, anchors the lesson; evaluating the samples and reasoning to a guess (2) is the secondary milestone, with each brand's customers as the target market (72)."
+  },
+  "8110-the-revolutionary-product": {
+    "primary": "8110-45",
+    "secondary": [
+      "8110-49"
+    ],
+    "tertiary": [
+      "8110-3",
+      "8110-7",
+      "8110-21"
+    ],
+    "why": "The effect of a product's technology on its market (45) anchors the project; the trend that grew from it (49) is the secondary milestone, supported by independent research (3), clear writing from sources (21) and presenting (7)."
+  },
+  "8110-channel-it": {
+    "primary": "8110-44",
+    "secondary": [
+      "8110-43"
+    ],
+    "tertiary": [
+      "8110-2",
+      "8110-10"
+    ],
+    "why": "The distribution function (44), channels and physical distribution, anchors the lesson; place in the marketing mix (43) is the secondary milestone, with weighing the Ortegas' trade-offs (2) and the partner discussion (10) as bonuses."
+  },
+  "8110-anatomy-of-an-ad": {
+    "primary": "8110-71",
+    "secondary": [
+      "8110-74"
+    ],
+    "tertiary": [
+      "8110-1",
+      "8110-21"
+    ],
+    "why": "Advertising as a type of promotion, its parts and what each does (71), anchors the lesson; fitting the zoo ad to its audience (74) is the secondary milestone, with an original ad (1) and clear copy (21) as bonuses."
+  },
+  "8110-the-promotional-mix": {
+    "primary": "8110-71",
+    "secondary": [
+      "8110-75",
+      "8110-72"
+    ],
+    "tertiary": [
+      "8110-15",
+      "8110-43"
+    ],
+    "why": "The six promotion types and their benefits (71) anchor the lesson; telling mass marketing (75) from promotion to a target market (72) are the secondary milestones, supported by finding and citing real examples (15) and promotion's place among the four Ps (43)."
+  },
+  "8110-the-media-plan": {
+    "primary": "8110-74",
+    "secondary": [
+      "8110-19",
+      "8110-72"
+    ],
+    "tertiary": [
+      "8110-1",
+      "8110-10",
+      "8110-18",
+      "8110-71"
+    ],
+    "why": "Choosing promotional methods for the concert's target market (74) anchors the project; the budget's math (19) and the target market itself (72) are the secondary milestones, supported by original mock-ups (1) made with design tools (18), working as partners (10) and the media as types of promotion (71)."
+  },
+  "8110-selling-and-the-elevator-pitch": {
+    "primary": "8110-83",
+    "secondary": [
+      "8110-78",
+      "8110-85"
+    ],
+    "tertiary": [
+      "8110-7",
+      "8110-76",
+      "8110-77",
+      "8110-80",
+      "8110-81",
+      "8110-82",
+      "8110-84"
+    ],
+    "why": "Presenting features as customer benefits (83) anchors the lesson; the product knowledge sheet (78) and closing the sale (85) are the secondary milestones, supported by the script's other steps (80, 81, 82, 84), why selling matters (77), a salesperson's traits (76) and the recorded pitch (7)."
+  },
+  "8110-customer-service-and-payment": {
+    "primary": "8110-79",
+    "secondary": [
+      "8110-86",
+      "8110-89"
+    ],
+    "tertiary": [
+      "8110-6",
+      "8110-8",
+      "8110-9",
+      "8110-19",
+      "8110-87",
+      "8110-88"
+    ],
+    "why": "Customer service and why it brings customers back (79) anchors the lesson; suggestion selling (86) and processing a cash purchase (89) are the secondary milestones, supported by the LAST recovery script (9, 6, 8), the follow-up message (87), payment methods (88) and the tax and change math (19)."
+  },
+  "8110-pricing-strategy-scavenger-hunt": {
+    "primary": "8110-68",
+    "secondary": [
+      "8110-19",
+      "8110-43"
+    ],
+    "tertiary": [
+      "8110-2",
+      "8110-69"
+    ],
+    "why": "Price and profit (68) anchor the lesson; the markup and markdown math (19) and price as one of the four Ps, through the strategies (43), are the secondary milestones, supported by demand's effect on price (69) and the reasoned recommendation (2)."
+  },
+  "8110-workplace-communication-and-etiquette": {
+    "primary": "8110-51",
+    "secondary": [
+      "8110-56",
+      "8110-58"
+    ],
+    "tertiary": [
+      "8110-6",
+      "8110-7",
+      "8110-20",
+      "8110-52",
+      "8110-57",
+      "8110-61"
+    ],
+    "why": "Identifying elements of effective communication (51) anchors the lesson; nonverbal communication (56) and online etiquette (58) are the secondary milestones, supported by addressing others professionally (52), mobile etiquette (57), constructive criticism (61), conflict resolution (6), listening/speaking (7), and professionalism (20)."
+  },
+  "8110-phone-conferencing-and-business-writing": {
+    "primary": "8110-59",
+    "secondary": [
+      "8110-53",
+      "8110-55"
+    ],
+    "tertiary": [
+      "8110-7",
+      "8110-20",
+      "8110-21",
+      "8110-54",
+      "8110-60"
+    ],
+    "why": "Composing an email message (59) anchors the business communication lab; handling incoming/outgoing phone calls (53) and teleconferencing/web conferencing (55) are the secondary milestones, supported by transcribing a message (54), elements of effective business writing (60), listening/speaking (7), professionalism (20), and reading/writing (21); the resignation letter (Part 4) adds business writing (60) and professionalism (20)."
+  },
+  "8110-personality-trading-cards": {
+    "primary": "8110-92",
+    "secondary": [
+      "8110-90",
+      "8110-93"
+    ],
+    "tertiary": [
+      "8110-1",
+      "8110-12"
+    ],
+    "why": "Identifying one's own interests, traits and skills (92) anchors the lesson; marketing career opportunities (90) and analyzing two of them (93) are the secondary milestones, with original cards (1) and a next step this year (12) as bonuses."
+  },
+  "8110-dream-job-resume-and-cover-letter": {
+    "primary": "8110-96",
+    "secondary": [
+      "8110-97",
+      "8110-95"
+    ],
+    "tertiary": [
+      "8110-12",
+      "8110-15",
+      "8110-21",
+      "8110-98"
+    ],
+    "why": "The résumé (96) anchors the project; the cover letter (97) and the research with job search resources (95) are the secondary milestones, supported by the sample application (98), citing sources (15), clear writing (21) and planning a path (12)."
+  },
+  "8110-interview-skills": {
+    "primary": "8110-100",
+    "secondary": [
+      "8110-99",
+      "8110-101"
+    ],
+    "tertiary": [
+      "8110-4",
+      "8110-5",
+      "8110-7",
+      "8110-20",
+      "8110-21",
+      "8110-94"
+    ],
+    "why": "Taking part in the mock interview, answering and revising five questions (100), anchors the lesson; the characteristics of a successful interview (99) and the follow-up (101) are the secondary milestones, supported by ethical work behavior (94), honesty (4) and work ethic (5) in the answers, professionalism (20), clear writing (21) and the spoken partner round (7)."
+  },
+  "8110-bhm-entrepreneur": {
+    "primary": "8110-72",
+    "secondary": [
+      "8110-15",
+      "8110-21"
+    ],
+    "tertiary": [
+      "8110-1",
+      "8110-8",
+      "8110-49"
+    ],
+    "why": "The business's target market (72), in the infographic, anchors the lesson; researching with sources (15) and telling the journey clearly (21) are the secondary milestones, supported by an original card and infographic (1), respect for the entrepreneur's history (8) and the trend the business started (49)."
+  },
+  "8110-the-business-plan": {
+    "primary": "8110-23",
+    "secondary": [
+      "8110-25",
+      "8110-73"
+    ],
+    "tertiary": [
+      "8110-1",
+      "8110-3",
+      "8110-12",
+      "8110-13",
+      "8110-17",
+      "8110-18",
+      "8110-19",
+      "8110-20",
+      "8110-24",
+      "8110-26",
+      "8110-27",
+      "8110-28",
+      "8110-29",
+      "8110-30",
+      "8110-71"
+    ],
+    "why": "Planning a business within its industry (23) anchors the project; its financial responsibility, from start-up costs to projected profit (25), and the target customer's profile (73) are the secondary milestones. The other sections carry the rest of the industry competencies (management 24, skills and technology 26–27, labor 28, community 29, health, safety and the environment 30) and the year's skills: the idea and its pitch (1, 13), the promotional mix (71), the spreadsheet's math and tools (19, 17, 18), working section by section (3) and the professional final presentation (20, 12)."
   }
 }

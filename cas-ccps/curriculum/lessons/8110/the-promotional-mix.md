@@ -32,13 +32,10 @@ By the end of this lesson, students will be able to:
 
 ### **Day 1**
 
-#### **A. Warm-Up (5 min)**
-- Students answer the warm-up; list on the board the ways they've heard from one company this week.
-
-#### **B. Direct Instruction: The Promotional Mix (15 min)**
+#### **A. Direct Instruction: The Promotional Mix (15 min)**
 - The teacher's guided notes: the six elements and their benefits (71); promotion as one of the four Ps (43).
 
-#### **C. Research: Parts 1 and 2 (30 min)**
+#### **B. Research: Parts 1 and 2 (30 min)**
 - Students choose a Virginia Fortune 500 company and research its promotions using the teacher's template (15).
 
 ### **Day 2**

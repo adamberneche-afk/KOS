@@ -11,6 +11,3139 @@
  */
 
 const LESSON_ASSIGNMENTS = {
+  "8110-value-is-personal": {
+    "key": "8110-value-is-personal",
+    "code": "8110",
+    "lessonId": "VALUE-IS-PERSONAL",
+    "unitName": "Value Is Personal: Features, Benefits and Utility",
+    "subject": "Marketing (CTE)",
+    "courseName": "8110 Marketing Exploration",
+    "tier": "Tier 1 Core",
+    "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+    "objective": "1. Distinguish a product's features from the benefits they give a customer, for a good and for a service.",
+    "warmupAnchor": "Think of something you own that a friend wouldn't want, or something they love that you wouldn't buy. Why is it worth more to one of you than the other?",
+    "vocabulary": "value, feature, benefit, good, service, economic utility, form utility, place utility, time utility, possession utility, information utility, marketing, marketing concept",
+    "competencyIds": [
+      "8110-2",
+      "8110-11",
+      "8110-39",
+      "8110-41",
+      "8110-42",
+      "8110-47",
+      "8110-48",
+      "8110-63",
+      "8110-65",
+      "8110-66"
+    ],
+    "approved": true,
+    "source": "lessons/8110/value-is-personal.md",
+    "milestones": [
+      "8110-39 Define marketing.",
+      "8110-63 Distinguish between a good and a service.",
+      "8110-66 Identify types of product utility.",
+      "Completes every part of the task the assignment asks for."
+    ],
+    "milestoneCompetencyIds": [
+      "8110-39",
+      "8110-63",
+      "8110-66",
+      ""
+    ],
+    "promptText": "Assignment: Value Is Personal\n\nBackground:\n\nA **feature** is a fact about a product: what it has or does. A **benefit** is what that feature does for the customer. A water bottle's double wall is a feature; cold water at the end of practice is the benefit. Because customers want different things, the same product can be worth a lot to one person and little to another: value is personal.\n\nProducts are **goods** (things you can touch, like shoes) or **services** (activities done for you, like a haircut). Either way, businesses add value through five **economic utilities**: **form** (making the product into something useful), **place** (getting it where you are), **time** (having it when you want it), **possession** (making it easy to own, such as payment options) and **information** (telling you what it is and how to use it).\n\n**Marketing** is all the activity that creates that value and brings buyers and sellers together. Businesses once made what they could and then pushed it on buyers; over time, the ones that succeeded learned to start with what customers want. That idea, satisfying customers' needs and wants while earning a profit, is the **marketing concept**. It helps customers (better products, more choice, fair prices through competition), the business (loyal customers, profit) and the economy (jobs and new products).\n\nKey Terms:\n\n- **Feature:** A fact about a product: what it has or does.\n- **Benefit:** What a feature does for the customer.\n- **Good:** A product you can touch and own.\n- **Service:** An activity or task done for a customer.\n- **Economic utility:** Value a business adds to a product: form, place, time, possession or information.\n- **Marketing concept:** Satisfying customers' needs and wants while earning a profit.\n\nYour Task:\n\nComplete all parts below in your CAS document.\n\nPart 1: Features and Benefits. Choose one good you own and one service you used this month, and say what makes one a good and the other a service. For each, list three features and the benefit each feature gives you. Then name a different kind of customer and explain which benefit would matter most to them, and why value depends on who is buying.\n\nPart 2: Name That Utility. For the good from Part 1, explain how a business added each of the five utilities: form, place, time, possession and information. Each one should be about your product, not a definition.\n\nPart 3: Marketing Creates Value. In 5–6 sentences, define marketing in your own words, explain the marketing concept, say how businesses came to put the customer first, and give one way marketing helps customers, one way it helps the business, and one way it helps the economy.\n\nWhat your work needs to show:\n\n- I can define marketing in my own words as creating value for customers (required)\n- I can tell a good from a service and name the features and benefits of each\n- I can name the form, place, time, possession and information utility in a real product\n\nYou can also show:\n\n- I can explain why one product is worth more to one customer than another\n- I can connect what one business does to what it means for customers and the economy\n- I can explain one way marketing helps customers and the public\n- I can explain one way marketing helps the business that does it\n- I can explain the marketing concept: satisfying customers while earning a profit\n- I can explain how businesses came to put the customer first\n- I can explain one way marketing helps the economy",
+    "plan": {
+      "duration": "2 class periods",
+      "days": [
+        {
+          "label": "Day 1",
+          "blocks": [
+            {
+              "title": "Warm-up",
+              "minutes": 5,
+              "mode": "warmup",
+              "detail": "Think of something you own that a friend wouldn't want, or something they love that you wouldn't buy. Why is it worth more to one of you than the other?",
+              "fixed": true
+            },
+            {
+              "title": "Direct Instruction: Value Is Personal",
+              "minutes": 15,
+              "mode": "listen",
+              "detail": "Use the teacher's \"Value Is Personal\" slides: features versus benefits, goods versus services, and why value depends on the customer (63)."
+            },
+            {
+              "title": "Guided Practice: Identify Features and Benefits",
+              "minutes": 15,
+              "mode": "devices",
+              "detail": "Pairs sort a product's features into the benefits they give two different customers; review as a class."
+            },
+            {
+              "title": "Independent Practice: Part 1",
+              "minutes": 15,
+              "mode": "devices",
+              "detail": "Students complete Part 1 in their CAS document."
+            }
+          ]
+        },
+        {
+          "label": "Day 2",
+          "blocks": [
+            {
+              "title": "Warm-up",
+              "minutes": 5,
+              "mode": "warmup",
+              "detail": "Think of something you own that a friend wouldn't want, or something they love that you wouldn't buy. Why is it worth more to one of you than the other?",
+              "fixed": true
+            },
+            {
+              "title": "Direct Instruction: Marketing Is Creating Value",
+              "minutes": 15,
+              "mode": "devices",
+              "detail": "Use the teacher's \"Marketing Is Creating Value\" slides: the five utilities (66), what marketing is (39), the marketing concept (47) and how it came about (48)."
+            },
+            {
+              "title": "Guided Practice: Name That Utility",
+              "minutes": 10,
+              "mode": "devices",
+              "detail": "Quick class round: name the utility in each example (the teacher's \"Name That Utility\" quiz or Kahoot)."
+            },
+            {
+              "title": "Independent Practice: Parts 2 and 3",
+              "minutes": 25,
+              "mode": "devices",
+              "detail": "Students complete Parts 2 and 3 in their CAS document."
+            }
+          ]
+        }
+      ]
+    },
+    "tertiaryCompetencyIds": [
+      "8110-2",
+      "8110-11",
+      "8110-41",
+      "8110-42",
+      "8110-47",
+      "8110-48",
+      "8110-65"
+    ],
+    "objectives": {
+      "8110-39": "I can define marketing in my own words as creating value for customers.",
+      "8110-63": "I can tell a good from a service and name the features and benefits of each.",
+      "8110-66": "I can name the form, place, time, possession and information utility in a real product.",
+      "8110-2": "I can explain why one product is worth more to one customer than another.",
+      "8110-11": "I can connect what one business does to what it means for customers and the economy.",
+      "8110-41": "I can explain one way marketing helps customers and the public.",
+      "8110-42": "I can explain one way marketing helps the business that does it.",
+      "8110-47": "I can explain the marketing concept: satisfying customers while earning a profit.",
+      "8110-48": "I can explain how businesses came to put the customer first.",
+      "8110-65": "I can explain one way marketing helps the economy."
+    },
+    "definitionOfDone": "ASSIGNMENT: Value Is Personal: Features, Benefits and Utility\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-39, 8110-63, 8110-66\n\nTHE TASK (what the student was asked to do)\nAssignment: Value Is Personal\n\nBackground:\n\nA **feature** is a fact about a product: what it has or does. A **benefit** is what that feature does for the customer. A water bottle's double wall is a feature; cold water at the end of practice is the benefit. Because customers want different things, the same product can be worth a lot to one person and little to another: value is personal.\n\nProducts are **goods** (things you can touch, like shoes) or **services** (activities done for you, like a haircut). Either way, businesses add value through five **economic utilities**: **form** (making the product into something useful), **place** (getting it where you are), **time** (having it when you want it), **possession** (making it easy to own, such as payment options) and **information** (telling you what it is and how to use it).\n\n**Marketing** is all the activity that creates that value and brings buyers and sellers together. Businesses once made what they could and then pushed it on buyers; over time, the ones that succeeded learned to start with what customers want. That idea, satisfying customers' needs and wants while earning a profit, is the **marketing concept**. It helps customers (better products, more choice, fair prices through competition), the business (loyal customers, profit) and the economy (jobs and new products).\n\nKey Terms:\n\n- **Feature:** A fact about a product: what it has or does.\n- **Benefit:** What a feature does for the customer.\n- **Good:** A product you can touch and own.\n- **Service:** An activity or task done for a customer.\n- **Economic utility:** Value a business adds to a product: form, place, time, possession or information.\n- **Marketing concept:** Satisfying customers' needs and wants while earning a profit.\n\nYour Task:\n\nComplete all parts below in your CAS document.\n\nPart 1: Features and Benefits. Choose one good you own and one service you used this month, and say what makes one a good and the other a service. For each, list three features and the benefit each feature gives you. Then name a different kind of customer and explain which benefit would matter most to them, and why value depends on who is buying.\n\nPart 2: Name That Utility. For the good from Part 1, explain how a business added each of the five utilities: form, place, time, possession and information. Each one should be about your product, not a definition.\n\nPart 3: Marketing Creates Value. In 5–6 sentences, define marketing in your own words, explain the marketing concept, say how businesses came to put the customer first, and give one way marketing helps customers, one way it helps the business, and one way it helps the economy.\n\nWhat your work needs to show:\n\n- I can define marketing in my own words as creating value for customers (required)\n- I can tell a good from a service and name the features and benefits of each\n- I can name the form, place, time, possession and information utility in a real product\n\nYou can also show:\n\n- I can explain why one product is worth more to one customer than another\n- I can connect what one business does to what it means for customers and the economy\n- I can explain one way marketing helps customers and the public\n- I can explain one way marketing helps the business that does it\n- I can explain the marketing concept: satisfying customers while earning a profit\n- I can explain how businesses came to put the customer first\n- I can explain one way marketing helps the economy\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-39 Define marketing.\n    Evidence can include (examples, not all required):\n    * Definition should emphasize the basic concept that marketing is the process of creating, identifying, and satisfying customers’ needs and wants by developing, promoting, and distributing products/services profitably\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- 8110-63 Distinguish between a good and a service.\n    Evidence can include (examples, not all required):\n    * Goods are tangible (physical) products that people buy to satisfy their wants and/or needs\n    * Services are activities or actions (intangible) that people buy to satisfy their wants and/or needs\n- 8110-66 Identify types of product utility.\n    Evidence can include (examples, not all required):\n    * Form\n    * Time\n    * Place\n    * Possession\n    * Information\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- 8110-2 Demonstrate critical thinking and problem solving.\n- 8110-11 Demonstrate big-picture thinking.\n- 8110-41 Explain marketing as a public service.\n- 8110-42 Explain marketing as a service to an organization.\n- 8110-47 Explain the marketing concept.\n- 8110-48 Explain the historical development that led to the adoption of the marketing concept.\n- 8110-65 Explain the economic benefits of marketing.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (value, feature, benefit, good, service, economic utility, form utility, place utility, time utility, possession utility, information utility, marketing, marketing concept). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required.",
+    "partKeys": [
+      "8110-value-is-personal-P1",
+      "8110-value-is-personal-P2",
+      "8110-value-is-personal-P3"
+    ]
+  },
+  "8110-fix-these-slides": {
+    "key": "8110-fix-these-slides",
+    "code": "8110",
+    "lessonId": "FIX-THESE-SLIDES",
+    "unitName": "Fix These Slides: Presenting with Purpose",
+    "subject": "Marketing (CTE)",
+    "courseName": "8110 Marketing Exploration",
+    "tier": "Tier 1 Core",
+    "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+    "objective": "1. Identify design problems that make a slide hard to follow: too much text, low contrast, distracting images or animation, missing titles, errors.",
+    "warmupAnchor": "Think of the worst slide you have ever had to look at in class. What made it hard to follow?",
+    "vocabulary": "slide design, contrast, font, visual hierarchy, speaker notes, audience, presentation",
+    "competencyIds": [
+      "8110-1",
+      "8110-3",
+      "8110-7",
+      "8110-21",
+      "8110-50"
+    ],
+    "approved": true,
+    "source": "lessons/8110/fix-these-slides.md",
+    "milestones": [
+      "8110-50 Use technology to perform marketing tasks.",
+      "8110-21 Demonstrate reading and writing skills.",
+      "8110-7 Demonstrate listening and speaking skills.",
+      "Completes every part of the task the assignment asks for."
+    ],
+    "milestoneCompetencyIds": [
+      "8110-50",
+      "8110-21",
+      "8110-7",
+      ""
+    ],
+    "promptText": "Assignment: Fix These Slides\n\nBackground:\n\nSlides are there to help the audience follow the speaker, not to hold everything the speaker says. A slide works when it has one main idea, a clear title, a few words in a large readable font, colors with strong contrast (dark text on a light background, or the reverse) and images that explain something. It fails when it is crowded with text, hard to read, full of animations or images that distract, or has spelling errors.\n\nThe detail belongs in what you say. **Speaker notes** are the area under each slide where a presenter writes what to say: two or three sentences that add an example or explanation the slide doesn't show. Reading the slide aloud word for word loses an audience fast.\n\nKey Terms:\n\n- **Contrast:** The difference between text and background colors that makes text easy to read.\n- **Speaker notes:** The space under a slide for what the presenter will say.\n- **Visual hierarchy:** Arranging a slide so the most important thing is seen first.\n- **Audience:** The people a presentation is for.\n\nYour Task:\n\nMake a copy of the \"Fix These Slides\" deck your teacher shares. Every slide has problems a viewer would notice. Complete all parts below in your CAS document.\n\nPart 1: Find the Problems. For each slide, list the problems you see (for example, too much text, hard-to-read colors, distracting images or animation, a missing title, spelling errors) and say why each one makes the slide harder to follow.\n\nPart 2: Fix the Deck. Edit every slide in your copy to fix the problems you found: fewer words, readable contrast, a clear title, images that explain. Add the link to your fixed deck here.\n\nPart 3: Say It, Don't Read It. In the speaker notes of each slide, write two or three sentences you would say that add to the slide instead of reading it. Then present one slide to a partner in under a minute, and write one thing your partner said worked.\n\nWhat your work needs to show:\n\n- I can use presentation software to fix a slide deck's design (required)\n- I can write speaker notes that add to a slide instead of repeating it\n- I can present a slide clearly in under a minute without reading it\n\nYou can also show:\n\n- I can find creative ways to fix a slide so it explains instead of distracts\n- I can work through every slide of a deck on my own",
+    "plan": {
+      "duration": "2 class periods",
+      "days": [
+        {
+          "label": "Day 1",
+          "blocks": [
+            {
+              "title": "Warm-up",
+              "minutes": 5,
+              "mode": "warmup",
+              "detail": "Think of the worst slide you have ever had to look at in class. What made it hard to follow?",
+              "fixed": true
+            },
+            {
+              "title": "Direct Instruction: What Good Slides Do",
+              "minutes": 15,
+              "mode": "discuss",
+              "detail": "Use the teacher's \"Presentation\" slides and the class presentation rubric: one idea per slide, readable contrast, images that explain, the speaker carrying the detail (50)."
+            },
+            {
+              "title": "Independent Practice: Parts 1 and 2",
+              "minutes": 30,
+              "mode": "devices",
+              "detail": "Students copy the teacher's \"Fix These Slides\" deck, list each slide's problems (Part 1) and start fixing them (Part 2)."
+            }
+          ]
+        },
+        {
+          "label": "Day 2",
+          "blocks": [
+            {
+              "title": "Warm-up",
+              "minutes": 5,
+              "mode": "warmup",
+              "detail": "Think of the worst slide you have ever had to look at in class. What made it hard to follow?",
+              "fixed": true
+            },
+            {
+              "title": "Work Time: Finish the Fixes",
+              "minutes": 20,
+              "mode": "listen",
+              "detail": "Students finish Part 2 and write speaker notes for Part 3 (21)."
+            },
+            {
+              "title": "Partner Presentations",
+              "minutes": 20,
+              "mode": "discuss",
+              "detail": "Each student presents one fixed slide to a partner in under a minute; the partner says one thing that worked (7)."
+            },
+            {
+              "title": "Closure",
+              "minutes": 10,
+              "mode": "listen",
+              "detail": "Two volunteers show a before-and-after slide; the class names the fix that made the biggest difference."
+            }
+          ]
+        }
+      ]
+    },
+    "tertiaryCompetencyIds": [
+      "8110-1",
+      "8110-3"
+    ],
+    "objectives": {
+      "8110-50": "I can use presentation software to fix a slide deck's design.",
+      "8110-21": "I can write speaker notes that add to a slide instead of repeating it.",
+      "8110-7": "I can present a slide clearly in under a minute without reading it.",
+      "8110-1": "I can find creative ways to fix a slide so it explains instead of distracts.",
+      "8110-3": "I can work through every slide of a deck on my own."
+    },
+    "definitionOfDone": "ASSIGNMENT: Fix These Slides: Presenting with Purpose\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-50, 8110-21, 8110-7\n\nTHE TASK (what the student was asked to do)\nAssignment: Fix These Slides\n\nBackground:\n\nSlides are there to help the audience follow the speaker, not to hold everything the speaker says. A slide works when it has one main idea, a clear title, a few words in a large readable font, colors with strong contrast (dark text on a light background, or the reverse) and images that explain something. It fails when it is crowded with text, hard to read, full of animations or images that distract, or has spelling errors.\n\nThe detail belongs in what you say. **Speaker notes** are the area under each slide where a presenter writes what to say: two or three sentences that add an example or explanation the slide doesn't show. Reading the slide aloud word for word loses an audience fast.\n\nKey Terms:\n\n- **Contrast:** The difference between text and background colors that makes text easy to read.\n- **Speaker notes:** The space under a slide for what the presenter will say.\n- **Visual hierarchy:** Arranging a slide so the most important thing is seen first.\n- **Audience:** The people a presentation is for.\n\nYour Task:\n\nMake a copy of the \"Fix These Slides\" deck your teacher shares. Every slide has problems a viewer would notice. Complete all parts below in your CAS document.\n\nPart 1: Find the Problems. For each slide, list the problems you see (for example, too much text, hard-to-read colors, distracting images or animation, a missing title, spelling errors) and say why each one makes the slide harder to follow.\n\nPart 2: Fix the Deck. Edit every slide in your copy to fix the problems you found: fewer words, readable contrast, a clear title, images that explain. Add the link to your fixed deck here.\n\nPart 3: Say It, Don't Read It. In the speaker notes of each slide, write two or three sentences you would say that add to the slide instead of reading it. Then present one slide to a partner in under a minute, and write one thing your partner said worked.\n\nWhat your work needs to show:\n\n- I can use presentation software to fix a slide deck's design (required)\n- I can write speaker notes that add to a slide instead of repeating it\n- I can present a slide clearly in under a minute without reading it\n\nYou can also show:\n\n- I can find creative ways to fix a slide so it explains instead of distracts\n- I can work through every slide of a deck on my own\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-50 Use technology to perform marketing tasks.\n    Evidence can include (examples, not all required):\n    * Presentation software\n    * Spreadsheet software\n    * Database software\n    * Word processing software\n    * Simulations\n    * Graphics and design programs\n    * Desktop publishing software\n    * Web publishing software\n    * Bundled and independent software\n    * Photo and video editing tools\n    * Social media\n    * Other online tools\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- 8110-21 Demonstrate reading and writing skills.\n    Evidence can include (examples, not all required):\n    * reading and interpreting workplace documents\n    * effectively writing workplace documents, considering\n    * ability to convey messages with clarity\n    * professional tone, appropriate to audience\n    * grammar\n    * forms and conventions (e.g., formatting documents, using an email signature)\n- 8110-7 Demonstrate listening and speaking skills.\n    Evidence can include (examples, not all required):\n    * defining nonverbal cues\n    * employing active listening techniques (e.g., asking clarifying questions, paraphrasing what was said)\n    * exhibiting public speaking skills (e.g., making presentations)\n    * articulating ideas in a manner appropriate to the setting and audience (e.g., considering the chosen communication method and audience’s level of knowledge)\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- 8110-1 Demonstrate creativity and innovation.\n- 8110-3 Demonstrate initiative and self-direction.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (slide design, contrast, font, visual hierarchy, speaker notes, audience, presentation). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required.",
+    "partKeys": [
+      "8110-fix-these-slides-P1",
+      "8110-fix-these-slides-P2",
+      "8110-fix-these-slides-P3"
+    ]
+  },
+  "8110-functions-of-marketing": {
+    "key": "8110-functions-of-marketing",
+    "code": "8110",
+    "lessonId": "FUNCTIONS-OF-MARKETING",
+    "unitName": "The Seven Functions of Marketing",
+    "subject": "Marketing (CTE)",
+    "courseName": "8110 Marketing Exploration",
+    "tier": "Tier 1 Core",
+    "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+    "objective": "1. Identify the seven functions of marketing and give an example of each.",
+    "warmupAnchor": "Pick something you bought recently. Name three things a business had to do before it reached your hands, and say why each one mattered.",
+    "vocabulary": "marketing functions, marketing-information management, product/service management, pricing, financing, distribution, promotion, selling, marketing mix, product, price, place",
+    "competencyIds": [
+      "8110-2",
+      "8110-10",
+      "8110-40",
+      "8110-43",
+      "8110-44"
+    ],
+    "approved": true,
+    "source": "lessons/8110/functions-of-marketing.md",
+    "milestones": [
+      "8110-44 Identify marketing functions and their importance.",
+      "8110-43 Identify components of the marketing mix.",
+      "8110-40 Identify the components of a marketing process/cycle.",
+      "Completes every part of the task the assignment asks for."
+    ],
+    "milestoneCompetencyIds": [
+      "8110-44",
+      "8110-43",
+      "8110-40",
+      ""
+    ],
+    "promptText": "Assignment: The Seven Functions of Marketing\n\nBackground:\n\nEverything a business does to get a product from an idea to a satisfied customer falls into seven **functions of marketing**:\n\n- **Marketing-information management:** gathering and using information about customers, competitors and the market.\n- **Product/service management:** designing, developing and improving products.\n- **Pricing:** deciding what to charge so customers will buy and the business makes a profit.\n- **Financing:** getting the money to run the business, and helping customers pay.\n- **Distribution:** moving products to where customers can buy them.\n- **Promotion:** telling and persuading customers about the product.\n- **Selling:** helping a customer make the purchase.\n\nThe functions feed the **marketing mix**, the four Ps: product, price, place (distribution) and promotion. They depend on each other: a great product sells nothing if no one hears about it, and a great ad fails if the store has none in stock.\n\nMaya's Mighty Lunchbox (a case study): Maya Torres noticed her little brother's lunch was always warm by noon. She surveyed 120 parents and students at three schools and learned most wanted a lunchbox that kept food cold for six hours and had separate sections. She designed a leak-proof, insulated box with three compartments and tested five versions with families before choosing one. Each box cost $9 to make, and comparing similar lunchboxes, she set a wholesale price of $14 and a suggested store price of $24. To buy the molds for the first 5,000 boxes, Maya took out a small-business loan and offered stores 30 days to pay. A shipping company carried the boxes to a regional warehouse, which sent them to 40 stores before back-to-school. Maya ran short social media videos showing ice still frozen at lunchtime, and stores set up a display by the backpacks. At one store, an employee showed a parent how the compartments kept the sandwich dry and suggested a matching ice pack, and the parent bought both.\n\nKey Terms:\n\n- **Marketing functions:** The seven activities that move a product from idea to customer.\n- **Marketing mix:** The four Ps: product, price, place and promotion.\n- **Marketing-information management:** Gathering and using information to make marketing decisions.\n- **Financing:** Getting money to run the business and helping customers pay.\n- **Distribution:** Moving products to where customers can buy them.\n\nYour Task:\n\nRead Maya's Mighty Lunchbox in the Background, then complete all parts below in your CAS document.\n\nPart 1: Spot the Functions. For each of the seven functions of marketing, name it and quote or describe the part of Maya's case where it happens.\n\nPart 2: The Four Ps. Sort Maya's decisions into product, price, place and promotion, and for each P name the function or functions that fed it.\n\nPart 3: What If One Failed? Choose one function and explain in 3–4 sentences what would have happened to Maya's company if she had skipped it, including how it would have affected at least two of the other functions.\n\nWhat your work needs to show:\n\n- I can name the seven functions of marketing and find each one in a real case (required)\n- I can sort a business's decisions into product, price, place and promotion\n- I can explain how the marketing functions depend on each other in one process\n\nYou can also show:\n\n- I can explain what would happen to a business if one marketing function were skipped\n- I can compare my work with a partner and add what I missed",
+    "plan": {
+      "duration": "2 class periods",
+      "days": [
+        {
+          "label": "Day 1",
+          "blocks": [
+            {
+              "title": "Warm-up",
+              "minutes": 5,
+              "mode": "warmup",
+              "detail": "Pick something you bought recently. Name three things a business had to do before it reached your hands, and say why each one mattered.",
+              "fixed": true
+            },
+            {
+              "title": "Direct Instruction: The Seven Functions",
+              "minutes": 20,
+              "mode": "listen",
+              "detail": "Use the teacher's \"Functions of Marketing\" slides with the prompt's Background reading; sort the warm-up's steps into the seven functions (44)."
+            },
+            {
+              "title": "Guided Practice: Spot the Function",
+              "minutes": 10,
+              "mode": "devices",
+              "detail": "Quick round (the teacher's \"Spot the Function\" quiz): name the function in each short example."
+            },
+            {
+              "title": "Independent Practice: Part 1",
+              "minutes": 15,
+              "mode": "devices",
+              "detail": "Students read Maya's case and start Part 1."
+            }
+          ]
+        },
+        {
+          "label": "Day 2",
+          "blocks": [
+            {
+              "title": "Warm-up",
+              "minutes": 5,
+              "mode": "warmup",
+              "detail": "Pick something you bought recently. Name three things a business had to do before it reached your hands, and say why each one mattered.",
+              "fixed": true
+            },
+            {
+              "title": "Partner Check",
+              "minutes": 10,
+              "mode": "listen",
+              "detail": "Partners compare Part 1 and add any function example they missed (10)."
+            },
+            {
+              "title": "Independent Practice: Parts 2 and 3",
+              "minutes": 30,
+              "mode": "devices",
+              "detail": "Students complete Parts 2 and 3 (43, 40, 2)."
+            },
+            {
+              "title": "Closure: Which Function Matters Most?",
+              "minutes": 10,
+              "mode": "discuss",
+              "detail": "Quick class debate; the point is that each depends on the others."
+            }
+          ]
+        }
+      ]
+    },
+    "tertiaryCompetencyIds": [
+      "8110-2",
+      "8110-10"
+    ],
+    "objectives": {
+      "8110-44": "I can name the seven functions of marketing and find each one in a real case.",
+      "8110-43": "I can sort a business's decisions into product, price, place and promotion.",
+      "8110-40": "I can explain how the marketing functions depend on each other in one process.",
+      "8110-2": "I can explain what would happen to a business if one marketing function were skipped.",
+      "8110-10": "I can compare my work with a partner and add what I missed."
+    },
+    "definitionOfDone": "ASSIGNMENT: The Seven Functions of Marketing\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-44, 8110-43, 8110-40\n\nTHE TASK (what the student was asked to do)\nAssignment: The Seven Functions of Marketing\n\nBackground:\n\nEverything a business does to get a product from an idea to a satisfied customer falls into seven **functions of marketing**:\n\n- **Marketing-information management:** gathering and using information about customers, competitors and the market.\n- **Product/service management:** designing, developing and improving products.\n- **Pricing:** deciding what to charge so customers will buy and the business makes a profit.\n- **Financing:** getting the money to run the business, and helping customers pay.\n- **Distribution:** moving products to where customers can buy them.\n- **Promotion:** telling and persuading customers about the product.\n- **Selling:** helping a customer make the purchase.\n\nThe functions feed the **marketing mix**, the four Ps: product, price, place (distribution) and promotion. They depend on each other: a great product sells nothing if no one hears about it, and a great ad fails if the store has none in stock.\n\nMaya's Mighty Lunchbox (a case study): Maya Torres noticed her little brother's lunch was always warm by noon. She surveyed 120 parents and students at three schools and learned most wanted a lunchbox that kept food cold for six hours and had separate sections. She designed a leak-proof, insulated box with three compartments and tested five versions with families before choosing one. Each box cost $9 to make, and comparing similar lunchboxes, she set a wholesale price of $14 and a suggested store price of $24. To buy the molds for the first 5,000 boxes, Maya took out a small-business loan and offered stores 30 days to pay. A shipping company carried the boxes to a regional warehouse, which sent them to 40 stores before back-to-school. Maya ran short social media videos showing ice still frozen at lunchtime, and stores set up a display by the backpacks. At one store, an employee showed a parent how the compartments kept the sandwich dry and suggested a matching ice pack, and the parent bought both.\n\nKey Terms:\n\n- **Marketing functions:** The seven activities that move a product from idea to customer.\n- **Marketing mix:** The four Ps: product, price, place and promotion.\n- **Marketing-information management:** Gathering and using information to make marketing decisions.\n- **Financing:** Getting money to run the business and helping customers pay.\n- **Distribution:** Moving products to where customers can buy them.\n\nYour Task:\n\nRead Maya's Mighty Lunchbox in the Background, then complete all parts below in your CAS document.\n\nPart 1: Spot the Functions. For each of the seven functions of marketing, name it and quote or describe the part of Maya's case where it happens.\n\nPart 2: The Four Ps. Sort Maya's decisions into product, price, place and promotion, and for each P name the function or functions that fed it.\n\nPart 3: What If One Failed? Choose one function and explain in 3–4 sentences what would have happened to Maya's company if she had skipped it, including how it would have affected at least two of the other functions.\n\nWhat your work needs to show:\n\n- I can name the seven functions of marketing and find each one in a real case (required)\n- I can sort a business's decisions into product, price, place and promotion\n- I can explain how the marketing functions depend on each other in one process\n\nYou can also show:\n\n- I can explain what would happen to a business if one marketing function were skipped\n- I can compare my work with a partner and add what I missed\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-44 Identify marketing functions and their importance.\n    Evidence can include (examples, not all required):\n    * distribution (channel management)\n    * marketing information management\n    * market planning\n    * pricing\n    * selling\n    * promotion\n    * product/service management\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- 8110-43 Identify components of the marketing mix.\n    Evidence can include (examples, not all required):\n    * Product\n    * Price\n    * Place\n    * Promotion\n    * People\n- 8110-40 Identify the components of a marketing process/cycle.\n    Evidence can include (examples, not all required):\n    * Engage\n    * Attract/acquire\n    * Convert\n    * Retain/service\n    * Determine the need, satisfy the need\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- 8110-2 Demonstrate critical thinking and problem solving.\n- 8110-10 Collaborate with team members.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (marketing functions, marketing-information management, product/service management, pricing, financing, distribution, promotion, selling, marketing mix, product, price, place). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required.",
+    "partKeys": [
+      "8110-functions-of-marketing-P1",
+      "8110-functions-of-marketing-P2",
+      "8110-functions-of-marketing-P3"
+    ]
+  },
+  "8110-the-failure-presentation": {
+    "key": "8110-the-failure-presentation",
+    "code": "8110",
+    "lessonId": "THE-FAILURE-PRESENTATION",
+    "unitName": "The Failure Presentation: When Marketing Goes Wrong",
+    "subject": "Marketing (CTE)",
+    "courseName": "8110 Marketing Exploration",
+    "tier": "Tier 1 Core",
+    "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+    "objective": "1. Research a real marketing failure from more than one source.",
+    "warmupAnchor": "Think of a product you or your family bought and stopped using, or one you've seen disappear from stores. Why do you think it didn't last?",
+    "vocabulary": "marketing failure, trend, technology, source, evidence, checkpoint, adaptability",
+    "competencyIds": [
+      "8110-2",
+      "8110-3",
+      "8110-7",
+      "8110-13",
+      "8110-14",
+      "8110-44",
+      "8110-45",
+      "8110-49"
+    ],
+    "approved": true,
+    "source": "lessons/8110/the-failure-presentation.md",
+    "milestones": [
+      "8110-44 Identify marketing functions and their importance.",
+      "8110-49 Identify current marketing trends.",
+      "8110-45 Explain the effects of technology on marketing.",
+      "Completes every part of the task the assignment asks for."
+    ],
+    "milestoneCompetencyIds": [
+      "8110-44",
+      "8110-49",
+      "8110-45",
+      ""
+    ],
+    "promptText": "Project: The Failure Presentation\n\nBackground:\n\nEven large, well-funded companies launch products that fail. Studying failures shows how the functions of marketing depend on each other: a product can fail because the company misread what customers wanted (marketing-information management), built the wrong thing (product/service management), priced it wrong (pricing), couldn't get it to stores (distribution) or told the wrong story (promotion). Many failures also come from **trends** and **technology**: a company launches just as customers' habits shift, or a newer technology makes its product unnecessary. Good researchers use more than one source and separate facts from opinions.\n\nKey Terms:\n\n- **Trend:** A general direction in which customers' habits or a market are changing.\n- **Source:** Where information comes from, such as a news article or a company report.\n- **Checkpoint:** A point partway through a project when work is reviewed before it is finished.\n- **Adaptability:** Changing plans when the situation changes.\n\nYour Task:\n\nResearch a real product or marketing campaign that failed (not a sports or entertainment product), and build a 5–7 slide presentation. Complete all parts below in your CAS document, and add the link to your slides.\n\nPart 1: Pick and Plan. Name the product or campaign, the company and the year. In 3–4 sentences, explain what it was supposed to do and who it was for. List at least two sources you will use. Submit your slides by the checkpoint date for feedback.\n\nPart 2: What Went Wrong. In your slides, explain which one or two marketing functions failed, with evidence from your sources, and say whether a trend or a new technology played a part.\n\nPart 3: The Lesson. Add a slide on what the company should have done differently and what it did next. Write speaker notes for every slide, then present to the class in 2–3 minutes.\n\nWhat your work needs to show:\n\n- I can explain which marketing function failed, with evidence (required)\n- I can explain how a trend affected a product's success or failure\n- I can explain how a technology affected a product's success or failure\n\nYou can also show:\n\n- I can draw a lesson from a failure that follows from the evidence\n- I can research a topic on my own using more than one source\n- I can present my findings clearly to the class\n- I can explain how a company should have changed its plans when things changed\n- I can plan my time to meet a project checkpoint",
+    "plan": {
+      "duration": "3 class periods",
+      "days": [
+        {
+          "label": "Day 1",
+          "blocks": [
+            {
+              "title": "Warm-up",
+              "minutes": 5,
+              "mode": "warmup",
+              "detail": "Think of a product you or your family bought and stopped using, or one you've seen disappear from stores. Why do you think it didn't last?",
+              "fixed": true
+            },
+            {
+              "title": "Research Time: Part 1",
+              "minutes": 40,
+              "mode": "devices",
+              "detail": "Students choose a failure (not a sports or entertainment product), find at least two sources and complete Part 1 (3)."
+            }
+          ]
+        },
+        {
+          "label": "Day 2",
+          "blocks": [
+            {
+              "title": "Warm-up",
+              "minutes": 5,
+              "mode": "warmup",
+              "detail": "Think of a product you or your family bought and stopped using, or one you've seen disappear from stores. Why do you think it didn't last?",
+              "fixed": true
+            },
+            {
+              "title": "Build the Slides: Part 2",
+              "minutes": 35,
+              "mode": "devices",
+              "detail": "Students build their slides, applying Fix These Slides (45, 49)."
+            },
+            {
+              "title": "Checkpoint",
+              "minutes": 15,
+              "mode": "discuss",
+              "detail": "Students submit their slides as a checkpoint; the teacher gives feedback before the final presentation (14)."
+            }
+          ]
+        },
+        {
+          "label": "Day 3",
+          "blocks": [
+            {
+              "title": "Warm-up",
+              "minutes": 5,
+              "mode": "warmup",
+              "detail": "Think of a product you or your family bought and stopped using, or one you've seen disappear from stores. Why do you think it didn't last?",
+              "fixed": true
+            },
+            {
+              "title": "Finish: Part 3",
+              "minutes": 15,
+              "mode": "listen",
+              "detail": "Students add the \"what they should have done\" slide and speaker notes (13, 2)."
+            },
+            {
+              "title": "Presentations",
+              "minutes": 35,
+              "mode": "discuss",
+              "detail": "Each student presents in 2–3 minutes; classmates note the function that failed (7)."
+            }
+          ]
+        }
+      ]
+    },
+    "tertiaryCompetencyIds": [
+      "8110-2",
+      "8110-3",
+      "8110-7",
+      "8110-13",
+      "8110-14"
+    ],
+    "objectives": {
+      "8110-44": "I can explain which marketing function failed, with evidence.",
+      "8110-49": "I can explain how a trend affected a product's success or failure.",
+      "8110-45": "I can explain how a technology affected a product's success or failure.",
+      "8110-2": "I can draw a lesson from a failure that follows from the evidence.",
+      "8110-3": "I can research a topic on my own using more than one source.",
+      "8110-7": "I can present my findings clearly to the class.",
+      "8110-13": "I can explain how a company should have changed its plans when things changed.",
+      "8110-14": "I can plan my time to meet a project checkpoint."
+    },
+    "definitionOfDone": "ASSIGNMENT: The Failure Presentation: When Marketing Goes Wrong\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-44, 8110-49, 8110-45\n\nTHE TASK (what the student was asked to do)\nProject: The Failure Presentation\n\nBackground:\n\nEven large, well-funded companies launch products that fail. Studying failures shows how the functions of marketing depend on each other: a product can fail because the company misread what customers wanted (marketing-information management), built the wrong thing (product/service management), priced it wrong (pricing), couldn't get it to stores (distribution) or told the wrong story (promotion). Many failures also come from **trends** and **technology**: a company launches just as customers' habits shift, or a newer technology makes its product unnecessary. Good researchers use more than one source and separate facts from opinions.\n\nKey Terms:\n\n- **Trend:** A general direction in which customers' habits or a market are changing.\n- **Source:** Where information comes from, such as a news article or a company report.\n- **Checkpoint:** A point partway through a project when work is reviewed before it is finished.\n- **Adaptability:** Changing plans when the situation changes.\n\nYour Task:\n\nResearch a real product or marketing campaign that failed (not a sports or entertainment product), and build a 5–7 slide presentation. Complete all parts below in your CAS document, and add the link to your slides.\n\nPart 1: Pick and Plan. Name the product or campaign, the company and the year. In 3–4 sentences, explain what it was supposed to do and who it was for. List at least two sources you will use. Submit your slides by the checkpoint date for feedback.\n\nPart 2: What Went Wrong. In your slides, explain which one or two marketing functions failed, with evidence from your sources, and say whether a trend or a new technology played a part.\n\nPart 3: The Lesson. Add a slide on what the company should have done differently and what it did next. Write speaker notes for every slide, then present to the class in 2–3 minutes.\n\nWhat your work needs to show:\n\n- I can explain which marketing function failed, with evidence (required)\n- I can explain how a trend affected a product's success or failure\n- I can explain how a technology affected a product's success or failure\n\nYou can also show:\n\n- I can draw a lesson from a failure that follows from the evidence\n- I can research a topic on my own using more than one source\n- I can present my findings clearly to the class\n- I can explain how a company should have changed its plans when things changed\n- I can plan my time to meet a project checkpoint\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-44 Identify marketing functions and their importance.\n    Evidence can include (examples, not all required):\n    * distribution (channel management)\n    * marketing information management\n    * market planning\n    * pricing\n    * selling\n    * promotion\n    * product/service management\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- 8110-49 Identify current marketing trends.\n    Evidence can include (examples, not all required):\n    * the definition of trend (i.e., a line of general direction or movement over time)\n    * the speed of changes in trends\n    * cultural issues influencing trends (e.g., technology, globalization of marketing, diverse ethnicities)\n    * current trends in marketing (e.g., social/interactive/mobile marketing, changes in demographics)\n    * the effects these trends may have on a business’s marketing strategy\n    * resources that identify emerging trends (e.g., Adweek, TechCrunch)\n- 8110-45 Explain the effects of technology on marketing.\n    Evidence can include (examples, not all required):\n    * e-commerce (globalization of the marketplace)\n    * consumer advantages (e.g., a wide selection of products and prices, information resources) and disadvantages (e.g., privacy concerns, information overload, identity theft)\n    * business advantages (e.g., a wider customer base) and disadvantages (e.g., the need for ongoing technological expertise, intellectual property rights issues, negative online reviews)\n    * the effects of technology on marketing (e.g., additional avenues for promotion, services, and sales; information about the business and products; mobile; interactive)\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- 8110-2 Demonstrate critical thinking and problem solving.\n- 8110-3 Demonstrate initiative and self-direction.\n- 8110-7 Demonstrate listening and speaking skills.\n- 8110-13 Demonstrate continuous learning and adaptability.\n- 8110-14 Manage time and resources.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (marketing failure, trend, technology, source, evidence, checkpoint, adaptability). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required.",
+    "partKeys": [
+      "8110-the-failure-presentation-P1",
+      "8110-the-failure-presentation-P2",
+      "8110-the-failure-presentation-P3"
+    ]
+  },
+  "8110-deca-leadership-and-digital-safety": {
+    "key": "8110-deca-leadership-and-digital-safety",
+    "code": "8110",
+    "lessonId": "DECA-LEADERSHIP-AND-DIGITAL-SAFETY",
+    "unitName": "DECA Leadership, Citizenship, Workplace Safety & Information Security",
+    "subject": "Marketing (CTE)",
+    "courseName": "8110 Marketing Exploration",
+    "tier": "Tier 1 Core",
+    "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+    "objective": "1. Explain DECA's mission, guiding principles, and competitive event clusters.",
+    "warmupAnchor": "Why do college admissions officers and hiring managers pay extra attention when a high school student lists a leadership organization like DECA on a résumé?",
+    "vocabulary": "DECA, CTSO, leadership, citizenship, professional organization, workplace safety, OSHA, hazard, information security, Internet safety, phishing, acceptable use policy",
+    "competencyIds": [
+      "8110-16",
+      "8110-22",
+      "8110-34"
+    ],
+    "approved": true,
+    "source": "lessons/8110/deca-leadership-and-digital-safety.md",
+    "milestones": [
+      "8110-34 Identify Internet safety issues and procedures for complying with acceptable use standards.",
+      "8110-16 Demonstrate an understanding of information security.",
+      "8110-22 Demonstrate workplace safety.",
+      "Completes every part of the task the assignment asks for."
+    ],
+    "milestoneCompetencyIds": [
+      "8110-34",
+      "8110-16",
+      "8110-22",
+      ""
+    ],
+    "promptText": "Assignment: DECA Leadership Plan & Workplace/Digital Safety Audit\n\nBackground:\n\nDECA prepares emerging leaders and entrepreneurs in marketing, finance, hospitality, and management through competitions, networking, and community service. Responsible leaders also protect people and data through physical workplace safety habits and strict information security and Acceptable Use Policy (AUP) compliance.\n\nKey Terms:\n\n- **DECA:** International CTSO preparing students for marketing, finance, hospitality, and management careers.\n- **Workplace Safety:** Practices and OSHA-aligned rules preventing physical injuries on the job.\n- **Information Security:** Protecting logins, devices, and private customer or company data.\n- **Acceptable Use Policy (AUP):** Rules for safe, legal, responsible use of school or company networks.\n- **Phishing:** Fraudulent emails, texts, or links designed to steal passwords or payment data.\n\nYour Task:\n\nComplete all parts below in your CAS document.\n\nPart 1: DECA Mission, Benefits & Leadership. State DECA's purpose, explain two benefits and two responsibilities of CTSO and adult professional membership, and describe a leadership role in one DECA activity.\n\nPart 2: Physical Workplace Safety Check. Identify three physical safety hazards in a busy retail store or school shop and write the exact prevention procedure for each.\n\nPart 3: Internet Safety, Acceptable Use & Information Security. Identify three Internet safety or info-security risks (phishing, weak passwords, unlocked POS screens) and the exact AUP-compliant safeguard for each.\n\nWhat your work needs to show:\n\n- I can identify Internet safety risks and follow acceptable use standards on school and work devices (required)\n- I can protect logins, devices, and sensitive customer or survey data responsibly\n- I can identify physical workplace hazards and follow safe operating practices",
+    "plan": {
+      "duration": "2 class periods",
+      "days": [
+        {
+          "label": "Day 1",
+          "blocks": [
+            {
+              "title": "Warm-up",
+              "minutes": 5,
+              "mode": "warmup",
+              "detail": "Why do college admissions officers and hiring managers pay extra attention when a high school student lists a leadership organization like DECA on a résumé?",
+              "fixed": true
+            },
+            {
+              "title": "Warm-Up & Hook",
+              "minutes": 10,
+              "mode": "discuss",
+              "detail": "Discuss why employers and colleges value leadership clubs like DECA on résumés."
+            },
+            {
+              "title": "Direct Instruction: DECA Mission, Benefits & Leadership",
+              "minutes": 20,
+              "mode": "listen",
+              "detail": "Introduce DECA's four clusters, competitive role-plays, membership duties, and leadership opportunities (31–33)."
+            },
+            {
+              "title": "Mini-Lesson: Physical Safety & Information Security",
+              "minutes": 15,
+              "mode": "listen",
+              "detail": "Review OSHA/retail safety hazards (22) and phishing, password hygiene, locked POS screens, and AUP rules (16, 34)."
+            }
+          ]
+        },
+        {
+          "label": "Day 2",
+          "blocks": [
+            {
+              "title": "Warm-up",
+              "minutes": 5,
+              "mode": "warmup",
+              "detail": "Why do college admissions officers and hiring managers pay extra attention when a high school student lists a leadership organization like DECA on a résumé?",
+              "fixed": true
+            },
+            {
+              "title": "Independent Practice: DECA Event Plan & Safety/Cyber Audit",
+              "minutes": 40,
+              "mode": "devices",
+              "detail": "Students complete Parts 1–3 of the student prompt in their CAS document."
+            },
+            {
+              "title": "Closure",
+              "minutes": 5,
+              "mode": "listen",
+              "detail": "Quick class poll on favorite DECA cluster (Marketing, Entrepreneurship, Hospitality, Finance)."
+            }
+          ]
+        }
+      ]
+    },
+    "tertiaryCompetencyIds": [],
+    "objectives": {
+      "8110-34": "I can identify Internet safety risks and follow acceptable use standards on school and work devices.",
+      "8110-16": "I can protect logins, devices, and sensitive customer or survey data responsibly.",
+      "8110-22": "I can identify physical workplace hazards and follow safe operating practices."
+    },
+    "definitionOfDone": "ASSIGNMENT: DECA Leadership, Citizenship, Workplace Safety & Information Security\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-34, 8110-16, 8110-22\n\nTHE TASK (what the student was asked to do)\nAssignment: DECA Leadership Plan & Workplace/Digital Safety Audit\n\nBackground:\n\nDECA prepares emerging leaders and entrepreneurs in marketing, finance, hospitality, and management through competitions, networking, and community service. Responsible leaders also protect people and data through physical workplace safety habits and strict information security and Acceptable Use Policy (AUP) compliance.\n\nKey Terms:\n\n- **DECA:** International CTSO preparing students for marketing, finance, hospitality, and management careers.\n- **Workplace Safety:** Practices and OSHA-aligned rules preventing physical injuries on the job.\n- **Information Security:** Protecting logins, devices, and private customer or company data.\n- **Acceptable Use Policy (AUP):** Rules for safe, legal, responsible use of school or company networks.\n- **Phishing:** Fraudulent emails, texts, or links designed to steal passwords or payment data.\n\nYour Task:\n\nComplete all parts below in your CAS document.\n\nPart 1: DECA Mission, Benefits & Leadership. State DECA's purpose, explain two benefits and two responsibilities of CTSO and adult professional membership, and describe a leadership role in one DECA activity.\n\nPart 2: Physical Workplace Safety Check. Identify three physical safety hazards in a busy retail store or school shop and write the exact prevention procedure for each.\n\nPart 3: Internet Safety, Acceptable Use & Information Security. Identify three Internet safety or info-security risks (phishing, weak passwords, unlocked POS screens) and the exact AUP-compliant safeguard for each.\n\nWhat your work needs to show:\n\n- I can identify Internet safety risks and follow acceptable use standards on school and work devices (required)\n- I can protect logins, devices, and sensitive customer or survey data responsibly\n- I can identify physical workplace hazards and follow safe operating practices\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-34 Identify Internet safety issues and procedures for complying with acceptable use standards.\n    Evidence can include (examples, not all required):\n    * The school division's acceptable use policy\n    * Laws and guidelines governing Internet usage, including those about copyright and file sharing\n    * Techniques that illegitimate parties use to solicit personal information\n    * Techniques that help protect a computer user against cyber predators\n    * Software applications and user techniques that help protect against security attacks\n    * Review the Virginia Department of Education guidelines for instructional programs related to Internet safety\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- 8110-16 Demonstrate an understanding of information security.\n    Evidence can include (examples, not all required):\n    * identifying various information types/formats (e.g., paper, electronic)\n    * describing cybersecurity (e.g., risks, threats, vulnerabilities)\n    * using technology ethically (e.g., appropriately using social networks, managing personal information)\n    * abiding by workplace policies (e.g., acceptable use policy [AUP])\n    * protecting confidentiality (e.g., protecting login information and customer information)\n    * following workplace security procedures\n- 8110-22 Demonstrate workplace safety.\n    Evidence can include (examples, not all required):\n    * adhering to Occupational Safety and Health Administration (OSHA) standards and instructor and manufacturer guidelines\n    * interpreting safety data sheets (SDS)\n    * identifying and using personal protective equipment (PPE)\n    * maintaining universal precautions (e.g., to protect against bloodborne pathogens)\n    * identifying risks and hazards in the workplace\n    * following emergency protocols (e.g., evacuation routes)\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- None for this assignment.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (DECA, CTSO, leadership, citizenship, professional organization, workplace safety, OSHA, hazard, information security, Internet safety, phishing, acceptable use policy). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+  },
+  "8110-economics-basics": {
+    "key": "8110-economics-basics",
+    "code": "8110",
+    "lessonId": "ECONOMICS-BASICS",
+    "unitName": "Economics Basics: Scarcity, Supply and Demand, and Private Enterprise",
+    "subject": "Marketing (CTE)",
+    "courseName": "8110 Marketing Exploration",
+    "tier": "Tier 1 Core",
+    "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+    "objective": "1. Explain scarcity and opportunity cost with an example from their own life.",
+    "warmupAnchor": "Name something you wanted this week but didn't get because you ran out of time or money. What did you choose instead?",
+    "vocabulary": "scarcity, opportunity cost, supply, demand, law of supply, law of demand, equilibrium price, shortage, surplus, private enterprise, profit motive, risk, profit, business cycle",
+    "competencyIds": [
+      "8110-11",
+      "8110-19",
+      "8110-62",
+      "8110-67",
+      "8110-68",
+      "8110-69"
+    ],
+    "approved": true,
+    "source": "lessons/8110/economics-basics.md",
+    "milestones": [
+      "8110-69 Explain the concept of supply and demand.",
+      "8110-62 Explain the nature of economics.",
+      "8110-67 Explain the meaning and characteristics of private enterprise.",
+      "Completes every part of the task the assignment asks for."
+    ],
+    "milestoneCompetencyIds": [
+      "8110-69",
+      "8110-62",
+      "8110-67",
+      ""
+    ],
+    "promptText": "Assignment: Economics Basics\n\nBackground:\n\nEvery person and business faces **scarcity**: wants are unlimited, but time, money and materials are not. So every choice gives something up. The best thing you give up is the **opportunity cost** of your choice.\n\nIn a market, **demand** is how much buyers will purchase at each price; buyers want more when the price is lower (the **law of demand**). **Supply** is how much sellers will offer at each price; sellers offer more when the price is higher (the **law of supply**). Where the two meet is the **equilibrium price**. Below it, buyers want more than sellers offer: a **shortage**. Above it, sellers offer more than buyers want: a **surplus**.\n\nIn the United States, businesses work in a **private enterprise** system: people may own businesses (**ownership**), businesses compete for customers (**competition**), owners can keep what they earn (the **profit motive**), and they can lose what they invest (**risk**). **Profit** is what is left from revenue after paying all costs. The whole economy also moves through a **business cycle**: expansion, peak, contraction (or recession) and trough, then expansion again.\n\nThe school store's granola bars, each week:\n\n- At $1: buyers want 300; the store can stock 100.\n- At $2: buyers want 200; the store can stock 200.\n- At $3: buyers want 100; the store can stock 300.\n\nKey Terms:\n\n- **Scarcity:** Having limited resources for unlimited wants.\n- **Opportunity cost:** The best thing given up when making a choice.\n- **Equilibrium price:** The price where the amount demanded equals the amount supplied.\n- **Private enterprise:** An economic system in which individuals own businesses and compete for profit.\n- **Profit:** Revenue minus all costs.\n- **Business cycle:** The rise and fall of economic activity: expansion, peak, contraction, trough.\n\nYour Task:\n\nComplete all parts below in your CAS document.\n\nPart 1: Scarcity and Choices. In 2–3 sentences, explain scarcity using an example from your own life (your time or your money), and name the opportunity cost of one choice you made this week.\n\nPart 2: The Granola Bar Market. Using the school store's schedule in the Background, state the law of demand and the law of supply, then find the equilibrium price and quantity, the shortage at $1, the surplus at $3, and the store's weekly revenue at equilibrium. Show your math.\n\nPart 3: Private Enterprise and the Business Cycle. Using one local business you know, explain ownership, competition, the profit motive and risk in a sentence each. Then estimate its profit for one month from a revenue and a cost you make up, showing revenue minus costs. Finish by naming the phase of the business cycle you think the economy is in now and one sign of it.\n\nWhat your work needs to show:\n\n- I can use supply and demand to find a market's equilibrium price (required)\n- I can explain scarcity and opportunity cost with an example from my own life\n- I can explain ownership, competition, the profit motive and risk in private enterprise\n\nYou can also show:\n\n- I can explain how the business cycle affects a business I know\n- I can calculate a shortage, a surplus and revenue from a supply and demand schedule\n- I can work out profit as revenue minus costs",
+    "plan": {
+      "duration": "2 class periods",
+      "days": [
+        {
+          "label": "Day 1",
+          "blocks": [
+            {
+              "title": "Warm-up",
+              "minutes": 5,
+              "mode": "warmup",
+              "detail": "Name something you wanted this week but didn't get because you ran out of time or money. What did you choose instead?",
+              "fixed": true
+            },
+            {
+              "title": "Recorded Lesson: Economics Basics",
+              "minutes": 20,
+              "mode": "listen",
+              "detail": "Students watch the teacher's recorded Economics Basics lesson and complete its Nearpod: scarcity, opportunity cost, supply and demand (62, 69)."
+            },
+            {
+              "title": "Independent Practice: Parts 1 and 2",
+              "minutes": 25,
+              "mode": "devices",
+              "detail": "Students complete Parts 1 and 2; check the equilibrium as a class at the end (19)."
+            }
+          ]
+        },
+        {
+          "label": "Day 2",
+          "blocks": [
+            {
+              "title": "Warm-up",
+              "minutes": 5,
+              "mode": "warmup",
+              "detail": "Name something you wanted this week but didn't get because you ran out of time or money. What did you choose instead?",
+              "fixed": true
+            },
+            {
+              "title": "Direct Instruction: Private Enterprise and the Business Cycle",
+              "minutes": 20,
+              "mode": "listen",
+              "detail": "Ownership, competition, the profit motive and risk (67); profit as revenue minus costs (68); the business cycle's four phases (the teacher's \"Business Cycle Explained\" recording)."
+            },
+            {
+              "title": "Independent Practice: Part 3",
+              "minutes": 20,
+              "mode": "devices",
+              "detail": "Students complete Part 3 using a local business they know (11)."
+            },
+            {
+              "title": "Review",
+              "minutes": 10,
+              "mode": "listen",
+              "detail": "The teacher's student-paced Kahoot."
+            }
+          ]
+        }
+      ]
+    },
+    "tertiaryCompetencyIds": [
+      "8110-11",
+      "8110-19",
+      "8110-68"
+    ],
+    "objectives": {
+      "8110-69": "I can use supply and demand to find a market's equilibrium price.",
+      "8110-62": "I can explain scarcity and opportunity cost with an example from my own life.",
+      "8110-67": "I can explain ownership, competition, the profit motive and risk in private enterprise.",
+      "8110-11": "I can explain how the business cycle affects a business I know.",
+      "8110-19": "I can calculate a shortage, a surplus and revenue from a supply and demand schedule.",
+      "8110-68": "I can work out profit as revenue minus costs."
+    },
+    "definitionOfDone": "ASSIGNMENT: Economics Basics: Scarcity, Supply and Demand, and Private Enterprise\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-69, 8110-62, 8110-67\n\nTHE TASK (what the student was asked to do)\nAssignment: Economics Basics\n\nBackground:\n\nEvery person and business faces **scarcity**: wants are unlimited, but time, money and materials are not. So every choice gives something up. The best thing you give up is the **opportunity cost** of your choice.\n\nIn a market, **demand** is how much buyers will purchase at each price; buyers want more when the price is lower (the **law of demand**). **Supply** is how much sellers will offer at each price; sellers offer more when the price is higher (the **law of supply**). Where the two meet is the **equilibrium price**. Below it, buyers want more than sellers offer: a **shortage**. Above it, sellers offer more than buyers want: a **surplus**.\n\nIn the United States, businesses work in a **private enterprise** system: people may own businesses (**ownership**), businesses compete for customers (**competition**), owners can keep what they earn (the **profit motive**), and they can lose what they invest (**risk**). **Profit** is what is left from revenue after paying all costs. The whole economy also moves through a **business cycle**: expansion, peak, contraction (or recession) and trough, then expansion again.\n\nThe school store's granola bars, each week:\n\n- At $1: buyers want 300; the store can stock 100.\n- At $2: buyers want 200; the store can stock 200.\n- At $3: buyers want 100; the store can stock 300.\n\nKey Terms:\n\n- **Scarcity:** Having limited resources for unlimited wants.\n- **Opportunity cost:** The best thing given up when making a choice.\n- **Equilibrium price:** The price where the amount demanded equals the amount supplied.\n- **Private enterprise:** An economic system in which individuals own businesses and compete for profit.\n- **Profit:** Revenue minus all costs.\n- **Business cycle:** The rise and fall of economic activity: expansion, peak, contraction, trough.\n\nYour Task:\n\nComplete all parts below in your CAS document.\n\nPart 1: Scarcity and Choices. In 2–3 sentences, explain scarcity using an example from your own life (your time or your money), and name the opportunity cost of one choice you made this week.\n\nPart 2: The Granola Bar Market. Using the school store's schedule in the Background, state the law of demand and the law of supply, then find the equilibrium price and quantity, the shortage at $1, the surplus at $3, and the store's weekly revenue at equilibrium. Show your math.\n\nPart 3: Private Enterprise and the Business Cycle. Using one local business you know, explain ownership, competition, the profit motive and risk in a sentence each. Then estimate its profit for one month from a revenue and a cost you make up, showing revenue minus costs. Finish by naming the phase of the business cycle you think the economy is in now and one sign of it.\n\nWhat your work needs to show:\n\n- I can use supply and demand to find a market's equilibrium price (required)\n- I can explain scarcity and opportunity cost with an example from my own life\n- I can explain ownership, competition, the profit motive and risk in private enterprise\n\nYou can also show:\n\n- I can explain how the business cycle affects a business I know\n- I can calculate a shortage, a surplus and revenue from a supply and demand schedule\n- I can work out profit as revenue minus costs\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-69 Explain the concept of supply and demand.\n    Evidence can include (examples, not all required):\n    * definitions of supply, demand, elastic demand, and inelastic demand\n    * how price interacts with supply and demand\n    * the influences on supply and demand\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- 8110-62 Explain the nature of economics.\n    Evidence can include (examples, not all required):\n    * Economics is a field of study that explains how individuals, businesses, and societies produce, distribute, and use products and services\n    * Economics focuses on the use of limited resources for unlimited wants\n    * Economics is global\n    * Supply and demand affect price\n    * Scarcity causes consumers to make choices\n- 8110-67 Explain the meaning and characteristics of private enterprise.\n    Evidence can include (examples, not all required):\n    * Private ownership of property\n    * Entrepreneurship\n    * Consumer independence\n    * Market forces (e.g., competition, supply and demand, profit motive)\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- 8110-11 Demonstrate big-picture thinking.\n- 8110-19 Apply mathematical skills to job-specific tasks.\n- 8110-68 Explain the concept of profit.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (scarcity, opportunity cost, supply, demand, law of supply, law of demand, equilibrium price, shortage, surplus, private enterprise, profit motive, risk, profit, business cycle). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required.",
+    "partKeys": [
+      "8110-economics-basics-P1",
+      "8110-economics-basics-P2",
+      "8110-economics-basics-P3"
+    ]
+  },
+  "8110-boycott-case-studies": {
+    "key": "8110-boycott-case-studies",
+    "code": "8110",
+    "lessonId": "BOYCOTT-CASE-STUDIES",
+    "unitName": "Boycott Case Studies: The Power of Buyers",
+    "subject": "Marketing (CTE)",
+    "courseName": "8110 Marketing Exploration",
+    "tier": "Tier 1 Core",
+    "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+    "objective": "1. Analyze a boycott: who led it, its target, its goal, the substitutes buyers used and whether it succeeded.",
+    "warmupAnchor": "Would you stop buying from your favorite store or brand if you disagreed with something it did? What would it take?",
+    "vocabulary": "boycott, substitute, third party, competition, buyer, seller",
+    "competencyIds": [
+      "8110-2",
+      "8110-8",
+      "8110-11",
+      "8110-21",
+      "8110-65",
+      "8110-70"
+    ],
+    "approved": true,
+    "source": "lessons/8110/boycott-case-studies.md",
+    "milestones": [
+      "8110-70 Explain the effect of competition on buyers and sellers.",
+      "8110-2 Demonstrate critical thinking and problem solving.",
+      "8110-11 Demonstrate big-picture thinking.",
+      "Completes every part of the task the assignment asks for."
+    ],
+    "milestoneCompetencyIds": [
+      "8110-70",
+      "8110-2",
+      "8110-11",
+      ""
+    ],
+    "promptText": "Assignment: Boycott Case Studies\n\nBackground:\n\nA **boycott** is when buyers deliberately stop buying from a seller to push for a change. It works because sellers need buyers: in a market with **competition**, buyers can switch to **substitutes** (other products or ways to meet the same need), and every customer who leaves takes revenue with them. Boycotts also affect **third parties**, people who are neither the buyer nor the seller, such as workers, other businesses, taxpayers or the government. Some are helped and some are harmed.\n\nThe five cases are in the Economics module: the Montgomery Bus Boycott (1955–56), the 1902 kosher meat boycott in New York, the boycott of British goods after the Townshend Acts (1767–70), the boycott of tuna caught in ways that killed dolphins (1980s), and the United Farm Workers grape boycott (1965–70).\n\nKey Terms:\n\n- **Boycott:** Buyers deliberately refusing to buy from a seller to force a change.\n- **Substitute:** Another product or way of meeting the same need.\n- **Third party:** Someone affected by a deal or event who is neither the buyer nor the seller.\n- **Competition:** Sellers trying to win the same customers.\n\nYour Task:\n\nChoose two of the five boycotts in the Economics module. Complete all parts below in your CAS document.\n\nPart 1: First Case. For your first boycott, answer each question in a sentence or two: Who sponsored the boycott? Who was its target? What products or services were boycotted? What substitutes did buyers use? What was its goal? What other methods were used toward the same goal? Was the goal achieved, and why do you think it succeeded or failed? Which third parties were helped? Which were harmed?\n\nPart 2: Second Case. Answer the same nine questions for your second boycott.\n\nPart 3: Buyers and Sellers. In 4–5 sentences, compare your two boycotts: explain how buyers' choices and the substitutes available affected the sellers in each, and what one of them shows about the power buyers have in a market.\n\nWhat your work needs to show:\n\n- I can explain how buyers' choices and substitutes affect sellers (required)\n- I can analyze a boycott's goal, methods and outcome and explain why it succeeded or failed\n- I can identify third parties a boycott helped or harmed\n\nYou can also show:\n\n- I can discuss boycotts and the people in them with respect for their histories\n- I can read a case study closely and answer in clear sentences\n- I can explain what buyers gain when sellers compete for them",
+    "plan": {
+      "duration": "2 class periods",
+      "days": [
+        {
+          "label": "Day 1",
+          "blocks": [
+            {
+              "title": "Warm-up",
+              "minutes": 5,
+              "mode": "warmup",
+              "detail": "Would you stop buying from your favorite store or brand if you disagreed with something it did? What would it take?",
+              "fixed": true
+            },
+            {
+              "title": "Direct Instruction: Buyers, Sellers and Substitutes",
+              "minutes": 10,
+              "mode": "listen",
+              "detail": "How competition and substitutes give buyers power over sellers (70); introduce the five case studies and the nine questions."
+            },
+            {
+              "title": "Reading and Part 1",
+              "minutes": 35,
+              "mode": "listen",
+              "detail": "Students choose two cases from the teacher's Economics module readings and complete Part 1 for the first (21)."
+            }
+          ]
+        },
+        {
+          "label": "Day 2",
+          "blocks": [
+            {
+              "title": "Warm-up",
+              "minutes": 5,
+              "mode": "warmup",
+              "detail": "Would you stop buying from your favorite store or brand if you disagreed with something it did? What would it take?",
+              "fixed": true
+            },
+            {
+              "title": "Part 2",
+              "minutes": 25,
+              "mode": "listen",
+              "detail": "Students complete Part 2 for the second case."
+            },
+            {
+              "title": "Part 3 and Discussion",
+              "minutes": 25,
+              "mode": "discuss",
+              "detail": "Students write Part 3; the class compares which boycotts succeeded and why, treating each case's history and the people in it with respect (8, 11)."
+            }
+          ]
+        }
+      ]
+    },
+    "tertiaryCompetencyIds": [
+      "8110-8",
+      "8110-21",
+      "8110-65"
+    ],
+    "objectives": {
+      "8110-70": "I can explain how buyers' choices and substitutes affect sellers.",
+      "8110-2": "I can analyze a boycott's goal, methods and outcome and explain why it succeeded or failed.",
+      "8110-11": "I can identify third parties a boycott helped or harmed.",
+      "8110-8": "I can discuss boycotts and the people in them with respect for their histories.",
+      "8110-21": "I can read a case study closely and answer in clear sentences.",
+      "8110-65": "I can explain what buyers gain when sellers compete for them."
+    },
+    "definitionOfDone": "ASSIGNMENT: Boycott Case Studies: The Power of Buyers\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-70, 8110-2, 8110-11\n\nTHE TASK (what the student was asked to do)\nAssignment: Boycott Case Studies\n\nBackground:\n\nA **boycott** is when buyers deliberately stop buying from a seller to push for a change. It works because sellers need buyers: in a market with **competition**, buyers can switch to **substitutes** (other products or ways to meet the same need), and every customer who leaves takes revenue with them. Boycotts also affect **third parties**, people who are neither the buyer nor the seller, such as workers, other businesses, taxpayers or the government. Some are helped and some are harmed.\n\nThe five cases are in the Economics module: the Montgomery Bus Boycott (1955–56), the 1902 kosher meat boycott in New York, the boycott of British goods after the Townshend Acts (1767–70), the boycott of tuna caught in ways that killed dolphins (1980s), and the United Farm Workers grape boycott (1965–70).\n\nKey Terms:\n\n- **Boycott:** Buyers deliberately refusing to buy from a seller to force a change.\n- **Substitute:** Another product or way of meeting the same need.\n- **Third party:** Someone affected by a deal or event who is neither the buyer nor the seller.\n- **Competition:** Sellers trying to win the same customers.\n\nYour Task:\n\nChoose two of the five boycotts in the Economics module. Complete all parts below in your CAS document.\n\nPart 1: First Case. For your first boycott, answer each question in a sentence or two: Who sponsored the boycott? Who was its target? What products or services were boycotted? What substitutes did buyers use? What was its goal? What other methods were used toward the same goal? Was the goal achieved, and why do you think it succeeded or failed? Which third parties were helped? Which were harmed?\n\nPart 2: Second Case. Answer the same nine questions for your second boycott.\n\nPart 3: Buyers and Sellers. In 4–5 sentences, compare your two boycotts: explain how buyers' choices and the substitutes available affected the sellers in each, and what one of them shows about the power buyers have in a market.\n\nWhat your work needs to show:\n\n- I can explain how buyers' choices and substitutes affect sellers (required)\n- I can analyze a boycott's goal, methods and outcome and explain why it succeeded or failed\n- I can identify third parties a boycott helped or harmed\n\nYou can also show:\n\n- I can discuss boycotts and the people in them with respect for their histories\n- I can read a case study closely and answer in clear sentences\n- I can explain what buyers gain when sellers compete for them\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-70 Explain the effect of competition on buyers and sellers.\n    Evidence can include (examples, not all required):\n    * Competition is a characteristic of the free enterprise system\n    * Competition between sellers provides better-quality products at lower prices for buyers\n    * Competition can be direct or indirect\n    * Competition can be based on price or non-price factors\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- 8110-2 Demonstrate critical thinking and problem solving.\n    Evidence can include (examples, not all required):\n    * recognizing and analyzing problems\n    * evaluating potential solutions and resources\n    * using a logical approach to make decisions and solve problems\n    * implementing effective courses of action\n- 8110-11 Demonstrate big-picture thinking.\n    Evidence can include (examples, not all required):\n    * defining big-picture thinking as an understanding of one's role in fulfilling the mission of the workplace and a consideration of the social, economic, and environmental effects of one's actions\n    * identifying the organization’s structure, culture, policies, and procedures, as well as its role and position within the community, industry, and economy\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- 8110-8 Demonstrate respect for diversity.\n- 8110-21 Demonstrate reading and writing skills.\n- 8110-65 Explain the economic benefits of marketing.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (boycott, substitute, third party, competition, buyer, seller). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required.",
+    "partKeys": [
+      "8110-boycott-case-studies-P1",
+      "8110-boycott-case-studies-P2",
+      "8110-boycott-case-studies-P3"
+    ]
+  },
+  "8110-company-valuation-journal": {
+    "key": "8110-company-valuation-journal",
+    "code": "8110",
+    "lessonId": "COMPANY-VALUATION-JOURNAL",
+    "unitName": "Company Valuation Journal: A Week of One Stock",
+    "subject": "Marketing (CTE)",
+    "courseName": "8110 Marketing Exploration",
+    "tier": "Tier 1 Core",
+    "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+    "objective": "1. Explain what a company sells, whether its products are consumer or capital goods and services, and how it makes a profit.",
+    "warmupAnchor": "If you could own a small piece of any company, which would you pick, and why do you think it will be worth more next year?",
+    "vocabulary": "share, stock exchange, stock price, consumer goods, capital goods, profit, percent change, prediction",
+    "competencyIds": [
+      "8110-2",
+      "8110-3",
+      "8110-14",
+      "8110-19",
+      "8110-64",
+      "8110-68",
+      "8110-69"
+    ],
+    "approved": true,
+    "source": "lessons/8110/company-valuation-journal.md",
+    "milestones": [
+      "8110-19 Apply mathematical skills to job-specific tasks.",
+      "8110-64 Distinguish between consumer and capital goods and services.",
+      "8110-68 Explain the concept of profit.",
+      "Completes every part of the task the assignment asks for."
+    ],
+    "milestoneCompetencyIds": [
+      "8110-19",
+      "8110-64",
+      "8110-68",
+      ""
+    ],
+    "promptText": "Project: Company Valuation Journal\n\nBackground:\n\nCompanies that sell **shares** on a stock exchange let people own a small part of them. A share's **price** rises and falls with supply and demand: when more people want to buy it than sell it, the price goes up. People buy a company's shares when they expect it to earn more **profit** in the future, so news that changes those expectations (a new product, a bad quarter, a lawsuit) moves the price.\n\nCompanies sell **consumer goods and services** (bought by people for their own use, like cereal or a phone plan) or **capital goods and services** (bought by businesses to make other products, like trucks, machines or software). Some sell both.\n\nTo find the daily change: change = closing price − opening price; percent change = change ÷ opening price × 100.\n\nKey Terms:\n\n- **Share:** One unit of ownership in a company.\n- **Stock exchange:** A market where shares are bought and sold, such as the New York Stock Exchange.\n- **Consumer goods:** Products bought by people for their own use.\n- **Capital goods:** Products bought by businesses to make other products.\n- **Percent change:** The change in price divided by the starting price, times 100.\n\nYour Task:\n\nChoose one company on the New York Stock Exchange (not a sports or entertainment company). Complete all parts below in your CAS document.\n\nPart 1: The Company. Name your company and its stock symbol. In 3–4 sentences, explain what it sells, whether its products are consumer or capital goods and services, and how it makes a profit.\n\nPart 2: The Journal. Each school day for one week, record the opening price, the closing price, the change in dollars and in percent, one news event about the company, and your prediction for the next day's closing price. From the second day on, say how close your previous prediction was.\n\nPart 3: What Moved the Price. In 4–5 sentences, explain the biggest price move of your week: what news or expectation about the company's profit caused it, and how supply and demand for its shares explains the move.\n\nWhat your work needs to show:\n\n- I can calculate a stock's daily change in dollars and percent (required)\n- I can tell consumer goods and services from capital goods and services\n- I can explain how a company makes a profit\n\nYou can also show:\n\n- I can explain what caused a stock's biggest price move\n- I can keep a daily journal on my own\n- I can make every journal entry on time\n- I can explain a price move with supply and demand",
+    "plan": {
+      "duration": "3 class periods",
+      "days": [
+        {
+          "label": "Day 1",
+          "blocks": [
+            {
+              "title": "Warm-up",
+              "minutes": 5,
+              "mode": "warmup",
+              "detail": "If you could own a small piece of any company, which would you pick, and why do you think it will be worth more next year?",
+              "fixed": true
+            },
+            {
+              "title": "Direct Instruction",
+              "minutes": 20,
+              "mode": "discuss",
+              "detail": "What a share of stock is; why expectations about profit move its price (68, 69); consumer versus capital goods (64)."
+            },
+            {
+              "title": "Choose a Company: Part 1",
+              "minutes": 30,
+              "mode": "listen",
+              "detail": "Students choose a company, complete Part 1 and set up their journal table."
+            }
+          ]
+        },
+        {
+          "label": "Days 2–5",
+          "blocks": [
+            {
+              "title": "Warm-up",
+              "minutes": 5,
+              "mode": "warmup",
+              "detail": "If you could own a small piece of any company, which would you pick, and why do you think it will be worth more next year?",
+              "fixed": true
+            },
+            {
+              "title": "Journal Entry",
+              "minutes": 10,
+              "mode": "listen",
+              "detail": "Each school day, students record the open, close, change, one news item and tomorrow's prediction, and score yesterday's prediction (19, 3, 14)."
+            }
+          ]
+        },
+        {
+          "label": "Day 6",
+          "blocks": [
+            {
+              "title": "Warm-up",
+              "minutes": 5,
+              "mode": "warmup",
+              "detail": "If you could own a small piece of any company, which would you pick, and why do you think it will be worth more next year?",
+              "fixed": true
+            },
+            {
+              "title": "Part 3 and Share-Out",
+              "minutes": 25,
+              "mode": "discuss",
+              "detail": "Students write Part 3; volunteers share the biggest one-day move they saw and its cause (2)."
+            }
+          ]
+        }
+      ]
+    },
+    "tertiaryCompetencyIds": [
+      "8110-2",
+      "8110-3",
+      "8110-14",
+      "8110-69"
+    ],
+    "objectives": {
+      "8110-19": "I can calculate a stock's daily change in dollars and percent.",
+      "8110-64": "I can tell consumer goods and services from capital goods and services.",
+      "8110-68": "I can explain how a company makes a profit.",
+      "8110-2": "I can explain what caused a stock's biggest price move.",
+      "8110-3": "I can keep a daily journal on my own.",
+      "8110-14": "I can make every journal entry on time.",
+      "8110-69": "I can explain a price move with supply and demand."
+    },
+    "definitionOfDone": "ASSIGNMENT: Company Valuation Journal: A Week of One Stock\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-19, 8110-64, 8110-68\n\nTHE TASK (what the student was asked to do)\nProject: Company Valuation Journal\n\nBackground:\n\nCompanies that sell **shares** on a stock exchange let people own a small part of them. A share's **price** rises and falls with supply and demand: when more people want to buy it than sell it, the price goes up. People buy a company's shares when they expect it to earn more **profit** in the future, so news that changes those expectations (a new product, a bad quarter, a lawsuit) moves the price.\n\nCompanies sell **consumer goods and services** (bought by people for their own use, like cereal or a phone plan) or **capital goods and services** (bought by businesses to make other products, like trucks, machines or software). Some sell both.\n\nTo find the daily change: change = closing price − opening price; percent change = change ÷ opening price × 100.\n\nKey Terms:\n\n- **Share:** One unit of ownership in a company.\n- **Stock exchange:** A market where shares are bought and sold, such as the New York Stock Exchange.\n- **Consumer goods:** Products bought by people for their own use.\n- **Capital goods:** Products bought by businesses to make other products.\n- **Percent change:** The change in price divided by the starting price, times 100.\n\nYour Task:\n\nChoose one company on the New York Stock Exchange (not a sports or entertainment company). Complete all parts below in your CAS document.\n\nPart 1: The Company. Name your company and its stock symbol. In 3–4 sentences, explain what it sells, whether its products are consumer or capital goods and services, and how it makes a profit.\n\nPart 2: The Journal. Each school day for one week, record the opening price, the closing price, the change in dollars and in percent, one news event about the company, and your prediction for the next day's closing price. From the second day on, say how close your previous prediction was.\n\nPart 3: What Moved the Price. In 4–5 sentences, explain the biggest price move of your week: what news or expectation about the company's profit caused it, and how supply and demand for its shares explains the move.\n\nWhat your work needs to show:\n\n- I can calculate a stock's daily change in dollars and percent (required)\n- I can tell consumer goods and services from capital goods and services\n- I can explain how a company makes a profit\n\nYou can also show:\n\n- I can explain what caused a stock's biggest price move\n- I can keep a daily journal on my own\n- I can make every journal entry on time\n- I can explain a price move with supply and demand\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-19 Apply mathematical skills to job-specific tasks.\n    Evidence can include (examples, not all required):\n    * performing calculations (e.g., percentages, fractions, addition, subtraction, averages, measurement, conversions, monetary transactions)\n    * applying mathematical processes to accomplish job-specific tasks (e.g., estimating required supplies, completing expense reports)\n    * managing personal finance (e.g., understanding wage rates, paycheck deductions, taxes, sales receipts)\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- 8110-64 Distinguish between consumer and capital goods and services.\n    Evidence can include (examples, not all required):\n    * Consumer goods and services are sold to the public to satisfy individual needs and wants\n    * Capital or industrial goods are products that are used to produce other goods and services\n- 8110-68 Explain the concept of profit.\n    Evidence can include (examples, not all required):\n    * definitions of profit, gross profit, net profit, income, and expenses\n    * the concept that profit is the money left over after all expenses have been paid\n    * examples of how profit drives business (e.g., by reinvesting in business)\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- 8110-2 Demonstrate critical thinking and problem solving.\n- 8110-3 Demonstrate initiative and self-direction.\n- 8110-14 Manage time and resources.\n- 8110-69 Explain the concept of supply and demand.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (share, stock exchange, stock price, consumer goods, capital goods, profit, percent change, prediction). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required.",
+    "partKeys": [
+      "8110-company-valuation-journal-P1",
+      "8110-company-valuation-journal-P2",
+      "8110-company-valuation-journal-P3"
+    ]
+  },
+  "8110-whats-in-a-name": {
+    "key": "8110-whats-in-a-name",
+    "code": "8110",
+    "lessonId": "WHATS-IN-A-NAME",
+    "unitName": "What's in a Name? Brand Creation",
+    "subject": "Marketing (CTE)",
+    "courseName": "8110 Marketing Exploration",
+    "tier": "Tier 1 Core",
+    "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+    "objective": "1. Explain the concept of branding: what a brand name, logo and tagline each do.",
+    "warmupAnchor": "Name a brand you could recognize from its logo alone, with no words. What does the logo make you think of?",
+    "vocabulary": "brand, brand name, logo, tagline, brand promise, target market",
+    "competencyIds": [
+      "8110-1",
+      "8110-46",
+      "8110-72"
+    ],
+    "approved": true,
+    "source": "lessons/8110/whats-in-a-name.md",
+    "milestones": [
+      "8110-46 Explain the concept of branding.",
+      "8110-72 Explain the concept of a target market.",
+      "Uses specific examples from the student's own work, not general statements.",
+      "Completes every part of the task the assignment asks for."
+    ],
+    "milestoneCompetencyIds": [
+      "8110-46",
+      "8110-72",
+      "",
+      ""
+    ],
+    "promptText": "Project: What's in a Name? Brand Creation\n\nBackground:\n\nA **brand** is the name, look and promise that customers recognize and connect with one company's product. A **brand name** is what you say (Nike, Oreo); a **logo** is what you see (the swoosh); a **tagline** is a short phrase that sums up the brand (\"Just Do It\"). Behind them is the **brand promise**: what customers can count on every time they buy.\n\nStrong brands are easy to say and remember, look the same everywhere, and fit the **target market**, the customers the product is for. A brand for young children looks and sounds different from one for business travelers. Customers who trust a brand buy it again without comparing, which is why companies protect their brands carefully.\n\nKey Terms:\n\n- **Brand:** The name, look and promise customers connect with a product.\n- **Brand name:** The words that identify a brand.\n- **Logo:** The symbol or design that identifies a brand.\n- **Tagline:** A short phrase that sums up a brand.\n- **Brand promise:** What customers can count on from a brand every time.\n- **Target market:** The customers a product is meant for.\n\nYour Task:\n\nDraw your random word, then complete all parts below in your CAS document.\n\nPart 1: The Name. Write your random word, the product you will sell (a good or a service), and a brand name built from your word. In 2–3 sentences, explain why the name fits the product.\n\nPart 2: The Look. Describe or draw your logo (you may use an AI art generator to brainstorm, but the design must be your own), choose one main color, and write a tagline of seven words or fewer.\n\nPart 3: The Promise. Name your target market, write your brand promise in one sentence, and explain in 3–4 sentences how your name, logo, color and tagline each fit those customers.\n\nWhat your work needs to show:\n\n- I can explain what a brand name, logo and tagline each do for a brand (required)\n- I can explain how a brand fits the customers it is for\n\nYou can also show:\n\n- I can create an original brand name, logo concept and tagline",
+    "plan": {
+      "duration": "2 class periods",
+      "days": [
+        {
+          "label": "Day 1",
+          "blocks": [
+            {
+              "title": "Warm-up",
+              "minutes": 5,
+              "mode": "warmup",
+              "detail": "Name a brand you could recognize from its logo alone, with no words. What does the logo make you think of?",
+              "fixed": true
+            },
+            {
+              "title": "Direct Instruction: What a Brand Is",
+              "minutes": 15,
+              "mode": "listen",
+              "detail": "Use the teacher's \"Branding\" slides: brand name, logo, tagline, the brand promise, and why customers trust brands they know (46)."
+            },
+            {
+              "title": "Brand Lab: Parts 1 and 2",
+              "minutes": 30,
+              "mode": "devices",
+              "detail": "Each student draws a random word (the teacher's word generator) and starts the brand: Part 1, then the logo concept in Part 2, with the AI art generator for brainstorming only (1)."
+            }
+          ]
+        },
+        {
+          "label": "Day 2",
+          "blocks": [
+            {
+              "title": "Warm-up",
+              "minutes": 5,
+              "mode": "warmup",
+              "detail": "Name a brand you could recognize from its logo alone, with no words. What does the logo make you think of?",
+              "fixed": true
+            },
+            {
+              "title": "Finish: Parts 2 and 3",
+              "minutes": 30,
+              "mode": "listen",
+              "detail": "Students finish the logo concept and write Part 3 (72)."
+            },
+            {
+              "title": "Gallery Walk",
+              "minutes": 20,
+              "mode": "discuss",
+              "detail": "Students post their brands; classmates guess each brand's customer from the name and logo alone."
+            }
+          ]
+        }
+      ]
+    },
+    "tertiaryCompetencyIds": [
+      "8110-1"
+    ],
+    "objectives": {
+      "8110-46": "I can explain what a brand name, logo and tagline each do for a brand.",
+      "8110-72": "I can explain how a brand fits the customers it is for.",
+      "8110-1": "I can create an original brand name, logo concept and tagline."
+    },
+    "definitionOfDone": "ASSIGNMENT: What's in a Name? Brand Creation\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-46, 8110-72\n\nTHE TASK (what the student was asked to do)\nProject: What's in a Name? Brand Creation\n\nBackground:\n\nA **brand** is the name, look and promise that customers recognize and connect with one company's product. A **brand name** is what you say (Nike, Oreo); a **logo** is what you see (the swoosh); a **tagline** is a short phrase that sums up the brand (\"Just Do It\"). Behind them is the **brand promise**: what customers can count on every time they buy.\n\nStrong brands are easy to say and remember, look the same everywhere, and fit the **target market**, the customers the product is for. A brand for young children looks and sounds different from one for business travelers. Customers who trust a brand buy it again without comparing, which is why companies protect their brands carefully.\n\nKey Terms:\n\n- **Brand:** The name, look and promise customers connect with a product.\n- **Brand name:** The words that identify a brand.\n- **Logo:** The symbol or design that identifies a brand.\n- **Tagline:** A short phrase that sums up a brand.\n- **Brand promise:** What customers can count on from a brand every time.\n- **Target market:** The customers a product is meant for.\n\nYour Task:\n\nDraw your random word, then complete all parts below in your CAS document.\n\nPart 1: The Name. Write your random word, the product you will sell (a good or a service), and a brand name built from your word. In 2–3 sentences, explain why the name fits the product.\n\nPart 2: The Look. Describe or draw your logo (you may use an AI art generator to brainstorm, but the design must be your own), choose one main color, and write a tagline of seven words or fewer.\n\nPart 3: The Promise. Name your target market, write your brand promise in one sentence, and explain in 3–4 sentences how your name, logo, color and tagline each fit those customers.\n\nWhat your work needs to show:\n\n- I can explain what a brand name, logo and tagline each do for a brand (required)\n- I can explain how a brand fits the customers it is for\n\nYou can also show:\n\n- I can create an original brand name, logo concept and tagline\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-46 Explain the concept of branding.\n    Evidence can include (examples, not all required):\n    * the definition of branding\n    * types of brands (e.g., national, private distributor, generic)\n    * the importance of brands\n    * the role of branding in an organization’s marketing mix\n    * the practice of aligning with trusted or similar brands that can advance one’s own brand and add value\n    * brand personality\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- 8110-72 Explain the concept of a target market.\n    Evidence can include (examples, not all required):\n    * Explanation should include the concept that target marketing is determined by researching information with a focus on demographic, geographic, psychographic, and behavioral factors that are used to identify and build a community of potential customers\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- 8110-1 Demonstrate creativity and innovation.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (brand, brand name, logo, tagline, brand promise, target market). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required.",
+    "partKeys": [
+      "8110-whats-in-a-name-P1",
+      "8110-whats-in-a-name-P2",
+      "8110-whats-in-a-name-P3"
+    ]
+  },
+  "8110-product-development-and-the-mousetrap": {
+    "key": "8110-product-development-and-the-mousetrap",
+    "code": "8110",
+    "lessonId": "PRODUCT-DEVELOPMENT-AND-THE-MOUSETRAP",
+    "unitName": "Product Development and the Better Mousetrap",
+    "subject": "Marketing (CTE)",
+    "courseName": "8110 Marketing Exploration",
+    "tier": "Tier 1 Core",
+    "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+    "objective": "1. Describe the steps of product development.",
+    "warmupAnchor": "Think of something you use every day that annoys you a little. How would you fix it?",
+    "vocabulary": "product development, idea generation, idea screening, concept testing, prototype, test marketing, commercialization, benefit, drawback, marketing mix",
+    "competencyIds": [
+      "8110-1",
+      "8110-2",
+      "8110-43",
+      "8110-91"
+    ],
+    "approved": true,
+    "source": "lessons/8110/product-development-and-the-mousetrap.md",
+    "milestones": [
+      "8110-43 Identify components of the marketing mix.",
+      "8110-91 Identify products and services in various marketing areas.",
+      "Uses specific examples from the student's own work, not general statements.",
+      "Completes every part of the task the assignment asks for."
+    ],
+    "milestoneCompetencyIds": [
+      "8110-43",
+      "8110-91",
+      "",
+      ""
+    ],
+    "promptText": "Project: The Better Mousetrap\n\nBackground:\n\nNew products rarely appear all at once. Most companies follow the steps of **product development**:\n\n1. **Idea generation:** collecting ideas from customers, employees and competitors.\n2. **Idea screening:** dropping ideas that won't work or won't sell.\n3. **Concept testing:** asking customers what they think of the idea.\n4. **Business analysis:** estimating costs, sales and profit.\n5. **Product development:** building and testing a working version (a prototype).\n6. **Test marketing:** selling it in a few places first.\n7. **Commercialization:** launching it everywhere.\n\nThe product is one of the four Ps of the marketing mix, and its decisions shape the others: price, place and promotion. Products also differ by **marketing area**: a mousetrap is a hardware and home product, but the same steps develop a phone app, a restaurant meal or a car-wash service.\n\nPeople have trapped mice for centuries, and today's stores still sell several kinds: snap traps, glue traps, electronic traps and live-catch traps. Each has benefits (cheap, reusable, humane) and drawbacks (messy, hard to set, unsafe around pets). \"Build a better mousetrap\" means improving something people already use.\n\nKey Terms:\n\n- **Product development:** The steps a company takes to turn an idea into a product for sale.\n- **Prototype:** A working early version of a product, built to test it.\n- **Test marketing:** Selling a new product in a few places before launching it everywhere.\n- **Commercialization:** Launching a product for sale everywhere.\n- **Marketing mix:** The four Ps: product, price, place and promotion.\n\nYour Task:\n\nComplete all parts below in your CAS document.\n\nPart 1: The Steps. In your own words, explain each of the seven steps of product development in one sentence, and name a product from a different marketing area (food, technology or a service) that you think went through them.\n\nPart 2: Today's Mousetraps. Describe at least three types of mousetraps sold today. For each, give one benefit customers get and one drawback they still face.\n\nPart 3: A Better Mousetrap. Design your own improved mousetrap: describe or sketch it, explain which drawback from Part 2 it solves, and say who would buy it. Then give it a price and say where you would sell it and how you would promote it.\n\nWhat your work needs to show:\n\n- I can place a new product in the marketing mix: its price, where it sells and how it's promoted (required)\n- I can name products and services from different marketing areas\n\nYou can also show:\n\n- I can design an original improvement to a product people already use\n- I can analyze the benefits and drawbacks of products sold today",
+    "plan": {
+      "duration": "2 class periods",
+      "days": [
+        {
+          "label": "Day 1",
+          "blocks": [
+            {
+              "title": "Warm-up",
+              "minutes": 5,
+              "mode": "warmup",
+              "detail": "Think of something you use every day that annoys you a little. How would you fix it?",
+              "fixed": true
+            },
+            {
+              "title": "Direct Instruction: Developing a Product",
+              "minutes": 15,
+              "mode": "listen",
+              "detail": "The prompt's Background reading: the seven steps of product development, and products in different marketing areas (91)."
+            },
+            {
+              "title": "Independent Practice: Parts 1 and 2",
+              "minutes": 30,
+              "mode": "devices",
+              "detail": "Students complete Part 1, then research today's mousetraps for Part 2 (2)."
+            }
+          ]
+        },
+        {
+          "label": "Day 2",
+          "blocks": [
+            {
+              "title": "Warm-up",
+              "minutes": 5,
+              "mode": "warmup",
+              "detail": "Think of something you use every day that annoys you a little. How would you fix it?",
+              "fixed": true
+            },
+            {
+              "title": "Design Time: Part 3",
+              "minutes": 35,
+              "mode": "listen",
+              "detail": "Students design their improved mousetrap (1, 43). Remind them there are many right answers; the only way to fail is not to try."
+            },
+            {
+              "title": "Share-Out",
+              "minutes": 15,
+              "mode": "discuss",
+              "detail": "Three volunteers pitch their design in 30 seconds; the class names the customer problem it solves."
+            }
+          ]
+        }
+      ]
+    },
+    "tertiaryCompetencyIds": [
+      "8110-1",
+      "8110-2"
+    ],
+    "objectives": {
+      "8110-43": "I can place a new product in the marketing mix: its price, where it sells and how it's promoted.",
+      "8110-91": "I can name products and services from different marketing areas.",
+      "8110-1": "I can design an original improvement to a product people already use.",
+      "8110-2": "I can analyze the benefits and drawbacks of products sold today."
+    },
+    "definitionOfDone": "ASSIGNMENT: Product Development and the Better Mousetrap\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-43, 8110-91\n\nTHE TASK (what the student was asked to do)\nProject: The Better Mousetrap\n\nBackground:\n\nNew products rarely appear all at once. Most companies follow the steps of **product development**:\n\n1. **Idea generation:** collecting ideas from customers, employees and competitors.\n2. **Idea screening:** dropping ideas that won't work or won't sell.\n3. **Concept testing:** asking customers what they think of the idea.\n4. **Business analysis:** estimating costs, sales and profit.\n5. **Product development:** building and testing a working version (a prototype).\n6. **Test marketing:** selling it in a few places first.\n7. **Commercialization:** launching it everywhere.\n\nThe product is one of the four Ps of the marketing mix, and its decisions shape the others: price, place and promotion. Products also differ by **marketing area**: a mousetrap is a hardware and home product, but the same steps develop a phone app, a restaurant meal or a car-wash service.\n\nPeople have trapped mice for centuries, and today's stores still sell several kinds: snap traps, glue traps, electronic traps and live-catch traps. Each has benefits (cheap, reusable, humane) and drawbacks (messy, hard to set, unsafe around pets). \"Build a better mousetrap\" means improving something people already use.\n\nKey Terms:\n\n- **Product development:** The steps a company takes to turn an idea into a product for sale.\n- **Prototype:** A working early version of a product, built to test it.\n- **Test marketing:** Selling a new product in a few places before launching it everywhere.\n- **Commercialization:** Launching a product for sale everywhere.\n- **Marketing mix:** The four Ps: product, price, place and promotion.\n\nYour Task:\n\nComplete all parts below in your CAS document.\n\nPart 1: The Steps. In your own words, explain each of the seven steps of product development in one sentence, and name a product from a different marketing area (food, technology or a service) that you think went through them.\n\nPart 2: Today's Mousetraps. Describe at least three types of mousetraps sold today. For each, give one benefit customers get and one drawback they still face.\n\nPart 3: A Better Mousetrap. Design your own improved mousetrap: describe or sketch it, explain which drawback from Part 2 it solves, and say who would buy it. Then give it a price and say where you would sell it and how you would promote it.\n\nWhat your work needs to show:\n\n- I can place a new product in the marketing mix: its price, where it sells and how it's promoted (required)\n- I can name products and services from different marketing areas\n\nYou can also show:\n\n- I can design an original improvement to a product people already use\n- I can analyze the benefits and drawbacks of products sold today\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-43 Identify components of the marketing mix.\n    Evidence can include (examples, not all required):\n    * Product\n    * Price\n    * Place\n    * Promotion\n    * People\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- 8110-91 Identify products and services in various marketing areas.\n    Evidence can include (examples, not all required):\n    * sports/entertainment/recreation (e.g., concessions, concerts)\n    * travel/tourism (e.g., lodging, tourism, meetings, conventions)\n    * global commerce (e.g., oil, translation services)\n    * fashion (e.g., apparel, tailoring)\n    * e-commerce (e.g., online selling, online auction site)\n    * service industry (e.g., fitness centers, beauty and wellness, design services)\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- 8110-1 Demonstrate creativity and innovation.\n- 8110-2 Demonstrate critical thinking and problem solving.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (product development, idea generation, idea screening, concept testing, prototype, test marketing, commercialization, benefit, drawback, marketing mix). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required.",
+    "partKeys": [
+      "8110-product-development-and-the-mousetrap-P1",
+      "8110-product-development-and-the-mousetrap-P2",
+      "8110-product-development-and-the-mousetrap-P3"
+    ]
+  },
+  "8110-the-taste-test": {
+    "key": "8110-the-taste-test",
+    "code": "8110",
+    "lessonId": "THE-TASTE-TEST",
+    "unitName": "The Taste Test: National Brands vs. Private Labels",
+    "subject": "Marketing (CTE)",
+    "courseName": "8110 Marketing Exploration",
+    "tier": "Tier 1 Core",
+    "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+    "objective": "1. Evaluate the qualities customers value in a product.",
+    "warmupAnchor": "Do you think name-brand products are really better than store brands? Name one product where you think the brand matters, and one where it doesn't.",
+    "vocabulary": "national brand, private label, store brand, value proposition, brand loyalty, quality",
+    "competencyIds": [
+      "8110-2",
+      "8110-46",
+      "8110-72"
+    ],
+    "approved": true,
+    "source": "lessons/8110/the-taste-test.md",
+    "milestones": [
+      "8110-46 Explain the concept of branding.",
+      "8110-2 Demonstrate critical thinking and problem solving.",
+      "Uses specific examples from the student's own work, not general statements.",
+      "Completes every part of the task the assignment asks for."
+    ],
+    "milestoneCompetencyIds": [
+      "8110-46",
+      "8110-2",
+      "",
+      ""
+    ],
+    "promptText": "Assignment: The Taste Test\n\nBackground:\n\nA **national brand** is made by a manufacturer and sold in stores across the country under its own name (Domino sugar, Heinz ketchup). A **private label** (or store brand) is sold under a store's own name, often made by the same kinds of factories, and usually priced lower (Great Value, Kirkland Signature). Stores sell both because they reach different customers: shoppers loyal to a name they trust, and shoppers looking for value. Private labels also earn stores more profit per item.\n\nFor some products, customers can't tell the brands apart; for others, quality really differs. Your job is to decide which qualities matter most in sugar, and whether the brand name changes what you get.\n\nKey Terms:\n\n- **National brand:** A brand owned by a manufacturer and sold in many stores under its own name.\n- **Private label:** A store's own brand, usually priced lower than national brands.\n- **Value proposition:** What a customer gets for the price they pay.\n- **Brand loyalty:** Customers buying the same brand again and again.\n\nYour Task:\n\nTaste sample A and sample B (or observe a classmate's test), then complete all parts below in your CAS document.\n\nPart 1: The Samples. In about 150 words each, describe sample A and sample B: their sweetness, clarity, taste and anything else you notice. Then name the qualities you think matter most to a customer buying sugar.\n\nPart 2: Your Guess. Decide which sample you think was made with the national brand and which with the private label, and explain how you came to that conclusion.\n\nPart 3: Why Stores Sell Both. In 3–4 sentences, explain the value proposition of each brand, which customer would choose each one, and why a store sells its own brand next to the national brand.\n\nWhat your work needs to show:\n\n- I can explain the difference between a national brand and a private label (required)\n- I can evaluate two products and explain my reasoning about which is which\n\nYou can also show:\n\n- I can explain which customers each kind of brand is for",
+    "plan": {
+      "duration": "",
+      "days": [
+        {
+          "label": "Day 1",
+          "blocks": [
+            {
+              "title": "Warm-up",
+              "minutes": 5,
+              "mode": "warmup",
+              "detail": "Do you think name-brand products are really better than store brands? Name one product where you think the brand matters, and one where it doesn't.",
+              "fixed": true
+            },
+            {
+              "title": "The Taste Test: Part 1",
+              "minutes": 15,
+              "mode": "listen",
+              "detail": "Students taste sample A and sample B (the teacher prepares both in labeled bottles and keeps the key) and write Part 1. Check allergies and follow school food-handling rules first; any student may observe instead of tasting."
+            },
+            {
+              "title": "Direct Instruction: National and Private Brands",
+              "minutes": 10,
+              "mode": "listen",
+              "detail": "National brands, private labels, and why stores sell both (46, 72)."
+            },
+            {
+              "title": "Parts 2 and 3, Then the Reveal",
+              "minutes": 20,
+              "mode": "listen",
+              "detail": "Students write Parts 2 and 3; the teacher reveals which sample was which and the class discusses who guessed right and why (2)."
+            }
+          ]
+        }
+      ]
+    },
+    "tertiaryCompetencyIds": [
+      "8110-72"
+    ],
+    "objectives": {
+      "8110-46": "I can explain the difference between a national brand and a private label.",
+      "8110-2": "I can evaluate two products and explain my reasoning about which is which.",
+      "8110-72": "I can explain which customers each kind of brand is for."
+    },
+    "definitionOfDone": "ASSIGNMENT: The Taste Test: National Brands vs. Private Labels\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-46, 8110-2\n\nTHE TASK (what the student was asked to do)\nAssignment: The Taste Test\n\nBackground:\n\nA **national brand** is made by a manufacturer and sold in stores across the country under its own name (Domino sugar, Heinz ketchup). A **private label** (or store brand) is sold under a store's own name, often made by the same kinds of factories, and usually priced lower (Great Value, Kirkland Signature). Stores sell both because they reach different customers: shoppers loyal to a name they trust, and shoppers looking for value. Private labels also earn stores more profit per item.\n\nFor some products, customers can't tell the brands apart; for others, quality really differs. Your job is to decide which qualities matter most in sugar, and whether the brand name changes what you get.\n\nKey Terms:\n\n- **National brand:** A brand owned by a manufacturer and sold in many stores under its own name.\n- **Private label:** A store's own brand, usually priced lower than national brands.\n- **Value proposition:** What a customer gets for the price they pay.\n- **Brand loyalty:** Customers buying the same brand again and again.\n\nYour Task:\n\nTaste sample A and sample B (or observe a classmate's test), then complete all parts below in your CAS document.\n\nPart 1: The Samples. In about 150 words each, describe sample A and sample B: their sweetness, clarity, taste and anything else you notice. Then name the qualities you think matter most to a customer buying sugar.\n\nPart 2: Your Guess. Decide which sample you think was made with the national brand and which with the private label, and explain how you came to that conclusion.\n\nPart 3: Why Stores Sell Both. In 3–4 sentences, explain the value proposition of each brand, which customer would choose each one, and why a store sells its own brand next to the national brand.\n\nWhat your work needs to show:\n\n- I can explain the difference between a national brand and a private label (required)\n- I can evaluate two products and explain my reasoning about which is which\n\nYou can also show:\n\n- I can explain which customers each kind of brand is for\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-46 Explain the concept of branding.\n    Evidence can include (examples, not all required):\n    * the definition of branding\n    * types of brands (e.g., national, private distributor, generic)\n    * the importance of brands\n    * the role of branding in an organization’s marketing mix\n    * the practice of aligning with trusted or similar brands that can advance one’s own brand and add value\n    * brand personality\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- 8110-2 Demonstrate critical thinking and problem solving.\n    Evidence can include (examples, not all required):\n    * recognizing and analyzing problems\n    * evaluating potential solutions and resources\n    * using a logical approach to make decisions and solve problems\n    * implementing effective courses of action\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- 8110-72 Explain the concept of a target market.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (national brand, private label, store brand, value proposition, brand loyalty, quality). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required.",
+    "partKeys": [
+      "8110-the-taste-test-P1",
+      "8110-the-taste-test-P2",
+      "8110-the-taste-test-P3"
+    ]
+  },
+  "8110-the-revolutionary-product": {
+    "key": "8110-the-revolutionary-product",
+    "code": "8110",
+    "lessonId": "THE-REVOLUTIONARY-PRODUCT",
+    "unitName": "The Revolutionary Product",
+    "subject": "Marketing (CTE)",
+    "courseName": "8110 Marketing Exploration",
+    "tier": "Tier 1 Core",
+    "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+    "objective": "1. Research the history of a product from more than one source.",
+    "warmupAnchor": "Name one product you use every day that didn't exist when your grandparents were your age. What would your day be like without it?",
+    "vocabulary": "innovation, technology, market, trend, source, revolutionary",
+    "competencyIds": [
+      "8110-3",
+      "8110-7",
+      "8110-21",
+      "8110-45",
+      "8110-49"
+    ],
+    "approved": true,
+    "source": "lessons/8110/the-revolutionary-product.md",
+    "milestones": [
+      "8110-45 Explain the effects of technology on marketing.",
+      "8110-49 Identify current marketing trends.",
+      "Uses specific examples from the student's own work, not general statements.",
+      "Completes every part of the task the assignment asks for."
+    ],
+    "milestoneCompetencyIds": [
+      "8110-45",
+      "8110-49",
+      "",
+      ""
+    ],
+    "promptText": "Project: The Revolutionary Product\n\nBackground:\n\nSome products do more than sell well: they change how people live, work or do business. The microwave oven changed how families cook; the barcode changed how stores track and price products; the smartphone changed how people shop, pay and communicate. A revolutionary product often depends on a new **technology**, creates new **markets**, leads to later products built on it, and sometimes starts a new company or industry. Many become so normal that we take them for granted.\n\nResearching a product's history means finding facts from more than one source: who developed it, when, and what changed because of it. A current **trend** often traces back to one of these products.\n\nKey Terms:\n\n- **Technology:** The tools, machines and knowledge used to make or do things.\n- **Market:** All the buyers and sellers of a product.\n- **Trend:** A general direction in which customers' habits or a market are changing.\n- **Innovation:** A new product, idea or way of doing something.\n\nYour Task:\n\nResearch the history of a product that changed the way people live or do business (anything from the pet rock to the computer chip, but not a sports or entertainment product), and build a 5–7 slide presentation. Complete all parts below in your CAS document, and add the link to your slides.\n\nPart 1: The Product. Name the product, who first developed it and when, and what it was like at first. List at least two sources you will use. Submit your work in progress by the checkpoint date for feedback.\n\nPart 2: How It Changed Things. In your slides, explain what the product is like today, how it and its technology changed the market, which later products were developed because of it, and whether it started a new company or industry.\n\nPart 3: Taken for Granted. Add a slide on whether people now take the product for granted, and one current trend that grew from it. Write speaker notes for every slide, then present to the class in 2–3 minutes.\n\nWhat your work needs to show:\n\n- I can explain how a product's technology changed its market (required)\n- I can connect a current trend to the product it grew from\n\nYou can also show:\n\n- I can research a product's history on my own using more than one source\n- I can present my research clearly to the class\n- I can write clear explanations from my sources",
+    "plan": {
+      "duration": "3 class periods",
+      "days": [
+        {
+          "label": "Day 1",
+          "blocks": [
+            {
+              "title": "Warm-up",
+              "minutes": 5,
+              "mode": "warmup",
+              "detail": "Name one product you use every day that didn't exist when your grandparents were your age. What would your day be like without it?",
+              "fixed": true
+            },
+            {
+              "title": "Research: Part 1",
+              "minutes": 40,
+              "mode": "devices",
+              "detail": "Students choose a product, find at least two sources and complete Part 1 (3, 21)."
+            }
+          ]
+        },
+        {
+          "label": "Day 2",
+          "blocks": [
+            {
+              "title": "Warm-up",
+              "minutes": 5,
+              "mode": "warmup",
+              "detail": "Name one product you use every day that didn't exist when your grandparents were your age. What would your day be like without it?",
+              "fixed": true
+            },
+            {
+              "title": "Build the Presentation: Part 2",
+              "minutes": 35,
+              "mode": "devices",
+              "detail": "Students build their slides, applying Fix These Slides (45, 49)."
+            },
+            {
+              "title": "Checkpoint",
+              "minutes": 15,
+              "mode": "listen",
+              "detail": "Students submit their work in progress; the teacher gives feedback."
+            }
+          ]
+        },
+        {
+          "label": "Day 3",
+          "blocks": [
+            {
+              "title": "Warm-up",
+              "minutes": 5,
+              "mode": "warmup",
+              "detail": "Name one product you use every day that didn't exist when your grandparents were your age. What would your day be like without it?",
+              "fixed": true
+            },
+            {
+              "title": "Finish: Part 3",
+              "minutes": 15,
+              "mode": "listen",
+              "detail": "Students add the closing slide and speaker notes."
+            },
+            {
+              "title": "Presentations",
+              "minutes": 35,
+              "mode": "discuss",
+              "detail": "Each student presents in 2–3 minutes (7)."
+            }
+          ]
+        }
+      ]
+    },
+    "tertiaryCompetencyIds": [
+      "8110-3",
+      "8110-7",
+      "8110-21"
+    ],
+    "objectives": {
+      "8110-45": "I can explain how a product's technology changed its market.",
+      "8110-49": "I can connect a current trend to the product it grew from.",
+      "8110-3": "I can research a product's history on my own using more than one source.",
+      "8110-7": "I can present my research clearly to the class.",
+      "8110-21": "I can write clear explanations from my sources."
+    },
+    "definitionOfDone": "ASSIGNMENT: The Revolutionary Product\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-45, 8110-49\n\nTHE TASK (what the student was asked to do)\nProject: The Revolutionary Product\n\nBackground:\n\nSome products do more than sell well: they change how people live, work or do business. The microwave oven changed how families cook; the barcode changed how stores track and price products; the smartphone changed how people shop, pay and communicate. A revolutionary product often depends on a new **technology**, creates new **markets**, leads to later products built on it, and sometimes starts a new company or industry. Many become so normal that we take them for granted.\n\nResearching a product's history means finding facts from more than one source: who developed it, when, and what changed because of it. A current **trend** often traces back to one of these products.\n\nKey Terms:\n\n- **Technology:** The tools, machines and knowledge used to make or do things.\n- **Market:** All the buyers and sellers of a product.\n- **Trend:** A general direction in which customers' habits or a market are changing.\n- **Innovation:** A new product, idea or way of doing something.\n\nYour Task:\n\nResearch the history of a product that changed the way people live or do business (anything from the pet rock to the computer chip, but not a sports or entertainment product), and build a 5–7 slide presentation. Complete all parts below in your CAS document, and add the link to your slides.\n\nPart 1: The Product. Name the product, who first developed it and when, and what it was like at first. List at least two sources you will use. Submit your work in progress by the checkpoint date for feedback.\n\nPart 2: How It Changed Things. In your slides, explain what the product is like today, how it and its technology changed the market, which later products were developed because of it, and whether it started a new company or industry.\n\nPart 3: Taken for Granted. Add a slide on whether people now take the product for granted, and one current trend that grew from it. Write speaker notes for every slide, then present to the class in 2–3 minutes.\n\nWhat your work needs to show:\n\n- I can explain how a product's technology changed its market (required)\n- I can connect a current trend to the product it grew from\n\nYou can also show:\n\n- I can research a product's history on my own using more than one source\n- I can present my research clearly to the class\n- I can write clear explanations from my sources\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-45 Explain the effects of technology on marketing.\n    Evidence can include (examples, not all required):\n    * e-commerce (globalization of the marketplace)\n    * consumer advantages (e.g., a wide selection of products and prices, information resources) and disadvantages (e.g., privacy concerns, information overload, identity theft)\n    * business advantages (e.g., a wider customer base) and disadvantages (e.g., the need for ongoing technological expertise, intellectual property rights issues, negative online reviews)\n    * the effects of technology on marketing (e.g., additional avenues for promotion, services, and sales; information about the business and products; mobile; interactive)\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- 8110-49 Identify current marketing trends.\n    Evidence can include (examples, not all required):\n    * the definition of trend (i.e., a line of general direction or movement over time)\n    * the speed of changes in trends\n    * cultural issues influencing trends (e.g., technology, globalization of marketing, diverse ethnicities)\n    * current trends in marketing (e.g., social/interactive/mobile marketing, changes in demographics)\n    * the effects these trends may have on a business’s marketing strategy\n    * resources that identify emerging trends (e.g., Adweek, TechCrunch)\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- 8110-3 Demonstrate initiative and self-direction.\n- 8110-7 Demonstrate listening and speaking skills.\n- 8110-21 Demonstrate reading and writing skills.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (innovation, technology, market, trend, source, revolutionary). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required.",
+    "partKeys": [
+      "8110-the-revolutionary-product-P1",
+      "8110-the-revolutionary-product-P2",
+      "8110-the-revolutionary-product-P3"
+    ]
+  },
+  "8110-channel-it": {
+    "key": "8110-channel-it",
+    "code": "8110",
+    "lessonId": "CHANNEL-IT",
+    "unitName": "Channel It: Channels of Distribution",
+    "subject": "Marketing (CTE)",
+    "courseName": "8110 Marketing Exploration",
+    "tier": "Tier 1 Core",
+    "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+    "objective": "1. Describe direct and indirect channels of distribution and the role of each intermediary.",
+    "warmupAnchor": "Try the farmer's riddle: how does he get the chicken, the feed and the dog across the river without anything getting eaten?",
+    "vocabulary": "channel of distribution, producer, consumer, intermediary, wholesaler, retailer, agent, direct channel, indirect channel, physical distribution, transportation, storage",
+    "competencyIds": [
+      "8110-2",
+      "8110-10",
+      "8110-43",
+      "8110-44"
+    ],
+    "approved": true,
+    "source": "lessons/8110/channel-it.md",
+    "milestones": [
+      "8110-44 Identify marketing functions and their importance.",
+      "8110-43 Identify components of the marketing mix.",
+      "Uses specific examples from the student's own work, not general statements.",
+      "Completes every part of the task the assignment asks for."
+    ],
+    "milestoneCompetencyIds": [
+      "8110-44",
+      "8110-43",
+      "",
+      ""
+    ],
+    "promptText": "Assignment: Channel It\n\nBackground:\n\nA **channel of distribution** is the path a product takes from the **producer** who makes it to the **consumer** who uses it. In a **direct channel**, the producer sells straight to consumers (a farmer's stand, a company's own website). In an **indirect channel**, **intermediaries** stand in between: a **wholesaler** buys in large amounts and sells to stores; a **retailer** sells to consumers; an **agent** helps buyers and sellers find each other without owning the product. Intermediaries cost money, but they reach more customers than a producer could alone.\n\nChoosing channels is a trade-off: more intermediaries mean more **reach** but less **control** and a smaller share of each sale. Products also have to move and wait somewhere: **physical distribution** covers **transportation** (trucks, trains, ships, planes) and **storage** (warehouses), and a problem in either can leave shelves empty.\n\nRidge Valley Hot Sauce (a case study): Ana and Luis Ortega make hot sauce in a rented kitchen in Chesterfield, Virginia, and sell about 300 bottles a month at two farmers markets for $9 each. A regional food distributor offers to put their sauce in 200 grocery stores in Virginia and North Carolina; it would buy bottles at $4.50 and the stores would sell them for $8. A local grocery chain with six stores offers shelf space if they deliver the bottles themselves. Customers have also asked whether they can order online, which would mean shipping glass bottles across the country. The Ortegas can make at most 2,000 bottles a month without a bigger kitchen.\n\nKey Terms:\n\n- **Channel of distribution:** The path a product takes from producer to consumer.\n- **Intermediary:** A business between the producer and the consumer, such as a wholesaler, retailer or agent.\n- **Direct channel:** A producer selling straight to consumers.\n- **Indirect channel:** A channel with one or more intermediaries.\n- **Physical distribution:** Moving and storing products: transportation and storage.\n\nYour Task:\n\nComplete all parts below in your CAS document.\n\nPart 1: Map the Channels. For two products you or your family bought recently, one bought straight from the maker and one bought in a store, draw or describe the channel each took from producer to you, and explain what each intermediary did.\n\nPart 2: Ridge Valley Hot Sauce. Read the case in the Background. For each of the Ortegas' three options (the distributor, the local chain, selling online), give one benefit and one drawback in cost, control or reach. Then recommend which channels they should use, and explain why.\n\nPart 3: When the Channel Breaks. Describe one transportation or storage problem the Ortegas could face with the channel you recommended, and what they could do to prevent it.\n\nWhat your work needs to show:\n\n- I can describe direct and indirect channels and what each intermediary does (required)\n- I can explain how place fits in the marketing mix\n\nYou can also show:\n\n- I can weigh the trade-offs of different channels for a small business\n- I can discuss a case with a partner and use their ideas",
+    "plan": {
+      "duration": "2 class periods",
+      "days": [
+        {
+          "label": "Day 1",
+          "blocks": [
+            {
+              "title": "Warm-up",
+              "minutes": 5,
+              "mode": "warmup",
+              "detail": "Try the farmer's riddle: how does he get the chicken, the feed and the dog across the river without anything getting eaten?",
+              "fixed": true
+            },
+            {
+              "title": "Direct Instruction: Channels of Distribution",
+              "minutes": 15,
+              "mode": "listen",
+              "detail": "The prompt's Background reading: producers, wholesalers, retailers, agents; direct and indirect channels; transportation and storage (44, 43)."
+            },
+            {
+              "title": "Independent Practice: Part 1",
+              "minutes": 25,
+              "mode": "devices",
+              "detail": "Students map channels for two products in Part 1."
+            }
+          ]
+        },
+        {
+          "label": "Day 2",
+          "blocks": [
+            {
+              "title": "Warm-up",
+              "minutes": 5,
+              "mode": "warmup",
+              "detail": "Try the farmer's riddle: how does he get the chicken, the feed and the dog across the river without anything getting eaten?",
+              "fixed": true
+            },
+            {
+              "title": "The Case: Part 2",
+              "minutes": 25,
+              "mode": "discuss",
+              "detail": "Partners discuss Ridge Valley Hot Sauce, then each student writes Part 2 (10, 2)."
+            },
+            {
+              "title": "Part 3 and Share-Out",
+              "minutes": 25,
+              "mode": "discuss",
+              "detail": "Students write Part 3; the class compares recommendations and the trade-offs behind them."
+            }
+          ]
+        }
+      ]
+    },
+    "tertiaryCompetencyIds": [
+      "8110-2",
+      "8110-10"
+    ],
+    "objectives": {
+      "8110-44": "I can describe direct and indirect channels and what each intermediary does.",
+      "8110-43": "I can explain how place fits in the marketing mix.",
+      "8110-2": "I can weigh the trade-offs of different channels for a small business.",
+      "8110-10": "I can discuss a case with a partner and use their ideas."
+    },
+    "definitionOfDone": "ASSIGNMENT: Channel It: Channels of Distribution\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-44, 8110-43\n\nTHE TASK (what the student was asked to do)\nAssignment: Channel It\n\nBackground:\n\nA **channel of distribution** is the path a product takes from the **producer** who makes it to the **consumer** who uses it. In a **direct channel**, the producer sells straight to consumers (a farmer's stand, a company's own website). In an **indirect channel**, **intermediaries** stand in between: a **wholesaler** buys in large amounts and sells to stores; a **retailer** sells to consumers; an **agent** helps buyers and sellers find each other without owning the product. Intermediaries cost money, but they reach more customers than a producer could alone.\n\nChoosing channels is a trade-off: more intermediaries mean more **reach** but less **control** and a smaller share of each sale. Products also have to move and wait somewhere: **physical distribution** covers **transportation** (trucks, trains, ships, planes) and **storage** (warehouses), and a problem in either can leave shelves empty.\n\nRidge Valley Hot Sauce (a case study): Ana and Luis Ortega make hot sauce in a rented kitchen in Chesterfield, Virginia, and sell about 300 bottles a month at two farmers markets for $9 each. A regional food distributor offers to put their sauce in 200 grocery stores in Virginia and North Carolina; it would buy bottles at $4.50 and the stores would sell them for $8. A local grocery chain with six stores offers shelf space if they deliver the bottles themselves. Customers have also asked whether they can order online, which would mean shipping glass bottles across the country. The Ortegas can make at most 2,000 bottles a month without a bigger kitchen.\n\nKey Terms:\n\n- **Channel of distribution:** The path a product takes from producer to consumer.\n- **Intermediary:** A business between the producer and the consumer, such as a wholesaler, retailer or agent.\n- **Direct channel:** A producer selling straight to consumers.\n- **Indirect channel:** A channel with one or more intermediaries.\n- **Physical distribution:** Moving and storing products: transportation and storage.\n\nYour Task:\n\nComplete all parts below in your CAS document.\n\nPart 1: Map the Channels. For two products you or your family bought recently, one bought straight from the maker and one bought in a store, draw or describe the channel each took from producer to you, and explain what each intermediary did.\n\nPart 2: Ridge Valley Hot Sauce. Read the case in the Background. For each of the Ortegas' three options (the distributor, the local chain, selling online), give one benefit and one drawback in cost, control or reach. Then recommend which channels they should use, and explain why.\n\nPart 3: When the Channel Breaks. Describe one transportation or storage problem the Ortegas could face with the channel you recommended, and what they could do to prevent it.\n\nWhat your work needs to show:\n\n- I can describe direct and indirect channels and what each intermediary does (required)\n- I can explain how place fits in the marketing mix\n\nYou can also show:\n\n- I can weigh the trade-offs of different channels for a small business\n- I can discuss a case with a partner and use their ideas\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-44 Identify marketing functions and their importance.\n    Evidence can include (examples, not all required):\n    * distribution (channel management)\n    * marketing information management\n    * market planning\n    * pricing\n    * selling\n    * promotion\n    * product/service management\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- 8110-43 Identify components of the marketing mix.\n    Evidence can include (examples, not all required):\n    * Product\n    * Price\n    * Place\n    * Promotion\n    * People\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- 8110-2 Demonstrate critical thinking and problem solving.\n- 8110-10 Collaborate with team members.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (channel of distribution, producer, consumer, intermediary, wholesaler, retailer, agent, direct channel, indirect channel, physical distribution, transportation, storage). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required.",
+    "partKeys": [
+      "8110-channel-it-P1",
+      "8110-channel-it-P2",
+      "8110-channel-it-P3"
+    ]
+  },
+  "8110-anatomy-of-an-ad": {
+    "key": "8110-anatomy-of-an-ad",
+    "code": "8110",
+    "lessonId": "ANATOMY-OF-AN-AD",
+    "unitName": "Anatomy of an Ad",
+    "subject": "Marketing (CTE)",
+    "courseName": "8110 Marketing Exploration",
+    "tier": "Tier 1 Core",
+    "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+    "objective": "1. Identify the six parts of a print advertisement and what each does.",
+    "warmupAnchor": "Describe an ad you still remember. What made it stick?",
+    "vocabulary": "advertising, print advertisement, headline, subheadline, illustration, body copy, signature, slogan, target market",
+    "competencyIds": [
+      "8110-1",
+      "8110-21",
+      "8110-71",
+      "8110-74"
+    ],
+    "approved": true,
+    "source": "lessons/8110/anatomy-of-an-ad.md",
+    "milestones": [
+      "8110-71 Identify the major types of promotion and the benefits of each.",
+      "8110-74 Identify promotional methods for specific target markets.",
+      "Uses specific examples from the student's own work, not general statements.",
+      "Completes every part of the task the assignment asks for."
+    ],
+    "milestoneCompetencyIds": [
+      "8110-71",
+      "8110-74",
+      "",
+      ""
+    ],
+    "promptText": "Assignment: Anatomy of an Ad\n\nBackground:\n\n**Advertising** is paid promotion through media such as print, TV, radio and the internet. A print ad usually has six parts:\n\n- **Headline:** the large words that grab attention.\n- **Subheadline:** a smaller line that expands on the headline.\n- **Illustration:** the picture or graphic.\n- **Body copy:** the sentences that explain the offer and give details.\n- **Signature:** the company's name and logo, often with contact information.\n- **Slogan:** a short memorable phrase connected to the brand.\n\nEvery choice in an ad (the words, the picture, the colors) should fit its **target market**. An ad for a zoo aimed at families with young children looks different from one aimed at teens or school groups.\n\nKey Terms:\n\n- **Advertising:** Paid promotion through a medium such as print, TV, radio or the internet.\n- **Headline:** The large words at the top of an ad that grab attention.\n- **Body copy:** The sentences in an ad that explain the offer.\n- **Signature:** The company name and logo in an ad.\n- **Slogan:** A short, memorable phrase connected to a brand.\n\nYour Task:\n\nComplete all parts below in your CAS document.\n\nPart 1: Label an Ad. Find a print advertisement online (vintage ads are fine) and add the image here. Label all six parts (headline, subheadline, illustration, body copy, signature and slogan), and say in one sentence what each part does in this ad.\n\nPart 2: The Zoo Ad. Create a print advertisement for the Richmond Metro Zoo that uses all six parts, and add it here.\n\nPart 3: Who It's For. Name the target market for your zoo ad and explain in 3–4 sentences how your headline, illustration and body copy fit those customers.\n\nWhat your work needs to show:\n\n- I can name the six parts of a print ad and what each does (required)\n- I can explain how an ad's choices fit its audience\n\nYou can also show:\n\n- I can create an original print ad\n- I can write clear headline and body copy",
+    "plan": {
+      "duration": "2 class periods",
+      "days": [
+        {
+          "label": "Day 1",
+          "blocks": [
+            {
+              "title": "Warm-up",
+              "minutes": 5,
+              "mode": "warmup",
+              "detail": "Describe an ad you still remember. What made it stick?",
+              "fixed": true
+            },
+            {
+              "title": "Direct Instruction: The Parts of an Ad",
+              "minutes": 15,
+              "mode": "listen",
+              "detail": "The teacher's Anatomy of an Ad guided notes: the six parts, and advertising as one type of promotion (71)."
+            },
+            {
+              "title": "Part 1",
+              "minutes": 30,
+              "mode": "listen",
+              "detail": "Students find a print ad online (vintage ads are fine), label all six parts and explain each."
+            }
+          ]
+        },
+        {
+          "label": "Day 2",
+          "blocks": [
+            {
+              "title": "Warm-up",
+              "minutes": 5,
+              "mode": "warmup",
+              "detail": "Describe an ad you still remember. What made it stick?",
+              "fixed": true
+            },
+            {
+              "title": "Create the Zoo Ad: Part 2",
+              "minutes": 35,
+              "mode": "devices",
+              "detail": "Students design their Richmond Metro Zoo ad (1, 21)."
+            },
+            {
+              "title": "Part 3 and Gallery",
+              "minutes": 15,
+              "mode": "discuss",
+              "detail": "Students write Part 3 and post their ads; classmates name each ad's audience (74)."
+            }
+          ]
+        }
+      ]
+    },
+    "tertiaryCompetencyIds": [
+      "8110-1",
+      "8110-21"
+    ],
+    "objectives": {
+      "8110-71": "I can name the six parts of a print ad and what each does.",
+      "8110-74": "I can explain how an ad's choices fit its audience.",
+      "8110-1": "I can create an original print ad.",
+      "8110-21": "I can write clear headline and body copy."
+    },
+    "definitionOfDone": "ASSIGNMENT: Anatomy of an Ad\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-71, 8110-74\n\nTHE TASK (what the student was asked to do)\nAssignment: Anatomy of an Ad\n\nBackground:\n\n**Advertising** is paid promotion through media such as print, TV, radio and the internet. A print ad usually has six parts:\n\n- **Headline:** the large words that grab attention.\n- **Subheadline:** a smaller line that expands on the headline.\n- **Illustration:** the picture or graphic.\n- **Body copy:** the sentences that explain the offer and give details.\n- **Signature:** the company's name and logo, often with contact information.\n- **Slogan:** a short memorable phrase connected to the brand.\n\nEvery choice in an ad (the words, the picture, the colors) should fit its **target market**. An ad for a zoo aimed at families with young children looks different from one aimed at teens or school groups.\n\nKey Terms:\n\n- **Advertising:** Paid promotion through a medium such as print, TV, radio or the internet.\n- **Headline:** The large words at the top of an ad that grab attention.\n- **Body copy:** The sentences in an ad that explain the offer.\n- **Signature:** The company name and logo in an ad.\n- **Slogan:** A short, memorable phrase connected to a brand.\n\nYour Task:\n\nComplete all parts below in your CAS document.\n\nPart 1: Label an Ad. Find a print advertisement online (vintage ads are fine) and add the image here. Label all six parts (headline, subheadline, illustration, body copy, signature and slogan), and say in one sentence what each part does in this ad.\n\nPart 2: The Zoo Ad. Create a print advertisement for the Richmond Metro Zoo that uses all six parts, and add it here.\n\nPart 3: Who It's For. Name the target market for your zoo ad and explain in 3–4 sentences how your headline, illustration and body copy fit those customers.\n\nWhat your work needs to show:\n\n- I can name the six parts of a print ad and what each does (required)\n- I can explain how an ad's choices fit its audience\n\nYou can also show:\n\n- I can create an original print ad\n- I can write clear headline and body copy\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-71 Identify the major types of promotion and the benefits of each.\n    Evidence can include (examples, not all required):\n    * Personal selling\n    * Advertising\n    * Direct mail\n    * Sales promotion\n    * Public relations\n    * Publicity\n    * Social media/online/digital integration\n    * Sponsorships\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- 8110-74 Identify promotional methods for specific target markets.\n    Evidence can include (examples, not all required):\n    * personal selling (e.g., for senior citizens seeking personalized customer service)\n    * advertising (e.g., for the readers of an upscale fashion magazine)\n    * sales promotion (e.g., for drawing new customers seeking home cleaning or repair services)\n    * public relations (e.g., for creating a positive company image that appeals to a particular socioeconomic segment of the community)\n    * publicity (e.g., for announcing a new product or service for parents of small children)\n    * direct mail (e.g., targeting a specific audience with a message about a product or a service)\n    * social media/online/digital integration (e.g., developing an app that meets the need of a target audience)\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- 8110-1 Demonstrate creativity and innovation.\n- 8110-21 Demonstrate reading and writing skills.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (advertising, print advertisement, headline, subheadline, illustration, body copy, signature, slogan, target market). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required.",
+    "partKeys": [
+      "8110-anatomy-of-an-ad-P1",
+      "8110-anatomy-of-an-ad-P2",
+      "8110-anatomy-of-an-ad-P3"
+    ]
+  },
+  "8110-the-promotional-mix": {
+    "key": "8110-the-promotional-mix",
+    "code": "8110",
+    "lessonId": "THE-PROMOTIONAL-MIX",
+    "unitName": "The Promotional Mix",
+    "subject": "Marketing (CTE)",
+    "courseName": "8110 Marketing Exploration",
+    "tier": "Tier 1 Core",
+    "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+    "objective": "1. Identify the six elements of the promotional mix and the benefit of each.",
+    "warmupAnchor": "Think of one company you heard from in three different ways this week (an ad, an app notification, a sale sign). What were they?",
+    "vocabulary": "promotion, promotional mix, advertising, sales promotion, public relations, personal selling, direct marketing, e-marketing, mass marketing, target market",
+    "competencyIds": [
+      "8110-15",
+      "8110-43",
+      "8110-71",
+      "8110-72",
+      "8110-75"
+    ],
+    "approved": true,
+    "source": "lessons/8110/the-promotional-mix.md",
+    "milestones": [
+      "8110-71 Identify the major types of promotion and the benefits of each.",
+      "8110-75 Explain the concept of mass marketing.",
+      "8110-72 Explain the concept of a target market.",
+      "Completes every part of the task the assignment asks for."
+    ],
+    "milestoneCompetencyIds": [
+      "8110-71",
+      "8110-75",
+      "8110-72",
+      ""
+    ],
+    "promptText": "Assignment: The Promotional Mix\n\nBackground:\n\n**Promotion** is how a business informs, persuades and reminds customers, and it is one of the four Ps. Its **promotional mix** has six elements:\n\n- **Advertising:** paid messages in media (TV, radio, print, online ads).\n- **Sales promotion:** short-term offers that encourage buying now (coupons, samples, contests).\n- **Public relations:** earning positive attention and goodwill (news stories, sponsorships, community events).\n- **Personal selling:** a salesperson communicating with a customer one to one.\n- **Direct marketing:** messages sent straight to chosen customers (mail, email, text).\n- **E-marketing:** promotion through the company's website, apps and social media.\n\nSome elements, like a TV ad during a major broadcast, reach a **mass market**: everyone, with one message. Others, like an email to past customers, reach a **target market** chosen for that product. Large companies use all six together.\n\nKey Terms:\n\n- **Promotional mix:** The combination of promotion elements a business uses.\n- **Sales promotion:** A short-term offer that encourages buying now.\n- **Public relations:** Earning positive attention and goodwill for a business.\n- **Mass marketing:** Sending one message to everyone.\n- **Target market:** The specific customers a product or message is for.\n\nYour Task:\n\nChoose one Fortune 500 company based in Virginia (for example, Capital One, CarMax or Dollar Tree). Complete all parts below in your CAS document, using the teacher's template if you like.\n\nPart 1: The Company. Name your company, what it sells and who its main customers are, and list the sources you used.\n\nPart 2: Six Elements. Give one real, specific example of the company's advertising, sales promotion, public relations, personal selling, direct marketing and e-marketing, and say in a sentence what each one does for the company.\n\nPart 3: Mass or Targeted? Explain which two of your examples reach a mass market and which two reach a target market, and why. Then recommend one new promotion the company could add, and say which element it is.\n\nWhat your work needs to show:\n\n- I can name the six elements of the promotional mix and what each does for a company (required)\n- I can explain when a company uses mass marketing\n- I can identify the target market a promotion is aimed at\n\nYou can also show:\n\n- I can find real examples of a company's promotions and cite my sources\n- I can explain where promotion fits among the four Ps",
+    "plan": {
+      "duration": "2 class periods",
+      "days": [
+        {
+          "label": "Day 1",
+          "blocks": [
+            {
+              "title": "Warm-up",
+              "minutes": 5,
+              "mode": "warmup",
+              "detail": "Think of one company you heard from in three different ways this week (an ad, an app notification, a sale sign). What were they?",
+              "fixed": true
+            },
+            {
+              "title": "Direct Instruction: The Promotional Mix",
+              "minutes": 15,
+              "mode": "listen",
+              "detail": "The teacher's guided notes: the six elements and their benefits (71); promotion as one of the four Ps (43)."
+            },
+            {
+              "title": "Research: Parts 1 and 2",
+              "minutes": 30,
+              "mode": "devices",
+              "detail": "Students choose a Virginia Fortune 500 company and research its promotions using the teacher's template (15)."
+            }
+          ]
+        },
+        {
+          "label": "Day 2",
+          "blocks": [
+            {
+              "title": "Warm-up",
+              "minutes": 5,
+              "mode": "warmup",
+              "detail": "Think of one company you heard from in three different ways this week (an ad, an app notification, a sale sign). What were they?",
+              "fixed": true
+            },
+            {
+              "title": "Finish Part 2",
+              "minutes": 20,
+              "mode": "listen",
+              "detail": "Students finish their examples and check their sources."
+            },
+            {
+              "title": "Part 3 and Share-Out",
+              "minutes": 30,
+              "mode": "discuss",
+              "detail": "Students write Part 3; the class compares which elements reach everyone and which reach a few (75, 72)."
+            }
+          ]
+        }
+      ]
+    },
+    "tertiaryCompetencyIds": [
+      "8110-15",
+      "8110-43"
+    ],
+    "objectives": {
+      "8110-71": "I can name the six elements of the promotional mix and what each does for a company.",
+      "8110-75": "I can explain when a company uses mass marketing.",
+      "8110-72": "I can identify the target market a promotion is aimed at.",
+      "8110-15": "I can find real examples of a company's promotions and cite my sources.",
+      "8110-43": "I can explain where promotion fits among the four Ps."
+    },
+    "definitionOfDone": "ASSIGNMENT: The Promotional Mix\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-71, 8110-75, 8110-72\n\nTHE TASK (what the student was asked to do)\nAssignment: The Promotional Mix\n\nBackground:\n\n**Promotion** is how a business informs, persuades and reminds customers, and it is one of the four Ps. Its **promotional mix** has six elements:\n\n- **Advertising:** paid messages in media (TV, radio, print, online ads).\n- **Sales promotion:** short-term offers that encourage buying now (coupons, samples, contests).\n- **Public relations:** earning positive attention and goodwill (news stories, sponsorships, community events).\n- **Personal selling:** a salesperson communicating with a customer one to one.\n- **Direct marketing:** messages sent straight to chosen customers (mail, email, text).\n- **E-marketing:** promotion through the company's website, apps and social media.\n\nSome elements, like a TV ad during a major broadcast, reach a **mass market**: everyone, with one message. Others, like an email to past customers, reach a **target market** chosen for that product. Large companies use all six together.\n\nKey Terms:\n\n- **Promotional mix:** The combination of promotion elements a business uses.\n- **Sales promotion:** A short-term offer that encourages buying now.\n- **Public relations:** Earning positive attention and goodwill for a business.\n- **Mass marketing:** Sending one message to everyone.\n- **Target market:** The specific customers a product or message is for.\n\nYour Task:\n\nChoose one Fortune 500 company based in Virginia (for example, Capital One, CarMax or Dollar Tree). Complete all parts below in your CAS document, using the teacher's template if you like.\n\nPart 1: The Company. Name your company, what it sells and who its main customers are, and list the sources you used.\n\nPart 2: Six Elements. Give one real, specific example of the company's advertising, sales promotion, public relations, personal selling, direct marketing and e-marketing, and say in a sentence what each one does for the company.\n\nPart 3: Mass or Targeted? Explain which two of your examples reach a mass market and which two reach a target market, and why. Then recommend one new promotion the company could add, and say which element it is.\n\nWhat your work needs to show:\n\n- I can name the six elements of the promotional mix and what each does for a company (required)\n- I can explain when a company uses mass marketing\n- I can identify the target market a promotion is aimed at\n\nYou can also show:\n\n- I can find real examples of a company's promotions and cite my sources\n- I can explain where promotion fits among the four Ps\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-71 Identify the major types of promotion and the benefits of each.\n    Evidence can include (examples, not all required):\n    * Personal selling\n    * Advertising\n    * Direct mail\n    * Sales promotion\n    * Public relations\n    * Publicity\n    * Social media/online/digital integration\n    * Sponsorships\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- 8110-75 Explain the concept of mass marketing.\n    Evidence can include (examples, not all required):\n    * Mass marketing is used for products with universal appeal and few features to differentiate them from competitors\n    * Mass marketing is the method by which a single marketing strategy is used to reach all customers\n- 8110-72 Explain the concept of a target market.\n    Evidence can include (examples, not all required):\n    * Explanation should include the concept that target marketing is determined by researching information with a focus on demographic, geographic, psychographic, and behavioral factors that are used to identify and build a community of potential customers\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- 8110-15 Demonstrate information-literacy skills.\n- 8110-43 Identify components of the marketing mix.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (promotion, promotional mix, advertising, sales promotion, public relations, personal selling, direct marketing, e-marketing, mass marketing, target market). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required.",
+    "partKeys": [
+      "8110-the-promotional-mix-P1",
+      "8110-the-promotional-mix-P2",
+      "8110-the-promotional-mix-P3"
+    ]
+  },
+  "8110-the-media-plan": {
+    "key": "8110-the-media-plan",
+    "code": "8110",
+    "lessonId": "THE-MEDIA-PLAN",
+    "unitName": "The Media Plan: A Concert at the Altria",
+    "subject": "Marketing (CTE)",
+    "courseName": "8110 Marketing Exploration",
+    "tier": "Tier 1 Core",
+    "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+    "objective": "1. Choose media for a target market and explain each choice.",
+    "warmupAnchor": "If you wanted to tell everyone in Richmond about a concert next month, where would you put the ad so people your age would actually see it?",
+    "vocabulary": "media plan, medium, reach, frequency, budget, target market, mock-up, advertising",
+    "competencyIds": [
+      "8110-1",
+      "8110-10",
+      "8110-18",
+      "8110-19",
+      "8110-71",
+      "8110-72",
+      "8110-74"
+    ],
+    "approved": true,
+    "source": "lessons/8110/the-media-plan.md",
+    "milestones": [
+      "8110-74 Identify promotional methods for specific target markets.",
+      "8110-19 Apply mathematical skills to job-specific tasks.",
+      "8110-72 Explain the concept of a target market.",
+      "Completes every part of the task the assignment asks for."
+    ],
+    "milestoneCompetencyIds": [
+      "8110-74",
+      "8110-19",
+      "8110-72",
+      ""
+    ],
+    "promptText": "Project: The Media Plan\n\nBackground:\n\nA **media plan** decides where a campaign's ads will run, how often, and what it will cost. Each **medium** (radio, billboards, social media, newspapers, TV, streaming audio) reaches different people at a different cost. **Reach** is how many people see an ad; **frequency** is how many times each person sees it. A good plan picks the media its **target market** actually uses, then spends the budget where it reaches them most.\n\nThe campaign: a Grammy-nominated artist is playing the Altria Theater in Richmond. You have $20,000 to sell tickets in an area with 228,783 people; assume everyone in the area sees each ad once. Use the costs in your teacher's Budget Template, and work with a partner.\n\nKey Terms:\n\n- **Media plan:** A plan for where ads will run, how often, and at what cost.\n- **Medium:** A channel that carries ads, such as radio, billboards or social media.\n- **Reach:** How many people see an ad.\n- **Frequency:** How many times each person sees an ad.\n- **Budget:** A plan for how money will be spent.\n\nYour Task:\n\nWith your partner, plan the ad campaign for a Grammy-nominated artist's concert at the Altria Theater. Complete all parts below in your CAS document (each partner submits the same plan).\n\nPart 1: The Plan. Name your artist and the target market for the concert. For each medium you will use, write about 75 words explaining why it is the best way to reach that market.\n\nPart 2: The Budget. Using the teacher's Budget Template, list each medium, the cost per ad, how many times you will run it and the total, so that everything adds up to $20,000 or less. Show your math.\n\nPart 3: The Creative. Create one mock-up for each medium you use (a billboard image, a radio script, a social media post), and add them here. Then put your plan, budget and creative together in one document or presentation and add the link.\n\nWhat your work needs to show:\n\n- I can choose media that reach a specific target market and explain why (required)\n- I can build an ad budget that adds up and stays within $20,000\n- I can identify the target market for an event\n\nYou can also show:\n\n- I can create original mock-up ads for different media\n- I can work with a partner to plan and build a campaign\n- I can use design tools to make an ad mock-up\n- I can choose types of promotion for a campaign",
+    "plan": {
+      "duration": "5 class periods",
+      "days": [
+        {
+          "label": "Day 1",
+          "blocks": [
+            {
+              "title": "Warm-up",
+              "minutes": 5,
+              "mode": "warmup",
+              "detail": "If you wanted to tell everyone in Richmond about a concert next month, where would you put the ad so people your age would actually see it?",
+              "fixed": true
+            },
+            {
+              "title": "Launch",
+              "minutes": 15,
+              "mode": "listen",
+              "detail": "The teacher's Media Project guided notes: the media types, reach and frequency; the artist, the venue and the $20,000 budget (71)."
+            },
+            {
+              "title": "Plan: Part 1",
+              "minutes": 35,
+              "mode": "devices",
+              "detail": "Partners choose an artist and target market and draft the media plan (72, 74, 10)."
+            }
+          ]
+        },
+        {
+          "label": "Day 2",
+          "blocks": [
+            {
+              "title": "Warm-up",
+              "minutes": 5,
+              "mode": "warmup",
+              "detail": "If you wanted to tell everyone in Richmond about a concert next month, where would you put the ad so people your age would actually see it?",
+              "fixed": true
+            },
+            {
+              "title": "Media Plan Checkpoint",
+              "minutes": 50,
+              "mode": "listen",
+              "detail": "Partners finish Part 1; the teacher reviews it as the Media Plan Support Checkpoint."
+            }
+          ]
+        },
+        {
+          "label": "Day 3",
+          "blocks": [
+            {
+              "title": "Warm-up",
+              "minutes": 5,
+              "mode": "warmup",
+              "detail": "If you wanted to tell everyone in Richmond about a concert next month, where would you put the ad so people your age would actually see it?",
+              "fixed": true
+            },
+            {
+              "title": "Budget: Part 2",
+              "minutes": 50,
+              "mode": "devices",
+              "detail": "Partners build the budget from the Budget Template's costs (19); the teacher reviews it as the Budget Checkpoint."
+            }
+          ]
+        },
+        {
+          "label": "Day 4",
+          "blocks": [
+            {
+              "title": "Warm-up",
+              "minutes": 5,
+              "mode": "warmup",
+              "detail": "If you wanted to tell everyone in Richmond about a concert next month, where would you put the ad so people your age would actually see it?",
+              "fixed": true
+            },
+            {
+              "title": "Creative: Part 3",
+              "minutes": 50,
+              "mode": "devices",
+              "detail": "Partners create one mock-up per medium (1, 18); the teacher reviews it as the Creative Checkpoint."
+            }
+          ]
+        },
+        {
+          "label": "Day 5",
+          "blocks": [
+            {
+              "title": "Warm-up",
+              "minutes": 5,
+              "mode": "warmup",
+              "detail": "If you wanted to tell everyone in Richmond about a concert next month, where would you put the ad so people your age would actually see it?",
+              "fixed": true
+            },
+            {
+              "title": "Compile and Share",
+              "minutes": 50,
+              "mode": "discuss",
+              "detail": "Partners put the plan, budget and creative together into one document or presentation and share their campaigns."
+            }
+          ]
+        }
+      ]
+    },
+    "tertiaryCompetencyIds": [
+      "8110-1",
+      "8110-10",
+      "8110-18",
+      "8110-71"
+    ],
+    "objectives": {
+      "8110-74": "I can choose media that reach a specific target market and explain why.",
+      "8110-19": "I can build an ad budget that adds up and stays within $20,000.",
+      "8110-72": "I can identify the target market for an event.",
+      "8110-1": "I can create original mock-up ads for different media.",
+      "8110-10": "I can work with a partner to plan and build a campaign.",
+      "8110-18": "I can use design tools to make an ad mock-up.",
+      "8110-71": "I can choose types of promotion for a campaign."
+    },
+    "definitionOfDone": "ASSIGNMENT: The Media Plan: A Concert at the Altria\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-74, 8110-19, 8110-72\n\nTHE TASK (what the student was asked to do)\nProject: The Media Plan\n\nBackground:\n\nA **media plan** decides where a campaign's ads will run, how often, and what it will cost. Each **medium** (radio, billboards, social media, newspapers, TV, streaming audio) reaches different people at a different cost. **Reach** is how many people see an ad; **frequency** is how many times each person sees it. A good plan picks the media its **target market** actually uses, then spends the budget where it reaches them most.\n\nThe campaign: a Grammy-nominated artist is playing the Altria Theater in Richmond. You have $20,000 to sell tickets in an area with 228,783 people; assume everyone in the area sees each ad once. Use the costs in your teacher's Budget Template, and work with a partner.\n\nKey Terms:\n\n- **Media plan:** A plan for where ads will run, how often, and at what cost.\n- **Medium:** A channel that carries ads, such as radio, billboards or social media.\n- **Reach:** How many people see an ad.\n- **Frequency:** How many times each person sees an ad.\n- **Budget:** A plan for how money will be spent.\n\nYour Task:\n\nWith your partner, plan the ad campaign for a Grammy-nominated artist's concert at the Altria Theater. Complete all parts below in your CAS document (each partner submits the same plan).\n\nPart 1: The Plan. Name your artist and the target market for the concert. For each medium you will use, write about 75 words explaining why it is the best way to reach that market.\n\nPart 2: The Budget. Using the teacher's Budget Template, list each medium, the cost per ad, how many times you will run it and the total, so that everything adds up to $20,000 or less. Show your math.\n\nPart 3: The Creative. Create one mock-up for each medium you use (a billboard image, a radio script, a social media post), and add them here. Then put your plan, budget and creative together in one document or presentation and add the link.\n\nWhat your work needs to show:\n\n- I can choose media that reach a specific target market and explain why (required)\n- I can build an ad budget that adds up and stays within $20,000\n- I can identify the target market for an event\n\nYou can also show:\n\n- I can create original mock-up ads for different media\n- I can work with a partner to plan and build a campaign\n- I can use design tools to make an ad mock-up\n- I can choose types of promotion for a campaign\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-74 Identify promotional methods for specific target markets.\n    Evidence can include (examples, not all required):\n    * personal selling (e.g., for senior citizens seeking personalized customer service)\n    * advertising (e.g., for the readers of an upscale fashion magazine)\n    * sales promotion (e.g., for drawing new customers seeking home cleaning or repair services)\n    * public relations (e.g., for creating a positive company image that appeals to a particular socioeconomic segment of the community)\n    * publicity (e.g., for announcing a new product or service for parents of small children)\n    * direct mail (e.g., targeting a specific audience with a message about a product or a service)\n    * social media/online/digital integration (e.g., developing an app that meets the need of a target audience)\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- 8110-19 Apply mathematical skills to job-specific tasks.\n    Evidence can include (examples, not all required):\n    * performing calculations (e.g., percentages, fractions, addition, subtraction, averages, measurement, conversions, monetary transactions)\n    * applying mathematical processes to accomplish job-specific tasks (e.g., estimating required supplies, completing expense reports)\n    * managing personal finance (e.g., understanding wage rates, paycheck deductions, taxes, sales receipts)\n- 8110-72 Explain the concept of a target market.\n    Evidence can include (examples, not all required):\n    * Explanation should include the concept that target marketing is determined by researching information with a focus on demographic, geographic, psychographic, and behavioral factors that are used to identify and build a community of potential customers\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- 8110-1 Demonstrate creativity and innovation.\n- 8110-10 Collaborate with team members.\n- 8110-18 Demonstrate proficiency with technologies, tools, and machines common to a specific occupation.\n- 8110-71 Identify the major types of promotion and the benefits of each.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (media plan, medium, reach, frequency, budget, target market, mock-up, advertising). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required.",
+    "partKeys": [
+      "8110-the-media-plan-P1",
+      "8110-the-media-plan-P2",
+      "8110-the-media-plan-P3"
+    ]
+  },
+  "8110-bhm-entrepreneur": {
+    "key": "8110-bhm-entrepreneur",
+    "code": "8110",
+    "lessonId": "BHM-ENTREPRENEUR",
+    "unitName": "The Black History Month Entrepreneur",
+    "subject": "Marketing (CTE)",
+    "courseName": "8110 Marketing Exploration",
+    "tier": "Tier 1 Core",
+    "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+    "objective": "1. Research an entrepreneur and their business from more than one source.",
+    "warmupAnchor": "Name a business you admire. Who started it, and what do you think they had to overcome?",
+    "vocabulary": "entrepreneur, business, infographic, target market, source, success",
+    "competencyIds": [
+      "8110-1",
+      "8110-8",
+      "8110-15",
+      "8110-21",
+      "8110-49",
+      "8110-72"
+    ],
+    "approved": true,
+    "source": "lessons/8110/bhm-entrepreneur.md",
+    "milestones": [
+      "8110-72 Explain the concept of a target market.",
+      "8110-15 Demonstrate information-literacy skills.",
+      "8110-21 Demonstrate reading and writing skills.",
+      "Completes every part of the task the assignment asks for."
+    ],
+    "milestoneCompetencyIds": [
+      "8110-72",
+      "8110-15",
+      "8110-21",
+      ""
+    ],
+    "promptText": "Project: The Black History Month Entrepreneur\n\nBackground:\n\nAn **entrepreneur** is someone who starts and runs a business, taking on the risk in hopes of a profit. For Black History Month, you will research a Black entrepreneur, past or present, and the business they built: Madam C. J. Walker, Maggie L. Walker of Richmond, John H. Johnson, Robert F. Smith, Lisa Price, or another you find.\n\nAn **infographic** presents information visually, with short text, numbers and icons, so a reader understands it at a glance. Good research uses more than one **source** and keeps track of where each fact came from.\n\nKey Terms:\n\n- **Entrepreneur:** A person who starts and runs a business, taking on its risk.\n- **Infographic:** A visual way of presenting information with short text, numbers and images.\n- **Target market:** The customers a product is meant for.\n- **Source:** Where information comes from.\n\nYour Task:\n\nChoose a Black entrepreneur and the business they started. Complete all parts below in your CAS document.\n\nPart 1: The Research. Name your entrepreneur and their business. In 4–5 sentences, tell their journey: where they started, what problem they saw, and what they built. List at least two sources.\n\nPart 2: The Valentine. Make a Valentine's Day card for your entrepreneur that uses three facts from your research to tell their journey, and add it here.\n\nPart 3: The Infographic. Create an infographic about the business with its product or service, its target market, and how successful it became (with at least one number), plus one way it changed its industry or started a trend. Add it here.\n\nWhat your work needs to show:\n\n- I can identify a business's target market (required)\n- I can research a person and a business using more than one source\n- I can write a clear account of an entrepreneur's journey\n\nYou can also show:\n\n- I can create an original card and infographic from my research\n- I can tell an entrepreneur's story with respect for their history\n- I can explain a trend a business started",
+    "plan": {
+      "duration": "2 class periods",
+      "days": [
+        {
+          "label": "Day 1",
+          "blocks": [
+            {
+              "title": "Warm-up",
+              "minutes": 5,
+              "mode": "warmup",
+              "detail": "Name a business you admire. Who started it, and what do you think they had to overcome?",
+              "fixed": true
+            },
+            {
+              "title": "Research: Part 1",
+              "minutes": 30,
+              "mode": "devices",
+              "detail": "Students choose a Black entrepreneur (from the teacher's list or their own find) and research their journey and business with at least two sources (15, 8)."
+            },
+            {
+              "title": "The Card: Part 2",
+              "minutes": 15,
+              "mode": "devices",
+              "detail": "Students start their Valentine's Day card with three facts from their research (1, 21)."
+            }
+          ]
+        },
+        {
+          "label": "Day 2",
+          "blocks": [
+            {
+              "title": "Warm-up",
+              "minutes": 5,
+              "mode": "warmup",
+              "detail": "Name a business you admire. Who started it, and what do you think they had to overcome?",
+              "fixed": true
+            },
+            {
+              "title": "The Infographic: Part 3",
+              "minutes": 35,
+              "mode": "devices",
+              "detail": "Students build the infographic on the business (72, 49)."
+            },
+            {
+              "title": "Gallery Walk",
+              "minutes": 15,
+              "mode": "discuss",
+              "detail": "Students post cards and infographics; classmates note one entrepreneur they didn't know."
+            }
+          ]
+        }
+      ]
+    },
+    "tertiaryCompetencyIds": [
+      "8110-1",
+      "8110-8",
+      "8110-49"
+    ],
+    "objectives": {
+      "8110-72": "I can identify a business's target market.",
+      "8110-15": "I can research a person and a business using more than one source.",
+      "8110-21": "I can write a clear account of an entrepreneur's journey.",
+      "8110-1": "I can create an original card and infographic from my research.",
+      "8110-8": "I can tell an entrepreneur's story with respect for their history.",
+      "8110-49": "I can explain a trend a business started."
+    },
+    "definitionOfDone": "ASSIGNMENT: The Black History Month Entrepreneur\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-72, 8110-15, 8110-21\n\nTHE TASK (what the student was asked to do)\nProject: The Black History Month Entrepreneur\n\nBackground:\n\nAn **entrepreneur** is someone who starts and runs a business, taking on the risk in hopes of a profit. For Black History Month, you will research a Black entrepreneur, past or present, and the business they built: Madam C. J. Walker, Maggie L. Walker of Richmond, John H. Johnson, Robert F. Smith, Lisa Price, or another you find.\n\nAn **infographic** presents information visually, with short text, numbers and icons, so a reader understands it at a glance. Good research uses more than one **source** and keeps track of where each fact came from.\n\nKey Terms:\n\n- **Entrepreneur:** A person who starts and runs a business, taking on its risk.\n- **Infographic:** A visual way of presenting information with short text, numbers and images.\n- **Target market:** The customers a product is meant for.\n- **Source:** Where information comes from.\n\nYour Task:\n\nChoose a Black entrepreneur and the business they started. Complete all parts below in your CAS document.\n\nPart 1: The Research. Name your entrepreneur and their business. In 4–5 sentences, tell their journey: where they started, what problem they saw, and what they built. List at least two sources.\n\nPart 2: The Valentine. Make a Valentine's Day card for your entrepreneur that uses three facts from your research to tell their journey, and add it here.\n\nPart 3: The Infographic. Create an infographic about the business with its product or service, its target market, and how successful it became (with at least one number), plus one way it changed its industry or started a trend. Add it here.\n\nWhat your work needs to show:\n\n- I can identify a business's target market (required)\n- I can research a person and a business using more than one source\n- I can write a clear account of an entrepreneur's journey\n\nYou can also show:\n\n- I can create an original card and infographic from my research\n- I can tell an entrepreneur's story with respect for their history\n- I can explain a trend a business started\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-72 Explain the concept of a target market.\n    Evidence can include (examples, not all required):\n    * Explanation should include the concept that target marketing is determined by researching information with a focus on demographic, geographic, psychographic, and behavioral factors that are used to identify and build a community of potential customers\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- 8110-15 Demonstrate information-literacy skills.\n    Evidence can include (examples, not all required):\n    * defining information literacy\n    * locating and evaluating credible and relevant sources of information\n    * using information effectively to accomplish work-related tasks\n- 8110-21 Demonstrate reading and writing skills.\n    Evidence can include (examples, not all required):\n    * reading and interpreting workplace documents\n    * effectively writing workplace documents, considering\n    * ability to convey messages with clarity\n    * professional tone, appropriate to audience\n    * grammar\n    * forms and conventions (e.g., formatting documents, using an email signature)\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- 8110-1 Demonstrate creativity and innovation.\n- 8110-8 Demonstrate respect for diversity.\n- 8110-49 Identify current marketing trends.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (entrepreneur, business, infographic, target market, source, success). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required.",
+    "partKeys": [
+      "8110-bhm-entrepreneur-P1",
+      "8110-bhm-entrepreneur-P2",
+      "8110-bhm-entrepreneur-P3"
+    ]
+  },
+  "8110-selling-and-the-elevator-pitch": {
+    "key": "8110-selling-and-the-elevator-pitch",
+    "code": "8110",
+    "lessonId": "SELLING-AND-THE-ELEVATOR-PITCH",
+    "unitName": "Selling and the Elevator Pitch",
+    "subject": "Marketing (CTE)",
+    "courseName": "8110 Marketing Exploration",
+    "tier": "Tier 1 Core",
+    "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+    "objective": "1. Explain why selling matters and the traits of an effective salesperson.",
+    "warmupAnchor": "Think of the best salesperson or cashier who ever helped you. What did they do that made the difference?",
+    "vocabulary": "selling, salesperson, product knowledge, pre-approach, approach, open-ended question, feature, benefit, objection, close, elevator pitch",
+    "competencyIds": [
+      "8110-7",
+      "8110-76",
+      "8110-77",
+      "8110-78",
+      "8110-80",
+      "8110-81",
+      "8110-82",
+      "8110-83",
+      "8110-84",
+      "8110-85"
+    ],
+    "approved": true,
+    "source": "lessons/8110/selling-and-the-elevator-pitch.md",
+    "milestones": [
+      "8110-83 Present product or service features as customer benefits.",
+      "8110-78 Analyze product/service knowledge required for a routine sales transaction.",
+      "8110-85 Close the sale.",
+      "Completes every part of the task the assignment asks for."
+    ],
+    "milestoneCompetencyIds": [
+      "8110-83",
+      "8110-78",
+      "8110-85",
+      ""
+    ],
+    "promptText": "Project: Selling and the Elevator Pitch\n\nBackground:\n\n**Selling** is helping customers buy what meets their needs, and it keeps the economy moving: every product made has to be sold. Effective salespeople are honest, friendly, confident, good listeners and know their products.\n\nA sale follows steps:\n\n1. **Pre-approach:** prepare by learning the product and the likely customer.\n2. **Approach:** greet the customer and open the conversation.\n3. **Determine needs:** ask open-ended questions and listen.\n4. **Present the product:** turn each **feature** into a **benefit** for this customer (\"It's waterproof, which means your phone stays dry at the pool\").\n5. **Overcome objections:** answer a concern (\"It costs too much\") with a reason, not pressure.\n6. **Close the sale:** ask for the purchase.\n\nAn **elevator pitch** is a short, persuasive talk, short enough to give during an elevator ride, that tells someone what your product is and why they want it.\n\nKey Terms:\n\n- **Selling:** Helping customers buy what meets their needs.\n- **Product knowledge:** The facts a salesperson needs about a product: features, price, use and how it compares.\n- **Objection:** A customer's concern or reason not to buy.\n- **Close:** Asking the customer to make the purchase.\n- **Elevator pitch:** A short, persuasive talk about a product.\n\nYour Task:\n\nChoose an item you own that is worth $5 to $15. Complete all parts below in your CAS document.\n\nPart 1: Why Selling Matters. In 2–3 sentences, explain why selling matters to businesses and the economy. Then list four traits of an effective salesperson and say in one sentence why each one helps a sale.\n\nPart 2: Know Your Product. Write a product knowledge sheet for your item: its name and price, three features, what it is used for, and how it compares with one competing product.\n\nPart 3: The Script and the Pitch. Write a short sales script between you and a customer, labeling each step: pre-approach, approach, determining needs (two open-ended questions), presenting three features as benefits, overcoming one objection, and closing. Then record an elevator pitch of 60 seconds or less with the product on camera, and add the link here.\n\nWhat your work needs to show:\n\n- I can turn a product's features into benefits for the customer (required)\n- I can prepare the product knowledge a sale needs\n- I can close a sale by asking for the purchase\n\nYou can also show:\n\n- I can deliver a clear elevator pitch of 60 seconds or less\n- I can name the traits of an effective salesperson and why each helps\n- I can explain why selling matters to businesses and the economy\n- I can prepare for a customer before the sale\n- I can open a sale with a friendly approach\n- I can ask open-ended questions to find a customer's needs\n- I can answer a customer's objection with a reason",
+    "plan": {
+      "duration": "3 class periods",
+      "days": [
+        {
+          "label": "Day 1",
+          "blocks": [
+            {
+              "title": "Warm-up",
+              "minutes": 5,
+              "mode": "warmup",
+              "detail": "Think of the best salesperson or cashier who ever helped you. What did they do that made the difference?",
+              "fixed": true
+            },
+            {
+              "title": "Direct Instruction: Methods of Selling",
+              "minutes": 20,
+              "mode": "listen",
+              "detail": "The teacher's \"Methods of Selling\" slides: why selling matters (77), traits of an effective salesperson (76), personal and other selling methods."
+            },
+            {
+              "title": "Independent Practice: Parts 1 and 2",
+              "minutes": 25,
+              "mode": "devices",
+              "detail": "Students choose an item they own worth $5–15 and complete Parts 1 and 2 (78)."
+            }
+          ]
+        },
+        {
+          "label": "Day 2",
+          "blocks": [
+            {
+              "title": "Warm-up",
+              "minutes": 5,
+              "mode": "warmup",
+              "detail": "Think of the best salesperson or cashier who ever helped you. What did they do that made the difference?",
+              "fixed": true
+            },
+            {
+              "title": "Direct Instruction: The Selling Process",
+              "minutes": 20,
+              "mode": "listen",
+              "detail": "The teacher's \"Selling Process\" slides: pre-approach, approach, determining needs, presenting features as benefits, objections, closing (80–85)."
+            },
+            {
+              "title": "Script: Part 3",
+              "minutes": 30,
+              "mode": "devices",
+              "detail": "Students write their sales script and practice it with a partner."
+            }
+          ]
+        },
+        {
+          "label": "Day 3",
+          "blocks": [
+            {
+              "title": "Warm-up",
+              "minutes": 5,
+              "mode": "warmup",
+              "detail": "Think of the best salesperson or cashier who ever helped you. What did they do that made the difference?",
+              "fixed": true
+            },
+            {
+              "title": "Record the Pitch",
+              "minutes": 30,
+              "mode": "discuss",
+              "detail": "Students record their elevator pitch (the teacher's video link for their class), showing the product on camera (7)."
+            },
+            {
+              "title": "Watch and Respond",
+              "minutes": 20,
+              "mode": "discuss",
+              "detail": "Students watch two classmates' pitches and name the benefit that convinced them."
+            }
+          ]
+        }
+      ]
+    },
+    "tertiaryCompetencyIds": [
+      "8110-7",
+      "8110-76",
+      "8110-77",
+      "8110-80",
+      "8110-81",
+      "8110-82",
+      "8110-84"
+    ],
+    "objectives": {
+      "8110-83": "I can turn a product's features into benefits for the customer.",
+      "8110-78": "I can prepare the product knowledge a sale needs.",
+      "8110-85": "I can close a sale by asking for the purchase.",
+      "8110-7": "I can deliver a clear elevator pitch of 60 seconds or less.",
+      "8110-76": "I can name the traits of an effective salesperson and why each helps.",
+      "8110-77": "I can explain why selling matters to businesses and the economy.",
+      "8110-80": "I can prepare for a customer before the sale.",
+      "8110-81": "I can open a sale with a friendly approach.",
+      "8110-82": "I can ask open-ended questions to find a customer's needs.",
+      "8110-84": "I can answer a customer's objection with a reason."
+    },
+    "definitionOfDone": "ASSIGNMENT: Selling and the Elevator Pitch\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-83, 8110-78, 8110-85\n\nTHE TASK (what the student was asked to do)\nProject: Selling and the Elevator Pitch\n\nBackground:\n\n**Selling** is helping customers buy what meets their needs, and it keeps the economy moving: every product made has to be sold. Effective salespeople are honest, friendly, confident, good listeners and know their products.\n\nA sale follows steps:\n\n1. **Pre-approach:** prepare by learning the product and the likely customer.\n2. **Approach:** greet the customer and open the conversation.\n3. **Determine needs:** ask open-ended questions and listen.\n4. **Present the product:** turn each **feature** into a **benefit** for this customer (\"It's waterproof, which means your phone stays dry at the pool\").\n5. **Overcome objections:** answer a concern (\"It costs too much\") with a reason, not pressure.\n6. **Close the sale:** ask for the purchase.\n\nAn **elevator pitch** is a short, persuasive talk, short enough to give during an elevator ride, that tells someone what your product is and why they want it.\n\nKey Terms:\n\n- **Selling:** Helping customers buy what meets their needs.\n- **Product knowledge:** The facts a salesperson needs about a product: features, price, use and how it compares.\n- **Objection:** A customer's concern or reason not to buy.\n- **Close:** Asking the customer to make the purchase.\n- **Elevator pitch:** A short, persuasive talk about a product.\n\nYour Task:\n\nChoose an item you own that is worth $5 to $15. Complete all parts below in your CAS document.\n\nPart 1: Why Selling Matters. In 2–3 sentences, explain why selling matters to businesses and the economy. Then list four traits of an effective salesperson and say in one sentence why each one helps a sale.\n\nPart 2: Know Your Product. Write a product knowledge sheet for your item: its name and price, three features, what it is used for, and how it compares with one competing product.\n\nPart 3: The Script and the Pitch. Write a short sales script between you and a customer, labeling each step: pre-approach, approach, determining needs (two open-ended questions), presenting three features as benefits, overcoming one objection, and closing. Then record an elevator pitch of 60 seconds or less with the product on camera, and add the link here.\n\nWhat your work needs to show:\n\n- I can turn a product's features into benefits for the customer (required)\n- I can prepare the product knowledge a sale needs\n- I can close a sale by asking for the purchase\n\nYou can also show:\n\n- I can deliver a clear elevator pitch of 60 seconds or less\n- I can name the traits of an effective salesperson and why each helps\n- I can explain why selling matters to businesses and the economy\n- I can prepare for a customer before the sale\n- I can open a sale with a friendly approach\n- I can ask open-ended questions to find a customer's needs\n- I can answer a customer's objection with a reason\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-83 Present product or service features as customer benefits.\n    Evidence can include (examples, not all required):\n    * Presentation should include creating a feature/benefit chart that translates each feature into a customer benefit. Emphasis should be placed on the fact that customers purchase benefits, not features\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- 8110-78 Analyze product/service knowledge required for a routine sales transaction.\n    Evidence can include (examples, not all required):\n    * evaluation and use of sources of product/service information\n    * assessment of consumer product/service information needs\n    * education of the consumer about the product/service to complete a sales transaction\n- 8110-85 Close the sale.\n    Evidence can include (examples, not all required):\n    * defining the phrase closing the sale (i.e., the point at which the customer makes the decision to purchase the good or service)\n    * identifying the most common methods of closing the sale\n    * demonstrating the methods to close a sale\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- 8110-7 Demonstrate listening and speaking skills.\n- 8110-76 Explain the traits of an effective salesperson.\n- 8110-77 Explain the importance of selling.\n- 8110-80 Prepare for the customer (pre-approach).\n- 8110-81 Approach the customer.\n- 8110-82 Determine the customer’s wants and needs.\n- 8110-84 Overcome the customer’s objections.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (selling, salesperson, product knowledge, pre-approach, approach, open-ended question, feature, benefit, objection, close, elevator pitch). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required.",
+    "partKeys": [
+      "8110-selling-and-the-elevator-pitch-P1",
+      "8110-selling-and-the-elevator-pitch-P2",
+      "8110-selling-and-the-elevator-pitch-P3"
+    ]
+  },
+  "8110-customer-service-and-payment": {
+    "key": "8110-customer-service-and-payment",
+    "code": "8110",
+    "lessonId": "CUSTOMER-SERVICE-AND-PAYMENT",
+    "unitName": "Customer Service, Suggestion Selling and Payment",
+    "subject": "Marketing (CTE)",
+    "courseName": "8110 Marketing Exploration",
+    "tier": "Tier 1 Core",
+    "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+    "objective": "1. Explain customer service and why it drives repeat business, and resolve a customer's complaint.",
+    "warmupAnchor": "Describe a time a store or restaurant fixed a problem for you, or didn't. How did it change whether you went back?",
+    "vocabulary": "customer service, service recovery, suggestion selling, follow-up, cash, debit card, credit card, mobile wallet, sales tax, count back",
+    "competencyIds": [
+      "8110-6",
+      "8110-8",
+      "8110-9",
+      "8110-19",
+      "8110-79",
+      "8110-86",
+      "8110-87",
+      "8110-88",
+      "8110-89"
+    ],
+    "approved": true,
+    "source": "lessons/8110/customer-service-and-payment.md",
+    "milestones": [
+      "8110-79 Explain the concept of customer service.",
+      "8110-86 Use suggestion selling.",
+      "8110-89 Process payment for a cash purchase.",
+      "Completes every part of the task the assignment asks for."
+    ],
+    "milestoneCompetencyIds": [
+      "8110-79",
+      "8110-86",
+      "8110-89",
+      ""
+    ],
+    "promptText": "Assignment: Customer Service, Suggestion Selling and Payment\n\nBackground:\n\n**Customer service** is everything a business does to meet customers' needs and make them glad they came. Good service brings customers back, and an unhappy customer tells many others. When something goes wrong, the **LAST** method helps: **L**isten without interrupting, **A**pologize sincerely, **S**olve the problem (or offer choices), **T**hank the customer.\n\n**Suggestion selling** is recommending an item that goes with what the customer is buying, like batteries with a remote-control car. It helps when it fits the customer's need. After a sale, **follow-up** (a thank-you, a check-in, a reminder) builds a relationship that brings customers back.\n\nCustomers pay in different ways: **cash**, **debit card**, **credit card** or a **mobile wallet** on their phone. For a cash sale, add the **sales tax** to the subtotal to get the total, then **count back** the change: start from the total and count up to the amount paid, smallest coins first.\n\nKey Terms:\n\n- **Customer service:** Meeting customers' needs so they are glad they came.\n- **Suggestion selling:** Recommending an item that goes with a purchase.\n- **Follow-up:** Contacting a customer after a sale to build the relationship.\n- **Sales tax:** A percentage of the price added at purchase and paid to the government.\n- **Count back:** Giving change by counting up from the total to the amount paid.\n\nYour Task:\n\nComplete all parts below in your CAS document.\n\nPart 1: Service and Recovery. In 2–3 sentences, explain why customer service brings customers back. Then write a LAST script for a shopper returning a backpack whose zipper broke after a week: what you say at each step, treating the customer with respect even if they are upset.\n\nPart 2: Suggest and Follow Up. Write one natural suggestion-selling line for each purchase: a pair of white sneakers, a new phone, and a large pizza. Then write a two-sentence follow-up message to a customer who bought something from you last week.\n\nPart 3: Payment and Change. Give one advantage and one drawback of cash, debit card, credit card and mobile wallet. Then, with 6% sales tax, find the tax, the total and the change for (1) a $24.00 purchase paid with $40.00 and (2) a $17.50 purchase paid with $20.00, and write the count-back for the first one. Show your math.\n\nWhat your work needs to show:\n\n- I can explain how customer service brings customers back (required)\n- I can suggest an item that fits what the customer is buying\n- I can process a cash purchase and count back the change\n\nYou can also show:\n\n- I can calm and resolve a customer's complaint\n- I can treat every customer with respect, even when they are upset\n- I can use the LAST method to recover from a service problem\n- I can calculate sales tax, a total and the change due\n- I can write a follow-up that builds a relationship with a customer\n- I can compare cash, debit, credit and mobile payments",
+    "plan": {
+      "duration": "2 class periods",
+      "days": [
+        {
+          "label": "Day 1",
+          "blocks": [
+            {
+              "title": "Warm-up",
+              "minutes": 5,
+              "mode": "warmup",
+              "detail": "Describe a time a store or restaurant fixed a problem for you, or didn't. How did it change whether you went back?",
+              "fixed": true
+            },
+            {
+              "title": "Direct Instruction: Customer Service and Recovery",
+              "minutes": 15,
+              "mode": "listen",
+              "detail": "What customer service is (79, 9); the LAST method (Listen, Apologize, Solve, Thank) for an upset customer, treating every customer with respect (8, 6)."
+            },
+            {
+              "title": "Independent Practice: Part 1",
+              "minutes": 30,
+              "mode": "devices",
+              "detail": "Students write Part 1 and role-play the recovery with a partner."
+            }
+          ]
+        },
+        {
+          "label": "Day 2",
+          "blocks": [
+            {
+              "title": "Warm-up",
+              "minutes": 5,
+              "mode": "warmup",
+              "detail": "Describe a time a store or restaurant fixed a problem for you, or didn't. How did it change whether you went back?",
+              "fixed": true
+            },
+            {
+              "title": "Direct Instruction: Suggestion Selling, Follow-Up and Payment",
+              "minutes": 15,
+              "mode": "listen",
+              "detail": "Suggesting what fits the purchase (86), following up (87), payment methods (88), counting back change (89)."
+            },
+            {
+              "title": "Independent Practice: Parts 2 and 3",
+              "minutes": 35,
+              "mode": "devices",
+              "detail": "Students complete Parts 2 and 3, checking their math with a partner (19)."
+            }
+          ]
+        }
+      ]
+    },
+    "tertiaryCompetencyIds": [
+      "8110-6",
+      "8110-8",
+      "8110-9",
+      "8110-19",
+      "8110-87",
+      "8110-88"
+    ],
+    "objectives": {
+      "8110-79": "I can explain how customer service brings customers back.",
+      "8110-86": "I can suggest an item that fits what the customer is buying.",
+      "8110-89": "I can process a cash purchase and count back the change.",
+      "8110-6": "I can calm and resolve a customer's complaint.",
+      "8110-8": "I can treat every customer with respect, even when they are upset.",
+      "8110-9": "I can use the LAST method to recover from a service problem.",
+      "8110-19": "I can calculate sales tax, a total and the change due.",
+      "8110-87": "I can write a follow-up that builds a relationship with a customer.",
+      "8110-88": "I can compare cash, debit, credit and mobile payments."
+    },
+    "definitionOfDone": "ASSIGNMENT: Customer Service, Suggestion Selling and Payment\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-79, 8110-86, 8110-89\n\nTHE TASK (what the student was asked to do)\nAssignment: Customer Service, Suggestion Selling and Payment\n\nBackground:\n\n**Customer service** is everything a business does to meet customers' needs and make them glad they came. Good service brings customers back, and an unhappy customer tells many others. When something goes wrong, the **LAST** method helps: **L**isten without interrupting, **A**pologize sincerely, **S**olve the problem (or offer choices), **T**hank the customer.\n\n**Suggestion selling** is recommending an item that goes with what the customer is buying, like batteries with a remote-control car. It helps when it fits the customer's need. After a sale, **follow-up** (a thank-you, a check-in, a reminder) builds a relationship that brings customers back.\n\nCustomers pay in different ways: **cash**, **debit card**, **credit card** or a **mobile wallet** on their phone. For a cash sale, add the **sales tax** to the subtotal to get the total, then **count back** the change: start from the total and count up to the amount paid, smallest coins first.\n\nKey Terms:\n\n- **Customer service:** Meeting customers' needs so they are glad they came.\n- **Suggestion selling:** Recommending an item that goes with a purchase.\n- **Follow-up:** Contacting a customer after a sale to build the relationship.\n- **Sales tax:** A percentage of the price added at purchase and paid to the government.\n- **Count back:** Giving change by counting up from the total to the amount paid.\n\nYour Task:\n\nComplete all parts below in your CAS document.\n\nPart 1: Service and Recovery. In 2–3 sentences, explain why customer service brings customers back. Then write a LAST script for a shopper returning a backpack whose zipper broke after a week: what you say at each step, treating the customer with respect even if they are upset.\n\nPart 2: Suggest and Follow Up. Write one natural suggestion-selling line for each purchase: a pair of white sneakers, a new phone, and a large pizza. Then write a two-sentence follow-up message to a customer who bought something from you last week.\n\nPart 3: Payment and Change. Give one advantage and one drawback of cash, debit card, credit card and mobile wallet. Then, with 6% sales tax, find the tax, the total and the change for (1) a $24.00 purchase paid with $40.00 and (2) a $17.50 purchase paid with $20.00, and write the count-back for the first one. Show your math.\n\nWhat your work needs to show:\n\n- I can explain how customer service brings customers back (required)\n- I can suggest an item that fits what the customer is buying\n- I can process a cash purchase and count back the change\n\nYou can also show:\n\n- I can calm and resolve a customer's complaint\n- I can treat every customer with respect, even when they are upset\n- I can use the LAST method to recover from a service problem\n- I can calculate sales tax, a total and the change due\n- I can write a follow-up that builds a relationship with a customer\n- I can compare cash, debit, credit and mobile payments\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-79 Explain the concept of customer service.\n    Evidence can include (examples, not all required):\n    * The goals of a sales transaction are to satisfy the customer’s needs and wants and to close the sale\n    * The goals of customer service are to\n    * anticipate a customer’s needs before being asked\n    * listen to the customer completely\n    * respond to the customer’s questions\n    * provide a solution that best satisfies the customer’s needs\n    * offer follow-up after the sale\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- 8110-86 Use suggestion selling.\n    Evidence can include (examples, not all required):\n    * offering the customer suggestions of additional products or services to complement the primary purchase\n    * discussing the types of suggestion selling\n    * selecting appropriate products to suggest\n- 8110-89 Process payment for a cash purchase.\n    Evidence can include (examples, not all required):\n    * estimating change\n    * counting change forward\n    * computing discounts\n    * computing sales tax\n    * scanning smartphone codes\n    * providing a print or electronic receipt\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- 8110-6 Demonstrate conflict-resolution skills.\n- 8110-8 Demonstrate respect for diversity.\n- 8110-9 Demonstrate customer service skills.\n- 8110-19 Apply mathematical skills to job-specific tasks.\n- 8110-87 Apply follow-up and relationship-building strategies.\n- 8110-88 Identify various methods of handling payment for purchases.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (customer service, service recovery, suggestion selling, follow-up, cash, debit card, credit card, mobile wallet, sales tax, count back). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required.",
+    "partKeys": [
+      "8110-customer-service-and-payment-P1",
+      "8110-customer-service-and-payment-P2",
+      "8110-customer-service-and-payment-P3"
+    ]
+  },
+  "8110-pricing-strategy-scavenger-hunt": {
+    "key": "8110-pricing-strategy-scavenger-hunt",
+    "code": "8110",
+    "lessonId": "PRICING-STRATEGY-SCAVENGER-HUNT",
+    "unitName": "The Pricing Strategy Scavenger Hunt",
+    "subject": "Marketing (CTE)",
+    "courseName": "8110 Marketing Exploration",
+    "tier": "Tier 1 Core",
+    "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+    "objective": "1. Explain the factors that affect a price and how price relates to profit.",
+    "warmupAnchor": "Why do so many prices end in 99 cents? Does it change what you buy?",
+    "vocabulary": "price, cost, profit, demand, competition, pricing strategy, psychological pricing, prestige pricing, penetration pricing, price skimming, bundle pricing, discount pricing, markup, markdown",
+    "competencyIds": [
+      "8110-2",
+      "8110-19",
+      "8110-43",
+      "8110-68",
+      "8110-69"
+    ],
+    "approved": true,
+    "source": "lessons/8110/pricing-strategy-scavenger-hunt.md",
+    "milestones": [
+      "8110-68 Explain the concept of profit.",
+      "8110-19 Apply mathematical skills to job-specific tasks.",
+      "8110-43 Identify components of the marketing mix.",
+      "Completes every part of the task the assignment asks for."
+    ],
+    "milestoneCompetencyIds": [
+      "8110-68",
+      "8110-19",
+      "8110-43",
+      ""
+    ],
+    "promptText": "Assignment: The Pricing Strategy Scavenger Hunt\n\nBackground:\n\nA **price** has to cover the business's **costs** and leave a **profit**, but customers decide whether it is worth paying. So businesses look at their costs, customer **demand**, and what **competitors** charge. Price is one of the four Ps.\n\nCommon **pricing strategies**:\n\n- **Psychological pricing:** prices that seem lower, like $9.99 instead of $10.\n- **Prestige pricing:** high prices that signal quality or luxury.\n- **Penetration pricing:** a low starting price to win customers fast.\n- **Price skimming:** a high starting price for something new, lowered later.\n- **Bundle pricing:** several items sold together for less than separately.\n- **Discount pricing:** sales, coupons and markdowns.\n\nStores often set prices by **markup**: retail price = cost + (cost × markup percent). A **markdown** lowers the price later: sale price = retail price − (retail price × markdown percent).\n\nKey Terms:\n\n- **Pricing strategy:** A plan for setting a price to meet a business goal.\n- **Markup:** The amount added to a product's cost to set its price.\n- **Markdown:** A reduction from the original selling price.\n- **Psychological pricing:** Prices set to seem lower, such as $9.99.\n- **Price skimming:** A high starting price for a new product, lowered later.\n\nYour Task:\n\nMake a copy of your teacher's scavenger hunt slides, then complete all parts below in your CAS document, adding the link to your slides.\n\nPart 1: What Sets a Price. In 3–4 sentences, explain how costs, demand and competition affect a price, and how price relates to profit.\n\nPart 2: The Hunt. Find a real advertised example of each strategy (psychological, prestige, penetration, skimming, bundle and discount pricing). For each, add the ad to your slides, say where you found it, and explain in one sentence how it shows the strategy.\n\nPart 3: Markup Math. Find the retail price and the sale price for (1) a phone case that costs the store $8, with a 75% markup, later marked down 20%, and (2) a water bottle that costs $10, with a 60% markup, later marked down 25%. Show your math. Then recommend one strategy for launching a new snack at your school store, and explain why.\n\nWhat your work needs to show:\n\n- I can explain how a price covers costs and leaves a profit (required)\n- I can calculate a markup and a markdown\n- I can explain how price fits among the four Ps\n\nYou can also show:\n\n- I can recommend a pricing strategy for a new product and explain why\n- I can explain how demand affects a price",
+    "plan": {
+      "duration": "2 class periods",
+      "days": [
+        {
+          "label": "Day 1",
+          "blocks": [
+            {
+              "title": "Warm-up",
+              "minutes": 5,
+              "mode": "warmup",
+              "detail": "Why do so many prices end in 99 cents? Does it change what you buy?",
+              "fixed": true
+            },
+            {
+              "title": "Direct Instruction: Pricing",
+              "minutes": 20,
+              "mode": "listen",
+              "detail": "The teacher's \"Pricing\" slides: costs, demand, competition and profit (68, 69); the strategies; price as one of the four Ps (43)."
+            },
+            {
+              "title": "The Hunt: Parts 1 and 2",
+              "minutes": 25,
+              "mode": "listen",
+              "detail": "Students make a copy of the teacher's scavenger hunt slides and start finding examples."
+            }
+          ]
+        },
+        {
+          "label": "Day 2",
+          "blocks": [
+            {
+              "title": "Warm-up",
+              "minutes": 5,
+              "mode": "warmup",
+              "detail": "Why do so many prices end in 99 cents? Does it change what you buy?",
+              "fixed": true
+            },
+            {
+              "title": "Finish the Hunt",
+              "minutes": 20,
+              "mode": "listen",
+              "detail": "Students finish Part 2."
+            },
+            {
+              "title": "Markup Math: Part 3",
+              "minutes": 30,
+              "mode": "listen",
+              "detail": "Students complete Part 3, then compare recommendations for the new product (19, 2)."
+            }
+          ]
+        }
+      ]
+    },
+    "tertiaryCompetencyIds": [
+      "8110-2",
+      "8110-69"
+    ],
+    "objectives": {
+      "8110-68": "I can explain how a price covers costs and leaves a profit.",
+      "8110-19": "I can calculate a markup and a markdown.",
+      "8110-43": "I can explain how price fits among the four Ps.",
+      "8110-2": "I can recommend a pricing strategy for a new product and explain why.",
+      "8110-69": "I can explain how demand affects a price."
+    },
+    "definitionOfDone": "ASSIGNMENT: The Pricing Strategy Scavenger Hunt\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-68, 8110-19, 8110-43\n\nTHE TASK (what the student was asked to do)\nAssignment: The Pricing Strategy Scavenger Hunt\n\nBackground:\n\nA **price** has to cover the business's **costs** and leave a **profit**, but customers decide whether it is worth paying. So businesses look at their costs, customer **demand**, and what **competitors** charge. Price is one of the four Ps.\n\nCommon **pricing strategies**:\n\n- **Psychological pricing:** prices that seem lower, like $9.99 instead of $10.\n- **Prestige pricing:** high prices that signal quality or luxury.\n- **Penetration pricing:** a low starting price to win customers fast.\n- **Price skimming:** a high starting price for something new, lowered later.\n- **Bundle pricing:** several items sold together for less than separately.\n- **Discount pricing:** sales, coupons and markdowns.\n\nStores often set prices by **markup**: retail price = cost + (cost × markup percent). A **markdown** lowers the price later: sale price = retail price − (retail price × markdown percent).\n\nKey Terms:\n\n- **Pricing strategy:** A plan for setting a price to meet a business goal.\n- **Markup:** The amount added to a product's cost to set its price.\n- **Markdown:** A reduction from the original selling price.\n- **Psychological pricing:** Prices set to seem lower, such as $9.99.\n- **Price skimming:** A high starting price for a new product, lowered later.\n\nYour Task:\n\nMake a copy of your teacher's scavenger hunt slides, then complete all parts below in your CAS document, adding the link to your slides.\n\nPart 1: What Sets a Price. In 3–4 sentences, explain how costs, demand and competition affect a price, and how price relates to profit.\n\nPart 2: The Hunt. Find a real advertised example of each strategy (psychological, prestige, penetration, skimming, bundle and discount pricing). For each, add the ad to your slides, say where you found it, and explain in one sentence how it shows the strategy.\n\nPart 3: Markup Math. Find the retail price and the sale price for (1) a phone case that costs the store $8, with a 75% markup, later marked down 20%, and (2) a water bottle that costs $10, with a 60% markup, later marked down 25%. Show your math. Then recommend one strategy for launching a new snack at your school store, and explain why.\n\nWhat your work needs to show:\n\n- I can explain how a price covers costs and leaves a profit (required)\n- I can calculate a markup and a markdown\n- I can explain how price fits among the four Ps\n\nYou can also show:\n\n- I can recommend a pricing strategy for a new product and explain why\n- I can explain how demand affects a price\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-68 Explain the concept of profit.\n    Evidence can include (examples, not all required):\n    * definitions of profit, gross profit, net profit, income, and expenses\n    * the concept that profit is the money left over after all expenses have been paid\n    * examples of how profit drives business (e.g., by reinvesting in business)\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- 8110-19 Apply mathematical skills to job-specific tasks.\n    Evidence can include (examples, not all required):\n    * performing calculations (e.g., percentages, fractions, addition, subtraction, averages, measurement, conversions, monetary transactions)\n    * applying mathematical processes to accomplish job-specific tasks (e.g., estimating required supplies, completing expense reports)\n    * managing personal finance (e.g., understanding wage rates, paycheck deductions, taxes, sales receipts)\n- 8110-43 Identify components of the marketing mix.\n    Evidence can include (examples, not all required):\n    * Product\n    * Price\n    * Place\n    * Promotion\n    * People\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- 8110-2 Demonstrate critical thinking and problem solving.\n- 8110-69 Explain the concept of supply and demand.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (price, cost, profit, demand, competition, pricing strategy, psychological pricing, prestige pricing, penetration pricing, price skimming, bundle pricing, discount pricing, markup, markdown). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required.",
+    "partKeys": [
+      "8110-pricing-strategy-scavenger-hunt-P1",
+      "8110-pricing-strategy-scavenger-hunt-P2",
+      "8110-pricing-strategy-scavenger-hunt-P3"
+    ]
+  },
+  "8110-workplace-communication-and-etiquette": {
+    "key": "8110-workplace-communication-and-etiquette",
+    "code": "8110",
+    "lessonId": "WORKPLACE-COMMUNICATION-AND-ETIQUETTE",
+    "unitName": "Workplace Communication, Active Listening, Etiquette & Overcoming Barriers",
+    "subject": "Marketing (CTE)",
+    "courseName": "8110 Marketing Exploration",
+    "tier": "Tier 1 Core",
+    "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+    "objective": "1. Explain all elements of the two-way communication process (sender, message, channel, receiver, feedback, barriers).",
+    "warmupAnchor": "Read this sentence: 'Sure, whatever you want.' Explain how changing tone of voice and body language makes those four words sound either helpful or sarcastic.",
+    "vocabulary": "communication process, sender, receiver, channel, feedback, verbal communication, nonverbal communication, active listening, paraphrasing, communication barrier, workplace etiquette, conflict resolution",
+    "competencyIds": [
+      "8110-6",
+      "8110-7",
+      "8110-20",
+      "8110-51",
+      "8110-52",
+      "8110-56",
+      "8110-57",
+      "8110-58",
+      "8110-61"
+    ],
+    "approved": true,
+    "source": "lessons/8110/workplace-communication-and-etiquette.md",
+    "milestones": [
+      "8110-51 Identify elements of effective communication.",
+      "8110-56 Explain the effects of nonverbal communication on interactions with others.",
+      "8110-58 Explain the importance of etiquette in any online environment.",
+      "Completes every part of the task the assignment asks for."
+    ],
+    "milestoneCompetencyIds": [
+      "8110-51",
+      "8110-56",
+      "8110-58",
+      ""
+    ],
+    "promptText": "Assignment: Workplace Communication, Active Listening & Etiquette Brief\n\nBackground:\n\nThe Communication Process is a two-way loop: Sender → Message → Channel → Receiver → Feedback, with Barriers (noise, jargon, distractions) that can distort meaning. Great communicators align verbal words and nonverbal body language, practice active listening, uphold workplace etiquette, and resolve conflicts constructively.\n\nKey Terms:\n\n- **Communication Process:** Two-way loop of Sender, Message, Channel, Receiver, Feedback, and Barriers.\n- **Verbal & Nonverbal Communication:** Spoken words and tone paired with posture, eye contact, and expressions.\n- **Active Listening:** Focusing fully, paraphrasing, and asking clarifying questions to confirm understanding.\n- **Workplace Etiquette:** Polite, respectful behavior expected in shared business environments.\n\nYour Task:\n\nComplete all parts below in your CAS document.\n\nPart 1: The Communication Process & Barriers. Explain Sender, Message, Channel, Receiver, and Feedback with a workplace example, then list three barriers and one practical fix for each.\n\nPart 2: Verbal, Nonverbal & Active Listening Makeover. Critique a distracted employee who stays on their phone, sighs, crosses arms, and uses jargon—list two verbal and two nonverbal errors, then rewrite with active listening.\n\nPart 3: Workplace Etiquette & Conflict Resolution. List four essential rules of workplace etiquette and write a calm 3–4 sentence 'I'-statement script to resolve a teammate's missed deadline.\n\nWhat your work needs to show:\n\n- I can identify the core elements of effective workplace communication (sender, message, channel, receiver, feedback) (required)\n- I can explain how nonverbal cues like eye contact, posture, and tone affect workplace interactions\n- I can explain essential rules of netiquette and professionalism in any online environment\n\nYou can also show:\n\n- I can resolve workplace or customer disagreements calmly and constructively\n- I can listen actively and speak clearly during discussions, role-plays, and presentations\n- I can maintain professional attitude, appearance, courtesy, and follow-through\n- I can address coworkers, supervisors, and customers in a respectful, professional manner\n- I can explain the importance of mobile technology etiquette in professional settings\n- I can explain constructive criticism and give or receive workplace feedback professionally",
+    "plan": {
+      "duration": "2 class periods",
+      "days": [
+        {
+          "label": "Day 1",
+          "blocks": [
+            {
+              "title": "Warm-up",
+              "minutes": 5,
+              "mode": "warmup",
+              "detail": "Read this sentence: 'Sure, whatever you want.' Explain how changing tone of voice and body language makes those four words sound either helpful or sarcastic.",
+              "fixed": true
+            },
+            {
+              "title": "Warm-Up & Hook",
+              "minutes": 10,
+              "mode": "discuss",
+              "detail": "Analyze how tone and body language flip the meaning of 'Sure, whatever you want.'"
+            },
+            {
+              "title": "Direct Instruction: Communication Loop, Cues & Etiquette",
+              "minutes": 20,
+              "mode": "listen",
+              "detail": "Teach communication process (61), verbal/nonverbal cues (51, 52), active listening (56), barriers (57), etiquette (58), and conflict resolution (6)."
+            },
+            {
+              "title": "Partner Lab: Active Listening Drill",
+              "minutes": 15,
+              "mode": "devices",
+              "detail": "Pairs practice paraphrasing and asking clarifying questions for 3 minutes (7, 56)."
+            }
+          ]
+        },
+        {
+          "label": "Day 2",
+          "blocks": [
+            {
+              "title": "Warm-up",
+              "minutes": 5,
+              "mode": "warmup",
+              "detail": "Read this sentence: 'Sure, whatever you want.' Explain how changing tone of voice and body language makes those four words sound either helpful or sarcastic.",
+              "fixed": true
+            },
+            {
+              "title": "Independent Practice: Communication Audit & Conflict Etiquette Brief",
+              "minutes": 40,
+              "mode": "devices",
+              "detail": "Students complete Parts 1–3 of the student prompt in their CAS document."
+            },
+            {
+              "title": "Closure",
+              "minutes": 5,
+              "mode": "listen",
+              "detail": "Exit check: Name one nonverbal habit that instantly signals professionalism."
+            }
+          ]
+        }
+      ]
+    },
+    "tertiaryCompetencyIds": [
+      "8110-6",
+      "8110-7",
+      "8110-20",
+      "8110-52",
+      "8110-57",
+      "8110-61"
+    ],
+    "objectives": {
+      "8110-51": "I can identify the core elements of effective workplace communication (sender, message, channel, receiver, feedback).",
+      "8110-56": "I can explain how nonverbal cues like eye contact, posture, and tone affect workplace interactions.",
+      "8110-58": "I can explain essential rules of netiquette and professionalism in any online environment.",
+      "8110-6": "I can resolve workplace or customer disagreements calmly and constructively.",
+      "8110-7": "I can listen actively and speak clearly during discussions, role-plays, and presentations.",
+      "8110-20": "I can maintain professional attitude, appearance, courtesy, and follow-through.",
+      "8110-52": "I can address coworkers, supervisors, and customers in a respectful, professional manner.",
+      "8110-57": "I can explain the importance of mobile technology etiquette in professional settings.",
+      "8110-61": "I can explain constructive criticism and give or receive workplace feedback professionally."
+    },
+    "definitionOfDone": "ASSIGNMENT: Workplace Communication, Active Listening, Etiquette & Overcoming Barriers\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-51, 8110-56, 8110-58\n\nTHE TASK (what the student was asked to do)\nAssignment: Workplace Communication, Active Listening & Etiquette Brief\n\nBackground:\n\nThe Communication Process is a two-way loop: Sender → Message → Channel → Receiver → Feedback, with Barriers (noise, jargon, distractions) that can distort meaning. Great communicators align verbal words and nonverbal body language, practice active listening, uphold workplace etiquette, and resolve conflicts constructively.\n\nKey Terms:\n\n- **Communication Process:** Two-way loop of Sender, Message, Channel, Receiver, Feedback, and Barriers.\n- **Verbal & Nonverbal Communication:** Spoken words and tone paired with posture, eye contact, and expressions.\n- **Active Listening:** Focusing fully, paraphrasing, and asking clarifying questions to confirm understanding.\n- **Workplace Etiquette:** Polite, respectful behavior expected in shared business environments.\n\nYour Task:\n\nComplete all parts below in your CAS document.\n\nPart 1: The Communication Process & Barriers. Explain Sender, Message, Channel, Receiver, and Feedback with a workplace example, then list three barriers and one practical fix for each.\n\nPart 2: Verbal, Nonverbal & Active Listening Makeover. Critique a distracted employee who stays on their phone, sighs, crosses arms, and uses jargon—list two verbal and two nonverbal errors, then rewrite with active listening.\n\nPart 3: Workplace Etiquette & Conflict Resolution. List four essential rules of workplace etiquette and write a calm 3–4 sentence 'I'-statement script to resolve a teammate's missed deadline.\n\nWhat your work needs to show:\n\n- I can identify the core elements of effective workplace communication (sender, message, channel, receiver, feedback) (required)\n- I can explain how nonverbal cues like eye contact, posture, and tone affect workplace interactions\n- I can explain essential rules of netiquette and professionalism in any online environment\n\nYou can also show:\n\n- I can resolve workplace or customer disagreements calmly and constructively\n- I can listen actively and speak clearly during discussions, role-plays, and presentations\n- I can maintain professional attitude, appearance, courtesy, and follow-through\n- I can address coworkers, supervisors, and customers in a respectful, professional manner\n- I can explain the importance of mobile technology etiquette in professional settings\n- I can explain constructive criticism and give or receive workplace feedback professionally\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-51 Identify elements of effective communication.\n    Evidence can include (examples, not all required):\n    * Sender/receiver\n    * Message\n    * Channels (i.e., media)\n    * Feedback\n    * Blocks (e.g., barriers, noise)\n    * Setting\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- 8110-56 Explain the effects of nonverbal communication on interactions with others.\n    Evidence can include (examples, not all required):\n    * patronage\n    * understanding\n    * credibility\n    * profit\n    * goodwill\n    * competition\n- 8110-58 Explain the importance of etiquette in any online environment.\n    Evidence can include (examples, not all required):\n    * treating the receiver pleasantly and courteously, as if communicating face to face\n    * respecting the recipient’s time by being brief\n    * using correct grammar, spelling, and punctuation\n    * avoiding the use of all-capital letters to emphasize a word or phrase\n    * avoiding infringement of copyright law\n    * respecting the recipient’s privacy rights\n    * Email serves as a permanent, written record of what was communicated between the sender and receiver\n    * Email may document the dates and times requests, problems, or actions occurred\n    * Email on any company network may be viewed by authorized personnel within the company at any given time, with or without notice, before, during, or after employment\n    * knowing when to email, when to text, when to call, and when to address in person\n    * realizing that the message and tone can be misinterpreted in an email or text message\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- 8110-6 Demonstrate conflict-resolution skills.\n- 8110-7 Demonstrate listening and speaking skills.\n- 8110-20 Demonstrate professionalism.\n- 8110-52 Address others in a professional manner.\n- 8110-57 Explain the importance of mobile technology etiquette.\n- 8110-61 Explain constructive criticism.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (communication process, sender, receiver, channel, feedback, verbal communication, nonverbal communication, active listening, paraphrasing, communication barrier, workplace etiquette, conflict resolution). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required.",
+    "partKeys": [
+      "8110-workplace-communication-and-etiquette-P1",
+      "8110-workplace-communication-and-etiquette-P2",
+      "8110-workplace-communication-and-etiquette-P3"
+    ]
+  },
+  "8110-phone-conferencing-and-business-writing": {
+    "key": "8110-phone-conferencing-and-business-writing",
+    "code": "8110",
+    "lessonId": "PHONE-CONFERENCING-AND-BUSINESS-WRITING",
+    "unitName": "Telephone Etiquette, Virtual Conferencing & Professional Business Writing",
+    "subject": "Marketing (CTE)",
+    "courseName": "8110 Marketing Exploration",
+    "tier": "Tier 1 Core",
+    "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+    "objective": "1. Demonstrate courteous business telephone etiquette and complete message-taking.",
+    "warmupAnchor": "Rewrite this sloppy email professionally: 'Subject: hey — yo did u get my assignment yet?? lmk asap thx'",
+    "vocabulary": "telephone etiquette, video conferencing, mute etiquette, business writing, concise, professional email, subject line, salutation, sign-off, business memo, proofreading",
+    "competencyIds": [
+      "8110-7",
+      "8110-20",
+      "8110-21",
+      "8110-53",
+      "8110-54",
+      "8110-55",
+      "8110-59",
+      "8110-60"
+    ],
+    "approved": true,
+    "source": "lessons/8110/phone-conferencing-and-business-writing.md",
+    "milestones": [
+      "8110-59 Compose an email message.",
+      "8110-53 Demonstrate the handling of incoming and outgoing telephone calls.",
+      "8110-55 Demonstrate handling of teleconferencing/web conferencing.",
+      "Completes every part of the task the assignment asks for."
+    ],
+    "milestoneCompetencyIds": [
+      "8110-59",
+      "8110-53",
+      "8110-55",
+      ""
+    ],
+    "promptText": "Assignment: Phone, Virtual Meeting & Business Writing Lab\n\nBackground:\n\nYour voice on the phone, presence on a video call, and written emails represent your company's brand. Follow courteous telephone etiquette, polished video conferencing habits, and clear, concise business writing conventions when preparing professional emails and internal business memos.\n\nKey Terms:\n\n- **Telephone Etiquette:** Prompt greeting, asking permission before holding, and recording full callback details.\n- **Video Conferencing Etiquette:** Professional lighting, framing, muting, and focused participation.\n- **Professional Email:** Specific subject line, polite salutation, concise body, and professional sign-off.\n- **Business Memo:** Structured internal document (TO / FROM / DATE / SUBJECT) sharing staff updates.\n\nYour Task:\n\nComplete all parts below in your CAS document.\n\nPart 1: Telephone & Video Conferencing Etiquette. Write a 6-line realistic business phone script handling a caller for an unavailable manager (including five message details), plus four rules of video conferencing etiquette.\n\nPart 2: Write a Professional Email. Draft a complete, error-free email to Ms. Jordan Rivera requesting approval for a $150 Instagram ad budget for Friday's grand opening.\n\nPart 3: Write an Internal Business Memo. Format a complete Business Memo (TO / FROM / DATE / SUBJECT) announcing a mandatory Saturday 8:30 AM pre-shift huddle with three bulleted agenda items.\n\nPart 4: Write a Resignation Letter. Your dream job has become a nightmare, and you are leaving it professionally. Write a formal resignation letter with your contact information, the recipient's, the date and a salutation; one cordial paragraph that says you are resigning and offers two weeks to hand off your responsibilities, without going into the reasons; a closing and your signature.\n\nWhat your work needs to show:\n\n- I can compose a clear, courteous, properly formatted professional email message (required)\n- I can handle incoming and outgoing business phone calls professionally\n- I can use professional camera, audio, etiquette and focus habits in a video conference\n\nYou can also show:\n\n- I can listen actively and speak clearly during discussions, role-plays, and presentations\n- I can maintain professional attitude, appearance, courtesy, and follow-through\n- I can read business texts carefully and write clear, organized, error-free documents\n- I can listen accurately and transcribe a complete, clear phone or spoken workplace message\n- I can identify and apply the elements of clear, concise, error-free business writing",
+    "plan": {
+      "duration": "2 class periods",
+      "days": [
+        {
+          "label": "Day 1",
+          "blocks": [
+            {
+              "title": "Warm-up",
+              "minutes": 5,
+              "mode": "warmup",
+              "detail": "Rewrite this sloppy email professionally: 'Subject: hey — yo did u get my assignment yet?? lmk asap thx'",
+              "fixed": true
+            },
+            {
+              "title": "Warm-Up & Hook",
+              "minutes": 10,
+              "mode": "discuss",
+              "detail": "Rewrite a sloppy text-style email into a polite, professional workplace message."
+            },
+            {
+              "title": "Direct Instruction: Phone, Video & Business Writing",
+              "minutes": 20,
+              "mode": "listen",
+              "detail": "Model 3-ring phone greeting and message-taking (53), video norms (54), and email/memo formatting (55, 59, 60)."
+            },
+            {
+              "title": "Partner Practice: 60-Second Phone Call Drill",
+              "minutes": 15,
+              "mode": "devices",
+              "detail": "Back-to-back pairs answer an incoming call and transcribe all five message details (7, 53)."
+            }
+          ]
+        },
+        {
+          "label": "Day 2",
+          "blocks": [
+            {
+              "title": "Warm-up",
+              "minutes": 5,
+              "mode": "warmup",
+              "detail": "Rewrite this sloppy email professionally: 'Subject: hey — yo did u get my assignment yet?? lmk asap thx'",
+              "fixed": true
+            },
+            {
+              "title": "Independent Lab: Phone/Video Etiquette & Business Writing",
+              "minutes": 30,
+              "mode": "devices",
+              "detail": "Students complete Parts 1–3 of the student prompt in their CAS document."
+            },
+            {
+              "title": "The Resignation Letter",
+              "minutes": 15,
+              "mode": "listen",
+              "detail": "From the operator's Career unit: when a job no longer fits, leaving professionally; the format of a resignation letter and the customary two weeks' notice (60, 20). Students write Part 4."
+            },
+            {
+              "title": "Closure",
+              "minutes": 5,
+              "mode": "listen",
+              "detail": "Peer proofread: Partners check email subject lines and memo headers for clarity and typos."
+            }
+          ]
+        }
+      ]
+    },
+    "tertiaryCompetencyIds": [
+      "8110-7",
+      "8110-20",
+      "8110-21",
+      "8110-54",
+      "8110-60"
+    ],
+    "objectives": {
+      "8110-59": "I can compose a clear, courteous, properly formatted professional email message.",
+      "8110-53": "I can handle incoming and outgoing business phone calls professionally.",
+      "8110-55": "I can use professional camera, audio, etiquette and focus habits in a video conference.",
+      "8110-7": "I can listen actively and speak clearly during discussions, role-plays, and presentations.",
+      "8110-20": "I can maintain professional attitude, appearance, courtesy, and follow-through.",
+      "8110-21": "I can read business texts carefully and write clear, organized, error-free documents.",
+      "8110-54": "I can listen accurately and transcribe a complete, clear phone or spoken workplace message.",
+      "8110-60": "I can identify and apply the elements of clear, concise, error-free business writing."
+    },
+    "definitionOfDone": "ASSIGNMENT: Telephone Etiquette, Virtual Conferencing & Professional Business Writing\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-59, 8110-53, 8110-55\n\nTHE TASK (what the student was asked to do)\nAssignment: Phone, Virtual Meeting & Business Writing Lab\n\nBackground:\n\nYour voice on the phone, presence on a video call, and written emails represent your company's brand. Follow courteous telephone etiquette, polished video conferencing habits, and clear, concise business writing conventions when preparing professional emails and internal business memos.\n\nKey Terms:\n\n- **Telephone Etiquette:** Prompt greeting, asking permission before holding, and recording full callback details.\n- **Video Conferencing Etiquette:** Professional lighting, framing, muting, and focused participation.\n- **Professional Email:** Specific subject line, polite salutation, concise body, and professional sign-off.\n- **Business Memo:** Structured internal document (TO / FROM / DATE / SUBJECT) sharing staff updates.\n\nYour Task:\n\nComplete all parts below in your CAS document.\n\nPart 1: Telephone & Video Conferencing Etiquette. Write a 6-line realistic business phone script handling a caller for an unavailable manager (including five message details), plus four rules of video conferencing etiquette.\n\nPart 2: Write a Professional Email. Draft a complete, error-free email to Ms. Jordan Rivera requesting approval for a $150 Instagram ad budget for Friday's grand opening.\n\nPart 3: Write an Internal Business Memo. Format a complete Business Memo (TO / FROM / DATE / SUBJECT) announcing a mandatory Saturday 8:30 AM pre-shift huddle with three bulleted agenda items.\n\nPart 4: Write a Resignation Letter. Your dream job has become a nightmare, and you are leaving it professionally. Write a formal resignation letter with your contact information, the recipient's, the date and a salutation; one cordial paragraph that says you are resigning and offers two weeks to hand off your responsibilities, without going into the reasons; a closing and your signature.\n\nWhat your work needs to show:\n\n- I can compose a clear, courteous, properly formatted professional email message (required)\n- I can handle incoming and outgoing business phone calls professionally\n- I can use professional camera, audio, etiquette and focus habits in a video conference\n\nYou can also show:\n\n- I can listen actively and speak clearly during discussions, role-plays, and presentations\n- I can maintain professional attitude, appearance, courtesy, and follow-through\n- I can read business texts carefully and write clear, organized, error-free documents\n- I can listen accurately and transcribe a complete, clear phone or spoken workplace message\n- I can identify and apply the elements of clear, concise, error-free business writing\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-59 Compose an email message.\n    Evidence can include (examples, not all required):\n    * Email address\n    * Subject that identifies message content\n    * Brief, precisely worded, carefully proofread message\n    * Copies, as appropriate\n    * Attachment of files, as appropriate\n    * Reference to attached files, as appropriate\n    * Signature (your name, company, address, phone number, fax number, website, social media identifiers)\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- 8110-53 Demonstrate the handling of incoming and outgoing telephone calls.\n    Evidence can include (examples, not all required):\n    * Using a pleasant voice and clear enunciation\n    * Using an appropriate greeting\n    * Identifying the business name\n    * Identifying the name of the caller\n    * Stating the purpose of the call\n    * Expressing appreciation for the responder's assistance, cooperation, or time\n    * Documenting the call\n    * Being prepared to take a message\n    * Following up with the customer, if necessary\n- 8110-55 Demonstrate handling of teleconferencing/web conferencing.\n    Evidence can include (examples, not all required):\n    * Using web conferencing software efficiently\n    * Following workplace norms in turning one’s video on or off\n    * Ensuring one’s screen is free of clutter\n    * Avoiding interruption of the other person when speaking\n    * Muting oneself when not speaking\n    * Using the chat function appropriately\n    * Using special functions of web conferencing software (e.g., raising one’s hand, polls, screen sharing, channels)\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- 8110-7 Demonstrate listening and speaking skills.\n- 8110-20 Demonstrate professionalism.\n- 8110-21 Demonstrate reading and writing skills.\n- 8110-54 Transcribe a message.\n- 8110-60 Identify elements of effective business writing.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (telephone etiquette, video conferencing, mute etiquette, business writing, concise, professional email, subject line, salutation, sign-off, business memo, proofreading). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required.",
+    "partKeys": [
+      "8110-phone-conferencing-and-business-writing-P1",
+      "8110-phone-conferencing-and-business-writing-P2",
+      "8110-phone-conferencing-and-business-writing-P3",
+      "8110-phone-conferencing-and-business-writing-P4"
+    ]
+  },
+  "8110-personality-trading-cards": {
+    "key": "8110-personality-trading-cards",
+    "code": "8110",
+    "lessonId": "PERSONALITY-TRADING-CARDS",
+    "unitName": "Personality Trading Cards: Who I Am and Where I Could Go",
+    "subject": "Marketing (CTE)",
+    "courseName": "8110 Marketing Exploration",
+    "tier": "Tier 1 Core",
+    "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+    "objective": "1. Identify their own interests, personality traits and skills from an assessment and their own experience.",
+    "warmupAnchor": "If your friends had to describe you in three words, what would they say? Do you agree?",
+    "vocabulary": "interests, personality traits, skills, personality assessment, career, marketing careers, career cluster",
+    "competencyIds": [
+      "8110-1",
+      "8110-12",
+      "8110-90",
+      "8110-92",
+      "8110-93"
+    ],
+    "approved": true,
+    "source": "lessons/8110/personality-trading-cards.md",
+    "milestones": [
+      "8110-92 Identify one’s personal interests, personality traits, and skills.",
+      "8110-90 Identify career opportunities in marketing.",
+      "8110-93 Analyze possible career choices.",
+      "Completes every part of the task the assignment asks for."
+    ],
+    "milestoneCompetencyIds": [
+      "8110-92",
+      "8110-90",
+      "8110-93",
+      ""
+    ],
+    "promptText": "Project: Personality Trading Cards\n\nBackground:\n\nKnowing your own **interests** (what you enjoy), **personality traits** (how you tend to act and think) and **skills** (what you can do well) helps you choose classes, jobs and careers that fit. Personality assessments, like the Myers-Briggs-style test your teacher links, sort people into types; they are a starting point, not a final answer about who you are.\n\n**Marketing careers** come in many kinds: **sales** (helping customers buy), **advertising and social media** (creating messages), **market research** (finding out what customers want), **retail management** (running a store), **event planning**, and **product management** (deciding what a company sells). Some fit people who love working with others; some fit people who love data or design.\n\nKey Terms:\n\n- **Interests:** The activities and subjects you enjoy.\n- **Personality traits:** The ways you tend to act, think and feel.\n- **Skills:** Things you can do well, learned through practice.\n- **Career cluster:** A group of careers that share skills and knowledge, such as Marketing.\n\nYour Task:\n\nTake the free personality assessment your teacher links and save your results. Complete all parts below in your CAS document.\n\nPart 1: Your Results. Write your result type, three traits from your results that you agree with (with an example from your life for each), and one you don't, and why.\n\nPart 2: The Cards. Design three trading cards about yourself and add them here: \"Me Now\" (your interests and traits), \"My Skills\" (three skills and where you use them), and \"My Future\" (one marketing career that fits you and why).\n\nPart 3: Career Match. Compare two marketing careers that could fit you: what each one does day to day, one way each fits your traits or interests, and one way it might not. Finish with one step you could take this year toward one of them.\n\nWhat your work needs to show:\n\n- I can identify my own interests, personality traits and skills (required)\n- I can name career opportunities in marketing\n- I can compare two careers against my traits and interests\n\nYou can also show:\n\n- I can design original trading cards that show who I am\n- I can name one step I can take this year toward a career",
+    "plan": {
+      "duration": "2 class periods",
+      "days": [
+        {
+          "label": "Day 1",
+          "blocks": [
+            {
+              "title": "Warm-up",
+              "minutes": 5,
+              "mode": "warmup",
+              "detail": "If your friends had to describe you in three words, what would they say? Do you agree?",
+              "fixed": true
+            },
+            {
+              "title": "The Assessment: Part 1",
+              "minutes": 25,
+              "mode": "listen",
+              "detail": "Students take the free personality assessment the teacher links (a Myers-Briggs-style type test), save their results and complete Part 1 (92)."
+            },
+            {
+              "title": "Direct Instruction: Careers in Marketing",
+              "minutes": 20,
+              "mode": "devices",
+              "detail": "The range of marketing careers: sales, advertising, social media, market research, retail management, event planning, product management (90)."
+            }
+          ]
+        },
+        {
+          "label": "Day 2",
+          "blocks": [
+            {
+              "title": "Warm-up",
+              "minutes": 5,
+              "mode": "warmup",
+              "detail": "If your friends had to describe you in three words, what would they say? Do you agree?",
+              "fixed": true
+            },
+            {
+              "title": "The Cards: Part 2",
+              "minutes": 30,
+              "mode": "listen",
+              "detail": "Students design their three cards (1)."
+            },
+            {
+              "title": "Part 3 and Card Swap",
+              "minutes": 20,
+              "mode": "listen",
+              "detail": "Students write Part 3; classmates trade cards and name one career they'd add for each other (93, 12)."
+            }
+          ]
+        }
+      ]
+    },
+    "tertiaryCompetencyIds": [
+      "8110-1",
+      "8110-12"
+    ],
+    "objectives": {
+      "8110-92": "I can identify my own interests, personality traits and skills.",
+      "8110-90": "I can name career opportunities in marketing.",
+      "8110-93": "I can compare two careers against my traits and interests.",
+      "8110-1": "I can design original trading cards that show who I am.",
+      "8110-12": "I can name one step I can take this year toward a career."
+    },
+    "definitionOfDone": "ASSIGNMENT: Personality Trading Cards: Who I Am and Where I Could Go\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-92, 8110-90, 8110-93\n\nTHE TASK (what the student was asked to do)\nProject: Personality Trading Cards\n\nBackground:\n\nKnowing your own **interests** (what you enjoy), **personality traits** (how you tend to act and think) and **skills** (what you can do well) helps you choose classes, jobs and careers that fit. Personality assessments, like the Myers-Briggs-style test your teacher links, sort people into types; they are a starting point, not a final answer about who you are.\n\n**Marketing careers** come in many kinds: **sales** (helping customers buy), **advertising and social media** (creating messages), **market research** (finding out what customers want), **retail management** (running a store), **event planning**, and **product management** (deciding what a company sells). Some fit people who love working with others; some fit people who love data or design.\n\nKey Terms:\n\n- **Interests:** The activities and subjects you enjoy.\n- **Personality traits:** The ways you tend to act, think and feel.\n- **Skills:** Things you can do well, learned through practice.\n- **Career cluster:** A group of careers that share skills and knowledge, such as Marketing.\n\nYour Task:\n\nTake the free personality assessment your teacher links and save your results. Complete all parts below in your CAS document.\n\nPart 1: Your Results. Write your result type, three traits from your results that you agree with (with an example from your life for each), and one you don't, and why.\n\nPart 2: The Cards. Design three trading cards about yourself and add them here: \"Me Now\" (your interests and traits), \"My Skills\" (three skills and where you use them), and \"My Future\" (one marketing career that fits you and why).\n\nPart 3: Career Match. Compare two marketing careers that could fit you: what each one does day to day, one way each fits your traits or interests, and one way it might not. Finish with one step you could take this year toward one of them.\n\nWhat your work needs to show:\n\n- I can identify my own interests, personality traits and skills (required)\n- I can name career opportunities in marketing\n- I can compare two careers against my traits and interests\n\nYou can also show:\n\n- I can design original trading cards that show who I am\n- I can name one step I can take this year toward a career\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-92 Identify one’s personal interests, personality traits, and skills.\n    Evidence can include (examples, not all required):\n    * procedures for self-assessment\n    * resources for self-assessment\n    * a list of personal interests, personality traits, and skills\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- 8110-90 Identify career opportunities in marketing.\n    Evidence can include (examples, not all required):\n    * sports/entertainment/recreation\n    * travel/tourism/hospitality\n    * health care\n    * global (international) commerce\n    * fashion\n    * e-commerce\n    * entrepreneurship\n    * public affairs\n    * government agencies\n    * sales\n    * research and development\n    * packaging\n    * advertising\n    * financial services\n    * social media\n    * cybersecurity\n- 8110-93 Analyze possible career choices.\n    Evidence can include (examples, not all required):\n    * Identify the decision to be made through analysis of a given situation\n    * Collect and interpret information relevant to the decision\n    * Identify decision alternatives or choices\n    * Consider the results of alternative decisions\n    * Make the decision\n    * Evaluate the results of the decision\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- 8110-1 Demonstrate creativity and innovation.\n- 8110-12 Demonstrate career- and life-management skills.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (interests, personality traits, skills, personality assessment, career, marketing careers, career cluster). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required.",
+    "partKeys": [
+      "8110-personality-trading-cards-P1",
+      "8110-personality-trading-cards-P2",
+      "8110-personality-trading-cards-P3"
+    ]
+  },
+  "8110-dream-job-resume-and-cover-letter": {
+    "key": "8110-dream-job-resume-and-cover-letter",
+    "code": "8110",
+    "lessonId": "DREAM-JOB-RESUME-AND-COVER-LETTER",
+    "unitName": "The Dream Job Résumé and Cover Letter",
+    "subject": "Marketing (CTE)",
+    "courseName": "8110 Marketing Exploration",
+    "tier": "Tier 1 Core",
+    "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+    "objective": "1. Use job search resources to research a career's requirements.",
+    "warmupAnchor": "What is your dream job? What do you think the person who has it did to get there?",
+    "vocabulary": "job search resources, résumé, cover letter, job application, certification, reference, qualifications",
+    "competencyIds": [
+      "8110-12",
+      "8110-15",
+      "8110-21",
+      "8110-95",
+      "8110-96",
+      "8110-97",
+      "8110-98"
+    ],
+    "approved": true,
+    "source": "lessons/8110/dream-job-resume-and-cover-letter.md",
+    "milestones": [
+      "8110-96 Develop a résumé.",
+      "8110-97 Develop a cover letter.",
+      "8110-95 Identify job search resources.",
+      "Completes every part of the task the assignment asks for."
+    ],
+    "milestoneCompetencyIds": [
+      "8110-96",
+      "8110-97",
+      "8110-95",
+      ""
+    ],
+    "promptText": "Project: The Dream Job Résumé and Cover Letter\n\nBackground:\n\nNobody dreams of an entry-level job, so in this project you write as your **future self**: the person who has done everything it takes to land your dream job. First find out what that is, using **job search resources**: job postings, company career pages, professional associations and the Occupational Outlook Handbook. Note the education, certifications, years of experience and earlier positions the job requires.\n\nA **résumé** is a one-page summary of your education, experience and skills, newest first. A **cover letter** goes with it, like a hype man: it reinforces your résumé's message. Paragraph 1 says why you fit the job and the company; paragraph 2 points to the most important parts of your résumé; paragraph 3 thanks the reader and asks for an interview. A **job application** is the employer's own form; fill in every field accurately and neatly.\n\nKey Terms:\n\n- **Job search resources:** Places to find jobs and their requirements, such as postings and career pages.\n- **Résumé:** A one-page summary of education, experience and skills.\n- **Cover letter:** A letter that introduces you and your résumé to an employer.\n- **Job application:** An employer's form for applying for a job.\n- **Certification:** Proof that someone has passed a test of specific job skills.\n\nYour Task:\n\nWrite as your future self who has earned your dream job. Do not use your real contact information. Complete all parts below in your CAS document.\n\nPart 1: The Path. Name your dream job, then use at least two job search resources to find its requirements: education (and the schools with the best programs), certifications, years of experience, and two earlier positions people usually hold on the way. List your sources.\n\nPart 2: The Résumé. Write your future self's one-page résumé with made-up contact information: a summary, education, experience (including the earlier positions from Part 1) and skills, all matching your research. Put your sources in APA format on a second page.\n\nPart 3: The Cover Letter. Write a three-paragraph cover letter to the company: why you fit the job and its culture, the most important parts of your résumé, and a polite request to set up an interview.\n\nPart 4: The Application. Complete your teacher's sample job application for a part-time job you could get now that starts you on this path.\n\nWhat your work needs to show:\n\n- I can write a one-page résumé (required)\n- I can write a cover letter that points to my résumé\n- I can use job search resources to research a job's requirements\n\nYou can also show:\n\n- I can plan the path from a first job to a dream job\n- I can find a career's requirements and cite my sources\n- I can write a clear, error-free résumé and letter\n- I can complete a job application accurately",
+    "plan": {
+      "duration": "3 class periods",
+      "days": [
+        {
+          "label": "Day 1",
+          "blocks": [
+            {
+              "title": "Warm-up",
+              "minutes": 5,
+              "mode": "warmup",
+              "detail": "What is your dream job? What do you think the person who has it did to get there?",
+              "fixed": true
+            },
+            {
+              "title": "Research: Part 1",
+              "minutes": 40,
+              "mode": "devices",
+              "detail": "Students research the job's requirements with job search resources (95, 15) and record their sources."
+            }
+          ]
+        },
+        {
+          "label": "Day 2",
+          "blocks": [
+            {
+              "title": "Warm-up",
+              "minutes": 5,
+              "mode": "warmup",
+              "detail": "What is your dream job? What do you think the person who has it did to get there?",
+              "fixed": true
+            },
+            {
+              "title": "Direct Instruction: The Résumé",
+              "minutes": 10,
+              "mode": "listen",
+              "detail": "The teacher's résumé format: one page, the future self's contact information (not their real one), reverse-chronological experience."
+            },
+            {
+              "title": "Write: Part 2",
+              "minutes": 40,
+              "mode": "listen",
+              "detail": "Students write the résumé, with their APA sources on a second page (96, 21)."
+            }
+          ]
+        },
+        {
+          "label": "Day 3",
+          "blocks": [
+            {
+              "title": "Warm-up",
+              "minutes": 5,
+              "mode": "warmup",
+              "detail": "What is your dream job? What do you think the person who has it did to get there?",
+              "fixed": true
+            },
+            {
+              "title": "Write: Part 3",
+              "minutes": 30,
+              "mode": "listen",
+              "detail": "Students write the cover letter in the teacher's three-paragraph format (97)."
+            },
+            {
+              "title": "The Application: Part 4",
+              "minutes": 20,
+              "mode": "devices",
+              "detail": "Students complete the teacher's sample application for a first job on the path (98, 12)."
+            }
+          ]
+        }
+      ]
+    },
+    "tertiaryCompetencyIds": [
+      "8110-12",
+      "8110-15",
+      "8110-21",
+      "8110-98"
+    ],
+    "objectives": {
+      "8110-96": "I can write a one-page résumé.",
+      "8110-97": "I can write a cover letter that points to my résumé.",
+      "8110-95": "I can use job search resources to research a job's requirements.",
+      "8110-12": "I can plan the path from a first job to a dream job.",
+      "8110-15": "I can find a career's requirements and cite my sources.",
+      "8110-21": "I can write a clear, error-free résumé and letter.",
+      "8110-98": "I can complete a job application accurately."
+    },
+    "definitionOfDone": "ASSIGNMENT: The Dream Job Résumé and Cover Letter\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-96, 8110-97, 8110-95\n\nTHE TASK (what the student was asked to do)\nProject: The Dream Job Résumé and Cover Letter\n\nBackground:\n\nNobody dreams of an entry-level job, so in this project you write as your **future self**: the person who has done everything it takes to land your dream job. First find out what that is, using **job search resources**: job postings, company career pages, professional associations and the Occupational Outlook Handbook. Note the education, certifications, years of experience and earlier positions the job requires.\n\nA **résumé** is a one-page summary of your education, experience and skills, newest first. A **cover letter** goes with it, like a hype man: it reinforces your résumé's message. Paragraph 1 says why you fit the job and the company; paragraph 2 points to the most important parts of your résumé; paragraph 3 thanks the reader and asks for an interview. A **job application** is the employer's own form; fill in every field accurately and neatly.\n\nKey Terms:\n\n- **Job search resources:** Places to find jobs and their requirements, such as postings and career pages.\n- **Résumé:** A one-page summary of education, experience and skills.\n- **Cover letter:** A letter that introduces you and your résumé to an employer.\n- **Job application:** An employer's form for applying for a job.\n- **Certification:** Proof that someone has passed a test of specific job skills.\n\nYour Task:\n\nWrite as your future self who has earned your dream job. Do not use your real contact information. Complete all parts below in your CAS document.\n\nPart 1: The Path. Name your dream job, then use at least two job search resources to find its requirements: education (and the schools with the best programs), certifications, years of experience, and two earlier positions people usually hold on the way. List your sources.\n\nPart 2: The Résumé. Write your future self's one-page résumé with made-up contact information: a summary, education, experience (including the earlier positions from Part 1) and skills, all matching your research. Put your sources in APA format on a second page.\n\nPart 3: The Cover Letter. Write a three-paragraph cover letter to the company: why you fit the job and its culture, the most important parts of your résumé, and a polite request to set up an interview.\n\nPart 4: The Application. Complete your teacher's sample job application for a part-time job you could get now that starts you on this path.\n\nWhat your work needs to show:\n\n- I can write a one-page résumé (required)\n- I can write a cover letter that points to my résumé\n- I can use job search resources to research a job's requirements\n\nYou can also show:\n\n- I can plan the path from a first job to a dream job\n- I can find a career's requirements and cite my sources\n- I can write a clear, error-free résumé and letter\n- I can complete a job application accurately\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-96 Develop a résumé.\n    Evidence can include (examples, not all required):\n    * Use short, concise statements\n    * List skills (from self-assessment) relevant to the job\n    * List job, volunteer, and leadership experience\n    * List other related qualifications (e.g., course work, certification, awards and recognitions, DECA projects and competitions)\n    * List accomplishments\n    * Tailor personal and professional data to the requirements of the specific job for which the résumé is being prepared\n    * Select and contact references\n    * Present data in a professional résumé format\n    * Limiting one’s résumé to one page\n    * Edit and proofread\n    * Use the résumé to develop an online profile (e.g., LinkedIn)\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- 8110-97 Develop a cover letter.\n    Evidence can include (examples, not all required):\n    * Gather the necessary information\n    * Determine an approach for tailoring the letter to the specific employer and job at hand\n    * Draft all required components of letter, including the salutation, body, closing, signature, and enclosure notation\n    * Present data in a professional letter format\n    * Edit and proofread the letter\n    * Ensure that the letter is clear and concise\n- 8110-95 Identify job search resources.\n    Evidence can include (examples, not all required):\n    * Mentors and professional network\n    * Websites of organizations of interest\n    * Newspapers\n    * Job boards (e.g., Indeed, Glassdoor)\n    * Library\n    * Professional and trade publications and websites (e.g., American Marketing Association [AMA], Adweek, Public Relations Society of America [PRSA])\n    * Chambers of commerce\n    * Nearby counties, cities, and municipalities\n    * Temp agencies\n    * Internship coordinators\n    * On-the-job resources\n    * Social media (e.g., LinkedIn)\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- 8110-12 Demonstrate career- and life-management skills.\n- 8110-15 Demonstrate information-literacy skills.\n- 8110-21 Demonstrate reading and writing skills.\n- 8110-98 Complete a job application.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (job search resources, résumé, cover letter, job application, certification, reference, qualifications). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required.",
+    "partKeys": [
+      "8110-dream-job-resume-and-cover-letter-P1",
+      "8110-dream-job-resume-and-cover-letter-P2",
+      "8110-dream-job-resume-and-cover-letter-P3",
+      "8110-dream-job-resume-and-cover-letter-P4"
+    ]
+  },
+  "8110-interview-skills": {
+    "key": "8110-interview-skills",
+    "code": "8110",
+    "lessonId": "INTERVIEW-SKILLS",
+    "unitName": "Interview Skills: The Interview Simulation",
+    "subject": "Marketing (CTE)",
+    "courseName": "8110 Marketing Exploration",
+    "tier": "Tier 1 Core",
+    "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+    "objective": "1. Identify the characteristics of a successful interview, including the ethical behavior employers look for.",
+    "warmupAnchor": "What is the hardest question you think an interviewer could ask you? Why?",
+    "vocabulary": "interview, professionalism, work ethic, ethical work behavior, follow-up, strength, weakness, example",
+    "competencyIds": [
+      "8110-4",
+      "8110-5",
+      "8110-7",
+      "8110-20",
+      "8110-21",
+      "8110-94",
+      "8110-99",
+      "8110-100",
+      "8110-101"
+    ],
+    "approved": true,
+    "source": "lessons/8110/interview-skills.md",
+    "milestones": [
+      "8110-100 Participate in a mock interview.",
+      "8110-99 Identify characteristics of successful interviews.",
+      "8110-101 Complete follow-up to an employment interview.",
+      "Completes every part of the task the assignment asks for."
+    ],
+    "milestoneCompetencyIds": [
+      "8110-100",
+      "8110-99",
+      "8110-101",
+      ""
+    ],
+    "promptText": "Assignment: Interview Skills: The Interview Simulation\n\nBackground:\n\nInterviewers look for more than right answers. A **successful interview** shows preparation (you know the job and the company), clear and specific answers with real examples, **professionalism** (on time, dressed for the job, polite), honesty and a strong **work ethic**, and good questions of your own. **Ethical work behavior**, like honesty, keeping your word and doing your share, is something employers ask about directly.\n\nThis lesson is an **interview simulation**. You are interviewing for a part-time job you would like (a store, a restaurant, an office or a camp). Each question is one part. Answer it in writing as you would say it aloud: 4–6 sentences, with a real example from your life. When you submit a part, the feedback is your interviewer: it tells you what worked, what was missing, and asks one follow-up question. Revise your answer, answering the follow-up too, until it is ready.\n\nAfter an interview, a **follow-up** thank-you message within a day reminds the interviewer who you are and shows professionalism.\n\nKey Terms:\n\n- **Interview:** A meeting in which an employer asks questions to decide whom to hire.\n- **Professionalism:** Behaving in a way that shows respect for the job and the people in it.\n- **Work ethic:** A commitment to doing your job well and on time.\n- **Ethical work behavior:** Honest, fair and responsible actions at work.\n- **Follow-up:** A message after an interview thanking the interviewer.\n\nYour Task:\n\nChoose a part-time job you would like to interview for. Complete all parts below in your CAS document; for Parts 2–6, answer, read your interviewer's feedback, and revise until your answer is ready.\n\nPart 1: What Interviewers Want. After the videos, write a plan of about 100 words to practice interview skills: what you learned that you didn't expect, two ethical behaviors an employer wants to see, and one thing you will do before your next interview.\n\nPart 2: Tell me about yourself. Answer as you would in the interview, with something specific about you.\n\nPart 3: What is one of your strengths? Name it and give an example of a time you used it.\n\nPart 4: What is one weakness, and what are you doing about it? Be honest, and say how you are working on it.\n\nPart 5: Tell me about a time you worked on a team. Say what the team did, what you did, and how it turned out.\n\nPart 6: Why do you want this job? Connect the job to your interests and what you would bring to it.\n\nPart 7: The Follow-Up. Write a short thank-you email to your interviewer that names one thing from the interview and says you hope to hear from them.\n\nWhat your work needs to show:\n\n- I can answer common interview questions and improve each answer from feedback (required)\n- I can describe what makes an interview successful\n- I can follow up after an interview\n\nYou can also show:\n\n- I can answer interview questions honestly\n- I can show my work ethic with a real example\n- I can answer an interview question aloud clearly\n- I can write a professional thank-you message after an interview\n- I can write clear, specific interview answers\n- I can name ethical behaviors employers look for",
+    "plan": {
+      "duration": "3 class periods",
+      "days": [
+        {
+          "label": "Day 1",
+          "blocks": [
+            {
+              "title": "Warm-up",
+              "minutes": 5,
+              "mode": "warmup",
+              "detail": "What is the hardest question you think an interviewer could ask you? Why?",
+              "fixed": true
+            },
+            {
+              "title": "Interview and Job Skills Videos",
+              "minutes": 20,
+              "mode": "discuss",
+              "detail": "The teacher's interview skills and job skills videos; discuss what interviewers look for, including honesty and work ethic (99, 94)."
+            },
+            {
+              "title": "Part 1 and Question 1",
+              "minutes": 25,
+              "mode": "listen",
+              "detail": "Students write Part 1, then answer Part 2 and submit it for the interviewer's feedback."
+            }
+          ]
+        },
+        {
+          "label": "Day 2",
+          "blocks": [
+            {
+              "title": "Warm-up",
+              "minutes": 5,
+              "mode": "warmup",
+              "detail": "What is the hardest question you think an interviewer could ask you? Why?",
+              "fixed": true
+            },
+            {
+              "title": "The Simulation: Parts 3–5",
+              "minutes": 40,
+              "mode": "listen",
+              "detail": "Students answer each question, read the interviewer's feedback and follow-up question, and revise until the answer is ready (100, 4, 5, 21)."
+            },
+            {
+              "title": "Partner Round",
+              "minutes": 10,
+              "mode": "listen",
+              "detail": "Partners ask each other one question aloud and give one piece of feedback (7)."
+            }
+          ]
+        },
+        {
+          "label": "Day 3",
+          "blocks": [
+            {
+              "title": "Warm-up",
+              "minutes": 5,
+              "mode": "warmup",
+              "detail": "What is the hardest question you think an interviewer could ask you? Why?",
+              "fixed": true
+            },
+            {
+              "title": "Finish: Parts 6 and 7",
+              "minutes": 35,
+              "mode": "listen",
+              "detail": "Students answer the last question and write the thank-you email (101, 20)."
+            },
+            {
+              "title": "Reflection",
+              "minutes": 15,
+              "mode": "listen",
+              "detail": "What changed most between a first answer and a final one?"
+            }
+          ]
+        }
+      ]
+    },
+    "tertiaryCompetencyIds": [
+      "8110-4",
+      "8110-5",
+      "8110-7",
+      "8110-20",
+      "8110-21",
+      "8110-94"
+    ],
+    "objectives": {
+      "8110-100": "I can answer common interview questions and improve each answer from feedback.",
+      "8110-99": "I can describe what makes an interview successful.",
+      "8110-101": "I can follow up after an interview.",
+      "8110-4": "I can answer interview questions honestly.",
+      "8110-5": "I can show my work ethic with a real example.",
+      "8110-7": "I can answer an interview question aloud clearly.",
+      "8110-20": "I can write a professional thank-you message after an interview.",
+      "8110-21": "I can write clear, specific interview answers.",
+      "8110-94": "I can name ethical behaviors employers look for."
+    },
+    "definitionOfDone": "ASSIGNMENT: Interview Skills: The Interview Simulation\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-100, 8110-99, 8110-101\n\nTHE TASK (what the student was asked to do)\nAssignment: Interview Skills: The Interview Simulation\n\nBackground:\n\nInterviewers look for more than right answers. A **successful interview** shows preparation (you know the job and the company), clear and specific answers with real examples, **professionalism** (on time, dressed for the job, polite), honesty and a strong **work ethic**, and good questions of your own. **Ethical work behavior**, like honesty, keeping your word and doing your share, is something employers ask about directly.\n\nThis lesson is an **interview simulation**. You are interviewing for a part-time job you would like (a store, a restaurant, an office or a camp). Each question is one part. Answer it in writing as you would say it aloud: 4–6 sentences, with a real example from your life. When you submit a part, the feedback is your interviewer: it tells you what worked, what was missing, and asks one follow-up question. Revise your answer, answering the follow-up too, until it is ready.\n\nAfter an interview, a **follow-up** thank-you message within a day reminds the interviewer who you are and shows professionalism.\n\nKey Terms:\n\n- **Interview:** A meeting in which an employer asks questions to decide whom to hire.\n- **Professionalism:** Behaving in a way that shows respect for the job and the people in it.\n- **Work ethic:** A commitment to doing your job well and on time.\n- **Ethical work behavior:** Honest, fair and responsible actions at work.\n- **Follow-up:** A message after an interview thanking the interviewer.\n\nYour Task:\n\nChoose a part-time job you would like to interview for. Complete all parts below in your CAS document; for Parts 2–6, answer, read your interviewer's feedback, and revise until your answer is ready.\n\nPart 1: What Interviewers Want. After the videos, write a plan of about 100 words to practice interview skills: what you learned that you didn't expect, two ethical behaviors an employer wants to see, and one thing you will do before your next interview.\n\nPart 2: Tell me about yourself. Answer as you would in the interview, with something specific about you.\n\nPart 3: What is one of your strengths? Name it and give an example of a time you used it.\n\nPart 4: What is one weakness, and what are you doing about it? Be honest, and say how you are working on it.\n\nPart 5: Tell me about a time you worked on a team. Say what the team did, what you did, and how it turned out.\n\nPart 6: Why do you want this job? Connect the job to your interests and what you would bring to it.\n\nPart 7: The Follow-Up. Write a short thank-you email to your interviewer that names one thing from the interview and says you hope to hear from them.\n\nWhat your work needs to show:\n\n- I can answer common interview questions and improve each answer from feedback (required)\n- I can describe what makes an interview successful\n- I can follow up after an interview\n\nYou can also show:\n\n- I can answer interview questions honestly\n- I can show my work ethic with a real example\n- I can answer an interview question aloud clearly\n- I can write a professional thank-you message after an interview\n- I can write clear, specific interview answers\n- I can name ethical behaviors employers look for\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-100 Participate in a mock interview.\n    Evidence can include (examples, not all required):\n    * Arriving in a timely manner and in appropriate dress\n    * Offering a professional greeting and handshake\n    * Maintaining eye contact with the interviewer(s)\n    * Using appropriate speech, tone, and courtesy titles\n    * Being prepared to answer common interview questions\n    * Being prepared to ask appropriate questions of the interviewer\n    * Following similar professional standards for punctuality, dress, and communication in a video interview\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- 8110-99 Identify characteristics of successful interviews.\n    Evidence can include (examples, not all required):\n    * professional dress, including clothing and grooming\n    * professional behavior (e.g., punctuality, courtesy, appropriate body language, turn off cellphone)\n    * preparation (e.g., doing research on the company, bringing necessary documents, preparing questions to ask the interviewer)\n- 8110-101 Complete follow-up to an employment interview.\n    Evidence can include (examples, not all required):\n    * Sending a timely, professionally written thank-you letter, including any information you may have forgotten to mention that qualify you for the position\n    * Making contact within one week of the interview\n    * Filing of contact information for future reference\n    * Evaluating one’s own performance in the interview\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- 8110-4 Demonstrate integrity.\n- 8110-5 Demonstrate work ethic.\n- 8110-7 Demonstrate listening and speaking skills.\n- 8110-20 Demonstrate professionalism.\n- 8110-21 Demonstrate reading and writing skills.\n- 8110-94 Identify ethical work behavior.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (interview, professionalism, work ethic, ethical work behavior, follow-up, strength, weakness, example). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required.",
+    "partKeys": [
+      "8110-interview-skills-P1",
+      "8110-interview-skills-P2",
+      "8110-interview-skills-P3",
+      "8110-interview-skills-P4",
+      "8110-interview-skills-P5",
+      "8110-interview-skills-P6",
+      "8110-interview-skills-P7"
+    ]
+  },
+  "8110-the-business-plan": {
+    "key": "8110-the-business-plan",
+    "code": "8110",
+    "lessonId": "THE-BUSINESS-PLAN",
+    "unitName": "The Business Plan",
+    "subject": "Marketing (CTE)",
+    "courseName": "8110 Marketing Exploration",
+    "tier": "Tier 1 Core",
+    "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+    "objective": "1. Identify a business opportunity that creates value, and analyze its market and competitors.",
+    "warmupAnchor": "If you could start any business tomorrow with $10,000, what would it be? What problem would it solve?",
+    "vocabulary": "business plan, market analysis, competitor, customer profile, competitive advantage, product line, promotional mix, start-up costs, operating costs, cost per unit, profit, organization structure, executive summary",
+    "competencyIds": [
+      "8110-1",
+      "8110-3",
+      "8110-12",
+      "8110-13",
+      "8110-17",
+      "8110-18",
+      "8110-19",
+      "8110-20",
+      "8110-23",
+      "8110-24",
+      "8110-25",
+      "8110-26",
+      "8110-27",
+      "8110-28",
+      "8110-29",
+      "8110-30",
+      "8110-71",
+      "8110-73"
+    ],
+    "approved": true,
+    "source": "lessons/8110/the-business-plan.md",
+    "milestones": [
+      "8110-23 Examine aspects of planning within an industry/organization.",
+      "8110-25 Examine aspects of financial responsibility within an industry/organization.",
+      "8110-73 Create a customer profile.",
+      "Completes every part of the task the assignment asks for."
+    ],
+    "milestoneCompetencyIds": [
+      "8110-23",
+      "8110-25",
+      "8110-73",
+      ""
+    ],
+    "promptText": "Project: The Business Plan\n\nBackground:\n\nMarketing is about creating value, and a **business plan** shows how a business will create it: what problem it solves, for whom, how it will operate, and how it will make money. Business owners use plans to guide decisions and to raise money from banks and investors. You will write yours one section at a time, sharing each with your teacher for comments, then present the whole plan as your final exam.\n\nThe sections:\n\n- **Market analysis:** your industry, your top three competitors, how much customers spend, and your target customer.\n- **Company description:** how your business operates, where it creates value, what skills and technology it needs, and its competitive advantage.\n- **Product line and marketing:** what you sell (think of a menu) and your plan for each element of the promotional mix.\n- **Financial projections:** **start-up costs** (the big things you buy once) and **operating costs** (monthly bills), broken down per unit, your prices and your projected profit. Money is the blood of a business: it has to keep flowing.\n- **Organization structure:** the roles in your business, their tasks and their pay.\n- **Executive summary:** one page on the most exciting parts of your plan, written last, read first.\n\nYour business doesn't have to be revolutionary. Pick something you care about and know about.\n\nKey Terms:\n\n- **Business plan:** A written plan for how a business will create value, operate and make money.\n- **Competitive advantage:** What makes a business better than its competitors for its customers.\n- **Start-up costs:** One-time costs to open a business.\n- **Operating costs:** The regular costs of running a business.\n- **Executive summary:** A one-page overview of a business plan.\n- **Customer profile:** A description of a typical target customer.\n\nYour Task:\n\nWrite your business plan one section at a time in one Google Doc, sharing each section with your teacher for comments. Complete all parts below in your CAS document, adding the link to your plan.\n\nPart 1: The Idea. Write a three-paragraph essay (at least 100 words): the problem people face, how they solve it now, and how your product or service solves it better. Then write a 30-second elevator pitch for your idea.\n\nPart 2: Market Analysis. Describe your industry and how much customers spend in it each year, your top three competitors and what customers value most, and a customer profile of your target customer. Explain one community issue your business could affect or help with.\n\nPart 3: Company Description. Explain how your company operates and where it creates value, the skills your workers need and the technology you depend on, one health, safety or environmental issue and how you will handle it, and your competitive advantage.\n\nPart 4: Product Line and Marketing. Describe your product line (options, bundles, prices), and your plan for each element of the promotional mix: advertising, sales promotion, public relations, personal selling, direct marketing and e-marketing.\n\nPart 5: Financial Projections. In a spreadsheet, list your start-up costs and monthly operating costs, break them down to a cost per unit, set your prices, and project your monthly profit. Show your math and add the link.\n\nPart 6: Organization and Summary. Describe the roles in your business (for example manager, shift leader, team member), their tasks and pay, and one labor issue you will need to manage. Then write a one-page executive summary of the whole plan.\n\nPart 7: The Final Plan. Format your plan with a title page, a table of contents, each section on a new page, and an appendix with your sources in APA format, graphs and promotional materials. Then present it in Google Slides as your final exam, and add both links here.\n\nWhat your work needs to show:\n\n- I can plan a business within its industry and market (required)\n- I can project my business's costs and profit responsibly\n- I can create a profile of my target customer\n\nYou can also show:\n\n- I can come up with a business idea that solves a real problem\n- I can complete a business plan section by section on my own\n- I can present my plan professionally as a final exam\n- I can revise my plan from my teacher's comments\n- I can use a spreadsheet to build financial projections\n- I can use documents and slides tools to format and present a plan\n- I can calculate start-up costs, operating costs, cost per unit and profit\n- I can present my business professionally\n- I can describe how my business is organized and managed\n- I can identify the skills my workers need\n- I can identify the technology my business depends on\n- I can identify a labor issue my business will need to manage\n- I can explain how my business could affect its community\n- I can explain how my business will handle a health, safety or environmental issue\n- I can plan each element of the promotional mix for my business",
+    "plan": {
+      "duration": "5 class periods",
+      "days": [
+        {
+          "label": "Days 1–2",
+          "blocks": [
+            {
+              "title": "Warm-up",
+              "minutes": 5,
+              "mode": "warmup",
+              "detail": "If you could start any business tomorrow with $10,000, what would it be? What problem would it solve?",
+              "fixed": true
+            },
+            {
+              "title": "Launch: The Venture Simulation",
+              "minutes": 50,
+              "mode": "listen",
+              "detail": "Students complete the Everfi \"Venture\" food truck business simulation (the teacher's Clever link) for the mindset of a business plan."
+            },
+            {
+              "title": "Business Idea Brainstorm: Part 1",
+              "minutes": 50,
+              "mode": "discuss",
+              "detail": "Students write Part 1 and their 30-second pitch; the teacher reads pitches to the class to form ideas (1, 13)."
+            }
+          ]
+        },
+        {
+          "label": "Days 3–4",
+          "blocks": [
+            {
+              "title": "Warm-up",
+              "minutes": 5,
+              "mode": "warmup",
+              "detail": "If you could start any business tomorrow with $10,000, what would it be? What problem would it solve?",
+              "fixed": true
+            },
+            {
+              "title": "Market Analysis: Part 2",
+              "minutes": 100,
+              "mode": "devices",
+              "detail": "Students research competitors, the industry and the target customer (23, 29, 73); sections are shared with the teacher for comments."
+            }
+          ]
+        },
+        {
+          "label": "Days 5–6",
+          "blocks": [
+            {
+              "title": "Warm-up",
+              "minutes": 5,
+              "mode": "warmup",
+              "detail": "If you could start any business tomorrow with $10,000, what would it be? What problem would it solve?",
+              "fixed": true
+            },
+            {
+              "title": "Company Description: Part 3",
+              "minutes": 50,
+              "mode": "listen",
+              "detail": "How the company operates and creates value; the skills and technology it needs; health, safety and the environment (26, 27, 30)."
+            },
+            {
+              "title": "Product Line and Marketing: Part 4",
+              "minutes": 50,
+              "mode": "listen",
+              "detail": "The product line and a plan for each element of the promotional mix (71)."
+            }
+          ]
+        },
+        {
+          "label": "Days 7–8",
+          "blocks": [
+            {
+              "title": "Warm-up",
+              "minutes": 5,
+              "mode": "warmup",
+              "detail": "If you could start any business tomorrow with $10,000, what would it be? What problem would it solve?",
+              "fixed": true
+            },
+            {
+              "title": "Financial Projections: Part 5",
+              "minutes": 50,
+              "mode": "listen",
+              "detail": "Start-up and operating costs, cost per unit, pricing and projected profit, in a spreadsheet (25, 19, 17)."
+            },
+            {
+              "title": "Organization and Executive Summary: Part 6",
+              "minutes": 50,
+              "mode": "listen",
+              "detail": "Roles, responsibilities and wages; the one-page executive summary (24, 28)."
+            }
+          ]
+        },
+        {
+          "label": "Days 9–10",
+          "blocks": [
+            {
+              "title": "Warm-up",
+              "minutes": 5,
+              "mode": "warmup",
+              "detail": "If you could start any business tomorrow with $10,000, what would it be? What problem would it solve?",
+              "fixed": true
+            },
+            {
+              "title": "Formatting: Part 7",
+              "minutes": 50,
+              "mode": "listen",
+              "detail": "Title page, table of contents, each section on a new page, an appendix with APA sources, graphs and promotional materials (18, 3)."
+            },
+            {
+              "title": "Final Exam Presentations",
+              "minutes": 50,
+              "mode": "devices",
+              "detail": "Each student presents the plan in Google Slides, following the teacher's presentation guidelines (20, 12)."
+            }
+          ]
+        }
+      ]
+    },
+    "tertiaryCompetencyIds": [
+      "8110-1",
+      "8110-3",
+      "8110-12",
+      "8110-13",
+      "8110-17",
+      "8110-18",
+      "8110-19",
+      "8110-20",
+      "8110-24",
+      "8110-26",
+      "8110-27",
+      "8110-28",
+      "8110-29",
+      "8110-30",
+      "8110-71"
+    ],
+    "objectives": {
+      "8110-23": "I can plan a business within its industry and market.",
+      "8110-25": "I can project my business's costs and profit responsibly.",
+      "8110-73": "I can create a profile of my target customer.",
+      "8110-1": "I can come up with a business idea that solves a real problem.",
+      "8110-3": "I can complete a business plan section by section on my own.",
+      "8110-12": "I can present my plan professionally as a final exam.",
+      "8110-13": "I can revise my plan from my teacher's comments.",
+      "8110-17": "I can use a spreadsheet to build financial projections.",
+      "8110-18": "I can use documents and slides tools to format and present a plan.",
+      "8110-19": "I can calculate start-up costs, operating costs, cost per unit and profit.",
+      "8110-20": "I can present my business professionally.",
+      "8110-24": "I can describe how my business is organized and managed.",
+      "8110-26": "I can identify the skills my workers need.",
+      "8110-27": "I can identify the technology my business depends on.",
+      "8110-28": "I can identify a labor issue my business will need to manage.",
+      "8110-29": "I can explain how my business could affect its community.",
+      "8110-30": "I can explain how my business will handle a health, safety or environmental issue.",
+      "8110-71": "I can plan each element of the promotional mix for my business."
+    },
+    "definitionOfDone": "ASSIGNMENT: The Business Plan\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-23, 8110-25, 8110-73\n\nTHE TASK (what the student was asked to do)\nProject: The Business Plan\n\nBackground:\n\nMarketing is about creating value, and a **business plan** shows how a business will create it: what problem it solves, for whom, how it will operate, and how it will make money. Business owners use plans to guide decisions and to raise money from banks and investors. You will write yours one section at a time, sharing each with your teacher for comments, then present the whole plan as your final exam.\n\nThe sections:\n\n- **Market analysis:** your industry, your top three competitors, how much customers spend, and your target customer.\n- **Company description:** how your business operates, where it creates value, what skills and technology it needs, and its competitive advantage.\n- **Product line and marketing:** what you sell (think of a menu) and your plan for each element of the promotional mix.\n- **Financial projections:** **start-up costs** (the big things you buy once) and **operating costs** (monthly bills), broken down per unit, your prices and your projected profit. Money is the blood of a business: it has to keep flowing.\n- **Organization structure:** the roles in your business, their tasks and their pay.\n- **Executive summary:** one page on the most exciting parts of your plan, written last, read first.\n\nYour business doesn't have to be revolutionary. Pick something you care about and know about.\n\nKey Terms:\n\n- **Business plan:** A written plan for how a business will create value, operate and make money.\n- **Competitive advantage:** What makes a business better than its competitors for its customers.\n- **Start-up costs:** One-time costs to open a business.\n- **Operating costs:** The regular costs of running a business.\n- **Executive summary:** A one-page overview of a business plan.\n- **Customer profile:** A description of a typical target customer.\n\nYour Task:\n\nWrite your business plan one section at a time in one Google Doc, sharing each section with your teacher for comments. Complete all parts below in your CAS document, adding the link to your plan.\n\nPart 1: The Idea. Write a three-paragraph essay (at least 100 words): the problem people face, how they solve it now, and how your product or service solves it better. Then write a 30-second elevator pitch for your idea.\n\nPart 2: Market Analysis. Describe your industry and how much customers spend in it each year, your top three competitors and what customers value most, and a customer profile of your target customer. Explain one community issue your business could affect or help with.\n\nPart 3: Company Description. Explain how your company operates and where it creates value, the skills your workers need and the technology you depend on, one health, safety or environmental issue and how you will handle it, and your competitive advantage.\n\nPart 4: Product Line and Marketing. Describe your product line (options, bundles, prices), and your plan for each element of the promotional mix: advertising, sales promotion, public relations, personal selling, direct marketing and e-marketing.\n\nPart 5: Financial Projections. In a spreadsheet, list your start-up costs and monthly operating costs, break them down to a cost per unit, set your prices, and project your monthly profit. Show your math and add the link.\n\nPart 6: Organization and Summary. Describe the roles in your business (for example manager, shift leader, team member), their tasks and pay, and one labor issue you will need to manage. Then write a one-page executive summary of the whole plan.\n\nPart 7: The Final Plan. Format your plan with a title page, a table of contents, each section on a new page, and an appendix with your sources in APA format, graphs and promotional materials. Then present it in Google Slides as your final exam, and add both links here.\n\nWhat your work needs to show:\n\n- I can plan a business within its industry and market (required)\n- I can project my business's costs and profit responsibly\n- I can create a profile of my target customer\n\nYou can also show:\n\n- I can come up with a business idea that solves a real problem\n- I can complete a business plan section by section on my own\n- I can present my plan professionally as a final exam\n- I can revise my plan from my teacher's comments\n- I can use a spreadsheet to build financial projections\n- I can use documents and slides tools to format and present a plan\n- I can calculate start-up costs, operating costs, cost per unit and profit\n- I can present my business professionally\n- I can describe how my business is organized and managed\n- I can identify the skills my workers need\n- I can identify the technology my business depends on\n- I can identify a labor issue my business will need to manage\n- I can explain how my business could affect its community\n- I can explain how my business will handle a health, safety or environmental issue\n- I can plan each element of the promotional mix for my business\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-23 Examine aspects of planning within an industry/organization.\n    Evidence can include (examples, not all required):\n    * development of vision and mission statements\n    * setting of performance goals and objectives\n    * review of previous performance (e.g., productivity, profit)\n    * evaluation of current assets\n    * formulation of strategic and operational plans\n    * use of planning tools (e.g., market research, budget analysis, decision-making models, competitive analyses)\n    * determination of human, natural, technology, and capital resource needs\n    * forecasting of trends\n    * anticipation of changes in the business climate (e.g., economic factors, laws, regulations, taxes)\n    * anticipation of and compensation for organizational and industry risk\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- 8110-25 Examine aspects of financial responsibility within an industry/organization.\n    Evidence can include (examples, not all required):\n    * accounting processes\n    * financial decision-making processes, including budget development\n    * methods of acquiring capital\n    * management of financial operations, including payroll, transactions, records, and reports\n- 8110-73 Create a customer profile.\n    Evidence can include (examples, not all required):\n    * age\n    * income level\n    * ethnic background\n    * occupation\n    * attitudes\n    * lifestyle\n    * geographic residence\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- 8110-1 Demonstrate creativity and innovation.\n- 8110-3 Demonstrate initiative and self-direction.\n- 8110-12 Demonstrate career- and life-management skills.\n- 8110-13 Demonstrate continuous learning and adaptability.\n- 8110-17 Maintain working knowledge of current information-technology (IT) systems.\n- 8110-18 Demonstrate proficiency with technologies, tools, and machines common to a specific occupation.\n- 8110-19 Apply mathematical skills to job-specific tasks.\n- 8110-20 Demonstrate professionalism.\n- 8110-24 Examine aspects of management within an industry/organization.\n- 8110-26 Examine technical and production skills required of workers within an industry/organization.\n- 8110-27 Examine principles of technology that underlie an industry/organization.\n- 8110-28 Examine labor issues related to an industry/organization.\n- 8110-29 Examine community issues related to an industry/organization.\n- 8110-30 Examine health, safety, and environmental issues related to an industry/organization.\n- 8110-71 Identify the major types of promotion and the benefits of each.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (business plan, market analysis, competitor, customer profile, competitive advantage, product line, promotional mix, start-up costs, operating costs, cost per unit, profit, organization structure, executive summary). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required.",
+    "partKeys": [
+      "8110-the-business-plan-P1",
+      "8110-the-business-plan-P2",
+      "8110-the-business-plan-P3",
+      "8110-the-business-plan-P4",
+      "8110-the-business-plan-P5",
+      "8110-the-business-plan-P6",
+      "8110-the-business-plan-P7"
+    ]
+  },
   "8175-L01": {
     "key": "8175-L01",
     "code": "8175",
@@ -5935,7 +9068,34 @@ const LESSON_ASSIGNMENTS = {
 
 // Each course's lessons in teaching order: LessonSchedule is seeded in this order.
 const LESSON_ORDER = {
-  "8110": [],
+  "8110": [
+    "8110-value-is-personal",
+    "8110-fix-these-slides",
+    "8110-functions-of-marketing",
+    "8110-the-failure-presentation",
+    "8110-deca-leadership-and-digital-safety",
+    "8110-economics-basics",
+    "8110-boycott-case-studies",
+    "8110-company-valuation-journal",
+    "8110-whats-in-a-name",
+    "8110-product-development-and-the-mousetrap",
+    "8110-the-taste-test",
+    "8110-the-revolutionary-product",
+    "8110-channel-it",
+    "8110-anatomy-of-an-ad",
+    "8110-the-promotional-mix",
+    "8110-the-media-plan",
+    "8110-bhm-entrepreneur",
+    "8110-selling-and-the-elevator-pitch",
+    "8110-customer-service-and-payment",
+    "8110-pricing-strategy-scavenger-hunt",
+    "8110-workplace-communication-and-etiquette",
+    "8110-phone-conferencing-and-business-writing",
+    "8110-personality-trading-cards",
+    "8110-dream-job-resume-and-cover-letter",
+    "8110-interview-skills",
+    "8110-the-business-plan"
+  ],
   "8175": [
     "8175-L01",
     "8175-L02",
@@ -6012,6 +9172,3906 @@ const LESSON_ORDER = {
 // A lesson split into parts (PARTS.json): its parts in order, each an assignment of its
 // own ("<lesson>-P2", ConfigID "CAS-<LESSON>-P2"), unlocked when the one before is passed.
 const LESSON_PARTS = {
+  "8110-value-is-personal": [
+    {
+      "key": "8110-value-is-personal-P1",
+      "code": "8110",
+      "lessonId": "VALUE-IS-PERSONAL-P1",
+      "unitName": "Value Is Personal: Features, Benefits and Utility — Part 1: Features and Benefits",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "You say what makes one product a good and the other a service, and give three features of each with the benefit each one gives you.",
+      "warmupAnchor": "Think of something you own that a friend wouldn't want, or something they love that you wouldn't buy. Why is it worth more to one of you than the other?",
+      "vocabulary": "feature, benefit, good, service, value",
+      "competencyIds": [
+        "8110-63",
+        "8110-2"
+      ],
+      "approved": true,
+      "source": "lessons/8110/value-is-personal.md",
+      "partOf": "8110-value-is-personal",
+      "part": 1,
+      "partCount": 3,
+      "partTitle": "Features and Benefits",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Assignment: Value Is Personal — Part 1 of 3: Features and Benefits\n\nComplete all parts below in your CAS document.\n\nBackground:\n\nA **feature** is a fact about a product: what it has or does. A **benefit** is what that feature does for the customer. A water bottle's double wall is a feature; cold water at the end of practice is the benefit. Because customers want different things, the same product can be worth a lot to one person and little to another: value is personal.\n\nProducts are **goods** (things you can touch, like shoes) or **services** (activities done for you, like a haircut). Either way, businesses add value through five **economic utilities**: **form** (making the product into something useful), **place** (getting it where you are), **time** (having it when you want it), **possession** (making it easy to own, such as payment options) and **information** (telling you what it is and how to use it).\n\n**Marketing** is all the activity that creates that value and brings buyers and sellers together. Businesses once made what they could and then pushed it on buyers; over time, the ones that succeeded learned to start with what customers want. That idea, satisfying customers' needs and wants while earning a profit, is the **marketing concept**. It helps customers (better products, more choice, fair prices through competition), the business (loyal customers, profit) and the economy (jobs and new products).\n\nKey Terms:\n\n- **Feature:** A fact about a product: what it has or does.\n- **Benefit:** What a feature does for the customer.\n- **Good:** A product you can touch and own.\n- **Service:** An activity or task done for a customer.\n- **Economic utility:** Value a business adds to a product: form, place, time, possession or information.\n- **Marketing concept:** Satisfying customers' needs and wants while earning a profit.\n\nYour Task:\n\nPart 1: Features and Benefits. Choose one good you own and one service you used this month, and say what makes one a good and the other a service. For each, list three features and the benefit each feature gives you. Then name a different kind of customer and explain which benefit would matter most to them, and why value depends on who is buying.\n\nUse these terms accurately: feature, benefit, good, service, value.\n\nWhat your work needs to show:\n\n- You say what makes one product a good and the other a service, and give three features of each with the benefit each one gives you (required)\n\nYou can also show:\n\n- You name a different kind of customer and explain why the benefit that matters most to them shows value depends on who is buying",
+      "milestones": [
+        "8110-63 Distinguish between a good and a service.",
+        "Uses the lesson vocabulary accurately: feature, benefit, good, service, value.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-63",
+        "",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [
+        "8110-2"
+      ],
+      "objectives": {
+        "8110-63": "You say what makes one product a good and the other a service, and give three features of each with the benefit each one gives you.",
+        "8110-2": "You name a different kind of customer and explain why the benefit that matters most to them shows value depends on who is buying."
+      },
+      "definitionOfDone": "ASSIGNMENT: Value Is Personal: Features, Benefits and Utility — Part 1: Features and Benefits\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-63\n\nTHE TASK (what the student was asked to do)\nAssignment: Value Is Personal — Part 1 of 3: Features and Benefits\n\nComplete all parts below in your CAS document.\n\nBackground:\n\nA **feature** is a fact about a product: what it has or does. A **benefit** is what that feature does for the customer. A water bottle's double wall is a feature; cold water at the end of practice is the benefit. Because customers want different things, the same product can be worth a lot to one person and little to another: value is personal.\n\nProducts are **goods** (things you can touch, like shoes) or **services** (activities done for you, like a haircut). Either way, businesses add value through five **economic utilities**: **form** (making the product into something useful), **place** (getting it where you are), **time** (having it when you want it), **possession** (making it easy to own, such as payment options) and **information** (telling you what it is and how to use it).\n\n**Marketing** is all the activity that creates that value and brings buyers and sellers together. Businesses once made what they could and then pushed it on buyers; over time, the ones that succeeded learned to start with what customers want. That idea, satisfying customers' needs and wants while earning a profit, is the **marketing concept**. It helps customers (better products, more choice, fair prices through competition), the business (loyal customers, profit) and the economy (jobs and new products).\n\nKey Terms:\n\n- **Feature:** A fact about a product: what it has or does.\n- **Benefit:** What a feature does for the customer.\n- **Good:** A product you can touch and own.\n- **Service:** An activity or task done for a customer.\n- **Economic utility:** Value a business adds to a product: form, place, time, possession or information.\n- **Marketing concept:** Satisfying customers' needs and wants while earning a profit.\n\nYour Task:\n\nPart 1: Features and Benefits. Choose one good you own and one service you used this month, and say what makes one a good and the other a service. For each, list three features and the benefit each feature gives you. Then name a different kind of customer and explain which benefit would matter most to them, and why value depends on who is buying.\n\nUse these terms accurately: feature, benefit, good, service, value.\n\nWhat your work needs to show:\n\n- You say what makes one product a good and the other a service, and give three features of each with the benefit each one gives you (required)\n\nYou can also show:\n\n- You name a different kind of customer and explain why the benefit that matters most to them shows value depends on who is buying\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-63 Distinguish between a good and a service.\n    Evidence can include (examples, not all required):\n    * Goods are tangible (physical) products that people buy to satisfy their wants and/or needs\n    * Services are activities or actions (intangible) that people buy to satisfy their wants and/or needs\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- None for this assignment.\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- 8110-2 Demonstrate critical thinking and problem solving.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (feature, benefit, good, service, value). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    },
+    {
+      "key": "8110-value-is-personal-P2",
+      "code": "8110",
+      "lessonId": "VALUE-IS-PERSONAL-P2",
+      "unitName": "Value Is Personal: Features, Benefits and Utility — Part 2: Name That Utility",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "For your good, you explain how a business added each of the five utilities (form, place, time, possession, information), each one specific to that product.",
+      "warmupAnchor": "Think of something you own that a friend wouldn't want, or something they love that you wouldn't buy. Why is it worth more to one of you than the other?",
+      "vocabulary": "economic utility, form utility, place utility, time utility, possession utility, information utility",
+      "competencyIds": [
+        "8110-66"
+      ],
+      "approved": true,
+      "source": "lessons/8110/value-is-personal.md",
+      "partOf": "8110-value-is-personal",
+      "part": 2,
+      "partCount": 3,
+      "partTitle": "Name That Utility",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Assignment: Value Is Personal — Part 2 of 3: Name That Utility\n\nComplete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 2: Name That Utility. For the good from Part 1, explain how a business added each of the five utilities: form, place, time, possession and information. Each one should be about your product, not a definition.\n\nUse these terms accurately: economic utility, form utility, place utility, time utility, possession utility, information utility.\n\nWhat your work needs to show:\n\n- For your good, you explain how a business added each of the five utilities (form, place, time, possession, information), each one specific to that product (required)",
+      "milestones": [
+        "8110-66 Identify types of product utility.",
+        "Uses the lesson vocabulary accurately: economic utility, form utility, place utility, time utility, possession utility, information utility.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-66",
+        "",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [],
+      "objectives": {
+        "8110-66": "For your good, you explain how a business added each of the five utilities (form, place, time, possession, information), each one specific to that product."
+      },
+      "definitionOfDone": "ASSIGNMENT: Value Is Personal: Features, Benefits and Utility — Part 2: Name That Utility\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-66\n\nTHE TASK (what the student was asked to do)\nAssignment: Value Is Personal — Part 2 of 3: Name That Utility\n\nComplete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 2: Name That Utility. For the good from Part 1, explain how a business added each of the five utilities: form, place, time, possession and information. Each one should be about your product, not a definition.\n\nUse these terms accurately: economic utility, form utility, place utility, time utility, possession utility, information utility.\n\nWhat your work needs to show:\n\n- For your good, you explain how a business added each of the five utilities (form, place, time, possession, information), each one specific to that product (required)\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-66 Identify types of product utility.\n    Evidence can include (examples, not all required):\n    * Form\n    * Time\n    * Place\n    * Possession\n    * Information\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- None for this assignment.\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- None for this assignment.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (economic utility, form utility, place utility, time utility, possession utility, information utility). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    },
+    {
+      "key": "8110-value-is-personal-P3",
+      "code": "8110",
+      "lessonId": "VALUE-IS-PERSONAL-P3",
+      "unitName": "Value Is Personal: Features, Benefits and Utility — Part 3: Marketing Creates Value",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "You define marketing in your own words as creating value for customers.",
+      "warmupAnchor": "Think of something you own that a friend wouldn't want, or something they love that you wouldn't buy. Why is it worth more to one of you than the other?",
+      "vocabulary": "marketing, marketing concept",
+      "competencyIds": [
+        "8110-39",
+        "8110-47",
+        "8110-11",
+        "8110-41",
+        "8110-42",
+        "8110-48",
+        "8110-65"
+      ],
+      "approved": true,
+      "source": "lessons/8110/value-is-personal.md",
+      "partOf": "8110-value-is-personal",
+      "part": 3,
+      "partCount": 3,
+      "partTitle": "Marketing Creates Value",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Assignment: Value Is Personal — Part 3 of 3: Marketing Creates Value\n\nComplete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 3: Marketing Creates Value. In 5–6 sentences, define marketing in your own words, explain the marketing concept, say how businesses came to put the customer first, and give one way marketing helps customers, one way it helps the business, and one way it helps the economy.\n\nUse these terms accurately: marketing, marketing concept.\n\nWhat your work needs to show:\n\n- You define marketing in your own words as creating value for customers (required)\n- You explain the marketing concept: satisfying customers' needs and wants while earning a profit\n\nYou can also show:\n\n- Your examples connect one business's choices to customers and the economy\n- You give one way marketing helps customers\n- You give one way marketing helps the business itself\n- You say how businesses came to put the customer first\n- You give one way marketing helps the economy",
+      "milestones": [
+        "8110-39 Define marketing.",
+        "8110-47 Explain the marketing concept.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-39",
+        "8110-47",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [
+        "8110-11",
+        "8110-41",
+        "8110-42",
+        "8110-48",
+        "8110-65"
+      ],
+      "objectives": {
+        "8110-39": "You define marketing in your own words as creating value for customers.",
+        "8110-47": "You explain the marketing concept: satisfying customers' needs and wants while earning a profit.",
+        "8110-11": "Your examples connect one business's choices to customers and the economy.",
+        "8110-41": "You give one way marketing helps customers.",
+        "8110-42": "You give one way marketing helps the business itself.",
+        "8110-48": "You say how businesses came to put the customer first.",
+        "8110-65": "You give one way marketing helps the economy."
+      },
+      "definitionOfDone": "ASSIGNMENT: Value Is Personal: Features, Benefits and Utility — Part 3: Marketing Creates Value\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-39, 8110-47\n\nTHE TASK (what the student was asked to do)\nAssignment: Value Is Personal — Part 3 of 3: Marketing Creates Value\n\nComplete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 3: Marketing Creates Value. In 5–6 sentences, define marketing in your own words, explain the marketing concept, say how businesses came to put the customer first, and give one way marketing helps customers, one way it helps the business, and one way it helps the economy.\n\nUse these terms accurately: marketing, marketing concept.\n\nWhat your work needs to show:\n\n- You define marketing in your own words as creating value for customers (required)\n- You explain the marketing concept: satisfying customers' needs and wants while earning a profit\n\nYou can also show:\n\n- Your examples connect one business's choices to customers and the economy\n- You give one way marketing helps customers\n- You give one way marketing helps the business itself\n- You say how businesses came to put the customer first\n- You give one way marketing helps the economy\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-39 Define marketing.\n    Evidence can include (examples, not all required):\n    * Definition should emphasize the basic concept that marketing is the process of creating, identifying, and satisfying customers’ needs and wants by developing, promoting, and distributing products/services profitably\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- 8110-47 Explain the marketing concept.\n    Evidence can include (examples, not all required):\n    * Explanation should emphasize the basic concept that businesses must satisfy customers’ needs and wants to make a profit\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- 8110-11 Demonstrate big-picture thinking.\n- 8110-41 Explain marketing as a public service.\n- 8110-42 Explain marketing as a service to an organization.\n- 8110-48 Explain the historical development that led to the adoption of the marketing concept.\n- 8110-65 Explain the economic benefits of marketing.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (marketing, marketing concept). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    }
+  ],
+  "8110-fix-these-slides": [
+    {
+      "key": "8110-fix-these-slides-P1",
+      "code": "8110",
+      "lessonId": "FIX-THESE-SLIDES-P1",
+      "unitName": "Fix These Slides: Presenting with Purpose — Part 1: Find the Problems",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "For each slide, you name its problems and explain why each one makes the slide harder to follow.",
+      "warmupAnchor": "Think of the worst slide you have ever had to look at in class. What made it hard to follow?",
+      "vocabulary": "slide design, contrast, font, visual hierarchy",
+      "competencyIds": [
+        "8110-21",
+        "8110-3"
+      ],
+      "approved": true,
+      "source": "lessons/8110/fix-these-slides.md",
+      "partOf": "8110-fix-these-slides",
+      "part": 1,
+      "partCount": 3,
+      "partTitle": "Find the Problems",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Assignment: Fix These Slides — Part 1 of 3: Find the Problems\n\nMake a copy of the \"Fix These Slides\" deck your teacher shares. Every slide has problems a viewer would notice. Complete all parts below in your CAS document.\n\nBackground:\n\nSlides are there to help the audience follow the speaker, not to hold everything the speaker says. A slide works when it has one main idea, a clear title, a few words in a large readable font, colors with strong contrast (dark text on a light background, or the reverse) and images that explain something. It fails when it is crowded with text, hard to read, full of animations or images that distract, or has spelling errors.\n\nThe detail belongs in what you say. **Speaker notes** are the area under each slide where a presenter writes what to say: two or three sentences that add an example or explanation the slide doesn't show. Reading the slide aloud word for word loses an audience fast.\n\nKey Terms:\n\n- **Contrast:** The difference between text and background colors that makes text easy to read.\n- **Speaker notes:** The space under a slide for what the presenter will say.\n- **Visual hierarchy:** Arranging a slide so the most important thing is seen first.\n- **Audience:** The people a presentation is for.\n\nYour Task:\n\nPart 1: Find the Problems. For each slide, list the problems you see (for example, too much text, hard-to-read colors, distracting images or animation, a missing title, spelling errors) and say why each one makes the slide harder to follow.\n\nUse these terms accurately: slide design, contrast, font, visual hierarchy.\n\nWhat your work needs to show:\n\n- For each slide, you name its problems and explain why each one makes the slide harder to follow (required)\n\nYou can also show:\n\n- You work through every slide in the deck",
+      "milestones": [
+        "8110-21 Demonstrate reading and writing skills.",
+        "Uses the lesson vocabulary accurately: slide design, contrast, font, visual hierarchy.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-21",
+        "",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [
+        "8110-3"
+      ],
+      "objectives": {
+        "8110-21": "For each slide, you name its problems and explain why each one makes the slide harder to follow.",
+        "8110-3": "You work through every slide in the deck."
+      },
+      "definitionOfDone": "ASSIGNMENT: Fix These Slides: Presenting with Purpose — Part 1: Find the Problems\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-21\n\nTHE TASK (what the student was asked to do)\nAssignment: Fix These Slides — Part 1 of 3: Find the Problems\n\nMake a copy of the \"Fix These Slides\" deck your teacher shares. Every slide has problems a viewer would notice. Complete all parts below in your CAS document.\n\nBackground:\n\nSlides are there to help the audience follow the speaker, not to hold everything the speaker says. A slide works when it has one main idea, a clear title, a few words in a large readable font, colors with strong contrast (dark text on a light background, or the reverse) and images that explain something. It fails when it is crowded with text, hard to read, full of animations or images that distract, or has spelling errors.\n\nThe detail belongs in what you say. **Speaker notes** are the area under each slide where a presenter writes what to say: two or three sentences that add an example or explanation the slide doesn't show. Reading the slide aloud word for word loses an audience fast.\n\nKey Terms:\n\n- **Contrast:** The difference between text and background colors that makes text easy to read.\n- **Speaker notes:** The space under a slide for what the presenter will say.\n- **Visual hierarchy:** Arranging a slide so the most important thing is seen first.\n- **Audience:** The people a presentation is for.\n\nYour Task:\n\nPart 1: Find the Problems. For each slide, list the problems you see (for example, too much text, hard-to-read colors, distracting images or animation, a missing title, spelling errors) and say why each one makes the slide harder to follow.\n\nUse these terms accurately: slide design, contrast, font, visual hierarchy.\n\nWhat your work needs to show:\n\n- For each slide, you name its problems and explain why each one makes the slide harder to follow (required)\n\nYou can also show:\n\n- You work through every slide in the deck\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-21 Demonstrate reading and writing skills.\n    Evidence can include (examples, not all required):\n    * reading and interpreting workplace documents\n    * effectively writing workplace documents, considering\n    * ability to convey messages with clarity\n    * professional tone, appropriate to audience\n    * grammar\n    * forms and conventions (e.g., formatting documents, using an email signature)\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- None for this assignment.\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- 8110-3 Demonstrate initiative and self-direction.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (slide design, contrast, font, visual hierarchy). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    },
+    {
+      "key": "8110-fix-these-slides-P2",
+      "code": "8110",
+      "lessonId": "FIX-THESE-SLIDES-P2",
+      "unitName": "Fix These Slides: Presenting with Purpose — Part 2: Fix the Deck",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "You fix every slide with the slide tools (fewer words, readable contrast, a clear title, images that explain) and add the link to your fixed deck.",
+      "warmupAnchor": "Think of the worst slide you have ever had to look at in class. What made it hard to follow?",
+      "vocabulary": "slide design, contrast, visual hierarchy",
+      "competencyIds": [
+        "8110-50",
+        "8110-1"
+      ],
+      "approved": true,
+      "source": "lessons/8110/fix-these-slides.md",
+      "partOf": "8110-fix-these-slides",
+      "part": 2,
+      "partCount": 3,
+      "partTitle": "Fix the Deck",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Assignment: Fix These Slides — Part 2 of 3: Fix the Deck\n\nMake a copy of the \"Fix These Slides\" deck your teacher shares. Every slide has problems a viewer would notice. Complete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 2: Fix the Deck. Edit every slide in your copy to fix the problems you found: fewer words, readable contrast, a clear title, images that explain. Add the link to your fixed deck here.\n\nUse these terms accurately: slide design, contrast, visual hierarchy.\n\nWhat your work needs to show:\n\n- You fix every slide with the slide tools (fewer words, readable contrast, a clear title, images that explain) and add the link to your fixed deck (required)\n\nYou can also show:\n\n- At least one fix is your own idea rather than simply deleting content",
+      "milestones": [
+        "8110-50 Use technology to perform marketing tasks.",
+        "Uses the lesson vocabulary accurately: slide design, contrast, visual hierarchy.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-50",
+        "",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [
+        "8110-1"
+      ],
+      "objectives": {
+        "8110-50": "You fix every slide with the slide tools (fewer words, readable contrast, a clear title, images that explain) and add the link to your fixed deck.",
+        "8110-1": "At least one fix is your own idea rather than simply deleting content."
+      },
+      "definitionOfDone": "ASSIGNMENT: Fix These Slides: Presenting with Purpose — Part 2: Fix the Deck\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-50\n\nTHE TASK (what the student was asked to do)\nAssignment: Fix These Slides — Part 2 of 3: Fix the Deck\n\nMake a copy of the \"Fix These Slides\" deck your teacher shares. Every slide has problems a viewer would notice. Complete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 2: Fix the Deck. Edit every slide in your copy to fix the problems you found: fewer words, readable contrast, a clear title, images that explain. Add the link to your fixed deck here.\n\nUse these terms accurately: slide design, contrast, visual hierarchy.\n\nWhat your work needs to show:\n\n- You fix every slide with the slide tools (fewer words, readable contrast, a clear title, images that explain) and add the link to your fixed deck (required)\n\nYou can also show:\n\n- At least one fix is your own idea rather than simply deleting content\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-50 Use technology to perform marketing tasks.\n    Evidence can include (examples, not all required):\n    * Presentation software\n    * Spreadsheet software\n    * Database software\n    * Word processing software\n    * Simulations\n    * Graphics and design programs\n    * Desktop publishing software\n    * Web publishing software\n    * Bundled and independent software\n    * Photo and video editing tools\n    * Social media\n    * Other online tools\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- None for this assignment.\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- 8110-1 Demonstrate creativity and innovation.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (slide design, contrast, visual hierarchy). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    },
+    {
+      "key": "8110-fix-these-slides-P3",
+      "code": "8110",
+      "lessonId": "FIX-THESE-SLIDES-P3",
+      "unitName": "Fix These Slides: Presenting with Purpose — Part 3: Say It, Don't Read It",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "You present one slide to a partner in under a minute and write one thing your partner said worked.",
+      "warmupAnchor": "Think of the worst slide you have ever had to look at in class. What made it hard to follow?",
+      "vocabulary": "speaker notes, audience, presentation",
+      "competencyIds": [
+        "8110-7",
+        "8110-21"
+      ],
+      "approved": true,
+      "source": "lessons/8110/fix-these-slides.md",
+      "partOf": "8110-fix-these-slides",
+      "part": 3,
+      "partCount": 3,
+      "partTitle": "Say It, Don't Read It",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Assignment: Fix These Slides — Part 3 of 3: Say It, Don't Read It\n\nMake a copy of the \"Fix These Slides\" deck your teacher shares. Every slide has problems a viewer would notice. Complete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 3: Say It, Don't Read It. In the speaker notes of each slide, write two or three sentences you would say that add to the slide instead of reading it. Then present one slide to a partner in under a minute, and write one thing your partner said worked.\n\nUse these terms accurately: speaker notes, audience, presentation.\n\nWhat your work needs to show:\n\n- You present one slide to a partner in under a minute and write one thing your partner said worked (required)\n- Each slide's speaker notes have two or three sentences that add to the slide instead of repeating it",
+      "milestones": [
+        "8110-7 Demonstrate listening and speaking skills.",
+        "8110-21 Demonstrate reading and writing skills.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-7",
+        "8110-21",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [],
+      "objectives": {
+        "8110-7": "You present one slide to a partner in under a minute and write one thing your partner said worked.",
+        "8110-21": "Each slide's speaker notes have two or three sentences that add to the slide instead of repeating it."
+      },
+      "definitionOfDone": "ASSIGNMENT: Fix These Slides: Presenting with Purpose — Part 3: Say It, Don't Read It\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-7, 8110-21\n\nTHE TASK (what the student was asked to do)\nAssignment: Fix These Slides — Part 3 of 3: Say It, Don't Read It\n\nMake a copy of the \"Fix These Slides\" deck your teacher shares. Every slide has problems a viewer would notice. Complete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 3: Say It, Don't Read It. In the speaker notes of each slide, write two or three sentences you would say that add to the slide instead of reading it. Then present one slide to a partner in under a minute, and write one thing your partner said worked.\n\nUse these terms accurately: speaker notes, audience, presentation.\n\nWhat your work needs to show:\n\n- You present one slide to a partner in under a minute and write one thing your partner said worked (required)\n- Each slide's speaker notes have two or three sentences that add to the slide instead of repeating it\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-7 Demonstrate listening and speaking skills.\n    Evidence can include (examples, not all required):\n    * defining nonverbal cues\n    * employing active listening techniques (e.g., asking clarifying questions, paraphrasing what was said)\n    * exhibiting public speaking skills (e.g., making presentations)\n    * articulating ideas in a manner appropriate to the setting and audience (e.g., considering the chosen communication method and audience’s level of knowledge)\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- 8110-21 Demonstrate reading and writing skills.\n    Evidence can include (examples, not all required):\n    * reading and interpreting workplace documents\n    * effectively writing workplace documents, considering\n    * ability to convey messages with clarity\n    * professional tone, appropriate to audience\n    * grammar\n    * forms and conventions (e.g., formatting documents, using an email signature)\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- None for this assignment.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (speaker notes, audience, presentation). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    }
+  ],
+  "8110-functions-of-marketing": [
+    {
+      "key": "8110-functions-of-marketing-P1",
+      "code": "8110",
+      "lessonId": "FUNCTIONS-OF-MARKETING-P1",
+      "unitName": "The Seven Functions of Marketing — Part 1: Spot the Functions",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "For each of the seven functions, you name it and quote or describe the part of Maya's case where it happens.",
+      "warmupAnchor": "Pick something you bought recently. Name three things a business had to do before it reached your hands, and say why each one mattered.",
+      "vocabulary": "marketing functions, marketing-information management, product/service management, pricing, financing, distribution, promotion, selling",
+      "competencyIds": [
+        "8110-44",
+        "8110-10"
+      ],
+      "approved": true,
+      "source": "lessons/8110/functions-of-marketing.md",
+      "partOf": "8110-functions-of-marketing",
+      "part": 1,
+      "partCount": 3,
+      "partTitle": "Spot the Functions",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Assignment: The Seven Functions of Marketing — Part 1 of 3: Spot the Functions\n\nRead Maya's Mighty Lunchbox in the Background, then complete all parts below in your CAS document.\n\nBackground:\n\nEverything a business does to get a product from an idea to a satisfied customer falls into seven **functions of marketing**:\n\n- **Marketing-information management:** gathering and using information about customers, competitors and the market.\n- **Product/service management:** designing, developing and improving products.\n- **Pricing:** deciding what to charge so customers will buy and the business makes a profit.\n- **Financing:** getting the money to run the business, and helping customers pay.\n- **Distribution:** moving products to where customers can buy them.\n- **Promotion:** telling and persuading customers about the product.\n- **Selling:** helping a customer make the purchase.\n\nThe functions feed the **marketing mix**, the four Ps: product, price, place (distribution) and promotion. They depend on each other: a great product sells nothing if no one hears about it, and a great ad fails if the store has none in stock.\n\nMaya's Mighty Lunchbox (a case study): Maya Torres noticed her little brother's lunch was always warm by noon. She surveyed 120 parents and students at three schools and learned most wanted a lunchbox that kept food cold for six hours and had separate sections. She designed a leak-proof, insulated box with three compartments and tested five versions with families before choosing one. Each box cost $9 to make, and comparing similar lunchboxes, she set a wholesale price of $14 and a suggested store price of $24. To buy the molds for the first 5,000 boxes, Maya took out a small-business loan and offered stores 30 days to pay. A shipping company carried the boxes to a regional warehouse, which sent them to 40 stores before back-to-school. Maya ran short social media videos showing ice still frozen at lunchtime, and stores set up a display by the backpacks. At one store, an employee showed a parent how the compartments kept the sandwich dry and suggested a matching ice pack, and the parent bought both.\n\nKey Terms:\n\n- **Marketing functions:** The seven activities that move a product from idea to customer.\n- **Marketing mix:** The four Ps: product, price, place and promotion.\n- **Marketing-information management:** Gathering and using information to make marketing decisions.\n- **Financing:** Getting money to run the business and helping customers pay.\n- **Distribution:** Moving products to where customers can buy them.\n\nYour Task:\n\nPart 1: Spot the Functions. For each of the seven functions of marketing, name it and quote or describe the part of Maya's case where it happens.\n\nUse these terms accurately: marketing functions, marketing-information management, product/service management, pricing, financing, distribution, promotion, selling.\n\nWhat your work needs to show:\n\n- For each of the seven functions, you name it and quote or describe the part of Maya's case where it happens (required)\n\nYou can also show:\n\n- You add at least one example you found with your partner",
+      "milestones": [
+        "8110-44 Identify marketing functions and their importance.",
+        "Uses the lesson vocabulary accurately: marketing functions, marketing-information management, product/service management, pricing, financing, distribution, promotion, selling.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-44",
+        "",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [
+        "8110-10"
+      ],
+      "objectives": {
+        "8110-44": "For each of the seven functions, you name it and quote or describe the part of Maya's case where it happens.",
+        "8110-10": "You add at least one example you found with your partner."
+      },
+      "definitionOfDone": "ASSIGNMENT: The Seven Functions of Marketing — Part 1: Spot the Functions\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-44\n\nTHE TASK (what the student was asked to do)\nAssignment: The Seven Functions of Marketing — Part 1 of 3: Spot the Functions\n\nRead Maya's Mighty Lunchbox in the Background, then complete all parts below in your CAS document.\n\nBackground:\n\nEverything a business does to get a product from an idea to a satisfied customer falls into seven **functions of marketing**:\n\n- **Marketing-information management:** gathering and using information about customers, competitors and the market.\n- **Product/service management:** designing, developing and improving products.\n- **Pricing:** deciding what to charge so customers will buy and the business makes a profit.\n- **Financing:** getting the money to run the business, and helping customers pay.\n- **Distribution:** moving products to where customers can buy them.\n- **Promotion:** telling and persuading customers about the product.\n- **Selling:** helping a customer make the purchase.\n\nThe functions feed the **marketing mix**, the four Ps: product, price, place (distribution) and promotion. They depend on each other: a great product sells nothing if no one hears about it, and a great ad fails if the store has none in stock.\n\nMaya's Mighty Lunchbox (a case study): Maya Torres noticed her little brother's lunch was always warm by noon. She surveyed 120 parents and students at three schools and learned most wanted a lunchbox that kept food cold for six hours and had separate sections. She designed a leak-proof, insulated box with three compartments and tested five versions with families before choosing one. Each box cost $9 to make, and comparing similar lunchboxes, she set a wholesale price of $14 and a suggested store price of $24. To buy the molds for the first 5,000 boxes, Maya took out a small-business loan and offered stores 30 days to pay. A shipping company carried the boxes to a regional warehouse, which sent them to 40 stores before back-to-school. Maya ran short social media videos showing ice still frozen at lunchtime, and stores set up a display by the backpacks. At one store, an employee showed a parent how the compartments kept the sandwich dry and suggested a matching ice pack, and the parent bought both.\n\nKey Terms:\n\n- **Marketing functions:** The seven activities that move a product from idea to customer.\n- **Marketing mix:** The four Ps: product, price, place and promotion.\n- **Marketing-information management:** Gathering and using information to make marketing decisions.\n- **Financing:** Getting money to run the business and helping customers pay.\n- **Distribution:** Moving products to where customers can buy them.\n\nYour Task:\n\nPart 1: Spot the Functions. For each of the seven functions of marketing, name it and quote or describe the part of Maya's case where it happens.\n\nUse these terms accurately: marketing functions, marketing-information management, product/service management, pricing, financing, distribution, promotion, selling.\n\nWhat your work needs to show:\n\n- For each of the seven functions, you name it and quote or describe the part of Maya's case where it happens (required)\n\nYou can also show:\n\n- You add at least one example you found with your partner\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-44 Identify marketing functions and their importance.\n    Evidence can include (examples, not all required):\n    * distribution (channel management)\n    * marketing information management\n    * market planning\n    * pricing\n    * selling\n    * promotion\n    * product/service management\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- None for this assignment.\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- 8110-10 Collaborate with team members.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (marketing functions, marketing-information management, product/service management, pricing, financing, distribution, promotion, selling). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    },
+    {
+      "key": "8110-functions-of-marketing-P2",
+      "code": "8110",
+      "lessonId": "FUNCTIONS-OF-MARKETING-P2",
+      "unitName": "The Seven Functions of Marketing — Part 2: The Four Ps",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "You sort Maya's decisions into product, price, place and promotion, and name the function or functions behind each P.",
+      "warmupAnchor": "Pick something you bought recently. Name three things a business had to do before it reached your hands, and say why each one mattered.",
+      "vocabulary": "marketing mix, product, price, place, promotion",
+      "competencyIds": [
+        "8110-43"
+      ],
+      "approved": true,
+      "source": "lessons/8110/functions-of-marketing.md",
+      "partOf": "8110-functions-of-marketing",
+      "part": 2,
+      "partCount": 3,
+      "partTitle": "The Four Ps",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Assignment: The Seven Functions of Marketing — Part 2 of 3: The Four Ps\n\nRead Maya's Mighty Lunchbox in the Background, then complete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 2: The Four Ps. Sort Maya's decisions into product, price, place and promotion, and for each P name the function or functions that fed it.\n\nUse these terms accurately: marketing mix, product, price, place, promotion.\n\nWhat your work needs to show:\n\n- You sort Maya's decisions into product, price, place and promotion, and name the function or functions behind each P (required)",
+      "milestones": [
+        "8110-43 Identify components of the marketing mix.",
+        "Uses the lesson vocabulary accurately: marketing mix, product, price, place, promotion.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-43",
+        "",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [],
+      "objectives": {
+        "8110-43": "You sort Maya's decisions into product, price, place and promotion, and name the function or functions behind each P."
+      },
+      "definitionOfDone": "ASSIGNMENT: The Seven Functions of Marketing — Part 2: The Four Ps\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-43\n\nTHE TASK (what the student was asked to do)\nAssignment: The Seven Functions of Marketing — Part 2 of 3: The Four Ps\n\nRead Maya's Mighty Lunchbox in the Background, then complete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 2: The Four Ps. Sort Maya's decisions into product, price, place and promotion, and for each P name the function or functions that fed it.\n\nUse these terms accurately: marketing mix, product, price, place, promotion.\n\nWhat your work needs to show:\n\n- You sort Maya's decisions into product, price, place and promotion, and name the function or functions behind each P (required)\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-43 Identify components of the marketing mix.\n    Evidence can include (examples, not all required):\n    * Product\n    * Price\n    * Place\n    * Promotion\n    * People\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- None for this assignment.\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- None for this assignment.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (marketing mix, product, price, place, promotion). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    },
+    {
+      "key": "8110-functions-of-marketing-P3",
+      "code": "8110",
+      "lessonId": "FUNCTIONS-OF-MARKETING-P3",
+      "unitName": "The Seven Functions of Marketing — Part 3: What If One Failed?",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "You explain how skipping one function would have affected at least two of the others.",
+      "warmupAnchor": "Pick something you bought recently. Name three things a business had to do before it reached your hands, and say why each one mattered.",
+      "vocabulary": "marketing functions",
+      "competencyIds": [
+        "8110-40",
+        "8110-2"
+      ],
+      "approved": true,
+      "source": "lessons/8110/functions-of-marketing.md",
+      "partOf": "8110-functions-of-marketing",
+      "part": 3,
+      "partCount": 3,
+      "partTitle": "What If One Failed?",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Assignment: The Seven Functions of Marketing — Part 3 of 3: What If One Failed?\n\nRead Maya's Mighty Lunchbox in the Background, then complete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 3: What If One Failed? Choose one function and explain in 3–4 sentences what would have happened to Maya's company if she had skipped it, including how it would have affected at least two of the other functions.\n\nUse these terms accurately: marketing functions.\n\nWhat your work needs to show:\n\n- You explain how skipping one function would have affected at least two of the others (required)\n- You describe a chain of effects on Maya's company in 3–4 sentences, not a single consequence",
+      "milestones": [
+        "8110-40 Identify the components of a marketing process/cycle.",
+        "8110-2 Demonstrate critical thinking and problem solving.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-40",
+        "8110-2",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [],
+      "objectives": {
+        "8110-40": "You explain how skipping one function would have affected at least two of the others.",
+        "8110-2": "You describe a chain of effects on Maya's company in 3–4 sentences, not a single consequence."
+      },
+      "definitionOfDone": "ASSIGNMENT: The Seven Functions of Marketing — Part 3: What If One Failed?\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-40, 8110-2\n\nTHE TASK (what the student was asked to do)\nAssignment: The Seven Functions of Marketing — Part 3 of 3: What If One Failed?\n\nRead Maya's Mighty Lunchbox in the Background, then complete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 3: What If One Failed? Choose one function and explain in 3–4 sentences what would have happened to Maya's company if she had skipped it, including how it would have affected at least two of the other functions.\n\nUse these terms accurately: marketing functions.\n\nWhat your work needs to show:\n\n- You explain how skipping one function would have affected at least two of the others (required)\n- You describe a chain of effects on Maya's company in 3–4 sentences, not a single consequence\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-40 Identify the components of a marketing process/cycle.\n    Evidence can include (examples, not all required):\n    * Engage\n    * Attract/acquire\n    * Convert\n    * Retain/service\n    * Determine the need, satisfy the need\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- 8110-2 Demonstrate critical thinking and problem solving.\n    Evidence can include (examples, not all required):\n    * recognizing and analyzing problems\n    * evaluating potential solutions and resources\n    * using a logical approach to make decisions and solve problems\n    * implementing effective courses of action\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- None for this assignment.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (marketing functions). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    }
+  ],
+  "8110-the-failure-presentation": [
+    {
+      "key": "8110-the-failure-presentation-P1",
+      "code": "8110",
+      "lessonId": "THE-FAILURE-PRESENTATION-P1",
+      "unitName": "The Failure Presentation: When Marketing Goes Wrong — Part 1: Pick and Plan",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "You name the product or campaign, the company and the year, explain in 3–4 sentences what it was for and who it was for, and list at least two sources.",
+      "warmupAnchor": "Think of a product you or your family bought and stopped using, or one you've seen disappear from stores. Why do you think it didn't last?",
+      "vocabulary": "marketing failure, source, checkpoint",
+      "competencyIds": [
+        "8110-3",
+        "8110-14"
+      ],
+      "approved": true,
+      "source": "lessons/8110/the-failure-presentation.md",
+      "partOf": "8110-the-failure-presentation",
+      "part": 1,
+      "partCount": 3,
+      "partTitle": "Pick and Plan",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Project: The Failure Presentation — Part 1 of 3: Pick and Plan\n\nResearch a real product or marketing campaign that failed (not a sports or entertainment product), and build a 5–7 slide presentation. Complete all parts below in your CAS document, and add the link to your slides.\n\nBackground:\n\nEven large, well-funded companies launch products that fail. Studying failures shows how the functions of marketing depend on each other: a product can fail because the company misread what customers wanted (marketing-information management), built the wrong thing (product/service management), priced it wrong (pricing), couldn't get it to stores (distribution) or told the wrong story (promotion). Many failures also come from **trends** and **technology**: a company launches just as customers' habits shift, or a newer technology makes its product unnecessary. Good researchers use more than one source and separate facts from opinions.\n\nKey Terms:\n\n- **Trend:** A general direction in which customers' habits or a market are changing.\n- **Source:** Where information comes from, such as a news article or a company report.\n- **Checkpoint:** A point partway through a project when work is reviewed before it is finished.\n- **Adaptability:** Changing plans when the situation changes.\n\nYour Task:\n\nPart 1: Pick and Plan. Name the product or campaign, the company and the year. In 3–4 sentences, explain what it was supposed to do and who it was for. List at least two sources you will use. Submit your slides by the checkpoint date for feedback.\n\nUse these terms accurately: marketing failure, source, checkpoint.\n\nWhat your work needs to show:\n\n- You name the product or campaign, the company and the year, explain in 3–4 sentences what it was for and who it was for, and list at least two sources (required)\n\nYou can also show:\n\n- You submit your slides by the checkpoint date",
+      "milestones": [
+        "8110-3 Demonstrate initiative and self-direction.",
+        "Uses the lesson vocabulary accurately: marketing failure, source, checkpoint.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-3",
+        "",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [
+        "8110-14"
+      ],
+      "objectives": {
+        "8110-3": "You name the product or campaign, the company and the year, explain in 3–4 sentences what it was for and who it was for, and list at least two sources.",
+        "8110-14": "You submit your slides by the checkpoint date."
+      },
+      "definitionOfDone": "ASSIGNMENT: The Failure Presentation: When Marketing Goes Wrong — Part 1: Pick and Plan\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-3\n\nTHE TASK (what the student was asked to do)\nProject: The Failure Presentation — Part 1 of 3: Pick and Plan\n\nResearch a real product or marketing campaign that failed (not a sports or entertainment product), and build a 5–7 slide presentation. Complete all parts below in your CAS document, and add the link to your slides.\n\nBackground:\n\nEven large, well-funded companies launch products that fail. Studying failures shows how the functions of marketing depend on each other: a product can fail because the company misread what customers wanted (marketing-information management), built the wrong thing (product/service management), priced it wrong (pricing), couldn't get it to stores (distribution) or told the wrong story (promotion). Many failures also come from **trends** and **technology**: a company launches just as customers' habits shift, or a newer technology makes its product unnecessary. Good researchers use more than one source and separate facts from opinions.\n\nKey Terms:\n\n- **Trend:** A general direction in which customers' habits or a market are changing.\n- **Source:** Where information comes from, such as a news article or a company report.\n- **Checkpoint:** A point partway through a project when work is reviewed before it is finished.\n- **Adaptability:** Changing plans when the situation changes.\n\nYour Task:\n\nPart 1: Pick and Plan. Name the product or campaign, the company and the year. In 3–4 sentences, explain what it was supposed to do and who it was for. List at least two sources you will use. Submit your slides by the checkpoint date for feedback.\n\nUse these terms accurately: marketing failure, source, checkpoint.\n\nWhat your work needs to show:\n\n- You name the product or campaign, the company and the year, explain in 3–4 sentences what it was for and who it was for, and list at least two sources (required)\n\nYou can also show:\n\n- You submit your slides by the checkpoint date\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-3 Demonstrate initiative and self-direction.\n    Evidence can include (examples, not all required):\n    * recognizing the importance of proactive, independent decision making\n    * identifying workplace needs\n    * completing tasks with minimal direct supervision\n    * applying solutions\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- None for this assignment.\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- 8110-14 Manage time and resources.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (marketing failure, source, checkpoint). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    },
+    {
+      "key": "8110-the-failure-presentation-P2",
+      "code": "8110",
+      "lessonId": "THE-FAILURE-PRESENTATION-P2",
+      "unitName": "The Failure Presentation: When Marketing Goes Wrong — Part 2: What Went Wrong",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "You explain which one or two marketing functions failed, with evidence from your sources.",
+      "warmupAnchor": "Think of a product you or your family bought and stopped using, or one you've seen disappear from stores. Why do you think it didn't last?",
+      "vocabulary": "trend, technology, evidence",
+      "competencyIds": [
+        "8110-44",
+        "8110-49",
+        "8110-45"
+      ],
+      "approved": true,
+      "source": "lessons/8110/the-failure-presentation.md",
+      "partOf": "8110-the-failure-presentation",
+      "part": 2,
+      "partCount": 3,
+      "partTitle": "What Went Wrong",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Project: The Failure Presentation — Part 2 of 3: What Went Wrong\n\nResearch a real product or marketing campaign that failed (not a sports or entertainment product), and build a 5–7 slide presentation. Complete all parts below in your CAS document, and add the link to your slides.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 2: What Went Wrong. In your slides, explain which one or two marketing functions failed, with evidence from your sources, and say whether a trend or a new technology played a part.\n\nUse these terms accurately: trend, technology, evidence.\n\nWhat your work needs to show:\n\n- You explain which one or two marketing functions failed, with evidence from your sources (required)\n- You say whether a trend played a part, and how\n- You say whether a new technology played a part, and how",
+      "milestones": [
+        "8110-44 Identify marketing functions and their importance.",
+        "8110-49 Identify current marketing trends.",
+        "8110-45 Explain the effects of technology on marketing.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-44",
+        "8110-49",
+        "8110-45",
+        ""
+      ],
+      "tertiaryCompetencyIds": [],
+      "objectives": {
+        "8110-44": "You explain which one or two marketing functions failed, with evidence from your sources.",
+        "8110-49": "You say whether a trend played a part, and how.",
+        "8110-45": "You say whether a new technology played a part, and how."
+      },
+      "definitionOfDone": "ASSIGNMENT: The Failure Presentation: When Marketing Goes Wrong — Part 2: What Went Wrong\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-44, 8110-49, 8110-45\n\nTHE TASK (what the student was asked to do)\nProject: The Failure Presentation — Part 2 of 3: What Went Wrong\n\nResearch a real product or marketing campaign that failed (not a sports or entertainment product), and build a 5–7 slide presentation. Complete all parts below in your CAS document, and add the link to your slides.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 2: What Went Wrong. In your slides, explain which one or two marketing functions failed, with evidence from your sources, and say whether a trend or a new technology played a part.\n\nUse these terms accurately: trend, technology, evidence.\n\nWhat your work needs to show:\n\n- You explain which one or two marketing functions failed, with evidence from your sources (required)\n- You say whether a trend played a part, and how\n- You say whether a new technology played a part, and how\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-44 Identify marketing functions and their importance.\n    Evidence can include (examples, not all required):\n    * distribution (channel management)\n    * marketing information management\n    * market planning\n    * pricing\n    * selling\n    * promotion\n    * product/service management\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- 8110-49 Identify current marketing trends.\n    Evidence can include (examples, not all required):\n    * the definition of trend (i.e., a line of general direction or movement over time)\n    * the speed of changes in trends\n    * cultural issues influencing trends (e.g., technology, globalization of marketing, diverse ethnicities)\n    * current trends in marketing (e.g., social/interactive/mobile marketing, changes in demographics)\n    * the effects these trends may have on a business’s marketing strategy\n    * resources that identify emerging trends (e.g., Adweek, TechCrunch)\n- 8110-45 Explain the effects of technology on marketing.\n    Evidence can include (examples, not all required):\n    * e-commerce (globalization of the marketplace)\n    * consumer advantages (e.g., a wide selection of products and prices, information resources) and disadvantages (e.g., privacy concerns, information overload, identity theft)\n    * business advantages (e.g., a wider customer base) and disadvantages (e.g., the need for ongoing technological expertise, intellectual property rights issues, negative online reviews)\n    * the effects of technology on marketing (e.g., additional avenues for promotion, services, and sales; information about the business and products; mobile; interactive)\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- None for this assignment.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (trend, technology, evidence). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    },
+    {
+      "key": "8110-the-failure-presentation-P3",
+      "code": "8110",
+      "lessonId": "THE-FAILURE-PRESENTATION-P3",
+      "unitName": "The Failure Presentation: When Marketing Goes Wrong — Part 3: The Lesson",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "You explain what the company should have done differently as things changed, and what it did next.",
+      "warmupAnchor": "Think of a product you or your family bought and stopped using, or one you've seen disappear from stores. Why do you think it didn't last?",
+      "vocabulary": "adaptability",
+      "competencyIds": [
+        "8110-13",
+        "8110-2",
+        "8110-7"
+      ],
+      "approved": true,
+      "source": "lessons/8110/the-failure-presentation.md",
+      "partOf": "8110-the-failure-presentation",
+      "part": 3,
+      "partCount": 3,
+      "partTitle": "The Lesson",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Project: The Failure Presentation — Part 3 of 3: The Lesson\n\nResearch a real product or marketing campaign that failed (not a sports or entertainment product), and build a 5–7 slide presentation. Complete all parts below in your CAS document, and add the link to your slides.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 3: The Lesson. Add a slide on what the company should have done differently and what it did next. Write speaker notes for every slide, then present to the class in 2–3 minutes.\n\nUse these terms accurately: adaptability.\n\nWhat your work needs to show:\n\n- You explain what the company should have done differently as things changed, and what it did next (required)\n- Your advice follows from the evidence in Part 2\n\nYou can also show:\n\n- You present in 2–3 minutes with speaker notes for every slide",
+      "milestones": [
+        "8110-13 Demonstrate continuous learning and adaptability.",
+        "8110-2 Demonstrate critical thinking and problem solving.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-13",
+        "8110-2",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [
+        "8110-7"
+      ],
+      "objectives": {
+        "8110-13": "You explain what the company should have done differently as things changed, and what it did next.",
+        "8110-2": "Your advice follows from the evidence in Part 2.",
+        "8110-7": "You present in 2–3 minutes with speaker notes for every slide."
+      },
+      "definitionOfDone": "ASSIGNMENT: The Failure Presentation: When Marketing Goes Wrong — Part 3: The Lesson\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-13, 8110-2\n\nTHE TASK (what the student was asked to do)\nProject: The Failure Presentation — Part 3 of 3: The Lesson\n\nResearch a real product or marketing campaign that failed (not a sports or entertainment product), and build a 5–7 slide presentation. Complete all parts below in your CAS document, and add the link to your slides.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 3: The Lesson. Add a slide on what the company should have done differently and what it did next. Write speaker notes for every slide, then present to the class in 2–3 minutes.\n\nUse these terms accurately: adaptability.\n\nWhat your work needs to show:\n\n- You explain what the company should have done differently as things changed, and what it did next (required)\n- Your advice follows from the evidence in Part 2\n\nYou can also show:\n\n- You present in 2–3 minutes with speaker notes for every slide\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-13 Demonstrate continuous learning and adaptability.\n    Evidence can include (examples, not all required):\n    * describing the importance of continuous learning\n    * identifying resources for continuous learning (e.g., publications, trade organizations, professional networking, workshops/classes)\n    * modifying work performance based on feedback (i.e., being coachable)\n    * acquiring industry-related professional skills and knowledge (e.g., credentials/certifications)\n    * adapting to changing job requirements\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- 8110-2 Demonstrate critical thinking and problem solving.\n    Evidence can include (examples, not all required):\n    * recognizing and analyzing problems\n    * evaluating potential solutions and resources\n    * using a logical approach to make decisions and solve problems\n    * implementing effective courses of action\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- 8110-7 Demonstrate listening and speaking skills.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (adaptability). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    }
+  ],
+  "8110-economics-basics": [
+    {
+      "key": "8110-economics-basics-P1",
+      "code": "8110",
+      "lessonId": "ECONOMICS-BASICS-P1",
+      "unitName": "Economics Basics: Scarcity, Supply and Demand, and Private Enterprise — Part 1: Scarcity and Choices",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "You explain scarcity with an example from your own time or money, and name the opportunity cost of a choice you made this week.",
+      "warmupAnchor": "Name something you wanted this week but didn't get because you ran out of time or money. What did you choose instead?",
+      "vocabulary": "scarcity, opportunity cost",
+      "competencyIds": [
+        "8110-62"
+      ],
+      "approved": true,
+      "source": "lessons/8110/economics-basics.md",
+      "partOf": "8110-economics-basics",
+      "part": 1,
+      "partCount": 3,
+      "partTitle": "Scarcity and Choices",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Assignment: Economics Basics — Part 1 of 3: Scarcity and Choices\n\nComplete all parts below in your CAS document.\n\nBackground:\n\nEvery person and business faces **scarcity**: wants are unlimited, but time, money and materials are not. So every choice gives something up. The best thing you give up is the **opportunity cost** of your choice.\n\nIn a market, **demand** is how much buyers will purchase at each price; buyers want more when the price is lower (the **law of demand**). **Supply** is how much sellers will offer at each price; sellers offer more when the price is higher (the **law of supply**). Where the two meet is the **equilibrium price**. Below it, buyers want more than sellers offer: a **shortage**. Above it, sellers offer more than buyers want: a **surplus**.\n\nIn the United States, businesses work in a **private enterprise** system: people may own businesses (**ownership**), businesses compete for customers (**competition**), owners can keep what they earn (the **profit motive**), and they can lose what they invest (**risk**). **Profit** is what is left from revenue after paying all costs. The whole economy also moves through a **business cycle**: expansion, peak, contraction (or recession) and trough, then expansion again.\n\nThe school store's granola bars, each week:\n\n- At $1: buyers want 300; the store can stock 100.\n- At $2: buyers want 200; the store can stock 200.\n- At $3: buyers want 100; the store can stock 300.\n\nKey Terms:\n\n- **Scarcity:** Having limited resources for unlimited wants.\n- **Opportunity cost:** The best thing given up when making a choice.\n- **Equilibrium price:** The price where the amount demanded equals the amount supplied.\n- **Private enterprise:** An economic system in which individuals own businesses and compete for profit.\n- **Profit:** Revenue minus all costs.\n- **Business cycle:** The rise and fall of economic activity: expansion, peak, contraction, trough.\n\nYour Task:\n\nPart 1: Scarcity and Choices. In 2–3 sentences, explain scarcity using an example from your own life (your time or your money), and name the opportunity cost of one choice you made this week.\n\nUse these terms accurately: scarcity, opportunity cost.\n\nWhat your work needs to show:\n\n- You explain scarcity with an example from your own time or money, and name the opportunity cost of a choice you made this week (required)",
+      "milestones": [
+        "8110-62 Explain the nature of economics.",
+        "Uses the lesson vocabulary accurately: scarcity, opportunity cost.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-62",
+        "",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [],
+      "objectives": {
+        "8110-62": "You explain scarcity with an example from your own time or money, and name the opportunity cost of a choice you made this week."
+      },
+      "definitionOfDone": "ASSIGNMENT: Economics Basics: Scarcity, Supply and Demand, and Private Enterprise — Part 1: Scarcity and Choices\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-62\n\nTHE TASK (what the student was asked to do)\nAssignment: Economics Basics — Part 1 of 3: Scarcity and Choices\n\nComplete all parts below in your CAS document.\n\nBackground:\n\nEvery person and business faces **scarcity**: wants are unlimited, but time, money and materials are not. So every choice gives something up. The best thing you give up is the **opportunity cost** of your choice.\n\nIn a market, **demand** is how much buyers will purchase at each price; buyers want more when the price is lower (the **law of demand**). **Supply** is how much sellers will offer at each price; sellers offer more when the price is higher (the **law of supply**). Where the two meet is the **equilibrium price**. Below it, buyers want more than sellers offer: a **shortage**. Above it, sellers offer more than buyers want: a **surplus**.\n\nIn the United States, businesses work in a **private enterprise** system: people may own businesses (**ownership**), businesses compete for customers (**competition**), owners can keep what they earn (the **profit motive**), and they can lose what they invest (**risk**). **Profit** is what is left from revenue after paying all costs. The whole economy also moves through a **business cycle**: expansion, peak, contraction (or recession) and trough, then expansion again.\n\nThe school store's granola bars, each week:\n\n- At $1: buyers want 300; the store can stock 100.\n- At $2: buyers want 200; the store can stock 200.\n- At $3: buyers want 100; the store can stock 300.\n\nKey Terms:\n\n- **Scarcity:** Having limited resources for unlimited wants.\n- **Opportunity cost:** The best thing given up when making a choice.\n- **Equilibrium price:** The price where the amount demanded equals the amount supplied.\n- **Private enterprise:** An economic system in which individuals own businesses and compete for profit.\n- **Profit:** Revenue minus all costs.\n- **Business cycle:** The rise and fall of economic activity: expansion, peak, contraction, trough.\n\nYour Task:\n\nPart 1: Scarcity and Choices. In 2–3 sentences, explain scarcity using an example from your own life (your time or your money), and name the opportunity cost of one choice you made this week.\n\nUse these terms accurately: scarcity, opportunity cost.\n\nWhat your work needs to show:\n\n- You explain scarcity with an example from your own time or money, and name the opportunity cost of a choice you made this week (required)\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-62 Explain the nature of economics.\n    Evidence can include (examples, not all required):\n    * Economics is a field of study that explains how individuals, businesses, and societies produce, distribute, and use products and services\n    * Economics focuses on the use of limited resources for unlimited wants\n    * Economics is global\n    * Supply and demand affect price\n    * Scarcity causes consumers to make choices\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- None for this assignment.\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- None for this assignment.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (scarcity, opportunity cost). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    },
+    {
+      "key": "8110-economics-basics-P2",
+      "code": "8110",
+      "lessonId": "ECONOMICS-BASICS-P2",
+      "unitName": "Economics Basics: Scarcity, Supply and Demand, and Private Enterprise — Part 2: The Granola Bar Market",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "You state the law of demand and the law of supply and find the equilibrium price and quantity ($2 and 200 bars).",
+      "warmupAnchor": "Name something you wanted this week but didn't get because you ran out of time or money. What did you choose instead?",
+      "vocabulary": "supply, demand, law of supply, law of demand, equilibrium price, shortage, surplus",
+      "competencyIds": [
+        "8110-69",
+        "8110-19"
+      ],
+      "approved": true,
+      "source": "lessons/8110/economics-basics.md",
+      "partOf": "8110-economics-basics",
+      "part": 2,
+      "partCount": 3,
+      "partTitle": "The Granola Bar Market",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Assignment: Economics Basics — Part 2 of 3: The Granola Bar Market\n\nComplete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 2: The Granola Bar Market. Using the school store's schedule in the Background, state the law of demand and the law of supply, then find the equilibrium price and quantity, the shortage at $1, the surplus at $3, and the store's weekly revenue at equilibrium. Show your math.\n\nUse these terms accurately: supply, demand, law of supply, law of demand, equilibrium price, shortage, surplus.\n\nWhat your work needs to show:\n\n- You state the law of demand and the law of supply and find the equilibrium price and quantity ($2 and 200 bars) (required)\n- You show the math for the shortage at $1 (200), the surplus at $3 (200) and the weekly revenue at equilibrium ($400)",
+      "milestones": [
+        "8110-69 Explain the concept of supply and demand.",
+        "8110-19 Apply mathematical skills to job-specific tasks.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-69",
+        "8110-19",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [],
+      "objectives": {
+        "8110-69": "You state the law of demand and the law of supply and find the equilibrium price and quantity ($2 and 200 bars).",
+        "8110-19": "You show the math for the shortage at $1 (200), the surplus at $3 (200) and the weekly revenue at equilibrium ($400)."
+      },
+      "definitionOfDone": "ASSIGNMENT: Economics Basics: Scarcity, Supply and Demand, and Private Enterprise — Part 2: The Granola Bar Market\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-69, 8110-19\n\nTHE TASK (what the student was asked to do)\nAssignment: Economics Basics — Part 2 of 3: The Granola Bar Market\n\nComplete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 2: The Granola Bar Market. Using the school store's schedule in the Background, state the law of demand and the law of supply, then find the equilibrium price and quantity, the shortage at $1, the surplus at $3, and the store's weekly revenue at equilibrium. Show your math.\n\nUse these terms accurately: supply, demand, law of supply, law of demand, equilibrium price, shortage, surplus.\n\nWhat your work needs to show:\n\n- You state the law of demand and the law of supply and find the equilibrium price and quantity ($2 and 200 bars) (required)\n- You show the math for the shortage at $1 (200), the surplus at $3 (200) and the weekly revenue at equilibrium ($400)\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-69 Explain the concept of supply and demand.\n    Evidence can include (examples, not all required):\n    * definitions of supply, demand, elastic demand, and inelastic demand\n    * how price interacts with supply and demand\n    * the influences on supply and demand\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- 8110-19 Apply mathematical skills to job-specific tasks.\n    Evidence can include (examples, not all required):\n    * performing calculations (e.g., percentages, fractions, addition, subtraction, averages, measurement, conversions, monetary transactions)\n    * applying mathematical processes to accomplish job-specific tasks (e.g., estimating required supplies, completing expense reports)\n    * managing personal finance (e.g., understanding wage rates, paycheck deductions, taxes, sales receipts)\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- None for this assignment.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (supply, demand, law of supply, law of demand, equilibrium price, shortage, surplus). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    },
+    {
+      "key": "8110-economics-basics-P3",
+      "code": "8110",
+      "lessonId": "ECONOMICS-BASICS-P3",
+      "unitName": "Economics Basics: Scarcity, Supply and Demand, and Private Enterprise — Part 3: Private Enterprise and the Business Cycle",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "Using one local business, you explain ownership, competition, the profit motive and risk in a sentence each.",
+      "warmupAnchor": "Name something you wanted this week but didn't get because you ran out of time or money. What did you choose instead?",
+      "vocabulary": "private enterprise, profit motive, risk, profit, business cycle",
+      "competencyIds": [
+        "8110-67",
+        "8110-68",
+        "8110-11"
+      ],
+      "approved": true,
+      "source": "lessons/8110/economics-basics.md",
+      "partOf": "8110-economics-basics",
+      "part": 3,
+      "partCount": 3,
+      "partTitle": "Private Enterprise and the Business Cycle",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Assignment: Economics Basics — Part 3 of 3: Private Enterprise and the Business Cycle\n\nComplete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 3: Private Enterprise and the Business Cycle. Using one local business you know, explain ownership, competition, the profit motive and risk in a sentence each. Then estimate its profit for one month from a revenue and a cost you make up, showing revenue minus costs. Finish by naming the phase of the business cycle you think the economy is in now and one sign of it.\n\nUse these terms accurately: private enterprise, profit motive, risk, profit, business cycle.\n\nWhat your work needs to show:\n\n- Using one local business, you explain ownership, competition, the profit motive and risk in a sentence each (required)\n- You estimate a month's profit from a revenue and a cost, showing revenue minus costs\n\nYou can also show:\n\n- You name the phase of the business cycle you think the economy is in, with one sign of it",
+      "milestones": [
+        "8110-67 Explain the meaning and characteristics of private enterprise.",
+        "8110-68 Explain the concept of profit.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-67",
+        "8110-68",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [
+        "8110-11"
+      ],
+      "objectives": {
+        "8110-67": "Using one local business, you explain ownership, competition, the profit motive and risk in a sentence each.",
+        "8110-68": "You estimate a month's profit from a revenue and a cost, showing revenue minus costs.",
+        "8110-11": "You name the phase of the business cycle you think the economy is in, with one sign of it."
+      },
+      "definitionOfDone": "ASSIGNMENT: Economics Basics: Scarcity, Supply and Demand, and Private Enterprise — Part 3: Private Enterprise and the Business Cycle\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-67, 8110-68\n\nTHE TASK (what the student was asked to do)\nAssignment: Economics Basics — Part 3 of 3: Private Enterprise and the Business Cycle\n\nComplete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 3: Private Enterprise and the Business Cycle. Using one local business you know, explain ownership, competition, the profit motive and risk in a sentence each. Then estimate its profit for one month from a revenue and a cost you make up, showing revenue minus costs. Finish by naming the phase of the business cycle you think the economy is in now and one sign of it.\n\nUse these terms accurately: private enterprise, profit motive, risk, profit, business cycle.\n\nWhat your work needs to show:\n\n- Using one local business, you explain ownership, competition, the profit motive and risk in a sentence each (required)\n- You estimate a month's profit from a revenue and a cost, showing revenue minus costs\n\nYou can also show:\n\n- You name the phase of the business cycle you think the economy is in, with one sign of it\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-67 Explain the meaning and characteristics of private enterprise.\n    Evidence can include (examples, not all required):\n    * Private ownership of property\n    * Entrepreneurship\n    * Consumer independence\n    * Market forces (e.g., competition, supply and demand, profit motive)\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- 8110-68 Explain the concept of profit.\n    Evidence can include (examples, not all required):\n    * definitions of profit, gross profit, net profit, income, and expenses\n    * the concept that profit is the money left over after all expenses have been paid\n    * examples of how profit drives business (e.g., by reinvesting in business)\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- 8110-11 Demonstrate big-picture thinking.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (private enterprise, profit motive, risk, profit, business cycle). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    }
+  ],
+  "8110-boycott-case-studies": [
+    {
+      "key": "8110-boycott-case-studies-P1",
+      "code": "8110",
+      "lessonId": "BOYCOTT-CASE-STUDIES-P1",
+      "unitName": "Boycott Case Studies: The Power of Buyers — Part 1: First Case",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "You answer all nine questions and explain why you think the boycott succeeded or failed.",
+      "warmupAnchor": "Would you stop buying from your favorite store or brand if you disagreed with something it did? What would it take?",
+      "vocabulary": "boycott, substitute, buyer, seller",
+      "competencyIds": [
+        "8110-2",
+        "8110-8",
+        "8110-21"
+      ],
+      "approved": true,
+      "source": "lessons/8110/boycott-case-studies.md",
+      "partOf": "8110-boycott-case-studies",
+      "part": 1,
+      "partCount": 3,
+      "partTitle": "First Case",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Assignment: Boycott Case Studies — Part 1 of 3: First Case\n\nChoose two of the five boycotts in the Economics module. Complete all parts below in your CAS document.\n\nBackground:\n\nA **boycott** is when buyers deliberately stop buying from a seller to push for a change. It works because sellers need buyers: in a market with **competition**, buyers can switch to **substitutes** (other products or ways to meet the same need), and every customer who leaves takes revenue with them. Boycotts also affect **third parties**, people who are neither the buyer nor the seller, such as workers, other businesses, taxpayers or the government. Some are helped and some are harmed.\n\nThe five cases are in the Economics module: the Montgomery Bus Boycott (1955–56), the 1902 kosher meat boycott in New York, the boycott of British goods after the Townshend Acts (1767–70), the boycott of tuna caught in ways that killed dolphins (1980s), and the United Farm Workers grape boycott (1965–70).\n\nKey Terms:\n\n- **Boycott:** Buyers deliberately refusing to buy from a seller to force a change.\n- **Substitute:** Another product or way of meeting the same need.\n- **Third party:** Someone affected by a deal or event who is neither the buyer nor the seller.\n- **Competition:** Sellers trying to win the same customers.\n\nYour Task:\n\nPart 1: First Case. For your first boycott, answer each question in a sentence or two: Who sponsored the boycott? Who was its target? What products or services were boycotted? What substitutes did buyers use? What was its goal? What other methods were used toward the same goal? Was the goal achieved, and why do you think it succeeded or failed? Which third parties were helped? Which were harmed?\n\nUse these terms accurately: boycott, substitute, buyer, seller.\n\nWhat your work needs to show:\n\n- You answer all nine questions and explain why you think the boycott succeeded or failed (required)\n\nYou can also show:\n\n- You describe the people and the cause with respect for their history\n- Each answer is a clear sentence or two drawn from the case reading",
+      "milestones": [
+        "8110-2 Demonstrate critical thinking and problem solving.",
+        "Uses the lesson vocabulary accurately: boycott, substitute, buyer, seller.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-2",
+        "",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [
+        "8110-8",
+        "8110-21"
+      ],
+      "objectives": {
+        "8110-2": "You answer all nine questions and explain why you think the boycott succeeded or failed.",
+        "8110-8": "You describe the people and the cause with respect for their history.",
+        "8110-21": "Each answer is a clear sentence or two drawn from the case reading."
+      },
+      "definitionOfDone": "ASSIGNMENT: Boycott Case Studies: The Power of Buyers — Part 1: First Case\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-2\n\nTHE TASK (what the student was asked to do)\nAssignment: Boycott Case Studies — Part 1 of 3: First Case\n\nChoose two of the five boycotts in the Economics module. Complete all parts below in your CAS document.\n\nBackground:\n\nA **boycott** is when buyers deliberately stop buying from a seller to push for a change. It works because sellers need buyers: in a market with **competition**, buyers can switch to **substitutes** (other products or ways to meet the same need), and every customer who leaves takes revenue with them. Boycotts also affect **third parties**, people who are neither the buyer nor the seller, such as workers, other businesses, taxpayers or the government. Some are helped and some are harmed.\n\nThe five cases are in the Economics module: the Montgomery Bus Boycott (1955–56), the 1902 kosher meat boycott in New York, the boycott of British goods after the Townshend Acts (1767–70), the boycott of tuna caught in ways that killed dolphins (1980s), and the United Farm Workers grape boycott (1965–70).\n\nKey Terms:\n\n- **Boycott:** Buyers deliberately refusing to buy from a seller to force a change.\n- **Substitute:** Another product or way of meeting the same need.\n- **Third party:** Someone affected by a deal or event who is neither the buyer nor the seller.\n- **Competition:** Sellers trying to win the same customers.\n\nYour Task:\n\nPart 1: First Case. For your first boycott, answer each question in a sentence or two: Who sponsored the boycott? Who was its target? What products or services were boycotted? What substitutes did buyers use? What was its goal? What other methods were used toward the same goal? Was the goal achieved, and why do you think it succeeded or failed? Which third parties were helped? Which were harmed?\n\nUse these terms accurately: boycott, substitute, buyer, seller.\n\nWhat your work needs to show:\n\n- You answer all nine questions and explain why you think the boycott succeeded or failed (required)\n\nYou can also show:\n\n- You describe the people and the cause with respect for their history\n- Each answer is a clear sentence or two drawn from the case reading\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-2 Demonstrate critical thinking and problem solving.\n    Evidence can include (examples, not all required):\n    * recognizing and analyzing problems\n    * evaluating potential solutions and resources\n    * using a logical approach to make decisions and solve problems\n    * implementing effective courses of action\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- None for this assignment.\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- 8110-8 Demonstrate respect for diversity.\n- 8110-21 Demonstrate reading and writing skills.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (boycott, substitute, buyer, seller). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    },
+    {
+      "key": "8110-boycott-case-studies-P2",
+      "code": "8110",
+      "lessonId": "BOYCOTT-CASE-STUDIES-P2",
+      "unitName": "Boycott Case Studies: The Power of Buyers — Part 2: Second Case",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "You name the third parties the second boycott helped and harmed, and how.",
+      "warmupAnchor": "Would you stop buying from your favorite store or brand if you disagreed with something it did? What would it take?",
+      "vocabulary": "third party, substitute",
+      "competencyIds": [
+        "8110-11",
+        "8110-2"
+      ],
+      "approved": true,
+      "source": "lessons/8110/boycott-case-studies.md",
+      "partOf": "8110-boycott-case-studies",
+      "part": 2,
+      "partCount": 3,
+      "partTitle": "Second Case",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Assignment: Boycott Case Studies — Part 2 of 3: Second Case\n\nChoose two of the five boycotts in the Economics module. Complete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 2: Second Case. Answer the same nine questions for your second boycott.\n\nUse these terms accurately: third party, substitute.\n\nWhat your work needs to show:\n\n- You name the third parties the second boycott helped and harmed, and how (required)\n- You answer all nine questions for the second boycott and explain its outcome",
+      "milestones": [
+        "8110-11 Demonstrate big-picture thinking.",
+        "8110-2 Demonstrate critical thinking and problem solving.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-11",
+        "8110-2",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [],
+      "objectives": {
+        "8110-11": "You name the third parties the second boycott helped and harmed, and how.",
+        "8110-2": "You answer all nine questions for the second boycott and explain its outcome."
+      },
+      "definitionOfDone": "ASSIGNMENT: Boycott Case Studies: The Power of Buyers — Part 2: Second Case\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-11, 8110-2\n\nTHE TASK (what the student was asked to do)\nAssignment: Boycott Case Studies — Part 2 of 3: Second Case\n\nChoose two of the five boycotts in the Economics module. Complete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 2: Second Case. Answer the same nine questions for your second boycott.\n\nUse these terms accurately: third party, substitute.\n\nWhat your work needs to show:\n\n- You name the third parties the second boycott helped and harmed, and how (required)\n- You answer all nine questions for the second boycott and explain its outcome\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-11 Demonstrate big-picture thinking.\n    Evidence can include (examples, not all required):\n    * defining big-picture thinking as an understanding of one's role in fulfilling the mission of the workplace and a consideration of the social, economic, and environmental effects of one's actions\n    * identifying the organization’s structure, culture, policies, and procedures, as well as its role and position within the community, industry, and economy\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- 8110-2 Demonstrate critical thinking and problem solving.\n    Evidence can include (examples, not all required):\n    * recognizing and analyzing problems\n    * evaluating potential solutions and resources\n    * using a logical approach to make decisions and solve problems\n    * implementing effective courses of action\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- None for this assignment.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (third party, substitute). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    },
+    {
+      "key": "8110-boycott-case-studies-P3",
+      "code": "8110",
+      "lessonId": "BOYCOTT-CASE-STUDIES-P3",
+      "unitName": "Boycott Case Studies: The Power of Buyers — Part 3: Buyers and Sellers",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "You explain how buyers' choices and the substitutes available affected the sellers in each boycott.",
+      "warmupAnchor": "Would you stop buying from your favorite store or brand if you disagreed with something it did? What would it take?",
+      "vocabulary": "competition, buyer, seller",
+      "competencyIds": [
+        "8110-70",
+        "8110-65"
+      ],
+      "approved": true,
+      "source": "lessons/8110/boycott-case-studies.md",
+      "partOf": "8110-boycott-case-studies",
+      "part": 3,
+      "partCount": 3,
+      "partTitle": "Buyers and Sellers",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Assignment: Boycott Case Studies — Part 3 of 3: Buyers and Sellers\n\nChoose two of the five boycotts in the Economics module. Complete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 3: Buyers and Sellers. In 4–5 sentences, compare your two boycotts: explain how buyers' choices and the substitutes available affected the sellers in each, and what one of them shows about the power buyers have in a market.\n\nUse these terms accurately: competition, buyer, seller.\n\nWhat your work needs to show:\n\n- You explain how buyers' choices and the substitutes available affected the sellers in each boycott (required)\n\nYou can also show:\n\n- You say what one boycott shows about the power buyers have when sellers compete for them",
+      "milestones": [
+        "8110-70 Explain the effect of competition on buyers and sellers.",
+        "Uses the lesson vocabulary accurately: competition, buyer, seller.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-70",
+        "",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [
+        "8110-65"
+      ],
+      "objectives": {
+        "8110-70": "You explain how buyers' choices and the substitutes available affected the sellers in each boycott.",
+        "8110-65": "You say what one boycott shows about the power buyers have when sellers compete for them."
+      },
+      "definitionOfDone": "ASSIGNMENT: Boycott Case Studies: The Power of Buyers — Part 3: Buyers and Sellers\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-70\n\nTHE TASK (what the student was asked to do)\nAssignment: Boycott Case Studies — Part 3 of 3: Buyers and Sellers\n\nChoose two of the five boycotts in the Economics module. Complete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 3: Buyers and Sellers. In 4–5 sentences, compare your two boycotts: explain how buyers' choices and the substitutes available affected the sellers in each, and what one of them shows about the power buyers have in a market.\n\nUse these terms accurately: competition, buyer, seller.\n\nWhat your work needs to show:\n\n- You explain how buyers' choices and the substitutes available affected the sellers in each boycott (required)\n\nYou can also show:\n\n- You say what one boycott shows about the power buyers have when sellers compete for them\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-70 Explain the effect of competition on buyers and sellers.\n    Evidence can include (examples, not all required):\n    * Competition is a characteristic of the free enterprise system\n    * Competition between sellers provides better-quality products at lower prices for buyers\n    * Competition can be direct or indirect\n    * Competition can be based on price or non-price factors\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- None for this assignment.\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- 8110-65 Explain the economic benefits of marketing.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (competition, buyer, seller). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    }
+  ],
+  "8110-company-valuation-journal": [
+    {
+      "key": "8110-company-valuation-journal-P1",
+      "code": "8110",
+      "lessonId": "COMPANY-VALUATION-JOURNAL-P1",
+      "unitName": "Company Valuation Journal: A Week of One Stock — Part 1: The Company",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "You say what your company sells and whether its products are consumer or capital goods and services.",
+      "warmupAnchor": "If you could own a small piece of any company, which would you pick, and why do you think it will be worth more next year?",
+      "vocabulary": "consumer goods, capital goods, profit",
+      "competencyIds": [
+        "8110-64",
+        "8110-68"
+      ],
+      "approved": true,
+      "source": "lessons/8110/company-valuation-journal.md",
+      "partOf": "8110-company-valuation-journal",
+      "part": 1,
+      "partCount": 3,
+      "partTitle": "The Company",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Project: Company Valuation Journal — Part 1 of 3: The Company\n\nChoose one company on the New York Stock Exchange (not a sports or entertainment company). Complete all parts below in your CAS document.\n\nBackground:\n\nCompanies that sell **shares** on a stock exchange let people own a small part of them. A share's **price** rises and falls with supply and demand: when more people want to buy it than sell it, the price goes up. People buy a company's shares when they expect it to earn more **profit** in the future, so news that changes those expectations (a new product, a bad quarter, a lawsuit) moves the price.\n\nCompanies sell **consumer goods and services** (bought by people for their own use, like cereal or a phone plan) or **capital goods and services** (bought by businesses to make other products, like trucks, machines or software). Some sell both.\n\nTo find the daily change: change = closing price − opening price; percent change = change ÷ opening price × 100.\n\nKey Terms:\n\n- **Share:** One unit of ownership in a company.\n- **Stock exchange:** A market where shares are bought and sold, such as the New York Stock Exchange.\n- **Consumer goods:** Products bought by people for their own use.\n- **Capital goods:** Products bought by businesses to make other products.\n- **Percent change:** The change in price divided by the starting price, times 100.\n\nYour Task:\n\nPart 1: The Company. Name your company and its stock symbol. In 3–4 sentences, explain what it sells, whether its products are consumer or capital goods and services, and how it makes a profit.\n\nUse these terms accurately: consumer goods, capital goods, profit.\n\nWhat your work needs to show:\n\n- You say what your company sells and whether its products are consumer or capital goods and services (required)\n- You explain how the company makes a profit",
+      "milestones": [
+        "8110-64 Distinguish between consumer and capital goods and services.",
+        "8110-68 Explain the concept of profit.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-64",
+        "8110-68",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [],
+      "objectives": {
+        "8110-64": "You say what your company sells and whether its products are consumer or capital goods and services.",
+        "8110-68": "You explain how the company makes a profit."
+      },
+      "definitionOfDone": "ASSIGNMENT: Company Valuation Journal: A Week of One Stock — Part 1: The Company\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-64, 8110-68\n\nTHE TASK (what the student was asked to do)\nProject: Company Valuation Journal — Part 1 of 3: The Company\n\nChoose one company on the New York Stock Exchange (not a sports or entertainment company). Complete all parts below in your CAS document.\n\nBackground:\n\nCompanies that sell **shares** on a stock exchange let people own a small part of them. A share's **price** rises and falls with supply and demand: when more people want to buy it than sell it, the price goes up. People buy a company's shares when they expect it to earn more **profit** in the future, so news that changes those expectations (a new product, a bad quarter, a lawsuit) moves the price.\n\nCompanies sell **consumer goods and services** (bought by people for their own use, like cereal or a phone plan) or **capital goods and services** (bought by businesses to make other products, like trucks, machines or software). Some sell both.\n\nTo find the daily change: change = closing price − opening price; percent change = change ÷ opening price × 100.\n\nKey Terms:\n\n- **Share:** One unit of ownership in a company.\n- **Stock exchange:** A market where shares are bought and sold, such as the New York Stock Exchange.\n- **Consumer goods:** Products bought by people for their own use.\n- **Capital goods:** Products bought by businesses to make other products.\n- **Percent change:** The change in price divided by the starting price, times 100.\n\nYour Task:\n\nPart 1: The Company. Name your company and its stock symbol. In 3–4 sentences, explain what it sells, whether its products are consumer or capital goods and services, and how it makes a profit.\n\nUse these terms accurately: consumer goods, capital goods, profit.\n\nWhat your work needs to show:\n\n- You say what your company sells and whether its products are consumer or capital goods and services (required)\n- You explain how the company makes a profit\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-64 Distinguish between consumer and capital goods and services.\n    Evidence can include (examples, not all required):\n    * Consumer goods and services are sold to the public to satisfy individual needs and wants\n    * Capital or industrial goods are products that are used to produce other goods and services\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- 8110-68 Explain the concept of profit.\n    Evidence can include (examples, not all required):\n    * definitions of profit, gross profit, net profit, income, and expenses\n    * the concept that profit is the money left over after all expenses have been paid\n    * examples of how profit drives business (e.g., by reinvesting in business)\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- None for this assignment.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (consumer goods, capital goods, profit). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    },
+    {
+      "key": "8110-company-valuation-journal-P2",
+      "code": "8110",
+      "lessonId": "COMPANY-VALUATION-JOURNAL-P2",
+      "unitName": "Company Valuation Journal: A Week of One Stock — Part 2: The Journal",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "Each day you record the open and close and the change in dollars and percent, correctly calculated.",
+      "warmupAnchor": "If you could own a small piece of any company, which would you pick, and why do you think it will be worth more next year?",
+      "vocabulary": "share, stock exchange, stock price, percent change, prediction",
+      "competencyIds": [
+        "8110-19",
+        "8110-3",
+        "8110-14"
+      ],
+      "approved": true,
+      "source": "lessons/8110/company-valuation-journal.md",
+      "partOf": "8110-company-valuation-journal",
+      "part": 2,
+      "partCount": 3,
+      "partTitle": "The Journal",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Project: Company Valuation Journal — Part 2 of 3: The Journal\n\nChoose one company on the New York Stock Exchange (not a sports or entertainment company). Complete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 2: The Journal. Each school day for one week, record the opening price, the closing price, the change in dollars and in percent, one news event about the company, and your prediction for the next day's closing price. From the second day on, say how close your previous prediction was.\n\nUse these terms accurately: share, stock exchange, stock price, percent change, prediction.\n\nWhat your work needs to show:\n\n- Each day you record the open and close and the change in dollars and percent, correctly calculated (required)\n\nYou can also show:\n\n- You record one news event and a prediction each day, and score yesterday's prediction\n- You have an entry for every school day of the week",
+      "milestones": [
+        "8110-19 Apply mathematical skills to job-specific tasks.",
+        "Uses the lesson vocabulary accurately: share, stock exchange, stock price, percent change, prediction.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-19",
+        "",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [
+        "8110-3",
+        "8110-14"
+      ],
+      "objectives": {
+        "8110-19": "Each day you record the open and close and the change in dollars and percent, correctly calculated.",
+        "8110-3": "You record one news event and a prediction each day, and score yesterday's prediction.",
+        "8110-14": "You have an entry for every school day of the week."
+      },
+      "definitionOfDone": "ASSIGNMENT: Company Valuation Journal: A Week of One Stock — Part 2: The Journal\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-19\n\nTHE TASK (what the student was asked to do)\nProject: Company Valuation Journal — Part 2 of 3: The Journal\n\nChoose one company on the New York Stock Exchange (not a sports or entertainment company). Complete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 2: The Journal. Each school day for one week, record the opening price, the closing price, the change in dollars and in percent, one news event about the company, and your prediction for the next day's closing price. From the second day on, say how close your previous prediction was.\n\nUse these terms accurately: share, stock exchange, stock price, percent change, prediction.\n\nWhat your work needs to show:\n\n- Each day you record the open and close and the change in dollars and percent, correctly calculated (required)\n\nYou can also show:\n\n- You record one news event and a prediction each day, and score yesterday's prediction\n- You have an entry for every school day of the week\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-19 Apply mathematical skills to job-specific tasks.\n    Evidence can include (examples, not all required):\n    * performing calculations (e.g., percentages, fractions, addition, subtraction, averages, measurement, conversions, monetary transactions)\n    * applying mathematical processes to accomplish job-specific tasks (e.g., estimating required supplies, completing expense reports)\n    * managing personal finance (e.g., understanding wage rates, paycheck deductions, taxes, sales receipts)\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- None for this assignment.\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- 8110-3 Demonstrate initiative and self-direction.\n- 8110-14 Manage time and resources.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (share, stock exchange, stock price, percent change, prediction). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    },
+    {
+      "key": "8110-company-valuation-journal-P3",
+      "code": "8110",
+      "lessonId": "COMPANY-VALUATION-JOURNAL-P3",
+      "unitName": "Company Valuation Journal: A Week of One Stock — Part 3: What Moved the Price",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "You explain what news or expectation about profit caused your week's biggest price move.",
+      "warmupAnchor": "If you could own a small piece of any company, which would you pick, and why do you think it will be worth more next year?",
+      "vocabulary": "stock price, profit",
+      "competencyIds": [
+        "8110-2",
+        "8110-69"
+      ],
+      "approved": true,
+      "source": "lessons/8110/company-valuation-journal.md",
+      "partOf": "8110-company-valuation-journal",
+      "part": 3,
+      "partCount": 3,
+      "partTitle": "What Moved the Price",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Project: Company Valuation Journal — Part 3 of 3: What Moved the Price\n\nChoose one company on the New York Stock Exchange (not a sports or entertainment company). Complete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 3: What Moved the Price. In 4–5 sentences, explain the biggest price move of your week: what news or expectation about the company's profit caused it, and how supply and demand for its shares explains the move.\n\nUse these terms accurately: stock price, profit.\n\nWhat your work needs to show:\n\n- You explain what news or expectation about profit caused your week's biggest price move (required)\n- You explain the move through supply and demand for the company's shares",
+      "milestones": [
+        "8110-2 Demonstrate critical thinking and problem solving.",
+        "8110-69 Explain the concept of supply and demand.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-2",
+        "8110-69",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [],
+      "objectives": {
+        "8110-2": "You explain what news or expectation about profit caused your week's biggest price move.",
+        "8110-69": "You explain the move through supply and demand for the company's shares."
+      },
+      "definitionOfDone": "ASSIGNMENT: Company Valuation Journal: A Week of One Stock — Part 3: What Moved the Price\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-2, 8110-69\n\nTHE TASK (what the student was asked to do)\nProject: Company Valuation Journal — Part 3 of 3: What Moved the Price\n\nChoose one company on the New York Stock Exchange (not a sports or entertainment company). Complete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 3: What Moved the Price. In 4–5 sentences, explain the biggest price move of your week: what news or expectation about the company's profit caused it, and how supply and demand for its shares explains the move.\n\nUse these terms accurately: stock price, profit.\n\nWhat your work needs to show:\n\n- You explain what news or expectation about profit caused your week's biggest price move (required)\n- You explain the move through supply and demand for the company's shares\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-2 Demonstrate critical thinking and problem solving.\n    Evidence can include (examples, not all required):\n    * recognizing and analyzing problems\n    * evaluating potential solutions and resources\n    * using a logical approach to make decisions and solve problems\n    * implementing effective courses of action\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- 8110-69 Explain the concept of supply and demand.\n    Evidence can include (examples, not all required):\n    * definitions of supply, demand, elastic demand, and inelastic demand\n    * how price interacts with supply and demand\n    * the influences on supply and demand\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- None for this assignment.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (stock price, profit). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    }
+  ],
+  "8110-whats-in-a-name": [
+    {
+      "key": "8110-whats-in-a-name-P1",
+      "code": "8110",
+      "lessonId": "WHATS-IN-A-NAME-P1",
+      "unitName": "What's in a Name? Brand Creation — Part 1: The Name",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "You name your product and a brand name built from your random word, and explain in 2–3 sentences why the name fits.",
+      "warmupAnchor": "Name a brand you could recognize from its logo alone, with no words. What does the logo make you think of?",
+      "vocabulary": "brand, brand name",
+      "competencyIds": [
+        "8110-46"
+      ],
+      "approved": true,
+      "source": "lessons/8110/whats-in-a-name.md",
+      "partOf": "8110-whats-in-a-name",
+      "part": 1,
+      "partCount": 3,
+      "partTitle": "The Name",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Project: What's in a Name? Brand Creation — Part 1 of 3: The Name\n\nDraw your random word, then complete all parts below in your CAS document.\n\nBackground:\n\nA **brand** is the name, look and promise that customers recognize and connect with one company's product. A **brand name** is what you say (Nike, Oreo); a **logo** is what you see (the swoosh); a **tagline** is a short phrase that sums up the brand (\"Just Do It\"). Behind them is the **brand promise**: what customers can count on every time they buy.\n\nStrong brands are easy to say and remember, look the same everywhere, and fit the **target market**, the customers the product is for. A brand for young children looks and sounds different from one for business travelers. Customers who trust a brand buy it again without comparing, which is why companies protect their brands carefully.\n\nKey Terms:\n\n- **Brand:** The name, look and promise customers connect with a product.\n- **Brand name:** The words that identify a brand.\n- **Logo:** The symbol or design that identifies a brand.\n- **Tagline:** A short phrase that sums up a brand.\n- **Brand promise:** What customers can count on from a brand every time.\n- **Target market:** The customers a product is meant for.\n\nYour Task:\n\nPart 1: The Name. Write your random word, the product you will sell (a good or a service), and a brand name built from your word. In 2–3 sentences, explain why the name fits the product.\n\nUse these terms accurately: brand, brand name.\n\nWhat your work needs to show:\n\n- You name your product and a brand name built from your random word, and explain in 2–3 sentences why the name fits (required)",
+      "milestones": [
+        "8110-46 Explain the concept of branding.",
+        "Uses the lesson vocabulary accurately: brand, brand name.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-46",
+        "",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [],
+      "objectives": {
+        "8110-46": "You name your product and a brand name built from your random word, and explain in 2–3 sentences why the name fits."
+      },
+      "definitionOfDone": "ASSIGNMENT: What's in a Name? Brand Creation — Part 1: The Name\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-46\n\nTHE TASK (what the student was asked to do)\nProject: What's in a Name? Brand Creation — Part 1 of 3: The Name\n\nDraw your random word, then complete all parts below in your CAS document.\n\nBackground:\n\nA **brand** is the name, look and promise that customers recognize and connect with one company's product. A **brand name** is what you say (Nike, Oreo); a **logo** is what you see (the swoosh); a **tagline** is a short phrase that sums up the brand (\"Just Do It\"). Behind them is the **brand promise**: what customers can count on every time they buy.\n\nStrong brands are easy to say and remember, look the same everywhere, and fit the **target market**, the customers the product is for. A brand for young children looks and sounds different from one for business travelers. Customers who trust a brand buy it again without comparing, which is why companies protect their brands carefully.\n\nKey Terms:\n\n- **Brand:** The name, look and promise customers connect with a product.\n- **Brand name:** The words that identify a brand.\n- **Logo:** The symbol or design that identifies a brand.\n- **Tagline:** A short phrase that sums up a brand.\n- **Brand promise:** What customers can count on from a brand every time.\n- **Target market:** The customers a product is meant for.\n\nYour Task:\n\nPart 1: The Name. Write your random word, the product you will sell (a good or a service), and a brand name built from your word. In 2–3 sentences, explain why the name fits the product.\n\nUse these terms accurately: brand, brand name.\n\nWhat your work needs to show:\n\n- You name your product and a brand name built from your random word, and explain in 2–3 sentences why the name fits (required)\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-46 Explain the concept of branding.\n    Evidence can include (examples, not all required):\n    * the definition of branding\n    * types of brands (e.g., national, private distributor, generic)\n    * the importance of brands\n    * the role of branding in an organization’s marketing mix\n    * the practice of aligning with trusted or similar brands that can advance one’s own brand and add value\n    * brand personality\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- None for this assignment.\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- None for this assignment.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (brand, brand name). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    },
+    {
+      "key": "8110-whats-in-a-name-P2",
+      "code": "8110",
+      "lessonId": "WHATS-IN-A-NAME-P2",
+      "unitName": "What's in a Name? Brand Creation — Part 2: The Look",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "You describe or draw an original logo concept, choose one main color, and write a tagline of seven words or fewer.",
+      "warmupAnchor": "Name a brand you could recognize from its logo alone, with no words. What does the logo make you think of?",
+      "vocabulary": "logo, tagline",
+      "competencyIds": [
+        "8110-1"
+      ],
+      "approved": true,
+      "source": "lessons/8110/whats-in-a-name.md",
+      "partOf": "8110-whats-in-a-name",
+      "part": 2,
+      "partCount": 3,
+      "partTitle": "The Look",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Project: What's in a Name? Brand Creation — Part 2 of 3: The Look\n\nDraw your random word, then complete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 2: The Look. Describe or draw your logo (you may use an AI art generator to brainstorm, but the design must be your own), choose one main color, and write a tagline of seven words or fewer.\n\nUse these terms accurately: logo, tagline.\n\nWhat your work needs to show:\n\n- You describe or draw an original logo concept, choose one main color, and write a tagline of seven words or fewer (required)",
+      "milestones": [
+        "8110-1 Demonstrate creativity and innovation.",
+        "Uses the lesson vocabulary accurately: logo, tagline.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-1",
+        "",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [],
+      "objectives": {
+        "8110-1": "You describe or draw an original logo concept, choose one main color, and write a tagline of seven words or fewer."
+      },
+      "definitionOfDone": "ASSIGNMENT: What's in a Name? Brand Creation — Part 2: The Look\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-1\n\nTHE TASK (what the student was asked to do)\nProject: What's in a Name? Brand Creation — Part 2 of 3: The Look\n\nDraw your random word, then complete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 2: The Look. Describe or draw your logo (you may use an AI art generator to brainstorm, but the design must be your own), choose one main color, and write a tagline of seven words or fewer.\n\nUse these terms accurately: logo, tagline.\n\nWhat your work needs to show:\n\n- You describe or draw an original logo concept, choose one main color, and write a tagline of seven words or fewer (required)\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-1 Demonstrate creativity and innovation.\n    Evidence can include (examples, not all required):\n    * discussing the importance of creativity and innovation in the workplace\n    * brainstorming and contributing ideas, strategies, and solutions\n    * developing and/or improving products, services, or processes\n    * identifying and allocating available resources\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- None for this assignment.\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- None for this assignment.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (logo, tagline). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    },
+    {
+      "key": "8110-whats-in-a-name-P3",
+      "code": "8110",
+      "lessonId": "WHATS-IN-A-NAME-P3",
+      "unitName": "What's in a Name? Brand Creation — Part 3: The Promise",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "You name your target market and explain how your name, logo, color and tagline each fit those customers.",
+      "warmupAnchor": "Name a brand you could recognize from its logo alone, with no words. What does the logo make you think of?",
+      "vocabulary": "brand promise, target market",
+      "competencyIds": [
+        "8110-72",
+        "8110-46"
+      ],
+      "approved": true,
+      "source": "lessons/8110/whats-in-a-name.md",
+      "partOf": "8110-whats-in-a-name",
+      "part": 3,
+      "partCount": 3,
+      "partTitle": "The Promise",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Project: What's in a Name? Brand Creation — Part 3 of 3: The Promise\n\nDraw your random word, then complete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 3: The Promise. Name your target market, write your brand promise in one sentence, and explain in 3–4 sentences how your name, logo, color and tagline each fit those customers.\n\nUse these terms accurately: brand promise, target market.\n\nWhat your work needs to show:\n\n- You name your target market and explain how your name, logo, color and tagline each fit those customers (required)\n\nYou can also show:\n\n- You write your brand promise in one sentence",
+      "milestones": [
+        "8110-72 Explain the concept of a target market.",
+        "Uses the lesson vocabulary accurately: brand promise, target market.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-72",
+        "",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [
+        "8110-46"
+      ],
+      "objectives": {
+        "8110-72": "You name your target market and explain how your name, logo, color and tagline each fit those customers.",
+        "8110-46": "You write your brand promise in one sentence."
+      },
+      "definitionOfDone": "ASSIGNMENT: What's in a Name? Brand Creation — Part 3: The Promise\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-72\n\nTHE TASK (what the student was asked to do)\nProject: What's in a Name? Brand Creation — Part 3 of 3: The Promise\n\nDraw your random word, then complete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 3: The Promise. Name your target market, write your brand promise in one sentence, and explain in 3–4 sentences how your name, logo, color and tagline each fit those customers.\n\nUse these terms accurately: brand promise, target market.\n\nWhat your work needs to show:\n\n- You name your target market and explain how your name, logo, color and tagline each fit those customers (required)\n\nYou can also show:\n\n- You write your brand promise in one sentence\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-72 Explain the concept of a target market.\n    Evidence can include (examples, not all required):\n    * Explanation should include the concept that target marketing is determined by researching information with a focus on demographic, geographic, psychographic, and behavioral factors that are used to identify and build a community of potential customers\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- None for this assignment.\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- 8110-46 Explain the concept of branding.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (brand promise, target market). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    }
+  ],
+  "8110-product-development-and-the-mousetrap": [
+    {
+      "key": "8110-product-development-and-the-mousetrap-P1",
+      "code": "8110",
+      "lessonId": "PRODUCT-DEVELOPMENT-AND-THE-MOUSETRAP-P1",
+      "unitName": "Product Development and the Better Mousetrap — Part 1: The Steps",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "You explain each of the seven steps of product development in a sentence and name a product from a different marketing area that went through them.",
+      "warmupAnchor": "Think of something you use every day that annoys you a little. How would you fix it?",
+      "vocabulary": "product development, idea generation, idea screening, concept testing, prototype, test marketing, commercialization",
+      "competencyIds": [
+        "8110-91"
+      ],
+      "approved": true,
+      "source": "lessons/8110/product-development-and-the-mousetrap.md",
+      "partOf": "8110-product-development-and-the-mousetrap",
+      "part": 1,
+      "partCount": 3,
+      "partTitle": "The Steps",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Project: The Better Mousetrap — Part 1 of 3: The Steps\n\nComplete all parts below in your CAS document.\n\nBackground:\n\nNew products rarely appear all at once. Most companies follow the steps of **product development**:\n\n1. **Idea generation:** collecting ideas from customers, employees and competitors.\n2. **Idea screening:** dropping ideas that won't work or won't sell.\n3. **Concept testing:** asking customers what they think of the idea.\n4. **Business analysis:** estimating costs, sales and profit.\n5. **Product development:** building and testing a working version (a prototype).\n6. **Test marketing:** selling it in a few places first.\n7. **Commercialization:** launching it everywhere.\n\nThe product is one of the four Ps of the marketing mix, and its decisions shape the others: price, place and promotion. Products also differ by **marketing area**: a mousetrap is a hardware and home product, but the same steps develop a phone app, a restaurant meal or a car-wash service.\n\nPeople have trapped mice for centuries, and today's stores still sell several kinds: snap traps, glue traps, electronic traps and live-catch traps. Each has benefits (cheap, reusable, humane) and drawbacks (messy, hard to set, unsafe around pets). \"Build a better mousetrap\" means improving something people already use.\n\nKey Terms:\n\n- **Product development:** The steps a company takes to turn an idea into a product for sale.\n- **Prototype:** A working early version of a product, built to test it.\n- **Test marketing:** Selling a new product in a few places before launching it everywhere.\n- **Commercialization:** Launching a product for sale everywhere.\n- **Marketing mix:** The four Ps: product, price, place and promotion.\n\nYour Task:\n\nPart 1: The Steps. In your own words, explain each of the seven steps of product development in one sentence, and name a product from a different marketing area (food, technology or a service) that you think went through them.\n\nUse these terms accurately: product development, idea generation, idea screening, concept testing, prototype, test marketing, commercialization.\n\nWhat your work needs to show:\n\n- You explain each of the seven steps of product development in a sentence and name a product from a different marketing area that went through them (required)",
+      "milestones": [
+        "8110-91 Identify products and services in various marketing areas.",
+        "Uses the lesson vocabulary accurately: product development, idea generation, idea screening, concept testing, prototype, test marketing, commercialization.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-91",
+        "",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [],
+      "objectives": {
+        "8110-91": "You explain each of the seven steps of product development in a sentence and name a product from a different marketing area that went through them."
+      },
+      "definitionOfDone": "ASSIGNMENT: Product Development and the Better Mousetrap — Part 1: The Steps\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-91\n\nTHE TASK (what the student was asked to do)\nProject: The Better Mousetrap — Part 1 of 3: The Steps\n\nComplete all parts below in your CAS document.\n\nBackground:\n\nNew products rarely appear all at once. Most companies follow the steps of **product development**:\n\n1. **Idea generation:** collecting ideas from customers, employees and competitors.\n2. **Idea screening:** dropping ideas that won't work or won't sell.\n3. **Concept testing:** asking customers what they think of the idea.\n4. **Business analysis:** estimating costs, sales and profit.\n5. **Product development:** building and testing a working version (a prototype).\n6. **Test marketing:** selling it in a few places first.\n7. **Commercialization:** launching it everywhere.\n\nThe product is one of the four Ps of the marketing mix, and its decisions shape the others: price, place and promotion. Products also differ by **marketing area**: a mousetrap is a hardware and home product, but the same steps develop a phone app, a restaurant meal or a car-wash service.\n\nPeople have trapped mice for centuries, and today's stores still sell several kinds: snap traps, glue traps, electronic traps and live-catch traps. Each has benefits (cheap, reusable, humane) and drawbacks (messy, hard to set, unsafe around pets). \"Build a better mousetrap\" means improving something people already use.\n\nKey Terms:\n\n- **Product development:** The steps a company takes to turn an idea into a product for sale.\n- **Prototype:** A working early version of a product, built to test it.\n- **Test marketing:** Selling a new product in a few places before launching it everywhere.\n- **Commercialization:** Launching a product for sale everywhere.\n- **Marketing mix:** The four Ps: product, price, place and promotion.\n\nYour Task:\n\nPart 1: The Steps. In your own words, explain each of the seven steps of product development in one sentence, and name a product from a different marketing area (food, technology or a service) that you think went through them.\n\nUse these terms accurately: product development, idea generation, idea screening, concept testing, prototype, test marketing, commercialization.\n\nWhat your work needs to show:\n\n- You explain each of the seven steps of product development in a sentence and name a product from a different marketing area that went through them (required)\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-91 Identify products and services in various marketing areas.\n    Evidence can include (examples, not all required):\n    * sports/entertainment/recreation (e.g., concessions, concerts)\n    * travel/tourism (e.g., lodging, tourism, meetings, conventions)\n    * global commerce (e.g., oil, translation services)\n    * fashion (e.g., apparel, tailoring)\n    * e-commerce (e.g., online selling, online auction site)\n    * service industry (e.g., fitness centers, beauty and wellness, design services)\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- None for this assignment.\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- None for this assignment.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (product development, idea generation, idea screening, concept testing, prototype, test marketing, commercialization). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    },
+    {
+      "key": "8110-product-development-and-the-mousetrap-P2",
+      "code": "8110",
+      "lessonId": "PRODUCT-DEVELOPMENT-AND-THE-MOUSETRAP-P2",
+      "unitName": "Product Development and the Better Mousetrap — Part 2: Today's Mousetraps",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "You describe at least three types of mousetrap, each with one benefit customers get and one drawback they still face.",
+      "warmupAnchor": "Think of something you use every day that annoys you a little. How would you fix it?",
+      "vocabulary": "benefit, drawback",
+      "competencyIds": [
+        "8110-2"
+      ],
+      "approved": true,
+      "source": "lessons/8110/product-development-and-the-mousetrap.md",
+      "partOf": "8110-product-development-and-the-mousetrap",
+      "part": 2,
+      "partCount": 3,
+      "partTitle": "Today's Mousetraps",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Project: The Better Mousetrap — Part 2 of 3: Today's Mousetraps\n\nComplete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 2: Today's Mousetraps. Describe at least three types of mousetraps sold today. For each, give one benefit customers get and one drawback they still face.\n\nUse these terms accurately: benefit, drawback.\n\nWhat your work needs to show:\n\n- You describe at least three types of mousetrap, each with one benefit customers get and one drawback they still face (required)",
+      "milestones": [
+        "8110-2 Demonstrate critical thinking and problem solving.",
+        "Uses the lesson vocabulary accurately: benefit, drawback.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-2",
+        "",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [],
+      "objectives": {
+        "8110-2": "You describe at least three types of mousetrap, each with one benefit customers get and one drawback they still face."
+      },
+      "definitionOfDone": "ASSIGNMENT: Product Development and the Better Mousetrap — Part 2: Today's Mousetraps\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-2\n\nTHE TASK (what the student was asked to do)\nProject: The Better Mousetrap — Part 2 of 3: Today's Mousetraps\n\nComplete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 2: Today's Mousetraps. Describe at least three types of mousetraps sold today. For each, give one benefit customers get and one drawback they still face.\n\nUse these terms accurately: benefit, drawback.\n\nWhat your work needs to show:\n\n- You describe at least three types of mousetrap, each with one benefit customers get and one drawback they still face (required)\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-2 Demonstrate critical thinking and problem solving.\n    Evidence can include (examples, not all required):\n    * recognizing and analyzing problems\n    * evaluating potential solutions and resources\n    * using a logical approach to make decisions and solve problems\n    * implementing effective courses of action\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- None for this assignment.\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- None for this assignment.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (benefit, drawback). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    },
+    {
+      "key": "8110-product-development-and-the-mousetrap-P3",
+      "code": "8110",
+      "lessonId": "PRODUCT-DEVELOPMENT-AND-THE-MOUSETRAP-P3",
+      "unitName": "Product Development and the Better Mousetrap — Part 3: A Better Mousetrap",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "You describe or sketch an original mousetrap that solves a drawback from Part 2, and say who would buy it.",
+      "warmupAnchor": "Think of something you use every day that annoys you a little. How would you fix it?",
+      "vocabulary": "marketing mix",
+      "competencyIds": [
+        "8110-1",
+        "8110-43"
+      ],
+      "approved": true,
+      "source": "lessons/8110/product-development-and-the-mousetrap.md",
+      "partOf": "8110-product-development-and-the-mousetrap",
+      "part": 3,
+      "partCount": 3,
+      "partTitle": "A Better Mousetrap",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Project: The Better Mousetrap — Part 3 of 3: A Better Mousetrap\n\nComplete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 3: A Better Mousetrap. Design your own improved mousetrap: describe or sketch it, explain which drawback from Part 2 it solves, and say who would buy it. Then give it a price and say where you would sell it and how you would promote it.\n\nUse these terms accurately: marketing mix.\n\nWhat your work needs to show:\n\n- You describe or sketch an original mousetrap that solves a drawback from Part 2, and say who would buy it (required)\n- You give it a price and say where you would sell it and how you would promote it",
+      "milestones": [
+        "8110-1 Demonstrate creativity and innovation.",
+        "8110-43 Identify components of the marketing mix.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-1",
+        "8110-43",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [],
+      "objectives": {
+        "8110-1": "You describe or sketch an original mousetrap that solves a drawback from Part 2, and say who would buy it.",
+        "8110-43": "You give it a price and say where you would sell it and how you would promote it."
+      },
+      "definitionOfDone": "ASSIGNMENT: Product Development and the Better Mousetrap — Part 3: A Better Mousetrap\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-1, 8110-43\n\nTHE TASK (what the student was asked to do)\nProject: The Better Mousetrap — Part 3 of 3: A Better Mousetrap\n\nComplete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 3: A Better Mousetrap. Design your own improved mousetrap: describe or sketch it, explain which drawback from Part 2 it solves, and say who would buy it. Then give it a price and say where you would sell it and how you would promote it.\n\nUse these terms accurately: marketing mix.\n\nWhat your work needs to show:\n\n- You describe or sketch an original mousetrap that solves a drawback from Part 2, and say who would buy it (required)\n- You give it a price and say where you would sell it and how you would promote it\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-1 Demonstrate creativity and innovation.\n    Evidence can include (examples, not all required):\n    * discussing the importance of creativity and innovation in the workplace\n    * brainstorming and contributing ideas, strategies, and solutions\n    * developing and/or improving products, services, or processes\n    * identifying and allocating available resources\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- 8110-43 Identify components of the marketing mix.\n    Evidence can include (examples, not all required):\n    * Product\n    * Price\n    * Place\n    * Promotion\n    * People\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- None for this assignment.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (marketing mix). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    }
+  ],
+  "8110-the-taste-test": [
+    {
+      "key": "8110-the-taste-test-P1",
+      "code": "8110",
+      "lessonId": "THE-TASTE-TEST-P1",
+      "unitName": "The Taste Test: National Brands vs. Private Labels — Part 1: The Samples",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "In about 150 words each, you describe both samples and name the qualities that matter most to a customer buying sugar.",
+      "warmupAnchor": "Do you think name-brand products are really better than store brands? Name one product where you think the brand matters, and one where it doesn't.",
+      "vocabulary": "quality",
+      "competencyIds": [
+        "8110-2"
+      ],
+      "approved": true,
+      "source": "lessons/8110/the-taste-test.md",
+      "partOf": "8110-the-taste-test",
+      "part": 1,
+      "partCount": 3,
+      "partTitle": "The Samples",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Assignment: The Taste Test — Part 1 of 3: The Samples\n\nTaste sample A and sample B (or observe a classmate's test), then complete all parts below in your CAS document.\n\nBackground:\n\nA **national brand** is made by a manufacturer and sold in stores across the country under its own name (Domino sugar, Heinz ketchup). A **private label** (or store brand) is sold under a store's own name, often made by the same kinds of factories, and usually priced lower (Great Value, Kirkland Signature). Stores sell both because they reach different customers: shoppers loyal to a name they trust, and shoppers looking for value. Private labels also earn stores more profit per item.\n\nFor some products, customers can't tell the brands apart; for others, quality really differs. Your job is to decide which qualities matter most in sugar, and whether the brand name changes what you get.\n\nKey Terms:\n\n- **National brand:** A brand owned by a manufacturer and sold in many stores under its own name.\n- **Private label:** A store's own brand, usually priced lower than national brands.\n- **Value proposition:** What a customer gets for the price they pay.\n- **Brand loyalty:** Customers buying the same brand again and again.\n\nYour Task:\n\nPart 1: The Samples. In about 150 words each, describe sample A and sample B: their sweetness, clarity, taste and anything else you notice. Then name the qualities you think matter most to a customer buying sugar.\n\nUse these terms accurately: quality.\n\nWhat your work needs to show:\n\n- In about 150 words each, you describe both samples and name the qualities that matter most to a customer buying sugar (required)",
+      "milestones": [
+        "8110-2 Demonstrate critical thinking and problem solving.",
+        "Uses the lesson vocabulary accurately: quality.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-2",
+        "",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [],
+      "objectives": {
+        "8110-2": "In about 150 words each, you describe both samples and name the qualities that matter most to a customer buying sugar."
+      },
+      "definitionOfDone": "ASSIGNMENT: The Taste Test: National Brands vs. Private Labels — Part 1: The Samples\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-2\n\nTHE TASK (what the student was asked to do)\nAssignment: The Taste Test — Part 1 of 3: The Samples\n\nTaste sample A and sample B (or observe a classmate's test), then complete all parts below in your CAS document.\n\nBackground:\n\nA **national brand** is made by a manufacturer and sold in stores across the country under its own name (Domino sugar, Heinz ketchup). A **private label** (or store brand) is sold under a store's own name, often made by the same kinds of factories, and usually priced lower (Great Value, Kirkland Signature). Stores sell both because they reach different customers: shoppers loyal to a name they trust, and shoppers looking for value. Private labels also earn stores more profit per item.\n\nFor some products, customers can't tell the brands apart; for others, quality really differs. Your job is to decide which qualities matter most in sugar, and whether the brand name changes what you get.\n\nKey Terms:\n\n- **National brand:** A brand owned by a manufacturer and sold in many stores under its own name.\n- **Private label:** A store's own brand, usually priced lower than national brands.\n- **Value proposition:** What a customer gets for the price they pay.\n- **Brand loyalty:** Customers buying the same brand again and again.\n\nYour Task:\n\nPart 1: The Samples. In about 150 words each, describe sample A and sample B: their sweetness, clarity, taste and anything else you notice. Then name the qualities you think matter most to a customer buying sugar.\n\nUse these terms accurately: quality.\n\nWhat your work needs to show:\n\n- In about 150 words each, you describe both samples and name the qualities that matter most to a customer buying sugar (required)\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-2 Demonstrate critical thinking and problem solving.\n    Evidence can include (examples, not all required):\n    * recognizing and analyzing problems\n    * evaluating potential solutions and resources\n    * using a logical approach to make decisions and solve problems\n    * implementing effective courses of action\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- None for this assignment.\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- None for this assignment.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (quality). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    },
+    {
+      "key": "8110-the-taste-test-P2",
+      "code": "8110",
+      "lessonId": "THE-TASTE-TEST-P2",
+      "unitName": "The Taste Test: National Brands vs. Private Labels — Part 2: Your Guess",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "You decide which sample was the national brand and which the private label, and explain how you came to that conclusion.",
+      "warmupAnchor": "Do you think name-brand products are really better than store brands? Name one product where you think the brand matters, and one where it doesn't.",
+      "vocabulary": "national brand, private label, store brand",
+      "competencyIds": [
+        "8110-46"
+      ],
+      "approved": true,
+      "source": "lessons/8110/the-taste-test.md",
+      "partOf": "8110-the-taste-test",
+      "part": 2,
+      "partCount": 3,
+      "partTitle": "Your Guess",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Assignment: The Taste Test — Part 2 of 3: Your Guess\n\nTaste sample A and sample B (or observe a classmate's test), then complete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 2: Your Guess. Decide which sample you think was made with the national brand and which with the private label, and explain how you came to that conclusion.\n\nUse these terms accurately: national brand, private label, store brand.\n\nWhat your work needs to show:\n\n- You decide which sample was the national brand and which the private label, and explain how you came to that conclusion (required)",
+      "milestones": [
+        "8110-46 Explain the concept of branding.",
+        "Uses the lesson vocabulary accurately: national brand, private label, store brand.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-46",
+        "",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [],
+      "objectives": {
+        "8110-46": "You decide which sample was the national brand and which the private label, and explain how you came to that conclusion."
+      },
+      "definitionOfDone": "ASSIGNMENT: The Taste Test: National Brands vs. Private Labels — Part 2: Your Guess\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-46\n\nTHE TASK (what the student was asked to do)\nAssignment: The Taste Test — Part 2 of 3: Your Guess\n\nTaste sample A and sample B (or observe a classmate's test), then complete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 2: Your Guess. Decide which sample you think was made with the national brand and which with the private label, and explain how you came to that conclusion.\n\nUse these terms accurately: national brand, private label, store brand.\n\nWhat your work needs to show:\n\n- You decide which sample was the national brand and which the private label, and explain how you came to that conclusion (required)\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-46 Explain the concept of branding.\n    Evidence can include (examples, not all required):\n    * the definition of branding\n    * types of brands (e.g., national, private distributor, generic)\n    * the importance of brands\n    * the role of branding in an organization’s marketing mix\n    * the practice of aligning with trusted or similar brands that can advance one’s own brand and add value\n    * brand personality\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- None for this assignment.\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- None for this assignment.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (national brand, private label, store brand). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    },
+    {
+      "key": "8110-the-taste-test-P3",
+      "code": "8110",
+      "lessonId": "THE-TASTE-TEST-P3",
+      "unitName": "The Taste Test: National Brands vs. Private Labels — Part 3: Why Stores Sell Both",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "You explain which customer would choose each brand and why.",
+      "warmupAnchor": "Do you think name-brand products are really better than store brands? Name one product where you think the brand matters, and one where it doesn't.",
+      "vocabulary": "value proposition, brand loyalty",
+      "competencyIds": [
+        "8110-72",
+        "8110-46"
+      ],
+      "approved": true,
+      "source": "lessons/8110/the-taste-test.md",
+      "partOf": "8110-the-taste-test",
+      "part": 3,
+      "partCount": 3,
+      "partTitle": "Why Stores Sell Both",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Assignment: The Taste Test — Part 3 of 3: Why Stores Sell Both\n\nTaste sample A and sample B (or observe a classmate's test), then complete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 3: Why Stores Sell Both. In 3–4 sentences, explain the value proposition of each brand, which customer would choose each one, and why a store sells its own brand next to the national brand.\n\nUse these terms accurately: value proposition, brand loyalty.\n\nWhat your work needs to show:\n\n- You explain which customer would choose each brand and why (required)\n\nYou can also show:\n\n- You explain each brand's value proposition and why a store sells its own brand next to the national one",
+      "milestones": [
+        "8110-72 Explain the concept of a target market.",
+        "Uses the lesson vocabulary accurately: value proposition, brand loyalty.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-72",
+        "",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [
+        "8110-46"
+      ],
+      "objectives": {
+        "8110-72": "You explain which customer would choose each brand and why.",
+        "8110-46": "You explain each brand's value proposition and why a store sells its own brand next to the national one."
+      },
+      "definitionOfDone": "ASSIGNMENT: The Taste Test: National Brands vs. Private Labels — Part 3: Why Stores Sell Both\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-72\n\nTHE TASK (what the student was asked to do)\nAssignment: The Taste Test — Part 3 of 3: Why Stores Sell Both\n\nTaste sample A and sample B (or observe a classmate's test), then complete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 3: Why Stores Sell Both. In 3–4 sentences, explain the value proposition of each brand, which customer would choose each one, and why a store sells its own brand next to the national brand.\n\nUse these terms accurately: value proposition, brand loyalty.\n\nWhat your work needs to show:\n\n- You explain which customer would choose each brand and why (required)\n\nYou can also show:\n\n- You explain each brand's value proposition and why a store sells its own brand next to the national one\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-72 Explain the concept of a target market.\n    Evidence can include (examples, not all required):\n    * Explanation should include the concept that target marketing is determined by researching information with a focus on demographic, geographic, psychographic, and behavioral factors that are used to identify and build a community of potential customers\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- None for this assignment.\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- 8110-46 Explain the concept of branding.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (value proposition, brand loyalty). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    }
+  ],
+  "8110-the-revolutionary-product": [
+    {
+      "key": "8110-the-revolutionary-product-P1",
+      "code": "8110",
+      "lessonId": "THE-REVOLUTIONARY-PRODUCT-P1",
+      "unitName": "The Revolutionary Product — Part 1: The Product",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "You name the product, who first developed it and when, and what it was like at first, with at least two sources.",
+      "warmupAnchor": "Name one product you use every day that didn't exist when your grandparents were your age. What would your day be like without it?",
+      "vocabulary": "innovation, source",
+      "competencyIds": [
+        "8110-3",
+        "8110-21"
+      ],
+      "approved": true,
+      "source": "lessons/8110/the-revolutionary-product.md",
+      "partOf": "8110-the-revolutionary-product",
+      "part": 1,
+      "partCount": 3,
+      "partTitle": "The Product",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Project: The Revolutionary Product — Part 1 of 3: The Product\n\nResearch the history of a product that changed the way people live or do business (anything from the pet rock to the computer chip, but not a sports or entertainment product), and build a 5–7 slide presentation. Complete all parts below in your CAS document, and add the link to your slides.\n\nBackground:\n\nSome products do more than sell well: they change how people live, work or do business. The microwave oven changed how families cook; the barcode changed how stores track and price products; the smartphone changed how people shop, pay and communicate. A revolutionary product often depends on a new **technology**, creates new **markets**, leads to later products built on it, and sometimes starts a new company or industry. Many become so normal that we take them for granted.\n\nResearching a product's history means finding facts from more than one source: who developed it, when, and what changed because of it. A current **trend** often traces back to one of these products.\n\nKey Terms:\n\n- **Technology:** The tools, machines and knowledge used to make or do things.\n- **Market:** All the buyers and sellers of a product.\n- **Trend:** A general direction in which customers' habits or a market are changing.\n- **Innovation:** A new product, idea or way of doing something.\n\nYour Task:\n\nPart 1: The Product. Name the product, who first developed it and when, and what it was like at first. List at least two sources you will use. Submit your work in progress by the checkpoint date for feedback.\n\nUse these terms accurately: innovation, source.\n\nWhat your work needs to show:\n\n- You name the product, who first developed it and when, and what it was like at first, with at least two sources (required)\n\nYou can also show:\n\n- Your description is clear and drawn from your sources",
+      "milestones": [
+        "8110-3 Demonstrate initiative and self-direction.",
+        "Uses the lesson vocabulary accurately: innovation, source.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-3",
+        "",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [
+        "8110-21"
+      ],
+      "objectives": {
+        "8110-3": "You name the product, who first developed it and when, and what it was like at first, with at least two sources.",
+        "8110-21": "Your description is clear and drawn from your sources."
+      },
+      "definitionOfDone": "ASSIGNMENT: The Revolutionary Product — Part 1: The Product\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-3\n\nTHE TASK (what the student was asked to do)\nProject: The Revolutionary Product — Part 1 of 3: The Product\n\nResearch the history of a product that changed the way people live or do business (anything from the pet rock to the computer chip, but not a sports or entertainment product), and build a 5–7 slide presentation. Complete all parts below in your CAS document, and add the link to your slides.\n\nBackground:\n\nSome products do more than sell well: they change how people live, work or do business. The microwave oven changed how families cook; the barcode changed how stores track and price products; the smartphone changed how people shop, pay and communicate. A revolutionary product often depends on a new **technology**, creates new **markets**, leads to later products built on it, and sometimes starts a new company or industry. Many become so normal that we take them for granted.\n\nResearching a product's history means finding facts from more than one source: who developed it, when, and what changed because of it. A current **trend** often traces back to one of these products.\n\nKey Terms:\n\n- **Technology:** The tools, machines and knowledge used to make or do things.\n- **Market:** All the buyers and sellers of a product.\n- **Trend:** A general direction in which customers' habits or a market are changing.\n- **Innovation:** A new product, idea or way of doing something.\n\nYour Task:\n\nPart 1: The Product. Name the product, who first developed it and when, and what it was like at first. List at least two sources you will use. Submit your work in progress by the checkpoint date for feedback.\n\nUse these terms accurately: innovation, source.\n\nWhat your work needs to show:\n\n- You name the product, who first developed it and when, and what it was like at first, with at least two sources (required)\n\nYou can also show:\n\n- Your description is clear and drawn from your sources\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-3 Demonstrate initiative and self-direction.\n    Evidence can include (examples, not all required):\n    * recognizing the importance of proactive, independent decision making\n    * identifying workplace needs\n    * completing tasks with minimal direct supervision\n    * applying solutions\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- None for this assignment.\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- 8110-21 Demonstrate reading and writing skills.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (innovation, source). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    },
+    {
+      "key": "8110-the-revolutionary-product-P2",
+      "code": "8110",
+      "lessonId": "THE-REVOLUTIONARY-PRODUCT-P2",
+      "unitName": "The Revolutionary Product — Part 2: How It Changed Things",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "You explain how the product and its technology changed its market, which later products came from it, and whether it started a new company or industry.",
+      "warmupAnchor": "Name one product you use every day that didn't exist when your grandparents were your age. What would your day be like without it?",
+      "vocabulary": "technology, market, revolutionary",
+      "competencyIds": [
+        "8110-45"
+      ],
+      "approved": true,
+      "source": "lessons/8110/the-revolutionary-product.md",
+      "partOf": "8110-the-revolutionary-product",
+      "part": 2,
+      "partCount": 3,
+      "partTitle": "How It Changed Things",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Project: The Revolutionary Product — Part 2 of 3: How It Changed Things\n\nResearch the history of a product that changed the way people live or do business (anything from the pet rock to the computer chip, but not a sports or entertainment product), and build a 5–7 slide presentation. Complete all parts below in your CAS document, and add the link to your slides.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 2: How It Changed Things. In your slides, explain what the product is like today, how it and its technology changed the market, which later products were developed because of it, and whether it started a new company or industry.\n\nUse these terms accurately: technology, market, revolutionary.\n\nWhat your work needs to show:\n\n- You explain how the product and its technology changed its market, which later products came from it, and whether it started a new company or industry (required)",
+      "milestones": [
+        "8110-45 Explain the effects of technology on marketing.",
+        "Uses the lesson vocabulary accurately: technology, market, revolutionary.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-45",
+        "",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [],
+      "objectives": {
+        "8110-45": "You explain how the product and its technology changed its market, which later products came from it, and whether it started a new company or industry."
+      },
+      "definitionOfDone": "ASSIGNMENT: The Revolutionary Product — Part 2: How It Changed Things\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-45\n\nTHE TASK (what the student was asked to do)\nProject: The Revolutionary Product — Part 2 of 3: How It Changed Things\n\nResearch the history of a product that changed the way people live or do business (anything from the pet rock to the computer chip, but not a sports or entertainment product), and build a 5–7 slide presentation. Complete all parts below in your CAS document, and add the link to your slides.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 2: How It Changed Things. In your slides, explain what the product is like today, how it and its technology changed the market, which later products were developed because of it, and whether it started a new company or industry.\n\nUse these terms accurately: technology, market, revolutionary.\n\nWhat your work needs to show:\n\n- You explain how the product and its technology changed its market, which later products came from it, and whether it started a new company or industry (required)\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-45 Explain the effects of technology on marketing.\n    Evidence can include (examples, not all required):\n    * e-commerce (globalization of the marketplace)\n    * consumer advantages (e.g., a wide selection of products and prices, information resources) and disadvantages (e.g., privacy concerns, information overload, identity theft)\n    * business advantages (e.g., a wider customer base) and disadvantages (e.g., the need for ongoing technological expertise, intellectual property rights issues, negative online reviews)\n    * the effects of technology on marketing (e.g., additional avenues for promotion, services, and sales; information about the business and products; mobile; interactive)\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- None for this assignment.\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- None for this assignment.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (technology, market, revolutionary). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    },
+    {
+      "key": "8110-the-revolutionary-product-P3",
+      "code": "8110",
+      "lessonId": "THE-REVOLUTIONARY-PRODUCT-P3",
+      "unitName": "The Revolutionary Product — Part 3: Taken for Granted",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "You explain whether people take the product for granted now, and one current trend that grew from it.",
+      "warmupAnchor": "Name one product you use every day that didn't exist when your grandparents were your age. What would your day be like without it?",
+      "vocabulary": "trend",
+      "competencyIds": [
+        "8110-49",
+        "8110-7"
+      ],
+      "approved": true,
+      "source": "lessons/8110/the-revolutionary-product.md",
+      "partOf": "8110-the-revolutionary-product",
+      "part": 3,
+      "partCount": 3,
+      "partTitle": "Taken for Granted",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Project: The Revolutionary Product — Part 3 of 3: Taken for Granted\n\nResearch the history of a product that changed the way people live or do business (anything from the pet rock to the computer chip, but not a sports or entertainment product), and build a 5–7 slide presentation. Complete all parts below in your CAS document, and add the link to your slides.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 3: Taken for Granted. Add a slide on whether people now take the product for granted, and one current trend that grew from it. Write speaker notes for every slide, then present to the class in 2–3 minutes.\n\nUse these terms accurately: trend.\n\nWhat your work needs to show:\n\n- You explain whether people take the product for granted now, and one current trend that grew from it (required)\n\nYou can also show:\n\n- You present in 2–3 minutes with speaker notes for every slide",
+      "milestones": [
+        "8110-49 Identify current marketing trends.",
+        "Uses the lesson vocabulary accurately: trend.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-49",
+        "",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [
+        "8110-7"
+      ],
+      "objectives": {
+        "8110-49": "You explain whether people take the product for granted now, and one current trend that grew from it.",
+        "8110-7": "You present in 2–3 minutes with speaker notes for every slide."
+      },
+      "definitionOfDone": "ASSIGNMENT: The Revolutionary Product — Part 3: Taken for Granted\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-49\n\nTHE TASK (what the student was asked to do)\nProject: The Revolutionary Product — Part 3 of 3: Taken for Granted\n\nResearch the history of a product that changed the way people live or do business (anything from the pet rock to the computer chip, but not a sports or entertainment product), and build a 5–7 slide presentation. Complete all parts below in your CAS document, and add the link to your slides.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 3: Taken for Granted. Add a slide on whether people now take the product for granted, and one current trend that grew from it. Write speaker notes for every slide, then present to the class in 2–3 minutes.\n\nUse these terms accurately: trend.\n\nWhat your work needs to show:\n\n- You explain whether people take the product for granted now, and one current trend that grew from it (required)\n\nYou can also show:\n\n- You present in 2–3 minutes with speaker notes for every slide\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-49 Identify current marketing trends.\n    Evidence can include (examples, not all required):\n    * the definition of trend (i.e., a line of general direction or movement over time)\n    * the speed of changes in trends\n    * cultural issues influencing trends (e.g., technology, globalization of marketing, diverse ethnicities)\n    * current trends in marketing (e.g., social/interactive/mobile marketing, changes in demographics)\n    * the effects these trends may have on a business’s marketing strategy\n    * resources that identify emerging trends (e.g., Adweek, TechCrunch)\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- None for this assignment.\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- 8110-7 Demonstrate listening and speaking skills.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (trend). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    }
+  ],
+  "8110-channel-it": [
+    {
+      "key": "8110-channel-it-P1",
+      "code": "8110",
+      "lessonId": "CHANNEL-IT-P1",
+      "unitName": "Channel It: Channels of Distribution — Part 1: Map the Channels",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "For two products, you describe the channel each took from producer to you and what each intermediary did.",
+      "warmupAnchor": "Try the farmer's riddle: how does he get the chicken, the feed and the dog across the river without anything getting eaten?",
+      "vocabulary": "channel of distribution, producer, consumer, intermediary, wholesaler, retailer, agent, direct channel, indirect channel",
+      "competencyIds": [
+        "8110-44"
+      ],
+      "approved": true,
+      "source": "lessons/8110/channel-it.md",
+      "partOf": "8110-channel-it",
+      "part": 1,
+      "partCount": 3,
+      "partTitle": "Map the Channels",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Assignment: Channel It — Part 1 of 3: Map the Channels\n\nComplete all parts below in your CAS document.\n\nBackground:\n\nA **channel of distribution** is the path a product takes from the **producer** who makes it to the **consumer** who uses it. In a **direct channel**, the producer sells straight to consumers (a farmer's stand, a company's own website). In an **indirect channel**, **intermediaries** stand in between: a **wholesaler** buys in large amounts and sells to stores; a **retailer** sells to consumers; an **agent** helps buyers and sellers find each other without owning the product. Intermediaries cost money, but they reach more customers than a producer could alone.\n\nChoosing channels is a trade-off: more intermediaries mean more **reach** but less **control** and a smaller share of each sale. Products also have to move and wait somewhere: **physical distribution** covers **transportation** (trucks, trains, ships, planes) and **storage** (warehouses), and a problem in either can leave shelves empty.\n\nRidge Valley Hot Sauce (a case study): Ana and Luis Ortega make hot sauce in a rented kitchen in Chesterfield, Virginia, and sell about 300 bottles a month at two farmers markets for $9 each. A regional food distributor offers to put their sauce in 200 grocery stores in Virginia and North Carolina; it would buy bottles at $4.50 and the stores would sell them for $8. A local grocery chain with six stores offers shelf space if they deliver the bottles themselves. Customers have also asked whether they can order online, which would mean shipping glass bottles across the country. The Ortegas can make at most 2,000 bottles a month without a bigger kitchen.\n\nKey Terms:\n\n- **Channel of distribution:** The path a product takes from producer to consumer.\n- **Intermediary:** A business between the producer and the consumer, such as a wholesaler, retailer or agent.\n- **Direct channel:** A producer selling straight to consumers.\n- **Indirect channel:** A channel with one or more intermediaries.\n- **Physical distribution:** Moving and storing products: transportation and storage.\n\nYour Task:\n\nPart 1: Map the Channels. For two products you or your family bought recently, one bought straight from the maker and one bought in a store, draw or describe the channel each took from producer to you, and explain what each intermediary did.\n\nUse these terms accurately: channel of distribution, producer, consumer, intermediary, wholesaler, retailer, agent, direct channel, indirect channel.\n\nWhat your work needs to show:\n\n- For two products, you describe the channel each took from producer to you and what each intermediary did (required)",
+      "milestones": [
+        "8110-44 Identify marketing functions and their importance.",
+        "Uses the lesson vocabulary accurately: channel of distribution, producer, consumer, intermediary, wholesaler, retailer, agent, direct channel, indirect channel.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-44",
+        "",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [],
+      "objectives": {
+        "8110-44": "For two products, you describe the channel each took from producer to you and what each intermediary did."
+      },
+      "definitionOfDone": "ASSIGNMENT: Channel It: Channels of Distribution — Part 1: Map the Channels\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-44\n\nTHE TASK (what the student was asked to do)\nAssignment: Channel It — Part 1 of 3: Map the Channels\n\nComplete all parts below in your CAS document.\n\nBackground:\n\nA **channel of distribution** is the path a product takes from the **producer** who makes it to the **consumer** who uses it. In a **direct channel**, the producer sells straight to consumers (a farmer's stand, a company's own website). In an **indirect channel**, **intermediaries** stand in between: a **wholesaler** buys in large amounts and sells to stores; a **retailer** sells to consumers; an **agent** helps buyers and sellers find each other without owning the product. Intermediaries cost money, but they reach more customers than a producer could alone.\n\nChoosing channels is a trade-off: more intermediaries mean more **reach** but less **control** and a smaller share of each sale. Products also have to move and wait somewhere: **physical distribution** covers **transportation** (trucks, trains, ships, planes) and **storage** (warehouses), and a problem in either can leave shelves empty.\n\nRidge Valley Hot Sauce (a case study): Ana and Luis Ortega make hot sauce in a rented kitchen in Chesterfield, Virginia, and sell about 300 bottles a month at two farmers markets for $9 each. A regional food distributor offers to put their sauce in 200 grocery stores in Virginia and North Carolina; it would buy bottles at $4.50 and the stores would sell them for $8. A local grocery chain with six stores offers shelf space if they deliver the bottles themselves. Customers have also asked whether they can order online, which would mean shipping glass bottles across the country. The Ortegas can make at most 2,000 bottles a month without a bigger kitchen.\n\nKey Terms:\n\n- **Channel of distribution:** The path a product takes from producer to consumer.\n- **Intermediary:** A business between the producer and the consumer, such as a wholesaler, retailer or agent.\n- **Direct channel:** A producer selling straight to consumers.\n- **Indirect channel:** A channel with one or more intermediaries.\n- **Physical distribution:** Moving and storing products: transportation and storage.\n\nYour Task:\n\nPart 1: Map the Channels. For two products you or your family bought recently, one bought straight from the maker and one bought in a store, draw or describe the channel each took from producer to you, and explain what each intermediary did.\n\nUse these terms accurately: channel of distribution, producer, consumer, intermediary, wholesaler, retailer, agent, direct channel, indirect channel.\n\nWhat your work needs to show:\n\n- For two products, you describe the channel each took from producer to you and what each intermediary did (required)\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-44 Identify marketing functions and their importance.\n    Evidence can include (examples, not all required):\n    * distribution (channel management)\n    * marketing information management\n    * market planning\n    * pricing\n    * selling\n    * promotion\n    * product/service management\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- None for this assignment.\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- None for this assignment.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (channel of distribution, producer, consumer, intermediary, wholesaler, retailer, agent, direct channel, indirect channel). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    },
+    {
+      "key": "8110-channel-it-P2",
+      "code": "8110",
+      "lessonId": "CHANNEL-IT-P2",
+      "unitName": "Channel It: Channels of Distribution — Part 2: Ridge Valley Hot Sauce",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "For each of the Ortegas' three options, you give one benefit and one drawback in cost, control or reach.",
+      "warmupAnchor": "Try the farmer's riddle: how does he get the chicken, the feed and the dog across the river without anything getting eaten?",
+      "vocabulary": "channel of distribution, intermediary",
+      "competencyIds": [
+        "8110-2",
+        "8110-43",
+        "8110-10"
+      ],
+      "approved": true,
+      "source": "lessons/8110/channel-it.md",
+      "partOf": "8110-channel-it",
+      "part": 2,
+      "partCount": 3,
+      "partTitle": "Ridge Valley Hot Sauce",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Assignment: Channel It — Part 2 of 3: Ridge Valley Hot Sauce\n\nComplete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 2: Ridge Valley Hot Sauce. Read the case in the Background. For each of the Ortegas' three options (the distributor, the local chain, selling online), give one benefit and one drawback in cost, control or reach. Then recommend which channels they should use, and explain why.\n\nUse these terms accurately: channel of distribution, intermediary.\n\nWhat your work needs to show:\n\n- For each of the Ortegas' three options, you give one benefit and one drawback in cost, control or reach (required)\n- You recommend where the Ortegas should sell and explain why\n\nYou can also show:\n\n- You use an idea from your partner discussion",
+      "milestones": [
+        "8110-2 Demonstrate critical thinking and problem solving.",
+        "8110-43 Identify components of the marketing mix.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-2",
+        "8110-43",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [
+        "8110-10"
+      ],
+      "objectives": {
+        "8110-2": "For each of the Ortegas' three options, you give one benefit and one drawback in cost, control or reach.",
+        "8110-43": "You recommend where the Ortegas should sell and explain why.",
+        "8110-10": "You use an idea from your partner discussion."
+      },
+      "definitionOfDone": "ASSIGNMENT: Channel It: Channels of Distribution — Part 2: Ridge Valley Hot Sauce\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-2, 8110-43\n\nTHE TASK (what the student was asked to do)\nAssignment: Channel It — Part 2 of 3: Ridge Valley Hot Sauce\n\nComplete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 2: Ridge Valley Hot Sauce. Read the case in the Background. For each of the Ortegas' three options (the distributor, the local chain, selling online), give one benefit and one drawback in cost, control or reach. Then recommend which channels they should use, and explain why.\n\nUse these terms accurately: channel of distribution, intermediary.\n\nWhat your work needs to show:\n\n- For each of the Ortegas' three options, you give one benefit and one drawback in cost, control or reach (required)\n- You recommend where the Ortegas should sell and explain why\n\nYou can also show:\n\n- You use an idea from your partner discussion\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-2 Demonstrate critical thinking and problem solving.\n    Evidence can include (examples, not all required):\n    * recognizing and analyzing problems\n    * evaluating potential solutions and resources\n    * using a logical approach to make decisions and solve problems\n    * implementing effective courses of action\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- 8110-43 Identify components of the marketing mix.\n    Evidence can include (examples, not all required):\n    * Product\n    * Price\n    * Place\n    * Promotion\n    * People\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- 8110-10 Collaborate with team members.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (channel of distribution, intermediary). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    },
+    {
+      "key": "8110-channel-it-P3",
+      "code": "8110",
+      "lessonId": "CHANNEL-IT-P3",
+      "unitName": "Channel It: Channels of Distribution — Part 3: When the Channel Breaks",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "You describe one transportation or storage problem with your recommended channel and how the Ortegas could prevent it.",
+      "warmupAnchor": "Try the farmer's riddle: how does he get the chicken, the feed and the dog across the river without anything getting eaten?",
+      "vocabulary": "physical distribution, transportation, storage",
+      "competencyIds": [
+        "8110-44"
+      ],
+      "approved": true,
+      "source": "lessons/8110/channel-it.md",
+      "partOf": "8110-channel-it",
+      "part": 3,
+      "partCount": 3,
+      "partTitle": "When the Channel Breaks",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Assignment: Channel It — Part 3 of 3: When the Channel Breaks\n\nComplete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 3: When the Channel Breaks. Describe one transportation or storage problem the Ortegas could face with the channel you recommended, and what they could do to prevent it.\n\nUse these terms accurately: physical distribution, transportation, storage.\n\nWhat your work needs to show:\n\n- You describe one transportation or storage problem with your recommended channel and how the Ortegas could prevent it (required)",
+      "milestones": [
+        "8110-44 Identify marketing functions and their importance.",
+        "Uses the lesson vocabulary accurately: physical distribution, transportation, storage.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-44",
+        "",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [],
+      "objectives": {
+        "8110-44": "You describe one transportation or storage problem with your recommended channel and how the Ortegas could prevent it."
+      },
+      "definitionOfDone": "ASSIGNMENT: Channel It: Channels of Distribution — Part 3: When the Channel Breaks\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-44\n\nTHE TASK (what the student was asked to do)\nAssignment: Channel It — Part 3 of 3: When the Channel Breaks\n\nComplete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 3: When the Channel Breaks. Describe one transportation or storage problem the Ortegas could face with the channel you recommended, and what they could do to prevent it.\n\nUse these terms accurately: physical distribution, transportation, storage.\n\nWhat your work needs to show:\n\n- You describe one transportation or storage problem with your recommended channel and how the Ortegas could prevent it (required)\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-44 Identify marketing functions and their importance.\n    Evidence can include (examples, not all required):\n    * distribution (channel management)\n    * marketing information management\n    * market planning\n    * pricing\n    * selling\n    * promotion\n    * product/service management\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- None for this assignment.\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- None for this assignment.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (physical distribution, transportation, storage). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    }
+  ],
+  "8110-anatomy-of-an-ad": [
+    {
+      "key": "8110-anatomy-of-an-ad-P1",
+      "code": "8110",
+      "lessonId": "ANATOMY-OF-AN-AD-P1",
+      "unitName": "Anatomy of an Ad — Part 1: Label an Ad",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "You add a print ad you found, label all six parts and say what each part does in that ad.",
+      "warmupAnchor": "Describe an ad you still remember. What made it stick?",
+      "vocabulary": "advertising, print advertisement, headline, subheadline, illustration, body copy, signature, slogan",
+      "competencyIds": [
+        "8110-71"
+      ],
+      "approved": true,
+      "source": "lessons/8110/anatomy-of-an-ad.md",
+      "partOf": "8110-anatomy-of-an-ad",
+      "part": 1,
+      "partCount": 3,
+      "partTitle": "Label an Ad",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Assignment: Anatomy of an Ad — Part 1 of 3: Label an Ad\n\nComplete all parts below in your CAS document.\n\nBackground:\n\n**Advertising** is paid promotion through media such as print, TV, radio and the internet. A print ad usually has six parts:\n\n- **Headline:** the large words that grab attention.\n- **Subheadline:** a smaller line that expands on the headline.\n- **Illustration:** the picture or graphic.\n- **Body copy:** the sentences that explain the offer and give details.\n- **Signature:** the company's name and logo, often with contact information.\n- **Slogan:** a short memorable phrase connected to the brand.\n\nEvery choice in an ad (the words, the picture, the colors) should fit its **target market**. An ad for a zoo aimed at families with young children looks different from one aimed at teens or school groups.\n\nKey Terms:\n\n- **Advertising:** Paid promotion through a medium such as print, TV, radio or the internet.\n- **Headline:** The large words at the top of an ad that grab attention.\n- **Body copy:** The sentences in an ad that explain the offer.\n- **Signature:** The company name and logo in an ad.\n- **Slogan:** A short, memorable phrase connected to a brand.\n\nYour Task:\n\nPart 1: Label an Ad. Find a print advertisement online (vintage ads are fine) and add the image here. Label all six parts (headline, subheadline, illustration, body copy, signature and slogan), and say in one sentence what each part does in this ad.\n\nUse these terms accurately: advertising, print advertisement, headline, subheadline, illustration, body copy, signature, slogan.\n\nWhat your work needs to show:\n\n- You add a print ad you found, label all six parts and say what each part does in that ad (required)",
+      "milestones": [
+        "8110-71 Identify the major types of promotion and the benefits of each.",
+        "Uses the lesson vocabulary accurately: advertising, print advertisement, headline, subheadline, illustration, body copy, signature, slogan.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-71",
+        "",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [],
+      "objectives": {
+        "8110-71": "You add a print ad you found, label all six parts and say what each part does in that ad."
+      },
+      "definitionOfDone": "ASSIGNMENT: Anatomy of an Ad — Part 1: Label an Ad\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-71\n\nTHE TASK (what the student was asked to do)\nAssignment: Anatomy of an Ad — Part 1 of 3: Label an Ad\n\nComplete all parts below in your CAS document.\n\nBackground:\n\n**Advertising** is paid promotion through media such as print, TV, radio and the internet. A print ad usually has six parts:\n\n- **Headline:** the large words that grab attention.\n- **Subheadline:** a smaller line that expands on the headline.\n- **Illustration:** the picture or graphic.\n- **Body copy:** the sentences that explain the offer and give details.\n- **Signature:** the company's name and logo, often with contact information.\n- **Slogan:** a short memorable phrase connected to the brand.\n\nEvery choice in an ad (the words, the picture, the colors) should fit its **target market**. An ad for a zoo aimed at families with young children looks different from one aimed at teens or school groups.\n\nKey Terms:\n\n- **Advertising:** Paid promotion through a medium such as print, TV, radio or the internet.\n- **Headline:** The large words at the top of an ad that grab attention.\n- **Body copy:** The sentences in an ad that explain the offer.\n- **Signature:** The company name and logo in an ad.\n- **Slogan:** A short, memorable phrase connected to a brand.\n\nYour Task:\n\nPart 1: Label an Ad. Find a print advertisement online (vintage ads are fine) and add the image here. Label all six parts (headline, subheadline, illustration, body copy, signature and slogan), and say in one sentence what each part does in this ad.\n\nUse these terms accurately: advertising, print advertisement, headline, subheadline, illustration, body copy, signature, slogan.\n\nWhat your work needs to show:\n\n- You add a print ad you found, label all six parts and say what each part does in that ad (required)\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-71 Identify the major types of promotion and the benefits of each.\n    Evidence can include (examples, not all required):\n    * Personal selling\n    * Advertising\n    * Direct mail\n    * Sales promotion\n    * Public relations\n    * Publicity\n    * Social media/online/digital integration\n    * Sponsorships\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- None for this assignment.\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- None for this assignment.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (advertising, print advertisement, headline, subheadline, illustration, body copy, signature, slogan). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    },
+    {
+      "key": "8110-anatomy-of-an-ad-P2",
+      "code": "8110",
+      "lessonId": "ANATOMY-OF-AN-AD-P2",
+      "unitName": "Anatomy of an Ad — Part 2: The Zoo Ad",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "You create an original print ad for the Richmond Metro Zoo that uses all six parts.",
+      "warmupAnchor": "Describe an ad you still remember. What made it stick?",
+      "vocabulary": "print advertisement, headline, body copy",
+      "competencyIds": [
+        "8110-1",
+        "8110-21"
+      ],
+      "approved": true,
+      "source": "lessons/8110/anatomy-of-an-ad.md",
+      "partOf": "8110-anatomy-of-an-ad",
+      "part": 2,
+      "partCount": 3,
+      "partTitle": "The Zoo Ad",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Assignment: Anatomy of an Ad — Part 2 of 3: The Zoo Ad\n\nComplete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 2: The Zoo Ad. Create a print advertisement for the Richmond Metro Zoo that uses all six parts, and add it here.\n\nUse these terms accurately: print advertisement, headline, body copy.\n\nWhat your work needs to show:\n\n- You create an original print ad for the Richmond Metro Zoo that uses all six parts (required)\n- Your headline and body copy are clear and free of errors",
+      "milestones": [
+        "8110-1 Demonstrate creativity and innovation.",
+        "8110-21 Demonstrate reading and writing skills.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-1",
+        "8110-21",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [],
+      "objectives": {
+        "8110-1": "You create an original print ad for the Richmond Metro Zoo that uses all six parts.",
+        "8110-21": "Your headline and body copy are clear and free of errors."
+      },
+      "definitionOfDone": "ASSIGNMENT: Anatomy of an Ad — Part 2: The Zoo Ad\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-1, 8110-21\n\nTHE TASK (what the student was asked to do)\nAssignment: Anatomy of an Ad — Part 2 of 3: The Zoo Ad\n\nComplete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 2: The Zoo Ad. Create a print advertisement for the Richmond Metro Zoo that uses all six parts, and add it here.\n\nUse these terms accurately: print advertisement, headline, body copy.\n\nWhat your work needs to show:\n\n- You create an original print ad for the Richmond Metro Zoo that uses all six parts (required)\n- Your headline and body copy are clear and free of errors\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-1 Demonstrate creativity and innovation.\n    Evidence can include (examples, not all required):\n    * discussing the importance of creativity and innovation in the workplace\n    * brainstorming and contributing ideas, strategies, and solutions\n    * developing and/or improving products, services, or processes\n    * identifying and allocating available resources\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- 8110-21 Demonstrate reading and writing skills.\n    Evidence can include (examples, not all required):\n    * reading and interpreting workplace documents\n    * effectively writing workplace documents, considering\n    * ability to convey messages with clarity\n    * professional tone, appropriate to audience\n    * grammar\n    * forms and conventions (e.g., formatting documents, using an email signature)\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- None for this assignment.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (print advertisement, headline, body copy). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    },
+    {
+      "key": "8110-anatomy-of-an-ad-P3",
+      "code": "8110",
+      "lessonId": "ANATOMY-OF-AN-AD-P3",
+      "unitName": "Anatomy of an Ad — Part 3: Who It's For",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "You name your ad's target market and explain how your headline, illustration and body copy fit those customers.",
+      "warmupAnchor": "Describe an ad you still remember. What made it stick?",
+      "vocabulary": "target market",
+      "competencyIds": [
+        "8110-74"
+      ],
+      "approved": true,
+      "source": "lessons/8110/anatomy-of-an-ad.md",
+      "partOf": "8110-anatomy-of-an-ad",
+      "part": 3,
+      "partCount": 3,
+      "partTitle": "Who It's For",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Assignment: Anatomy of an Ad — Part 3 of 3: Who It's For\n\nComplete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 3: Who It's For. Name the target market for your zoo ad and explain in 3–4 sentences how your headline, illustration and body copy fit those customers.\n\nUse these terms accurately: target market.\n\nWhat your work needs to show:\n\n- You name your ad's target market and explain how your headline, illustration and body copy fit those customers (required)",
+      "milestones": [
+        "8110-74 Identify promotional methods for specific target markets.",
+        "Uses the lesson vocabulary accurately: target market.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-74",
+        "",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [],
+      "objectives": {
+        "8110-74": "You name your ad's target market and explain how your headline, illustration and body copy fit those customers."
+      },
+      "definitionOfDone": "ASSIGNMENT: Anatomy of an Ad — Part 3: Who It's For\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-74\n\nTHE TASK (what the student was asked to do)\nAssignment: Anatomy of an Ad — Part 3 of 3: Who It's For\n\nComplete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 3: Who It's For. Name the target market for your zoo ad and explain in 3–4 sentences how your headline, illustration and body copy fit those customers.\n\nUse these terms accurately: target market.\n\nWhat your work needs to show:\n\n- You name your ad's target market and explain how your headline, illustration and body copy fit those customers (required)\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-74 Identify promotional methods for specific target markets.\n    Evidence can include (examples, not all required):\n    * personal selling (e.g., for senior citizens seeking personalized customer service)\n    * advertising (e.g., for the readers of an upscale fashion magazine)\n    * sales promotion (e.g., for drawing new customers seeking home cleaning or repair services)\n    * public relations (e.g., for creating a positive company image that appeals to a particular socioeconomic segment of the community)\n    * publicity (e.g., for announcing a new product or service for parents of small children)\n    * direct mail (e.g., targeting a specific audience with a message about a product or a service)\n    * social media/online/digital integration (e.g., developing an app that meets the need of a target audience)\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- None for this assignment.\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- None for this assignment.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (target market). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    }
+  ],
+  "8110-the-promotional-mix": [
+    {
+      "key": "8110-the-promotional-mix-P1",
+      "code": "8110",
+      "lessonId": "THE-PROMOTIONAL-MIX-P1",
+      "unitName": "The Promotional Mix — Part 1: The Company",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "You name a Virginia Fortune 500 company and what it sells, and list the sources you used.",
+      "warmupAnchor": "Think of one company you heard from in three different ways this week (an ad, an app notification, a sale sign). What were they?",
+      "vocabulary": "promotion",
+      "competencyIds": [
+        "8110-15",
+        "8110-72"
+      ],
+      "approved": true,
+      "source": "lessons/8110/the-promotional-mix.md",
+      "partOf": "8110-the-promotional-mix",
+      "part": 1,
+      "partCount": 3,
+      "partTitle": "The Company",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Assignment: The Promotional Mix — Part 1 of 3: The Company\n\nChoose one Fortune 500 company based in Virginia (for example, Capital One, CarMax or Dollar Tree). Complete all parts below in your CAS document, using the teacher's template if you like.\n\nBackground:\n\n**Promotion** is how a business informs, persuades and reminds customers, and it is one of the four Ps. Its **promotional mix** has six elements:\n\n- **Advertising:** paid messages in media (TV, radio, print, online ads).\n- **Sales promotion:** short-term offers that encourage buying now (coupons, samples, contests).\n- **Public relations:** earning positive attention and goodwill (news stories, sponsorships, community events).\n- **Personal selling:** a salesperson communicating with a customer one to one.\n- **Direct marketing:** messages sent straight to chosen customers (mail, email, text).\n- **E-marketing:** promotion through the company's website, apps and social media.\n\nSome elements, like a TV ad during a major broadcast, reach a **mass market**: everyone, with one message. Others, like an email to past customers, reach a **target market** chosen for that product. Large companies use all six together.\n\nKey Terms:\n\n- **Promotional mix:** The combination of promotion elements a business uses.\n- **Sales promotion:** A short-term offer that encourages buying now.\n- **Public relations:** Earning positive attention and goodwill for a business.\n- **Mass marketing:** Sending one message to everyone.\n- **Target market:** The specific customers a product or message is for.\n\nYour Task:\n\nPart 1: The Company. Name your company, what it sells and who its main customers are, and list the sources you used.\n\nUse these terms accurately: promotion.\n\nWhat your work needs to show:\n\n- You name a Virginia Fortune 500 company and what it sells, and list the sources you used (required)\n- You describe the company's main customers",
+      "milestones": [
+        "8110-15 Demonstrate information-literacy skills.",
+        "8110-72 Explain the concept of a target market.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-15",
+        "8110-72",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [],
+      "objectives": {
+        "8110-15": "You name a Virginia Fortune 500 company and what it sells, and list the sources you used.",
+        "8110-72": "You describe the company's main customers."
+      },
+      "definitionOfDone": "ASSIGNMENT: The Promotional Mix — Part 1: The Company\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-15, 8110-72\n\nTHE TASK (what the student was asked to do)\nAssignment: The Promotional Mix — Part 1 of 3: The Company\n\nChoose one Fortune 500 company based in Virginia (for example, Capital One, CarMax or Dollar Tree). Complete all parts below in your CAS document, using the teacher's template if you like.\n\nBackground:\n\n**Promotion** is how a business informs, persuades and reminds customers, and it is one of the four Ps. Its **promotional mix** has six elements:\n\n- **Advertising:** paid messages in media (TV, radio, print, online ads).\n- **Sales promotion:** short-term offers that encourage buying now (coupons, samples, contests).\n- **Public relations:** earning positive attention and goodwill (news stories, sponsorships, community events).\n- **Personal selling:** a salesperson communicating with a customer one to one.\n- **Direct marketing:** messages sent straight to chosen customers (mail, email, text).\n- **E-marketing:** promotion through the company's website, apps and social media.\n\nSome elements, like a TV ad during a major broadcast, reach a **mass market**: everyone, with one message. Others, like an email to past customers, reach a **target market** chosen for that product. Large companies use all six together.\n\nKey Terms:\n\n- **Promotional mix:** The combination of promotion elements a business uses.\n- **Sales promotion:** A short-term offer that encourages buying now.\n- **Public relations:** Earning positive attention and goodwill for a business.\n- **Mass marketing:** Sending one message to everyone.\n- **Target market:** The specific customers a product or message is for.\n\nYour Task:\n\nPart 1: The Company. Name your company, what it sells and who its main customers are, and list the sources you used.\n\nUse these terms accurately: promotion.\n\nWhat your work needs to show:\n\n- You name a Virginia Fortune 500 company and what it sells, and list the sources you used (required)\n- You describe the company's main customers\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-15 Demonstrate information-literacy skills.\n    Evidence can include (examples, not all required):\n    * defining information literacy\n    * locating and evaluating credible and relevant sources of information\n    * using information effectively to accomplish work-related tasks\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- 8110-72 Explain the concept of a target market.\n    Evidence can include (examples, not all required):\n    * Explanation should include the concept that target marketing is determined by researching information with a focus on demographic, geographic, psychographic, and behavioral factors that are used to identify and build a community of potential customers\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- None for this assignment.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (promotion). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    },
+    {
+      "key": "8110-the-promotional-mix-P2",
+      "code": "8110",
+      "lessonId": "THE-PROMOTIONAL-MIX-P2",
+      "unitName": "The Promotional Mix — Part 2: Six Elements",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "You give one real, specific example of each of the six elements of the promotional mix and say what each does for the company.",
+      "warmupAnchor": "Think of one company you heard from in three different ways this week (an ad, an app notification, a sale sign). What were they?",
+      "vocabulary": "promotional mix, advertising, sales promotion, public relations, personal selling, direct marketing, e-marketing",
+      "competencyIds": [
+        "8110-71",
+        "8110-43"
+      ],
+      "approved": true,
+      "source": "lessons/8110/the-promotional-mix.md",
+      "partOf": "8110-the-promotional-mix",
+      "part": 2,
+      "partCount": 3,
+      "partTitle": "Six Elements",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Assignment: The Promotional Mix — Part 2 of 3: Six Elements\n\nChoose one Fortune 500 company based in Virginia (for example, Capital One, CarMax or Dollar Tree). Complete all parts below in your CAS document, using the teacher's template if you like.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 2: Six Elements. Give one real, specific example of the company's advertising, sales promotion, public relations, personal selling, direct marketing and e-marketing, and say in a sentence what each one does for the company.\n\nUse these terms accurately: promotional mix, advertising, sales promotion, public relations, personal selling, direct marketing, e-marketing.\n\nWhat your work needs to show:\n\n- You give one real, specific example of each of the six elements of the promotional mix and say what each does for the company (required)\n\nYou can also show:\n\n- You say how the company's promotion connects to its product, price or place",
+      "milestones": [
+        "8110-71 Identify the major types of promotion and the benefits of each.",
+        "Uses the lesson vocabulary accurately: promotional mix, advertising, sales promotion, public relations, personal selling, direct marketing, e-marketing.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-71",
+        "",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [
+        "8110-43"
+      ],
+      "objectives": {
+        "8110-71": "You give one real, specific example of each of the six elements of the promotional mix and say what each does for the company.",
+        "8110-43": "You say how the company's promotion connects to its product, price or place."
+      },
+      "definitionOfDone": "ASSIGNMENT: The Promotional Mix — Part 2: Six Elements\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-71\n\nTHE TASK (what the student was asked to do)\nAssignment: The Promotional Mix — Part 2 of 3: Six Elements\n\nChoose one Fortune 500 company based in Virginia (for example, Capital One, CarMax or Dollar Tree). Complete all parts below in your CAS document, using the teacher's template if you like.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 2: Six Elements. Give one real, specific example of the company's advertising, sales promotion, public relations, personal selling, direct marketing and e-marketing, and say in a sentence what each one does for the company.\n\nUse these terms accurately: promotional mix, advertising, sales promotion, public relations, personal selling, direct marketing, e-marketing.\n\nWhat your work needs to show:\n\n- You give one real, specific example of each of the six elements of the promotional mix and say what each does for the company (required)\n\nYou can also show:\n\n- You say how the company's promotion connects to its product, price or place\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-71 Identify the major types of promotion and the benefits of each.\n    Evidence can include (examples, not all required):\n    * Personal selling\n    * Advertising\n    * Direct mail\n    * Sales promotion\n    * Public relations\n    * Publicity\n    * Social media/online/digital integration\n    * Sponsorships\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- None for this assignment.\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- 8110-43 Identify components of the marketing mix.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (promotional mix, advertising, sales promotion, public relations, personal selling, direct marketing, e-marketing). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    },
+    {
+      "key": "8110-the-promotional-mix-P3",
+      "code": "8110",
+      "lessonId": "THE-PROMOTIONAL-MIX-P3",
+      "unitName": "The Promotional Mix — Part 3: Mass or Targeted?",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "You explain which two of your examples reach a mass market, and why.",
+      "warmupAnchor": "Think of one company you heard from in three different ways this week (an ad, an app notification, a sale sign). What were they?",
+      "vocabulary": "mass marketing, target market",
+      "competencyIds": [
+        "8110-75",
+        "8110-72"
+      ],
+      "approved": true,
+      "source": "lessons/8110/the-promotional-mix.md",
+      "partOf": "8110-the-promotional-mix",
+      "part": 3,
+      "partCount": 3,
+      "partTitle": "Mass or Targeted?",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Assignment: The Promotional Mix — Part 3 of 3: Mass or Targeted?\n\nChoose one Fortune 500 company based in Virginia (for example, Capital One, CarMax or Dollar Tree). Complete all parts below in your CAS document, using the teacher's template if you like.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 3: Mass or Targeted? Explain which two of your examples reach a mass market and which two reach a target market, and why. Then recommend one new promotion the company could add, and say which element it is.\n\nUse these terms accurately: mass marketing, target market.\n\nWhat your work needs to show:\n\n- You explain which two of your examples reach a mass market, and why (required)\n- You explain which two reach a target market, and recommend one new promotion the company could add",
+      "milestones": [
+        "8110-75 Explain the concept of mass marketing.",
+        "8110-72 Explain the concept of a target market.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-75",
+        "8110-72",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [],
+      "objectives": {
+        "8110-75": "You explain which two of your examples reach a mass market, and why.",
+        "8110-72": "You explain which two reach a target market, and recommend one new promotion the company could add."
+      },
+      "definitionOfDone": "ASSIGNMENT: The Promotional Mix — Part 3: Mass or Targeted?\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-75, 8110-72\n\nTHE TASK (what the student was asked to do)\nAssignment: The Promotional Mix — Part 3 of 3: Mass or Targeted?\n\nChoose one Fortune 500 company based in Virginia (for example, Capital One, CarMax or Dollar Tree). Complete all parts below in your CAS document, using the teacher's template if you like.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 3: Mass or Targeted? Explain which two of your examples reach a mass market and which two reach a target market, and why. Then recommend one new promotion the company could add, and say which element it is.\n\nUse these terms accurately: mass marketing, target market.\n\nWhat your work needs to show:\n\n- You explain which two of your examples reach a mass market, and why (required)\n- You explain which two reach a target market, and recommend one new promotion the company could add\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-75 Explain the concept of mass marketing.\n    Evidence can include (examples, not all required):\n    * Mass marketing is used for products with universal appeal and few features to differentiate them from competitors\n    * Mass marketing is the method by which a single marketing strategy is used to reach all customers\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- 8110-72 Explain the concept of a target market.\n    Evidence can include (examples, not all required):\n    * Explanation should include the concept that target marketing is determined by researching information with a focus on demographic, geographic, psychographic, and behavioral factors that are used to identify and build a community of potential customers\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- None for this assignment.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (mass marketing, target market). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    }
+  ],
+  "8110-the-media-plan": [
+    {
+      "key": "8110-the-media-plan-P1",
+      "code": "8110",
+      "lessonId": "THE-MEDIA-PLAN-P1",
+      "unitName": "The Media Plan: A Concert at the Altria — Part 1: The Plan",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "For each medium you use, you write about 75 words on why it is the best way to reach your concert's market.",
+      "warmupAnchor": "If you wanted to tell everyone in Richmond about a concert next month, where would you put the ad so people your age would actually see it?",
+      "vocabulary": "media plan, medium, reach, target market",
+      "competencyIds": [
+        "8110-74",
+        "8110-72",
+        "8110-10",
+        "8110-71"
+      ],
+      "approved": true,
+      "source": "lessons/8110/the-media-plan.md",
+      "partOf": "8110-the-media-plan",
+      "part": 1,
+      "partCount": 3,
+      "partTitle": "The Plan",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Project: The Media Plan — Part 1 of 3: The Plan\n\nWith your partner, plan the ad campaign for a Grammy-nominated artist's concert at the Altria Theater. Complete all parts below in your CAS document (each partner submits the same plan).\n\nBackground:\n\nA **media plan** decides where a campaign's ads will run, how often, and what it will cost. Each **medium** (radio, billboards, social media, newspapers, TV, streaming audio) reaches different people at a different cost. **Reach** is how many people see an ad; **frequency** is how many times each person sees it. A good plan picks the media its **target market** actually uses, then spends the budget where it reaches them most.\n\nThe campaign: a Grammy-nominated artist is playing the Altria Theater in Richmond. You have $20,000 to sell tickets in an area with 228,783 people; assume everyone in the area sees each ad once. Use the costs in your teacher's Budget Template, and work with a partner.\n\nKey Terms:\n\n- **Media plan:** A plan for where ads will run, how often, and at what cost.\n- **Medium:** A channel that carries ads, such as radio, billboards or social media.\n- **Reach:** How many people see an ad.\n- **Frequency:** How many times each person sees an ad.\n- **Budget:** A plan for how money will be spent.\n\nYour Task:\n\nPart 1: The Plan. Name your artist and the target market for the concert. For each medium you will use, write about 75 words explaining why it is the best way to reach that market.\n\nUse these terms accurately: media plan, medium, reach, target market.\n\nWhat your work needs to show:\n\n- For each medium you use, you write about 75 words on why it is the best way to reach your concert's market (required)\n- You name your artist and the concert's target market\n\nYou can also show:\n\n- You plan the campaign with your partner\n- Your media include at least two different types of promotion",
+      "milestones": [
+        "8110-74 Identify promotional methods for specific target markets.",
+        "8110-72 Explain the concept of a target market.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-74",
+        "8110-72",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [
+        "8110-10",
+        "8110-71"
+      ],
+      "objectives": {
+        "8110-74": "For each medium you use, you write about 75 words on why it is the best way to reach your concert's market.",
+        "8110-72": "You name your artist and the concert's target market.",
+        "8110-10": "You plan the campaign with your partner.",
+        "8110-71": "Your media include at least two different types of promotion."
+      },
+      "definitionOfDone": "ASSIGNMENT: The Media Plan: A Concert at the Altria — Part 1: The Plan\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-74, 8110-72\n\nTHE TASK (what the student was asked to do)\nProject: The Media Plan — Part 1 of 3: The Plan\n\nWith your partner, plan the ad campaign for a Grammy-nominated artist's concert at the Altria Theater. Complete all parts below in your CAS document (each partner submits the same plan).\n\nBackground:\n\nA **media plan** decides where a campaign's ads will run, how often, and what it will cost. Each **medium** (radio, billboards, social media, newspapers, TV, streaming audio) reaches different people at a different cost. **Reach** is how many people see an ad; **frequency** is how many times each person sees it. A good plan picks the media its **target market** actually uses, then spends the budget where it reaches them most.\n\nThe campaign: a Grammy-nominated artist is playing the Altria Theater in Richmond. You have $20,000 to sell tickets in an area with 228,783 people; assume everyone in the area sees each ad once. Use the costs in your teacher's Budget Template, and work with a partner.\n\nKey Terms:\n\n- **Media plan:** A plan for where ads will run, how often, and at what cost.\n- **Medium:** A channel that carries ads, such as radio, billboards or social media.\n- **Reach:** How many people see an ad.\n- **Frequency:** How many times each person sees an ad.\n- **Budget:** A plan for how money will be spent.\n\nYour Task:\n\nPart 1: The Plan. Name your artist and the target market for the concert. For each medium you will use, write about 75 words explaining why it is the best way to reach that market.\n\nUse these terms accurately: media plan, medium, reach, target market.\n\nWhat your work needs to show:\n\n- For each medium you use, you write about 75 words on why it is the best way to reach your concert's market (required)\n- You name your artist and the concert's target market\n\nYou can also show:\n\n- You plan the campaign with your partner\n- Your media include at least two different types of promotion\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-74 Identify promotional methods for specific target markets.\n    Evidence can include (examples, not all required):\n    * personal selling (e.g., for senior citizens seeking personalized customer service)\n    * advertising (e.g., for the readers of an upscale fashion magazine)\n    * sales promotion (e.g., for drawing new customers seeking home cleaning or repair services)\n    * public relations (e.g., for creating a positive company image that appeals to a particular socioeconomic segment of the community)\n    * publicity (e.g., for announcing a new product or service for parents of small children)\n    * direct mail (e.g., targeting a specific audience with a message about a product or a service)\n    * social media/online/digital integration (e.g., developing an app that meets the need of a target audience)\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- 8110-72 Explain the concept of a target market.\n    Evidence can include (examples, not all required):\n    * Explanation should include the concept that target marketing is determined by researching information with a focus on demographic, geographic, psychographic, and behavioral factors that are used to identify and build a community of potential customers\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- 8110-10 Collaborate with team members.\n- 8110-71 Identify the major types of promotion and the benefits of each.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (media plan, medium, reach, target market). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    },
+    {
+      "key": "8110-the-media-plan-P2",
+      "code": "8110",
+      "lessonId": "THE-MEDIA-PLAN-P2",
+      "unitName": "The Media Plan: A Concert at the Altria — Part 2: The Budget",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "You list each medium, its cost per ad, how many times it runs and its total, and everything adds up to $20,000 or less, with your math shown.",
+      "warmupAnchor": "If you wanted to tell everyone in Richmond about a concert next month, where would you put the ad so people your age would actually see it?",
+      "vocabulary": "budget, frequency",
+      "competencyIds": [
+        "8110-19"
+      ],
+      "approved": true,
+      "source": "lessons/8110/the-media-plan.md",
+      "partOf": "8110-the-media-plan",
+      "part": 2,
+      "partCount": 3,
+      "partTitle": "The Budget",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Project: The Media Plan — Part 2 of 3: The Budget\n\nWith your partner, plan the ad campaign for a Grammy-nominated artist's concert at the Altria Theater. Complete all parts below in your CAS document (each partner submits the same plan).\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 2: The Budget. Using the teacher's Budget Template, list each medium, the cost per ad, how many times you will run it and the total, so that everything adds up to $20,000 or less. Show your math.\n\nUse these terms accurately: budget, frequency.\n\nWhat your work needs to show:\n\n- You list each medium, its cost per ad, how many times it runs and its total, and everything adds up to $20,000 or less, with your math shown (required)",
+      "milestones": [
+        "8110-19 Apply mathematical skills to job-specific tasks.",
+        "Uses the lesson vocabulary accurately: budget, frequency.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-19",
+        "",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [],
+      "objectives": {
+        "8110-19": "You list each medium, its cost per ad, how many times it runs and its total, and everything adds up to $20,000 or less, with your math shown."
+      },
+      "definitionOfDone": "ASSIGNMENT: The Media Plan: A Concert at the Altria — Part 2: The Budget\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-19\n\nTHE TASK (what the student was asked to do)\nProject: The Media Plan — Part 2 of 3: The Budget\n\nWith your partner, plan the ad campaign for a Grammy-nominated artist's concert at the Altria Theater. Complete all parts below in your CAS document (each partner submits the same plan).\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 2: The Budget. Using the teacher's Budget Template, list each medium, the cost per ad, how many times you will run it and the total, so that everything adds up to $20,000 or less. Show your math.\n\nUse these terms accurately: budget, frequency.\n\nWhat your work needs to show:\n\n- You list each medium, its cost per ad, how many times it runs and its total, and everything adds up to $20,000 or less, with your math shown (required)\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-19 Apply mathematical skills to job-specific tasks.\n    Evidence can include (examples, not all required):\n    * performing calculations (e.g., percentages, fractions, addition, subtraction, averages, measurement, conversions, monetary transactions)\n    * applying mathematical processes to accomplish job-specific tasks (e.g., estimating required supplies, completing expense reports)\n    * managing personal finance (e.g., understanding wage rates, paycheck deductions, taxes, sales receipts)\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- None for this assignment.\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- None for this assignment.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (budget, frequency). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    },
+    {
+      "key": "8110-the-media-plan-P3",
+      "code": "8110",
+      "lessonId": "THE-MEDIA-PLAN-P3",
+      "unitName": "The Media Plan: A Concert at the Altria — Part 3: The Creative",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "You create one original mock-up for each medium you use and add them, with the link to your compiled plan.",
+      "warmupAnchor": "If you wanted to tell everyone in Richmond about a concert next month, where would you put the ad so people your age would actually see it?",
+      "vocabulary": "mock-up, advertising",
+      "competencyIds": [
+        "8110-1",
+        "8110-18"
+      ],
+      "approved": true,
+      "source": "lessons/8110/the-media-plan.md",
+      "partOf": "8110-the-media-plan",
+      "part": 3,
+      "partCount": 3,
+      "partTitle": "The Creative",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Project: The Media Plan — Part 3 of 3: The Creative\n\nWith your partner, plan the ad campaign for a Grammy-nominated artist's concert at the Altria Theater. Complete all parts below in your CAS document (each partner submits the same plan).\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 3: The Creative. Create one mock-up for each medium you use (a billboard image, a radio script, a social media post), and add them here. Then put your plan, budget and creative together in one document or presentation and add the link.\n\nUse these terms accurately: mock-up, advertising.\n\nWhat your work needs to show:\n\n- You create one original mock-up for each medium you use and add them, with the link to your compiled plan (required)\n\nYou can also show:\n\n- Your mock-ups are made with a design tool suited to each medium",
+      "milestones": [
+        "8110-1 Demonstrate creativity and innovation.",
+        "Uses the lesson vocabulary accurately: mock-up, advertising.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-1",
+        "",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [
+        "8110-18"
+      ],
+      "objectives": {
+        "8110-1": "You create one original mock-up for each medium you use and add them, with the link to your compiled plan.",
+        "8110-18": "Your mock-ups are made with a design tool suited to each medium."
+      },
+      "definitionOfDone": "ASSIGNMENT: The Media Plan: A Concert at the Altria — Part 3: The Creative\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-1\n\nTHE TASK (what the student was asked to do)\nProject: The Media Plan — Part 3 of 3: The Creative\n\nWith your partner, plan the ad campaign for a Grammy-nominated artist's concert at the Altria Theater. Complete all parts below in your CAS document (each partner submits the same plan).\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 3: The Creative. Create one mock-up for each medium you use (a billboard image, a radio script, a social media post), and add them here. Then put your plan, budget and creative together in one document or presentation and add the link.\n\nUse these terms accurately: mock-up, advertising.\n\nWhat your work needs to show:\n\n- You create one original mock-up for each medium you use and add them, with the link to your compiled plan (required)\n\nYou can also show:\n\n- Your mock-ups are made with a design tool suited to each medium\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-1 Demonstrate creativity and innovation.\n    Evidence can include (examples, not all required):\n    * discussing the importance of creativity and innovation in the workplace\n    * brainstorming and contributing ideas, strategies, and solutions\n    * developing and/or improving products, services, or processes\n    * identifying and allocating available resources\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- None for this assignment.\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- 8110-18 Demonstrate proficiency with technologies, tools, and machines common to a specific occupation.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (mock-up, advertising). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    }
+  ],
+  "8110-bhm-entrepreneur": [
+    {
+      "key": "8110-bhm-entrepreneur-P1",
+      "code": "8110",
+      "lessonId": "BHM-ENTREPRENEUR-P1",
+      "unitName": "The Black History Month Entrepreneur — Part 1: The Research",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "You name your entrepreneur and business and list at least two sources.",
+      "warmupAnchor": "Name a business you admire. Who started it, and what do you think they had to overcome?",
+      "vocabulary": "entrepreneur, business, source",
+      "competencyIds": [
+        "8110-15",
+        "8110-21",
+        "8110-8"
+      ],
+      "approved": true,
+      "source": "lessons/8110/bhm-entrepreneur.md",
+      "partOf": "8110-bhm-entrepreneur",
+      "part": 1,
+      "partCount": 3,
+      "partTitle": "The Research",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Project: The Black History Month Entrepreneur — Part 1 of 3: The Research\n\nChoose a Black entrepreneur and the business they started. Complete all parts below in your CAS document.\n\nBackground:\n\nAn **entrepreneur** is someone who starts and runs a business, taking on the risk in hopes of a profit. For Black History Month, you will research a Black entrepreneur, past or present, and the business they built: Madam C. J. Walker, Maggie L. Walker of Richmond, John H. Johnson, Robert F. Smith, Lisa Price, or another you find.\n\nAn **infographic** presents information visually, with short text, numbers and icons, so a reader understands it at a glance. Good research uses more than one **source** and keeps track of where each fact came from.\n\nKey Terms:\n\n- **Entrepreneur:** A person who starts and runs a business, taking on its risk.\n- **Infographic:** A visual way of presenting information with short text, numbers and images.\n- **Target market:** The customers a product is meant for.\n- **Source:** Where information comes from.\n\nYour Task:\n\nPart 1: The Research. Name your entrepreneur and their business. In 4–5 sentences, tell their journey: where they started, what problem they saw, and what they built. List at least two sources.\n\nUse these terms accurately: entrepreneur, business, source.\n\nWhat your work needs to show:\n\n- You name your entrepreneur and business and list at least two sources (required)\n- You tell their journey clearly in 4–5 sentences: where they started, the problem they saw and what they built\n\nYou can also show:\n\n- You tell their story with respect for their history",
+      "milestones": [
+        "8110-15 Demonstrate information-literacy skills.",
+        "8110-21 Demonstrate reading and writing skills.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-15",
+        "8110-21",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [
+        "8110-8"
+      ],
+      "objectives": {
+        "8110-15": "You name your entrepreneur and business and list at least two sources.",
+        "8110-21": "You tell their journey clearly in 4–5 sentences: where they started, the problem they saw and what they built.",
+        "8110-8": "You tell their story with respect for their history."
+      },
+      "definitionOfDone": "ASSIGNMENT: The Black History Month Entrepreneur — Part 1: The Research\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-15, 8110-21\n\nTHE TASK (what the student was asked to do)\nProject: The Black History Month Entrepreneur — Part 1 of 3: The Research\n\nChoose a Black entrepreneur and the business they started. Complete all parts below in your CAS document.\n\nBackground:\n\nAn **entrepreneur** is someone who starts and runs a business, taking on the risk in hopes of a profit. For Black History Month, you will research a Black entrepreneur, past or present, and the business they built: Madam C. J. Walker, Maggie L. Walker of Richmond, John H. Johnson, Robert F. Smith, Lisa Price, or another you find.\n\nAn **infographic** presents information visually, with short text, numbers and icons, so a reader understands it at a glance. Good research uses more than one **source** and keeps track of where each fact came from.\n\nKey Terms:\n\n- **Entrepreneur:** A person who starts and runs a business, taking on its risk.\n- **Infographic:** A visual way of presenting information with short text, numbers and images.\n- **Target market:** The customers a product is meant for.\n- **Source:** Where information comes from.\n\nYour Task:\n\nPart 1: The Research. Name your entrepreneur and their business. In 4–5 sentences, tell their journey: where they started, what problem they saw, and what they built. List at least two sources.\n\nUse these terms accurately: entrepreneur, business, source.\n\nWhat your work needs to show:\n\n- You name your entrepreneur and business and list at least two sources (required)\n- You tell their journey clearly in 4–5 sentences: where they started, the problem they saw and what they built\n\nYou can also show:\n\n- You tell their story with respect for their history\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-15 Demonstrate information-literacy skills.\n    Evidence can include (examples, not all required):\n    * defining information literacy\n    * locating and evaluating credible and relevant sources of information\n    * using information effectively to accomplish work-related tasks\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- 8110-21 Demonstrate reading and writing skills.\n    Evidence can include (examples, not all required):\n    * reading and interpreting workplace documents\n    * effectively writing workplace documents, considering\n    * ability to convey messages with clarity\n    * professional tone, appropriate to audience\n    * grammar\n    * forms and conventions (e.g., formatting documents, using an email signature)\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- 8110-8 Demonstrate respect for diversity.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (entrepreneur, business, source). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    },
+    {
+      "key": "8110-bhm-entrepreneur-P2",
+      "code": "8110",
+      "lessonId": "BHM-ENTREPRENEUR-P2",
+      "unitName": "The Black History Month Entrepreneur — Part 2: The Valentine",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "Your original card uses three facts from your research to tell the entrepreneur's journey.",
+      "warmupAnchor": "Name a business you admire. Who started it, and what do you think they had to overcome?",
+      "vocabulary": "entrepreneur",
+      "competencyIds": [
+        "8110-1"
+      ],
+      "approved": true,
+      "source": "lessons/8110/bhm-entrepreneur.md",
+      "partOf": "8110-bhm-entrepreneur",
+      "part": 2,
+      "partCount": 3,
+      "partTitle": "The Valentine",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Project: The Black History Month Entrepreneur — Part 2 of 3: The Valentine\n\nChoose a Black entrepreneur and the business they started. Complete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 2: The Valentine. Make a Valentine's Day card for your entrepreneur that uses three facts from your research to tell their journey, and add it here.\n\nUse these terms accurately: entrepreneur.\n\nWhat your work needs to show:\n\n- Your original card uses three facts from your research to tell the entrepreneur's journey (required)",
+      "milestones": [
+        "8110-1 Demonstrate creativity and innovation.",
+        "Uses the lesson vocabulary accurately: entrepreneur.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-1",
+        "",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [],
+      "objectives": {
+        "8110-1": "Your original card uses three facts from your research to tell the entrepreneur's journey."
+      },
+      "definitionOfDone": "ASSIGNMENT: The Black History Month Entrepreneur — Part 2: The Valentine\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-1\n\nTHE TASK (what the student was asked to do)\nProject: The Black History Month Entrepreneur — Part 2 of 3: The Valentine\n\nChoose a Black entrepreneur and the business they started. Complete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 2: The Valentine. Make a Valentine's Day card for your entrepreneur that uses three facts from your research to tell their journey, and add it here.\n\nUse these terms accurately: entrepreneur.\n\nWhat your work needs to show:\n\n- Your original card uses three facts from your research to tell the entrepreneur's journey (required)\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-1 Demonstrate creativity and innovation.\n    Evidence can include (examples, not all required):\n    * discussing the importance of creativity and innovation in the workplace\n    * brainstorming and contributing ideas, strategies, and solutions\n    * developing and/or improving products, services, or processes\n    * identifying and allocating available resources\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- None for this assignment.\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- None for this assignment.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (entrepreneur). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    },
+    {
+      "key": "8110-bhm-entrepreneur-P3",
+      "code": "8110",
+      "lessonId": "BHM-ENTREPRENEUR-P3",
+      "unitName": "The Black History Month Entrepreneur — Part 3: The Infographic",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "Your infographic shows the business's product or service, its specific target market, and its success with at least one number.",
+      "warmupAnchor": "Name a business you admire. Who started it, and what do you think they had to overcome?",
+      "vocabulary": "infographic, target market, success",
+      "competencyIds": [
+        "8110-72",
+        "8110-49"
+      ],
+      "approved": true,
+      "source": "lessons/8110/bhm-entrepreneur.md",
+      "partOf": "8110-bhm-entrepreneur",
+      "part": 3,
+      "partCount": 3,
+      "partTitle": "The Infographic",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Project: The Black History Month Entrepreneur — Part 3 of 3: The Infographic\n\nChoose a Black entrepreneur and the business they started. Complete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 3: The Infographic. Create an infographic about the business with its product or service, its target market, and how successful it became (with at least one number), plus one way it changed its industry or started a trend. Add it here.\n\nUse these terms accurately: infographic, target market, success.\n\nWhat your work needs to show:\n\n- Your infographic shows the business's product or service, its specific target market, and its success with at least one number (required)\n- You show one way the business changed its industry or started a trend",
+      "milestones": [
+        "8110-72 Explain the concept of a target market.",
+        "8110-49 Identify current marketing trends.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-72",
+        "8110-49",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [],
+      "objectives": {
+        "8110-72": "Your infographic shows the business's product or service, its specific target market, and its success with at least one number.",
+        "8110-49": "You show one way the business changed its industry or started a trend."
+      },
+      "definitionOfDone": "ASSIGNMENT: The Black History Month Entrepreneur — Part 3: The Infographic\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-72, 8110-49\n\nTHE TASK (what the student was asked to do)\nProject: The Black History Month Entrepreneur — Part 3 of 3: The Infographic\n\nChoose a Black entrepreneur and the business they started. Complete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 3: The Infographic. Create an infographic about the business with its product or service, its target market, and how successful it became (with at least one number), plus one way it changed its industry or started a trend. Add it here.\n\nUse these terms accurately: infographic, target market, success.\n\nWhat your work needs to show:\n\n- Your infographic shows the business's product or service, its specific target market, and its success with at least one number (required)\n- You show one way the business changed its industry or started a trend\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-72 Explain the concept of a target market.\n    Evidence can include (examples, not all required):\n    * Explanation should include the concept that target marketing is determined by researching information with a focus on demographic, geographic, psychographic, and behavioral factors that are used to identify and build a community of potential customers\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- 8110-49 Identify current marketing trends.\n    Evidence can include (examples, not all required):\n    * the definition of trend (i.e., a line of general direction or movement over time)\n    * the speed of changes in trends\n    * cultural issues influencing trends (e.g., technology, globalization of marketing, diverse ethnicities)\n    * current trends in marketing (e.g., social/interactive/mobile marketing, changes in demographics)\n    * the effects these trends may have on a business’s marketing strategy\n    * resources that identify emerging trends (e.g., Adweek, TechCrunch)\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- None for this assignment.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (infographic, target market, success). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    }
+  ],
+  "8110-selling-and-the-elevator-pitch": [
+    {
+      "key": "8110-selling-and-the-elevator-pitch-P1",
+      "code": "8110",
+      "lessonId": "SELLING-AND-THE-ELEVATOR-PITCH-P1",
+      "unitName": "Selling and the Elevator Pitch — Part 1: Why Selling Matters",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "You explain in 2–3 sentences why selling matters to businesses and the economy.",
+      "warmupAnchor": "Think of the best salesperson or cashier who ever helped you. What did they do that made the difference?",
+      "vocabulary": "selling, salesperson",
+      "competencyIds": [
+        "8110-77",
+        "8110-76"
+      ],
+      "approved": true,
+      "source": "lessons/8110/selling-and-the-elevator-pitch.md",
+      "partOf": "8110-selling-and-the-elevator-pitch",
+      "part": 1,
+      "partCount": 3,
+      "partTitle": "Why Selling Matters",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Project: Selling and the Elevator Pitch — Part 1 of 3: Why Selling Matters\n\nChoose an item you own that is worth $5 to $15. Complete all parts below in your CAS document.\n\nBackground:\n\n**Selling** is helping customers buy what meets their needs, and it keeps the economy moving: every product made has to be sold. Effective salespeople are honest, friendly, confident, good listeners and know their products.\n\nA sale follows steps:\n\n1. **Pre-approach:** prepare by learning the product and the likely customer.\n2. **Approach:** greet the customer and open the conversation.\n3. **Determine needs:** ask open-ended questions and listen.\n4. **Present the product:** turn each **feature** into a **benefit** for this customer (\"It's waterproof, which means your phone stays dry at the pool\").\n5. **Overcome objections:** answer a concern (\"It costs too much\") with a reason, not pressure.\n6. **Close the sale:** ask for the purchase.\n\nAn **elevator pitch** is a short, persuasive talk, short enough to give during an elevator ride, that tells someone what your product is and why they want it.\n\nKey Terms:\n\n- **Selling:** Helping customers buy what meets their needs.\n- **Product knowledge:** The facts a salesperson needs about a product: features, price, use and how it compares.\n- **Objection:** A customer's concern or reason not to buy.\n- **Close:** Asking the customer to make the purchase.\n- **Elevator pitch:** A short, persuasive talk about a product.\n\nYour Task:\n\nPart 1: Why Selling Matters. In 2–3 sentences, explain why selling matters to businesses and the economy. Then list four traits of an effective salesperson and say in one sentence why each one helps a sale.\n\nUse these terms accurately: selling, salesperson.\n\nWhat your work needs to show:\n\n- You explain in 2–3 sentences why selling matters to businesses and the economy (required)\n- You name four traits of an effective salesperson and say how each one helps a sale",
+      "milestones": [
+        "8110-77 Explain the importance of selling.",
+        "8110-76 Explain the traits of an effective salesperson.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-77",
+        "8110-76",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [],
+      "objectives": {
+        "8110-77": "You explain in 2–3 sentences why selling matters to businesses and the economy.",
+        "8110-76": "You name four traits of an effective salesperson and say how each one helps a sale."
+      },
+      "definitionOfDone": "ASSIGNMENT: Selling and the Elevator Pitch — Part 1: Why Selling Matters\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-77, 8110-76\n\nTHE TASK (what the student was asked to do)\nProject: Selling and the Elevator Pitch — Part 1 of 3: Why Selling Matters\n\nChoose an item you own that is worth $5 to $15. Complete all parts below in your CAS document.\n\nBackground:\n\n**Selling** is helping customers buy what meets their needs, and it keeps the economy moving: every product made has to be sold. Effective salespeople are honest, friendly, confident, good listeners and know their products.\n\nA sale follows steps:\n\n1. **Pre-approach:** prepare by learning the product and the likely customer.\n2. **Approach:** greet the customer and open the conversation.\n3. **Determine needs:** ask open-ended questions and listen.\n4. **Present the product:** turn each **feature** into a **benefit** for this customer (\"It's waterproof, which means your phone stays dry at the pool\").\n5. **Overcome objections:** answer a concern (\"It costs too much\") with a reason, not pressure.\n6. **Close the sale:** ask for the purchase.\n\nAn **elevator pitch** is a short, persuasive talk, short enough to give during an elevator ride, that tells someone what your product is and why they want it.\n\nKey Terms:\n\n- **Selling:** Helping customers buy what meets their needs.\n- **Product knowledge:** The facts a salesperson needs about a product: features, price, use and how it compares.\n- **Objection:** A customer's concern or reason not to buy.\n- **Close:** Asking the customer to make the purchase.\n- **Elevator pitch:** A short, persuasive talk about a product.\n\nYour Task:\n\nPart 1: Why Selling Matters. In 2–3 sentences, explain why selling matters to businesses and the economy. Then list four traits of an effective salesperson and say in one sentence why each one helps a sale.\n\nUse these terms accurately: selling, salesperson.\n\nWhat your work needs to show:\n\n- You explain in 2–3 sentences why selling matters to businesses and the economy (required)\n- You name four traits of an effective salesperson and say how each one helps a sale\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-77 Explain the importance of selling.\n    Evidence can include (examples, not all required):\n    * businesses (earns the profit)\n    * private enterprise (provides the impetus for keeping the economy moving)\n    * the salesperson (produces income and success)\n    * the customer (satisfies a want or need)\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- 8110-76 Explain the traits of an effective salesperson.\n    Evidence can include (examples, not all required):\n    * strong interpersonal and communication skills\n    * ethical behavior\n    * positive attitude\n    * approachability and friendly personality\n    * prospecting skills\n    * willingness to do grunt work consistently\n    * perceptiveness\n    * ability to mirror client\n    * negotiating skills\n    * knowledge of product, industry, and competition\n    * ability to use the steps of a sale\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- None for this assignment.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (selling, salesperson). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    },
+    {
+      "key": "8110-selling-and-the-elevator-pitch-P2",
+      "code": "8110",
+      "lessonId": "SELLING-AND-THE-ELEVATOR-PITCH-P2",
+      "unitName": "Selling and the Elevator Pitch — Part 2: Know Your Product",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "Your product knowledge sheet has the item's name and price, three features, what it's used for, and how it compares with a competing product.",
+      "warmupAnchor": "Think of the best salesperson or cashier who ever helped you. What did they do that made the difference?",
+      "vocabulary": "product knowledge, feature",
+      "competencyIds": [
+        "8110-78"
+      ],
+      "approved": true,
+      "source": "lessons/8110/selling-and-the-elevator-pitch.md",
+      "partOf": "8110-selling-and-the-elevator-pitch",
+      "part": 2,
+      "partCount": 3,
+      "partTitle": "Know Your Product",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Project: Selling and the Elevator Pitch — Part 2 of 3: Know Your Product\n\nChoose an item you own that is worth $5 to $15. Complete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 2: Know Your Product. Write a product knowledge sheet for your item: its name and price, three features, what it is used for, and how it compares with one competing product.\n\nUse these terms accurately: product knowledge, feature.\n\nWhat your work needs to show:\n\n- Your product knowledge sheet has the item's name and price, three features, what it's used for, and how it compares with a competing product (required)",
+      "milestones": [
+        "8110-78 Analyze product/service knowledge required for a routine sales transaction.",
+        "Uses the lesson vocabulary accurately: product knowledge, feature.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-78",
+        "",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [],
+      "objectives": {
+        "8110-78": "Your product knowledge sheet has the item's name and price, three features, what it's used for, and how it compares with a competing product."
+      },
+      "definitionOfDone": "ASSIGNMENT: Selling and the Elevator Pitch — Part 2: Know Your Product\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-78\n\nTHE TASK (what the student was asked to do)\nProject: Selling and the Elevator Pitch — Part 2 of 3: Know Your Product\n\nChoose an item you own that is worth $5 to $15. Complete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 2: Know Your Product. Write a product knowledge sheet for your item: its name and price, three features, what it is used for, and how it compares with one competing product.\n\nUse these terms accurately: product knowledge, feature.\n\nWhat your work needs to show:\n\n- Your product knowledge sheet has the item's name and price, three features, what it's used for, and how it compares with a competing product (required)\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-78 Analyze product/service knowledge required for a routine sales transaction.\n    Evidence can include (examples, not all required):\n    * evaluation and use of sources of product/service information\n    * assessment of consumer product/service information needs\n    * education of the consumer about the product/service to complete a sales transaction\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- None for this assignment.\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- None for this assignment.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (product knowledge, feature). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    },
+    {
+      "key": "8110-selling-and-the-elevator-pitch-P3",
+      "code": "8110",
+      "lessonId": "SELLING-AND-THE-ELEVATOR-PITCH-P3",
+      "unitName": "Selling and the Elevator Pitch — Part 3: The Script and the Pitch",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "Your script presents three features as benefits for this customer.",
+      "warmupAnchor": "Think of the best salesperson or cashier who ever helped you. What did they do that made the difference?",
+      "vocabulary": "pre-approach, approach, open-ended question, feature, benefit, objection, close, elevator pitch",
+      "competencyIds": [
+        "8110-83",
+        "8110-85",
+        "8110-7",
+        "8110-80",
+        "8110-81",
+        "8110-82",
+        "8110-84"
+      ],
+      "approved": true,
+      "source": "lessons/8110/selling-and-the-elevator-pitch.md",
+      "partOf": "8110-selling-and-the-elevator-pitch",
+      "part": 3,
+      "partCount": 3,
+      "partTitle": "The Script and the Pitch",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Project: Selling and the Elevator Pitch — Part 3 of 3: The Script and the Pitch\n\nChoose an item you own that is worth $5 to $15. Complete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 3: The Script and the Pitch. Write a short sales script between you and a customer, labeling each step: pre-approach, approach, determining needs (two open-ended questions), presenting three features as benefits, overcoming one objection, and closing. Then record an elevator pitch of 60 seconds or less with the product on camera, and add the link here.\n\nUse these terms accurately: pre-approach, approach, open-ended question, feature, benefit, objection, close, elevator pitch.\n\nWhat your work needs to show:\n\n- Your script presents three features as benefits for this customer (required)\n- Your script closes by asking for the purchase\n\nYou can also show:\n\n- You add the link to an elevator pitch of 60 seconds or less with the product on camera\n- Your script's pre-approach says how you prepared\n- Your approach greets the customer and opens the conversation\n- You ask two open-ended questions to find the customer's needs\n- You answer one objection with a reason, not pressure",
+      "milestones": [
+        "8110-83 Present product or service features as customer benefits.",
+        "8110-85 Close the sale.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-83",
+        "8110-85",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [
+        "8110-7",
+        "8110-80",
+        "8110-81",
+        "8110-82",
+        "8110-84"
+      ],
+      "objectives": {
+        "8110-83": "Your script presents three features as benefits for this customer.",
+        "8110-85": "Your script closes by asking for the purchase.",
+        "8110-7": "You add the link to an elevator pitch of 60 seconds or less with the product on camera.",
+        "8110-80": "Your script's pre-approach says how you prepared.",
+        "8110-81": "Your approach greets the customer and opens the conversation.",
+        "8110-82": "You ask two open-ended questions to find the customer's needs.",
+        "8110-84": "You answer one objection with a reason, not pressure."
+      },
+      "definitionOfDone": "ASSIGNMENT: Selling and the Elevator Pitch — Part 3: The Script and the Pitch\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-83, 8110-85\n\nTHE TASK (what the student was asked to do)\nProject: Selling and the Elevator Pitch — Part 3 of 3: The Script and the Pitch\n\nChoose an item you own that is worth $5 to $15. Complete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 3: The Script and the Pitch. Write a short sales script between you and a customer, labeling each step: pre-approach, approach, determining needs (two open-ended questions), presenting three features as benefits, overcoming one objection, and closing. Then record an elevator pitch of 60 seconds or less with the product on camera, and add the link here.\n\nUse these terms accurately: pre-approach, approach, open-ended question, feature, benefit, objection, close, elevator pitch.\n\nWhat your work needs to show:\n\n- Your script presents three features as benefits for this customer (required)\n- Your script closes by asking for the purchase\n\nYou can also show:\n\n- You add the link to an elevator pitch of 60 seconds or less with the product on camera\n- Your script's pre-approach says how you prepared\n- Your approach greets the customer and opens the conversation\n- You ask two open-ended questions to find the customer's needs\n- You answer one objection with a reason, not pressure\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-83 Present product or service features as customer benefits.\n    Evidence can include (examples, not all required):\n    * Presentation should include creating a feature/benefit chart that translates each feature into a customer benefit. Emphasis should be placed on the fact that customers purchase benefits, not features\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- 8110-85 Close the sale.\n    Evidence can include (examples, not all required):\n    * defining the phrase closing the sale (i.e., the point at which the customer makes the decision to purchase the good or service)\n    * identifying the most common methods of closing the sale\n    * demonstrating the methods to close a sale\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- 8110-7 Demonstrate listening and speaking skills.\n- 8110-80 Prepare for the customer (pre-approach).\n- 8110-81 Approach the customer.\n- 8110-82 Determine the customer’s wants and needs.\n- 8110-84 Overcome the customer’s objections.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (pre-approach, approach, open-ended question, feature, benefit, objection, close, elevator pitch). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    }
+  ],
+  "8110-customer-service-and-payment": [
+    {
+      "key": "8110-customer-service-and-payment-P1",
+      "code": "8110",
+      "lessonId": "CUSTOMER-SERVICE-AND-PAYMENT-P1",
+      "unitName": "Customer Service, Suggestion Selling and Payment — Part 1: Service and Recovery",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "You explain in 2–3 sentences why customer service brings customers back.",
+      "warmupAnchor": "Describe a time a store or restaurant fixed a problem for you, or didn't. How did it change whether you went back?",
+      "vocabulary": "customer service, service recovery",
+      "competencyIds": [
+        "8110-79",
+        "8110-9",
+        "8110-6",
+        "8110-8"
+      ],
+      "approved": true,
+      "source": "lessons/8110/customer-service-and-payment.md",
+      "partOf": "8110-customer-service-and-payment",
+      "part": 1,
+      "partCount": 3,
+      "partTitle": "Service and Recovery",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Assignment: Customer Service, Suggestion Selling and Payment — Part 1 of 3: Service and Recovery\n\nComplete all parts below in your CAS document.\n\nBackground:\n\n**Customer service** is everything a business does to meet customers' needs and make them glad they came. Good service brings customers back, and an unhappy customer tells many others. When something goes wrong, the **LAST** method helps: **L**isten without interrupting, **A**pologize sincerely, **S**olve the problem (or offer choices), **T**hank the customer.\n\n**Suggestion selling** is recommending an item that goes with what the customer is buying, like batteries with a remote-control car. It helps when it fits the customer's need. After a sale, **follow-up** (a thank-you, a check-in, a reminder) builds a relationship that brings customers back.\n\nCustomers pay in different ways: **cash**, **debit card**, **credit card** or a **mobile wallet** on their phone. For a cash sale, add the **sales tax** to the subtotal to get the total, then **count back** the change: start from the total and count up to the amount paid, smallest coins first.\n\nKey Terms:\n\n- **Customer service:** Meeting customers' needs so they are glad they came.\n- **Suggestion selling:** Recommending an item that goes with a purchase.\n- **Follow-up:** Contacting a customer after a sale to build the relationship.\n- **Sales tax:** A percentage of the price added at purchase and paid to the government.\n- **Count back:** Giving change by counting up from the total to the amount paid.\n\nYour Task:\n\nPart 1: Service and Recovery. In 2–3 sentences, explain why customer service brings customers back. Then write a LAST script for a shopper returning a backpack whose zipper broke after a week: what you say at each step, treating the customer with respect even if they are upset.\n\nUse these terms accurately: customer service, service recovery.\n\nWhat your work needs to show:\n\n- You explain in 2–3 sentences why customer service brings customers back (required)\n- You write what you'd say at each LAST step (listen, apologize, solve, thank) for the backpack return\n\nYou can also show:\n\n- Your script resolves the problem with a real fix or a choice for the customer\n- Your script stays respectful even though the customer is upset",
+      "milestones": [
+        "8110-79 Explain the concept of customer service.",
+        "8110-9 Demonstrate customer service skills.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-79",
+        "8110-9",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [
+        "8110-6",
+        "8110-8"
+      ],
+      "objectives": {
+        "8110-79": "You explain in 2–3 sentences why customer service brings customers back.",
+        "8110-9": "You write what you'd say at each LAST step (listen, apologize, solve, thank) for the backpack return.",
+        "8110-6": "Your script resolves the problem with a real fix or a choice for the customer.",
+        "8110-8": "Your script stays respectful even though the customer is upset."
+      },
+      "definitionOfDone": "ASSIGNMENT: Customer Service, Suggestion Selling and Payment — Part 1: Service and Recovery\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-79, 8110-9\n\nTHE TASK (what the student was asked to do)\nAssignment: Customer Service, Suggestion Selling and Payment — Part 1 of 3: Service and Recovery\n\nComplete all parts below in your CAS document.\n\nBackground:\n\n**Customer service** is everything a business does to meet customers' needs and make them glad they came. Good service brings customers back, and an unhappy customer tells many others. When something goes wrong, the **LAST** method helps: **L**isten without interrupting, **A**pologize sincerely, **S**olve the problem (or offer choices), **T**hank the customer.\n\n**Suggestion selling** is recommending an item that goes with what the customer is buying, like batteries with a remote-control car. It helps when it fits the customer's need. After a sale, **follow-up** (a thank-you, a check-in, a reminder) builds a relationship that brings customers back.\n\nCustomers pay in different ways: **cash**, **debit card**, **credit card** or a **mobile wallet** on their phone. For a cash sale, add the **sales tax** to the subtotal to get the total, then **count back** the change: start from the total and count up to the amount paid, smallest coins first.\n\nKey Terms:\n\n- **Customer service:** Meeting customers' needs so they are glad they came.\n- **Suggestion selling:** Recommending an item that goes with a purchase.\n- **Follow-up:** Contacting a customer after a sale to build the relationship.\n- **Sales tax:** A percentage of the price added at purchase and paid to the government.\n- **Count back:** Giving change by counting up from the total to the amount paid.\n\nYour Task:\n\nPart 1: Service and Recovery. In 2–3 sentences, explain why customer service brings customers back. Then write a LAST script for a shopper returning a backpack whose zipper broke after a week: what you say at each step, treating the customer with respect even if they are upset.\n\nUse these terms accurately: customer service, service recovery.\n\nWhat your work needs to show:\n\n- You explain in 2–3 sentences why customer service brings customers back (required)\n- You write what you'd say at each LAST step (listen, apologize, solve, thank) for the backpack return\n\nYou can also show:\n\n- Your script resolves the problem with a real fix or a choice for the customer\n- Your script stays respectful even though the customer is upset\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-79 Explain the concept of customer service.\n    Evidence can include (examples, not all required):\n    * The goals of a sales transaction are to satisfy the customer’s needs and wants and to close the sale\n    * The goals of customer service are to\n    * anticipate a customer’s needs before being asked\n    * listen to the customer completely\n    * respond to the customer’s questions\n    * provide a solution that best satisfies the customer’s needs\n    * offer follow-up after the sale\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- 8110-9 Demonstrate customer service skills.\n    Evidence can include (examples, not all required):\n    * defining customer service (e.g., internal customer service; external customer service)\n    * identifying the benefits of providing helpful, courteous, and knowledgeable customer service\n    * prioritizing customer service (both within an organization and to external customers and stakeholders)\n    * anticipating needs of customers and coworkers\n    * demonstrating how to provide helpful, courteous, and knowledgeable service to address customer and/or coworker needs\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- 8110-6 Demonstrate conflict-resolution skills.\n- 8110-8 Demonstrate respect for diversity.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (customer service, service recovery). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    },
+    {
+      "key": "8110-customer-service-and-payment-P2",
+      "code": "8110",
+      "lessonId": "CUSTOMER-SERVICE-AND-PAYMENT-P2",
+      "unitName": "Customer Service, Suggestion Selling and Payment — Part 2: Suggest and Follow Up",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "You write one natural suggestion line for each purchase (sneakers, a phone, a pizza), each fitting what the customer bought.",
+      "warmupAnchor": "Describe a time a store or restaurant fixed a problem for you, or didn't. How did it change whether you went back?",
+      "vocabulary": "suggestion selling, follow-up",
+      "competencyIds": [
+        "8110-86",
+        "8110-87"
+      ],
+      "approved": true,
+      "source": "lessons/8110/customer-service-and-payment.md",
+      "partOf": "8110-customer-service-and-payment",
+      "part": 2,
+      "partCount": 3,
+      "partTitle": "Suggest and Follow Up",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Assignment: Customer Service, Suggestion Selling and Payment — Part 2 of 3: Suggest and Follow Up\n\nComplete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 2: Suggest and Follow Up. Write one natural suggestion-selling line for each purchase: a pair of white sneakers, a new phone, and a large pizza. Then write a two-sentence follow-up message to a customer who bought something from you last week.\n\nUse these terms accurately: suggestion selling, follow-up.\n\nWhat your work needs to show:\n\n- You write one natural suggestion line for each purchase (sneakers, a phone, a pizza), each fitting what the customer bought (required)\n- You write a two-sentence follow-up to a customer from last week that builds the relationship",
+      "milestones": [
+        "8110-86 Use suggestion selling.",
+        "8110-87 Apply follow-up and relationship-building strategies.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-86",
+        "8110-87",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [],
+      "objectives": {
+        "8110-86": "You write one natural suggestion line for each purchase (sneakers, a phone, a pizza), each fitting what the customer bought.",
+        "8110-87": "You write a two-sentence follow-up to a customer from last week that builds the relationship."
+      },
+      "definitionOfDone": "ASSIGNMENT: Customer Service, Suggestion Selling and Payment — Part 2: Suggest and Follow Up\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-86, 8110-87\n\nTHE TASK (what the student was asked to do)\nAssignment: Customer Service, Suggestion Selling and Payment — Part 2 of 3: Suggest and Follow Up\n\nComplete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 2: Suggest and Follow Up. Write one natural suggestion-selling line for each purchase: a pair of white sneakers, a new phone, and a large pizza. Then write a two-sentence follow-up message to a customer who bought something from you last week.\n\nUse these terms accurately: suggestion selling, follow-up.\n\nWhat your work needs to show:\n\n- You write one natural suggestion line for each purchase (sneakers, a phone, a pizza), each fitting what the customer bought (required)\n- You write a two-sentence follow-up to a customer from last week that builds the relationship\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-86 Use suggestion selling.\n    Evidence can include (examples, not all required):\n    * offering the customer suggestions of additional products or services to complement the primary purchase\n    * discussing the types of suggestion selling\n    * selecting appropriate products to suggest\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- 8110-87 Apply follow-up and relationship-building strategies.\n    Evidence can include (examples, not all required):\n    * building and creating customer confidence\n    * reaffirming the buyer’s decision\n    * following up on the sale\n    * establishing a clientele by developing customer relationships\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- None for this assignment.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (suggestion selling, follow-up). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    },
+    {
+      "key": "8110-customer-service-and-payment-P3",
+      "code": "8110",
+      "lessonId": "CUSTOMER-SERVICE-AND-PAYMENT-P3",
+      "unitName": "Customer Service, Suggestion Selling and Payment — Part 3: Payment and Change",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "You write the count-back for the $24.00 sale paid with $40.00.",
+      "warmupAnchor": "Describe a time a store or restaurant fixed a problem for you, or didn't. How did it change whether you went back?",
+      "vocabulary": "cash, debit card, credit card, mobile wallet, sales tax, count back",
+      "competencyIds": [
+        "8110-89",
+        "8110-88",
+        "8110-19"
+      ],
+      "approved": true,
+      "source": "lessons/8110/customer-service-and-payment.md",
+      "partOf": "8110-customer-service-and-payment",
+      "part": 3,
+      "partCount": 3,
+      "partTitle": "Payment and Change",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Assignment: Customer Service, Suggestion Selling and Payment — Part 3 of 3: Payment and Change\n\nComplete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 3: Payment and Change. Give one advantage and one drawback of cash, debit card, credit card and mobile wallet. Then, with 6% sales tax, find the tax, the total and the change for (1) a $24.00 purchase paid with $40.00 and (2) a $17.50 purchase paid with $20.00, and write the count-back for the first one. Show your math.\n\nUse these terms accurately: cash, debit card, credit card, mobile wallet, sales tax, count back.\n\nWhat your work needs to show:\n\n- You write the count-back for the $24.00 sale paid with $40.00 (required)\n- You give one advantage and one drawback of cash, debit card, credit card and mobile wallet\n- You find the tax, total and change for both sales: $1.44, $25.44 and $14.56; $1.05, $18.55 and $1.45, with your math shown",
+      "milestones": [
+        "8110-89 Process payment for a cash purchase.",
+        "8110-88 Identify various methods of handling payment for purchases.",
+        "8110-19 Apply mathematical skills to job-specific tasks.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-89",
+        "8110-88",
+        "8110-19",
+        ""
+      ],
+      "tertiaryCompetencyIds": [],
+      "objectives": {
+        "8110-89": "You write the count-back for the $24.00 sale paid with $40.00.",
+        "8110-88": "You give one advantage and one drawback of cash, debit card, credit card and mobile wallet.",
+        "8110-19": "You find the tax, total and change for both sales: $1.44, $25.44 and $14.56; $1.05, $18.55 and $1.45, with your math shown."
+      },
+      "definitionOfDone": "ASSIGNMENT: Customer Service, Suggestion Selling and Payment — Part 3: Payment and Change\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-89, 8110-88, 8110-19\n\nTHE TASK (what the student was asked to do)\nAssignment: Customer Service, Suggestion Selling and Payment — Part 3 of 3: Payment and Change\n\nComplete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 3: Payment and Change. Give one advantage and one drawback of cash, debit card, credit card and mobile wallet. Then, with 6% sales tax, find the tax, the total and the change for (1) a $24.00 purchase paid with $40.00 and (2) a $17.50 purchase paid with $20.00, and write the count-back for the first one. Show your math.\n\nUse these terms accurately: cash, debit card, credit card, mobile wallet, sales tax, count back.\n\nWhat your work needs to show:\n\n- You write the count-back for the $24.00 sale paid with $40.00 (required)\n- You give one advantage and one drawback of cash, debit card, credit card and mobile wallet\n- You find the tax, total and change for both sales: $1.44, $25.44 and $14.56; $1.05, $18.55 and $1.45, with your math shown\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-89 Process payment for a cash purchase.\n    Evidence can include (examples, not all required):\n    * estimating change\n    * counting change forward\n    * computing discounts\n    * computing sales tax\n    * scanning smartphone codes\n    * providing a print or electronic receipt\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- 8110-88 Identify various methods of handling payment for purchases.\n    Evidence can include (examples, not all required):\n    * cash\n    * check\n    * credit card\n    * debit card\n    * gift card or gift certificate\n    * electronic transfer/mobile payment (e.g., Google Pay, Apple Pay, PayPal)\n- 8110-19 Apply mathematical skills to job-specific tasks.\n    Evidence can include (examples, not all required):\n    * performing calculations (e.g., percentages, fractions, addition, subtraction, averages, measurement, conversions, monetary transactions)\n    * applying mathematical processes to accomplish job-specific tasks (e.g., estimating required supplies, completing expense reports)\n    * managing personal finance (e.g., understanding wage rates, paycheck deductions, taxes, sales receipts)\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- None for this assignment.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (cash, debit card, credit card, mobile wallet, sales tax, count back). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    }
+  ],
+  "8110-pricing-strategy-scavenger-hunt": [
+    {
+      "key": "8110-pricing-strategy-scavenger-hunt-P1",
+      "code": "8110",
+      "lessonId": "PRICING-STRATEGY-SCAVENGER-HUNT-P1",
+      "unitName": "The Pricing Strategy Scavenger Hunt — Part 1: What Sets a Price",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "You explain how a price must cover costs and leave a profit.",
+      "warmupAnchor": "Why do so many prices end in 99 cents? Does it change what you buy?",
+      "vocabulary": "price, cost, profit, demand, competition",
+      "competencyIds": [
+        "8110-68",
+        "8110-69"
+      ],
+      "approved": true,
+      "source": "lessons/8110/pricing-strategy-scavenger-hunt.md",
+      "partOf": "8110-pricing-strategy-scavenger-hunt",
+      "part": 1,
+      "partCount": 3,
+      "partTitle": "What Sets a Price",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Assignment: The Pricing Strategy Scavenger Hunt — Part 1 of 3: What Sets a Price\n\nMake a copy of your teacher's scavenger hunt slides, then complete all parts below in your CAS document, adding the link to your slides.\n\nBackground:\n\nA **price** has to cover the business's **costs** and leave a **profit**, but customers decide whether it is worth paying. So businesses look at their costs, customer **demand**, and what **competitors** charge. Price is one of the four Ps.\n\nCommon **pricing strategies**:\n\n- **Psychological pricing:** prices that seem lower, like $9.99 instead of $10.\n- **Prestige pricing:** high prices that signal quality or luxury.\n- **Penetration pricing:** a low starting price to win customers fast.\n- **Price skimming:** a high starting price for something new, lowered later.\n- **Bundle pricing:** several items sold together for less than separately.\n- **Discount pricing:** sales, coupons and markdowns.\n\nStores often set prices by **markup**: retail price = cost + (cost × markup percent). A **markdown** lowers the price later: sale price = retail price − (retail price × markdown percent).\n\nKey Terms:\n\n- **Pricing strategy:** A plan for setting a price to meet a business goal.\n- **Markup:** The amount added to a product's cost to set its price.\n- **Markdown:** A reduction from the original selling price.\n- **Psychological pricing:** Prices set to seem lower, such as $9.99.\n- **Price skimming:** A high starting price for a new product, lowered later.\n\nYour Task:\n\nPart 1: What Sets a Price. In 3–4 sentences, explain how costs, demand and competition affect a price, and how price relates to profit.\n\nUse these terms accurately: price, cost, profit, demand, competition.\n\nWhat your work needs to show:\n\n- You explain how a price must cover costs and leave a profit (required)\n- You explain how demand and competition push a price up or down",
+      "milestones": [
+        "8110-68 Explain the concept of profit.",
+        "8110-69 Explain the concept of supply and demand.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-68",
+        "8110-69",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [],
+      "objectives": {
+        "8110-68": "You explain how a price must cover costs and leave a profit.",
+        "8110-69": "You explain how demand and competition push a price up or down."
+      },
+      "definitionOfDone": "ASSIGNMENT: The Pricing Strategy Scavenger Hunt — Part 1: What Sets a Price\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-68, 8110-69\n\nTHE TASK (what the student was asked to do)\nAssignment: The Pricing Strategy Scavenger Hunt — Part 1 of 3: What Sets a Price\n\nMake a copy of your teacher's scavenger hunt slides, then complete all parts below in your CAS document, adding the link to your slides.\n\nBackground:\n\nA **price** has to cover the business's **costs** and leave a **profit**, but customers decide whether it is worth paying. So businesses look at their costs, customer **demand**, and what **competitors** charge. Price is one of the four Ps.\n\nCommon **pricing strategies**:\n\n- **Psychological pricing:** prices that seem lower, like $9.99 instead of $10.\n- **Prestige pricing:** high prices that signal quality or luxury.\n- **Penetration pricing:** a low starting price to win customers fast.\n- **Price skimming:** a high starting price for something new, lowered later.\n- **Bundle pricing:** several items sold together for less than separately.\n- **Discount pricing:** sales, coupons and markdowns.\n\nStores often set prices by **markup**: retail price = cost + (cost × markup percent). A **markdown** lowers the price later: sale price = retail price − (retail price × markdown percent).\n\nKey Terms:\n\n- **Pricing strategy:** A plan for setting a price to meet a business goal.\n- **Markup:** The amount added to a product's cost to set its price.\n- **Markdown:** A reduction from the original selling price.\n- **Psychological pricing:** Prices set to seem lower, such as $9.99.\n- **Price skimming:** A high starting price for a new product, lowered later.\n\nYour Task:\n\nPart 1: What Sets a Price. In 3–4 sentences, explain how costs, demand and competition affect a price, and how price relates to profit.\n\nUse these terms accurately: price, cost, profit, demand, competition.\n\nWhat your work needs to show:\n\n- You explain how a price must cover costs and leave a profit (required)\n- You explain how demand and competition push a price up or down\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-68 Explain the concept of profit.\n    Evidence can include (examples, not all required):\n    * definitions of profit, gross profit, net profit, income, and expenses\n    * the concept that profit is the money left over after all expenses have been paid\n    * examples of how profit drives business (e.g., by reinvesting in business)\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- 8110-69 Explain the concept of supply and demand.\n    Evidence can include (examples, not all required):\n    * definitions of supply, demand, elastic demand, and inelastic demand\n    * how price interacts with supply and demand\n    * the influences on supply and demand\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- None for this assignment.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (price, cost, profit, demand, competition). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    },
+    {
+      "key": "8110-pricing-strategy-scavenger-hunt-P2",
+      "code": "8110",
+      "lessonId": "PRICING-STRATEGY-SCAVENGER-HUNT-P2",
+      "unitName": "The Pricing Strategy Scavenger Hunt — Part 2: The Hunt",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "For each of the six strategies, you add a real advertised example, say where you found it, and explain in a sentence how it shows the strategy.",
+      "warmupAnchor": "Why do so many prices end in 99 cents? Does it change what you buy?",
+      "vocabulary": "pricing strategy, psychological pricing, prestige pricing, penetration pricing, price skimming, bundle pricing, discount pricing",
+      "competencyIds": [
+        "8110-43"
+      ],
+      "approved": true,
+      "source": "lessons/8110/pricing-strategy-scavenger-hunt.md",
+      "partOf": "8110-pricing-strategy-scavenger-hunt",
+      "part": 2,
+      "partCount": 3,
+      "partTitle": "The Hunt",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Assignment: The Pricing Strategy Scavenger Hunt — Part 2 of 3: The Hunt\n\nMake a copy of your teacher's scavenger hunt slides, then complete all parts below in your CAS document, adding the link to your slides.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 2: The Hunt. Find a real advertised example of each strategy (psychological, prestige, penetration, skimming, bundle and discount pricing). For each, add the ad to your slides, say where you found it, and explain in one sentence how it shows the strategy.\n\nUse these terms accurately: pricing strategy, psychological pricing, prestige pricing, penetration pricing, price skimming, bundle pricing, discount pricing.\n\nWhat your work needs to show:\n\n- For each of the six strategies, you add a real advertised example, say where you found it, and explain in a sentence how it shows the strategy (required)",
+      "milestones": [
+        "8110-43 Identify components of the marketing mix.",
+        "Uses the lesson vocabulary accurately: pricing strategy, psychological pricing, prestige pricing, penetration pricing, price skimming, bundle pricing, discount pricing.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-43",
+        "",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [],
+      "objectives": {
+        "8110-43": "For each of the six strategies, you add a real advertised example, say where you found it, and explain in a sentence how it shows the strategy."
+      },
+      "definitionOfDone": "ASSIGNMENT: The Pricing Strategy Scavenger Hunt — Part 2: The Hunt\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-43\n\nTHE TASK (what the student was asked to do)\nAssignment: The Pricing Strategy Scavenger Hunt — Part 2 of 3: The Hunt\n\nMake a copy of your teacher's scavenger hunt slides, then complete all parts below in your CAS document, adding the link to your slides.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 2: The Hunt. Find a real advertised example of each strategy (psychological, prestige, penetration, skimming, bundle and discount pricing). For each, add the ad to your slides, say where you found it, and explain in one sentence how it shows the strategy.\n\nUse these terms accurately: pricing strategy, psychological pricing, prestige pricing, penetration pricing, price skimming, bundle pricing, discount pricing.\n\nWhat your work needs to show:\n\n- For each of the six strategies, you add a real advertised example, say where you found it, and explain in a sentence how it shows the strategy (required)\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-43 Identify components of the marketing mix.\n    Evidence can include (examples, not all required):\n    * Product\n    * Price\n    * Place\n    * Promotion\n    * People\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- None for this assignment.\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- None for this assignment.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (pricing strategy, psychological pricing, prestige pricing, penetration pricing, price skimming, bundle pricing, discount pricing). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    },
+    {
+      "key": "8110-pricing-strategy-scavenger-hunt-P3",
+      "code": "8110",
+      "lessonId": "PRICING-STRATEGY-SCAVENGER-HUNT-P3",
+      "unitName": "The Pricing Strategy Scavenger Hunt — Part 3: Markup Math",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "You find the phone case's retail and sale prices ($14, then $11.20) and the water bottle's ($16, then $12), with your math shown.",
+      "warmupAnchor": "Why do so many prices end in 99 cents? Does it change what you buy?",
+      "vocabulary": "markup, markdown",
+      "competencyIds": [
+        "8110-19",
+        "8110-2"
+      ],
+      "approved": true,
+      "source": "lessons/8110/pricing-strategy-scavenger-hunt.md",
+      "partOf": "8110-pricing-strategy-scavenger-hunt",
+      "part": 3,
+      "partCount": 3,
+      "partTitle": "Markup Math",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Assignment: The Pricing Strategy Scavenger Hunt — Part 3 of 3: Markup Math\n\nMake a copy of your teacher's scavenger hunt slides, then complete all parts below in your CAS document, adding the link to your slides.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 3: Markup Math. Find the retail price and the sale price for (1) a phone case that costs the store $8, with a 75% markup, later marked down 20%, and (2) a water bottle that costs $10, with a 60% markup, later marked down 25%. Show your math. Then recommend one strategy for launching a new snack at your school store, and explain why.\n\nUse these terms accurately: markup, markdown.\n\nWhat your work needs to show:\n\n- You find the phone case's retail and sale prices ($14, then $11.20) and the water bottle's ($16, then $12), with your math shown (required)\n- You recommend one pricing strategy for a new school-store snack and explain why",
+      "milestones": [
+        "8110-19 Apply mathematical skills to job-specific tasks.",
+        "8110-2 Demonstrate critical thinking and problem solving.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-19",
+        "8110-2",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [],
+      "objectives": {
+        "8110-19": "You find the phone case's retail and sale prices ($14, then $11.20) and the water bottle's ($16, then $12), with your math shown.",
+        "8110-2": "You recommend one pricing strategy for a new school-store snack and explain why."
+      },
+      "definitionOfDone": "ASSIGNMENT: The Pricing Strategy Scavenger Hunt — Part 3: Markup Math\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-19, 8110-2\n\nTHE TASK (what the student was asked to do)\nAssignment: The Pricing Strategy Scavenger Hunt — Part 3 of 3: Markup Math\n\nMake a copy of your teacher's scavenger hunt slides, then complete all parts below in your CAS document, adding the link to your slides.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 3: Markup Math. Find the retail price and the sale price for (1) a phone case that costs the store $8, with a 75% markup, later marked down 20%, and (2) a water bottle that costs $10, with a 60% markup, later marked down 25%. Show your math. Then recommend one strategy for launching a new snack at your school store, and explain why.\n\nUse these terms accurately: markup, markdown.\n\nWhat your work needs to show:\n\n- You find the phone case's retail and sale prices ($14, then $11.20) and the water bottle's ($16, then $12), with your math shown (required)\n- You recommend one pricing strategy for a new school-store snack and explain why\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-19 Apply mathematical skills to job-specific tasks.\n    Evidence can include (examples, not all required):\n    * performing calculations (e.g., percentages, fractions, addition, subtraction, averages, measurement, conversions, monetary transactions)\n    * applying mathematical processes to accomplish job-specific tasks (e.g., estimating required supplies, completing expense reports)\n    * managing personal finance (e.g., understanding wage rates, paycheck deductions, taxes, sales receipts)\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- 8110-2 Demonstrate critical thinking and problem solving.\n    Evidence can include (examples, not all required):\n    * recognizing and analyzing problems\n    * evaluating potential solutions and resources\n    * using a logical approach to make decisions and solve problems\n    * implementing effective courses of action\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- None for this assignment.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (markup, markdown). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    }
+  ],
+  "8110-workplace-communication-and-etiquette": [
+    {
+      "key": "8110-workplace-communication-and-etiquette-P1",
+      "code": "8110",
+      "lessonId": "WORKPLACE-COMMUNICATION-AND-ETIQUETTE-P1",
+      "unitName": "Workplace Communication, Active Listening, Etiquette & Overcoming Barriers — Part 1: The Communication Process and Barriers",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "You explain sender, message, channel, receiver and feedback with one workplace example, then list three barriers with a practical fix for each.",
+      "warmupAnchor": "Read this sentence: 'Sure, whatever you want.' Explain how changing tone of voice and body language makes those four words sound either helpful or sarcastic.",
+      "vocabulary": "communication process, sender, receiver, channel, feedback, communication barrier",
+      "competencyIds": [
+        "8110-51"
+      ],
+      "approved": true,
+      "source": "lessons/8110/workplace-communication-and-etiquette.md",
+      "partOf": "8110-workplace-communication-and-etiquette",
+      "part": 1,
+      "partCount": 3,
+      "partTitle": "The Communication Process and Barriers",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Assignment: Workplace Communication, Active Listening & Etiquette Brief — Part 1 of 3: The Communication Process and Barriers\n\nComplete all parts below in your CAS document.\n\nBackground:\n\nThe Communication Process is a two-way loop: Sender → Message → Channel → Receiver → Feedback, with Barriers (noise, jargon, distractions) that can distort meaning. Great communicators align verbal words and nonverbal body language, practice active listening, uphold workplace etiquette, and resolve conflicts constructively.\n\nKey Terms:\n\n- **Communication Process:** Two-way loop of Sender, Message, Channel, Receiver, Feedback, and Barriers.\n- **Verbal & Nonverbal Communication:** Spoken words and tone paired with posture, eye contact, and expressions.\n- **Active Listening:** Focusing fully, paraphrasing, and asking clarifying questions to confirm understanding.\n- **Workplace Etiquette:** Polite, respectful behavior expected in shared business environments.\n\nYour Task:\n\nPart 1: The Communication Process & Barriers. Explain Sender, Message, Channel, Receiver, and Feedback with a workplace example, then list three barriers and one practical fix for each.\n\nUse these terms accurately: communication process, sender, receiver, channel, feedback, communication barrier.\n\nWhat your work needs to show:\n\n- You explain sender, message, channel, receiver and feedback with one workplace example, then list three barriers with a practical fix for each (required)",
+      "milestones": [
+        "8110-51 Identify elements of effective communication.",
+        "Uses the lesson vocabulary accurately: communication process, sender, receiver, channel, feedback, communication barrier.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-51",
+        "",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [],
+      "objectives": {
+        "8110-51": "You explain sender, message, channel, receiver and feedback with one workplace example, then list three barriers with a practical fix for each."
+      },
+      "definitionOfDone": "ASSIGNMENT: Workplace Communication, Active Listening, Etiquette & Overcoming Barriers — Part 1: The Communication Process and Barriers\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-51\n\nTHE TASK (what the student was asked to do)\nAssignment: Workplace Communication, Active Listening & Etiquette Brief — Part 1 of 3: The Communication Process and Barriers\n\nComplete all parts below in your CAS document.\n\nBackground:\n\nThe Communication Process is a two-way loop: Sender → Message → Channel → Receiver → Feedback, with Barriers (noise, jargon, distractions) that can distort meaning. Great communicators align verbal words and nonverbal body language, practice active listening, uphold workplace etiquette, and resolve conflicts constructively.\n\nKey Terms:\n\n- **Communication Process:** Two-way loop of Sender, Message, Channel, Receiver, Feedback, and Barriers.\n- **Verbal & Nonverbal Communication:** Spoken words and tone paired with posture, eye contact, and expressions.\n- **Active Listening:** Focusing fully, paraphrasing, and asking clarifying questions to confirm understanding.\n- **Workplace Etiquette:** Polite, respectful behavior expected in shared business environments.\n\nYour Task:\n\nPart 1: The Communication Process & Barriers. Explain Sender, Message, Channel, Receiver, and Feedback with a workplace example, then list three barriers and one practical fix for each.\n\nUse these terms accurately: communication process, sender, receiver, channel, feedback, communication barrier.\n\nWhat your work needs to show:\n\n- You explain sender, message, channel, receiver and feedback with one workplace example, then list three barriers with a practical fix for each (required)\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-51 Identify elements of effective communication.\n    Evidence can include (examples, not all required):\n    * Sender/receiver\n    * Message\n    * Channels (i.e., media)\n    * Feedback\n    * Blocks (e.g., barriers, noise)\n    * Setting\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- None for this assignment.\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- None for this assignment.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (communication process, sender, receiver, channel, feedback, communication barrier). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    },
+    {
+      "key": "8110-workplace-communication-and-etiquette-P2",
+      "code": "8110",
+      "lessonId": "WORKPLACE-COMMUNICATION-AND-ETIQUETTE-P2",
+      "unitName": "Workplace Communication, Active Listening, Etiquette & Overcoming Barriers — Part 2: Active Listening Makeover",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "You name two nonverbal errors and explain the effect each has on the other person.",
+      "warmupAnchor": "Read this sentence: 'Sure, whatever you want.' Explain how changing tone of voice and body language makes those four words sound either helpful or sarcastic.",
+      "vocabulary": "verbal communication, nonverbal communication, active listening, paraphrasing",
+      "competencyIds": [
+        "8110-56",
+        "8110-7",
+        "8110-61",
+        "8110-52"
+      ],
+      "approved": true,
+      "source": "lessons/8110/workplace-communication-and-etiquette.md",
+      "partOf": "8110-workplace-communication-and-etiquette",
+      "part": 2,
+      "partCount": 3,
+      "partTitle": "Active Listening Makeover",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Assignment: Workplace Communication, Active Listening & Etiquette Brief — Part 2 of 3: Active Listening Makeover\n\nComplete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 2: Verbal, Nonverbal & Active Listening Makeover. Critique a distracted employee who stays on their phone, sighs, crosses arms, and uses jargon—list two verbal and two nonverbal errors, then rewrite with active listening.\n\nUse these terms accurately: verbal communication, nonverbal communication, active listening, paraphrasing.\n\nWhat your work needs to show:\n\n- You name two nonverbal errors and explain the effect each has on the other person (required)\n- You name two verbal errors and rewrite the exchange using active listening, such as paraphrasing\n\nYou can also show:\n\n- Your critique names the behavior and a better one, not the person\n- Your rewrite addresses the other person professionally and without jargon",
+      "milestones": [
+        "8110-56 Explain the effects of nonverbal communication on interactions with others.",
+        "8110-7 Demonstrate listening and speaking skills.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-56",
+        "8110-7",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [
+        "8110-61",
+        "8110-52"
+      ],
+      "objectives": {
+        "8110-56": "You name two nonverbal errors and explain the effect each has on the other person.",
+        "8110-7": "You name two verbal errors and rewrite the exchange using active listening, such as paraphrasing.",
+        "8110-61": "Your critique names the behavior and a better one, not the person.",
+        "8110-52": "Your rewrite addresses the other person professionally and without jargon."
+      },
+      "definitionOfDone": "ASSIGNMENT: Workplace Communication, Active Listening, Etiquette & Overcoming Barriers — Part 2: Active Listening Makeover\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-56, 8110-7\n\nTHE TASK (what the student was asked to do)\nAssignment: Workplace Communication, Active Listening & Etiquette Brief — Part 2 of 3: Active Listening Makeover\n\nComplete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 2: Verbal, Nonverbal & Active Listening Makeover. Critique a distracted employee who stays on their phone, sighs, crosses arms, and uses jargon—list two verbal and two nonverbal errors, then rewrite with active listening.\n\nUse these terms accurately: verbal communication, nonverbal communication, active listening, paraphrasing.\n\nWhat your work needs to show:\n\n- You name two nonverbal errors and explain the effect each has on the other person (required)\n- You name two verbal errors and rewrite the exchange using active listening, such as paraphrasing\n\nYou can also show:\n\n- Your critique names the behavior and a better one, not the person\n- Your rewrite addresses the other person professionally and without jargon\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-56 Explain the effects of nonverbal communication on interactions with others.\n    Evidence can include (examples, not all required):\n    * patronage\n    * understanding\n    * credibility\n    * profit\n    * goodwill\n    * competition\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- 8110-7 Demonstrate listening and speaking skills.\n    Evidence can include (examples, not all required):\n    * defining nonverbal cues\n    * employing active listening techniques (e.g., asking clarifying questions, paraphrasing what was said)\n    * exhibiting public speaking skills (e.g., making presentations)\n    * articulating ideas in a manner appropriate to the setting and audience (e.g., considering the chosen communication method and audience’s level of knowledge)\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- 8110-61 Explain constructive criticism.\n- 8110-52 Address others in a professional manner.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (verbal communication, nonverbal communication, active listening, paraphrasing). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    },
+    {
+      "key": "8110-workplace-communication-and-etiquette-P3",
+      "code": "8110",
+      "lessonId": "WORKPLACE-COMMUNICATION-AND-ETIQUETTE-P3",
+      "unitName": "Workplace Communication, Active Listening, Etiquette & Overcoming Barriers — Part 3: Etiquette and Conflict Resolution",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "You write a calm three- or four-sentence \"I\" statement that resolves a teammate's missed deadline.",
+      "warmupAnchor": "Read this sentence: 'Sure, whatever you want.' Explain how changing tone of voice and body language makes those four words sound either helpful or sarcastic.",
+      "vocabulary": "workplace etiquette, conflict resolution",
+      "competencyIds": [
+        "8110-6",
+        "8110-20",
+        "8110-57",
+        "8110-58"
+      ],
+      "approved": true,
+      "source": "lessons/8110/workplace-communication-and-etiquette.md",
+      "partOf": "8110-workplace-communication-and-etiquette",
+      "part": 3,
+      "partCount": 3,
+      "partTitle": "Etiquette and Conflict Resolution",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Assignment: Workplace Communication, Active Listening & Etiquette Brief — Part 3 of 3: Etiquette and Conflict Resolution\n\nComplete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 3: Workplace Etiquette & Conflict Resolution. List four essential rules of workplace etiquette and write a calm 3–4 sentence 'I'-statement script to resolve a teammate's missed deadline.\n\nUse these terms accurately: workplace etiquette, conflict resolution.\n\nWhat your work needs to show:\n\n- You write a calm three- or four-sentence \"I\" statement that resolves a teammate's missed deadline (required)\n- You list four essential rules of workplace etiquette\n\nYou can also show:\n\n- At least one rule is about using a phone at work\n- At least one rule is about email, chat or video meetings",
+      "milestones": [
+        "8110-6 Demonstrate conflict-resolution skills.",
+        "8110-20 Demonstrate professionalism.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-6",
+        "8110-20",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [
+        "8110-57",
+        "8110-58"
+      ],
+      "objectives": {
+        "8110-6": "You write a calm three- or four-sentence \"I\" statement that resolves a teammate's missed deadline.",
+        "8110-20": "You list four essential rules of workplace etiquette.",
+        "8110-57": "At least one rule is about using a phone at work.",
+        "8110-58": "At least one rule is about email, chat or video meetings."
+      },
+      "definitionOfDone": "ASSIGNMENT: Workplace Communication, Active Listening, Etiquette & Overcoming Barriers — Part 3: Etiquette and Conflict Resolution\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-6, 8110-20\n\nTHE TASK (what the student was asked to do)\nAssignment: Workplace Communication, Active Listening & Etiquette Brief — Part 3 of 3: Etiquette and Conflict Resolution\n\nComplete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 3: Workplace Etiquette & Conflict Resolution. List four essential rules of workplace etiquette and write a calm 3–4 sentence 'I'-statement script to resolve a teammate's missed deadline.\n\nUse these terms accurately: workplace etiquette, conflict resolution.\n\nWhat your work needs to show:\n\n- You write a calm three- or four-sentence \"I\" statement that resolves a teammate's missed deadline (required)\n- You list four essential rules of workplace etiquette\n\nYou can also show:\n\n- At least one rule is about using a phone at work\n- At least one rule is about email, chat or video meetings\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-6 Demonstrate conflict-resolution skills.\n    Evidence can include (examples, not all required):\n    * Demonstration includes negotiating diplomatic solutions to interpersonal and workplace issues (e.g., due to personality, culture, work style, or performance)\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- 8110-20 Demonstrate professionalism.\n    Evidence can include (examples, not all required):\n    * defining professionalism\n    * practicing punctuality and attendance\n    * adhering to work-schedule expectations\n    * exercising etiquette (e.g., language, manners, and behaviors suitable for the workplace and online; appropriate verbal and nonverbal communication)\n    * exhibiting professional self-representation (e.g., using a firm handshake, introducing oneself, making eye contact)\n    * maintaining professional appearance (e.g., maintaining personal hygiene, adhering to a dress code)\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- 8110-57 Explain the importance of mobile technology etiquette.\n- 8110-58 Explain the importance of etiquette in any online environment.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (workplace etiquette, conflict resolution). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    }
+  ],
+  "8110-phone-conferencing-and-business-writing": [
+    {
+      "key": "8110-phone-conferencing-and-business-writing-P1",
+      "code": "8110",
+      "lessonId": "PHONE-CONFERENCING-AND-BUSINESS-WRITING-P1",
+      "unitName": "Telephone Etiquette, Virtual Conferencing & Professional Business Writing — Part 1: Phone and Video Etiquette",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "Your six-line script handles a caller asking for a manager who is unavailable, courteously from greeting to close.",
+      "warmupAnchor": "Rewrite this sloppy email professionally: 'Subject: hey — yo did u get my assignment yet?? lmk asap thx'",
+      "vocabulary": "telephone etiquette, video conferencing, mute etiquette",
+      "competencyIds": [
+        "8110-53",
+        "8110-55",
+        "8110-54",
+        "8110-7"
+      ],
+      "approved": true,
+      "source": "lessons/8110/phone-conferencing-and-business-writing.md",
+      "partOf": "8110-phone-conferencing-and-business-writing",
+      "part": 1,
+      "partCount": 4,
+      "partTitle": "Phone and Video Etiquette",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Assignment: Phone, Virtual Meeting & Business Writing Lab — Part 1 of 4: Phone and Video Etiquette\n\nComplete all parts below in your CAS document.\n\nBackground:\n\nYour voice on the phone, presence on a video call, and written emails represent your company's brand. Follow courteous telephone etiquette, polished video conferencing habits, and clear, concise business writing conventions when preparing professional emails and internal business memos.\n\nKey Terms:\n\n- **Telephone Etiquette:** Prompt greeting, asking permission before holding, and recording full callback details.\n- **Video Conferencing Etiquette:** Professional lighting, framing, muting, and focused participation.\n- **Professional Email:** Specific subject line, polite salutation, concise body, and professional sign-off.\n- **Business Memo:** Structured internal document (TO / FROM / DATE / SUBJECT) sharing staff updates.\n\nYour Task:\n\nPart 1: Telephone & Video Conferencing Etiquette. Write a 6-line realistic business phone script handling a caller for an unavailable manager (including five message details), plus four rules of video conferencing etiquette.\n\nUse these terms accurately: telephone etiquette, video conferencing, mute etiquette.\n\nWhat your work needs to show:\n\n- Your six-line script handles a caller asking for a manager who is unavailable, courteously from greeting to close (required)\n- You list four rules of video conferencing etiquette\n\nYou can also show:\n\n- The message you take has all five details the call needs\n- Your lines are clear to say aloud and confirm back what the caller said",
+      "milestones": [
+        "8110-53 Demonstrate the handling of incoming and outgoing telephone calls.",
+        "8110-55 Demonstrate handling of teleconferencing/web conferencing.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-53",
+        "8110-55",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [
+        "8110-54",
+        "8110-7"
+      ],
+      "objectives": {
+        "8110-53": "Your six-line script handles a caller asking for a manager who is unavailable, courteously from greeting to close.",
+        "8110-55": "You list four rules of video conferencing etiquette.",
+        "8110-54": "The message you take has all five details the call needs.",
+        "8110-7": "Your lines are clear to say aloud and confirm back what the caller said."
+      },
+      "definitionOfDone": "ASSIGNMENT: Telephone Etiquette, Virtual Conferencing & Professional Business Writing — Part 1: Phone and Video Etiquette\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-53, 8110-55\n\nTHE TASK (what the student was asked to do)\nAssignment: Phone, Virtual Meeting & Business Writing Lab — Part 1 of 4: Phone and Video Etiquette\n\nComplete all parts below in your CAS document.\n\nBackground:\n\nYour voice on the phone, presence on a video call, and written emails represent your company's brand. Follow courteous telephone etiquette, polished video conferencing habits, and clear, concise business writing conventions when preparing professional emails and internal business memos.\n\nKey Terms:\n\n- **Telephone Etiquette:** Prompt greeting, asking permission before holding, and recording full callback details.\n- **Video Conferencing Etiquette:** Professional lighting, framing, muting, and focused participation.\n- **Professional Email:** Specific subject line, polite salutation, concise body, and professional sign-off.\n- **Business Memo:** Structured internal document (TO / FROM / DATE / SUBJECT) sharing staff updates.\n\nYour Task:\n\nPart 1: Telephone & Video Conferencing Etiquette. Write a 6-line realistic business phone script handling a caller for an unavailable manager (including five message details), plus four rules of video conferencing etiquette.\n\nUse these terms accurately: telephone etiquette, video conferencing, mute etiquette.\n\nWhat your work needs to show:\n\n- Your six-line script handles a caller asking for a manager who is unavailable, courteously from greeting to close (required)\n- You list four rules of video conferencing etiquette\n\nYou can also show:\n\n- The message you take has all five details the call needs\n- Your lines are clear to say aloud and confirm back what the caller said\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-53 Demonstrate the handling of incoming and outgoing telephone calls.\n    Evidence can include (examples, not all required):\n    * Using a pleasant voice and clear enunciation\n    * Using an appropriate greeting\n    * Identifying the business name\n    * Identifying the name of the caller\n    * Stating the purpose of the call\n    * Expressing appreciation for the responder's assistance, cooperation, or time\n    * Documenting the call\n    * Being prepared to take a message\n    * Following up with the customer, if necessary\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- 8110-55 Demonstrate handling of teleconferencing/web conferencing.\n    Evidence can include (examples, not all required):\n    * Using web conferencing software efficiently\n    * Following workplace norms in turning one’s video on or off\n    * Ensuring one’s screen is free of clutter\n    * Avoiding interruption of the other person when speaking\n    * Muting oneself when not speaking\n    * Using the chat function appropriately\n    * Using special functions of web conferencing software (e.g., raising one’s hand, polls, screen sharing, channels)\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- 8110-54 Transcribe a message.\n- 8110-7 Demonstrate listening and speaking skills.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (telephone etiquette, video conferencing, mute etiquette). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    },
+    {
+      "key": "8110-phone-conferencing-and-business-writing-P2",
+      "code": "8110",
+      "lessonId": "PHONE-CONFERENCING-AND-BUSINESS-WRITING-P2",
+      "unitName": "Telephone Etiquette, Virtual Conferencing & Professional Business Writing — Part 2: A Professional Email",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "Your email has a clear subject line, a salutation, the request ($150 for an Instagram ad budget for Friday's grand opening) and a professional sign-off.",
+      "warmupAnchor": "Rewrite this sloppy email professionally: 'Subject: hey — yo did u get my assignment yet?? lmk asap thx'",
+      "vocabulary": "professional email, subject line, salutation, sign-off, proofreading",
+      "competencyIds": [
+        "8110-59",
+        "8110-21"
+      ],
+      "approved": true,
+      "source": "lessons/8110/phone-conferencing-and-business-writing.md",
+      "partOf": "8110-phone-conferencing-and-business-writing",
+      "part": 2,
+      "partCount": 4,
+      "partTitle": "A Professional Email",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Assignment: Phone, Virtual Meeting & Business Writing Lab — Part 2 of 4: A Professional Email\n\nComplete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 2: Write a Professional Email. Draft a complete, error-free email to Ms. Jordan Rivera requesting approval for a $150 Instagram ad budget for Friday's grand opening.\n\nUse these terms accurately: professional email, subject line, salutation, sign-off, proofreading.\n\nWhat your work needs to show:\n\n- Your email has a clear subject line, a salutation, the request ($150 for an Instagram ad budget for Friday's grand opening) and a professional sign-off (required)\n\nYou can also show:\n\n- The email is complete and has no spelling or grammar errors",
+      "milestones": [
+        "8110-59 Compose an email message.",
+        "Uses the lesson vocabulary accurately: professional email, subject line, salutation, sign-off, proofreading.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-59",
+        "",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [
+        "8110-21"
+      ],
+      "objectives": {
+        "8110-59": "Your email has a clear subject line, a salutation, the request ($150 for an Instagram ad budget for Friday's grand opening) and a professional sign-off.",
+        "8110-21": "The email is complete and has no spelling or grammar errors."
+      },
+      "definitionOfDone": "ASSIGNMENT: Telephone Etiquette, Virtual Conferencing & Professional Business Writing — Part 2: A Professional Email\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-59\n\nTHE TASK (what the student was asked to do)\nAssignment: Phone, Virtual Meeting & Business Writing Lab — Part 2 of 4: A Professional Email\n\nComplete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 2: Write a Professional Email. Draft a complete, error-free email to Ms. Jordan Rivera requesting approval for a $150 Instagram ad budget for Friday's grand opening.\n\nUse these terms accurately: professional email, subject line, salutation, sign-off, proofreading.\n\nWhat your work needs to show:\n\n- Your email has a clear subject line, a salutation, the request ($150 for an Instagram ad budget for Friday's grand opening) and a professional sign-off (required)\n\nYou can also show:\n\n- The email is complete and has no spelling or grammar errors\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-59 Compose an email message.\n    Evidence can include (examples, not all required):\n    * Email address\n    * Subject that identifies message content\n    * Brief, precisely worded, carefully proofread message\n    * Copies, as appropriate\n    * Attachment of files, as appropriate\n    * Reference to attached files, as appropriate\n    * Signature (your name, company, address, phone number, fax number, website, social media identifiers)\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- None for this assignment.\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- 8110-21 Demonstrate reading and writing skills.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (professional email, subject line, salutation, sign-off, proofreading). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    },
+    {
+      "key": "8110-phone-conferencing-and-business-writing-P3",
+      "code": "8110",
+      "lessonId": "PHONE-CONFERENCING-AND-BUSINESS-WRITING-P3",
+      "unitName": "Telephone Etiquette, Virtual Conferencing & Professional Business Writing — Part 3: An Internal Business Memo",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "Your memo uses the TO, FROM, DATE and SUBJECT format and announces the Saturday 8:30 a.m. pre-shift huddle with three bulleted agenda items.",
+      "warmupAnchor": "Rewrite this sloppy email professionally: 'Subject: hey — yo did u get my assignment yet?? lmk asap thx'",
+      "vocabulary": "business writing, concise, business memo",
+      "competencyIds": [
+        "8110-60"
+      ],
+      "approved": true,
+      "source": "lessons/8110/phone-conferencing-and-business-writing.md",
+      "partOf": "8110-phone-conferencing-and-business-writing",
+      "part": 3,
+      "partCount": 4,
+      "partTitle": "An Internal Business Memo",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Assignment: Phone, Virtual Meeting & Business Writing Lab — Part 3 of 4: An Internal Business Memo\n\nComplete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 3: Write an Internal Business Memo. Format a complete Business Memo (TO / FROM / DATE / SUBJECT) announcing a mandatory Saturday 8:30 AM pre-shift huddle with three bulleted agenda items.\n\nUse these terms accurately: business writing, concise, business memo.\n\nWhat your work needs to show:\n\n- Your memo uses the TO, FROM, DATE and SUBJECT format and announces the Saturday 8:30 a.m. pre-shift huddle with three bulleted agenda items (required)",
+      "milestones": [
+        "8110-60 Identify elements of effective business writing.",
+        "Uses the lesson vocabulary accurately: business writing, concise, business memo.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-60",
+        "",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [],
+      "objectives": {
+        "8110-60": "Your memo uses the TO, FROM, DATE and SUBJECT format and announces the Saturday 8:30 a.m. pre-shift huddle with three bulleted agenda items."
+      },
+      "definitionOfDone": "ASSIGNMENT: Telephone Etiquette, Virtual Conferencing & Professional Business Writing — Part 3: An Internal Business Memo\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-60\n\nTHE TASK (what the student was asked to do)\nAssignment: Phone, Virtual Meeting & Business Writing Lab — Part 3 of 4: An Internal Business Memo\n\nComplete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 3: Write an Internal Business Memo. Format a complete Business Memo (TO / FROM / DATE / SUBJECT) announcing a mandatory Saturday 8:30 AM pre-shift huddle with three bulleted agenda items.\n\nUse these terms accurately: business writing, concise, business memo.\n\nWhat your work needs to show:\n\n- Your memo uses the TO, FROM, DATE and SUBJECT format and announces the Saturday 8:30 a.m. pre-shift huddle with three bulleted agenda items (required)\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-60 Identify elements of effective business writing.\n    Evidence can include (examples, not all required):\n    * Know your reader (audience)\n    * Know your purpose\n    * Know your subject\n    * Proofread and edit for proper grammar and spelling\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- None for this assignment.\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- None for this assignment.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (business writing, concise, business memo). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    },
+    {
+      "key": "8110-phone-conferencing-and-business-writing-P4",
+      "code": "8110",
+      "lessonId": "PHONE-CONFERENCING-AND-BUSINESS-WRITING-P4",
+      "unitName": "Telephone Etiquette, Virtual Conferencing & Professional Business Writing — Part 4: A Resignation Letter",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "Your letter is cordial and offers two weeks to hand off your responsibilities, without going into the reasons.",
+      "warmupAnchor": "Rewrite this sloppy email professionally: 'Subject: hey — yo did u get my assignment yet?? lmk asap thx'",
+      "vocabulary": "business writing, salutation, sign-off",
+      "competencyIds": [
+        "8110-20",
+        "8110-60"
+      ],
+      "approved": true,
+      "source": "lessons/8110/phone-conferencing-and-business-writing.md",
+      "partOf": "8110-phone-conferencing-and-business-writing",
+      "part": 4,
+      "partCount": 4,
+      "partTitle": "A Resignation Letter",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Assignment: Phone, Virtual Meeting & Business Writing Lab — Part 4 of 4: A Resignation Letter\n\nComplete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 4: Write a Resignation Letter. Your dream job has become a nightmare, and you are leaving it professionally. Write a formal resignation letter with your contact information, the recipient's, the date and a salutation; one cordial paragraph that says you are resigning and offers two weeks to hand off your responsibilities, without going into the reasons; a closing and your signature.\n\nUse these terms accurately: business writing, salutation, sign-off.\n\nWhat your work needs to show:\n\n- Your letter is cordial and offers two weeks to hand off your responsibilities, without going into the reasons (required)\n- Your letter has your contact information, the recipient's, the date, a salutation, a closing and a signature",
+      "milestones": [
+        "8110-20 Demonstrate professionalism.",
+        "8110-60 Identify elements of effective business writing.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-20",
+        "8110-60",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [],
+      "objectives": {
+        "8110-20": "Your letter is cordial and offers two weeks to hand off your responsibilities, without going into the reasons.",
+        "8110-60": "Your letter has your contact information, the recipient's, the date, a salutation, a closing and a signature."
+      },
+      "definitionOfDone": "ASSIGNMENT: Telephone Etiquette, Virtual Conferencing & Professional Business Writing — Part 4: A Resignation Letter\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-20, 8110-60\n\nTHE TASK (what the student was asked to do)\nAssignment: Phone, Virtual Meeting & Business Writing Lab — Part 4 of 4: A Resignation Letter\n\nComplete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 4: Write a Resignation Letter. Your dream job has become a nightmare, and you are leaving it professionally. Write a formal resignation letter with your contact information, the recipient's, the date and a salutation; one cordial paragraph that says you are resigning and offers two weeks to hand off your responsibilities, without going into the reasons; a closing and your signature.\n\nUse these terms accurately: business writing, salutation, sign-off.\n\nWhat your work needs to show:\n\n- Your letter is cordial and offers two weeks to hand off your responsibilities, without going into the reasons (required)\n- Your letter has your contact information, the recipient's, the date, a salutation, a closing and a signature\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-20 Demonstrate professionalism.\n    Evidence can include (examples, not all required):\n    * defining professionalism\n    * practicing punctuality and attendance\n    * adhering to work-schedule expectations\n    * exercising etiquette (e.g., language, manners, and behaviors suitable for the workplace and online; appropriate verbal and nonverbal communication)\n    * exhibiting professional self-representation (e.g., using a firm handshake, introducing oneself, making eye contact)\n    * maintaining professional appearance (e.g., maintaining personal hygiene, adhering to a dress code)\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- 8110-60 Identify elements of effective business writing.\n    Evidence can include (examples, not all required):\n    * Know your reader (audience)\n    * Know your purpose\n    * Know your subject\n    * Proofread and edit for proper grammar and spelling\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- None for this assignment.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (business writing, salutation, sign-off). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    }
+  ],
+  "8110-personality-trading-cards": [
+    {
+      "key": "8110-personality-trading-cards-P1",
+      "code": "8110",
+      "lessonId": "PERSONALITY-TRADING-CARDS-P1",
+      "unitName": "Personality Trading Cards: Who I Am and Where I Could Go — Part 1: Your Results",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "You give your result type, three traits you agree with (each with an example from your life) and one you don't, and why.",
+      "warmupAnchor": "If your friends had to describe you in three words, what would they say? Do you agree?",
+      "vocabulary": "personality assessment, personality traits",
+      "competencyIds": [
+        "8110-92"
+      ],
+      "approved": true,
+      "source": "lessons/8110/personality-trading-cards.md",
+      "partOf": "8110-personality-trading-cards",
+      "part": 1,
+      "partCount": 3,
+      "partTitle": "Your Results",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Project: Personality Trading Cards — Part 1 of 3: Your Results\n\nTake the free personality assessment your teacher links and save your results. Complete all parts below in your CAS document.\n\nBackground:\n\nKnowing your own **interests** (what you enjoy), **personality traits** (how you tend to act and think) and **skills** (what you can do well) helps you choose classes, jobs and careers that fit. Personality assessments, like the Myers-Briggs-style test your teacher links, sort people into types; they are a starting point, not a final answer about who you are.\n\n**Marketing careers** come in many kinds: **sales** (helping customers buy), **advertising and social media** (creating messages), **market research** (finding out what customers want), **retail management** (running a store), **event planning**, and **product management** (deciding what a company sells). Some fit people who love working with others; some fit people who love data or design.\n\nKey Terms:\n\n- **Interests:** The activities and subjects you enjoy.\n- **Personality traits:** The ways you tend to act, think and feel.\n- **Skills:** Things you can do well, learned through practice.\n- **Career cluster:** A group of careers that share skills and knowledge, such as Marketing.\n\nYour Task:\n\nPart 1: Your Results. Write your result type, three traits from your results that you agree with (with an example from your life for each), and one you don't, and why.\n\nUse these terms accurately: personality assessment, personality traits.\n\nWhat your work needs to show:\n\n- You give your result type, three traits you agree with (each with an example from your life) and one you don't, and why (required)",
+      "milestones": [
+        "8110-92 Identify one’s personal interests, personality traits, and skills.",
+        "Uses the lesson vocabulary accurately: personality assessment, personality traits.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-92",
+        "",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [],
+      "objectives": {
+        "8110-92": "You give your result type, three traits you agree with (each with an example from your life) and one you don't, and why."
+      },
+      "definitionOfDone": "ASSIGNMENT: Personality Trading Cards: Who I Am and Where I Could Go — Part 1: Your Results\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-92\n\nTHE TASK (what the student was asked to do)\nProject: Personality Trading Cards — Part 1 of 3: Your Results\n\nTake the free personality assessment your teacher links and save your results. Complete all parts below in your CAS document.\n\nBackground:\n\nKnowing your own **interests** (what you enjoy), **personality traits** (how you tend to act and think) and **skills** (what you can do well) helps you choose classes, jobs and careers that fit. Personality assessments, like the Myers-Briggs-style test your teacher links, sort people into types; they are a starting point, not a final answer about who you are.\n\n**Marketing careers** come in many kinds: **sales** (helping customers buy), **advertising and social media** (creating messages), **market research** (finding out what customers want), **retail management** (running a store), **event planning**, and **product management** (deciding what a company sells). Some fit people who love working with others; some fit people who love data or design.\n\nKey Terms:\n\n- **Interests:** The activities and subjects you enjoy.\n- **Personality traits:** The ways you tend to act, think and feel.\n- **Skills:** Things you can do well, learned through practice.\n- **Career cluster:** A group of careers that share skills and knowledge, such as Marketing.\n\nYour Task:\n\nPart 1: Your Results. Write your result type, three traits from your results that you agree with (with an example from your life for each), and one you don't, and why.\n\nUse these terms accurately: personality assessment, personality traits.\n\nWhat your work needs to show:\n\n- You give your result type, three traits you agree with (each with an example from your life) and one you don't, and why (required)\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-92 Identify one’s personal interests, personality traits, and skills.\n    Evidence can include (examples, not all required):\n    * procedures for self-assessment\n    * resources for self-assessment\n    * a list of personal interests, personality traits, and skills\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- None for this assignment.\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- None for this assignment.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (personality assessment, personality traits). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    },
+    {
+      "key": "8110-personality-trading-cards-P2",
+      "code": "8110",
+      "lessonId": "PERSONALITY-TRADING-CARDS-P2",
+      "unitName": "Personality Trading Cards: Who I Am and Where I Could Go — Part 2: The Cards",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "You design three original cards (Me Now, My Skills, My Future) and add them.",
+      "warmupAnchor": "If your friends had to describe you in three words, what would they say? Do you agree?",
+      "vocabulary": "interests, skills, marketing careers",
+      "competencyIds": [
+        "8110-1",
+        "8110-90"
+      ],
+      "approved": true,
+      "source": "lessons/8110/personality-trading-cards.md",
+      "partOf": "8110-personality-trading-cards",
+      "part": 2,
+      "partCount": 3,
+      "partTitle": "The Cards",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Project: Personality Trading Cards — Part 2 of 3: The Cards\n\nTake the free personality assessment your teacher links and save your results. Complete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 2: The Cards. Design three trading cards about yourself and add them here: \"Me Now\" (your interests and traits), \"My Skills\" (three skills and where you use them), and \"My Future\" (one marketing career that fits you and why).\n\nUse these terms accurately: interests, skills, marketing careers.\n\nWhat your work needs to show:\n\n- You design three original cards (Me Now, My Skills, My Future) and add them (required)\n- Your My Future card names a marketing career that fits you and why",
+      "milestones": [
+        "8110-1 Demonstrate creativity and innovation.",
+        "8110-90 Identify career opportunities in marketing.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-1",
+        "8110-90",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [],
+      "objectives": {
+        "8110-1": "You design three original cards (Me Now, My Skills, My Future) and add them.",
+        "8110-90": "Your My Future card names a marketing career that fits you and why."
+      },
+      "definitionOfDone": "ASSIGNMENT: Personality Trading Cards: Who I Am and Where I Could Go — Part 2: The Cards\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-1, 8110-90\n\nTHE TASK (what the student was asked to do)\nProject: Personality Trading Cards — Part 2 of 3: The Cards\n\nTake the free personality assessment your teacher links and save your results. Complete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 2: The Cards. Design three trading cards about yourself and add them here: \"Me Now\" (your interests and traits), \"My Skills\" (three skills and where you use them), and \"My Future\" (one marketing career that fits you and why).\n\nUse these terms accurately: interests, skills, marketing careers.\n\nWhat your work needs to show:\n\n- You design three original cards (Me Now, My Skills, My Future) and add them (required)\n- Your My Future card names a marketing career that fits you and why\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-1 Demonstrate creativity and innovation.\n    Evidence can include (examples, not all required):\n    * discussing the importance of creativity and innovation in the workplace\n    * brainstorming and contributing ideas, strategies, and solutions\n    * developing and/or improving products, services, or processes\n    * identifying and allocating available resources\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- 8110-90 Identify career opportunities in marketing.\n    Evidence can include (examples, not all required):\n    * sports/entertainment/recreation\n    * travel/tourism/hospitality\n    * health care\n    * global (international) commerce\n    * fashion\n    * e-commerce\n    * entrepreneurship\n    * public affairs\n    * government agencies\n    * sales\n    * research and development\n    * packaging\n    * advertising\n    * financial services\n    * social media\n    * cybersecurity\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- None for this assignment.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (interests, skills, marketing careers). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    },
+    {
+      "key": "8110-personality-trading-cards-P3",
+      "code": "8110",
+      "lessonId": "PERSONALITY-TRADING-CARDS-P3",
+      "unitName": "Personality Trading Cards: Who I Am and Where I Could Go — Part 3: Career Match",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "You compare two marketing careers: what each does day to day, one way each fits you and one way it might not.",
+      "warmupAnchor": "If your friends had to describe you in three words, what would they say? Do you agree?",
+      "vocabulary": "career, career cluster",
+      "competencyIds": [
+        "8110-93",
+        "8110-12"
+      ],
+      "approved": true,
+      "source": "lessons/8110/personality-trading-cards.md",
+      "partOf": "8110-personality-trading-cards",
+      "part": 3,
+      "partCount": 3,
+      "partTitle": "Career Match",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Project: Personality Trading Cards — Part 3 of 3: Career Match\n\nTake the free personality assessment your teacher links and save your results. Complete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 3: Career Match. Compare two marketing careers that could fit you: what each one does day to day, one way each fits your traits or interests, and one way it might not. Finish with one step you could take this year toward one of them.\n\nUse these terms accurately: career, career cluster.\n\nWhat your work needs to show:\n\n- You compare two marketing careers: what each does day to day, one way each fits you and one way it might not (required)\n\nYou can also show:\n\n- You name one step you could take this year toward one of them",
+      "milestones": [
+        "8110-93 Analyze possible career choices.",
+        "Uses the lesson vocabulary accurately: career, career cluster.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-93",
+        "",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [
+        "8110-12"
+      ],
+      "objectives": {
+        "8110-93": "You compare two marketing careers: what each does day to day, one way each fits you and one way it might not.",
+        "8110-12": "You name one step you could take this year toward one of them."
+      },
+      "definitionOfDone": "ASSIGNMENT: Personality Trading Cards: Who I Am and Where I Could Go — Part 3: Career Match\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-93\n\nTHE TASK (what the student was asked to do)\nProject: Personality Trading Cards — Part 3 of 3: Career Match\n\nTake the free personality assessment your teacher links and save your results. Complete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 3: Career Match. Compare two marketing careers that could fit you: what each one does day to day, one way each fits your traits or interests, and one way it might not. Finish with one step you could take this year toward one of them.\n\nUse these terms accurately: career, career cluster.\n\nWhat your work needs to show:\n\n- You compare two marketing careers: what each does day to day, one way each fits you and one way it might not (required)\n\nYou can also show:\n\n- You name one step you could take this year toward one of them\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-93 Analyze possible career choices.\n    Evidence can include (examples, not all required):\n    * Identify the decision to be made through analysis of a given situation\n    * Collect and interpret information relevant to the decision\n    * Identify decision alternatives or choices\n    * Consider the results of alternative decisions\n    * Make the decision\n    * Evaluate the results of the decision\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- None for this assignment.\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- 8110-12 Demonstrate career- and life-management skills.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (career, career cluster). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    }
+  ],
+  "8110-dream-job-resume-and-cover-letter": [
+    {
+      "key": "8110-dream-job-resume-and-cover-letter-P1",
+      "code": "8110",
+      "lessonId": "DREAM-JOB-RESUME-AND-COVER-LETTER-P1",
+      "unitName": "The Dream Job Résumé and Cover Letter — Part 1: The Path",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "You use at least two job search resources to find your dream job's education, certifications, experience and two earlier positions.",
+      "warmupAnchor": "What is your dream job? What do you think the person who has it did to get there?",
+      "vocabulary": "job search resources, certification, qualifications",
+      "competencyIds": [
+        "8110-95",
+        "8110-15"
+      ],
+      "approved": true,
+      "source": "lessons/8110/dream-job-resume-and-cover-letter.md",
+      "partOf": "8110-dream-job-resume-and-cover-letter",
+      "part": 1,
+      "partCount": 4,
+      "partTitle": "The Path",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Project: The Dream Job Résumé and Cover Letter — Part 1 of 4: The Path\n\nWrite as your future self who has earned your dream job. Do not use your real contact information. Complete all parts below in your CAS document.\n\nBackground:\n\nNobody dreams of an entry-level job, so in this project you write as your **future self**: the person who has done everything it takes to land your dream job. First find out what that is, using **job search resources**: job postings, company career pages, professional associations and the Occupational Outlook Handbook. Note the education, certifications, years of experience and earlier positions the job requires.\n\nA **résumé** is a one-page summary of your education, experience and skills, newest first. A **cover letter** goes with it, like a hype man: it reinforces your résumé's message. Paragraph 1 says why you fit the job and the company; paragraph 2 points to the most important parts of your résumé; paragraph 3 thanks the reader and asks for an interview. A **job application** is the employer's own form; fill in every field accurately and neatly.\n\nKey Terms:\n\n- **Job search resources:** Places to find jobs and their requirements, such as postings and career pages.\n- **Résumé:** A one-page summary of education, experience and skills.\n- **Cover letter:** A letter that introduces you and your résumé to an employer.\n- **Job application:** An employer's form for applying for a job.\n- **Certification:** Proof that someone has passed a test of specific job skills.\n\nYour Task:\n\nPart 1: The Path. Name your dream job, then use at least two job search resources to find its requirements: education (and the schools with the best programs), certifications, years of experience, and two earlier positions people usually hold on the way. List your sources.\n\nUse these terms accurately: job search resources, certification, qualifications.\n\nWhat your work needs to show:\n\n- You use at least two job search resources to find your dream job's education, certifications, experience and two earlier positions (required)\n- You list your sources",
+      "milestones": [
+        "8110-95 Identify job search resources.",
+        "8110-15 Demonstrate information-literacy skills.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-95",
+        "8110-15",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [],
+      "objectives": {
+        "8110-95": "You use at least two job search resources to find your dream job's education, certifications, experience and two earlier positions.",
+        "8110-15": "You list your sources."
+      },
+      "definitionOfDone": "ASSIGNMENT: The Dream Job Résumé and Cover Letter — Part 1: The Path\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-95, 8110-15\n\nTHE TASK (what the student was asked to do)\nProject: The Dream Job Résumé and Cover Letter — Part 1 of 4: The Path\n\nWrite as your future self who has earned your dream job. Do not use your real contact information. Complete all parts below in your CAS document.\n\nBackground:\n\nNobody dreams of an entry-level job, so in this project you write as your **future self**: the person who has done everything it takes to land your dream job. First find out what that is, using **job search resources**: job postings, company career pages, professional associations and the Occupational Outlook Handbook. Note the education, certifications, years of experience and earlier positions the job requires.\n\nA **résumé** is a one-page summary of your education, experience and skills, newest first. A **cover letter** goes with it, like a hype man: it reinforces your résumé's message. Paragraph 1 says why you fit the job and the company; paragraph 2 points to the most important parts of your résumé; paragraph 3 thanks the reader and asks for an interview. A **job application** is the employer's own form; fill in every field accurately and neatly.\n\nKey Terms:\n\n- **Job search resources:** Places to find jobs and their requirements, such as postings and career pages.\n- **Résumé:** A one-page summary of education, experience and skills.\n- **Cover letter:** A letter that introduces you and your résumé to an employer.\n- **Job application:** An employer's form for applying for a job.\n- **Certification:** Proof that someone has passed a test of specific job skills.\n\nYour Task:\n\nPart 1: The Path. Name your dream job, then use at least two job search resources to find its requirements: education (and the schools with the best programs), certifications, years of experience, and two earlier positions people usually hold on the way. List your sources.\n\nUse these terms accurately: job search resources, certification, qualifications.\n\nWhat your work needs to show:\n\n- You use at least two job search resources to find your dream job's education, certifications, experience and two earlier positions (required)\n- You list your sources\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-95 Identify job search resources.\n    Evidence can include (examples, not all required):\n    * Mentors and professional network\n    * Websites of organizations of interest\n    * Newspapers\n    * Job boards (e.g., Indeed, Glassdoor)\n    * Library\n    * Professional and trade publications and websites (e.g., American Marketing Association [AMA], Adweek, Public Relations Society of America [PRSA])\n    * Chambers of commerce\n    * Nearby counties, cities, and municipalities\n    * Temp agencies\n    * Internship coordinators\n    * On-the-job resources\n    * Social media (e.g., LinkedIn)\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- 8110-15 Demonstrate information-literacy skills.\n    Evidence can include (examples, not all required):\n    * defining information literacy\n    * locating and evaluating credible and relevant sources of information\n    * using information effectively to accomplish work-related tasks\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- None for this assignment.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (job search resources, certification, qualifications). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    },
+    {
+      "key": "8110-dream-job-resume-and-cover-letter-P2",
+      "code": "8110",
+      "lessonId": "DREAM-JOB-RESUME-AND-COVER-LETTER-P2",
+      "unitName": "The Dream Job Résumé and Cover Letter — Part 2: The Résumé",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "Your future self's one-page résumé has a summary, education, experience (including the earlier positions) and skills that match your research, with made-up contact information.",
+      "warmupAnchor": "What is your dream job? What do you think the person who has it did to get there?",
+      "vocabulary": "résumé, reference",
+      "competencyIds": [
+        "8110-96",
+        "8110-21"
+      ],
+      "approved": true,
+      "source": "lessons/8110/dream-job-resume-and-cover-letter.md",
+      "partOf": "8110-dream-job-resume-and-cover-letter",
+      "part": 2,
+      "partCount": 4,
+      "partTitle": "The Résumé",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Project: The Dream Job Résumé and Cover Letter — Part 2 of 4: The Résumé\n\nWrite as your future self who has earned your dream job. Do not use your real contact information. Complete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 2: The Résumé. Write your future self's one-page résumé with made-up contact information: a summary, education, experience (including the earlier positions from Part 1) and skills, all matching your research. Put your sources in APA format on a second page.\n\nUse these terms accurately: résumé, reference.\n\nWhat your work needs to show:\n\n- Your future self's one-page résumé has a summary, education, experience (including the earlier positions) and skills that match your research, with made-up contact information (required)\n\nYou can also show:\n\n- Your résumé is clear and error-free, with APA sources on a second page",
+      "milestones": [
+        "8110-96 Develop a résumé.",
+        "Uses the lesson vocabulary accurately: résumé, reference.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-96",
+        "",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [
+        "8110-21"
+      ],
+      "objectives": {
+        "8110-96": "Your future self's one-page résumé has a summary, education, experience (including the earlier positions) and skills that match your research, with made-up contact information.",
+        "8110-21": "Your résumé is clear and error-free, with APA sources on a second page."
+      },
+      "definitionOfDone": "ASSIGNMENT: The Dream Job Résumé and Cover Letter — Part 2: The Résumé\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-96\n\nTHE TASK (what the student was asked to do)\nProject: The Dream Job Résumé and Cover Letter — Part 2 of 4: The Résumé\n\nWrite as your future self who has earned your dream job. Do not use your real contact information. Complete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 2: The Résumé. Write your future self's one-page résumé with made-up contact information: a summary, education, experience (including the earlier positions from Part 1) and skills, all matching your research. Put your sources in APA format on a second page.\n\nUse these terms accurately: résumé, reference.\n\nWhat your work needs to show:\n\n- Your future self's one-page résumé has a summary, education, experience (including the earlier positions) and skills that match your research, with made-up contact information (required)\n\nYou can also show:\n\n- Your résumé is clear and error-free, with APA sources on a second page\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-96 Develop a résumé.\n    Evidence can include (examples, not all required):\n    * Use short, concise statements\n    * List skills (from self-assessment) relevant to the job\n    * List job, volunteer, and leadership experience\n    * List other related qualifications (e.g., course work, certification, awards and recognitions, DECA projects and competitions)\n    * List accomplishments\n    * Tailor personal and professional data to the requirements of the specific job for which the résumé is being prepared\n    * Select and contact references\n    * Present data in a professional résumé format\n    * Limiting one’s résumé to one page\n    * Edit and proofread\n    * Use the résumé to develop an online profile (e.g., LinkedIn)\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- None for this assignment.\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- 8110-21 Demonstrate reading and writing skills.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (résumé, reference). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    },
+    {
+      "key": "8110-dream-job-resume-and-cover-letter-P3",
+      "code": "8110",
+      "lessonId": "DREAM-JOB-RESUME-AND-COVER-LETTER-P3",
+      "unitName": "The Dream Job Résumé and Cover Letter — Part 3: The Cover Letter",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "Your three-paragraph cover letter says why you fit the job and its culture, points to the most important parts of your résumé, and politely asks for an interview.",
+      "warmupAnchor": "What is your dream job? What do you think the person who has it did to get there?",
+      "vocabulary": "cover letter",
+      "competencyIds": [
+        "8110-97"
+      ],
+      "approved": true,
+      "source": "lessons/8110/dream-job-resume-and-cover-letter.md",
+      "partOf": "8110-dream-job-resume-and-cover-letter",
+      "part": 3,
+      "partCount": 4,
+      "partTitle": "The Cover Letter",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Project: The Dream Job Résumé and Cover Letter — Part 3 of 4: The Cover Letter\n\nWrite as your future self who has earned your dream job. Do not use your real contact information. Complete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 3: The Cover Letter. Write a three-paragraph cover letter to the company: why you fit the job and its culture, the most important parts of your résumé, and a polite request to set up an interview.\n\nUse these terms accurately: cover letter.\n\nWhat your work needs to show:\n\n- Your three-paragraph cover letter says why you fit the job and its culture, points to the most important parts of your résumé, and politely asks for an interview (required)",
+      "milestones": [
+        "8110-97 Develop a cover letter.",
+        "Uses the lesson vocabulary accurately: cover letter.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-97",
+        "",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [],
+      "objectives": {
+        "8110-97": "Your three-paragraph cover letter says why you fit the job and its culture, points to the most important parts of your résumé, and politely asks for an interview."
+      },
+      "definitionOfDone": "ASSIGNMENT: The Dream Job Résumé and Cover Letter — Part 3: The Cover Letter\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-97\n\nTHE TASK (what the student was asked to do)\nProject: The Dream Job Résumé and Cover Letter — Part 3 of 4: The Cover Letter\n\nWrite as your future self who has earned your dream job. Do not use your real contact information. Complete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 3: The Cover Letter. Write a three-paragraph cover letter to the company: why you fit the job and its culture, the most important parts of your résumé, and a polite request to set up an interview.\n\nUse these terms accurately: cover letter.\n\nWhat your work needs to show:\n\n- Your three-paragraph cover letter says why you fit the job and its culture, points to the most important parts of your résumé, and politely asks for an interview (required)\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-97 Develop a cover letter.\n    Evidence can include (examples, not all required):\n    * Gather the necessary information\n    * Determine an approach for tailoring the letter to the specific employer and job at hand\n    * Draft all required components of letter, including the salutation, body, closing, signature, and enclosure notation\n    * Present data in a professional letter format\n    * Edit and proofread the letter\n    * Ensure that the letter is clear and concise\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- None for this assignment.\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- None for this assignment.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (cover letter). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    },
+    {
+      "key": "8110-dream-job-resume-and-cover-letter-P4",
+      "code": "8110",
+      "lessonId": "DREAM-JOB-RESUME-AND-COVER-LETTER-P4",
+      "unitName": "The Dream Job Résumé and Cover Letter — Part 4: The Application",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "You complete the sample job application accurately and in every field.",
+      "warmupAnchor": "What is your dream job? What do you think the person who has it did to get there?",
+      "vocabulary": "job application",
+      "competencyIds": [
+        "8110-98",
+        "8110-12"
+      ],
+      "approved": true,
+      "source": "lessons/8110/dream-job-resume-and-cover-letter.md",
+      "partOf": "8110-dream-job-resume-and-cover-letter",
+      "part": 4,
+      "partCount": 4,
+      "partTitle": "The Application",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Project: The Dream Job Résumé and Cover Letter — Part 4 of 4: The Application\n\nWrite as your future self who has earned your dream job. Do not use your real contact information. Complete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 4: The Application. Complete your teacher's sample job application for a part-time job you could get now that starts you on this path.\n\nUse these terms accurately: job application.\n\nWhat your work needs to show:\n\n- You complete the sample job application accurately and in every field (required)\n\nYou can also show:\n\n- The part-time job you apply for starts you on your path",
+      "milestones": [
+        "8110-98 Complete a job application.",
+        "Uses the lesson vocabulary accurately: job application.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-98",
+        "",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [
+        "8110-12"
+      ],
+      "objectives": {
+        "8110-98": "You complete the sample job application accurately and in every field.",
+        "8110-12": "The part-time job you apply for starts you on your path."
+      },
+      "definitionOfDone": "ASSIGNMENT: The Dream Job Résumé and Cover Letter — Part 4: The Application\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-98\n\nTHE TASK (what the student was asked to do)\nProject: The Dream Job Résumé and Cover Letter — Part 4 of 4: The Application\n\nWrite as your future self who has earned your dream job. Do not use your real contact information. Complete all parts below in your CAS document.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 4: The Application. Complete your teacher's sample job application for a part-time job you could get now that starts you on this path.\n\nUse these terms accurately: job application.\n\nWhat your work needs to show:\n\n- You complete the sample job application accurately and in every field (required)\n\nYou can also show:\n\n- The part-time job you apply for starts you on your path\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-98 Complete a job application.\n    Evidence can include (examples, not all required):\n    * preparing a personal fact sheet containing the basic information required by most applications (e.g., list of positions held; dates of work and schooling; list of other relevant experiences, skills, credentials, and/or activities; names of references and contact information)\n    * checking for accuracy, spelling, and completeness\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- None for this assignment.\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- 8110-12 Demonstrate career- and life-management skills.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (job application). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    }
+  ],
+  "8110-interview-skills": [
+    {
+      "key": "8110-interview-skills-P1",
+      "code": "8110",
+      "lessonId": "INTERVIEW-SKILLS-P1",
+      "unitName": "Interview Skills: The Interview Simulation — Part 1: What Interviewers Want",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "Your plan of about 100 words names what you learned that you didn't expect and one thing you'll do before your next interview.",
+      "warmupAnchor": "What is the hardest question you think an interviewer could ask you? Why?",
+      "vocabulary": "interview, ethical work behavior",
+      "competencyIds": [
+        "8110-99",
+        "8110-94"
+      ],
+      "approved": true,
+      "source": "lessons/8110/interview-skills.md",
+      "partOf": "8110-interview-skills",
+      "part": 1,
+      "partCount": 7,
+      "partTitle": "What Interviewers Want",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Assignment: Interview Skills: The Interview Simulation — Part 1 of 7: What Interviewers Want\n\nChoose a part-time job you would like to interview for. Complete all parts below in your CAS document; for Parts 2–6, answer, read your interviewer's feedback, and revise until your answer is ready.\n\nBackground:\n\nInterviewers look for more than right answers. A **successful interview** shows preparation (you know the job and the company), clear and specific answers with real examples, **professionalism** (on time, dressed for the job, polite), honesty and a strong **work ethic**, and good questions of your own. **Ethical work behavior**, like honesty, keeping your word and doing your share, is something employers ask about directly.\n\nThis lesson is an **interview simulation**. You are interviewing for a part-time job you would like (a store, a restaurant, an office or a camp). Each question is one part. Answer it in writing as you would say it aloud: 4–6 sentences, with a real example from your life. When you submit a part, the feedback is your interviewer: it tells you what worked, what was missing, and asks one follow-up question. Revise your answer, answering the follow-up too, until it is ready.\n\nAfter an interview, a **follow-up** thank-you message within a day reminds the interviewer who you are and shows professionalism.\n\nKey Terms:\n\n- **Interview:** A meeting in which an employer asks questions to decide whom to hire.\n- **Professionalism:** Behaving in a way that shows respect for the job and the people in it.\n- **Work ethic:** A commitment to doing your job well and on time.\n- **Ethical work behavior:** Honest, fair and responsible actions at work.\n- **Follow-up:** A message after an interview thanking the interviewer.\n\nYour Task:\n\nPart 1: What Interviewers Want. After the videos, write a plan of about 100 words to practice interview skills: what you learned that you didn't expect, two ethical behaviors an employer wants to see, and one thing you will do before your next interview.\n\nUse these terms accurately: interview, ethical work behavior.\n\nWhat your work needs to show:\n\n- Your plan of about 100 words names what you learned that you didn't expect and one thing you'll do before your next interview (required)\n- You name two ethical behaviors an employer wants to see",
+      "milestones": [
+        "8110-99 Identify characteristics of successful interviews.",
+        "8110-94 Identify ethical work behavior.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-99",
+        "8110-94",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [],
+      "objectives": {
+        "8110-99": "Your plan of about 100 words names what you learned that you didn't expect and one thing you'll do before your next interview.",
+        "8110-94": "You name two ethical behaviors an employer wants to see."
+      },
+      "definitionOfDone": "ASSIGNMENT: Interview Skills: The Interview Simulation — Part 1: What Interviewers Want\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-99, 8110-94\n\nTHE TASK (what the student was asked to do)\nAssignment: Interview Skills: The Interview Simulation — Part 1 of 7: What Interviewers Want\n\nChoose a part-time job you would like to interview for. Complete all parts below in your CAS document; for Parts 2–6, answer, read your interviewer's feedback, and revise until your answer is ready.\n\nBackground:\n\nInterviewers look for more than right answers. A **successful interview** shows preparation (you know the job and the company), clear and specific answers with real examples, **professionalism** (on time, dressed for the job, polite), honesty and a strong **work ethic**, and good questions of your own. **Ethical work behavior**, like honesty, keeping your word and doing your share, is something employers ask about directly.\n\nThis lesson is an **interview simulation**. You are interviewing for a part-time job you would like (a store, a restaurant, an office or a camp). Each question is one part. Answer it in writing as you would say it aloud: 4–6 sentences, with a real example from your life. When you submit a part, the feedback is your interviewer: it tells you what worked, what was missing, and asks one follow-up question. Revise your answer, answering the follow-up too, until it is ready.\n\nAfter an interview, a **follow-up** thank-you message within a day reminds the interviewer who you are and shows professionalism.\n\nKey Terms:\n\n- **Interview:** A meeting in which an employer asks questions to decide whom to hire.\n- **Professionalism:** Behaving in a way that shows respect for the job and the people in it.\n- **Work ethic:** A commitment to doing your job well and on time.\n- **Ethical work behavior:** Honest, fair and responsible actions at work.\n- **Follow-up:** A message after an interview thanking the interviewer.\n\nYour Task:\n\nPart 1: What Interviewers Want. After the videos, write a plan of about 100 words to practice interview skills: what you learned that you didn't expect, two ethical behaviors an employer wants to see, and one thing you will do before your next interview.\n\nUse these terms accurately: interview, ethical work behavior.\n\nWhat your work needs to show:\n\n- Your plan of about 100 words names what you learned that you didn't expect and one thing you'll do before your next interview (required)\n- You name two ethical behaviors an employer wants to see\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-99 Identify characteristics of successful interviews.\n    Evidence can include (examples, not all required):\n    * professional dress, including clothing and grooming\n    * professional behavior (e.g., punctuality, courtesy, appropriate body language, turn off cellphone)\n    * preparation (e.g., doing research on the company, bringing necessary documents, preparing questions to ask the interviewer)\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- 8110-94 Identify ethical work behavior.\n    Evidence can include (examples, not all required):\n    * Identification should include a definition of ethical and examples of personal ethical behavior and professional ethical behavior\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- None for this assignment.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (interview, ethical work behavior). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    },
+    {
+      "key": "8110-interview-skills-P2",
+      "code": "8110",
+      "lessonId": "INTERVIEW-SKILLS-P2",
+      "unitName": "Interview Skills: The Interview Simulation — Part 2: Tell me about yourself",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "Your final answer is 4–6 sentences with something specific about you, revised from your interviewer's feedback, and it answers the follow-up question.",
+      "warmupAnchor": "What is the hardest question you think an interviewer could ask you? Why?",
+      "vocabulary": "interview, example",
+      "competencyIds": [
+        "8110-100",
+        "8110-21"
+      ],
+      "approved": true,
+      "source": "lessons/8110/interview-skills.md",
+      "partOf": "8110-interview-skills",
+      "part": 2,
+      "partCount": 7,
+      "partTitle": "Tell me about yourself",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Assignment: Interview Skills: The Interview Simulation — Part 2 of 7: Tell me about yourself\n\nChoose a part-time job you would like to interview for. Complete all parts below in your CAS document; for Parts 2–6, answer, read your interviewer's feedback, and revise until your answer is ready.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 2: Tell me about yourself. Answer as you would in the interview, with something specific about you.\n\nUse these terms accurately: interview, example.\n\nWhat your work needs to show:\n\n- Your final answer is 4–6 sentences with something specific about you, revised from your interviewer's feedback, and it answers the follow-up question (required)\n\nYou can also show:\n\n- Your answer reads clearly as something you would say aloud",
+      "milestones": [
+        "8110-100 Participate in a mock interview.",
+        "Uses the lesson vocabulary accurately: interview, example.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-100",
+        "",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [
+        "8110-21"
+      ],
+      "objectives": {
+        "8110-100": "Your final answer is 4–6 sentences with something specific about you, revised from your interviewer's feedback, and it answers the follow-up question.",
+        "8110-21": "Your answer reads clearly as something you would say aloud."
+      },
+      "definitionOfDone": "ASSIGNMENT: Interview Skills: The Interview Simulation — Part 2: Tell me about yourself\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-100\n\nTHE TASK (what the student was asked to do)\nAssignment: Interview Skills: The Interview Simulation — Part 2 of 7: Tell me about yourself\n\nChoose a part-time job you would like to interview for. Complete all parts below in your CAS document; for Parts 2–6, answer, read your interviewer's feedback, and revise until your answer is ready.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 2: Tell me about yourself. Answer as you would in the interview, with something specific about you.\n\nUse these terms accurately: interview, example.\n\nWhat your work needs to show:\n\n- Your final answer is 4–6 sentences with something specific about you, revised from your interviewer's feedback, and it answers the follow-up question (required)\n\nYou can also show:\n\n- Your answer reads clearly as something you would say aloud\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-100 Participate in a mock interview.\n    Evidence can include (examples, not all required):\n    * Arriving in a timely manner and in appropriate dress\n    * Offering a professional greeting and handshake\n    * Maintaining eye contact with the interviewer(s)\n    * Using appropriate speech, tone, and courtesy titles\n    * Being prepared to answer common interview questions\n    * Being prepared to ask appropriate questions of the interviewer\n    * Following similar professional standards for punctuality, dress, and communication in a video interview\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- None for this assignment.\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- 8110-21 Demonstrate reading and writing skills.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (interview, example). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    },
+    {
+      "key": "8110-interview-skills-P3",
+      "code": "8110",
+      "lessonId": "INTERVIEW-SKILLS-P3",
+      "unitName": "Interview Skills: The Interview Simulation — Part 3: Your strength",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "Your final answer names a strength with a real example of using it, revised from your interviewer's feedback.",
+      "warmupAnchor": "What is the hardest question you think an interviewer could ask you? Why?",
+      "vocabulary": "strength, example",
+      "competencyIds": [
+        "8110-100",
+        "8110-5"
+      ],
+      "approved": true,
+      "source": "lessons/8110/interview-skills.md",
+      "partOf": "8110-interview-skills",
+      "part": 3,
+      "partCount": 7,
+      "partTitle": "Your strength",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Assignment: Interview Skills: The Interview Simulation — Part 3 of 7: Your strength\n\nChoose a part-time job you would like to interview for. Complete all parts below in your CAS document; for Parts 2–6, answer, read your interviewer's feedback, and revise until your answer is ready.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 3: What is one of your strengths? Name it and give an example of a time you used it.\n\nUse these terms accurately: strength, example.\n\nWhat your work needs to show:\n\n- Your final answer names a strength with a real example of using it, revised from your interviewer's feedback (required)\n\nYou can also show:\n\n- Your example shows your work ethic",
+      "milestones": [
+        "8110-100 Participate in a mock interview.",
+        "Uses the lesson vocabulary accurately: strength, example.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-100",
+        "",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [
+        "8110-5"
+      ],
+      "objectives": {
+        "8110-100": "Your final answer names a strength with a real example of using it, revised from your interviewer's feedback.",
+        "8110-5": "Your example shows your work ethic."
+      },
+      "definitionOfDone": "ASSIGNMENT: Interview Skills: The Interview Simulation — Part 3: Your strength\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-100\n\nTHE TASK (what the student was asked to do)\nAssignment: Interview Skills: The Interview Simulation — Part 3 of 7: Your strength\n\nChoose a part-time job you would like to interview for. Complete all parts below in your CAS document; for Parts 2–6, answer, read your interviewer's feedback, and revise until your answer is ready.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 3: What is one of your strengths? Name it and give an example of a time you used it.\n\nUse these terms accurately: strength, example.\n\nWhat your work needs to show:\n\n- Your final answer names a strength with a real example of using it, revised from your interviewer's feedback (required)\n\nYou can also show:\n\n- Your example shows your work ethic\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-100 Participate in a mock interview.\n    Evidence can include (examples, not all required):\n    * Arriving in a timely manner and in appropriate dress\n    * Offering a professional greeting and handshake\n    * Maintaining eye contact with the interviewer(s)\n    * Using appropriate speech, tone, and courtesy titles\n    * Being prepared to answer common interview questions\n    * Being prepared to ask appropriate questions of the interviewer\n    * Following similar professional standards for punctuality, dress, and communication in a video interview\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- None for this assignment.\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- 8110-5 Demonstrate work ethic.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (strength, example). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    },
+    {
+      "key": "8110-interview-skills-P4",
+      "code": "8110",
+      "lessonId": "INTERVIEW-SKILLS-P4",
+      "unitName": "Interview Skills: The Interview Simulation — Part 4: Your weakness",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "Your final answer names a real weakness and what you are doing about it, revised from your interviewer's feedback.",
+      "warmupAnchor": "What is the hardest question you think an interviewer could ask you? Why?",
+      "vocabulary": "weakness",
+      "competencyIds": [
+        "8110-100",
+        "8110-4"
+      ],
+      "approved": true,
+      "source": "lessons/8110/interview-skills.md",
+      "partOf": "8110-interview-skills",
+      "part": 4,
+      "partCount": 7,
+      "partTitle": "Your weakness",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Assignment: Interview Skills: The Interview Simulation — Part 4 of 7: Your weakness\n\nChoose a part-time job you would like to interview for. Complete all parts below in your CAS document; for Parts 2–6, answer, read your interviewer's feedback, and revise until your answer is ready.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 4: What is one weakness, and what are you doing about it? Be honest, and say how you are working on it.\n\nUse these terms accurately: weakness.\n\nWhat your work needs to show:\n\n- Your final answer names a real weakness and what you are doing about it, revised from your interviewer's feedback (required)\n\nYou can also show:\n\n- Your answer is honest, not a strength in disguise",
+      "milestones": [
+        "8110-100 Participate in a mock interview.",
+        "Uses the lesson vocabulary accurately: weakness.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-100",
+        "",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [
+        "8110-4"
+      ],
+      "objectives": {
+        "8110-100": "Your final answer names a real weakness and what you are doing about it, revised from your interviewer's feedback.",
+        "8110-4": "Your answer is honest, not a strength in disguise."
+      },
+      "definitionOfDone": "ASSIGNMENT: Interview Skills: The Interview Simulation — Part 4: Your weakness\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-100\n\nTHE TASK (what the student was asked to do)\nAssignment: Interview Skills: The Interview Simulation — Part 4 of 7: Your weakness\n\nChoose a part-time job you would like to interview for. Complete all parts below in your CAS document; for Parts 2–6, answer, read your interviewer's feedback, and revise until your answer is ready.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 4: What is one weakness, and what are you doing about it? Be honest, and say how you are working on it.\n\nUse these terms accurately: weakness.\n\nWhat your work needs to show:\n\n- Your final answer names a real weakness and what you are doing about it, revised from your interviewer's feedback (required)\n\nYou can also show:\n\n- Your answer is honest, not a strength in disguise\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-100 Participate in a mock interview.\n    Evidence can include (examples, not all required):\n    * Arriving in a timely manner and in appropriate dress\n    * Offering a professional greeting and handshake\n    * Maintaining eye contact with the interviewer(s)\n    * Using appropriate speech, tone, and courtesy titles\n    * Being prepared to answer common interview questions\n    * Being prepared to ask appropriate questions of the interviewer\n    * Following similar professional standards for punctuality, dress, and communication in a video interview\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- None for this assignment.\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- 8110-4 Demonstrate integrity.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (weakness). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    },
+    {
+      "key": "8110-interview-skills-P5",
+      "code": "8110",
+      "lessonId": "INTERVIEW-SKILLS-P5",
+      "unitName": "Interview Skills: The Interview Simulation — Part 5: A time on a team",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "Your final answer says what the team did, what you did and how it turned out, revised from your interviewer's feedback.",
+      "warmupAnchor": "What is the hardest question you think an interviewer could ask you? Why?",
+      "vocabulary": "example",
+      "competencyIds": [
+        "8110-100",
+        "8110-7"
+      ],
+      "approved": true,
+      "source": "lessons/8110/interview-skills.md",
+      "partOf": "8110-interview-skills",
+      "part": 5,
+      "partCount": 7,
+      "partTitle": "A time on a team",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Assignment: Interview Skills: The Interview Simulation — Part 5 of 7: A time on a team\n\nChoose a part-time job you would like to interview for. Complete all parts below in your CAS document; for Parts 2–6, answer, read your interviewer's feedback, and revise until your answer is ready.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 5: Tell me about a time you worked on a team. Say what the team did, what you did, and how it turned out.\n\nUse these terms accurately: example.\n\nWhat your work needs to show:\n\n- Your final answer says what the team did, what you did and how it turned out, revised from your interviewer's feedback (required)\n\nYou can also show:\n\n- You practiced one answer aloud with a partner and wrote one piece of their feedback",
+      "milestones": [
+        "8110-100 Participate in a mock interview.",
+        "Uses the lesson vocabulary accurately: example.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-100",
+        "",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [
+        "8110-7"
+      ],
+      "objectives": {
+        "8110-100": "Your final answer says what the team did, what you did and how it turned out, revised from your interviewer's feedback.",
+        "8110-7": "You practiced one answer aloud with a partner and wrote one piece of their feedback."
+      },
+      "definitionOfDone": "ASSIGNMENT: Interview Skills: The Interview Simulation — Part 5: A time on a team\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-100\n\nTHE TASK (what the student was asked to do)\nAssignment: Interview Skills: The Interview Simulation — Part 5 of 7: A time on a team\n\nChoose a part-time job you would like to interview for. Complete all parts below in your CAS document; for Parts 2–6, answer, read your interviewer's feedback, and revise until your answer is ready.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 5: Tell me about a time you worked on a team. Say what the team did, what you did, and how it turned out.\n\nUse these terms accurately: example.\n\nWhat your work needs to show:\n\n- Your final answer says what the team did, what you did and how it turned out, revised from your interviewer's feedback (required)\n\nYou can also show:\n\n- You practiced one answer aloud with a partner and wrote one piece of their feedback\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-100 Participate in a mock interview.\n    Evidence can include (examples, not all required):\n    * Arriving in a timely manner and in appropriate dress\n    * Offering a professional greeting and handshake\n    * Maintaining eye contact with the interviewer(s)\n    * Using appropriate speech, tone, and courtesy titles\n    * Being prepared to answer common interview questions\n    * Being prepared to ask appropriate questions of the interviewer\n    * Following similar professional standards for punctuality, dress, and communication in a video interview\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- None for this assignment.\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- 8110-7 Demonstrate listening and speaking skills.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (example). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    },
+    {
+      "key": "8110-interview-skills-P6",
+      "code": "8110",
+      "lessonId": "INTERVIEW-SKILLS-P6",
+      "unitName": "Interview Skills: The Interview Simulation — Part 6: Why this job?",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "Your final answer connects the job to your interests and what you would bring to it, revised from your interviewer's feedback.",
+      "warmupAnchor": "What is the hardest question you think an interviewer could ask you? Why?",
+      "vocabulary": "interview",
+      "competencyIds": [
+        "8110-100"
+      ],
+      "approved": true,
+      "source": "lessons/8110/interview-skills.md",
+      "partOf": "8110-interview-skills",
+      "part": 6,
+      "partCount": 7,
+      "partTitle": "Why this job?",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Assignment: Interview Skills: The Interview Simulation — Part 6 of 7: Why this job?\n\nChoose a part-time job you would like to interview for. Complete all parts below in your CAS document; for Parts 2–6, answer, read your interviewer's feedback, and revise until your answer is ready.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 6: Why do you want this job? Connect the job to your interests and what you would bring to it.\n\nUse these terms accurately: interview.\n\nWhat your work needs to show:\n\n- Your final answer connects the job to your interests and what you would bring to it, revised from your interviewer's feedback (required)",
+      "milestones": [
+        "8110-100 Participate in a mock interview.",
+        "Uses the lesson vocabulary accurately: interview.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-100",
+        "",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [],
+      "objectives": {
+        "8110-100": "Your final answer connects the job to your interests and what you would bring to it, revised from your interviewer's feedback."
+      },
+      "definitionOfDone": "ASSIGNMENT: Interview Skills: The Interview Simulation — Part 6: Why this job?\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-100\n\nTHE TASK (what the student was asked to do)\nAssignment: Interview Skills: The Interview Simulation — Part 6 of 7: Why this job?\n\nChoose a part-time job you would like to interview for. Complete all parts below in your CAS document; for Parts 2–6, answer, read your interviewer's feedback, and revise until your answer is ready.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 6: Why do you want this job? Connect the job to your interests and what you would bring to it.\n\nUse these terms accurately: interview.\n\nWhat your work needs to show:\n\n- Your final answer connects the job to your interests and what you would bring to it, revised from your interviewer's feedback (required)\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-100 Participate in a mock interview.\n    Evidence can include (examples, not all required):\n    * Arriving in a timely manner and in appropriate dress\n    * Offering a professional greeting and handshake\n    * Maintaining eye contact with the interviewer(s)\n    * Using appropriate speech, tone, and courtesy titles\n    * Being prepared to answer common interview questions\n    * Being prepared to ask appropriate questions of the interviewer\n    * Following similar professional standards for punctuality, dress, and communication in a video interview\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- None for this assignment.\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- None for this assignment.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (interview). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    },
+    {
+      "key": "8110-interview-skills-P7",
+      "code": "8110",
+      "lessonId": "INTERVIEW-SKILLS-P7",
+      "unitName": "Interview Skills: The Interview Simulation — Part 7: The Follow-Up",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "Your thank-you email names one thing from the interview and says you hope to hear from them.",
+      "warmupAnchor": "What is the hardest question you think an interviewer could ask you? Why?",
+      "vocabulary": "follow-up, professionalism",
+      "competencyIds": [
+        "8110-101",
+        "8110-20"
+      ],
+      "approved": true,
+      "source": "lessons/8110/interview-skills.md",
+      "partOf": "8110-interview-skills",
+      "part": 7,
+      "partCount": 7,
+      "partTitle": "The Follow-Up",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Assignment: Interview Skills: The Interview Simulation — Part 7 of 7: The Follow-Up\n\nChoose a part-time job you would like to interview for. Complete all parts below in your CAS document; for Parts 2–6, answer, read your interviewer's feedback, and revise until your answer is ready.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 7: The Follow-Up. Write a short thank-you email to your interviewer that names one thing from the interview and says you hope to hear from them.\n\nUse these terms accurately: follow-up, professionalism.\n\nWhat your work needs to show:\n\n- Your thank-you email names one thing from the interview and says you hope to hear from them (required)\n- Your email is short, polite and professional",
+      "milestones": [
+        "8110-101 Complete follow-up to an employment interview.",
+        "8110-20 Demonstrate professionalism.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-101",
+        "8110-20",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [],
+      "objectives": {
+        "8110-101": "Your thank-you email names one thing from the interview and says you hope to hear from them.",
+        "8110-20": "Your email is short, polite and professional."
+      },
+      "definitionOfDone": "ASSIGNMENT: Interview Skills: The Interview Simulation — Part 7: The Follow-Up\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-101, 8110-20\n\nTHE TASK (what the student was asked to do)\nAssignment: Interview Skills: The Interview Simulation — Part 7 of 7: The Follow-Up\n\nChoose a part-time job you would like to interview for. Complete all parts below in your CAS document; for Parts 2–6, answer, read your interviewer's feedback, and revise until your answer is ready.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 7: The Follow-Up. Write a short thank-you email to your interviewer that names one thing from the interview and says you hope to hear from them.\n\nUse these terms accurately: follow-up, professionalism.\n\nWhat your work needs to show:\n\n- Your thank-you email names one thing from the interview and says you hope to hear from them (required)\n- Your email is short, polite and professional\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-101 Complete follow-up to an employment interview.\n    Evidence can include (examples, not all required):\n    * Sending a timely, professionally written thank-you letter, including any information you may have forgotten to mention that qualify you for the position\n    * Making contact within one week of the interview\n    * Filing of contact information for future reference\n    * Evaluating one’s own performance in the interview\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- 8110-20 Demonstrate professionalism.\n    Evidence can include (examples, not all required):\n    * defining professionalism\n    * practicing punctuality and attendance\n    * adhering to work-schedule expectations\n    * exercising etiquette (e.g., language, manners, and behaviors suitable for the workplace and online; appropriate verbal and nonverbal communication)\n    * exhibiting professional self-representation (e.g., using a firm handshake, introducing oneself, making eye contact)\n    * maintaining professional appearance (e.g., maintaining personal hygiene, adhering to a dress code)\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- None for this assignment.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (follow-up, professionalism). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    }
+  ],
+  "8110-the-business-plan": [
+    {
+      "key": "8110-the-business-plan-P1",
+      "code": "8110",
+      "lessonId": "THE-BUSINESS-PLAN-P1",
+      "unitName": "The Business Plan — Part 1: The Idea",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "Your three-paragraph essay names a problem, how people solve it now and how your product or service solves it better, and you write a 30-second pitch.",
+      "warmupAnchor": "If you could start any business tomorrow with $10,000, what would it be? What problem would it solve?",
+      "vocabulary": "business plan, competitive advantage",
+      "competencyIds": [
+        "8110-1",
+        "8110-13"
+      ],
+      "approved": true,
+      "source": "lessons/8110/the-business-plan.md",
+      "partOf": "8110-the-business-plan",
+      "part": 1,
+      "partCount": 7,
+      "partTitle": "The Idea",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Project: The Business Plan — Part 1 of 7: The Idea\n\nWrite your business plan one section at a time in one Google Doc, sharing each section with your teacher for comments. Complete all parts below in your CAS document, adding the link to your plan.\n\nBackground:\n\nMarketing is about creating value, and a **business plan** shows how a business will create it: what problem it solves, for whom, how it will operate, and how it will make money. Business owners use plans to guide decisions and to raise money from banks and investors. You will write yours one section at a time, sharing each with your teacher for comments, then present the whole plan as your final exam.\n\nThe sections:\n\n- **Market analysis:** your industry, your top three competitors, how much customers spend, and your target customer.\n- **Company description:** how your business operates, where it creates value, what skills and technology it needs, and its competitive advantage.\n- **Product line and marketing:** what you sell (think of a menu) and your plan for each element of the promotional mix.\n- **Financial projections:** **start-up costs** (the big things you buy once) and **operating costs** (monthly bills), broken down per unit, your prices and your projected profit. Money is the blood of a business: it has to keep flowing.\n- **Organization structure:** the roles in your business, their tasks and their pay.\n- **Executive summary:** one page on the most exciting parts of your plan, written last, read first.\n\nYour business doesn't have to be revolutionary. Pick something you care about and know about.\n\nKey Terms:\n\n- **Business plan:** A written plan for how a business will create value, operate and make money.\n- **Competitive advantage:** What makes a business better than its competitors for its customers.\n- **Start-up costs:** One-time costs to open a business.\n- **Operating costs:** The regular costs of running a business.\n- **Executive summary:** A one-page overview of a business plan.\n- **Customer profile:** A description of a typical target customer.\n\nYour Task:\n\nPart 1: The Idea. Write a three-paragraph essay (at least 100 words): the problem people face, how they solve it now, and how your product or service solves it better. Then write a 30-second elevator pitch for your idea.\n\nUse these terms accurately: business plan, competitive advantage.\n\nWhat your work needs to show:\n\n- Your three-paragraph essay names a problem, how people solve it now and how your product or service solves it better, and you write a 30-second pitch (required)\n\nYou can also show:\n\n- You refine your idea from classmates' or your teacher's response to the pitch",
+      "milestones": [
+        "8110-1 Demonstrate creativity and innovation.",
+        "Uses the lesson vocabulary accurately: business plan, competitive advantage.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-1",
+        "",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [
+        "8110-13"
+      ],
+      "objectives": {
+        "8110-1": "Your three-paragraph essay names a problem, how people solve it now and how your product or service solves it better, and you write a 30-second pitch.",
+        "8110-13": "You refine your idea from classmates' or your teacher's response to the pitch."
+      },
+      "definitionOfDone": "ASSIGNMENT: The Business Plan — Part 1: The Idea\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-1\n\nTHE TASK (what the student was asked to do)\nProject: The Business Plan — Part 1 of 7: The Idea\n\nWrite your business plan one section at a time in one Google Doc, sharing each section with your teacher for comments. Complete all parts below in your CAS document, adding the link to your plan.\n\nBackground:\n\nMarketing is about creating value, and a **business plan** shows how a business will create it: what problem it solves, for whom, how it will operate, and how it will make money. Business owners use plans to guide decisions and to raise money from banks and investors. You will write yours one section at a time, sharing each with your teacher for comments, then present the whole plan as your final exam.\n\nThe sections:\n\n- **Market analysis:** your industry, your top three competitors, how much customers spend, and your target customer.\n- **Company description:** how your business operates, where it creates value, what skills and technology it needs, and its competitive advantage.\n- **Product line and marketing:** what you sell (think of a menu) and your plan for each element of the promotional mix.\n- **Financial projections:** **start-up costs** (the big things you buy once) and **operating costs** (monthly bills), broken down per unit, your prices and your projected profit. Money is the blood of a business: it has to keep flowing.\n- **Organization structure:** the roles in your business, their tasks and their pay.\n- **Executive summary:** one page on the most exciting parts of your plan, written last, read first.\n\nYour business doesn't have to be revolutionary. Pick something you care about and know about.\n\nKey Terms:\n\n- **Business plan:** A written plan for how a business will create value, operate and make money.\n- **Competitive advantage:** What makes a business better than its competitors for its customers.\n- **Start-up costs:** One-time costs to open a business.\n- **Operating costs:** The regular costs of running a business.\n- **Executive summary:** A one-page overview of a business plan.\n- **Customer profile:** A description of a typical target customer.\n\nYour Task:\n\nPart 1: The Idea. Write a three-paragraph essay (at least 100 words): the problem people face, how they solve it now, and how your product or service solves it better. Then write a 30-second elevator pitch for your idea.\n\nUse these terms accurately: business plan, competitive advantage.\n\nWhat your work needs to show:\n\n- Your three-paragraph essay names a problem, how people solve it now and how your product or service solves it better, and you write a 30-second pitch (required)\n\nYou can also show:\n\n- You refine your idea from classmates' or your teacher's response to the pitch\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-1 Demonstrate creativity and innovation.\n    Evidence can include (examples, not all required):\n    * discussing the importance of creativity and innovation in the workplace\n    * brainstorming and contributing ideas, strategies, and solutions\n    * developing and/or improving products, services, or processes\n    * identifying and allocating available resources\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- None for this assignment.\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- 8110-13 Demonstrate continuous learning and adaptability.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (business plan, competitive advantage). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    },
+    {
+      "key": "8110-the-business-plan-P2",
+      "code": "8110",
+      "lessonId": "THE-BUSINESS-PLAN-P2",
+      "unitName": "The Business Plan — Part 2: Market Analysis",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "You describe your industry, how much customers spend in it each year, and your top three competitors and what customers value most.",
+      "warmupAnchor": "If you could start any business tomorrow with $10,000, what would it be? What problem would it solve?",
+      "vocabulary": "market analysis, competitor, customer profile",
+      "competencyIds": [
+        "8110-23",
+        "8110-73",
+        "8110-29"
+      ],
+      "approved": true,
+      "source": "lessons/8110/the-business-plan.md",
+      "partOf": "8110-the-business-plan",
+      "part": 2,
+      "partCount": 7,
+      "partTitle": "Market Analysis",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Project: The Business Plan — Part 2 of 7: Market Analysis\n\nWrite your business plan one section at a time in one Google Doc, sharing each section with your teacher for comments. Complete all parts below in your CAS document, adding the link to your plan.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 2: Market Analysis. Describe your industry and how much customers spend in it each year, your top three competitors and what customers value most, and a customer profile of your target customer. Explain one community issue your business could affect or help with.\n\nUse these terms accurately: market analysis, competitor, customer profile.\n\nWhat your work needs to show:\n\n- You describe your industry, how much customers spend in it each year, and your top three competitors and what customers value most (required)\n- You write a customer profile of your target customer\n\nYou can also show:\n\n- You explain one community issue your business could affect or help with",
+      "milestones": [
+        "8110-23 Examine aspects of planning within an industry/organization.",
+        "8110-73 Create a customer profile.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-23",
+        "8110-73",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [
+        "8110-29"
+      ],
+      "objectives": {
+        "8110-23": "You describe your industry, how much customers spend in it each year, and your top three competitors and what customers value most.",
+        "8110-73": "You write a customer profile of your target customer.",
+        "8110-29": "You explain one community issue your business could affect or help with."
+      },
+      "definitionOfDone": "ASSIGNMENT: The Business Plan — Part 2: Market Analysis\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-23, 8110-73\n\nTHE TASK (what the student was asked to do)\nProject: The Business Plan — Part 2 of 7: Market Analysis\n\nWrite your business plan one section at a time in one Google Doc, sharing each section with your teacher for comments. Complete all parts below in your CAS document, adding the link to your plan.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 2: Market Analysis. Describe your industry and how much customers spend in it each year, your top three competitors and what customers value most, and a customer profile of your target customer. Explain one community issue your business could affect or help with.\n\nUse these terms accurately: market analysis, competitor, customer profile.\n\nWhat your work needs to show:\n\n- You describe your industry, how much customers spend in it each year, and your top three competitors and what customers value most (required)\n- You write a customer profile of your target customer\n\nYou can also show:\n\n- You explain one community issue your business could affect or help with\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-23 Examine aspects of planning within an industry/organization.\n    Evidence can include (examples, not all required):\n    * development of vision and mission statements\n    * setting of performance goals and objectives\n    * review of previous performance (e.g., productivity, profit)\n    * evaluation of current assets\n    * formulation of strategic and operational plans\n    * use of planning tools (e.g., market research, budget analysis, decision-making models, competitive analyses)\n    * determination of human, natural, technology, and capital resource needs\n    * forecasting of trends\n    * anticipation of changes in the business climate (e.g., economic factors, laws, regulations, taxes)\n    * anticipation of and compensation for organizational and industry risk\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- 8110-73 Create a customer profile.\n    Evidence can include (examples, not all required):\n    * age\n    * income level\n    * ethnic background\n    * occupation\n    * attitudes\n    * lifestyle\n    * geographic residence\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- 8110-29 Examine community issues related to an industry/organization.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (market analysis, competitor, customer profile). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    },
+    {
+      "key": "8110-the-business-plan-P3",
+      "code": "8110",
+      "lessonId": "THE-BUSINESS-PLAN-P3",
+      "unitName": "The Business Plan — Part 3: Company Description",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "You explain how your company operates, where it creates value, and the skills your workers need.",
+      "warmupAnchor": "If you could start any business tomorrow with $10,000, what would it be? What problem would it solve?",
+      "vocabulary": "competitive advantage",
+      "competencyIds": [
+        "8110-26",
+        "8110-27",
+        "8110-30"
+      ],
+      "approved": true,
+      "source": "lessons/8110/the-business-plan.md",
+      "partOf": "8110-the-business-plan",
+      "part": 3,
+      "partCount": 7,
+      "partTitle": "Company Description",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Project: The Business Plan — Part 3 of 7: Company Description\n\nWrite your business plan one section at a time in one Google Doc, sharing each section with your teacher for comments. Complete all parts below in your CAS document, adding the link to your plan.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 3: Company Description. Explain how your company operates and where it creates value, the skills your workers need and the technology you depend on, one health, safety or environmental issue and how you will handle it, and your competitive advantage.\n\nUse these terms accurately: competitive advantage.\n\nWhat your work needs to show:\n\n- You explain how your company operates, where it creates value, and the skills your workers need (required)\n- You name the technology your business depends on\n\nYou can also show:\n\n- You name one health, safety or environmental issue and how you will handle it, and your competitive advantage",
+      "milestones": [
+        "8110-26 Examine technical and production skills required of workers within an industry/organization.",
+        "8110-27 Examine principles of technology that underlie an industry/organization.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-26",
+        "8110-27",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [
+        "8110-30"
+      ],
+      "objectives": {
+        "8110-26": "You explain how your company operates, where it creates value, and the skills your workers need.",
+        "8110-27": "You name the technology your business depends on.",
+        "8110-30": "You name one health, safety or environmental issue and how you will handle it, and your competitive advantage."
+      },
+      "definitionOfDone": "ASSIGNMENT: The Business Plan — Part 3: Company Description\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-26, 8110-27\n\nTHE TASK (what the student was asked to do)\nProject: The Business Plan — Part 3 of 7: Company Description\n\nWrite your business plan one section at a time in one Google Doc, sharing each section with your teacher for comments. Complete all parts below in your CAS document, adding the link to your plan.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 3: Company Description. Explain how your company operates and where it creates value, the skills your workers need and the technology you depend on, one health, safety or environmental issue and how you will handle it, and your competitive advantage.\n\nUse these terms accurately: competitive advantage.\n\nWhat your work needs to show:\n\n- You explain how your company operates, where it creates value, and the skills your workers need (required)\n- You name the technology your business depends on\n\nYou can also show:\n\n- You name one health, safety or environmental issue and how you will handle it, and your competitive advantage\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-26 Examine technical and production skills required of workers within an industry/organization.\n    Evidence can include (examples, not all required):\n    * industry-related technical skills (e.g., communication, mathematics, science, technology, time-management, and creative-thinking skills)\n    * industry-related production skills (specific skills used for production of goods or services)\n    * industry-related interpersonal and team-player skills\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- 8110-27 Examine principles of technology that underlie an industry/organization.\n    Evidence can include (examples, not all required):\n    * technological systems used in the industry\n    * mathematical, scientific, social, ethical, and economic principles underlying the technological systems\n    * impact of energy systems, fuel sources, and other technological systems on the production of goods and services\n    * use of emerging and alternative energy resources in the production of goods and services\n    * generation and distribution of energy to industries/organizations for use in creating goods and services\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- 8110-30 Examine health, safety, and environmental issues related to an industry/organization.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (competitive advantage). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    },
+    {
+      "key": "8110-the-business-plan-P4",
+      "code": "8110",
+      "lessonId": "THE-BUSINESS-PLAN-P4",
+      "unitName": "The Business Plan — Part 4: Product Line and Marketing",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "You describe your product line (options, bundles, prices) and your plan for each of the six elements of the promotional mix.",
+      "warmupAnchor": "If you could start any business tomorrow with $10,000, what would it be? What problem would it solve?",
+      "vocabulary": "product line, promotional mix",
+      "competencyIds": [
+        "8110-71"
+      ],
+      "approved": true,
+      "source": "lessons/8110/the-business-plan.md",
+      "partOf": "8110-the-business-plan",
+      "part": 4,
+      "partCount": 7,
+      "partTitle": "Product Line and Marketing",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Project: The Business Plan — Part 4 of 7: Product Line and Marketing\n\nWrite your business plan one section at a time in one Google Doc, sharing each section with your teacher for comments. Complete all parts below in your CAS document, adding the link to your plan.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 4: Product Line and Marketing. Describe your product line (options, bundles, prices), and your plan for each element of the promotional mix: advertising, sales promotion, public relations, personal selling, direct marketing and e-marketing.\n\nUse these terms accurately: product line, promotional mix.\n\nWhat your work needs to show:\n\n- You describe your product line (options, bundles, prices) and your plan for each of the six elements of the promotional mix (required)",
+      "milestones": [
+        "8110-71 Identify the major types of promotion and the benefits of each.",
+        "Uses the lesson vocabulary accurately: product line, promotional mix.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-71",
+        "",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [],
+      "objectives": {
+        "8110-71": "You describe your product line (options, bundles, prices) and your plan for each of the six elements of the promotional mix."
+      },
+      "definitionOfDone": "ASSIGNMENT: The Business Plan — Part 4: Product Line and Marketing\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-71\n\nTHE TASK (what the student was asked to do)\nProject: The Business Plan — Part 4 of 7: Product Line and Marketing\n\nWrite your business plan one section at a time in one Google Doc, sharing each section with your teacher for comments. Complete all parts below in your CAS document, adding the link to your plan.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 4: Product Line and Marketing. Describe your product line (options, bundles, prices), and your plan for each element of the promotional mix: advertising, sales promotion, public relations, personal selling, direct marketing and e-marketing.\n\nUse these terms accurately: product line, promotional mix.\n\nWhat your work needs to show:\n\n- You describe your product line (options, bundles, prices) and your plan for each of the six elements of the promotional mix (required)\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-71 Identify the major types of promotion and the benefits of each.\n    Evidence can include (examples, not all required):\n    * Personal selling\n    * Advertising\n    * Direct mail\n    * Sales promotion\n    * Public relations\n    * Publicity\n    * Social media/online/digital integration\n    * Sponsorships\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- None for this assignment.\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- None for this assignment.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (product line, promotional mix). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    },
+    {
+      "key": "8110-the-business-plan-P5",
+      "code": "8110",
+      "lessonId": "THE-BUSINESS-PLAN-P5",
+      "unitName": "The Business Plan — Part 5: Financial Projections",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "You list your start-up costs and monthly operating costs and project your monthly profit.",
+      "warmupAnchor": "If you could start any business tomorrow with $10,000, what would it be? What problem would it solve?",
+      "vocabulary": "start-up costs, operating costs, cost per unit, profit",
+      "competencyIds": [
+        "8110-25",
+        "8110-19",
+        "8110-17"
+      ],
+      "approved": true,
+      "source": "lessons/8110/the-business-plan.md",
+      "partOf": "8110-the-business-plan",
+      "part": 5,
+      "partCount": 7,
+      "partTitle": "Financial Projections",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Project: The Business Plan — Part 5 of 7: Financial Projections\n\nWrite your business plan one section at a time in one Google Doc, sharing each section with your teacher for comments. Complete all parts below in your CAS document, adding the link to your plan.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 5: Financial Projections. In a spreadsheet, list your start-up costs and monthly operating costs, break them down to a cost per unit, set your prices, and project your monthly profit. Show your math and add the link.\n\nUse these terms accurately: start-up costs, operating costs, cost per unit, profit.\n\nWhat your work needs to show:\n\n- You list your start-up costs and monthly operating costs and project your monthly profit (required)\n- You break your costs down to a cost per unit and set prices, with your math shown\n\nYou can also show:\n\n- You build the projections in a spreadsheet and add the link",
+      "milestones": [
+        "8110-25 Examine aspects of financial responsibility within an industry/organization.",
+        "8110-19 Apply mathematical skills to job-specific tasks.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-25",
+        "8110-19",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [
+        "8110-17"
+      ],
+      "objectives": {
+        "8110-25": "You list your start-up costs and monthly operating costs and project your monthly profit.",
+        "8110-19": "You break your costs down to a cost per unit and set prices, with your math shown.",
+        "8110-17": "You build the projections in a spreadsheet and add the link."
+      },
+      "definitionOfDone": "ASSIGNMENT: The Business Plan — Part 5: Financial Projections\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-25, 8110-19\n\nTHE TASK (what the student was asked to do)\nProject: The Business Plan — Part 5 of 7: Financial Projections\n\nWrite your business plan one section at a time in one Google Doc, sharing each section with your teacher for comments. Complete all parts below in your CAS document, adding the link to your plan.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 5: Financial Projections. In a spreadsheet, list your start-up costs and monthly operating costs, break them down to a cost per unit, set your prices, and project your monthly profit. Show your math and add the link.\n\nUse these terms accurately: start-up costs, operating costs, cost per unit, profit.\n\nWhat your work needs to show:\n\n- You list your start-up costs and monthly operating costs and project your monthly profit (required)\n- You break your costs down to a cost per unit and set prices, with your math shown\n\nYou can also show:\n\n- You build the projections in a spreadsheet and add the link\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-25 Examine aspects of financial responsibility within an industry/organization.\n    Evidence can include (examples, not all required):\n    * accounting processes\n    * financial decision-making processes, including budget development\n    * methods of acquiring capital\n    * management of financial operations, including payroll, transactions, records, and reports\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- 8110-19 Apply mathematical skills to job-specific tasks.\n    Evidence can include (examples, not all required):\n    * performing calculations (e.g., percentages, fractions, addition, subtraction, averages, measurement, conversions, monetary transactions)\n    * applying mathematical processes to accomplish job-specific tasks (e.g., estimating required supplies, completing expense reports)\n    * managing personal finance (e.g., understanding wage rates, paycheck deductions, taxes, sales receipts)\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- 8110-17 Maintain working knowledge of current information-technology (IT) systems.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (start-up costs, operating costs, cost per unit, profit). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    },
+    {
+      "key": "8110-the-business-plan-P6",
+      "code": "8110",
+      "lessonId": "THE-BUSINESS-PLAN-P6",
+      "unitName": "The Business Plan — Part 6: Organization and Summary",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "You describe the roles in your business, their tasks and pay, and write a one-page executive summary.",
+      "warmupAnchor": "If you could start any business tomorrow with $10,000, what would it be? What problem would it solve?",
+      "vocabulary": "organization structure, executive summary",
+      "competencyIds": [
+        "8110-24",
+        "8110-28"
+      ],
+      "approved": true,
+      "source": "lessons/8110/the-business-plan.md",
+      "partOf": "8110-the-business-plan",
+      "part": 6,
+      "partCount": 7,
+      "partTitle": "Organization and Summary",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Project: The Business Plan — Part 6 of 7: Organization and Summary\n\nWrite your business plan one section at a time in one Google Doc, sharing each section with your teacher for comments. Complete all parts below in your CAS document, adding the link to your plan.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 6: Organization and Summary. Describe the roles in your business (for example manager, shift leader, team member), their tasks and pay, and one labor issue you will need to manage. Then write a one-page executive summary of the whole plan.\n\nUse these terms accurately: organization structure, executive summary.\n\nWhat your work needs to show:\n\n- You describe the roles in your business, their tasks and pay, and write a one-page executive summary (required)\n- You name one labor issue your business will need to manage, and how",
+      "milestones": [
+        "8110-24 Examine aspects of management within an industry/organization.",
+        "8110-28 Examine labor issues related to an industry/organization.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-24",
+        "8110-28",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [],
+      "objectives": {
+        "8110-24": "You describe the roles in your business, their tasks and pay, and write a one-page executive summary.",
+        "8110-28": "You name one labor issue your business will need to manage, and how."
+      },
+      "definitionOfDone": "ASSIGNMENT: The Business Plan — Part 6: Organization and Summary\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-24, 8110-28\n\nTHE TASK (what the student was asked to do)\nProject: The Business Plan — Part 6 of 7: Organization and Summary\n\nWrite your business plan one section at a time in one Google Doc, sharing each section with your teacher for comments. Complete all parts below in your CAS document, adding the link to your plan.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 6: Organization and Summary. Describe the roles in your business (for example manager, shift leader, team member), their tasks and pay, and one labor issue you will need to manage. Then write a one-page executive summary of the whole plan.\n\nUse these terms accurately: organization structure, executive summary.\n\nWhat your work needs to show:\n\n- You describe the roles in your business, their tasks and pay, and write a one-page executive summary (required)\n- You name one labor issue your business will need to manage, and how\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-24 Examine aspects of management within an industry/organization.\n    Evidence can include (examples, not all required):\n    * effect of the organization’s structure and culture on operations\n    * process for accomplishing goals, using available human, natural, technology, and capital resources\n    * ways of ensuring open communication channels\n    * ways of enabling workers to fulfill their responsibilities\n    * evaluation of workers’ performance\n    * provision of training and job-growth opportunities to workers\n    * assurance of worker equity, access, and safety\n    * resolution of conflicts\n    * performance of employment functions (e.g., recruiting, hiring, retaining, discharging)\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- 8110-28 Examine labor issues related to an industry/organization.\n    Evidence can include (examples, not all required):\n    * workers’ rights and responsibilities (e.g., wages, benefits, working conditions)\n    * role of employment contracts and agreements\n    * role of certification, licensure, and other requirements for specific jobs/occupations\n    * role of labor organizations and other worker advocacy groups (e.g., professional/trade associations)\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- None for this assignment.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (organization structure, executive summary). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    },
+    {
+      "key": "8110-the-business-plan-P7",
+      "code": "8110",
+      "lessonId": "THE-BUSINESS-PLAN-P7",
+      "unitName": "The Business Plan — Part 7: The Final Plan",
+      "subject": "Marketing (CTE)",
+      "courseName": "8110 Marketing Exploration",
+      "tier": "Tier 1 Core",
+      "persona": "A marketing professional coaching a student who is new to marketing: specific, encouraging, and strict about evidence.",
+      "objective": "Your plan has a title page, a table of contents, each section on a new page, and an appendix with APA sources, graphs and promotional materials.",
+      "warmupAnchor": "If you could start any business tomorrow with $10,000, what would it be? What problem would it solve?",
+      "vocabulary": "business plan, executive summary",
+      "competencyIds": [
+        "8110-18",
+        "8110-20",
+        "8110-3",
+        "8110-12"
+      ],
+      "approved": true,
+      "source": "lessons/8110/the-business-plan.md",
+      "partOf": "8110-the-business-plan",
+      "part": 7,
+      "partCount": 7,
+      "partTitle": "The Final Plan",
+      "workFile": "doc",
+      "workFileNow": "doc",
+      "promptText": "Project: The Business Plan — Part 7 of 7: The Final Plan\n\nWrite your business plan one section at a time in one Google Doc, sharing each section with your teacher for comments. Complete all parts below in your CAS document, adding the link to your plan.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 7: The Final Plan. Format your plan with a title page, a table of contents, each section on a new page, and an appendix with your sources in APA format, graphs and promotional materials. Then present it in Google Slides as your final exam, and add both links here.\n\nUse these terms accurately: business plan, executive summary.\n\nWhat your work needs to show:\n\n- Your plan has a title page, a table of contents, each section on a new page, and an appendix with APA sources, graphs and promotional materials (required)\n- You present your plan in Google Slides as your final exam and add both links\n\nYou can also show:\n\n- Every section is complete\n- Your executive summary and presentation make the case for your plan to an investor",
+      "milestones": [
+        "8110-18 Demonstrate proficiency with technologies, tools, and machines common to a specific occupation.",
+        "8110-20 Demonstrate professionalism.",
+        "Uses specific examples from the student's own work, not general statements.",
+        "Completes every part of the task the assignment asks for."
+      ],
+      "milestoneCompetencyIds": [
+        "8110-18",
+        "8110-20",
+        "",
+        ""
+      ],
+      "tertiaryCompetencyIds": [
+        "8110-3",
+        "8110-12"
+      ],
+      "objectives": {
+        "8110-18": "Your plan has a title page, a table of contents, each section on a new page, and an appendix with APA sources, graphs and promotional materials.",
+        "8110-20": "You present your plan in Google Slides as your final exam and add both links.",
+        "8110-3": "Every section is complete.",
+        "8110-12": "Your executive summary and presentation make the case for your plan to an investor."
+      },
+      "definitionOfDone": "ASSIGNMENT: The Business Plan — Part 7: The Final Plan\nCOURSE: 8110 Marketing Exploration\nCOMPETENCIES ASSESSED: 8110-18, 8110-20\n\nTHE TASK (what the student was asked to do)\nProject: The Business Plan — Part 7 of 7: The Final Plan\n\nWrite your business plan one section at a time in one Google Doc, sharing each section with your teacher for comments. Complete all parts below in your CAS document, adding the link to your plan.\n\nPart 1 has the background, the key terms and an example: look back at it.\n\nYour Task:\n\nPart 7: The Final Plan. Format your plan with a title page, a table of contents, each section on a new page, and an appendix with your sources in APA format, graphs and promotional materials. Then present it in Google Slides as your final exam, and add both links here.\n\nUse these terms accurately: business plan, executive summary.\n\nWhat your work needs to show:\n\n- Your plan has a title page, a table of contents, each section on a new page, and an appendix with APA sources, graphs and promotional materials (required)\n- You present your plan in Google Slides as your final exam and add both links\n\nYou can also show:\n\n- Every section is complete\n- Your executive summary and presentation make the case for your plan to an investor\n\nPRIMARY COMPETENCY (Milestone 1; must be MET)\n- 8110-18 Demonstrate proficiency with technologies, tools, and machines common to a specific occupation.\n    Evidence can include (examples, not all required):\n    * Demonstration includes selecting and using technology, tools, and machines to accomplish work\n\nSECONDARY COMPETENCIES (must be at least PARTIALLY MET)\n- 8110-20 Demonstrate professionalism.\n    Evidence can include (examples, not all required):\n    * defining professionalism\n    * practicing punctuality and attendance\n    * adhering to work-schedule expectations\n    * exercising etiquette (e.g., language, manners, and behaviors suitable for the workplace and online; appropriate verbal and nonverbal communication)\n    * exhibiting professional self-representation (e.g., using a firm handshake, introducing oneself, making eye contact)\n    * maintaining professional appearance (e.g., maintaining personal hygiene, adhering to a dress code)\n\nTERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)\n- 8110-3 Demonstrate initiative and self-direction.\n- 8110-12 Demonstrate career- and life-management skills.\n\nPASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.\n\nPASSING STANDARD\nThe work does every part of the task the assignment asks for, in the student's own words, using the lesson vocabulary accurately (business plan, executive summary). Specific examples, not general statements. Judge each competency only by what this assignment asks the student to do. The lines under a competency are examples of what evidence can look like, not a checklist: one specific, well-done example that fits the task is enough, and a part of a competency the task does not ask for is never required."
+    }
+  ],
   "8175-L01": [
     {
       "key": "8175-L01-P1",

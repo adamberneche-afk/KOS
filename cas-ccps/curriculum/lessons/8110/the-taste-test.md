@@ -30,16 +30,13 @@ By the end of this lesson, students will be able to:
 
 ### **Day 1**
 
-#### **A. Warm-Up (5 min)**
-- Students answer the warm-up; tally the class's guesses on whether brands really taste different.
-
-#### **B. The Taste Test: Part 1 (15 min)**
+#### **A. The Taste Test: Part 1 (15 min)**
 - Students taste sample A and sample B (the teacher prepares both in labeled bottles and keeps the key) and write Part 1. Check allergies and follow school food-handling rules first; any student may observe instead of tasting.
 
-#### **C. Direct Instruction: National and Private Brands (10 min)**
+#### **B. Direct Instruction: National and Private Brands (10 min)**
 - National brands, private labels, and why stores sell both (46, 72).
 
-#### **D. Parts 2 and 3, Then the Reveal (20 min)**
+#### **C. Parts 2 and 3, Then the Reveal (20 min)**
 - Students write Parts 2 and 3; the teacher reveals which sample was which and the class discusses who guessed right and why (2).
 
 ## **5. Assessment & Grading Tip**

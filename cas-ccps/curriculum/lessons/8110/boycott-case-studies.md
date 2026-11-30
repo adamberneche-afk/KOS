@@ -33,13 +33,10 @@ By the end of this lesson, students will be able to:
 
 ### **Day 1**
 
-#### **A. Warm-Up: Would You Stop? (5 min)**
-- Students answer the warm-up; discuss what makes a buyer change where they shop.
-
-#### **B. Direct Instruction: Buyers, Sellers and Substitutes (10 min)**
+#### **A. Direct Instruction: Buyers, Sellers and Substitutes (10 min)**
 - How competition and substitutes give buyers power over sellers (70); introduce the five case studies and the nine questions.
 
-#### **C. Reading and Part 1 (35 min)**
+#### **B. Reading and Part 1 (35 min)**
 - Students choose two cases from the teacher's Economics module readings and complete Part 1 for the first (21).
 
 ### **Day 2**

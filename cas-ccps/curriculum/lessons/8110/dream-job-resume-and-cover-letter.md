@@ -34,10 +34,7 @@ By the end of this lesson, students will be able to:
 
 ### **Day 1**
 
-#### **A. Warm-Up and Launch (10 min)**
-- Students answer the warm-up and choose their dream job.
-
-#### **B. Research: Part 1 (40 min)**
+#### **A. Research: Part 1 (40 min)**
 - Students research the job's requirements with job search resources (95, 15) and record their sources.
 
 ### **Day 2**

@@ -30,13 +30,10 @@ By the end of this lesson, students will be able to:
 
 ### **Day 1**
 
-#### **A. Warm-Up: Logos You Know (5 min)**
-- Students answer the warm-up; the class lists what they know from a logo alone.
-
-#### **B. Direct Instruction: What a Brand Is (15 min)**
+#### **A. Direct Instruction: What a Brand Is (15 min)**
 - Use the teacher's "Branding" slides: brand name, logo, tagline, the brand promise, and why customers trust brands they know (46).
 
-#### **C. Brand Lab: Parts 1 and 2 (30 min)**
+#### **B. Brand Lab: Parts 1 and 2 (30 min)**
 - Each student draws a random word (the teacher's word generator) and starts the brand: Part 1, then the logo concept in Part 2, with the AI art generator for brainstorming only (1).
 
 ### **Day 2**

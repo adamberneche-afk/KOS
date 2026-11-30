@@ -32,13 +32,10 @@ By the end of this lesson, students will be able to:
 
 ### **Day 1**
 
-#### **A. Warm-Up: Why $9.99? (5 min)**
-- Students answer the warm-up.
-
-#### **B. Direct Instruction: Pricing (20 min)**
+#### **A. Direct Instruction: Pricing (20 min)**
 - The teacher's "Pricing" slides: costs, demand, competition and profit (68, 69); the strategies; price as one of the four Ps (43).
 
-#### **C. The Hunt: Parts 1 and 2 (25 min)**
+#### **B. The Hunt: Parts 1 and 2 (25 min)**
 - Students make a copy of the teacher's scavenger hunt slides and start finding examples.
 
 ### **Day 2**

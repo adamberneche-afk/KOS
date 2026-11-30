@@ -26,6 +26,7 @@ function setup() {
   const ledger = sandbox.SpreadsheetApp.create('Central Ledger');
   sandbox.SpreadsheetApp._registry.set(ledger.getId(), ledger);
   props.setProperty('CENTRAL_LEDGER_SS_ID', ledger.getId());
+  props.setProperty('SCHOOL_COURSES', '8175=marketing,8177=management'); // the fixture's two courses
   props.setProperty('TEACHER_EMAIL', TEACHER);
   // The live matrix: the confirmation form's sheet, no TeacherMatrix tab.
   const matrix = sandbox.SpreadsheetApp.create('Teacher Matrix');

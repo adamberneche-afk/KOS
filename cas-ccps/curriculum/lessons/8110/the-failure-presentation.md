@@ -36,10 +36,7 @@ By the end of this lesson, students will be able to:
 
 ### **Day 1**
 
-#### **A. Warm-Up and Examples (10 min)**
-- Students answer the warm-up; the teacher shows two short examples of failed products and asks which function went wrong (44).
-
-#### **B. Research Time: Part 1 (40 min)**
+#### **A. Research Time: Part 1 (40 min)**
 - Students choose a failure (not a sports or entertainment product), find at least two sources and complete Part 1 (3).
 
 ### **Day 2**
