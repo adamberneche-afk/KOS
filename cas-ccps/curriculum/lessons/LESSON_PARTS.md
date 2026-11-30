@@ -55,8 +55,8 @@ The "Still open" lines are questions the drafts raised, left for when each lesso
 - [L25 BHM ENTREPRENEUR VALENTINE](#8175-L25) (3 parts)
 - [L26 PREPARING YOUR ELEVATOR PITCH](#8175-L26) (3 parts)
 - [L33 THE PAPER TRAIL (RESUMES AND APPLICATIONS)](#8175-L33) (4 parts)
-- [L34 INTERVIEW SKILLS PRACTICE PLAN](#8175-L34) (3 parts)
-- [L35 GOOGLE INTERVIEW SIMULATION (AI PREP)](#8175-L35) (5 parts)
+- [L34 INSIDE THE HIRING PROCESS](#8175-L34) (3 parts)
+- [L35 THE INTERVIEW SIMULATION (SPORTS AND EVENTS)](#8175-L35) (5 parts)
 - [The Brand Board Project](#8177-brand-board) (4 parts)
 - [Crafting the Management Perspective Company Description](#8177-chhs-school-store-company-description) (3 parts)
 - [Venue Operations & The Employee Handbook](#8177-employee-handbook-operations) (4 parts)
@@ -1006,7 +1006,7 @@ The "Still open" lines are questions the drafts raised, left for when each lesso
 
 **Still open:**
 
-- L25 stays extra credit, as it is today; say if it should become a regular lesson now that it is a full step-up.
+- L25 stays extra credit, as it is today (decided 2026-11-30).
 - Part 3 asks for a tribute night at a real Richmond team or venue: a plan only, with no contact with the venue.
 
 <a id="8175-L26"></a>
@@ -1071,7 +1071,7 @@ The "Still open" lines are questions the drafts raised, left for when each lesso
 
 <a id="8175-L34"></a>
 
-## L34 INTERVIEW SKILLS PRACTICE PLAN
+## L34 INSIDE THE HIRING PROCESS
 
 `8175-L34` · draft 1, 2026-11-30
 
@@ -1094,11 +1094,11 @@ The "Still open" lines are questions the drafts raised, left for when each lesso
 
 **Still open:**
 
-- Today's L34 is built on a video on interview skills (its link is still waiting in VIDEO_LINKS.json); the draft drops it, since 8110 covers what the video taught. The teacher plan in L34.md would change with it.
+- Today's L34 is built on a video on interview skills (its link still waiting in VIDEO_LINKS.json); the draft drops it, since 8110 covers what the video taught. The teacher plan is redrafted in REVIEW/L34.md; on approval it replaces L34.md and its Drive doc, and the waiting video entry goes.
 
 <a id="8175-L35"></a>
 
-## L35 GOOGLE INTERVIEW SIMULATION (AI PREP)
+## L35 THE INTERVIEW SIMULATION (SPORTS AND EVENTS)
 
 `8175-L35` · draft 1, 2026-11-30
 
@@ -1131,8 +1131,8 @@ The "Still open" lines are questions the drafts raised, left for when each lesso
 
 **Still open:**
 
-- 113 is marked optional in L35.md's teacher plan but is Part 5's primary, as the only fit for the debrief (the _across note on optional primaries).
-- L35.md's teacher plan (the hook, the grading tip, the exit ticket and 113's text) names Google Interview Warmup; it changes with this draft, in the Drive doc and the repo copy together.
+- 113 is marked optional in L35's teacher plan but is Part 5's primary, as the only fit for the debrief (decided 2026-11-30: keep it).
+- L35's teacher plan is redrafted in REVIEW/L35.md (no Google Interview Warmup); on approval it replaces L35.md and its Drive doc together.
 - The feedback reads each written answer; a spoken round can be an in-class partner activity, as in 8110.
 
 <a id="8177-brand-board"></a>

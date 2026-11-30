@@ -26,6 +26,17 @@ test('each draft revises a live approved lesson and is itself a draft', () => {
   });
 });
 
+test('L34\'s and L35\'s redrafted teacher plans keep their competencies and drop the video and Google Interview Warmup', () => {
+  const comps = (t) => [...t.matchAll(/^\s*-\s*\*\*(\d{3}):\*\*/mg)].map((m) => m[1]);
+  ['L34', 'L35'].forEach((l) => {
+    const now = fs.readFileSync(path.join(LESSONS, '8175', l + '.md'), 'utf8');
+    const plan = fs.readFileSync(path.join(REVIEW, l + '.md'), 'utf8');
+    assert.match(plan, /<!-- status: draft \d+, \d{4}-\d{2}-\d{2} /, l);
+    assert.deepEqual(comps(plan), comps(now), l);
+    assert.doesNotMatch(plan, /Google Interview|Interview Warmup|the video/i, l);
+  });
+});
+
 test('the drafts\' tiers, criteria and parts cover the same lessons, and none is live yet', () => {
   const keys = drafts.map((l) => '8175-' + l).sort();
   assert.deepEqual(Object.keys(read(path.join(REVIEW, 'COMPETENCY_TIERS.json'))).sort(), keys);

@@ -9,6 +9,7 @@ reads only `../prompts/`, `../../COMPETENCY_TIERS.json`,
 | File | What it is |
 |---|---|
 | `prompts/L<NN>.md` | The draft prompt; replaces `../prompts/L<NN>.md` when approved |
+| `L34.md`, `L35.md` | The redrafted teacher plans; each replaces `../L<NN>.md` and its Drive doc together |
 | `COMPETENCY_TIERS.json`, `STUDENT_CRITERIA.json` | Each draft's tiers and "I can" lines; replace its entries in the shared files |
 | `../../PARTS_DRAFTS.json` (8175-L25 … L35) | Each draft's parts, with why and concerns; `../../LESSON_PARTS.md` shows them |
 
@@ -29,10 +30,13 @@ one the lesson already lists.
 L34 wasn't in D20's list (L25, L26, L33, L35) but needs a step-up: today
 it is word for word what 8110's Interview Skills Part 1 now asks.
 
-**On approval, beyond moving these files:** L34.md's and L35.md's teacher
-plans (the hook, grading tip and exit ticket name the video and Google
-Interview Warmup) change with them, in the Drive docs and the repo copies
-together; L34's waiting video link is dropped.
+**Decided 2026-11-30:** L25 stays extra credit; 113 stays Part 5's primary
+in L35; Claude Code drafts the new L34 and L35 teacher plans (here, as
+`L34.md` and `L35.md`: new titles, hooks, notes, grading tips and exit
+tickets, with no video or Google Interview Warmup); the sponsorship recap
+goes to Tournament Sponsorship Proposal. **On approval, beyond moving
+these files,** the two plans replace the Drive docs too (the operator pastes
+them), and L34's waiting video entry is dropped.
 
 ## The recap lines (proposed)
 
@@ -68,5 +72,6 @@ lessons above carry theirs in their Background.
 | 8177's Cavalier Shop series | … wrote a business plan for an idea of your own. |
 
 D20's table names "8177 The Sponsorship Letter"; no 8177 lesson has that
-name, and Tournament Sponsorship Proposal is the one with a letter. L15's
+name, and Tournament Sponsorship Proposal, the one with a letter, takes the
+recap (decided 2026-11-30). L15's
 link is the business cycle only (Olymponomics, the economics of hosting).
