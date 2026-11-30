@@ -218,7 +218,8 @@ concept sets below, from outside the repo and not filed, are its inputs.
     since #363). Deploy versions report to the operator's repo.
   - Decide which files a release may contain. A zip of the repo would
     publish staff addresses and the meta docs.
-  - Decide whether the repo goes private.
+  - ~~Decide whether the repo goes private.~~ Decided 2026-11-30: it stays
+    public (D11, `PLAN_2026-11.md`; the root README says why).
   - Validate scriptIds and deployment IDs with strict patterns before they
     reach cmd.exe.
   - Correct the docs' factual errors: markers are full 40-character SHAs;
