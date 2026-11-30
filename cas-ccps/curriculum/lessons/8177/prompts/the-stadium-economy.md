@@ -37,6 +37,8 @@ Use these terms accurately: GDP, consumer spending, inflation, interest rate, mu
 
 ## Background
 
+In Marketing Exploration you followed one company's stock for a week.
+
 Some new pro stadiums cost more than $2 billion, and teams often ask cities and counties to help pay for them. Owners say a stadium boosts the local economy. Most economists who have studied stadiums find that the public rarely gets its money back. This lesson is about weighing those two sides with numbers.
 
 The case for a stadium:

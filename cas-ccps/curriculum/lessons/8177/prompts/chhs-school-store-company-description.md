@@ -32,6 +32,8 @@ Use these terms accurately: company description, target market, unique selling p
 
 ## Background
 
+In Marketing Exploration you wrote a business plan for an idea of your own.
+
 Every business plan starts with a company description: a short paragraph that tells investors, customers and partners who you are and why you matter. A good one is clear, confident and specific. It doesn't brag, and it doesn't list every product. It explains what makes the business different.
 
 The Cavalier Shop is a school-based enterprise: a real store run by students, inside the school, as part of their class. It can't beat Amazon on selection or Walmart on price. It doesn't have to. Customers choose it for other reasons:

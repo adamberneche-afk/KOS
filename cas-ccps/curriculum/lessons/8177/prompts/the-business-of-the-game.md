@@ -24,6 +24,8 @@ List your sources at the end (website name and link). Use these terms accurately
 
 ## Background
 
+In Marketing Exploration you used the seven functions of marketing on a home-theater seating case.
+
 Fans watch the scoreboard. Owners watch the balance sheet. A pro team is a business, and like any business it has to bring in more money than it spends.
 
 Where the money comes from:

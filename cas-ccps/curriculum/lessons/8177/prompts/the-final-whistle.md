@@ -33,6 +33,8 @@ Use these terms accurately: SWOT analysis, KPI, ROI, resume, action verb, STAR m
 
 ## Background
 
+In Marketing Exploration you wrote your future self's résumé for a dream job.
+
 Every big event ends with an evaluation. The front office looks at the numbers, the problems and the feedback, and decides what to do differently next time. You can do the same thing with your own skills.
 
 How to judge whether an event succeeded:

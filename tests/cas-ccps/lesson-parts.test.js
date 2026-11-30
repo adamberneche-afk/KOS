@@ -28,10 +28,10 @@ test('the market research lesson is five parts, each its own assignment, in orde
   });
   assert.equal(parts[1].workFile, 'form');
   assert.equal(parts[1].workFileNow, 'form', 'a Google Form since 2026-11-09 (Phase 4a)');
-  // Every lesson with parts lists them; the others have none (35 with parts since 2026-10-28, and 8110's 25 since 2026-11-30).
+  // Every lesson with parts lists them; the others have none (35 with parts since 2026-10-28, 8110's 25 and 8175's five D20 step-ups since 2026-11-30).
   Object.keys(LESSON_ASSIGNMENTS).forEach((k) => assert.deepEqual(LESSON_ASSIGNMENTS[k].partKeys,
     LESSON_PARTS[k] ? LESSON_PARTS[k].map((p) => p.key) : undefined, k));
-  assert.equal(Object.keys(LESSON_PARTS).length, 60);
+  assert.equal(Object.keys(LESSON_PARTS).length, 65);
   assert.ok(LESSON_PARTS['8175-L24'], 'an 8175 lesson splits too');
 });
 

@@ -29,6 +29,8 @@ Use these terms accurately: sales quota, commission, sales motivation, sales tra
 
 ## Background
 
+In Marketing Exploration you wrote a sales script and pitched a $5–15 item.
+
 Being great at selling and being great at managing salespeople are different jobs. A sales manager doesn't just say "sell more." They set fair goals, train the team, keep them motivated, give them the tools they need, and make sure they sell honestly.
 
 Setting a quota is math, plus judgment. A quota is the sales target each rep is expected to reach.

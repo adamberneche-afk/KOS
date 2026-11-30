@@ -49,6 +49,8 @@ Use these terms accurately: supply, demand, scarcity, revenue, fixed pricing, dy
 
 ## Background
 
+In Marketing Exploration you learned supply, demand and the business cycle on everyday products.
+
 Why does a ticket to a Tuesday night baseball game cost $15, while the same seat for a Saturday night game against the biggest rival costs $85? Same team, same stadium, same seat. The answer is supply and demand.
 
 Supply and demand:

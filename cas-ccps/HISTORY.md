@@ -2598,3 +2598,24 @@ who, for each interview-question part, ends the overall assessment with a
 follow-up question, and coaches the practice plan and thank-you email as a
 career counselor. The follow-up sits in the overall assessment rather than
 the required revisions, so an answer that passes still gets one.
+
+## 8175's D20 step-ups approved, 2026-11-30
+
+Where an 8175 lesson repeated an activity 8110 now teaches, 8110 keeps the
+foundational version and the 8175 lesson became the step-up: L25 (a Black
+entrepreneur's brand in sports, entertainment or events, and a tribute
+night; still extra credit), L26 (the 30-second pitch, the product being the
+student, and a networking plan), L33 (a real résumé tailored to a real
+posting, its cover letter and application, with no contact details in the
+CAS copy), L34 (the hiring process for one role; it had repeated 8110's
+Interview Skills Part 1 word for word) and L35 (the interview simulation
+for a sports or events role, STAR answers, a role scenario, with its own
+interviewer persona; Google Interview Warmup's link had broken). Each is
+in parts now. L34's and L35's teacher plans were rewritten (no video, no
+Interview Warmup) and L34's waiting video entry dropped; the Drive docs
+take the same text. 29 8175/8177 lessons that extend an 8110 one open with
+a one-line recap ("In Marketing Exploration you …"), so they still work for
+a student who didn't take 8110. The drafts waited in `8175/REVIEW/`, which
+the parts checker reads in place of the live prompt, plan, tiers and
+criteria; the five lessons' zero-shot cold answers were rewritten for the
+new prompts.

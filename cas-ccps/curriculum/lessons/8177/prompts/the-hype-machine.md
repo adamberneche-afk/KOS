@@ -26,6 +26,8 @@ Use these terms accurately: promotional mix, advertising, public relations, publ
 
 ## Background
 
+In Marketing Exploration you mapped a Virginia company's promotional mix.
+
 A great event means nothing if nobody knows about it. Promotion is how a business gets the word out and makes people want to come now. Teams, movie studios and concert promoters build "hype" using a set of tools called the promotional mix.
 
 The promotional mix:

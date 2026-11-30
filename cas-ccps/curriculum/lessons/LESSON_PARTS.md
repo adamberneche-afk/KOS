@@ -984,7 +984,7 @@ The "Still open" lines are questions the drafts raised, left for when each lesso
 
 ## L25 BHM ENTREPRENEUR VALENTINE
 
-`8175-L25` · draft 1, 2026-11-30
+`8175-L25` · approved 2026-11-30 (the operator, the D20 step-up batch; draft 1 of 2026-11-30)
 
 | Part | Work file | Primary (unlocks the next part) | Secondary | Tertiary |
 |---|---|---|---|---|
@@ -1013,7 +1013,7 @@ The "Still open" lines are questions the drafts raised, left for when each lesso
 
 ## L26 PREPARING YOUR ELEVATOR PITCH
 
-`8175-L26` · draft 1, 2026-11-30
+`8175-L26` · approved 2026-11-30 (the operator, the D20 step-up batch; draft 1 of 2026-11-30)
 
 | Part | Work file | Primary (unlocks the next part) | Secondary | Tertiary |
 |---|---|---|---|---|
@@ -1040,7 +1040,7 @@ The "Still open" lines are questions the drafts raised, left for when each lesso
 
 ## L33 THE PAPER TRAIL (RESUMES AND APPLICATIONS)
 
-`8175-L33` · draft 1, 2026-11-30
+`8175-L33` · approved 2026-11-30 (the operator, the D20 step-up batch; draft 1 of 2026-11-30)
 
 | Part | Work file | Primary (unlocks the next part) | Secondary | Tertiary |
 |---|---|---|---|---|
@@ -1073,7 +1073,7 @@ The "Still open" lines are questions the drafts raised, left for when each lesso
 
 ## L34 INSIDE THE HIRING PROCESS
 
-`8175-L34` · draft 1, 2026-11-30
+`8175-L34` · approved 2026-11-30 (the operator, the D20 step-up batch; draft 1 of 2026-11-30)
 
 | Part | Work file | Primary (unlocks the next part) | Secondary | Tertiary |
 |---|---|---|---|---|
@@ -1100,7 +1100,7 @@ The "Still open" lines are questions the drafts raised, left for when each lesso
 
 ## L35 THE INTERVIEW SIMULATION (SPORTS AND EVENTS)
 
-`8175-L35` · draft 1, 2026-11-30
+`8175-L35` · approved 2026-11-30 (the operator, the D20 step-up batch; draft 1 of 2026-11-30)
 
 | Part | Work file | Primary (unlocks the next part) | Secondary | Tertiary |
 |---|---|---|---|---|

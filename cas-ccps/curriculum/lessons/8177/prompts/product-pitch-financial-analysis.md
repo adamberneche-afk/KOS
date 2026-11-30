@@ -31,6 +31,8 @@ Use these terms accurately: SKU, supplier, cost, retail price, margin, break-eve
 
 ## Background
 
+In Marketing Exploration you developed a better mousetrap.
+
 A store has limited shelf space, so every product has to earn its spot. Think of shelf space like rent: if a product doesn't sell, it's taking up space a better product could use. A buyer's job is to find products customers want and that make money for the store. A product you like isn't automatically a good business decision. The numbers have to work.
 
 The Cavalier Shop is also a manufacturer: we buy blank items and make the finished product ourselves. That changes the math. Our cost isn't a supplier's price for a finished shirt; it's the blank plus everything we use to decorate it. And our classroom equipment can only make so many items per class period, so production time matters too.

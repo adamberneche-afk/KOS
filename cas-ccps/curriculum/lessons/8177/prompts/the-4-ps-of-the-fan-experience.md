@@ -27,6 +27,8 @@ Use these terms accurately: marketing mix, product, price, place, promotion, per
 
 ## Background
 
+In Marketing Exploration you found the features, benefits and five utilities in a product you own.
+
 A bottle of water costs about 20 cents at the grocery store. At an NFL game it can cost $5 or more. Same water. What changed is where it's sold, how it's priced and how it's presented, and that's the marketing mix at work.
 
 The marketing mix is the set of four decisions every business makes about anything it sells. They're called the 4 Ps:

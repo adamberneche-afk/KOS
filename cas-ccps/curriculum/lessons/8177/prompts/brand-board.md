@@ -28,6 +28,8 @@ Use these terms accurately: brand, brand identity, color palette, typography, lo
 
 ## Background
 
+In Marketing Exploration you created a brand name for a product.
+
 A brand is more than a logo. It's what people think and feel when they hear your name, built by everything you do the same way, every time. A logo, colors and a font are the visual part of a brand. They're how customers recognize you and what tells them what kind of experience to expect.
 
 Why consistency matters: when every ticket, sign, jersey and social post uses the same colors, font and logo, the brand feels professional and trustworthy. When every item looks different, customers can't tell what you stand for.

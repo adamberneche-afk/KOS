@@ -1,21 +1,26 @@
-The Google Interview Challenge
+The Interview Simulation: Sports and Events
 
-Question 1: Please tell me a little bit about yourself.
-Final Answer: I'm a junior at Clover Hill High School with a strong interest in marketing and the business side of sports. I've taken Sports and Entertainment Marketing, where I planned a full album launch campaign and a naming rights proposal. Outside of class, I work as a crew member at Chick-fil-A, where I've learned to stay calm and friendly during busy rushes, and I'm a member of DECA, where I placed second at districts. I'm organized, I communicate well, and I'm excited to bring that energy to a team where I can keep learning and contribute to real projects.
-Feedback and change: The tool showed that my first answer did not cover "lessons learned" as a talking point. I added what I learned from my job about staying calm under pressure and connected my experience to what I could bring to the team.
+Part 1: The Role
 
-Question 2: Tell me about a time you had to work with someone who was difficult to work with.
-Final Answer: During a group project in marketing class, one teammate wasn't completing his part of the presentation and wasn't responding to our group chat. Instead of complaining to the teacher right away, I talked to him one-on-one before class. I learned he was overwhelmed with work hours and didn't understand his section. I helped him break it into smaller tasks and we set a check-in two days before the deadline. He finished his slides, and our group earned an A. I learned that asking questions first usually solves the problem faster than assuming the worst.
-Feedback and change: The tool pointed out that I used "like" and "um" often and didn't give a clear result. I removed filler words and added the outcome (we earned an A) using the STAR method.
+I'm interviewing to be a Guest Services Associate for a minor league baseball team. Day to day, the job means greeting fans, answering questions, helping people find their seats and solving problems like lost tickets. The two qualities the interviewer most wants are patience and communication, because fans come with all kinds of questions and problems and need help quickly and kindly.
 
-Question 3: Describe a project you worked on that you're proud of.
-Final Answer: I'm most proud of helping plan our school's Pink Out football game. I was in charge of social media promotion, so I designed graphics in Canva, scheduled posts for two weeks leading up to the game and coordinated with the student section leaders. We sold over 200 pink T-shirts and raised more than $1,200 for cancer research. The project taught me how to plan a timeline, work with a team and measure whether marketing actually worked.
-Feedback and change: The tool's "job-related terms" feature showed I used few specific skills. I added terms like "designed," "scheduled," "coordinated" and real numbers to show my impact.
+Part 2: Tell me about yourself, and why this role
 
-Question 4: What is one of your weaknesses, and how are you working on it?
-Final Answer: One of my weaknesses is that I sometimes take on too many tasks at once because I want to help everyone. Last fall that made a few deadlines stressful. To fix it, I started using a planner and Google Calendar to map out my week and learned to say, "I can help with that after Thursday," instead of saying yes to everything. Now I meet my deadlines more consistently and the quality of my work has improved.
-Feedback and change: My original answer described the weakness but not the improvement. The tool highlighted that I should explain the steps I took, so I added the planner, calendar and the results.
+I'm a junior who loves baseball and working with people. For the past year, I've worked as a crew member at a busy restaurant, where I serve over 100 customers a shift and have learned to stay calm and friendly when things get hectic. I've also volunteered at our local food bank, which taught me how good it feels to help people. I want this role because it combines my love of the game with what I'm good at: helping people have a great experience. I'd love to help make every game day memorable for fans.
 
-Question 5: Why are you interested in this position?
-Final Answer: I'm interested in this position because it combines my two biggest interests: marketing and connecting with people. I've already practiced creating campaigns, designing social content and talking to customers, and this role would let me use those skills while learning from professionals. I also admire how your organization builds a loyal community and fan experience, and I'd love to help create promotions that bring people together. Long term, I want a career in sports and entertainment marketing, and this is the right place to start building that experience.
-Feedback and change: The tool noted my first answer was short and focused only on what I wanted. I expanded it to include what I could offer the employer and why the organization specifically appeals to me.
+Part 3: Tell me about a time something didn't go as planned and you had to adapt
+
+Situation: Last summer, our restaurant's credit card system went down during the lunch rush.
+Task: I was working the register and had to keep the line moving.
+Action: I told each customer about the problem right away, offered them the option to pay with cash, and directed others to the ATM next door. I kept a written list of orders so nothing got lost, and I asked my manager to help take orders at a second spot.
+Result: We kept serving customers, and only two people left the line. My manager thanked me, and I learned that staying calm and communicating clearly makes problems easier to fix.
+
+Part 4: The scenario
+
+Situation: A fan's mobile tickets won't scan at the gate, and the game starts in ten minutes.
+What I would do: First, I would stay calm and reassure the fan that I'll help. I would check that their phone's brightness is up and that they have the right game's tickets. If they still won't scan, I'd take them to the ticket office window so staff could look up the order and print paper tickets. While walking, I'd keep them updated so they know what's happening. My goal is to get them in their seats before the first pitch and make sure they leave with a good impression of the team.
+
+Part 5: The Debrief
+
+My questions for the interviewer: 1. What does a great first season look like for someone in this role? 2. What's your favorite part of working game days?
+The hardest follow-up question was "What would you do if a fan was yelling at you?" At first I said I'd get my manager, but in my revision I explained how I would listen, stay calm, apologize for the problem and try to fix it before calling a manager. In a real interview, I will slow down and give an example from my job instead of answering too fast.
