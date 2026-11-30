@@ -66,7 +66,7 @@ function fakeSlides(sandbox) {
 function load() {
   const env = loadGasFiles([S('00_SharedConfig.js'), S('00c_CentralLedgerShared.js'), S('00d_TeacherDashboardShared.js'), S('00e_StudentDashboardShared.js'), S('22_LessonContextHandler.js'), S('26_CompetencyAlignmentLog.js'),
     S('23_StudentProfileManager.js'), S('27_LessonFrameGenerator.js'), S('32_CompetencyRubricImporter.js'), S('55b_LessonAssignmentData.js'), S('66_LessonDoc.js'), S('67_AgendaDeck.js'), S('68_LessonParts.js')],
-  ['makeOrRefreshLessonDoc_', 'makeAgendaDeck_', 'nextAgendaDay_', 'agendaSlideSpec_'],
+  ['makeOrRefreshLessonDoc_', 'makeAgendaDeck_', 'nextAgendaDay_', 'agendaSlideSpec_', 'agendaMissingDay_', 'getConfig_'],
   { Session: { getScriptTimeZone: () => 'America/New_York', getActiveUser: () => ({ getEmail: () => TEACHER }) } });
   const { sandbox } = env;
   const ss = sandbox.SpreadsheetApp.create('Central Ledger');
@@ -190,6 +190,19 @@ test('announcements and what\'s due: by date range and course; the plan fitted w
   assert.equal(exported.makeAgendaDeck_('8175', '2026-10-27').success, false, 'a day off');
   assert.match(exported.makeAgendaDeck_('8177', '2026-10-28').error, /No 8177 lesson/);
   assert.equal(exported.nextAgendaDay_('8175', '2026-10-26'), '2026-10-28');
+});
+
+test('a missing agenda: the first class day without its slide; a day off, a weekend or a made day is not missing', () => {
+  const { exported, ss } = load();
+  const missing = (from, days) => exported.agendaMissingDay_(ss, exported.getConfig_(), from, days);
+  assert.equal(missing('2026-10-26', 1), '2026-10-26', 'a class day with no slide (and no AgendaDecks tab yet)');
+  assert.equal(ss.getSheetByName('AgendaDecks'), null, 'the check only reads');
+  assert.equal(missing('2026-10-27', 1), '', 'a day off');
+  assert.equal(missing('2026-10-24', 1), '', 'a Saturday');
+  assert.equal(missing('2026-10-24', 7), '2026-10-26', 'from Saturday, the next class day');
+  assert.equal(exported.makeAgendaDeck_('8175', '2026-10-26').success, true);
+  assert.equal(missing('2026-10-26', 1), '');
+  assert.equal(missing('2026-10-24', 7), '', 'the next class day has its slide');
 });
 
 test('the layout: every box inside the slide, text sized to fit, the long title on two lines', () => {

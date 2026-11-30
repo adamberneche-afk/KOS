@@ -72,6 +72,16 @@ const CS_ACTIVE        = 4;
 // Called by 3:30am time trigger. Processes all periods meeting tomorrow.
 // ---------------------------------------------------------------------------
 function buildWarmUpQueues() {
+  buildWarmUpQueuesFor_(getTomorrow_());
+}
+
+// The build for one day (midnight, script time zone). 86's morning check
+// passes today with { morning: true }: no Stage 2 check and no Stage 3 stamp,
+// since 34c's stamp means the 3:30 run. Rows already queued for a lesson and
+// student are skipped, so a second build for a day adds only what's missing.
+// Returns the number of rows queued.
+function buildWarmUpQueuesFor_(tomorrow, opts) {
+  opts = opts || {};
   const cfg = getConfig_();
 
   // ── M2 guard ──────────────────────────────────────────────────────────────
@@ -83,15 +93,14 @@ function buildWarmUpQueues() {
     .getProperty("M2_ENABLED");
   if (m2Enabled !== "true") {
     Logger.log("[S24] M2_ENABLED is not \"true\" — skipping queue build.");
-    return;
+    return 0;
   }
 
   const ss           = SpreadsheetApp.openById(cfg.ledgerSsId);
   const teacherEmail = cfg.teacherEmail;
   const currentTerm  = currentTerm_();
 
-  // ── Determine tomorrow ────────────────────────────────────────────────────
-  const tomorrow    = getTomorrow_();
+  // ── The day being built ("tomorrow" at 3:30; today for 86) ──────────────
   const tomorrowStr = localYmd_(tomorrow);
   const dayType     = getDayType_(tomorrow);
 
@@ -101,8 +110,10 @@ function buildWarmUpQueues() {
   // ── Cron health check — verify Stage 2 (Script 25) ran recently ─────────
   // Stage 2 runs at 3:15am, Stage 3 (this script) at 3:30am.
   // If Stage 2 stamp is older than 45 minutes, evaluations may be incomplete.
-  _checkCronHealth_("M2_STAGE2_LAST_RUN", "Script 25 (runWarmUpEvaluation)",
-                    45, cfg.adminNotifyEmail || cfg.teacherEmail);
+  if (!opts.morning) {
+    _checkCronHealth_("M2_STAGE2_LAST_RUN", "Script 25 (runWarmUpEvaluation)",
+                      45, cfg.adminNotifyEmail || cfg.teacherEmail);
+  }
 
   // ── Load all required tabs in bulk ────────────────────────────────────────
   const scheduleSheet = ss.getSheetByName(cfg.tabs.classSchedule);
@@ -111,10 +122,10 @@ function buildWarmUpQueues() {
   const ledgerSheet   = ss.getSheetByName(cfg.tabs.ledger);
   const wqSheet       = ss.getSheetByName(cfg.tabs.warmUpQueue);
 
-  if (!scheduleSheet) { Logger.log("[S24] ClassSchedule tab not found — aborting."); return; }
-  if (!lcSheet)       { Logger.log("[S24] LessonContext tab not found — aborting.");  return; }
-  if (!ledgerSheet)   { Logger.log("[S24] Ledger tab not found — aborting.");          return; }
-  if (!wqSheet)       { Logger.log("[S24] WarmUpQueue tab not found — aborting.");     return; }
+  if (!scheduleSheet) { Logger.log("[S24] ClassSchedule tab not found — aborting."); return 0; }
+  if (!lcSheet)       { Logger.log("[S24] LessonContext tab not found — aborting.");  return 0; }
+  if (!ledgerSheet)   { Logger.log("[S24] Ledger tab not found — aborting.");          return 0; }
+  if (!wqSheet)       { Logger.log("[S24] WarmUpQueue tab not found — aborting.");     return 0; }
 
   const scheduleData = scheduleSheet.getDataRange().getValues();
   const lcData       = lcSheet.getDataRange().getValues();
@@ -135,11 +146,13 @@ function buildWarmUpQueues() {
   if (meetingPeriods.length === 0) {
     Logger.log("[S24] No periods meet tomorrow (" + dayType + "). Nothing to queue.");
     // A quiet night is still a run: 34c reads the stamp each morning.
-    PropertiesService.getScriptProperties().setProperties({
-      "M2_STAGE3_LAST_RUN": new Date().toISOString(),
-      "M2_STAGE3_STATUS":   "OK_NONE"
-    });
-    return;
+    if (!opts.morning) {
+      PropertiesService.getScriptProperties().setProperties({
+        "M2_STAGE3_LAST_RUN": new Date().toISOString(),
+        "M2_STAGE3_STATUS":   "OK_NONE"
+      });
+    }
+    return 0;
   }
 
   Logger.log("[S24] Periods meeting tomorrow: " + meetingPeriods.map(p => p.period).join(", "));
@@ -359,10 +372,13 @@ function buildWarmUpQueues() {
              " | Skipped (dupes): " + totalSkipped);
 
   // ── Cron health stamp ────────────────────────────────────────────────────
-  PropertiesService.getScriptProperties().setProperties({
-    "M2_STAGE3_LAST_RUN": new Date().toISOString(),
-    "M2_STAGE3_STATUS":   totalQueued > 0 ? "OK_" + totalQueued : "OK_NONE"
-  });
+  if (!opts.morning) {
+    PropertiesService.getScriptProperties().setProperties({
+      "M2_STAGE3_LAST_RUN": new Date().toISOString(),
+      "M2_STAGE3_STATUS":   totalQueued > 0 ? "OK_" + totalQueued : "OK_NONE"
+    });
+  }
+  return totalQueued;
 }
 
 // ---------------------------------------------------------------------------

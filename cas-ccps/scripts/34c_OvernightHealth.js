@@ -30,6 +30,8 @@
 //     only while TURN_IN_CODE_COURSES is on; reported with Module 2 off too)
 //   - Flow 2 answers written into more than one row of a doc in the last
 //     7 days (37's duplicate-write check, 2026-11-15; also with Module 2 off)
+//   - the agenda slide (67): "No agenda for <day>" for today from 5 a.m. to
+//     4 p.m. and the next class day from 10 p.m., when AgendaDecks lacks it
 //   - the lesson rollout (58): problems that remain after the day's runs,
 //     whether the day finished (docs left if not), and a stale Canvas export
 //     once; all from 58's rolloutDayStatus_ (plan L3, 2026-11-08). The
@@ -77,6 +79,10 @@ const ON_SETUP_STATE_KEY = "CAS_OVERNIGHT_SETUP_CHECKS";
 const ON_DELIVERED = ["DELIVERED", "PENDING_EVAL", "SCORED", "INCOMPLETE", "EVAL_ERROR"];
 const ON_RUBRIC_STUCK_MS = 2 * 60 * 60 * 1000;
 const ON_ARCHIVE_STATE_KEY = "CAS_OVERNIGHT_ARCHIVED";
+// The agenda: today's from 5 a.m. to 4 p.m., the next class day's from 10 p.m.
+// (the 9 p.m. rollout makes it), not between.
+const ON_AGENDA_TODAY_HOURS = [5, 16];
+const ON_AGENDA_NEXT_HOUR = 22;
 
 // Retention archiving, once a day at or after ON_MAIL_HOUR (2026-11-20, from
 // the retired 6 a.m. alert): each job in turn, one failing not stopping the
@@ -220,7 +226,7 @@ function overnightHealth_(now, tz) {
     return { problems: ["Module 2 is off (M2_ENABLED), so the 3 a.m. runs and warm-ups don't run"]
       .concat(admin.problems).concat(archive.problem ? [archive.problem] : [])
       .concat(_onTurnInChecks_(null, now).problems).concat(_onFlow2Duplicates_(null, now).problems)
-      .concat(_onFlow2Drift_(null, now).problems), allClear: "" };
+      .concat(_onFlow2Drift_(null, now).problems).concat(_onAgenda_(null, now, tz).problems), allClear: "" };
   }
   admin.problems.forEach(function (p) { problems.push(p); });
   if (admin.unreadable) unreadable = true;
@@ -325,6 +331,12 @@ function overnightHealth_(now, tz) {
     problems.push("Lesson rollout: unavailable (" + e.message + ")");
   }
 
+  // A missing agenda slide (67), 2026-11-30: the rollout skipped it without a
+  // PROBLEM row for a week. 86's morning check makes today's at 6:15.
+  const ag = _onAgenda_(ss, now, tz);
+  ag.problems.forEach(function (p) { problems.push(p); });
+  if (ag.unreadable) unreadable = true;
+
   // Parts held a school day or more by a failed check (68, 2026-11-01; audit
   // #5): the next part can't unlock on its own. Counts only.
   try {
@@ -368,6 +380,27 @@ function overnightHealth_(now, tz) {
       (archive.ran ? " Retention archiving ran." : "");
   }
   return { problems: problems, allClear: allClear };
+}
+
+// "No agenda for <day>" when today's (morning) or the next class day's (late
+// evening) slide isn't in AgendaDecks. { problems, unreadable }.
+function _onAgenda_(ss, now, tz) {
+  const hour = Number(Utilities.formatDate(now, tz, "HH"));
+  let from = "", days = 0;
+  if (hour >= ON_AGENDA_TODAY_HOURS[0] && hour < ON_AGENDA_TODAY_HOURS[1]) {
+    from = ymd_(now, tz); days = 1;
+  } else if (hour >= ON_AGENDA_NEXT_HOUR) {
+    from = ymd_(new Date(now.getTime() + 24 * 60 * 60 * 1000), tz); days = 7;
+  }
+  if (!days) return { problems: [] };
+  try {
+    const cfg = getConfig_();
+    const day = agendaMissingDay_(ss || SpreadsheetApp.openById(cfg.ledgerSsId), cfg, from, days);
+    return { problems: day ? ["No agenda for " + day + ": the 9 p.m. rollout didn't make it (RolloutLog says why). " +
+      "The 6:15 morning check makes today's; or 📅 Lessons › Today's agenda"] : [] };
+  } catch (e) {
+    return { problems: ["The agenda check: unavailable (" + e.message + ")"], unreadable: true };
+  }
 }
 
 // Returns set aside in the last 24 hours because the flow bound a Full list

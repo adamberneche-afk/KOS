@@ -903,6 +903,7 @@ const SETUP_STATUS_TRIGGERS = [
   { fn: "buildWarmUpQueues",             installer: "installWarmUpTriggers()",            what: "Warm-ups, 3:30 a.m.: the next warm-ups" },
   { fn: "buildUpcomingLessons",          installer: "installLessonPlanTrigger()",         what: "Lessons, 2 a.m.: upcoming lesson plans" },
   { fn: "runLessonRollout",              installer: "installLessonRolloutTrigger()",      what: "Lessons, 9 p.m.: the nightly rollout" },
+  { fn: "runMorningCheck",               installer: "installMorningCheckTrigger()",       what: "School days, 6:15 a.m.: today's agenda and warm-ups, made if missing" },
   { fn: "runWeeklyStudentAggregation_",  installer: "setupStudentContextDocs()",          what: "Weekly: Student Context docs" },
   { fn: "runWeeklySCRSuggestionUpdate_", installer: "setupCompetencySuggestions()",       what: "Weekly: competency suggestions" },
   { fn: "syncArtifactCompetencies",      installer: "installArtifactSyncTrigger()",       what: "Daily: artifact competency sync" },

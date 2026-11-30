@@ -557,6 +557,9 @@ notification service, on a private random topic
 (`FAMILY_ALERT_NTFY_TOPIC`). The push is fixed wording and a count, "A
 family message needs you now. Open Gmail, label KOS/Family/Now.", with no
 student, sender, course or message detail, so no education record leaves.
+The Central Ledger's morning check (`86`) pushes the same way, on its own
+random topic (`CAS_ALERT_NTFY_TOPIC`): a date and counts ("40 warm-ups had no
+answer from Studio"), never a student, course name or file.
 
 ### CAS attention signal (KOS_CAS_SIGNAL doc)
 | | |

@@ -8,7 +8,8 @@
 // - buildWarmUpQueues (24, 3:30am): one PENDING row per enrolled student for
 //   tomorrow's lesson, a returning student's last answer in the snapshot, no
 //   second row for a student already queued, the lesson marked QUEUED, the
-//   stage stamp; a second run adds nothing; nothing when Module 2 is off.
+//   stage stamp; a second run adds nothing; nothing when Module 2 is off. The
+//   morning check's build for a day (86) writes the same rows, unstamped.
 // - updateAllStudentProfiles (23, 3:00am): one profile per active student of
 //   this teacher, updated in place or appended, carrying the class's
 //   competencies and the student's scored warm-ups; the stage stamp; a
@@ -48,7 +49,7 @@ function ledgerRow({ email, name, teacher = TEACHER, period = '2', status = 'ACT
 
 function setup(opts = {}) {
   const viewer = opts.viewer || TEACHER;
-  const env = loadGasFiles(FILES, ['buildUpcomingLessons', 'buildUpcomingLessonPlan_', 'buildWarmUpQueues',
+  const env = loadGasFiles(FILES, ['buildUpcomingLessons', 'buildUpcomingLessonPlan_', 'buildWarmUpQueues', 'buildWarmUpQueuesFor_',
     'updateAllStudentProfiles', 'createWarmUpTabs_', 'WQ_BASE_WIDTH', 'SP_COL_COUNT'], {
     Session: { getActiveUser: () => ({ getEmail: () => viewer }), getEffectiveUser: () => ({ getEmail: () => TEACHER }),
       getScriptTimeZone: () => 'America/New_York' },
@@ -150,6 +151,14 @@ test('buildWarmUpQueues queues tomorrow\'s warm-up for each enrolled student, on
   exported.buildWarmUpQueues();
   assert.equal(rows(ss, 'WarmUpQueue').length, wq.length, 'a second run adds nothing');
   assert.equal(props.getProperty('M2_STAGE3_STATUS'), 'OK_NONE');
+});
+
+test('the morning check\'s build for a day (86): the same rows, and no Stage 3 stamp', () => {
+  const { exported, ss, props } = setup();
+  assert.equal(exported.buildWarmUpQueuesFor_(TOMORROW, { morning: true }), 1);
+  assert.deepEqual(rows(ss, 'WarmUpQueue').slice(3).map((r) => [r[2], r[5], r[8]]), [[A, ymd(TOMORROW), 'PENDING']]);
+  assert.equal(props.getProperty('M2_STAGE3_LAST_RUN'), null, '34c\'s stamp means the 3:30 run');
+  assert.equal(exported.buildWarmUpQueuesFor_(TOMORROW, { morning: true }), 0, 'a second build adds nothing');
 });
 
 test('buildWarmUpQueues: a night with no period meeting is still stamped; Module 2 off builds nothing', () => {

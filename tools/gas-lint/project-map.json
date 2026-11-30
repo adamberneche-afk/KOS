@@ -110,7 +110,8 @@
       "cas-ccps/scripts/76_CoveredSoFar.js",
       "cas-ccps/scripts/79_CanvasWeeklyCartridge.js",
       "cas-ccps/scripts/79b_CanvasCartridgeData.js",
-      "cas-ccps/scripts/80_WarmUpPoints.js"
+      "cas-ccps/scripts/80_WarmUpPoints.js",
+      "cas-ccps/scripts/86_MorningCheck.js"
     ],
     "html": ["cas-ccps/scripts/10c_RoutineChecksSidebar.html"
     ]

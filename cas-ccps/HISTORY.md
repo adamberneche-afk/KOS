@@ -2688,3 +2688,25 @@ library pin comes from the install's registry (its Ledger's script ID and
 `library-version.txt`) and is left out until both exist, which closes the
 setup guide's gap 1: no install edits the tracked manifest. A registry
 without `install.json`, the operator's, runs as before.
+
+## The morning check: nothing skipped silently, 2026-11-30
+
+On 11-30 there was no agenda and no warm-ups, and nothing had said so. The
+signal showed why for the warm-ups: the 3:30 build ran, but Studio's Flow 3
+returned nothing for 40 jobs and failed 150 in a day, and 41's own fallback
+gives the anchor only after two retries half an hour apart. The agenda had
+had no slide since 11-24 with no rollout problem logged: 58 skipped it
+without a row when a course was in shadow mode or had no class day ahead,
+and 34c had no line for a missing slide.
+
+The operator approved three changes. `86_MorningCheck.js`, at about 6:15 on
+school days: today's agenda slide made if it's missing (any mode: the slide is
+the teacher's), today's warm-ups built if the 3:30 run missed any (24's
+build now takes a day, `buildWarmUpQueuesFor_`, unstamped for this run), and
+every warm-up for today still PENDING given the teacher's anchor through 41's
+own delivery, recorded as ANCHOR_FALLBACK so 34c counts it. When it acted or
+couldn't, one push to the operator's phone through ntfy on its own random
+topic (`CAS_ALERT_NTFY_TOPIC`, `makeCasAlertTopic()`), dates and counts only,
+or an email without a topic. 58 now logs every agenda skip with its reason,
+and 34c says "No agenda for <day>": today's from 5 a.m. to 4 p.m., the next
+class day's from 10 p.m.
