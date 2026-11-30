@@ -231,7 +231,7 @@
   .wu-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:8px;flex-wrap:wrap}
   .wu-label{font-size:14px;font-weight:600}
   .wu-course{font-weight:400;color:var(--text-secondary);font-size:13px}
-  .wu-bridge{font-size:13.5px;font-style:italic;color:var(--text-secondary);margin-bottom:8px;white-space:pre-line;line-height:1.5}
+  .wu-bridge{font-size:13.5px;font-style:italic;color:var(--text-secondary);margin-bottom:8px;white-space:pre-line;line-height:1.5}.wu-cue{font-size:12.5px;color:var(--text-secondary);margin:6px 0 8px}
   .wu-prompt{font-size:15px;line-height:1.55;margin-bottom:10px;white-space:pre-line}
   .wu-score{font-size:14px;margin-bottom:8px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
   .wu-score b{font-size:18px}
@@ -1735,7 +1735,7 @@ function _wuCurrent(w) {
   let h = '<div class="wu-section">' + _wuHead(w.isToday ? "Today's warm-up" : "Next warm-up", w);
   if (!w.textBox) return h + _wuOpenLink(w) + '</div>';
   if (w.bridge) h += '<div class="wu-bridge">' + esc(w.bridge) + '</div>';
-  h += '<div class="wu-prompt">' + esc(w.warmup) + '</div>';
+  h += '<div class="wu-prompt">' + esc(w.warmup) + '</div>' + wuCue(w.cue);
   if (w.canAnswer) {
     h += _wuAnswer(w);
   } else if (w.answer) {

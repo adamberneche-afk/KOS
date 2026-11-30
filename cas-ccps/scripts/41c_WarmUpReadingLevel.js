@@ -25,7 +25,7 @@
 // per-student grades live in the script cache for RL_CACHE_SECONDS.
 // =============================================================================
 
-const RL_TAB = "WarmUpReadingLevel";
+const RL_TAB = TABS.warmUpReadingLevel;
 const RL_HEADERS = ["Logged", "QueueID", "Course", "WarmUpGrade", "WritingGrade", "Basis", "AnswersMeasured", "OverBy"];
 const RL_GAP_GRADES = 2;      // the operator, 2026-11-28
 const RL_WINDOW_DAYS = 90;

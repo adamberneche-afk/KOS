@@ -81,7 +81,7 @@ const TABS = {
   studentProfiles:    "StudentProfiles",
   warmUpQueue:        "WarmUpQueue",
   warmUpRegistry:     "WarmUpRegistry",
-  warmUpTextBox:      "WarmUpTextBox",
+  warmUpTextBox:      "WarmUpTextBox", warmUpReadingLevel: "WarmUpReadingLevel", // 41c's log, read by 13e
   classSchedule:      "ClassSchedule",
   pacingGuide:        "PacingGuide",
   competencyRubrics:  "CompetencyRubrics",

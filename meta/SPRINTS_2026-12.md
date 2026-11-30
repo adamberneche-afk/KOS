@@ -62,9 +62,10 @@ kos-personal is "maintenance" in the plan; these need the operator's go.
 
 - **UX-010b, a home-language column.** New student data that can imply
   English-learner status: the operator decides first.
-- **UX-004, a personalization cue on warm-ups.** #572's connection
-  sentence already shows; as defined the cue would be on for almost every
-  student. Rework or drop.
+- **UX-004, a personalization cue on warm-ups.** Built 11-30 (the
+  operator's choice): a line under today's warm-up on the Student Dashboard
+  saying what it was built from and whether it was written for the
+  student's reading level (`13e`).
 - **UX-021, LeaderHub ↔ CAS.** Waits on `checkCasServerSignIn()`. If it
   fails, the feature is retired by deleting it, not relabeled.
 - **D20 and the 8110 package.** No longer parked: built 11-29 to 11-30
