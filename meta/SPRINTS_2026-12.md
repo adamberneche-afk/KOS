@@ -67,22 +67,10 @@ kos-personal is "maintenance" in the plan; these need the operator's go.
   student. Rework or drop.
 - **UX-021, LeaderHub ↔ CAS.** Waits on `checkCasServerSignIn()`. If it
   fails, the feature is retired by deleting it, not relabeled.
-- **D20 and the 8110 package.** On hold. Kept as source material, not in
-  the repo. When D20 resumes, after Phase A:
-  - The registry CSV and tiers go in nearly as they are (the same 101 IDs
-    agree across the package).
-  - The rubric standards and questions are templated, not VDOE's: rebuild
-    them from VDOE's 8110 record.
-  - The lesson plans need the builder's alignment-line and day-heading
-    format, or a `lesson8110` parser.
-  - Its 24 prompts go back to draft for the teacher's approval.
-  - The pacing file and parts drafts are redone in the repo's shapes.
-- **For D20's row:**
-  - "Marketing Exploration" contains "marketing", so it would resolve to
-    8175 unless the course list names 8110 first with its own word.
-  - The two-course assumptions are much wider than the package's four:
-    00's pacing columns and CTSO map, 31, 51's counts, 55's seed, 13's demo
-    data, the generated files, and the builders in `tools/cas-ccps`.
+- **D20 and the 8110 package.** No longer parked: built 11-29 to 11-30
+  (#603–#629). Phase A came first; 8110 was rebuilt from the operator's own
+  course rather than taken from the package, which filled only its gaps
+  ([`D20_8110_SCOPE_2026-11.md`](./D20_8110_SCOPE_2026-11.md)).
 
 ## Not pursued, and why
 
