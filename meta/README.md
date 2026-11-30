@@ -37,12 +37,14 @@ or `archive/INDEX.md`); 4.4 of `AUDIT_STRUCTURE_2026-11-20.md` filed the last ba
   thinking partner), CAS live by Oct 30 one feature a week, the kos-personal
   pipeline kept and repaired, and the RTP Gem frozen.
 - **`HANDOFF_2026-11-30.md`** — the repo-wide session handoff: what merged
-  11-29 to 11-30 (#599–#629: the class map, the competency graph's start,
-  and D20 built end to end, 8110 approved and 8175's step-ups approved),
-  what is live (nothing since #571 confirmed pushed; the L34/L35 plans
-  updated in Drive), the operator's queue (the pushes, the imports, 8110's
-  go-live, Canvas without a full re-import), the decisions waiting, and
-  notes for an agent.
+  11-29 to 11-30 (#599–#635: the class map, the competency graph's start,
+  D20 built end to end with 8110 and 8175's step-ups approved, the warm-up
+  cue, home language behind a switch, packaging resumed with D11's "stay
+  public" and the installer), what is live (nothing since #571 confirmed
+  pushed; the L34/L35 plans updated in Drive), the operator's queue (the
+  pushes, the imports, 8110's go-live, Canvas without a full re-import),
+  the decisions waiting (step 4's prerequisites among them), and notes for
+  an agent.
 - **`RELEASE_AUDIT_2026-11-08.md`** — the first full-repo run of
   `tools/release-check` (plan item L1), before its CI gate turns on: counts
   per rule and per folder, the file list with every value redacted, git
