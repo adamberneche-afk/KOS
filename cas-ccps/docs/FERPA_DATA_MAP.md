@@ -40,7 +40,7 @@ earlier is past; a 1-year record from 2024-25 or earlier is past.
 
 | Tier | Period | Records | Script Property |
 |---|---|---|---|
-| Record: what a grade, a rating decision or a disclosure rests on, and the student's own work | 5 years | `Ledger`, `StudentAssignments`, `StudentDocRegistry`, `EvaluationLog`, `ReflectionLog`, `PartUnlocks`, `FormSnapshots` (and the snapshot doc each row names), `TurnInCodes`, `TurnInChecks`, `TurnInOverrides`, `TurnInCanvasRuns`, `FamilyContactLog` | `LEDGER_RETENTION_YEARS` |
+| Record: what a grade, a rating decision or a disclosure rests on, and the student's own work | 5 years | `Ledger`, `StudentAssignments`, `StudentDocRegistry`, `EvaluationLog`, `ReflectionLog`, `PartUnlocks`, `FormSnapshots` (and the snapshot doc each row names), `TurnInCodes`, `TurnInChecks`, `TurnInOverrides`, `TurnInCanvasRuns`, `FamilyContactLog`, `StudentHomeLanguage` | `LEDGER_RETENTION_YEARS` |
 | | 5 years | `CompetencyEvidence` | `COMPETENCY_EVIDENCE_RETENTION_YEARS` |
 | | 5 years | `SCRDecisionLog` | `SCR_RETENTION_YEARS` |
 | | 5 years | `ParentReportLog` | `PARENT_REPORT_RETENTION_YEARS` |
@@ -498,6 +498,15 @@ SCRDecisionLog once a teacher actually confirms a rating.
 | **Read by** | `83_FamilyContactLog.js`: the student's page lists the teacher's own contacts with that family, newest first, up to 50. The Family Mail Sentinel (`60b`'s `_fmsContactsLogged_`, by the Ledger's ID): only the student's account, hashed as the mail log's family key, and the logged-at time, so a logged contact closes a waiting thread; it keeps nothing. |
 | **Visible to** | The authorized teacher only, via `_isAuthorizedTeacher_()`, and only for their own students this school year; each teacher sees only the contacts they logged |
 | **Retention** | `LEDGER_RETENTION_YEARS` (RECORD tier, 5 years) in 57's schedule, by `LoggedAt`; disposition only through the approved path |
+
+### StudentHomeLanguage
+| | |
+|---|---|
+| **Fields** | Student email, language (a Google Translate code from a fixed list), set-at, teacher email |
+| **Why collected** | **The language a student's family speaks at home**, set by the student's teacher on the student's page (`85_HomeLanguage.js`, since 2026-11-30), so a machine-translated copy of the weekly report can be offered. Only while the `HOME_LANGUAGE` switch is on for one of the student's courses (off by default). It can imply English-learner status, so it is treated as sensitive: never sent to Claude, the RTP or a Studio flow. |
+| **Read by** | `85_HomeLanguage.js` only: the field on the student's page, and the target language of a translation the teacher asks for. The translation sends the English report's text to Google Translate (`LanguageApp`), a Google service; the language code is the only part of this tab that leaves the sheet. The English report (36) never reads it. |
+| **Visible to** | The authorized teacher only, via `_isAuthorizedTeacher_()`, and only for their own students this school year |
+| **Retention** | `LEDGER_RETENTION_YEARS` (RECORD tier, 5 years) in 57's schedule, by `SetAt`; disposition only through the approved path |
 
 ### ParentReportLog
 | | |

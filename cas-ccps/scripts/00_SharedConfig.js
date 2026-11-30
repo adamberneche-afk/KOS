@@ -313,7 +313,7 @@ const SHARED_CONFIG_KEYS = [
   "LEDGER_CYCLE_EVERY",
   "LEDGER_CYCLE_GATES",
   "LEDGER_CYCLE_QUIET",
-  "LEDGER_CYCLE_BACKSTOP"
+  "LEDGER_CYCLE_BACKSTOP", "HOME_LANGUAGE" // 85: a student's home language and translated reports, per course
 ];
 
 // System text a student response must not contain (P0-03,

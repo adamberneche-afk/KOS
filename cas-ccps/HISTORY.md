@@ -2648,3 +2648,26 @@ doesn't record that. With nothing personal to say there is no line. Today's
 warm-up only; the reading-level log is read for its last 400 rows. 13 and
 its page were at their size budgets, so the code is `13e`, wired in with
 lines changed in place.
+
+## A student's home language, behind a switch, 2026-11-30
+
+UX-010b of the outside UX pack, parked 11-28 because a home language can
+imply English-learner status. The operator asked for it gated, toggled, and
+with the English output not relying on it. Raised before building: the
+parent report's own rule (36's header) is that no unreviewed AI value
+reaches a parent, and a machine translation the teacher can't check breaks
+it. The operator chose to build the translated copy anyway, labeled; 36's
+header now records the exception. Also corrected before building: the
+Family Mail Sentinel never drafts replies, and Gmail already translates
+incoming mail, so only the report has a translated copy.
+
+`85` and `85b` (the Teacher Dashboard; 07 and its page are at their
+budgets, so they're wired in on existing lines). ⚙ Settings' Home language
+switch (`HOME_LANGUAGE`, per course, off by default) shows a Home language
+field on a student's page, saved to the Ledger's `StudentHomeLanguage` tab
+(a RECORD in 57, in the FERPA map). With a language set, the teacher can
+ask for this week's report machine-translated by Google Translate
+(`LanguageApp`), from the same English text the card shows, labeled in both
+languages as not checked by the teacher; copying it is logged like the
+English copy. 36 never reads the field. Nothing reaches Claude, the RTP or
+a Studio flow.

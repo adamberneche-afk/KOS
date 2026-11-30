@@ -48,6 +48,7 @@ const TAB_NAMES = {
   ParentReportLog: 'ParentReportLog', PartUnlocks: 'PartUnlocks', FormSnapshots: 'FormSnapshots', TurnInCodes: 'TurnInCodes', TurnInChecks: 'TurnInChecks', TurnInOverrides: 'TurnInOverrides',
   TurnInCanvasRuns: 'TurnInCanvasRuns',
   FamilyContactLog: 'FamilyContactLog',
+  StudentHomeLanguage: 'StudentHomeLanguage',
   WarmUpQueue: 'WarmUpQueue', ReflectionLog: 'ReflectionLog', StudentProfiles: 'StudentProfiles', WarmUpRegistry: 'WarmUpRegistry',
   WarmUpTextBox: 'WarmUpTextBox',
   WarmUpResponses: 'WarmUpResponses', SCRSuggestions: 'SCRSuggestions', FlowInput: 'FlowInput',
@@ -55,7 +56,7 @@ const TAB_NAMES = {
   ReviewQueue: 'ReviewQueue', STAGING_PIPELINE: 'STAGING_PIPELINE',
 };
 const RECORD = ['Ledger', 'StudentAssignments', 'StudentDocRegistry', 'CompetencyEvidence', 'SCRDecisionLog', 'EvaluationLog', 'ReflectionLog',
-  'ParentReportLog', 'PartUnlocks', 'FormSnapshots', 'TurnInCodes', 'TurnInChecks', 'TurnInOverrides', 'TurnInCanvasRuns', 'FamilyContactLog'];
+  'ParentReportLog', 'PartUnlocks', 'FormSnapshots', 'TurnInCodes', 'TurnInChecks', 'TurnInOverrides', 'TurnInCanvasRuns', 'FamilyContactLog', 'StudentHomeLanguage'];
 
 function byLabel(results) {
   const r = {};

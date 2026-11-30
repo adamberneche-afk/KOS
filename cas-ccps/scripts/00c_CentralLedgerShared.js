@@ -34,7 +34,7 @@ function claimRunSlot_(key, ms) {
 // nightly signal names any of them set as a Script Property there (34c),
 // since that would override the panel without it knowing.
 const DASHBOARD_SETTING_KEYS = ["FEEDBACK_AS_COMMENT", "WARMUP_TEXT_BOX", "ROLLOUT_AUTO_APPLY",
-  "REFLECTION_ON_SUBMIT", "PIVOT_ARCHETYPE_LOCK", "PARENT_REPORT_PREP", "MARKING_PERIOD_ENDS", "SCHEDULE_DAYS"];
+  "REFLECTION_ON_SUBMIT", "PIVOT_ARCHETYPE_LOCK", "PARENT_REPORT_PREP", "MARKING_PERIOD_ENDS", "SCHEDULE_DAYS", "HOME_LANGUAGE"];
 
 // Whether a course's warm-ups are answered in a text box on the Student
 // Dashboard instead of in a doc (WARMUP_TEXT_BOX, read like a pivot flag).
