@@ -124,7 +124,7 @@ debt rules; this file doesn't repeat them.
 - **A course is a row in `data/courses/courses.json`** (`sync-course-table.js` writes 00's `COURSE_TABLE`); its lessons are in the course's format (`lesson-nn` or `slug`) and order (its `PACING_GUIDE.md`). A lesson's feedback voice is the course's persona unless its prompt file has `## Persona`, which the student never sees. (11-29, 11-30)
 - **A revision of an approved lesson waits in `<course>/REVIEW/`** (its prompt under `prompts/`, its plan, its tiers and criteria). The parts checker reads them in place of the live files; the builder never does. Approving moves them into place and deletes the folder. (11-30)
 - **No full 8175/8177 cartridge re-import, ever** (it duplicates modules): the Friday weekly cartridge (79) carries a changed lesson not yet in Canvas, and a lesson already there changes by hand. A course's first import (8110's) is fine. (11-19, 11-30)
-- **8175's Canvas pages may not say "CAS document"** (`canvas-cartridge.test.js`); its pages already explain each part's doc. **`[Your Something]` in any `.md`** fails the placeholder check. (11-30)
+- **8175's Canvas pages may not say "CAS document"** (`canvas-cartridge.test.js`); its pages already explain each part's doc. **A bracketed "Your" plus a capital word in any `.md`** fails the placeholder check. (11-30)
 - **Drive won't rename the teacher-plan docs** through the connector, though the Docs connector edits them (Drive reports `canEdit: false` either way); give the operator the new title. (11-30)
 
 ## kos-personal and the KOS Project
