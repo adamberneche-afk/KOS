@@ -2211,6 +2211,29 @@ function checkUnusedFiles() {
   }
 }
 
+// Apps Script names a project's files without their extension, so a .js and
+// a .html with one name can't both be pushed ("A file with this name already
+// exists in the current project": 80b's page, 2026-11-30, which kept the
+// Teacher Dashboard from pushing for weeks). [{ name, files }] per clash.
+function findSameNames(files) {
+  const by = {};
+  files.forEach((f) => {
+    const name = path.basename(f).replace(/\.(js|gs|html)$/, '');
+    (by[name] = by[name] || []).push(f);
+  });
+  return Object.keys(by).filter((n) => by[n].length > 1).map((n) => ({ name: n, files: by[n] }));
+}
+
+function checkSameNames() {
+  for (const [name, def] of Object.entries(PROJECT_MAP)) {
+    if (name.startsWith('_')) continue;
+    for (const c of findSameNames((def.files || []).concat(def.html || []))) {
+      err('same-name', `${name}: ${c.files.join(' and ')} have the same name in Apps Script (${c.name}), which ` +
+        `names a file without its extension, so the push fails. Rename one.`, c.files[1]);
+    }
+  }
+}
+
 // Every deployed .js/.gs file parses as a script, as Apps Script's V8 runtime
 // will parse it: [{ file, line, message }] for each that doesn't. Pages
 // (.html) are left to the tests that render them: their scripts hold
@@ -2278,6 +2301,7 @@ function checkStaleFileRefs() {
 module.exports = {
   findSyntaxErrors,
   findUnusedFiles,
+  findSameNames,
   sizeOverages,
   longestLiteralLines,
   findSecondCopies,
@@ -2340,6 +2364,7 @@ checkFlowSurfaces();
 checkSecondCopy();
 checkSizeBudgets();
 checkUnusedFiles();
+checkSameNames();
 checkFixtureConsumers();
 checkSandboxScope();
 checkPlausibilityGateDrift();
