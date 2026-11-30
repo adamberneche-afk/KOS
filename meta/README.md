@@ -17,7 +17,8 @@ or `archive/INDEX.md`); 4.4 of `AUDIT_STRUCTURE_2026-11-20.md` filed the last ba
 - **`D20_8110_SCOPE_2026-11.md`** — 8110's scope against 8175/8177
   (2026-11-29): 8110 rebuilt from the operator's own Marketing Exploration
   course as the foundation, each topic's 8175/8177 extension, and the
-  the operator's decisions (all made 11-29). Nothing built from it yet.
+  the operator's decisions (all made 11-29). Built 11-29 to 11-30: 8110
+  approved (#625) and 8175's step-ups approved (#628).
 - **`SPRINTS_2026-12.md`** — December's work in four sprints, laid out
   2026-11-28 from outside proposals checked against the code: privacy and
   silent failures, small student and family items, the items that need
@@ -35,12 +36,13 @@ or `archive/INDEX.md`); 4.4 of `AUDIT_STRUCTURE_2026-11-20.md` filed the last ba
   does what (Gemini runs the Google-side flows; a Claude Project is the
   thinking partner), CAS live by Oct 30 one feature a week, the kos-personal
   pipeline kept and repaired, and the RTP Gem frozen.
-- **`HANDOFF_2026-11-29.md`** — the repo-wide session handoff: what merged
-  11-28 to 11-29 (#575–#598: the Teacher Dashboard audit's wins and phone
-  layout, then every buildable item of the December sprints), what is live
-  (nothing since #571 confirmed pushed), the operator's queue in order (the
-  pushes, the RTP, the live checks), the decisions waiting, and notes for an
-  agent.
+- **`HANDOFF_2026-11-30.md`** — the repo-wide session handoff: what merged
+  11-29 to 11-30 (#599–#629: the class map, the competency graph's start,
+  and D20 built end to end, 8110 approved and 8175's step-ups approved),
+  what is live (nothing since #571 confirmed pushed; the L34/L35 plans
+  updated in Drive), the operator's queue (the pushes, the imports, 8110's
+  go-live, Canvas without a full re-import), the decisions waiting, and
+  notes for an agent.
 - **`RELEASE_AUDIT_2026-11-08.md`** — the first full-repo run of
   `tools/release-check` (plan item L1), before its CI gate turns on: counts
   per rule and per folder, the file list with every value redacted, git
