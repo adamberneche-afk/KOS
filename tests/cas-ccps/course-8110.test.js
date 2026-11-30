@@ -4,7 +4,7 @@
 // lesson rates DECA (31-33) or WBL (35-38); together they cover the 94
 // competencies rated in CAS; every lesson's tiers and "I can" criteria are in
 // the shared files, within its own competencies; and every lesson but the DECA
-// one is in parts.
+// one is in parts. The interview simulation has its own persona (the interviewer).
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -59,4 +59,18 @@ test('each lesson\'s tiers and criteria are in the shared files, within its own 
 test('every lesson but the DECA one is in parts', () => {
   const inParts = Object.keys(built.parts).filter((k) => k.startsWith('8110-')).sort();
   assert.deepEqual(inParts, lessons.filter((s) => s !== 'deca-leadership-and-digital-safety').map((s) => '8110-' + s).sort());
+});
+
+test('the interview simulation\'s feedback speaks as the interviewer; other lessons keep the course persona', () => {
+  const courseP = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'cas-ccps', 'data', 'courses', 'courses.json'), 'utf8'))
+    .courses.find((c) => c.code === '8110').persona;
+  const lesson = built.assignments['8110-interview-skills'];
+  const parts = built.parts['8110-interview-skills'];
+  assert.equal(parts.length, 7);
+  [lesson].concat(parts).forEach((a) => {
+    assert.match(a.persona, /^A hiring manager/, a.key);
+    assert.match(a.persona, /follow-up question/, a.key);
+    assert.doesNotMatch(a.promptText, /hiring manager/i, a.key + ': the persona is never shown to the student');
+  });
+  assert.equal(built.assignments['8110-value-is-personal'].persona, courseP);
 });

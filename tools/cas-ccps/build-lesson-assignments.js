@@ -291,7 +291,7 @@ function lessonNn(code, file, rubrics) {
   const a = {
     key: code + '-L' + num, code: code, lessonId: 'L' + num,
     unitName: 'L' + num + ' ' + title,
-    subject: courseRow(code).subject, courseName: code + ' ' + COURSES[code], tier: 'Tier 1 Core', persona: PERSONAS[code],
+    subject: courseRow(code).subject, courseName: code + ' ' + COURSES[code], tier: 'Tier 1 Core', persona: lessonPersona(p, code),
     objective: description || title,
     warmupAnchor: warm,
     vocabulary: vocab,
@@ -636,6 +636,12 @@ const TITLE_LINE = /^(Assignment|Project|Discussion|Extra Credit):\s*(.+)$/;
 
 // The student-facing support a prompt file can carry ahead of the task,
 // in plain classroom language: what the student needs to know to do it.
+// The feedback's voice: the course's persona, or a lesson's own under
+// "## Persona" in its prompt file (never shown to the student).
+function lessonPersona(p, code) {
+  return section(p, /^## Persona/).trim().replace(/\s+/g, ' ') || PERSONAS[code];
+}
+
 const SUPPORT = [['Background', /^## Background/], ['Key Terms', /^## Key terms/i], ['Example', /^## Example/]];
 
 /**
@@ -678,7 +684,7 @@ function lessonSlug(code, file, rubrics) {
   const a = {
     key: code + '-' + s, code: code, lessonId: s.toUpperCase(),
     unitName: title,
-    subject: courseRow(code).subject, courseName: code + ' ' + COURSES[code], tier: 'Tier 1 Core', persona: PERSONAS[code],
+    subject: courseRow(code).subject, courseName: code + ' ' + COURSES[code], tier: 'Tier 1 Core', persona: lessonPersona(p, code),
     objective: objectives.replace(/^By the end of this lesson, students will be able to:\s*/i, '').split('\n')[0] || title,
     warmupAnchor: warm,
     vocabulary: vocab,
