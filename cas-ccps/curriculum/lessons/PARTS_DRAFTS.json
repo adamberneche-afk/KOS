@@ -1,10 +1,337 @@
 {
-  "_about": "Drafted lesson parts awaiting the teacher's approval (none at the moment: 8110's 25 were approved 2026-11-30 with its review batch, and the 34 drafted 2026-10-28 on 2026-10-28; all moved to PARTS.json) (archive/2026-27-Q2/meta/STUDENT_WORK_PLAN_2026-10.md, Phase 3), in PARTS.json's shape plus each lesson's status, why and concerns (what the teacher should decide). Nothing here is live: the builder reads only PARTS.json. tools/cas-ccps/check-parts-drafts.js builds every draft with the lesson builder; tools/cas-ccps/render-parts-drafts.js writes the teacher's copy of every lesson in parts, cas-ccps/curriculum/lessons/LESSON_PARTS.md. Approving a lesson moves its entry into PARTS.json and out of this file.",
+  "_about": "Drafted lesson parts awaiting the teacher's approval (8175's five D20 step-ups, drafted 2026-11-30; 8110's 25 were approved 2026-11-30 with its review batch, and the 34 drafted 2026-10-28 on 2026-10-28; all moved to PARTS.json) (archive/2026-27-Q2/meta/STUDENT_WORK_PLAN_2026-10.md, Phase 3), in PARTS.json's shape plus each lesson's status, why and concerns (what the teacher should decide). Nothing here is live: the builder reads only PARTS.json. tools/cas-ccps/check-parts-drafts.js builds every draft with the lesson builder; tools/cas-ccps/render-parts-drafts.js writes the teacher's copy of every lesson in parts, cas-ccps/curriculum/lessons/LESSON_PARTS.md. Approving a lesson moves its entry into PARTS.json and out of this file.",
   "_across": [
     "**Text after the last part lands in the last part.** The builder gives each part the paragraphs from its \"Part n:\" to the next one, so a closing paragraph goes to the last part even when it is about an earlier one: 8175's \"Submission: … paste into the submission box\", 8177 notes such as \"Your budget is confidential\" (The Bottom Line), \"Everything on a resume must be true\" (The Final Whistle), \"Do not contact any of these businesses\" (The Sponsorship Negotiation), and the labeling rules in The NIL Deal and The Franchise Evolution. To do as each lesson is next edited: move each such line into the part it belongs to in the prompt file, and drop 8175's Submission line, which CAS replaces.",
     "**\"Add the link to this document\" no longer fits a part whose work file is a Form, Slides or Sheet.** Until Phase 4 makes those the work files, a non-doc part is still a doc with the link pasted in, so the wording can stay for now; it changes with Phase 4.",
     "**Parts that build on earlier parts.** Many later parts use an earlier part's work (a survey, a budget, a persona, a map). The student keeps every earlier part's doc, and Flow 2 now reads the earlier parts when it checks a later one (#316); some tasks may still want a line telling the student to bring the numbers forward.",
     "**Live activities and role-plays.** Parts done in class with others (a negotiation, a role-play, an event) can only be checked through what the student writes about them, and a student who was absent can't do them. The teacher's unlock (\"Open Part n now\" on the Teacher Dashboard) is the way past one; the lessons below name each case.",
     "**Optional competencies as primaries.** Where the teacher plan marks a competency \"(Optional)\" but it is the only fit for a part, the draft makes it that part's primary, so the student must meet it to go on (named in the lessons where it happens)."
-  ]
+  ],
+  "8175-L25": {
+    "status": "draft 1, 2026-11-30",
+    "why": "Part 1 is the research into the business and how it marketed itself, so information literacy (15) is its primary. Part 2 is the card in the brand's own style, creativity (1). Part 3 is the tribute night, planned with care for a real person's history, so respect for diversity (8) is its primary, with the originality of the plan (1) behind it.",
+    "concerns": [
+      "L25 stays extra credit, as it is today; say if it should become a regular lesson now that it is a full step-up.",
+      "Part 3 asks for a tribute night at a real Richmond team or venue: a plan only, with no contact with the venue."
+    ],
+    "parts": [
+      {
+        "title": "The Research",
+        "marker": "Part 1:",
+        "workFile": "doc",
+        "primary": "8175-15",
+        "secondary": [],
+        "tertiary": [],
+        "criteria": {
+          "8175-15": "You name the entrepreneur and business, explain the opportunity they saw, their target market and one specific way they marketed to it, and list three credible sources."
+        },
+        "vocabulary": [
+          "target market",
+          "credible source"
+        ]
+      },
+      {
+        "title": "The Valentine, Branded",
+        "marker": "Part 2:",
+        "workFile": "doc",
+        "primary": "8175-1",
+        "secondary": [],
+        "tertiary": [],
+        "criteria": {
+          "8175-1": "Your card uses the business's own colors, voice and look and works in three facts from your research, one of them about how it built its brand."
+        },
+        "vocabulary": [
+          "brand"
+        ]
+      },
+      {
+        "title": "The Tribute",
+        "marker": "Part 3:",
+        "workFile": "doc",
+        "primary": "8175-8",
+        "secondary": [
+          "8175-1"
+        ],
+        "tertiary": [],
+        "criteria": {
+          "8175-8": "Your tribute night centers your entrepreneur's real impact, gets the facts right, and gives fans a way to learn about them.",
+          "8175-1": "Your plan is your own: what happens that night, who it is for, and how it teaches fans."
+        },
+        "vocabulary": [
+          "tribute promotion"
+        ]
+      }
+    ]
+  },
+  "8175-L26": {
+    "status": "draft 1, 2026-11-30",
+    "why": "Part 1 is the inventory and the choice of what matters to one organization, career management (12). Part 2 is the pitch, written and recorded, speaking (7). Part 3 is the networking plan (109).",
+    "concerns": [
+      "Part 2 asks for a recording; a student who can't record can read it to the teacher, which the teacher's unlock covers."
+    ],
+    "parts": [
+      {
+        "title": "The Inventory",
+        "marker": "Part 1:",
+        "workFile": "doc",
+        "primary": "8175-12",
+        "secondary": [],
+        "tertiary": [],
+        "criteria": {
+          "8175-12": "You give two specific examples from your life for education, strengths, achievements and projects, then pick the three your organization would value most and say why."
+        },
+        "vocabulary": [
+          "strength"
+        ]
+      },
+      {
+        "title": "The Pitch",
+        "marker": "Part 2:",
+        "workFile": "doc",
+        "primary": "8175-7",
+        "secondary": [],
+        "tertiary": [],
+        "criteria": {
+          "8175-7": "Your 75–90 word pitch says who you are, what you bring with one real example, what you are looking for, and ends with a question, and the recording's link is added."
+        },
+        "vocabulary": [
+          "personal pitch"
+        ]
+      },
+      {
+        "title": "The Networking Plan",
+        "marker": "Part 3:",
+        "workFile": "doc",
+        "primary": "8175-109",
+        "secondary": [],
+        "tertiary": [],
+        "criteria": {
+          "8175-109": "For three places or people, you say how you would reach them, the question you would ask and how you would follow up."
+        },
+        "vocabulary": [
+          "networking",
+          "networking plan",
+          "follow up"
+        ]
+      }
+    ]
+  },
+  "8175-L33": {
+    "status": "draft 1, 2026-11-30",
+    "why": "Part 1 is the real posting and its keywords, job-search resources (108). Parts 2 and 3 are the tailored résumé and the cover letter, both 110, with Internet safety (34) in the résumé's header. Part 4 is the application (111), with 34 again since it asks for personal details.",
+    "concerns": [
+      "The header leaves off the email address and phone number, so no real contact details go into the CAS doc or to the feedback model; the student adds them to the copy they send.",
+      "Part 4 uses the teacher's sample application, as 8110's dream-job lesson does; the two can share one form."
+    ],
+    "parts": [
+      {
+        "title": "The Posting",
+        "marker": "Part 1:",
+        "workFile": "doc",
+        "primary": "8175-108",
+        "secondary": [],
+        "tertiary": [],
+        "criteria": {
+          "8175-108": "You paste the link to a real posting in sports, entertainment or events that you could apply to now or soon, and list five keywords or requirements it asks for."
+        },
+        "vocabulary": [
+          "keyword"
+        ]
+      },
+      {
+        "title": "The Résumé",
+        "marker": "Part 2:",
+        "workFile": "doc",
+        "primary": "8175-110",
+        "secondary": [],
+        "tertiary": [
+          "8175-34"
+        ],
+        "criteria": {
+          "8175-110": "Your one-page résumé has education, experience and skills; every bullet starts with an action verb, two include a number, and three of the posting's keywords are backed by something you did.",
+          "8175-34": "Your header has your name and no home address, email address or phone number."
+        },
+        "vocabulary": [
+          "tailored résumé",
+          "keyword",
+          "action verb"
+        ]
+      },
+      {
+        "title": "The Cover Letter",
+        "marker": "Part 3:",
+        "workFile": "doc",
+        "primary": "8175-110",
+        "secondary": [],
+        "tertiary": [],
+        "criteria": {
+          "8175-110": "Your three paragraphs name the job and why you want it, connect two of its keywords to evidence from your résumé, and ask for an interview."
+        },
+        "vocabulary": [
+          "cover letter",
+          "keyword"
+        ]
+      },
+      {
+        "title": "The Application",
+        "marker": "Part 4:",
+        "workFile": "doc",
+        "primary": "8175-111",
+        "secondary": [],
+        "tertiary": [
+          "8175-34"
+        ],
+        "criteria": {
+          "8175-111": "You complete the sample application for this posting, with every date, title and fact matching your résumé.",
+          "8175-34": "You share only the details the application asks for."
+        },
+        "vocabulary": [
+          "job application"
+        ]
+      }
+    ]
+  },
+  "8175-L34": {
+    "status": "draft 1, 2026-11-30",
+    "why": "Part 1 is the hiring process stage by stage and Part 2 the research and questions, both the interview process (112). Part 3 is the practice plan, initiative (3).",
+    "concerns": [
+      "Today's L34 is built on a video on interview skills (its link is still waiting in VIDEO_LINKS.json); the draft drops it, since 8110 covers what the video taught. The teacher plan in L34.md would change with it."
+    ],
+    "parts": [
+      {
+        "title": "The Process",
+        "marker": "Part 1:",
+        "workFile": "doc",
+        "primary": "8175-112",
+        "secondary": [],
+        "tertiary": [],
+        "criteria": {
+          "8175-112": "For each stage from application to offer, you say what the employer is checking and one thing you will do to be ready."
+        },
+        "vocabulary": [
+          "hiring process",
+          "screening",
+          "panel interview",
+          "follow-up"
+        ]
+      },
+      {
+        "title": "The Research",
+        "marker": "Part 2:",
+        "workFile": "doc",
+        "primary": "8175-112",
+        "secondary": [],
+        "tertiary": [],
+        "criteria": {
+          "8175-112": "You give three facts about the organization (recent news, its fans or customers, what it values) and two questions for your interviewer, each built on one of them."
+        },
+        "vocabulary": []
+      },
+      {
+        "title": "The Practice Plan",
+        "marker": "Part 3:",
+        "workFile": "doc",
+        "primary": "8175-3",
+        "secondary": [],
+        "tertiary": [],
+        "criteria": {
+          "8175-3": "Your plan of about 100 words says what you will practice (body language, tone, one nervous habit), how, when and with whom, in the week before the interview."
+        },
+        "vocabulary": [
+          "practice plan"
+        ]
+      }
+    ]
+  },
+  "8175-L35": {
+    "status": "draft 1, 2026-11-30",
+    "why": "Part 1 is what the role asks for (112). Part 2 is the opening answer, speaking (7), the start of the mock interview (113). Part 3 is a STAR answer about adapting, so adaptability (13) is its primary. Part 4 is the role's own scenario in STAR form (112), with speaking behind it. Part 5 is the debrief: questions for the interviewer and what the follow-ups taught, the mock interview (113) with learning from feedback (13).",
+    "concerns": [
+      "113 is marked optional in L35.md's teacher plan but is Part 5's primary, as the only fit for the debrief (the _across note on optional primaries).",
+      "L35.md's teacher plan (the hook, the grading tip, the exit ticket and 113's text) names Google Interview Warmup; it changes with this draft, in the Drive doc and the repo copy together.",
+      "The feedback reads each written answer; a spoken round can be an in-class partner activity, as in 8110."
+    ],
+    "parts": [
+      {
+        "title": "The Role",
+        "marker": "Part 1:",
+        "workFile": "doc",
+        "primary": "8175-112",
+        "secondary": [],
+        "tertiary": [],
+        "criteria": {
+          "8175-112": "You name the job and organization, say what the job does day to day, and name two qualities the interviewer most wants, with why."
+        },
+        "vocabulary": []
+      },
+      {
+        "title": "Tell Me About Yourself",
+        "marker": "Part 2:",
+        "workFile": "doc",
+        "primary": "8175-7",
+        "secondary": [],
+        "tertiary": [
+          "8175-113"
+        ],
+        "criteria": {
+          "8175-7": "In 5–7 sentences, as you would say it aloud, you connect who you are to this job.",
+          "8175-113": "You answer as you would in the real interview, speaking to the interviewer."
+        },
+        "vocabulary": []
+      },
+      {
+        "title": "A Time You Adapted",
+        "marker": "Part 3:",
+        "workFile": "doc",
+        "primary": "8175-13",
+        "secondary": [
+          "8175-7"
+        ],
+        "tertiary": [],
+        "criteria": {
+          "8175-13": "Your real example shows what didn't go as planned, how you changed course and what you learned.",
+          "8175-7": "Your answer follows STAR: situation, task, action and result."
+        },
+        "vocabulary": [
+          "behavioral question",
+          "STAR"
+        ]
+      },
+      {
+        "title": "The Scenario",
+        "marker": "Part 4:",
+        "workFile": "doc",
+        "primary": "8175-112",
+        "secondary": [
+          "8175-7"
+        ],
+        "tertiary": [],
+        "criteria": {
+          "8175-112": "You describe a situation someone in this role would really face and answer it step by step, saying why.",
+          "8175-7": "Your answer is clear and specific, in STAR form where you have a real example."
+        },
+        "vocabulary": [
+          "scenario question",
+          "STAR"
+        ]
+      },
+      {
+        "title": "The Debrief",
+        "marker": "Part 5:",
+        "workFile": "doc",
+        "primary": "8175-113",
+        "secondary": [
+          "8175-13"
+        ],
+        "tertiary": [],
+        "criteria": {
+          "8175-113": "You write two questions for the interviewer and one thing you will do differently in a real interview.",
+          "8175-13": "You name the hardest follow-up question and how your revision answered it."
+        },
+        "vocabulary": [
+          "mock interview"
+        ]
+      }
+    ]
+  }
 }

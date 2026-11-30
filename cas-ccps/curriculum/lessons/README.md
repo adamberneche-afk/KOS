@@ -92,8 +92,9 @@ None is marked.
 The other 34 multi-part lessons (5 in 8175, 29 in 8177) were drafted in that pattern and approved
 together on 2026-10-28, to be edited as they are taught; each keeps its `why` and its open
 `concerns` beside its parts. `PARTS_DRAFTS.json` is where a new split waits for approval, in
-`PARTS.json`'s shape with its status, why and concerns (empty now, but for the notes that run
-across lessons); the builder never reads it. `node tools/cas-ccps/check-parts-drafts.js [file]`
+`PARTS.json`'s shape with its status, why and concerns; the builder never reads it. A revision of an
+approved lesson waits in `<course>/REVIEW/` (its prompt under `prompts/`, its tiers and criteria), as
+8175's D20 step-ups do (`8175/REVIEW/README.md`). `node tools/cas-ccps/check-parts-drafts.js [file]`
 builds and checks the drafts (or `PARTS.json` itself); `node tools/cas-ccps/render-parts-drafts.js`
 writes the teacher's copy of every lesson in parts, `cas-ccps/curriculum/lessons/LESSON_PARTS.md`. Approving a
 draft moves its entry, unchanged, into `PARTS.json`.

@@ -17,10 +17,11 @@
  *   node tools/cas-ccps/check-parts-drafts.js [drafts.json]
  *       prints each lesson's result; exit 1 on any problem
  *
- * A lesson still in review (its prompt a draft, its tiers and criteria in
- * <course>/REVIEW/, as 8110's are) is checked as if approved: for the
- * lessons being checked only, the draft prompt reads as approved and the
- * REVIEW files are merged into COMPETENCY_TIERS.json and STUDENT_CRITERIA.json.
+ * A lesson in review is checked as if approved, for the lessons being
+ * checked only: a draft prompt reads as approved; a revision of an approved
+ * lesson's prompt, in <course>/REVIEW/prompts/, is read in place of the live
+ * one; and the lesson's entries in <course>/REVIEW/COMPETENCY_TIERS.json and
+ * STUDENT_CRITERIA.json replace its entries in the shared files.
  */
 
 const fs = require('fs');
@@ -48,12 +49,18 @@ function buildWith(drafts) {
   const builder = require('./build-lesson-assignments.js');
   const real = fs.readFileSync;
   const keys = Object.keys(drafts);
-  const prompts = keys.map((k) => path.join(LESSONS, k.split('-')[0], 'prompts', k.split('-').slice(1).join('-') + '.md'));
+  const promptOf = (k) => path.join(LESSONS, k.split('-')[0], 'prompts', k.split('-').slice(1).join('-') + '.md');
+  const prompts = keys.map(promptOf);
+  const revised = (at) => {
+    const k = keys[prompts.indexOf(at)];
+    const r = path.join(LESSONS, k.split('-')[0], 'REVIEW', 'prompts', path.basename(at));
+    return fs.existsSync(r) ? r : at;
+  };
   const merged = (f, name) => {
     const out = JSON.parse(real.call(fs, f, 'utf8'));
     keys.forEach((k) => {
       const r = reviewFile(k, name);
-      if (r && !out[k]) { const v = JSON.parse(real.call(fs, r, 'utf8'))[k]; if (v) out[k] = v; }
+      if (r) { const v = JSON.parse(real.call(fs, r, 'utf8'))[k]; if (v) out[k] = v; }
     });
     return JSON.stringify(out);
   };
@@ -63,7 +70,7 @@ function buildWith(drafts) {
       return JSON.stringify(Object.assign(JSON.parse(real.call(fs, f, 'utf8')), drafts));
     }
     if (at === path.join(LESSONS, 'COMPETENCY_TIERS.json') || at === path.join(LESSONS, 'STUDENT_CRITERIA.json')) return merged(f, path.basename(at));
-    if (prompts.indexOf(at) !== -1) return String(real.call(fs, f, 'utf8')).replace(/<!-- status: draft [^>]*-->/, '<!-- status: approved (checked as if approved) -->');
+    if (prompts.indexOf(at) !== -1) return String(real.call(fs, revised(at), 'utf8')).replace(/<!-- status: draft [^>]*-->/, '<!-- status: approved (checked as if approved) -->');
     return real.call(fs, f, ...rest);
   };
   try {
@@ -125,6 +132,6 @@ function main() {
   process.exit(r.ok ? 0 : 1);
 }
 
-module.exports = { check, draftsIn, DRAFTS_FILE };
+module.exports = { check, draftsIn, buildWith, DRAFTS_FILE };
 
 if (require.main === module) main();
