@@ -441,7 +441,7 @@ it — that gap is closed now.
     lists it with its size and why; a listed one may not grow.
 19. **Unused file** (`checkUnusedFiles`): a deployed file nothing in its project
     uses, with no public function. Errors, all three, 2026-11-21 (CLAUDE.md, "Keeping debt down"); tests `tests/tools/gas-lint-{second-copy,size-budget,unused-file}.test.js`.
-20. **Syntax** (`checkSyntax`, an error): every deployed .js/.gs file parses (`gas-lint-syntax.test.js`).
+20. **Syntax** (`checkSyntax`, an error): every deployed .js/.gs file parses (`gas-lint-syntax.test.js`). **Same name** (`checkSameNames`, an error): two files of one project named alike without the extension, which Apps Script refuses at push (`gas-lint-same-name.test.js`).
 
 ## What this is NOT
 

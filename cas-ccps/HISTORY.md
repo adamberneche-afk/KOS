@@ -2710,3 +2710,13 @@ topic (`CAS_ALERT_NTFY_TOPIC`, `makeCasAlertTopic()`), dates and counts only,
 or an email without a topic. 58 now logs every agenda skip with its reason,
 and 34c says "No agenda for <day>": today's from 5 a.m. to 4 p.m., the next
 class day's from 10 p.m.
+
+## The Teacher Dashboard couldn't push, 2026-11-30
+
+The 11-30 push stopped at the Teacher Dashboard: "A file with this name
+already exists in the current project: 80b_WarmUpPointsPanel". Apps Script
+names a file without its extension, and #549 (warm-up points) gave the
+project both `80b_WarmUpPointsPanel.js` and `80b_WarmUpPointsPanel.html`, so
+no Teacher Dashboard push could succeed after it. The page is now
+`80c_WarmUpPointsPanel.html`, and gas-lint's `same-name` check fails on any
+two files of one project with one name.

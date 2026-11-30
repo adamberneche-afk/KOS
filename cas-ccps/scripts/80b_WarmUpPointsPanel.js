@@ -5,7 +5,7 @@
 //
 // PURPOSE: The Teacher Dashboard's "Warm-up points" panel: each student's points by term, from 80's tally.
 //
-// The panel's markup and client code are 80b_WarmUpPointsPanel.html, placed
+// The panel's markup and client code are 80c_WarmUpPointsPanel.html, placed
 // in the page by 07's buildDashboardHtml_ (warmUpPointsPanel); More ▾ opens
 // it. One row per student this school year: their course and period from
 // the Ledger, and per term the points earned out of the possible (80's
@@ -74,5 +74,5 @@ function _wupRoster_(ss, cfg) {
 
 // The panel's markup and client code, for 07's page.
 function warmUpPointsPanelHtml_() {
-  return renderPageTemplate_("80b_WarmUpPointsPanel", {});
+  return renderPageTemplate_("80c_WarmUpPointsPanel", {});
 }
