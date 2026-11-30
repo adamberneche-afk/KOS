@@ -966,5 +966,13 @@
     "outcome": "no_findings",
     "issueUrl": null,
     "summary": null
+  },
+  {
+    "timestamp": "2026-11-30T00:28:42.371Z",
+    "mode": "debug",
+    "commitSha": "bc0baa0039fd1b1ebeb5d5ae06c09c61325a6f52",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
   }
 ]
