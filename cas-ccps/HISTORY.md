@@ -2619,3 +2619,14 @@ a student who didn't take 8110. The drafts waited in `8175/REVIEW/`, which
 the parts checker reads in place of the live prompt, plan, tiers and
 criteria; the five lessons' zero-shot cold answers were rewritten for the
 new prompts.
+
+## The warm-up A/B test deleted, 2026-11-30
+
+D21's test of warm-ups with and without the Student Context (`41b`) did its
+job: the operator rated the blind pairs on 11-28 and decided the context
+version does not go live. Its fixtures were removed the same day. The
+operator decided 11-30 to delete the code: `41b`, its test, and the guard in
+41 that kept its jobs out of the harvest and the binding check. The
+connection sentence and the per-student reading level that came out of the
+test stay. The Ledger's `WarmUpContextResults` tab, which holds the test's
+warm-ups, is the operator's to delete.
