@@ -192,6 +192,34 @@ function nextAgendaDay_(code, ymd) {
   return "";
 }
 
+// Whether any course meets on the date (its lesson's meetings, a period of it
+// that day), for agendaMissingDay_. Lighter than _agCourseDay_, which reads
+// the lesson doc.
+function agendaClassDay_(ss, cfg, ymd) {
+  return _agCourses_(ss).some(function (code) {
+    const lesson = _agLessonOn_(ss, code, ymd);
+    if (!lesson) return false;
+    const named = _ldocCoursePeriods_(ss, cfg, code).length > 0;
+    return _ldocMeetings_(ss, cfg, code, lesson.start, lesson.end).some(function (m) {
+      return m.date === ymd && (m.periods.length > 0 || !named);
+    });
+  });
+}
+
+// The first class day of the `days` from fromYmd on, when its agenda slide
+// isn't made; "" when it is, or no class day falls in them. Only reads.
+function agendaMissingDay_(ss, cfg, fromYmd, days) {
+  const reg = ss.getSheetByName(AGENDA_TAB);
+  const p = fromYmd.split("-").map(Number);
+  const day = new Date(Date.UTC(p[0], p[1] - 1, p[2]));
+  for (let n = 0; n < days; n++, day.setUTCDate(day.getUTCDate() + 1)) {
+    const d = day.toISOString().slice(0, 10);
+    if (reg && _agFind_(reg, AGENDA_ALL, d)) return "";
+    if (agendaClassDay_(ss, cfg, d)) return d;
+  }
+  return "";
+}
+
 // ── Reads ────────────────────────────────────────────────────────────────────
 
 // The course's lesson on a date: the latest start on or before it.

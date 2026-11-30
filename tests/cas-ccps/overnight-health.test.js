@@ -14,7 +14,7 @@ const { loadGasFiles } = require('../harness/gas-sandbox');
 const S = (f) => path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', f);
 // 34c's setup checks reach 38, 40, 41 and 57, and those reach the rest
 // (the retention schedule names every record's tab and columns).
-const FILES = ['00_SharedConfig.js', '00c_CentralLedgerShared.js', '00d_TeacherDashboardShared.js', '00e_StudentDashboardShared.js', '80_WarmUpPoints.js', '22_LessonContextHandler.js', '50_StudentDataAccess.js', '34c_OvernightHealth.js', '58_LessonRollout.js', '43_DeployVersionMarker_CentralLedger.js', '64_LedgerCycle.js',
+const FILES = ['00_SharedConfig.js', '00c_CentralLedgerShared.js', '00d_TeacherDashboardShared.js', '00e_StudentDashboardShared.js', '80_WarmUpPoints.js', '22_LessonContextHandler.js', '50_StudentDataAccess.js', '34c_OvernightHealth.js', '58_LessonRollout.js', '66_LessonDoc.js', '67_AgendaDeck.js', '43_DeployVersionMarker_CentralLedger.js', '64_LedgerCycle.js',
   '03_QueueBridge.js', '10_AdminRecoveryPanel.js', '15b_StudioFlowPrompts_Flow2_Revised.js', '23_StudentProfileManager.js',
   '25_WarmUpWriter.js', '29_StudentContextAggregator.js', '30_SCRSuggestionEngine.js', '34_QueueWatchdog.js',
   '36_WeeklyParentReport.js', '32_CompetencyRubricImporter.js', '37_FlowInputBuilder.js', '39b_Flow2Provenance.js', '55b_LessonAssignmentData.js', '68_LessonParts.js', '38_LedgerSchemaGuard.js', '40_FlowPrompts.js',
@@ -418,4 +418,20 @@ test('the overnight email names a change of KOS_CAS_SIGNAL doc for a week (L16)'
   env.sandbox.PropertiesService.getScriptProperties().setProperty('CAS_SIGNAL_DOC_NOTE',
     JSON.stringify({ at: HOURS(8 * 24).toISOString(), what: 'made a new doc' }));
   assert.ok(!env.exported.overnightHealth_(NOW, 'America/New_York').problems.some((p) => /KOS_CAS_SIGNAL/.test(p)), 'gone after a week');
+});
+
+// The agenda (67, 2026-11-30): a week of slides went missing with nothing said.
+test('a missing agenda: today\'s in the morning, the next class day\'s late in the evening, not between', () => {
+  const env = load();
+  const asked = [];
+  env.sandbox.agendaMissingDay_ = (ss, cfg, from, days) => { asked.push([from, days]); return from === '2026-10-19' ? from : '2026-10-21'; };
+  warmUp(env, 'Q1', '2026-10-19', 'DELIVERED');
+  assert.deepEqual(env.exported.overnightHealth_(NOW).problems,
+    ['No agenda for 2026-10-19: the 9 p.m. rollout didn\'t make it (RolloutLog says why). ' +
+      'The 6:15 morning check makes today\'s; or 📅 Lessons › Today\'s agenda']);
+  assert.deepEqual(asked, [['2026-10-19', 1]]);
+  assert.equal(env.exported.overnightHealth_(new Date('2026-10-19T22:00:00Z')).problems.length, 0, '6 p.m.: not checked');
+  assert.match(env.exported.overnightHealth_(new Date('2026-10-20T02:30:00Z')).problems.join('\n'), /^No agenda for 2026-10-21/m,
+    '10:30 p.m.: from tomorrow, a week ahead');
+  assert.deepEqual(asked[1], ['2026-10-20', 7]);
 });

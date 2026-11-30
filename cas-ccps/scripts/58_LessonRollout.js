@@ -27,7 +27,8 @@
 //      lessons gets the teacher's lesson doc (66) once; later nights refresh
 //      its Class status.
 //   3c. AGENDA. With the rollout on, the next school day's agenda deck for
-//      the course (67), made from the lesson doc's itinerary.
+//      the course (67), made from the lesson doc's itinerary. A skip is an
+//      AGENDA row with count 0 that says why (shadow mode, no class day).
 //   5. COVERED SO FAR. Every run but a preview, whatever the mode: each
 //      course's Covered So Far doc (76, plan L6), rewritten when its text
 //      changed. Teacher-only, no student data; a failure is a PROBLEM row
@@ -380,7 +381,14 @@ function lessonRollout_(opts) {
   // 3c. The next school day's agenda slide (67), per course with it on. One
   // slide holds every course that meets that day (2026-11-19), so a day
   // already made this run isn't made again for the next course.
+  // A skip is logged too (2026-11-30: a week of agendas went missing with
+  // nothing in RolloutLog to say why); 86's morning check makes a missing one.
   const agendaDone = {};
+  const applying = Object.keys(plan).filter(function (course) { return modes[course] === "APPLY"; });
+  if (Object.keys(plan).length && !applying.length) {
+    log("SHADOW", "all", "-", "AGENDA", 0, "no agenda made: every course's rollout is in shadow mode " +
+      "(⚙ Settings › Nightly lesson rollout); the 6:15 morning check makes today's");
+  }
   Object.keys(plan).forEach(function (course) {
     if (modes[course] !== "APPLY") return;
     if (Date.now() > deadline) {
@@ -390,7 +398,11 @@ function lessonRollout_(opts) {
     }
     try {
       const day = nextAgendaDay_(course, localYmd_(now));
-      if (!day) return;
+      if (!day) {
+        log("APPLY", course, "-", "AGENDA", 0, "no agenda made: no class day for this course in the next 14 days " +
+          "(LessonSchedule, ClassSchedule and NoSchoolDays)");
+        return;
+      }
       if (agendaDone[day]) {
         log("APPLY", course, "-", "AGENDA", 1, "on the agenda for " + day + " with " + agendaDone[day]);
         return;

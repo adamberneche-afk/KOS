@@ -137,6 +137,9 @@ test('shadow (no ROLLOUT_AUTO_APPLY): only dry runs, nothing shared, every row m
   // L08 would be seeded tonight, so a dry-run enrollment can't see it yet.
   const l08 = rows.find((r) => r[3] === 'CAS-8175-L08' && r[4] === 'ENROLL');
   assert.match(l08[6], /isn't seeded yet/);
+  const agenda = rows.filter((r) => r[4] === 'AGENDA');
+  assert.deepEqual(agenda.map((r) => [r[1], r[2], r[5]]), [['SHADOW', 'all', 0]], 'the skipped agenda is said once');
+  assert.match(agenda[0][6], /every course's rollout is in shadow mode/);
 });
 
 test('ROLLOUT_AUTO_APPLY for one course: docs two days out are made unshared, the current and tomorrow\'s shared', () => {
