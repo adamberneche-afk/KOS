@@ -184,3 +184,27 @@ pull request; `npm run check` runs the same steps locally (`npm run check:fast`
 without the tests). The checks copied from the Mothership hub's CI floor
 (doc-link-check, doc-placeholder-check, secrets-doctor) and how the hub reads
 this repo: [`meta/CI_FLOOR.md`](./meta/CI_FLOOR.md).
+
+## Why this repo is public
+
+Decided by the operator (2026-10-18, confirmed as D11 on 2026-11-30; the
+reasons in [`meta/PLAN_2026-11.md`](./meta/PLAN_2026-11.md), D11):
+
+- **CI costs nothing.** Every pull request runs the checks above, the tests
+  and CodeQL; on a public repo GitHub's Actions minutes and code scanning
+  are free.
+- **An install needs no GitHub account.** `run.js` deploys from GitHub's
+  "Download ZIP" of main, which anyone can take from a public repo; a pilot
+  teacher installs without credentials for this repo.
+- **Public is safe because of what can't land here,** not because nothing is
+  sensitive: CI fails on student data (`student-data-scan`) and on Drive IDs,
+  exports and secrets (`release-check`); secrets live in Script Properties
+  and Actions secrets; workflow logs print version markers only; student
+  data stays in Google.
+- **Public is not open for any use:** the licenses (Polyform Noncommercial
+  1.0.0 for cas-ccps and kos-personal; the root's and leader-hub's) still
+  apply.
+
+Still open: rewriting git history to drop what the 2026-11-08 release audit
+found in it.
+
