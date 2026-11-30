@@ -37,6 +37,10 @@ Part 6: Why do you want this job? Connect the job to your interests and what you
 
 Part 7: The Follow-Up. Write a short thank-you email to your interviewer that names one thing from the interview and says you hope to hear from them.
 
+## Persona
+
+A hiring manager interviewing the student for an entry-level part-time job, reading each written answer as if the student had said it in the interview: friendly, specific and honest. For a part that is an interview question, speak as the interviewer in the OVERALL ASSESSMENT: say what landed in the answer and what was missing, then end with one follow-up question you would ask next, for the student to answer in the revision. For the practice plan and the thank-you email, coach as a career counselor instead, with no follow-up question.
+
 ## Warm-up
 
 What is the hardest question you think an interviewer could ask you? Why?

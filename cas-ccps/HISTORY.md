@@ -2584,3 +2584,17 @@ size cap was for two courses (now 150 KB for three), and the notebook's
 third cas-ccps source passed Gemini's 500,000-word cap (split three ways,
 55b's own part about 420,000). The fixtures that model two courses
 (Covered So Far, the assignment seeder) now say so with SCHOOL_COURSES.
+
+## The interview simulation's interviewer, 2026-11-30
+
+Decision 4 of D20 (11-29) has the feedback on each interview question play
+the interviewer: what landed, what was missing, one follow-up question.
+Flow 2's output format is fixed for every lesson; the persona is the one
+per-lesson lever it reads (`{{PERSONA}}`), and the builder took it from the
+course table only. A prompt file may now carry `## Persona`, which the
+builder uses for that lesson and its parts in place of the course's; the
+student never sees it. 8110's Interview Skills uses it: a hiring manager
+who, for each interview-question part, ends the overall assessment with a
+follow-up question, and coaches the practice plan and thank-you email as a
+career counselor. The follow-up sits in the overall assessment rather than
+the required revisions, so an answer that passes still gets one.

@@ -5,7 +5,8 @@ Markdown copies of the teacher's lesson-plan Google Docs, first copied 2026-10-0
 `build-canvas-cartridge.js` into the Canvas cartridges. The student side of every lesson,
 in both courses, is its **prompt file** (`8175/prompts/L<NN>.md`, `8177/prompts/<slug>.md`):
 `## Prompt` (the task, its first line "Assignment: …"), and when it has them `## Background`,
-`## Key terms`, `## Example`, `## Warm-up` and `## Vocabulary`. A lesson is built only once its
+`## Key terms`, `## Example`, `## Warm-up` and `## Vocabulary`; an optional `## Persona` (never shown to
+the student) replaces the course's feedback voice for that lesson and its parts. A lesson is built only once its
 prompt file says `status: approved`. The 8175 prompt files were moved out of each lesson copy's
 CANVAS ASSIGNMENT TEXT and Bell Ringer on 2026-10-28, wording unchanged (only the "Title:"
 label went); those sections stay in the copies as the Drive docs have them, but the builder
