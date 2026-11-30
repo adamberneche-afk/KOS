@@ -32,10 +32,26 @@ function lessonNames() {
   return Object.fromEntries(Object.entries(ctx.LESSON_ASSIGNMENTS).map(([k, a]) => [k, a.unitName]));
 }
 
+// A draft revising a lesson plan (<course>/REVIEW/<lesson>.md) goes by the revision's name.
+function reviewNames(drafts) {
+  const out = {};
+  Object.keys(drafts).forEach((k) => {
+    const lesson = k.split('-').slice(1).join('-');
+    const f = path.join(ROOT, 'cas-ccps', 'curriculum', 'lessons', k.split('-')[0], 'REVIEW', lesson + '.md');
+    if (!fs.existsSync(f)) return;
+    const t = fs.readFileSync(f, 'utf8');
+    const nn = /^##\s*LESSON\s*\d+:\s*(.+)$/m.exec(t);
+    const slug = /^#\s*(?:\*\*)?Lesson Plan:\s*(.+?)(?:\*\*)?\s*$/m.exec(t);
+    if (nn) out[k] = lesson + ' ' + nn[1].trim();
+    else if (slug) out[k] = slug[1].trim();
+  });
+  return out;
+}
+
 function render(drafts, across) {
   const text = Object.fromEntries(JSON.parse(fs.readFileSync(RUBRICS, 'utf8')).competency_rubrics
     .map((r) => [r.competency_id, r.competency_text]));
-  const names = lessonNames();
+  const names = Object.assign(lessonNames(), reviewNames(drafts));
   const comp = (id) => id + ' ' + (text[id] || '');
   const keys = Object.keys(drafts).sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
   const out = [

@@ -30,6 +30,8 @@ Use these terms accurately: contrast, visual hierarchy, negative space, headline
 
 ## Background
 
+In Marketing Exploration you took apart a zoo's print ad.
+
 Most small businesses, and every school store, have a tight marketing budget. Full-color glossy posters cost money. Black-and-white copies are nearly free. A good designer can make black and white look bold on purpose.
 
 What makes a black-and-white flyer work:

@@ -26,6 +26,8 @@ Use these terms accurately: selling process, open-ended question, feature, benef
 
 ## Background
 
+In Marketing Exploration you practiced workplace communication and etiquette.
+
 In sports and entertainment, the product is an experience, and the people at the front lines (ticket reps, box office staff, ushers) shape that experience more than anyone. How a problem is handled often matters more to a fan's loyalty than the problem itself. Keeping a customer is also much cheaper than finding a new one.
 
 Two kinds of selling: B2C (business-to-consumer) is selling to individual fans. B2B (business-to-business) is selling to companies, like a suite for a business to entertain clients.

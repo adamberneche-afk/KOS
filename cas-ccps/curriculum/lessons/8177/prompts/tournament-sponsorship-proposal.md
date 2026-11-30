@@ -31,6 +31,8 @@ Use these terms accurately: sponsorship, donation, target market, value proposit
 
 ## Background
 
+In Marketing Exploration you wrote business letters, including a resignation letter.
+
 Businesses don't sponsor events just to be nice. A donation is a gift: the business gives money and expects nothing back. A sponsorship is a deal: the business pays to get its name in front of a specific crowd. When you ask for a sponsorship, you're not asking for a favor. You're offering a marketing opportunity.
 
 Who wants to reach our crowd? If a tournament brings 500 teenagers and their parents into a gym, the businesses that want to reach those people include driving schools, sporting goods stores, pizza and fast-casual restaurants, orthodontists, phone stores and car dealerships. Match the business to the crowd.

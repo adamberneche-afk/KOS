@@ -20,7 +20,8 @@
  * A lesson in review is checked as if approved, for the lessons being
  * checked only: a draft prompt reads as approved; a revision of an approved
  * lesson's prompt, in <course>/REVIEW/prompts/, is read in place of the live
- * one; and the lesson's entries in <course>/REVIEW/COMPETENCY_TIERS.json and
+ * one, as is a revised lesson plan in <course>/REVIEW/<lesson>.md; and the
+ * lesson's entries in <course>/REVIEW/COMPETENCY_TIERS.json and
  * STUDENT_CRITERIA.json replace its entries in the shared files.
  */
 
@@ -56,6 +57,12 @@ function buildWith(drafts) {
     const r = path.join(LESSONS, k.split('-')[0], 'REVIEW', 'prompts', path.basename(at));
     return fs.existsSync(r) ? r : at;
   };
+  // The lesson plan itself (<course>/<lesson>.md), when REVIEW holds a revision of it.
+  const plans = keys.map((k) => path.join(LESSONS, k.split('-')[0], k.split('-').slice(1).join('-') + '.md'));
+  const revisedPlan = (at) => {
+    const r = path.join(path.dirname(at), 'REVIEW', path.basename(at));
+    return fs.existsSync(r) ? r : at;
+  };
   const merged = (f, name) => {
     const out = JSON.parse(real.call(fs, f, 'utf8'));
     keys.forEach((k) => {
@@ -71,6 +78,7 @@ function buildWith(drafts) {
     }
     if (at === path.join(LESSONS, 'COMPETENCY_TIERS.json') || at === path.join(LESSONS, 'STUDENT_CRITERIA.json')) return merged(f, path.basename(at));
     if (prompts.indexOf(at) !== -1) return String(real.call(fs, revised(at), 'utf8')).replace(/<!-- status: draft [^>]*-->/, '<!-- status: approved (checked as if approved) -->');
+    if (plans.indexOf(at) !== -1) return real.call(fs, revisedPlan(at), ...rest);
     return real.call(fs, f, ...rest);
   };
   try {

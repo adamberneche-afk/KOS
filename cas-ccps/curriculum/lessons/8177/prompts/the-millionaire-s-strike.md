@@ -32,6 +32,8 @@ Use these terms accurately: union, collective bargaining agreement, strike, lock
 
 ## Background
 
+In Marketing Exploration you studied how boycotts use buyers' power.
+
 When pro athletes go on strike, it can look like millionaires arguing with billionaires. But a work stoppage hurts a lot of people who aren't rich at all, and it shows how labor and business work in every industry.
 
 Athletes have unions too. Every major U.S. pro league has a players' union, like the NFL Players Association. A union is a group of workers who bargain with their employer together instead of one at a time. Athletes negotiate minimum salaries, health care and safety rules the same way teachers, plumbers and auto workers do.

@@ -421,22 +421,20 @@
   "8175-L25": {
     "primary": "8175-15",
     "secondary": [
-      "8175-1"
-    ],
-    "tertiary": [
+      "8175-1",
       "8175-8"
     ],
-    "why": "Researching one Black entrepreneur and working three specific, accurate facts about their background and ventures into the card evidences information literacy (15); designing the original Valentine card (format, verse, layout) evidences creativity (1)."
+    "tertiary": [],
+    "why": "The step-up from 8110's journey and Valentine: researching how one Black entrepreneur in sports, entertainment or events built a brand, in credible sources, is information literacy (15); the card in the business's own brand style is creativity (1); planning a tribute that honors their real impact with care and accurate facts is respect for diversity (8)."
   },
   "8175-L26": {
     "primary": "8175-12",
     "secondary": [
+      "8175-7",
       "8175-109"
     ],
-    "tertiary": [
-      "8175-7"
-    ],
-    "why": "The Education, Top Strengths, Achievements and Academic Projects categories with two to three specific examples each evidence career planning (12); the Target Organizations and Inspiration categories evidence researching contacts for a networking plan (109)."
+    "tertiary": [],
+    "why": "The step-up from 8110's product pitch: the product is the student. Choosing what they bring for one organization is career management (12); the recorded 30-second pitch is speaking (7); where to use it, what to ask and how to follow up is a networking plan (109)."
   },
   "8175-L27": {
     "primary": "8175-72",
@@ -504,13 +502,13 @@
   "8175-L33": {
     "primary": "8175-110",
     "secondary": [
-      "8175-108"
-    ],
-    "tertiary": [
-      "8175-34",
+      "8175-108",
       "8175-111"
     ],
-    "why": "The one-page resume (header, education, experience with action verbs, soft and hard skills) evidences developing a resume (110); the link to a real posting on TeamWork Online, Indeed, Handshake or a team careers page evidences job-search resources (108)."
+    "tertiary": [
+      "8175-34"
+    ],
+    "why": "The step-up from 8110's future-self résumé: a real résumé and cover letter tailored to a real posting's keywords is developing a résumé and cover letter (110); finding the posting and its keywords is job-search resources (108); the application with matching facts is completing a job application (111); leaving the home address, email and phone off the copy in CAS is Internet safety (34)."
   },
   "8175-L34": {
     "primary": "8175-112",
@@ -518,18 +516,18 @@
       "8175-3"
     ],
     "tertiary": [],
-    "why": "The reflection on what the interview-skills video taught and one specific thing to do in an interview setting evidences the job interview process (112); the 100-word plan to practice those skills before an interview evidences initiative and self-direction (3)."
+    "why": "The step-up from 8110's practice plan: the stages of a real hiring process for one role, and research into the organization to ask good questions, are the job interview process (112); a dated practice plan the student carries out on their own is initiative and self-direction (3)."
   },
   "8175-L35": {
     "primary": "8175-112",
     "secondary": [
+      "8175-7",
       "8175-13"
     ],
     "tertiary": [
-      "8175-7",
       "8175-113"
     ],
-    "why": "The five Interview Warmup questions with polished final answers evidence preparing answers to anticipated interview questions (112); refining each answer from the tool's feedback into a perfected written version evidences being coachable (13)."
+    "why": "Rebuilt on the interview simulation (D20 decision 4), the step-up from 8110's five common questions: knowing what one role asks for and answering its behavioral and scenario questions in STAR form is the interview process (112); answering as aloud is speaking (7); revising from the interviewer's follow-ups is adaptability (13); the simulation itself is a mock interview (113)."
   },
   "8175-L36": {
     "primary": "8175-1",
