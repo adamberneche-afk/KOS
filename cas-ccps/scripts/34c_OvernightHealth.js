@@ -601,7 +601,7 @@ function _onStudioCounts_(ss, now) {
     ret.getRange(2, 1, ret.getLastRow() - 1, 7).getValues().forEach(function (r) {
       const f = Number(r[1]);
       if (!returned[f]) return;
-      returned[f][String(r[2]).trim()] = true;
+      returned[f][flowKey_(r[2])] = true;
       const hs = String(r[4] || "").trim();
       const when = sheetTimestampMs_(r[0]); // Studio writes it as text (00)
       const recent = isNaN(when) || now.getTime() - when <= ON_RETURN_WINDOW_MS;

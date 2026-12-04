@@ -210,7 +210,7 @@ function _fmFlow2_(ctx) {
 function _fmWarmUpFlows_(ctx) {
   const returns = {};
   _fmValues_(ctx.ss.getSheetByName(TABS.warmUpFlowReturn), WFB_RETURN_HEADERS.length).forEach(function (r) {
-    const key = Number(r[WFB_RET.FLOW]) + "|" + String(r[WFB_RET.QUEUE_ID] || "").trim();
+    const key = Number(r[WFB_RET.FLOW]) + "|" + flowKey_(r[WFB_RET.QUEUE_ID]);
     (returns[key] = returns[key] || []).push(r);
   });
   [3, 4].forEach(function (flow) {
@@ -283,7 +283,7 @@ function _fmFlow6_(ctx) {
   });
   const returns = {};
   _fmValues_(ctx.ss.getSheetByName(TIC_RETURN_TAB), TIC_RETURN_HEADERS.length).forEach(function (r) {
-    const id = String(r[TCR.CHECK_ID] || "").trim();
+    const id = flowKey_(r[TCR.CHECK_ID]);
     const at = sheetTimestampMs_(r[TCR.RETURNED_AT]);
     const s = returns[id] || (returns[id] = { first: NaN, garbled: false });
     if (!isNaN(at) && !(s.first <= at)) s.first = at;

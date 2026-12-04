@@ -2717,6 +2717,22 @@ The 11-30 push stopped at the Teacher Dashboard: "A file with this name
 already exists in the current project: 80b_WarmUpPointsPanel". Apps Script
 names a file without its extension, and #549 (warm-up points) gave the
 project both `80b_WarmUpPointsPanel.js` and `80b_WarmUpPointsPanel.html`, so
-no Teacher Dashboard push could succeed after it. The page is now
+the push failed (how long before 11-30 is not known: the log showed a version
+48 already deployed). The page is now
 `80c_WarmUpPointsPanel.html`, and gas-lint's `same-name` check fails on any
 two files of one project with one name.
+
+## Studio's extra characters on a returned key, 2026-12-04
+
+From about the start of December every Flow 3 return failed as "No WarmUpQueue
+row for Queue_ID …" though the row was there: Studio wrote the QueueID with
+two extra characters (27 for 25; `EXACT` false against the queue's cell). The
+real jobs looked unanswered, were written again, and the extra runs added to
+Studio's "Couldn't start the trigger" bursts; the signal counted 330 failed
+returns and 100 jobs with no answer in a day. Every harvest and count that
+reads a key a flow wrote (41, 72, 34c, 69b) now reads it through 00c's
+`flowKey_`, which drops quotes, brackets, backticks, spaces and invisible
+characters; a list of keys is still `flowKeyList_`'s. `41d`'s
+`previewFlowKeyRepair()` / `repairFlowKeyReturns()` put the newest failed
+return of each job still waiting (Flow 3 for today or later, Flow 4) back
+through the harvest.

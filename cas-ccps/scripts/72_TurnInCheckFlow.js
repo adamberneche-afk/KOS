@@ -282,7 +282,7 @@ function _ticMaterialize_(ss, now, raw) {
   });
   const awaitingHarvest = {};
   _ticValues_(ss.getSheetByName(TIC_RETURN_TAB), TIC_RETURN_HEADERS.length).forEach(function (r) {
-    if (!String(r[TCR.HARVEST_STATUS]).trim()) awaitingHarvest[String(r[TCR.CHECK_ID]).trim()] = true;
+    if (!String(r[TCR.HARVEST_STATUS]).trim()) awaitingHarvest[flowKey_(r[TCR.CHECK_ID])] = true;
   });
   let budget = TIC_INPUTS_PER_RUN;
 
@@ -340,7 +340,7 @@ function _ticHarvest_(ss, opts) {
 
   data.forEach(function (row, i) {
     if (String(row[TCR.HARVEST_STATUS]).trim()) return;
-    const id = String(row[TCR.CHECK_ID]).trim();
+    const id = flowKey_(row[TCR.CHECK_ID]);
     if (opts.prefix && id.indexOf(opts.prefix) !== 0) return;
     const mark = function (status, note) {
       returns.getRange(i + 2, TCR.HARVEST_STATUS + 1).setValue(status);
@@ -350,7 +350,7 @@ function _ticHarvest_(ss, opts) {
     // Several answers' CheckIDs in one return: the flow used a Full list (00,
     // 2026-11-19). Set aside: the answers stay PENDING_CHECK and the retry
     // asks Studio again once the flow is fixed.
-    const many = flowKeyList_(id);
+    const many = flowKeyList_(row[TCR.CHECK_ID]);
     if (many.length) {
       mark(TIC_SET_ASIDE, flowFullListNote_(many, "turn-in answer"));
       result.setAside++;

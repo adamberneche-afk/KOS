@@ -2213,8 +2213,8 @@ function checkUnusedFiles() {
 
 // Apps Script names a project's files without their extension, so a .js and
 // a .html with one name can't both be pushed ("A file with this name already
-// exists in the current project": 80b's page, 2026-11-30, which kept the
-// Teacher Dashboard from pushing for weeks). [{ name, files }] per clash.
+// exists in the current project": 80b's page, 2026-11-30, which stopped the
+// Teacher Dashboard's push). [{ name, files }] per clash.
 function findSameNames(files) {
   const by = {};
   files.forEach((f) => {
