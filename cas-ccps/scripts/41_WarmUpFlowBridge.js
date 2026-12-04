@@ -549,7 +549,7 @@ function wfbRetryStaleInputs_(ss, tabs, budget, now) {
   if (ret && ret.getLastRow() > 1) {
     ret.getRange(2, 1, ret.getLastRow() - 1, WFB_RETURN_HEADERS.length).getValues().forEach(function (r) {
       const f = Number(r[WFB_RET.FLOW]);
-      if (returned[f]) returned[f][String(r[WFB_RET.QUEUE_ID]).trim()] = true;
+      if (returned[f]) returned[f][flowKey_(r[WFB_RET.QUEUE_ID])] = true;
     });
   }
   let retried = 0;
@@ -598,7 +598,7 @@ function wfbFallbackExhaustedInputs_(ss, flow3Tab, wqSheet, now) {
   const ret = wfbTab_(ss, TABS.warmUpFlowReturn, WFB_RETURN_HEADERS);
   if (ret.getLastRow() > 1) {
     ret.getRange(2, 1, ret.getLastRow() - 1, WFB_RETURN_HEADERS.length).getValues().forEach(function (r) {
-      if (Number(r[WFB_RET.FLOW]) === 3) returned[String(r[WFB_RET.QUEUE_ID]).trim()] = true;
+      if (Number(r[WFB_RET.FLOW]) === 3) returned[flowKey_(r[WFB_RET.QUEUE_ID])] = true;
     });
   }
   const rows = flow3Tab.getRange(2, 1, lastRow - 1, 3).getValues();
@@ -1121,7 +1121,7 @@ function wfbHarvestUnderLock_(result) {
     }
 
     const flow = Number(row[WFB_RET.FLOW] || 0);
-    const queueId = String(row[WFB_RET.QUEUE_ID] || "").trim();
+    const queueId = flowKey_(row[WFB_RET.QUEUE_ID]);
     const raw = String(row[WFB_RET.RAW_OUTPUT] || "");
     const attempts = Number(row[WFB_RET.ATTEMPTS] || 0) + 1;
 
@@ -1130,7 +1130,7 @@ function wfbHarvestUnderLock_(result) {
     // several students. No return carries their own QueueID, so
     // wfbRetryStaleInputs_ asks Studio again for each (at most
     // WFB_MAX_INPUT_RETRIES times), one row each once the flow is fixed.
-    const many = flowKeyList_(queueId);
+    const many = flowKeyList_(row[WFB_RET.QUEUE_ID]);
     if (many.length) {
       wfbMarkReturn_(returns, sheetRow, "NEEDS_ATTENTION", flowFullListNote_(many, "warm-up job"), WFB_MAX_ATTEMPTS);
       result.attention++;
@@ -1508,7 +1508,7 @@ function wfbRepairFailedWarmUps_(dryRun) {
     if (Number(r[WFB_RET.FLOW]) !== 3 || String(r[WFB_RET.HARVEST_STATUS]).trim() !== "FAILED" ||
         error.indexOf("SUSPECT_FABRICATION") !== 0) return;
     result.failed++;
-    const queueId = String(r[WFB_RET.QUEUE_ID]).trim();
+    const queueId = flowKey_(r[WFB_RET.QUEUE_ID]);
     const found = wfbFindQueueRow_(wqSheet, queueId);
     if (!found || String(found.row[WQ.STATUS] || "").trim() !== "ERROR") { result.notError++; return; }
     if (wfbNormalizeDateIso_(found.row[WQ.LESSON_DATE]) < today) { result.pastDay++; return; }
@@ -1556,7 +1556,7 @@ function wfbRepairFailedScoring_(dryRun, accept) {
     if (Number(r[WFB_RET.FLOW]) !== 4 || String(r[WFB_RET.HARVEST_STATUS]).trim() !== "FAILED" ||
         String(r[WFB_RET.ERROR] || "").indexOf("SUSPECT_FABRICATION") !== 0) return;
     result.failed++;
-    const queueId = String(r[WFB_RET.QUEUE_ID]).trim();
+    const queueId = flowKey_(r[WFB_RET.QUEUE_ID]);
     const found = wfbFindQueueRow_(wqSheet, queueId);
     if (!found || String(found.row[WQ.STATUS] || "").trim() !== "EVAL_ERROR") { result.notEvalError++; return; }
     if (dryRun) {
@@ -1642,7 +1642,7 @@ function wfbRescoreEvalErrors_(dryRun) {
     if (ret && ret.getLastRow() > 1) {
       const rows = ret.getRange(2, 1, ret.getLastRow() - 1, WFB_RETURN_HEADERS.length).getValues();
       for (let j = rows.length - 1; j >= 0; j--) {
-        if (Number(rows[j][WFB_RET.FLOW]) === 4 && resent[String(rows[j][WFB_RET.QUEUE_ID]).trim()] &&
+        if (Number(rows[j][WFB_RET.FLOW]) === 4 && resent[flowKey_(rows[j][WFB_RET.QUEUE_ID])] &&
             String(rows[j][WFB_RET.HARVEST_STATUS] || "").trim() === "FAILED") {
           ret.deleteRow(j + 2);
         }
@@ -2103,7 +2103,7 @@ function wfbRecentBindingCounts_(ss, now, windowMs) {
  * A canary row whose queue row still exists is diagnosed like any other.
  */
 function _wfbIsCanaryLeftover_(row, knownIds) {
-  const id = String(row[WFB_RET.QUEUE_ID] === undefined ? '' : row[WFB_RET.QUEUE_ID]).trim();
+  const id = flowKey_(row[WFB_RET.QUEUE_ID]);
   return id.indexOf(WFB_CANARY_PREFIX) === 0 && !knownIds[id];
 }
 

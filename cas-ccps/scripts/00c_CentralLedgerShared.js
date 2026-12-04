@@ -129,6 +129,16 @@ function flowKeyList_(value) {
   return keys.length > 1 ? keys : [];
 }
 
+// A key a flow wrote back (a QueueID, a CheckID), as the code wrote it. Studio
+// can add characters around a chip's value (2026-12-04: every Flow 3 QueueID
+// came back 27 characters for 25, and 330 returns in a day failed as "No
+// WarmUpQueue row"), so quotes, brackets, backticks, spaces and invisible
+// characters go. A list of keys is flowKeyList_'s, checked on the raw cell.
+function flowKey_(value) {
+  return String(value === null || value === undefined ? "" : value)
+    .replace(/[\s"'`\[\]\u200B-\u200D\u2060\uFEFF]/g, "");
+}
+
 // The note a harvest writes on such a return.
 function flowFullListNote_(keys, what) {
   return FLOW_FULL_LIST_NOTE + ": one answer for " + keys.length + " " + what + "s (the flow bound a Full list). " +
