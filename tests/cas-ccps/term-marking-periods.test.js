@@ -140,7 +140,7 @@ test('getStudentDashboardData: in MP2, MP1 work is off the page and the start of
     getEffectiveUser() { return { getEmail() { return 'admin@ccpsnet.net'; } }; },
     getScriptTimeZone() { return 'America/New_York'; },
   };
-  const { exported, sandbox } = loadGasFiles([S('00_SharedConfig.js'), S('00c_CentralLedgerShared.js'), S('00d_TeacherDashboardShared.js'), S('00e_StudentDashboardShared.js'), S('13_StudentDashboard.js'), S('13e_StudentDashboardWarmUpCue.js'), S('13c_StudentDashboardLessons.js'), S('71_TurnInCodes.js'), S('71b_TurnInStudent.js')],
+  const { exported, sandbox } = loadGasFiles([S('00_SharedConfig.js'), S('00c_CentralLedgerShared.js'), S('00d_TeacherDashboardShared.js'), S('00e_StudentDashboardShared.js'), S('13_StudentDashboard.js'), S('13g_StudentDashboardCards.js'), S('13e_StudentDashboardWarmUpCue.js'), S('13c_StudentDashboardLessons.js'), S('71_TurnInCodes.js'), S('71b_TurnInStudent.js')],
     ['getStudentDashboardData', 'LEDGER'], { Session: session });
   const ss = ledgerWithTwoMarkingPeriods(sandbox, exported.LEDGER, 23);
   sandbox.PropertiesService.getScriptProperties().setProperty('MARKING_PERIOD_ENDS', '2627_MP1=2020-01-01,2627_MP2=2099-12-31');
@@ -166,7 +166,7 @@ test('getStudentDashboardData: reads the Ledger to LEDGER_COL_COUNT and logs its
     getScriptTimeZone() { return 'America/New_York'; },
   };
   const logs = [];
-  const { exported, sandbox } = loadGasFiles([S('00_SharedConfig.js'), S('00c_CentralLedgerShared.js'), S('00d_TeacherDashboardShared.js'), S('00e_StudentDashboardShared.js'), S('13_StudentDashboard.js'), S('13e_StudentDashboardWarmUpCue.js'), S('13c_StudentDashboardLessons.js'), S('71_TurnInCodes.js'), S('71b_TurnInStudent.js')],
+  const { exported, sandbox } = loadGasFiles([S('00_SharedConfig.js'), S('00c_CentralLedgerShared.js'), S('00d_TeacherDashboardShared.js'), S('00e_StudentDashboardShared.js'), S('13_StudentDashboard.js'), S('13g_StudentDashboardCards.js'), S('13e_StudentDashboardWarmUpCue.js'), S('13c_StudentDashboardLessons.js'), S('71_TurnInCodes.js'), S('71b_TurnInStudent.js')],
     ['getStudentDashboardData', 'LEDGER', 'LEDGER_COL_COUNT'], { Session: session, Logger: { log: (m) => logs.push(String(m)) } });
   const width = exported.LEDGER_COL_COUNT + 15;
   const ss = ledgerWithTwoMarkingPeriods(sandbox, exported.LEDGER, width);

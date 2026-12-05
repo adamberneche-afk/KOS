@@ -23,7 +23,7 @@
       "why": "The Teacher Dashboard's whole page (audit 4.5 moved it out of its .js). Split by panel when next reworked."
     },
     "cas-ccps/scripts/13_StudentDashboard.js": {
-      "lines": 3149,
+      "lines": 2813,
       "why": "Over budget when the budget began (2026-11-21). It may not grow; split it when it is next reworked."
     },
     "cas-ccps/scripts/13_StudentDashboard.js#literal": {

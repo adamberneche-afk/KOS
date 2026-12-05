@@ -2903,3 +2903,21 @@ the Teacher Dashboard now reads by name. 28's setup still writes its rows by
 position, into the tab `ensureTab_` has just given its five headers, and
 those headers are still listed in both 23 and 28.
 
+## The student page's data in four steps, 2026-12-05
+
+SPRINTS_2027-01's B.7 (Resilience P3), its first function. `_dashData_`
+(13), everything `getStudentDashboardData` returns, was one 339-line
+function. It moved to `13g` as four steps: `_dashReadContext_` (the Ledger,
+the staging pipeline through `_dashPipeline_`, and the lookups),
+`_dashBuildCards_` (the student's rows, one card each in
+`_dashCardFromRow_`), `_dashEnrichCards_` (order, due dates, the next-step
+line, marks, the turn-in code, part counts) and `_dashShapeResult_`. The
+code moved word for word apart from reading its inputs from one context
+object. 13 is 336 lines shorter and its size budget follows it down.
+
+Equivalence was shown, not assumed: every test sandbox's
+`getStudentDashboardData` result was captured before and after (64 results
+across 12 test files, with timestamps and random turn-in codes masked) and
+the two runs are byte-identical; two runs of the old code were first shown
+to agree with each other the same way.
+
