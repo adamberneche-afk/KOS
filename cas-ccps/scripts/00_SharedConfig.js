@@ -708,13 +708,13 @@ function lessonNameReadable_(name) {
 // Canvas's due date by this rule and the Student Dashboard (13) shows it.
 // ---------------------------------------------------------------------------
 
-// The school day before ymd, "" if none in the 14 days before it. isDay:
+// The school day before ymd, "" if none in the 31 days before it (winter break is 17). isDay:
 // what counts as a school day, isSchoolDay_ unless given (the Student
 // Dashboard's demo passes weekdays, so it reads no calendar).
 function schoolDayBefore_(ymd, isDay) {
   const p = String(ymd).split("-").map(Number);
   const ok = isDay || isSchoolDay_;
-  for (let i = 1; i <= 14; i++) {
+  for (let i = 1; i <= 31; i++) {
     const day = new Date(Date.UTC(p[0], p[1] - 1, p[2] - i)).toISOString().slice(0, 10);
     if (ok(day)) return day;
   }
@@ -2826,7 +2826,7 @@ const ITINERARY_MODES = {
 // fitted to `minutes` of class. Fixed blocks (the warm-up, a checkout slip)
 // keep their minutes. A block with no minutes (8175's task) takes what is
 // left after the others; with none, every other block is scaled to fit.
-// Rounded to 5, at least 5 each; the longest block absorbs the rounding.
+// Rounded to 5, at least 5 each; the longest blocks absorb the rounding.
 // Returns copies with `minutes` set; the plan is not changed.
 function itineraryFor_(blocks, minutes) {
   const out = (blocks || []).map(function (b) { return Object.assign({}, b); });
@@ -2847,11 +2847,11 @@ function itineraryFor_(blocks, minutes) {
   } else if (given) {
     timed.forEach(function (b) { b.minutes = round5(b.minutes * left / given); });
   }
-  const total = out.reduce(function (n, b) { return n + (b.minutes || 0); }, 0);
-  if (flex.length && total !== minutes) {
-    const longest = flex.reduce(function (m, b) { return b.minutes > m.minutes ? b : m; }, flex[0]);
-    longest.minutes = Math.max(5, longest.minutes + minutes - total);
-  }
+  let diff = minutes - out.reduce(function (n, b) { return n + (b.minutes || 0); }, 0);
+  flex.slice().sort(function (a, b) { return b.minutes - a.minutes; }).forEach(function (b) {
+    const d = Math.max(diff, 5 - b.minutes); // longest first: all of a surplus, a shortfall down to 5 each
+    b.minutes += d; diff -= d;
+  });
   return out;
 }
 
