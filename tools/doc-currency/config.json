@@ -166,6 +166,8 @@
   "blockedSurfaceDocs": [
     "README.md",
     "cas-ccps/README.md",
+    "cas-ccps/docs/STUDENT_DATA_ACCESS_POLICY.md",
+    "cas-ccps/docs/KNOWN_GAPS.md",
     "cas-ccps/DEPLOYMENT_HANDOFF.md",
     "cas-ccps/docs/deployment/flow-lessons.md",
     "cas-ccps/docs/deployment/feature-switches.md",
