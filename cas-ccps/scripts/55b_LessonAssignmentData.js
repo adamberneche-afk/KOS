@@ -3203,13 +3203,6 @@ const LESSON_ASSIGNMENTS = {
               "minutes": null,
               "mode": "devices",
               "detail": "Self-paced: the assignment, on the Student Dashboard."
-            },
-            {
-              "title": "Checkout Slip",
-              "minutes": 5,
-              "mode": "write",
-              "detail": "Which Era do you think was the hardest to be a business owner in? The 'Production Era' (high competition for resources) or the current 'Collaboration Era' (high competition for attention)? Explain why.",
-              "fixed": true
             }
           ]
         }
@@ -3291,13 +3284,6 @@ const LESSON_ASSIGNMENTS = {
               "minutes": null,
               "mode": "devices",
               "detail": "Self-paced: the assignment, on the Student Dashboard."
-            },
-            {
-              "title": "Checkout Slip",
-              "minutes": 5,
-              "mode": "write",
-              "detail": "How could the specific passion you listed today be useful in a job within the Sports or Entertainment industry?",
-              "fixed": true
             }
           ]
         }
@@ -3367,13 +3353,6 @@ const LESSON_ASSIGNMENTS = {
               "minutes": null,
               "mode": "devices",
               "detail": "Self-paced: the assignment, on the Student Dashboard."
-            },
-            {
-              "title": "Checkout Slip",
-              "minutes": 5,
-              "mode": "write",
-              "detail": "What is one 'weakness' you have that you could actually frame as a strength in a job interview?",
-              "fixed": true
             }
           ]
         }
@@ -3449,13 +3428,6 @@ const LESSON_ASSIGNMENTS = {
               "minutes": null,
               "mode": "devices",
               "detail": "Self-paced: the assignment, on the Student Dashboard."
-            },
-            {
-              "title": "Checkout Slip",
-              "minutes": 5,
-              "mode": "write",
-              "detail": "Based on the person you analyzed today, what is one specific 'Brand Rule' you should apply to your own life?",
-              "fixed": true
             }
           ]
         }
@@ -3530,13 +3502,6 @@ const LESSON_ASSIGNMENTS = {
               "minutes": null,
               "mode": "devices",
               "detail": "Self-paced: the assignment, on the Student Dashboard."
-            },
-            {
-              "title": "Checkout Slip",
-              "minutes": 5,
-              "mode": "write",
-              "detail": "Name one specific group, club, or organization at this school that you are NOT a part of, but could help you succeed if you joined.",
-              "fixed": true
             }
           ]
         }
@@ -3609,13 +3574,6 @@ const LESSON_ASSIGNMENTS = {
               "minutes": null,
               "mode": "devices",
               "detail": "Self-paced: the assignment, on the Student Dashboard."
-            },
-            {
-              "title": "Checkout Slip",
-              "minutes": 5,
-              "mode": "write",
-              "detail": "What is one 'bad habit' (like checking your phone when bored) that you need to break before you walk into your first big job interview?",
-              "fixed": true
             }
           ]
         }
@@ -3690,13 +3648,6 @@ const LESSON_ASSIGNMENTS = {
               "minutes": null,
               "mode": "devices",
               "detail": "Self-paced: the assignment, on the Student Dashboard."
-            },
-            {
-              "title": "Checkout Slip",
-              "minutes": 5,
-              "mode": "write",
-              "detail": "Which scenario was the hardest for you to decide on? Why is it sometimes hard to do the right thing when friends or supervisors are involved?",
-              "fixed": true
             }
           ]
         }
@@ -3772,13 +3723,6 @@ const LESSON_ASSIGNMENTS = {
               "minutes": null,
               "mode": "devices",
               "detail": "Self-paced: the assignment, on the Student Dashboard."
-            },
-            {
-              "title": "Checkout Slip",
-              "minutes": 5,
-              "mode": "write",
-              "detail": "Why is the 'KISS Principle' (Keep It Simple) harder to do than just copying and pasting text?",
-              "fixed": true
             }
           ]
         }
@@ -3853,13 +3797,6 @@ const LESSON_ASSIGNMENTS = {
               "minutes": null,
               "mode": "devices",
               "detail": "Self-paced: the assignment, on the Student Dashboard."
-            },
-            {
-              "title": "Checkout Slip",
-              "minutes": 5,
-              "mode": "write",
-              "detail": "What is the one brand you are most loyal to, and what specific 'promise' have they kept to you that makes you stay?",
-              "fixed": true
             }
           ]
         }
@@ -3938,13 +3875,6 @@ const LESSON_ASSIGNMENTS = {
               "minutes": null,
               "mode": "devices",
               "detail": "Self-paced: the assignment, on the Student Dashboard."
-            },
-            {
-              "title": "Checkout Slip",
-              "minutes": 5,
-              "mode": "write",
-              "detail": "Write down one specific action you could take at your current (or future) job to make a customer feel the way you felt in your story today.",
-              "fixed": true
             }
           ]
         }
@@ -4025,13 +3955,6 @@ const LESSON_ASSIGNMENTS = {
               "minutes": null,
               "mode": "devices",
               "detail": "Self-paced: the assignment, on the Student Dashboard."
-            },
-            {
-              "title": "Checkout Slip",
-              "minutes": 5,
-              "mode": "write",
-              "detail": "Identify one specific thing regarding the school facility or culture that hurts our 'Brand Image' the most.",
-              "fixed": true
             }
           ]
         }
@@ -4106,13 +4029,6 @@ const LESSON_ASSIGNMENTS = {
               "minutes": null,
               "mode": "devices",
               "detail": "Self-paced: the assignment, on the Student Dashboard."
-            },
-            {
-              "title": "Checkout Slip",
-              "minutes": 5,
-              "mode": "write",
-              "detail": "Why is a 'Threat' different from a 'Weakness'? Explain in one sentence.",
-              "fixed": true
             }
           ]
         }
@@ -4185,13 +4101,6 @@ const LESSON_ASSIGNMENTS = {
               "minutes": null,
               "mode": "devices",
               "detail": "Self-paced: the assignment, on the Student Dashboard."
-            },
-            {
-              "title": "Checkout Slip",
-              "minutes": 5,
-              "mode": "write",
-              "detail": "Write one 'Bad Question' (Yes/No answer) and one 'Good Question' (Open ended) that you could ask about our school logo.",
-              "fixed": true
             }
           ]
         }
@@ -4277,13 +4186,6 @@ const LESSON_ASSIGNMENTS = {
               "minutes": null,
               "mode": "devices",
               "detail": "Self-paced: the assignment, on the Student Dashboard."
-            },
-            {
-              "title": "Checkout Slip",
-              "minutes": 5,
-              "mode": "write",
-              "detail": "Whose presentation (besides your own) taught you something new about a local business? What was one specific thing they did well?",
-              "fixed": true
             }
           ]
         }
@@ -4383,13 +4285,6 @@ const LESSON_ASSIGNMENTS = {
               "minutes": null,
               "mode": "devices",
               "detail": "Self-paced: the assignment, on the Student Dashboard."
-            },
-            {
-              "title": "Checkout Slip",
-              "minutes": 5,
-              "mode": "write",
-              "detail": "Define the term 'White Elephant' as it relates to sports stadiums. Give one example you found today.",
-              "fixed": true
             }
           ]
         }
@@ -4474,13 +4369,6 @@ const LESSON_ASSIGNMENTS = {
               "minutes": null,
               "mode": "devices",
               "detail": "Self-paced: the assignment, on the Student Dashboard."
-            },
-            {
-              "title": "Checkout Slip",
-              "minutes": 5,
-              "mode": "write",
-              "detail": "If a competitor lowers their price, should you automatically lower yours? Why or why not?",
-              "fixed": true
             }
           ]
         }
@@ -4564,13 +4452,6 @@ const LESSON_ASSIGNMENTS = {
               "minutes": null,
               "mode": "devices",
               "detail": "Self-paced: the assignment, on the Student Dashboard."
-            },
-            {
-              "title": "Checkout Slip",
-              "minutes": 5,
-              "mode": "write",
-              "detail": "Name one 'Intermediary' involved in getting a pair of Nikes from the factory in China to your feet in Richmond.",
-              "fixed": true
             }
           ]
         }
@@ -4646,13 +4527,6 @@ const LESSON_ASSIGNMENTS = {
               "minutes": null,
               "mode": "devices",
               "detail": "Self-paced: the assignment, on the Student Dashboard."
-            },
-            {
-              "title": "Checkout Slip",
-              "minutes": 5,
-              "mode": "write",
-              "detail": "Why does a TV network care more about *who* is watching (Target Market) than *how many* people are watching? Explain in one sentence.",
-              "fixed": true
             }
           ]
         }
@@ -4736,13 +4610,6 @@ const LESSON_ASSIGNMENTS = {
               "minutes": null,
               "mode": "devices",
               "detail": "Self-paced: the assignment, on the Student Dashboard."
-            },
-            {
-              "title": "Checkout Slip",
-              "minutes": 5,
-              "mode": "write",
-              "detail": "Explain why we need a 'Public Appearance' in the promotional mix. Why isn't social media enough?",
-              "fixed": true
             }
           ]
         }
@@ -4829,13 +4696,6 @@ const LESSON_ASSIGNMENTS = {
               "minutes": null,
               "mode": "devices",
               "detail": "Self-paced: the assignment, on the Student Dashboard."
-            },
-            {
-              "title": "Checkout Slip",
-              "minutes": 5,
-              "mode": "write",
-              "detail": "In one sentence, explain why it is smarter for a brand to partner with a charity than to just run a normal commercial.",
-              "fixed": true
             }
           ]
         }
@@ -4912,13 +4772,6 @@ const LESSON_ASSIGNMENTS = {
               "minutes": null,
               "mode": "devices",
               "detail": "Self-paced: the assignment, on the Student Dashboard."
-            },
-            {
-              "title": "Checkout Slip",
-              "minutes": 5,
-              "mode": "write",
-              "detail": "What is the difference between a 'Sponsor' (who pays) and an 'Ambush Marketer' (who sneaks in)?",
-              "fixed": true
             }
           ]
         }
@@ -5000,13 +4853,6 @@ const LESSON_ASSIGNMENTS = {
               "minutes": null,
               "mode": "devices",
               "detail": "Self-paced: the assignment, on the Student Dashboard."
-            },
-            {
-              "title": "Checkout Slip",
-              "minutes": 5,
-              "mode": "write",
-              "detail": "What is the single most important visual element on your cleat design, and why did you choose that color or symbol?",
-              "fixed": true
             }
           ]
         }
@@ -5087,13 +4933,6 @@ const LESSON_ASSIGNMENTS = {
               "minutes": null,
               "mode": "devices",
               "detail": "Self-paced: the assignment, on the Student Dashboard."
-            },
-            {
-              "title": "Checkout Slip",
-              "minutes": 5,
-              "mode": "write",
-              "detail": "What is the hardest part of working in a group on a long-term project?",
-              "fixed": true
             }
           ]
         }
@@ -5173,13 +5012,6 @@ const LESSON_ASSIGNMENTS = {
               "minutes": null,
               "mode": "devices",
               "detail": "Self-paced: the assignment, on the Student Dashboard."
-            },
-            {
-              "title": "Checkout Slip",
-              "minutes": 5,
-              "mode": "write",
-              "detail": "Which method of selling (Personal or Non-Personal) do you think is more effective for selling a luxury car? Explain why.",
-              "fixed": true
             }
           ]
         }
@@ -5258,13 +5090,6 @@ const LESSON_ASSIGNMENTS = {
               "minutes": null,
               "mode": "devices",
               "detail": "Self-paced: the assignment, on the Student Dashboard."
-            },
-            {
-              "title": "Checkout Slip",
-              "minutes": 5,
-              "mode": "write",
-              "detail": "Which entrepreneur did you research, and what is one challenge they had to overcome?",
-              "fixed": true
             }
           ]
         }
@@ -5339,13 +5164,6 @@ const LESSON_ASSIGNMENTS = {
               "minutes": null,
               "mode": "devices",
               "detail": "Self-paced: the assignment, on the Student Dashboard."
-            },
-            {
-              "title": "Checkout Slip",
-              "minutes": 5,
-              "mode": "write",
-              "detail": "What is the 'Interesting Fact' about yourself that you included? Why do you think that specific fact makes you memorable?",
-              "fixed": true
             }
           ]
         }
@@ -5423,13 +5241,6 @@ const LESSON_ASSIGNMENTS = {
               "minutes": null,
               "mode": "devices",
               "detail": "Self-paced: the assignment, on the Student Dashboard."
-            },
-            {
-              "title": "Checkout Slip",
-              "minutes": 5,
-              "mode": "write",
-              "detail": "Based on what you saw over break, is marketing getting more aggressive or more subtle? Give one reason why.",
-              "fixed": true
             }
           ]
         }
@@ -5507,13 +5318,6 @@ const LESSON_ASSIGNMENTS = {
               "minutes": null,
               "mode": "devices",
               "detail": "Self-paced: the assignment, on the Student Dashboard."
-            },
-            {
-              "title": "Checkout Slip",
-              "minutes": 5,
-              "mode": "write",
-              "detail": "Explain the difference between Qualitative Data (Stories) and Quantitative Data (Numbers).",
-              "fixed": true
             }
           ]
         }
@@ -5586,13 +5390,6 @@ const LESSON_ASSIGNMENTS = {
               "minutes": null,
               "mode": "devices",
               "detail": "Self-paced: the assignment, on the Student Dashboard."
-            },
-            {
-              "title": "Checkout Slip",
-              "minutes": 5,
-              "mode": "write",
-              "detail": "Why is it costlier to find an error in a survey *after* it has been sent out compared to finding it *before*?",
-              "fixed": true
             }
           ]
         }
@@ -5664,13 +5461,6 @@ const LESSON_ASSIGNMENTS = {
               "minutes": null,
               "mode": "devices",
               "detail": "Self-paced: the assignment, on the Student Dashboard."
-            },
-            {
-              "title": "Checkout Slip",
-              "minutes": 5,
-              "mode": "write",
-              "detail": "Why do we need 'Closed Questions' (Multiple Choice) to verify segments? Why can't we just ask 12 open-ended questions?",
-              "fixed": true
             }
           ]
         }
@@ -5743,13 +5533,6 @@ const LESSON_ASSIGNMENTS = {
               "minutes": null,
               "mode": "devices",
               "detail": "Self-paced: the assignment, on the Student Dashboard."
-            },
-            {
-              "title": "Checkout Slip",
-              "minutes": 5,
-              "mode": "write",
-              "detail": "Why is it safer for a business to make a decision based on data rather than 'gut feeling'?",
-              "fixed": true
             }
           ]
         }
@@ -5821,13 +5604,6 @@ const LESSON_ASSIGNMENTS = {
               "minutes": null,
               "mode": "devices",
               "detail": "Self-paced: the assignment, on the Student Dashboard."
-            },
-            {
-              "title": "Checkout Slip",
-              "minutes": 5,
-              "mode": "write",
-              "detail": "Based on your research today, does the future of AI make you feel excited or nervous? Give one reason why.",
-              "fixed": true
             }
           ]
         }
@@ -5897,13 +5673,6 @@ const LESSON_ASSIGNMENTS = {
               "minutes": null,
               "mode": "devices",
               "detail": "Self-paced: the assignment, on the Student Dashboard."
-            },
-            {
-              "title": "Checkout Slip",
-              "minutes": 5,
-              "mode": "write",
-              "detail": "Why should you never put your home address on a modern resume posted online?",
-              "fixed": true
             }
           ]
         }
@@ -5981,13 +5750,6 @@ const LESSON_ASSIGNMENTS = {
               "minutes": null,
               "mode": "devices",
               "detail": "Self-paced: the assignment, on the Student Dashboard."
-            },
-            {
-              "title": "Checkout Slip",
-              "minutes": 5,
-              "mode": "write",
-              "detail": "Which stage of the hiring process worries you most for your role, and what is the one thing you will do this week to be ready for it?",
-              "fixed": true
             }
           ]
         }
@@ -6062,13 +5824,6 @@ const LESSON_ASSIGNMENTS = {
               "minutes": null,
               "mode": "devices",
               "detail": "Self-paced: the assignment, on the Student Dashboard."
-            },
-            {
-              "title": "Checkout Slip",
-              "minutes": 5,
-              "mode": "write",
-              "detail": "What follow-up question did your interviewer ask that you didn't expect, and how did you answer it?",
-              "fixed": true
             }
           ]
         }
@@ -6148,13 +5903,6 @@ const LESSON_ASSIGNMENTS = {
               "minutes": null,
               "mode": "devices",
               "detail": "Self-paced: the assignment, on the Student Dashboard."
-            },
-            {
-              "title": "Checkout Slip",
-              "minutes": 5,
-              "mode": "write",
-              "detail": "If you could remove exactly one assignment from the curriculum next year, which one would it be and why?",
-              "fixed": true
             }
           ]
         }

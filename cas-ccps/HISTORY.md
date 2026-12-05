@@ -2935,3 +2935,16 @@ setting is widened. Until 2026-11-02 the days off counted only
 `SCHOOL_DAYS_OFF`, so the calendar had to be typed twice; that note moved
 here from 00's comment to make room.
 
+## The agenda slide: units, the warm-up's icon, no Checkout Slip, 2026-12-05
+
+From the operator's look at the rendered slide. Each block's minutes now
+carry their unit ("30 min"; the two-course layout showed bare numbers under
+"P1"/"P3-Odd"). The warm-up's icon is 💻, not ✏️: students answer it on the
+Student Dashboard (`ITINERARY_MODES` in 00; the slide still reads a lesson
+doc's older "✏️ Warm-up" label as the warm-up). 8175's Checkout Slip is gone
+from the plan, the lesson doc and the slide, its 5 minutes going to the task:
+every 8175 lesson had one, nothing in CAS collected or recorded the answers,
+and there is no process for it (the operator: "Remove it. We have nothing
+else established."). The prompt stays in each lesson's own file, and a
+lesson doc made before today keeps its row, which the slide leaves off.
+
