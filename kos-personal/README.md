@@ -79,6 +79,7 @@ appsscript.json            OAuth scopes, web app config                    ✅ i
 30_SmpReview.gs            The Cog Review: a Seven Bridges review of each SMP_DRAFTS row, one Studio run per cog ✅ in repo
 31_SheetTimestamp.gs       Reads a timestamp a Studio flow wrote as text (synced from shared/sheet-timestamp/) ✅ in repo
 32_DataQuality.gs          The primer's data-quality flags in the web app: a Needs you item and a banner over Topic focus (32b) ✅ in repo
+33_ReasonCodes.gs          A code for each reason the Registrar bounces a row; the week's tally (reportBounceReasons, getRegistrarStatus) ✅ in repo
 archive/inference-service/ Optional Node.js managed-inference backend — ARCHIVED 2026-11-17 (dormant since D16; needs Google Cloud, off for the district)
 rtp-core-router/protocols/ governance/protocol docs                       ✅ filed in — see CHANGELOG.md. SMPs aren't kept here: `SMP_REGISTER` + `01.3_SMP_PROPOSALS` (meta/SMP_PROCESS.md)
 prompts/                   every Studio flow prompt, the .md the source    ✅ in repo — prompts/README.md lists each one's constant (2026-11-21)

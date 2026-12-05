@@ -34,7 +34,8 @@
       "kos-personal/29_CogPersonasData.gs",
       "kos-personal/30_SmpReview.gs",
       "kos-personal/31_SheetTimestamp.gs",
-      "kos-personal/32_DataQuality.gs"
+      "kos-personal/32_DataQuality.gs",
+      "kos-personal/33_ReasonCodes.gs"
     ],
     "html": [
       "kos-personal/8_WebApp_UI.html",

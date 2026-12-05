@@ -15,6 +15,7 @@ const FILES = [
   path.join(KP, '1_Config_And_Deploy.gs'),
   path.join(KP, '5_Error_And_Utilities.gs'),
   path.join(KP, '11_Registrar_CogRelay.gs'),
+  path.join(KP, '33_ReasonCodes.gs'),
 ];
 
 function setup(state, cog1, cog2) {

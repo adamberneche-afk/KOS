@@ -228,7 +228,7 @@ function runRegistrarMicrobatch() {
       const fallbackState = state === 'COG_1_ACTIVE' ? 'QUEUED_FOR_COG_1' : 'READY_FOR_COG_2';
       _bounceRegistrarRow(
         ledger, sheetRow, data[i],
-        fallbackState,
+        fallbackState, 'E_STALE',
         'Stale in ' + state + ' for over ' + CFG.REGISTRAR_STALE_MINS + ' minutes.'
       );
       delete released[fileId];
@@ -332,10 +332,12 @@ function _writeRegistrarReleaseMap(map) {
  * @param  {number} sheetRow     1-indexed sheet row.
  * @param  {Array}  row          That row's current values (0-indexed, CFG.REGISTRAR_COLS).
  * @param  {string} fallbackState  State to bounce back to, if under the retry limit.
- * @param  {string} reason       Human-readable reason, appended to Error_Log.
+ * @param  {string} code         A REGISTRAR_REASONS code (33), counted by countBounceReasons_.
+ * @param  {string} detail       The specifics, appended to Error_Log after the code.
  * @returns {boolean} true if bounced back normally, false if escalated to CRITICAL_FAILURE.
  */
-function _bounceRegistrarRow(ledger, sheetRow, row, fallbackState, reason) {
+function _bounceRegistrarRow(ledger, sheetRow, row, fallbackState, code, detail) {
+  const reason = registrarReason_(code, detail);
   const RC = CFG.REGISTRAR_COLS;
   const attempts = (parseInt(row[RC.ATTEMPT], 10) || 0) + 1;
   const fileId    = row[RC.FILE_ID];
@@ -373,7 +375,8 @@ function _bounceRegistrarRow(ledger, sheetRow, row, fallbackState, reason) {
  * A failure no retry can fix (FLOW_DOCTRINE rule 17): straight to
  * CRITICAL_FAILURE with the reason, one alert, no retry cycle.
  */
-function _failRegistrarRowNow_(ledger, sheetRow, row, reason) {
+function _failRegistrarRowNow_(ledger, sheetRow, row, detail) {
+  const reason = registrarReason_('E_UNREADABLE', detail);
   const RC = CFG.REGISTRAR_COLS;
   const prevError = String(row[RC.ERROR_LOG] || '');
   const ts = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd HH:mm:ss');
@@ -473,19 +476,19 @@ function _validateRegistrarStage1(ledger, sheetRow, row) {
   try {
     parsed = JSON.parse(row[RC.COG1_JSON]);
   } catch (e) {
-    _bounceRegistrarRow(ledger, sheetRow, row, 'QUEUED_FOR_COG_1', 'Stage 1 JSON.parse failed: ' + e.message);
+    _bounceRegistrarRow(ledger, sheetRow, row, 'QUEUED_FOR_COG_1', 'E_PARSE', 'Stage 1 JSON.parse failed: ' + e.message);
     return;
   }
 
   if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
-    _bounceRegistrarRow(ledger, sheetRow, row, 'QUEUED_FOR_COG_1', 'Stage 1 output is not a JSON object.');
+    _bounceRegistrarRow(ledger, sheetRow, row, 'QUEUED_FOR_COG_1', 'E_NOT_OBJECT', 'Stage 1 output is not a JSON object.');
     return;
   }
 
   const missing = REGISTRAR_SCHEMA_1_KEYS.filter(k => !(k in parsed));
   if (missing.length > 0) {
     _bounceRegistrarRow(
-      ledger, sheetRow, row, 'QUEUED_FOR_COG_1',
+      ledger, sheetRow, row, 'QUEUED_FOR_COG_1', 'E_MISSING_KEY',
       'Stage 1 output missing required key(s): ' + missing.join(', ')
     );
     return;
@@ -515,18 +518,18 @@ function _validateRegistrarStage2(ledger, sheetRow, row) {
   try {
     parsed = JSON.parse(row[RC.COG2_JSON]);
   } catch (e) {
-    _bounceRegistrarRow(ledger, sheetRow, row, 'READY_FOR_COG_2', 'Stage 2 JSON.parse failed: ' + e.message);
+    _bounceRegistrarRow(ledger, sheetRow, row, 'READY_FOR_COG_2', 'E_PARSE', 'Stage 2 JSON.parse failed: ' + e.message);
     return;
   }
 
   if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
-    _bounceRegistrarRow(ledger, sheetRow, row, 'READY_FOR_COG_2', 'Stage 2 output is not a JSON object.');
+    _bounceRegistrarRow(ledger, sheetRow, row, 'READY_FOR_COG_2', 'E_NOT_OBJECT', 'Stage 2 output is not a JSON object.');
     return;
   }
 
   if (parsed.schema_1_valid === false) {
     _bounceRegistrarRow(
-      ledger, sheetRow, row, 'QUEUED_FOR_COG_1',
+      ledger, sheetRow, row, 'QUEUED_FOR_COG_1', 'E_CURATOR_REJECT',
       'Stage 2 (Curator) judged Stage 1 output invalid against source text.'
     );
     return;
@@ -536,7 +539,7 @@ function _validateRegistrarStage2(ledger, sheetRow, row) {
   const missing = requiredKeys.filter(k => !(k in parsed));
   if (missing.length > 0) {
     _bounceRegistrarRow(
-      ledger, sheetRow, row, 'READY_FOR_COG_2',
+      ledger, sheetRow, row, 'READY_FOR_COG_2', 'E_MISSING_KEY',
       'Stage 2 output missing required key(s): ' + missing.join(', ')
     );
     return;
@@ -601,7 +604,7 @@ function _translateAndRouteRegistrarRow(ledger, sheetRow, row) {
     // escalates with the usual Attempt_Tracker limit. It used to stay
     // READY_FOR_TRANSLATION, so every 10-minute run failed the same way and
     // wrote another ERROR_LOG row, indefinitely.
-    _bounceRegistrarRow(ledger, sheetRow, row, 'PENDING_VALIDATION_2',
+    _bounceRegistrarRow(ledger, sheetRow, row, 'PENDING_VALIDATION_2', 'E_TRANSLATE',
       'Translation-phase parse failure: ' + e.message);
     return;
   }
@@ -780,7 +783,8 @@ function getRegistrarStatus() {
       failed:       counts['CRITICAL_FAILURE']  || 0,
     };
 
-    return { success: true, counts, groups, total: lastRow - 1 };
+    // The week's bounces by reason code (33), counts only.
+    return { success: true, counts, groups, total: lastRow - 1, bounceReasons: registrarBounceWeek_(ledger) };
   } catch (e) {
     _reportError('getRegistrarStatus', e, null);
     return { success: false, message: e.message };
