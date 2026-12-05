@@ -37,6 +37,11 @@ when a value is unset:
 - `STUDENT_MAIL_DOMAIN` and `STAFF_MAIL_DOMAIN`: the Family Mail Sentinel's
   student and staff mail. A student account (`STUDENT_ID_PATTERN` at
   `STUDENT_EMAIL_DOMAIN`) is student mail whatever these say.
+- `SCHOOL_YEAR_DAYS` (`2026-08-24,2027-06-04`, the first and last school day):
+  no day outside them is a school day, so the Ledger cycle's quiet hours,
+  the morning check (86) and the held-part count rest over the summer.
+  Set it for each new school year; summer school stays outside unless it
+  is widened. A value that doesn't name two dates keeps the default.
 - `EARLY_RELEASE_DAYS`, `SCHOOL_DAYS_OFF` and `BELL_SCHEDULE` (JSON: class
   minutes per schedule, labels, and a rotation by weekday): the calendar.
   They feed `bellScheduleFor_()`, the lesson doc and agenda deck, the

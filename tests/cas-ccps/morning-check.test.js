@@ -149,3 +149,14 @@ test('a stale or missing CAS signal write is a line in the morning alert; a fres
   fx.props.deleteProperty('CAS_SIGNAL_WRITTEN_AT');
   assert.match(fx.exported.morningCheck_(now).lines.join('\n'), /CAS signal has no recorded write/);
 });
+
+// B.9: a weekday outside the school year (00's SCHOOL_YEAR_DAYS) is skipped
+// like a weekend: nothing checked, nothing stamped, nothing sent.
+test('the trigger\'s run does nothing on a summer weekday', () => {
+  const fx = setup();
+  fx.sandbox.agendaMissingDay_ = () => '2027-07-06';
+  fx.sandbox.localYmd_ = () => '2027-07-06'; // a Tuesday in July
+  assert.equal(fx.exported.runMorningCheck(), null);
+  assert.equal(fx.props.getProperty('CAS_MORNING_CHECK_LAST'), null);
+  assert.equal(fx.pushes.length + fx.sandbox.MailApp.__sent.length, 0);
+});

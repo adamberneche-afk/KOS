@@ -2921,3 +2921,17 @@ across 12 test files, with timestamps and random turn-in codes masked) and
 the two runs are byte-identical; two runs of the old code were first shown
 to agree with each other the same way.
 
+## The school year's first and last days, 2026-12-05
+
+SPRINTS_2027-01's B.9. `isSchoolDay_` (00) knew weekends and days off but
+not the year's ends, so every weekday after June 4 counted as a school day:
+the Ledger cycle left quiet hours on summer weekdays and the 6:15 morning
+check looked for an agenda and warm-ups all summer. A shared setting,
+`SCHOOL_YEAR_DAYS` (`_CONFIG` or Script Properties; this year's
+`2026-08-24,2027-06-04` by default), bounds it, and the morning check now
+asks `isSchoolDay_` rather than only skipping weekends, so a day off is
+quiet too. Summer school (June 21 to July 15) stays outside unless the
+setting is widened. Until 2026-11-02 the days off counted only
+`SCHOOL_DAYS_OFF`, so the calendar had to be typed twice; that note moved
+here from 00's comment to make room.
+

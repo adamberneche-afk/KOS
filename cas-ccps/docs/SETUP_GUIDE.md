@@ -161,7 +161,7 @@ Ledger's `_CONFIG` tab for the keys a row may supply (reference §3.0).
    and, for a school other than the operator's, the school profile:
    `SCHOOL_COURSES`, `STUDENT_EMAIL_DOMAIN`, `STUDENT_ID_PATTERN`,
    `STUDENT_MAIL_DOMAIN`, `STAFF_MAIL_DOMAIN`, `EARLY_RELEASE_DAYS`,
-   `SCHOOL_DAYS_OFF`, `BELL_SCHEDULE` (their defaults are one school's;
+   `SCHOOL_YEAR_DAYS` (each new school year), `SCHOOL_DAYS_OFF`, `BELL_SCHEDULE` (their defaults are one school's;
    reference §3.0 lists them).
 3. Central Ledger Script Properties: `TEACHER_EMAIL` (exactly the address
    the ClassSchedule will carry) and `TEACHER_NAME`. The wizard writes these

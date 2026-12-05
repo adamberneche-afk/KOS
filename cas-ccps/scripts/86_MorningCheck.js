@@ -1,7 +1,7 @@
 // =============================================================================
 // FILE: 86_MorningCheck.js
 // BOUND TO: Central Ledger spreadsheet (cas-ccps:central-ledger)
-// TRIGGERS: runMorningCheck, daily at about 6:15 a.m. (installMorningCheckTrigger()).
+// TRIGGERS: runMorningCheck, daily at about 6:15 a.m. (installMorningCheckTrigger()); it does nothing on a day that isn't a school day.
 //
 // PURPOSE: The last chance before class. On a school day it makes today's agenda slide if the 9 p.m. rollout didn't, builds today's warm-ups if the 3:30 run missed any, gives every warm-up still waiting on Studio the teacher's anchor question, and tells the operator's phone when it had to act or couldn't.
 //
@@ -40,9 +40,8 @@ const MC_TIME_BUDGET_MS = 4 * 60 * 1000;
 
 function runMorningCheck() {
   const now = new Date();
-  const p = localYmd_(now).split("-").map(Number);
-  const dow = new Date(Date.UTC(p[0], p[1] - 1, p[2])).getUTCDay();
-  if (dow === 0 || dow === 6) return null;
+  // Weekends, days off and the summer (00's isSchoolDay_, with SCHOOL_YEAR_DAYS).
+  if (!isSchoolDay_(localYmd_(now))) return null;
   const result = morningCheck_(now);
   PropertiesService.getScriptProperties().setProperty(MC_LAST_KEY, JSON.stringify({
     at: now.toISOString(), lines: result.lines,

@@ -175,6 +175,7 @@ run in a project, says where each value came from. `CENTRAL_LEDGER_SS_ID` is the
 | `SCHEDULE_DAYS` | resolved settings | — | yes |
 | `SCHOOL_COURSES` | schoolProfile_() | SCHOOL_DEFAULTS (the course table): "8110=exploration,8175=marketing,8177=management" | yes |
 | `SCHOOL_DAYS_OFF` | schoolProfile_() | SCHOOL_DEFAULTS: "" | yes |
+| `SCHOOL_YEAR_DAYS` | schoolProfile_() | SCHOOL_DEFAULTS: "2026-08-24,2027-06-04" | yes |
 | `SCR_RETRY_LINKED_PER_MISS` | resolved settings | — | yes |
 | `SCR_RETRY_MIN_MET` | resolved settings | — | yes |
 | `STAFF_MAIL_DOMAIN` | schoolProfile_() | SCHOOL_DEFAULTS: "ccpsnet.net" | yes |
