@@ -219,7 +219,7 @@ test('retireOffDayWarmUps sets off-day warm-ups NOT_MEETING, keeps answered and 
 
 test('34c leaves NOT_MEETING warm-ups out of today\'s count', () => {
   // 34c with what its setup checks reach (38, 40, 41, 57 and their collaborators).
-  const env = loadGasFiles([S('00_SharedConfig.js'), S('00c_CentralLedgerShared.js'), S('00d_TeacherDashboardShared.js'), S('00e_StudentDashboardShared.js'), S('80_WarmUpPoints.js'), S('22_LessonContextHandler.js'), S('50_StudentDataAccess.js'), S('34c_OvernightHealth.js'), S('58_LessonRollout.js'), S('66_LessonDoc.js'), S('67_AgendaDeck.js'), S('87_ConfigTabReport.js'), S('64_LedgerCycle.js'),
+  const env = loadGasFiles([S('00_SharedConfig.js'), S('00c_CentralLedgerShared.js'), S('00d_TeacherDashboardShared.js'), S('00e_StudentDashboardShared.js'), S('80_WarmUpPoints.js'), S('22_LessonContextHandler.js'), S('50_StudentDataAccess.js'), S('34c_OvernightHealth.js'), S('58_LessonRollout.js'), S('00g_HeaderMap.js'), S('66_LessonDoc.js'), S('67_AgendaDeck.js'), S('87_ConfigTabReport.js'), S('64_LedgerCycle.js'),
     S('43_DeployVersionMarker_CentralLedger.js'), S('03_QueueBridge.js'), S('10_AdminRecoveryPanel.js'),
     S('15b_StudioFlowPrompts_Flow2_Revised.js'), S('23_StudentProfileManager.js'), S('25_WarmUpWriter.js'),
     S('29_StudentContextAggregator.js'), S('30_SCRSuggestionEngine.js'), S('34_QueueWatchdog.js'),

@@ -22,7 +22,7 @@ shares each project's global scope.
 | `00d_TeacherDashboardShared.js` | teacher-dashboard |  | The Teacher Dashboard's share of what 00 held: shared-config writes, SCR suggestion ownership, the teacher's terms panel. |
 | `00e_StudentDashboardShared.js` | student-dashboard |  | The Student Dashboard's share of what 00 held: the reflection questions on Submit, the student's terms panel, the Context doc and form snapshot lookups. |
 | `00f_SystemTextScreen.js` | central-ledger, teacher-dashboard, student-dashboard |  | The screen that keeps system text (a feedback stamp, a prompt delimiter) out of a student's words before they reach a model. |
-| `00g_HeaderMap.js` | central-ledger |  | Reads a tab's columns by their header names, never by position, and says which header is missing. |
+| `00g_HeaderMap.js` | central-ledger, teacher-dashboard |  | Reads a tab's columns by their header names, never by position, and says which header is missing. |
 | `01_StudentDoc_ContainerScript.js` | master-student-template |  | The student doc's own menu, kept for the teacher; students submit from the Student Dashboard (13). |
 | `02_Form1_IntakeAndWorkspaceGenerator.js` | central-ledger |  | Intake: makes each student's work file from the master template, stamps its IDs, shares it and adds its Ledger row. |
 | `03_QueueBridge.js` | central-ledger |  | Moves PENDING ReviewQueue rows into the staging pipeline, and closes out finished evaluations on the queue and the Ledger. |

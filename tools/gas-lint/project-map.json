@@ -169,6 +169,7 @@
     "files": [
       "cas-ccps/scripts/00_SharedConfig.js",
       "cas-ccps/scripts/00f_SystemTextScreen.js",
+      "cas-ccps/scripts/00g_HeaderMap.js",
       "cas-ccps/scripts/00b_ScriptOwnerGuard.js",
       "cas-ccps/scripts/00d_TeacherDashboardShared.js",
       "cas-ccps/scripts/07_TeacherDashboard.js",

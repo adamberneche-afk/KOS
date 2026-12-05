@@ -193,11 +193,15 @@ function _ldocCoursePeriods_(ss, cfg, code) {
   const sheet = ss.getSheetByName(TABS.classSchedule);
   if (!sheet || sheet.getLastRow() < 2) return [];
   const teacher = String(cfg.teacherEmail || "").trim().toLowerCase();
-  return sheet.getRange(2, 1, sheet.getLastRow() - 1, 5).getValues().filter(function (r) {
-    const active = r[4] === "" || r[4] == null ? "TRUE" : String(r[4]).trim().toUpperCase();
-    return (!teacher || String(r[0]).trim().toLowerCase() === teacher) && active !== "FALSE" &&
-      warmUpCourseCode_(r[3]) === code;
-  }).map(function (r) { return { period: String(r[1]).trim(), dayType: String(r[2]).trim().toUpperCase() }; });
+  const values = sheet.getRange(1, 1, sheet.getLastRow(), sheet.getLastColumn()).getValues();
+  const c = hdrMap_(values[0], { teacher: "teacher_email", period: "period", dayType: "day_type", course: "course_name" },
+    TABS.classSchedule, { active: "active" }); // by name (B.6): a column the teacher moves can't shift these
+  return values.slice(1).filter(function (r) {
+    const a = c.active === -1 ? "" : r[c.active];
+    const active = a === "" || a == null ? "TRUE" : String(a).trim().toUpperCase();
+    return (!teacher || String(r[c.teacher]).trim().toLowerCase() === teacher) && active !== "FALSE" &&
+      warmUpCourseCode_(r[c.course]) === code;
+  }).map(function (r) { return { period: String(r[c.period]).trim(), dayType: String(r[c.dayType]).trim().toUpperCase() }; });
 }
 
 // The blocks a course meets in (1-4), for the itinerary's minute columns.

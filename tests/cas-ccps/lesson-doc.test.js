@@ -15,8 +15,8 @@ const TEACHER = 'teacher@ccpsnet.net';
 
 function load() {
   const env = loadGasFiles([S('00_SharedConfig.js'), S('00c_CentralLedgerShared.js'), S('00d_TeacherDashboardShared.js'), S('00e_StudentDashboardShared.js'), S('22_LessonContextHandler.js'), S('26_CompetencyAlignmentLog.js'),
-    S('23_StudentProfileManager.js'), S('27_LessonFrameGenerator.js'), S('32_CompetencyRubricImporter.js'), S('55b_LessonAssignmentData.js'), S('66_LessonDoc.js'), S('68_LessonParts.js')],
-  ['makeOrRefreshLessonDoc_', 'onLessonContextSubmit_', '_ldocClassStatus_', 'LESSON_ASSIGNMENTS'],
+    S('23_StudentProfileManager.js'), S('27_LessonFrameGenerator.js'), S('32_CompetencyRubricImporter.js'), S('55b_LessonAssignmentData.js'), S('00g_HeaderMap.js'), S('66_LessonDoc.js'), S('68_LessonParts.js')],
+  ['makeOrRefreshLessonDoc_', 'onLessonContextSubmit_', '_ldocClassStatus_', '_ldocCoursePeriods_', 'LESSON_ASSIGNMENTS'],
   { Session: { getScriptTimeZone: () => 'America/New_York', getActiveUser: () => ({ getEmail: () => TEACHER }) } });
   const { sandbox } = env;
   const ss = sandbox.SpreadsheetApp.create('Central Ledger');
@@ -218,4 +218,21 @@ test('a doc made before the audit gets Parts and What the feedback checks on its
   assert.equal(text.split('\nClass status\n').length, 2, 'one status section');
   exported.makeOrRefreshLessonDoc_('8177-market-research-survey-design', { today: new sandbox.Date('2026-11-04T12:00:00Z') });
   assert.equal(docText(sandbox, d.docId).split('\nParts\n').length, 2, 'not added twice');
+});
+
+// B.6 (Resilience P1): ClassSchedule by header name, so a reordered or
+// widened tab gives the same periods, and a renamed header says so.
+test('the course\'s periods come from ClassSchedule by header name, whatever the column order', () => {
+  const { exported, sandbox } = load();
+  const ss = sandbox.SpreadsheetApp.create('Reordered Ledger');
+  const cs = ss.insertSheet('ClassSchedule');
+  cs.appendRow(['active', 'course_name', 'notes', 'day_type', 'period', 'teacher_email']);
+  cs.appendRow(['', 'Sports and Entertainment Marketing', 'x', 'ODD', '3-Odd', TEACHER]);
+  cs.appendRow(['FALSE', 'Sports and Entertainment Marketing', 'x', 'EVEN', '3-Even', TEACHER]);
+  cs.appendRow(['', 'Entrepreneurship 8177', 'x', 'ODD', '4', TEACHER]);
+  const cfg = { teacherEmail: TEACHER };
+  assert.deepEqual(JSON.parse(JSON.stringify(exported._ldocCoursePeriods_(ss, cfg, '8175'))), [{ period: '3-Odd', dayType: 'ODD' }]);
+  assert.deepEqual(JSON.parse(JSON.stringify(exported._ldocCoursePeriods_(ss, cfg, '8177'))), [{ period: '4', dayType: 'ODD' }]);
+  cs.getRange(1, 4).setValue('days');
+  assert.throws(() => exported._ldocCoursePeriods_(ss, cfg, '8175'), /ClassSchedule is missing "day_type"/);
 });
