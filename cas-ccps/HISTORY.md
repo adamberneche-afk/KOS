@@ -2964,3 +2964,13 @@ removed). `setSharedConfigValue_` and `freshConfigValues_` moved from 00d to
 `00h`, loaded by the Teacher Dashboard and the Sentinel, so the one writer
 of `_CONFIG` serves both.
 
+A backtest of the label's filter over the fall's mail, the same day, found
+the subjects useless for bell days: they come in the principal's weekly
+"STAFF Highlights" (its "Week at A Glance" named both early releases and
+the activity day) and a "TODAY" email, whose subjects say nothing, while a
+filter on the faculty list would have posted mostly staff business and one
+subject naming a student. So a digest is no longer posted; its day lines
+whose bell differs from 00's are proposed, a subject that is only a day is
+not posted, and no proposal repeats a day's existing bell. The filter is
+narrowed to those two emails; other announcements are labelled by hand.
+
