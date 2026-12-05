@@ -424,16 +424,19 @@ function _criSectionMap_(ss, sections) {
   }
   const map = {};
   const known = {};
+  const width = Math.max(sheet.getLastColumn(), 2);
+  const head = sheet.getRange(1, 1, 1, width).getValues()[0];
+  const c = hdrMap_(head, { section: "canvas_section", period: "period" }, CRI_SECTION_MAP_TAB);
   if (sheet.getLastRow() > 1) {
-    sheet.getRange(2, 1, sheet.getLastRow() - 1, 2).getValues().forEach((r, i) => {
-      const sec = String(r[0] || "").trim();
+    sheet.getRange(2, 1, sheet.getLastRow() - 1, width).getValues().forEach((r, i) => {
+      const sec = String(r[c.section] || "").trim();
       if (!sec) return;
       known[sec] = true;
-      let p = String(r[1] || "").trim();
+      let p = String(r[c.period] || "").trim();
       // A blank period is filled from the section code ("-P01]" → 1), in the
       // tab, so the operator sees it and can correct it.
       if (!p && (p = _criPeriodFromSection_(sec))) {
-        sheet.getRange(i + 2, 2).setNumberFormat("@").setValue(p);
+        sheet.getRange(i + 2, c.period + 1).setNumberFormat("@").setValue(p);
       }
       if (p) map[sec] = p;
     });
@@ -444,12 +447,12 @@ function _criSectionMap_(ss, sections) {
       known[sec] = true;
       const p = _criPeriodFromSection_(sec);
       if (p) map[sec] = p;
-      add.push([sec, p]);
+      add.push(hdrRow_(c, width, { section: sec, period: p }));
     }
   });
   if (add.length) {
-    sheet.getRange(2, 2, sheet.getLastRow() + add.length, 1).setNumberFormat("@");
-    sheet.getRange(sheet.getLastRow() + 1, 1, add.length, 2).setValues(add);
+    sheet.getRange(2, c.period + 1, sheet.getLastRow() + add.length, 1).setNumberFormat("@");
+    sheet.getRange(sheet.getLastRow() + 1, 1, add.length, width).setValues(add);
   }
   return map;
 }
@@ -459,11 +462,15 @@ function _criCourseByPeriod_(ss, cfg, teacherEmail) {
   const out = {};
   const sheet = ss.getSheetByName(cfg.tabs.classSchedule);
   if (!sheet || sheet.getLastRow() < 2) return out;
-  sheet.getRange(2, 1, sheet.getLastRow() - 1, 5).getValues().forEach(r => {
-    if (String(r[0] || "").trim().toLowerCase() !== teacherEmail) return;
-    if (r[4] === false || String(r[4]).trim().toUpperCase() === "FALSE") return; // a typed FALSE is boolean false
-    const p = String(r[1] || "").trim();
-    const name = String(r[3] || "").trim();
+  const values = sheet.getRange(1, 1, sheet.getLastRow(), sheet.getLastColumn()).getValues();
+  const c = hdrMap_(values[0], { teacher: "teacher_email", period: "period", course: "course_name" },
+    cfg.tabs.classSchedule, { active: "active" });
+  values.slice(1).forEach(r => {
+    if (String(r[c.teacher] || "").trim().toLowerCase() !== teacherEmail) return;
+    const active = c.active === -1 ? "" : r[c.active];
+    if (active === false || String(active).trim().toUpperCase() === "FALSE") return; // a typed FALSE is boolean false
+    const p = String(r[c.period] || "").trim();
+    const name = String(r[c.course] || "").trim();
     if (!p || !name) return;
     out[p] = out[p] || [];
     if (out[p].indexOf(name) === -1) out[p].push(name);
@@ -591,9 +598,11 @@ function _criPeriodOverrides_(ss) {
   const out = {};
   const sheet = ss.getSheetByName(CRI_PERIOD_OVERRIDE_TAB);
   if (!sheet || sheet.getLastRow() < 2) return out;
-  sheet.getRange(2, 1, sheet.getLastRow() - 1, 2).getValues().forEach(r => {
-    const account = String(r[0] || "").trim().toLowerCase();
-    const period = String(r[1] || "").trim();
+  const values = sheet.getRange(1, 1, sheet.getLastRow(), Math.max(sheet.getLastColumn(), 2)).getValues();
+  const c = hdrMap_(values[0], { account: "student_account", period: "period" }, CRI_PERIOD_OVERRIDE_TAB);
+  values.slice(1).forEach(r => {
+    const account = String(r[c.account] || "").trim().toLowerCase();
+    const period = String(r[c.period] || "").trim();
     if (account && period) out[account] = period;
   });
   return out;
@@ -665,9 +674,12 @@ function seedPeriodOverrides_(opts) {
       sheet = ss.insertSheet(CRI_PERIOD_OVERRIDE_TAB);
       sheet.getRange(1, 1, 1, 2).setValues([["student_account", "period"]]);
     }
-    const range = sheet.getRange(sheet.getLastRow() + 1, 1, add.length, 2);
+    const width = Math.max(sheet.getLastColumn(), 2);
+    const c = hdrMap_(sheet.getRange(1, 1, 1, width).getValues()[0],
+      { account: "student_account", period: "period" }, CRI_PERIOD_OVERRIDE_TAB);
+    const range = sheet.getRange(sheet.getLastRow() + 1, 1, add.length, width);
     range.setNumberFormat("@");
-    range.setValues(add);
+    range.setValues(add.map(a => hdrRow_(c, width, { account: a[0], period: a[1] })));
   }
   result.message = (apply ? "Added " : "DRY RUN: would add ") + result.added + " row(s) to " +
     CRI_PERIOD_OVERRIDE_TAB + "; " + result.alreadyListed + " already listed" +

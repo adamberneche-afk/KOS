@@ -2868,3 +2868,20 @@ called by one) keeps the trigger-safe guard, and every other public function
 of the two dashboards takes the interactive one. 28 functions moved; 6
 guarded ones stay trigger-safe because a trigger reaches them.
 
+## Columns by header name: the Canvas roster import's tabs, 2026-12-05
+
+SPRINTS_2027-01's B.6 (Resilience P1), its first file. `00g`'s `hdrMap_`
+reads a tab's header row and returns each needed column's index by name,
+without case or surrounding spaces, and throws `<tab> is missing "<header>"`
+rather than fall back to a position; `hdrRow_` builds a row to write the
+same way. 52 reads ClassSchedule, CanvasSectionMap and PeriodOverride
+through it, and writes the last two through it, so a column the teacher
+adds or moves no longer shifts what the import reads. ClassSchedule's
+`active` column is optional, as a blank one always meant active.
+
+Measured first: 52 had 8 position reads left (the design counted 35),
+`kos-personal/4_Vector_Router.gs` 4 (it counted 20), and `scrRetryRoles_`
+(00) already reads the TeacherMatrix through named constants (#585).
+ClassSchedule is also read by position in 24, 28, 51 and 66, and its headers
+are written in both 23 and 28; those are the next files.
+
