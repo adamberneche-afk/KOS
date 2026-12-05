@@ -134,7 +134,7 @@ test('the Terms panel maps every renamed term to what the sheets and docs call i
   const { GLOSSARY } = helpers();
   const aka = GLOSSARY.map((g) => g[2]).join(' | ');
   for (const systemName of ['Turnstile', 'Sensor 1', 'Sensor 2', 'Shadow matrix', 'Vector weights',
-    'Incubating themes', 'KOS_CORE_FACTS', 'Cog', 'Active Brain Trust', 'Seven Bridges', 'Council ID',
+    'Incubating themes', 'KOS_CORE_FACTS', 'Cog', 'Active Brain Trust', 'sequestered council', 'Council ID',
     'Stimulus doc', 'Daily primer', 'Registrar', 'Admin Ghost', 'Necessary Struggle', 'Relational Targets',
     'Triggers', 'Error digest', 'Studio flow', 'Session log']) {
     assert.ok(aka.includes(systemName), 'no Terms entry for ' + systemName);

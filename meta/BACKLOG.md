@@ -2,7 +2,7 @@
 
 **Status:** started 2026-10-17. Nothing here is committed work.
 [`PLAN_2026-11.md`](./PLAN_2026-11.md) is the plan of record and wins
-whenever the two disagree. [`HANDOFF_2026-11-30.md`](./HANDOFF_2026-11-30.md)
+whenever the two disagree. [`HANDOFF_2026-12-04.md`](./HANDOFF_2026-12-04.md)
 holds the operator's current queue. This file holds what comes after them.
 
 **Reviewed 2026-11-01** (the first sprint-boundary review, due 10-30, with
@@ -267,10 +267,17 @@ concept sets below, from outside the repo and not filed, are its inputs.
   "as of" line per system. The errors to fix are listed in the 10-17
   handoff.
 
+- **A Canvas LTI tool** (2026-12-02, this session). A launch and Deep Linking would replace the weekly cartridge; grade passback would send only teacher-confirmed scores. Needs the Canvas admin's yes on an LTI 1.3 developer key, a small HTTPS relay (Apps Script cannot be the tool alone: framing, cookies, headers) and the district's approval of a new processor. First ask the admin: would they approve it, would they allow grade passback, is there a test environment.
+- **A small RTP capture client** (2026-12-02). A browser extension that posts a finished AI session to RTP's webhook would remove the paste step. Needs the webhook's access setting decided (it is owner-only today) and a re-check of `meta/ecosystem/Ecosystem.json`'s rule that every new connection is added there first.
+- **RTP in its own repo** (2026-12-02). The five ties are in `meta/ecosystem/ECOSYSTEM.md`: the deploy report's URL and scope lists, the sheet timestamp copy, 51 test files, the shared governance documents, and the attention-summary interface. Do it after D24's disclosure is answered.
+- **Rename `kos-personal/` to `rtp/`** (2026-12-02). Optional; touches clasp, tests, tools and URLs.
+- **An AI-literacy module for educators** (2026-12-02). The AIS pilot requires professional development; see `SPRINTS_2027-01.md`, 8.7.
+
 ## Dropped
 
 Each entry: the item, the date, and why.
 
+- **A Chrome extension for CAS students**, 2026-12-02 (the operator, on the analysis): it needs district allow-listing and a privacy review, adds a data surface the FERPA map and the student-data scan do not cover, would add load to the web app's concurrent-execution cap, and undercuts "no new vendor". The gains (a pasted turn-in code, a notification) have cheaper routes inside Workspace.
 - **The authenticity collector (D4)**, 2026-11-29 (the operator): Drive's
   revision history merges a sitting into one revision, so typing and
   pasting can't be told apart (the 10-18 and 11-01 probes); what's left

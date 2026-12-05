@@ -1,10 +1,10 @@
 # KOS
 
-Three separate systems built on the same platform pattern (Google Apps
+KOS is three separate systems built on the same platform pattern (Google Apps
 Script and native Gemini inference, no external hosting or API keys by
 default), plus the governance material that belongs to none of them. They
-share this repo and its tooling, not code: `kos-personal/` is the operator's
-own knowledge pipeline, `cas-ccps/` the classroom system students use, and
+share this repo and its tooling, not code: `kos-personal/` is RTP, the operator's
+own thinking partner and the state machine behind it, `cas-ccps/` the classroom system students use, and
 `leader-hub/` a student leadership hub. New files are filed into the matching
 subtree, never left at the root. Why the repo exists:
 `archive/2026-27-Q1/meta/PSD_Version_Controlled_CAS_Workspace.md`.
@@ -22,7 +22,7 @@ subtree, never left at the root. Why the repo exists:
   the newest handoff and its plan, and [`meta/AGENT_NOTES.md`](./meta/AGENT_NOTES.md)
   for the traps earlier sessions hit.
 
-## [`kos-personal/`](./kos-personal/) — Knowledge Operating System v8.0
+## [`kos-personal/`](./kos-personal/) — RTP (Recursive Thought Partner) v8.0
 
 A personal AI-session knowledge pipeline: ingests one operator's AI working
 sessions, extracts structured knowledge (decisions, action items, vector

@@ -112,6 +112,7 @@ entry with `node tools/archive/search.js --system <system>`.
 - 2026-27-Q2 · 2026-11-22 · [`meta/HANDOFF_2026-11-22.md`](2026-27-Q2/meta/HANDOFF_2026-11-22.md) — Session handoff for 11-20 to 11-23 (#511-#567), replaced by HANDOFF_2026-11-28.
 - 2026-27-Q2 · 2026-11-28 · [`meta/HANDOFF_2026-11-28.md`](2026-27-Q2/meta/HANDOFF_2026-11-28.md) — Handoff for 11-23 to 11-28 (#568-#574): failed reads report, D21 decided, warm-up connection sentence and reading level, the Cog Review.
 - 2026-27-Q2 · 2026-11-29 · [`meta/HANDOFF_2026-11-29.md`](2026-27-Q2/meta/HANDOFF_2026-11-29.md) — Handoff 11-28 to 11-29 (#575–#598): the Teacher Dashboard audit's wins, the December sprints' buildable items; replaced by HANDOFF_2026-11-30
+- 2026-27-Q2 · 2026-11-30 · [`meta/HANDOFF_2026-11-30.md`](2026-27-Q2/meta/HANDOFF_2026-11-30.md) — Session handoff 11-29 to 11-30: #599–#635 (the class map, D20 built end to end, the on-hold group cleared, packaging resumed). Replaced by HANDOFF_2026-12-04.
 
 ## tests/
 

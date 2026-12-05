@@ -1,0 +1,193 @@
+{
+ "version": "0.1",
+ "updated": "2026-12-02",
+ "note": "The map of the ecosystem: what the parts are called, what each is for, what connects them, and what they share. Edit this file, then run node tools/ecosystem/build-ecosystem.js. meta/ecosystem/ECOSYSTEM.md is generated.",
+ "product": {
+  "source": "meta/ecosystem/Ecosystem.json",
+  "out": "meta/ecosystem/ECOSYSTEM.md",
+  "tool": "tools/ecosystem/build-ecosystem.js"
+ },
+ "umbrella": {
+  "name": "KOS",
+  "status": "decided",
+  "expansion": "Knowledge Operating System",
+  "decision": "Decided 2026-12-02: KOS is the whole repo and everything in it. The system in kos-personal/ is called RTP, the Recursive Thought Partner. The folder keeps its name; renaming it would touch clasp, tests and tools.",
+  "to_confirm": "Whether the whole keeps the expansion Knowledge Operating System."
+ },
+ "pattern": "Google Apps Script and native Gemini inference in Workspace Studio; no external hosting or API keys by default. The systems share this repo and its tooling, not runtime code.",
+ "products": [
+  {
+   "id": "rtp",
+   "name": "RTP",
+   "expansion": "Recursive Thought Partner",
+   "folder": "kos-personal",
+   "audience": "One operator",
+   "summary": "The operator's thinking partner: a Claude Project for thinking and planning, and the state machine behind it (this folder) that captures AI sessions, extracts decisions and facts with Gemini, runs the Seven Bridges advisor reviews, and routes it all into spreadsheets and documents the operator owns.",
+   "data": "The operator's AI sessions and notes; no student records by rule. Runs under the teacher's district account (ccpsnet.net), as disclosed on 2026-12-02",
+   "license": "Polyform Noncommercial 1.0.0",
+   "vocabulary": "kos-personal/data/Vocabulary.json"
+  },
+  {
+   "id": "cas",
+   "name": "CAS",
+   "expansion": "Classroom Agency System",
+   "folder": "cas-ccps",
+   "audience": "Students and the teacher",
+   "summary": "An AI system for CTE classrooms: gives students feedback, suggests scores and competency ratings, and leaves every grade and rating to the teacher.",
+   "data": "Student education records (FERPA); documented in its data map",
+   "license": "Polyform Noncommercial 1.0.0",
+   "vocabulary": "cas-ccps/data/Vocabulary.json"
+  },
+  {
+   "id": "leaderhub",
+   "name": "LeaderHub",
+   "expansion": "LeaderHub",
+   "folder": "leader-hub",
+   "audience": "One teacher",
+   "summary": "A personal command center for one teacher's multi-role workload (classroom, DECA, school store, E-Sports, field trips), served as a private Apps Script web app.",
+   "data": "The teacher's own planning data",
+   "license": "Polyform Noncommercial 1.0.0",
+   "vocabulary": null
+  }
+ ],
+ "shared": [
+  {
+   "what": "Tooling",
+   "where": "tools/",
+   "note": "gas-lint, clasp-sync, deploy-drift, notebook builders, and the generators for each product's vocabulary"
+  },
+  {
+   "what": "Copies kept in step by lint",
+   "where": "shared/",
+   "note": "sheet-timestamp, deploy-report, flow-harness: each product holds its own copy; gas-lint checks the pairs"
+  },
+  {
+   "what": "Governance",
+   "where": "meta/",
+   "note": "SMP process, Flow Doctrine, plans and handoffs; belongs to none of the three systems"
+  },
+  {
+   "what": "Agent instructions",
+   "where": "CLAUDE.md",
+   "note": "How work reaches the repo"
+  }
+ ],
+ "interfaces": [
+  {
+   "id": "cas-attention-signal",
+   "from": "cas",
+   "to": "rtp",
+   "kind": "One-way, counts only",
+   "artifact": "A Google Doc (KOS_CAS_SIGNAL) in the teacher's Drive, rewritten each queue-watchdog run, read by RTP's Claude Project through its Drive connector",
+   "carries": "Counts of what needs the teacher: submissions waiting, failures, ratings awaiting confirmation, students newly retry-eligible, students rated below satisfactory",
+   "never": "Names, student work, emails or any CAS sheet",
+   "change_rule": "Adding any field beyond counts is the teacher's decision",
+   "files": [
+    "cas-ccps/scripts/34b_CasAttentionSignal.js",
+    "cas-ccps/docs/FERPA_DATA_MAP.md"
+   ],
+   "proof": [
+    {
+     "file": "cas-ccps/docs/FERPA_DATA_MAP.md",
+     "pattern": "Adding any field beyond counts\\s+is the teacher's decision"
+    }
+   ]
+  },
+  {
+   "id": "cas-leaderhub-api",
+   "from": "cas",
+   "to": "leaderhub",
+   "kind": "Request and response, signed-in teacher",
+   "artifact": "The Teacher Dashboard's JSON API (doPost): pacing guide, competency registry, roster",
+   "carries": "Course structure and the roster the teacher already sees",
+   "never": "Student work or feedback",
+   "change_rule": "Waits on LeaderHub's check that Apps Script's own sign-in works (UX-021); delete the feature if it does not",
+   "files": [
+    "cas-ccps/scripts/07_TeacherDashboard.js",
+    "leader-hub/Diagnostics.gs"
+   ],
+   "proof": [
+    {
+     "file": "cas-ccps/scripts/07_TeacherDashboard.js",
+     "pattern": "getRoster"
+    },
+    {
+     "file": "leader-hub/Diagnostics.gs",
+     "pattern": "checkCasServerSignIn"
+    }
+   ]
+  }
+ ],
+ "couplings": [
+  {
+   "product": "rtp",
+   "tie": "Deploy report",
+   "kind": "runtime",
+   "files": [
+    "kos-personal/17_DeployVersionReport.gs"
+   ],
+   "note": "Posts the project name and commit hash to this repo's GitHub dispatch URL, and lists every project's scopes; a separate repo would change the URL and the scope lists"
+  },
+  {
+   "product": "rtp",
+   "tie": "Sheet timestamp",
+   "kind": "runtime",
+   "files": [
+    "kos-personal/31_SheetTimestamp.gs",
+    "shared/sheet-timestamp/sheet-timestamp.js"
+   ],
+   "note": "A copy of the shared file, kept in step by gas-lint"
+  },
+  {
+   "product": "rtp",
+   "tie": "Tests",
+   "kind": "tooling",
+   "files": [
+    "tests/kos-personal"
+   ],
+   "note": "51 test files run by the repo's one test command"
+  },
+  {
+   "product": "rtp",
+   "tie": "Governance",
+   "kind": "doc",
+   "files": [
+    "meta/SMP_PROCESS.md",
+    "meta/FLOW_DOCTRINE.md"
+   ],
+   "note": "SMP and the doctrine live in meta/ and cover all three systems"
+  },
+  {
+   "product": "rtp",
+   "tie": "CAS attention signal",
+   "kind": "interface",
+   "files": [
+    "cas-ccps/scripts/34b_CasAttentionSignal.js"
+   ],
+   "note": "The only data path between the two; see the interface table"
+  }
+ ],
+ "naming_rules": [
+  "KOS is the whole: the repo and everything in it. It is not the name of any one system.",
+  "RTP is the Recursive Thought Partner: the thinking partner (a Claude Project) and the state machine behind it, in kos-personal/. The folder keeps its name.",
+  "CAS means the Classroom Agency System. Its LICENSE header still says Classroom Assessment System.",
+  "Seven Bridges is the name of the sequestered advisor review. The name is not a count: there are six advisors.",
+  "Each system is defined once per surface, then called by its short name. Never describe one system as part of another.",
+  "Interfaces are the only connections between systems. A new one is added here first, with what it carries and what it never carries."
+ ],
+ "known_inconsistencies": [
+  {
+   "file": "cas-ccps/LICENSE",
+   "found": "CLASSROOM ASSESSMENT SYSTEM",
+   "should_be": "CLASSROOM AGENCY SYSTEM",
+   "note": "Every other use in the repo (28 in 19 files) says Classroom Agency System. Fix the header, then remove this entry."
+  },
+  {
+   "file": "kos-personal/LICENSE",
+   "found": "KNOWLEDGE OPERATING SYSTEM",
+   "should_be": "RTP, or KOS if the license covers the whole repo",
+   "note": "The header predates the rename. Decide what the license covers, then update the header and remove this entry."
+  }
+ ],
+ "pending_renames": "About 100 places in kos-personal's docs and web app still say KOS for RTP (node tools/kos-personal/build-vocabulary.js --scan lists them). Rename them gradually; the scan is the worklist."
+}
