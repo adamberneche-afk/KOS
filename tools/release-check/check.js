@@ -369,6 +369,14 @@ function gateOn(argv, env) {
 
 function run({ argv = [], env = process.env, files, read, log = console.log, allow } = {}) {
   const staged = argv.includes('--staged');
+  // It reads exactly what git tracks; without a checkout it says so (R5).
+  if (!files) {
+    const repo = require('../lib/repo.js');
+    if (!repo.hasGit(ROOT)) {
+      const ok = repo.skipped('release check', log, env);
+      return { code: ok ? 0 : 1, findings: [], history: null, skipped: true };
+    }
+  }
   const tracked = files || (staged ? stagedFiles() : trackedFiles());
   const reader = read || (staged
     ? (f) => git(['show', ':' + f], { stdio: ['ignore', 'pipe', 'ignore'] })
