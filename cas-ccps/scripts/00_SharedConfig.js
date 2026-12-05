@@ -2815,7 +2815,7 @@ function classMinutesFor_(ymd, period, overrides) {
 
 // What the class is doing in each itinerary block (55b's plan modes).
 const ITINERARY_MODES = {
-  warmup:  "✏️ Warm-up",
+  warmup:  "💻 Warm-up", // answered on the Student Dashboard (CAS)
   devices: "💻 Chromebooks out",
   listen:  "🎧 Listening",
   discuss: "💬 Discussion",

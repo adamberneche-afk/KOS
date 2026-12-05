@@ -312,8 +312,9 @@ function lessonNn(code, file, rubrics) {
 // ── The class plan (2026-10-27) ─────────────────────────────────────────────
 // What the lesson doc's itinerary is drafted from: the lesson's own
 // sections, each with its minutes when the lesson gives them and a mode
-// (what the class is doing). 8175 lessons have a Bell Ringer, a Hook, the
-// task and a Checkout Slip; 8177 lessons have timed sections ("B. The Bias
+// (what the class is doing). 8175 lessons have a Bell Ringer, a Hook and the
+// task (their Checkout Slip is left out: nothing collects it, the operator
+// 2026-12-05); 8177 lessons have timed sections ("B. The Bias
 // Bootcamp (15 Minutes)"), some split by day. The warm-up is the Student
 // Dashboard's. Minutes are scaled to the period in Apps Script (00's
 // itineraryFor_); a block with no minutes takes what is left.
@@ -330,13 +331,11 @@ const oneLine = (s) => plain(s).replace(/\s*\n+\s*/g, ' ').replace(/^- /, '').tr
 
 function planLessonNn(text, title, bell) {
   const hook = oneLine(labelled(text, 'The Hook')).replace(/^"|"$/g, '');
-  const checkout = oneLine(labelled(text, 'Checkout Slip')).replace(/^"|"$/g, '');
   const duration = strip((/\*\*Duration:\*\*\s*(.+)$/m.exec(text) || [, ''])[1]);
   const blocks = [{ title: 'Warm-up', minutes: 5, mode: 'warmup', detail: bell, fixed: true }];
   // A hook is talk or something to watch, never the Chromebooks' work.
   if (hook) blocks.push({ title: 'The Hook', minutes: 10, mode: /\b(watch|video|clip|show)\b/i.test(hook) ? 'listen' : 'discuss', detail: hook.slice(0, 400) });
   blocks.push({ title: title, minutes: null, mode: 'devices', detail: 'Self-paced: the assignment, on the Student Dashboard.' });
-  if (checkout) blocks.push({ title: 'Checkout Slip', minutes: 5, mode: 'write', detail: checkout, fixed: true });
   return { duration: duration, days: [{ label: '', blocks: blocks }] };
 }
 

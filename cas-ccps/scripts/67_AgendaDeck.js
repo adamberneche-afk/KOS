@@ -244,7 +244,9 @@ function _agItinerary_(ss, key, dayIndex, planBlocks) {
         const head = t[0];
         const byLabel = {};
         Object.keys(ITINERARY_MODES).forEach(function (k) { byLabel[ITINERARY_MODES[k]] = k; });
-        return t.slice(1).map(function (cells) {
+        byLabel["✏️ Warm-up"] = "warmup"; // the label lesson docs made before 2026-12-05 hold
+        // A Checkout Slip row (docs made before 2026-12-05) is left off: nothing collects it.
+        return t.slice(1).filter(function (cells) { return !/^checkout slip$/i.test(String(cells[0]).trim()); }).map(function (cells) {
           const cols = {};
           for (let c = 2; c < head.length - 1; c++) {
             const label = head[c].replace(/\s*\(\d+\)\s*$/, "");
@@ -253,7 +255,7 @@ function _agItinerary_(ss, key, dayIndex, planBlocks) {
           }
           const mode = byLabel[cells[1]] || "";
           return { title: cells[0], mode: mode, detail: cells[head.length - 1] || "", cols: cols,
-            fixed: mode === "warmup" || /^checkout slip$/i.test(cells[0]) };
+            fixed: mode === "warmup" };
         });
       }
     } catch (e) {
@@ -365,6 +367,13 @@ function _agLessonLabel_(a) {
   const order = typeof LESSON_ORDER !== "undefined" ? (LESSON_ORDER[a.code] || []) : [];
   const i = order.indexOf(a.key);
   return { no: i === -1 ? "" : "L" + String(i + 1).padStart(2, "0"), name: String(a.unitName || "") };
+}
+
+// A block's minutes as the slide shows them: the number, then a smaller
+// "min" so the unit is read from the back of the room; "–" for none.
+function _agMinutesRuns_(m, size) {
+  if (!m) return [{ t: "–", size: size, bold: true, color: AG_GREEN }];
+  return [{ t: String(m), size: size, bold: true, color: AG_GREEN }, { t: " min", size: Math.max(7, size * 0.6), bold: false, color: AG_GREEN }];
 }
 
 // The bell schedule's lines for a day: [{ text, mine }], the course's
@@ -608,7 +617,7 @@ function agendaSlideSpec_(d) {
     text(L.x + 30, y, tw, rowH, paras, { valign: "middle" });
     periods.forEach(function (p, ci) {
       const m = p.minutes[i];
-      text(L.x + L.w - (cols - ci) * colW, y, colW, rowH, [[run(m ? String(m) : "–", baseSize, { bold: true, color: AG_GREEN })]],
+      text(L.x + L.w - (cols - ci) * colW, y, colW, rowH, [_agMinutesRuns_(m, baseSize)],
         { align: "right", valign: "middle" });
     });
   });
@@ -698,7 +707,7 @@ function _agSpecMany_(d) {
 
     // The plan: a row per block; a minutes column per period meeting.
     const periods = (c.periods || []).filter(function (p) { return p.minutes && p.minutes.some(function (m) { return m; }); });
-    const colW = 42, cols = periods.length;
+    const colW = 58, cols = periods.length; // room for "35 min" on one line
     const headY = top + 64;
     text(x, headY, cw - cols * colW, 22, [[run("Today's plan", 11, { bold: true, color: AG_GREEN })]], { valign: "middle" });
     periods.forEach(function (p, pi) {
@@ -722,7 +731,7 @@ function _agSpecMany_(d) {
       text(x + 22, y, tw, rowH, [[run(_agClip_([r.title], size * 1.08, tw, room)[0] || r.title, size, { bold: true })]], { valign: "middle" });
       periods.forEach(function (p, pi) {
         const m = p.minutes[i];
-        text(x + cw - (cols - pi) * colW, y, colW, rowH, [[run(m ? String(m) : "–", base, { bold: true, color: AG_GREEN })]],
+        text(x + cw - (cols - pi) * colW, y, colW, rowH, [_agMinutesRuns_(m, base)],
           { align: "right", valign: "middle" });
       });
     });

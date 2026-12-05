@@ -14,16 +14,17 @@ const load = () => loadGasFiles([S('00_SharedConfig.js'), S('00c_CentralLedgerSh
   ['bellScheduleFor_', 'classMinutesFor_', 'bellBlockOf_', 'itineraryFor_', 'bellScheduleDays_', 'LESSON_ASSIGNMENTS', 'ITINERARY_MODES']).exported;
 const sum = (blocks) => blocks.reduce((n, b) => n + b.minutes, 0);
 
-test('8175: warm-up, the Hook, the task with no minutes (it takes the rest), the Checkout Slip', () => {
+test('8175: warm-up, the Hook, the task with no minutes (it takes the rest); no Checkout Slip (nothing collects it)', () => {
   const { LESSON_ASSIGNMENTS } = load();
   const p = LESSON_ASSIGNMENTS['8175-L06'].plan;
   assert.equal(p.duration, '1 Class Period');
   const b = p.days[0].blocks;
   assert.deepEqual(b.map((x) => [x.title, x.minutes, x.mode]), [
     ['Warm-up', 5, 'warmup'], ['The Hook', 10, 'listen'],
-    ['Skill Development Plan (The "Soft Skills" Gap)', null, 'devices'], ['Checkout Slip', 5, 'write']]);
+    ['Skill Development Plan (The "Soft Skills" Gap)', null, 'devices']]);
   assert.match(b[0].detail, /^What is a 'soft skill'\?/, 'the Bell Ringer is the warm-up');
-  assert.match(b[3].detail, /bad habit/);
+  Object.values(LESSON_ASSIGNMENTS).forEach((a) => a.plan.days.forEach((d) =>
+    assert.ok(!d.blocks.some((x) => /checkout slip/i.test(x.title)), a.key + ' has no Checkout Slip')));
 });
 
 test('8177: the timed sections in order, a bulleted plan, and a lesson split by day', () => {
@@ -72,8 +73,8 @@ test('an itinerary fits the period exactly: fixed blocks kept, the open block ta
   const { itineraryFor_, LESSON_ASSIGNMENTS } = load();
   const l06 = LESSON_ASSIGNMENTS['8175-L06'].plan.days[0].blocks;
   const b45 = itineraryFor_(l06, 45);
-  assert.deepEqual(b45.map((b) => b.minutes), [5, 10, 25, 5]);
-  assert.deepEqual(itineraryFor_(l06, 100).map((b) => b.minutes), [5, 10, 80, 5]);
+  assert.deepEqual(b45.map((b) => b.minutes), [5, 10, 30]);
+  assert.deepEqual(itineraryFor_(l06, 100).map((b) => b.minutes), [5, 10, 85]);
   assert.equal(l06[2].minutes, null, 'the plan itself is not changed');
   const mr = LESSON_ASSIGNMENTS['8177-market-research-survey-design'].plan.days[0].blocks;
   const a100 = itineraryFor_(mr, 100);

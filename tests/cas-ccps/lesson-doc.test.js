@@ -76,7 +76,7 @@ test('the lesson doc: the plan, an itinerary with A and B minutes for the course
   const head = table.rows[0].cells.map((c) => c.getText());
   assert.deepEqual(head, ['Block', 'Mode', '1st A (50)', '1st B (45)', '3rd A (100)', '3rd B (95)', 'What happens']);
   const task = table.rows[3].cells.map((c) => c.getText());
-  assert.deepEqual(task.slice(1, 6), ['💻 Chromebooks out', '30', '25', '80', '75']);
+  assert.deepEqual(task.slice(1, 6), ['💻 Chromebooks out', '35', '30', '85', '80']);
   // Each day: Oct 26 (A) and Oct 28 (B); Oct 27 is off; Oct 29 is the next lesson.
   assert.match(text, /Mon Oct 26 · Schedule A · period 1, 3-Even/);
   assert.match(text, /Wed Oct 28 · Schedule B · period 1, 3-Even/);

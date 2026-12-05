@@ -128,7 +128,7 @@ test('one deck a year, one slide a day: the plan with each period\'s minutes fro
   assert.match(t, /^Day 2 of 2 · last day$/m, 'Oct 26 and 28 (27 is off); L07 starts the 29th');
   assert.match(t, /^P1\nP3-Even$/m, 'a minutes column per period meeting');
   assert.match(t, /Skill Development Plan \(The "Soft Skills" Gap\)/);
-  assert.match(t, /^25\n75$/m, 'the doc\'s 1st B and 3rd B columns for the task');
+  assert.match(t, /^30 min\n80 min$/m, 'the doc\'s 1st B and 3rd B columns for the task, each with its unit');
   assert.match(t, /1st {2}8:30–9:15 {2}· P1/);
   assert.match(t, /CM\/HR 9:20–9:45\n2nd/, 'in the day\'s order');
   assert.match(t, /Lunch waves: A 11:30/, 'the 3rd block meets');
@@ -161,7 +161,7 @@ test('a new day goes on top of the same deck; remaking a day replaces its slide 
   assert.equal(again.created, false);
   assert.equal(deck.slides.length, 2, 'replaced, not added');
   assert.match(deck.slides[0].text(), /Wednesday/, 'in the same place');
-  assert.match(deck.slides[0].text(), /^20\n/m, 'the doc\'s edit carries in');
+  assert.match(deck.slides[0].text(), /^20 min\n/m, 'the doc\'s edit carries in');
   assert.match(deck.slides[0].notes.asString(), /YOUR NOTES \(kept when this slide is remade\):\nThe task ran 10 minutes long\.$/);
   assert.equal(ss.getSheetByName('AgendaDecks').getLastRow(), 3, 'one row per day');
 });
@@ -178,7 +178,7 @@ test('announcements and what\'s due: by date range and course; the plan fitted w
   const t = yearDeck(decks).slides[0].text();
   assert.match(t, /Monday, October 26/);
   assert.match(t, /^Schedule A$/m);
-  assert.match(t, /^30\n80$/m, 'the plan fitted to period 1 and 3-Even on A');
+  assert.match(t, /^35 min\n85 min$/m, 'the plan fitted to period 1 and 3-Even on A (no Checkout Slip: the task takes its 5)');
   assert.match(t, /• L06 SKILL DEVELOPMENT PLAN.* is due Wed, Oct 28, 11:59 p\.m\./, 'the school day before L07 starts');
   assert.match(t, /• Spirit week: wear green Friday\./);
   assert.match(t, /• Only on the 26th\./);
@@ -330,4 +330,24 @@ test('both courses on the same slide: a column each, the bell marking each cours
   assert.equal(again.created, false, 'the same day\'s slide');
   assert.equal(deck.slides.length, 1);
   assert.match(exported.makeAgendaDeck_('8177', '2026-10-28').error, /No 8177 period meets on 2026-10-28/, 'period 4 meets odd days');
+});
+
+// 2026-12-05: a lesson doc made before the change still reads right: its
+// "✏️ Warm-up" mode is the warm-up (shown with CAS's 💻, its 5 minutes
+// kept), and its Checkout Slip row is left off the slide.
+test('an older lesson doc: the old warm-up label still reads as the warm-up; its Checkout Slip row is left off', () => {
+  const { exported, sandbox, decks } = load();
+  const doc = exported.makeOrRefreshLessonDoc_('8175-L06', { today: new sandbox.Date('2026-10-26T12:00:00Z') });
+  const table = sandbox.DocumentApp.openById(doc.docId).getBody().paragraphs.find((p) => p.getNumRows && p.getNumRows() > 0);
+  table.rows[1].cells[1].paragraphs[0].text = '✏️ Warm-up';
+  const width = table.rows[0].cells.length;
+  const old = table.appendTableRow();
+  old.appendTableCell('Checkout Slip');
+  old.appendTableCell('✏️ Writing');
+  for (let c = 2; c < width - 1; c++) old.appendTableCell('5');
+  old.appendTableCell('Which era was hardest?');
+  exported.makeAgendaDeck_('8175', '2026-10-28');
+  const t = yearDeck(decks).slides[0].text();
+  assert.match(t, /💻\nWarm-up\n5 min\n5 min/, 'the warm-up, with CAS\'s icon and its 5 minutes');
+  assert.doesNotMatch(t, /Checkout/);
 });
