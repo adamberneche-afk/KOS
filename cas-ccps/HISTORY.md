@@ -2885,3 +2885,10 @@ Measured first: 52 had 8 position reads left (the design counted 35),
 ClassSchedule is also read by position in 24, 28, 51 and 66, and its headers
 are written in both 23 and 28; those are the next files.
 
+## Columns by header name: the lesson doc's class periods, 2026-12-05
+
+B.6's second file. `_ldocCoursePeriods_` (66), which the lesson doc and the
+agenda slide (67) use to find a course's periods, read ClassSchedule by
+position; it now reads it through `hdrMap_`, so `00g` joins the Teacher
+Dashboard project. A blank or missing `active` still means active.
+
