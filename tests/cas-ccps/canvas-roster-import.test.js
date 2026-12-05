@@ -22,10 +22,10 @@ const { loadGasFiles, FakeDriveFolder } = require('../harness/gas-sandbox');
 
 const S = (f) => path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', f);
 const FILES = ['00_SharedConfig.js', '00c_CentralLedgerShared.js', '00d_TeacherDashboardShared.js', '00e_StudentDashboardShared.js', '29_StudentContextAggregator.js', '02_Form1_IntakeAndWorkspaceGenerator.js',
-  '03_QueueBridge.js', '51_CourseYearBuilder.js', '52_CanvasRosterImport.js', '54_StudentAssignments.js',
+  '03_QueueBridge.js', '51_CourseYearBuilder.js', '52_CanvasRosterImport.js', '54_StudentAssignments.js', '55_LessonSchedule.js',
   '55b_LessonAssignmentData.js', '68_LessonParts.js', '63_DocHeader.js'].map(S);
 const EXPOSE = ['previewRosterEnrollment', 'applyRosterEnrollment', 'prepareRosterSections', '_criParseGradebook_',
-  'repairRosterDuplicates_', 'enrollCanvasRoster_'];
+  'repairRosterDuplicates_', 'enrollCanvasRoster_', 'enrollLateJoiner_'];
 const TEACHER = 'owner.teacher@ccpsnet.net';
 
 function csvFile(id, name, csv, minute) {
@@ -80,6 +80,12 @@ function setup(opts) {
   const row2 = row.slice();
   row2[0] = 'CFG-2'; row2[14] = '8177 Sports Entertainment and Event Management';
   tm.appendRow(row2);
+  // An earlier 8175 lesson, LIVE, by its lesson Config ID (the late-joiner helper's).
+  if (opts.lateLesson) {
+    const row4 = row.slice();
+    row4[0] = 'CAS-8175-L11';
+    tm.appendRow(row4);
+  }
   // A LIVE row with no CourseName.
   const row3 = row.slice();
   row3[0] = 'CFG-X'; row3[14] = '';
@@ -475,4 +481,36 @@ test('enrollCanvasRoster_: deferShare reaches intake, a past deadline stops befo
   assert.equal(r.enrolled, 2);
   assert.ok(calls.every((c) => c.deferShare === true));
   assert.ok(!logs.some((l) => /@ccpsnet\.net|SIS Login ID/.test(l)), logs.join('\n'));
+});
+
+// U4 (SPRINTS_2027-01 5.16): one late joiner into one earlier lesson.
+test('onlyAccounts enrolls just the named student; everyone else without a workspace is left alone', () => {
+  const { exported, calls } = setup({ sectionMap: MAPPED });
+  const r = exported.enrollCanvasRoster_({ apply: true, assignmentConfigId: 'CFG-1', onlyAccounts: ['2345678@ccpsnet.net'], quiet: true });
+  assert.equal(r.enrolled, 1);
+  assert.deepEqual(calls.map((c) => c.googleId), ['2345678@ccpsnet.net']);
+  assert.deepEqual(r.notInCanvas, [], 'not a whole-course run, so no "left the course" list');
+});
+
+test('the late-joiner helper: a lesson key and an account, preview then apply; a second run has nothing to do', () => {
+  const { exported, calls } = setup({ sectionMap: MAPPED, lateLesson: true });
+  const preview = exported.enrollLateJoiner_('8175-L11', ' 2345678@CCPSNET.NET ', false);
+  assert.equal(preview.ok, true);
+  assert.match(preview.message, /2345678@ccpsnet\.net would be enrolled in 8175-L11 \(CAS-8175-L11\), period 3/);
+  assert.equal(calls.length, 0, 'a preview enrolls no one');
+  const done = exported.enrollLateJoiner_('8175-L11', '2345678@ccpsnet.net', true);
+  assert.equal(done.ok, true);
+  assert.deepEqual(calls.map((c) => [c.googleId, c.unitConfigId]), [['2345678@ccpsnet.net', 'CAS-8175-L11']]);
+  const again = exported.enrollLateJoiner_('8175-L11', '2345678@ccpsnet.net', false);
+  assert.equal(again.ok, false);
+  assert.match(again.message, /already has a workspace for this lesson; nothing to do/);
+});
+
+test('the late-joiner helper says why it can\'t: another course, not in an export, no such LIVE lesson, nothing typed', () => {
+  const { exported, calls } = setup({ sectionMap: MAPPED, lateLesson: true });
+  assert.match(exported.enrollLateJoiner_('8175-L11', '3456789@ccpsnet.net', false).message, /is in another course's section/);
+  assert.match(exported.enrollLateJoiner_('8175-L11', '9999999@ccpsnet.net', false).message, /not in any Canvas gradebook export/);
+  assert.match(exported.enrollLateJoiner_('8175-L99', '2345678@ccpsnet.net', false).message, /No LIVE assignment has Config ID CAS-8175-L99/);
+  assert.match(exported.enrollLateJoiner_('', '', false).message, /Give the lesson/);
+  assert.equal(calls.length, 0);
 });

@@ -55,6 +55,48 @@ const CRI_SECTION_MAP_TAB = "CanvasSectionMap";
 const CRI_PERIOD_OVERRIDE_TAB = "PeriodOverride";
 const CRI_TIME_BUDGET_MS = 5 * 60 * 1000;
 
+// One late joiner into one earlier lesson (U4, SPRINTS_2027-01 5.16): the
+// lesson by its key ("8175-L11"), the student by account; a preview, then
+// the same enrollment the roster import does, for that student only. No
+// Script Property is read or written. { ok, message }: ok when the student
+// would be (or was) enrolled.
+const CRI_LATE_REASONS = {
+  ALREADY_ENROLLED: "already has a workspace for this lesson",
+  OTHER_COURSE: "is in another course's section",
+  SECTION_NOT_MAPPED: "is in a Canvas section with no period in CanvasSectionMap",
+  INVALID_ACCOUNT: "is not a student account",
+  UNRECORDED_WORKSPACE: "has a workspace from before assignments were recorded (run previewRosterRepair() first)",
+};
+function enrollLateJoiner_(lessonKey, account, apply) {
+  const key = String(lessonKey || "").trim();
+  const acct = String(account || "").trim().toLowerCase();
+  if (!key || !acct) return { ok: false, message: "Give the lesson (for example 8175-L11) and the student's account." };
+  const configId = lessonConfigId_(key);
+  const r = enrollCanvasRoster_({ apply: apply === true, assignmentConfigId: configId, onlyAccounts: [acct], quiet: true });
+  if (!r.files) return { ok: false, message: r.message }; // no Config ID, no LIVE assignment, no export
+  if (r.failed.length) return { ok: false, message: acct + " could not be enrolled in " + key + " (" + r.failed[0].reason + ")." };
+  if (r.enrolled) return { ok: true, message: "Enrolled " + acct + " in " + key + " (" + configId + ")." };
+  if (r.planned.length) return { ok: true, message: acct + " would be enrolled in " + key + " (" + configId + "), period " + r.planned[0].period + "." };
+  const skip = r.skipped[0];
+  return { ok: false, message: skip ? acct + " " + (CRI_LATE_REASONS[skip.reason] || skip.reason) + "; nothing to do."
+    : acct + " is not in any Canvas gradebook export. Export the course's gradebook again, then retry." };
+}
+
+// ⚙️ Admin Controls › Enroll a Student in an Earlier Lesson (10's menu).
+function enrollStudentInEarlierLesson() {
+  const ui = SpreadsheetApp.getUi();
+  const title = "Enroll a Student in an Earlier Lesson";
+  const ask = (q) => { const r = ui.prompt(title, q, ui.ButtonSet.OK_CANCEL); return r.getSelectedButton() === ui.Button.OK ? r.getResponseText() : null; };
+  const key = ask("The lesson, as in LessonSchedule (for example 8175-L11):");
+  if (key === null) return;
+  const account = ask("The student's school Google account:");
+  if (account === null) return;
+  const preview = enrollLateJoiner_(key, account, false);
+  if (!preview.ok) { ui.alert(title, preview.message, ui.ButtonSet.OK); return; }
+  if (ui.alert(title, preview.message + "\n\nEnroll now?", ui.ButtonSet.YES_NO) !== ui.Button.YES) return;
+  ui.alert(title, enrollLateJoiner_(key, account, true).message, ui.ButtonSet.OK);
+}
+
 function previewRosterEnrollment(assignmentConfigId) {
   return enrollCanvasRoster_({ apply: false, assignmentConfigId: assignmentConfigId });
 }
@@ -222,11 +264,16 @@ function enrollCanvasRoster_(opts) {
       if (!assignment) unrecorded[account] = true;
     });
   }
-  result.notInCanvas = Object.keys(inTerm).filter(a => !seenAccounts[a]);
+  // onlyAccounts (U4, 5.16): just these students; everyone else is left
+  // alone even if they also lack a workspace for this assignment.
+  const only = Array.isArray(opts.onlyAccounts)
+    ? opts.onlyAccounts.map(a => String(a || "").trim().toLowerCase()).filter(Boolean) : null;
+  result.notInCanvas = only ? [] : Object.keys(inTerm).filter(a => !seenAccounts[a]);
 
   const unmapped = {};
   let timedOut = false;
   for (const s of roster) {
+    if (only && only.indexOf(s.account) === -1) continue;
     const row = { account: s.account || "(blank)", section: s.section };
     if (!s.account || !_studentIdPattern_().test(s.account)) {
       result.skipped.push(Object.assign(row, { reason: "INVALID_ACCOUNT", sisLogin: s.sisLogin }));

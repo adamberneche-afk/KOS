@@ -21,6 +21,7 @@ function onOpen() {
     .addItem("📈 View Term Summary",                  "viewTermSummary")
     .addSeparator()
     .addItem("📧 Re-Send Student Document Link",      "resendStudentDocLink")
+    .addItem("➕ Enroll a Student in an Earlier Lesson", "enrollStudentInEarlierLesson")
     .addItem("✅ Manually Mark Student Compliant",    "manuallyMarkCompliant")
     .addSeparator()
     // Say/Do Ledger cas-ccps Extension 3 — exportScrDecisionLogForAudit()

@@ -2795,3 +2795,16 @@ by row number and reason; the teacher's announcements come first, then at
 most two due lines ("+N more due" for the rest); and what doesn't fit
 becomes "+N more" on the slide, listed in full in the speaker notes. The
 renderer marks its sample due lines SAMPLE and prints what it hid.
+
+## One late joiner into one earlier lesson, 2026-12-05
+
+SPRINTS_2027-01's 5.16 (Resilience U4). A student who joined after a lesson
+was scheduled got its workspace only by setting `ROSTER_CONFIG_ID` and
+running the whole roster import from the editor, which enrolled every other
+student without one too. ⚙️ Admin Controls › Enroll a Student in an Earlier
+Lesson asks for the lesson (its key, as in LessonSchedule) and the student's
+account, shows what it would do, and enrolls on yes: 52's enrollment with a
+new `onlyAccounts` limit, so nobody else changes. A student who already has
+the workspace, sits in another course's section, or isn't in a Canvas
+export is told so and nothing happens. No Script Property is read or
+written.
