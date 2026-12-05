@@ -29,7 +29,9 @@ into its Calibration Silo, and routes the file. A malformed or judged-
 invalid output at any point bounces back to an earlier stage (the
 "Bounce-Back Mechanism"); 3 consecutive bounces on the same file escalates
 to `CRITICAL_FAILURE` and fires a Chat alert (Fail Loud Protocol) instead
-of retrying forever.
+of retrying forever. With `REGISTRAR_RETRY_FEEDBACK` set to `true`
+(off by default), a re-released row's input says why its last attempt was
+rejected ("PREVIOUS ATTEMPT REJECTED (code): detail", after the source).
 
 **The Apollo Kill-Switch.** If Stage 1 sets
 `intervention_triage.human_intervention_required: true`, the pipeline
