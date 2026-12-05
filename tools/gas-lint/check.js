@@ -1891,6 +1891,86 @@ function checkOwnerGuardKinds() {
 }
 
 // -----------------------------------------------------------------------
+// raw-sheet-date (an error; SPRINTS_2027-01 B.10, Loud Checks A1).
+//
+// new Date(<cell>) reads a sheet cell as a date. Right when the cell holds a
+// Date (a script, a Google Form or the sheet wrote it); wrong, silently,
+// when a Studio flow or a person wrote text such as "October 20, 2026 at
+// 3:29 AM EDT": NaN, read as a zero-minute wait or no date at all. Those
+// are read with sheetTimestampMs_ (shared/sheet-timestamp). Every
+// remaining single-argument new Date(x[...]) in a deployed file is listed
+// in raw-sheet-date-allow.json with who writes the cell; a new one, or one
+// more of a listed one, fails, and so does an entry that no longer matches.
+// -----------------------------------------------------------------------
+const RAW_SHEET_DATE_ALLOW = require('./raw-sheet-date-allow.json');
+
+// [{ expr, line }]: each single-argument new Date(<identifier>[...]...) in
+// stripped source; the argument with its spaces removed.
+function findRawSheetDates(stripped) {
+  const out = [];
+  const re = /new Date\(/g;
+  let m;
+  while ((m = re.exec(stripped))) {
+    let i = m.index + m[0].length, depth = 1, topComma = false;
+    const start = i;
+    for (; i < stripped.length && depth; i++) {
+      const c = stripped[i];
+      if (c === '(' || c === '[' || c === '{') depth++;
+      else if (c === ')' || c === ']' || c === '}') depth--;
+      else if (c === ',' && depth === 1) topComma = true;
+    }
+    const arg = stripped.slice(start, i - 1).replace(/\s+/g, '');
+    if (topComma || !/^[A-Za-z_$][\w$]*(\[[^[\]]+\])+$/.test(arg)) continue;
+    out.push({ expr: arg, line: stripped.slice(0, m.index).split('\n').length });
+  }
+  return out;
+}
+
+// { unlisted: [{ file, expr, line, found, allowed }], stale: [{ file, expr, found, allowed }] }.
+function evaluateRawSheetDates(files, allow) {
+  const unlisted = [], stale = [];
+  const seenFiles = new Set();
+  for (const f of files) {
+    seenFiles.add(f.path);
+    const listed = allow[f.path] || {};
+    const byExpr = {};
+    findRawSheetDates(f.stripped).forEach((h) => { (byExpr[h.expr] = byExpr[h.expr] || []).push(h.line); });
+    for (const [expr, lines] of Object.entries(byExpr)) {
+      const allowed = listed[expr] ? listed[expr].count : 0;
+      if (lines.length > allowed) unlisted.push({ file: f.path, expr, line: lines[0], found: lines.length, allowed });
+    }
+    for (const [expr, e] of Object.entries(listed)) {
+      const found = (byExpr[expr] || []).length;
+      if (found < e.count) stale.push({ file: f.path, expr, found, allowed: e.count });
+    }
+  }
+  for (const [file, listed] of Object.entries(allow)) {
+    if (file.startsWith('_') || seenFiles.has(file)) continue;
+    for (const [expr, e] of Object.entries(listed)) stale.push({ file, expr, found: 0, allowed: e.count });
+  }
+  return { unlisted, stale };
+}
+
+function checkRawSheetDates() {
+  const paths = new Set();
+  for (const [name, def] of Object.entries(PROJECT_MAP)) {
+    if (name.startsWith('_')) continue;
+    (def.files || []).filter((f) => /\.(js|gs)$/.test(f) && exists(f)).forEach((f) => paths.add(f));
+  }
+  const files = [...paths].sort().map((f) => ({ path: f, stripped: stripCommentsAndStrings(readFile(f)) }));
+  const { unlisted, stale } = evaluateRawSheetDates(files, RAW_SHEET_DATE_ALLOW);
+  for (const u of unlisted) {
+    err('raw-sheet-date', `${u.file}:${u.line} — new Date(${u.expr}) reads a sheet cell as a date (${u.found} here, ` +
+      `${u.allowed} listed). If a Studio flow or a person writes that cell, read it with sheetTimestampMs_(); if a ` +
+      `script or a form writes it (a Date), list it in tools/gas-lint/raw-sheet-date-allow.json with who writes it.`, u.file);
+  }
+  for (const s of stale) {
+    err('raw-sheet-date', `tools/gas-lint/raw-sheet-date-allow.json lists new Date(${s.expr}) ${s.allowed} time(s) in ` +
+      `${s.file}, which has ${s.found}: lower or remove the entry.`, 'tools/gas-lint/raw-sheet-date-allow.json');
+  }
+}
+
+// -----------------------------------------------------------------------
 // Check N — bounded-loop convention (an error).
 //
 // A `while (x.hasNext())` loop over a Drive/Docs/Sheets iterator
@@ -2421,6 +2501,8 @@ module.exports = {
   evaluateWebAppAuthForProject,
   evaluatePublicFunctionGates,
   evaluateOwnerGuardKinds,
+  findRawSheetDates,
+  evaluateRawSheetDates,
   OWNER_GATE_RE,
   findMissingOAuthScopes,
   findUnusedOAuthScopes,
@@ -2460,6 +2542,7 @@ checkPlausibilityGateDrift();
 checkWebAppAuthChecks();
 checkWebAppPublicFunctions();
 checkOwnerGuardKinds();
+checkRawSheetDates();
 checkBoundedLoopConvention();
 checkSameProjectTypeofGuards();
 checkStaleFileRefs();
