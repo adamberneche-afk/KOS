@@ -23,6 +23,7 @@ is to run the same command without it, then commit what changed.
 | [`archive/`](./archive/) | the archive's catalog, indexes and search | CI (`build.js --check`) | `node tools/archive/build.js`; file a doc with `file.js`, find one with `search.js` |
 | [`student-data-scan/`](./student-data-scan/) | finds student data, says where but not what | CI, inside the release check; locally for `--roster`, `--history` | `node tools/student-data-scan/check.js` (`--roster` locally) |
 | [`release-check/`](./release-check/) | what must not ship: Drive IDs, exports, LICENSE, secrets, student data | CI | `node tools/release-check/check.js`; allow a finding in `release-check/allow.json` |
+| [`data-axioms/`](./data-axioms/) | the bell schedules, early-release dates and lesson data agree with themselves (S1–S6) | CI | `node tools/data-axioms/check.js` (`--report` never fails) |
 | [`clasp-sync/`](./clasp-sync/) | bridges cas-ccps to clasp | CI (`sync.js`), the operator (`run.js`) | `node tools/clasp-sync/sync.js` builds; `node run.js --latest` deploys; `node run.js --init` starts an install ([`INSTALLS.md`](./clasp-sync/INSTALLS.md)) |
 | [`coverage-gaps/`](./coverage-gaps/) | scheduled functions with zero test coverage | CI, after the tests | `node tools/coverage-gaps/check.js` (a test for the handler it names) |
 | [`html-lint/`](./html-lint/check.js) | inline `<script>` syntax check | CI | `node tools/html-lint/check.js leader-hub/student-leader-hub.html` |
@@ -209,8 +210,7 @@ Dashboard's web-app URL by hash, the curriculum CSVs and Canvas cartridges
 by path) is named with why in `tools/release-check/allow.json`; Drive IDs
 never. The first audit is [`meta/RELEASE_AUDIT_2026-11-08.md`](../meta/RELEASE_AUDIT_2026-11-08.md);
 a pre-commit hook (`tools/release-check/pre-commit`, installed by hand)
-checks staged files. Tested in `tests/tools/release-check.test.js`. See
-[`tools/release-check/README.md`](./release-check/README.md).
+checks staged files. Tested in `tests/tools/release-check.test.js`. See [`tools/release-check/README.md`](./release-check/README.md).
 
 ## [`tools/archive/`](./archive/) — the archive's catalog, indexes and search
 
