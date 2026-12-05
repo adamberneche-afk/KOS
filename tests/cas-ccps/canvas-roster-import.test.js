@@ -244,13 +244,13 @@ test('an unknown or not-LIVE Config ID enrolls no one', () => {
   const r = exported.applyRosterEnrollment('NOPE');
   assert.match(r.message, /No LIVE assignment has Config ID NOPE/);
   assert.equal(calls.length, 0);
-  assert.match(exported.previewRosterEnrollment('').message, /Set the ROSTER_CONFIG_ID Script Property/);
+  assert.match(exported.previewRosterEnrollment('').message, /Set ROSTER_CONFIG_ID \(a Script Property, or a row of the Ledger's _CONFIG tab\)/);
 });
 
 test('run from the editor with no argument, the Config ID comes from ROSTER_CONFIG_ID', () => {
   const { exported, sandbox, calls } = setup({ sectionMap: MAPPED });
   const props = sandbox.PropertiesService.getScriptProperties();
-  assert.match(exported.previewRosterEnrollment().message, /Set the ROSTER_CONFIG_ID Script Property/);
+  assert.match(exported.previewRosterEnrollment().message, /Set ROSTER_CONFIG_ID \(a Script Property, or a row of the Ledger's _CONFIG tab\)/);
 
   props.setProperty('ROSTER_CONFIG_ID', ' CFG-1 ');
   assert.match(exported.previewRosterEnrollment().message, /^DRY RUN: 2 student\(s\) would be enrolled in .*\(CFG-1\)/);

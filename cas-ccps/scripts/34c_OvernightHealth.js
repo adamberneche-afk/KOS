@@ -541,6 +541,12 @@ function _onSetupChecks_(props, ss, now) {
     }
   });
 
+  // _CONFIG rows no code reads (87, 2026-12-05): a typo did nothing silently.
+  run("_CONFIG rows", function () {
+    const n = configTabReport_(ss).ignored.length;
+    if (n) problems.push("_CONFIG: " + n + " row(s) that no code reads (a typo, or a key not supported there). Run checkConfigTab() to name them");
+  });
+
   // 29's and 30's weekly runs (2026-10-27): their installers were hidden
   // from the Run dropdown, so neither had run and nothing said so.
   run("Weekly runs", function () {
