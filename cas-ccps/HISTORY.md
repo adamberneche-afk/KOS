@@ -2892,3 +2892,14 @@ agenda slide (67) use to find a course's periods, read ClassSchedule by
 position; it now reads it through `hdrMap_`, so `00g` joins the Teacher
 Dashboard project. A blank or missing `active` still means active.
 
+## Columns by header name: ClassSchedule's last readers, 2026-12-05
+
+B.6's third PR. The warm-up queue builder (`getPeriodsForDay_`, 24), the
+off-day retirement (24) and the year builder's teacher list (51) read
+ClassSchedule through 24's position constants (`CS_*`); they now share
+`classScheduleCols_` (24), which reads the header row through `hdrMap_`, and
+the constants are gone. Every ClassSchedule reader in the Central Ledger and
+the Teacher Dashboard now reads by name. 28's setup still writes its rows by
+position, into the tab `ensureTab_` has just given its five headers, and
+those headers are still listed in both 23 and 28.
+
