@@ -191,7 +191,7 @@
    {
     "claim": "Scores are decided by the teacher; ratings are confirmed or overridden by the teacher",
     "files": [
-     "cas-ccps/README.md",
+     "cas-ccps/docs/STUDENT_DATA_ACCESS_POLICY.md",
      "cas-ccps/scripts/30_SCRSuggestionEngine.js"
     ],
     "proof": [
@@ -200,7 +200,7 @@
       "pattern": "SUGGESTED_RATING"
      },
      {
-      "file": "cas-ccps/README.md",
+      "file": "cas-ccps/docs/STUDENT_DATA_ACCESS_POLICY.md",
       "pattern": "decided by"
      }
     ]
@@ -233,11 +233,11 @@
    {
     "claim": "Students see the teacher-confirmed rating, with CAS evidence shown separately",
     "files": [
-     "cas-ccps/README.md"
+     "cas-ccps/docs/STUDENT_DATA_ACCESS_POLICY.md"
     ],
     "proof": [
      {
-      "file": "cas-ccps/README.md",
+      "file": "cas-ccps/docs/STUDENT_DATA_ACCESS_POLICY.md",
       "pattern": "lighter"
      }
     ]

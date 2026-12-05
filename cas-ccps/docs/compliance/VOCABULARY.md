@@ -67,10 +67,10 @@ Each has files that support it and a proof the test re-checks.
 | CAS runs inside the district's Google Workspace | `meta/FLOW_DOCTRINE.md`, `cas-ccps/docs/FERPA_DATA_MAP.md` |
 | Google's services (Gemini through Workspace Studio, and Google Translate for home-language reports) process the AI parts | `cas-ccps/docs/FERPA_DATA_MAP.md`, `cas-ccps/scripts/85_HomeLanguage.js` |
 | No other AI vendor processes student work and there is no API key; the one link to another AI service is a counts-only attention summary that the teacher's own Claude Project reads | `meta/FLOW_DOCTRINE.md`, `cas-ccps/docs/FERPA_DATA_MAP.md` |
-| Scores are decided by the teacher; ratings are confirmed or overridden by the teacher | `cas-ccps/README.md`, `cas-ccps/scripts/30_SCRSuggestionEngine.js` |
+| Scores are decided by the teacher; ratings are confirmed or overridden by the teacher | `cas-ccps/docs/STUDENT_DATA_ACCESS_POLICY.md`, `cas-ccps/scripts/30_SCRSuggestionEngine.js` |
 | Phone alerts sent outside the domain carry fixed wording and a count, never a student, sender, course or message detail | `cas-ccps/docs/FERPA_DATA_MAP.md`, `cas-ccps/scripts/86_MorningCheck.js` |
 | Weekly parent reports are built from teacher-confirmed decisions only and sent by the teacher | `cas-ccps/scripts/36_WeeklyParentReport.js` |
-| Students see the teacher-confirmed rating, with CAS evidence shown separately | `cas-ccps/README.md` |
+| Students see the teacher-confirmed rating, with CAS evidence shown separately | `cas-ccps/docs/STUDENT_DATA_ACCESS_POLICY.md` |
 
 ## Pending: do not say until confirmed
 

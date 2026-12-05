@@ -25,6 +25,18 @@ Turn-In Form on 2026-10-10 — students turn in on Canvas) together with
 Ledger finding #5) — these two are the canonical pair now, not the archived
 PDF.
 
+## Where to start
+
+| To | Read |
+|---|---|
+| Install CAS on a new account | [`docs/SETUP_GUIDE.md`](./docs/SETUP_GUIDE.md), with its generated [reference](./docs/SETUP_GUIDE_REFERENCE.md) |
+| Push the code live | `node tools/clasp-sync/run.js --latest` ([`tools/clasp-sync/`](../tools/clasp-sync/README.md)) |
+| Find a script | [`docs/SCRIPT_INDEX.md`](./docs/SCRIPT_INDEX.md) (every file, its projects, its purpose) |
+| Understand a feature | [`docs/features/`](./docs/features/), one file each (table below) |
+| Check what student data goes where | [`docs/STUDENT_DATA_ACCESS_POLICY.md`](./docs/STUDENT_DATA_ACCESS_POLICY.md), [`docs/FERPA_DATA_MAP.md`](./docs/FERPA_DATA_MAP.md) |
+| Know why something is the way it is | [`HISTORY.md`](./HISTORY.md) |
+| See what is still open | [`docs/KNOWN_GAPS.md`](./docs/KNOWN_GAPS.md) |
+
 ---
 
 ## Process history
@@ -62,51 +74,9 @@ retrieved from that branch by path.
 
 ## Student data access policy
 
-Set by the operator on 2026-09-28:
-
-1. Student data is visible only to the student and their teachers, and only
-   during the current school year.
-2. Only the student can edit, and only before submission.
-3. Only the teacher who assigned the work can grade it and give feedback.
-
-How the code enforces it:
-
-| Where | What it does |
-|---|---|
-| Intake (`02`) | The assigning teacher is the owner of the matrix the assignment came from (MatrixRegistry), not the form's student-typed "Teacher Email". The doc is shared with its student (edit) and that teacher (comment) only. It no longer goes into a class folder every classmate could view. |
-| Share notices and CAS mail (`02`, `04`, `00`; plan L7, 2026-11-08) | Each student doc, form copy and snapshot doc is made by the script's account and shared with the assigning teacher; DriveApp emails everyone it adds, so a rolled-out lesson put a "shared with you" notice per doc in the teacher's inbox (about 110 on 11-02). The teacher's share (and the teacher's commenter share when a doc locks, `04`) now goes through `shareWithoutEmail_()` (`02`): the Drive advanced service (v3, already in the Central Ledger's manifest) with `sendNotificationEmail: false`, or DriveApp, with its email, when the service is off or the call fails. A student's share is unchanged and still emails. Every `MailApp.sendEmail` in `scripts/` sends `casMail_(...)` (`00`): the same recipient, subject and body, the subject starting `[CAS] ` and the sender named CAS, so one Gmail filter (`subject:"[CAS]"`) catches all CAS system mail. `gmail-noise.test.js`. |
-| Submission (`04`, `25`) | With `WARMUP_TEXT_BOX` on, a warm-up has no doc: it is answered on the Student Dashboard on its lesson day; a missed one can be answered late until the end of the student's next class day, scored without feedback or extra credit (2026-10-24). A warm-up doc locks when its extra-credit window closes: the student can read it, not edit it (`_lockDocAfterSubmission_()`, kept in `04` as a shared helper). Assignment docs are never locked: turn-in is on Canvas, and the Turn-In Form that used to lock a passing doc was retired (handler 2026-10-10, forms 2026-10-12). |
-| School year (`00`) | `_currentSchoolYear_()` is `CURRENT_TERM`'s school year, else the year today falls in (starting in August). `CURRENT_TERM` is the school year plus the marking period, `2627_MP1` (MP 1-4; older terms like "2025-26 S1" still read). Since 2026-10-19 the marking period rolls over by date (`currentTerm_()`): `MARKING_PERIOD_ENDS` (`2627_MP1=2026-10-30,...`, a Script Property or a Ledger `_CONFIG` row; the 2026-27 calendar is built in) picks the period within `CURRENT_TERM`'s school year, and `CURRENT_TERM` is used as set on a date the table doesn't cover. Enrollment checks (warm-ups, roster, artifact sync, Canvas import) compare the school year, not the marking period. The marking period only labels new rows: the dashboards show the whole year by default, and archiving takes a whole school year. The Teacher Dashboard, the roster, the student dashboard and parent reports show the current year only, whatever term the page asks for. |
-| Grading (`07`, `10`) | Turn-in scores need the row's `TEACHER_EMAIL`. SCR ratings are shown to, and decided by, the teacher whose assignment produced the evidence (CompetencyEvidence's `config_id`). The Teacher Dashboard is the only SCR writer (the central-ledger copies in `30` and `30b`, never called, were deleted 2026-11-07). `manuallyMarkCompliant` checks the signed-in user. |
-| Parent reports (`36`) | Scoped to the dashboard's own teacher, this year, and only that teacher's courses and decisions. |
-| Shared web apps (`00b`, since 2026-10-31) | Both dashboards run as the teacher with domain access, so a student who opens one can call any public function of its project from the page, and it runs as the teacher. Every public function there checks its caller: `_isAuthorizedTeacher_()` for the dashboard's own, `requireScriptOwner_()` (`00b_ScriptOwnerGuard.js`: the script's own account or a trigger) for setup, editor and shared functions, or it acts only on the caller's own identity and is listed in `tools/gas-lint/webapp-public-allow.json`. gas-lint fails any other (KOS Audit Docket IV: a student could overwrite a classmate's parent-report record). |
-| SCR export (`30`) | Private, shared only with named central-office staff; student accounts are refused. |
-| Teacher Dashboard: evaluation states (`07`, `37`) | Each Flow 2 evaluation's result goes on the student's Ledger row (`37`'s `recordEvaluationResult_()`: CheckCount, LastResult, FirstPassedAt, LastSuggestedScore, columns 24-27). The dashboard opens on the current lesson (the latest LessonSchedule start_date on or before today, per course; students are matched to lessons through StudentAssignments) and shows four states, as summary cards that filter the list and as a badge per student: ⚪ not checked yet, ✏️ checked but not passing yet, ✅ passed, ↩️ passed before with the latest check needing revision. Each row has its check count, first-pass date and the latest suggested score. In each lesson section, rows that couldn't be checked or wait on the teacher's review come first, then the rest by period and name. |
-| Student dashboard | Runs as the deploying admin with domain access, so students need no access to the Central Ledger. Its **Submit for Feedback** button (`submitMyWork()`) is how students submit: the district turns Apps Script off for student accounts, so the doc menu (`01`) never appears for them (found 2026-10-08). The button checks the signed-in student owns the Ledger row, reads the doc as the admin to apply the menu's minimums (150 characters, 25 words below the response line), and queues the same `ReviewQueue` row. It refuses a second submit while the first is still in line (`PENDING` or `STAGED`), and it refuses a response containing text that belongs to a feedback block or the evaluator's prompt (`[SYSTEM:`, `[SUGGESTED_SCORE`, `[MILESTONE_OUTCOMES`, a submission delimiter; `findSystemText_()` in `00`, since 2026-10-10) and names the text to delete. Since 2026-10-31 (KOS Audit Docket IV) the same check refuses a warm-up answer or reply that carries system text, `[ALSO_SHOWN` is on its list, and a student's words that reach a model prompt after that check (the warm-up answer for Flow 4, the prior answer for Flow 3's lead-in, an earlier part re-read from a doc the student can still edit) go through `neutralizeSystemText_()` (`00`), which replaces each token with "(system text removed)". Flow 2's `ALSO_SHOWN` line is read from the last one in the output, the evaluator's own. The writing is counted, never returned or stored. Reading the doc is why the manifest has the `documents` scope. |
-| Student dashboard: cards (`13`, since 2026-11-07) | Each card has a short pill (`statusPill`: Not started, Waiting for feedback, Being checked, Revise, Passed ✓, Turned in, Done ✓, Check stopped ⚠, Couldn’t be checked ⚠) and the rest of the status on its own line (`statusNote`); `displayStatus` is unchanged for the doc menu. One filled button per card, by status (`primaryActionFor()`: Try again on a check that timed out, Submit for Feedback on a card to revise, View feedback on a passed one, Open My Document otherwise). No "Last checked" line while the work is being checked, before it is started, or on a check that failed or timed out (its own line says what happened). A **Do next** list above the classes links to every card that needs the student (to revise, or a check that failed other than a timeout). A card to revise says **Not yet:** and the first milestone its last check didn't find, read from `CompetencyEvidence` (`_dashNotYet_()`, only when a card needs it; no new column). On a touch screen every button and menu is at least 44px tall; the Teacher Dashboard's header gets the same rule, and its student-name links a 24px target. |
-| Student dashboard: navigation (`13`, `13c`, F16, approved 2026-11-14) | **The current marking period only.** A row whose term (the Ledger's AcademicYear, `2627_MP2`) is another marking period is left off the page, and the term selector is gone; the page names the marking period above the cards. A row with no marking period there still shows; so does a closed-term row whose assignment the teacher opened past its marking period (`openTurnInForAssignment`, `TurnInOverrides`) or whose turn-in code the teacher granted the student, with "Your teacher kept this open after its marking period ended." The start of a term (rows this year, none this term) says "Nothing is assigned yet in Marking period 2, 2026–27" and that earlier work's evidence is in the Competencies tab. Outside a marking period (summer) nothing is left out. **Assigned order** within each class: a lesson's place in its course's teaching order (`DASH_LESSON_ORDER` in `13c`, a copy of `55b`'s `LESSON_ORDER`, built by `tools/cas-ccps/build-dashboard-lessons.js`; `--check` and a test catch drift), then a teacher's own tasks in the order assigned (the Ledger's Timestamp); **Do next** stays above and lists a couldn't-be-checked card, then the ones to revise. The demo carries a closed-term card that never shows and a reopened one that does. **Card information** (item 6): the assignment's name (from the TeacherMatrix, `_dashUnitNames_`) with its lesson number as a chip (`lessonNo`, L05, its place in the teaching order, so 8177 gets one too) and a leading "L05 " dropped from the name; an all-capitals name (8175's) shown in sentence case at render time (`sentenceCase()`, a few words like TikTok, CHHS, SWOT and AI keep their capitals; the data is unchanged); a part under the name ("Part 2 of 3: …"); one line on what the student does (`taskLine`: a part's objective, else the assignment's title, from `13c`); no "Period · Subject" line. Do next shows the chip, the name, the part and the class. **Header** (item 7): Refresh stays in view; My Info, What do these mean? and the signed-in address are in a **More ▾** menu button (the Teacher Dashboard's keyboard pattern). The competency counts moved below the cards, so Do next is the first thing on the page. **One card per lesson** (item 4): a lesson in parts is one card on the part to work on now (the first open part not done, else the last open one), with its one next action, a stepper (● done, ◉ now, ○ to do, ○ dimmed when locked; "1 of 5 parts done"); since 2026-11-16 each dot is a button: an open part's dot shows that part in the card (underlined, `aria-current`), a locked part's dot opens **All n parts** at its line, the line saying what opens the next locked part ("Opens when the check finds Part n meets its main goal, or when your teacher opens it") and an **All n parts** button (`aria-expanded`, `aria-controls`) that shows the other open parts' cards and each locked part; Do next to a part under it opens it. **Milestone marks** (item 5): up to three measured milestones, primary first, in the student's "I can" words (`13c`), each Shown, Partly shown or Not shown yet (the Competencies tab's words) from `CompetencyEvidence` at the lesson's best result across its files (archived rows don't count), or Not checked yet (Being checked while the first check runs); no totals, scores or targets (D17). `CompetencyEvidence` is read once per load, for the marks and the Not yet line. A re-render (a submit, a refresh) keeps the scroll position and the focus, or puts focus on the card when its button is gone. **Sort and filters** (item 3): a **Sort** menu above the classes (Assigned order, the default; Needs attention first, the order before F16; Recently checked, by `lastEvalAt`; Not yet shown first, by the primary milestone's mark) and filter chips (Needs action, which includes a check that couldn't be done; In progress; Not started; Done), toggle buttons with `aria-pressed`, any number on, none on showing everything; a lesson in parts goes by the part on its card. Do next always lists everything. The choice is kept in page memory for the visit (Refresh and re-renders keep it; a new visit starts at Assigned order), not in the browser's session storage as F16 proposed: the standing rule since 2026-10-22 is that no cas-ccps page stores anything in the browser (`no-browser-storage.test.js`), so that is left to the operator. |
-| Student dashboard: Competencies tab (`13`, `13c`, F17, approved 2026-11-14) | Every competency in each course with the teacher's latest confirmed rating as its number and words (`2 — Without supervision`, 1 the highest) or **Not rated yet**, and beside it in a lighter style the latest evidence in the cards' words (Shown, Partly shown, Not shown yet). Opened, a competency shows the student's own "I can" words for it in each lesson that names it (`13c` now carries every competency a lesson names, the measured milestones first), **Where it is practiced** (this term's lessons with their status and a jump to the card; any other lesson a plain reference, "an earlier marking period" when the student has evidence from it), the re-rating line and every piece of evidence. **Sort**: by area (default, by duty area), by rating, by most recent evidence. Each area: "n of m rated" and how many were shown this marking period and this year (the term's start from `MARKING_PERIOD_ENDS`); each course: **Recently shown** and **Next to practice** (the measured milestones not shown yet of the lessons still to finish on the Assignments tab, in assigned order). The whole year by default (Q20): ratings don't reset each term. Unchanged: "done" is a rating of 1 to 3, the "N of 113 done" line, the student's own data only (no class comparison or ranking). **Review** (SDV-N8): a Review button (`aria-expanded`) on each competency opens, per lesson that practices it, the lesson plan's own one-line recap of the competency there, the lesson's key terms and any linked video (`13d`, built by `tools/cas-ccps/build-dashboard-review.js` from the plans in `curriculum/lessons`, `55b`'s vocabulary and `VIDEO_LINKS.json`; `--check` and a test catch drift; about 27 KB), and the course's Covered So Far doc only when its ID is also set on this project (`COVERED_SO_FAR_DOC_ID_<course>`, as on the Central Ledger) and the doc is shared with students. No practice question. **On hold (Q26, decided 2026-11-20):** the 13 competencies no lesson measures (8175: 31-33, 35-38; 8177: 31, 33, 35-38; 00's `COMPETENCIES_OUTSIDE_LESSONS`) read "Through DECA" (31-33) or "Through work-based learning" (35-38) until rated, never "Not rated yet", with a line inside saying where the student shows it and that the teacher rates it; nothing for them in Next to practice. The teacher rates them directly on the Teacher Dashboard's student page ("DECA and work-based learning", 1 to 5, re-ratable: each rating a new SCRDecisionLog row, the newest counting; `teacherRateOutsideCompetency`, 07). |
-| Student dashboard: news while the page is open (`13`, `71b`, 2026-11-14) | While a card waits (in line, being checked, or a turn-in answer being checked) the page asks `getMyWaitingStatus` about those cards only: every 20 to 40 seconds with jitter, only while the page is in view, twice as long apart after each failure (up to 5 minutes), at most 60 times a visit, and not at all once nothing waits. The function answers only for the caller's own rows (account, ConfigID and file, as the submit path) and reads the Ledger once plus the staging and queue state every caller shares, kept 15 seconds in the script cache; the turn-in tabs only for a turn-in answer. When a card is done the page loads the dashboard once and takes only that card from it (focus and scroll kept), says so in a polite banner, puts "(1) Feedback ready" in the tab's title until the page is used again, and scrolls to the card unless the student is typing. The turn-in code is large, with a Copy button that says "Copied ✓". No Canvas link: no assignment URL is in the config. The demo answers from its stubs. |
-| Student dashboard: where the work is, and Try again (`13`, 2026-11-14) | A waiting card shows Submitted → In line → Being checked → Feedback ready with only the times the sheets hold: the Ledger's `SubmissionTS`, the staging row's `Timestamp` (stamped by the bridge when it goes in line and by the turnstile when its check starts). No made-up ETA: Being checked says "usually about N min" only when the `FlowMeasures` tab has a Flow 2 week with at least 5 checks and a measured median (sent to harvested; read once an hour). After 8 minutes in one stage, **Check again** runs the status check at once (at most once a minute; it writes nothing). A check that timed out reads **Check stopped ⚠** with **Try again** (`retryMyCheck`): only the caller's own row, only when the Ledger and its latest staging row are `ERROR_TIMEOUT` and nothing for the file is in line, at most once per 10 minutes per card (Script Property `DASH_RETRY_AT`, a hash per card, pruned). It does what the admin's Reset Stuck Pipeline Row does for that one row: the staging row back to `PENDING_INFERENCE`. No new ReviewQueue or staging row, so 37 restarts the same FlowInput row (or builds one after `ERROR_NO_ANSWER`) as for an admin re-queue; the teacher isn't emailed again. |
-| Student dashboard: a Canvas button (`13`, `71b`, 2026-11-15) | "Canvas ↗" beside Refresh in the header, and "Open Canvas ↗" beside Copy on a ready turn-in code, open Canvas in a new tab. The district's Canvas by default; the Script Property `CANVAS_URL` on the Student Dashboard project changes it without a push (only a plain https URL is used). |
-| Teacher dashboard: who is waiting, and is the checker answering (`07`, 2026-11-14) | A strip above the class list (`getWaitingStrip`, owner-guarded): "n students waiting over 10 minutes" (in line, being checked, a check stopped in the last 24 hours, or a turn-in answer being checked), each of the teacher's own students listed on **Show** with **Give a code**, which opens the Turn-in codes panel's grant with that student and assignment chosen (the reason is still the teacher's). A light per checker: Flow 2 (its work is `STAGING_PIPELINE` rows `IN_PROCESS`; its verdicts the newest `EvaluationLog` rows, the same signal 03's `FLOW2_ALERT_STATE` resets on) and Flow 6 (`TurnInChecks` rows `PENDING_CHECK`; the newest `DecidedAt` of an `ADDRESSES` or `NOT_YET` row). Red when the oldest work is 10 minutes old and no verdict came back in 10 minutes; a light turning red is announced once (polite). Read from the sheets because the Ledger project's alert state and `checkTurnInCheckFlowLiveness()` aren't reachable from this project. Fixture and canary rows don't count. The page asks once a minute while in view. |
-| Student dashboard: Show me around (`13`, 2026-11-17) | A short walkthrough of the page, after students missed their feedback and the document's outline. It dims the page and lights each part in turn, with a card (Back, Next, Skip tour; arrow keys and Escape work; focus stays in the card): the tabs, Do next, a card's document button, Submit for Feedback, View feedback, then a drawing of a Google Doc with Comments (top right) and the outline (left), then, where turn-in codes are on for any of the student's cards (71b sets `turnInOn`, with or without a question yet), how to earn a code (lighting a card's question when there is one) and a drawing of the code going into the assignment's text box in Canvas, then where to find the tour again. A step whose part isn't on the page is left out. It starts by itself a moment after a student's first page with cards, and is in **More ▾ → 🧭 Show me around** any time; the teacher's demo never starts it by itself. Whether a student has seen it is on the server, not in the browser (the 10-22 rule): `DASH_TOUR_SEEN`, a Script Property of short hashes of the accounts that have (`dashTourSeen_`, `markMyTourSeen`), never an address. Google Docs can't be told to open its Comments or outline panel, so the tour teaches them; View feedback opens the comment itself (`getMyFeedbackLink`). |
-| Due dates (`00`, `13`, `79`, since 2026-11-19) | A lesson is due at 11:59 p.m. on the school day before its course's next lesson starts in LessonSchedule (`lessonDueDay_`, read by `lessonScheduleRows_`, both in `00`; a course's last dated lesson has none). Each Student Dashboard card says "Due Fri, Nov 20", "Due today" or "Was due …" until it is done or turned in, and My Context opens with **Coming up**: the student's assignments still to do, soonest first, each linked to its card. The weekly Canvas cartridge (79) gives Canvas the same date. |
-| Student dashboard: demo mode (`13`, `13b`, `07`, since 2026-11-07) | A teacher sees the page as a made-up student, "Demo Student" (ID 0000000), on their real lessons: **👁 View as a student** (the Teacher Dashboard's header, under **More ▾**) opens the Student Dashboard's URL (`STUDENT_DASHBOARD_URL`) with `?demo=1`, which can be bookmarked. Who: the account the web app runs as (`requireScriptOwner_()`) or the `TEACHER_EMAIL` Script Property set on the Student Dashboard project itself; anyone else asking for `?demo=1` gets their own page, and `getDemoDashboardData()` refuses them. The page says "Demo: a made-up student. Nothing here is saved.", shows "demo" for the address, and makes one server call, `getDemoDashboardData()`, which opens no sheet, doc or file and returns the whole fixture: both courses' first five lessons (`13b`, built by `tools/cas-ccps/build-dashboard-demo-lessons.js` from `55b` and `data/CompetencyRegistry.csv`; `--check` and a test catch drift) in every card state (not started, being checked, revise with its Not yet line, couldn't be checked, passed, turned in), warm-ups, competencies and My Context, built with the same status and warm-up functions as real rows. Every other call the page makes goes through `scriptRun()` to stubs in the page (`DEMO_STUBS`); a call with no stub fails in the page. Submit for Feedback asks the real reflection question, then moves the card to Being checked and then Revise; Open My Document shows a note. Nothing is written anywhere. |
-| Student doc menu (`01`, `13`) | The doc's **📊 Feedback** menu ("Submit for Feedback", "Where is my work?", "Open my dashboard"; renamed from "Run Assignment Check" / "Check My Status" on 2026-10-22): its items run as the student, so they no longer open the Ledger or the Admin sheet. They POST to the student dashboard web app (`13`'s `doPost()`), which identifies the signed-in student itself and answers only for that student's own Ledger row. `02` stamps the web app's URL into each new doc (`[SYS_DASHBOARD_URL:…]`). The doc's manifest adds `drive.readonly`, which Google requires on the token for calling a web app. |
-| Student writing (`01`, `13`, `50`) | Stays in the student's own Doc. A submit (the dashboard's button, or the doc menu's "Submit for Feedback") sends only that there is writing to evaluate; `ReviewQueue`'s `StudentText` column stays empty (it used to get a full copy that nothing read), and the bridge (`03`) empties it each run in case an older doc's menu wrote it directly. `previewReviewQueueTextScrub()` then `applyReviewQueueTextScrub()` empty it in older rows; the health check flags any row still holding text. |
-| Existing files, year end (`50`) | `previewStudentDataAccessRepair()` then `applyStudentDataAccessRepair()`: fixes this year's docs, revokes earlier years' (the files stay as records), removes class-folder sharing, makes exports private, and reports any student access to the Ledger. Run it again after `CURRENT_TERM` moves to a new school year. |
-
-By the operator's choice: AI feedback and warm-up scoring stay automatic,
-and the Student Context doc (`29`), which spans every teacher and year, may
-stay shared with the student and their teachers.
-
-Known gap: each student doc carries its own copy of the menu script, made
-when the doc was created, and a push only changes the master template. Docs
-created before the `01` change still read the Ledger and write the
-ReviewQueue as the student (with their text, which the bridge then
-empties), so their menu keeps needing student access to
-the Central Ledger spreadsheet until those docs age out at year end.
+Who can see, edit and grade student work, and how each script enforces it:
+[`docs/STUDENT_DATA_ACCESS_POLICY.md`](./docs/STUDENT_DATA_ACCESS_POLICY.md).
+The field-by-field inventory is [`docs/FERPA_DATA_MAP.md`](./docs/FERPA_DATA_MAP.md).
 
 ## What Module 1 (the base system) actually is
 
@@ -216,89 +186,11 @@ the guide's step numbers (`tests/cas-ccps/setup-status.test.js`).
 | **M4** — Student Context Aggregator | Weekly per-student living Google Doc, Script 29 | **Production ready** — numbering confirmed correct twice now, see HISTORY.md's resolutions 3 and 10. Since 2026-11-19 a week reads as the cards do (00's `contextWeekLines_`): "Week of Nov 12 – 19, 2026", "Your assignments" as a list in student words (Passed ✓, Revise, Turned in) with the day checked and no time, a lesson's parts nested under it, then the warm-ups and what the student said when submitting; the dashboards show the nesting. Earlier weeks keep their layout |
 | **M5** — SCR Suggestion & Remediation Engine | Scripts 30/30b; reads CompetencyEvidence, suggests SCR ratings, teacher confirm/override, retry-via-secondary-evidence path | Mixed confidence — see `docs/CAS_Module5_Documentation_v1.1.docx`'s file-by-file table. Flow 2's writer code exists as a custom Studio step (`cas-ccps/studio-steps/CommitStudentEvaluationStep.gs`) and is tested, but **that path is dead on this account** — it was pushed and the step never appeared in Studio's picker, because a Workspace Add-on needs a standard Cloud project the district has disabled (see that folder's README banner). Flow 2's writer now runs in Apps Script instead, via `37_FlowInputBuilder.js` reusing `15c`'s pure parse/write functions. |
 
-## Known gaps (carried forward so a future session doesn't re-derive them)
+## Known gaps
 
-Closed items 1–4 (Flows 2–5 not live, `lesson_unit_id`, the registry and seed uploads) are archived (`archive/2026-27-Q2/cas-ccps/README.md`, "Known gaps").
-
-5. **A v3/v4 of the 16 M5 addendum** (folded into `16_UnifiedManualSetup.js` 2026-11-20) exists
-   (referenced by the merged Module 5 doc's Repair Note 4, a Rubric Upload
-   Form fix) but hasn't been uploaded. Still open — the Round 3 batch did
-   not contain it.
-6. Retry thresholds (5 pieces MET across a competency and its linked ones,
-   2 linked pieces MET per primary piece NOT_MET; `SCR_RETRY_MIN_MET` and
-   `scrRetryStatus_` in `00_SharedConfig.js` since 2026-11-01) remain
-   provisional, unvalidated defaults. Since 2026-11-01 both are settings
-   (`SCR_RETRY_MIN_MET`, `SCR_RETRY_LINKED_PER_MISS` in the Ledger's
-   `_CONFIG` tab; `scrRetryThresholds_`), the Teacher Dashboard's
-   explanation shows the values in force, and `previewScrRetryThresholds()`
-   (30b; the Ledger's Admin Controls › 🎯 Preview Re-Rating Thresholds) counts how many ratings of 3 or 4 would be ready
-   at the current values and one step either side, counts only. Since D15 the retry is live: the
-   Teacher Dashboard's student page re-rates, SCR Review lists the ready
-   ones, and the student's Competencies tab says what unlocks one.
-
-Closed items 7–10 are archived (`archive/2026-27-Q2/cas-ccps/README.md`, "Known gaps").
-
-11. ~~`data/CompetencyRegistry.csv` not yet imported into any Sheet~~ —
-    **closed for the registry, the pacing guide and the rubrics:**
-    `importCourseData()` (script 51) runs all three importers and ran live
-    on 2026-10-06 (`archive/2026-27-Q1/meta/HANDOFF_2026-10-06.md`); `checkCourseData()`
-    reports what is live. Still open: `data/sol-correlations/` has no
-    importer. `LessonPrimarySecondary_Seed.csv` is **superseded** (D15,
-    2026-11-01): the SCR retry takes primary and secondary competencies
-    from each assignment's milestones, so the seed is not imported.
-
-Closed items 12–14 (duplicate declarations, the queue bridge's lock, the warm-up anchor cache) are archived (`archive/2026-27-Q2/cas-ccps/README.md`, "Known gaps").
-
-15. **Setup wizard's three cross-project import calls, corrected fix
-    (external product review, Finding 5)** — `28_Module2Setup.js` calls
-    `importCompetencyRegistry()`/`importPacingGuide()`/
-    `importCompetencyRubrics()` (Scripts 22b/31/32), all bound to the
-    Central Ledger project, not `unified-manual` — genuinely separate
-    Apps Script projects, confirmed via `tools/gas-lint/project-map.json`.
-    **Real fix: an Apps Script Library**, the platform's own first-class
-    mechanism for exactly this "share functions across bound projects"
-    problem. `cas-ccps/clasp/manifests/unified-manual.appsscript.json` now
-    declares a `dependencies.libraries` entry (`userSymbol: "CentralLedger"`),
-    and all three call sites in `28_Module2Setup.js` now call
-    `CentralLedger.importCompetencyRegistry()` etc. — resolved via
-    `tools/gas-lint/check.js`'s own `checkUndefinedFunctionCalls`
-    (the 3 warnings these calls used to produce are gone; `.`-prefixed
-    calls are outside that check's scope by design, since it only flags
-    bare identifier calls). Each call site keeps its existing
-    `typeof ... !== "function"` guard (now checking `CentralLedger` itself)
-    so a deployment that hasn't wired up the Library yet still gets the
-    same graceful manual-fallback instructions instead of a bare
-    ReferenceError. **Done on this account:** the manifest's
-    `dependencies.libraries[0]` now holds the live Central Ledger's Library
-    ID and a published version (3 as of this writing), so the placeholders
-    are gone. The steps, kept for a second account and for each version
-    bump:
-    1. Open the live Central Ledger Apps Script project → Deploy → New
-       deployment → select type **Library** → Deploy.
-    2. Copy that deployment's Script ID and the version number it was
-       just published at.
-    3. Fill both into `unified-manual.appsscript.json`'s
-       `dependencies.libraries[0]` (`libraryId`, `version`), then push the
-       `unified-manual` project (or add the Library by hand via the
-       Script Editor's Resources → Libraries UI, entering the same Script
-       ID/version — either path produces the same result).
-    4. Re-publish a new Library version and bump `version` in the manifest
-       any time central-ledger's own code changes in a way that should
-       reach `unified-manual` — an Apps Script Library is pinned to a
-       specific version on purpose, so central-ledger changes never
-       silently reach consumers without an explicit version bump.
-16. **Scaling fixes (external product review, Finding 6, "this quarter")**
-    The review's count and the first two fixes (bounded Ledger reads, the CompetencyRegistry cache) are archived (`archive/2026-27-Q2/cas-ccps/README.md`, "Known gaps", item 16).
-    - **Ledger retention, extending the `SCR_RETENTION_YEARS` pattern.**
-      See `docs/FERPA_DATA_MAP.md`'s Retention section for the full
-      writeup — `LEDGER_RETENTION_YEARS` (Script Property, default 5,
-      explicitly unconfirmed against any real district retention
-      schedule, same "correct the moment you know the real number"
-      framing as `SCR_RETENTION_YEARS` itself) drives
-      `_archiveExpiredLedgerRows_()` (`10_AdminRecoveryPanel.js`), run on
-      the same daily/on-demand triggers as the SCRDecisionLog archival.
-
-Closed items 17 (the Flow 2 escape hatch, external product review Finding 3) and 18 (the Studio Steps adoption) are archived (`archive/2026-27-Q2/cas-ccps/README.md`, "Known gaps").
+The open items carried forward (the M5 addendum, the retry thresholds, the
+SOL correlations' importer, the setup wizard's Library, Ledger retention):
+[`docs/KNOWN_GAPS.md`](./docs/KNOWN_GAPS.md).
 
 ## Naming note
 
