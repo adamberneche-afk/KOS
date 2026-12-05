@@ -2,7 +2,7 @@
 // removeFeedbackCommentsPosted (37, 2026-11-15): undo a burst of feedback
 // comments after a Studio Test run re-graded every FlowInput row. Pins: it
 // is a dry run unless the third argument is true; it touches only comments
-// this account posted, inside the window, whose text starts "Feedback, ";
+// this account posted, inside the window, whose text starts "CAS feedback (AI), " (or "Feedback, " before 5.18);
 // each doc is checked once (two rows on one doc), fixture rows are skipped,
 // a form part's snapshot doc is the one checked; it pages through comments;
 // a doc it can't read is counted, not fatal; a bad or over-long window
@@ -112,4 +112,14 @@ test('a missing, backwards or over-long window throws before touching anything',
   assert.throws(() => x.removeFeedbackCommentsPosted(TO, FROM), /give a start and end time/);
   assert.throws(() => x.removeFeedbackCommentsPosted('2026-11-14T00:00:00-05:00', TO), /over a day/);
   assert.equal(listCalls.length, 0);
+});
+
+test('both the labelled prefix (5.18) and the older one are found; text that only mentions it is not', () => {
+  const docs = { docA: [
+    c('1', IN, 'CAS feedback (AI), Nov 15, 2:40 PM\nResult: ...'),
+    c('2', IN, 'Feedback, Nov 15, 2:41 PM\nResult: ...'),
+    c('3', IN, 'About the CAS feedback (AI), see me'),
+  ] };
+  const { x } = setup(docs, { rows: [{ fileId: 'docA' }] });
+  assert.equal(x.removeFeedbackCommentsPosted(FROM, TO).found, 2);
 });

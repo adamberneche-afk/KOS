@@ -3,7 +3,7 @@
 // re-grade's comments, some submissions had no feedback at all (the re-grade
 // was their first answer). Pins: only each doc's newest row is considered,
 // so a row superseded by a resubmission is never posted; a doc with a
-// "Feedback, " comment from this account made after the row was built is
+// feedback comment ("CAS feedback (AI), ", or "Feedback, " before 5.18) from this account made after the row was built is
 // left alone; a dry run posts nothing; with true it posts the row's result
 // formatted as the harvest does (outcomes line stripped, stamp from the
 // shape check); skipRefs, malformed results, rows not harvested, fixtures
@@ -102,7 +102,7 @@ test('with true it posts as the harvest does, once', () => {
   assert.equal(out.posted, 1);
   assert.equal(posted.length, 1);
   assert.equal(posted[0].docId, 'docB');
-  assert.match(posted[0].content, /^Feedback, /);
+  assert.match(posted[0].content, /^CAS feedback \(AI\), /, 'labelled AI (5.18)');
   assert.match(posted[0].content, /Revise, then submit again/);
   assert.match(posted[0].content, /Add examples\./);
   assert.ok(!/MILESTONE_OUTCOMES/.test(posted[0].content), 'outcomes line stripped');

@@ -2820,3 +2820,16 @@ to its push when the last write is over an hour old or missing (the watchdog,
 the Ledger cycle or the day's trigger time stopped it). It can't catch the
 morning check itself stopping; the reader's STALE marking of the signal doc
 stays the backstop.
+
+## AI output labelled where it is read, 2026-12-05
+
+SPRINTS_2027-01's 5.18 (the vocabulary contract, rule 3), with the wording
+the operator approved. The feedback comment on a student's doc now starts
+"CAS feedback (AI), " instead of "Feedback, "; the cleanup and repost tools
+find a comment by that prefix, so they accept both, since every comment
+posted before this keeps the old one. The Student Dashboard card's
+"Last checked" line adds "AI feedback. Your teacher decides your score."
+(on the same line: the page is at its size budget). The weekly parent
+report says, before its closing line, "Parts of this report were suggested
+by CAS, an AI system; your child's teacher reviewed and sent it." The
+translated report (85) carries it, as it translates the whole text.

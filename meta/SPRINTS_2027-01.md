@@ -56,7 +56,7 @@ disclosure.
 | 5.15 | **C1: a reason code on every bounce** | Loud Checks, C1 | **Done 12-05 (#647):** `33_ReasonCodes.gs`; the week's tally in `getRegistrarStatus()` and `reportBounceReasons()`. Was: RTP's Registrar: `_bounceRegistrarRow` takes free text today; codes with a retryable flag, tallied weekly | — |
 | 5.16 | **U4: enroll one late joiner in one earlier lesson** | Resilience, U4 ([design](./design/RESILIENCE_DESIGN.md)) | **Done 12-05 (#648):** ⚙️ Admin Controls › Enroll a Student in an Earlier Lesson. Was: a Ledger menu entry: lesson and student, preview, apply; `enrollCanvasRoster_` restricted to that account; no Script Property; a non-LIVE lesson refused | — |
 | 5.17 | **R2: the signal writer's own heartbeat** | Resilience, R2 | **Done 12-05 (#649), moved:** 34c runs inside 34b and the overnight email comes from 34b, so a check there could never fire once the writer stopped; 86's morning check (its own trigger) reads 34b's new `CAS_SIGNAL_WRITTEN_AT` and pushes when it's over an hour old. Was: `34b` stores no last-write time and `34c` doesn't check one (12-05), so a stopped writer reads as all clear. Its last write joins the overnight stages' check with a short limit | — |
-| 5.18 | **Label AI output where it is read** | the vocabulary contract, rule 3 | The Doc comment opens "CAS feedback (AI)" (`37`); a line on the Student Dashboard's feedback card ("AI feedback. Your teacher decides your score."); a line on the weekly parent report saying which parts were suggested and that the teacher sent it | The wording (below) |
+| 5.18 | **Label AI output where it is read** | the vocabulary contract, rule 3 | **Done 12-05 (#650), the wording approved 12-05.** The Doc comment opens "CAS feedback (AI)" (`37`); a line on the Student Dashboard's feedback card ("AI feedback. Your teacher decides your score."); a line on the weekly parent report saying which parts were suggested and that the teacher sent it | The wording (below) |
 | 5.19 | **H1: CI actions pinned by commit** | Resilience, H1 | Every `uses:` in `.github/workflows/` by SHA with its version in a comment (tags today); Dependabot proposes updates; the operator confirms the deploy-drift token is fine-grained | The token check |
 
 ## Over the break (Dec 21–Jan 1): code only, as time allows
@@ -120,8 +120,8 @@ All new files; no edits to 07 or 13.
 
 ## Decisions waiting (from the 12-01 and 12-02 drafts)
 
-- **The wording of the AI labels** (5.18), and **"AI" or "AI feedback
-  helper"** in the student definition.
+- **"AI" or "AI feedback helper"** in the student definition. (The AI
+  labels' wording, 5.18, was approved 12-05.)
 - **The public tagline:** "Automate the prerequisite. Protect the human
   moment." (recommended) or "Automate the machine so we're free to be
   human."

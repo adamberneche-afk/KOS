@@ -280,6 +280,18 @@ test('the progress section is labelled cumulative, not weekly', () => {
   assert.match(body, /not just this week/);
 });
 
+test('the report says AI suggested parts of it and the teacher reviewed it (5.18)', () => {
+  const { exported, sandbox } = load();
+  const fx = setUpFixture(sandbox, exported, {
+    ledgerRows: [
+      (sb, ts) => ledgerRow(sb, { timestamp: ts, googleId: '1234567@ccpsnet.net', name: 'Alice' }),
+    ],
+  });
+  const body = exported.renderWeeklyParentReportText_(
+    exported.generateWeeklyParentReports(fx.now).reports[0]);
+  assert.match(body, /Parts of this report were suggested by CAS, an AI system; your child's teacher reviewed and sent it\.\nQuestions about anything here\?/);
+});
+
 // ── Copied, not sent (D1, 2026-10-23) ─────────────────────────────────────
 
 test('copying a report records when and by whom, never a recipient, and sends nothing', () => {

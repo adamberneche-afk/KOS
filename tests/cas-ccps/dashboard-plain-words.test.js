@@ -294,6 +294,8 @@ test('Student Dashboard: no "Not checked yet" while the work is being checked', 
   assert.doesNotMatch(ctx.cardHtml(failed), /Not checked yet|eval-line/);
   assert.equal(ctx.evalLine(Object.assign({}, failed, { status: 'ERROR_TIMEOUT', statusPill: 'Check stopped ⚠' })), '');
   assert.match(ctx.evalLine(by.A3), /^Last checked: Oct 21, 2026/);
+  assert.match(ctx.cardHtml(by.A3), /Last checked: Oct 21, 2026[^<]* · AI feedback\. Your teacher decides your score\.<\/div>/, 'feedback is labelled AI (5.18)');
+  assert.doesNotMatch(ctx.cardHtml(Object.assign({}, by.A3, { lastEval: '' })), /AI feedback/, 'no label before any feedback');
   assert.equal(ctx.evalLine({ statusClass: 'IN_PROGRESS', statusPill: 'Waiting for feedback', lastEval: '' }), 'Not checked yet');
 });
 

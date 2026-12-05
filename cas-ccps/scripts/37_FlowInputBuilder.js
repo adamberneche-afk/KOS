@@ -1831,7 +1831,7 @@ function _fiFormatFeedbackBlock_(studentFacingReport, complianceStatus) {
 function _fiFormatFeedbackComment_(studentFacingReport, complianceStatus) {
   const when = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), "MMM d, h:mm a");
   const resultLine = complianceStatus === "APPROVED" ? FI_RESULT_PASSED : FI_RESULT_REVISE;
-  return "Feedback, " + when + "\n" + resultLine + "\n\n" +
+  return "CAS feedback (AI), " + when + "\n" + resultLine + "\n\n" +
     _fiPassedRevisionsHeading_(_fiCleanCommentReport_(studentFacingReport), complianceStatus) + "\n\n" +
     _fiCommentNextSteps_(complianceStatus);
 }
@@ -2039,7 +2039,7 @@ function installFlowInputTriggers() {
 // 2026-11-15, after a Studio Test run re-graded every FlowInput row and the
 // harvest posted the new feedback on students' docs). For each doc FlowInput
 // names (fixture rows left out), it finds the comments this script's account
-// posted between `from` and `to` whose text starts "Feedback, " (only
+// posted between `from` and `to` whose text starts "CAS feedback (AI), " (only
 // _fiFormatFeedbackComment_ writes that), and lists them. Nothing is deleted
 // unless `doDelete` is true. Run it from the editor, e.g.
 //   removeFeedbackCommentsPosted("2026-11-15T14:34:00-05:00", "2026-11-15T15:05:00-05:00")
@@ -2117,7 +2117,7 @@ function removeFeedbackCommentsPosted(from, to, doDelete) {
 // never answered (still READY for days), so the comment the cleanup deleted
 // was their only feedback. For each doc FlowInput names (fixture rows left
 // out), it takes the doc's newest row; when that row is HARVESTED and the
-// doc has no "Feedback, " comment from this account made after the row was
+// doc has no "CAS feedback (AI), " comment from this account made after the row was
 // built, it lists the row, and with `doPost` true posts the row's result as
 // the harvest would (_fiFormatFeedbackComment_ on the student-facing text,
 // the stamp read by _fiCheckResultShape_). A doc whose newest row already
@@ -2224,7 +2224,7 @@ function repostMissingFeedback(doPost, skipRefs) {
   return out;
 }
 
-// The feedback comments this account posted on one doc inside [fromMs, toMs].
+// The feedback comments this account posted on one doc inside [fromMs, toMs] (either prefix; "Feedback, " before 5.18).
 function _fiFeedbackCommentsIn_(docId, fromMs, toMs) {
   const found = [];
   let pageToken;
@@ -2235,7 +2235,7 @@ function _fiFeedbackCommentsIn_(docId, fromMs, toMs) {
     (res.comments || []).forEach(function (c) {
       const t = Date.parse(c.createdTime);
       if (c.author && c.author.me === true && t >= fromMs && t <= toMs &&
-          String(c.content || "").indexOf("Feedback, ") === 0) {
+          /^(CAS feedback \(AI\)|Feedback), /.test(String(c.content || ""))) {
         found.push({ id: c.id, createdTime: c.createdTime });
       }
     });

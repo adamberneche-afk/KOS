@@ -1177,7 +1177,7 @@ function cardHtml(a, opts) {
     <!-- F16 item 6: no "Period · Subject" line; the block header above
          the class says it. -->
     ${a.dueText ? `<div class="due-line${/^Was due/.test(a.dueText) ? " past" : ""}">${esc(a.dueText)}</div>` : ""}
-    ${ev ? `<div class="eval-line">${esc(ev)}</div>` : ""}
+    ${ev ? `<div class="eval-line">${esc(ev)}${a.lastEval ? " · AI feedback. Your teacher decides your score." : ""}</div>` : ""}
     ${stageLineHtml(a)}
     <div class="card-actions">
     ${retryBtn}${primary === "submit" ? submitBtn + docBtn : docBtn + submitBtn}

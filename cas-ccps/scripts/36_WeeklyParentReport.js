@@ -464,6 +464,7 @@ function renderWeeklyParentReportText_(report) {
   }
 
   lines.push("");
+  lines.push("Parts of this report were suggested by CAS, an AI system; your child's teacher reviewed and sent it.");
   lines.push("Questions about anything here? Reply to this email.");
   if (report.teacherName || report.teacherEmail) {
     lines.push("");
