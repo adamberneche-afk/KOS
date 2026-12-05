@@ -27,7 +27,9 @@ or `archive/INDEX.md`); 4.4 of `AUDIT_STRUCTURE_2026-11-20.md` filed the last ba
 - **`SPRINTS_2027-01.md`** — the next four sprints (Dec 7 to Feb 5): the
   district and the baseline, safety and visibility, evidence, then
   accessibility and the renames; the work from the AIS pilot readiness
-  review and the brand and ecosystem alignment, with what each item needs.
+  review and the brand and ecosystem alignment, and the two 11-24 plans
+  (Loud Checks; Resilience, Polish and Discovery) folded in 12-05, with what
+  each item needs.
 - **`CI_FLOOR.md`** — the CI checks copied from the Mothership hub's floor
   (doc-link-check, doc-placeholder-check, secrets-doctor) and how the hub
   reads this repo; moved out of the root README 2026-11-21.
@@ -125,6 +127,10 @@ or `archive/INDEX.md`); 4.4 of `AUDIT_STRUCTURE_2026-11-20.md` filed the last ba
   Checks H through K, configured in `tools/gas-lint/flow-map.json`; rule 15
   is now partly enforced too, by Check L
   (`checkPlausibilityGateDrift`).
+- **`design/`** — designs and test plans behind sprint items: Loud Checks
+  (A–D) and Resilience, Polish and Discovery (O, R, S, P, H, U, X), drafted
+  2026-11-24 and filed 12-05; [`SPRINTS_2027-01.md`](./SPRINTS_2027-01.md)
+  schedules them and wins where they differ.
 - **`ecosystem/`** — the ecosystem map: `Ecosystem.json` (the source) and the
   generated `ECOSYSTEM.md`. KOS is the whole repo; RTP (`kos-personal/`), CAS and
   LeaderHub are its three systems; what connects them (two interfaces, each with
