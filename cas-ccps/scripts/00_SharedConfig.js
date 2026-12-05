@@ -316,52 +316,9 @@ const SHARED_CONFIG_KEYS = [
   "LEDGER_CYCLE_BACKSTOP", "HOME_LANGUAGE" // 85: a student's home language and translated reports, per course
 ];
 
-// System text a student response must not contain (P0-03,
-// meta/PRD_CAS_RESEARCH_PIVOT.md). Studio's Flow 2 pastes the doc's response
-// zone straight into its prompt with no escaping step (15b's security note),
-// so a pasted feedback stamp or a submission delimiter would reach Gemini as
-// if it were the system's own. Feedback blocks show "[SYSTEM: …]" to the
-// student by design, which makes pasting one back the likely way in.
-// Matched case-insensitively, with loose spacing.
-const SYSTEM_TEXT_PATTERNS = [
-  /<<<\s*(END_)?STUDENT_SUBMISSION\s*>>>/i,
-  /\[\s*SYSTEM\s*:/i,
-  /\[\s*SUGGESTED_SCORE/i,
-  /\[\s*MILESTONE_OUTCOMES/i,
-  /<<<\s*(END_)?PROCESS_REFLECTION\s*>>>/i,
-  /<<<\s*(END_)?EARLIER_PARTS\s*>>>/i,
-  // The turn-in check's answer delimiter (72, Flow 6, 2026-11-08).
-  /<<<\s*(END_)?STUDENT_ANSWER\s*>>>/i,
-  // The evaluator's tertiary-evidence line (#216); 37 parses the last one
-  // it wrote, and a student's copy must never reach it (Docket IV).
-  /\[\s*ALSO_SHOWN/i,
-  // The evaluator's run line (37, 2026-11-16): the run key and prompt
-  // version it echoes back, and the model it reports.
-  /\[\s*RUN_INFO/i,
-];
-
-// The first system-text token in `text` (for example "[SYSTEM:"), or "".
-function findSystemText_(text) {
-  const s = String(text === undefined || text === null ? "" : text);
-  for (let i = 0; i < SYSTEM_TEXT_PATTERNS.length; i++) {
-    const m = s.match(SYSTEM_TEXT_PATTERNS[i]);
-    if (m) return m[0];
-  }
-  return "";
-}
-
-// The same text with every system-text token replaced, for a student's
-// words that reach a model prompt after the submit-time check has run: a
-// warm-up answer (Flow 4), an earlier part re-read from a doc the student
-// can still edit (Flow 2). Checking only at submit left those paths open
-// (KOS Audit Docket IV, 2026-10-31). Words around a token are kept.
-function neutralizeSystemText_(text) {
-  let s = String(text === undefined || text === null ? "" : text);
-  for (let i = 0; i < SYSTEM_TEXT_PATTERNS.length; i++) {
-    s = s.replace(new RegExp(SYSTEM_TEXT_PATTERNS[i].source, "gi"), "(system text removed)");
-  }
-  return s;
-}
+// The system-text screen (SYSTEM_TEXT_PATTERNS, findSystemText_,
+// neutralizeSystemText_) is 00f_SystemTextScreen.js, in each project that
+// screens a student's words.
 
 // Whether a research-pivot flag is on for a course. Values: blank or "off"
 // (default), "all", or a course code ("8175" / "8177") to enable one course
