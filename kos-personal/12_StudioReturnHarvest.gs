@@ -1184,8 +1184,7 @@ function checkStudioFlowLiveness() {
     returns.getRange(2, 1, rLast - 1, width).getValues().forEach(function (row) {
       const uid = String(row[SR_COLS.PAYLOAD_UID] || '').trim();
       if (!uid) return;
-      seenUids[uid] = true;
-      returnCount++;
+      seenUids[uid] = true; returnCount++;
       const type = String(row[SR_COLS.PAYLOAD_TYPE] || '').trim() || 'UNKNOWN';
       returnsByType[type] = (returnsByType[type] || 0) + 1;
     });
@@ -1193,7 +1192,7 @@ function checkStudioFlowLiveness() {
 
   const report = { released: 0, awaitingReturn: [], completed: 0, returnRows: returnCount,
                    flowEverReturned: returnCount > 0, oldestAwaitingMins: 0,
-                   returnsByType: returnsByType, releasedByType: {} };
+                   returnsByType: returnsByType, releasedByType: {}, unreadableTimestamps: 0 };
   const sLast = staging.getLastRow();
   const nowMs = new Date().getTime();
   if (sLast > 1) {
@@ -1206,7 +1205,8 @@ function checkStudioFlowLiveness() {
       const relType = String(row[SC.PAYLOAD_TYPE]).trim() || 'UNKNOWN';
       report.releasedByType[relType] = (report.releasedByType[relType] || 0) + 1;
       if (seenUids[uid]) return;
-      const ageMins = Math.round((nowMs - new Date(row[SC.TIMESTAMP]).getTime()) / 60000);
+      const at = sheetTimestampMs_(row[SC.TIMESTAMP]); if (isNaN(at)) { report.unreadableTimestamps++; return; } // counted, never a zero wait (CAS 5.12)
+      const ageMins = Math.round((nowMs - at) / 60000);
       report.awaitingReturn.push({ uid: uid, type: String(row[SC.PAYLOAD_TYPE]).trim(), ageMins: ageMins });
       if (ageMins > report.oldestAwaitingMins) report.oldestAwaitingMins = ageMins;
     });
@@ -1214,7 +1214,7 @@ function checkStudioFlowLiveness() {
 
   console.log('[StudioReturn] liveness: ' + report.released + ' row(s) STUDIO_ACTIVE, ' +
     report.awaitingReturn.length + ' with no return yet, ' + returnCount +
-    ' return row(s) ever seen, ' + report.completed + ' row(s) FLOW_COMPLETE');
+    ' return row(s) ever seen, ' + report.completed + ' row(s) FLOW_COMPLETE' + (report.unreadableTimestamps ? '; ' + report.unreadableTimestamps + ' with an unreadable Timestamp (wait unknown)' : ''));
   console.log('[StudioReturn]   returns by payload type: ' +
     (Object.keys(returnsByType).length ? JSON.stringify(returnsByType) : 'none'));
   console.log('[StudioReturn]   released by payload type: ' +

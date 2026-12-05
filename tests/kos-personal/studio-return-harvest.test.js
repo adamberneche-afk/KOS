@@ -781,6 +781,21 @@ test('liveness: counts FLOW_COMPLETE rows separately from released ones', () => 
   assert.equal(report.released, 0, 'a completed row is no longer awaiting inference');
 });
 
+// CAS 5.12: an unreadable time used to read as NaN, so the row's wait looked
+// like zero and never tripped a "stuck" warning. Studio's text form is read.
+test('liveness: an unreadable Timestamp is counted, never a zero-minute wait; Studio text is read', () => {
+  const { exported, sandbox } = load();
+  const ctx = seed(exported, sandbox, { skipReturn: true });
+  ctx.staging.getRange(2, 1).setValue('not a time');
+  let report = exported.checkStudioFlowLiveness();
+  assert.equal(report.unreadableTimestamps, 1);
+  assert.equal(report.awaitingReturn.length, 0, 'no wait is invented for it');
+  ctx.staging.getRange(2, 1).setValue('October 20, 2026 at 3:29 AM EDT');
+  report = exported.checkStudioFlowLiveness();
+  assert.equal(report.unreadableTimestamps, 0);
+  assert.ok(report.oldestAwaitingMins > 60, 'the text form is a real, old time');
+});
+
 test('checkStudioReturns: read-only — it never writes', () => {
   const { exported, sandbox } = load();
   const ctx = seed(exported, sandbox);

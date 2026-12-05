@@ -529,7 +529,7 @@ function flowInputBuildHasWork_(ctx) {
         return sheetTimestampMs_(r[STG_TIMESTAMP]) > _fiArmedAtMs_(row);
       });
     }
-    if (lastErrorAt[key] !== undefined && !(new Date(r[STG_TIMESTAMP]).getTime() > lastErrorAt[key])) return false;
+    if (lastErrorAt[key] !== undefined && !(sheetTimestampMs_(r[STG_TIMESTAMP]) > lastErrorAt[key])) return false;
     return true;
   });
 }
@@ -1975,7 +1975,7 @@ function checkFlow2Liveness() {
   const cfg = getConfig_();
   const ss = SpreadsheetApp.openById(cfg.ledgerSsId);
   const sheet = ss.getSheetByName(TABS.flowInput);
-  const report = { ready: 0, answered: 0, everAnswered: false, oldestReadyMins: 0 };
+  const report = { ready: 0, answered: 0, everAnswered: false, oldestReadyMins: 0, unreadable: 0 };
 
   if (!sheet || sheet.getLastRow() <= 1) {
     Logger.log("[FlowInput] checkFlow2Liveness: no FlowInput rows — nothing to conclude. " +
@@ -1990,12 +1990,12 @@ function checkFlow2Liveness() {
     if (answered) { report.answered++; report.everAnswered = true; return; }
     if (String(row[FI.READY_STATUS] || "").trim() !== "READY") return;
     report.ready++;
-    const ageMins = Math.round((nowMs - new Date(row[FI.TIMESTAMP]).getTime()) / 60000);
-    if (ageMins > report.oldestReadyMins) report.oldestReadyMins = ageMins;
+    const at = sheetTimestampMs_(row[FI.TIMESTAMP]); // unreadable: counted, never a zero-minute wait (5.12)
+    if (isNaN(at)) report.unreadable++; else report.oldestReadyMins = Math.max(report.oldestReadyMins, Math.round((nowMs - at) / 60000));
   });
 
-  Logger.log("[FlowInput] checkFlow2Liveness: " + report.ready + " row(s) READY and unanswered, " +
-             report.answered + " answered, oldest wait " + report.oldestReadyMins + " min");
+  Logger.log("[FlowInput] checkFlow2Liveness: " + report.ready + " row(s) READY and unanswered, " + report.answered + " answered, oldest wait " +
+             report.oldestReadyMins + " min" + (report.unreadable ? "; " + report.unreadable + " with an unreadable Timestamp (wait unknown)" : ""));
   if (!report.everAnswered && report.ready > 0) {
     Logger.log("[FlowInput] NOTHING has ever been written to GeminiFullOutput, but " +
                report.ready + " row(s) are READY. Either Flow 2 is not built, its trigger is " +

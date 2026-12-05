@@ -394,7 +394,10 @@ function checkAiJob_(body) {
   for (let i = data.length - 1; i >= 1; i--) {
     const row = data[i];
     if (row[AIQ_COL.JOB_ID] === jobId) continue;
-    const age = now - new Date(row[AIQ_COL.TIMESTAMP]).getTime();
+    // A row whose time can't be read can never age out, so it is swept, and said (CAS 5.12).
+    const at = new Date(row[AIQ_COL.TIMESTAMP]).getTime();
+    if (isNaN(at)) Logger.log('[AIQ] Sweeping a row with an unreadable timestamp (row ' + (i + 1) + ').');
+    const age = isNaN(at) ? Infinity : now - at;
     if (age > AI_QUEUE_MAX_AGE_MS) {
       if (String(row[AIQ_COL.STATUS] || 'PENDING') === 'PENDING') {
         _bumpFlowStat_(row[AIQ_COL.TYPE], 'sweptUnclaimed');

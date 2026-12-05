@@ -21,6 +21,7 @@ const FILES = [
   path.join(KP, '12_StudioReturnHarvest.gs'), // SR_CURATOR_TYPES lives here
   path.join(KP, '10_Turnstile.gs'), // _readReleaseMap: an input row is built once per release
   path.join(KP, '13_StudioInputBuilder.gs'),
+  path.join(KP, '31_SheetTimestamp.gs'),
 ];
 
 const EXPOSE = [
@@ -229,6 +230,19 @@ test('checkStudioInputBuilder: a materialized row is no longer reported as await
   const report = exported.checkStudioInputBuilder();
   assert.equal(report.materialized, 1);
   assert.equal(report.awaitingMaterialization.length, 0);
+});
+
+// CAS 5.12: an unreadable time is counted, not read as a zero-minute wait.
+test('checkStudioInputBuilder: an unreadable Timestamp is counted; Studio text is read', () => {
+  const { exported, sandbox } = load();
+  const ctx = seed(exported, sandbox);
+  ctx.staging.getRange(2, 1).setValue('');
+  let report = exported.checkStudioInputBuilder();
+  assert.equal(report.unreadableTimestamps, 1);
+  assert.equal(report.awaitingMaterialization.length, 0);
+  ctx.staging.getRange(2, 1).setValue('October 20, 2026 at 3:29 AM EDT');
+  report = exported.checkStudioInputBuilder();
+  assert.ok(report.oldestAwaitingMins > 60);
 });
 
 test('checkStudioInputBuilder: read-only — it never writes', () => {

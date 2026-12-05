@@ -22,6 +22,7 @@ const FILES = [
   path.join(KP, '10_Turnstile.gs'),
   path.join(KP, '12_StudioReturnHarvest.gs'),
   path.join(KP, '13_StudioInputBuilder.gs'),
+  path.join(KP, '31_SheetTimestamp.gs'),
   path.join(KP, '19_StagingRequeue.gs'),
 ];
 const EXPOSE = ['requeueStagingRows', 'previewStagingRequeue', 'buildStudioInputRows',
