@@ -65,7 +65,7 @@ Each is verified by CI alone; nothing needs the operator until January.
 
 | # | Item | From | Scope |
 |---|---|---|---|
-| B.1 | **B1: `data-axioms` over the repo's data** | Loud Checks, B1 | Report mode first; it gates CI only after its false positives are fixed |
+| B.1 | **B1: `data-axioms` over the repo's data** | Loud Checks, B1 | **Done 12-05 (#652):** `tools/data-axioms/check.js`, S1–S6 as designed; the first run found nothing, so it gates CI now (no report-only period; `--report` stays). Was: report mode first; it gates CI only after its false positives are fixed |
 | B.2 | **D1: property tests for the calendar functions** | Loud Checks, D1 | `schoolDayBefore_`, `lessonDueDay_`, `bellScheduleFor_`, the itinerary fit, the A1 reader; seeded, no new dependency |
 | B.3 | **C2: the rejection reaches the retry** | Loud Checks, C2 | Behind `REGISTRAR_RETRY_FEEDBACK`, off until C3's prompt change |
 | B.4 | **S3: two owner guards** | Resilience, S3 | `requireScriptOwner_` lets a blank identity through (right for a trigger); a web-callable admin function gets a guard that refuses it, and gas-lint says which to use |

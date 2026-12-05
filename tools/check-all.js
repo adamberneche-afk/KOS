@@ -23,6 +23,7 @@ const STEPS = [
   ['setup guide reference', ['node', 'tools/setup-guide/build.js', '--check']],
   ['archive catalog and indexes', ['node', 'tools/archive/build.js', '--check']],
   ['release check', ['node', 'tools/release-check/check.js']],
+  ['data axioms', ['node', 'tools/data-axioms/check.js']],
   ['clasp-sync build', ['node', 'tools/clasp-sync/sync.js']],
   ['tests', ['npm', 'test'], { NODE_V8_COVERAGE: coverageDir }, 'slow'],
   ['scheduled handlers with no coverage', ['node', 'tools/coverage-gaps/check.js', '--coverage-dir', coverageDir], {}, 'slow'],
