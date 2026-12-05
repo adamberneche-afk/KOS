@@ -1,0 +1,183 @@
+{
+  "_comment": "gas-lint's raw-sheet-date check (SPRINTS_2027-01 B.10): new Date(<cell>) is allowed only where the cell holds a Date, because a script, a Google Form or the sheet itself wrote it. A cell a Studio flow or a person writes (\"October 20, 2026 at 3:29 AM EDT\") is read with sheetTimestampMs_ instead. Each entry: file, the exact argument as written (spaces removed), how many times, and who writes the cell. Classified 2026-12-05.",
+  "cas-ccps/scripts/06_StagingPipeline_Turnstile.js": {
+    "data[i][timestampIdx]": {
+      "count": 1,
+      "why": "STAGING_PIPELINE Timestamp: the queue bridge (03) and the turnstile stamp it; a script writes it with new Date(), so it is a Date"
+    },
+    "r[timestampIdx]": {
+      "count": 1,
+      "why": "STAGING_PIPELINE Timestamp: the queue bridge (03) and the turnstile stamp it with new Date()"
+    }
+  },
+  "cas-ccps/scripts/08_TeacherConfirmationStep.js": {
+    "data[i][DU08.CREATED]": {
+      "count": 1,
+      "why": "the drafts tab's Created column: 08 appends it; a script writes it with new Date(), so it is a Date"
+    }
+  },
+  "cas-ccps/scripts/10_AdminRecoveryPanel.js": {
+    "data[i][tsIdx]": {
+      "count": 2,
+      "why": "STAGING_PIPELINE Timestamp (the bridge and turnstile stamp it); a script writes it with new Date(), so it is a Date"
+    }
+  },
+  "cas-ccps/scripts/13g_StudentDashboardCards.js": {
+    "row[LEDGER.TIMESTAMP]": {
+      "count": 1,
+      "why": "the Ledger's Timestamp: intake (02) and the roster import (52) write it; a script writes it with new Date(), so it is a Date"
+    }
+  },
+  "cas-ccps/scripts/23_StudentProfileManager.js": {
+    "data[i][SP_LAST_UPDATED]": {
+      "count": 1,
+      "why": "StudentProfiles' last-updated column: 23 writes it; a script writes it with new Date(), so it is a Date"
+    }
+  },
+  "cas-ccps/scripts/34b_CasAttentionSignal.js": {
+    "data[i][0]": {
+      "count": 1,
+      "why": "SubmitFailures' first column: the dashboard's submit path appends it; a script writes it with new Date(), so it is a Date"
+    },
+    "r[0]": {
+      "count": 1,
+      "why": "RolloutLog's first column: the nightly rollout (58) appends it; a script writes it with new Date(), so it is a Date"
+    }
+  },
+  "cas-ccps/scripts/34c_OvernightHealth.js": {
+    "r[iTs]": {
+      "count": 1,
+      "why": "the rubric queue's Timestamp: a Google Form response, which the sheet stores as a Date"
+    }
+  },
+  "cas-ccps/scripts/37_FlowInputBuilder.js": {
+    "fiData[i][FI.TIMESTAMP]": {
+      "count": 1,
+      "why": "FlowInput's Timestamp: 37's builder writes it (Studio writes only the output columns); a script writes it with new Date(), so it is a Date"
+    },
+    "ids[i][FI.TIMESTAMP]": {
+      "count": 1,
+      "why": "FlowInput's Timestamp: 37's builder writes it with new Date() (Studio writes only the output columns)"
+    },
+    "stagingData[i][STG_TIMESTAMP]": {
+      "count": 1,
+      "why": "STAGING_PIPELINE Timestamp (the bridge and turnstile stamp it); a script writes it with new Date(), so it is a Date"
+    }
+  },
+  "cas-ccps/scripts/39b_Flow2Provenance.js": {
+    "h[0]": {
+      "count": 1,
+      "why": "not a cell: STUDIO_CONFIG_HISTORY, a constant in the code, being written to the tab"
+    }
+  },
+  "cas-ccps/scripts/41_WarmUpFlowBridge.js": {
+    "r[0]": {
+      "count": 2,
+      "why": "Flow3Input's first column: 41 writes the input row (Studio writes only WarmUpFlowReturn); a script writes it with new Date(), so it is a Date"
+    }
+  },
+  "cas-ccps/scripts/52_CanvasRosterImport.js": {
+    "r[LEDGER.TIMESTAMP]": {
+      "count": 1,
+      "why": "the Ledger's Timestamp: intake and the roster import write it; a script writes it with new Date(), so it is a Date"
+    }
+  },
+  "cas-ccps/scripts/58_LessonRollout.js": {
+    "r[0]": {
+      "count": 1,
+      "why": "RolloutLog's first column: 58 appends it; a script writes it with new Date(), so it is a Date"
+    }
+  },
+  "cas-ccps/scripts/60_FamilyMailSentinel.js": {
+    "inp[FMS_IN.QUEUED_AT]": {
+      "count": 1,
+      "why": "the sentinel's input tab QueuedAt: 60 writes it; a script writes it with new Date(), so it is a Date"
+    },
+    "r[FMS_IN.QUEUED_AT]": {
+      "count": 1,
+      "why": "the sentinel's input tab QueuedAt: 60 writes it with new Date()"
+    },
+    "r[FMS_LOG.RECEIVED_AT]": {
+      "count": 5,
+      "why": "the sentinel log's ReceivedAt: 60 writes new Date(msg.receivedAt) or new Date(); a Date"
+    },
+    "a[FMS_LOG.RECEIVED_AT]": {
+      "count": 1,
+      "why": "the sentinel log's ReceivedAt: 60 writes new Date(msg.receivedAt) or new Date()"
+    },
+    "b[FMS_LOG.RECEIVED_AT]": {
+      "count": 1,
+      "why": "the sentinel log's ReceivedAt: 60 writes new Date(msg.receivedAt) or new Date()"
+    },
+    "r[FMS_LOG.CLASSIFIED_AT]": {
+      "count": 1,
+      "why": "the sentinel log's ClassifiedAt: 60 writes new Date() when it applies the flow's answer; a Date"
+    }
+  },
+  "cas-ccps/scripts/60b_FamilyMailFold.js": {
+    "r[li]": {
+      "count": 1,
+      "why": "FamilyContactLog's LoggedAt: the Teacher Dashboard's contact log (83) writes it; a script writes it with new Date(), so it is a Date"
+    }
+  },
+  "kos-personal/20_VectorClassifySessions.gs": {
+    "r[SC.TIMESTAMP]": {
+      "count": 1,
+      "why": "RTP's STAGING_PIPELINE Timestamp: the intake and the requeue write it; a script writes it with new Date(), so it is a Date"
+    }
+  },
+  "kos-personal/21_VectorMatrixRepair.gs": {
+    "r[SC.TIMESTAMP]": {
+      "count": 1,
+      "why": "RTP's STAGING_PIPELINE Timestamp, as above"
+    }
+  },
+  "kos-personal/24_RegistrarFlows.gs": {
+    "lastAt[stage]": {
+      "count": 1,
+      "why": "not a cell: a map of milliseconds this function built"
+    },
+    "r[RG_INPUT_COLS.TIMESTAMP]": {
+      "count": 1,
+      "why": "the Registrar input tabs' Timestamp: 24 appends new Date() at release"
+    }
+  },
+  "kos-personal/27_FidelitySample.gs": {
+    "r[FS_COL.SELECTED]": {
+      "count": 1,
+      "why": "BRAIN_TRUST_INDEX's FIDELITY_AUDIT Selected: 27 writes it when it draws a log; a script writes it with new Date(), so it is a Date"
+    },
+    "r[FS_COL.RECEIVED]": {
+      "count": 1,
+      "why": "FIDELITY_AUDIT Received: 27 writes it when the transcript arrives; a script writes it with new Date(), so it is a Date"
+    }
+  },
+  "kos-personal/3_Queue_Processor.gs": {
+    "r[SC.TIMESTAMP]": {
+      "count": 1,
+      "why": "RTP's STAGING_PIPELINE Timestamp; a script writes it with new Date(), so it is a Date"
+    }
+  },
+  "kos-personal/4_Vector_Router.gs": {
+    "r[SC.TIMESTAMP]": {
+      "count": 1,
+      "why": "RTP's STAGING_PIPELINE Timestamp; a script writes it with new Date(), so it is a Date"
+    }
+  },
+  "kos-personal/5_Error_And_Utilities.gs": {
+    "rows[i][0]": {
+      "count": 1,
+      "why": "ERROR_LOG's first column: _reportError appends new Date()"
+    },
+    "r[1]": {
+      "count": 1,
+      "why": "SESSION_LOG's Timestamp: ingestion (2) and the queue processor (3) append new Date()"
+    }
+  },
+  "leader-hub/EmailBridge.gs": {
+    "row[AIQ_COL.TIMESTAMP]": {
+      "count": 1,
+      "why": "AI_Queue's Timestamp: EmailBridge appends new Date() with each job"
+    }
+  }
+}
