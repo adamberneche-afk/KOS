@@ -2808,3 +2808,15 @@ new `onlyAccounts` limit, so nobody else changes. A student who already has
 the workspace, sits in another course's section, or isn't in a Canvas
 export is told so and nothing happens. No Script Property is read or
 written.
+
+## The signal writer's heartbeat, checked from outside it, 2026-12-05
+
+SPRINTS_2027-01's 5.17 (Resilience R2). The plan put the check in 34c's
+overnight stages, but 34c runs inside the signal writer (34b, every 10
+minutes) and the overnight email is sent from 34b too: once the writer
+stopped, neither would run to say so. So 34b stamps `CAS_SIGNAL_WRITTEN_AT`
+on each write, and 86's morning check, on its own 6:15 trigger, adds a line
+to its push when the last write is over an hour old or missing (the watchdog,
+the Ledger cycle or the day's trigger time stopped it). It can't catch the
+morning check itself stopping; the reader's STALE marking of the signal doc
+stays the backstop.

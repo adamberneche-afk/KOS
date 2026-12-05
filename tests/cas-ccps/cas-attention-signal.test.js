@@ -86,6 +86,8 @@ test('writeCasSignal_: creates the doc once, then rewrites the same doc', () => 
   assert.match(text, /Generated at: \d{4}-\d{2}-\d{2} \d{2}:\d{2} \(America\/New_York\)/);
   assert.match(text, /1\. STUDENTS & FAMILIES\nNothing waiting on you\./);
   assert.match(text, /2\. ADMIN\nNothing needs attention\./);
+  // Its own heartbeat, for 86's morning check (5.17).
+  assert.ok(Date.now() - Date.parse(env.props.getProperty('CAS_SIGNAL_WRITTEN_AT')) < 60000);
 });
 
 test('writeCasSignal_: students first, counts only, no identifiers in the doc', () => {
