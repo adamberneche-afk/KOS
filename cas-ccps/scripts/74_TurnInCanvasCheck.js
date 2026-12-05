@@ -626,7 +626,7 @@ function runTurnInCanvasCheckFromPanel(opts) {
 // match), and TURN_IN_CANVAS_POINTS when the export has no Points Possible.
 // Logs the counts and the two files' links; the report has the students.
 function runTurnInCanvasCheck() {
-  requireScriptOwner_();
+  requireScriptOwnerInteractive_();
   const cfg = getConfig_();
   const props = PropertiesService.getScriptProperties();
   const assignmentId = String(props.getProperty("TURN_IN_CANVAS_ASSIGNMENT") || "").trim();

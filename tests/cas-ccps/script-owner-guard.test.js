@@ -26,7 +26,7 @@ function session(active, effective) {
 
 function loadGuard(active, effective) {
   return loadGasFiles([S('00_SharedConfig.js'), S('00c_CentralLedgerShared.js'), S('00d_TeacherDashboardShared.js'), S('00e_StudentDashboardShared.js'), S('00b_ScriptOwnerGuard.js')],
-    ['requireScriptOwner_', 'showConfigSources'], { Session: session(active, effective) }).exported;
+    ['requireScriptOwner_', 'requireScriptOwnerInteractive_', 'showConfigSources'], { Session: session(active, effective) }).exported;
 }
 
 test('the script\'s own account, from the editor, passes', () => {
@@ -69,4 +69,18 @@ test('Docket IV: a student can no longer write a parent-report record or read th
     ['recordParentReportCopied', 'generateWeeklyParentReports'], { Session: session(STUDENT, TEACHER) });
   assert.throws(() => exported.recordParentReportCopied(STUDENT, new Date(), { subject: 'x', text: 'y' }), /Not authorized/);
   assert.throws(() => exported.generateWeeklyParentReports(), /Not authorized/);
+});
+
+// B.4 (Resilience S3): the interactive guard also refuses a blank caller,
+// which a trigger can be and a web-app visitor must not be let through as.
+test('the interactive guard: the owner passes; a blank caller and a visitor are refused', () => {
+  assert.doesNotThrow(() => loadGuard(TEACHER, TEACHER).requireScriptOwnerInteractive_());
+  assert.doesNotThrow(() => loadGuard('Teacher@CCPSnet.net', TEACHER).requireScriptOwnerInteractive_());
+  assert.throws(() => loadGuard('', TEACHER).requireScriptOwnerInteractive_(), /Not authorized/);
+  assert.throws(() => loadGuard(STUDENT, TEACHER).requireScriptOwnerInteractive_(), /Not authorized/);
+});
+
+test('00\'s editor functions refuse a blank caller now; a trigger-safe guard would have let it through', () => {
+  assert.throws(() => loadGuard('', TEACHER).showConfigSources(), /Not authorized/);
+  assert.doesNotThrow(() => loadGuard('', TEACHER).requireScriptOwner_());
 });

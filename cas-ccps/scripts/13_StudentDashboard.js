@@ -2330,7 +2330,7 @@ function dashRecordFailure_(cfg, code) {
 // says how many it didn't reach.
 const DASH_READ_CHECK_BUDGET_MS = 4.5 * 60 * 1000;
 function checkWorkFileReads() {
-  requireScriptOwner_();
+  requireScriptOwnerInteractive_();
   return _dashCheckWorkFileReads_(Date.now());
 }
 

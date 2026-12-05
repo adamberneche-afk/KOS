@@ -24,3 +24,16 @@ function requireScriptOwner_() {
   try { effective = String(Session.getEffectiveUser().getEmail() || "").toLowerCase(); } catch (e) { effective = ""; }
   if (active && effective && active !== effective) throw new Error("Not authorized.");
 }
+
+// The same check for a function only a person runs (the editor, a menu, the
+// teacher's page): a blank caller is refused too. Through a web app served
+// beyond its owner a visitor's address can come back blank (an account
+// outside the script's domain), and the trigger-safe guard above lets blank
+// through. tools/gas-lint's owner-guard-kind check says which a function
+// uses: this one unless a trigger can run it (SPRINTS_2027-01 B.4).
+function requireScriptOwnerInteractive_() {
+  let active = "", effective = "";
+  try { active = String(Session.getActiveUser().getEmail() || "").toLowerCase(); } catch (e) { active = ""; }
+  try { effective = String(Session.getEffectiveUser().getEmail() || "").toLowerCase(); } catch (e) { effective = ""; }
+  if (!active || (effective && active !== effective)) throw new Error("Not authorized.");
+}

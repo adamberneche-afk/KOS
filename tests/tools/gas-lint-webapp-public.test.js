@@ -6,7 +6,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { evaluatePublicFunctionGates, stripCommentsAndStrings, DECL_RE } = require('../../tools/gas-lint/check.js');
+const { evaluatePublicFunctionGates, evaluateOwnerGuardKinds, stripCommentsAndStrings, DECL_RE } = require('../../tools/gas-lint/check.js');
 
 function file(path, src) {
   const stripped = stripCommentsAndStrings(src);
@@ -64,4 +64,39 @@ test('a client function inside an HTML template string is not a server function'
   const r = evaluatePublicFunctionGates([file('a.js',
     'function page_() { return `<script>\nfunction clientOnly() { go(); }\n</script>`; }')], {});
   assert.deepEqual(names(r), []);
+});
+
+// owner-guard-kind (SPRINTS_2027-01 B.4): which owner guard a function uses.
+const proj = (name, webapp, files) => ({ name, webapp, files: files.map(([p, src]) => Object.assign(file(p, src), { raw: src })) });
+const kinds = (r) => ({ interactive: r.useInteractive.map((u) => u.name).sort(), triggerSafe: r.useTriggerSafe.map((u) => u.name).sort() });
+
+test('owner-guard-kind: a person-only function in a shared web app takes the interactive guard; a trigger\'s keeps the trigger-safe one', () => {
+  const r = evaluateOwnerGuardKinds([proj('dash', true, [['a.js', `
+function setupThing() { requireScriptOwner_(); return 1; }
+function nightlyJob() { requireScriptOwner_(); return helperPublic(); }
+function helperPublic() { requireScriptOwner_(); return 2; }
+function installNightly() { requireScriptOwnerInteractive_(); ScriptApp.newTrigger("nightlyJob"); }
+function onOpen() { requireScriptOwner_(); }
+function private_() { requireScriptOwner_(); }
+`]])]);
+  assert.deepEqual(kinds(r), { interactive: ['setupThing'], triggerSafe: [] },
+    'a newTrigger name, what it calls, a simple trigger and a private helper keep the trigger-safe guard');
+});
+
+test('owner-guard-kind: a trigger in another project that shares the file counts; MYSELF web apps are left alone', () => {
+  const shared = ['00.js', 'function sharedSetup() { requireScriptOwner_(); }\nfunction editorOnly() { requireScriptOwner_(); }'];
+  const r = evaluateOwnerGuardKinds([
+    proj('dash', true, [shared]),
+    proj('ledger', false, [shared, ['cycle.js', 'const JOBS = ["sharedSetup"];']]),
+    proj('personal', false, [['p.js', 'function adminThing() { requireScriptOwner_(); }']]),
+  ]);
+  assert.deepEqual(kinds(r), { interactive: ['editorOnly'], triggerSafe: [] });
+});
+
+test('owner-guard-kind: the interactive guard in a function a trigger can run is an error', () => {
+  const r = evaluateOwnerGuardKinds([proj('ledger', false, [['a.js', `
+function runCycle() { requireScriptOwnerInteractive_(); }
+function install() { requireScriptOwnerInteractive_(); ScriptApp.newTrigger('runCycle'); }
+`]])]);
+  assert.deepEqual(kinds(r), { interactive: [], triggerSafe: ['runCycle'] });
 });

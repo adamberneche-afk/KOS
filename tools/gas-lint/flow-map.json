@@ -130,8 +130,8 @@
     ],
     "allow": {
       "tests/cas-ccps/script-owner-guard.test.js": {
-        "names": ["requireScriptOwner_"],
-        "why": "One test loads 00_SharedConfig.js without 00b on purpose: five projects (unified-manual, master-student-template, rubric-response-sheet, teacher-matrix-sheet, family-sentinel) load 00 but not 00b, and 00's editor functions must still run there. requireScriptOwner_ really is absent in those projects."
+        "names": ["requireScriptOwner_", "requireScriptOwnerInteractive_"],
+        "why": "One test loads 00_SharedConfig.js without 00b on purpose: five projects (unified-manual, master-student-template, rubric-response-sheet, teacher-matrix-sheet, family-sentinel) load 00 but not 00b, and 00's editor functions must still run there. requireScriptOwner_ and requireScriptOwnerInteractive_ really are absent in those projects."
       }
     }
   },

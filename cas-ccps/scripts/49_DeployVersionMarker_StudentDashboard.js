@@ -44,6 +44,6 @@ function reportDeployVersion() {
  * this file's header).
  */
 function installDeployVersionReportTrigger() {
-  requireScriptOwner_();
+  requireScriptOwnerInteractive_();
   _installDeployVersionReportTrigger_();
 }
