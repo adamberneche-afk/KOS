@@ -1,0 +1,397 @@
+{
+ "version": "0.1",
+ "updated": "2026-12-01",
+ "note": "Source of truth for what CAS calls things and what it may claim. Edit this file, then run node tools/cas-ccps/build-vocabulary.js. docs/compliance/VOCABULARY.md is generated.",
+ "product": {
+  "id": "cas",
+  "name": "CAS",
+  "source": "cas-ccps/data/Vocabulary.json",
+  "out": "cas-ccps/docs/compliance/VOCABULARY.md",
+  "tool": "tools/cas-ccps/build-vocabulary.js"
+ },
+ "structure": {
+  "ai": "The general technology.",
+  "cas": "The Classroom Agency System: the specific AI system used in this class. It is a system, not just a model: the code that runs the workflow, the Gemini step, and the teachers who decide. It also has parts that are not AI (the Teacher Dashboard, the Ledger, reports).",
+  "gemini": "The Google model CAS uses for one step. Named in documentation, not on student screens."
+ },
+ "definitions": {
+  "student": "CAS is the AI feedback helper in this class. It reads your work and leaves feedback on your Doc. Your teacher decides your scores and ratings.",
+  "family": "CAS is a classroom system that uses AI, inside the school's Google accounts, to give students feedback and to suggest scores to the teacher. Teachers make every grade and rating decision.",
+  "teacher": "CAS is the AI system that drafts feedback, finds evidence for competencies, and suggests scores and ratings. You review and decide.",
+  "district": "CAS is an AI system, built on Google Workspace and Workspace Studio, that gives formative feedback and suggests competency ratings; every score and rating is decided by a teacher. Google's services process student work inside the district's accounts."
+ },
+ "terms": [
+  {
+   "term": "AI",
+   "means": "The technology in general",
+   "say": "AI, plainly",
+   "avoid": "AI-powered, smart, intelligent"
+  },
+  {
+   "term": "CAS",
+   "means": "This AI system, with the teacher tools around it",
+   "say": "CAS suggests; CAS feedback",
+   "avoid": "CAS grades, CAS approved, CAS verified, any I voice"
+  },
+  {
+   "term": "Gemini",
+   "means": "The Google model behind the feedback step",
+   "say": "In district and technical documents only",
+   "avoid": "On student screens"
+  },
+  {
+   "term": "Feedback",
+   "means": "What CAS writes on a student's Doc about their work",
+   "say": "CAS feedback (AI)",
+   "avoid": "Grade, assessment, evaluation"
+  },
+  {
+   "term": "Suggestion",
+   "means": "A score or rating CAS proposes to the teacher",
+   "say": "suggested score, suggested rating",
+   "avoid": "Recommended grade"
+  },
+  {
+   "term": "Result",
+   "means": "The Passed or Revise line a student sees with feedback; formative, the student can revise and submit again",
+   "say": "Passed or Revise",
+   "avoid": "Pass/fail, approved, rejected"
+  },
+  {
+   "term": "Score",
+   "means": "A number the teacher decides in the score review",
+   "say": "Your teacher's score",
+   "avoid": "Any score that implies CAS set it"
+  },
+  {
+   "term": "Rating",
+   "means": "A competency rating (2, 3 or 4) the teacher confirms or changes",
+   "say": "Teacher-confirmed rating",
+   "avoid": "CAS rating, mastery level"
+  },
+  {
+   "term": "Evidence",
+   "means": "What CAS found in student work that bears on a competency, shown separately from the rating",
+   "say": "Evidence CAS found",
+   "avoid": "Proof, verified"
+  },
+  {
+   "term": "Decide / confirm",
+   "means": "What the teacher does with a suggestion",
+   "say": "Your teacher decides",
+   "avoid": "Approves, signs off"
+  },
+  {
+   "term": "Override",
+   "means": "A teacher's change to a suggestion, recorded with a reason",
+   "say": "In governance and district documents",
+   "avoid": "On student screens"
+  },
+  {
+   "term": "Submit for Feedback",
+   "means": "The student's action to ask for CAS feedback",
+   "say": "Keep as written; it is the real button",
+   "avoid": "Submission as a noun in tone copy"
+  },
+  {
+   "term": "Turn in",
+   "means": "Handing work in for credit, through a turn-in code pasted into Canvas",
+   "say": "Turn in",
+   "avoid": "Mixing it with submit"
+  },
+  {
+   "term": "Warm-up",
+   "means": "A short daily question CAS writes from a student's own earlier work",
+   "say": "Warm-up",
+   "avoid": "Quiz"
+  },
+  {
+   "term": "Machine translation",
+   "means": "Home-language text produced by Google Translate, off by default",
+   "say": "Machine translation label",
+   "avoid": "Presenting it as the teacher's words"
+  }
+ ],
+ "rules": [
+  "Say it once: define CAS at first use on each surface, then use CAS.",
+  "Name the actor: CAS suggests, your teacher decides. Never a sentence where CAS grades, passes, approves or verifies a score or rating.",
+  "Label AI output where it is read (see labels).",
+  "Do not personify: CAS has no chat, no name beyond CAS, and no I.",
+  "Keep student words and governance words apart: students see submit for feedback, revise, your teacher decides; district and records documents use override, decision log, confirmation.",
+  "Claim only what the claims register supports.",
+  "Say what the AI does. Never avoid the word AI."
+ ],
+ "labels": [
+  {
+   "surface": "Feedback comment on a Doc",
+   "wording": "CAS feedback (AI)",
+   "status": "proposed"
+  },
+  {
+   "surface": "Student Dashboard",
+   "wording": "AI feedback. Your teacher decides your score.",
+   "status": "proposed"
+  },
+  {
+   "surface": "Weekly parent report",
+   "wording": "A line saying which parts are suggestions and that the teacher sent it",
+   "status": "proposed"
+  },
+  {
+   "surface": "Home-language report",
+   "wording": "Machine translation",
+   "status": "proposed"
+  }
+ ],
+ "claims": {
+  "today": [
+   {
+    "claim": "CAS runs inside the district's Google Workspace",
+    "files": [
+     "meta/FLOW_DOCTRINE.md",
+     "cas-ccps/docs/FERPA_DATA_MAP.md"
+    ],
+    "proof": [
+     {
+      "file": "meta/FLOW_DOCTRINE.md",
+      "pattern": "Cloud project"
+     }
+    ]
+   },
+   {
+    "claim": "Google's services (Gemini through Workspace Studio, and Google Translate for home-language reports) process the AI parts",
+    "files": [
+     "cas-ccps/docs/FERPA_DATA_MAP.md",
+     "cas-ccps/scripts/85_HomeLanguage.js"
+    ],
+    "proof": [
+     {
+      "file": "cas-ccps/scripts/85_HomeLanguage.js",
+      "pattern": "LanguageApp"
+     }
+    ]
+   },
+   {
+    "claim": "No other AI vendor processes student work and there is no API key; the one link to another AI service is a counts-only attention summary that the teacher's own Claude Project reads",
+    "files": [
+     "meta/FLOW_DOCTRINE.md",
+     "cas-ccps/docs/FERPA_DATA_MAP.md"
+    ],
+    "proof": [
+     {
+      "file": "meta/FLOW_DOCTRINE.md",
+      "pattern": "API key"
+     },
+     {
+      "file": "cas-ccps/docs/FERPA_DATA_MAP.md",
+      "pattern": "Claude Project"
+     }
+    ]
+   },
+   {
+    "claim": "Scores are decided by the teacher; ratings are confirmed or overridden by the teacher",
+    "files": [
+     "cas-ccps/README.md",
+     "cas-ccps/scripts/30_SCRSuggestionEngine.js"
+    ],
+    "proof": [
+     {
+      "file": "cas-ccps/scripts/30_SCRSuggestionEngine.js",
+      "pattern": "SUGGESTED_RATING"
+     },
+     {
+      "file": "cas-ccps/README.md",
+      "pattern": "decided by"
+     }
+    ]
+   },
+   {
+    "claim": "Phone alerts sent outside the domain carry fixed wording and a count, never a student, sender, course or message detail",
+    "files": [
+     "cas-ccps/docs/FERPA_DATA_MAP.md",
+     "cas-ccps/scripts/86_MorningCheck.js"
+    ],
+    "proof": [
+     {
+      "file": "cas-ccps/docs/FERPA_DATA_MAP.md",
+      "pattern": "fixed wording and a count"
+     }
+    ]
+   },
+   {
+    "claim": "Weekly parent reports are built from teacher-confirmed decisions only and sent by the teacher",
+    "files": [
+     "cas-ccps/scripts/36_WeeklyParentReport.js"
+    ],
+    "proof": [
+     {
+      "file": "cas-ccps/scripts/36_WeeklyParentReport.js",
+      "pattern": "TURN_IN_SUGGESTED_SCORE"
+     }
+    ]
+   },
+   {
+    "claim": "Students see the teacher-confirmed rating, with CAS evidence shown separately",
+    "files": [
+     "cas-ccps/README.md"
+    ],
+    "proof": [
+     {
+      "file": "cas-ccps/README.md",
+      "pattern": "lighter"
+     }
+    ]
+   }
+  ],
+  "pending": [
+   {
+    "claim": "Student work is not used to train outside models",
+    "needs": "The district's written reply to the confirmation request"
+   },
+   {
+    "claim": "AI use is disclosed to students and families",
+    "needs": "The AI-use notice is published"
+   },
+   {
+    "claim": "A student can ask for a human review",
+    "needs": "The ask-my-teacher-to-review feature is built"
+   },
+   {
+    "claim": "CAS is division-managed",
+    "needs": "The division co-owns and administers it"
+   },
+   {
+    "claim": "CAS is accessible to WCAG 2.1 AA",
+    "needs": "An accessibility audit"
+   },
+   {
+    "claim": "The suggested score is not visible to students in the Doc",
+    "needs": "A live check (AI-use notice, open item 8)"
+   }
+  ]
+ },
+ "retired": [
+  {
+   "id": "zero-server",
+   "phrase": "zero-server",
+   "pattern": "zero[- ]server",
+   "severity": "fail",
+   "why": "Apps Script and Studio run on Google's servers.",
+   "say_instead": "Runs inside the district's Google Workspace."
+  },
+  {
+   "id": "client-side",
+   "phrase": "100% client-side execution",
+   "pattern": "100% client-side execution|CAS[^.]{0,40}client-side",
+   "severity": "fail",
+   "why": "Nothing in CAS runs only in the browser.",
+   "say_instead": "Runs inside the district's Google Workspace."
+  },
+  {
+   "id": "zero-external",
+   "phrase": "zero external servers / API egress / network calls",
+   "pattern": "zero external",
+   "severity": "fail",
+   "why": "CAS calls ntfy.sh, GitHub, Google Translate and Gemini.",
+   "say_instead": "Every outside call is listed; alerts carry counts only."
+  },
+  {
+   "id": "zero-pii",
+   "phrase": "zero PII egress",
+   "pattern": "zero PII|PII egress",
+   "severity": "fail",
+   "why": "Student work is processed by Google's services.",
+   "say_instead": "Processed only by Google services under the district's agreement."
+  },
+  {
+   "id": "sovereign",
+   "phrase": "sovereign",
+   "pattern": "\\bsovereign",
+   "severity": "fail",
+   "why": "CAS runs from a teacher's account; the district has not made that claim.",
+   "say_instead": "Drop it until the division administers CAS."
+  },
+  {
+   "id": "non-surveillant",
+   "phrase": "non-surveillant",
+   "pattern": "non-?surveillan",
+   "severity": "fail",
+   "why": "CAS keeps logs and reads family mail; use data-minimization wording.",
+   "say_instead": "Collects only what the feedback loop needs."
+  },
+  {
+   "id": "mechanical-checks",
+   "phrase": "mechanical rubric checks",
+   "pattern": "mechanical rubric",
+   "severity": "fail",
+   "why": "Feedback is Gemini's reading of the work.",
+   "say_instead": "Feedback from an AI, decided by the teacher."
+  },
+  {
+   "id": "check-in",
+   "phrase": "90-second check-in / Request Teacher Check-In",
+   "pattern": "90-second (desk )?check|Request Teacher Check",
+   "severity": "fail",
+   "why": "Not built.",
+   "say_instead": "A waiting queue and a score review."
+  },
+  {
+   "id": "five-node",
+   "phrase": "5-node SCR Mastery Scale",
+   "pattern": "5-node|five-node",
+   "severity": "fail",
+   "why": "The real SCR ratings are 2, 3 and 4; SCR is the state's record.",
+   "say_instead": "Teacher-confirmed ratings with evidence."
+  },
+  {
+   "id": "training-set",
+   "phrase": "never a vendor's training set",
+   "pattern": "vendor'?s training set",
+   "severity": "fail",
+   "why": "Unconfirmed until the district replies.",
+   "say_instead": "State it only in the district's words."
+  },
+  {
+   "id": "ferpa-scoped",
+   "phrase": "FERPA-scoped (as a label)",
+   "pattern": "FERPA-scoped",
+   "severity": "review",
+   "why": "The district has not made that statement; the data map documents the data flows.",
+   "say_instead": "Describe the documented data flows."
+  }
+ ],
+ "scan": {
+  "files": [
+   "README.md",
+   "cas-ccps/README.md"
+  ],
+  "dirs": [
+   {
+    "dir": "cas-ccps/docs",
+    "ext": [
+     ".md",
+     ".html"
+    ],
+    "exclude": [
+     "compliance",
+     "notebooklm-sources"
+    ]
+   },
+   {
+    "dir": "cas-ccps/scripts",
+    "ext": [
+     ".html"
+    ],
+    "exclude": []
+   }
+  ],
+  "extra_files": [
+   "cas-ccps/scripts/13_StudentDashboard.js",
+   "cas-ccps/scripts/13c_StudentDashboardLessons.js",
+   "cas-ccps/scripts/13d_StudentDashboardReview.js",
+   "cas-ccps/scripts/13e_StudentDashboardWarmUpCue.js",
+   "cas-ccps/scripts/71b_TurnInStudent.js"
+  ],
+  "exclude_files": []
+ }
+}

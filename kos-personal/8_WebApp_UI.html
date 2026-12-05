@@ -503,7 +503,7 @@ textarea { line-height: 1.55; }
 .q-btns { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
 .q-btns .btn { width: auto; padding: 6px 12px; }
 
-/* ── Advisor panel review (System tab) ───────────────────────── */
+/* ── Seven Bridges review (System tab) ───────────────────────── */
 .council-card {
   background: var(--surface); border: 1px solid var(--border);
   border-radius: var(--r); padding: 11px 13px; font-size: 13px; line-height: 1.5;
@@ -754,7 +754,7 @@ textarea { line-height: 1.55; }
     <div id="fields-cogverdict" style="display:none" role="tabpanel" aria-labelledby="btn-type-cogverdict">
       <div class="field-group">
         <label class="field-lbl has-tip" for="cogverdict-council">Review ID
-          <span class="tip-icon" title="The ID of one advisor panel review, shown when you start it (it begins SB_). Every advisor's verdict for that review uses the same ID, which is how they're grouped. Called a Council ID in the sheets.">?</span>
+          <span class="tip-icon" title="The ID of one Seven Bridges review, shown when you start it (it begins SB_). Every advisor's verdict for that review uses the same ID, which is how they're grouped. Called a Council ID in the sheets.">?</span>
         </label>
         <input type="text" id="cogverdict-council" placeholder="e.g. SB_1234567890, shown when you start the review"
           oninput="scheduleIngestDraftSave()">
@@ -1065,13 +1065,13 @@ textarea { line-height: 1.55; }
     <div class="status-line" id="diag-status" role="status" aria-live="polite"></div>
     <div class="sec-divider"></div>
 
-    <!-- ④b ADVISOR PANEL REVIEW (UX audit 2026-10-22: the review ID and
+    <!-- ④b SEVEN BRIDGES REVIEW (UX audit 2026-10-22: the review ID and
          document link lived only in one status line, and checking who had
          answered was a spreadsheet-menu item this standalone deploy
          doesn't have). Filled by loadCouncilPanel(). -->
     <div class="sec-lbl has-tip">
-      Advisor panel review
-      <span class="tip-icon" title="Your latest panel review: its ID, its document, and which advisors have answered. Look up any earlier review by its ID. Called a Seven Bridges council review in the sheets.">?</span>
+      Seven Bridges review
+      <span class="tip-icon" title="Your latest Seven Bridges review: its ID, its document, and which advisors have answered. Look up any earlier review by its ID. Called a Seven Bridges council review in the sheets.">?</span>
     </div>
     <div id="council-panel" role="status" aria-live="polite">
       <div class="empty" style="padding:8px 0">
@@ -1937,9 +1937,9 @@ function _needsItems_() {
     const started = c.startedAt ? new Date(c.startedAt).getTime() : NaN;
     const fresh = isNaN(started) || (Date.now() - started) < COUNCIL_NAG_DAYS * 86400000;
     if (c.halted) items.push({ tab: 'diag', anchor: 'council-panel', cls: 'ni-danger', icon: 'ti-hand-stop',
-      text: 'Panel review ' + c.councilId + ' is halted: ' + _plural_(c.nonApprovedCount, 'advisor', 'advisors') + ' flagged a concern or vetoed' });
+      text: 'Seven Bridges review ' + c.councilId + ' is halted: ' + _plural_(c.nonApprovedCount, 'advisor', 'advisors') + ' flagged a concern or vetoed' });
     else if (!c.complete && fresh) items.push({ tab: 'diag', anchor: 'council-panel', cls: 'ni-warn', icon: 'ti-users',
-      text: 'Panel review ' + c.councilId + ': waiting on ' + c.pending.length + ' of ' + c.expected + ' advisors' });
+      text: 'Seven Bridges review ' + c.councilId + ': waiting on ' + c.pending.length + ' of ' + c.expected + ' advisors' });
   }
   return items;
 }
@@ -2128,7 +2128,7 @@ function cancelRetry() {
 }
 
 
-// ── Advisor panel review (System tab) ───────────────────────────
+// ── Seven Bridges review (System tab) ───────────────────────────
 // The review ID and the document link used to live only in one status
 // line, and "who has answered" was a spreadsheet-menu item. This panel
 // reads getCouncilReviewForWebApp(): the latest review by default, or the
@@ -2180,7 +2180,7 @@ function renderCouncilPanel(res) {
     return;
   }
   if (res.none || !res.councilId) {
-    el.innerHTML = '<div class="empty" style="padding:8px 0;text-align:left">No panel review yet. One starts when an SMP draft ' +
+    el.innerHTML = '<div class="empty" style="padding:8px 0;text-align:left">No Seven Bridges review yet. One starts when an SMP draft ' +
       'is added to SMP_DRAFTS: each advisor reviews it in its own run (the Cog Review).</div>';
     return;
   }
@@ -3358,10 +3358,10 @@ const GLOSSARY = [
   ['Core fact', 'Something your AI sessions should treat as settled and not contradict.', 'KOS_CORE_FACTS, "Pin to Core"'],
   ['Advisor', 'One of six AI points of view you consult: Architect, Auditor, Muse, Developer, Curator, Alignment.', 'Cog, persona'],
   ['Your advisor team', 'All six advisors together; the name at the top of this app.', 'Active Brain Trust'],
-  ['Advisor panel review', 'One question put to every advisor separately, so no advisor sees another\'s answer.', 'Seven Bridges council review'],
-  ['Review ID', 'The ID that groups every advisor\'s verdict from one panel review. Starts SB_.', 'Council ID'],
-  ['Review document', 'The document you give each advisor in a panel review.', 'Stimulus doc'],
-  ['Advisor verdict', 'An advisor\'s answer in a panel review: approve, flag a concern, or veto.', 'Cog verdict (APPROVED / FLAG / VETO)'],
+  ['Seven Bridges', 'One question put to every advisor separately, so no advisor sees another\'s answer. The name is not a count: there are six advisors.', 'Advisor panel review, sequestered council (SMP-002)'],
+  ['Review ID', 'The ID that groups every advisor\'s verdict from one Seven Bridges review. Starts SB_.', 'Council ID'],
+  ['Review document', 'The document you give each advisor in a Seven Bridges review.', 'Stimulus doc'],
+  ['Advisor verdict', 'An advisor\'s answer in a Seven Bridges review: approve, flag a concern, or veto.', 'Cog verdict (APPROVED / FLAG / VETO)'],
   ['Today\'s briefing', 'A short summary of where things stand, for the start of an AI session.', 'Daily primer, 03.1_CURRENT_STATE'],
   ['Curriculum checks', 'A separate process that checks curriculum drafts for completeness and sound teaching.', 'Registrar, cog relay'],
   ['Identity Key', 'The private key made from your passphrase that marks your data as yours.', 'Identity Key'],

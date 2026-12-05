@@ -169,5 +169,5 @@ test('the advisor panel shows the draft, its status and each advisor\'s role; no
   assert.match(html, /MUSE: [^<]*<div[^>]*>Creative Expansion Engine<\/div>/);
   assert.match(html, /Still waiting on:<\/div><ul class="council-list"><li>CURATOR<div[^>]*>Schema Enforcer<\/div><\/li>/);
   ctx.renderCouncilPanel({ success: true, none: true });
-  assert.match(els['council-panel'].innerHTML, /No panel review yet\. One starts when an SMP draft is added to SMP_DRAFTS/);
+  assert.match(els['council-panel'].innerHTML, /No Seven Bridges review yet\. One starts when an SMP draft is added to SMP_DRAFTS/);
 });

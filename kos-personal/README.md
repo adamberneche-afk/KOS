@@ -1,7 +1,7 @@
-# Knowledge Operating System v8.0
+# RTP: Recursive Thought Partner v8.0
 ### The Headless Studio Edition
 
-KOS is a personal intelligence infrastructure built on Google Apps Script. It captures your AI working sessions, extracts structured knowledge from them, and routes that knowledge to the right places in a system you own. Everything — your data, your processing logic, your folder hierarchy — lives in your Google account. **By default**, nothing is on a vendor server — see `CFG.INFERENCE_MODE` in the Key Configuration table below for the one explicit, opt-in exception.
+RTP (the Recursive Thought Partner) is a personal intelligence infrastructure built on Google Apps Script: a thinking partner (a Claude Project) and the state machine behind it. KOS is the name of the whole repo this folder lives in; where this README, the app and the code still say KOS for this system, they mean RTP. It captures your AI working sessions, extracts structured knowledge from them, and routes that knowledge to the right places in a system you own. Everything — your data, your processing logic, your folder hierarchy — lives in your Google account. **By default**, nothing is on a vendor server — see `CFG.INFERENCE_MODE` in the Key Configuration table below for the one explicit, opt-in exception.
 
 The core problem it solves: you spend hours in AI sessions making decisions, building expertise, and generating insight. At the end of each session, almost all of that value disappears. You might copy a few action items. KOS routes everything — vector weights, state updates, action items, pivots, cog verdicts — automatically, so your system gets smarter with every session rather than resetting to zero.
 
@@ -19,7 +19,7 @@ This README documents the system as it is today. The full history of what was fo
 > last step is a native add-row into `STUDIO_RETURN`, which
 > `harvestStudioReturns()` writes back. The 2026-10-22 web app changes
 > (plain words and a ❓ Terms panel, the "Needs you" strip, failed items
-> with Retry, the advisor panel review, an archive that keeps failed rows,
+> with Retry, the Seven Bridges review, an archive that keeps failed rows,
 > nothing stored in the browser) are merged and live. Ingestion D and E
 > (#336: Sensor 2's duplicate guard, at most 20 rows a queue run,
 > `logQueueMetrics()`) were pushed 10-29; `archive/2026-27-Q1/meta/HANDOFF_2026-10-29.md`
@@ -54,7 +54,7 @@ appsscript.json            OAuth scopes, web app config                    ✅ i
 5_Error_And_Utilities.gs   Error log, daily digest, utilities              ✅ in repo — shadow matrix, completeOnboarding(), onboarding close-out, staging archive
 6_Governance.gs            Mutations, sweepers, Seven Bridges council      ✅ in repo — daily primer, council status, getCouncilReviewForWebApp()
 7_WebApp.gs                doGet, doPost, server functions                 ✅ in repo — doGet() template-evaluates mode; getInboundFolderUrl() added
-8_WebApp_UI.html           Mobile web app (Add / Queue / System tabs)      ✅ in repo — plain words + ❓ Terms panel (GLOSSARY), "Needs you" strip and tab badges, failed items with Retry, advisor panel review; nothing stored in the browser (drafts in page memory); managed_service panel gated behind CFG.INFERENCE_MODE
+8_WebApp_UI.html           Mobile web app (Add / Queue / System tabs)      ✅ in repo — plain words + ❓ Terms panel (GLOSSARY), "Needs you" strip and tab badges, failed items with Retry, Seven Bridges review; nothing stored in the browser (drafts in page memory); managed_service panel gated behind CFG.INFERENCE_MODE
 9_UI_Diagnostics.gs        HITL functions, Socratic onboarding, menu       ✅ in repo
 10_Turnstile.gs            Matrix turnstile state machine                 ✅ in repo — rebuilt against the real schema (original was in archived/, removed — see the dead-code cleanup note below)
 11_Registrar_CogRelay.gs   Curriculum-drafts auditing pipeline (Registrar) ✅ in repo — see "Registrar / Cog Relay" below
@@ -83,7 +83,7 @@ archive/inference-service/ Optional Node.js managed-inference backend — ARCHIV
 rtp-core-router/protocols/ governance/protocol docs                       ✅ filed in — see CHANGELOG.md. SMPs aren't kept here: `SMP_REGISTER` + `01.3_SMP_PROPOSALS` (meta/SMP_PROCESS.md)
 prompts/                   every Studio flow prompt, the .md the source    ✅ in repo — prompts/README.md lists each one's constant (2026-11-21)
 claude-project/            Claude Project instructions, session-log format, flows briefing ✅ in repo — replaces the RTP Gem (meta/PLAN_2026-10.md); FLOWS_BRIEFING.md (2026-11-15) tells the RTP what each pipeline behind its signals is for
-docs/                      One doc per feature, split out of this README on 2026-11-17 — see "Features" below and docs/README.md
+docs/                      One doc per feature, split out of this README on 2026-11-17 — see "Features" below and docs/README.md `docs/VOCABULARY.md` is generated from `data/Vocabulary.json` by `tools/kos-personal/build-vocabulary.js` (what KOS calls things, the claims it may make, the retired ones).
 archive/studio-steps/      Archived custom Studio steps — SEPARATE Apps Script project, unpublishable without GCP; see its own README
 ```
 
