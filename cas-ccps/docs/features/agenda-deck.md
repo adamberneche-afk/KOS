@@ -43,3 +43,35 @@ decks made before 2026-11-19, one a day, are left where they are.
 draws the slide as a PNG without Google (the same layout data), and lists
 any box whose text would spill. Needs the presentations scope in the
 Central Ledger and Teacher Dashboard.
+
+## Announcements from email (`60c`, 2026-12-05)
+
+Announcements and altered bell days mostly arrive by email, so the Family
+Mail Sentinel's project (which already holds the Gmail scope) reads the mail
+the teacher labels **Agenda** (the label is `AGENDA_MAIL_LABEL`), every hour
+(`installAgendaMailTrigger()`). Make the label in Gmail with filters for the
+front office, the district and Canvas's notification emails: Canvas itself
+can't be read without a developer key from its admin, so its announcements
+come in by email.
+
+- **Each message is read once** and labelled `Agenda/Read`.
+- **Its subject is posted** to `AgendaAnnouncements` for every course, with
+  no review (the operator's choice): on the day it names ("Thursday",
+  "12/10", "Dec 10", "tomorrow") and the school day before, or else on the
+  next two school days (from the next school day when it came after 3 p.m.).
+  The row's `source` column keeps a message from posting twice; edit or
+  delete the row as any other.
+- **An altered bell day** (a 2-hour delay, an early dismissal, an activity
+  schedule) on a named day becomes a `ScheduleProposals` row. Tick its
+  `approve` box and the next run adds the day to `SCHEDULE_DAYS`, which the
+  slide's bell schedule, the lesson doc and the itinerary's minutes follow;
+  the row then says APPLIED. Nothing changes until it is ticked.
+- **Data boundary:** only labelled mail is read; only the subject is
+  posted, so a subject with a student's name would show on the slide. The
+  body is read for a date and a bell change and never stored. Logs carry
+  counts only.
+
+The prose above also changed on 2026-12-05: each block's minutes carry
+"min", the warm-up shows 💻 (it is answered on the Student Dashboard), and
+the Checkout Slip is no longer in the plan.
+

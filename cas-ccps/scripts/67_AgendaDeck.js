@@ -51,7 +51,7 @@ const AGENDA_HEADERS = ["course", "date", "deck_id", "deck_url", "made_at", "sli
 const AGENDA_FOLDER = "Agendas";
 // The course column of AgendaDecks for a day's slide, which holds every course.
 const AGENDA_ALL = "all";
-const AGENDA_ANNOUNCE_TAB = "AgendaAnnouncements";
+const AGENDA_ANNOUNCE_TAB = TABS.agendaAnnouncements;
 const AGENDA_ANNOUNCE_HEADERS = ["from", "to", "course", "text"];
 const AGENDA_NOTES_MARK = "YOUR NOTES (kept when this slide is remade):";
 const AGENDA_NOTES_PROMPT = "How did today go? What took longer or shorter than planned? What would you change next time?";
