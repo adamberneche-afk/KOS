@@ -1,0 +1,439 @@
+{
+ "version": "0.1",
+ "updated": "2026-12-02",
+ "note": "Source of truth for what RTP (the Recursive Thought Partner, this folder: kos-personal/) calls things and what it may claim. Edit this file, then run node tools/kos-personal/build-vocabulary.js. kos-personal/docs/VOCABULARY.md is generated. clasp never pushes this folder (kos-personal/.claspignore is an allowlist).",
+ "product": {
+  "id": "rtp",
+  "name": "RTP",
+  "source": "kos-personal/data/Vocabulary.json",
+  "out": "kos-personal/docs/VOCABULARY.md",
+  "tool": "tools/kos-personal/build-vocabulary.js"
+ },
+ "structure": {
+  "ai": "The general technology.",
+  "kos": "The whole repo and everything in it: RTP, CAS and LeaderHub, with the tooling and governance they share.",
+  "rtp": "The Recursive Thought Partner: the specific AI system one person uses to think and to remember their work with AI. A system, not a model: a thinking partner (a Claude Project), the state machine behind it (this folder, kos-personal/) that captures sessions and routes what they contain, the Gemini step that reads each item, and the person who decides what becomes a fact or a rule.",
+  "gemini": "The Google model that reads items in Workspace Studio flows. Named in documentation, and in the app as Google's AI flow.",
+  "claude": "The Claude Project where the thinking and the Seven Bridges reviews are planned, an Anthropic service outside Workspace."
+ },
+ "definitions": {
+  "user": "RTP is the AI thinking partner that remembers your work with AI. You add your AI sessions; RTP reads them with Google's AI, keeps the decisions and action items, and gives you a short briefing to start the next session. You decide what becomes a core fact.",
+  "adopter": "RTP (the Recursive Thought Partner) is a personal pipeline for AI-session knowledge, built on Google Apps Script and Workspace Studio, with a Claude Project as its thinking surface. It takes one person's AI working sessions, extracts structured knowledge with Gemini, and routes it into spreadsheets and documents that person owns. It is licensed for noncommercial use, and it is one of three systems in the KOS repo.",
+  "district": "RTP is one teacher's personal thinking partner for their own AI work. It runs under the teacher's district account (ccpsnet.net). By rule it holds no student records, and it is separate from CAS: it sees CAS only as a counts-only summary. Its thinking surface is a Claude Project, a service outside Google."
+ },
+ "terms": [
+  {
+   "term": "AI session",
+   "means": "A conversation with an AI assistant, added whole so KOS can learn from it",
+   "say": "AI session",
+   "avoid": "Session log, payload",
+   "in_app": true,
+   "app_pattern": "AI session"
+  },
+  {
+   "term": "Queue",
+   "means": "Everything added, waiting to be read by the AI or already done",
+   "say": "Queue",
+   "avoid": "STAGING_PIPELINE",
+   "in_app": true,
+   "app_pattern": "Everything you have added"
+  },
+  {
+   "term": "Google's AI flow",
+   "means": "The Workspace Studio flow that reads each item",
+   "say": "Google's AI flow",
+   "avoid": "Studio flow, Curator Flow on screen",
+   "in_app": true,
+   "app_pattern": "AI flow"
+  },
+  {
+   "term": "Quality check",
+   "means": "A second AI pass that checks the first AI's answer before it is saved",
+   "say": "Quality check",
+   "avoid": "Audit gate, AUDIT_LOG",
+   "in_app": true,
+   "app_pattern": "Quality check"
+  },
+  {
+   "term": "Failed item / Retry",
+   "means": "An item that stopped; Retry puts it back in the queue",
+   "say": "Failed item, Retry",
+   "avoid": "Terminal status, requeue",
+   "in_app": true,
+   "app_pattern": "Failed item"
+  },
+  {
+   "term": "Core fact",
+   "means": "Something your AI sessions should treat as settled; only you pin one",
+   "say": "Core fact, Pin to Core",
+   "avoid": "KOS_CORE_FACTS",
+   "in_app": true,
+   "app_pattern": "Core fact"
+  },
+  {
+   "term": "Advisor",
+   "means": "One of six AI points of view you consult: Architect, Auditor, Muse, Developer, Curator, Alignment",
+   "say": "Advisor",
+   "avoid": "Cog, persona; treating an advisor as a person",
+   "in_app": true,
+   "app_pattern": "Advisor"
+  },
+  {
+   "term": "Seven Bridges",
+   "means": "One question put to every advisor separately, so none sees another's answer. The name is not a count: there are six advisors",
+   "say": "Seven Bridges; a Seven Bridges review",
+   "avoid": "Advisor panel review (retired), the council decided, seven advisors",
+   "in_app": true,
+   "app_pattern": "\\['Seven Bridges'"
+  },
+  {
+   "term": "Advisor verdict",
+   "means": "An advisor's answer in a Seven Bridges review: approve, flag a concern, or veto. You decide what follows",
+   "say": "Advisor verdict",
+   "avoid": "The council decided",
+   "in_app": true,
+   "app_pattern": "Advisor verdict"
+  },
+  {
+   "term": "Today's briefing",
+   "means": "A short summary of where things stand, for the start of an AI session",
+   "say": "Today's briefing",
+   "avoid": "Daily primer, CURRENT_STATE",
+   "in_app": true,
+   "app_pattern": "briefing"
+  },
+  {
+   "term": "Getting to know you",
+   "means": "What KOS has learned about how you work, firming up over time",
+   "say": "Getting to know you",
+   "avoid": "Shadow matrix, ambient calibration",
+   "in_app": true,
+   "app_pattern": "Getting to know you"
+  },
+  {
+   "term": "Topic focus",
+   "means": "How much each topic came up in your last session, from 0 to 1",
+   "say": "Topic focus, emerging topics, established topics",
+   "avoid": "Vector weights, incubating themes",
+   "in_app": true,
+   "app_pattern": "Topic focus"
+  },
+  {
+   "term": "Busywork to hand off / Work worth doing yourself",
+   "means": "Routine admin KOS may take on; effortful work KOS should protect",
+   "say": "The plain phrases",
+   "avoid": "Admin Ghost, Necessary Struggle",
+   "in_app": true,
+   "app_pattern": "Work worth doing yourself"
+  },
+  {
+   "term": "Link for other tools",
+   "means": "A web address another program can post items to; it needs your secret",
+   "say": "Link for other tools",
+   "avoid": "Webhook, Sensor 2",
+   "in_app": true,
+   "app_pattern": "Link for other tools"
+  }
+ ],
+ "rules": [
+  "Say it once: define RTP at first use on each surface, then use RTP. Say KOS only for the whole repo.",
+  "The person decides. Advisors advise and RTP suggests; nothing becomes a core fact, a decision on record or a rule unless the person pins or approves it.",
+  "Plain words on screen, technical words in documents. Pair them as the in-app Terms panel does.",
+  "Advisors are AI points of view, not people. Never write the council decided.",
+  "Seven Bridges is the name of the sequestered review. The name is not a count: there are six advisors.",
+  "Name where things go: RTP's data lives in the Drive and Sheets of the district account it runs under, Gemini reads items in Studio flows, and the thinking partner runs in a Claude Project (Anthropic).",
+  "No student data: session logs carry none by rule, and RTP sees CAS only as a counts-only summary.",
+  "Claim only what the claims register supports.",
+  "Keep RTP and CAS apart in language: RTP is not part of the classroom system, and CAS is not part of RTP."
+ ],
+ "labels": [
+  {
+   "surface": "Items RTP has read",
+   "wording": "Read by AI, quality-checked",
+   "status": "proposed"
+  },
+  {
+   "surface": "Core facts",
+   "wording": "Pinned by you",
+   "status": "proposed"
+  },
+  {
+   "surface": "Seven Bridges verdicts",
+   "wording": "AI advisor view. You decide.",
+   "status": "proposed"
+  }
+ ],
+ "claims": {
+  "today": [
+   {
+    "claim": "RTP is a personal pipeline for one operator's AI sessions",
+    "files": [
+     "kos-personal/README.md"
+    ],
+    "proof": [
+     {
+      "file": "kos-personal/README.md",
+      "pattern": "personal intelligence infrastructure"
+     }
+    ]
+   },
+   {
+    "claim": "RTP runs as a web app only its owner can open",
+    "files": [
+     "kos-personal/appsscript.json"
+    ],
+    "proof": [
+     {
+      "file": "kos-personal/appsscript.json",
+      "pattern": "MYSELF"
+     }
+    ]
+   },
+   {
+    "claim": "Gemini, in two Workspace Studio flows built by hand (Curator and vector classify), reads each item",
+    "files": [
+     "kos-personal/README.md"
+    ],
+    "proof": [
+     {
+      "file": "kos-personal/README.md",
+      "pattern": "VECTOR_CLASSIFY"
+     }
+    ]
+   },
+   {
+    "claim": "The thinking partner runs in a Claude Project, an Anthropic service outside Workspace",
+    "files": [
+     "kos-personal/README.md"
+    ],
+    "proof": [
+     {
+      "file": "kos-personal/README.md",
+      "pattern": "Claude Project"
+     }
+    ]
+   },
+   {
+    "claim": "Nothing is stored in the browser",
+    "files": [
+     "kos-personal/README.md"
+    ],
+    "proof": [
+     {
+      "file": "kos-personal/README.md",
+      "pattern": "nothing stored in the browser"
+     }
+    ]
+   },
+   {
+    "claim": "A second AI pass checks the first before an item is saved",
+    "files": [
+     "kos-personal/8_WebApp_UI.html"
+    ],
+    "proof": [
+     {
+      "file": "kos-personal/8_WebApp_UI.html",
+      "pattern": "second AI pass"
+     }
+    ]
+   },
+   {
+    "claim": "Session logs are written with no student data",
+    "files": [
+     "kos-personal/claude-project/SESSION_LOG_FORMAT.md"
+    ],
+    "proof": [
+     {
+      "file": "kos-personal/claude-project/SESSION_LOG_FORMAT.md",
+      "pattern": "No student data"
+     }
+    ]
+   },
+   {
+    "claim": "RTP sees CAS only through a counts-only summary; the Claude Project never reads CAS sheets",
+    "files": [
+     "cas-ccps/docs/FERPA_DATA_MAP.md"
+    ],
+    "proof": [
+     {
+      "file": "cas-ccps/docs/FERPA_DATA_MAP.md",
+      "pattern": "never reads CAS sheets"
+     }
+    ]
+   },
+   {
+    "claim": "RTP's own code makes two kinds of outside call: a deploy report to GitHub (project name and commit hash) and an optional chat alert webhook the operator sets",
+    "files": [
+     "kos-personal/17_DeployVersionReport.gs",
+     "kos-personal/5_Error_And_Utilities.gs"
+    ],
+    "proof": [
+     {
+      "file": "kos-personal/17_DeployVersionReport.gs",
+      "pattern": "api\\.github\\.com"
+     },
+     {
+      "file": "kos-personal/5_Error_And_Utilities.gs",
+      "pattern": "CHAT_WEBHOOK_URL"
+     }
+    ]
+   },
+   {
+    "claim": "RTP and CAS share one repo and its tooling, not runtime code",
+    "files": [
+     "README.md"
+    ],
+    "proof": [
+     {
+      "file": "README.md",
+      "pattern": "share this repo and its tooling, not code"
+     }
+    ]
+   },
+   {
+    "claim": "RTP is licensed for noncommercial use",
+    "files": [
+     "kos-personal/LICENSE"
+    ],
+    "proof": [
+     {
+      "file": "kos-personal/LICENSE",
+      "pattern": "Polyform Noncommercial"
+     }
+    ]
+   },
+   {
+    "claim": "RTP runs under the teacher's district account (ccpsnet.net)",
+    "files": [
+     "meta/FLOW_DOCTRINE.md"
+    ],
+    "proof": [
+     {
+      "file": "meta/FLOW_DOCTRINE.md",
+      "pattern": "same `?ccpsnet\\.net`? account"
+     }
+    ]
+   }
+  ],
+  "pending": [
+   {
+    "claim": "RTP has its own data statement (what it stores, who can read it, how long)",
+    "needs": "The draft statement reviewed and filled in (retention is the open item)"
+   },
+   {
+    "claim": "The district has been told RTP runs under its account and what it holds",
+    "needs": "The disclosure sent and the reply filed"
+   },
+   {
+    "claim": "SMP-004 matches how RTP is deployed",
+    "needs": "An amendment: SMP-004 describes a separate personal account, and RTP runs under the district account"
+   },
+   {
+    "claim": "RTP can be set up by someone other than its operator",
+    "needs": "The first-time setup tool"
+   }
+  ]
+ },
+ "retired": [
+  {
+   "id": "post-training",
+   "phrase": "post-training / alignment engine / behavioral conditioning",
+   "pattern": "post-training|alignment engine|behaviou?ral conditioning",
+   "severity": "fail",
+   "why": "Instructions in a conversation do not change a model's weights; those terms have specific technical meanings.",
+   "say_instead": "Plain-text instructions that shape an AI session."
+  },
+  {
+   "id": "seven-advisors",
+   "phrase": "seven advisors / council of seven",
+   "pattern": "seven (advisors|personas|cogs)|council of seven",
+   "severity": "fail",
+   "why": "There are six advisors.",
+   "say_instead": "Six advisors."
+  },
+  {
+   "id": "air-gap",
+   "phrase": "air-gapped (as a data claim)",
+   "pattern": "air[- ]?gap",
+   "severity": "review",
+   "why": "SMP-004 names a deployment protocol; it is not a statement about where KOS's data lives.",
+   "say_instead": "Describe where the data is."
+  },
+  {
+   "id": "sovereign",
+   "phrase": "sovereign",
+   "pattern": "\\bsovereign",
+   "severity": "review",
+   "why": "A claim about control that the deployment does not back; SMP-016's name is a protocol title.",
+   "say_instead": "Say who can read and change the data."
+  },
+  {
+   "id": "data-never-leaves",
+   "phrase": "your data never leaves",
+   "pattern": "never leaves|data never leaves|everything stays (in|inside)",
+   "severity": "review",
+   "why": "AI sessions come from other vendors, Gemini reads items, and advisor conversations run in a Claude Project.",
+   "say_instead": "Name where things go."
+  },
+  {
+   "id": "separate-account",
+   "phrase": "separate personal account",
+   "pattern": "separate personal (google )?account|personal (gmail|google) account",
+   "severity": "review",
+   "why": "RTP runs under the district account, as disclosed on 2026-12-02.",
+   "say_instead": "State that it runs under the teacher's district account."
+  },
+  {
+   "id": "advisor-panel-review",
+   "phrase": "Advisor panel review (as the name)",
+   "pattern": "[Aa]dvisor panel review",
+   "severity": "review",
+   "why": "The name is Seven Bridges.",
+   "say_instead": "Seven Bridges review."
+  },
+  {
+   "id": "old-title",
+   "phrase": "Knowledge Operating System v8 (as RTP's title)",
+   "pattern": "Knowledge Operating System v8",
+   "severity": "fail",
+   "why": "KOS is the whole repo; this system is RTP.",
+   "say_instead": "RTP: Recursive Thought Partner."
+  },
+  {
+   "id": "bare-kos",
+   "phrase": "KOS (as RTP's name)",
+   "pattern": "\\bKOS\\b(?! repo)",
+   "severity": "review",
+   "why": "KOS now means the whole repo. This lists each place that still says KOS for RTP, for a gradual rename.",
+   "say_instead": "RTP, or the repo."
+  }
+ ],
+ "scan": {
+  "files": [
+   "kos-personal/README.md",
+   "kos-personal/USER_GUIDE.md"
+  ],
+  "dirs": [
+   {
+    "dir": "kos-personal/docs",
+    "ext": [
+     ".md"
+    ],
+    "exclude": []
+   },
+   {
+    "dir": "kos-personal/claude-project",
+    "ext": [
+     ".md"
+    ],
+    "exclude": []
+   }
+  ],
+  "extra_files": [
+   "kos-personal/8_WebApp_UI.html"
+  ],
+  "exclude_files": [
+   "kos-personal/docs/VOCABULARY.md"
+  ]
+ }
+}

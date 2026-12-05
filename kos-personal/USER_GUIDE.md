@@ -29,7 +29,7 @@ the full list. The ones you'll meet most:
 |---|---|
 | Add tab, System tab | Ingest, Diagnostics |
 | AI session · Reference · Advisor verdict | Session log · Research / context · Cog verdict |
-| Advisor · Advisor panel review · Review ID | Cog or persona · Seven Bridges council · Council ID |
+| Advisor · Seven Bridges · Review ID | Cog or persona · sequestered council · Council ID |
 | Getting to know you | Shadow matrix, ambient calibration |
 | Topic focus · Emerging topics · Established topics | Vector weights · Incubating themes · Promoted themes |
 | Make it a core fact | Pin to Core (KOS_CORE_FACTS) |
@@ -39,7 +39,7 @@ the full list. The ones you'll meet most:
 
 ## The Three Tabs
 
-**Needs you.** Above every tab, a short **Needs you** list shows what is waiting on you, wherever it lives: items that need your help, failed items to check or retry, rows with a status the system doesn't know, personalization not done, and the latest advisor panel review while advisors still haven't answered (for 14 days after it started) or once it has halted. Tap a line to go to it. The Queue and System tabs carry a red badge with the number of these items on that tab. When nothing is waiting, the list is hidden.
+**Needs you.** Above every tab, a short **Needs you** list shows what is waiting on you, wherever it lives: items that need your help, failed items to check or retry, rows with a status the system doesn't know, personalization not done, and the latest Seven Bridges review while advisors still haven't answered (for 14 days after it started) or once it has halted. Tap a line to go to it. The Queue and System tabs carry a red badge with the number of these items on that tab. When nothing is waiting, the list is hidden.
 
 ### Add (Ingest) — Where You Submit Sessions
 
@@ -49,7 +49,7 @@ This is where you paste session content. There are three types, picked with the 
 
 **Reference** (research / context) — An article, document, report, or dataset you want the system to file for pattern matching. Give it a descriptive title. The system processes it differently from session logs — it extracts domain signals but doesn't look for action items or decisions.
 
-**Advisor verdict** — One advisor's answer in an advisor panel review: the Review ID, the advisor, Approve / Flag a concern / Veto, and why. The Cog Review records these itself; use the form only for an advisor whose run failed (the review shows Needs attention). See "The Council Review" below.
+**Advisor verdict** — One advisor's answer in a Seven Bridges review: the Review ID, the advisor, Approve / Flag a concern / Veto, and why. The Cog Review records these itself; use the form only for an advisor whose run failed (the review shows Needs attention). See "The Council Review" below.
 
 What you type here is kept only in the page's memory: it survives switching tabs, but a reload or a closed tab loses an unsent paste. Nothing is stored in your browser.
 
@@ -77,7 +77,7 @@ Three more cards appear only when their count is above zero:
 This tab shows the system's internal state. You'll visit it most often to:
 - See **Getting to know you** (ambient calibration, the shadow matrix)
 - Check **Topic focus** and **Emerging topics** (the themes weighted in your work)
-- Follow an **advisor panel review** (the Cog Review of an SMP draft) in the **Advisor panel review** section
+- Follow a **Seven Bridges review** (the Cog Review of an SMP draft) in the **Seven Bridges review** section
 - Make **today's briefing** when you want a session starter
 
 ---
@@ -233,13 +233,13 @@ The system ships six AI personas, called advisors in the app (`CFG.PERSONAS`). A
 - **CURATOR** — Organisation, synthesis, information retrieval
 - **ALIGNMENT** — Always active, monitors for boundary drift (also the cog behind the `04.5_ALIGNER_SILO` Calibration Silo folder and `CE-ALIGN` tag — same cog, older folder-naming convention)
 
-**How a panel review runs:** it is the sequestered "Seven Bridges" design (SMP-002), run by the **Cog Review** flow. A review starts when a proposal is added to the `SMP_DRAFTS` tab (planned with the Claude Project, on your word): KOS writes one stimulus document and a Review ID (Council ID in the sheets), then sends the draft to each advisor in its own Studio run, so none sees another's verdict (BRIDGE_FIDELITY_001). Each verdict lands in COG_REGISTRY, and `SMP_REVIEWS` shows the review as In review, Complete or Needs attention, and whether it halted (3 or more non-APPROVED verdicts). `meta/SMP_PROCESS.md` has the whole path.
+**How a Seven Bridges review runs:** it is the sequestered "Seven Bridges" design (SMP-002), run by the **Cog Review** flow. A review starts when a proposal is added to the `SMP_DRAFTS` tab (planned with the Claude Project, on your word): KOS writes one stimulus document and a Review ID (Council ID in the sheets), then sends the draft to each advisor in its own Studio run, so none sees another's verdict (BRIDGE_FIDELITY_001). Each verdict lands in COG_REGISTRY, and `SMP_REVIEWS` shows the review as In review, Complete or Needs attention, and whether it halted (3 or more non-APPROVED verdicts). `meta/SMP_PROCESS.md` has the whole path.
 
 **When an advisor's run fails twice**, the review shows **Needs attention**. Record that advisor's verdict yourself with **Record a verdict** (Add → Advisor verdict, the ID filled in), keeping the rule: a verdict produced with knowledge of another advisor's verdict is void.
 
-The **Advisor panel review** section of the System tab keeps the latest review: the draft it reviews and its status, its Review ID with a **Copy ID** button, **Open the review document**, **Record a verdict**, and each advisor with their role, whether they have answered and what they said. To check an earlier review, type its ID in **Look up a review by its ID**.
+The **Seven Bridges review** section of the System tab keeps the latest review: the draft it reviews and its status, its Review ID with a **Copy ID** button, **Open the review document**, **Record a verdict**, and each advisor with their role, whether they have answered and what they said. To check an earlier review, type its ID in **Look up a review by its ID**.
 
-**Picking a review back up: System → Advisor panel review in the web app, or 📊 Diagnostics → Seven Bridges — Status & Verdict in the spreadsheet menu.** Enter the Review ID (Council ID) and you get the whole picture: which cogs have verdicted and what they said, **which ones you're still waiting on**, and — once everyone's in — the compiled verdict and whether the halt rule tripped. Nothing was ever lost between sittings; each verdict was written down as it arrived. This is just the view that reads it back.
+**Picking a review back up: System → Seven Bridges review in the web app, or 📊 Diagnostics → Seven Bridges — Status & Verdict in the spreadsheet menu.** Enter the Review ID (Council ID) and you get the whole picture: which cogs have verdicted and what they said, **which ones you're still waiting on**, and — once everyone's in — the compiled verdict and whether the halt rule tripped. Nothing was ever lost between sittings; each verdict was written down as it arrived. This is just the view that reads it back.
 
 It also flags two things that otherwise pass silently, both consequences of the Cog field being free text:
 
