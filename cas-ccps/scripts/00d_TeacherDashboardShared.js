@@ -1,51 +1,15 @@
 // =============================================================================
 // FILE: 00d_TeacherDashboardShared.js
 // BOUND TO: Teacher Dashboard web app (cas-ccps:teacher-dashboard)
-// PURPOSE: The Teacher Dashboard's share of what 00 held: shared-config writes, SCR suggestion ownership, the teacher's terms panel.
+// PURPOSE: The Teacher Dashboard's share of what 00 held: SCR suggestion ownership and the teacher's terms panel.
 // Moved out of 00_SharedConfig.js on 2026-11-21 (structure audit 4.6): 00 is
 // in all eight cas-ccps projects, and nothing outside this one calls these.
 // Named 00c/00d/00e so it sits right after 00 and 00b; every reference to
 // these is inside a function body, so load order does not matter.
 // =============================================================================
 
-// Sets one SHARED_CONFIG_KEYS value in the Ledger's _CONFIG tab, replacing
-// the row if there is one, and clears this project's cache so the change
-// shows here at once (other projects see it within the cache TTL). For
-// settings a dashboard control changes, such as FEEDBACK_AS_COMMENT; callers
-// check who may change it.
-function setSharedConfigValue_(key, value) {
-  if (SHARED_CONFIG_KEYS.indexOf(key) === -1) throw new Error(key + " is not a shared setting.");
-  const ledgerId = _resolveConfigValues_().values.CENTRAL_LEDGER_SS_ID;
-  const ss = SpreadsheetApp.openById(ledgerId);
-  let sheet = ss.getSheetByName(CONFIG_TAB_NAME);
-  if (!sheet) {
-    sheet = ss.insertSheet(CONFIG_TAB_NAME);
-    sheet.appendRow(["Key", "Value"]);
-  }
-  const rows = sheet.getDataRange().getValues();
-  let written = false;
-  for (let i = 0; i < rows.length; i++) {
-    if (String(rows[i][0]).trim() !== key) continue;
-    sheet.getRange(i + 1, 2).setValue(value);
-    written = true;
-    break;
-  }
-  if (!written) sheet.appendRow([key, value]);
-  try { CacheService.getScriptCache().remove(SHARED_CONFIG_CACHE_PREFIX + ledgerId); } catch (e) { /* ignore */ }
-  _sharedConfigMemo_ = null;
-}
-
-// The config as the Ledger's _CONFIG tab has it now, not this project's
-// cached copy (up to 10 minutes old): for a read-modify-write of a shared
-// setting, under the caller's lock (07's ⚙ Settings, Docket IV).
-function freshConfigValues_() {
-  const ledgerId = _resolveConfigValues_().values.CENTRAL_LEDGER_SS_ID;
-  if (ledgerId) {
-    try { CacheService.getScriptCache().remove(SHARED_CONFIG_CACHE_PREFIX + ledgerId); } catch (e) { /* ignore */ }
-  }
-  _sharedConfigMemo_ = null;
-  return _resolveConfigValues_().values;
-}
+// setSharedConfigValue_ and freshConfigValues_ are in 00h_SharedConfigWrite.js
+// (2026-12-05), which the Family Mail Sentinel's project loads too.
 
 // ---------------------------------------------------------------------------
 // _scrOwnership_ — student-data access policy, rule 3: only the teacher who

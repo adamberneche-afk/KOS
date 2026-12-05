@@ -123,8 +123,8 @@ const TABS = {
 
   // ── Named in two or more files until 2026-11-21 ──
   studentAssignments: "StudentAssignments", // 54: each student's assignment per workspace
-  noSchoolDays:       "NoSchoolDays",       // 51: the school's days off
-  lessonSchedule:     "LessonSchedule",     // 55: the teacher's lessons on dates
+  noSchoolDays: "NoSchoolDays", lessonSchedule: "LessonSchedule", // 51's days off; 55's lessons on dates
+  agendaAnnouncements: "AgendaAnnouncements", // 67 reads it; 60c posts emailed announcements
   rolloutLog:         "RolloutLog",         // 58: the nightly rollout's log
   flow2Duplicates:    "Flow2Duplicates",    // 37: one answer in several rows of a doc
   warmUpFlowReturn:   "WarmUpFlowReturn",   // 41: Flows 3 and 4's answers

@@ -172,6 +172,7 @@
       "cas-ccps/scripts/00g_HeaderMap.js",
       "cas-ccps/scripts/00b_ScriptOwnerGuard.js",
       "cas-ccps/scripts/00d_TeacherDashboardShared.js",
+      "cas-ccps/scripts/00h_SharedConfigWrite.js",
       "cas-ccps/scripts/07_TeacherDashboard.js",
       "cas-ccps/scripts/22_LessonContextHandler.js",
       "cas-ccps/scripts/23_StudentProfileManager.js",
@@ -231,8 +232,10 @@
     "manifest": "cas-ccps/clasp/manifests/family-sentinel.appsscript.json",
     "files": [
       "cas-ccps/scripts/00_SharedConfig.js",
+      "cas-ccps/scripts/00h_SharedConfigWrite.js",
       "cas-ccps/scripts/60_FamilyMailSentinel.js",
       "cas-ccps/scripts/60b_FamilyMailFold.js",
+      "cas-ccps/scripts/60c_AgendaMail.js",
       "cas-ccps/scripts/61_FamilyMailPrompt.js",
       "cas-ccps/scripts/62_DeployVersionMarker_FamilySentinel.js"
     ]

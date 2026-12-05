@@ -2948,3 +2948,19 @@ and there is no process for it (the operator: "Remove it. We have nothing
 else established."). The prompt stays in each lesson's own file, and a
 lesson doc made before today keeps its row, which the slide leaves off.
 
+## Email announcements on the agenda, 2026-12-05
+
+The operator's announcements and altered bell schedules arrive by email,
+and Canvas's announcements too (as notification emails: Canvas's own API
+needs a developer key the district hasn't given). `60c`, in the Family Mail
+Sentinel's project because it already holds the Gmail scope, reads the mail
+the teacher labels "Agenda" each hour: each subject is posted to
+AgendaAnnouncements with no review, on the day it names and the school day
+before or the next two school days, and a 2-hour delay, early release or
+activity schedule on a named day is proposed in ScheduleProposals, reaching
+SCHEDULE_DAYS only when the teacher ticks it (the operator's four choices:
+a label, posted automatically, bell days approved, the Checkout Slip
+removed). `setSharedConfigValue_` and `freshConfigValues_` moved from 00d to
+`00h`, loaded by the Teacher Dashboard and the Sentinel, so the one writer
+of `_CONFIG` serves both.
+
