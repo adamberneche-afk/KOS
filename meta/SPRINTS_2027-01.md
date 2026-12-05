@@ -8,6 +8,13 @@ checked at `KOS-main_86`; where a document and the code disagree, the code
 won. The reviews and drafts behind this file were written in Claude Docs and
 are not in the repo until item 5.8 files them.
 
+Two earlier plans, drafted 2026-11-24 and never filed, are folded in here
+(2026-12-05, the operator): **Loud Checks** (items A–D) and **Resilience,
+Polish and Discovery** (O, R, S, P, H, U, X). Their designs and test plans are
+in [`design/`](./design/); their item letters are kept so the designs still
+read. Each was re-checked against the code at #640: what the December sprints
+already did is marked, and what was still true is scheduled below.
+
 Rules for every item: one PR each, on the session's branch, merged on the
 operator's "merge"; `npm run check` green; a file at its size budget takes
 new code in a new file (07, 13, 60, kos-personal's `8_WebApp_UI.html`); FERPA:
@@ -37,6 +44,36 @@ built when the sprint starts.
 question (the division's decision); the account's administrators, for the
 disclosure.
 
+### Sprint 5, also: loud checks and before the break (Dec 7–18)
+
+| # | Item | From | Scope | Needs |
+|---|---|---|---|---|
+| 5.10 | **O1: the calendar against the primer** | Resilience, O1 | For each school day to the end of the term: what the primer says (bell, early release, no school) beside `NoSchoolDays` and `_CONFIG` (`SCHEDULE_DAYS`, `SCHOOL_DAYS_OFF`, `EARLY_RELEASE_DAYS`); a date missing from the sheet counts as a school day, so a missing break day is the thing to find. A table in the handoff; mismatches fixed in the sheet. Before the break, and again each term | The operator |
+| 5.11 | **S2: the injection screen against Unicode** | Resilience, S2 ([design](./design/RESILIENCE_DESIGN.md)) | Tests first: fullwidth brackets, zero-width characters, soft hyphens, bidi controls inside a system marker. `00` has no normalization today (checked 12-05). If any test gets through, normalize before matching in a new file; stored student text never changes | — |
+| 5.12 | **A1: one safe timestamp reader** | Loud Checks, A1 ([design](./design/LOUD_CHECKS_DESIGN.md)) | Six raw `new Date(cell)` reads remain (12-05): `37` (two), kos-personal `12` and `13` (three), LeaderHub `EmailBridge`. A reader that returns `null`, never `NaN`; an unreadable time named in the liveness checks; gas-lint `raw-sheet-date` in report mode first. The December sprint's 1.2 fixed the other kos-personal sites | — |
+| 5.13 | **A2: `_CONFIG` rows nobody reads, reported** | Loud Checks, A2 | `checkConfigTab()` (it does not exist yet) names ignored keys (nearest known key suggested, never a value); `ROSTER_CONFIG_ID` read through the resolver (today Script Properties only, `52`). Warn, never fail | — |
+| 5.14 | **A3: agenda announcements that can't vanish** | Loud Checks, A3 | Still true 12-05 (`67`): a course cell "8175, 8177" matches neither course, the system's due lines come before the teacher's, and an overflow is dropped with no cue. Teacher lines first, at most two due lines, "+N more", invalid rows counted | — |
+| 5.15 | **C1: a reason code on every bounce** | Loud Checks, C1 | RTP's Registrar: `_bounceRegistrarRow` takes free text today; codes with a retryable flag, tallied weekly | — |
+| 5.16 | **U4: enroll one late joiner in one earlier lesson** | Resilience, U4 ([design](./design/RESILIENCE_DESIGN.md)) | A Ledger menu entry: lesson and student, preview, apply; `enrollCanvasRoster_` restricted to that account; no Script Property; a non-LIVE lesson refused | — |
+| 5.17 | **R2: the signal writer's own heartbeat** | Resilience, R2 | `34b` stores no last-write time and `34c` doesn't check one (12-05), so a stopped writer reads as all clear. Its last write joins the overnight stages' check with a short limit | — |
+| 5.18 | **Label AI output where it is read** | the vocabulary contract, rule 3 | The Doc comment opens "CAS feedback (AI)" (`37`); a line on the Student Dashboard's feedback card ("AI feedback. Your teacher decides your score."); a line on the weekly parent report saying which parts were suggested and that the teacher sent it | The wording (below) |
+| 5.19 | **H1: CI actions pinned by commit** | Resilience, H1 | Every `uses:` in `.github/workflows/` by SHA with its version in a comment (tags today); Dependabot proposes updates; the operator confirms the deploy-drift token is fine-grained | The token check |
+
+## Over the break (Dec 21–Jan 1): code only, as time allows
+
+Each is verified by CI alone; nothing needs the operator until January.
+
+| # | Item | From | Scope |
+|---|---|---|---|
+| B.1 | **B1: `data-axioms` over the repo's data** | Loud Checks, B1 | Report mode first; it gates CI only after its false positives are fixed |
+| B.2 | **D1: property tests for the calendar functions** | Loud Checks, D1 | `schoolDayBefore_`, `lessonDueDay_`, `bellScheduleFor_`, the itinerary fit, the A1 reader; seeded, no new dependency |
+| B.3 | **C2: the rejection reaches the retry** | Loud Checks, C2 | Behind `REGISTRAR_RETRY_FEEDBACK`, off until C3's prompt change |
+| B.4 | **S3: two owner guards** | Resilience, S3 | `requireScriptOwner_` lets a blank identity through (right for a trigger); a web-callable admin function gets a guard that refuses it, and gas-lint says which to use |
+| B.5 | **R5: the tools without `.git`** | Resilience, R5 | A skip says why and is counted; never a false failure from an unzipped copy; in CI a skip is an error |
+| B.6 | **P1–P2: one column-access style; one liveness helper** | Resilience, P1–P2 | `hdrMap_`, behind characterization tests; the December sprint's 1.3 (#585) did the first files. One PR per file |
+| B.7 | **P3: the largest functions, decomposed** | Resilience, P3 | `getStudentDashboardData` first (the December sprint's 1.4, #587, bounded its read; 3.4's caching still waits on the measurement), then `createSubPlanDoc_` and `requeueStagingRows`, each behind characterization tests |
+| B.8 | **H2: the CAS README as a map** | Resilience, H2 | It is at its line budget; the policy table moves to `docs/` |
+
 ## Sprint 6 — safety and visibility (Jan 4–8)
 
 All new files; no edits to 07 or 13.
@@ -48,6 +85,9 @@ All new files; no edits to 07 or 13.
 | 6.3 | **An administrator's usage view and alerts** | readiness review, build 3 | A read-only Sheet of weekly counts by course from `FlowMeasures` (no names), shared view-only with the division's administrator; the queue watchdog's alert goes to that address too | 5.2: who the administrator is |
 | 6.4 | **Configuration-change audit** | readiness review, build 7 | Find what already logs changes to Script Properties and Studio flow settings. If nothing does, a small append-only log written by the preflight | — |
 
+| 6.5 | **R1: a second operator's runbook** | Resilience, R1 ([design](./design/RESILIENCE_DESIGN.md)) | Built from the code's 45 trigger sites, with a currency check; what runs, how to tell it ran, what breaks first, how to restart; no IDs, names or secrets. A tabletop drill to finish | — |
+| 6.6 | **R4: the live contract suite** | Resilience, R4 | About ten probes in a scratch Apps Script project (never the Ledger), run from the editor; the results committed and compared with the Node sandbox | The operator's run |
+
 ## Sprint 7 — evidence (Jan 11–22)
 
 | # | Item | From | Scope | Needs |
@@ -56,6 +96,10 @@ All new files; no edits to 07 or 13.
 | 7.2 | **The consistency and bias test** | readiness review, build 5 | The zero-shot fixtures (`39c`, `39d`) plus made-up variants (dialect, second-language writing, length) through the evaluation on a schedule, via the drift probe; agreement per prompt version; a threshold that pauses auto-delivery of feedback when it drops | The threshold |
 | 7.3 | **A moderation and safe-messaging path** | readiness review, build 6 | A teacher-configurable hold on AI feedback when student text matches safety terms, with an alert. It touches student safety, so it is tested with made-up text only | The division's procedure |
 | 7.4 | **The evaluation plan** | readiness review, section 3 | Write it: the learning measure and its comparison, the workload sample, the equity analysis, the incident log; review it with the division | 5.2, 5.3 |
+
+| 7.5 | **B2: `checkDataAxioms()` over the live sheets** | Loud Checks, B2 | A function that does not exist yet; read-only; report only for two weeks, then the operator decides whether the hard axioms (a due day before its start, a lesson on a no-school day) stop the rollout | 5.10, 5.12, 5.13 |
+| 7.6 | **C3: evidence quotes** | Loud Checks, C3 | RTP's Registrar output quotes its source and the harvest checks each quote; `REGISTRAR_EVIDENCE_MODE` off, report, enforce; one prompt change re-pasted into the Studio flow | 5.15's weekly counts |
+| 7.7 | **X1–X4: discovery days** | Resilience, X | One day each, an audit in the usual form: student account creation, the check across downloaded submissions, the curriculum planning tools (with a "what if we lose a day" function), and the dashboards' UX | — |
 
 ## Sprint 8 — accessibility, SOL and the renames (Jan 25–Feb 5)
 
@@ -69,6 +113,36 @@ All new files; no edits to 07 or 13.
 | 8.6 | **A stale line** | ecosystem work | `kos-personal/docs/architecture.md` names a "Start an advisor panel review" button; the app has none. Reviews start when a draft is added to `SMP_DRAFTS` | — |
 | 8.7 | **An AI-literacy module for educators** | readiness review, section 2 | A short module and a completion record; the pilot requires professional development | A division owner |
 
+| 8.8 | **U1, U2, U5: the agenda's two-course layout, its sizes, the 8175 titles** | Resilience, U | Subtitles and all three targets when they fit, cut at a sentence; larger minimum sizes, checked from the back of the room; 8175's all-caps titles fixed at the source with an acronym list | After 5.14; U5 needs the title decision |
+| 8.9 | **S4: LeaderHub's scopes** | Resilience, S4 | Each scope beside the call that needs it; narrowed, or "can't, because" | — |
+
+## Decisions waiting (from the 12-01 and 12-02 drafts)
+
+- **The wording of the AI labels** (5.18), and **"AI" or "AI feedback
+  helper"** in the student definition.
+- **The public tagline:** "Automate the prerequisite. Protect the human
+  moment." (recommended) or "Automate the machine so we're free to be
+  human."
+- **The name "Classroom Agency System"** with its definition each time
+  ("an AI system built to protect student and teacher agency"), since
+  "Agency" can read as "AI agent".
+- **Opt-out** for a student or family: the division's decision (5.2).
+- **For 5.2's meeting, also:** the students' ages (COPPA), the records
+  officer's confirmation of the retention schedule, and device and home
+  access for the equity plan (7.4).
+- **The RTP disclosure's CONFIRMs** (before 5.1): whether older archived
+  sessions mention students, who in district IT has admin access, and what
+  the curriculum-drafts folder keeps.
+- **5.8 needs three drafts** not seen here: the AI-use notice, the CAS
+  confirmation request and the high-stakes statement.
+- **The 11-24 plans' own decisions** take their stated defaults unless the
+  operator says otherwise: the teacher's agenda lines first (A3); an unknown
+  `_CONFIG` row warns, never fails (A2); evidence quotes for RTP's flows
+  first, Flow 2's only after a measured week (C3); the runtime axioms
+  report only for two weeks (B2); the runbook written for "a competent
+  colleague with Drive access", no name (R1); LeaderHub stays owner-only
+  (S4); no shortened-day cue for now (U3).
+
 ## Parked
 
 - **The AIS pilot application (D26).** The Department's guidelines are not
@@ -80,6 +154,13 @@ All new files; no edits to 07 or 13.
   Script cannot be the tool alone) and the district's approval of a new
   processor. Ask the admin three questions first: see the backlog.
 - **RTP into its own repo.** The ties are listed in `meta/ecosystem/ECOSYSTEM.md`.
+- **From the 11-24 plans:** P4 (duplicated helpers, likely intentional
+  stubs), P5 (per-cell writes, measure first), U3 (a shortened-day cue), and
+  the carry-ins F1–F4 (Flow 2 evidence quotes, retry feedback in the Studio
+  builders, a data-health line in the primer, the axioms gating), each after
+  its condition. **R3** (the platform-retirement memo) shrinks to Apps
+  Script's place on student accounts: the Gem it named was frozen and
+  replaced by the Claude Project (ADR-010).
 
 ## Not pursued, and why
 
