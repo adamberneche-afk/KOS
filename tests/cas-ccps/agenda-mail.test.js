@@ -4,7 +4,9 @@
 // AgendaAnnouncements for every course, on the day it names and the school
 // day before, or the next two school days; a 2-hour delay, early release or
 // activity schedule on a named day is only proposed, and reaches
-// SCHEDULE_DAYS when the teacher ticks it. Every message here is made up.
+// SCHEDULE_DAYS when the teacher ticks it. A weekly digest ("Week at A
+// Glance") is never posted; its day lines propose the days whose bell
+// differs from 00's. Every message here is made up.
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -43,7 +45,7 @@ function makeGmail(messages) {
 function setup(messages) {
   const gmail = makeGmail(messages);
   const env = loadGasFiles(FILES, ['runAgendaMail', 'agendaMailText_', 'agendaMailDate_', 'agendaMailRange_', 'agendaMailBell_',
-    'installAgendaMailTrigger', 'AM_PROP'], { Gmail: gmail });
+    'installAgendaMailTrigger', 'agendaMailWeek_', 'AM_PROP'], { Gmail: gmail });
   const ss = env.sandbox.SpreadsheetApp.create('Central Ledger');
   env.sandbox.SpreadsheetApp._registry.set(ss.getId(), ss);
   env.sandbox.PropertiesService.getScriptProperties().setProperty('CENTRAL_LEDGER_SS_ID', ss.getId());
@@ -90,6 +92,7 @@ test('a bell change: a 2-hour delay, an early dismissal, an activity schedule; n
   assert.equal(x.agendaMailBell_('2 hour delay on Thursday'), 'DELAY');
   assert.equal(x.agendaMailBell_('Early dismissal Friday'), 'EARLY_RELEASE');
   assert.equal(x.agendaMailBell_('Pep rally: activity schedule'), 'ACTIVITY');
+  assert.equal(x.agendaMailBell_('Activity Bell Schedule 8:30-3:00'), 'ACTIVITY');
   assert.equal(x.agendaMailBell_('Picture day'), '');
 });
 
@@ -130,4 +133,41 @@ test('the trigger installs once, hourly', () => {
   assert.equal(fx.x.installAgendaMailTrigger(), true);
   assert.equal(fx.x.installAgendaMailTrigger(), false);
   assert.deepEqual(fx.sandbox.ScriptApp.getProjectTriggers().map((t) => t.getHandlerFunction()), ['runAgendaMail']);
+});
+
+// Sunday, Dec 6, 2026, 9 a.m. New York: the week of Dec 7 runs Mon/Tue/Fri A, Wed/Thu B.
+const SUN_9AM = Date.UTC(2026, 11, 6, 14);
+const DIGEST = ['*Straight to it.* Staff business here.', '', '*Week at A Glance:*',
+  '*Monday*: A Bell. Try-outs begin.', '*Tuesday*: A Bell. *Concert @ 6:30 pm. *A long line that',
+  'wraps onto a second line.', '*Wednesday*: B Bell, morning meeting.', '*Thursday: A Bell. Swapped this week.*',
+  '*Friday*: Early Release Schedule. Release at Noon.', '', 'More staff business, a Monday: B Bell mention outside.'].join('\n');
+
+test('a digest\'s week: each day line\'s bell, plain or flattened to one line; none without the section', () => {
+  const { x } = setup([]);
+  const want = [['2026-12-07', 'A'], ['2026-12-08', 'A'], ['2026-12-09', 'B'], ['2026-12-10', 'A'], ['2026-12-11', 'EARLY_RELEASE']];
+  const got = (b) => x.agendaMailWeek_(b, '2026-12-06').map((w) => [w.day, w.schedule]);
+  assert.deepEqual(got(DIGEST), want);
+  assert.deepEqual(got(DIGEST.replace(/\s+/g, ' ')), want, 'an HTML body flattened');
+  assert.equal(x.agendaMailWeek_('Picture day Thursday', '2026-12-06'), null);
+});
+
+test('a digest is never posted; only the days whose bell changes are proposed', () => {
+  const fx = setup([{ id: 'd1', at: SUN_9AM, subject: 'STAFF Highlights 12.6', body: DIGEST }]);
+  const out = fx.x.runAgendaMail();
+  assert.deepEqual([out.read, out.posted, out.proposed], [1, 0, 2]);
+  assert.deepEqual(rows(fx.ss, 'ScheduleProposals').map((r) => [r[0], r[1], r[4]]),
+    [['2026-12-10', 'A', 'PROPOSED'], ['2026-12-11', 'EARLY_RELEASE', 'PROPOSED']]);
+  assert.equal(fx.x.runAgendaMail().proposed, 0, 'never twice');
+});
+
+test('a subject that is only a day is not posted; its body proposes the day; a day already on that bell is not', () => {
+  const fx = setup([
+    { id: 't1', at: MON_9AM, subject: 'TODAY', body: 'Activity Bell Schedule\n1st 8:30-9:15' },
+    { id: 'e1', at: Date.UTC(2027, 0, 18, 14), subject: 'Early release Friday', body: '' },
+  ]);
+  const out = fx.x.runAgendaMail();
+  assert.deepEqual(rows(fx.ss, 'AgendaAnnouncements').map((r) => r[3]), ['Early release Friday']);
+  assert.deepEqual(rows(fx.ss, 'ScheduleProposals').map((r) => [r[0], r[1]]), [['2026-12-07', 'ACTIVITY']],
+    'Jan 22 is already an early-release day');
+  assert.equal(out.proposed, 1);
 });

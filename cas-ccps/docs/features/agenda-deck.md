@@ -49,10 +49,18 @@ Central Ledger and Teacher Dashboard.
 Announcements and altered bell days mostly arrive by email, so the Family
 Mail Sentinel's project (which already holds the Gmail scope) reads the mail
 the teacher labels **Agenda** (the label is `AGENDA_MAIL_LABEL`), every hour
-(`installAgendaMailTrigger()`). Make the label in Gmail with filters for the
-front office, the district and Canvas's notification emails: Canvas itself
-can't be read without a developer key from its admin, so its announcements
-come in by email.
+(`installAgendaMailTrigger()`). Canvas itself can't be read without a
+developer key from its admin.
+
+**The filter** (backtested against the fall's mail, 2026-12-05): the bell
+days come in the principal's weekly staff email, whose "Week at A Glance"
+names each day's bell. It caught all three schedule changes since October;
+the faculty list's other mail is mostly staff business, and a broad filter
+would have posted a subject with a student's name in it. So the filter is
+narrow: from the principal, subject `"STAFF Highlights" OR TODAY`, applying
+**Agenda**. Other announcements the teacher labels by hand. Canvas's
+notification emails and the counselors' schedule-change emails carry
+students' names: never filter them in.
 
 - **Each message is read once** and labelled `Agenda/Read`.
 - **Its subject is posted** to `AgendaAnnouncements` for every course, with
@@ -66,6 +74,12 @@ come in by email.
   `approve` box and the next run adds the day to `SCHEDULE_DAYS`, which the
   slide's bell schedule, the lesson doc and the itinerary's minutes follow;
   the row then says APPLIED. Nothing changes until it is ticked.
+- **A weekly digest** (a body with a "Week at A Glance" section) is never
+  posted. Each of its day lines whose bell differs from the calendar's
+  ("Thursday: A Bell" on a B day, "Friday: Early Release @ Noon") is
+  proposed. A subject that is only a day ("TODAY") isn't posted either; its
+  body can propose that day ("Activity Bell Schedule"). No proposal is made
+  for a day already on that bell.
 - **Data boundary:** only labelled mail is read; only the subject is
   posted, so a subject with a student's name would show on the slide. The
   body is read for a date and a bell change and never stored. Logs carry

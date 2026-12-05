@@ -20,6 +20,14 @@
 //     becomes a ScheduleProposals row. Nothing changes until the teacher
 //     ticks "approve"; the next run adds the day to SCHEDULE_DAYS (00), which
 //     the slide's bell schedule and the lesson's minutes follow.
+//   - a weekly digest (a body with a "Week at A Glance" section, as the
+//     principal's staff email has) is never posted: its subject says
+//     nothing, and the rest is staff business. Each day line whose bell
+//     differs from what 00 expects ("Thursday: A Bell" on a B day, "Friday:
+//     Early Release @ Noon") becomes a proposal.
+//   - a subject that is only a day ("TODAY") is not posted; its body can
+//     still propose that day's bell (an "Activity Bell Schedule").
+//   A proposal is made only when the day's schedule would change.
 //
 // DATA BOUNDARY: only labelled mail is read. Only the subject is posted (a
 // body is read for a date and a bell change, never stored). Logs carry
@@ -46,10 +54,16 @@ const AM_LATE_HOUR = 15;
 const AM_BELL_PATTERNS = [
   ["DELAY", /\b(2|two)[- ]hour delay/i],
   ["EARLY_RELEASE", /\bearly (release|dismissal)\b/i],
-  ["ACTIVITY", /\bactivity (schedule|bell schedule|day schedule)\b/i],
+  ["ACTIVITY", /\bactivity (schedule|bell|day schedule|period)\b/i],
 ];
+// A digest's section heading, and the most of the body after it that is read.
+const AM_WEEK_HEADING = /week at a glance/i;
+const AM_WEEK_SPAN = 1500;
+// A digest day line's bell letter ("A Bell", "B bell").
+const AM_LETTER = /^\s*([A-Z])\s+bell\b/i;
 const AM_MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
 const AM_WEEKDAYS = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
+const AM_DAY_ONLY = new RegExp("^(today|tomorrow|this morning|" + AM_WEEKDAYS.join("|") + ")[.!]*$", "i");
 
 function runAgendaMail() {
   const cfg = getConfig_();
@@ -67,7 +81,7 @@ function runAgendaMail() {
       const msg = _fmsReadMessage_(Gmail.Users.Messages.get("me", ref.id, { format: "full" }));
       const res = agendaMailRows_(msg, seen);
       if (res.announcement) { _amAppend_(ss, AM_ANNOUNCE_TAB, AM_ANNOUNCE_HEADERS, res.announcement); out.posted++; }
-      if (res.proposal) { _amAppend_(ss, AM_PROPOSALS_TAB, AM_PROPOSALS_HEADERS, res.proposal); out.proposed++; }
+      res.proposals.forEach(function (p) { _amAppend_(ss, AM_PROPOSALS_TAB, AM_PROPOSALS_HEADERS, p); out.proposed++; });
       Gmail.Users.Threads.modify({ addLabelIds: [readId] }, "me", msg.threadId);
       out.read++;
     } catch (e) {
@@ -79,21 +93,61 @@ function runAgendaMail() {
   return out;
 }
 
-// { announcement: row|null, proposal: row|null } for one message read by 60's
+// { announcement: row|null, proposals: [row] } for one message read by 60's
 // _fmsReadMessage_. `seen` holds sources already on the tabs.
 function agendaMailRows_(msg, seen) {
   const source = "gmail:" + msg.id;
   const text = agendaMailText_(msg.subject);
   const tz = Session.getScriptTimeZone();
   const received = ymd_(new Date(msg.receivedAt), tz);
+  const out = { announcement: null, proposals: [] };
+  const propose = function (day, bell, key) {
+    if (day >= received && bellScheduleFor_(day) !== bell && !seen[key]) out.proposals.push([day, bell, text, false, "PROPOSED", key]);
+  };
+  const week = agendaMailWeek_(msg.body, received);
+  if (week) {
+    week.forEach(function (w) { propose(w.day, w.schedule, "proposal:" + source + ":" + w.day); });
+    return out;
+  }
   const hour = Number(Utilities.formatDate(new Date(msg.receivedAt), tz, "HH"));
   const scan = msg.subject + "\n" + String(msg.body || "").slice(0, 2000);
   const day = agendaMailDate_(scan, received);
   const range = agendaMailRange_(day, received, hour);
-  const out = { announcement: null, proposal: null };
-  if (text && range && !seen[source]) out.announcement = [range.from, range.to, "all", text, source];
+  if (text && !AM_DAY_ONLY.test(text) && range && !seen[source]) out.announcement = [range.from, range.to, "all", text, source];
   const bell = agendaMailBell_(scan);
-  if (bell && day && !seen["proposal:" + source]) out.proposal = [day, bell, text, false, "PROPOSED", "proposal:" + source];
+  if (bell && day) propose(day, bell, "proposal:" + source);
+  return out;
+}
+
+// A digest's days: [{ day, schedule }] for each school day line of its "Week
+// at A Glance" section, on or after the day it came; null when the body has
+// no such section. The section ends at a day named twice. A line's schedule is a bell change it names, else its bell
+// letter, else none (the line is skipped). Works on plain text and on an
+// HTML body flattened to one line.
+function agendaMailWeek_(body, receivedYmd) {
+  const s = String(body || "");
+  const at = s.search(AM_WEEK_HEADING);
+  if (at < 0) return null;
+  const sec = s.slice(at, at + AM_WEEK_SPAN).replace(/\*/g, "");
+  const re = new RegExp("\\b(" + AM_WEEKDAYS.join("|") + ")\\s*:", "gi");
+  const marks = [];
+  let m;
+  const named = {};
+  while ((m = re.exec(sec)) && !named[m[1].toLowerCase()]) { // a week names each day once: a repeat is past the section
+    named[m[1].toLowerCase()] = true;
+    marks.push({ name: m[1].toLowerCase(), start: m.index, end: re.lastIndex });
+  }
+  const minutes = bellClassMinutes_();
+  const out = [];
+  marks.forEach(function (k, i) {
+    let line = sec.slice(k.end, i + 1 < marks.length ? marks[i + 1].start : k.end + 160);
+    const blank = line.search(/\n\s*\n/);
+    if (blank >= 0) line = line.slice(0, blank);
+    const letter = AM_LETTER.exec(line);
+    const schedule = agendaMailBell_(line) || (letter && minutes[letter[1].toUpperCase()] ? letter[1].toUpperCase() : "");
+    const day = agendaMailDate_(k.name, receivedYmd);
+    if (schedule && day && isSchoolDay_(day)) out.push({ day: day, schedule: schedule });
+  });
   return out;
 }
 
