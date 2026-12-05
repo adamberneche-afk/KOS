@@ -21,7 +21,7 @@ what the project is bound to (`tools/clasp-sync/DEPLOYMENT_RUNBOOK.md` §3.2b).
 
 | Project | Bound to | clasp create --type | Script files | run.js | .clasp.json template |
 |---|---|---|---|---|---|
-| `central-ledger` | Central Ledger spreadsheet | sheets | 69 | push (HEAD is what runs) | yes |
+| `central-ledger` | Central Ledger spreadsheet | sheets | 70 | push (HEAD is what runs) | yes |
 | `family-sentinel` | Family Mail Sentinel spreadsheet, a private sheet the teacher owns (container-bound). Reads the teacher's Gmail through the advanced Gmail service; the only cas-ccps project with a Gmail scope, on purpose. | sheets | 5 | push (HEAD is what runs) | yes |
 | `master-student-template` | Master Student Template Google Doc (container-bound) | docs | 3 | push (HEAD is what runs) | yes |
 | `rubric-response-sheet` | Rubric Response Sheet (cloned per teacher) | sheets | 4 | push (HEAD is what runs) | yes |
@@ -32,7 +32,7 @@ what the project is bound to (`tools/clasp-sync/DEPLOYMENT_RUNBOOK.md` §3.2b).
 
 Files per project (a file listed under more than one project is pasted into each):
 
-- `central-ledger`: `00_SharedConfig.js`, `00f_SystemTextScreen.js`, `00b_ScriptOwnerGuard.js`, `00c_CentralLedgerShared.js`, `02_Form1_IntakeAndWorkspaceGenerator.js`, `03_QueueBridge.js`, `04_Form2_TurnInGate.js`, `06_StagingPipeline_Turnstile.js`, `10_AdminRecoveryPanel.js`, `10b_RoutineChecks.js`, `15b_StudioFlowPrompts_Flow2_Revised.js`, `15c_Flow2DirectEvaluationService.js`, `18_FormSubmitDispatcher.js`, `22_LessonContextHandler.js`, `22b_CompetencyRegistryImporter.js`, `23_StudentProfileManager.js`, `24_WarmUpBridge.js`, `25_WarmUpWriter.js`, `26_CompetencyAlignmentLog.js`, `27_LessonFrameGenerator.js`, `29_StudentContextAggregator.js`, `30_SCRSuggestionEngine.js`, `30b_SCRRetryRemediation.js`, `31_PacingGuideManager.js`, `32_CompetencyRubricImporter.js`, `33_ArtifactCompetencyBridge.js`, `34_QueueWatchdog.js`, `34b_CasAttentionSignal.js`, `34c_OvernightHealth.js`, `35_FlowPreflightAndCanary.js`, `36_WeeklyParentReport.js`, `37_FlowInputBuilder.js`, `38_LedgerSchemaGuard.js`, `39_FlowFixtures.js`, `39b_Flow2Provenance.js`, `39c_ZeroShotAnswers.js`, `39d_ZeroShotFixture.js`, `40_FlowPrompts.js`, `41_WarmUpFlowBridge.js`, `41d_FlowKeyRepair.js`, `41c_WarmUpReadingLevel.js`, `42_FlowBuildSpec.js`, `43_DeployVersionMarker_CentralLedger.js`, `50_StudentDataAccess.js`, `51_CourseYearBuilder.js`, `52_CanvasRosterImport.js`, `53_AssignmentSeeder.js`, `53b_UnitAssignmentData.js`, `54_StudentAssignments.js`, `55_LessonSchedule.js`, `55b_LessonAssignmentData.js`, `57_RetentionSchedule.js`, `58_LessonRollout.js`, `63_DocHeader.js`, `64_LedgerCycle.js`, `66_LessonDoc.js`, `67_AgendaDeck.js`, `68_LessonParts.js`, `69_EvaluationHealth.js`, `69b_FlowMeasures.js`, `69c_LessonReport.js`, `71_TurnInCodes.js`, `71b_TurnInStudent.js`, `72_TurnInCheckFlow.js`, `76_CoveredSoFar.js`, `79_CanvasWeeklyCartridge.js`, `79b_CanvasCartridgeData.js`, `80_WarmUpPoints.js`, `86_MorningCheck.js`
+- `central-ledger`: `00_SharedConfig.js`, `00f_SystemTextScreen.js`, `00b_ScriptOwnerGuard.js`, `00c_CentralLedgerShared.js`, `02_Form1_IntakeAndWorkspaceGenerator.js`, `03_QueueBridge.js`, `04_Form2_TurnInGate.js`, `06_StagingPipeline_Turnstile.js`, `10_AdminRecoveryPanel.js`, `10b_RoutineChecks.js`, `15b_StudioFlowPrompts_Flow2_Revised.js`, `15c_Flow2DirectEvaluationService.js`, `18_FormSubmitDispatcher.js`, `22_LessonContextHandler.js`, `22b_CompetencyRegistryImporter.js`, `23_StudentProfileManager.js`, `24_WarmUpBridge.js`, `25_WarmUpWriter.js`, `26_CompetencyAlignmentLog.js`, `27_LessonFrameGenerator.js`, `29_StudentContextAggregator.js`, `30_SCRSuggestionEngine.js`, `30b_SCRRetryRemediation.js`, `31_PacingGuideManager.js`, `32_CompetencyRubricImporter.js`, `33_ArtifactCompetencyBridge.js`, `34_QueueWatchdog.js`, `34b_CasAttentionSignal.js`, `34c_OvernightHealth.js`, `35_FlowPreflightAndCanary.js`, `36_WeeklyParentReport.js`, `37_FlowInputBuilder.js`, `38_LedgerSchemaGuard.js`, `39_FlowFixtures.js`, `39b_Flow2Provenance.js`, `39c_ZeroShotAnswers.js`, `39d_ZeroShotFixture.js`, `40_FlowPrompts.js`, `41_WarmUpFlowBridge.js`, `41d_FlowKeyRepair.js`, `41c_WarmUpReadingLevel.js`, `42_FlowBuildSpec.js`, `43_DeployVersionMarker_CentralLedger.js`, `50_StudentDataAccess.js`, `51_CourseYearBuilder.js`, `52_CanvasRosterImport.js`, `53_AssignmentSeeder.js`, `53b_UnitAssignmentData.js`, `54_StudentAssignments.js`, `55_LessonSchedule.js`, `55b_LessonAssignmentData.js`, `57_RetentionSchedule.js`, `58_LessonRollout.js`, `63_DocHeader.js`, `64_LedgerCycle.js`, `66_LessonDoc.js`, `67_AgendaDeck.js`, `68_LessonParts.js`, `69_EvaluationHealth.js`, `69b_FlowMeasures.js`, `69c_LessonReport.js`, `71_TurnInCodes.js`, `71b_TurnInStudent.js`, `72_TurnInCheckFlow.js`, `76_CoveredSoFar.js`, `79_CanvasWeeklyCartridge.js`, `79b_CanvasCartridgeData.js`, `80_WarmUpPoints.js`, `86_MorningCheck.js`, `87_ConfigTabReport.js`
 - `family-sentinel`: `00_SharedConfig.js`, `60_FamilyMailSentinel.js`, `60b_FamilyMailFold.js`, `61_FamilyMailPrompt.js`, `62_DeployVersionMarker_FamilySentinel.js`
 - `master-student-template`: `00_SharedConfig.js`, `01_StudentDoc_ContainerScript.js`, `45_DeployVersionMarker_MasterStudentTemplate.js`
 - `rubric-response-sheet`: `00_SharedConfig.js`, `05_TeacherIntakePipeline.js`, `19_ClonedSheetConfig.js`, `46_DeployVersionMarker_RubricResponseSheet.js`
@@ -169,6 +169,7 @@ run in a project, says where each value came from. `CENTRAL_LEDGER_SS_ID` is the
 | `PIVOT_ARCHETYPE_LOCK` | pivotFlagFor_() | off | yes |
 | `REFLECTION_ON_SUBMIT` | pivotFlagFor_() | off | yes |
 | `ROLLOUT_AUTO_APPLY` | pivotFlagFor_() | off | yes |
+| `ROSTER_CONFIG_ID` | resolved settings | — | yes |
 | `RUBRIC_FORM_URL` | getConfig_() | — | no |
 | `RUBRIC_QUEUE_TAB` | getConfig_() | "RubricQueue" | no |
 | `SCHEDULE_DAYS` | resolved settings | — | yes |
@@ -248,7 +249,6 @@ run in a project, says where each value came from. `CENTRAL_LEDGER_SS_ID` is the
 | `RETENTION_DISPOSITION_PENDING` | via the constant RETENTION_PENDING_KEY | — | 57_RetentionSchedule.js | 57_RetentionSchedule.js |
 | `ROLLOUT_BUSY_UNTIL` | via claimRunSlot_() | — | 58_LessonRollout.js | 58_LessonRollout.js |
 | `ROLLOUT_CATCHUP` | via the constant ROLLOUT_CATCHUP_PROP | "{}" | 58_LessonRollout.js | 35_FlowPreflightAndCanary.js, 58_LessonRollout.js |
-| `ROSTER_CONFIG_ID` | direct | — | no | 52_CanvasRosterImport.js |
 | `SCR_RETENTION_YEARS` | direct | — | no | 30_SCRSuggestionEngine.js |
 | `SEED_UNITS` | direct | — | no | 53_AssignmentSeeder.js |
 | `SHARED_CONFIG_LAST_GOOD` | via the constant SHARED_CONFIG_LAST_GOOD_PROP | "null" | 00_SharedConfig.js | 00_SharedConfig.js |

@@ -25,8 +25,8 @@
  *   3. applyRosterEnrollment("<Assignment Config ID>") enrolls them.
  *
  * The editor's Run button can't pass an argument, so run with none and the
- * Config ID comes from the ROSTER_CONFIG_ID Script Property (Project
- * Settings → Script properties). An ID passed in wins over the property.
+ * Config ID comes from ROSTER_CONFIG_ID: a Script Property first, else a row of
+ * the Ledger's _CONFIG tab (since 2026-12-05). An ID passed in wins over both.
  *
  * Only students whose section is in the assignment's course (its
  * TeacherMatrix CourseName, 8175 or 8177) are enrolled: one run per course,
@@ -134,16 +134,16 @@ function enrollCanvasRoster_(opts) {
   // Run from the editor, the argument is undefined (or, from a trigger, an
   // event object), so only a string counts.
   const passed = typeof opts.assignmentConfigId === "string" ? opts.assignmentConfigId.trim() : "";
-  const configId = passed ||
-    String(PropertiesService.getScriptProperties().getProperty("ROSTER_CONFIG_ID") || "").trim();
+  const configId = passed || // a Script Property first, then the Ledger's _CONFIG tab (5.13)
+    String(_resolveConfigValues_().values.ROSTER_CONFIG_ID || "").trim();
   const cfg = getConfig_();
   const result = { apply: apply, files: 0, students: 0, planned: [], enrolled: 0, skipped: [], failed: [],
     unmappedSections: [], notInCanvas: [], timedOut: false, left: 0, message: "" };
   const deadline = typeof opts.deadline === "number" ? opts.deadline : started + CRI_TIME_BUDGET_MS;
 
   if (!configId) {
-    result.message = "No Config ID. Set the ROSTER_CONFIG_ID Script Property (Project Settings → Script " +
-      "properties) to a LIVE assignment's Config ID and run again, or call previewRosterEnrollment(\"ABC123\"). " +
+    result.message = "No Config ID. Set ROSTER_CONFIG_ID (a Script Property, or a row of the Ledger's _CONFIG " +
+      "tab) to a LIVE assignment's Config ID and run again, or call previewRosterEnrollment(\"ABC123\"). " +
       "To map sections before any assignment is LIVE, run prepareRosterSections().";
     Logger.log("[S52] " + result.message);
     return result;

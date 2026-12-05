@@ -313,7 +313,7 @@ const SHARED_CONFIG_KEYS = [
   "LEDGER_CYCLE_EVERY",
   "LEDGER_CYCLE_GATES",
   "LEDGER_CYCLE_QUIET",
-  "LEDGER_CYCLE_BACKSTOP", "HOME_LANGUAGE" // 85: a student's home language and translated reports, per course
+  "LEDGER_CYCLE_BACKSTOP", "HOME_LANGUAGE", "ROSTER_CONFIG_ID" // 85: home language, per course; 52: the roster import's assignment
 ];
 
 // The system-text screen (SYSTEM_TEXT_PATTERNS, findSystemText_,

@@ -2768,3 +2768,17 @@ rows. kos-personal's two liveness checks and LeaderHub's AI-queue sweep
 were fixed the same day (their own logs). The repo held 45 more raw reads
 of a cell on 12-05, nearly all of times a script wrote itself; B.10 lists,
 classifies and then gates them.
+
+## _CONFIG rows no code reads are named, 2026-12-05
+
+SPRINTS_2027-01's 5.13 (Loud Checks A2). getConfig_() reads only
+SHARED_CONFIG_KEYS, part templates and the Ledger's own two rows from the
+`_CONFIG` tab; any other row, a typo or a key never supported there, did
+nothing and nothing said so. `ROSTER_CONFIG_ID` was one: the roster import
+read it only as a Script Property. `87_ConfigTabReport.js`'s
+`checkConfigTab()` names each such row by number and key, with the known key
+it most likely meant (a lowercase or one-letter slip), never its value; 34c's
+setup checks (every six hours) count them in the overnight signal and email.
+It warns and never fails. `ROSTER_CONFIG_ID` joins the shared keys, so 52
+reads a Script Property first, then the tab. A part template with hyphens
+(the key's form is underscores) is one of the rows it now names.
