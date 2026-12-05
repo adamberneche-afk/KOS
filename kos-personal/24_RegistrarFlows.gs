@@ -200,9 +200,37 @@ function _rgCutAtLine_(text, room) {
   return text.slice(0, cut > 0 ? cut : room) + '\n[… cut short: this doc is longer]';
 }
 
+// The rejection reaches the retry (Loud Checks C2; SPRINTS_2027-01 B.3).
+// With REGISTRAR_RETRY_FEEDBACK "true", a row re-released after a retryable
+// bounce of the same stage carries one labelled section after its source:
+// "PREVIOUS ATTEMPT REJECTED (code): detail", at most RG_FEEDBACK_MAX
+// characters. Off (the default) the input is exactly what it was. It goes on
+// with C3's prompt change, so the prompt is changed once.
+const RG_FEEDBACK_KEY = 'REGISTRAR_RETRY_FEEDBACK';
+const RG_FEEDBACK_MAX = 400;
+// The state a bounce sends a row back to, by the stage its release runs.
+const RG_FEEDBACK_STATES = { 1: 'QUEUED_FOR_COG_1', 2: 'READY_FOR_COG_2' };
+
 /**
- * Writes the flat input row for one release. ctx caches the sheets and the
- * primer across a run. Returns _rgReadDraft_'s failure, or { ok: true }.
+ * The section for this release, or "": the Error_Log's last line, when it
+ * is a bounce back to this stage's queue with a retryable code (33's
+ * REGISTRAR_REASONS). A stale release is never fed back: the model gave no
+ * answer to correct.
+ */
+function _rgRetryFeedback_(errorLog, stage) {
+  const lines = String(errorLog || '').split('\n');
+  const m = /^\[[^\]]*\] (E_[A-Z_]+): ([\s\S]*) — bounced to ([A-Z_0-9]+)\.$/.exec(lines[lines.length - 1].trim());
+  if (!m || m[3] !== RG_FEEDBACK_STATES[stage] || m[1] === 'E_STALE') return '';
+  const reason = REGISTRAR_REASONS[m[1]];
+  if (!reason || !reason.retryable) return '';
+  const section = '\n\nPREVIOUS ATTEMPT REJECTED (' + m[1] + '): ' + m[2];
+  return section.length > RG_FEEDBACK_MAX ? section.slice(0, RG_FEEDBACK_MAX - 1) + '…' : section;
+}
+
+/**
+ * Writes the flat input row for one release. ctx caches the sheets, the
+ * primer and the feedback setting across a run. Returns _rgReadDraft_'s
+ * failure, or { ok: true }.
  */
 function _rgMaterialize_(ctx, row, stage, releasedAtMs) {
   const RC = CFG.REGISTRAR_COLS;
@@ -210,15 +238,20 @@ function _rgMaterialize_(ctx, row, stage, releasedAtMs) {
   const draft = _rgReadDraft_(fileId);
   if (!draft.ok) return draft;
   const releaseId = _rgReleaseId_(fileId, stage, releasedAtMs);
+  if (ctx.feedbackOn === undefined) {
+    ctx.feedbackOn = PropertiesService.getScriptProperties().getProperty(RG_FEEDBACK_KEY) === 'true';
+  }
+  const feedback = ctx.feedbackOn ? _rgRetryFeedback_(row[RC.ERROR_LOG], stage) : '';
   if (stage === 1) {
     if (!ctx.stage1) ctx.stage1 = _rgInputSheet_(ctx.ss, RG_STAGE1_TAB);
-    ctx.stage1.appendRow([new Date(), releaseId, fileId, draft.text, 'READY']);
+    const source = feedback ? _rgCutAtLine_(draft.text, RG_CELL_MAX - feedback.length) + feedback : draft.text;
+    ctx.stage1.appendRow([new Date(), releaseId, fileId, source, 'READY']);
   } else {
     if (!ctx.stage2) ctx.stage2 = _rgInputSheet_(ctx.ss, RG_STAGE2_TAB);
     let stage1 = String(row[RC.COG1_JSON] || '');
     if (stage1.length > RG_STAGE1_JSON_MAX) stage1 = stage1.slice(0, RG_STAGE1_JSON_MAX) + '\n[… cut short]';
     const L = RG_STAGE2_LABELS;
-    const head = L.source + draft.text + L.stage1 + stage1 + L.primer;
+    const head = L.source + draft.text + feedback + L.stage1 + stage1 + L.primer;
     const room = Math.min(RG_PRIMER_MAX_CHARS, RG_CELL_MAX - head.length);
     if (ctx.primer === undefined || ctx.primerRoom !== room) { ctx.primer = _rgVectorPrimer_(room); ctx.primerRoom = room; }
     ctx.stage2.appendRow([new Date(), releaseId, fileId, (head + ctx.primer).slice(0, RG_CELL_MAX), 'READY']);

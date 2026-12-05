@@ -6,6 +6,19 @@ This file holds the current plan of record's era; `node tools/archive/search.js 
 searches the archived ones entry by entry.
 <!-- /archive:pointer -->
 
+### The rejection reaches the retry, behind a setting (2026-12-05)
+
+CAS SPRINTS_2027-01's B.3 (Loud Checks C2). A bounced row was re-released
+with the same input, so the model had nothing to correct. With the Script
+Property `REGISTRAR_RETRY_FEEDBACK` set to `true`, `_rgMaterialize_` (24)
+adds one section after the source: "PREVIOUS ATTEMPT REJECTED (code):
+detail", at most 400 characters, from the Error_Log's last line when that
+line is a bounce back to the same stage's queue with a retryable code (33).
+A stale release is never fed back. Stage 1's source is cut at a line to
+make room; Stage 2's primer takes what is left, as before. Off by default,
+and off the input is byte for byte what it was. It is switched on with
+C3's prompt change (7.6), so the Studio prompts change once.
+
 ### A reason code on every Registrar bounce (2026-12-05)
 
 CAS SPRINTS_2027-01's 5.15 (Loud Checks C1). Each bounce or failure wrote

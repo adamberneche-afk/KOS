@@ -18,7 +18,8 @@ const FILES = ['1_Config_And_Deploy.gs', '5_Error_And_Utilities.gs', '31_SheetTi
 const EXPOSE = ['runRegistrarMicrobatch', 'runRegistrarProcessor', 'harvestRegistrarReturns',
   'installRegistrarFlowFixture', 'removeRegistrarFlowFixtures', 'checkRegistrarFlowBinding',
   'checkRegistrarFlowLiveness', 'runRegistrarFlowCanary', 'CFG', 'RG_STAGE1_TAB', 'RG_STAGE2_TAB',
-  'RG_RETURN_TAB', 'RG_INPUT_HEADERS', 'RG_RETURN_HEADERS', 'RG_CELL_MAX', 'SR_GROUNDEDNESS_MIN_CHARS'];
+  'RG_RETURN_TAB', 'RG_INPUT_HEADERS', 'RG_RETURN_HEADERS', 'RG_CELL_MAX', 'SR_GROUNDEDNESS_MIN_CHARS',
+  '_rgRetryFeedback_', 'RG_FEEDBACK_MAX'];
 
 const STAGE1_OK = JSON.stringify({ doc_uid: '', intervention_triage: { human_intervention_required: false },
   architect_data: { topic: 'ticket pricing for a ballpark promoter' }, muse_data: {}, developer_data: {},
@@ -246,4 +247,64 @@ test('a routed draft adds one CALIBRATION_SILO row per persona block', () => {
   assert.deepEqual(silo.slice(1).map((r) => r[3]), ['ARCHITECT', 'MUSE', 'DEVELOPER', 'ALIGNER', 'RTP']);
   assert.ok(silo.slice(1).every((r) => r[1] === fileId && r[2] === 'Unit 3 draft'));
   assert.equal(silo[1][4], JSON.stringify({ topic: 'ticket pricing for a ballpark promoter' }));
+});
+
+// B.3 (Loud Checks C2): the rejection reaches the retry, behind
+// REGISTRAR_RETRY_FEEDBACK (off by default).
+const DRAFT = 'Unit 3: ticket pricing for a minor-league ballpark promoter.\nLesson 1 covers demand.';
+const bounceAndRerelease = (env, on) => {
+  if (on) env.sandbox.PropertiesService.getScriptProperties().setProperty('REGISTRAR_RETRY_FEEDBACK', 'true');
+  const fileId = queueDraft(env, DRAFT);
+  env.x.runRegistrarMicrobatch();
+  const [first] = inputRows(env, env.x.RG_STAGE1_TAB);
+  flowAnswers(env, first[1], '');
+  env.x.runRegistrarProcessor();
+  assert.equal(ledgerRow(env, fileId)[2], 'QUEUED_FOR_COG_1', 'bounced for no output');
+  env.x.runRegistrarMicrobatch();
+  const inputs = inputRows(env, env.x.RG_STAGE1_TAB);
+  return { first: first[3], retry: inputs[inputs.length - 1][3] };
+};
+
+test('retry feedback off: a re-released row\'s input is exactly the first one', () => {
+  const { first, retry } = bounceAndRerelease(load(), false);
+  assert.equal(first, DRAFT);
+  assert.equal(retry, DRAFT);
+});
+
+test('retry feedback on: the re-released row carries why it bounced, after its source', () => {
+  const { first, retry } = bounceAndRerelease(load(), true);
+  assert.equal(first, DRAFT, 'a first release has nothing to feed back');
+  assert.equal(retry, DRAFT + '\n\nPREVIOUS ATTEMPT REJECTED (E_EMPTY): Stage 1 flow returned no output.');
+});
+
+test('retry feedback: only the last line, a retryable bounce to this stage\'s queue, never a stale one', () => {
+  const env = load();
+  const fb = env.x._rgRetryFeedback_;
+  const line = (code, detail, to) => '[2026-12-05 10:00:00] ' + code + ': ' + detail + ' — bounced to ' + to + '.';
+  assert.equal(fb(line('E_PARSE', 'Stage 1 JSON.parse failed: x', 'QUEUED_FOR_COG_1'), 1),
+    '\n\nPREVIOUS ATTEMPT REJECTED (E_PARSE): Stage 1 JSON.parse failed: x');
+  assert.equal(fb(line('E_CURATOR_REJECT', 'judged invalid', 'READY_FOR_COG_2'), 2),
+    '\n\nPREVIOUS ATTEMPT REJECTED (E_CURATOR_REJECT): judged invalid');
+  assert.equal(fb(line('E_PARSE', 'x', 'READY_FOR_COG_2'), 1), '', 'another stage\'s bounce');
+  assert.equal(fb(line('E_STALE', 'Stale in COG_1_ACTIVE', 'QUEUED_FOR_COG_1'), 1), '', 'a stale release');
+  assert.equal(fb(line('E_TRANSLATE', 'x', 'PENDING_VALIDATION_2'), 2), '', 'not a release');
+  assert.equal(fb(line('E_PARSE', 'x', 'QUEUED_FOR_COG_1') + '\n[2026-12-05 11:00:00] E_UNREADABLE: gone — CRITICAL_FAILURE (no retry can fix this).', 1), '');
+  assert.equal(fb('[2026-12-05 10:00:00] Stage 1 JSON.parse failed (before codes) — bounced to QUEUED_FOR_COG_1.', 1), '', 'uncoded');
+  assert.equal(fb('', 1), '');
+  const long = fb(line('E_MISSING_KEY', 'k'.repeat(1000), 'QUEUED_FOR_COG_1'), 1);
+  assert.equal(long.length, env.x.RG_FEEDBACK_MAX);
+  assert.ok(long.endsWith('…'));
+});
+
+test('retry feedback on, Stage 2: the section sits after the source, before Stage 1\'s output', () => {
+  const env = load();
+  env.sandbox.PropertiesService.getScriptProperties().setProperty('REGISTRAR_RETRY_FEEDBACK', 'true');
+  const fileId = queueDraft(env, DRAFT);
+  env.ledger.getRange(2, 3, 1, 2).setValues([['READY_FOR_COG_2', STAGE1_OK]]);
+  env.ledger.getRange(2, 8).setValue('[2026-12-05 10:00:00] E_CURATOR_REJECT: Stage 2 judged Stage 1 invalid. — bounced to READY_FOR_COG_2.');
+  env.x.runRegistrarMicrobatch();
+  assert.equal(ledgerRow(env, fileId)[2], 'COG_2_ACTIVE');
+  const [in2] = inputRows(env, env.x.RG_STAGE2_TAB);
+  assert.ok(in2[3].includes(DRAFT + '\n\nPREVIOUS ATTEMPT REJECTED (E_CURATOR_REJECT): Stage 2 judged Stage 1 invalid.\n\nSTAGE 1 OUTPUT TO VERIFY'), in2[3].slice(0, 400));
+  assert.ok(in2[3].length <= env.x.RG_CELL_MAX);
 });
