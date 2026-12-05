@@ -46,6 +46,7 @@
     "manifest": "cas-ccps/clasp/manifests/central-ledger.appsscript.json",
     "files": [
       "cas-ccps/scripts/00_SharedConfig.js",
+      "cas-ccps/scripts/00f_SystemTextScreen.js",
       "cas-ccps/scripts/00b_ScriptOwnerGuard.js",
       "cas-ccps/scripts/00c_CentralLedgerShared.js",
       "cas-ccps/scripts/02_Form1_IntakeAndWorkspaceGenerator.js",
@@ -164,6 +165,7 @@
     "html": ["cas-ccps/scripts/07_TeacherDashboardPage.html", "cas-ccps/scripts/07_MyContextPage.html", "cas-ccps/scripts/80c_WarmUpPointsPanel.html", "cas-ccps/scripts/81_FragileConceptsCard.html", "cas-ccps/scripts/82_DoneForYouLine.html", "cas-ccps/scripts/36c_LastWeekReportCard.html", "cas-ccps/scripts/83b_FamilyContactPanel.html", "cas-ccps/scripts/85b_HomeLanguagePanel.html", "cas-ccps/scripts/84b_ClassMapPanel.html", "cas-ccps/scripts/56b_LessonPacingControls.html"],
     "files": [
       "cas-ccps/scripts/00_SharedConfig.js",
+      "cas-ccps/scripts/00f_SystemTextScreen.js",
       "cas-ccps/scripts/00b_ScriptOwnerGuard.js",
       "cas-ccps/scripts/00d_TeacherDashboardShared.js",
       "cas-ccps/scripts/07_TeacherDashboard.js",
@@ -201,6 +203,7 @@
     "html": ["cas-ccps/scripts/13_StudentDashboardPage.html"],
     "files": [
       "cas-ccps/scripts/00_SharedConfig.js",
+      "cas-ccps/scripts/00f_SystemTextScreen.js",
       "cas-ccps/scripts/00b_ScriptOwnerGuard.js",
       "cas-ccps/scripts/00e_StudentDashboardShared.js",
       "cas-ccps/scripts/13_StudentDashboard.js",

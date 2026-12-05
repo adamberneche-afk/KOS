@@ -2736,3 +2736,22 @@ characters; a list of keys is still `flowKeyList_`'s. `41d`'s
 `previewFlowKeyRepair()` / `repairFlowKeyReturns()` put the newest failed
 return of each job still waiting (Flow 3 for today or later, Flow 4) back
 through the harvest.
+
+## The system-text screen reads look-alikes, 2026-12-05
+
+SPRINTS_2027-01's 5.11 (Resilience S2): the screen that keeps a pasted
+feedback stamp or prompt delimiter ("[SYSTEM:", "<<<STUDENT_SUBMISSION>>>")
+out of a student's words matched only plain ASCII. Tested first, 13 of 18
+look-alike spellings got past it: fullwidth brackets and letters, a
+fullwidth colon, zero-width characters and the word joiner, a soft hyphen,
+bidi overrides and isolates, fullwidth and angle-quote "<<<", small-form and
+tortoise-shell brackets, and mathematical bold letters. A model reads each as
+the real token.
+
+The screen now reads a folded copy (Unicode compatibility form, invisible
+characters removed, bracket and angle look-alikes mapped), so all 18 are
+caught. Text with no token comes back exactly as written; only text that
+had one comes back folded with the token replaced, and stored student text
+never changes. The screen moved out of 00 (at its size budget, now 43 lines
+smaller) into `00f_SystemTextScreen.js`, in the three projects that screen a
+student's words: the Central Ledger and both dashboards.
