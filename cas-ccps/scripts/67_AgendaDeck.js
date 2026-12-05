@@ -159,7 +159,7 @@ function makeAgendaDeck_(code, ymd) {
   if (!old && !fresh) index = Math.min(before.length, _agNewerDays_(reg, AGENDA_ALL, deckRow ? deckRow.deckId : "", ymd));
   const slide = pres.insertSlide(fresh ? 0 : index, SlidesApp.PredefinedLayout.BLANK);
   _agDraw_(slide, spec);
-  _agWriteNotes_(slide, courses, kept);
+  _agWriteNotes_(slide, courses, kept, spec.hidden);
   if (old) old.remove();
   if (fresh) before.forEach(function (s) { s.remove(); }); // a new deck's own blank slide
   pres.saveAndClose();
@@ -409,13 +409,40 @@ function _agAnnouncements_(ss, code, ymd) {
     return [];
   }
   if (sheet.getLastRow() < 2) return [];
-  return sheet.getRange(2, 1, sheet.getLastRow() - 1, AGENDA_ANNOUNCE_HEADERS.length).getValues().filter(function (r) {
-    const from = _normalizeLessonDateCell_(r[0]);
-    const to = _normalizeLessonDateCell_(r[1]) || from;
-    const course = String(r[2] || "").trim().toLowerCase();
-    return from && from <= ymd && ymd <= to && String(r[3] || "").trim() &&
-      (!course || course === "all" || course === String(code).toLowerCase());
-  }).map(function (r) { return String(r[3]).trim(); });
+  // A course cell may list several ("8175, 8177"); blank or "all" is every
+  // course. A row that can't be used is logged by row number and reason, not
+  // skipped silently (5.14, 2026-12-05).
+  const known = COURSE_TABLE.map(function (c) { return String(c.code).toLowerCase(); });
+  const bad = {};
+  const out = [];
+  sheet.getRange(2, 1, sheet.getLastRow() - 1, AGENDA_ANNOUNCE_HEADERS.length).getValues().forEach(function (r, i) {
+    const text = String(r[3] || "").trim();
+    const typed = function (v) { return String(v === undefined || v === null ? "" : v).trim() !== ""; };
+    if (!text && !typed(r[0]) && !typed(r[1]) && !typed(r[2])) return; // a blank row
+    const day = function (v) { const d = _normalizeLessonDateCell_(v); return /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : ""; };
+    const from = day(r[0]);
+    const to = typed(r[1]) ? day(r[1]) : from;
+    const courses = String(r[2] || "").trim().toLowerCase().split(/[\s,;]+/).filter(Boolean);
+    const why = !text ? "no text" : !from ? "no readable \"from\" date" : !to ? "a \"to\" date that can't be read" :
+      to < from ? "\"to\" before \"from\"" :
+      courses.some(function (c) { return c !== "all" && known.indexOf(c) === -1; }) ? "a course that isn't one of this school's" : "";
+    if (why) { (bad[why] = bad[why] || []).push(i + 2); return; }
+    const mine = !courses.length || courses.indexOf("all") !== -1 || courses.indexOf(String(code).toLowerCase()) !== -1;
+    if (from <= ymd && ymd <= to && mine) out.push(text);
+  });
+  Object.keys(bad).forEach(function (why) {
+    Logger.log("[S67] AgendaAnnouncements: row(s) " + bad[why].join(", ") + " not used: " + why + ".");
+  });
+  return out;
+}
+
+// The announcement lines in order: the teacher's first, then at most
+// AG_DUE_SHOWN of the system's due lines, the rest counted.
+const AG_DUE_SHOWN = 2;
+function _agNoteLines_(d) {
+  const due = d.due || [];
+  return (d.announcements || []).concat(due.slice(0, AG_DUE_SHOWN))
+    .concat(due.length > AG_DUE_SHOWN ? ["+" + (due.length - AG_DUE_SHOWN) + " more due: see the Student Dashboard"] : []);
 }
 
 // What is due, as the Student Dashboard's cards say it (00's lessonDueDay_):
@@ -508,6 +535,20 @@ function _agClip_(paras, size, width, height) {
   return out;
 }
 
+// As many whole lines as fit, then "+N more" for the rest: { shown, hidden },
+// hidden being the lines left off. At least the first line shows, cut with
+// "…" if it must be. Nothing is dropped without a cue (5.14).
+function _agClipList_(paras, size, width, height) {
+  if (_agHeight_(paras, size, width) <= height) return { shown: paras.slice(), hidden: [] };
+  for (let k = paras.length - 1; k >= 1; k--) {
+    const shown = paras.slice(0, k).concat(["+" + (paras.length - k) + " more"]);
+    if (_agHeight_(shown, size, width) <= height) return { shown: shown, hidden: paras.slice(k) };
+  }
+  const more = "+" + (paras.length - 1) + " more";
+  const first = _agClip_([paras[0]], size, width, height - _agHeight_([more], size, width));
+  return { shown: first.concat([more]), hidden: paras.slice(1) };
+}
+
 function agendaSlideSpec_(d) {
   if (d.courses && d.courses.length > 1) return _agSpecMany_(d);
   const el = [];
@@ -591,18 +632,19 @@ function agendaSlideSpec_(d) {
     text(R.x, y, R.w, h, bell.map(function (b) { return [run(b.text, bSize, { bold: b.mine, color: b.mine ? AG_GREEN : AG_INK })]; }));
     y += h + 4;
   }
-  const due = d.due || [];
-  // What's due first (the class's own deadlines), then the teacher's.
-  const notes = due.concat(d.announcements || []);
+  // The teacher's announcements first, then what's due (5.14, 2026-12-05).
+  const notes = _agNoteLines_(d);
   text(R.x, y - 4, R.w, 30, [[run("Announcements", 13, { bold: true, color: AG_GREEN })]], { valign: "middle" });
   y += 22;
   const lines = notes.length ? notes : ["None today."];
   const room = AG_COL_BOTTOM - y;
   const aSize = _agFitSize_(lines, R.w, room, 11.5, 9);
-  const shown = _agClip_(lines, aSize, R.w, room);
+  const clip = _agClipList_(lines, aSize, R.w, room);
   rect(R.x, y, R.w, room, AG_TINT);
-  text(R.x, y, R.w, room, shown.map(function (t) {
-    return [run((notes.length ? "• " : "") + t, aSize, { bold: /^Due tonight/.test(t), color: notes.length ? AG_INK : AG_MUTED })];
+  text(R.x, y, R.w, room, clip.shown.map(function (t) {
+    const more = /^\+\d+ more/.test(t);
+    return [run((notes.length && !more ? "• " : "") + t, aSize,
+      { bold: /^Due tonight/.test(t), italic: more, color: notes.length && !more ? AG_INK : AG_MUTED })];
   }));
 
   // Learning targets: up to three "I can" goals, side by side.
@@ -617,7 +659,7 @@ function agendaSlideSpec_(d) {
       text(B.x + 4 + i * (gw + gap), gy, gw, gh, [[run(_agClip_([g], gSize, gw, gh)[0] || g, gSize, {})]]);
     });
   }
-  return { width: AG_W, height: AG_H, background: "#ffffff", elements: el };
+  return { width: AG_W, height: AG_H, background: "#ffffff", elements: el, hidden: clip.hidden };
 }
 
 // More than one course meets (2026-11-19, the operator: both courses on
@@ -710,18 +752,20 @@ function _agSpecMany_(d) {
   }
   text(R.x, y, R.w, 26, [[run("Announcements", 12, { bold: true, color: AG_GREEN })]], { valign: "middle" });
   y += 24;
-  const notes = (d.due || []).concat(d.announcements || []);
-  const lines = (notes.length ? notes : ["None today."]).concat(["Before you go: submit on the Student Dashboard."]);
+  const notes = _agNoteLines_(d);
+  const goLine = "Before you go: submit on the Student Dashboard.";
+  const lines = (notes.length ? notes : ["None today."]).concat([goLine]);
   const room = bottom - y;
   const aSize = _agFitSize_(lines, R.w, room, 10.5, 8.5);
-  const shown = _agClip_(lines, aSize, R.w, room);
+  // "Before you go" always stays last and isn't counted in "+N more".
+  const clip = _agClipList_(lines.slice(0, -1), aSize, R.w, room - _agHeight_([goLine], aSize, R.w));
   rect(R.x, y, R.w, room, AG_TINT);
-  text(R.x, y, R.w, room, shown.map(function (t) {
-    const last = /^Before you go/.test(t);
-    return [run((notes.length && !last ? "• " : "") + t, aSize,
-      { bold: /^Due tonight/.test(t), italic: last, color: last || !notes.length ? AG_MUTED : AG_INK })];
+  text(R.x, y, R.w, room, clip.shown.concat([goLine]).map(function (t) {
+    const quiet = t === goLine || /^\+\d+ more/.test(t);
+    return [run((notes.length && !quiet ? "• " : "") + t, aSize,
+      { bold: /^Due tonight/.test(t), italic: quiet, color: quiet || !notes.length ? AG_MUTED : AG_INK })];
   }));
-  return { width: AG_W, height: AG_H, background: "#ffffff", elements: el };
+  return { width: AG_W, height: AG_H, background: "#ffffff", elements: el, hidden: clip.hidden };
 }
 
 // ── Writes ───────────────────────────────────────────────────────────────────
@@ -777,7 +821,7 @@ function _agOwnNotes_(slide) {
 
 // Speaker notes: each block's detail (the teacher's script), then the
 // teacher's own notes on how the day went, kept across remakes.
-function _agWriteNotes_(slide, courses, kept) {
+function _agWriteNotes_(slide, courses, kept, hidden) {
   const lines = [];
   courses.forEach(function (c) {
     lines.push((courses.length > 1 ? c.code + " · " : "") + (c.lessonNo ? c.lessonNo + " " : "") + c.unitName + ": today's plan, in detail:");
@@ -789,6 +833,8 @@ function _agWriteNotes_(slide, courses, kept) {
     lines.push("");
   });
   lines.pop();
+  // Announcements the slide had no room for, in full (5.14).
+  if (hidden && hidden.length) lines.push("", "Not shown on the slide (no room):", hidden.map(function (h) { return "• " + h; }).join("\n"));
   lines.push("", AGENDA_NOTES_MARK, kept || AGENDA_NOTES_PROMPT);
   try {
     slide.getNotesPage().getSpeakerNotesShape().getText().setText(lines.join("\n"));

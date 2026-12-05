@@ -19,12 +19,16 @@ itinerary block with its mode and each meeting period's minutes, then
 "Before you go" when there is room), the **bell schedule** (the day's block
 times in order, the course's blocks marked, the lunch waves when the 3rd
 block meets: `BELL_SCHEDULE.times` in 00, Clover Hill's by default),
-**Announcements** (what is due, from the same rule as the Student
-Dashboard's cards, then the `AgendaAnnouncements` tab's rows: from, to,
-course or `all`, text) and the lesson's **learning targets** (up to three "I
-can" goals). Text is sized to fit its box and cut with "…" rather than
-spilled. The speaker notes hold each block's detail (the teacher's script)
-and a **YOUR NOTES** section for how the day went, kept when the slide is
+**Announcements** (the `AgendaAnnouncements` tab's rows first: from, to,
+course, text, where the course is blank, `all`, or a list such as "8175,
+8177"; then at most two lines of what is due, from the same rule as the
+Student Dashboard's cards, the rest counted) and the lesson's **learning
+targets** (up to three "I can" goals). Text is sized to fit its box and cut
+with "…" rather than spilled; announcements that don't fit become "+N more"
+on the slide and are listed in full in the speaker notes, and a row that
+can't be used (no readable date, "to" before "from", a course that isn't
+the school's, no text) is logged by row number. The speaker notes hold each
+block's detail (the teacher's script) and a **YOUR NOTES** section for how the day went, kept when the slide is
 remade. The blocks come from the lesson doc's itinerary table, so the
 teacher's edits there carry in, or from the lesson's plan when no doc
 exists; a multi-day lesson uses the plan's day for that meeting. Minutes

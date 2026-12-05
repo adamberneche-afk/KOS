@@ -2782,3 +2782,16 @@ setup checks (every six hours) count them in the overnight signal and email.
 It warns and never fails. `ROSTER_CONFIG_ID` joins the shared keys, so 52
 reads a Script Property first, then the tab. A part template with hyphens
 (the key's form is underscores) is one of the rows it now names.
+
+## Agenda announcements can't vanish, 2026-12-05
+
+SPRINTS_2027-01's 5.14 (Loud Checks A3), each found in the 11-24 agenda
+audit and still true: a course cell such as "8175, 8177" matched neither
+course; a row with an unreadable date or "to" before "from" was skipped
+silently; the system's due lines came before the teacher's; and an overflow
+cut the first line that didn't fit and dropped every line after it with no
+cue. Now (67): a course cell may list several; each unusable row is logged
+by row number and reason; the teacher's announcements come first, then at
+most two due lines ("+N more due" for the rest); and what doesn't fit
+becomes "+N more" on the slide, listed in full in the speaker notes. The
+renderer marks its sample due lines SAMPLE and prints what it hid.
