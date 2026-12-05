@@ -170,3 +170,20 @@ test('a date typed into _CONFIG is read as the yyyy-MM-dd it was typed as', () =
   sandbox.PropertiesService.getScriptProperties().setProperty('CENTRAL_LEDGER_SS_ID', ss.getId());
   assert.deepEqual(x.schoolProfile_().daysOff, ['2026-11-03']);
 });
+
+// B.9: the year's first and last days. A weekday outside them, the summer
+// above all, is not a school day, so nothing looks for class work then.
+test('school days: none before the first day or after the last (SCHOOL_YEAR_DAYS)', () => {
+  const x = load();
+  assert.deepEqual(x.schoolProfile_().yearDays, ['2026-08-24', '2027-06-04'], 'this year\'s, by default');
+  assert.ok(!x.isSchoolDay_('2026-08-21'), 'the Friday before the first day');
+  assert.ok(x.isSchoolDay_('2026-08-24'), 'the first day');
+  assert.ok(x.isSchoolDay_('2027-06-04'), 'the last day');
+  assert.ok(!x.isSchoolDay_('2027-06-07'), 'the Monday after');
+  assert.ok(!x.isSchoolDay_('2027-07-01'), 'summer school stays outside');
+  const y = load({ SCHOOL_YEAR_DAYS: '2027-06-18, 2026-08-24' });
+  assert.ok(y.isSchoolDay_('2027-06-07'), 'a later last day, in either order');
+  assert.ok(!y.isSchoolDay_('2027-06-21'));
+  const z = load({ SCHOOL_YEAR_DAYS: 'none' });
+  assert.ok(z.isSchoolDay_('2026-08-24') && !z.isSchoolDay_('2027-06-07'), 'an unreadable value keeps the default');
+});

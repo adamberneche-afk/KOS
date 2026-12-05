@@ -85,6 +85,7 @@ function setUp(opts) {
   props.setProperty('CENTRAL_LEDGER_SS_ID', ss.getId());
   props.setProperty('ADMIN_SS_ID', ss.getId());
   props.setProperty('TEACHER_EMAIL', o.teacher || TEACHER);
+  props.setProperty('SCHOOL_YEAR_DAYS', '2029-08-20,2030-06-14'); // the made-up dates' school year (B.9)
   const off = ss.insertSheet('NoSchoolDays');
   off.appendRow(['date', 'note']);
   off.appendRow([HOLIDAY, 'made-up day off']);

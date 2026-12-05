@@ -266,7 +266,7 @@ const SHARED_CONFIG_KEYS = [
   "SCR_RETRY_LINKED_PER_MISS",
   "STUDENT_MAIL_DOMAIN",
   "STAFF_MAIL_DOMAIN",
-  "EARLY_RELEASE_DAYS",
+  "EARLY_RELEASE_DAYS", "SCHOOL_YEAR_DAYS",
   "SCHOOL_DAYS_OFF",
   "BELL_SCHEDULE",
   "LEADER_HUB_OAUTH_CLIENT_ID",
@@ -444,6 +444,7 @@ function warmUpCourseCode_(courseName) {
 //                        if any (60); a student account always counts.
 //   STAFF_MAIL_DOMAIN    "ccpsnet.net": the district's staff mail (60).
 //   EARLY_RELEASE_DAYS   the 2026-27 early-release dates, "yyyy-MM-dd,...".
+//   SCHOOL_YEAR_DAYS     the first and last school day, "2026-08-24,2027-06-04": none outside them.
 //   SCHOOL_DAYS_OFF      "" : extra weekdays without school, "yyyy-MM-dd,...",
 //                        on top of the Ledger's NoSchoolDays tab (the
 //                        calendar; add a snow day there). A part held by a
@@ -472,6 +473,7 @@ const SCHOOL_DEFAULTS = {
   STUDENT_MAIL_DOMAIN: "student.ccpsnet.net",
   STAFF_MAIL_DOMAIN: "ccpsnet.net",
   EARLY_RELEASE_DAYS: "2026-10-30,2026-11-13,2027-01-22,2027-02-05,2027-04-23,2027-06-03,2027-06-04",
+  SCHOOL_YEAR_DAYS: "2026-08-24,2027-06-04",
   SCHOOL_DAYS_OFF: "",
 };
 
@@ -497,6 +499,7 @@ function schoolProfile_(values) {
     staffMailDomain: get("STAFF_MAIL_DOMAIN").replace(/^@/, "").toLowerCase(),
     earlyReleaseDays: _schoolDates_(get("EARLY_RELEASE_DAYS")),
     daysOff: _schoolDates_(get("SCHOOL_DAYS_OFF") || ""),
+    yearDays: [get("SCHOOL_YEAR_DAYS"), SCHOOL_DEFAULTS.SCHOOL_YEAR_DAYS].map(_schoolDates_).filter(function (d) { return d.length >= 2; })[0].sort(),
     ledgerId: values ? "" : String(v.CENTRAL_LEDGER_SS_ID || ""),
     bell: _schoolBell_(v.BELL_SCHEDULE),
   };
@@ -525,13 +528,9 @@ function _schoolIdPattern_(raw) {
   }
 }
 
-// The days off: the Ledger's NoSchoolDays tab (the district calendar, which
-// the course builder (51) and the lesson docs (66) already read, and where a
-// snow day is added), plus any extra in SCHOOL_DAYS_OFF. Until 2026-11-02 only
-// SCHOOL_DAYS_OFF counted here, so the same calendar had to be typed twice,
-// and a single date typed into _CONFIG became a date cell this dropped.
-// Read the first time a day is checked, not with the profile: most runs
-// never ask, and the profile is read on every one.
+// The days off: the Ledger's NoSchoolDays tab (the district calendar, which the course builder (51) and
+// the lesson docs (66) read, and where a snow day is added), plus any extra in SCHOOL_DAYS_OFF. Read the
+// first time a day is checked, not with the profile: most runs never ask, and the profile is read on every one.
 let _schoolDaysOffCache_ = null;
 function schoolDaysOff_() {
   if (_schoolDaysOffCache_) return _schoolDaysOffCache_;
@@ -654,11 +653,12 @@ function studentIdDescription_() {
   return schoolProfile_().studentIdPattern === SCHOOL_DEFAULTS.STUDENT_ID_PATTERN ? "7 digits" : "the school's student ID";
 }
 
-// A school day: a weekday that isn't in SCHOOL_DAYS_OFF.
+// A school day: a weekday within SCHOOL_YEAR_DAYS that isn't a day off (B.9: the summer had none).
 function isSchoolDay_(ymd) {
-  const day = String(ymd || "").slice(0, 10);
+  const day = String(ymd || "").slice(0, 10), y = schoolProfile_().yearDays;
   const p = day.split("-").map(Number);
   const dow = new Date(Date.UTC(p[0], p[1] - 1, p[2])).getUTCDay();
+  if (y.length >= 2 && (day < y[0] || day > y[y.length - 1])) return false;
   return dow !== 0 && dow !== 6 && schoolDaysOff_().indexOf(day) === -1;
 }
 
