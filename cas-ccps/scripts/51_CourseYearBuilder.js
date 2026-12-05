@@ -215,8 +215,9 @@ function buildUpcomingLessonPlan_(opts) {
 
   const schedule = scheduleSheet.getDataRange().getValues();
   const teachers = [];
+  const teacherCol = classScheduleCols_(schedule[0]).teacher;
   schedule.slice(1).forEach(r => {
-    const t = String(r[CS_TEACHER_EMAIL] || "").trim().toLowerCase();
+    const t = String(r[teacherCol] || "").trim().toLowerCase();
     if (t && teachers.indexOf(t) === -1) teachers.push(t);
   });
 

@@ -57,12 +57,13 @@
 // LessonContext columns: 00_SharedConfig.js's LCTX (this file's LC24_* copy was
 // folded in 2026-11-21).
 
-// ── ClassSchedule column indices (0-based) ───────────────────────────────────
-const CS_TEACHER_EMAIL = 0;
-const CS_PERIOD        = 1;
-const CS_DAY_TYPE      = 2;
-const CS_COURSE_NAME   = 3;
-const CS_ACTIVE        = 4;
+// ── ClassSchedule columns, by header name (00g's hdrMap_; B.6) ───────────────
+// The teacher edits this tab, so a column moved or added must not shift what
+// is read. A blank or missing "active" means active.
+function classScheduleCols_(headerRow) {
+  return hdrMap_(headerRow, { teacher: "teacher_email", period: "period", dayType: "day_type", course: "course_name" },
+    "ClassSchedule", { active: "active" });
+}
 
 // Ledger columns: 00_SharedConfig.js's LEDGER (this file's copy was folded in
 // 2026-11-21, structure audit 3.1).
@@ -431,15 +432,17 @@ function getDayType_(date) {
 function getPeriodsForDay_(scheduleData, teacherEmail, dayType) {
   const periods = [];
 
+  if (!scheduleData.length) return periods;
+  const c = classScheduleCols_(scheduleData[0]);
   for (let i = 1; i < scheduleData.length; i++) {
     const row      = scheduleData[i];
-    const tEmail   = String(row[CS_TEACHER_EMAIL] || "").trim().toLowerCase();
-    const period   = String(row[CS_PERIOD]        || "").trim();
-    const dType    = String(row[CS_DAY_TYPE]      || "").trim().toUpperCase();
-    const course   = String(row[CS_COURSE_NAME]   || "").trim();
+    const tEmail   = String(row[c.teacher] || "").trim().toLowerCase();
+    const period   = String(row[c.period]  || "").trim();
+    const dType    = String(row[c.dayType] || "").trim().toUpperCase();
+    const course   = String(row[c.course]  || "").trim();
     // A typed FALSE is stored by Sheets as the boolean false, which `|| "TRUE"`
     // used to turn into active (2026-10-19). Only a blank cell defaults to TRUE.
-    const activeCell = row[CS_ACTIVE];
+    const activeCell = c.active === -1 ? "" : row[c.active];
     const active   = String(activeCell === "" || activeCell == null ? "TRUE" : activeCell).trim().toUpperCase();
 
     if (tEmail !== teacherEmail.toLowerCase()) continue;
@@ -831,11 +834,13 @@ function retireOffDayWarmUps_(opts) {
   const meets = {};
   const schedule = ss.getSheetByName(cfg.tabs.classSchedule);
   if (schedule && schedule.getLastRow() > 1) {
-    schedule.getDataRange().getValues().slice(1).forEach(r => {
-      if (String(r[CS_TEACHER_EMAIL] || "").trim().toLowerCase() !== teacherEmail) return;
-      if (String(r[CS_ACTIVE]).trim().toUpperCase() === "FALSE") return;
-      const p = String(r[CS_PERIOD] || "").trim();
-      if (p) (meets[p] = meets[p] || {})[String(r[CS_DAY_TYPE] || "").trim().toUpperCase()] = true;
+    const rows = schedule.getDataRange().getValues();
+    const c = classScheduleCols_(rows[0]);
+    rows.slice(1).forEach(r => {
+      if (String(r[c.teacher] || "").trim().toLowerCase() !== teacherEmail) return;
+      if (c.active !== -1 && String(r[c.active]).trim().toUpperCase() === "FALSE") return;
+      const p = String(r[c.period] || "").trim();
+      if (p) (meets[p] = meets[p] || {})[String(r[c.dayType] || "").trim().toUpperCase()] = true;
     });
   }
   // account → current Ledger period.

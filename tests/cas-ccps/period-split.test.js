@@ -33,7 +33,7 @@ function ledgerRow(account, period, course, status) {
 
 test('a text period label matches in the queue builder: meeting periods, enrolled students, the lesson key', () => {
   const { exported } = loadGasFiles([S('00_SharedConfig.js'), S('00c_CentralLedgerShared.js'), S('00d_TeacherDashboardShared.js'), S('00e_StudentDashboardShared.js'), S('80_WarmUpPoints.js'), S('22_LessonContextHandler.js'),
-    S('23_StudentProfileManager.js'), S('24_WarmUpBridge.js')],
+    S('23_StudentProfileManager.js'), S('00g_HeaderMap.js'), S('24_WarmUpBridge.js')],
   ['getPeriodsForDay_', 'getEnrolledStudents_', 'lessonPeriodKey_', 'sharedPeriods_']);
   const schedule = [['teacher_email', 'period', 'day_type', 'course_name', 'active']].concat(SCHEDULE);
   const periods = (t) => [...new Set(exported.getPeriodsForDay_(schedule, TEACHER, t).map((p) => p.period))];
@@ -43,6 +43,12 @@ test('a text period label matches in the queue builder: meeting periods, enrolle
   assert.deepEqual([...new Set(exported.getPeriodsForDay_(retired, TEACHER, 'ODD').map((p) => p.period))],
     ['1', '3-Odd', '5']);
   assert.deepEqual(periods('EVEN'), ['1', '3-Even']);
+  // By header name (B.6): the same rows with the columns reordered and one added read the same.
+  const order = [3, 4, 0, 2, 1];
+  const moved = schedule.map((r, i) => order.map((k) => r[k]).concat([i ? 'note' : 'notes']));
+  assert.deepEqual([...new Set(exported.getPeriodsForDay_(moved, TEACHER, 'ODD').map((p) => p.period))], ['1', '3-Odd']);
+  moved[0][2] = 'teacher';
+  assert.throws(() => exported.getPeriodsForDay_(moved, TEACHER, 'ODD'), /ClassSchedule is missing "teacher_email"/);
 
   const ledger = [new Array(19).fill('h'),
     ledgerRow('1000001@ccpsnet.net', '3-Odd', MKT), ledgerRow('1000002@ccpsnet.net', '3-Even', MKT)];
@@ -161,7 +167,7 @@ test('with PeriodOverride, a plain export no longer moves period 3 back to "3"',
 
 function retireSetup() {
   const { exported, sandbox } = loadGasFiles([S('00_SharedConfig.js'), S('00c_CentralLedgerShared.js'), S('00d_TeacherDashboardShared.js'), S('00e_StudentDashboardShared.js'), S('80_WarmUpPoints.js'), S('22_LessonContextHandler.js'),
-    S('23_StudentProfileManager.js'), S('24_WarmUpBridge.js')],
+    S('23_StudentProfileManager.js'), S('00g_HeaderMap.js'), S('24_WarmUpBridge.js')],
   ['previewOffDayWarmUps', 'retireOffDayWarmUps', 'WQ_BASE_WIDTH', 'WQ', 'WTB_HEADERS', 'WTB']);
   const props = sandbox.PropertiesService.getScriptProperties();
   const ss = sandbox.SpreadsheetApp.create('Central Ledger');
