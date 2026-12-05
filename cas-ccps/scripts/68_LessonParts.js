@@ -317,7 +317,7 @@ const LP_REGRADE_FROM = "2026-11-15T14:30:00-05:00";
 const LP_REGRADE_TO = "2026-11-15T14:50:00-05:00";
 
 function explainLockedParts() {
-  requireScriptOwner_();
+  requireScriptOwnerInteractive_();
   const cfg = getConfig_();
   const res = lockedPartReasons_(SpreadsheetApp.openById(cfg.ledgerSsId), cfg);
   const counts = {};
@@ -439,7 +439,7 @@ function _lpCodedStudentIds_(ss) {
 }
 
 function previewPartUnlocks() {
-  requireScriptOwner_();
+  requireScriptOwnerInteractive_();
   const cfg = getConfig_();
   const r = _lpReady_(SpreadsheetApp.openById(cfg.ledgerSsId), cfg);
   Logger.log("[S68] Would unlock " + r.ready.length + " part(s) now.");

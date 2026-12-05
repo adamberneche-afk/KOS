@@ -349,7 +349,7 @@ it — that gap is closed now.
     hops, or be listed in `webapp-public-allow.json` with the reason any
     visitor may call it (the Student Dashboard's own-record functions, say).
     Reading `Session.getActiveUser()` alone doesn't count. Error; a stale
-    allowlist entry is a warning.
+    allowlist entry is a warning. **Which guard** (`owner-guard-kind`, 2026-12-05): a function a trigger can run (named in a string in any project, a simple trigger, or called by one) keeps `requireScriptOwner_()`, which lets a blank caller through; any other public function of such a web app uses `requireScriptOwnerInteractive_()`, which refuses one. Error both ways.
 
 13. **Web-app auth-check presence** (`checkWebAppAuthChecks`). Every
     `doGet()`/`doPost()` needs a visible caller-identity check somewhere

@@ -555,7 +555,7 @@ function _turnInOverrideUntil_(until) {
 // From the editor. Opens one assignment for turn-in codes outside its
 // marking period, for every student on it. Returns { key, until }.
 function openTurnInForAssignment(assignmentKey, reason, until) {
-  requireScriptOwner_();
+  requireScriptOwnerInteractive_();
   return _turnInOpenAssignment_(assignmentKey, reason, until);
 }
 
@@ -594,7 +594,7 @@ function _turnInOpenAssignment_(assignmentKey, reason, until) {
 // From the editor. Closes every open override for the key. Returns
 // { key, closed: n }.
 function closeTurnInForAssignment(assignmentKey, reason) {
-  requireScriptOwner_();
+  requireScriptOwnerInteractive_();
   return _turnInCloseAssignment_(assignmentKey, reason);
 }
 
@@ -868,7 +868,7 @@ function markTurnInCheckFailed_(checkId, why) {
 // reason is required and kept in the code's row. Returns the code (the
 // student's existing one, if they have one).
 function grantTurnInCode(studentEmail, configId, reason) {
-  requireScriptOwner_();
+  requireScriptOwnerInteractive_();
   _turnInGrantReason_(reason);
   const cfg = getConfig_();
   const row = _turnInLedgerRow_(cfg, studentEmail, configId);

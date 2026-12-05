@@ -1214,7 +1214,7 @@ function createWarmUpTabs_() {
 // validateStudentProfiles — run manually to check data integrity
 // ---------------------------------------------------------------------------
 function validateStudentProfiles() {
-  requireScriptOwner_();
+  requireScriptOwnerInteractive_();
   const cfg   = getConfig_();
   const ss    = SpreadsheetApp.openById(cfg.ledgerSsId);
   const sheet = ss.getSheetByName(cfg.tabs.studentProfiles);

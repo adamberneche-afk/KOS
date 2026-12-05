@@ -1742,7 +1742,7 @@ function checkWebAppAuthChecks() {
 // Session.getActiveUser() alone doesn't count: reading the caller's
 // address (to stamp a row, say) is not a check.
 // -----------------------------------------------------------------------
-const OWNER_GATE_RE = /\b(?:_isAuthorizedTeacher_|requireScriptOwner_|_lhRequireOwner_|_isAuthorizedOwner_)\s*\(/;
+const OWNER_GATE_RE = /\b(?:_isAuthorizedTeacher_|requireScriptOwner_|requireScriptOwnerInteractive_|_lhRequireOwner_|_isAuthorizedOwner_)\s*\(/;
 const PRIVATE_CALL_RE = /\b([A-Za-z_$][\w$]*_)\s*\(/g;
 const WEBAPP_PUBLIC_ALLOW = require('./webapp-public-allow.json');
 
@@ -1806,6 +1806,87 @@ function checkWebAppPublicFunctions() {
         `of that project declares any more. Remove the entry.`,
         'tools/gas-lint/webapp-public-allow.json');
     }
+  }
+}
+
+// -----------------------------------------------------------------------
+// Which owner guard (an error; Resilience S3, SPRINTS_2027-01 B.4).
+//
+// requireScriptOwner_() lets a blank caller through, which a trigger needs
+// (some run with no signed-in user) and a web-app visitor must not get.
+// requireScriptOwnerInteractive_() refuses a blank caller too. A function a
+// trigger could run is one named in a string in any project's .js/.gs (a
+// newTrigger name, a cycle's job table, a menu item) or a simple trigger
+// (onOpen and the like), or one such a function calls; it must keep the
+// trigger-safe guard. Any other public function of a web app served beyond
+// MYSELF that calls requireScriptOwner_() directly uses the interactive one.
+// -----------------------------------------------------------------------
+const SIMPLE_TRIGGERS = ['onOpen', 'onEdit', 'onInstall', 'onFormSubmit', 'onChange', 'onSelectionChange'];
+const TRIGGER_SAFE_GUARD_RE = /\brequireScriptOwner_\s*\(/;
+const INTERACTIVE_GUARD_RE = /\brequireScriptOwnerInteractive_\s*\(/;
+
+// projects: [{ name, webapp: bool, files: [{ path, raw, stripped, decls }] }].
+// Returns { useInteractive: [{ name, file, line }], useTriggerSafe: [...] }.
+function evaluateOwnerGuardKinds(projects) {
+  const triggerable = new Set();
+  const byProject = projects.map((p) => {
+    const bodies = new Map();
+    const strings = new Set();
+    for (const f of p.files) {
+      for (const m of f.raw.matchAll(/["'`]([A-Za-z_$][\w$]*)["'`]/g)) strings.add(m[1]);
+      for (const d of f.decls) {
+        const body = findFunctionBody(f.stripped, d.name);
+        if (body !== null && !bodies.has(d.name)) bodies.set(d.name, { file: f.path, line: d.line, body });
+      }
+    }
+    const queue = [...bodies.keys()].filter((n) => strings.has(n) || SIMPLE_TRIGGERS.includes(n));
+    const seen = new Set();
+    while (queue.length) {
+      const n = queue.pop();
+      if (seen.has(n)) continue;
+      seen.add(n);
+      triggerable.add(n);
+      for (const m of bodies.get(n).body.matchAll(/\b([A-Za-z_$][\w$]*)\s*\(/g)) if (bodies.has(m[1])) queue.push(m[1]);
+    }
+    return { p, bodies };
+  });
+  const useInteractive = [], useTriggerSafe = [], seenFn = new Set();
+  for (const { p, bodies } of byProject) {
+    for (const [name, x] of bodies) {
+      const key = name + '|' + x.file;
+      if (seenFn.has(key)) continue;
+      if (triggerable.has(name) && INTERACTIVE_GUARD_RE.test(x.body)) { seenFn.add(key); useTriggerSafe.push({ name, file: x.file, line: x.line }); continue; }
+      if (p.webapp && !name.endsWith('_') && !triggerable.has(name) && TRIGGER_SAFE_GUARD_RE.test(x.body)) {
+        seenFn.add(key);
+        useInteractive.push({ name, file: x.file, line: x.line });
+      }
+    }
+  }
+  return { useInteractive, useTriggerSafe };
+}
+
+function checkOwnerGuardKinds() {
+  const projects = [];
+  for (const [name, def] of Object.entries(PROJECT_MAP)) {
+    if (name.startsWith('_') || !Array.isArray(def.files)) continue;
+    let webapp = null;
+    try { webapp = def.manifest && exists(def.manifest) ? JSON.parse(readFile(def.manifest)).webapp : null; } catch (e) { webapp = null; }
+    const files = def.files.filter((f) => /\.(js|gs)$/.test(f) && exists(f)).map((f) => {
+      const raw = readFile(f);
+      return { path: f, raw, stripped: stripCommentsAndStrings(raw), decls: findTopLevelDecls(f) };
+    });
+    projects.push({ name, webapp: !!(webapp && webapp.access !== 'MYSELF'), files });
+  }
+  const { useInteractive, useTriggerSafe } = evaluateOwnerGuardKinds(projects);
+  for (const u of useInteractive) {
+    err('owner-guard-kind', `${u.file}:${u.line} — ${u.name}() is public in a web app served beyond its owner and no ` +
+      `trigger runs it, but it guards with requireScriptOwner_(), which lets a blank caller through. Use ` +
+      `requireScriptOwnerInteractive_(). If a trigger does run it, name it where the trigger is installed.`, u.file);
+  }
+  for (const u of useTriggerSafe) {
+    err('owner-guard-kind', `${u.file}:${u.line} — ${u.name}() can be run by a trigger (it is named in a string, is a ` +
+      `simple trigger, or one calls it), but requireScriptOwnerInteractive_() refuses the blank caller a trigger ` +
+      `can have. Use requireScriptOwner_().`, u.file);
   }
 }
 
@@ -2332,6 +2413,7 @@ module.exports = {
   findFunctionBody,
   evaluateWebAppAuthForProject,
   evaluatePublicFunctionGates,
+  evaluateOwnerGuardKinds,
   OWNER_GATE_RE,
   findMissingOAuthScopes,
   findUnusedOAuthScopes,
@@ -2370,6 +2452,7 @@ checkSandboxScope();
 checkPlausibilityGateDrift();
 checkWebAppAuthChecks();
 checkWebAppPublicFunctions();
+checkOwnerGuardKinds();
 checkBoundedLoopConvention();
 checkSameProjectTypeofGuards();
 checkStaleFileRefs();

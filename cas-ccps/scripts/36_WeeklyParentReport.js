@@ -616,7 +616,7 @@ function _findParentReportRow_(sheet, studentEmail, weekStart) {
 // clipboard, or else this week's report as built now.
 // ---------------------------------------------------------------------------
 function recordParentReportCopied(studentEmail, now, copied) {
-  requireScriptOwner_();
+  requireScriptOwnerInteractive_();
   const cfg = getConfig_();
   const generated = generateWeeklyParentReports(now);
   const report = generated.reports.filter(function (r) {
@@ -848,7 +848,7 @@ function _prStudentCourses_(cfg) {
 // Public (no trailing underscore) so it can be picked from the editor's Run menu.
 // ---------------------------------------------------------------------------
 function installWeeklyParentReportTrigger() {
-  requireScriptOwner_();
+  requireScriptOwnerInteractive_();
   const existing = ScriptApp.getProjectTriggers()
     .filter(function (t) { return t.getHandlerFunction() === "runWeeklyParentReportPrep"; });
   if (existing.length > 0) {

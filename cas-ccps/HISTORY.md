@@ -2852,3 +2852,19 @@ calendar's pure functions (`calendar-properties.test.js`), and two failed:
   taken from the longest blocks first, each down to 5. No lesson in the repo
   hit it (data-axioms S5 checks all of them); a teacher's own plan could.
 
+## Two owner guards, 2026-12-05
+
+SPRINTS_2027-01's B.4 (Resilience S3). `requireScriptOwner_()` (00b) lets a
+blank caller through, which a trigger needs, since some run with no
+signed-in user. Through the two dashboards' web apps, which run as the
+teacher for the whole domain, a visitor's address can also come back blank,
+and was let through the same way. `requireScriptOwnerInteractive_()` refuses
+a blank caller too. The design said every web-callable admin function
+should take it, but the dashboards share files with the Central Ledger,
+whose triggers run some of the same functions, and the stricter guard would
+stop those triggers. So gas-lint's `owner-guard-kind` decides: a function a
+trigger can run (named in a string in any project, a simple trigger, or
+called by one) keeps the trigger-safe guard, and every other public function
+of the two dashboards takes the interactive one. 28 functions moved; 6
+guarded ones stay trigger-safe because a trigger reaches them.
+

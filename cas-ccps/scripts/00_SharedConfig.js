@@ -1085,7 +1085,7 @@ function _readSharedConfig_(ledgerId) {
 // run from several projects to fill different gaps.
 function seedLedgerConfigTab() {
   // 00b is only in the projects that serve a web app beyond the owner.
-  if (typeof requireScriptOwner_ === "function") requireScriptOwner_();
+  if (typeof requireScriptOwnerInteractive_ === "function") requireScriptOwnerInteractive_();
   const resolved = _resolveConfigValues_();
   const ledgerId = resolved.values.CENTRAL_LEDGER_SS_ID;
   const props    = PropertiesService.getScriptProperties().getProperties();
@@ -1147,7 +1147,7 @@ function seedLedgerConfigTab() {
 // the fresh values, same as showConfigSources().
 function refreshSharedConfig() {
   // 00b is only in the projects that serve a web app beyond the owner.
-  if (typeof requireScriptOwner_ === "function") requireScriptOwner_();
+  if (typeof requireScriptOwnerInteractive_ === "function") requireScriptOwnerInteractive_();
   const props = PropertiesService.getScriptProperties().getProperties();
   let ledgerId = props.CENTRAL_LEDGER_SS_ID || "";
   if (!ledgerId) {
@@ -1167,7 +1167,7 @@ function refreshSharedConfig() {
 // file IDs, URLs and addresses; no secret is ever a SHARED_CONFIG_KEYS entry.
 function showConfigSources() {
   // 00b is only in the projects that serve a web app beyond the owner.
-  if (typeof requireScriptOwner_ === "function") requireScriptOwner_();
+  if (typeof requireScriptOwnerInteractive_ === "function") requireScriptOwnerInteractive_();
   const resolved = _resolveConfigValues_();
   const keys = ["CENTRAL_LEDGER_SS_ID", "ADMIN_SS_ID"].concat(SHARED_CONFIG_KEYS);
   const report = {};
