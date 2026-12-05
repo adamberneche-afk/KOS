@@ -2833,3 +2833,22 @@ posted before this keeps the old one. The Student Dashboard card's
 report says, before its closing line, "Parts of this report were suggested
 by CAS, an AI system; your child's teacher reviewed and sent it." The
 translated report (85) carries it, as it translates the whole text.
+
+## Two calendar bugs the property tests found, 2026-12-05
+
+SPRINTS_2027-01's B.2 (Loud Checks D1) added seeded property tests for the
+calendar's pure functions (`calendar-properties.test.js`), and two failed:
+
+- **A lesson before winter break had no due day.** `schoolDayBefore_`
+  looked back only 14 days, and 2026-27's break (Dec 21 to Jan 1) puts the
+  last school day before Jan 4 seventeen days back, so a lesson whose next
+  lesson starts Jan 4 came back with no due day: no "Due tonight" on the
+  agenda, no Canvas due date in the weekly cartridge, none on the Student
+  Dashboard card. It now looks back 31 days.
+- **A tight plan's itinerary didn't add up.** When rounding to 5 minutes
+  overshot by more than the longest block could give back above its 5-minute
+  floor, `itineraryFor_` left the total over the class (a plan with five
+  flexible blocks in a 45-minute block came to 50). The difference is now
+  taken from the longest blocks first, each down to 5. No lesson in the repo
+  hit it (data-axioms S5 checks all of them); a teacher's own plan could.
+
