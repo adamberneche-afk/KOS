@@ -66,7 +66,7 @@ function fakeSlides(sandbox) {
 function load() {
   const env = loadGasFiles([S('00_SharedConfig.js'), S('00c_CentralLedgerShared.js'), S('00d_TeacherDashboardShared.js'), S('00e_StudentDashboardShared.js'), S('22_LessonContextHandler.js'), S('26_CompetencyAlignmentLog.js'),
     S('23_StudentProfileManager.js'), S('27_LessonFrameGenerator.js'), S('32_CompetencyRubricImporter.js'), S('55b_LessonAssignmentData.js'), S('66_LessonDoc.js'), S('67_AgendaDeck.js'), S('68_LessonParts.js')],
-  ['makeOrRefreshLessonDoc_', 'makeAgendaDeck_', 'nextAgendaDay_', 'agendaSlideSpec_', 'agendaMissingDay_', 'getConfig_'],
+  ['makeOrRefreshLessonDoc_', 'makeAgendaDeck_', 'nextAgendaDay_', 'agendaSlideSpec_', 'agendaMissingDay_', 'getConfig_', '_agAnnouncements_'],
   { Session: { getScriptTimeZone: () => 'America/New_York', getActiveUser: () => ({ getEmail: () => TEACHER }) } });
   const { sandbox } = env;
   const ss = sandbox.SpreadsheetApp.create('Central Ledger');
@@ -230,6 +230,70 @@ test('the layout: every box inside the slide, text sized to fit, the long title 
   const long = texts.find((e) => /CHHS Brand Audit \(The Home Field Advantage\)/.test(e.paras[0][0].t));
   assert.ok(long, 'the long title whole, on two lines');
   assert.equal(long.paras.length, 1, 'no mode line under a two-line title');
+});
+
+// 5.14 (2026-12-05): no announcement vanishes. A course list matches each
+// course in it; a row that can't be used is logged by row number and reason;
+// the teacher's lines come first, at most two due lines; an overflow becomes
+// "+N more" with the rest in the speaker notes.
+test('announcements: a course list matches each course; unusable rows are logged by row, not dropped silently', () => {
+  const { exported, sandbox, ss } = load();
+  const logged = [];
+  sandbox.Logger.log = (m) => logged.push(String(m));
+  const ann = ss.insertSheet('AgendaAnnouncements');
+  ann.appendRow(['from', 'to', 'course', 'text']);
+  ann.appendRow(['2026-10-26', '2026-10-30', '8175, 8177', 'Both courses.']);   // row 2
+  ann.appendRow(['2026-10-26', '', '8177', 'Only 8177.']);                       // row 3
+  ann.appendRow(['2026-10-26', '2026-10-20', 'all', 'Backwards dates.']);        // row 4
+  ann.appendRow(['soon', '', 'all', 'No date.']);                                // row 5
+  ann.appendRow(['2026-10-26', '', '9999', 'Unknown course.']);                  // row 6
+  ann.appendRow(['2026-10-26', '', 'all', '']);                                  // row 7
+  ann.appendRow(['', '', '', '']);                                               // row 8, blank
+  assert.deepEqual(exported._agAnnouncements_(ss, '8175', '2026-10-26'), ['Both courses.']);
+  assert.deepEqual(exported._agAnnouncements_(ss, '8177', '2026-10-26'), ['Both courses.', 'Only 8177.']);
+  const text = logged.join('\n');
+  assert.match(text, /row\(s\) 4 not used: "to" before "from"/);
+  assert.match(text, /row\(s\) 5 not used: no readable "from" date/);
+  assert.match(text, /row\(s\) 6 not used: a course that isn't one of this school's/);
+  assert.match(text, /row\(s\) 7 not used: no text/);
+  assert.doesNotMatch(text, /row\(s\)[^\n]*\b8\b/, 'a blank row is not a problem');
+});
+
+test('announcements on the slide: the teacher\'s first, two due lines, then "+N more" with the rest in the notes', () => {
+  const { sampleData, loadSpec } = require('../../tools/cas-ccps/render-agenda-slide.js');
+  const x = loadSpec();
+  const lines = (spec) => spec.elements.filter((e) => e.kind === 'text').flatMap((e) => e.paras.map((p) => p.map((r) => r.t).join('')));
+  const d = sampleData(x, '8177-product-pitch-financial-analysis', '2026-11-19', ['4'], ['Picture day Friday.']);
+  d.due = ['Due A', 'Due B', 'Due C'];
+  let t = lines(x.agendaSlideSpec_(d));
+  const at = (s) => t.findIndex((l) => l.indexOf(s) !== -1);
+  assert.ok(at('Picture day Friday.') !== -1 && at('Picture day Friday.') < at('Due A'), 'the teacher\'s line first');
+  assert.ok(at('Due B') !== -1);
+  assert.equal(at('Due C'), -1, 'a third due line is counted, not shown');
+  assert.ok(at('+1 more due') !== -1);
+
+  d.due = [];
+  d.announcements = Array.from({ length: 12 }, (_, i) => 'Announcement number ' + (i + 1) + ' with enough words to take a full line.');
+  const spec = x.agendaSlideSpec_(d);
+  t = lines(spec);
+  const more = t.find((l) => /^\+\d+ more$/.test(l));
+  assert.ok(more, 'the overflow is said on the slide');
+  assert.equal(Number(more.slice(1).split(' ')[0]), spec.hidden.length);
+  assert.ok(spec.hidden.length > 0 && spec.hidden.length < 12);
+  assert.equal(spec.hidden[spec.hidden.length - 1], d.announcements[11], 'the hidden ones are the last');
+  assert.ok(at('Announcement number 1 ') !== -1 || t.some((l) => /Announcement number 1 /.test(l)), 'the first always shows');
+});
+
+test('the speaker notes list the announcements the slide had no room for', () => {
+  const { exported, ss, decks } = load();
+  const ann = ss.insertSheet('AgendaAnnouncements');
+  ann.appendRow(['from', 'to', 'course', 'text']);
+  for (let i = 1; i <= 12; i++) ann.appendRow(['2026-10-26', '', 'all', 'Announcement number ' + i + ' with enough words to take a full line.']);
+  assert.equal(exported.makeAgendaDeck_('8175', '2026-10-26').success, true);
+  const notes = yearDeck(decks).slides[0].notes.asString();
+  assert.match(notes, /Not shown on the slide \(no room\):\n• Announcement number \d+ /);
+  assert.match(notes, /• Announcement number 12 with enough words/, 'the last one, in full');
+  assert.match(notes, /YOUR NOTES \(kept when this slide is remade\)/, 'the teacher\'s notes section still follows');
 });
 
 test('the renderer draws the same spec: a box per element, in points', () => {

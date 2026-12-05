@@ -59,7 +59,7 @@ function sampleDay(x, ymd, lessons, announcements) {
   return {
     dateLabel: one[0].dateLabel, scheduleLabel: one[0].scheduleLabel,
     bell: x._agBellLines_(schedule, [].concat(...lessons.map((l) => l.periods.map((p) => ({ period: p, label: l.key.split('-')[0] + ' P' + p }))))),
-    announcements, due: one.map((d) => d.due[1]).concat(['Due tonight, 11:59 p.m.: L05 The Previous Lesson']).reverse(),
+    announcements, due: one.map((d) => d.due[1]).concat(['SAMPLE Due tonight, 11:59 p.m.: L05 The Previous Lesson']).reverse(),
     courses: one.map((d, i) => Object.assign({ code: lessons[i].key.split('-')[0] }, d)),
   };
 }
@@ -82,7 +82,8 @@ function sampleData(x, key, ymd, periods, announcements) {
       minutes: x.itineraryFor_(blocks, x.classMinutesFor_(ymd, pd, {})).map((b) => b.minutes) })),
     bell: x._agBellLines_(schedule, periods),
     announcements,
-    due: ['Due tonight, 11:59 p.m.: L05 The Previous Lesson', label.no + ' ' + label.name + ' is due Fri, Nov 21, 11:59 p.m.'],
+    // Sample due lines, marked so a render isn't read as the real day's (5.14).
+    due: ['SAMPLE Due tonight, 11:59 p.m.: L05 The Previous Lesson', 'SAMPLE ' + label.no + ' ' + label.name + ' is due Fri, Nov 21, 11:59 p.m.'],
     goals: x._agGoals_(a),
   };
 }
@@ -135,6 +136,7 @@ if (require.main === module) {
   const x = loadSpec();
   const spec = x.agendaSlideSpec_(sampleDay(x, ymd, lessons, announce));
   const html = specHtml(spec);
+  if ((spec.hidden || []).length) console.log('Not shown on the slide (+' + spec.hidden.length + ' more): ' + spec.hidden.join(' | '));
   const out = outArg || path.join(process.cwd(), 'agenda-' + ymd + (htmlOnly ? '.html' : '.png'));
   if (htmlOnly) {
     fs.writeFileSync(out, html);
