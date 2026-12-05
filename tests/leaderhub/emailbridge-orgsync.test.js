@@ -187,6 +187,19 @@ test('checkAiJob_ reports PENDING for a freshly queued job', () => {
   assert.equal(exported.checkAiJob_({ jobId: queued.jobId }).status, 'PENDING');
 });
 
+// CAS 5.12: a row whose time can't be read could never age out; it is swept.
+test('checkAiJob_ sweeps a row with an unreadable timestamp; a fresh one stays', () => {
+  const { exported, sandbox } = load();
+  const stale = exported.queueAiJob_({ type: 'BRAG_EMAIL', payload: {} });
+  const fresh = exported.queueAiJob_({ type: 'BRAG_EMAIL', payload: {} });
+  const queueSheetId = sandbox.PropertiesService.getScriptProperties().getProperty('AI_QUEUE_SHEET_ID');
+  const queueSheet = sandbox.SpreadsheetApp.openById(queueSheetId).getSheetByName('AI_Queue');
+  queueSheet.rows[queueSheet.rows.findIndex((r) => r[1] === stale.jobId)][0] = 'not a time';
+  assert.equal(exported.checkAiJob_({ jobId: fresh.jobId }).status, 'PENDING');
+  assert.equal(queueSheet.rows.some((r) => r[1] === stale.jobId), false, 'swept');
+  assert.equal(queueSheet.rows.some((r) => r[1] === fresh.jobId), true);
+});
+
 test('checkAiJob_ hands back a COMPLETE result exactly once, then the row is gone', () => {
   const { exported, sandbox } = load();
   const queued = exported.queueAiJob_({ type: 'BRAG_EMAIL', payload: {} });

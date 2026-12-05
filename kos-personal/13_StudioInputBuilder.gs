@@ -222,7 +222,7 @@ function _ciIndexRows_(sheet) {
     if (!uid) return;
     (known[uid] = known[uid] || []).push({
       row: i + 2,
-      at: new Date(r[CI_COLS.TIMESTAMP]).getTime() || 0,
+      at: sheetTimestampMs_(r[CI_COLS.TIMESTAMP]) || 0,
       sourceText: String(r[CI_COLS.SOURCE_TEXT]),
     });
   });
@@ -287,14 +287,18 @@ function checkStudioInputBuilder() {
     const known = isCurator ? knownCurator : knownClassify;
     if (_ciBuiltForRelease_(known[uid] || [], released[uid])) { report.materialized++; return; }
 
-    const ageMins = Math.round((nowMs - new Date(row[SC.TIMESTAMP]).getTime()) / 60000);
+    // An unreadable time is named, never read as a zero-minute wait (CAS 5.12).
+    const at = sheetTimestampMs_(row[SC.TIMESTAMP]);
+    if (isNaN(at)) { report.unreadableTimestamps = (report.unreadableTimestamps || 0) + 1; return; }
+    const ageMins = Math.round((nowMs - at) / 60000);
     report.awaitingMaterialization.push({ uid: uid, type: type, ageMins: ageMins });
     if (ageMins > report.oldestAwaitingMins) report.oldestAwaitingMins = ageMins;
   });
 
   console.log('[StudioInput] checkStudioInputBuilder: ' + report.active + ' STUDIO_ACTIVE row(s) ' +
     'this file should feed, ' + report.materialized + ' materialized, ' +
-    report.awaitingMaterialization.length + ' still waiting');
+    report.awaitingMaterialization.length + ' still waiting' +
+    (report.unreadableTimestamps ? '; ' + report.unreadableTimestamps + ' with an unreadable Timestamp (wait unknown)' : ''));
   if (report.awaitingMaterialization.length && report.oldestAwaitingMins > 5) {
     console.warn('[StudioInput] ' + report.awaitingMaterialization.length + ' row(s) STUDIO_ACTIVE ' +
       'for over 5 minutes with no CuratorInput/VectorClassifyInput row yet (oldest ' +

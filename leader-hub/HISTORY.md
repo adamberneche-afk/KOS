@@ -160,3 +160,10 @@ Settings' Quick Links opened 25 feature ideas as cards that nothing
 tracked, some since built (sub plans, the DECA season timeline), with an
 unused `surveyAnswers` beside them (11-22 dead-ends audit, item 2.13).
 Retired; the backlog in `meta/BACKLOG.md` is where ideas live.
+
+## The AI queue sweeps a row whose time can't be read, 2026-12-05
+
+CAS SPRINTS_2027-01's 5.12. `checkAiJob_`'s sweep read each row's age with a
+raw `new Date()`; a blank or garbled timestamp became NaN, so that row never
+aged out and stayed in AI_Queue for good. Such a row is swept now, and the
+log says so with its row number.

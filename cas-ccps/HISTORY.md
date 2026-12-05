@@ -2755,3 +2755,16 @@ had one comes back folded with the token replaced, and stored student text
 never changes. The screen moved out of 00 (at its size budget, now 43 lines
 smaller) into `00f_SystemTextScreen.js`, in the three projects that screen a
 student's words: the Central Ledger and both dashboards.
+
+## Unreadable times are counted, not read as a zero wait, 2026-12-05
+
+SPRINTS_2027-01's 5.12 (Loud Checks A1). Six places read a sheet's time
+with a raw `new Date()`; a blank or garbled cell became NaN, and in a
+liveness check that reads as a zero-minute wait, so a stuck row never
+looked stuck. Here: `checkFlow2Liveness()` and the Flow 2 re-arm check in
+37 read through `sheetTimestampMs_` (the shared parser, which also reads
+Studio's text form), and the liveness report counts and logs unreadable
+rows. kos-personal's two liveness checks and LeaderHub's AI-queue sweep
+were fixed the same day (their own logs). The repo held 45 more raw reads
+of a cell on 12-05, nearly all of times a script wrote itself; B.10 lists,
+classifies and then gates them.

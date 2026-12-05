@@ -6,6 +6,16 @@ This file holds the current plan of record's era; `node tools/archive/search.js 
 searches the archived ones entry by entry.
 <!-- /archive:pointer -->
 
+### An unreadable staging time is counted, not a zero wait (2026-12-05)
+
+CAS SPRINTS_2027-01's 5.12. `checkStudioFlowLiveness()` (12) and
+`checkStudioInputBuilder()` (13) read STAGING_PIPELINE's Timestamp with a raw
+`new Date()`, so a blank or garbled cell became NaN: the row's wait read as
+zero and never looked stuck. Both read it through `sheetTimestampMs_` (31)
+now, which also reads Studio's text form, and an unreadable time is counted
+(`unreadableTimestamps`) and said in the log. 13's index of input rows
+reads its times the same way.
+
 ### The manual advisor review is retired; the panel shows the Cog Review (2026-11-29)
 
 Sprint 4.2 (UX-019; the operator: retire the manual review). Since #574 a

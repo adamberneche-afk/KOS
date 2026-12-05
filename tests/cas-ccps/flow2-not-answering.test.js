@@ -21,7 +21,7 @@ function load(adminEmail = 'admin@school.test') {
       '15b_StudioFlowPrompts_Flow2_Revised.js', '15c_Flow2DirectEvaluationService.js', '32_CompetencyRubricImporter.js', '37_FlowInputBuilder.js', '43_DeployVersionMarker_CentralLedger.js',
       '68_LessonParts.js', '40_FlowPrompts.js', '54_StudentAssignments.js'].map(S),
     ['backPropagateCompletions', 'harvestFlowInputResults', 'flow2NoteTimeout_', 'flow2NoteAnswered_',
-      'flow2AlertState_', 'FI', 'FI_HEADERS'],
+      'flow2AlertState_', 'FI', 'FI_HEADERS', 'checkFlow2Liveness'],
   );
   const ss = env.sandbox.SpreadsheetApp.create('Central Ledger');
   env.sandbox.SpreadsheetApp._registry.set(ss.getId(), ss);
@@ -134,4 +134,24 @@ test('a timeout already closed is not counted again', () => {
   env.exported.backPropagateCompletions();
   assert.equal(env.exported.flow2AlertState_().streak, 1);
   assert.equal(adminMail(env).length, 0);
+});
+
+// 5.12: an unreadable Timestamp used to read as NaN, a zero-minute wait that
+// never looked stuck. It is counted now, and Studio's text form is read.
+test('checkFlow2Liveness counts an unreadable Timestamp and reads the text form', () => {
+  const env = load();
+  const fi = env.ss.insertSheet('FlowInput');
+  fi.appendRow(env.exported.FI_HEADERS);
+  const ready = (ts) => {
+    const row = new Array(env.exported.FI_HEADERS.length).fill('');
+    row[env.exported.FI.TIMESTAMP] = ts;
+    row[env.exported.FI.READY_STATUS] = 'READY';
+    fi.appendRow(row);
+  };
+  ready('garbage');
+  ready('October 20, 2026 at 3:29 AM EDT');
+  const report = env.exported.checkFlow2Liveness();
+  assert.equal(report.ready, 2);
+  assert.equal(report.unreadable, 1);
+  assert.ok(report.oldestReadyMins > 60, 'the text form is a real, old time');
 });
