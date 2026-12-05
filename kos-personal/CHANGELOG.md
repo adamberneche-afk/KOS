@@ -6,6 +6,20 @@ This file holds the current plan of record's era; `node tools/archive/search.js 
 searches the archived ones entry by entry.
 <!-- /archive:pointer -->
 
+### A reason code on every Registrar bounce (2026-12-05)
+
+CAS SPRINTS_2027-01's 5.15 (Loud Checks C1). Each bounce or failure wrote
+free text to the row's Error_Log, worded differently in 11 and 24, so the
+reasons couldn't be counted. `33_ReasonCodes.gs` holds ten codes
+(E_STALE, E_EMPTY, E_PARSE, E_NOT_OBJECT, E_MISSING_KEY, E_UNGROUNDED,
+E_CURATOR_REJECT, E_TRANSLATE, E_UNREADABLE, E_RETRY_LIMIT), each with what
+it means and whether a retry can fix it (FLOW_DOCTRINE rule 17). Every
+`_bounceRegistrarRow` call passes one, and `_failRegistrarRowNow_` writes
+E_UNREADABLE; an entry reads "[time] CODE: detail". `reportBounceReasons()`
+logs the last seven days by code, and `getRegistrarStatus()` returns the same
+tally as `bounceReasons`. Entries before today count as UNCODED. Counts and
+codes only.
+
 ### An unreadable staging time is counted, not a zero wait (2026-12-05)
 
 CAS SPRINTS_2027-01's 5.12. `checkStudioFlowLiveness()` (12) and

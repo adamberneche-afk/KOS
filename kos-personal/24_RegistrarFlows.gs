@@ -306,7 +306,7 @@ function harvestRegistrarReturns() {
     const fallback = rel.stage === 1 ? 'QUEUED_FOR_COG_1' : 'READY_FOR_COG_2';
     if (!text) {
       mark(i, 'EMPTY', 'The flow returned no output.');
-      _bounceRegistrarRow(ledger, sheetRow, data[idx], fallback, 'Stage ' + rel.stage + ' flow returned no output.');
+      _bounceRegistrarRow(ledger, sheetRow, data[idx], fallback, 'E_EMPTY', 'Stage ' + rel.stage + ' flow returned no output.');
       delete released[rel.fileId]; releasedChanged = true;
       out.empty++;
       continue;
@@ -318,7 +318,7 @@ function harvestRegistrarReturns() {
       const g = _rgCheckGrounded_(sourceCache[rows[i][R.RELEASE_ID]], text);
       if (!g.grounded) {
         mark(i, 'NOT_GROUNDED', g.reason);
-        _bounceRegistrarRow(ledger, sheetRow, data[idx], fallback, 'Stage 1 output not grounded in the draft: ' + g.reason);
+        _bounceRegistrarRow(ledger, sheetRow, data[idx], fallback, 'E_UNGROUNDED', 'Stage 1 output not grounded in the draft: ' + g.reason);
         delete released[rel.fileId]; releasedChanged = true;
         out.notGrounded++;
         continue;
