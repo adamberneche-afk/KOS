@@ -54,7 +54,7 @@ Structure audit 3.9 (2026-11-21): the tools had re-solved the same jobs in their
   setup guide no longer load the whole checker. gas-lint still exports them.
 - `repo.js`: `ROOT`, `trackedFiles()` (git) and `projectMap()`. The git and
   project-map readers use it; the many `const ROOT = …` lines elsewhere were
-  left where nothing else changed.
+  left where nothing else changed. Without `.git` (R5): `hasGit()`, `repoFiles()` walks the folder instead, and a check that needs git prints `skipped()`'s one line (an error under `CI=true`); `npm run check` counts the skips.
 - `declarations.js`: the lexer-based declaration finder (moved from
   `tests/harness/cut-declarations.js`, which re-exports it), so gas-lint's
   second-copy check reads function bodies the way the tests cut them.

@@ -39,7 +39,11 @@ for (const [name, cmd, env, slow] of STEPS) {
     env: Object.assign({}, process.env, env || {}), maxBuffer: 64 * 1024 * 1024,
   });
   const ok = r.status === 0;
-  results.push({ name, ok, secs: Math.round((Date.now() - start) / 100) / 10 });
+  // A check or test that needed git and found none says so (tools/lib/repo.js,
+  // skipped(); tests/harness/git.js): counted, so a skip is never silent.
+  const out = String((r.stdout || '') + (r.stderr || ''));
+  const skips = (out.match(/^SKIPPED: /gm) || []).length + (out.match(/# SKIP needs git/g) || []).length;
+  results.push({ name, ok, skips, secs: Math.round((Date.now() - start) / 100) / 10 });
   if (!ok) {
     console.log('\n── ' + name + ' failed (' + cmd.join(' ') + ') ──');
     console.log(String((r.stdout || '') + (r.stderr || '')).trim().split('\n').slice(-40).join('\n'));
@@ -48,7 +52,10 @@ for (const [name, cmd, env, slow] of STEPS) {
 fs.rmSync(coverageDir, { recursive: true, force: true });
 
 console.log('');
-results.forEach((r) => console.log((r.ok ? 'ok    ' : 'FAIL  ') + r.name + '  (' + r.secs + ' s)'));
+results.forEach((r) => console.log((r.ok ? 'ok    ' : 'FAIL  ') + r.name + '  (' + r.secs + ' s)' +
+  (r.skips ? ', ' + r.skips + ' skipped' : '')));
+const skipCount = results.reduce((n, r) => n + r.skips, 0);
+if (skipCount) console.log('\n' + skipCount + ' check(s) or test(s) skipped: ' + require('./lib/repo.js').NO_GIT_REASON + '.');
 const failed = results.filter((r) => !r.ok).length;
 console.log(failed ? '\n' + failed + ' step(s) failed.' : '\nAll ' + results.length + ' steps passed' + (FAST ? ' (fast: no tests).' : '.'));
 process.exit(failed ? 1 : 0);

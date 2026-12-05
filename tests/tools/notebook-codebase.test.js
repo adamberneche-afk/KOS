@@ -14,7 +14,8 @@ const assert = require('node:assert/strict');
 const { execFileSync } = require('child_process');
 const fs = require('fs');
 const path = require('path');
-const { build, demote, fence, htmlToText, walk, WORD_CAP } = require('../../tools/notebook-codebase/build.js');
+const { build, demote, fence, htmlToText, WORD_CAP } = require('../../tools/notebook-codebase/build.js');
+const { walkFiles } = require('../../tools/lib/repo.js');
 const { NEEDS_GIT } = require('../harness/git.js');
 
 const result = build();
@@ -76,7 +77,7 @@ test('helpers: headings demoted outside fences, fences longer than any inner run
 test('without git, the folder walk finds every tracked file (a zip of main builds the same sources)', NEEDS_GIT, () => {
   const root = path.join(__dirname, '..', '..');
   const tracked = execFileSync('git', ['ls-files'], { cwd: root, encoding: 'utf8' }).split('\n').filter(Boolean);
-  const walked = new Set(walk('', []));
+  const walked = new Set(walkFiles());
   const missing = tracked.filter((p) => !walked.has(p) && fs.existsSync(path.join(root, p)));
   assert.deepEqual(missing, []);
   for (const p of walked) assert.doesNotMatch(p, /(^|\/)(\.git|node_modules)\//, 'never walks ' + p);

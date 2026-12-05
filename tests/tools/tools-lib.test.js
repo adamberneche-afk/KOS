@@ -11,6 +11,8 @@ const zip = require('../../tools/lib/zip.js');
 const js = require('../../tools/lib/js-source.js');
 const repo = require('../../tools/lib/repo.js');
 const pc = require('../../tools/lib/prompt-constants.js');
+const os = require('os');
+const { NEEDS_GIT } = require('../harness/git.js');
 
 test('zip: what writeZip writes, readZip and zipEntries read back, byte for byte', () => {
   const buf = zip.writeZip([['a.txt', 'hello'], ['dir/b.xml', Buffer.from('<x/>')]]);
@@ -48,7 +50,7 @@ test('js-source: gas-lint still exports the same functions', () => {
   assert.equal(gl.stripCommentsAndStrings, js.stripCommentsAndStrings);
 });
 
-test('repo: ROOT is the repo, trackedFiles lists tracked files, projectMap is the map', () => {
+test('repo: ROOT is the repo, trackedFiles lists tracked files, projectMap is the map', NEEDS_GIT, () => {
   assert.ok(fs.existsSync(path.join(repo.ROOT, 'package.json')));
   assert.ok(repo.trackedFiles().includes('tools/lib/repo.js') || repo.trackedFiles().includes('package.json'));
   assert.ok(repo.projectMap()['cas-ccps:central-ledger'].files.length > 10);
@@ -69,4 +71,51 @@ test('js-source: a regex after return, typeof or case is a regex, quotes and bac
   for (const c of out) { if (c === '{') depth++; else if (c === '}') depth--; }
   assert.equal(depth, 0, 'braces balance: the regex did not open a string');
   assert.match(out, /function g\(\) \{ return 1; \}/);
+});
+
+// R5 (SPRINTS_2027-01 B.5): a folder without .git.
+function noGitCopy() {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'kos-nogit-'));
+  fs.mkdirSync(path.join(dir, 'tools'));
+  fs.writeFileSync(path.join(dir, 'README.md'), 'x');
+  fs.writeFileSync(path.join(dir, 'tools', 'a.js'), 'x');
+  fs.mkdirSync(path.join(dir, 'node_modules'));
+  fs.writeFileSync(path.join(dir, 'node_modules', 'dep.js'), 'x');
+  fs.writeFileSync(path.join(dir, '.env'), 'SECRET=1');
+  return dir;
+}
+
+test('repo without git: trackedFiles throws NotAGitCheckout; repoFiles walks what git would track', () => {
+  const dir = noGitCopy();
+  try {
+    assert.equal(repo.hasGit(dir), false);
+    assert.throws(() => repo.trackedFiles(dir), (e) => e instanceof repo.NotAGitCheckout && e.message === repo.NO_GIT_REASON);
+    assert.deepEqual(repo.repoFiles(dir), ['README.md', 'tools/a.js'], 'no node_modules, no .env');
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('repo.skipped: one SKIPPED line outside CI; in CI a skip is an error', () => {
+  const lines = [];
+  assert.equal(repo.skipped('release check', (l) => lines.push(l), {}), true);
+  assert.deepEqual(lines, ['SKIPPED: release check: ' + repo.NO_GIT_REASON]);
+  assert.equal(repo.skipped('release check', (l) => lines.push(l), { CI: 'true' }), false);
+  assert.match(lines[1], /^FAIL: release check needs git.*a skip in CI is an error/);
+});
+
+test('release check without git: skipped, exit 0; in CI, exit 1', () => {
+  const rc = require('../../tools/release-check/check.js');
+  const realHasGit = repo.hasGit;
+  repo.hasGit = () => false;
+  try {
+    const lines = [];
+    const r = rc.run({ log: (l) => lines.push(l), env: {} });
+    assert.equal(r.code, 0);
+    assert.equal(r.skipped, true);
+    assert.match(lines.join('\n'), /^SKIPPED: release check: not a git checkout/);
+    assert.equal(rc.run({ log: () => {}, env: { CI: 'true' } }).code, 1);
+  } finally {
+    repo.hasGit = realHasGit;
+  }
 });

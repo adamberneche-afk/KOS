@@ -36,7 +36,6 @@
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
-const { execFileSync } = require('child_process');
 
 const ROOT = path.join(__dirname, '..', '..');
 const OUT_DIR = path.join(ROOT, 'meta', 'notebook-codebase');
@@ -110,27 +109,8 @@ const SOURCES = [
 // Tracked files from git when there is a checkout; otherwise (a zip of
 // main has no .git) every file on disk, minus what .gitignore keeps out of
 // git. Both give the same list on a clean copy of main.
-const UNTRACKED = /(^|\/)(\.git|node_modules|\.clasp-build)(\/|$)|(^|\/)(\.clasp\.json|\.clasprc\.json|\.env(\..*)?)$|^cas-ccps\/clasp\/local\//;
-
-function walk(dir, out) {
-  for (const entry of fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })) {
-    const rel = dir ? dir + '/' + entry.name : entry.name;
-    if (UNTRACKED.test(rel) && rel !== '.env.example' && !rel.endsWith('/.env.example')) continue;
-    if (entry.isDirectory()) walk(rel, out);
-    else if (entry.isFile()) out.push(rel);
-  }
-  return out;
-}
-
 function repoFiles() {
-  try {
-    const top = execFileSync('git', ['rev-parse', '--show-toplevel'],
-      { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
-    if (path.resolve(top) === path.resolve(ROOT)) {
-      return require('../lib/repo.js').trackedFiles(ROOT);
-    }
-  } catch (e) { /* no git: fall through to the walk */ }
-  return walk('', []);
+  return require('../lib/repo.js').repoFiles(ROOT);
 }
 
 function listFiles() {
@@ -296,5 +276,5 @@ function main() {
   console.log((stale ? 'Wrote ' + stale : 'No changes to') + ' source(s) in meta/notebook-codebase/.');
 }
 
-module.exports = { build, demote, fence, htmlToText, listFiles, walk, SOURCES, WORD_CAP };
+module.exports = { build, demote, fence, htmlToText, listFiles, SOURCES, WORD_CAP };
 if (require.main === module) main();

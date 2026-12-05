@@ -2220,7 +2220,9 @@ function checkSizeBudgets() {
     (def.files || []).concat(def.html || []).forEach((f) => paths.add(f));
   }
   let tracked = [];
-  try { tracked = require('../lib/repo.js').trackedFiles(); } catch (e) { tracked = []; }
+  // Without git the folder is walked (R5): the READMEs and LeaderHub sources
+  // still count, so their budget entries never read as stale.
+  try { tracked = require('../lib/repo.js').repoFiles(); } catch (e) { tracked = []; }
   tracked.filter((f) => /^leader-hub\/src\/.*\.html$/.test(f) || (/(^|\/)README\.md$/.test(f) && !f.startsWith('archive/'))).forEach((f) => paths.add(f));
   const files = [...paths].filter((f) => exists(f) && !built.includes(f)).map((f) => ({ path: f, text: readFile(f) }))
     .filter((f) => !isGenerated(f.text));
@@ -2358,8 +2360,13 @@ function isGeneratedSource(text) {
 
 function checkStaleFileRefs() {
   let tracked = [];
-  try { tracked = require('../lib/repo.js').trackedFiles(); }
-  catch (e) { return; }
+  const repo = require('../lib/repo.js');
+  if (!repo.hasGit()) {
+    // Archived names come from what git tracks; a walk would count untracked files.
+    if (!repo.skipped('gas-lint stale file references')) err('stale-refs', 'a skip in CI is an error: ' + repo.NO_GIT_REASON);
+    return;
+  }
+  tracked = repo.trackedFiles();
   const base = (f) => f.split('/').pop();
   const liveNames = new Set(tracked.filter((f) => !f.startsWith('archive/')).map(base));
   const archivedNames = new Set(tracked.filter((f) => f.startsWith('archive/')).map(base));
