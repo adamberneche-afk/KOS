@@ -2,7 +2,7 @@
 
 The traps and conventions that earlier agent sessions hit and that still
 hold. They come from the "notes for the next agent" in the archived session
-handoffs (2026-10-05 to 2026-11-08) and the 2026-11-21 structure audit. One
+handoffs (2026-10-05 to 2026-11-08), the 2026-11-21 structure audit and the 2026-12-05 session. One
 note per point, each ending with the handoff date(s) it came from. The
 handoffs keep the original notes word for word: [`archive/INDEX.md`](../archive/INDEX.md)
 lists them, and `node tools/archive/search.js --kind handoff <text>`
@@ -27,6 +27,7 @@ debt rules; this file doesn't repeat them.
 - **Ideas for later go in [`BACKLOG.md`](./BACKLOG.md)**, one line each, not in a handoff's queue. Each handoff moves the plan's "The next 14 days" window forward. (10-17, 10-18)
 - **The decision register** (`DECISION_REGISTER`) can repeat a decision when a later log echoes it. Resolve the original and mark each repeat `DROPPED` with "Duplicate of <id>". Echoes found at intake go to `DECISION_ECHOES`. (11-08)
 - **SMPs live in `SMP_REGISTER`** (BRAIN_TRUST_INDEX) and `01.3_SMP_PROPOSALS`, never in the repo ([`SMP_PROCESS.md`](./SMP_PROCESS.md)). Cite an SMP by its register number; a session never numbers one. SMP-018 limits what the KOS Project may write, and a change to that list needs its own SMP. (10-12)
+- **A design's numbers are a starting point.** The Resilience design's sizes and counts were stale (a "603-line" function was 35; "35" position reads were 8). Measure, then build, and record the difference in the sprint row. (12-05)
 
 ## Deploying
 
@@ -42,6 +43,7 @@ debt rules; this file doesn't repeat them.
 - **doc-currency checks Markdown only.** It reads `.html` for declarations, not facts, so an HTML guide is checked by hand. It skips a whole file when a "superseded"-style word (its `supersededMarkers`) is in the first `bannerScanLines` lines, which can hide a stale mention. (10-23)
 - **doc-currency reads `.html` as JavaScript** to find declarations, so an apostrophe in page text can hide a later declaration. If a declared function is reported missing, look for one. It walks the whole working tree, so move helper agents' worktrees (`.claude/worktrees/`) aside to see only real findings. (10-22)
 - **The release check gates CI** (`tools/release-check`). Don't commit Drive IDs, Docs links or web-app URLs, fixtures included; build a made-up one at run time (as `ledger-schema-guard.test.js` does). (11-08)
+- **The tools run from a copy without `.git`:** what can't run prints `SKIPPED` with the reason (`tools/lib/repo.js`'s `skipped()`), `npm run check` counts it, and under `CI=true` a skip fails. (12-05)
 - **CodeQL reviews each PR.** Escape `\` first in any escaping code. In tests, it flags a substring check on a host (`a.includes('evil.com')`) and a one-pass tag strip: use `assert.doesNotMatch`, or `split(/<[^>]+>/).join('')`. (10-23, 11-08)
 
 ## Apps Script, the sandbox and tests
@@ -56,6 +58,9 @@ debt rules; this file doesn't repeat them.
 - **Dates across vm contexts:** a Date made in a test fails `instanceof Date` inside the GAS sandbox. Code that a test feeds dates to uses `Object.prototype.toString.call(v) === "[object Date]"`. (10-27)
 - **The harness hands a test a copy of a constant.** To change one (say `LESSON_ASSIGNMENTS`), load a small script after it, as `video-links.test.js` does. 55b and `cas-ccps/data/CompetencyRubrics.json` load in the sandbox, so a test can check every real lesson. (10-22, 10-24)
 - **Tests that need git history build their own repo**, since CI's checkout is shallow (`deploy-drift-check.test.js`'s `commitContains` test). (10-29)
+- **Which owner guard:** `requireScriptOwner_()` lets a blank caller through, for a function a trigger can run; `requireScriptOwnerInteractive_()` refuses one, for every other public function of a dashboard. gas-lint's `owner-guard-kind` decides: a function named in a string anywhere (a `newTrigger` name, the cycle's job table, a menu item) counts as trigger-run. (12-05)
+- **A refactor proves itself:** capture the function's output in every test sandbox before and after (a `--require` preload wrapping it; timestamps and random codes masked), as #660 did for the student page. (12-05)
+- **A file named `*Data.js` is generated** (the script index fails a hand-written one); a hand-written data module takes another name. (12-05)
 
 ## The dashboards' pages
 
@@ -73,6 +78,9 @@ debt rules; this file doesn't repeat them.
 
 - **Sheets turns ID-like text into dates** ("8175-1"). Write such cells with number format `@`, and read them through the existing text helpers (`competencyIdText_`, `_lessonPeriodText_`, `_normalizeLessonDateCell_`). (10-07, 10-08)
 - **A Studio flow writes its timestamps as text.** Read them with `sheetTimestampMs_` (00), never `new Date(...)`. A formula comparing such a column with `NOW()` matches every row, and `COUNTIFS` with a date criterion matches none. (10-20, 10-22)
+- **`new Date(<cell>)` is gated** (gas-lint's `raw-sheet-date`): allowed only for a cell a script or a form writes, listed in `tools/gas-lint/raw-sheet-date-allow.json` with who writes it. (12-05)
+- **A tab a person edits is read by header name** through `00g`'s `hdrMap_`, which says which header is missing; never by position. (12-05)
+- **A school day is `isSchoolDay_`:** weekdays within `SCHOOL_YEAR_DAYS`, less `NoSchoolDays` and `SCHOOL_DAYS_OFF`. Each new school year needs that setting. (12-05)
 - **The queue's lesson dates are `YYYY-MM-DD` text.** `new Date("2026-10-21")` is midnight UTC, the evening before in New York; use `wfbNormalizeDateIso_` or compare the strings. (10-20)
 - **A Ledger row's ConfigID is the student's workspace ID** (`VDOE-…`), not the assignment's, and names no course. Get the course with `ledgerRowCourseCode_` (00), and read a student's TeacherMatrix rows through `readStudentAssignments_` (54) first. (10-21, 10-22)
 - **TeacherMatrix's competency IDs are the four `Milestone{1-4}CompetencyId` columns**, comma-separated. Find them by header (`s33CompetencyColumns_`, 33). 33 and 53 find the matrix the same way: `MatrixRegistry`, then `TEACHER_MATRIX_SS_ID`. (10-20, 10-21)

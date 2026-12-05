@@ -23,6 +23,7 @@ How files are filed and searched: the [archive index](../INDEX.md).
 - 2026-11-28 · [`meta/HANDOFF_2026-11-28.md`](meta/HANDOFF_2026-11-28.md) — Handoff for 11-23 to 11-28 (#568-#574): failed reads report, D21 decided, warm-up connection sentence and reading level, the Cog Review.
 - 2026-11-29 · [`meta/HANDOFF_2026-11-29.md`](meta/HANDOFF_2026-11-29.md) — Handoff 11-28 to 11-29 (#575–#598): the Teacher Dashboard audit's wins, the December sprints' buildable items; replaced by HANDOFF_2026-11-30 Replaced by `meta/HANDOFF_2026-11-30.md`.
 - 2026-11-30 · [`meta/HANDOFF_2026-11-30.md`](meta/HANDOFF_2026-11-30.md) — Session handoff 11-29 to 11-30: #599–#635 (the class map, D20 built end to end, the on-hold group cleared, packaging resumed). Replaced by HANDOFF_2026-12-04.
+- 2026-12-04 · [`meta/HANDOFF_2026-12-04.md`](meta/HANDOFF_2026-12-04.md) — Session handoff 11-30 to 12-04: #636–#640 (the morning check, the Teacher Dashboard's push fixed, Studio's returned keys matched clean, the 12-02 package). Replaced by HANDOFF_2026-12-05.
 
 ## Plans, sprints and specs
 
