@@ -208,6 +208,7 @@ run in a project, says where each value came from. `CENTRAL_LEDGER_SS_ID` is the
 | `CAS_SIGNAL_DOC_NOTE` | direct | "null" | 34b_CasAttentionSignal.js | 34c_OvernightHealth.js |
 | `CAS_SIGNAL_FOLDER_ID` | direct | — | no | 34b_CasAttentionSignal.js |
 | `CAS_SIGNAL_STATE` | via the constant CAS_SIGNAL_STATE_KEY | "{}" | 34b_CasAttentionSignal.js | 34b_CasAttentionSignal.js |
+| `CAS_SIGNAL_WRITTEN_AT` | via the constant CAS_SIGNAL_WRITTEN_KEY | — | 34b_CasAttentionSignal.js | 86_MorningCheck.js |
 | `CAS_WATCHDOG_DRY_RUN` | direct | — | no | 34_QueueWatchdog.js |
 | `CAS_WATCHDOG_RELEASED` | direct | — | 34_QueueWatchdog.js | 34_QueueWatchdog.js |
 | `COMPETENCY_EVIDENCE_RETENTION_YEARS` | direct | — | no | 30_SCRSuggestionEngine.js |

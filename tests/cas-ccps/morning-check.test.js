@@ -36,6 +36,7 @@ function setup() {
   props.setProperty('ADMIN_SS_ID', ss.getId());
   props.setProperty('TEACHER_EMAIL', 'teacher@ccpsnet.net');
   props.setProperty('WARMUP_TEXT_BOX', 'all'); // delivered to the text box: no Drive doc
+  props.setProperty('CAS_SIGNAL_WRITTEN_AT', new Date().toISOString()); // the signal writer is running (5.17)
   const wq = ss.insertSheet('WarmUpQueue');
   wq.appendRow(new Array(21).fill('header'));
   return Object.assign(env, { ss, props, wq, pushes });
@@ -133,4 +134,18 @@ test('the trigger\'s run: nothing on a weekend; a school day is stamped, and a q
   assert.deepEqual(fx.exported.runMorningCheck().lines, []);
   assert.deepEqual(JSON.parse(fx.props.getProperty('CAS_MORNING_CHECK_LAST')).lines, []);
   assert.equal(fx.pushes.length + fx.sandbox.MailApp.__sent.length, 0);
+});
+
+// 5.17: the signal writer (34b) sends the overnight email itself, so only a
+// check on another trigger can say it stopped.
+test('a stale or missing CAS signal write is a line in the morning alert; a fresh one is not', () => {
+  const fx = setup();
+  fx.sandbox.agendaMissingDay_ = () => '';
+  const now = new fx.sandbox.Date('2026-11-30T11:15:00Z');
+  fx.props.setProperty('CAS_SIGNAL_WRITTEN_AT', new Date(now.getTime() - 20 * 60000).toISOString());
+  assert.deepEqual(fx.exported.morningCheck_(now).lines, []);
+  fx.props.setProperty('CAS_SIGNAL_WRITTEN_AT', new Date(now.getTime() - 3 * 3600000).toISOString());
+  assert.match(fx.exported.morningCheck_(now).lines.join('\n'), /CAS signal hasn't been written for 180 minutes/);
+  fx.props.deleteProperty('CAS_SIGNAL_WRITTEN_AT');
+  assert.match(fx.exported.morningCheck_(now).lines.join('\n'), /CAS signal has no recorded write/);
 });

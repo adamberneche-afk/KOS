@@ -86,6 +86,9 @@ const CAS_SIGNAL_HASH_CHARS = 12;
 
 // watchdog: { dryRun, results, error } from runQueueWatchdog(); results is
 // null when the watchdog run failed.
+// When the doc was last written (writeCasSignal_), for 86's morning check.
+const CAS_SIGNAL_WRITTEN_KEY = "CAS_SIGNAL_WRITTEN_AT";
+
 function writeCasSignal_(watchdog, now) {
   now = now ? new Date(now) : new Date();
   watchdog = watchdog || {};
@@ -246,6 +249,9 @@ function writeCasSignal_(watchdog, now) {
 
   _casSignalWriteState_(props, state);
   _casSignalWriteDoc_(props, _casSignalLines_(students, admin, now, tz, lastNight));
+  // The writer's own heartbeat (5.17): 86's morning check, on its own
+  // trigger, reads it, since a stopped writer also stops this file's email.
+  props.setProperty(CAS_SIGNAL_WRITTEN_KEY, now.toISOString());
   return { students: students, admin: admin, lastNight: lastNight };
 }
 

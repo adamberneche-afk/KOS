@@ -15,7 +15,9 @@
 //      gets the teacher's anchor through 41's own delivery, recorded as an
 //      ANCHOR_FALLBACK return so 34c counts it. A Studio answer that arrives
 //      later finds the row DELIVERED and is set aside as a duplicate.
-//   3. The alert: when 1 or 2 acted or failed, one push through ntfy (the
+//   3. The signal writer (34b): its last write over an hour old (or none) is
+//      a line too, since a stopped writer also stops the overnight email.
+//   4. The alert: when 1, 2 or 3 found something, one push through ntfy (the
 //      app the family sentinel already uses; its own topic, Script Property
 //      CAS_ALERT_NTFY_TOPIC, from makeCasAlertTopic()), and an email to the
 //      admin when there is no topic or the push fails. A quiet morning sends
@@ -80,7 +82,23 @@ function morningCheck_(now) {
       "Check today's lesson context.");
     if (warmUps.error) lines.push("The warm-up check failed (" + warmUps.error + ").");
   }
+  // The signal writer's heartbeat (5.17): 34b runs every 10 minutes and
+  // sends the overnight email itself, so only a check on another trigger
+  // can say it stopped.
+  const signal = _mcSignalLine_(PropertiesService.getScriptProperties().getProperty(CAS_SIGNAL_WRITTEN_KEY), now);
+  if (signal) lines.push(signal);
   return { day: day, agenda: agenda, warmUps: warmUps, lines: lines };
+}
+
+// A line when the CAS signal's last write is missing, unreadable or older
+// than MC_SIGNAL_STALE_MS; "" when it is fresh.
+const MC_SIGNAL_STALE_MS = 60 * 60 * 1000;
+function _mcSignalLine_(writtenAt, now) {
+  const at = new Date(writtenAt || "").getTime();
+  if (isNaN(at)) return "The CAS signal has no recorded write: the queue watchdog (and its overnight email) may not be running.";
+  if (now.getTime() - at <= MC_SIGNAL_STALE_MS) return "";
+  return "The CAS signal hasn't been written for " + Math.round((now.getTime() - at) / 60000) +
+    " minutes: the queue watchdog, the Ledger cycle or the daily trigger time stopped it, and with it the overnight email.";
 }
 
 // { status: "none" (made already, or not a class day) | "made" | "failed", error }.
