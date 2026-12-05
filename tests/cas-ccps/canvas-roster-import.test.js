@@ -21,7 +21,7 @@ const path = require('path');
 const { loadGasFiles, FakeDriveFolder } = require('../harness/gas-sandbox');
 
 const S = (f) => path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', f);
-const FILES = ['00_SharedConfig.js', '00c_CentralLedgerShared.js', '00d_TeacherDashboardShared.js', '00e_StudentDashboardShared.js', '29_StudentContextAggregator.js', '02_Form1_IntakeAndWorkspaceGenerator.js',
+const FILES = ['00_SharedConfig.js', '00c_CentralLedgerShared.js', '00d_TeacherDashboardShared.js', '00e_StudentDashboardShared.js', '00g_HeaderMap.js', '29_StudentContextAggregator.js', '02_Form1_IntakeAndWorkspaceGenerator.js',
   '03_QueueBridge.js', '51_CourseYearBuilder.js', '52_CanvasRosterImport.js', '54_StudentAssignments.js', '55_LessonSchedule.js',
   '55b_LessonAssignmentData.js', '68_LessonParts.js', '63_DocHeader.js'].map(S);
 const EXPOSE = ['previewRosterEnrollment', 'applyRosterEnrollment', 'prepareRosterSections', '_criParseGradebook_',
@@ -513,4 +513,50 @@ test('the late-joiner helper says why it can\'t: another course, not in an expor
   assert.match(exported.enrollLateJoiner_('8175-L99', '2345678@ccpsnet.net', false).message, /No LIVE assignment has Config ID CAS-8175-L99/);
   assert.match(exported.enrollLateJoiner_('', '', false).message, /Give the lesson/);
   assert.equal(calls.length, 0);
+});
+
+// B.6 (Resilience P1): 52 reads its three hand-edited tabs by header name
+// (00g's hdrMap_), so a reordered or widened tab reads the same, and a
+// renamed header stops with its name instead of reading the wrong column.
+function headerFx() {
+  const { exported, sandbox } = loadGasFiles(FILES, ['hdrMap_', 'hdrRow_', '_criCourseByPeriod_', '_criSectionMap_',
+    '_criPeriodOverrides_', 'getConfig_']);
+  const ss = sandbox.SpreadsheetApp.create('Central Ledger');
+  return { x: exported, ss, cfg: { tabs: { classSchedule: 'ClassSchedule' } } };
+}
+
+test('hdrMap_: by name, without case or spaces; a missing header named; an optional one -1', () => {
+  const { x } = headerFx();
+  assert.deepEqual(Object.assign({}, x.hdrMap_([' Period ', 'TEACHER_EMAIL'], { t: 'teacher_email', p: 'period' }, 'T')), { t: 1, p: 0 });
+  assert.throws(() => x.hdrMap_(['teacher', 'period'], { t: 'teacher_email' }, 'ClassSchedule'), /^Error: ClassSchedule is missing "teacher_email"$/);
+  assert.equal(x.hdrMap_(['a'], { a: 'a' }, 'T', { b: 'b' }).b, -1);
+  assert.deepEqual(x.hdrRow_({ a: 2, b: 0, c: -1 }, 3, { a: 'A', b: 'B', c: 'C' }), ['B', '', 'A']);
+});
+
+test('ClassSchedule with its columns reordered and one added reads the same; an inactive row is still left out', () => {
+  const { x, ss, cfg } = headerFx();
+  const cs = ss.insertSheet('ClassSchedule');
+  cs.appendRow(['notes', 'course_name', 'active', 'period', 'day_type', 'teacher_email']);
+  cs.appendRow(['x', '8175 Sports Entertainment and Event Marketing', 'TRUE', '3', 'ODD', TEACHER]);
+  cs.appendRow(['x', '8177 Sports Entertainment and Event Management', false, '5', 'EVEN', TEACHER]);
+  cs.appendRow(['x', '8110 Marketing Exploration', 'TRUE', '1', 'ODD', 'someone.else@ccpsnet.net']);
+  assert.deepEqual(JSON.parse(JSON.stringify(x._criCourseByPeriod_(ss, cfg, TEACHER))),
+    { 3: ['8175 Sports Entertainment and Event Marketing'] });
+  cs.getRange(1, 6).setValue('teacher');
+  assert.throws(() => x._criCourseByPeriod_(ss, cfg, TEACHER), /ClassSchedule is missing "teacher_email"/);
+});
+
+test('CanvasSectionMap and PeriodOverride with their columns swapped: read, filled and added in the right columns', () => {
+  const { x, ss } = headerFx();
+  const m = ss.insertSheet('CanvasSectionMap');
+  m.appendRow(['period', 'canvas_section']);
+  m.appendRow(['', '8175 Block 3 [2026-P03]']);
+  const map = x._criSectionMap_(ss, ['8175 Block 3 [2026-P03]', '8177 Block 5 [2026-P05]']);
+  assert.deepEqual(Object.assign({}, map), { '8175 Block 3 [2026-P03]': '3', '8177 Block 5 [2026-P05]': '5' });
+  assert.deepEqual(m.getDataRange().getValues().slice(1).map((r) => r.map(String)),
+    [['3', '8175 Block 3 [2026-P03]'], ['5', '8177 Block 5 [2026-P05]']], 'the period filled and the new row added in "period"');
+  const o = ss.insertSheet('PeriodOverride');
+  o.appendRow(['period', 'student_account']);
+  o.appendRow(['3-Odd', '1234567@ccpsnet.net']);
+  assert.deepEqual(Object.assign({}, x._criPeriodOverrides_(ss)), { '1234567@ccpsnet.net': '3-Odd' });
 });

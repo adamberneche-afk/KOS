@@ -69,7 +69,7 @@ const PLAIN_GRADEBOOK = [
 
 function rosterSetup(opts) {
   opts = opts || {};
-  const { exported, sandbox } = loadGasFiles([S('00_SharedConfig.js'), S('00c_CentralLedgerShared.js'), S('00d_TeacherDashboardShared.js'), S('00e_StudentDashboardShared.js'), S('80_WarmUpPoints.js'), S('29_StudentContextAggregator.js'),
+  const { exported, sandbox } = loadGasFiles([S('00_SharedConfig.js'), S('00c_CentralLedgerShared.js'), S('00d_TeacherDashboardShared.js'), S('00e_StudentDashboardShared.js'), S('00g_HeaderMap.js'), S('80_WarmUpPoints.js'), S('29_StudentContextAggregator.js'),
     S('02_Form1_IntakeAndWorkspaceGenerator.js'), S('51_CourseYearBuilder.js'), S('52_CanvasRosterImport.js'),
     S('54_StudentAssignments.js')], ['previewPeriodRelabel', 'applyPeriodRelabel', 'previewPeriodOverrideSeed',
     'seedPeriodOverrides']);
