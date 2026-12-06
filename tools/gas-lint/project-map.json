@@ -91,6 +91,7 @@
       "cas-ccps/scripts/40_FlowPrompts.js",
       "cas-ccps/scripts/41_WarmUpFlowBridge.js",
       "cas-ccps/scripts/41d_FlowKeyRepair.js",
+      "cas-ccps/scripts/41e_WarmUpSetAsideReport.js",
       "cas-ccps/scripts/41c_WarmUpReadingLevel.js",
       "cas-ccps/scripts/42_FlowBuildSpec.js",
       "cas-ccps/scripts/43_DeployVersionMarker_CentralLedger.js",
