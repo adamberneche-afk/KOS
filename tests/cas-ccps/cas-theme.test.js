@@ -48,12 +48,14 @@ test('both dashboards carry the theme after their own CSS, with the emblem in th
   }
 });
 
-// The dashboards' own files, after the brand pass (2026-12-05): no Google
+// The dashboards' own files, My Context, the student doc header and the agenda
+// deck, after the brand pass (2026-12-05): no Google
 // blue, green, teal, orange or purple left; red stays for errors (the brand
 // has none). Ochre is never text, nor behind white text.
 const SURFACES = ['07_TeacherDashboardPage.html', '13_StudentDashboardPage.html', '13_StudentDashboard.js', '71b_TurnInStudent.js',
   '56b_LessonPacingControls.html', '81_FragileConceptsCard.html', '82_DoneForYouLine.html', '83b_FamilyContactPanel.html',
-  '84b_ClassMapPanel.html', '85b_HomeLanguagePanel.html', '36c_LastWeekReportCard.html'];
+  '84b_ClassMapPanel.html', '85b_HomeLanguagePanel.html', '36c_LastWeekReportCard.html',
+  '07_MyContextPage.html', '63_DocHeader.js', '67_AgendaDeck.js'];
 const OLD = /#(1a73e8|1557b0|1967d2|c6dafc|e8f0fe|7627bb|9334e6|f3e8fd|d7c1f5|137333|1e8e3e|0b5f2e|0d652d|188038|1b5e20|e6f4ea|b7e1c4|00695c|00796b|e0f2f1|9c5000|b45f06|e37400|b06000|fef3e2|fef7e0|fff8e1|f9dc8f|f2d27a)\b/i;
 
 test('the dashboards use the brand palette: no old accent left, Ochre never text', () => {

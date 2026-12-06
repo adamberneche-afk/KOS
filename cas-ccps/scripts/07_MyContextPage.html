@@ -7,13 +7,13 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:"Google Sans",Roboto,Arial,sans-serif;background:#f8f9fa;color:#202124;font-size:14px}
-header{background:#1967d2;color:white;padding:16px 24px}
+header{background:#1A2621;color:white;padding:16px 24px}
 header h1{font-size:18px;font-weight:500}
 .main{padding:20px 24px;max-width:640px;margin:0 auto}
 #loading{text-align:center;padding:60px 24px;color:var(--text-secondary)}
-.spinner{width:36px;height:36px;border:3px solid #e8eaed;border-top-color:#1557b0;border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 16px}
+.spinner{width:36px;height:36px;border:3px solid #e8eaed;border-top-color:#1A2621;border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 16px}
 @keyframes spin{to{transform:rotate(360deg)}}
-</style>
+</style><?!= CAS_THEME_HTML ?>
 </head>
 <body>
 
@@ -45,7 +45,7 @@ function loadOwnContext() {
         '<p style="font-size:14px;color:#3c4043;margin-bottom:6px;">Your context record was last updated:</p>' +
         '<p style="font-size:16px;font-weight:500;color:#202124;margin-bottom:20px;">' + esc(result.lastUpdatedAt) + '</p>' +
         (safeDocUrl(result.docUrl)
-          ? '<a href="' + esc(safeDocUrl(result.docUrl)) + '" target="_blank" style="background:#1967d2;color:white;padding:10px 24px;border-radius:6px;text-decoration:none;font-size:14px;">Open my context doc ↗</a>'
+          ? '<a href="' + esc(safeDocUrl(result.docUrl)) + '" target="_blank" style="background:#1A2621;color:white;padding:10px 24px;border-radius:6px;text-decoration:none;font-size:14px;">Open my context doc ↗</a>'
           : '<p style="font-size:13px;color:var(--text-secondary);">Document not yet available</p>') +
         '</div>';
     })

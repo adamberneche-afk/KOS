@@ -16,7 +16,7 @@
 // before 2026-10-17 have no header and are left as they are.
 // ---------------------------------------------------------------------------
 const DOC_HEADER_FONT_SIZE = 8;
-const DOC_HEADER_GREY      = "#5f6368";
+const DOC_HEADER_GREY      = "#64706A";
 const DOC_FEEDBACK_PREFIX  = "Feedback: ";
 const DOC_FEEDBACK_STATES  = {
   NOT_SUBMITTED: { text: "not submitted yet. When you're ready, use Submit for Feedback on your dashboard.",
@@ -24,16 +24,16 @@ const DOC_FEEDBACK_STATES  = {
   // The dashboards' words (2026-10-22): Waiting for feedback, Passed,
   // Revise then submit again.
   CHECKING:      { text: "submitted {when}, waiting for feedback.", color: DOC_HEADER_GREY, bold: false },
-  PASSED:        { text: "✅ Passed ({when}). See {where}.", color: "#137333", bold: true },
+  PASSED:        { text: "✅ Passed ({when}). See {where}.", color: "#184A34", bold: true },
   REVISE:        { text: "✏️ Revise, then submit again ({when}). Read {where} first.",
-                   color: "#b06000", bold: true },
+                   color: "#7A460E", bold: true },
   // Honest failure states (2026-10-22, UX audit fix-first 4): the line used
   // to say "waiting for feedback" for good after a timeout or a failed
   // check. Set by 03 when it closes the submission and tells the teacher.
   TIMED_OUT:     { text: "⚠️ taking longer than usual. Your work is saved, and your teacher has been told.",
-                   color: "#b06000", bold: true },
+                   color: "#7A460E", bold: true },
   NOT_CHECKED:   { text: "⚠️ couldn't be checked this time. Your work is saved, and your teacher has been " +
-                   "told. You can submit again from your dashboard.", color: "#b06000", bold: true }
+                   "told. You can submit again from your dashboard.", color: "#7A460E", bold: true }
 };
 
 // Builds the header on a doc being stamped (02). identity is line 1's text

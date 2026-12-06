@@ -235,8 +235,7 @@ function doGet() {
 // central-ledger, not this project) plus real per-teacher scoping and
 // caller-ownership checks that engine doesn't have today, and leader-hub's
 // own SCR roster still has no student-email field to match against. Not
-// silently scoped out — flagged here and in the plan file for when that
-// groundwork is ready.
+// silently scoped out — flagged here and in the plan file for when that groundwork is ready.
 
 /**
  * Verifies a Google ID token against this deployment's configured teacher
@@ -2524,6 +2523,7 @@ function buildDashboardHtml_(cfg) {
 function buildMyContextHtml_() {
   return renderPageTemplate_("07_MyContextPage", {
     CLIENT_ESC_JS: CLIENT_ESC_JS,
+    CAS_THEME_HTML: CAS_THEME_HTML,
     CLIENT_SAFE_DOC_URL_JS: CLIENT_SAFE_DOC_URL_JS,
   });
 }

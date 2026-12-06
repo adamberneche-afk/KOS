@@ -2994,3 +2994,9 @@ checkpoint, a neutral for a student's or a machine's turn, red kept for
 errors. An Ochre fill behind white text (2.6:1) in four teacher buttons and
 three messages set in Ochre were caught on the way and given dark text.
 
+Then the rest of CAS's surfaces: My Context with the same theme, the
+student doc's status line (Jade for passed, Ochre text for a revision), and
+the agenda deck (a Deep Canopy band, Parchment panels, Alabaster rows; its
+band constant renamed AG_CANOPY). The agenda keeps Arial, since its
+text-fitting is measured in it.
+
