@@ -80,10 +80,12 @@ appsscript.json            OAuth scopes, web app config                    ✅ i
 31_SheetTimestamp.gs       Reads a timestamp a Studio flow wrote as text (synced from shared/sheet-timestamp/) ✅ in repo
 32_DataQuality.gs          The primer's data-quality flags in the web app: a Needs you item and a banner over Topic focus (32b) ✅ in repo
 33_ReasonCodes.gs          A code for each reason the Registrar bounces a row; the week's tally (reportBounceReasons, getRegistrarStatus) ✅ in repo
+34_AccessProbe.gs          The access probe (Phase 0, design/RTP_ANY_HARNESS_DESIGN.md): a daily email to the operator and the brief's check words as known answers (PROBE_KEY), pasted replies scored with their conditions (PROBE_RESULTS), reportAccessProbe; installAccessProbe() ✅ in repo
 archive/inference-service/ Optional Node.js managed-inference backend — ARCHIVED 2026-11-17 (dormant since D16; needs Google Cloud, off for the district)
 rtp-core-router/protocols/ governance/protocol docs                       ✅ filed in — see CHANGELOG.md. SMPs aren't kept here: `SMP_REGISTER` + `01.3_SMP_PROPOSALS` (meta/SMP_PROCESS.md)
 prompts/                   every Studio flow prompt, the .md the source    ✅ in repo — prompts/README.md lists each one's constant (2026-11-21)
 claude-project/            Claude Project instructions, session-log format, flows briefing ✅ in repo — replaces the RTP Gem (meta/PLAN_2026-10.md); FLOWS_BRIEFING.md (2026-11-15) tells the RTP what each pipeline behind its signals is for
+rtp/probe/                 The probe-kos-access skill the access probe's runs use (upload to Gemini; any harness can read it) ✅ in repo
 docs/                      One doc per feature, split out of this README on 2026-11-17 — see "Features" below and docs/README.md `docs/VOCABULARY.md` is generated from `data/Vocabulary.json` by `tools/kos-personal/build-vocabulary.js` (what KOS calls things, the claims it may make, the retired ones).
 archive/studio-steps/      Archived custom Studio steps — SEPARATE Apps Script project, unpublishable without GCP; see its own README
 ```
