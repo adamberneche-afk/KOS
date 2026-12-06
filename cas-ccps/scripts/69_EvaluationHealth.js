@@ -79,7 +79,7 @@ function reportEvaluationHealth() {
   // above. Names and numbers only.
   try {
     const t = lcTimingReport_();
-    out.cycleLines = [t.cycle, t.schedule, t.projection, t.gates].concat(LC_JOBS.map(function (j) { return j.fn + ": " + t.jobs[j.fn]; }));
+    out.cycleLines = [t.cycle, t.schedule, t.projection, t.gates].concat(t.base ? [t.base] : []).concat(LC_JOBS.map(function (j) { return j.fn + ": " + t.jobs[j.fn]; }));
     out.cycleLines.forEach(function (l) { Logger.log("[S69] " + l); });
   } catch (e) {
     Logger.log("[S69] Ledger cycle timing unavailable: " + e.message);
