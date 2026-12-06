@@ -2,7 +2,7 @@
 
 The traps and conventions that earlier agent sessions hit and that still
 hold. They come from the "notes for the next agent" in the archived session
-handoffs (2026-10-05 to 2026-11-08), the 2026-11-21 structure audit and the 2026-12-05 session. One
+handoffs (2026-10-05 to 2026-11-08), the 2026-11-21 structure audit and the 2026-12-05 and 12-06 sessions. One
 note per point, each ending with the handoff date(s) it came from. The
 handoffs keep the original notes word for word: [`archive/INDEX.md`](../archive/INDEX.md)
 lists them, and `node tools/archive/search.js --kind handoff <text>`
@@ -28,6 +28,7 @@ debt rules; this file doesn't repeat them.
 - **The decision register** (`DECISION_REGISTER`) can repeat a decision when a later log echoes it. Resolve the original and mark each repeat `DROPPED` with "Duplicate of <id>". Echoes found at intake go to `DECISION_ECHOES`. (11-08)
 - **SMPs live in `SMP_REGISTER`** (BRAIN_TRUST_INDEX) and `01.3_SMP_PROPOSALS`, never in the repo ([`SMP_PROCESS.md`](./SMP_PROCESS.md)). Cite an SMP by its register number; a session never numbers one. SMP-018 limits what the KOS Project may write, and a change to that list needs its own SMP. (10-12)
 - **A design's numbers are a starting point.** The Resilience design's sizes and counts were stale (a "603-line" function was 35; "35" position reads were 8). Measure, then build, and record the difference in the sprint row. (12-05)
+- **A value that may be a secret is fingerprinted**, never stored or logged: 88's change log keeps the first 12 hex characters of a SHA-256. Brand colors come from 00i's `CAS_BRAND`, and Ochre is never text (`cas-theme.test.js`). (12-06)
 
 ## Deploying
 

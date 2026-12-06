@@ -114,6 +114,7 @@ entry with `node tools/archive/search.js --system <system>`.
 - 2026-27-Q2 · 2026-11-29 · [`meta/HANDOFF_2026-11-29.md`](2026-27-Q2/meta/HANDOFF_2026-11-29.md) — Handoff 11-28 to 11-29 (#575–#598): the Teacher Dashboard audit's wins, the December sprints' buildable items; replaced by HANDOFF_2026-11-30
 - 2026-27-Q2 · 2026-11-30 · [`meta/HANDOFF_2026-11-30.md`](2026-27-Q2/meta/HANDOFF_2026-11-30.md) — Session handoff 11-29 to 11-30: #599–#635 (the class map, D20 built end to end, the on-hold group cleared, packaging resumed). Replaced by HANDOFF_2026-12-04.
 - 2026-27-Q2 · 2026-12-04 · [`meta/HANDOFF_2026-12-04.md`](2026-27-Q2/meta/HANDOFF_2026-12-04.md) — Session handoff 11-30 to 12-04: #636–#640 (the morning check, the Teacher Dashboard's push fixed, Studio's returned keys matched clean, the 12-02 package). Replaced by HANDOFF_2026-12-05.
+- 2026-27-Q2 · 2026-12-05 · [`meta/HANDOFF_2026-12-05.md`](2026-27-Q2/meta/HANDOFF_2026-12-05.md) — Session handoff 12-05: #641-#663 (Sprint 5's code items 5.10-5.19, the over-the-break list B.1-B.10); replaced by HANDOFF_2026-12-06
 
 ## tests/
 
