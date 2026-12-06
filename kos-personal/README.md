@@ -81,6 +81,7 @@ appsscript.json            OAuth scopes, web app config                    ✅ i
 32_DataQuality.gs          The primer's data-quality flags in the web app: a Needs you item and a banner over Topic focus (32b) ✅ in repo
 33_ReasonCodes.gs          A code for each reason the Registrar bounces a row; the week's tally (reportBounceReasons, getRegistrarStatus) ✅ in repo
 34_AccessProbe.gs          The access probe (Phase 0, design/RTP_ANY_HARNESS_DESIGN.md): a daily email to the operator and the brief's check words as known answers (PROBE_KEY), pasted replies scored with their conditions (PROBE_RESULTS), reportAccessProbe; installAccessProbe() ✅ in repo
+35_LifespanLab.gs          The lifespan lab: how long a chat stays reliable (CANARY, COLLISION, RULES, RELAY), each run's answers in LIFESPAN_KEY, pasted replies graded in LIFESPAN_RESULTS against them, never against the chat; newLifespanCanary() etc., reportLifespan() ✅ in repo
 archive/inference-service/ Optional Node.js managed-inference backend — ARCHIVED 2026-11-17 (dormant since D16; needs Google Cloud, off for the district)
 rtp-core-router/protocols/ governance/protocol docs                       ✅ filed in — see CHANGELOG.md. SMPs aren't kept here: `SMP_REGISTER` + `01.3_SMP_PROPOSALS` (meta/SMP_PROCESS.md)
 prompts/                   every Studio flow prompt, the .md the source    ✅ in repo — prompts/README.md lists each one's constant (2026-11-21)

@@ -275,6 +275,7 @@ Nothing in this design has a recorded result yet:
 | The kit's scheduling tests S1–S7 | Not run | Setup tests 1, 2 and 3 pass first |
 | S9, C1 | Not run | The `gemini` target (PR 3) |
 | M1–M3 | Not run | Gmail enabled for Gemini (R2) |
+| The lifespan lab (`35_LifespanLab.gs`, 12-06: how many turns a chat holds its start, graded against LIFESPAN_KEY) | Built, not run | The kos-personal push; then CANARY, RULES and RELAY runs in real sessions, two or three per mode and model |
 | The 1M add-on; nine reference files in one skill; a Workspace Studio flow for scheduling | Unknown | The admin's answers (the kit's checklist, 1–4 and 8); one try each |
 | `claude` byte for byte (PR 2); `generic` in another LLM (PR 5) | Not built | This design's approval |
 
