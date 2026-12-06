@@ -86,8 +86,13 @@ check-in is sprint item 6.1). Its tagline waits on the operator's choice.
   neutral Parchment or Weathered Loam; red kept for errors, which the brand
   has no color for. Ochre is never text and never behind white text
   (`cas-theme.test.js` fails on either, and on any old accent coming back).
-  Outside the dashboards, the student doc header (63), the agenda deck (67)
-  and My Context keep their colors for now.
+  Then the rest of CAS's surfaces: My Context takes the same theme; the
+  student doc's status line is Jade for passed and Ochre text for a
+  revision; the agenda deck has a Deep Canopy band, Parchment panels and
+  Alabaster rows. Two things stay as they were, on purpose: the agenda and
+  the doc header keep Arial and the doc's font (the slide's text-fitting is
+  measured in Arial, and a doc students write in keeps their font), and the
+  emblem is on the web pages only (Slides takes no SVG).
 - **What a machine can't judge.** A pass with a screen reader (NVDA or
   VoiceOver: the order things are read, what a live region announces) and
   with text spacing raised (1.4.12) is the operator's, once, on the live

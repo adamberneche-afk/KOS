@@ -102,7 +102,7 @@ test('stampDocument_: who, what, the dashboard link and the feedback status are 
   assert.match(line3.getText(), /^Feedback: not submitted yet/);
   for (const p of [line1, line2, line3]) {
     assert.equal(p.fontSize, 8);
-    assert.equal(p.color, '#5f6368');
+    assert.equal(p.color, '#64706A');
   }
 });
 
@@ -211,13 +211,13 @@ test('setDocFeedbackStatus_: checking stays grey; a result is color-coded and sa
   const line = () => sandbox.DocumentApp.openById(id).getHeader().getChild(2); // the feedback line, under the two identity lines
   assert.equal(exported.setDocFeedbackStatus_(id, 'CHECKING', {}), true);
   assert.match(line().getText(), /^Feedback: submitted .*, waiting for feedback\.$/);
-  assert.equal(line().color, '#5f6368');
+  assert.equal(line().color, '#64706A');
   exported.setDocFeedbackStatus_(id, 'REVISE', { inComments: true });
   assert.match(line().getText(), /^Feedback: ✏️ Revise, then submit again \(.*\)\. Read the comment on this doc first\.$/);
-  assert.equal(line().color, '#b06000');
+  assert.equal(line().color, '#7A460E');
   exported.setDocFeedbackStatus_(id, 'PASSED', { inComments: false });
   assert.match(line().getText(), /See the Feedback section below\.$/);
-  assert.equal(line().color, '#137333');
+  assert.equal(line().color, '#184A34');
   assert.equal(line().fontSize, 8);
 });
 

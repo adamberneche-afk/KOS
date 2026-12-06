@@ -57,7 +57,7 @@ const AGENDA_NOTES_MARK = "YOUR NOTES (kept when this slide is remade):";
 const AGENDA_NOTES_PROMPT = "How did today go? What took longer or shorter than planned? What would you change next time?";
 // The slide, in points (16:9).
 const AG_W = 720, AG_H = 405;
-const AG_GREEN = "#0d652d", AG_INK = "#202124", AG_MUTED = "#5f6368", AG_TINT = "#e6f4ea", AG_ROW = "#f4f8f5";
+const AG_CANOPY = "#1A2621", AG_INK = "#1A2621", AG_MUTED = "#64706A", AG_TINT = "#ECE8DD", AG_ROW = "#F6F4EE";
 
 // A course's part of a day's slide, or { error } when it doesn't meet then.
 function _agCourseDay_(ss, cfg, code, ymd) {
@@ -372,8 +372,8 @@ function _agLessonLabel_(a) {
 // A block's minutes as the slide shows them: the number, then a smaller
 // "min" so the unit is read from the back of the room; "–" for none.
 function _agMinutesRuns_(m, size) {
-  if (!m) return [{ t: "–", size: size, bold: true, color: AG_GREEN }];
-  return [{ t: String(m), size: size, bold: true, color: AG_GREEN }, { t: " min", size: Math.max(7, size * 0.6), bold: false, color: AG_GREEN }];
+  if (!m) return [{ t: "–", size: size, bold: true, color: AG_CANOPY }];
+  return [{ t: String(m), size: size, bold: true, color: AG_CANOPY }, { t: " min", size: Math.max(7, size * 0.6), bold: false, color: AG_CANOPY }];
 }
 
 // The bell schedule's lines for a day: [{ text, mine }], the course's
@@ -568,21 +568,21 @@ function agendaSlideSpec_(d) {
   const run = function (t, size, more) { return Object.assign({ t: t, size: size, color: AG_INK }, more || {}); };
 
   // Header: the lesson, the course and the day.
-  rect(0, 0, AG_W, 66, AG_GREEN);
+  rect(0, 0, AG_W, 66, AG_CANOPY);
   const title = (d.lessonNo ? d.lessonNo + " · " : "") + d.unitName;
   const tSize = _agFitSize_([title], 520, 38, 22, 15);
   text(18, 4, 520, 38, [[run(_agClip_([title], tSize, 520, 38)[0] || title, tSize, { bold: true, color: "#ffffff" })]], { valign: "middle" });
-  text(18, 34, 520, 30, [[run(d.courseName + "  ·  " + d.dateLabel, 12, { color: "#d2eadb" })]], { valign: "middle" });
+  text(18, 34, 520, 30, [[run(d.courseName + "  ·  " + d.dateLabel, 12, { color: "#ECE8DD" })]], { valign: "middle" });
   const dayOf = d.day && d.day.of ? "Day " + d.day.n + " of " + d.day.of : d.day ? "Day " + d.day.n : "";
   const dayLine = d.lastDay ? (dayOf ? dayOf + " · " : "") + "last day" : dayOf;
   text(540, 4, 162, 34, [[run(d.scheduleLabel, 15, { bold: true, color: "#ffffff" })]], { align: "right", valign: "middle" });
-  if (dayLine) text(540, 34, 162, 30, [[run(dayLine, 12, { bold: d.lastDay, color: d.lastDay ? "#fde68a" : "#d2eadb" })]], { align: "right", valign: "middle" });
+  if (dayLine) text(540, 34, 162, 30, [[run(dayLine, 12, { bold: d.lastDay, color: d.lastDay ? "#E08E36" : "#ECE8DD" })]], { align: "right", valign: "middle" });
 
   // Today's plan: a row per block, a minutes column per period meeting.
   const L = { x: 18, y: 76, w: 432 };
   const periods = (d.periods || []).filter(function (p) { return p.minutes && p.minutes.some(function (m) { return m; }); });
   const colW = 58, cols = periods.length;
-  const planHead = [run("Today's plan", 14, { bold: true, color: AG_GREEN })];
+  const planHead = [run("Today's plan", 14, { bold: true, color: AG_CANOPY })];
   if (cols > 1) planHead.push(run("   minutes, by period", 10, { color: AG_MUTED }));
   text(L.x, L.y - 4, L.w - cols * colW, 32, [planHead], { valign: "middle" });
   periods.forEach(function (p, ci) {
@@ -634,16 +634,16 @@ function agendaSlideSpec_(d) {
   let y = R.y;
   const bell = d.bell || [];
   if (bell.length) {
-    text(R.x, y - 4, R.w, 30, [[run("Bell schedule", 13, { bold: true, color: AG_GREEN })]], { valign: "middle" });
+    text(R.x, y - 4, R.w, 30, [[run("Bell schedule", 13, { bold: true, color: AG_CANOPY })]], { valign: "middle" });
     y += 22;
     const bSize = 10;
     const h = _agHeight_(bell.map(function (b) { return b.text; }), bSize * 1.1, R.w); // room for the bold lines
-    text(R.x, y, R.w, h, bell.map(function (b) { return [run(b.text, bSize, { bold: b.mine, color: b.mine ? AG_GREEN : AG_INK })]; }));
+    text(R.x, y, R.w, h, bell.map(function (b) { return [run(b.text, bSize, { bold: b.mine, color: b.mine ? AG_CANOPY : AG_INK })]; }));
     y += h + 4;
   }
   // The teacher's announcements first, then what's due (5.14, 2026-12-05).
   const notes = _agNoteLines_(d);
-  text(R.x, y - 4, R.w, 30, [[run("Announcements", 13, { bold: true, color: AG_GREEN })]], { valign: "middle" });
+  text(R.x, y - 4, R.w, 30, [[run("Announcements", 13, { bold: true, color: AG_CANOPY })]], { valign: "middle" });
   y += 22;
   const lines = notes.length ? notes : ["None today."];
   const room = AG_COL_BOTTOM - y;
@@ -659,7 +659,7 @@ function agendaSlideSpec_(d) {
   // Learning targets: up to three "I can" goals, side by side.
   const B = { x: 18, y: AG_COL_BOTTOM + 10, w: 684, h: AG_H - AG_COL_BOTTOM - 18 };
   rect(B.x, B.y, B.w, B.h, AG_TINT);
-  text(B.x + 4, B.y, 300, 30, [[run("Learning targets", 13, { bold: true, color: AG_GREEN })]], { valign: "middle" });
+  text(B.x + 4, B.y, 300, 30, [[run("Learning targets", 13, { bold: true, color: AG_CANOPY })]], { valign: "middle" });
   const goals = (d.goals || []).slice(0, 3);
   if (goals.length) {
     const gap = 10, gw = (B.w - 8 - gap * (goals.length - 1)) / goals.length, gy = B.y + 24, gh = B.h - 28;
@@ -683,7 +683,7 @@ function _agSpecMany_(d) {
   };
   const run = function (t, size, more) { return Object.assign({ t: t, size: size, color: AG_INK }, more || {}); };
 
-  rect(0, 0, AG_W, 50, AG_GREEN);
+  rect(0, 0, AG_W, 50, AG_CANOPY);
   text(18, 4, 470, 42, [[run(d.dateLabel, 21, { bold: true, color: "#ffffff" })]], { valign: "middle" });
   text(490, 4, 212, 42, [[run(d.scheduleLabel, 16, { bold: true, color: "#ffffff" })]], { align: "right", valign: "middle" });
 
@@ -698,8 +698,8 @@ function _agSpecMany_(d) {
     // The course's header: course and day, then the lesson.
     rect(x, top, cw, 62, AG_TINT);
     const dayOf = c.day && c.day.of ? "Day " + c.day.n + " of " + c.day.of : c.day ? "Day " + c.day.n : "";
-    text(x, top - 3, cw, 24, [[run(c.code, 10.5, { bold: true, color: AG_GREEN }),
-      run((dayOf ? "   " + dayOf : "") + (c.lastDay ? " · last day" : ""), 10.5, { bold: c.lastDay, color: c.lastDay ? "#9c5000" : AG_MUTED })]],
+    text(x, top - 3, cw, 24, [[run(c.code, 10.5, { bold: true, color: AG_CANOPY }),
+      run((dayOf ? "   " + dayOf : "") + (c.lastDay ? " · last day" : ""), 10.5, { bold: c.lastDay, color: c.lastDay ? "#7A460E" : AG_MUTED })]],
       { valign: "middle" });
     const title = (c.lessonNo ? c.lessonNo + " · " : "") + c.unitName;
     const tSize = _agFitBold_(title, cw, 46, 14, 10);
@@ -709,7 +709,7 @@ function _agSpecMany_(d) {
     const periods = (c.periods || []).filter(function (p) { return p.minutes && p.minutes.some(function (m) { return m; }); });
     const colW = 58, cols = periods.length; // room for "35 min" on one line
     const headY = top + 64;
-    text(x, headY, cw - cols * colW, 22, [[run("Today's plan", 11, { bold: true, color: AG_GREEN })]], { valign: "middle" });
+    text(x, headY, cw - cols * colW, 22, [[run("Today's plan", 11, { bold: true, color: AG_CANOPY })]], { valign: "middle" });
     periods.forEach(function (p, pi) {
       text(x + cw - (cols - pi) * colW - 14, headY, colW + 14, 22, [[run(cols === 1 ? "min" : "P" + p.period, 8, { bold: true, color: AG_MUTED })]],
         { align: "right", valign: "middle" });
@@ -739,7 +739,7 @@ function _agSpecMany_(d) {
     // Its learning targets: the first two "I can" goals.
     const goals = (c.goals || []).slice(0, 2);
     rect(x, targetsY, cw, bottom - targetsY, AG_TINT);
-    text(x, targetsY - 2, cw, 24, [[run("Learning targets", 10.5, { bold: true, color: AG_GREEN })]], { valign: "middle" });
+    text(x, targetsY - 2, cw, 24, [[run("Learning targets", 10.5, { bold: true, color: AG_CANOPY })]], { valign: "middle" });
     if (goals.length) {
       const gh = bottom - targetsY - 20;
       const gSize = _agFitSize_(goals.map(function (g) { return "• " + g; }), cw, gh, 10.5, 8.5);
@@ -752,14 +752,14 @@ function _agSpecMany_(d) {
   let y = top - 4;
   const bell = d.bell || [];
   if (bell.length) {
-    text(R.x, y, R.w, 26, [[run("Bell schedule", 12, { bold: true, color: AG_GREEN })]], { valign: "middle" });
+    text(R.x, y, R.w, 26, [[run("Bell schedule", 12, { bold: true, color: AG_CANOPY })]], { valign: "middle" });
     y += 22;
     const bSize = 9;
     const h = _agHeight_(bell.map(function (b) { return b.text; }), bSize * 1.1, R.w);
-    text(R.x, y, R.w, h, bell.map(function (b) { return [run(b.text, bSize, { bold: b.mine, color: b.mine ? AG_GREEN : AG_INK })]; }));
+    text(R.x, y, R.w, h, bell.map(function (b) { return [run(b.text, bSize, { bold: b.mine, color: b.mine ? AG_CANOPY : AG_INK })]; }));
     y += h + 2;
   }
-  text(R.x, y, R.w, 26, [[run("Announcements", 12, { bold: true, color: AG_GREEN })]], { valign: "middle" });
+  text(R.x, y, R.w, 26, [[run("Announcements", 12, { bold: true, color: AG_CANOPY })]], { valign: "middle" });
   y += 24;
   const notes = _agNoteLines_(d);
   const goLine = "Before you go: submit on the Student Dashboard.";
