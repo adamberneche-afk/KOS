@@ -3006,3 +3006,14 @@ from a blob and takes no SVG, so `tools/cas-ccps/build-emblem-png.js` draws
 SVG changes and the PNG wasn't redrawn. The title moved right to make room,
 and its text still fits on both layouts.
 
+## The impact record's unsupported claims (5.6), 2026-12-05
+
+The impact page said no student data leaves the school, that students now
+submit two to three drafts, that formative grading burden is eliminated, and
+that the district needs no DPA or procurement. None had a source. Each now
+says what the deployment supports, and the first three are retired claims in
+`data/Vocabulary.json`, so the vocabulary check fails if one comes back. The
+notebook guide (`meta/notebook-context/GUIDE.md`) also lost its retired
+names and claims: RTP for "Knowledge Operating System", no "FERPA-scoped"
+label, and the white paper's "zero-server sovereignty" marked as retired.
+

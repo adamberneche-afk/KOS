@@ -358,6 +358,30 @@
    "severity": "review",
    "why": "The district has not made that statement; the data map documents the data flows.",
    "say_instead": "Describe the documented data flows."
+  },
+  {
+   "id": "no-data-leaves",
+   "phrase": "no student data leaves the school",
+   "pattern": "no student data leaves",
+   "severity": "fail",
+   "why": "Student work is processed by Google's services, off the school's premises; the claim the deployment supports is narrower (5.6, 2026-12-05).",
+   "say_instead": "Processed only by Google services under the district's agreement."
+  },
+  {
+   "id": "drafts-claim",
+   "phrase": "students now submit 2–3 drafts",
+   "pattern": "now submit 2\\s*[–-]\\s*3",
+   "severity": "fail",
+   "why": "No measurement behind it; the baseline (5.3) and logged outcomes will say (5.6).",
+   "say_instead": "Report drafts per student from the baseline and logged outcomes."
+  },
+  {
+   "id": "burden-eliminated",
+   "phrase": "grading burden eliminated",
+   "pattern": "burden eliminated",
+   "severity": "fail",
+   "why": "The teacher still reviews AI feedback and decides every score (5.6).",
+   "say_instead": "Feedback from an AI, decided by the teacher."
   }
  ],
  "scan": {
