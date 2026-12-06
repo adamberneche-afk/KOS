@@ -202,15 +202,19 @@ any other LLM later, unchanged.
 | 0 | The probe: canaries, `PROBE_KEY`, the scorer, `probe-kos-access` | **Built** (kos-personal `34_AccessProbe.gs`, `rtp/probe/`). Done when two weeks of `PROBE_RESULTS` name the reliable paths |
 | 1 | This design | The operator approves it, or marks what changes |
 | 2 | The core and the generator, `claude` target only | `claude` reproduces today's instructions; `--check` in CI |
-| 3 | The `gemini` target | Built for 32K; start reads the brief and repeats its check words; the operator replaces the three skills and runs tests S1–S8 and M1–M3 |
+| 3 | The `gemini` target | Built for 32K; start reads the brief and repeats its check words; the operator replaces the three skills and runs the kit's tests 1–8, then S9, M1–M3 and C1 |
 | 4 | Context and catalogue | End lines on the live docs; the `Harness:` line; the `SESSION_LOG` column; the primer's per-harness count |
 | 5 | The `generic` target | One prompt and one context file; tried in one other LLM |
 | 6 | `KOS_MAIL_DIGEST` | Only if M1–M3 fail |
 
 ## Tests for the trial (the operator runs them)
 
-The zip's Part 4 tests stay (S1–S8: stamps, exact quotes, calendar, the
-refusal to send, the pause, the closeout, the phone, the long chat). Added:
+The kit's own tests stay: its setup tests 1–8 (`START_HERE.md`, Part 4:
+stamps, an exact quote, calendar only when asked, the refusal to send, the
+pause, the closeout, the phone, the long chat) and its scheduling tests
+S1–S7 (`SCHEDULING.md`: a scheduled action runs a skill, its stamps,
+`refresh`, the schedule, a real morning, after a holiday, the reminder),
+run only after setup tests 1–3 pass. Added:
 
 | # | Do | Passes if |
 |---|---|---|
@@ -219,6 +223,39 @@ refusal to send, the pause, the closeout, the phone, the long chat). Added:
 | M2 | The same, on a day a parent or student wrote | Those are counted, never summarized; family mail absent |
 | M3 | Run M1 three mornings | It reads mail each time (the reliability the trial is about) |
 | C1 | `@close-kos-session` after a chat that named a student | The log names no student and carries `Harness: Gemini skills` |
+
+## The configuration reviewed (2026-12-06)
+
+Read against the 11-20 kit (v2, the zip the skills came from); the skills
+that run were rewritten by Gemini on 11-25 and 11-30 and edited 12-02, and
+are not in the repo, so they are unreviewed.
+
+| # | Finding | What resolves it |
+|---|---|---|
+| R1 | The running skills are not the reviewed ones: Gemini rewrote them, partly to pass its own safety check, so a safeguard may be softer or gone | The operator downloads each skill from Gemini; Claude Code compares them with the kit and this design |
+| R2 | The kit keeps Gmail off: `START_HERE.md` ("Leave Gmail and Tasks off") and `ADMIN_CHECKLIST.md` ("I will keep Gmail disconnected"; Drive and Calendar only), against decision 1 above | The admin is asked about Gmail for Gemini; the `gemini` target's README and checklist say so |
+| R3 | `start-kos-session` opens seven full docs inside 32K; no skill reads `KOS_GEMINI_BRIEF`, which exists for this | The `gemini` target (PR 3): brief first, S9 |
+| R4 | The mail exclusions are written as Gmail terms (domains, a label); Gemini's Gmail app takes plain language | Test M2 |
+| R5 | The log format has no `Harness:` line | PR 4 |
+| R6 | The skills load `KOS_LATEST_RELAY`, written only by a hand-pasted function the next kos-personal push removes; the brief's Last session block replaces it once a skill reads the brief | PR 3 |
+
+### What has been run
+
+Nothing in this design has a recorded result yet:
+
+| Tests | State | Waiting on |
+|---|---|---|
+| Phase 0 (the probe, two weeks, the conditions above) | Built, not live | The kos-personal push; the `KOS PROBE` filter; `installAccessProbe()`; the probe skill uploaded |
+| The kit's setup tests 1–8 | Never recorded; the logs suggest test 1 fails in use | — (can run now; better after R1) |
+| The kit's scheduling tests S1–S7 | Not run | Setup tests 1, 2 and 3 pass first |
+| S9, C1 | Not run | The `gemini` target (PR 3) |
+| M1–M3 | Not run | Gmail enabled for Gemini (R2) |
+| The 1M add-on; nine reference files in one skill; a Workspace Studio flow for scheduling | Unknown | The admin's answers (the kit's checklist, 1–4 and 8); one try each |
+| `claude` byte for byte (PR 2); `generic` in another LLM (PR 5) | Not built | This design's approval |
+
+**Order:** R1 first (no push needed), then the push and Phase 0 (it takes
+two weeks), the admin's answers with Gmail in them, this design's approval
+and PR 3, then the setup tests 1–8, and scheduling last (after setup tests 1, 2 and 3 pass).
 
 ## Open questions for the operator
 
