@@ -263,6 +263,10 @@ function _afterSessionLogQueued_(logUUID, rawText, source, name) {
   try { sampleSessionLogForFidelity_(logUUID, rawText, new Date()); } catch (fsErr) {
     _reportError(source + ':fidelity:' + name, fsErr, null);
   }
+  // The brief's Last session block (28_GeminiBrief.gs): what this log left open.
+  try { recordLastSession_(rawText); } catch (lsErr) {
+    _reportError(source + ':lastSession:' + name, lsErr, null);
+  }
 }
 
 

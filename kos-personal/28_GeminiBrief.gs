@@ -17,18 +17,30 @@
  * way it can make up a plausible stamp. Missing end words mean the doc was
  * read in part; a missing start word, not read at all.
  *
+ * LAST SESSION: a harness with no memory between chats (Gemini on a
+ * school account) learns what the last session left open from the brief's
+ * Last session block. Ingestion (2) calls recordLastSession_ with each
+ * log; the newest is kept in a script property.
+ *
  * TRIGGER: none of its own. generateDailyPrimer() (6) writes it after the
  * other briefing docs, from the same primer blocks; a failure is reported
  * and never holds back the primer.
  *
- * DATA: no student data. The primer's lines and the open decisions only;
- * the CAS and family signals stay in their own docs, named here.
+ * DATA: no student data. The primer's lines, the open decisions, and the
+ * newest session log's header, Source line and Next steps (logs are
+ * name-free by their format); the CAS and family signals stay in their own
+ * docs, named here.
  */
 
 const GB_DOC_NAME = 'KOS_GEMINI_BRIEF';
 const GB_MAX_CHARS = 4000;          // the brief's budget; over it, decisions are shortened
 const GB_DECISION_CHARS = 160;      // a decision's text when the brief runs over
 const GB_TOP_DECISIONS = 5;
+// The Last session block: the newest ingested log's header, harness and
+// Next steps (recordLastSession_, called at ingestion).
+const GB_LAST_SESSION_PROP = 'KOS_LAST_SESSION';
+const GB_LAST_STEPS = 6;
+const GB_STEP_CHARS = 160;
 const GB_WORDS_PROP = 'KOS_GEMINI_CHECK_WORDS';
 // Plain, unrelated words: none is a KOS term, so none can be guessed from context.
 const GB_WORDS = ('amber anchor apron atlas badge bamboo banjo barley beacon bison blanket bonnet ' +
@@ -69,7 +81,7 @@ function geminiCheckWords_(props, dateStr) {
  * @param {string} stampTime "yyyy-MM-dd HH:mm"
  * @returns {Object[]}
  */
-function geminiBriefBlocks_(primerBlocks, decisions, words, stampTime) {
+function geminiBriefBlocks_(primerBlocks, decisions, words, stampTime, lastSession) {
   const text = (b) => String((b && b.text) || '');
   // The blocks under a heading, up to the next heading.
   const after = (heading) => {
@@ -102,6 +114,14 @@ function geminiBriefBlocks_(primerBlocks, decisions, words, stampTime) {
   out.push({ kind: 'h2', text: 'Open decisions: ' + decisions.length + ' (the first ' + Math.min(GB_TOP_DECISIONS, decisions.length) + ', oldest first)' });
   if (!decisions.length) out.push({ kind: 'p', text: 'None open.' });
   decisions.slice(0, GB_TOP_DECISIONS).forEach((d) => out.push({ kind: 'li', text: d.id + ' [' + d.owner + ']: ' + d.decision }));
+  if (lastSession && lastSession.date) {
+    out.push({ kind: 'h2', text: 'Last session: ' + lastSession.date + ' — ' + lastSession.title +
+      (lastSession.harness ? ' (' + lastSession.harness + ')' : '') });
+    if (!lastSession.steps.length) out.push({ kind: 'p', text: 'Next steps: none listed.' });
+    lastSession.steps.forEach((st) => out.push({ kind: 'li', text: st }));
+  } else {
+    out.push({ kind: 'h2', text: 'Last session: none ingested yet' });
+  }
   out.push({ kind: 'p', text: 'Not in this brief, each in its own doc: last night and CAS (KOS_CAS_SIGNAL), students and families (KOS_FAMILY_SIGNAL), Claude Code\'s reply (KOS_CODE_REPLY).' });
   out.push({ kind: 'p', text: 'Check word (end): ' + words[2] });
   out.push({ kind: 'p', text: 'END ' + GB_DOC_NAME + ' — generated ' + stampTime });
@@ -130,8 +150,57 @@ function writeGeminiBrief_(folder, now, primerBlocks) {
   const tz = Session.getScriptTimeZone();
   const dateStr = Utilities.formatDate(now, tz, 'yyyy-MM-dd');
   const ss = _getSystemAsset(CFG.INDEX_NAME, 'INDEX_ID', false);
+  let last = null;
+  try { last = JSON.parse(props.getProperty(GB_LAST_SESSION_PROP) || 'null'); } catch (e) { last = null; }
   const blocks = geminiBriefBlocks_(primerBlocks, _bdOpenDecisions_(ss), geminiCheckWords_(props, dateStr),
-    Utilities.formatDate(now, tz, 'yyyy-MM-dd HH:mm'));
+    Utilities.formatDate(now, tz, 'yyyy-MM-dd HH:mm'), last);
   return _writeStableDoc_(folder, CFG.PROP.GEMINI_BRIEF_DOC_ID, GB_DOC_NAME, 'GEMINI BRIEF — ' + dateStr,
     _briefingStamp_(now, 'generateDailyPrimer'), blocks);
+}
+
+/**
+ * The Last session block's facts from one session log: its header (the last
+ * "KOS SESSION LOG — <date> — <title>" line, as 27's _fsSplit_ reads it),
+ * its Source line, and the closeout's Next steps (at most GB_LAST_STEPS,
+ * each cut to GB_STEP_CHARS). null for a paste with no closeout.
+ * @returns {{date:string, title:string, harness:string, steps:string[]}|null}
+ */
+function lastSessionFromLog_(rawText) {
+  const text = String(rawText || '');
+  const p = _fsSplit_(text);
+  if (!p.date) return null;
+  const re = /^[ \t]*KOS SESSION LOG\s*[—-]/gm;
+  let m, at = 0;
+  while ((m = re.exec(text)) !== null) at = m.index;
+  const log = text.slice(at);
+  const src = /^[ \t]*(?:Source|Harness)\s*:\s*(.+)$/im.exec(log);
+  const steps = [];
+  const from = log.search(/^[ \t]*Next steps\s*:/im);
+  if (from >= 0) {
+    const lines = log.slice(from).split('\n').slice(1);
+    for (let i = 0; i < lines.length; i++) {
+      const l = lines[i].trim();
+      if (/^[A-Z][A-Za-z ()]*:\s*$/.test(l) || /^\[🧠/.test(l)) break; // the next section
+      if (!/^[-•*]\s+/.test(l)) continue;
+      const step = l.replace(/^[-•*]\s+/, '');
+      if (steps.length < GB_LAST_STEPS) steps.push(step.length > GB_STEP_CHARS ? step.slice(0, GB_STEP_CHARS - 1) + '…' : step);
+    }
+  }
+  return { date: p.date, title: p.title.slice(0, 120), harness: src ? src[1].trim().slice(0, 80) : '', steps: steps };
+}
+
+/**
+ * Called at ingestion (2, after the fidelity draw): keeps the newest log's
+ * Last session facts, so a log ingested late never replaces a newer one.
+ * @returns {boolean} whether it was kept
+ */
+function recordLastSession_(rawText) {
+  const s = lastSessionFromLog_(rawText);
+  if (!s) return false;
+  const props = PropertiesService.getScriptProperties();
+  let kept = null;
+  try { kept = JSON.parse(props.getProperty(GB_LAST_SESSION_PROP) || 'null'); } catch (e) { kept = null; }
+  if (kept && kept.date && kept.date > s.date) return false;
+  props.setProperty(GB_LAST_SESSION_PROP, JSON.stringify(s));
+  return true;
 }

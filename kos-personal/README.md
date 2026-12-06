@@ -74,7 +74,7 @@ appsscript.json            OAuth scopes, web app config                    ✅ i
 25_VectorDocs.gs           Vector Item Labeler flow (Apps Script half) + VECTOR_* docs compiled from its labels (Stage 2's standard) ✅ in repo — see "Registrar / Cog Relay" below
 26_WeeklyReview.gs         Mails the Sunday build review on Monday (or says it is missing) ✅ in repo
 27_FidelitySample.gs       Randomized closeout-fidelity draw (10%), FIDELITY_AUDIT, the primer's Fidelity line ✅ in repo
-28_GeminiBrief.gs          KOS_GEMINI_BRIEF: start's lines in one short doc, three daily check words, an END line (Gemini harness) ✅ in repo
+28_GeminiBrief.gs          KOS_GEMINI_BRIEF: start's lines in one short doc, three daily check words, a Last session block (the newest log's header, harness and Next steps), an END line (Gemini harness) ✅ in repo
 29_CogPersonasData.gs      The six cog personas for the Cog Review, generated from the notebook editions ✅ in repo
 30_SmpReview.gs            The Cog Review: a Seven Bridges review of each SMP_DRAFTS row, one Studio run per cog ✅ in repo
 31_SheetTimestamp.gs       Reads a timestamp a Studio flow wrote as text (synced from shared/sheet-timestamp/) ✅ in repo

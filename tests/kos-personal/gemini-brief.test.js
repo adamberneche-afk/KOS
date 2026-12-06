@@ -1,7 +1,8 @@
 'use strict';
 // KOS_GEMINI_BRIEF (28_GeminiBrief.gs): start's lines in one short doc,
 // copied from the primer as written, with three check words a day and an
-// END line, under a size budget.
+// END line, under a size budget; and a Last session block from the newest
+// ingested log's header, Source line and Next steps.
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -9,8 +10,9 @@ const path = require('path');
 const { loadGasFiles } = require('../harness/gas-sandbox');
 
 const KP = path.join(__dirname, '..', '..', 'kos-personal');
-const FILES = ['1_Config_And_Deploy.gs', '5_Error_And_Utilities.gs', '6_Governance.gs', '22_BriefingDocs.gs', '28_GeminiBrief.gs'].map((f) => path.join(KP, f));
-const EXPOSE = ['_primerBlocks_', 'geminiBriefBlocks_', 'geminiCheckWords_', 'writeGeminiBrief_', 'GB_MAX_CHARS', 'CFG'];
+const FILES = ['1_Config_And_Deploy.gs', '5_Error_And_Utilities.gs', '6_Governance.gs', '22_BriefingDocs.gs', '27_FidelitySample.gs', '28_GeminiBrief.gs'].map((f) => path.join(KP, f));
+const EXPOSE = ['_primerBlocks_', 'geminiBriefBlocks_', 'geminiCheckWords_', 'writeGeminiBrief_', 'GB_MAX_CHARS', 'CFG',
+  'lastSessionFromLog_', 'recordLastSession_', 'GB_LAST_SESSION_PROP'];
 
 const VECTOR = { success: true, vectors: [{ name: 'GAS_DEVELOPMENT', score: 0.28 }, { name: 'PEDAGOGY', score: 0.08 }] };
 const SHADOW = { success: true, engine_mode: 'CALIBRATED', questions: [{ label: 'Q1', status: 'LOCKED', confidence: 0.9, inferred: '' }] };
@@ -80,4 +82,41 @@ test('writeGeminiBrief_ writes one stable doc, overwritten in place', () => {
   assert.match(text, /^GEMINI BRIEF — 2026-11-24\nGenerated at: /);
   assert.match(text, /Check word \(start\): \w+[\s\S]*Check word \(end\): \w+\nEND KOS_GEMINI_BRIEF — generated 2026-11-24/);
   assert.match(text, /None open\./);
+});
+
+const LOG = (date, steps) => ['OPERATOR: an earlier draft quoted in the chat', 'KOS SESSION LOG — 2026-11-30 — draft',
+  'more chat', 'KOS SESSION LOG — ' + date + ' — Gemini trial review', 'Source: Gemini skill (KOS Thinking Partner)', '',
+  '[🧠 RTP — EXCHANGE 1]', 'OPERATOR: x', '', '[🧠 RTP — CLOSEOUT]', 'Decisions made:', '- none', 'Next steps:']
+  .concat(steps).concat(['Code review:', '- none', 'Alignment:', '- Status at close: GREEN']).join('\n');
+
+test('Last session: the final log\'s header, Source line and Next steps; none for a paste with no closeout', () => {
+  const { exported } = loadGasFiles(FILES, EXPOSE);
+  const s = exported.lastSessionFromLog_(LOG('2026-12-03', ['- Run the probe (owner: operator; by: unscheduled)',
+    '- Proposed (Claude Code): a thing (by: unscheduled)', '- ' + 'x'.repeat(300)]));
+  assert.equal(s.date, '2026-12-03');
+  assert.equal(s.title, 'Gemini trial review', 'the last header, not a draft the chat quotes');
+  assert.equal(s.harness, 'Gemini skill (KOS Thinking Partner)');
+  assert.deepEqual(s.steps.slice(0, 2), ['Run the probe (owner: operator; by: unscheduled)', 'Proposed (Claude Code): a thing (by: unscheduled)']);
+  assert.equal(s.steps[2].length, 160, 'a long step is cut');
+  assert.equal(exported.lastSessionFromLog_('a chat with no closeout'), null);
+  const many = exported.lastSessionFromLog_(LOG('2026-12-03', Array.from({ length: 9 }, (_, i) => '- step ' + i)));
+  assert.equal(many.steps.length, 6);
+});
+
+test('recordLastSession_ keeps the newest log; a late older one never replaces it; the brief shows it', () => {
+  const { exported, sandbox } = loadGasFiles(FILES, EXPOSE);
+  const props = sandbox.PropertiesService.getScriptProperties();
+  assert.equal(exported.recordLastSession_('no closeout here'), false);
+  assert.equal(exported.recordLastSession_(LOG('2026-12-03', ['- newer step'])), true);
+  assert.equal(exported.recordLastSession_(LOG('2026-12-01', ['- older step'])), false);
+  const kept = JSON.parse(props.getProperty(exported.GB_LAST_SESSION_PROP));
+  assert.deepEqual(kept.steps, ['newer step']);
+  const blocks = exported.geminiBriefBlocks_(primer(exported, null), DECISIONS, ['a', 'b', 'c'], '2026-12-05 06:00', kept);
+  const t = texts(blocks);
+  const i = t.indexOf('Last session: 2026-12-03 — Gemini trial review (Gemini skill (KOS Thinking Partner))');
+  assert.ok(i > 0, 'the heading');
+  assert.equal(t[i + 1], 'newer step');
+  assert.ok(i < t.indexOf('Check word (end): c'), 'before the end word');
+  const none = texts(exported.geminiBriefBlocks_(primer(exported, null), DECISIONS, ['a', 'b', 'c'], '2026-12-05 06:00', null));
+  assert.ok(none.includes('Last session: none ingested yet'));
 });
