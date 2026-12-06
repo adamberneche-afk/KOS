@@ -224,5 +224,10 @@ refusal to send, the pause, the closeout, the phone, the long chat). Added:
    session block in the brief instead.
 2. **Gemini's Gmail app:** available on the school account, spotty (12-05);
    Phase 0 measures it.
-3. **The 1M add-on** (AI Pro for Education): asked of the district, or
-   design for 32K only?
+3. **The 1M add-on** (AI Pro for Education): unknown (the operator, 12-05,
+   to be tested). **Design for 32K meanwhile:** every Gemini and generic
+   start fits well inside it (the brief at most 4,000 characters, the core
+   instructions and persona summary about 6,000 tokens, one full persona
+   at a time), and the build fails a target whose start exceeds its
+   budget. Phase 0's long-chat runs (10 and 25 turns) show where the real
+   limit falls.
