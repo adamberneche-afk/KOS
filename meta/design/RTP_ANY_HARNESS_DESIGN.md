@@ -166,14 +166,16 @@ file; no student data):
 - **Drive:** the check words already in `KOS_GEMINI_BRIEF`, plus an end
   word at the bottom of each live doc (the end lines in Layer 3).
 - **Calendar:** an all-day event on a probe calendar, titled with a third
-  word (only if the operator wants calendar measured).
+  word (only if the operator wants calendar measured). Not built: kos-personal holds no
+  calendar scope; added if the operator wants calendar measured.
 - **The key:** a `PROBE_KEY` tab holding each day's words.
 
 **A probe skill** (`probe-kos-access`) asks for each canary in turn and
 reports exactly what it found, or "not found", per source. The operator
-pastes its reply into a doc in a probe folder; Apps Script scores it
-against the key (found, wrong, not found, invented) and appends a row to
-`PROBE_RESULTS` with the run's conditions.
+pastes its reply into a new `PROBE_RESULTS` row and picks the run's
+conditions from the row's dropdowns; the hourly run scores it against the
+key (correct, not found, wrong, no answer). A sheet row, not a doc, so the
+conditions are recorded with the reply.
 
 **The conditions each run records,** varied on purpose, one at a time:
 
@@ -197,7 +199,7 @@ any other LLM later, unchanged.
 
 | # | PR | Done when |
 |---|---|---|
-| 0 | The probe: canaries, `PROBE_KEY`, the scorer, `probe-kos-access` | Two weeks of `PROBE_RESULTS`; the reliable paths named |
+| 0 | The probe: canaries, `PROBE_KEY`, the scorer, `probe-kos-access` | **Built** (kos-personal `34_AccessProbe.gs`, `rtp/probe/`). Done when two weeks of `PROBE_RESULTS` name the reliable paths |
 | 1 | This design | The operator approves it, or marks what changes |
 | 2 | The core and the generator, `claude` target only | `claude` reproduces today's instructions; `--check` in CI |
 | 3 | The `gemini` target | Built for 32K; start reads the brief and repeats its check words; the operator replaces the three skills and runs tests S1–S8 and M1–M3 |
