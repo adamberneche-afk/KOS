@@ -3028,3 +3028,18 @@ and the share that revised at least once (DraftsPerStudent tab, the editor
 log). A draft is a result the student got, never an error. With the
 baseline (5.3) beside it, the claim can be made in numbers, or not at all.
 
+
+## The configuration change log (6.4), 2026-12-06
+
+Sprint 6.4 asked what already logs a change to CAS's settings. Only ⚙
+Settings did (SettingsLog, with the teacher and both values); a hand edit to
+the `_CONFIG` tab, a Script Property set in the editor, the agenda reader's
+bell days and a FlowPrompts sync left no trace. `88` compares the three with
+its last snapshot at each of 34c's setup checks (every 6 hours) and logs what
+was added, changed or removed to ConfigChangeLog, crediting a ⚙ Settings write
+to its teacher. It stores fingerprints, never values, since API keys and a
+webhook URL are among the properties. The properties it watches are the ones
+a person sets, generated from the code by the setup guide's scanner (`88b`):
+the keys the code writes itself change every run. The sprint row named the
+preflight as the writer; the setup checks were chosen because the preflight
+runs on a push and a hand edit happens without one.

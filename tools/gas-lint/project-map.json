@@ -119,7 +119,9 @@
       "cas-ccps/scripts/79b_CanvasCartridgeData.js",
       "cas-ccps/scripts/80_WarmUpPoints.js",
       "cas-ccps/scripts/86_MorningCheck.js",
-      "cas-ccps/scripts/87_ConfigTabReport.js"
+      "cas-ccps/scripts/87_ConfigTabReport.js",
+      "cas-ccps/scripts/88_ConfigChangeLog.js",
+      "cas-ccps/scripts/88b_ConfigAuditKeysData.js"
     ],
     "html": ["cas-ccps/scripts/10c_RoutineChecksSidebar.html"
     ]

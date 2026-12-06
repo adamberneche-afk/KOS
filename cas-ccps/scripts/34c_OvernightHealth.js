@@ -479,12 +479,13 @@ function _onTurnInChecks_(ss, now) {
   }
 }
 
-// The read-only setup checks, which were editor-only: the Ledger's column
+// The setup checks, which were editor-only: the Ledger's column
 // order (38), the FlowPrompts tab against the code (40), the last 24 hours'
 // Flow 3/4/5 returns written to the right columns (41), and each retention
 // record's date column (57), and any ⚙ Settings key (00's
 // DASHBOARD_SETTING_KEYS) set as a Script Property here, and 29's and
-// 30's weekly triggers. They read whole
+// 30's weekly triggers; and configuration changes (88), the one that writes
+// (its own log and snapshot tabs). They read whole
 // tabs, so they run at most every ON_SETUP_CHECK_MS and the lines are kept
 // in ON_SETUP_STATE_KEY in between. All these files are in the Central
 // Ledger project. Counts, header names and setting names only.
@@ -545,6 +546,12 @@ function _onSetupChecks_(props, ss, now) {
   run("_CONFIG rows", function () {
     const n = configTabReport_(ss).ignored.length;
     if (n) problems.push("_CONFIG: " + n + " row(s) that no code reads (a typo, or a key not supported there). Run checkConfigTab() to name them");
+  });
+
+  // Configuration changes (88, sprint 6.4): logged to ConfigChangeLog, one line here.
+  run("Configuration changes", function () {
+    const line = configChangeLine_(configChangeCheck_(ss, props, now));
+    if (line) problems.push(line);
   });
 
   // 29's and 30's weekly runs (2026-10-27): their installers were hidden
