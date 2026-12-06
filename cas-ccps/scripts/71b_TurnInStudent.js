@@ -172,12 +172,12 @@ function turnInAttach_(ss, cfg, googleId, ledgerData, assignments) {
 
 const TURN_IN_CLIENT_CSS = `
   /* The turn-in code (71): the feedback question, then the code. */
-  .ti{margin-top:12px;padding:12px;border:1px solid #c6dafc;border-radius:8px;background:#f8fbff}
+  .ti{margin-top:12px;padding:12px;border:1px solid #ECE8DD;border-radius:8px;background:#f8fbff}
   .ti-h{font-size:14px;font-weight:600;margin-bottom:6px}
   .ti-p{font-size:14px;line-height:1.45;margin:0 0 8px}
   .ti-next{font-size:13.5px;line-height:1.45;margin:8px 0 0;color:#3c4043}
   .ti-notyet{font-size:14px;line-height:1.45;margin:0 0 8px}
-  .ti-notyet b{color:#7627bb}
+  .ti-notyet b{color:#7A460E}
   .ti-q{display:block;font-size:14px;font-weight:500;margin:4px 0 6px;line-height:1.4}
   .ti-goal{font-size:13px;color:var(--text-secondary);margin:4px 0 2px;line-height:1.4;padding-left:8px;border-left:3px solid #dadce0}
   .ti-a{width:100%;box-sizing:border-box;font-family:inherit;font-size:14px;padding:8px;border:1px solid #9aa0a6;border-radius:6px;resize:vertical}
@@ -187,12 +187,12 @@ const TURN_IN_CLIENT_CSS = `
   /* The whole code shows (2026-11-17: 19ch cut a 22-character code off at
      "…-M9", and a student reading it would type it wrong): 22 characters,
      their 1px spacing, smaller type on a phone. */
-  .ti-code{font-family:"Roboto Mono",Consolas,monospace;font-size:24px;font-weight:600;letter-spacing:1px;padding:10px 12px;border:2px solid #1a73e8;border-radius:8px;background:#fff;box-sizing:content-box;width:calc(22ch + 24px);max-width:calc(100% - 28px)}
+  .ti-code{font-family:"Roboto Mono",Consolas,monospace;font-size:24px;font-weight:600;letter-spacing:1px;padding:10px 12px;border:2px solid #1A2621;border-radius:8px;background:#fff;box-sizing:content-box;width:calc(22ch + 24px);max-width:calc(100% - 28px)}
   @media (max-width:480px){.ti-code{font-size:16px;letter-spacing:0}}
   .ti-copy{font-size:15px;min-height:44px}
   .ti-msg{font-size:13px;margin-top:8px;line-height:1.45}
   .ti-msg.err{color:#c5221f}
-  .ti-msg.ok{color:#137333}
+  .ti-msg.ok{color:#184A34}
 `;
 
 // The client functions. turnInCardHtml(a) renders from a.turnIn alone; the

@@ -78,10 +78,16 @@ check-in is sprint item 6.1). Its tagline waits on the operator's choice.
 
 ## Left
 
-- **Older accents.** Some component colors are still set inline or per
-  component and keep their old blue or purple: the summary counts, the
-  warm-up card's edge, the extra-credit line, the suggested-score line. All
-  pass contrast; they are off-brand, not inaccessible. One pass per surface.
+- **Older accents: done the same day.** Every component color in both
+  dashboards' own files moved to the palette by meaning: blue actions and
+  links to Deep Canopy; done to Jade; a human checkpoint (waiting for the
+  teacher, a student's revision, extra credit) to Ochre; a student's turn or a
+  machine's (in progress, queued, not met, checked but not passing) to a
+  neutral Parchment or Weathered Loam; red kept for errors, which the brand
+  has no color for. Ochre is never text and never behind white text
+  (`cas-theme.test.js` fails on either, and on any old accent coming back).
+  Outside the dashboards, the student doc header (63), the agenda deck (67)
+  and My Context keep their colors for now.
 - **What a machine can't judge.** A pass with a screen reader (NVDA or
   VoiceOver: the order things are read, what a live region announces) and
   with text spacing raised (1.4.12) is the operator's, once, on the live

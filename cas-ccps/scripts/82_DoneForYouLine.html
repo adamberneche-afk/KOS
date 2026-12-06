@@ -12,7 +12,7 @@ function renderDoneForYou(d) {
   const when = d.week === "this" ? "this week" : d.week === "last" ? "last week" : "the week of " + d.week;
   const line = document.createElement("p");
   line.id = "done-for-you";
-  line.style.cssText = "margin:0;padding:8px 24px;background:#e8f5e9;border-bottom:1px solid #c8e6c9;font-size:13px;color:#1b5e20";
+  line.style.cssText = "margin:0;padding:8px 24px;background:#e8f5e9;border-bottom:1px solid #c8e6c9;font-size:13px;color:#184A34";
   line.textContent = "✓ Done for you " + when + ": " + parts.join(", ") + ".";
   const before = document.getElementById("fragile-card") || document.getElementById("main");
   if (before && before.parentNode) before.parentNode.insertBefore(line, before);

@@ -34,7 +34,7 @@ document.addEventListener("click", function (ev) {
   const msg = document.getElementById("pr-msg-lw");
   if (!el || !msg) return;
   _prCopy(el, function (ok) {
-    msg.style.color = ok ? "#188038" : "#b06000";
+    msg.style.color = ok ? "#184A34" : "#7A460E";
     if (!ok) { msg.textContent = "Couldn't copy here. The text is selected: press Ctrl+C (⌘C on a Mac)."; return; }
     if (what === "subject") { msg.textContent = "Subject copied."; return; }
     msg.textContent = "Last week's report copied.";

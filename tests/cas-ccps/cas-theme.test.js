@@ -47,3 +47,23 @@ test('both dashboards carry the theme after their own CSS, with the emblem in th
     assert.match(html, /family=Fraunces/, key + ': the fonts');
   }
 });
+
+// The dashboards' own files, after the brand pass (2026-12-05): no Google
+// blue, green, teal, orange or purple left; red stays for errors (the brand
+// has none). Ochre is never text, nor behind white text.
+const SURFACES = ['07_TeacherDashboardPage.html', '13_StudentDashboardPage.html', '13_StudentDashboard.js', '71b_TurnInStudent.js',
+  '56b_LessonPacingControls.html', '81_FragileConceptsCard.html', '82_DoneForYouLine.html', '83b_FamilyContactPanel.html',
+  '84b_ClassMapPanel.html', '85b_HomeLanguagePanel.html', '36c_LastWeekReportCard.html'];
+const OLD = /#(1a73e8|1557b0|1967d2|c6dafc|e8f0fe|7627bb|9334e6|f3e8fd|d7c1f5|137333|1e8e3e|0b5f2e|0d652d|188038|1b5e20|e6f4ea|b7e1c4|00695c|00796b|e0f2f1|9c5000|b45f06|e37400|b06000|fef3e2|fef7e0|fff8e1|f9dc8f|f2d27a)\b/i;
+
+test('the dashboards use the brand palette: no old accent left, Ochre never text', () => {
+  const fs = require('fs');
+  for (const f of SURFACES) {
+    const src = fs.readFileSync(path.join(ROOT, 'cas-ccps', 'scripts', f), 'utf8');
+    const old = OLD.exec(src);
+    assert.equal(old, null, f + ' still uses ' + (old && old[0]));
+    assert.ok(!/(^|[;{"'\s])color\s*:\s*#E08E36/i.test(src), f + ': Ochre as text');
+    assert.ok(!/style\.color\s*=\s*"#E08E36"/i.test(src), f + ': Ochre as message text');
+    assert.ok(!/#E08E36;\s*color\s*:\s*(white|#fff\b)/i.test(src), f + ': white text on Ochre (2.6:1)');
+  }
+});

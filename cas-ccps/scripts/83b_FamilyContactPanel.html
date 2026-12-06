@@ -21,7 +21,7 @@ function contactLogHtml(data) {
     '<label for="fcl-note" style="font-size:12.5px;display:block;margin-top:6px">What was said</label>' +
     '<textarea id="fcl-note" rows="3" maxlength="2000" style="width:100%;box-sizing:border-box" oninput="fclDraft(this)">' + v("fcl-note", "") + '</textarea>' +
     '<button type="button" class="btn" id="fcl-save" onclick="saveFamilyContact()">Log this contact</button>' +
-    '<span id="fcl-msg" role="status" aria-live="polite" style="font-size:12.5px;margin-left:8px;color:#188038">' + esc(_fcl.msg || "") + '</span>';
+    '<span id="fcl-msg" role="status" aria-live="polite" style="font-size:12.5px;margin-left:8px;color:#184A34">' + esc(_fcl.msg || "") + '</span>';
   const list = d.contacts || [];
   h += list.length
     ? '<ul style="font-size:13px;padding-left:18px">' + list.map(function (c) {

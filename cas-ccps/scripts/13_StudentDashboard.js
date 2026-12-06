@@ -2582,8 +2582,8 @@ const DASH_TOUR_CSS = `
   #tour-card .tour-actions{display:flex;align-items:center;gap:8px;margin-top:6px}
   #tour-card .tour-actions .tour-gap{flex:1}
   #tour-card button{min-height:36px;padding:6px 14px;border-radius:6px;font-size:14px;font-family:inherit;cursor:pointer}
-  #tour-card .tour-next{background:#0b5f2e;color:#fff;border:0}
-  #tour-card .tour-back,#tour-card .tour-skip{background:#fff;color:#1967d2;border:1px solid #dadce0}
+  #tour-card .tour-next{background:#2E7D5B;color:#fff;border:0}
+  #tour-card .tour-back,#tour-card .tour-skip{background:#fff;color:#1A2621;border:1px solid #dadce0}
   #tour-card .tour-skip{border:0;padding:6px 4px}
   #tour-card svg{display:block;width:100%;height:auto;margin:4px 0 10px}
 `;
@@ -2607,10 +2607,10 @@ var TOUR_DOC_ART = '<svg viewBox="0 0 320 170" role="img" aria-label="A Google D
   '<rect x="1" y="1" width="318" height="30" rx="8" fill="#fff" stroke="#dadce0"/>' +
   '<rect x="10" y="9" width="14" height="14" rx="2" fill="#4285f4"/>' +
   '<text x="30" y="20" font-size="10" fill="#5f6368">Your assignment</text>' +
-  '<rect x="246" y="6" width="66" height="20" rx="10" fill="#fef7e0" stroke="#f9ab00" stroke-width="2"/>' +
+  '<rect x="246" y="6" width="66" height="20" rx="10" fill="#FDF3E7" stroke="#f9ab00" stroke-width="2"/>' +
   '<text x="279" y="20" font-size="10" text-anchor="middle" fill="#202124">💬 Comments</text>' +
-  '<rect x="8" y="38" width="80" height="124" rx="4" fill="#e8f0fe" stroke="#1a73e8" stroke-width="2"/>' +
-  '<text x="14" y="52" font-size="9" font-weight="bold" fill="#1967d2">Outline</text>' +
+  '<rect x="8" y="38" width="80" height="124" rx="4" fill="#ECE8DD" stroke="#1A2621" stroke-width="2"/>' +
+  '<text x="14" y="52" font-size="9" font-weight="bold" fill="#1A2621">Outline</text>' +
   '<text x="14" y="68" font-size="9" fill="#202124">The assignment</text>' +
   '<text x="14" y="82" font-size="9" fill="#202124">Your response</text>' +
   '<rect x="100" y="38" width="210" height="124" rx="4" fill="#fff" stroke="#dadce0"/>' +
@@ -2626,7 +2626,7 @@ var TOUR_CANVAS_ART = '<svg viewBox="0 0 320 150" role="img" aria-label="The cod
   '<rect x="10" y="30" width="122" height="22" rx="4" fill="#f1f3f4" stroke="#dadce0"/>' +
   '<text x="16" y="45" font-size="8.5" fill="#202124" font-family="monospace">CAS-8175-L03-7KQ3-M9TX</text>' +
   '<rect x="10" y="60" width="44" height="20" rx="4" fill="#fff" stroke="#f9ab00" stroke-width="2"/>' +
-  '<text x="32" y="74" font-size="10" text-anchor="middle" fill="#1967d2">Copy</text>' +
+  '<text x="32" y="74" font-size="10" text-anchor="middle" fill="#1A2621">Copy</text>' +
   '<text x="10" y="102" font-size="9" fill="#5f6368">On your dashboard,</text>' +
   '<text x="10" y="114" font-size="9" fill="#5f6368">on the card</text>' +
   '<path d="M146 75 L172 75" stroke="#f9ab00" stroke-width="4"/><path d="M170 66 L182 75 L170 84 Z" fill="#f9ab00"/>' +
@@ -2637,7 +2637,7 @@ var TOUR_CANVAS_ART = '<svg viewBox="0 0 320 150" role="img" aria-label="The cod
   '<text x="194" y="50" font-size="8.5" fill="#5f6368">Text Entry</text>' +
   '<rect x="194" y="56" width="117" height="40" rx="3" fill="#fff" stroke="#f9ab00" stroke-width="2"/>' +
   '<text x="199" y="72" font-size="7.5" fill="#202124" font-family="monospace">CAS-8175-L03-7KQ3-M9TX</text>' +
-  '<rect x="252" y="106" width="58" height="20" rx="4" fill="#0b5f2e"/>' +
+  '<rect x="252" y="106" width="58" height="20" rx="4" fill="#2E7D5B"/>' +
   '<text x="281" y="120" font-size="9" text-anchor="middle" fill="#fff">Submit</text></svg>';
 
 // Whether any card's work is a Slides deck.
