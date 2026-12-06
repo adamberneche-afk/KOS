@@ -29,6 +29,7 @@ debt rules; this file doesn't repeat them.
 - **SMPs live in `SMP_REGISTER`** (BRAIN_TRUST_INDEX) and `01.3_SMP_PROPOSALS`, never in the repo ([`SMP_PROCESS.md`](./SMP_PROCESS.md)). Cite an SMP by its register number; a session never numbers one. SMP-018 limits what the KOS Project may write, and a change to that list needs its own SMP. (10-12)
 - **A design's numbers are a starting point.** The Resilience design's sizes and counts were stale (a "603-line" function was 35; "35" position reads were 8). Measure, then build, and record the difference in the sprint row. (12-05)
 - **A value that may be a secret is fingerprinted**, never stored or logged: 88's change log keeps the first 12 hex characters of a SHA-256. Brand colors come from 00i's `CAS_BRAND`, and Ochre is never text (`cas-theme.test.js`). (12-06)
+- **A harness is graded against a key it never sees** (kos-personal 34, 35), never by its own report; Gemini's upload scan refuses skills by wording, so a skill is written plainly and a refused one is reworded in the repo, never in Gemini. (12-06)
 
 ## Deploying
 
