@@ -163,7 +163,7 @@ test('a set-up Ledger: every checklist line is OK, and no value of an ID, addres
     [['FIXTURE', 'EVALUATED', 'ok'], ['STAGING!5', 'EVALUATED', 'feedback']]);
   addTab(env, 'WarmUpFlowReturn', ['Timestamp', 'Flow', 'QueueID'], [['t', 3, 'q1'], ['t', 4, 'q2']]);
   addTab(env, 'Preflight', ['Check', 'Status', 'Detail'], [['Last run', 'now', ''], ['Tab: Ledger', 'OK', '']]);
-  ['runLedgerCycle', 'runLessonRollout', 'runMorningCheck', 'updateAllStudentProfiles', 'runWarmUpEvaluation', 'buildWarmUpQueues',
+  ['runLedgerCycle', 'runLessonRollout', 'runMorningCheck', 'runAfternoonNotice', 'updateAllStudentProfiles', 'runWarmUpEvaluation', 'buildWarmUpQueues',
     'buildUpcomingLessons', 'runWeeklyStudentAggregation_', 'runWeeklySCRSuggestionUpdate_', 'syncArtifactCompetencies',
     'reportDeployVersion', 'autoHealthAlert']
     .forEach((fn) => sb.ScriptApp.newTrigger(fn).timeBased().create());

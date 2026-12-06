@@ -2,8 +2,9 @@
 // FILE: 86_MorningCheck.js
 // BOUND TO: Central Ledger spreadsheet (cas-ccps:central-ledger)
 // TRIGGERS: runMorningCheck, daily at about 6:15 a.m. (installMorningCheckTrigger()); it does nothing on a day that isn't a school day.
+//           86b's 3:45 notice uses casNotice_ below.
 //
-// PURPOSE: The last chance before class. On a school day it makes today's agenda slide if the 9 p.m. rollout didn't, builds today's warm-ups if the 3:30 run missed any, gives every warm-up still waiting on Studio the teacher's anchor question, and tells the operator's phone when it had to act or couldn't.
+// PURPOSE: The last chance before class. On a school day it makes today's agenda slide if the 9 p.m. rollout didn't, builds today's warm-ups if the 3:30 run missed any, gives every warm-up still waiting on Studio the teacher's anchor question, and sends the morning's scheduled notice.
 //
 // WHAT IT DOES, IN ORDER
 //   1. The agenda (67): today's slide is in AgendaDecks, or today is not a
@@ -17,11 +18,16 @@
 //      later finds the row DELIVERED and is set aside as a duplicate.
 //   3. The signal writer (34b): its last write over an hour old (or none) is
 //      a line too, since a stopped writer also stops the overnight email.
-//   4. The alert: when 1, 2 or 3 found something, one push through ntfy (the
-//      app the family sentinel already uses; its own topic, Script Property
-//      CAS_ALERT_NTFY_TOPIC, from makeCasAlertTopic()), and an email to the
-//      admin when there is no topic or the push fails. A quiet morning sends
-//      nothing; the run is stamped in CAS_MORNING_CHECK_LAST either way.
+//   4. The notice: every school day, one push through ntfy at normal
+//      priority (its own topic, Script Property CAS_ALERT_NTFY_TOPIC, from
+//      makeCasAlertTopic()) and the same text by email: what 1–3 did, or
+//      "all clear", and the overnight check's count (34c). The run is
+//      stamped in CAS_MORNING_CHECK_LAST.
+//
+// SCHEDULED, NEVER URGENT (the operator, 12-06): a problem with the system
+// waits for a scheduled notice (this one, or 86b's at 3:45) and never
+// interrupts. The loud channel is for a student who may be in danger only:
+// the Family Mail Sentinel's safety push (60), on its own topic.
 //
 // DATA BOUNDARY: the push and the email carry dates and counts only: no
 // student, course name, queue ID or file. ntfy is a public service, so the
@@ -33,7 +39,7 @@ const MC_HOUR = 6, MC_MINUTE = 15;
 const MC_LAST_KEY = "CAS_MORNING_CHECK_LAST";
 const MC_TOPIC_KEY = "CAS_ALERT_NTFY_TOPIC";
 const MC_NTFY_SERVER = "https://ntfy.sh";
-const MC_ALERT_TITLE = "KOS morning check";
+const MC_ALERT_TITLE = "CAS morning notice";
 const MC_NO_RETURN_REASON = "no warm-up from Studio by the 6:15 morning check";
 // Each anchor makes a doc; the rest are left for 41's own fallback, and said.
 const MC_TIME_BUDGET_MS = 4 * 60 * 1000;
@@ -46,7 +52,7 @@ function runMorningCheck() {
   PropertiesService.getScriptProperties().setProperty(MC_LAST_KEY, JSON.stringify({
     at: now.toISOString(), lines: result.lines,
   }));
-  if (result.lines.length) morningCheckAlert_(result);
+  morningCheckAlert_(result, _mcOvernightLine_(now));
   return result;
 }
 
@@ -139,30 +145,47 @@ function _mcWarmUps_(ss, cfg, now, day) {
   return out;
 }
 
-// One push (ntfy), or an email when there's no topic or the push failed.
-function morningCheckAlert_(result) {
+// The morning notice: what the check did, or all clear, then the overnight line.
+function morningCheckAlert_(result, overnight) {
   const tz = Session.getScriptTimeZone();
   const p = result.day.split("-").map(Number);
   const label = Utilities.formatDate(new Date(p[0], p[1] - 1, p[2]), tz, "EEE MM-dd");
-  const text = label + ": " + result.lines.join(" ");
+  const text = label + ": " + (result.lines.length ? result.lines.join(" ") : "All clear this morning.") +
+    (overnight ? " " + overnight : "");
+  return casNotice_(MC_ALERT_TITLE, label, text);
+}
+
+// The overnight check's count (34c), for the morning notice; "" if it can't run.
+function _mcOvernightLine_(now) {
+  try {
+    const n = overnightHealth_(now).problems.length;
+    return n ? "Overnight check: " + n + " problem" + (n === 1 ? "" : "s") + " (the 5 a.m. email and KOS_CAS_SIGNAL list them)."
+      : "Overnight check: all clear.";
+  } catch (e) {
+    return "Overnight check: unavailable (" + e.message + ").";
+  }
+}
+
+// A scheduled notice: one push at normal priority, and the same text by
+// email (the record, and the way through when the push fails).
+function casNotice_(title, label, text) {
   const topic = PropertiesService.getScriptProperties().getProperty(MC_TOPIC_KEY);
-  const pushed = topic ? casAlertPush_(topic, text) : { ok: false, error: "no " + MC_TOPIC_KEY };
-  if (pushed.ok) return pushed;
+  const pushed = topic ? casAlertPush_(topic, text, title) : { ok: false, error: "no " + MC_TOPIC_KEY };
   const cfg = getConfig_();
   const to = cfg.adminNotifyEmail || cfg.teacherEmail;
   if (to) {
-    MailApp.sendEmail(casMail_(to, MC_ALERT_TITLE + " — " + label, text +
-      "\n\n(Emailed because the phone push didn't go: " + pushed.error + ". Run makeCasAlertTopic() for pushes.)"));
+    MailApp.sendEmail(casMail_(to, title + " — " + label, text + (pushed.ok ? "" :
+      "\n\n(The phone push didn't go: " + pushed.error + ". Run makeCasAlertTopic() for pushes.)")));
   }
   return pushed;
 }
 
 // One POST to ntfy. Returns { ok } or { ok:false, error }.
-function casAlertPush_(topic, text) {
+function casAlertPush_(topic, text, title) {
   try {
     const res = UrlFetchApp.fetch(MC_NTFY_SERVER + "/" + encodeURIComponent(topic), {
       method: "post", payload: text, muteHttpExceptions: true,
-      headers: { Title: MC_ALERT_TITLE, Priority: "high", Tags: "school" },
+      headers: { Title: title || MC_ALERT_TITLE, Priority: "default", Tags: "school" },
     });
     const code = res.getResponseCode();
     return code >= 200 && code < 300 ? { ok: true } : { ok: false, error: "ntfy answered " + code };

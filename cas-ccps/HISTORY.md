@@ -3060,3 +3060,18 @@ than the same work as written. The probe rows share the drift probe's
 for a threshold that pauses auto-delivery; nothing holds delivery today, so
 the threshold only adds an overnight line until the operator sets it and
 decides what a pause should hold.
+
+## Scheduled notices, and one urgent channel (2026-12-06)
+
+The operator wanted a channel that reaches them anywhere, and then drew
+the line: the only alert loud enough to interrupt is a student who may be
+in danger, tied to their duties as a mandatory reporter. That channel
+already existed for family mail (60's safety push, its own ntfy topic, at
+the top priority, a count and nothing else). Everything about the system
+moved to two scheduled notices on school days, ntfy at normal priority and
+the same text by email: the morning check at 6:15 now always sends one
+(what it did, or all clear, and the overnight count), and `86b` adds 3:45
+(Flow 2 today, warm-ups answered, the Ledger's trigger time, open
+problems). Free, as the operator asked, until there is funding for a text
+with Emergency Bypass. 7.3's row records the alert a student's work would
+raise: the safety topic only, on the family push's model.
