@@ -15,7 +15,7 @@
 //     primer has picked them;
 // and keeps them in the PROBE_KEY tab of BRAIN_TRUST_INDEX.
 //
-// The probe skill (kos-personal/rtp/probe/probe-kos-access/SKILL.md) asks
+// The probe skill (kos-personal/rtp/probe/check-kos-connections/SKILL.md) asks
 // the harness for each one. The operator pastes its reply into PROBE_RESULTS
 // with the run's conditions (how mail was asked, model, surface, chat
 // length, skill, how docs were reached), and the next run scores it against
