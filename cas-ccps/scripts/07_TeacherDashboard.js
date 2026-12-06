@@ -649,8 +649,7 @@ function getDashboardData(termFilter) {
 // the Ledger, STAGING_PIPELINE, ReviewQueue, TurnInChecks and the last
 // TD_EVAL_TAIL rows of EvaluationLog (and Flow2Duplicates' last TD_DUP_TAIL
 // rows, when the tab exists); the page asks once a minute while it
-// is in view. Owner-guarded (_isAuthorizedTeacher_); logs nothing about
-// students.
+// is in view. Owner-guarded (_isAuthorizedTeacher_); logs nothing about students.
 const TD_WAIT_OVER_MIN = 10;
 const TD_SILENT_MIN = 10;
 const TD_EVAL_TAIL = 200;
@@ -2498,6 +2497,7 @@ function buildDashboardHtml_(cfg) {
             ? '<a id="demo-student-btn" role="menuitem" tabindex="-1" href="' + demoUrl + '" target="_blank" rel="noopener" title="The Student Dashboard with a made-up student, on your lessons. Nothing is saved."><span aria-hidden="true">👁</span> View as a student</a>'
             : '<button id="demo-student-btn" type="button" role="menuitem" tabindex="-1" onclick="alert(\'The Student Dashboard URL is not set. Set STUDENT_DASHBOARD_URL (a _CONFIG row in the Central Ledger), then reload.\')"><span aria-hidden="true">👁</span> View as a student</button>',
     CLIENT_ESC_JS: CLIENT_ESC_JS,
+    CAS_THEME_HTML: CAS_THEME_HTML,
     CLIENT_SAFE_DOC_URL_JS: CLIENT_SAFE_DOC_URL_JS,
     CLIENT_WORDS_JS: CLIENT_WORDS_JS,
     warmUpPointsPanel: warmUpPointsPanelHtml_(),

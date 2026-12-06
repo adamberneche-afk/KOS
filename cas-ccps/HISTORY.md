@@ -2974,3 +2974,17 @@ whose bell differs from 00's are proposed, a subject that is only a day is
 not posted, and no proposal repeats a day's existing bell. The filter is
 narrowed to those two emails; other announcements are labelled by hand.
 
+## The CAS brand and the accessibility audit, 2026-12-05
+
+The operator approved the brand package's visual identity (the Keyhole
+Trellis Shield, Fraunces, Plus Jakarta Sans and JetBrains Mono, the Grounded
+Solarpunk palette), not its claims or tagline, and asked for sprint 8.1's
+accessibility audit with it applied. `00i_CasTheme.js` layers the brand over
+both dashboards after their own CSS. The audit (`tools/cas-ccps/a11y-audit.js`,
+`meta/AUDIT_ACCESSIBILITY_2026-12.md`) found the dashboards close already: the
+term filter's contrast (4.05:1) and a status chip pushing the page sideways at
+320 px, both fixed by the theme. It also found the package's own contrast
+claims wrong: Heliotrope Ochre on the canvas is 2.36:1, not 4.5, so Ochre is
+used only as a fill behind dark text or a wash. After the theme every check is
+at zero, held by a test.
+

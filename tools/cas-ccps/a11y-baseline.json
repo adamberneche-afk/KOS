@@ -1,0 +1,10 @@
+{
+  "_comment": "The dashboards' accessibility counts (tools/cas-ccps/a11y-audit.js, on the fixture class and the demo student). A ratchet: tests/cas-ccps/dashboard-a11y.test.js fails when a count rises above this; every count is 0 since the brand theme (2026-12-05), so any new failure fails. axe is checked only where axe-core is installed.",
+  "pages": {
+    "teacher": { "axe": 0, "noFocus": 0, "faintFocus": 0, "zoom200Px": 0, "reflow320Px": 0 },
+    "student-assignments": { "axe": 0, "noFocus": 0, "faintFocus": 0, "zoom200Px": 0, "reflow320Px": 0 },
+    "student-competencies": { "axe": 0, "noFocus": 0, "faintFocus": 0, "zoom200Px": 0, "reflow320Px": 0 },
+    "student-warmups": { "axe": 0, "noFocus": 0, "faintFocus": 0, "zoom200Px": 0, "reflow320Px": 0 },
+    "student-context": { "axe": 0, "noFocus": 0, "faintFocus": 0, "zoom200Px": 0, "reflow320Px": 0 }
+  }
+}

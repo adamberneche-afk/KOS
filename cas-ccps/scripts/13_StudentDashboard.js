@@ -32,8 +32,7 @@ function doGet(e) {
 // who deployed it, and under the per-teacher install each teacher reaches
 // only their own), or the TEACHER_EMAIL set on this project, never from the
 // shared _CONFIG tab (00's SHARED_CONFIG_KEYS leaves it out). Anyone else
-// asking for ?demo=1 gets their own page, and getDemoDashboardData refuses
-// them.
+// asking for ?demo=1 gets their own page, and getDemoDashboardData refuses them.
 //
 // Isolation: the demo page makes one server call, getDemoDashboardData,
 // which opens no spreadsheet, doc or file (the check reads the session and
@@ -2795,6 +2794,7 @@ function buildStudentDashboardHtml_(opts) {
   return renderPageTemplate_("13_StudentDashboardPage", {
     TURN_IN_CLIENT_CSS: TURN_IN_CLIENT_CSS,
     DASH_TOUR_CSS: DASH_TOUR_CSS,
+    CAS_THEME_HTML: CAS_THEME_HTML,
     canvasUrl: canvasUrl,
     demoBanner: demo ? '<div class="demo-banner" id="demo-banner" role="note">Demo: a made-up student. Nothing here is saved.</div>' : '',
     REFLECTION_MIN_WORDS: REFLECTION_MIN_WORDS,
