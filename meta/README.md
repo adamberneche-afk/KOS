@@ -130,7 +130,9 @@ or `archive/INDEX.md`); 4.4 of `AUDIT_STRUCTURE_2026-11-20.md` filed the last ba
 - **`design/`** — designs and test plans behind sprint items: Loud Checks
   (A–D) and Resilience, Polish and Discovery (O, R, S, P, H, U, X), drafted
   2026-11-24 and filed 12-05; [`SPRINTS_2027-01.md`](./SPRINTS_2027-01.md)
-  schedules them and wins where they differ.
+  schedules them and wins where they differ. Also the RTP on any LLM
+  (`RTP_ANY_HARNESS_DESIGN.md`, 12-05, for review): one core, generated
+  Claude, Gemini and generic harnesses, sessions catalogued by harness.
 - **`ecosystem/`** — the ecosystem map: `Ecosystem.json` (the source) and the
   generated `ECOSYSTEM.md`. KOS is the whole repo; RTP (`kos-personal/`), CAS and
   LeaderHub are its three systems; what connects them (two interfaces, each with
