@@ -569,10 +569,11 @@ function agendaSlideSpec_(d) {
 
   // Header: the lesson, the course and the day.
   rect(0, 0, AG_W, 66, AG_CANOPY);
+  el.push({ kind: "image", x: 18, y: 11, w: 40, h: 44, png: CAS_EMBLEM_PNG });
   const title = (d.lessonNo ? d.lessonNo + " · " : "") + d.unitName;
-  const tSize = _agFitSize_([title], 520, 38, 22, 15);
-  text(18, 4, 520, 38, [[run(_agClip_([title], tSize, 520, 38)[0] || title, tSize, { bold: true, color: "#ffffff" })]], { valign: "middle" });
-  text(18, 34, 520, 30, [[run(d.courseName + "  ·  " + d.dateLabel, 12, { color: "#ECE8DD" })]], { valign: "middle" });
+  const tSize = _agFitSize_([title], 474, 38, 22, 15);
+  text(64, 4, 474, 38, [[run(_agClip_([title], tSize, 474, 38)[0] || title, tSize, { bold: true, color: "#ffffff" })]], { valign: "middle" });
+  text(64, 34, 474, 30, [[run(d.courseName + "  ·  " + d.dateLabel, 12, { color: "#ECE8DD" })]], { valign: "middle" });
   const dayOf = d.day && d.day.of ? "Day " + d.day.n + " of " + d.day.of : d.day ? "Day " + d.day.n : "";
   const dayLine = d.lastDay ? (dayOf ? dayOf + " · " : "") + "last day" : dayOf;
   text(540, 4, 162, 34, [[run(d.scheduleLabel, 15, { bold: true, color: "#ffffff" })]], { align: "right", valign: "middle" });
@@ -684,7 +685,8 @@ function _agSpecMany_(d) {
   const run = function (t, size, more) { return Object.assign({ t: t, size: size, color: AG_INK }, more || {}); };
 
   rect(0, 0, AG_W, 50, AG_CANOPY);
-  text(18, 4, 470, 42, [[run(d.dateLabel, 21, { bold: true, color: "#ffffff" })]], { valign: "middle" });
+  el.push({ kind: "image", x: 18, y: 8, w: 31, h: 34, png: CAS_EMBLEM_PNG });
+  text(56, 4, 432, 42, [[run(d.dateLabel, 21, { bold: true, color: "#ffffff" })]], { valign: "middle" });
   text(490, 4, 212, 42, [[run(d.scheduleLabel, 16, { bold: true, color: "#ffffff" })]], { align: "right", valign: "middle" });
 
   const R = { x: 528, w: 174 };
@@ -785,10 +787,14 @@ function _agFolder_(cfg) {
   return it.hasNext() ? it.next() : parent.createFolder(AGENDA_FOLDER);
 }
 
-// Draws a spec on a blank slide: rectangles, then text boxes with each run
+// Draws a spec on a blank slide: the emblem, rectangles, then text boxes with each run
 // styled. Autofit is turned off so the sizes chosen above hold.
 function _agDraw_(slide, spec) {
   spec.elements.forEach(function (e) {
+    if (e.kind === "image") { // the emblem (00j); decorative, so it carries no alt text
+      slide.insertImage(Utilities.newBlob(Utilities.base64Decode(e.png.base64), "image/png", "cas-emblem.png"), e.x, e.y, e.w, e.h);
+      return;
+    }
     if (e.kind === "rect") {
       const r = slide.insertShape(SlidesApp.ShapeType.RECTANGLE, e.x, e.y, e.w, e.h);
       r.getFill().setSolidFill(e.fill);

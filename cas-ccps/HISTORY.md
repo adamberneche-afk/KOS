@@ -3000,3 +3000,9 @@ the agenda deck (a Deep Canopy band, Parchment panels, Alabaster rows; its
 band constant renamed AG_CANOPY). The agenda keeps Arial, since its
 text-fitting is measured in it.
 
+The agenda's band then took the emblem, as a PNG: Slides places an image
+from a blob and takes no SVG, so `tools/cas-ccps/build-emblem-png.js` draws
+00i's SVG in Chromium and writes `00j_CasEmblemData.js`; a test fails when the
+SVG changes and the PNG wasn't redrawn. The title moved right to make room,
+and its text still fits on both layouts.
+

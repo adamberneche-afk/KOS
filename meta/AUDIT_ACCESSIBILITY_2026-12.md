@@ -91,8 +91,9 @@ check-in is sprint item 6.1). Its tagline waits on the operator's choice.
   revision; the agenda deck has a Deep Canopy band, Parchment panels and
   Alabaster rows. Two things stay as they were, on purpose: the agenda and
   the doc header keep Arial and the doc's font (the slide's text-fitting is
-  measured in Arial, and a doc students write in keeps their font), and the
-  emblem is on the web pages only (Slides takes no SVG).
+  measured in Arial, and a doc students write in keeps their font). The
+  agenda's band carries the emblem as a PNG (`00j`, drawn from 00i's SVG by
+  `tools/cas-ccps/build-emblem-png.js`), since Slides takes no SVG.
 - **What a machine can't judge.** A pass with a screen reader (NVDA or
   VoiceOver: the order things are read, what a live region announces) and
   with text spacing raised (1.4.12) is the operator's, once, on the live
