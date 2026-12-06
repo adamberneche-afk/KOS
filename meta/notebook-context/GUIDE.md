@@ -16,14 +16,16 @@ KOS is one teacher's monorepo of three separate Google Apps Script
 systems, built and run by that teacher (the "operator", Adam Berneche, a
 CTE business and marketing teacher at Clover Hill High School,
 Chesterfield County Public Schools, Virginia).
-None of them needs an outside server or a paid AI vendor: each runs inside
-Google Workspace, and AI calls go through Workspace's own Gemini (Studio
-Flows). The three systems are kept apart on purpose:
+Each runs on Google Apps Script in the district's Google Workspace. CAS's
+AI calls go through Workspace's own Gemini (Studio Flows); RTP's thinking
+partner is a Claude Project (a Gemini harness is on trial), which reads
+CAS only as a counts-only summary. The three systems are kept apart on
+purpose:
 
 | System | What it is | Who uses it |
 |---|---|---|
-| `kos-personal/`, the Knowledge Operating System | A personal pipeline that turns the operator's AI working sessions into structured knowledge: decisions, action items, a values profile, and a daily primer | The operator alone |
-| `cas-ccps/`, the Classroom Agency System | A FERPA-scoped classroom platform for two marketing courses (8175 and 8177): AI feedback on student drafts before they turn in on Canvas, personalized daily warm-ups, lesson framing, and competency tracking | Students, the teacher, and (in time) other teachers |
+| `kos-personal/`, RTP (the Recursive Thought Partner; KOS is the whole repo) | A personal pipeline that turns the operator's AI working sessions into structured knowledge: decisions, action items, a values profile, and a daily primer | The operator alone |
+| `cas-ccps/`, the Classroom Agency System | A classroom platform for the marketing courses (8175, 8177 and 8110), its student data kept in the district's Google Workspace: AI feedback on student drafts before they turn in on Canvas, personalized daily warm-ups, lesson framing, and competency tracking | Students, the teacher, and (in time) other teachers |
 | `leader-hub/`, LeaderHub | A command center for the operator's other roles: DECA advisor, field trips, the school store and work-based learning, esports | The operator alone |
 
 ## The North Star, system by system
@@ -33,10 +35,12 @@ one idea: **automation should clear the way for human attention, never
 replace human judgment.**
 
 - **kos-personal:** "We automate the machine so we can be free to be
-  human." The white paper frames KOS as a "cognitive harness designed to
-  protect human presence from digital extraction", shifting the goal "from
-  efficiency of output to density of insight". It runs on infrastructure
-  the operator already owns (it calls this "zero-server sovereignty"). A
+  human." The white paper (written when RTP was called KOS) frames it as a
+  "cognitive harness designed to protect human presence from digital
+  extraction", shifting the goal "from efficiency of output to density of
+  insight". It runs on infrastructure the operator already has; the white
+  paper's "zero-server sovereignty" is a retired claim (Apps Script runs on
+  Google's servers). A
   six-persona Council challenges the operator instead of agreeing.
   (`KOS_CONTEXT_NORTH_STAR`, `kos-personal/KOS_WHITE_PAPER.md`.)
 - **cas-ccps:** "Automate the prerequisite. Protect the human moment.

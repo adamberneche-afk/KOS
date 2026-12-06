@@ -100,3 +100,6 @@ Each has files that support it and a proof the test re-checks.
 | 5-node SCR Mastery Scale | fail | The real SCR ratings are 2, 3 and 4; SCR is the state's record. | Teacher-confirmed ratings with evidence. |
 | never a vendor's training set | fail | Unconfirmed until the district replies. | State it only in the district's words. |
 | FERPA-scoped (as a label) | review | The district has not made that statement; the data map documents the data flows. | Describe the documented data flows. |
+| no student data leaves the school | fail | Student work is processed by Google's services, off the school's premises; the claim the deployment supports is narrower (5.6, 2026-12-05). | Processed only by Google services under the district's agreement. |
+| students now submit 2–3 drafts | fail | No measurement behind it; the baseline (5.3) and logged outcomes will say (5.6). | Report drafts per student from the baseline and logged outcomes. |
+| grading burden eliminated | fail | The teacher still reviews AI feedback and decides every score (5.6). | Feedback from an AI, decided by the teacher. |
