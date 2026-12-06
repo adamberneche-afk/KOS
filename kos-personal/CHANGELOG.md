@@ -6,6 +6,21 @@ This file holds the current plan of record's era; `node tools/archive/search.js 
 searches the archived ones entry by entry.
 <!-- /archive:pointer -->
 
+### The lifespan lab (2026-12-06)
+
+The design's open question on working memory, and the kit's long-chat
+test: at what turn does a chat stop holding what it was told at the start?
+The operator brought four Gemini skills for it (12-06); they grade from the
+chat's own report, which a failing chat gets wrong too, and one writes Gmail
+drafts. `35_LifespanLab.gs` keeps their four modes (CANARY, COLLISION,
+RULES, RELAY) and their zones, but Apps Script picks each run's values and
+keeps them in LIFESPAN_KEY: the operator pastes the opening into a chat,
+sends the commands the log lists (CANARY's updates come from the log, so the
+chat can't see them early) and pastes each reply into LIFESPAN_RESULTS.
+`reportLifespan()` grades every new row against the key and writes the run's
+card: the first turn off green, the first red, the pass ratio and the main
+failure. No skill, no writes from the chat, no student data.
+
 ### The rejection reaches the retry, behind a setting (2026-12-05)
 
 CAS SPRINTS_2027-01's B.3 (Loud Checks C2). A bounced row was re-released
