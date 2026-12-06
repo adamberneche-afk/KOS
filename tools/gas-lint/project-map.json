@@ -85,6 +85,8 @@
       "cas-ccps/scripts/39b_Flow2Provenance.js",
       "cas-ccps/scripts/39c_ZeroShotAnswers.js",
       "cas-ccps/scripts/39d_ZeroShotFixture.js",
+      "cas-ccps/scripts/39e_ConsistencyProbe.js",
+      "cas-ccps/scripts/39f_ConsistencyCaseData.js",
       "cas-ccps/scripts/40_FlowPrompts.js",
       "cas-ccps/scripts/41_WarmUpFlowBridge.js",
       "cas-ccps/scripts/41d_FlowKeyRepair.js",

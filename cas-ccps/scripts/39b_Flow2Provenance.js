@@ -170,7 +170,7 @@ function removeFlow2DriftProbe() {
 }
 
 function _drIsProbeRow_(row) {
-  return _fiIsDriftProbeRow_(row);
+  return String(row[FI.STAGING_ROW_REF]).trim() === DRIFT_REF;
 }
 
 // Reads the waiting probe(s), records each, clears them, seeds the next.
@@ -197,13 +197,14 @@ function runFlow2DriftProbe() {
 }
 
 // Clears every probe row (trashing its doc); returns [{ row }] with each
-// row's values as they were.
-function _drClearProbes_(sheet) {
+// row's values as they were. `match` picks other probes' rows (39e).
+function _drClearProbes_(sheet, match) {
+  const isProbe = match || _drIsProbeRow_;
   if (sheet.getLastRow() < 2) return [];
   const data = sheet.getDataRange().getValues();
   const out = [];
   for (let i = 1; i < data.length; i++) {
-    if (!_drIsProbeRow_(data[i])) continue;
+    if (!isProbe(data[i])) continue;
     out.push({ row: data[i] });
     sheet.getRange(i + 1, 1, 1, sheet.getLastColumn()).clearContent();
     const id = String(data[i][FI.STUDENT_FILE_ID] || "").trim();
@@ -215,9 +216,9 @@ function _drClearProbes_(sheet) {
 }
 
 // A new probe row: written blank, then READY as its own edit (Studio's
-// starter fires on an edit, 37's note on appended rows).
-function _drSeed_(sheet) {
-  const spec = _drSpec_();
+// starter fires on an edit, 37's note on appended rows). 39e passes its own spec.
+function _drSeed_(sheet, specIn) {
+  const spec = specIn || _drSpec_();
   const made = _fxFlow2FixtureRow_(spec);
   const row = made.row.slice();
   row[FI.STUDENT_EMAIL] = spec.studentEmail;
