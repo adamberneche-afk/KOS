@@ -3075,3 +3075,14 @@ the same text by email: the morning check at 6:15 now always sends one
 problems). Free, as the operator asked, until there is funding for a text
 with Emergency Bypass. 7.3's row records the alert a student's work would
 raise: the safety topic only, on the family push's model.
+
+## Why warm-ups are set aside (41e), 2026-12-06
+
+Flow 3's set-asides rose to 62.5% the week of 11-30, and 69b counts them
+without saying why. Each return already carries its reason in
+WarmUpFlowReturn's Error column (the shape gate's fallback to the
+teacher's anchor, a suspect fabrication, a failed doc). `41e` tallies them
+over the 14 days the tab keeps, per flow, with the jobs answered more than
+once, and counts the morning check's fallbacks (no answer at all) apart.
+It only reads. The top reason decides the fix: the prompt, the shape gate
+or Studio.
