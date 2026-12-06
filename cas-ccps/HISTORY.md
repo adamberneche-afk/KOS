@@ -3017,3 +3017,14 @@ notebook guide (`meta/notebook-context/GUIDE.md`) also lost its retired
 names and claims: RTP for "Knowledge Operating System", no "FERPA-scoped"
 label, and the white paper's "zero-server sovereignty" marked as retired.
 
+## Drafts per student, measured (2026-12-05)
+
+The first claim worth making true (the retired "students now submit 2–3
+drafts", 5.6): measured first. The Measures tab already counted drafts per
+student, but within each week, so a lesson revised across two weeks counted
+as two short ones. `69c` counts each student's lesson whole, from its first
+draft to its last, per course and marking period: the mean, median and most,
+and the share that revised at least once (DraftsPerStudent tab, the editor
+log). A draft is a result the student got, never an error. With the
+baseline (5.3) beside it, the claim can be made in numbers, or not at all.
+
