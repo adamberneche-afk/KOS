@@ -35,6 +35,8 @@ function fakeSlides(sandbox) {
     s.getObjectId = () => s.id;
     s.remove = () => pres.slides.splice(pres.slides.indexOf(s), 1);
     s.insertShape = () => { s.rects++; return { getFill: () => ({ setSolidFill() {} }), getBorder: () => ({ setTransparent() {} }) }; };
+    s.images = [];
+    s.insertImage = (blob, x, y, w, h) => { s.images.push({ type: blob.getContentType(), bytes: blob.getBytes().length, x, y, w, h }); return {}; };
     s.insertTextBox = (text) => {
       const t = textOf(text);
       s.boxes.push(t);
@@ -65,7 +67,7 @@ function fakeSlides(sandbox) {
 
 function load() {
   const env = loadGasFiles([S('00_SharedConfig.js'), S('00c_CentralLedgerShared.js'), S('00d_TeacherDashboardShared.js'), S('00e_StudentDashboardShared.js'), S('22_LessonContextHandler.js'), S('26_CompetencyAlignmentLog.js'),
-    S('23_StudentProfileManager.js'), S('27_LessonFrameGenerator.js'), S('32_CompetencyRubricImporter.js'), S('55b_LessonAssignmentData.js'), S('00g_HeaderMap.js'), S('66_LessonDoc.js'), S('67_AgendaDeck.js'), S('68_LessonParts.js')],
+    S('23_StudentProfileManager.js'), S('27_LessonFrameGenerator.js'), S('32_CompetencyRubricImporter.js'), S('55b_LessonAssignmentData.js'), S('00g_HeaderMap.js'), S('66_LessonDoc.js'), S('00j_CasEmblemData.js'), S('67_AgendaDeck.js'), S('68_LessonParts.js')],
   ['makeOrRefreshLessonDoc_', 'makeAgendaDeck_', 'nextAgendaDay_', 'agendaSlideSpec_', 'agendaMissingDay_', 'getConfig_', '_agAnnouncements_'],
   { Session: { getScriptTimeZone: () => 'America/New_York', getActiveUser: () => ({ getEmail: () => TEACHER }) } });
   const { sandbox } = env;
@@ -351,3 +353,20 @@ test('an older lesson doc: the old warm-up label still reads as the warm-up; its
   assert.match(t, /💻\nWarm-up\n5 min\n5 min/, 'the warm-up, with CAS\'s icon and its 5 minutes');
   assert.doesNotMatch(t, /Checkout/);
 });
+
+test('the emblem sits in the band on both layouts, as the PNG Slides can place', () => {
+  const { exported } = load();
+  const one = { lessonNo: 'L01', unitName: 'A Lesson', courseName: 'Course', dateLabel: 'Monday', scheduleLabel: 'Schedule A',
+    plan: [], periods: [], bell: [], announcements: [], due: [], goals: [] };
+  for (const spec of [exported.agendaSlideSpec_(one), exported.agendaSlideSpec_({ dateLabel: 'Monday', scheduleLabel: 'Schedule A', bell: [], announcements: [], due: [],
+    courses: [Object.assign({ code: '8175' }, one), Object.assign({ code: '8177' }, one)] })]) {
+    const img = spec.elements.filter((e) => e.kind === 'image');
+    assert.equal(img.length, 1, 'one emblem');
+    const band = spec.elements.find((e) => e.kind === 'rect' && e.y === 0);
+    assert.ok(img[0].y >= 0 && img[0].y + img[0].h <= band.h, 'inside the band');
+    assert.equal(Buffer.from(img[0].png.base64, 'base64').subarray(1, 4).toString(), 'PNG');
+    const title = spec.elements.find((e) => e.kind === 'text' && e.y < band.h);
+    assert.ok(title.x >= img[0].x + img[0].w, 'the title starts after the emblem');
+  }
+});
+

@@ -32,6 +32,7 @@ function specHtml(spec) {
   const els = spec.elements.map((e, i) => {
     const box = `left:${e.x}pt;top:${e.y}pt;width:${e.w}pt;height:${e.h}pt`;
     if (e.kind === 'rect') return `<div class="r" style="${box};background:${e.fill}"></div>`;
+    if (e.kind === 'image') return `<img class="r" alt="" style="${box}" src="data:image/png;base64,${e.png.base64}">`;
     // The line's height follows its largest run, as in Slides (not the page's default font size).
     const paras = e.paras.map((p) => `<p style="font-size:${Math.max(...p.map((r) => r.size))}pt">` + p.map((r) =>
       `<span style="font-size:${r.size}pt;color:${r.color || '#202124'};font-weight:${r.bold ? 700 : 400};font-style:${r.italic ? 'italic' : 'normal'}">${esc(r.t)}</span>`

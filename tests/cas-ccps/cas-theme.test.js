@@ -69,3 +69,13 @@ test('the dashboards use the brand palette: no old accent left, Ochre never text
     assert.ok(!/#E08E36;\s*color\s*:\s*(white|#fff\b)/i.test(src), f + ': white text on Ochre (2.6:1)');
   }
 });
+
+test('the emblem PNG (00j) is a PNG of its stated size, made from 00i\'s SVG as it is today', () => {
+  const { CAS_EMBLEM_SVG } = loadGasFiles([THEME], ['CAS_EMBLEM_SVG']).exported;
+  const { CAS_EMBLEM_PNG } = loadGasFiles([path.join(ROOT, 'cas-ccps', 'scripts', '00j_CasEmblemData.js')], ['CAS_EMBLEM_PNG']).exported;
+  const png = Buffer.from(CAS_EMBLEM_PNG.base64, 'base64');
+  assert.equal(png.subarray(1, 4).toString(), 'PNG');
+  assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [CAS_EMBLEM_PNG.width, CAS_EMBLEM_PNG.height]);
+  const { svgHash } = require('../../tools/cas-ccps/build-emblem-png.js');
+  assert.equal(CAS_EMBLEM_PNG.svgHash, svgHash(CAS_EMBLEM_SVG), 'the SVG changed: run node tools/cas-ccps/build-emblem-png.js');
+});

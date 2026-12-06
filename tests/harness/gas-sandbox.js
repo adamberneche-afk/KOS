@@ -1680,10 +1680,16 @@ function loadGasFiles(absPaths, exposeNames, extraGlobals = {}) {
       base64DecodeWebSafe(data) {
         return Array.from(Buffer.from(String(data), 'base64url'), b => (b > 127 ? b - 256 : b));
       },
+      // Real Apps Script API: standard base64, the same signed bytes. First
+      // needed by cas-ccps 67_AgendaDeck.js (the emblem's PNG, 00j).
+      base64Decode(data) {
+        return Array.from(Buffer.from(String(data), 'base64'), b => (b > 127 ? b - 256 : b));
+      },
       newBlob(bytes, contentType, name) {
         if (typeof bytes === 'string') return makeFakeBlob(bytes, contentType, name);
         const buf = Buffer.from(Array.from(bytes, b => (b < 0 ? b + 256 : b)));
-        return { getDataAsString: () => buf.toString('utf8') };
+        return { getDataAsString: () => buf.toString('utf8'), getBytes: () => Array.from(buf, b => (b > 127 ? b - 256 : b)),
+          getContentType: () => contentType || null, getName: () => name || null };
       },
       // Real Apps Script API — Utilities.unzip(blob): one blob per file in
       // the archive. First needed by cas-ccps 74_TurnInCanvasCheck.js (the
