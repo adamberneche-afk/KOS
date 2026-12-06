@@ -9,6 +9,9 @@ why this repo exists at all.
 Older handoffs and finished plans are in `archive/` (`node tools/archive/search.js`,
 or `archive/INDEX.md`); 4.4 of `AUDIT_STRUCTURE_2026-11-20.md` filed the last batch.
 
+- **`RUNBOOK.md`** — for a second operator (6.5): the first five minutes'
+  checks, each priority job's schedule, proof it ran, what breaks first and
+  how to restart it, and every trigger in the code (generated).
 - **`AUDIT_ACCESSIBILITY_2026-12.md`** — sprint 8.1 (2026-12-05): both
   dashboards against WCAG 2.1 AA with the CAS brand applied; the method, what
   failed, the brand package's wrong contrast claims, and what is left.
