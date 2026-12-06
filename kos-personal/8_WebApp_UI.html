@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KOS v8.0 — Active Brain Trust</title>
+<title>RTP v8.0 — Active Brain Trust</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.47.0/tabler-icons.min.css">
 <style>
 /* ── Reset & root ─────────────────────────────────────────── */
@@ -2390,10 +2390,10 @@ const ARM_STEPS = [
       <div class="field-group"><label class="field-lbl" for="arm-vision">90-Day Vision</label><textarea id="arm-vision" rows="3" placeholder="What does success look like?"></textarea></div>` },
   { label:'Step 3 of 4', title:'Your Constraints', validate: () => true,
     html: `<div class="field-group"><label class="field-lbl has-tip" for="arm-ghost">Busywork to hand off
-        <span class="tip-icon" title="The routine admin you want KOS to take off your plate: grading logistics, status updates, routine emails, anything that eats time without needing your judgment. Called the Admin Ghost in the sheets.">?</span>
+        <span class="tip-icon" title="The routine admin you want RTP to take off your plate: grading logistics, status updates, routine emails, anything that eats time without needing your judgment. Called the Admin Ghost in the sheets.">?</span>
       </label><textarea id="arm-ghost" rows="2" placeholder="What steals your time?"></textarea></div>
       <div class="field-group"><label class="field-lbl has-tip" for="arm-struggle">Work worth doing yourself
-        <span class="tip-icon" title="The parts of your work that matter because they take effort: thinking, building relationships, judgment calls. KOS protects these instead of automating them. Called the Necessary Struggle in the sheets.">?</span>
+        <span class="tip-icon" title="The parts of your work that matter because they take effort: thinking, building relationships, judgment calls. RTP protects these instead of automating them. Called the Necessary Struggle in the sheets.">?</span>
       </label><textarea id="arm-struggle" rows="2" placeholder="What won't you automate?"></textarea></div>` },
   { label:'Step 4 of 4', title:'Security', validate: () => {
       const p = document.getElementById('arm-passphrase')?.value;
@@ -3335,9 +3335,9 @@ function safeUrl_(url) { return /^https:\/\//.test(String(url || '')) ? String(u
 
 // The Terms panel: each word on screen, what it means, and what the
 // sheets, docs and the Claude Project call it, so the two vocabularies meet.
-const GLOSSARY = [
-  ['AI session', 'A conversation you had with an AI assistant, pasted in whole so KOS can learn from it.', 'Session log'],
-  ['Reference', 'An article, notes or data you want KOS to keep as background.', 'Research / context'],
+const GLOSSARY = [['RTP', 'The Recursive Thought Partner: this app, the AI thinking partner you plan with, and the timers behind them. KOS is the larger project it belongs to.', 'kos-personal'],
+  ['AI session', 'A conversation you had with an AI assistant, pasted in whole so RTP can learn from it.', 'Session log'],
+  ['Reference', 'An article, notes or data you want RTP to keep as background.', 'Research / context'],
   ['Queue', 'Everything you have added, waiting to be read by the AI or already done.', 'STAGING_PIPELINE'],
   ['Google\'s AI flow', 'The Google Workspace Studio flow that actually reads each item. Without it, items wait.', 'Studio flow'],
   ['Failed item', 'An item that stopped and won\'t be tried again on its own. Ones that timed out or failed the quality check can be retried from the Queue tab.', 'Terminal status: STUDIO_TIMEOUT, AUDIT_REJECTED, FAILED_PARSE and others'],
@@ -3347,14 +3347,14 @@ const GLOSSARY = [
   ['Hand-off check', 'A timer that, every 5 minutes, passes the next queued item to Google\'s AI flow.', 'Turnstile'],
   ['Folder check', 'A timer that picks up Google Docs you drop in the 03.5_INBOUND_SESSIONS folder.', 'Sensor 1'],
   ['Link for other tools', 'A web address another program can post items to (a webhook). It needs your secret.', 'Sensor 2 webhook'],
-  ['Getting to know you', 'What KOS has learned about how you work, from your sessions. Each item firms up over time.', 'Shadow matrix, ambient calibration'],
-  ['Personalization', 'The one-time setup that tells KOS your role, goals and limits. Until it\'s done, sessions wait.', 'Engine armed, calibrated'],
-  ['Busywork to hand off', 'Routine admin you want KOS to take off your plate.', 'Admin Ghost'],
-  ['Work worth doing yourself', 'Effortful work KOS should protect, not automate.', 'Necessary Struggle'],
+  ['Getting to know you', 'What RTP has learned about how you work, from your sessions. Each item firms up over time.', 'Shadow matrix, ambient calibration'],
+  ['Personalization', 'The one-time setup that tells RTP your role, goals and limits. Until it\'s done, sessions wait.', 'Engine armed, calibrated'],
+  ['Busywork to hand off', 'Routine admin you want RTP to take off your plate.', 'Admin Ghost'],
+  ['Work worth doing yourself', 'Effortful work RTP should protect, not automate.', 'Necessary Struggle'],
   ['People who matter most', 'The 3 to 5 people your work is for.', 'Relational Targets'],
   ['Topic focus', 'How much each topic came up in your last session, from 0 to 1.', 'Vector weights'],
   ['Emerging topics', 'Topics that keep coming up but aren\'t established yet; past 3.00 they become established.', 'Incubating themes'],
-  ['Established topics', 'Topics KOS now treats as part of your work. Marked ✦.', 'Promoted themes / vectors'],
+  ['Established topics', 'Topics RTP now treats as part of your work. Marked ✦.', 'Promoted themes / vectors'],
   ['Core fact', 'Something your AI sessions should treat as settled and not contradict.', 'KOS_CORE_FACTS, "Pin to Core"'],
   ['Advisor', 'One of six AI points of view you consult: Architect, Auditor, Muse, Developer, Curator, Alignment.', 'Cog, persona'],
   ['Your advisor team', 'All six advisors together; the name at the top of this app.', 'Active Brain Trust'],
@@ -3365,7 +3365,7 @@ const GLOSSARY = [
   ['Today\'s briefing', 'A short summary of where things stand, for the start of an AI session.', 'Daily primer, 03.1_CURRENT_STATE'],
   ['Curriculum checks', 'A separate process that checks curriculum drafts for completeness and sound teaching.', 'Registrar, cog relay'],
   ['Identity Key', 'The private key made from your passphrase that marks your data as yours.', 'Identity Key'],
-  ['Timers', 'Google\'s scheduled jobs that run KOS in the background.', 'Triggers'],
+  ['Timers', 'Google\'s scheduled jobs that run RTP in the background.', 'Triggers'],
   ['Error summary', 'An email listing what went wrong recently.', 'Error digest, ERROR_LOG']
 ];
 

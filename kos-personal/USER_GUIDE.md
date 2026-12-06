@@ -1,21 +1,21 @@
-# KOS v8.0 — User Guide
+# RTP v8.0 — User Guide
 
-This guide explains how to use KOS once it has been deployed. It assumes the system is running and you can open the web app in a browser.
+This guide explains how to use RTP (the Recursive Thought Partner) once it has been deployed. It assumes the system is running and you can open the web app in a browser.
 
 ---
 
-## What KOS Does for You
+## What RTP Does for You
 
-KOS processes your AI working sessions and extracts persistent value from them. Without KOS, a three-hour session where you made important decisions, learned things, and identified actions essentially disappears — you might save a few notes, but most of what was generated is gone by the next session.
+RTP processes your AI working sessions and extracts persistent value from them. Without RTP, a three-hour session where you made important decisions, learned things, and identified actions essentially disappears — you might save a few notes, but most of what was generated is gone by the next session.
 
-KOS routes everything that matters from a session to the right place automatically:
+RTP routes everything that matters from a session to the right place automatically:
 - Decisions and next steps go to your CURRENT_STATE document
 - Pivots and lessons go to your PIVOTS_AND_LESSONS document
 - Action items go to your ACTION_REGISTER sheet
 - Theme scores go to your VECTOR_MATRIX and build up a vector model of your expertise
 - The system quietly learns your values from session patterns, building a model of what you protect and what you refuse to automate
 
-Over time, KOS builds a calibrated picture of how you work that makes each new session more grounded than the last.
+Over time, RTP builds a calibrated picture of how you work that makes each new session more grounded than the last.
 
 ---
 
@@ -93,7 +93,7 @@ A session log is the primary content type. Here's what works well:
 - A long planning session with an AI assistant
 
 **Session log format:**
-KOS works best with session logs that use the `[🧠 RTP` delimiter to mark section boundaries, but it handles plain text too. If your session logs don't use delimiters, KOS splits them at paragraph breaks. You don't need to reformat anything — paste as-is.
+RTP works best with session logs that use the `[🧠 RTP` delimiter to mark section boundaries, but it handles plain text too. If your session logs don't use delimiters, KOS splits them at paragraph breaks. You don't need to reformat anything — paste as-is.
 
 **What not to submit as a session log:**
 - Single questions and answers ("What's the capital of France?")
@@ -206,14 +206,14 @@ The confidence percentages show how close each question is to VERIFIED (75% = th
 
 ## The Daily Primer
 
-Every morning at 06:00, KOS generates a session starter document, `DAILY_PRIMER_[today's date]`, in your 03.1_CURRENT_STATE folder. It contains:
+Every morning at 06:00, RTP generates a session starter document, `DAILY_PRIMER_[today's date]`, in your 03.1_CURRENT_STATE folder. It contains:
 - Your onboarding line and the `Moral debt:` line
 - Your 90-Day Vision (once set)
 - Vector State: your current vector weights (what themes are most active in your work), headed with its Data Quality status
 - The Data Quality block
 - Your shadow matrix calibration status
 
-To use it: the KOS Claude Project opens `KOS_LATEST_PRIMER` (below) by link when you say `start` (`claude-project/README.md`). For any other AI assistant, open the primer and paste its contents at the top of a new session. Either way your assistant gets context about who you are and what you're working on, without you having to re-explain it every session.
+To use it: the RTP Claude Project opens `KOS_LATEST_PRIMER` (below) by link when you say `start` (`claude-project/README.md`). For any other AI assistant, open the primer and paste its contents at the top of a new session. Either way your assistant gets context about who you are and what you're working on, without you having to re-explain it every session.
 
 You can also generate a fresh primer on demand from the System tab: **Make today's briefing**.
 
@@ -233,7 +233,7 @@ The system ships six AI personas, called advisors in the app (`CFG.PERSONAS`). A
 - **CURATOR** — Organisation, synthesis, information retrieval
 - **ALIGNMENT** — Always active, monitors for boundary drift (also the cog behind the `04.5_ALIGNER_SILO` Calibration Silo folder and `CE-ALIGN` tag — same cog, older folder-naming convention)
 
-**How a Seven Bridges review runs:** it is the sequestered "Seven Bridges" design (SMP-002), run by the **Cog Review** flow. A review starts when a proposal is added to the `SMP_DRAFTS` tab (planned with the Claude Project, on your word): KOS writes one stimulus document and a Review ID (Council ID in the sheets), then sends the draft to each advisor in its own Studio run, so none sees another's verdict (BRIDGE_FIDELITY_001). Each verdict lands in COG_REGISTRY, and `SMP_REVIEWS` shows the review as In review, Complete or Needs attention, and whether it halted (3 or more non-APPROVED verdicts). `meta/SMP_PROCESS.md` has the whole path.
+**How a Seven Bridges review runs:** it is the sequestered "Seven Bridges" design (SMP-002), run by the **Cog Review** flow. A review starts when a proposal is added to the `SMP_DRAFTS` tab (planned with the Claude Project, on your word): RTP writes one stimulus document and a Review ID (Council ID in the sheets), then sends the draft to each advisor in its own Studio run, so none sees another's verdict (BRIDGE_FIDELITY_001). Each verdict lands in COG_REGISTRY, and `SMP_REVIEWS` shows the review as In review, Complete or Needs attention, and whether it halted (3 or more non-APPROVED verdicts). `meta/SMP_PROCESS.md` has the whole path.
 
 **When an advisor's run fails twice**, the review shows **Needs attention**. Record that advisor's verdict yourself with **Record a verdict** (Add → Advisor verdict, the ID filled in), keeping the rule: a verdict produced with knowledge of another advisor's verdict is void.
 

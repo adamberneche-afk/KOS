@@ -17,7 +17,7 @@ named here is renamed or removed, so the names stay true.
 - Where a pipeline writes nothing you can read, say so, and name the
   function the operator can run to check it.
 
-## kos-personal (the KOS pipeline)
+## kos-personal (the RTP pipeline)
 
 **Session-log ingestion.** Turns a pasted chat and its log into the
 record: decisions, next steps, Vector State, and the next morning's docs.

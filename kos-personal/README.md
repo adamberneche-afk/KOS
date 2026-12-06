@@ -1,9 +1,9 @@
 # RTP: Recursive Thought Partner v8.0
 ### The Headless Studio Edition
 
-RTP (the Recursive Thought Partner) is a personal intelligence infrastructure built on Google Apps Script: a thinking partner (a Claude Project) and the state machine behind it. KOS is the name of the whole repo this folder lives in; where this README, the app and the code still say KOS for this system, they mean RTP. It captures your AI working sessions, extracts structured knowledge from them, and routes that knowledge to the right places in a system you own. Everything — your data, your processing logic, your folder hierarchy — lives in your Google account. **By default**, nothing is on a vendor server — see `CFG.INFERENCE_MODE` in the Key Configuration table below for the one explicit, opt-in exception.
+RTP (the Recursive Thought Partner) is a personal intelligence infrastructure built on Google Apps Script: a thinking partner (a Claude Project) and the state machine behind it. KOS is the name of the whole repo this folder lives in. Names scripts read keep KOS (the `KOS_*` docs, the `KOS SESSION LOG` header, the `KOS/Family` label, the Studio flows' names, the code's file headers); everywhere else this system is RTP. It captures your AI working sessions, extracts structured knowledge from them, and routes that knowledge to the right places in a system you own. Everything — your data, your processing logic, your folder hierarchy — lives in your Google account. **By default**, nothing is on a vendor server — see `CFG.INFERENCE_MODE` in the Key Configuration table below for the one explicit, opt-in exception.
 
-The core problem it solves: you spend hours in AI sessions making decisions, building expertise, and generating insight. At the end of each session, almost all of that value disappears. You might copy a few action items. KOS routes everything — vector weights, state updates, action items, pivots, cog verdicts — automatically, so your system gets smarter with every session rather than resetting to zero.
+The core problem it solves: you spend hours in AI sessions making decisions, building expertise, and generating insight. At the end of each session, almost all of that value disappears. You might copy a few action items. RTP routes everything — vector weights, state updates, action items, pivots, cog verdicts — automatically, so your system gets smarter with every session rather than resetting to zero.
 
 ---
 
@@ -11,7 +11,7 @@ The core problem it solves: you spend hours in AI sessions making decisions, bui
 
 This README documents the system as it is today. The full history of what was found and fixed — the original reconciliation pass, the Round 3 reupload batch, and nine rounds of dedicated UI/UX hardening — is in [`CHANGELOG.md`](./CHANGELOG.md), split out from here so this file stays a current-state reference instead of a changelog with documentation mixed in.
 
-> **Status (2026-10-22).** The place to plan and decide is the KOS Claude
+> **Status (2026-10-22).** The place to plan and decide is the RTP Claude
 > Project ([`claude-project/`](./claude-project/README.md),
 > `meta/PLAN_2026-10.md`); the RTP Gem and `RTP_CORE_ROUTER_V6_0.md` are
 > frozen. Both Studio Flows (Curator and VECTOR_CLASSIFY) are built by hand
@@ -182,13 +182,13 @@ still-open design questions it carries forward.
 
 ---
 
-## What KOS Is Not
+## What RTP Is Not
 
-KOS is not a note-taking tool. It does not replace Notion, Obsidian, or any document-based knowledge tool. It is a processing pipeline that sits between your AI sessions and your structured knowledge stores. You still think in sessions with an AI — KOS is what happens to those sessions after they end.
+RTP is not a note-taking tool. It does not replace Notion, Obsidian, or any document-based knowledge tool. It is a processing pipeline that sits between your AI sessions and your structured knowledge stores. You still think in sessions with an AI — KOS is what happens to those sessions after they end.
 
-KOS is not a SaaS product. It is infrastructure you deploy and maintain. When something breaks, you fix it. The code is readable and the error log is descriptive, but there is no support team.
+RTP is not a SaaS product. It is infrastructure you deploy and maintain. When something breaks, you fix it. The code is readable and the error log is descriptive, but there is no support team.
 
-KOS is not finished. Both Studio Flows run, but they are built by hand in Studio's UI (`FlowBuildSpec` and `FlowPrompts` tabs), and some repairs (the terminal backlog, the `VECTOR_MATRIX` repair) are run by the operator from the editor. `devSetFlowComplete()` is only for testing without Studio.
+RTP is not finished. Both Studio Flows run, but they are built by hand in Studio's UI (`FlowBuildSpec` and `FlowPrompts` tabs), and some repairs (the terminal backlog, the `VECTOR_MATRIX` repair) are run by the operator from the editor. `devSetFlowComplete()` is only for testing without Studio.
 
 ---
 
