@@ -9,6 +9,9 @@ why this repo exists at all.
 Older handoffs and finished plans are in `archive/` (`node tools/archive/search.js`,
 or `archive/INDEX.md`); 4.4 of `AUDIT_STRUCTURE_2026-11-20.md` filed the last batch.
 
+- **`AUDIT_ACCESSIBILITY_2026-12.md`** — sprint 8.1 (2026-12-05): both
+  dashboards against WCAG 2.1 AA with the CAS brand applied; the method, what
+  failed, the brand package's wrong contrast claims, and what is left.
 - **`D20_INVENTORY_2026-11.md`** — D20's step 1 (2026-11-29): every place
   CAS assumes two courses, what is already course-agnostic, what a third
   course changes (the course list, the pacing guide's columns, per-course

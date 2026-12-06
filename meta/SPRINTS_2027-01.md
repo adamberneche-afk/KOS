@@ -107,7 +107,7 @@ All new files; no edits to 07 or 13.
 
 | # | Item | From | Scope | Needs |
 |---|---|---|---|---|
-| 8.1 | **Accessibility audit** | brand audit | Both dashboards against WCAG 2.1 AA: keyboard, screen reader, contrast, 200% zoom, focus rings on dark surfaces; fixes in new CSS files. The Department of Justice's date for a county of this size is April 26, 2027 | — |
+| 8.1 | **Accessibility audit** | brand audit | Both dashboards against WCAG 2.1 AA: keyboard, screen reader, contrast, 200% zoom, focus rings on dark surfaces; fixes in new CSS files. The Department of Justice's date for a county of this size is April 26, 2027 | **Done 12-05**, with the brand's logo, fonts and colors (approved 12-05) in `00i_CasTheme.js`: every check at zero on both dashboards, held by a test; the package's Ochre contrast claim was wrong (2.36:1), so Ochre is a fill, never text (`AUDIT_ACCESSIBILITY_2026-12.md`). Left: older per-component accents, a screen-reader pass by the operator |
 | 8.2 | **A source for 8110's SOL correlations** | `cas-ccps/docs/compliance/SOL_ALIGNMENT.md` | All 101 competencies need one. 27 share exact wording with correlated 8175 or 8177 competencies (leads, not correlations). Ask the CTE Resource Center or the supervisor | The supervisor |
 | 8.3 | **The RTP rename pass** | D23 | About 100 places in `kos-personal/` still say KOS for RTP; `node tools/kos-personal/build-vocabulary.js --scan` lists them. The app's strings first (29), tests alongside | **Done 12-05.** Measured first: of the scan's ~100 hits most are the folder's name in paths or names scripts read; 35 prose uses were renamed (the web app's title, tooltips and Terms, which now define RTP first; the README, User Guide, docs and the Claude Project README). Kept, read by scripts or naming things as they are: the `KOS_*` docs, `KOS SESSION LOG`, `KOS/Family`, the Studio flows' names, the Drive folder, the Claude Project's name, and the pasted instructions (renamed at the harness rebuild, `design/RTP_ANY_HARNESS_DESIGN.md`) |
 | 8.4 | **Amend SMP-004** | the RTP disclosure | Through the SMP process: record RTP as deployed under the district account, and say what the air gap still is | The operator |
@@ -122,6 +122,7 @@ All new files; no edits to 07 or 13.
 
 - **"AI" or "AI feedback helper"** in the student definition. (The AI
   labels' wording, 5.18, was approved 12-05.)
+- **Decided 12-05:** the brand's visual identity (the logo, the fonts, the colors), applied with 8.1. Not its claims (retired) or its tagline.
 - **The public tagline:** "Automate the prerequisite. Protect the human
   moment." (recommended) or "Automate the machine so we're free to be
   human."

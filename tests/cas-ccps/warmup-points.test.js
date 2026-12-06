@@ -13,7 +13,7 @@ const { loadGasFiles } = require('../harness/gas-sandbox');
 const { extractInlineScripts } = require('../../tools/html-lint/check.js');
 
 const S = (f) => path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', f);
-const FILES = ['00_SharedConfig.js', '00c_CentralLedgerShared.js', '00d_TeacherDashboardShared.js', '00e_StudentDashboardShared.js',
+const FILES = ['00_SharedConfig.js', '00c_CentralLedgerShared.js', '00d_TeacherDashboardShared.js', '00i_CasTheme.js', '00e_StudentDashboardShared.js',
   '80_WarmUpPoints.js', '07_TeacherDashboard.js', '80b_WarmUpPointsPanel.js', '81_FragileConcepts.js', '82_DoneForYou.js', '36b_LastWeekParentReport.js', '83_FamilyContactLog.js', '85_HomeLanguage.js', '84_ClassMap.js', '56_LessonPacing.js'].map(S);
 const EXPOSE = ['warmUpPointsTally_', 'studentWarmUpPoints_', 'warmUpPointsPayload_', 'getWarmUpPoints', 'buildDashboardHtml_', 'LEDGER'];
 const TEACHER = 'teacher@example.com'; // the sandbox's default Session user
@@ -146,7 +146,7 @@ test('the Warm-ups tab shows the points by term above the past warm-ups', () => 
 });
 
 test('the term report (25) uses the same tally: extra credit is no longer counted in the points as well', () => {
-  const env = loadGasFiles(['00_SharedConfig.js', '00c_CentralLedgerShared.js', '00d_TeacherDashboardShared.js', '00e_StudentDashboardShared.js',
+  const env = loadGasFiles(['00_SharedConfig.js', '00c_CentralLedgerShared.js', '00d_TeacherDashboardShared.js', '00i_CasTheme.js', '00e_StudentDashboardShared.js',
     '80_WarmUpPoints.js', '22_LessonContextHandler.js', '25_WarmUpWriter.js'].map(S), ['generateWarmUpReport']);
   const ss = env.sandbox.SpreadsheetApp.create('Central Ledger');
   env.sandbox.SpreadsheetApp._registry.set(ss.getId(), ss);
