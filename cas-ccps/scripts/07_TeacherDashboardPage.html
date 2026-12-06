@@ -13,24 +13,24 @@
 body{font-family:"Google Sans",Roboto,Arial,sans-serif;background:#f8f9fa;color:#202124;font-size:14px}
 
 /* ── HEADER ── */
-header{background:#1967d2;color:white;padding:16px 24px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.skip-link{position:absolute;left:-9999px;top:8px;z-index:1000;background:#fff;color:#1557b0;padding:8px 12px;border-radius:4px;font-weight:600}.skip-link:focus{left:8px}
+header{background:#1A2621;color:white;padding:16px 24px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.skip-link{position:absolute;left:-9999px;top:8px;z-index:1000;background:#fff;color:#1A2621;padding:8px 12px;border-radius:4px;font-weight:600}.skip-link:focus{left:8px}
 header h1{font-size:18px;font-weight:500;flex:1}
 #refresh-btn{background:rgba(0,0,0,0.22);border:1px solid rgba(255,255,255,0.7);color:white;padding:7px 14px;border-radius:6px;cursor:pointer;font-size:13px;min-height:34px}
 /* The header's tool buttons (2026-10-22): they had no style at all, so they rendered as grey browser buttons 19px tall. */
-header button:not(#refresh-btn):not(#new-lesson-btn):not([role="menuitem"]){background:white;color:#1557b0;border:1px solid white;border-radius:6px;padding:6px 12px;font-size:13px;font-weight:500;min-height:34px;cursor:pointer;font-family:inherit}
-header button:not(#refresh-btn):not(#new-lesson-btn):not([role="menuitem"]):hover{background:#e8f0fe}
+header button:not(#refresh-btn):not(#new-lesson-btn):not([role="menuitem"]){background:white;color:#1A2621;border:1px solid white;border-radius:6px;padding:6px 12px;font-size:13px;font-weight:500;min-height:34px;cursor:pointer;font-family:inherit}
+header button:not(#refresh-btn):not(#new-lesson-btn):not([role="menuitem"]):hover{background:#ECE8DD}
 header button:not([role="menuitem"]):focus-visible,header select:focus-visible{outline:2px solid white;outline-offset:2px}
 /* More ▾ (2026-11-08): the menu of the header's less-used tools. */
 .hdr-more{position:relative}
-#more-btn[aria-expanded="true"]{background:#e8f0fe}
+#more-btn[aria-expanded="true"]{background:#ECE8DD}
 #more-menu{position:absolute;top:calc(100% + 6px);right:0;z-index:150;min-width:230px;background:white;border:1px solid #dadce0;border-radius:8px;box-shadow:0 6px 24px rgba(0,0,0,0.22);padding:6px 0;display:flex;flex-direction:column}
 #more-menu[hidden]{display:none}
 #more-menu.open-left{right:auto;left:0}
 #more-menu [role="menuitem"]{display:flex;align-items:center;gap:10px;width:100%;min-height:40px;padding:8px 16px;background:white;color:#202124;border:0;border-radius:0;font-size:14px;font-weight:400;font-family:inherit;text-align:left;text-decoration:none;cursor:pointer}
 #more-menu [role="menuitem"] span[aria-hidden]{width:20px;text-align:center}
-#more-menu [role="menuitem"]:hover,#more-menu [role="menuitem"]:focus{background:#e8f0fe;color:#1557b0;outline:none}
-#more-menu [role="menuitem"]:focus-visible{outline:2px solid #1557b0;outline-offset:-2px}
+#more-menu [role="menuitem"]:hover,#more-menu [role="menuitem"]:focus{background:#ECE8DD;color:#1A2621;outline:none}
+#more-menu [role="menuitem"]:focus-visible{outline:2px solid #1A2621;outline-offset:-2px}
 /* Touch screens and phones: every control at least 44px tall (WCAG 2.5.5);
    !important because #refresh-btn and others set their own height. */
 @media (pointer: coarse), (max-width:600px){
@@ -53,12 +53,12 @@ header button:not([role="menuitem"]):focus-visible,header select:focus-visible{o
 #term-filter option{color:#202124;background:white}
 
 /* ── M2: NEW LESSON BUTTON ── */
-#new-lesson-btn{background:white;color:#1557b0;border:none;padding:7px 16px;border-radius:4px;cursor:pointer;font-size:13px;font-weight:600;letter-spacing:.2px;transition:background 0.15s}
-#new-lesson-btn:hover{background:#e8f0fe}
+#new-lesson-btn{background:white;color:#1A2621;border:none;padding:7px 16px;border-radius:4px;cursor:pointer;font-size:13px;font-weight:600;letter-spacing:.2px;transition:background 0.15s}
+#new-lesson-btn:hover{background:#ECE8DD}
 
 /* ── LOADING ── */
 #loading{text-align:center;padding:60px 24px;color:var(--text-secondary)}
-.spinner{width:36px;height:36px;border:3px solid #e8eaed;border-top-color:#1557b0;border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 16px}
+.spinner{width:36px;height:36px;border:3px solid #e8eaed;border-top-color:#1A2621;border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 16px}
 @keyframes spin{to{transform:rotate(360deg)}}
 
 /* ── MAIN ── */
@@ -69,26 +69,26 @@ header button:not([role="menuitem"]):focus-visible,header select:focus-visible{o
 .ws-lights{display:flex;gap:16px;flex-wrap:wrap}
 .ws-light{display:inline-flex;align-items:center;gap:6px}
 .ws-dot{width:12px;height:12px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.25)}
-.ws-ok .ws-dot{background:#1e8e3e}.ws-idle .ws-dot{background:#9aa0a6}.ws-red .ws-dot{background:#d93025}
+.ws-ok .ws-dot{background:#2E7D5B}.ws-idle .ws-dot{background:#9aa0a6}.ws-red .ws-dot{background:#d93025}
 .ws-red{color:#b3261e;font-weight:600}
 .ws-wait{flex:1 1 320px}
 .ws-wait ul{margin:6px 0 0;padding-left:18px}
 .ws-wait li{margin:2px 0}
-.ws-wait button{font:inherit;font-size:12.5px;margin-left:8px;padding:2px 8px;border:1px solid #1a73e8;color:#1557b0;background:#fff;border-radius:4px;cursor:pointer;min-height:24px}
+.ws-wait button{font:inherit;font-size:12.5px;margin-left:8px;padding:2px 8px;border:1px solid #1A2621;color:#1A2621;background:#fff;border-radius:4px;cursor:pointer;min-height:24px}
 .summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:24px}
 .not-submitted-row{margin:-14px 0 20px;font-size:13px}
 .summary-card{background:white;border-radius:8px;padding:16px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.1)}
 .summary-card .count{font-size:32px;font-weight:600;line-height:1;margin-bottom:6px}
 .summary-card .label{font-size:12px;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.5px}
-.card-compliant .count{color:#137333}.card-pending .count{color:#b45f06}
-.card-flagged .count{color:#b3261e}.card-total .count{color:#1557b0}
+.card-compliant .count{color:#184A34}.card-pending .count{color:#7A460E}
+.card-flagged .count{color:#b3261e}.card-total .count{color:#1A2621}
 /* Pending Review is purple: a quick, deliberate step, not trouble (amber, red). */
-.card-pending-review .count{color:#7627bb}
-.card-passed .count{color:#137333}.card-passed-before .count{color:#00796b}
-.card-not-passing .count{color:#b45f06}.card-not-checked .count{color:#5f6368}
+.card-pending-review .count{color:#7A460E}
+.card-passed .count{color:#184A34}.card-passed-before .count{color:#184A34}
+.card-not-passing .count{color:#64706A}.card-not-checked .count{color:#5f6368}
 .card-filter{cursor:pointer;transition:box-shadow .15s}
 .card-filter:hover{box-shadow:0 3px 10px rgba(0,0,0,.15)}
-.card-filter.card-active{outline:2px solid #1a73e8}
+.card-filter.card-active{outline:2px solid #1A2621}
 .lesson-picker{display:flex;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap}
 .lesson-picker label{font-size:13px;color:var(--text-secondary)}
 .lesson-picker select{padding:6px 10px;border-radius:4px;border:1px solid #dadce0;font-size:13px;max-width:100%}
@@ -110,31 +110,31 @@ header button:not([role="menuitem"]):focus-visible,header select:focus-visible{o
 .ctx-week .ctx-li::before{content:"\2022";position:absolute;left:-14px}
 .ctx-week .ctx-li.l1{margin-left:38px}
 .ctx-week .ctx-li.l1::before{content:"\25E6"}
-button[data-pr-copy]{background:#1557b0;color:#fff;border:none;border-radius:4px;padding:6px 12px;font-size:13px;cursor:pointer}
-button[data-pr-copy="subject"]{background:#fff;color:#1557b0;border:1px solid #1557b0}
+button[data-pr-copy]{background:#1A2621;color:#fff;border:none;border-radius:4px;padding:6px 12px;font-size:13px;cursor:pointer}
+button[data-pr-copy="subject"]{background:#fff;color:#1A2621;border:1px solid #1A2621}
 .setting-row{border:1px solid #e8eaed;border-radius:6px;margin:10px 0;padding:8px 12px}
 .setting-row legend{font-weight:600;font-size:14px;padding:0 4px}
 .setting-help{font-size:12.5px;color:var(--text-secondary);margin-bottom:8px;line-height:1.45}
 .setting-switches{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;margin-bottom:6px;align-items:center}
 #settings-modal-body{max-height:calc(100vh - 170px);overflow-y:auto}
-.setting-savebar{position:sticky;bottom:0;box-shadow:0 -4px 10px rgba(0,0,0,.06);background:#fef7e0;border:1px solid #f9dc8f;border-radius:6px;padding:8px 10px;font-size:12.5px;margin-top:10px}
+.setting-savebar{position:sticky;bottom:0;box-shadow:0 -4px 10px rgba(0,0,0,.06);background:#FDF3E7;border:1px solid #E08E36;border-radius:6px;padding:8px 10px;font-size:12.5px;margin-top:10px}
 .setting-savebar ul{margin:4px 0 8px 18px;padding:0}
 .setting-savebar .st-none{color:var(--text-secondary)}
-.setting-savebar button{font-size:12.5px;border-radius:4px;padding:4px 10px;cursor:pointer;border:1px solid #1557b0;background:#fff;color:#1557b0}
-.setting-savebar .st-yes{background:#1557b0;color:#fff}
+.setting-savebar button{font-size:12.5px;border-radius:4px;padding:4px 10px;cursor:pointer;border:1px solid #1A2621;background:#fff;color:#1A2621}
+.setting-savebar .st-yes{background:#1A2621;color:#fff}
 .setting-savebar .st-yes[disabled]{opacity:.5;cursor:default}
 .setting-log{font-size:12.5px;margin-top:8px}
 /* A student's name opens their page. The padding gives a 24px target
    (2026-11-07; it was about 16px) and the negative margin keeps the row's
    layout where it was. */
-.name-link{background:none;border:none;padding:4px 2px;margin:-4px -2px;min-height:24px;font:inherit;color:#1557b0;cursor:pointer;text-align:left}
+.name-link{background:none;border:none;padding:4px 2px;margin:-4px -2px;min-height:24px;font:inherit;color:#1A2621;cursor:pointer;text-align:left}
 .name-link:hover{text-decoration:underline}
 .roster-filters button{background:none;border:1px solid #5f6368;color:#3c4043;border-radius:4px;padding:4px 10px;font-size:12px;cursor:pointer}
 .badges{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
-.badge-passed-before{background:#e0f2f1;color:#00695c}
-.student-row.es-PASSED:not(.flagged){border-left-color:#137333}
-.student-row.es-PASSED_BEFORE:not(.flagged){border-left-color:#00796b}
-.student-row.es-NOT_PASSING:not(.flagged){border-left-color:#b45f06}
+.badge-passed-before{background:#EAF4EF;color:#184A34}
+.student-row.es-PASSED:not(.flagged){border-left-color:#2E7D5B}
+.student-row.es-PASSED_BEFORE:not(.flagged){border-left-color:#2E7D5B}
+.student-row.es-NOT_PASSING:not(.flagged){border-left-color:#64706A}
 .student-row.es-NOT_CHECKED:not(.flagged){border-left-color:#dadce0}
 .card-pending-review{cursor:pointer;transition:box-shadow .15s}
 .card-pending-review:hover{box-shadow:0 3px 10px rgba(0,0,0,.15)}
@@ -142,27 +142,27 @@ button[data-pr-copy="subject"]{background:#fff;color:#1557b0;border:1px solid #1
 .unit-header{font-size:13px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid #e8eaed}
 .student-row{background:white;border-radius:8px;padding:14px 16px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:flex-start;box-shadow:0 1px 2px rgba(0,0,0,.08);border-left:4px solid #dadce0;transition:box-shadow .15s,transform .1s}
 .student-row:hover{box-shadow:0 3px 10px rgba(0,0,0,.15);transform:translateY(-1px)}
-.student-row.compliant{border-left-color:#137333}
-.student-row.active{border-left-color:#1557b0}
-.student-row.queued{border-left-color:#b45f06}
-.student-row.evaluated{border-left-color:#7627bb}
+.student-row.compliant{border-left-color:#2E7D5B}
+.student-row.active{border-left-color:#1A2621}
+.student-row.queued{border-left-color:#64706A}
+.student-row.evaluated{border-left-color:#64706A}
 .student-row.not-started{border-left-color:#dadce0}
-.student-row.pending-review{border-left-color:#7627bb}
+.student-row.pending-review{border-left-color:#E08E36}
 .student-row.flagged{border-left-color:#b3261e;background:#fef7f7}
 .student-name{font-weight:500;font-size:14px;margin-bottom:3px}
 .student-meta{font-size:12px;color:var(--text-secondary)}
 .last-eval{font-size:12px;color:var(--text-secondary);margin-top:2px}
-.doc-link{display:block;font-size:12px;color:#1557b0;margin-top:4px;text-decoration:none}
+.doc-link{display:block;font-size:12px;color:#1A2621;margin-top:4px;text-decoration:none}
 .doc-link:hover{text-decoration:underline}
 .status-badge{font-size:12px;font-weight:600;padding:4px 10px;border-radius:12px;white-space:nowrap}
-.badge-compliant{background:#e6f4ea;color:#137333}
-.badge-active{background:#e8f0fe;color:#1557b0}
-.badge-queued{background:#fef3e2;color:#9c5000}
-.badge-evaluated{background:#f3e8fd;color:#7627bb}
+.badge-compliant{background:#EAF4EF;color:#184A34}
+.badge-active{background:#ECE8DD;color:#1A2621}
+.badge-queued{background:#ECE8DD;color:#1A2621}
+.badge-evaluated{background:#ECE8DD;color:#1A2621}
 .badge-not-started{background:#f1f3f4;color:var(--text-secondary)}
 .badge-flagged{background:#fce8e6;color:#b3261e}
 .badge-unknown{background:#f1f3f4;color:var(--text-secondary)}
-.badge-pending-review{background:#f3e8fd;color:#7627bb}
+.badge-pending-review{background:#FDF3E7;color:#7A460E}
 footer{text-align:center;padding:16px;font-size:12px;color:var(--text-secondary)}
 
 /* ── M2: MODAL ── */
@@ -173,7 +173,7 @@ footer{text-align:center;padding:16px;font-size:12px;color:var(--text-secondary)
 @keyframes modalPopIn{from{opacity:.6;transform:translateY(10px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(prefers-reduced-motion:reduce){.modal-backdrop.open,.modal-backdrop.open .modal{animation:none}}
 .modal{background:white;border-radius:12px;width:100%;max-width:640px;box-shadow:0 8px 32px rgba(0,0,0,0.22);overflow:hidden;margin:auto}
-.modal-header{background:#1967d2;color:white;padding:18px 24px;display:flex;align-items:center;justify-content:space-between}
+.modal-header{background:#1A2621;color:white;padding:18px 24px;display:flex;align-items:center;justify-content:space-between}
 .modal-header h2{font-size:16px;font-weight:500}
 .modal-close{background:none;border:none;color:white;font-size:22px;cursor:pointer;line-height:1;padding:0 4px;opacity:.8}
 .modal-close:hover{opacity:1}
@@ -188,7 +188,7 @@ footer{text-align:center;padding:16px;font-size:12px;color:var(--text-secondary)
 .field input[type="text"],
 .field textarea,
 .field select{width:100%;padding:9px 12px;border:1px solid #dadce0;border-radius:6px;font-size:14px;font-family:inherit;color:#202124;background:white;transition:border-color 0.15s}
-.field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:#1557b0;box-shadow:0 0 0 2px rgba(26,115,232,0.15)}
+.field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:#1A2621;box-shadow:0 0 0 2px rgba(26,115,232,0.15)}
 .field textarea{resize:vertical;min-height:80px;line-height:1.5}
 .field .hint{font-size:12px;color:var(--text-secondary);margin-top:4px}
 .field-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -203,9 +203,9 @@ footer{text-align:center;padding:16px;font-size:12px;color:var(--text-secondary)
 .course-tabs{display:flex;gap:0;border-bottom:2px solid #e8eaed;margin-bottom:16px;overflow-x:auto;-webkit-overflow-scrolling:touch}
 .course-tab{font-size:13px;font-weight:500;color:var(--text-secondary);padding:10px 16px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;transition:all 0.15s;white-space:nowrap;display:flex;align-items:center;gap:6px;background:none;border-top:none;border-left:none;border-right:none}
 .course-tab:hover{color:#202124;background:#f8f9fa}
-.course-tab.active{color:#1557b0;border-bottom-color:#1557b0;font-weight:600}
-.course-tab .tab-badge{font-size:12px;background:#1967d2;color:white;border-radius:10px;padding:1px 6px;font-weight:600;display:none}
-.course-tab.active .tab-badge{background:#1967d2}
+.course-tab.active{color:#1A2621;border-bottom-color:#1A2621;font-weight:600}
+.course-tab .tab-badge{font-size:12px;background:#1A2621;color:white;border-radius:10px;padding:1px 6px;font-weight:600;display:none}
+.course-tab.active .tab-badge{background:#1A2621}
 .course-tab .tab-badge.has-checks{display:inline-block}
 .course-panel{display:none}
 .course-panel.active{display:block}
@@ -216,17 +216,17 @@ footer{text-align:center;padding:16px;font-size:12px;color:var(--text-secondary)
 .strand-label{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text-secondary);margin-bottom:6px;padding:4px 0;border-bottom:1px solid #f1f3f4}
 .competency-item{display:flex;align-items:flex-start;gap:10px;padding:6px 8px;border-radius:6px;cursor:pointer;transition:background 0.1s}
 .competency-item:hover{background:#f8f9fa}
-.competency-item input[type="checkbox"]{margin-top:2px;flex-shrink:0;accent-color:#1557b0;width:15px;height:15px;cursor:pointer}
-.competency-item .c-num{font-family:monospace;font-size:12px;color:#1557b0;font-weight:700;white-space:nowrap;min-width:32px}
+.competency-item input[type="checkbox"]{margin-top:2px;flex-shrink:0;accent-color:#1A2621;width:15px;height:15px;cursor:pointer}
+.competency-item .c-num{font-family:monospace;font-size:12px;color:#1A2621;font-weight:700;white-space:nowrap;min-width:32px}
 .competency-item .c-text{font-size:13px;color:#3c4043;line-height:1.45}
 .competency-empty{font-size:13px;color:var(--text-secondary);padding:8px 0}
 .comp-container{max-height:260px;overflow-y:auto;border:1px solid #e8eaed;border-radius:6px;padding:8px 4px}
 
 /* ── M2: SUBMIT BUTTON ── */
-#submit-btn{background:#1967d2;color:white;border:none;padding:9px 22px;border-radius:6px;font-size:14px;font-weight:500;cursor:pointer;transition:background 0.15s}
-#submit-btn:hover{background:#1557b0}
+#submit-btn{background:#1A2621;color:white;border:none;padding:9px 22px;border-radius:6px;font-size:14px;font-weight:500;cursor:pointer;transition:background 0.15s}
+#submit-btn:hover{background:#1A2621}
 #submit-btn:disabled{background:#dadce0;color:var(--text-secondary);cursor:not-allowed}
-.wr-stat{background:none;border:none;padding:0;font:inherit;color:#1557b0;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.wr-stat{background:none;border:none;padding:0;font:inherit;color:#1A2621;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
 .wr-stat:hover{color:#174ea6}
 #cancel-btn{background:none;border:none;color:var(--text-secondary);font-size:14px;cursor:pointer;padding:9px 14px}
 #cancel-btn:hover{color:#202124}
@@ -243,30 +243,30 @@ footer{text-align:center;padding:16px;font-size:12px;color:var(--text-secondary)
 .tic-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
 #turnin-modal-body{max-height:calc(100vh - 170px);overflow-y:auto}
 .tic-intro{font-size:13px;color:#3c4043;line-height:1.5;margin-bottom:10px}
-.tic-note{font-size:13px;background:#fef7e0;border:1px solid #f9dc8f;border-radius:6px;padding:8px 12px;margin-bottom:12px;line-height:1.45}
+.tic-note{font-size:13px;background:#FDF3E7;border:1px solid #E08E36;border-radius:6px;padding:8px 12px;margin-bottom:12px;line-height:1.45}
 .tic-muted{font-size:13px;color:var(--text-secondary);line-height:1.45}
 .tic-tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid #dadce0;margin:4px 0 14px}
 .tic-tabs button{background:none;border:none;border-bottom:3px solid transparent;padding:8px 10px;font:inherit;font-size:14px;color:#3c4043;cursor:pointer;min-height:40px}
-.tic-tabs button[aria-selected="true"]{border-bottom-color:#1967d2;color:#1557b0;font-weight:600}
-.tic-tabs button:focus-visible,.tic-btn:focus-visible,.tic-input:focus-visible,#turnin-modal-body select:focus-visible,#turnin-modal-body textarea:focus-visible{outline:2px solid #1967d2;outline-offset:2px}
+.tic-tabs button[aria-selected="true"]{border-bottom-color:#1A2621;color:#1A2621;font-weight:600}
+.tic-tabs button:focus-visible,.tic-btn:focus-visible,.tic-input:focus-visible,#turnin-modal-body select:focus-visible,#turnin-modal-body textarea:focus-visible{outline:2px solid #1A2621;outline-offset:2px}
 .tic-item{border:1px solid #e8eaed;border-radius:8px;padding:14px;margin:12px 0}
 .tic-item-h{font-size:14px;font-weight:600;margin-bottom:2px}
 .tic-meta{font-size:12.5px;color:var(--text-secondary);margin-bottom:8px}
 .tic-why{font-size:13px;line-height:1.45;margin-bottom:8px;padding:6px 10px;border-radius:6px}
 .tic-failed{background:#fce8e6}
-.tic-notyet{background:#f3e8fd}
+.tic-notyet{background:#FDF3E7}
 .tic-field{font-size:13px;line-height:1.45;margin-bottom:6px}
 .tic-label{display:block;font-size:12.5px;font-weight:600;color:#3c4043;margin:10px 0 3px}
 .tic-field .tic-label{display:inline;margin:0 4px 0 0}
 .tic-answer{margin:4px 0 0;padding:8px 10px;border-left:3px solid #dadce0;background:#f8f9fa;white-space:pre-wrap;font-size:13px}
 .tic-input,#turnin-modal-body select,#turnin-modal-body textarea{width:100%;box-sizing:border-box;font:inherit;font-size:14px;padding:7px 9px;border:1px solid #9aa0a6;border-radius:6px;background:#fff;min-height:36px}
 .tic-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.tic-btn{background:#fff;color:#1557b0;border:1px solid #1557b0;border-radius:6px;padding:7px 14px;font:inherit;font-size:13px;font-weight:500;cursor:pointer;min-height:36px}
-.tic-btn.tic-primary{background:#1967d2;color:#fff;border-color:#1967d2}
+.tic-btn{background:#fff;color:#1A2621;border:1px solid #1A2621;border-radius:6px;padding:7px 14px;font:inherit;font-size:13px;font-weight:500;cursor:pointer;min-height:36px}
+.tic-btn.tic-primary{background:#1A2621;color:#fff;border-color:#1A2621}
 .tic-btn:disabled{background:#f1f3f4;color:var(--text-secondary);border-color:#dadce0;cursor:not-allowed}
 .tic-msg{font-size:13px;margin-top:6px;line-height:1.45}
 .tic-err{color:#b3261e;font-size:13px;line-height:1.45}
-.tic-ok{color:#137333;font-size:13px;line-height:1.45}
+.tic-ok{color:#184A34;font-size:13px;line-height:1.45}
 .tic-empty{font-size:13px;color:var(--text-secondary);padding:10px 0}
 .tic-check{display:flex;gap:8px;align-items:center;font-size:13px;margin:8px 0}
 .tic-code{font-family:"Roboto Mono",Consolas,monospace;font-size:15px;letter-spacing:.5px}
@@ -275,7 +275,7 @@ footer{text-align:center;padding:16px;font-size:12px;color:var(--text-secondary)
 .tic-table th,.tic-table td{text-align:left;padding:5px 8px;border-bottom:1px solid #e8eaed;vertical-align:top}
 .tic-table th{font-weight:600;color:#3c4043}
 .tic-links{display:flex;flex-wrap:wrap;gap:14px;margin:8px 0;font-size:14px}
-.tic-links a{color:#1557b0}
+.tic-links a{color:#1A2621}
 .tic-h3{font-size:14px;font-weight:600;margin:16px 0 6px}
 @media(max-width:600px){.tic-tabs button{flex:1 1 45%}}
 
@@ -343,7 +343,7 @@ footer{text-align:center;padding:16px;font-size:12px;color:var(--text-secondary)
 
 <!-- ── M2: Warm-Up Readiness Panel ── -->
 <div id="warmup-readiness-panel" style="display:none;background:#f8f9fa;border-bottom:1px solid #e8eaed;padding:10px 24px;font-size:12.5px;color:var(--text-secondary);gap:24px;align-items:center;flex-wrap:wrap">
-  <span id="wr-unit" style="font-weight:600;color:#1557b0"></span>
+  <span id="wr-unit" style="font-weight:600;color:#1A2621"></span>
   <button type="button" class="wr-stat" id="wr-eval"></button>
   <button type="button" class="wr-stat" id="wr-warmup"></button>
   <button type="button" class="wr-stat" id="wr-confidence"></button>
@@ -369,8 +369,8 @@ footer{text-align:center;padding:16px;font-size:12px;color:var(--text-secondary)
     <div class="modal-body">
       <div class="form-error" id="form-error" role="alert" aria-live="assertive"></div>
       <!-- Filled by openModal() from the loaded readiness data; hidden until there is some. -->
-      <div id="lesson-payoff-hint" role="status" aria-live="polite" style="display:none;background:#e8f0fe;color:#1557b0;padding:10px 14px;border-radius:6px;font-size:13px;margin-bottom:16px"></div>
-      <div id="draft-stale-hint" role="status" aria-live="polite" style="display:none;background:#e8f0fe;color:#1557b0;padding:10px 14px;border-radius:6px;font-size:13px;margin-bottom:16px"></div>
+      <div id="lesson-payoff-hint" role="status" aria-live="polite" style="display:none;background:#ECE8DD;color:#1A2621;padding:10px 14px;border-radius:6px;font-size:13px;margin-bottom:16px"></div>
+      <div id="draft-stale-hint" role="status" aria-live="polite" style="display:none;background:#ECE8DD;color:#1A2621;padding:10px 14px;border-radius:6px;font-size:13px;margin-bottom:16px"></div>
 
       <!-- Row 1: Date + Period -->
       <div class="field-row">
@@ -433,7 +433,7 @@ footer{text-align:center;padding:16px;font-size:12px;color:var(--text-secondary)
         </div>
         <div class="hint" id="comp-hint" style="margin-top:6px"></div>
         <!-- What the checklist feeds, said where the teacher fills it. -->
-        <div style="font-size:12px;color:#1557b0;margin-top:4px">💡 Checking these off is what lets the system connect this lesson to a student's competency record and personalized warm-up readiness.</div>
+        <div style="font-size:12px;color:#1A2621;margin-top:4px">💡 Checking these off is what lets the system connect this lesson to a student's competency record and personalized warm-up readiness.</div>
       </div>
     </div>
 
@@ -845,7 +845,7 @@ function outsidePanelHtml(data) {
       ' · ' + (c.rating ? 'rated ' + esc(scrLabel(c.rating)) : esc(c.label) + ', not rated yet') + '<br>' +
       '<label style="font-size:12.5px">Rating <select id="outside-r-' + i + '">' +
       [1, 2, 3, 4, 5].map(n => '<option value="' + n + '"' + (c.rating === n ? ' selected' : '') + '>' + esc(scrLabel(n)) + '</option>').join('') +
-      '</select></label> <button type="button" onclick="saveOutsideRating(' + i + ')" style="background:#7627bb;color:white;border:none;' +
+      '</select></label> <button type="button" onclick="saveOutsideRating(' + i + ')" style="background:#E08E36;color:#1A2621;border:none;' +
       'border-radius:4px;padding:4px 10px;font-size:12.5px;font-weight:600;cursor:pointer">Save</button>' +
       '<div id="outside-msg-' + i + '" role="status" aria-live="polite" style="font-size:12.5px"></div></div>';
   });
@@ -864,7 +864,7 @@ function saveOutsideRating(i) {
     .withSuccessHandler(function (r) {
       if (!r || !r.success) { msg.style.color = "#b3261e"; msg.textContent = (r && r.error) || "Not saved."; return; }
       c.rating = r.rating;
-      msg.style.color = "#137333";
+      msg.style.color = "#184A34";
       msg.textContent = "Saved: " + scrLabel(r.rating) + ".";
       if (_studentDetail && _studentDetail.key === key) _loadStudentDetail(key);
     })
@@ -886,7 +886,7 @@ function retryPanelHtml(data) {
       '<strong>' + esc(r.competencyId) + '</strong> ' + esc(r.competencyText) + ' · rated ' + esc(scrLabel(r.currentRating)) + '<br>' +
       '<span style="font-size:12.5px;color:var(--text-secondary)">' + esc(retryNeedsText(r)) + '</span>';
     if (r.eligible && r.improved) {
-      h += '<br><button type="button" onclick="confirmRetry(' + i + ')" style="margin-top:4px;background:#7627bb;color:white;border:none;' +
+      h += '<br><button type="button" onclick="confirmRetry(' + i + ')" style="margin-top:4px;background:#E08E36;color:#1A2621;border:none;' +
         'border-radius:4px;padding:5px 12px;font-size:12.5px;font-weight:600;cursor:pointer">Re-rate ' + esc(scrLabel(r.newRating)) + '</button>';
     }
     h += '<div id="retry-msg-' + i + '" role="status" aria-live="polite" style="font-size:12.5px"></div></div>';
@@ -955,11 +955,11 @@ function weekDocUrl(url, bookmark) {
 function contextWeekHtml(c) {
   const weeks = c.weeks || [];
   const url = safeDocUrl(c.docUrl);
-  let link = url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener" style="color:#1557b0">Open the doc ↗</a>' : '';
+  let link = url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener" style="color:#1A2621">Open the doc ↗</a>' : '';
   if (!weeks.length) return '<p style="font-size:13px;color:var(--text-secondary)">The doc has no weeks yet. ' + link + '</p>';
   if (_ctxWeek > weeks.length - 1) _ctxWeek = weeks.length - 1;
   const w = weeks[_ctxWeek];
-  if (url && w.bookmark) link = '<a href="' + esc(weekDocUrl(url, w.bookmark)) + '" target="_blank" rel="noopener" style="color:#1557b0">Open this week ↗</a>';
+  if (url && w.bookmark) link = '<a href="' + esc(weekDocUrl(url, w.bookmark)) + '" target="_blank" rel="noopener" style="color:#1A2621">Open this week ↗</a>';
   let h = '<div class="ctx-nav">' +
     '<button type="button" onclick="stepContextWeek(1)"' + (_ctxWeek >= weeks.length - 1 ? ' disabled' : '') + ' aria-label="Older week">‹ Older</button>' +
     '<strong>' + esc(w.label) + '</strong>' +
@@ -1162,7 +1162,7 @@ function renderScoreReviewModal(configId, suggestedScore) {
       'This submission passed all automated checks. The AI-suggested score is <strong>' +
       esc(scoreLabel(suggestedScore)) + '</strong> (it suggests 2 to 4; higher is better).</p>' +
       '<button id="score-review-accept-btn" onclick="submitTurnInConfirm(\'' + safeConfigId + '\')" ' +
-      'style="width:100%;background:#1967d2;color:white;border:none;padding:10px;border-radius:6px;' +
+      'style="width:100%;background:#1A2621;color:white;border:none;padding:10px;border-radius:6px;' +
       'font-size:14px;font-weight:500;cursor:pointer;margin-bottom:14px">Accept ' +
       esc(scoreLabel(suggestedScore)) + ' as the final score</button>';
   } else {
@@ -1177,7 +1177,7 @@ function renderScoreReviewModal(configId, suggestedScore) {
     '<div class="hint">Higher is better. The AI suggests only 2 to 4; 1 and 5 are yours to give.</div>' +
     '</div>' +
     '<button id="score-review-override-btn" onclick="submitTurnInOverride(\'' + safeConfigId + '\')" ' +
-    'style="width:100%;background:none;border:1px solid #1a73e8;color:#1557b0;padding:9px;border-radius:6px;' +
+    'style="width:100%;background:none;border:1px solid #1A2621;color:#1A2621;padding:9px;border-radius:6px;' +
     'font-size:14px;font-weight:500;cursor:pointer">Submit this score instead</button>';
 
   body.innerHTML = html;
@@ -1512,7 +1512,7 @@ function _lessonScheduleFailed(e) {
 }
 
 const LS_STATUS_LABEL = { current: "Current", upcoming: "Upcoming", taught: "Taught", undated: "No date" };
-const LS_STATUS_COLOR = { current: "#188038", upcoming: "#1a73e8", taught: "#5f6368", undated: "#b06000" };
+const LS_STATUS_COLOR = { current: "#184A34", upcoming: "#1A2621", taught: "#5f6368", undated: "#7A460E" };
 
 function _lsRolloutText(l) {
   if (!l.rollout) return '<span style="color:var(--text-secondary)">—</span>';
@@ -1562,10 +1562,10 @@ function renderLessonSchedule(data) {
         '<td style="padding:6px 4px">' + esc(l.lesson) +
         ' <button style="font-size:12px" data-ld="edit" data-key="' + esc(l.key) + '">Edit</button>' +
         ' <span id="' + id + '-doc">' + _lsDocHtml(l.key, l.docUrl) + '</span>' +
-        (l.warnings.length ? '<div style="color:#b06000;font-size:12px">⚠ ' + l.warnings.map(esc).join('; ') + '</div>' : '') +
+        (l.warnings.length ? '<div style="color:#7A460E;font-size:12px">⚠ ' + l.warnings.map(esc).join('; ') + '</div>' : '') +
         '</td>' +
         '<td style="padding:6px 4px"><span style="color:' + LS_STATUS_COLOR[l.status] + ';font-weight:600">' + esc(LS_STATUS_LABEL[l.status]) + '</span>' +
-        (l.hold ? '<div style="color:#b06000;font-size:12px;font-weight:600">Held: no student docs</div>' : '') +
+        (l.hold ? '<div style="color:#7A460E;font-size:12px;font-weight:600">Held: no student docs</div>' : '') +
         '<div><button style="font-size:12px" data-ld="hold" data-key="' + esc(l.key) + '" title="' +
         (l.hold ? 'Let the nightly rollout make and share this lesson\'s student docs again' : 'Stop the nightly rollout making or sharing this lesson\'s student docs') +
         '">' + (l.hold ? 'Release' : 'Hold') + '</button></div></td>' +
@@ -1612,7 +1612,7 @@ function _lsIsDateBox(el) {
 function _lsMsg(key, ok, text) {
   const el = document.getElementById("ls-" + key + "-msg");
   if (!el) return;
-  el.style.color = ok ? "#137333" : "#b3261e";
+  el.style.color = ok ? "#184A34" : "#b3261e";
   el.textContent = text;
 }
 
@@ -1733,7 +1733,7 @@ function loadLessonDrafts() {
       box.innerHTML = '<div style="border:1px solid #e8eaed;border-radius:6px;padding:8px 12px;margin:8px 0;font-size:13px">' +
         '<strong>Lesson drafts</strong>' + res.drafts.map(function(d) {
           return '<div style="margin-top:4px">' + esc(d.lesson) + ' · <span style="font-weight:600">' + esc(d.status) + '</span>' +
-            (d.missing && d.status === "DRAFT" ? ' <span style="color:#b06000">(not ready: ' + esc(d.missing) + ')</span>' : '') +
+            (d.missing && d.status === "DRAFT" ? ' <span style="color:#7A460E">(not ready: ' + esc(d.missing) + ')</span>' : '') +
             (d.prUrl ? ' · <a href="' + esc(d.prUrl) + '" target="_blank" rel="noopener">PR</a>' : '') +
             ' <button style="font-size:12px" data-ld="edit" data-key="' + esc(d.draftId) + '">Open</button></div>';
         }).join('') + '</div>';
@@ -1845,7 +1845,7 @@ function _ldRender(message) {
     '<p style="font-size:12px;color:var(--text-secondary);margin:0 0 8px">' + esc(data.lesson.course) +
     (data.lesson.source ? ' · ' + esc(data.lesson.source) : ' · a new lesson') + '. Changes here are a draft: nothing reaches students until the import’s ' +
     'proposal is accepted, merged and pushed. Never name a student.</p>';
-  if (message) h += '<div style="color:' + (message.ok ? '#188038' : '#d93025') + ';font-size:13px;margin:6px 0">' + esc(message.text) + '</div>';
+  if (message) h += '<div style="color:' + (message.ok ? '#184A34' : '#d93025') + ';font-size:13px;margin:6px 0">' + esc(message.text) + '</div>';
   if (draft) {
     h += '<div style="background:#f1f3f4;border-radius:6px;padding:8px 12px;font-size:13px;margin:8px 0">' +
       '<strong>' + esc(draft.status) + '</strong> ' + esc(LD_STATUS_TEXT[draft.status] || "") +
@@ -1863,7 +1863,7 @@ function _ldRender(message) {
         '<div style="display:flex;gap:8px;flex-wrap:wrap"><div style="flex:1;min-width:240px"><div style="font-size:12px;color:var(--text-secondary)">Your draft</div>' +
         '<div style="background:#fce8e6;padding:6px;white-space:pre-wrap">' + esc(before) + '</div></div>' +
         '<div style="flex:1;min-width:240px"><div style="font-size:12px;color:var(--text-secondary)">Proposed</div>' +
-        '<div style="background:#e6f4ea;padding:6px;white-space:pre-wrap">' + esc(after) + '</div></div></div></div>';
+        '<div style="background:#EAF4EF;padding:6px;white-space:pre-wrap">' + esc(after) + '</div></div></div></div>';
     });
     if (draft.canReview) {
       h += '<label style="font-size:13px;display:block;margin-top:8px">Note (needed to return it)<br>' +
@@ -1893,7 +1893,7 @@ function _ldRender(message) {
     '<p style="font-size:12px;color:var(--text-secondary);margin:0">One primary (must be met), 1 or 2 secondary (at least ' +
     'partly met), the rest tertiary. Each is a VDOE task of this course.</p>';
   if (!data.catalogAvailable) {
-    h += '<p style="font-size:12px;color:#b06000">The VDOE task list (CompetencyRubrics tab) could not be read, so tasks show by ID only.</p>';
+    h += '<p style="font-size:12px;color:#7A460E">The VDOE task list (CompetencyRubrics tab) could not be read, so tasks show by ID only.</p>';
   }
   h += '<table style="width:100%;border-collapse:collapse;font-size:13px">';
   f.competencyIds.forEach(function(id) {
@@ -1926,7 +1926,7 @@ function _ldRender(message) {
   h += '<label style="display:block;font-size:13px;margin:8px 0"><strong>Reason</strong>' + (data.isNew ? ' (optional)' : ' (required)') + '<br>' +
     '<textarea id="ld-reason" rows="2" style="width:100%"' + (editable ? '' : ' disabled') + '>' + esc(_ld.reason || "") + '</textarea></label>';
   if (draft && draft.issues && draft.issues.length && editable) {
-    h += '<div style="font-size:13px;color:#b06000">Before it can be submitted:<ul style="margin:4px 0">' +
+    h += '<div style="font-size:13px;color:#7A460E">Before it can be submitted:<ul style="margin:4px 0">' +
       draft.issues.map(function(x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>';
   }
   if (editable) {
@@ -1971,7 +1971,7 @@ function _lsMakeDoc(key) {
     .withSuccessHandler(function(res) {
       if (!slot) return;
       slot.innerHTML = res && res.success
-        ? _lsDocHtml(key, res.docUrl) + ' <span role="status" style="font-size:12px;color:#188038">' + (res.created ? 'Made.' : 'Status refreshed.') + '</span>'
+        ? _lsDocHtml(key, res.docUrl) + ' <span role="status" style="font-size:12px;color:#184A34">' + (res.created ? 'Made.' : 'Status refreshed.') + '</span>'
         : _lsDocHtml(key, '') + ' <span role="status" style="font-size:12px;color:#b3261e">' + esc((res && res.error) || 'Not made.') + '</span>';
     })
     .withFailureHandler(function(e) {
@@ -2641,7 +2641,7 @@ function renderParentReportModal(data) {
   // would never hear from the school, and the teacher is the only person who
   // can notice and fix the underlying account.
   if (data.excludedStudentCount > 0) {
-    html += '<div role="alert" style="background:#fef7e0;border:1px solid #f9dc8f;' +
+    html += '<div role="alert" style="background:#FDF3E7;border:1px solid #E08E36;' +
       'border-radius:6px;padding:10px 12px;font-size:12.5px;margin-bottom:14px">' +
       '<strong>' + escNum(data.excludedStudentCount) + ' student' +
       (data.excludedStudentCount === 1 ? ' is' : 's are') + ' not listed below.</strong> ' +
@@ -2678,7 +2678,7 @@ function renderParentReportModal(data) {
 // its index in _parentReports, or "student" on one student's page.
 function parentReportCard(r, i) {
   const open = r.openCount > 0
-    ? '<span style="color:#b06000"> · ' + escNum(r.openCount) + ' still to finish</span>'
+    ? '<span style="color:#7A460E"> · ' + escNum(r.openCount) + ' still to finish</span>'
     : '';
   return '<div style="border:1px solid #e8eaed;border-radius:8px;padding:14px;margin-bottom:12px">' +
       '<div style="font-weight:600;font-size:14px">' + esc(r.studentName || r.studentEmail) + '</div>' +
@@ -2733,11 +2733,11 @@ function copyParentReport(i, what) {
   if (!el || !msg) return;
   _prCopy(el, function (ok) {
     if (!ok) {
-      msg.style.color = "#b06000";
+      msg.style.color = "#7A460E";
       msg.textContent = "Couldn't copy here. The text is selected: press Ctrl+C (⌘C on a Mac).";
       return;
     }
-    msg.style.color = "#188038";
+    msg.style.color = "#184A34";
     if (what === "subject") { msg.textContent = "Subject copied."; return; }
     msg.textContent = "Report copied. Paste it into an email to " +
       (report.studentName ? report.studentName.split(/\s+/)[0] + "'s" : "the student's") + " family.";
@@ -2787,7 +2787,7 @@ function partLine(s) {
   if (s.nextPart) {
     html += '<button type="button" data-unlock-part="' + esc(s.configId) + '" data-unlock-name="' + esc(s.name) + '"' +
       ' title="Opens it now, without waiting for the check to find Part ' + s.part.n + ' met"' +
-      ' style="margin-top:6px;background:none;border:1px solid #1a73e8;color:#1557b0;border-radius:4px;padding:3px 9px;font-size:12px;cursor:pointer">' +
+      ' style="margin-top:6px;background:none;border:1px solid #1A2621;color:#1A2621;border-radius:4px;padding:3px 9px;font-size:12px;cursor:pointer">' +
       'Open Part ' + s.nextPart.n + ' now</button>';
   }
   return html;
@@ -2875,7 +2875,7 @@ function renderScrReviewModal(data) {
       : 'No competency ratings are waiting on your review right now.') +
     (otherCount
       ? ' ' + escNum(otherCount) + ' more ' + (otherCount === 1 ? 'has' : 'have') + ' too little evidence for a suggestion yet. ' +
-        '<button id="scr-show-all-btn" onclick="toggleScrShowAll()" style="background:none;border:1px solid #1a73e8;color:#1557b0;' +
+        '<button id="scr-show-all-btn" onclick="toggleScrShowAll()" style="background:none;border:1px solid #1A2621;color:#1A2621;' +
         'border-radius:4px;padding:2px 9px;font-size:12px;cursor:pointer">' + (_scrShowAll ? 'Hide them' : 'Show them') + '</button>'
       : '') + '</p>';
 
@@ -2888,7 +2888,7 @@ function renderScrReviewModal(data) {
         '<strong>' + esc(r.studentName) + '</strong> · ' + esc(r.competencyId) + ' ' + esc(r.competencyText) + '<br>' +
         'Rated ' + esc(scrLabel(r.currentRating)) + '; the evidence now gives ' + esc(scrLabel(r.newRating)) + '. ' +
         '<button type="button" onclick="closeScrReviewModal()" data-student="' + esc(String(r.studentEmail).toLowerCase()) + '" ' +
-        'style="background:none;border:1px solid #1a73e8;color:#1557b0;border-radius:4px;padding:2px 9px;font-size:12px;cursor:pointer">Open student</button></div>';
+        'style="background:none;border:1px solid #1A2621;color:#1A2621;border-radius:4px;padding:2px 9px;font-size:12px;cursor:pointer">Open student</button></div>';
     });
   }
 
@@ -2906,7 +2906,7 @@ function renderScrReviewModal(data) {
         '<div style="font-size:12px;color:var(--text-secondary);margin-bottom:10px">' + evidenceNote + '</div>' +
         (suggested
           ? '<p style="font-size:13px;margin-bottom:10px">AI-suggested rating: <strong>' + esc(scrLabel(suggested)) + '</strong></p>' +
-            '<button onclick="submitScrConfirm(' + i + ')" style="margin-right:8px;background:#7627bb;color:white;' +
+            '<button onclick="submitScrConfirm(' + i + ')" style="margin-right:8px;background:#E08E36;color:#1A2621;' +
             'border:none;border-radius:4px;padding:6px 14px;font-size:13px;font-weight:600;cursor:pointer">Confirm ' +
             esc(scrLabel(suggested)) + '</button>'
           : '<p style="font-size:13px;color:var(--text-secondary);margin-bottom:10px">Not enough evidence yet for ' +
@@ -2916,7 +2916,7 @@ function renderScrReviewModal(data) {
           '<input id="scr-override-' + i + '" type="number" min="1" max="5" step="1" ' +
             'style="width:70px;padding:6px 8px;border:1px solid #dadce0;border-radius:4px;font-size:13px">' +
           '<div class="hint" style="font-size:12px;color:var(--text-secondary)">1 is the highest (can teach others), 5 the lowest (cannot perform). The AI suggests only 2 to 4; 1 and 5 are yours to give.</div>' +
-          '<button onclick="submitScrOverride(' + i + ')" style="background:none;border:1px solid #9334e6;color:#7627bb;' +
+          '<button onclick="submitScrOverride(' + i + ')" style="background:none;border:1px solid #E08E36;color:#7A460E;' +
             'border-radius:4px;padding:5px 13px;font-size:13px;font-weight:500;cursor:pointer">Submit</button>' +
         '</div>' +
         '<div id="scr-msg-' + i + '" role="status" aria-live="polite" style="font-size:12.5px;margin-top:8px"></div>' +
@@ -3086,7 +3086,7 @@ function loadData() {
       _afterMinSpinnerDelay(shownSpinnerAt, myGen, function() {
         loading.innerHTML =
           '<p style="color:#b3261e;padding:24px 24px 8px;">⚠ Something went wrong loading your class data. Try refreshing.</p>' +
-          '<button onclick="this.disabled=true;loadData()" style="padding:9px 22px;border-radius:6px;border:none;background:#1967d2;color:#fff;font-size:14px;font-weight:500;cursor:pointer;">Try Again</button>';
+          '<button onclick="this.disabled=true;loadData()" style="padding:9px 22px;border-radius:6px;border:none;background:#1A2621;color:#fff;font-size:14px;font-weight:500;cursor:pointer;">Try Again</button>';
         if (refreshBtn) refreshBtn.disabled = false;
       });
     })
@@ -3198,9 +3198,9 @@ If you expect to see students here:
     const emailKey = WR_FILTER_EMAIL_KEY[_activeWrFilter];
     const emailSet = new Set((data.warmUpReadiness[emailKey] || []).map(e => e.toLowerCase()));
     studentsToShow = studentsToShow.filter(s => emailSet.has(String(s.googleId||"").toLowerCase()));
-    html += `<div style="background:#e8f0fe;border-radius:8px;padding:10px 16px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
-      <span style="font-size:13px;color:#1557b0">Showing ${studentsToShow.length} ${esc(WR_FILTER_LABEL[_activeWrFilter]||"")}</span>
-      <button onclick="clearWrFilter()" style="background:none;border:1px solid #1a73e8;color:#1557b0;border-radius:4px;padding:4px 10px;font-size:12px;cursor:pointer">Clear filter</button>
+    html += `<div style="background:#ECE8DD;border-radius:8px;padding:10px 16px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <span style="font-size:13px;color:#1A2621">Showing ${studentsToShow.length} ${esc(WR_FILTER_LABEL[_activeWrFilter]||"")}</span>
+      <button onclick="clearWrFilter()" style="background:none;border:1px solid #1A2621;color:#1A2621;border-radius:4px;padding:4px 10px;font-size:12px;cursor:pointer">Clear filter</button>
     </div>`;
   }
   // NEW (finding #1): a second, independent filter toggle — the Pending
@@ -3209,9 +3209,9 @@ If you expect to see students here:
   // though in practice a teacher would only ever use one at a time.
   if (_activePendingReviewFilter) {
     studentsToShow = studentsToShow.filter(s => s.statusClass === "pending-review");
-    html += `<div style="background:#f3e8fd;border-radius:8px;padding:10px 16px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
-      <span style="font-size:13px;color:#7627bb">Showing ${studentsToShow.length} awaiting your review</span>
-      <button onclick="togglePendingReviewFilter()" style="background:none;border:1px solid #9334e6;color:#7627bb;border-radius:4px;padding:4px 10px;font-size:12px;cursor:pointer">Clear filter</button>
+    html += `<div style="background:#FDF3E7;border-radius:8px;padding:10px 16px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <span style="font-size:13px;color:#7A460E">Showing ${studentsToShow.length} awaiting your review</span>
+      <button onclick="togglePendingReviewFilter()" style="background:none;border:1px solid #E08E36;color:#7A460E;border-radius:4px;padding:4px 10px;font-size:12px;cursor:pointer">Clear filter</button>
     </div>`;
   }
 
@@ -3267,7 +3267,7 @@ If you expect to see students here:
       // link into their new per-student shadow-profile detail view.
       let wrNextStep = "";
       if (_activeWrFilter === "conf") {
-        wrNextStep = '<div style="font-size:12px;color:#1557b0;margin-top:4px">💡 Log more Lesson Context for this class to help build a fuller profile faster.</div>';
+        wrNextStep = '<div style="font-size:12px;color:#1A2621;margin-top:4px">💡 Log more Lesson Context for this class to help build a fuller profile faster.</div>';
       } else if (_activeWrFilter === "locked") {
         // Two independent escape passes, in this order: HTML-attribute-
         // escape " first (the onclick attribute itself is double-quoted —
@@ -3290,7 +3290,7 @@ If you expect to see students here:
         // unaffected — googleId is never passed through esc() first.
         const wrIdSafe   = jsAttr(s.googleId);
         const wrNameSafe = jsAttr(s.name);
-        wrNextStep = '<button onclick="openStudentProfile(\'' + wrIdSafe + '\', \'' + wrNameSafe + '\')" style="margin-top:6px;background:none;border:1px solid #1a73e8;color:#1557b0;border-radius:4px;padding:3px 9px;font-size:12px;cursor:pointer">View Profile →</button>';
+        wrNextStep = '<button onclick="openStudentProfile(\'' + wrIdSafe + '\', \'' + wrNameSafe + '\')" style="margin-top:6px;background:none;border:1px solid #1A2621;color:#1A2621;border-radius:4px;padding:3px 9px;font-size:12px;cursor:pointer">View Profile →</button>';
       }
       // NEW (Say/Do Ledger cas-ccps finding #1): shown on every
       // PENDING_TEACHER_REVIEW row regardless of which (if any) warm-up
@@ -3308,8 +3308,8 @@ If you expect to see students here:
         const rvScoreNote  = s.suggestedScore == null
           ? "No AI-suggested score — assign one directly."
           : "AI-suggested score: " + s.suggestedScore + "/5.";
-        reviewNextStep = '<div style="font-size:12px;color:#7627bb;margin-top:4px">' + rvScoreNote + '</div>' +
-          '<button onclick="openScoreReview(\'' + rvConfigSafe + '\', \'' + rvNameSafe + '\', ' + rvScoreArg + ')" style="margin-top:6px;background:#7627bb;color:white;border:none;border-radius:4px;padding:4px 10px;font-size:12px;font-weight:600;cursor:pointer">Review Submission →</button>';
+        reviewNextStep = '<div style="font-size:12px;color:#7A460E;margin-top:4px">' + rvScoreNote + '</div>' +
+          '<button onclick="openScoreReview(\'' + rvConfigSafe + '\', \'' + rvNameSafe + '\', ' + rvScoreArg + ')" style="margin-top:6px;background:#E08E36;color:#1A2621;border:none;border-radius:4px;padding:4px 10px;font-size:12px;font-weight:600;cursor:pointer">Review Submission →</button>';
       }
       const pipelineBadge = ["active", "queued", "flagged", "pending-review"].includes(s.statusClass)
         ? `<div class="status-badge ${badgeMap[s.statusClass] || 'badge-unknown'}">${esc(BADGE_WORDS[s.statusClass] || s.status)}</div>` : "";
@@ -3438,7 +3438,7 @@ function renderTeacherRoster(result) {
   html += '<h2 style="font-size:16px;margin-bottom:12px;">Student Context — Full Roster</h2>';
   html += '<p style="font-size:12px;color:var(--text-secondary);margin-bottom:4px;">Generated ' + esc(result.generatedAt) + ' · Updated once a week, not live.</p>';
   // What this roster feeds, said where the teacher looks.
-  html += '<p style="font-size:12px;color:#1557b0;margin-bottom:16px;">💡 This feeds each student’s personalized warm-ups: the more lessons you log, the better they fit.</p>';
+  html += '<p style="font-size:12px;color:#1A2621;margin-bottom:16px;">💡 This feeds each student’s personalized warm-ups: the more lessons you log, the better they fit.</p>';
   _scData = result;
   const people = _pickerPeople(result.roster.map(s => ({ key: String(s.email).toLowerCase(), name: s.name })), _scCourse);
   if (_scStudent && !people.some(p => p.key === _scStudent)) _scStudent = "";
@@ -3458,7 +3458,7 @@ function renderTeacherRoster(result) {
       html += '<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:flex-end">' +
         '<button type="button" class="name-link" style="font-size:12px" data-student="' + esc(String(s.email).toLowerCase()) + '">By week →</button>';
       html += safeDocUrl(s.docUrl)
-        ? '<a href="' + esc(safeDocUrl(s.docUrl)) + '" target="_blank" style="font-size:12px;color:#1557b0;text-decoration:none;">Open doc ↗</a>'
+        ? '<a href="' + esc(safeDocUrl(s.docUrl)) + '" target="_blank" style="font-size:12px;color:#1A2621;text-decoration:none;">Open doc ↗</a>'
         : '<span style="font-size:12px;color:var(--text-secondary);">Document not yet available</span>';
       html += '</div></div>';
     });
@@ -3853,7 +3853,7 @@ function loadCompetencies() {
       document.getElementById("comp-loading").style.display = "none";
       document.getElementById("competency-tabs-shell").innerHTML =
         '<div class="competency-empty">Something went wrong loading competencies. ' +
-        '<button onclick="this.disabled=true;loadCompetencies()" style="margin-left:8px;padding:6px 14px;border-radius:6px;border:none;background:#1967d2;color:#fff;font-size:13px;cursor:pointer;">Try Again</button></div>';
+        '<button onclick="this.disabled=true;loadCompetencies()" style="margin-left:8px;padding:6px 14px;border-radius:6px;border:none;background:#1A2621;color:#fff;font-size:13px;cursor:pointer;">Try Again</button></div>';
     })
     .getCompetencies();
 }

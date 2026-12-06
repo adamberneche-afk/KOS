@@ -17,7 +17,7 @@ function homeLanguageHtml(data) {
     (d.languages || []).map(function (l) {
       return '<option value="' + esc(l.code) + '"' + (l.code === d.language ? ' selected' : '') + '>' + esc(l.name) + '</option>';
     }).join("") + '</select>' +
-    '<span id="hl-msg" role="status" aria-live="polite" style="font-size:12.5px;margin-left:8px;color:#188038">' + esc(_hl.msg || "") + '</span>';
+    '<span id="hl-msg" role="status" aria-live="polite" style="font-size:12.5px;margin-left:8px;color:#184A34">' + esc(_hl.msg || "") + '</span>';
   if (d.language && data.report) {
     const tr = _hl.tr;
     h += '<p style="font-size:12.5px;color:var(--text-secondary);margin:8px 0 4px">A machine translation of this week\'s report, made only when you ask. ' +
@@ -76,8 +76,8 @@ function copyTranslatedReport() {
   if (!tr || !tr.success || !el || !msg) return;
   const key = _hl.key;
   _prCopy(el, function (ok) {
-    if (!ok) { msg.style.color = "#b06000"; msg.textContent = "Couldn't copy here. The text is selected: press Ctrl+C (⌘C on a Mac)."; return; }
-    msg.style.color = "#188038";
+    if (!ok) { msg.style.color = "#7A460E"; msg.textContent = "Couldn't copy here. The text is selected: press Ctrl+C (⌘C on a Mac)."; return; }
+    msg.style.color = "#184A34";
     msg.textContent = "Translated report copied.";
     google.script.run
       .withSuccessHandler(function (res) { if (res && res.success) msg.textContent += " Recorded as copied " + res.copiedAt + "."; })

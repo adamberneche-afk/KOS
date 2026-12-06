@@ -2988,3 +2988,9 @@ claims wrong: Heliotrope Ochre on the canvas is 2.36:1, not 4.5, so Ochre is
 used only as a fill behind dark text or a wash. After the theme every check is
 at zero, held by a test.
 
+The same day, the brand reached every component color in both dashboards'
+own files, mapped by meaning rather than hue: Ochre only for a human
+checkpoint, a neutral for a student's or a machine's turn, red kept for
+errors. An Ochre fill behind white text (2.6:1) in four teacher buttons and
+three messages set in Ochre were caught on the way and given dark text.
+

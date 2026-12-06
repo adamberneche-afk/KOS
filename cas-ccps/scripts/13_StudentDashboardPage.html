@@ -7,7 +7,7 @@
 <style>
 .dash-tabs{display:flex;gap:4px;flex-wrap:wrap;padding:10px 24px 0;border-bottom:1px solid #e8eaed;background:#fff}
 .dash-tabs button{background:none;border:none;border-bottom:3px solid transparent;padding:10px 14px;font-size:14px;cursor:pointer;color:var(--text-secondary)}
-.dash-tabs button[aria-selected="true"]{border-bottom-color:#0d652d;color:#0d652d;font-weight:600}
+.dash-tabs button[aria-selected="true"]{border-bottom-color:#2E7D5B;color:#184A34;font-weight:600}
 .rec-course{margin:6px 0 18px}
 .rec-course h2{font-size:17px;margin:0 0 4px}
 .rec-sub{font-size:13px;color:var(--text-secondary);margin-bottom:10px}
@@ -16,7 +16,7 @@
 .rec-comp{border-top:1px solid #f1f3f4;padding:6px 0}
 .rec-comp > summary{cursor:pointer;font-size:14px;display:flex;gap:8px;flex-wrap:wrap;align-items:baseline}
 .rec-chip{font-size:12px;border-radius:10px;padding:1px 8px;background:#f1f3f4;color:#3c4043;white-space:nowrap}
-.rec-chip.done{background:#e6f4ea;color:#0d652d}
+.rec-chip.done{background:#EAF4EF;color:#184A34}
 .rec-ev{font-size:13px;margin:6px 0 6px 18px;line-height:1.5}
 .rec-ev .rec-milestone{color:var(--text-secondary)}
 .rec-empty{font-size:13px;color:var(--text-secondary)}
@@ -53,7 +53,7 @@
 .due-line{font-size:13px;color:#3c4043;font-weight:500;margin-bottom:6px}
 .due-line.past{color:var(--text-secondary);font-weight:400}
 
-.demo-banner{background:#fef7e0;color:#202124;border-bottom:1px solid #f2d27a;padding:10px 24px;font-size:14px;font-weight:600}
+.demo-banner{background:#FDF3E7;color:#202124;border-bottom:1px solid #E08E36;padding:10px 24px;font-size:14px;font-weight:600}
 .demo-note{font-size:13px;margin-top:8px;color:#3c4043;background:#f1f3f4;border-radius:6px;padding:6px 10px}
 .competency-strip{display:flex;flex-wrap:wrap;gap:8px 20px;background:#fff;border:1px solid #e8eaed;border-radius:8px;padding:10px 14px;margin-bottom:14px;font-size:14px}
 
@@ -66,7 +66,7 @@
   :root{--text-secondary:#5f6368}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:"Google Sans",Roboto,Arial,sans-serif;background:#f8f9fa;color:#202124;font-size:15px;min-height:100vh}
-  header{background:#0d652d;color:white;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  header{background:#2E7D5B;color:white;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
   header h1{font-size:19px;font-weight:500}
   #account-label{font-size:13px;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .refresh-btn{background:rgba(0,0,0,0.22);border:1px solid rgba(255,255,255,0.7);color:white;border-radius:6px;padding:7px 12px;font-size:13px;min-height:36px;cursor:pointer;font-family:inherit}
@@ -91,16 +91,16 @@
      same animation, same purpose, just a needless 4px drift between the
      two "app shells." Border color intentionally stays green (this
      dashboard's own accent) vs the teacher side's blue. */
-  .spinner{width:36px;height:36px;border:3px solid #e8eaed;border-top-color:#137333;border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 16px}
+  .spinner{width:36px;height:36px;border:3px solid #e8eaed;border-top-color:#2E7D5B;border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 16px}
   @keyframes spin{to{transform:rotate(360deg)}}
   .main{padding:24px;max-width:700px;margin:0 auto}
   /* NEW (finding #7): "just registered" notice + My Info panel */
-  .new-reg-notice{background:#e6f4ea;border:1px solid #b7e1c4;color:#0d652d;border-radius:10px;padding:14px 18px;margin-bottom:16px;font-size:13.5px;line-height:1.5}
+  .new-reg-notice{background:#EAF4EF;border:1px solid #2E7D5B;color:#184A34;border-radius:10px;padding:14px 18px;margin-bottom:16px;font-size:13.5px;line-height:1.5}
   .new-reg-notice strong{font-weight:600}
-  .info-card{background:white;border-radius:12px;padding:16px 20px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.1);border-left:5px solid #1a73e8}
+  .info-card{background:white;border-radius:12px;padding:16px 20px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.1);border-left:5px solid #1A2621}
   .info-card .info-row{font-size:13.5px;color:#3c4043;margin-bottom:4px}
   .info-card .info-row b{color:#202124;font-weight:600}
-  .info-card .correction-link{display:inline-block;margin-top:8px;font-size:13px;color:#1557b0;text-decoration:none;font-weight:500}
+  .info-card .correction-link{display:inline-block;margin-top:8px;font-size:13px;color:#1A2621;text-decoration:none;font-weight:500}
   .info-card .correction-link:hover{text-decoration:underline}
   .group-header{font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--text-secondary);padding:4px 0 10px;border-bottom:2px solid #e8eaed;margin:28px 0 14px}
   .group-header:first-child{margin-top:0}
@@ -115,9 +115,9 @@
      were swapped here, so "orange" meant two different pipeline stages
      depending on which dashboard you were looking at). */
   .card.NOT_STARTED{border-left-color:#dadce0}
-  .card.IN_PROGRESS{border-left-color:#e37400}
-  .card.NEEDS_ACTION{border-left-color:#9334e6}
-  .card.DONE{border-left-color:#1e8e3e}
+  .card.IN_PROGRESS{border-left-color:#64706A}
+  .card.NEEDS_ACTION{border-left-color:#E08E36}
+  .card.DONE{border-left-color:#2E7D5B}
   .card.ISSUE{border-left-color:#d93025}
   .card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:10px}
   .unit-name{font-size:16px;font-weight:600}
@@ -129,36 +129,36 @@
   /* F16 items 4 and 5: one card per lesson, its part stepper, the
      milestone marks. */
   .stepper{font-size:13.5px;color:#3c4043;margin-top:2px}
-  .stepper .dots{color:#137333;margin-right:6px;display:inline-flex;gap:2px;vertical-align:middle}
-  .stepper .dot{background:none;border:0;padding:2px 3px;margin:0;font:inherit;font-size:15px;line-height:1;color:#137333;cursor:pointer;border-radius:4px;min-width:24px;min-height:24px}
-  .stepper .dot:hover{background:#e6f4ea}
-  .stepper .dot:focus-visible{outline:2px solid #1a73e8;outline-offset:1px}
+  .stepper .dots{color:#184A34;margin-right:6px;display:inline-flex;gap:2px;vertical-align:middle}
+  .stepper .dot{background:none;border:0;padding:2px 3px;margin:0;font:inherit;font-size:15px;line-height:1;color:#184A34;cursor:pointer;border-radius:4px;min-width:24px;min-height:24px}
+  .stepper .dot:hover{background:#EAF4EF}
+  .stepper .dot:focus-visible{outline:2px solid #1A2621;outline-offset:1px}
   .stepper .dot-shown{text-decoration:underline;text-underline-offset:3px}
   .stepper .dot-locked{color:#9aa0a6}
   .marks{list-style:none;margin:0 0 10px;padding:0;font-size:13.5px;line-height:1.45}
   .marks li{margin:3px 0}
   .marks-cap{font-size:12px;color:var(--text-secondary);margin:2px 0 2px}
   .marks-box{margin:2px 0 10px}
-  .marks-box > summary{cursor:pointer;padding:2px 0;font-size:13px;font-weight:500;color:#1557b0}
+  .marks-box > summary{cursor:pointer;padding:2px 0;font-size:13px;font-weight:500;color:#1A2621}
   .marks-box .marks{margin:4px 0 0}
   .mark{display:inline-block;font-size:12px;font-weight:600;border-radius:10px;padding:1px 8px;margin-right:6px;white-space:nowrap}
-  .mark-MET{background:#e6f4ea;color:#137333}
-  .mark-PARTIALLY_MET{background:#fef3e2;color:#9c5000}
-  .mark-NOT_MET{background:#f3e8fd;color:#7627bb}
+  .mark-MET{background:#EAF4EF;color:#184A34}
+  .mark-PARTIALLY_MET{background:#FDF3E7;color:#7A460E}
+  .mark-NOT_MET{background:#ECE8DD;color:#1A2621}
   .mark-UNCHECKED{background:#f1f3f4;color:#3c4043}
   .lock-line{font-size:13px;color:var(--text-secondary);margin-top:8px}
-  .lock-line.lock-submit{color:#202124;background:#e6f4ea;border-left:3px solid #0b5f2e;padding:6px 10px;border-radius:4px}
-  .pill-submit{background:#e6f4ea;color:#0b5f2e}
+  .lock-line.lock-submit{color:#202124;background:#EAF4EF;border-left:3px solid #2E7D5B;padding:6px 10px;border-radius:4px}
+  .pill-submit{background:#EAF4EF;color:#184A34}
   .parts-toggle{margin-top:10px;background:white;border:1px solid #5f6368;color:#3c4043;border-radius:6px;padding:6px 12px;font-size:13px;cursor:pointer;font-family:inherit}
-  .parts-toggle:focus-visible{outline:2px solid #1557b0;outline-offset:2px}
+  .parts-toggle:focus-visible{outline:2px solid #1A2621;outline-offset:2px}
   .parts-list{margin-top:10px}
   /* F16 item 3: the sort control and the filter chips, above the classes. */
   .list-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:6px 0 4px;font-size:14px}
   .list-controls select{font:inherit;font-size:14px;padding:6px 8px;border:1px solid #5f6368;border-radius:6px;background:white;color:#202124}
   .chips{display:flex;flex-wrap:wrap;gap:6px}
   .chip{font:inherit;font-size:13px;border:1px solid #5f6368;background:white;color:#3c4043;border-radius:16px;padding:5px 12px;cursor:pointer}
-  .chip[aria-pressed="true"]{background:#e8f0fe;border-color:#1557b0;color:#1557b0;font-weight:600}
-  .chip:focus-visible,.list-controls select:focus-visible{outline:2px solid #1557b0;outline-offset:2px}
+  .chip[aria-pressed="true"]{background:#ECE8DD;border-color:#1A2621;color:#1A2621;font-weight:600}
+  .chip:focus-visible,.list-controls select:focus-visible{outline:2px solid #1A2621;outline-offset:2px}
   .filter-empty{font-size:14px;color:var(--text-secondary);padding:16px 0}
   .parts-list .card{box-shadow:none;border:1px solid #e8eaed;border-left-width:5px}
   /* The header's menu (F16 item 7): Refresh in view, the rest in More ▾. */
@@ -166,8 +166,8 @@
   #more-menu{position:absolute;top:calc(100% + 6px);right:0;z-index:150;min-width:230px;background:white;border:1px solid #dadce0;border-radius:8px;box-shadow:0 6px 24px rgba(0,0,0,0.22);padding:6px 0;display:flex;flex-direction:column}
   #more-menu[hidden]{display:none}
   #more-menu [role="menuitem"]{display:flex;align-items:center;gap:10px;width:100%;min-height:40px;padding:8px 16px;background:white;color:#202124;border:0;font-size:14px;font-family:inherit;text-align:left;cursor:pointer}
-  #more-menu [role="menuitem"]:hover,#more-menu [role="menuitem"]:focus{background:#e8f0fe;color:#1557b0;outline:none}
-  #more-menu [role="menuitem"]:focus-visible{outline:2px solid #1557b0;outline-offset:-2px}
+  #more-menu [role="menuitem"]:hover,#more-menu [role="menuitem"]:focus{background:#ECE8DD;color:#1A2621;outline:none}
+  #more-menu [role="menuitem"]:focus-visible{outline:2px solid #1A2621;outline-offset:-2px}
   #more-menu .menu-account{font-size:12px;color:var(--text-secondary);padding:4px 16px 8px;border-bottom:1px solid #e8eaed;margin-bottom:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:280px}
   /* The same geometry as 07's .status-badge, so both dashboards match. */
   .pill{font-size:12px;font-weight:600;padding:4px 10px;border-radius:12px;line-height:1.35}
@@ -177,42 +177,42 @@
   .status-note{font-size:13.5px;color:#3c4043;margin:-4px 0 8px;line-height:1.45}
   .form-note{font-size:13px;color:var(--text-secondary);margin-top:6px;line-height:1.45}
   .next-step{font-size:14px;margin:0 0 8px;line-height:1.45}
-  .next-step b{color:#7627bb}
+  .next-step b{color:#7A460E}
   .pill-NOT_STARTED{background:#f1f3f4;color:var(--text-secondary)}
-  .pill-IN_PROGRESS{background:#fef3e2;color:#9c5000}
-  .pill-NEEDS_ACTION{background:#f3e8fd;color:#7627bb}
-  .pill-DONE{background:#e6f4ea;color:#137333}
+  .pill-IN_PROGRESS{background:#ECE8DD;color:#1A2621}
+  .pill-NEEDS_ACTION{background:#FDF3E7;color:#7A460E}
+  .pill-DONE{background:#EAF4EF;color:#184A34}
   .pill-ISSUE{background:#fce8e6;color:#b3261e}
   .eval-line{font-size:13px;color:var(--text-secondary);margin-bottom:12px}
   /* A card's actions (2026-11-07): one filled primary, chosen by the
      card's status (primaryActionFor), the others outlined. */
-  .act{display:inline-flex;align-items:center;padding:8px 18px;border-radius:6px;font-size:14px;font-weight:500;font-family:inherit;text-decoration:none;cursor:pointer;border:1px solid #1967d2;transition:background .15s}
-  .act-primary{background:#1967d2;color:white}
-  .act-primary:hover{background:#1557b0}
-  .act-primary.act-done{background:#137333;border-color:#137333}
-  .act-primary.act-done:hover{background:#0d652d}
-  .act-secondary{background:white;color:#1557b0;border-color:#1557b0}
-  .act-secondary:hover{background:#e8f0fe}
+  .act{display:inline-flex;align-items:center;padding:8px 18px;border-radius:6px;font-size:14px;font-weight:500;font-family:inherit;text-decoration:none;cursor:pointer;border:1px solid #1A2621;transition:background .15s}
+  .act-primary{background:#1A2621;color:white}
+  .act-primary:hover{background:#1A2621}
+  .act-primary.act-done{background:#2E7D5B;border-color:#2E7D5B}
+  .act-primary.act-done:hover{background:#2E7D5B}
+  .act-secondary{background:white;color:#1A2621;border-color:#1A2621}
+  .act-secondary:hover{background:#ECE8DD}
   .act:disabled{opacity:.6;cursor:default}
-  .act:focus-visible{outline:2px solid #1557b0;outline-offset:2px}
+  .act:focus-visible{outline:2px solid #1A2621;outline-offset:2px}
   /* "Do next": the cards that need the student, across every class. */
-  .do-next{background:white;border:1px solid #d7c1f5;border-left:5px solid #9334e6;border-radius:12px;padding:12px 18px;margin-bottom:16px}
+  .do-next{background:white;border:1px solid #ECE8DD;border-left:5px solid #E08E36;border-radius:12px;padding:12px 18px;margin-bottom:16px}
   .do-next h2{font-size:15px;font-weight:600;margin:0 0 6px}
   .do-next ul{list-style:none;margin:0;padding:0}
   .do-next li{padding:4px 0;font-size:14px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
-  .do-next a{color:#1557b0;font-weight:500}
-  .card:focus{outline:2px solid #1557b0;outline-offset:2px}
-  .submitted-note{font-size:13px;color:#137333;margin-top:8px;font-weight:500}
+  .do-next a{color:#1A2621;font-weight:500}
+  .card:focus{outline:2px solid #1A2621;outline-offset:2px}
+  .submitted-note{font-size:13px;color:#184A34;margin-top:8px;font-weight:500}
   .card-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
   /* The reflection form's own Submit (reflectFormHtml). */
-  .submit-btn{background:white;color:#137333;border:1px solid #137333;padding:8px 18px;border-radius:6px;font-size:14px;font-weight:500;cursor:pointer;font-family:inherit}
-  .submit-btn:hover{background:#e6f4ea}
+  .submit-btn{background:white;color:#184A34;border:1px solid #2E7D5B;padding:8px 18px;border-radius:6px;font-size:14px;font-weight:500;cursor:pointer;font-family:inherit}
+  .submit-btn:hover{background:#EAF4EF}
   .submit-btn:disabled{opacity:.6;cursor:default}
   .submit-msg{font-size:13px;margin-top:8px;line-height:1.45;white-space:pre-line}
-  .submit-msg.ok{color:#137333}
+  .submit-msg.ok{color:#184A34}
   .submit-msg.err{color:#c5221f}
   /* The process reflection on Submit (2026-10-24): questions on the card. */
-  .reflect{margin-top:12px;padding:12px;border:1px solid #c6dafc;border-radius:8px;background:#f8fbff}
+  .reflect{margin-top:12px;padding:12px;border:1px solid #ECE8DD;border-radius:8px;background:#f8fbff}
   .reflect-intro{font-size:13px;color:var(--text-secondary);margin-bottom:10px;line-height:1.45}
   .reflect-q{display:block;font-size:14px;font-weight:500;margin:10px 0 4px;line-height:1.4}
   .reflect-goal{font-size:13px;color:var(--text-secondary);margin:10px 0 2px;line-height:1.4;padding-left:8px;border-left:3px solid #dadce0}
@@ -223,7 +223,7 @@
   .reflect-cancel{background:white;color:#3c4043;border:1px solid #80868b;padding:8px 18px;border-radius:6px;font-size:14px;cursor:pointer;font-family:inherit}
   .reflect-cancel:hover{background:#f1f3f4}
   /* Warm-ups card: the last warm-up's feedback, then the current one. */
-  .warmup-card{border-left-color:#1a73e8}
+  .warmup-card{border-left-color:#1A2621}
   .warmup-card:hover{transform:none}
   .wu-section{padding:12px 0;border-top:1px solid #e8eaed}
   .wu-section:first-child{border-top:none;padding-top:0}
@@ -235,7 +235,7 @@
   .wu-prompt{font-size:15px;line-height:1.55;margin-bottom:10px;white-space:pre-line}
   .wu-score{font-size:14px;margin-bottom:8px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
   .wu-score b{font-size:18px}
-  .wu-plus{color:#137333;font-weight:600;font-size:13px}
+  .wu-plus{color:#184A34;font-weight:600;font-size:13px}
   .wu-parts{color:var(--text-secondary);font-size:13px}
   .wu-feedback{font-size:14px;line-height:1.55;background:#f1f3f4;border-radius:8px;padding:10px 12px;margin-bottom:10px;white-space:pre-line}
   .wu-answer{font-size:14px;line-height:1.5;white-space:pre-line;color:#3c4043}
@@ -244,19 +244,19 @@
   /* Where the work is (2026-11-14): a waiting card's stages, with the times the sheets hold. */
   .stages{list-style:none;display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0 2px;padding:0;font-size:13px;color:var(--text-secondary)}
   .stages li{white-space:nowrap}
-  .stages li.done{color:#137333}
+  .stages li.done{color:#184A34}
   .stages li.now{color:#202124;font-weight:600}
   .stages .st-time{font-weight:400;color:var(--text-secondary);margin-left:4px}
   .slow-note{font-size:13px;color:#3c4043;margin-top:6px}
   /* News while the page is open (2026-11-14): a card's feedback or code is ready. */
-  .news-banner{background:#e6f4ea;color:#0d652d;font-size:14px;font-weight:500;padding-top:10px;padding-bottom:10px;border-bottom:1px solid #ceead6}
-  .wu-recall summary{cursor:pointer;color:#1557b0;font-weight:500;padding:4px 0}
+  .news-banner{background:#EAF4EF;color:#184A34;font-size:14px;font-weight:500;padding-top:10px;padding-bottom:10px;border-bottom:1px solid #ceead6}
+  .wu-recall summary{cursor:pointer;color:#1A2621;font-weight:500;padding:4px 0}
   .wu-recall .wu-prompt{margin:6px 0}
-  .wu-ec{font-size:13px;color:#7627bb;font-weight:500;margin-bottom:6px}
-  .wu-ec.done{color:#137333}
+  .wu-ec{font-size:13px;color:#7A460E;font-weight:500;margin-bottom:6px}
+  .wu-ec.done{color:#184A34}
   .wu-note{font-size:13px;color:var(--text-secondary);margin-top:6px}
   .wu-text{width:100%;font-family:inherit;font-size:15px;line-height:1.5;padding:10px 12px;border:1px solid #dadce0;border-radius:8px;margin-bottom:8px;resize:vertical}
-  .wu-text:focus{outline:2px solid #1a73e8;outline-offset:1px;border-color:#1a73e8}
+  .wu-text:focus{outline:2px solid #1A2621;outline-offset:1px;border-color:#1A2621}
   .wu-open{padding:6px 14px;font-size:13px}
   .wu-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
   .empty-state{text-align:center;padding:60px 24px;color:var(--text-secondary);white-space:pre-line}
@@ -821,7 +821,7 @@ function loadData() {
       _afterMinSpinnerDelay(shownSpinnerAt, myGen, function() {
         loading.innerHTML =
           '<p style="color:#b3261e;padding:24px 24px 8px;">⚠ Something went wrong loading your assignments. Try refreshing.</p>' +
-          '<button onclick="this.disabled=true;loadData()" style="padding:9px 22px;border-radius:6px;border:none;background:#1967d2;color:#fff;font-size:14px;font-weight:500;cursor:pointer;">Try Again</button>';
+          '<button onclick="this.disabled=true;loadData()" style="padding:9px 22px;border-radius:6px;border:none;background:#1A2621;color:#fff;font-size:14px;font-weight:500;cursor:pointer;">Try Again</button>';
         if (refreshBtn) refreshBtn.disabled = false;
       });
     })
@@ -857,7 +857,7 @@ function render(data) {
     document.getElementById("account-label").textContent = "—";
     loading.innerHTML =
       '<p style="color:#b3261e;padding:24px 24px 8px;">' + esc(data.error) + '</p>' +
-      '<button onclick="this.disabled=true;loadData()" style="padding:9px 22px;border-radius:6px;border:none;background:#1967d2;color:#fff;font-size:14px;font-weight:500;cursor:pointer;">Try Again</button>';
+      '<button onclick="this.disabled=true;loadData()" style="padding:9px 22px;border-radius:6px;border:none;background:#1A2621;color:#fff;font-size:14px;font-weight:500;cursor:pointer;">Try Again</button>';
     return;
   }
 
@@ -1195,7 +1195,7 @@ function cardHtml(a, opts) {
       : ""
     }
     ${a.statusClass === "ISSUE" && a.teacherEmail
-      ? `<div style="margin-top:8px"><a href="mailto:${esc(a.teacherEmail)}?subject=${encodeURIComponent("Question about: " + a.unitName)}" style="font-size:13px;color:#1557b0;text-decoration:none;font-weight:500">✉ Email ${esc(a.teacherName || "your teacher")}</a></div>`
+      ? `<div style="margin-top:8px"><a href="mailto:${esc(a.teacherEmail)}?subject=${encodeURIComponent("Question about: " + a.unitName)}" style="font-size:13px;color:#1A2621;text-decoration:none;font-weight:500">✉ Email ${esc(a.teacherName || "your teacher")}</a></div>`
       : ""
     }
     ${opts.lesson ? opts.lesson.after : ""}
