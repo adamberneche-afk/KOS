@@ -232,13 +232,37 @@ are not in the repo, so they are unreviewed.
 
 | # | Finding | What resolves it |
 |---|---|---|
-| R1 | The running skills are not the reviewed ones: Gemini rewrote them, partly to pass its own safety check, so a safeguard may be softer or gone | The operator downloads each skill from Gemini; Claude Code compares them with the kit and this design |
+| R1 | **Compared 12-06: C1–C8 below.** The running skills are not the reviewed ones: Gemini rewrote them, partly to pass its own safety check, so a safeguard may be softer or gone | The operator downloads each skill from Gemini; Claude Code compares them with the kit and this design |
 | R2 | The kit keeps Gmail off: `START_HERE.md` ("Leave Gmail and Tasks off") and `ADMIN_CHECKLIST.md` ("I will keep Gmail disconnected"; Drive and Calendar only), against decision 1 above | The admin is asked about Gmail for Gemini; the `gemini` target's README and checklist say so |
 | R3 | `start-kos-session` opens seven full docs inside 32K; no skill reads `KOS_GEMINI_BRIEF`, which exists for this | The `gemini` target (PR 3): brief first, S9 |
 | R4 | The mail exclusions are written as Gmail terms (domains, a label); Gemini's Gmail app takes plain language | Test M2 |
 | R5 | The log format has no `Harness:` line | PR 4 |
 | R6 | The skills load `KOS_LATEST_RELAY`, written only by a hand-pasted function the next kos-personal push removes; the brief's Last session block replaces it once a skill reads the brief | PR 3 |
 | R7 | Gemini's upload security scan refuses skills by their wording (the probe skill on 12-06, as "probe", "planted", "test answers", "scorer"; the RTP skills rewritten 11-30 to pass it), so a skill's text is shaped by the scan, not only by this design | Generated skills use plain, transparent wording; a refused upload is reworded in the repo, never by Gemini; the probe also runs with the skill not loaded (its text pasted into a chat), one of its conditions |
+
+### The running skills, compared (2026-12-06)
+
+The operator downloaded the three skills as they run (the 11-25 rewrite,
+edited 12-02) and Claude Code compared them with the 11-20 kit and the
+Claude harness (`kos-personal/claude-project/PROJECT_INSTRUCTIONS.md`). R1
+is answered by this table. No doc ID from the skills is recorded here.
+
+| # | What changed | Against | Weight |
+|---|---|---|---|
+| C1 | Mail is read whenever the Gmail tool is on ("pull today's schedule and urgent non-family messages"), not only when the operator asks | Kit: mail and calendar only when asked, else `NOT INVOKED` | **Material** |
+| C2 | The mail exclusions are gone: no student domain, no Canvas sender, no KOS/Family label; only "rely on the signals rather than opening learner or family threads" | Kit and the Claude harness: `-label:kos-family -from:student.ccpsnet.net -from:instructure.com` on every search; a message about a student counted, never repeated | **Material** (FERPA, and family mail) |
+| C3 | It may write `DECISION_REGISTER` and `SMP_DRAFTS` rows when the operator confirms a shown payload | Kit: never create or change anything in any app, even when asked; this design: Gemini writes nothing, it shows the row to paste. SMP-018 bounds what the RTP may write | **Material** (writes outside the design; an SMP question) |
+| C4 | Start fetches eight docs by URL, with their IDs written into the skill, the eighth `KOS_LATEST_RELAY` | Kit: seven docs attached from Drive; this design: the brief first. The relay's writer left the editor in the 12-06 push, so that doc is now frozen | Breaks quietly (stale relay); hard-coded IDs break if a doc is remade |
+| C5 | `KOS_GEMINI_BRIEF` is not read; no check words | This design (S9) | R3 stands |
+| C6 | The persona files are cut from about 17–26 KB each to about 3 KB; `PERSONA_CURATOR` is gone though the Curator is still a lens; `FLOWS_BRIEFING` is cited but not attached | Kit | Content loss; not reviewed line by line |
+| C7 | The log header carries `Source: Gemini skill (KOS Thinking Partner)` | R5 asked for a `Harness:` line | Half of R5: the line exists; ingestion doesn't read it |
+| C8 | Kept or improved: the verification gate (`[UNCONFIRMED]`, an unreadable count is unknown), the Data Quality guard, the SMP register rule, the four ALIGNMENT thresholds and moral debt, explicit decisions only, Code review answered once in RTP's own words, zero student PII in the log, the whole chat pasted with the log, a rule never to say access is off before trying, an 80% context closeout | Kit and CLAUDE.md | Good |
+
+**What it means:** C1 and C2 together mean that, with Gmail switched on for
+Gemini (R2), a session could read family and student mail the Claude
+harness never opens. Until the `gemini` target (PR 3) replaces them, the
+running skills need C1 and C2 put back before Gmail is enabled, and C3
+taken out unless an SMP extends SMP-018 to this harness.
 
 ### What has been run
 
