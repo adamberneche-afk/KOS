@@ -146,7 +146,7 @@ of this design.
   hand-pasted version writes the raw log into the doc and holds a Drive ID
   in code, and on 12-01 and 12-02 it still read "awaiting first ingested
   session log", so it never ran. Proposed: keep the need, rebuild it in
-  the repo: the brief gains a **Last session** block (its date, harness,
+  the repo: the brief gains a **Last session** block (**built**, kos-personal 28 and 2) (its date, harness,
   and Next steps, from the newest ingested log, which is name-free), for
   every harness. The hand-pasted function leaves the editor before the
   next kos-personal push either way (the operator, 12-05: undecided).

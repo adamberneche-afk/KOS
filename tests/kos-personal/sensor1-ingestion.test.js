@@ -25,6 +25,7 @@ const FILES = [
   path.join(KP, '2_Ingestion_Sensors.gs'),
   path.join(KP, '23_MoralDebt.gs'),
   path.join(KP, '27_FidelitySample.gs'), // the randomized fidelity draw at ingestion
+  path.join(KP, '28_GeminiBrief.gs'), // the brief's Last session block at ingestion
 ];
 const EXPOSE = [
   'sensor1_scanInboundSessions', 'submitSessionLog', 'submitExternalData', 'archiveStagingPipeline',
