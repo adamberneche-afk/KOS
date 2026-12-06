@@ -2,8 +2,9 @@
 // The morning check (86_MorningCheck.js, 6:15 a.m. on school days): today's
 // agenda made when the 9 p.m. rollout didn't make it, every warm-up for today
 // still waiting on Studio given the teacher's anchor (recorded so 34c counts
-// it), and one push (ntfy), or an email without a topic, when it acted or
-// couldn't. A quiet morning sends nothing. Counts and dates only.
+// it), and every school day one scheduled notice at normal priority (ntfy
+// and email): what it did, or all clear, and the overnight count. Never an
+// urgent push: that channel is a student's safety only. Counts and dates only.
 // The whole Central Ledger project is loaded, as the trigger runs it.
 
 const test = require('node:test');
@@ -23,7 +24,7 @@ function setup() {
     'makeCasAlertTopic', 'installMorningCheckTrigger', 'WQ_BASE_WIDTH', 'WFB_FLOW3_HEADERS'], {
     UrlFetchApp: {
       fetch(url, opts) {
-        pushes.push({ url, payload: opts.payload, title: opts.headers.Title });
+        pushes.push({ url, payload: opts.payload, title: opts.headers.Title, priority: opts.headers.Priority });
         return { getResponseCode: () => 200 };
       },
     },
@@ -75,7 +76,7 @@ test('every warm-up for today still waiting on Studio gets the anchor, recorded 
   assert.equal(input.getRange(2, 3).getValue(), 'CONSUMED', 'Studio\'s job is finished');
 });
 
-test('a quiet morning says nothing; a missing agenda is made and said; one that can\'t be made says how to make it', () => {
+test('a quiet morning has no lines; a missing agenda is made and said; one that can\'t be made says how to make it', () => {
   const fx = setup();
   const made = [];
   let missing = '';
@@ -96,25 +97,27 @@ test('a quiet morning says nothing; a missing agenda is made and said; one that 
   assert.match(fx.exported.morningCheck_(now).lines[0], /couldn't be made \(No lesson L09\.\)\. Make it from 📅 Lessons/);
 });
 
-test('the alert: one push to the topic, dates and counts only; an email when there is no topic', () => {
+test('the notice: one push to the topic at normal priority and the same text by email; with no topic, the email says why', () => {
   const fx = setup();
   const result = { day: '2026-11-30', lines: ['Today\'s agenda was missing: made it.',
     '40 warm-ups had no answer from Studio: your anchor question went out.'] };
-  assert.equal(fx.exported.morningCheckAlert_(result).ok, false);
+  assert.equal(fx.exported.morningCheckAlert_(result, 'Overnight check: all clear.').ok, false);
   const sent = fx.sandbox.MailApp.__sent;
   assert.equal(sent.length, 1);
   assert.equal(sent[0].to, 'teacher@ccpsnet.net');
-  assert.match(sent[0].body, /^Mon 11-30: Today's agenda was missing: made it\. 40 warm-ups/);
+  assert.match(sent[0].body, /^Mon 11-30: Today's agenda was missing: made it\. 40 warm-ups.* Overnight check: all clear\./);
   assert.match(sent[0].body, /Run makeCasAlertTopic\(\) for pushes/);
 
   const topic = fx.exported.makeCasAlertTopic();
   assert.match(topic, /^kos-cas-[0-9a-f]{20}$/, 'a random name: ntfy topics are public');
   assert.equal(fx.exported.makeCasAlertTopic(), topic, 'never replaced');
-  assert.equal(fx.exported.morningCheckAlert_(result).ok, true);
+  assert.equal(fx.exported.morningCheckAlert_(result, '').ok, true);
   assert.equal(fx.pushes.length, 1);
   assert.equal(fx.pushes[0].url, 'https://ntfy.sh/' + topic);
   assert.match(fx.pushes[0].payload, /^Mon 11-30: Today's agenda was missing/);
-  assert.equal(sent.length, 1, 'no email once the push went');
+  assert.equal(fx.pushes[0].priority, 'default', 'scheduled, never urgent');
+  assert.equal(sent.length, 2, 'the email copy goes too');
+  assert.doesNotMatch(sent[1].body, /didn't go/);
 });
 
 test('the trigger installs once, at about 6:15', () => {
@@ -124,7 +127,7 @@ test('the trigger installs once, at about 6:15', () => {
   assert.deepEqual(fx.sandbox.ScriptApp.getProjectTriggers().map((t) => t.getHandlerFunction()), ['runMorningCheck']);
 });
 
-test('the trigger\'s run: nothing on a weekend; a school day is stamped, and a quiet one sends nothing', () => {
+test('the trigger\'s run: nothing on a weekend; a quiet school day is stamped and still sends its notice, all clear', () => {
   const fx = setup();
   fx.sandbox.agendaMissingDay_ = () => '';
   fx.sandbox.localYmd_ = () => '2026-11-28'; // a Saturday
@@ -133,7 +136,9 @@ test('the trigger\'s run: nothing on a weekend; a school day is stamped, and a q
   fx.sandbox.localYmd_ = () => '2026-11-30';
   assert.deepEqual(fx.exported.runMorningCheck().lines, []);
   assert.deepEqual(JSON.parse(fx.props.getProperty('CAS_MORNING_CHECK_LAST')).lines, []);
-  assert.equal(fx.pushes.length + fx.sandbox.MailApp.__sent.length, 0);
+  const sent = fx.sandbox.MailApp.__sent;
+  assert.equal(sent.length, 1, 'no topic here: the email only');
+  assert.match(sent[0].body, /^Mon 11-30: All clear this morning\. Overnight check: /);
 });
 
 // 5.17: the signal writer (34b) sends the overnight email itself, so only a
