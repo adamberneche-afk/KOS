@@ -46,10 +46,11 @@ or `archive/INDEX.md`); 4.4 of `AUDIT_STRUCTURE_2026-11-20.md` filed the last ba
   thinking partner), CAS live by Oct 30 one feature a week, the kos-personal
   pipeline kept and repaired, and the RTP Gem frozen.
 - **`HANDOFF_2026-12-06.md`** — the repo-wide session handoff: what merged
-  12-05 and 12-06 (#665–#683: the agenda's email announcements, the RTP on
-  any LLM and its access probe, the accessibility audit and the CAS brand,
-  drafts per student, the configuration change log and the consistency
-  test), what is live
+  12-05 and 12-06 (#665–#689: the agenda's email announcements, the RTP on
+  any LLM with its access probe, Gemini review and lifespan lab, the
+  accessibility audit and the CAS brand, drafts per student, the
+  configuration change log and the consistency test; the 12-06 push and
+  what the first runs showed), what is live
   (nothing pushed since 12-04), the operator's queue (push first, before
   Dec 18), the decisions waiting, and notes for an agent.
 - **`RELEASE_AUDIT_2026-11-08.md`** — the first full-repo run of
