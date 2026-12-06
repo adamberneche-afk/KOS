@@ -139,17 +139,65 @@ of this design.
 
 - **The briefing cap** duplicates what 28 already does (`GB_MAX_CHARS`,
   shortening decisions past it). Proposed: drop it.
-- **The relay writer and `KOS_LATEST_RELAY`:** the skills load it; on 12-01
-  and 12-02 it still read "awaiting first ingested session log". Proposed:
-  drop it, since `KOS_CODE_REPLY` and the primer carry the latest state,
-  unless the operator says what it gives that they don't. Either way it
-  leaves the editor, or comes into the repo, before the next kos-personal
-  push.
+- **The relay writer and `KOS_LATEST_RELAY`:** it meets a real gap. A
+  school account's Gemini has no memory between chats, and since
+  `KOS_RECENT_SESSIONS` was retired nothing tells a new session what the
+  last one left open: the primer and `KOS_CODE_REPLY` don't. But the
+  hand-pasted version writes the raw log into the doc and holds a Drive ID
+  in code, and on 12-01 and 12-02 it still read "awaiting first ingested
+  session log", so it never ran. Proposed: keep the need, rebuild it in
+  the repo: the brief gains a **Last session** block (its date, harness,
+  and Next steps, from the newest ingested log, which is name-free), for
+  every harness. The hand-pasted function leaves the editor before the
+  next kos-personal push either way (the operator, 12-05: undecided).
+
+## Phase 0: find out what is reliable, and when
+
+Gemini's Gmail app is available on the school account but spotty (the
+operator, 12-05), and the logs show the same for Drive docs. Before the
+harness is designed around any access, measure it. The idea: **questions
+with known answers**, so a run is scored, not judged.
+
+**Canaries, written by Apps Script each morning** (kos-personal, a new
+file; no student data):
+- **Mail:** an email to the operator's own address, subject
+  `KOS PROBE <date> <word>`, labelled `KOS/Probe` and kept out of the
+  inbox; the body holds a second random word.
+- **Drive:** the check words already in `KOS_GEMINI_BRIEF`, plus an end
+  word at the bottom of each live doc (the end lines in Layer 3).
+- **Calendar:** an all-day event on a probe calendar, titled with a third
+  word (only if the operator wants calendar measured).
+- **The key:** a `PROBE_KEY` tab holding each day's words.
+
+**A probe skill** (`probe-kos-access`) asks for each canary in turn and
+reports exactly what it found, or "not found", per source. The operator
+pastes its reply into a doc in a probe folder; Apps Script scores it
+against the key (found, wrong, not found, invented) and appends a row to
+`PROBE_RESULTS` with the run's conditions.
+
+**The conditions each run records,** varied on purpose, one at a time:
+
+| Condition | Values |
+|---|---|
+| How mail is asked | the `@Gmail` chip; the word "email"; a Gmail search operator |
+| Model | Fast; Thinking; Pro (and after a usage limit has switched it) |
+| Surface | web; phone app |
+| Chat | fresh; after 10 turns; after 25 |
+| Skill | loaded with `@`; not loaded |
+| Docs | attached to the skill; chipped in the message; linked by URL |
+| Time | morning; afternoon; scheduled action |
+
+**What it decides:** after about two weeks of runs, the `PROBE_RESULTS`
+tab shows which ways of asking work how often. The harness then uses only
+the reliable ones, and where none is reliable enough (say under 95% for
+mail), the fallback (`KOS_MAIL_DIGEST`) is built. The same probe measures
+any other LLM later, unchanged.
 
 ## Order of work (one PR each)
 
 | # | PR | Done when |
 |---|---|---|
+| 0 | The probe: canaries, `PROBE_KEY`, the scorer, `probe-kos-access` | Two weeks of `PROBE_RESULTS`; the reliable paths named |
 | 1 | This design | The operator approves it, or marks what changes |
 | 2 | The core and the generator, `claude` target only | `claude` reproduces today's instructions; `--check` in CI |
 | 3 | The `gemini` target | Built for 32K; start reads the brief and repeats its check words; the operator replaces the three skills and runs tests S1–S8 and M1–M3 |
@@ -172,9 +220,9 @@ refusal to send, the pause, the closeout, the phone, the long chat). Added:
 
 ## Open questions for the operator
 
-1. **The relay:** drop it, or does it do something the primer and
-   `KOS_CODE_REPLY` don't?
-2. **Gemini's Gmail app:** is it switched on for the school account now
-   (the zip said leave it off)? M1–M3 need it.
+1. **The relay:** the operator isn't sure (12-05). Proposed above: a Last
+   session block in the brief instead.
+2. **Gemini's Gmail app:** available on the school account, spotty (12-05);
+   Phase 0 measures it.
 3. **The 1M add-on** (AI Pro for Education): asked of the district, or
    design for 32K only?
