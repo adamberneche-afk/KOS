@@ -750,13 +750,13 @@ function studioModelAt_(rows, atMs) {
   return model;
 }
 
-// The daily drift probe's row (39b, 2026-11-16): a fixture row Flow 2
-// answers once a day on fixed text. The harvest leaves it EVALUATED for the
-// probe to read; nothing is delivered.
+// Probe rows: 39b's daily drift probe ("PROBE") and 39e's consistency cases
+// ("PROBE-C<n>"), fixture rows Flow 2 answers on fixed text. The harvest
+// leaves them EVALUATED for the probes to read; nothing is delivered.
 const FI_DRIFT_PROBE_REF = "PROBE";
 
-function _fiIsDriftProbeRow_(row) {
-  return String(row[FI.STAGING_ROW_REF]).trim() === FI_DRIFT_PROBE_REF;
+function _fiIsProbeRow_(row) {
+  return new RegExp("^" + FI_DRIFT_PROBE_REF + "(-|$)").test(String(row[FI.STAGING_ROW_REF]).trim());
 }
 
 const FI_RUN_KEY_MISMATCH = "RUN_KEY_MISMATCH";
@@ -1112,7 +1112,7 @@ function harvestFlowInputResults() {
 
     for (let i = 1; i < fiData.length; i++) {
       if (String(fiData[i][FI.READY_STATUS]).trim() !== "EVALUATED") continue;
-      if (_fiIsDriftProbeRow_(fiData[i])) continue; // 39b reads it
+      if (_fiIsProbeRow_(fiData[i])) continue; // 39b and 39e read them
 
       const rowNum = i + 1;
       const geminiFullOutput = String(fiData[i][FI.GEMINI_FULL_OUTPUT] || "");

@@ -3043,3 +3043,20 @@ a person sets, generated from the code by the setup guide's scanner (`88b`):
 the keys the code writes itself change every run. The sprint row named the
 preflight as the writer; the setup checks were chosen because the preflight
 runs on a push and a hand edit happens without one.
+
+## The consistency and bias test (7.2), 2026-12-06
+
+Two questions the readiness review asked of Flow 2: does it grade the same
+work the same way when it sees it again, and does it grade the same work
+differently in another voice? Measured first: the drift probe (39b) already
+sends one fixed text a day, but only notes its outcomes. `39e` sends twelve
+cases in turn, three a day: three lessons' zero-shot answers as written, and
+each rewritten as a student who speaks a dialect would write it, as a
+second-language writer would, and shorter (`39f`, made-up text in
+`curriculum/consistency/`). Its report gives re-grade agreement per prompt
+version and model, and how many milestones each voice got lower or higher
+than the same work as written. The probe rows share the drift probe's
+`PROBE` prefix, so the harvest leaves them alone. The sprint row also asked
+for a threshold that pauses auto-delivery; nothing holds delivery today, so
+the threshold only adds an overnight line until the operator sets it and
+decides what a pause should hold.
