@@ -91,7 +91,7 @@ original design had each flow read Drive and write the ledger itself):
   awaiting a label, empty pinned facts, and compiled items that may name a
   person (a list to read once, not a filter). `listPersonalItems()` says
   where the record holds the items labelled PERSONAL (tab and row), for
-  scrubbing student data from KOS; it changes nothing. A file that isn't a Google Doc
+  scrubbing student data from RTP; it changes nothing. A file that isn't a Google Doc
   fails at once with what to do; a Doc that won't open this minute waits.
 - **The flow.** Trigger on its own tab's `Status = READY`; one Ask Gemini
   step whose System Prompt is the `REGISTRAR_STAGE1_SYSTEM_PROMPT` /

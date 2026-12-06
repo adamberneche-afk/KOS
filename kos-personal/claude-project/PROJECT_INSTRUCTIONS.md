@@ -1,4 +1,4 @@
-# KOS — Claude Project instructions
+# RTP — Claude Project instructions
 
 Paste everything below the line into the Claude Project's **Instructions**.
 Replace the seven `<link>` placeholders first (README, "Setting it up").
