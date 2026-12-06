@@ -19,7 +19,7 @@ const FILES = ['00_SharedConfig.js', '00c_CentralLedgerShared.js', '00d_TeacherD
   '25_WarmUpWriter.js', '29_StudentContextAggregator.js', '30_SCRSuggestionEngine.js', '34_QueueWatchdog.js',
   '36_WeeklyParentReport.js', '32_CompetencyRubricImporter.js', '37_FlowInputBuilder.js', '39b_Flow2Provenance.js', '55b_LessonAssignmentData.js', '68_LessonParts.js', '38_LedgerSchemaGuard.js', '40_FlowPrompts.js',
   '41_WarmUpFlowBridge.js', '54_StudentAssignments.js', '57_RetentionSchedule.js', '71_TurnInCodes.js', '71b_TurnInStudent.js', '72_TurnInCheckFlow.js',
-  '69_EvaluationHealth.js', '69b_FlowMeasures.js'].map(S); // the email's two measures lines
+  '69_EvaluationHealth.js', '69b_FlowMeasures.js', '69c_DraftsPerStudent.js'].map(S); // the email's two measures lines
 
 // Monday 2026-10-19, 6:00 a.m. in the harness's America/New_York.
 const NOW = new Date('2026-10-19T10:00:00Z');

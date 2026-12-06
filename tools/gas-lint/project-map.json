@@ -109,6 +109,7 @@
       "cas-ccps/scripts/68_LessonParts.js",
       "cas-ccps/scripts/69_EvaluationHealth.js",
       "cas-ccps/scripts/69b_FlowMeasures.js",
+      "cas-ccps/scripts/69c_DraftsPerStudent.js",
       "cas-ccps/scripts/69c_LessonReport.js",
       "cas-ccps/scripts/71_TurnInCodes.js",
       "cas-ccps/scripts/71b_TurnInStudent.js",

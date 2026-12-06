@@ -25,7 +25,8 @@
 //     student-and-assignment, mean and most
 //   - warm-up answer rate: warm-ups delivered that week, and how many the
 //     student answered (WarmUpQueue's delivered_at / answered_at)
-// And, through 69b's flowMeasures_() (2026-11-08), every CAS Studio flow per
+// And 69c's drafts per student over the whole lesson, per course and marking
+// period (the DraftsPerStudent tab). And, through 69b's flowMeasures_() (2026-11-08), every CAS Studio flow per
 // week (sent, returned, applied, set aside, never returned, retries, wait)
 // in the FlowMeasures tab, and Studio's runs per day against
 // STUDIO_DAILY_RUN_LIMIT: the email's second line. Since 2026-11-14 the
@@ -72,6 +73,7 @@ function reportEvaluationHealth() {
       out.runs.days.map(function (d) { return d.day + "=" + d.runs; }).join(" "));
   }
   Logger.log("[S69] " + out.flowLine);
+  out.draftLines.forEach(function (l) { Logger.log("[S69] Drafts per student: " + l); });
   // Whether the schedule or Studio holds feedback up (2026-11-14): the
   // Ledger cycle's run time today and each job's (64), beside Flow 2's wait
   // above. Names and numbers only.
@@ -170,7 +172,16 @@ function evaluationHealth_(opts) {
   } catch (e) {
     Logger.log("[S69] Flow measures failed: " + e.message);
   }
-  return { rows: rows, line: line, flowRows: flows.rows, runs: flows.runs, flowLine: flows.line };
+  // Drafts per student over the whole lesson (69c); never holds back the rest.
+  let drafts = { rows: [], lines: [] };
+  try {
+    drafts = draftsPerStudent_(ss, courseOf, now);
+    if (o.write) _dpsWriteTab_(ss, drafts.rows);
+  } catch (e) {
+    Logger.log("[S69] Drafts per student failed: " + e.message);
+  }
+  return { rows: rows, line: line, flowRows: flows.rows, runs: flows.runs, flowLine: flows.line,
+    draftRows: drafts.rows, draftLines: drafts.lines };
 }
 
 function _ehRow_(c, stamp) {
