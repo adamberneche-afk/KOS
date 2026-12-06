@@ -7,9 +7,9 @@
 // that handler (a "### " heading naming it in backticks).
 //
 //   node tools/runbook/build.js          rewrite the table
-//   node tools/runbook/build.js --check  exit 1 if the table differs from the code;
-//                                        handlers without notes are listed, not failed
-//                                        (report mode, until the notes are complete)
+//   node tools/runbook/build.js --check  exit 1 if the table differs from the code, or a
+//                                        handler has no note (gating since 2026-12-06,
+//                                        once every handler had one)
 
 const fs = require('fs');
 const path = require('path');
@@ -79,12 +79,15 @@ function main(argv) {
       console.error('meta/RUNBOOK.md\'s trigger table is out of date: run node tools/runbook/build.js');
       return 1;
     }
-    console.log('runbook: the trigger table matches the code; ' + missing.length + ' handler(s) without notes yet' +
-      (missing.length ? ': ' + missing.join(', ') : '') + '.');
+    if (missing.length) {
+      console.error('meta/RUNBOOK.md has no note for: ' + missing.join(', ') + '. Add a "### `handler`" note.');
+      return 1;
+    }
+    console.log('runbook: the trigger table matches the code, and every handler has a note.');
     return 0;
   }
   fs.writeFileSync(DOC, next);
-  console.log('Wrote meta/RUNBOOK.md\'s trigger table; ' + missing.length + ' handler(s) without notes yet.');
+  console.log('Wrote meta/RUNBOOK.md\'s trigger table; ' + missing.length + ' handler(s) without notes.');
   return 0;
 }
 

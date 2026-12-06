@@ -30,6 +30,7 @@ debt rules; this file doesn't repeat them.
 - **A design's numbers are a starting point.** The Resilience design's sizes and counts were stale (a "603-line" function was 35; "35" position reads were 8). Measure, then build, and record the difference in the sprint row. (12-05)
 - **A value that may be a secret is fingerprinted**, never stored or logged: 88's change log keeps the first 12 hex characters of a SHA-256. Brand colors come from 00i's `CAS_BRAND`, and Ochre is never text (`cas-theme.test.js`). (12-06)
 - **A harness is graded against a key it never sees** (kos-personal 34, 35), never by its own report; Gemini's upload scan refuses skills by wording, so a skill is written plainly and a refused one is reworded in the repo, never in Gemini. (12-06)
+- **A new trigger needs a runbook note.** `meta/RUNBOOK.md`'s table is generated (`node tools/runbook/build.js`), and the tests fail on a handler with no "### `handler`" note: when it runs, how to tell it ran, what breaks first, how to restart. (12-06)
 
 ## Deploying
 
