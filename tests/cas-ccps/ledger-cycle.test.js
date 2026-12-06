@@ -320,3 +320,27 @@ test('the old installers add their jobs to the installed cycle, never their own 
   ['buildFlowInputRows', 'harvestFlowInputResults', 'buildWarmUpFlowInputs', 'harvestWarmUpFlowReturns', 'runQueueWatchdog']
     .forEach((fn) => assert.ok(jobs.includes(fn), fn + ' in the cycle'));
 });
+
+// 2026-12-06: the cycle's own time, outside its checks and jobs, is the
+// largest part of a school day's projection; its parts are recorded so the
+// cut goes where the time is.
+test('the cycle\'s own time is recorded in parts (run slot, trigger list, settings, the rest) and shown', () => {
+  const env = setup(['bridgeQueue']);
+  env.exported.installLedgerCycle();
+  let t = env.sandbox.Date.now();
+  env.sandbox.Date.now = () => t;
+  const realClaim = env.sandbox.claimRunSlot_;
+  env.sandbox.claimRunSlot_ = (k, ms) => { t += 300; return realClaim(k, ms); };
+  const realTriggers = env.sandbox.ScriptApp.getProjectTriggers;
+  env.sandbox.ScriptApp.getProjectTriggers = () => { t += 900; return realTriggers.call(env.sandbox.ScriptApp); };
+  env.sandbox.bridgeQueue = () => { t += 1000; };
+  env.exported.runLedgerCycle();
+  const timing = JSON.parse(env.props.getProperty('LEDGER_CYCLE_TIMING'));
+  assert.equal(timing._base_slot.last, 300);
+  assert.equal(timing._base_triggers.last, 900);
+  assert.equal(timing._base_slot.last + timing._base_triggers.last + timing._base_settings.last + timing._base_rest.last,
+    timing._base.last, 'the parts add up to the cycle\'s own time');
+  assert.equal(timing._base.last, timing._cycle.last - 1000 - (timing._gates ? timing._gates.last : 0));
+  const report = env.exported.lcTimingReport_(env.props);
+  assert.match(report.base, /^The cycle's own time \(outside its checks and jobs\): usually 1\.2 s a run: the run slot 0\.3 s, the trigger list 0\.9 s, settings and state 0 s, the rest 0 s\.$/);
+});

@@ -3086,3 +3086,12 @@ over the 14 days the tab keeps, per flow, with the jobs answered more than
 once, and counts the morning check's fallbacks (no answer at all) apart.
 It only reads. The top reason decides the fix: the prompt, the shape gate
 or Studio.
+
+## The cycle's own time, measured in parts (2026-12-06)
+
+The school-day projection (82% on 12-06) put about 6 s a run in the
+cycle's own time, outside any check or job: the largest single part, and
+recorded only as one number. Before cutting it, 64 now records its parts
+(the run slot, the project's trigger list, settings and state, the rest)
+and shows them in showSetupStatus() and reportEvaluationHealth(). The cut
+goes where a school day's numbers say the time is.

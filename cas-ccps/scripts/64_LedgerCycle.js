@@ -206,6 +206,9 @@ const LC_PROP_DAY = "LEDGER_CYCLE_DAY";
 const LC_PROP_GATE_MEMO = "LEDGER_CYCLE_GATE_MEMO";
 const LC_TIMING_GATES = "_gates"; // the checks, per cycle that ran any
 const LC_TIMING_BASE = "_base";   // the cycle's own time: the run minus its checks and jobs
+// The base's parts (2026-12-06): to find which part of a run's own time to cut.
+const LC_BASE_PARTS = [["_base_slot", "the run slot"], ["_base_triggers", "the trigger list"],
+  ["_base_settings", "settings and state"], ["_base_rest", "the rest"]];
 
 /** The cycle. Time trigger, every minute. */
 function runLedgerCycle() {
@@ -214,7 +217,9 @@ function runLedgerCycle() {
   const started = Date.now();
   // Quiet hours, between full cycles: return before anything else.
   if (lcQuietSkip_(props, started)) return { ran: [], errors: [], skipped: "quiet" };
-  if (!claimRunSlot_(LC_PROP_BUSY, LC_BUSY_MS)) {
+  const slotted = claimRunSlot_(LC_PROP_BUSY, LC_BUSY_MS);
+  const tSlot = Date.now();
+  if (!slotted) {
     Logger.log("[LC] A cycle is still running; skipping this minute.");
     try {
       const busy = lcTimingState_(props);
@@ -229,6 +234,7 @@ function runLedgerCycle() {
     // A job that has its own trigger again (an installer re-run) is left to
     // it, so it doesn't run twice; installLedgerCycle() takes it back over.
     const own = ScriptApp.getProjectTriggers().map(function (t) { return t.getHandlerFunction(); });
+    const tTriggers = Date.now();
     const names = lcRecordedJobs_(props).filter(function (fn) { return own.indexOf(fn) === -1; });
     let last = {};
     try { last = JSON.parse(props.getProperty(LC_PROP_LAST) || "{}"); } catch (e) { last = {}; }
@@ -252,6 +258,7 @@ function runLedgerCycle() {
       .sort(function (a, b) { return (b.overdue - a.overdue) || (a.order - b.order); });
 
     const ctx = lcGateContext_(props);
+    const tSettings = Date.now();
     let gateMs = 0, jobMs = 0, checked = false;
     const handled = {};
 
@@ -322,6 +329,9 @@ function runLedgerCycle() {
     const total = Date.now() - started;
     if (checked) lcNoteTiming_(timing, LC_TIMING_GATES, gateMs, started);
     lcNoteTiming_(timing, LC_TIMING_BASE, total - gateMs - jobMs, started);
+    const parts = [tSlot - started, tTriggers - tSlot, tSettings - tTriggers];
+    parts.push(total - gateMs - jobMs - parts[0] - parts[1] - parts[2]);
+    LC_BASE_PARTS.forEach(function (p, i) { lcNoteTiming_(timing, p[0], parts[i], started); });
     lcNoteTiming_(timing, LC_TIMING_CYCLE, total, started, result.deferred.length > 0);
     props.setProperty(LC_PROP_LAST, JSON.stringify(last));
     props.setProperty(LC_PROP_ERRORS, JSON.stringify(errs));
@@ -716,6 +726,16 @@ function lcNoteGate_(timing, fn, ms, idle, now) {
   if (idle) t.idle = (Number(t.idle) || 0) + 1;
 }
 
+// The cycle's own time and its parts, usually: "" before the first timed cycle.
+function lcBaseLine_(timing) {
+  const b = timing[LC_TIMING_BASE];
+  if (!b || !(Number(b.avg) >= 0) || !b.runs) return "";
+  const parts = LC_BASE_PARTS.filter(function (p) { return timing[p[0]]; })
+    .map(function (p) { return p[1] + " " + lcSeconds_(timing[p[0]].avg); });
+  return "The cycle's own time (outside its checks and jobs): usually " + lcSeconds_(b.avg) + " a run" +
+    (parts.length ? ": " + parts.join(", ") + "." : ".");
+}
+
 function lcNoteBusy_(timing, now) {
   const t = lcTimingEntry_(timing, LC_TIMING_CYCLE, now);
   t.busy = (Number(t.busy) || 0) + 1;
@@ -796,7 +816,7 @@ function lcTimingReport_(props, now) {
     }).join(", ") + "), plus Studio's own time (FlowMeasures' Flow 2 wait).";
   const projection = lcProjection_(props, timing);
   return { jobs: jobs, cycle: cycle, schedule: schedule, gates: lcGatesLine_(props), projection: projection.line,
-    level: projection.level, timing: timing };
+    level: projection.level, timing: timing, base: lcBaseLine_(timing) };
 }
 
 // How the cycle decides this minute's work (2026-11-15), in one line.

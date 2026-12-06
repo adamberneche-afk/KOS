@@ -966,6 +966,7 @@ function showSetupStatus() {
     // The day at this rate, flagged over half (WARN) or 80% (ALERT) of the
     // daily trigger time (2026-11-15), and how the checks decide.
     lines.push("  " + timing.projection);
+    if (timing.base) lines.push("  " + timing.base);
     lines.push("  " + timing.schedule);
     lines.push("  " + timing.gates);
   }
