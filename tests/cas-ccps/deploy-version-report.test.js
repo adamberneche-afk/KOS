@@ -104,7 +104,8 @@ for (const { file, project } of MARKER_FILES) {
   test(`${file}: reportDeployVersion() reports exactly "${project}" and its own DEPLOY_VERSION_SHA`, () => {
     let capturedPayload;
     const { exported, sandbox } = loadGasFiles(
-      [SHARED_CONFIG, ...SHARED_CONFIG_PARTS, path.join(SCRIPTS, '00b_ScriptOwnerGuard.js'), path.join(SCRIPTS, file)],
+      [SHARED_CONFIG, ...SHARED_CONFIG_PARTS, path.join(SCRIPTS, '00b_ScriptOwnerGuard.js'),
+        path.join(SCRIPTS, '88b_ConfigAuditKeysData.js'), path.join(SCRIPTS, '88c_ConfigFingerprints.js'), path.join(SCRIPTS, file)],
       ['reportDeployVersion', 'installDeployVersionReportTrigger', 'DEPLOY_VERSION_SHA'],
       { UrlFetchApp: { fetch: (url, opts) => { capturedPayload = JSON.parse(opts.payload); return { getResponseCode: () => 204 }; } } }
     );
@@ -118,7 +119,8 @@ for (const { file, project } of MARKER_FILES) {
 
   test(`${file}: installDeployVersionReportTrigger() creates exactly one 6-hourly trigger, idempotently`, () => {
     const { exported, sandbox } = loadGasFiles(
-      [SHARED_CONFIG, ...SHARED_CONFIG_PARTS, path.join(SCRIPTS, '00b_ScriptOwnerGuard.js'), path.join(SCRIPTS, file)],
+      [SHARED_CONFIG, ...SHARED_CONFIG_PARTS, path.join(SCRIPTS, '00b_ScriptOwnerGuard.js'),
+        path.join(SCRIPTS, '88b_ConfigAuditKeysData.js'), path.join(SCRIPTS, '88c_ConfigFingerprints.js'), path.join(SCRIPTS, file)],
       ['installDeployVersionReportTrigger']
     );
     exported.installDeployVersionReportTrigger();
@@ -167,6 +169,7 @@ function loadStudentDashboardMarker(overrides) {
   const sent = [];
   const env = loadGasFiles(
     [path.join(SCRIPTS, '00_SharedConfig.js'), path.join(SCRIPTS, '00c_CentralLedgerShared.js'), path.join(SCRIPTS, '00d_TeacherDashboardShared.js'), path.join(SCRIPTS, '00e_StudentDashboardShared.js'), path.join(SCRIPTS, '00b_ScriptOwnerGuard.js'),
+      path.join(SCRIPTS, '88b_ConfigAuditKeysData.js'), path.join(SCRIPTS, '88c_ConfigFingerprints.js'),
       path.join(SCRIPTS, '49_DeployVersionMarker_StudentDashboard.js')],
     ['reportDeployVersion', '_deployPermissionGaps_'],
     Object.assign({ UrlFetchApp: { fetch: (url, opts) => { sent.push(JSON.parse(opts.payload)); return { getResponseCode: () => 204 }; } } },

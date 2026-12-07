@@ -34,6 +34,7 @@ const DEPLOY_VERSION_SHA = '965b94dd60050772502dad7095c39887fd820821'; // stampe
 
 function reportDeployVersion() {
   requireScriptOwner_();
+  publishConfigFingerprints_('teacher-dashboard'); // 88c: this project's settings, for the Ledger's change log
   return _reportDeployVersion_('cas-ccps:teacher-dashboard', DEPLOY_VERSION_SHA);
 }
 

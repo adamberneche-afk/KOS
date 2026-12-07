@@ -32,6 +32,7 @@
 const DEPLOY_VERSION_SHA = '3f8e4b2639bd6991fb7be16ce4b9c3a0ab1805c1'; // stamped by tools/deploy-drift/stamp.js — never hand-edit
 
 function reportDeployVersion() {
+  publishConfigFingerprints_('unified-manual'); // 88c: this project's settings, for the Ledger's change log
   return _reportDeployVersion_('cas-ccps:unified-manual', DEPLOY_VERSION_SHA);
 }
 

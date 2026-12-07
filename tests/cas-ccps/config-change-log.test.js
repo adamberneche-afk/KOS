@@ -19,7 +19,8 @@ const T0 = new Date(2026, 11, 7, 6, 0, 0);
 const T1 = new Date(2026, 11, 7, 12, 0, 0);
 
 function setup() {
-  const env = loadGasFiles(FILES, ['configChangeCheck_', 'configChangeLine_', 'CCL_LOG_HEADERS', 'CONFIG_AUDIT_PROP_KEYS']);
+  const env = loadGasFiles(FILES, ['configChangeCheck_', 'configChangeLine_', 'CCL_LOG_HEADERS', 'CONFIG_AUDIT_PROP_KEYS',
+    'publishConfigFingerprints_', 'CONFIG_AUDIT_PROJECT_KEYS']);
   const ss = env.sandbox.SpreadsheetApp.create('Central Ledger');
   env.sandbox.SpreadsheetApp._registry.set(ss.getId(), ss);
   const props = env.sandbox.PropertiesService.getScriptProperties();
@@ -114,4 +115,36 @@ test('the watched Script Properties are the person-set ones, generated from the 
   const keys = setup().exported.CONFIG_AUDIT_PROP_KEYS;
   assert.ok(keys.includes('MARKING_PERIOD_ENDS') && keys.includes('GEMINI_API_KEY'));
   assert.equal(keys.some((k) => /^LC_PROP_|^CAS_SIGNAL_LAST/.test(k)), false, 'keys the code writes are machine state');
+});
+
+test('a project the Ledger can\'t read publishes its settings\' fingerprints, and the next check logs its change', () => {
+  const env = setup();
+  const x = env.exported;
+  assert.ok(x.CONFIG_AUDIT_PROJECT_KEYS['teacher-dashboard'].includes('TURN_IN_CANVAS_POINTS'), 'the generated list');
+  // Standing in for the Teacher Dashboard: its own properties, the Ledger's ID.
+  env.props.setProperty('TURN_IN_CANVAS_POINTS', '5');
+  env.props.setProperty('M2_LAST_REPORT_DATE', '2026-12-01'); // code writes it: not a setting
+  assert.equal(x.publishConfigFingerprints_('unified-manual', T0), 0, 'none of its watched keys is set');
+  env.props.setProperty('CURRENT_TERM', 'S2');
+  assert.equal(x.publishConfigFingerprints_('unified-manual', T0), 1);
+  assert.equal(x.publishConfigFingerprints_('teacher-dashboard', T0), 2, 'TURN_IN_CANVAS_POINTS and CURRENT_TERM');
+  const tab = () => env.ss.getSheetByName('ConfigFingerprints').getDataRange().getValues();
+  assert.deepEqual(tab()[0], ['Project', 'Key', 'Fingerprint', 'PublishedAt']);
+  assert.deepEqual(tab().slice(1).map((r) => r[0] + ' ' + r[1]).sort(),
+    ['teacher-dashboard CURRENT_TERM', 'teacher-dashboard TURN_IN_CANVAS_POINTS', 'unified-manual CURRENT_TERM']);
+  env.check(T0);
+
+  env.props.setProperty('TURN_IN_CANVAS_POINTS', '10');
+  x.publishConfigFingerprints_('teacher-dashboard', T1);
+  assert.equal(tab().filter((r) => r[0] === 'unified-manual').length, 1, 'another project\'s rows are kept');
+  const r = env.check(T1);
+  const mine = r.changes.filter((c) => c.source === 'teacher-dashboard property');
+  assert.deepEqual(mine.map((c) => [c.key, c.change, c.by]), [['TURN_IN_CANVAS_POINTS', 'CHANGED', 'not recorded']]);
+  assert.doesNotMatch(JSON.stringify(tab()) + JSON.stringify(logRows(env)), /"10"|,10,|"5"/, 'fingerprints, never values');
+});
+
+test('a publish that can\'t reach the Ledger logs and returns 0; it never stops the deploy report', () => {
+  const env = setup();
+  env.props.deleteProperty('CENTRAL_LEDGER_SS_ID');
+  assert.equal(env.exported.publishConfigFingerprints_('teacher-dashboard', T0), 0);
 });
