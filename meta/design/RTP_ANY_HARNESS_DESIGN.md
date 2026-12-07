@@ -1,7 +1,7 @@
 # The RTP on any LLM: one core, generated harnesses
 
-Drafted 2026-12-05 with the operator. Status: **design, for review.** Nothing
-here is built until the operator approves it. It extends plan item G1 (the
+Drafted 2026-12-05 with the operator. Status: **approved 2026-12-07 as written**
+(option A: the core and the `claude` target first, then `gemini`). It extends plan item G1 (the
 Gemini harness; PR 1, `KOS_GEMINI_BRIEF`, built) and settles L21's trial
 (`meta/PLAN_2026-11.md`, "From the RTP session logs").
 

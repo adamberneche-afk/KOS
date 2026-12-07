@@ -20,10 +20,12 @@
 //              matches its first grade under that version
 //   by voice   each variant against the same work as written: milestones
 //              graded lower and higher (MET > PARTIALLY_MET > NOT_MET)
-// CONSISTENCY_MIN_AGREEMENT (a Script Property, e.g. 0.8; the operator's
-// threshold) makes the overnight check say so once at least
-// CP_MIN_COMPARED milestones have been compared. Unset: report only.
-// Nothing here pauses delivery: there is no delivery hold yet to pull.
+// The threshold (the operator, 12-07): 80% until two weeks of results are in
+// (CP_DEFAULT_MIN_AGREEMENT), then set again from them;
+// CONSISTENCY_MIN_AGREEMENT (a Script Property, e.g. 0.75) replaces it.
+// Under it, once at least CP_MIN_COMPARED milestones have been compared,
+// the overnight check says so, and new AI feedback is to wait for the
+// teacher's review rather than post (the decision; the hold is built next).
 //
 // DATA BOUNDARY: made-up text only; the tab holds case keys, outcomes,
 // stamps, versions and model names.
@@ -40,6 +42,7 @@ const CP_HEADERS = ["SeededAt", "CheckedAt", "Case", "Lesson", "Variant", "Statu
 const CP = { CASE: 2, LESSON: 3, VARIANT: 4, STATUS: 5, OUTCOMES: 7, MODEL: 8, PROMPT: 9, CODE: 10 };
 const CP_AS_WRITTEN = "as-written";
 const CP_MIN_COMPARED = 20;
+const CP_DEFAULT_MIN_AGREEMENT = 0.8;
 const CP_RANK = { MET: 2, PARTIALLY_MET: 1, NOT_MET: 0 };
 
 // The cases, in a fixed order: [{ key, lesson, variant, text }]; n in
@@ -206,16 +209,28 @@ function consistencyLines_(reports) {
   });
 }
 
-// One line for the overnight check: "" unless the threshold is set and the
-// newest version's agreement, over enough milestones, is under it.
-function flow2ConsistencyLine_(ss) {
-  const min = parseFloat(PropertiesService.getScriptProperties().getProperty("CONSISTENCY_MIN_AGREEMENT"));
-  if (isNaN(min)) return "";
+// The threshold in force: CONSISTENCY_MIN_AGREEMENT when it is a number
+// from 0 to 1, else the operator's interim 80%.
+function consistencyThreshold_() {
+  const v = parseFloat(PropertiesService.getScriptProperties().getProperty("CONSISTENCY_MIN_AGREEMENT"));
+  return v >= 0 && v <= 1 ? v : CP_DEFAULT_MIN_AGREEMENT;
+}
+
+// The newest version's report when its agreement, over enough milestones,
+// is under the threshold; null otherwise (too few compared counts as fine).
+function consistencyBelow_(ss) {
   const reports = consistencyReport_(_cpRows_(ss));
   const r = reports[reports.length - 1];
-  if (!r || r.compared < CP_MIN_COMPARED || r.agreed / r.compared >= min) return "";
+  if (!r || r.compared < CP_MIN_COMPARED || r.agreed / r.compared >= consistencyThreshold_()) return null;
+  return r;
+}
+
+// One line for the overnight check: "" unless agreement is under the threshold.
+function flow2ConsistencyLine_(ss) {
+  const r = consistencyBelow_(ss);
+  if (!r) return "";
   return "Flow 2 grades the same work differently: re-grades agreed on " + Math.round(100 * r.agreed / r.compared) +
-    "% of milestones (" + r.version + "), under the " + Math.round(100 * min) + "% set in CONSISTENCY_MIN_AGREEMENT. " +
+    "% of milestones (" + r.version + "), under the " + Math.round(100 * consistencyThreshold_()) + "% threshold. " +
     "reportFlow2Consistency() has the detail";
 }
 
