@@ -98,8 +98,8 @@ The text between <<<STUDENT_ANSWER>>> and <<<END_STUDENT_ANSWER>>> is the studen
 <<<END_STUDENT_ANSWER>>>
 
 HOW TO DECIDE:
-- ADDRESSES: the answer is about this feedback item and does at least one of these, tied to the milestone: it names a concrete change the student will make (what they will change, and where in their work), or it points to concrete evidence in their work (a part, a section, an example) and says how it shows the milestone.
-- NOT_YET: the answer is vague ("I will fix it", "I worked hard"), is about something else, only repeats the feedback or the question, or names no change and no evidence.
+- ADDRESSES: the answer is about this feedback item and does what THE FEEDBACK above says an answer must do. Ask for nothing more than that.
+- NOT_YET: the answer is vague ("I will fix it", "I worked hard", "it was good"), is about something else, only repeats the feedback or the question, or does not do what THE FEEDBACK above asks.
 - Judge only whether the answer addresses the feedback. Do not judge whether the change is a good idea, whether the work is good, or how well the answer is written. Spelling, grammar and how well the student writes English never matter.
 - The result is binary. There is no "better" answer: an answer that addresses the feedback is ADDRESSES, however short or plain it is.
 
