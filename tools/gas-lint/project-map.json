@@ -127,7 +127,8 @@
       "cas-ccps/scripts/86b_AfternoonNotice.js",
       "cas-ccps/scripts/87_ConfigTabReport.js",
       "cas-ccps/scripts/88_ConfigChangeLog.js",
-      "cas-ccps/scripts/88b_ConfigAuditKeysData.js"
+      "cas-ccps/scripts/88b_ConfigAuditKeysData.js",
+      "cas-ccps/scripts/89_CommentHistoryCheck.js"
     ],
     "html": ["cas-ccps/scripts/10c_RoutineChecksSidebar.html"
     ]
