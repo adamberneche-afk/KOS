@@ -48,19 +48,9 @@
 //   apply to both but have course-specific objectives.
 //
 // CACHING:
-//   Pacing guide data is cached in Script Properties, one property per
-//   unit (M2_PACING_UNIT_<lesson_unit_id>, full row, JSON-encoded) plus
-//   a small index property (M2_PACING_GUIDE_INDEX, just the ordered list
-//   of unit IDs currently cached). This is a per-unit split, not one
-//   big blob — a single PropertiesService property is capped at 9216
-//   bytes, and with real 2026-27 data a single all-units blob (even with
-//   only the original 16 fields) runs to ~28-70KB depending on which
-//   fields are included, well over that cap; every unit's *own* row,
-//   individually, comes in well under the cap (largest observed unit is
-//   ~5.2KB). Splitting the cache this way means no field needs blanket
-//   truncation for real data. A defensive per-unit safety valve still
-//   exists (see _loadPacingGuide_) in case a future unit's content alone
-//   ever exceeds the per-property cap. Cache is invalidated on re-import.
+//   The units are cached in CacheService for six hours, one entry per unit
+//   plus an index of their IDs (_writePacingGuideCache_); a miss reads the
+//   sheet. A re-import drops the cache.
 // =============================================================================
 
 // PacingGuide's columns and header row are 00_SharedConfig.js's PG and
@@ -74,16 +64,14 @@ const PG_JSON_FIELDS = {
   studio_flow_hooks: {}
 };
 
-// Per-unit cache property prefix — see CACHING note above.
-const PACING_CACHE_KEY        = "M2_PACING_GUIDE_INDEX";
+// The pacing guide's cache: one CacheService entry per unit plus an index
+// of unit IDs, for six hours (CacheService's longest). It used to be Script
+// Properties, one per unit, which crowded the Ledger past the editor's 50;
+// 88d deletes those old keys.
+const PACING_CACHE_KEY         = "M2_PACING_GUIDE_INDEX";
 const PACING_UNIT_CACHE_PREFIX = "M2_PACING_UNIT_";
-// Safety margin under PropertiesService's real 9216-byte-per-property
-// cap. If a single unit's full JSON ever exceeds this (not the case for
-// any real 2026-27 unit — max observed is ~5.2KB), _loadPacingGuide_
-// truncates that one unit's warmup_anchor for caching purposes only and
-// flags it, reusing the same truncated-flag + lazy-refetch mechanism
-// getWarmUpAnchor_ already relies on.
-const PACING_UNIT_CACHE_SAFE_BYTES = 9000;
+const PACING_CACHE_SECONDS     = 6 * 60 * 60;
+const PACING_CACHE_MAX_BYTES   = 100 * 1024; // CacheService's per-value limit
 
 // ---------------------------------------------------------------------------
 // importPacingGuide
@@ -292,10 +280,6 @@ function _pgUnitView_(result) {
     end:                   result.approx_end,
     overlap_type:          result.overlap_type,
     warmup_anchor:         result.warmup_anchor,
-    // Present (true) only on a cache-hit unit whose anchor was actually
-    // cut to fit the cache — see _loadPacingGuide_. Absent/undefined on
-    // a fresh sheet read, which is already full text.
-    warmup_anchor_truncated: result.warmup_anchor_truncated || false,
     key_vocabulary:        result.key_vocabulary,
     prior_connection:      result.prior_lesson_connection,
     objective_8175:        result.objective_8175,
@@ -397,17 +381,7 @@ function getWarmUpAnchor_(dateStr, courseName) {
     return null;
   }
 
-  // If this unit's anchor came from the cache truncated, fetch the real
-  // full text before handing it to Flow 3 — this is the one caller that
-  // actually needs it (per this function's own docstring: "Called by
-  // Script 24 when building the lessonContextSnapshot"). getAllUnits_()/
-  // getUnitById_() callers that only need metadata (stage, dates, etc.)
-  // are unaffected and keep the fast cached path.
-  let anchorText = unit.warmup_anchor;
-  if (unit.warmup_anchor_truncated) {
-    const full = _getFullPacingField_(unit.unit_id, "warmup_anchor");
-    if (full) anchorText = full;
-  }
+  const anchorText = unit.warmup_anchor;
 
   // Say/Do Ledger cas-ccps Extension 1 (SCR-to-warmup bridge): the same
   // course-specific selection this function already does for
@@ -450,41 +424,6 @@ function getWarmUpAnchor_(dateStr, courseName) {
 }
 
 // ---------------------------------------------------------------------------
-// _getFullPacingField_
-// Targeted re-read of one unit's full-text value for one column, straight
-// from the PacingGuide sheet, bypassing the (possibly-truncated) cache.
-// Generalized from the warmup_anchor-only version of this helper so any
-// column can be safety-valve-truncated in the cache (see
-// PACING_UNIT_CACHE_SAFE_BYTES) without needing its own bespoke re-fetch
-// function. Only called when _loadPacingGuide_ flagged that column
-// truncated for a given unit — not needed for any real 2026-27 unit today.
-// ---------------------------------------------------------------------------
-function _getFullPacingField_(unitId, fieldName) {
-  try {
-    const cfg   = getConfig_();
-    const ss    = SpreadsheetApp.openById(cfg.ledgerSsId);
-    const sheet = ss.getSheetByName(TABS.pacingGuide);
-    if (!sheet || sheet.getLastRow() < 2) return "";
-
-    const data    = sheet.getDataRange().getValues();
-    const headers = data[0].map(h => String(h).trim());
-    const idIdx    = headers.indexOf("lesson_unit_id");
-    const fieldIdx = headers.indexOf(fieldName);
-    if (idIdx === -1 || fieldIdx === -1) return "";
-
-    for (let i = 1; i < data.length; i++) {
-      if (String(data[i][idIdx] || "").trim() === unitId) {
-        return String(data[i][fieldIdx] || "").trim();
-      }
-    }
-    return "";
-  } catch (e) {
-    Logger.log("[S31] _getFullPacingField_ failed for " + unitId + "." + fieldName + ": " + e.message);
-    return "";
-  }
-}
-
-// ---------------------------------------------------------------------------
 // getAllUnits_
 // Returns all pacing guide units as an array.
 // Used by Script 23 when building the shadow matrix — needs all units
@@ -512,15 +451,14 @@ function getUnitById_(unitId) {
 // ---------------------------------------------------------------------------
 // _loadPacingGuide_
 // Reads the PacingGuide tab and returns an array of unit objects.
-// Uses a per-unit Script Properties cache (see CACHING note at the top of
-// this file) to avoid repeated Sheets reads. Cache is invalidated on
+// Cached for six hours (see CACHING at the top of this file); dropped on
 // re-import.
 // ---------------------------------------------------------------------------
 function _loadPacingGuide_() {
-  const props = PropertiesService.getScriptProperties();
+  const cache = CacheService.getScriptCache();
 
   // ── Try cache first ────────────────────────────────────────────────────────
-  const cachedUnits = _readPacingGuideCache_(props);
+  const cachedUnits = _readPacingGuideCache_(cache);
   if (cachedUnits) return cachedUnits;
 
   // ── Read from sheet ────────────────────────────────────────────────────────
@@ -577,44 +515,35 @@ function _loadPacingGuide_() {
     });
   }
 
-  _writePacingGuideCache_(props, units);
+  _writePacingGuideCache_(cache, units);
   return units;
 }
 
 // ---------------------------------------------------------------------------
 // _readPacingGuideCache_
-// Reads the per-unit cache (index + one M2_PACING_UNIT_<id> property per
-// unit) and reassembles the units array in original order. Returns null on
-// any miss/mismatch so the caller falls back to a fresh sheet read — a
-// partial or stale cache is treated as no cache at all, never as a partial
-// result, so callers never see some units cached and others missing.
+// Reassembles the units, in order, from the index and one entry per unit.
+// Any miss or unreadable entry returns null, so the caller reads the sheet:
+// a partial cache is never a partial result.
 // ---------------------------------------------------------------------------
-function _readPacingGuideCache_(props) {
-  const indexRaw = props.getProperty(PACING_CACHE_KEY);
+function _readPacingGuideCache_(cache) {
+  const indexRaw = cache.get(PACING_CACHE_KEY);
   if (!indexRaw) return null;
-
   let unitIds;
   try {
     unitIds = JSON.parse(indexRaw);
     if (!Array.isArray(unitIds) || unitIds.length === 0) return null;
   } catch (e) {
-    Logger.log("[S31] Cache index parse error — re-reading from sheet.");
+    Logger.log("[S31] Cache index unreadable — re-reading from sheet.");
     return null;
   }
-
-  // One bulk read for every property, not N individual getProperty() calls.
-  const allProps = props.getProperties();
   const units = [];
   for (const unitId of unitIds) {
-    const raw = allProps[PACING_UNIT_CACHE_PREFIX + unitId];
-    if (!raw) {
-      Logger.log("[S31] Cache miss for unit " + unitId + " — re-reading from sheet.");
-      return null;
-    }
+    const raw = cache.get(PACING_UNIT_CACHE_PREFIX + unitId);
+    if (!raw) return null; // expired or evicted: read the sheet
     try {
       units.push(JSON.parse(raw));
     } catch (e) {
-      Logger.log("[S31] Cache parse error for unit " + unitId + " — re-reading from sheet.");
+      Logger.log("[S31] Cache entry unreadable for unit " + unitId + " — re-reading from sheet.");
       return null;
     }
   }
@@ -623,83 +552,51 @@ function _readPacingGuideCache_(props) {
 
 // ---------------------------------------------------------------------------
 // _writePacingGuideCache_
-// Writes one Script Properties entry per unit (full row, JSON-encoded)
-// plus a small index of unit IDs. Each unit is its own property, so no
-// field needs blanket truncation for real data (max observed unit is
-// ~5.2KB against a 9216-byte cap) — see the CACHING note at the top of
-// this file for why a single all-units blob doesn't fit. Non-fatal on
-// failure: logs and returns, leaving the next call to re-read from sheet.
+// One entry per unit, then the index (written last, so a reader never finds
+// an index whose units aren't there yet). A unit over CacheService's limit
+// is left out, and so is the index: every read then goes to the sheet.
+// Non-fatal: logs and returns.
 // ---------------------------------------------------------------------------
-function _writePacingGuideCache_(props, units) {
+function _writePacingGuideCache_(cache, units) {
   const unitIds = [];
   for (const u of units) {
-    let cacheUnit = u;
-    let json = JSON.stringify(cacheUnit);
-
-    // Defensive safety valve — not needed for any real 2026-27 unit today
-    // (max observed ~5.2KB), but if a future unit's own content alone
-    // exceeds the per-property cap, truncate its warmup_anchor (the
-    // field this repo has already established as safe to cut, with a
-    // matching lazy full-text re-fetch in getWarmUpAnchor_) rather than
-    // silently failing to cache that unit at all.
-    if (json.length > PACING_UNIT_CACHE_SAFE_BYTES) {
-      const overBy = json.length - PACING_UNIT_CACHE_SAFE_BYTES;
-      const keepLen = Math.max(0, u.warmup_anchor.length - overBy - 50);
-      cacheUnit = {
-        ...u,
-        warmup_anchor: u.warmup_anchor.substring(0, keepLen),
-        warmup_anchor_truncated: true
-      };
-      json = JSON.stringify(cacheUnit);
-      Logger.log("[S31] Unit " + u.lesson_unit_id + " cache row truncated warmup_anchor to fit the " +
-        PACING_UNIT_CACHE_SAFE_BYTES + "-byte safety margin (full text: " + u.warmup_anchor.length + " chars).");
+    const json = JSON.stringify(u);
+    if (json.length > PACING_CACHE_MAX_BYTES) {
+      Logger.log("[S31] Unit " + u.lesson_unit_id + " is too large to cache; the pacing guide is read from the sheet.");
+      return;
     }
-
-    if (json.length > 9216) {
-      // Still too big even after truncating the one field we know how to
-      // cut — skip caching this unit rather than risk a hard setProperty
-      // failure; it'll be read straight from the sheet every time until
-      // fixed at the data source.
-      Logger.log("[S31] Unit " + u.lesson_unit_id + " could not be cached (over 9216 bytes even truncated) — will always read fresh from sheet.");
-      continue;
-    }
-
     try {
-      props.setProperty(PACING_UNIT_CACHE_PREFIX + u.lesson_unit_id, json);
+      cache.put(PACING_UNIT_CACHE_PREFIX + u.lesson_unit_id, json, PACING_CACHE_SECONDS);
       unitIds.push(u.lesson_unit_id);
     } catch (e) {
       Logger.log("[S31] Could not cache unit " + u.lesson_unit_id + ": " + e.message);
+      return;
     }
   }
-
   try {
-    props.setProperty(PACING_CACHE_KEY, JSON.stringify(unitIds));
-    Logger.log("[S31] Pacing guide cached (" + unitIds.length + " of " + units.length + " units).");
+    cache.put(PACING_CACHE_KEY, JSON.stringify(unitIds), PACING_CACHE_SECONDS);
   } catch (e) {
-    Logger.log("[S31] Could not write cache index: " + e.message);
+    Logger.log("[S31] Could not write the cache index: " + e.message);
   }
 }
 
 // ---------------------------------------------------------------------------
 // _clearPacingGuideCache_
-// Deletes the index property and every per-unit property it references.
-// Called on re-import so stale per-unit rows never survive across an
-// import that removes or renumbers units.
+// Drops the cached index and every unit it names. Called on re-import so a
+// removed or renumbered unit never survives in the cache.
 // ---------------------------------------------------------------------------
 function _clearPacingGuideCache_() {
-  const props = PropertiesService.getScriptProperties();
-  const indexRaw = props.getProperty(PACING_CACHE_KEY);
+  const cache = CacheService.getScriptCache();
+  const indexRaw = cache.get(PACING_CACHE_KEY);
   if (indexRaw) {
     try {
       const unitIds = JSON.parse(indexRaw);
-      if (Array.isArray(unitIds)) {
-        unitIds.forEach(id => props.deleteProperty(PACING_UNIT_CACHE_PREFIX + id));
-      }
+      if (Array.isArray(unitIds)) unitIds.forEach(id => cache.remove(PACING_UNIT_CACHE_PREFIX + id));
     } catch (e) {
-      // Index was corrupt — fall through and still clear it below.
+      // Unreadable index: fall through and still drop it.
     }
   }
-  props.deleteProperty(PACING_CACHE_KEY);
+  cache.remove(PACING_CACHE_KEY);
 }
 
 // ---------------------------------------------------------------------------
