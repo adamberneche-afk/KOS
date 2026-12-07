@@ -1868,9 +1868,9 @@ function _fiPassedRevisionsHeading_(report, complianceStatus) {
   return String(report || "").replace(FI_REQUIRED_REVISIONS_RE, "$1TO MAKE IT STRONGER (optional)");
 }
 
-// The result line, in the doc and in the comment: the dashboards' words.
-const FI_RESULT_PASSED = "Result: ✅ Passed. Your work meets the standard.";
-const FI_RESULT_REVISE = "Result: ✏️ Revise, then submit again.";
+// The result line, in the doc and comment: the dashboards' words, and formative (D27).
+const FI_RESULT_PASSED = "Result: ✅ Passed. Your work meets the standard. Formative feedback: your teacher can review this.";
+const FI_RESULT_REVISE = "Result: ✏️ Revise, then submit again. Formative feedback: your teacher can review this.";
 
 function _fiCommentNextSteps_(complianceStatus) {
   const keep = "Resolving this comment only hides it. You can find it again with the Comments button.";

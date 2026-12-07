@@ -367,6 +367,7 @@ test('harvestFlowInputResults: writes feedback to the doc, CompetencyEvidence ro
 
   const docText = doc.getBody().getText();
   assert.ok(docText.indexOf('Result: ✅ Passed.') !== -1, 'feedback block landed in the doc');
+  assert.ok(docText.indexOf('Your work meets the standard. Formative feedback: your teacher can review this.') !== -1, 'formative (D27)');
   assert.ok(docText.indexOf('Great work overall') !== -1, 'the actual report text is present');
   assert.ok(docText.indexOf('[MILESTONE_OUTCOMES:') === -1, 'the machine-readable line must never reach the student');
   assert.ok(docText.indexOf('[SUGGESTED_SCORE: 4]') !== -1, 'the suggested-score line must survive — 04_Form2_TurnInGate.js reads it at turn-in time');
@@ -828,7 +829,7 @@ test('harvestFlowInputResults: with FEEDBACK_AS_COMMENT on for the course, the f
   assert.equal(text, before, 'nothing is written into the doc');
   assert.equal(comments.length, 1);
   const content = comments[0].resource.content;
-  assert.match(content, /Result: ✏️ Revise, then submit again\./);
+  assert.match(content, /Result: ✏️ Revise, then submit again\. Formative feedback: your teacher can review this\./, 'formative (D27)');
   assert.match(content, /Needs work on milestone 4\./);
   assert.match(content, /What to do next/, 'the next steps ride in the comment');
   // It reads in a narrow panel: no divider lines, and Resolve explained.
