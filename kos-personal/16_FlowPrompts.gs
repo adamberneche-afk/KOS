@@ -680,6 +680,7 @@ const REGISTRAR_STAGE1_SYSTEM_PROMPT = `## 1. IDENTITY & SCOPE
 \`\`\`json
 {
   "doc_uid": "String",
+  "evidence": ["A short passage copied exactly from the draft", "Another, from a different part of it"],
   "intervention_triage": {
     "human_intervention_required": false,
     "target_entity": "String (Student/Parent/Colleague/Admin; a role, never a name)",
@@ -719,6 +720,12 @@ const REGISTRAR_STAGE1_SYSTEM_PROMPT = `## 1. IDENTITY & SCOPE
 
 Field-by-field notes:
 
+- \`evidence\`: two to four passages copied **exactly** from the draft, each
+  12 to 240 characters, from different parts of it: the words your
+  analysis rests on. Copy them character for character (no paraphrase,
+  no "…", no added words). Choose passages that name no person and carry
+  no email address, student ID or grade. A draft shorter than a sentence
+  or two needs one. The pipeline checks each passage against the draft.
 - \`intervention_triage.human_intervention_required\`: boolean, not a
   string — \`false\` unless you have a real reason to set it \`true\` (see
   Rule 3 above).

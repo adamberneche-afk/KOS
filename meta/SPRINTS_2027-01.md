@@ -100,7 +100,7 @@ All new files; no edits to 07 or 13.
 | 7.4 | **The evaluation plan** | readiness review, section 3 | Write it: the learning measure and its comparison, the workload sample, the equity analysis, the incident log; review it with the division | 5.2, 5.3 |
 
 | 7.5 | **B2: `checkDataAxioms()` over the live sheets** | Loud Checks, B2 | A function that does not exist yet; read-only; report only for two weeks, then the operator decides whether the hard axioms (a due day before its start, a lesson on a no-school day) stop the rollout | 5.10, 5.12, 5.13 |
-| 7.6 | **C3: evidence quotes** | Loud Checks, C3 | RTP's Registrar output quotes its source and the harvest checks each quote; `REGISTRAR_EVIDENCE_MODE` off, report, enforce; one prompt change re-pasted into the Studio flow | 5.15's weekly counts |
+| 7.6 | **C3: evidence quotes** | Loud Checks, C3 | RTP's Registrar output quotes its source and the harvest checks each quote; `REGISTRAR_EVIDENCE_MODE` off, report, enforce; one prompt change re-pasted into the Studio flow. **Built 2026-12-07, in report mode:** the push carries the prompt (nothing re-pasted); the week's would-bounce counts are in `getRegistrarStatus` and `reportBounceReasons()`; the operator sets `REGISTRAR_EVIDENCE_MODE=enforce` after two weeks of them | 5.15's weekly counts |
 | 7.7 | **X1–X4: discovery days** | Resilience, X | One day each, an audit in the usual form: student account creation, the check across downloaded submissions, the curriculum planning tools (with a "what if we lose a day" function), and the dashboards' UX | — |
 
 ## Sprint 8 — accessibility, SOL and the renames (Jan 25–Feb 5)

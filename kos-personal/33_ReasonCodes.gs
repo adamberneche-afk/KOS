@@ -21,6 +21,8 @@ const REGISTRAR_REASONS = {
   E_NOT_OBJECT:     { text: 'the output is JSON but not an object', retryable: true },
   E_MISSING_KEY:    { text: 'a required key is missing', retryable: true },
   E_UNGROUNDED:     { text: 'Stage 1 shares no distinguishing words with its draft', retryable: true },
+  E_EVIDENCE_MISSING:    { text: 'Stage 1 gave fewer evidence quotes than needed (24, REGISTRAR_EVIDENCE_MODE enforce)', retryable: true },
+  E_EVIDENCE_UNVERIFIED: { text: 'a Stage 1 evidence quote is not in its draft word for word', retryable: true },
   E_CURATOR_REJECT: { text: 'the Curator (Stage 2) judged Stage 1 invalid', retryable: true },
   E_TRANSLATE:      { text: 'the translation step could not read the validated JSON', retryable: true },
   E_UNREADABLE:     { text: 'the source could not be read (no retry can fix it)', retryable: false },
@@ -71,5 +73,7 @@ function reportBounceReasons() {
     const r = REGISTRAR_REASONS[c];
     console.log('[Reasons]   ' + c + ' ×' + tally[c] + (r ? ' — ' + r.text + (r.retryable ? '' : ' (not retried)') : ''));
   });
+  const ev = registrarEvidenceLine_(); // 24: evidence quotes, what report mode would bounce
+  if (ev) console.log('[Reasons] ' + ev);
   return tally;
 }

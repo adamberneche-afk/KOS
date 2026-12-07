@@ -6,6 +6,18 @@ This file holds the current plan of record's era; `node tools/archive/search.js 
 searches the archived ones entry by entry.
 <!-- /archive:pointer -->
 
+### Registrar Stage 1 quotes its draft, checked at harvest (2026-12-07)
+
+Loud Checks C3 (sprint 7.6). The Stage 1 prompt asks for two to four
+passages copied exactly from the draft (`evidence`); the harvest checks
+each against the draft as the flow was given it, after the word check.
+`REGISTRAR_EVIDENCE_MODE` is `report` by default: it counts what would
+bounce (`E_EVIDENCE_MISSING`, `E_EVIDENCE_UNVERIFIED`) for the week in
+`getRegistrarStatus` and `reportBounceReasons()` and bounces nothing;
+`enforce` bounces, `off` checks nothing. `REGISTRAR_EVIDENCE_MIN` (2; a
+draft under 80 characters needs 1). Reasons name quote positions, never
+their text.
+
 ### Which harness wrote each session, and the end line (2026-12-07)
 
 The RTP on any LLM, PR 4. Every live doc now ends with `END <doc> —
