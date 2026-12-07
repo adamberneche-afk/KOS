@@ -3242,3 +3242,15 @@ written since #384, and keys left from removed code (`CAS_ALERT_NTFY_TOPIC`
 among them). `deleteUnusedScriptProperties()` deletes only the last two.
 Family keys are counted, never listed: the shadow marks hold a student's
 address.
+
+## The property review counted the part templates as unused (2026-12-07)
+
+The first live run named two `WORK_TEMPLATE_8177_…` keys as left from
+removed code, and `deleteUnusedScriptProperties()` deleted them. They were
+the Market Research Part 2 form's and the Product Pitch Part 6 deck's
+template IDs: intake reads them by a name built from the lesson data
+(`workTemplateKey`, through `_resolveConfigValues_`), which the scanner
+can't see. 88d now counts any `WORK_TEMPLATE_…` key as in use, and lists
+the in-use settings a `_CONFIG` row would hold as well. The operator puts
+the two IDs back as `_CONFIG` rows (the Back Room's is one already), which
+also keeps them out of the Script Properties.
