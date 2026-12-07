@@ -14,3 +14,4 @@ One doc per feature, split out of `leader-hub/README.md` on 2026-11-17. The [REA
 - [`src-split.md`](src-split.md): `student-leader-hub.html` split into `src/` (external product review, Finding 4).
 - [`jj1-server-deployed-web-app.md`](jj1-server-deployed-web-app.md): JJ1 — Server-deployed web app: leader-hub becomes a real Apps Script deployment.
 - [`deploy-drift-self-report.md`](deploy-drift-self-report.md): Deploy-drift self-report (process-hardening sprint Phase 3a).
+- [`scopes.md`](scopes.md): LeaderHub's permissions (S4): each scope beside the calls that need it, and whether it can be narrowed.

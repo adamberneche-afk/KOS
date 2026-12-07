@@ -167,3 +167,12 @@ CAS SPRINTS_2027-01's 5.12. `checkAiJob_`'s sweep read each row's age with a
 raw `new Date()`; a blank or garbled timestamp became NaN, so that row never
 aged out and stayed in AI_Queue for good. Such a row is swept now, and the
 log says so with its row number.
+
+## LeaderHub's permissions tabled (S4), 2026-12-07
+
+Sprint 8.9: every scope beside the calls that need it, in
+[`docs/scopes.md`](docs/scopes.md). Seven can't narrow. Full Drive is used
+only on files the app made, so `drive.file` should do, but whether
+`DriveApp` and the Org Sync relay (which forwards the user's token) accept
+it can't be checked from the repo, so the manifest is unchanged until the
+operator's test on a copy.

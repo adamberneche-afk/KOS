@@ -177,3 +177,4 @@ Each feature's detail is in its own doc under `docs/` ([index](docs/README.md)).
 - **[`student-leader-hub.html` split into `src/`](docs/src-split.md)**: "The single ~22,000-line file is now generated from 14 fragments under `src/` via `tools/leaderhub-build/build.js`."
 - **[JJ1 — Server-deployed web app](docs/jj1-server-deployed-web-app.md)**: makes leader-hub run the way the CAS Teacher Dashboard does: a real Apps Script Web App reachable at a `/exec` URL, sign-in-gated to one owner.
 - **[Deploy-drift self-report (process-hardening sprint Phase 3a)](docs/deploy-drift-self-report.md)**: "`DeployVersionReport.gs` + `DeployVersionMarker.gs` self-report this project's live version to the KOS repo."
+- **[Permissions (S4)](docs/scopes.md)**: each scope in `appsscript.json` beside the calls that need it, and whether it can be narrowed (full Drive held until a test on a copy).
