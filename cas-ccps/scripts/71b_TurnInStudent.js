@@ -117,7 +117,7 @@ function _turnInSubmit_(configId, text, now) {
     out[TCHK.FILE_ID] = String(row[LEDGER.FILE_ID] || "").trim();
     out[TCHK.ASSIGNMENT_ID] = turnInAssignmentId_(ss, studentConfigId);
     out[TCHK.COURSE] = ledgerRowCourseCode_(row);
-    out[TCHK.KIND] = prompt.kind;
+    out[TCHK.KIND] = prompt.ask; // the question's kind, which the check judges by
     out[TCHK.MILESTONE] = sheetSafeText_(prompt.milestone);
     out[TCHK.QUESTION] = sheetSafeText_(turnInQuestionText_(prompt));
     // The student's words, made safe for the flow's prompt and the sheet.

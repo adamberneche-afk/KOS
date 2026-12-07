@@ -135,15 +135,23 @@ const TIC_GRADE_WORDS_RE = /\b(grade|graded|grades|score|scored|scores)\b/i;
 // The prompt and the verdict
 // ---------------------------------------------------------------------------
 
+// What a good answer does, by the question's kind (71's turnInAskKind_):
+// one thing each, never two (2026-12-07, the operator: passing students
+// stalled on "what" and "where" both).
+const TIC_ASKS = {
+  PASSED_FIRST: "The feedback says the student's work showed this milestone on the first try. The question asks " +
+    "them to explain it to someone outside the class. An answer addresses it when it explains the milestone's idea " +
+    "in the student's own everyday words; an example from their work, the class, sports or their own life is " +
+    "enough. It does not need to point to a place in their work. Restating the milestone is not enough.",
+  PASSED: "The feedback says the student's work now shows this milestone, after revising. The question asks what " +
+    "they changed. An answer addresses it when it names a change they made and connects it to the milestone. It " +
+    "does not need to say where in their work.",
+  NOT_YET: "The feedback says this milestone is not met yet. An answer addresses it when it says what the student " +
+    "will change, where in the work, and how that change will show the milestone."
+};
+
 function ticFeedbackKind_(kind) {
-  // What a good answer does (2026-11-16, the operator): on a pass the
-  // question asks for a connection; on a Revise, for a plan.
-  return String(kind || "").trim() === "PASSED"
-    ? "The feedback says the student's work showed this milestone. The question asks the student to connect it " +
-      "to another goal: an answer addresses it when it names a real link between the two and points to the " +
-      "student's own work; restating either one is not enough."
-    : "The feedback says this milestone is not met yet. An answer addresses it when it says what the student " +
-      "will change, where in the work, and how that change will show the milestone.";
+  return TIC_ASKS[String(kind || "").trim()] || TIC_ASKS.NOT_YET;
 }
 
 // A value for the prompt: system text neutralized, no <<< >>> and no braces.
@@ -520,6 +528,75 @@ function turnInCheckCounts_(ss, now) {
     }
   });
   return out;
+}
+
+// How the question lands, by its kind (2026-12-07): each kind's answers and
+// verdicts, the first answer per student and assignment apart (the friction
+// a first try meets), and the codes by how they came. sinceYmd: only answers
+// sent on or after that day ("YYYY-MM-DD"), to compare before and after a
+// change. Fixture and canary rows are left out. Counts only: no name, email,
+// question or answer.
+const TIC_REPORT_KINDS = ["PASSED_FIRST", "PASSED", "NOT_YET"];
+
+function turnInAnswerReport_(ss, sinceYmd) {
+  const since = sinceYmd ? sheetTimestampMs_(String(sinceYmd).trim() + "T00:00:00") || 0 : 0;
+  const blank = function () { return { answers: 0, addresses: 0, notYet: 0, failed: 0, pending: 0, firstAnswers: 0, firstAddresses: 0 }; };
+  const byKind = {};
+  const seen = {};
+  _ticChecks_(ss).rows.forEach(function (r) {
+    const id = String(r[TCHK.CHECK_ID]).trim();
+    if (!id || id.indexOf(TIC_FIXTURE_PREFIX) === 0 || id.indexOf(TIC_CANARY_PREFIX) === 0) return;
+    const key = _ticOwnerKey_(r);
+    const first = !seen[key];
+    seen[key] = true;
+    if (since && (sheetTimestampMs_(r[TCHK.SUBMITTED_AT]) || 0) < since) return;
+    const kind = String(r[TCHK.KIND]).trim() || "?";
+    const k = byKind[kind] || (byKind[kind] = blank());
+    const status = String(r[TCHK.STATUS]).trim();
+    k.answers++;
+    if (status === TURN_IN_ADDRESSES) k.addresses++;
+    else if (status === TURN_IN_NOT_YET) k.notYet++;
+    else if (status === TURN_IN_CHECK_FAILED) k.failed++;
+    else if (status === TURN_IN_PENDING) k.pending++;
+    if (first) {
+      k.firstAnswers++;
+      if (status === TURN_IN_ADDRESSES) k.firstAddresses++;
+    }
+  });
+  const codes = {};
+  _ticValues_(ss.getSheetByName(TURN_IN_CODES_TAB), TURN_IN_CODE_HEADERS.length).forEach(function (r) {
+    if (since && (sheetTimestampMs_(r[TCODE.ISSUED_AT]) || 0) < since) return;
+    const how = String(r[TCODE.HOW]).trim() || "?";
+    codes[how] = (codes[how] || 0) + 1;
+  });
+  return { byKind: byKind, codes: codes };
+}
+
+function turnInAnswerLines_(rep, sinceYmd) {
+  const pct = function (n, d) { return d ? Math.round(100 * n / d) + "%" : "-"; };
+  const names = { PASSED_FIRST: "passed first try (explain it)", PASSED: "passed after revising (what changed)",
+    NOT_YET: "revise (what and where)" };
+  const kinds = TIC_REPORT_KINDS.concat(Object.keys(rep.byKind).filter(function (k) { return TIC_REPORT_KINDS.indexOf(k) < 0; }));
+  const lines = ["Turn-in answers" + (sinceYmd ? " since " + sinceYmd : "") + ", by question:"];
+  kinds.forEach(function (kind) {
+    const k = rep.byKind[kind];
+    if (!k) return;
+    lines.push("- " + (names[kind] || kind) + ": " + k.answers + " answers; " + k.addresses + " addressed (" +
+      pct(k.addresses, k.addresses + k.notYet) + " of those judged), " + k.notYet + " not yet, " + k.failed +
+      " check failed, " + k.pending + " waiting. First answers: " + k.firstAddresses + " of " + k.firstAnswers + " addressed.");
+  });
+  if (lines.length === 1) lines.push("- no answers");
+  lines.push("Codes issued: " + (Object.keys(rep.codes).sort().map(function (h) { return h + " " + rep.codes[h]; }).join(", ") || "none") +
+    " (CHECK: an answer addressed it; GRANT: the teacher gave it).");
+  return lines;
+}
+
+/** Editor function: how the turn-in question lands, counts only. sinceYmd optional, "YYYY-MM-DD". */
+function reportTurnInAnswers(sinceYmd) {
+  const s = typeof sinceYmd === "string" ? sinceYmd : "";
+  const lines = turnInAnswerLines_(turnInAnswerReport_(SpreadsheetApp.openById(getConfig_().ledgerSsId), s), s);
+  Logger.log(lines.join("\n"));
+  return lines;
 }
 
 // ---------------------------------------------------------------------------

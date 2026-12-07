@@ -158,7 +158,7 @@ const TURN_IN_REASONS = {
   HAS_CODE: "You already have a code for this assignment.",
   SHORT: null, // worded with the number of words
   TOO_LONG: "That's longer than this needs. Keep it to a few sentences.",
-  PASTED: "Most of your answer repeats the feedback or the question. Say it in your own words: what you will do, and where.",
+  PASTED: "Most of your answer repeats the feedback or the question. Say it in your own words.",
   SYSTEM_TEXT: null, // worded with the text found
   SERVER_ERROR: "Something went wrong on the system's side. Your answer wasn't saved. Try again in a minute."
 };
@@ -279,10 +279,9 @@ function turnInSwitchCoversRow_(ss, row, raw, cache) {
 // row of the latest check (Flow 2 writes them in milestone order, primary
 // first); notYet is the first one not MET, the same text as the card's
 // "Not yet:" line. Each is the milestone as the student reads it, or the
-// competency's title. "" when there is no check on file. other: another
-// competency the same check measured, for the question's connection.
+// competency's title. "" when there is no check on file.
 function turnInMilestones_(ss, cfg, fileId, cache) {
-  const out = { primary: "", notYet: "", other: "" };
+  const out = { primary: "", notYet: "" };
   const rows = _turnInRead_(cache, "evidence", function () {
     const sheet = ss.getSheetByName(TABS.competencyEvidence);
     return sheet && sheet.getLastRow() >= 2 ? sheet.getDataRange().getValues() : [];
@@ -310,18 +309,6 @@ function turnInMilestones_(ss, cfg, fileId, cache) {
   };
   out.primary = textOf(last[0]);
   out.notYet = textOf(last.filter(function (r) { return String(r[iOut]).trim().toUpperCase() !== "MET"; })[0]);
-  // Another competency the same check measured (2026-11-16): the question's
-  // connection when the lesson has no next part. A tertiary's row ("Also
-  // shown") is named by its competency instead.
-  last.slice(1).some(function (r) {
-    let text = textOf(r);
-    if (/^also shown/i.test(text) && iComp !== -1) {
-      if (!names) names = getCompetencyTextMap_(ss.getSheetByName(TABS.competencyRegistry));
-      text = names[String(r[iComp]).split(",")[0].trim()] || "";
-    }
-    if (text && text !== out.primary) { out.other = text; return true; }
-    return false;
-  });
   return out;
 }
 
@@ -334,39 +321,42 @@ function turnInFeedbackKind_(row) {
   return "";
 }
 
-// The one question (decision 5: one question, not a stack of them).
-// Since 2026-11-16 (the operator): on a pass, connect what was shown to
-// another competency (the next part's goal, else another one this check
-// measured); on a Revise, what will change, where, and how that shows it.
-// link: { text, part } (part: the next part's number, when it is one), or null.
-function turnInQuestion_(kind, milestone, link) {
+// The one question (decision 5: one question, not a stack of them), never
+// the one the student answered at Submit (the reflection's "which part of
+// your work shows this goal"). kind is the ask (turnInAskKind_):
+//   PASSED_FIRST  passed on the first check: explain the idea to someone
+//                 outside the class, in everyday words
+//   PASSED        passed after revising: what changed that made it work
+//   NOT_YET       Revise: what will change, and where
+// The goal shows on its own line above it (turnInGoals_).
+function turnInQuestion_(kind, milestone) {
   const m = String(milestone || "").trim();
   if (!m) return "";
-  // Plain words (2026-11-17): the goals are shown on their own lines
-  // (turnInGoals_), so the question is one short ask.
   if (kind === "NOT_YET") return "What will you change to show this goal, and where in your work?";
-  if (kind === "PASSED") {
-    const y = link && String(link.text || "").trim();
-    if (y && link.part) return "What from this part will you use in Part " + link.part + "?";
-    if (y) return "Where in your work do these two goals meet?";
-    return "Which part of your work shows this goal best? Why?";
-  }
+  if (kind === "PASSED_FIRST") return "How would you explain this to someone outside this class?";
+  if (kind === "PASSED") return "What did you change that made it work?";
   return "";
+}
+
+// The ask for a Ledger row: PASSED_FIRST when its only check passed,
+// PASSED after more than one, NOT_YET on a Revise, "" with no feedback. A
+// student who passed, then resubmitted to make it stronger, is asked what
+// they changed.
+function turnInAskKind_(row) {
+  const kind = turnInFeedbackKind_(row);
+  if (kind === "PASSED" && (Number(row[LEDGER.CHECK_COUNT]) || 0) <= 1) return "PASSED_FIRST";
+  return kind;
 }
 
 // The goal lines above the question: [{ label, text }]. A goal's closing
 // period is dropped (the dashboard adds none, and a quoted goal used to end
 // in ".”.").
-function turnInGoals_(kind, milestone, link) {
-  const clean = function (t) { return String(t || "").trim().replace(/\.\s*$/, ""); };
-  const m = clean(milestone);
+function turnInGoals_(kind, milestone) {
+  const m = String(milestone || "").trim().replace(/\.\s*$/, "");
   if (!m) return [];
   if (kind === "NOT_YET") return [{ label: "Not yet", text: m }];
-  if (kind !== "PASSED") return [];
-  const out = [{ label: "You showed", text: m }];
-  const y = link && clean(link.text);
-  if (y) out.push({ label: link.part ? "Part " + link.part + " asks" : "Also in this lesson", text: y });
-  return out;
+  if (kind === "PASSED" || kind === "PASSED_FIRST") return [{ label: "You showed", text: m }];
+  return [];
 }
 
 // The question with its goals as one line of text, for TurnInChecks and the
@@ -377,50 +367,18 @@ function turnInQuestionText_(prompt) {
   return goals.concat([String(prompt.question || "")]).join(" ");
 }
 
-// The next part's goal for an assignment that is a part, as the student
-// reads it on the card (its one-line task): { text, part } or null. Read
-// from 13c's DASH_LESSON_INFO in the Student Dashboard, or 55b's
-// LESSON_PARTS elsewhere (this file is in both kinds of project).
-function turnInNextPartGoal_(assignmentId) {
-  const id = parseCasId_(assignmentId);
-  if (!id || !id.part) return null;
-  const want = id.lessonKey.toLowerCase(), n = id.part;
-  const find = function (obj) {
-    const k = obj ? Object.keys(obj).filter(function (x) { return x.toLowerCase() === want; })[0] : null;
-    return k ? obj[k] : null;
-  };
-  if (typeof DASH_LESSON_INFO !== "undefined") {
-    const info = find(DASH_LESSON_INFO);
-    const text = info && info.parts && info.parts[n];
-    if (text) return { text: String(text), part: n + 1 };
-  }
-  if (typeof LESSON_PARTS !== "undefined") {
-    const parts = find(LESSON_PARTS);
-    const next = parts && parts.filter(function (a) { return Number(a.part) === n + 1; })[0];
-    if (next) {
-      const id = (next.milestoneCompetencyIds || [])[0];
-      const text = (next.objectives && next.objectives[id]) || reflectionCriterionText_((next.milestones || [])[0]);
-      if (text) return { text: String(text), part: n + 1 };
-    }
-  }
-  return null;
-}
-
-// { kind, milestone, question, goals, link } for a Ledger row, or null when there is no
-// feedback to ask about.
+// { kind, ask, milestone, question, goals } for a Ledger row, or null when
+// there is no feedback to ask about. kind is what the feedback says (the
+// card's next step); ask is the question's kind (turnInAskKind_), the one a
+// check is judged by.
 function turnInPrompt_(ss, cfg, row, cache) {
   const kind = turnInFeedbackKind_(row);
   if (!kind) return null;
+  const ask = turnInAskKind_(row);
   const m = turnInMilestones_(ss, cfg, String(row[LEDGER.FILE_ID] || "").trim(), cache);
   const milestone = kind === "NOT_YET" ? (m.notYet || m.primary) : m.primary;
-  let link = null;
-  if (kind === "PASSED") {
-    link = turnInNextPartGoal_(turnInAssignmentId_(ss, String(row[LEDGER.CONFIG_ID] || "").trim(), cache)) ||
-      (m.other ? { text: m.other, part: 0 } : null);
-  }
-  const question = turnInQuestion_(kind, milestone, link);
-  return question ? { kind: kind, milestone: milestone, question: question, goals: turnInGoals_(kind, milestone, link),
-    link: link ? link.text : "" } : null;
+  const question = turnInQuestion_(ask, milestone);
+  return question ? { kind: kind, ask: ask, milestone: milestone, question: question, goals: turnInGoals_(ask, milestone) } : null;
 }
 
 // ---------------------------------------------------------------------------
@@ -453,7 +411,7 @@ function turnInScreen_(text, prompt) {
   if (reflectionWordCount_(t) < REFLECTION_MIN_WORDS) return _turnInRefuse_("SHORT");
   const found = findSystemText_(t);
   if (found) return _turnInRefuse_("SYSTEM_TEXT", found);
-  const reference = [prompt && prompt.question, prompt && prompt.milestone, prompt && prompt.link, "Not yet"].join(" \n ");
+  const reference = [prompt && prompt.question, prompt && prompt.milestone, "Not yet"].join(" \n ");
   if (turnInPastedShare_(t, reference) >= TURN_IN_PASTE_MAX_SHARE) return _turnInRefuse_("PASTED");
   return { ok: true };
 }

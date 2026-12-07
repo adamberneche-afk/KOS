@@ -3126,3 +3126,19 @@ dashboard's glossary for Passed ✓ and Revise, and the student guide now say
 it is formative feedback that the teacher can review. The guide also says
 warm-ups are practice, counted up to the teacher's goal. The operator
 confirmed the goal's reading the same day: only extra credit counts past it.
+
+## The turn-in question asks one thing (2026-12-07)
+
+Students who passed on their first check stalled on the turn-in question.
+The check asked a pass for two things (a link to another goal and a place
+in their work), and the question repeated the reflection they had just
+answered at Submit ("which part of your work shows this goal"). The
+operator chose option B: one ask each, never the Submit question again. A
+first-try pass (the Ledger's CheckCount is 1) explains the idea to someone
+outside the class, in everyday words, since the student already showed it in
+the lesson's terms; a pass after revising says what changed that made it
+work; a Revise keeps what will change and where, since a plan needs a
+place. Flow 6 judges each by its own one-thing rule (72's TIC_ASKS) and its
+verdict now defers to it. The next-part and second-competency connections
+are gone, with their lookups. `reportTurnInAnswers(sinceYmd)` gives the
+counts by question kind, first answers apart, to compare before and after.

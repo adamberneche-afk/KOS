@@ -61,6 +61,7 @@ function load(opts) {
     'ticParseReturn_', 'ticAnswerInPrompt_', 'overnightHealth_', 'syncFlowBuildSpec',
     'TIC_INPUT_HEADERS', 'TIC_RETURN_HEADERS', 'TIC_RETRY_AFTER_MS', 'TIC_MAX_RETRIES', 'TIC_INPUTS_PER_RUN',
     'TIC_ANSWER_OPEN', 'TIC_ANSWER_CLOSE', 'TURN_IN_CHECK_HEADERS', 'FLOW_6_PROMPT', 'LC_JOBS',
+    'turnInAnswerReport_', 'reportTurnInAnswers', 'TURN_IN_CODE_HEADERS',
     'turnInCodeValid_', 'applyTurnInVerdict_', 'turnInLessonOf_', 'turnInSwitchParse_', 'LESSON_ORDER', 'LESSON_PARTS',
   ], { Session: session, Logger: { log: (m) => logs.push(String(m)) } });
   const L = exported.LEDGER;
@@ -185,7 +186,11 @@ test('one input row per PENDING_CHECK answer, the answer between its delimiters;
   assert.match(p, /Milestone: Develop a market research project/);
   assert.match(p, /The feedback says this milestone is not met yet\. An answer addresses it when it says what the student will change/);
   assert.match(p, /Not yet: Develop a market research project\. What will you change to show this goal, and where in your work\?/);
-  assert.match(inputs[1].PromptText, /showed this milestone\. The question asks the student to connect it/, 'a pass is described as shown, and asks for a connection');
+  assert.match(inputs[1].PromptText, /showed this milestone on the first try\. The question asks them to explain it to someone outside the class/,
+    'a first-try pass is judged as an explanation');
+  assert.match(inputs[1].PromptText, /It does not need to point to a place in their work\./, 'one ask, not two (12-07)');
+  assert.match(inputs[1].PromptText, /How would you explain this to someone outside this class\?/);
+  assert.match(p, /does what THE FEEDBACK above says an answer must do/, 'the verdict defers to the ask');
   assert.doesNotMatch(p, /\{\{[A-Z_]+\}\}/, 'every placeholder filled');
   assert.doesNotMatch(p, /student1@|VDOE-ONE/, 'no email or ConfigID in the prompt');
 
@@ -634,4 +639,43 @@ test('every project that issues a code loads the lesson data; the Student Dashbo
     }
   });
   assert.doesNotMatch(fs2.readFileSync(path.join(ROOT, 'cas-ccps/scripts/71b_TurnInStudent.js'), 'utf8'), issuers);
+});
+
+// ── How the question lands (12-07): counts only ───────────────────────────
+
+test('reportTurnInAnswers: per question kind, the verdicts and the first answers; codes by how; fixtures left out', () => {
+  const env = load({ switch: '8177' });
+  const H = env.exported.TURN_IN_CHECK_HEADERS;
+  const checks = env.ss.insertSheet('TurnInChecks');
+  checks.appendRow(H);
+  const add = (id, at, who, cfg, kind, status) => {
+    const r = Object.fromEntries(H.map((h) => [h, '']));
+    Object.assign(r, { CheckID: id, SubmittedAt: at, GoogleID: who, StudentConfigID: cfg, Kind: kind, Status: status,
+      Question: 'Q-TEXT', Answer: 'A-TEXT' });
+    checks.appendRow(H.map((h) => r[h]));
+  };
+  add('TIC-1', '2026-12-01T14:00:00Z', 'a@x.net', 'S1', 'NOT_YET', 'NOT_YET');
+  add('TIC-2', '2026-12-08T14:00:00Z', 'a@x.net', 'S1', 'NOT_YET', 'ADDRESSES');   // a second answer
+  add('TIC-3', '2026-12-08T15:00:00Z', 'b@x.net', 'S2', 'PASSED_FIRST', 'ADDRESSES');
+  add('TIC-4', '2026-12-08T15:00:00Z', 'c@x.net', 'S3', 'PASSED_FIRST', 'NOT_YET');
+  add('TIC-5', '2026-12-08T16:00:00Z', 'd@x.net', 'S4', 'PASSED', 'PENDING_CHECK');
+  add('TIC-FIXTURE-1', '2026-12-08T16:00:00Z', '', '', 'NOT_YET', 'ADDRESSES');
+  const codes = env.ss.insertSheet('TurnInCodes');
+  codes.appendRow(env.exported.TURN_IN_CODE_HEADERS);
+  const code = (how, at) => { const r = new Array(env.exported.TURN_IN_CODE_HEADERS.length).fill(''); r[6] = at; r[7] = how; codes.appendRow(r); };
+  code('CHECK', '2026-12-08T14:05:00Z'); code('CHECK', '2026-12-08T15:05:00Z'); code('GRANT', '2026-12-02T10:00:00Z');
+  const all = plain(env.exported.turnInAnswerReport_(env.ss, ''));
+  assert.deepEqual(all.byKind.NOT_YET, { answers: 2, addresses: 1, notYet: 1, failed: 0, pending: 0, firstAnswers: 1, firstAddresses: 0 });
+  assert.deepEqual(all.byKind.PASSED_FIRST, { answers: 2, addresses: 1, notYet: 1, failed: 0, pending: 0, firstAnswers: 2, firstAddresses: 1 });
+  assert.equal(all.byKind.PASSED.pending, 1);
+  assert.deepEqual(all.codes, { CHECK: 2, GRANT: 1 });
+  const since = plain(env.exported.turnInAnswerReport_(env.ss, '2026-12-05'));
+  assert.deepEqual([since.byKind.NOT_YET.answers, since.byKind.NOT_YET.firstAnswers], [1, 0], 'a later answer is not a first answer');
+  assert.deepEqual(since.codes, { CHECK: 2 });
+  const lines = env.exported.reportTurnInAnswers('2026-12-05');
+  assert.equal(lines[0], 'Turn-in answers since 2026-12-05, by question:');
+  assert.equal(lines[1], '- passed first try (explain it): 2 answers; 1 addressed (50% of those judged), 1 not yet, 0 check failed, ' +
+    '0 waiting. First answers: 1 of 2 addressed.');
+  assert.match(lines[lines.length - 1], /^Codes issued: CHECK 2 \(CHECK: an answer addressed it; GRANT: the teacher gave it\)\.$/);
+  assert.doesNotMatch(lines.join('\n'), /@|S1|TIC-|Q-TEXT|A-TEXT/, 'counts only');
 });

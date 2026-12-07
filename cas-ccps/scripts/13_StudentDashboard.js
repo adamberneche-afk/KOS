@@ -215,13 +215,11 @@ function _dashDemoTurnIns_(assignments) {
       return;
     }
     if (code) a.demoTurnInCode = code;
-    let link = null;
-    if (kind === "PASSED") {
-      link = turnInNextPartGoal_(a.configId.replace(/^DEMO-/, "CAS-")) || (goals[1] ? { text: goals[1], part: 0 } : null);
-    }
-    const question = turnInQuestion_(kind, goals[0], link);
+    // The demo's passing cards passed on their first check.
+    const ask = kind === "PASSED" ? "PASSED_FIRST" : kind;
+    const question = turnInQuestion_(ask, goals[0]);
     if (!question) return;
-    a.turnIn = { state: "ANSWER", kind: kind, question: question, goals: turnInGoals_(kind, goals[0], link),
+    a.turnIn = { state: "ANSWER", kind: kind, question: question, goals: turnInGoals_(ask, goals[0]),
       minWords: REFLECTION_MIN_WORDS };
   });
 }

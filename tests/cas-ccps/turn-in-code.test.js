@@ -55,7 +55,7 @@ function load(opts) {
     'turnInInCurrentTerm_', 'TURN_IN_PASTE_MAX_SHARE', 'TURN_IN_ALPHABET', 'REFLECTION_MIN_WORDS',
     'TURN_IN_CODE_HEADERS', 'TURN_IN_CHECK_HEADERS', 'openTurnInForAssignment', 'closeTurnInForAssignment',
     'turnInOverrideCovers_', 'TURN_IN_OVERRIDE_HEADERS', 'turnInSwitchParse_', 'turnInSwitchCovers_',
-    'turnInOffEverywhere_', 'turnInNextPartGoal_',
+    'turnInOffEverywhere_', 'turnInAskKind_',
   ], { Session: session, Logger: { log: (m) => logs.push(String(m)) } });
   const L = exported.LEDGER;
   const T = terms();
@@ -234,43 +234,39 @@ test('the question comes from the student\'s own feedback: Not yet on a card to 
     goals: [{ label: 'Not yet', text: 'Develop a market research project' }],
   });
   assert.equal(rev.turnIn.goals[0].text, rev.notYet, 'the same milestone as the card\'s "Not yet:" line');
-  assert.equal(by['VDOE-AMY-2'].turnIn.question, 'Where in your work do these two goals meet?',
-    'not a part: connected to another competency the same check measured');
+  assert.equal(by['VDOE-AMY-2'].turnIn.question, 'How would you explain this to someone outside this class?',
+    'passed on its first check: explain it');
+  assert.equal(by['VDOE-AMY-2'].turnIn.kind, 'PASSED', 'the card\'s next step still reads the feedback');
   assert.deepEqual(plain(by['VDOE-AMY-2'].turnIn.goals), [
-    { label: 'You showed', text: 'Demonstrate critical thinking and problem-solving' },
-    { label: 'Also in this lesson', text: 'Identify sources of data for market research' }]);
+    { label: 'You showed', text: 'Demonstrate critical thinking and problem-solving' }]);
   assert.ok(!('turnIn' in by['VDOE-AMY-3']), 'no feedback yet: no question');
   assert.equal(by['VDOE-AMY-3'].turnInOn, true, 'but codes are on for it: Show me around teaches them (13)');
   assert.equal(exported.turnInQuestion_('PASSED', ''), '', 'no milestone on file: no question');
   assert.equal((rev.turnIn.question.match(/\?/g) || []).length, 1, 'one question');
 });
 
-// 2026-11-16 (the operator): on a pass, connect what was shown to another
-// goal: the next part's (its one-line task) when the assignment is a part,
-// else another competency the check measured; on a Revise, what, where, how.
-test('the pass question connects to the next part, else another competency; the Revise question asks what, where and how', () => {
+// 2026-12-07 (the operator): one ask each, never the Submit reflection again.
+// A first-try pass explains the idea to someone outside the class; a pass
+// after revising says what changed; a Revise says what and where.
+test('the question by its ask: explain it (first-try pass), what changed (pass after revising), what and where (Revise)', () => {
   const { exported } = load();
   const q = exported.turnInQuestion_;
-  assert.equal(q('PASSED', 'Shown thing', { text: 'You design the survey.', part: 2 }), 'What from this part will you use in Part 2?');
-  assert.equal(q('PASSED', 'Shown thing', { text: 'Explain the 4 Ps', part: 0 }), 'Where in your work do these two goals meet?');
-  assert.equal(q('PASSED', 'Shown thing'), 'Which part of your work shows this goal best? Why?');
+  assert.equal(q('PASSED_FIRST', 'Shown thing'), 'How would you explain this to someone outside this class?');
+  assert.equal(q('PASSED', 'Shown thing'), 'What did you change that made it work?');
   assert.equal(q('NOT_YET', 'Missed thing'), 'What will you change to show this goal, and where in your work?');
-  // The goals sit on their own lines, without a closing period (it used to
-  // end a quoted goal in ".”.").
-  assert.deepEqual(plain(exported.turnInGoals_('PASSED', 'Shown thing', { text: 'You design the survey.', part: 2 })),
-    [{ label: 'You showed', text: 'Shown thing' }, { label: 'Part 2 asks', text: 'You design the survey' }]);
-  assert.equal(exported.turnInQuestionText_({ question: 'What from this part will you use in Part 2?',
-    goals: exported.turnInGoals_('PASSED', 'Shown thing', { text: 'You design the survey.', part: 2 }) }),
-    'You showed: Shown thing. Part 2 asks: You design the survey. What from this part will you use in Part 2?',
-    'stored and sent to the check as one line, goals first');
-  [['NOT_YET', null], ['PASSED', null], ['PASSED', { text: 'x', part: 2 }], ['PASSED', { text: 'x', part: 0 }]].forEach(([k, l]) =>
-    assert.ok(q(k, 'Shown thing', l).split(/\s+/).length <= 13, 'one short ask: ' + q(k, 'Shown thing', l)));
-  // The next part's goal, from 13c in the Student Dashboard.
-  const g = exported.turnInNextPartGoal_('CAS-8177-MARKET-RESEARCH-SURVEY-DESIGN-P1');
-  assert.equal(g.part, 2);
-  assert.ok(g.text.length > 10);
-  assert.equal(exported.turnInNextPartGoal_('CAS-8177-MARKET-RESEARCH-SURVEY-DESIGN-P99'), null, 'the last part has none');
-  assert.equal(exported.turnInNextPartGoal_('CAS-8175-L06'), null, 'a whole lesson has none');
+  assert.equal(q('PASSED_FIRST', ''), '', 'no milestone on file: no question');
+  const ask = (last, checks) => { const r = new Array(27).fill(''); r[exported.LEDGER.LAST_RESULT] = last;
+    r[exported.LEDGER.CHECK_COUNT] = checks; return exported.turnInAskKind_(r); };
+  assert.deepEqual([ask('PASSED', 1), ask('PASSED', ''), ask('PASSED', 2), ask('NOT_YET', 1), ask('NEEDS_REVISION', 1), ask('', 0)],
+    ['PASSED_FIRST', 'PASSED_FIRST', 'PASSED', '', 'NOT_YET', '']);
+  // The goal sits on its own line, without a closing period (it used to end
+  // a quoted goal in ".”.").
+  assert.deepEqual(plain(exported.turnInGoals_('PASSED_FIRST', 'Shown thing.')), [{ label: 'You showed', text: 'Shown thing' }]);
+  assert.deepEqual(plain(exported.turnInGoals_('PASSED', 'Shown thing')), [{ label: 'You showed', text: 'Shown thing' }]);
+  assert.equal(exported.turnInQuestionText_({ question: q('PASSED_FIRST', 'Shown thing'), goals: exported.turnInGoals_('PASSED_FIRST', 'Shown thing') }),
+    'You showed: Shown thing. How would you explain this to someone outside this class?', 'stored and sent to the check as one line, goal first');
+  ['PASSED_FIRST', 'PASSED', 'NOT_YET'].forEach((k) =>
+    assert.ok(q(k, 'Shown thing').split(/\s+/).length <= 13, 'one short ask: ' + q(k, 'Shown thing')));
 });
 
 // ── The screen ─────────────────────────────────────────────────────────────
