@@ -3215,3 +3215,17 @@ address when set), and nothing from them leaves Google. `casAlertPush_`,
 `CAS_ALERT_NTFY_TOPIC` property they used. ntfy stays for one thing only:
 the Family Mail Sentinel's safety push (60), a student who may be in
 danger, which is the one send outside the domain.
+
+## The change log sees the dashboards' and the manual's settings (2026-12-07)
+
+6.4's gap: 88 could not read another project's Script Properties. Each of
+the Teacher Dashboard, the Student Dashboard and the Unified Manual now
+publishes its person-set keys' fingerprints to the Ledger's
+ConfigFingerprints tab from its 6-hourly `reportDeployVersion` (`88c`,
+`publishConfigFingerprints_`), replacing its earlier rows; the next check
+logs a change as "<project> property", so it can be up to 12 hours late.
+The keys come from the same scanner as the Ledger's (88b, now per project):
+read by the project's code, never written, so the Unified Manual's
+wizard-written keys are not watched. The cloned sheets' projects read only
+the shared keys and publish nothing. A publish that fails logs and returns;
+it never stops the deploy report. Fingerprints only, never values.

@@ -8,20 +8,22 @@
 // PURPOSE: A record of every change to CAS's configuration: what changed, when it was seen, and who made it when that is known.
 //
 // Sprint 6.4, the first piece of a district managing CAS: a setting that
-// changes how students are checked should leave a trace. Three places hold
+// changes how students are checked should leave a trace. Four places hold
 // configuration, and each check compares them with the last snapshot:
 //   _CONFIG          every row of the Ledger's _CONFIG tab
 //   Script property  the Ledger's person-set properties (88b, generated),
 //                    the shared settings and CURRENT_TERM
 //   FlowPrompts      each prompt's text, which Studio reads
+//   <project> property  the dashboards' and the Unified Manual's person-set
+//                    properties, as each publishes them (88c)
 // A change is a ConfigChangeLog row: ADDED, CHANGED or REMOVED. ⚙ Settings
 // already logs its own writes, with the teacher, in SettingsLog (07); a
 // _CONFIG change it logged since the last check is credited to that teacher.
 // Anything else (a hand edit, a script that keeps no log) says "not
 // recorded". Changes are found at the next check, so When is when the
 // check saw it, up to 6 hours late.
-// Not covered: the other projects' Script Properties (the dashboards', the
-// Unified Manual's), which this project can't read.
+// The cloned sheets' projects (the matrix, the rubric response sheet, the
+// student template) publish nothing: they read only the shared keys.
 //
 // DATA BOUNDARY: keys and fingerprints only (the first 12 hex characters of
 // a SHA-256), never a value: API keys and webhook URLs are among them.
@@ -33,17 +35,11 @@ const CCL_SNAPSHOT_HEADERS = ["Source", "Key", "Fingerprint", "SeenAt"];
 const CCL_SOURCES = { config: "_CONFIG", prop: "Script property", prompt: "FlowPrompts" };
 const CCL_NOT_RECORDED = "not recorded";
 
-// A value's fingerprint: equal values match, and the value can't be read back.
-function _cclFingerprint_(value) {
-  const bytes = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, String(value));
-  return bytes.slice(0, 6).map(function (b) { return ((b + 256) % 256).toString(16).padStart(2, "0"); }).join("");
-}
-
 // { "source|key": { source, key, fingerprint } } as the configuration is now.
 function _cclCurrentState_(ss, props) {
   const state = {};
-  const put = function (source, key, value) {
-    state[source + "|" + key] = { source: source, key: key, fingerprint: _cclFingerprint_(value) };
+  const put = function (source, key, value, fingerprint) {
+    state[source + "|" + key] = { source: source, key: key, fingerprint: fingerprint || _cclFingerprint_(value) };
   };
   const config = ss.getSheetByName(CONFIG_TAB_NAME);
   if (config && config.getLastRow() > 1) {
@@ -68,6 +64,7 @@ function _cclCurrentState_(ss, props) {
       });
     }
   }
+  _cclPublished_(ss).forEach(function (p) { put(p.project + " property", p.key, null, p.fingerprint); });
   return state;
 }
 
