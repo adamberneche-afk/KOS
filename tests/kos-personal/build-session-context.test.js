@@ -17,12 +17,13 @@ const { loadGasFiles } = require('../harness/gas-sandbox');
 
 const CONFIG_PATH = path.join(__dirname, '..', '..', 'kos-personal', '1_Config_And_Deploy.gs');
 const UTILS_PATH  = path.join(__dirname, '..', '..', 'kos-personal', '5_Error_And_Utilities.gs');
+const ONBOARDING_PATH = path.join(__dirname, '..', '..', 'kos-personal', '36_OnboardingCloseOut.gs');
 const ROUTER_PATH = path.join(__dirname, '..', '..', 'kos-personal', '4_Vector_Router.gs');
 const DIAG_PATH   = path.join(__dirname, '..', '..', 'kos-personal', '9_UI_Diagnostics.gs');
 
 function load() {
   return loadGasFiles(
-    [CONFIG_PATH, UTILS_PATH, ROUTER_PATH, DIAG_PATH],
+    [CONFIG_PATH, UTILS_PATH, ONBOARDING_PATH, ROUTER_PATH, DIAG_PATH],
     ['buildSessionContext', 'pinThemeToCore']
   );
 }

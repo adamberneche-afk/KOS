@@ -672,6 +672,7 @@ All keys stored via `PropertiesService.getScriptProperties()`.
 | `KOS_ONBOARDING_DAY` | `CFG.PROP.ONBOARDING_DAY` | Current day number (1–21) |
 | `KOS_ONBOARDING_START` | `CFG.PROP.ONBOARDING_START` | ISO timestamp of onboarding completion |
 | `KOS_ONBOARDING_CLOSED` | `CFG.PROP.ONBOARDING_CLOSED` | Date the 21-day onboarding was closed out (`closeOutOnboarding()`); cleared by re-arming the engine |
+| `KOS_ONBOARDING_ANNOUNCED` | `CFG.PROP.ONBOARDING_ANNOUNCED` | Date the primer announced the close-out, once (L18); cleared by re-arming the engine |
 | `KOS_ADMIN_EMAIL` | — | Email address for daily error digests |
 
 ### Access Control Keys (set by the operator, fail closed until set)
