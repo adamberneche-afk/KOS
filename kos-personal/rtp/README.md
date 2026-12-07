@@ -1,0 +1,25 @@
+# The RTP's source: one core, one adapter per harness
+
+The RTP (the thinking partner) runs in more than one harness: a Claude
+Project today, Gemini skills next (`meta/design/RTP_ANY_HARNESS_DESIGN.md`).
+What every harness must say is written once here; what differs is a slot.
+
+- **`core/`**: the instructions every harness carries. `RTP.md` is the
+  entry; `{{> START.md}}`, `{{> MAIL.md}}` and `{{> CLOSE.md}}` place the
+  start, mail and closeout sections in it. A `{{SLOT}}` is wording that
+  differs by harness: how a doc is opened, the mail and calendar tools, the
+  write tool, how `start` and the closeout are invoked, and the harness's
+  own overrides. The core names no connector or product.
+- **`adapters/<target>/`**: `slots.json` (each slot's value) and
+  `HEADER.md` (the target's own preamble). `claude` writes
+  `kos-personal/claude-project/PROJECT_INSTRUCTIONS.md`, and reproduces it
+  byte for byte. `gemini` comes next (the design's PR 3).
+- **`probe/`**: the `check-kos-connections` skill (Phase 0).
+
+To change the instructions, edit `core/` (or a slot), then run
+`node tools/rtp-harness/build.js`. `--check` fails when a generated file
+differs, and a test runs it. A rule change still goes through the SMP path;
+an edit made inside a harness is never the source.
+
+`SESSION_LOG_FORMAT.md` and `FLOWS_BRIEFING.md` stay in `claude-project/`
+for now; every harness reads them from there.

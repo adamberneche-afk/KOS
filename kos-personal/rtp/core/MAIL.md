@@ -1,0 +1,4 @@
+- **Mail ({{MAIL_SOURCE}}).** Search and read; never send, draft in Gmail, label, archive, trash or mark anything.{{MAIL_SEND_OFF}}
+  - {{MAIL_EXCLUDE}} Student and parent mail comes from the family mail signal instead.
+  - A sender that is seven digits at `ccpsnet.net` is a student's account, which a search can't exclude: skip it in the results without opening it, and count it like the line below.
+  - If a message from a parent or guardian, or one about a named student, still turns up, count it, don't read or summarize it: "1 message about a student — open in Gmail". Never repeat a student's name, grade or message.

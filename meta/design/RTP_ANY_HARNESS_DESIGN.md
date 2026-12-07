@@ -201,7 +201,7 @@ any other LLM later, unchanged.
 |---|---|---|
 | 0 | The probe: canaries, `PROBE_KEY`, the scorer, `check-kos-connections` | **Built** (kos-personal `34_AccessProbe.gs`, `rtp/probe/`). Done when two weeks of `PROBE_RESULTS` name the reliable paths |
 | 1 | This design | The operator approves it, or marks what changes |
-| 2 | The core and the generator, `claude` target only | `claude` reproduces today's instructions; `--check` in CI |
+| 2 | The core and the generator, `claude` target only | **Built 12-07** (`kos-personal/rtp/core/`, `adapters/claude/`, `tools/rtp-harness/build.js`): `claude` reproduces today's instructions byte for byte; `--check` runs in a test. `SESSION_LOG_FORMAT` and `FLOWS_BRIEFING` stay in `claude-project/`, read by every harness |
 | 3 | The `gemini` target | Built for 32K; start reads the brief and repeats its check words; the operator replaces the three skills and runs the kit's tests 1–8, then S9, M1–M3 and C1 |
 | 4 | Context and catalogue | End lines on the live docs; the `Harness:` line; the `SESSION_LOG` column; the primer's per-harness count |
 | 5 | The `generic` target | One prompt and one context file; tried in one other LLM |
