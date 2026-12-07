@@ -139,8 +139,10 @@ or `archive/INDEX.md`); 4.4 of `AUDIT_STRUCTURE_2026-11-20.md` filed the last ba
   (A–D) and Resilience, Polish and Discovery (O, R, S, P, H, U, X), drafted
   2026-11-24 and filed 12-05; [`SPRINTS_2027-01.md`](./SPRINTS_2027-01.md)
   schedules them and wins where they differ. Also the RTP on any LLM
-  (`RTP_ANY_HARNESS_DESIGN.md`, 12-05, for review): one core, generated
-  Claude, Gemini and generic harnesses, sessions catalogued by harness.
+  (`RTP_ANY_HARNESS_DESIGN.md`, 12-05, approved 12-07): one core, generated
+  Claude, Gemini and generic harnesses, sessions catalogued by harness. And
+  the day-21 readout carried forward as the operator's working profile
+  (`RTP_WORKING_PROFILE_DESIGN.md`, L18 4B, 12-07, for review).
 - **`ecosystem/`** — the ecosystem map: `Ecosystem.json` (the source) and the
   generated `ECOSYSTEM.md`. KOS is the whole repo; RTP (`kos-personal/`), CAS and
   LeaderHub are its three systems; what connects them (two interfaces, each with
