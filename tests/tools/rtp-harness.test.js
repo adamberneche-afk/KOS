@@ -18,7 +18,7 @@ const CORE = path.join(ROOT, 'kos-personal', 'rtp', 'core');
 test('the claude target is the committed PROJECT_INSTRUCTIONS.md, byte for byte (--check)', () => {
   execFileSync(process.execPath, [BUILD, '--check'], { cwd: ROOT });
   const { render } = require(BUILD);
-  assert.equal(render('claude'), fs.readFileSync(path.join(ROOT, 'kos-personal', 'claude-project', 'PROJECT_INSTRUCTIONS.md'), 'utf8'));
+  assert.equal(render('claude')[0].text, fs.readFileSync(path.join(ROOT, 'kos-personal', 'claude-project', 'PROJECT_INSTRUCTIONS.md'), 'utf8'));
 });
 
 test('the core is harness-neutral: no connector, no product, no app chips', () => {
@@ -44,4 +44,53 @@ test('a slot missing from the adapter, or one the core never uses, fails the bui
   delete less.INVOKE_START;
   fs.writeFileSync(slotsFile, JSON.stringify(less));
   assert.throws(() => render('claude'), /names slots the adapter lacks: INVOKE_START/);
+});
+
+// PR 3: the gemini target, and the 12-06 review's findings it answers.
+const GEM = path.join(ROOT, 'kos-personal', 'rtp', 'gemini');
+const skill = (name) => fs.readFileSync(path.join(GEM, name, 'SKILL.md'), 'utf8');
+const SKILLS = ['run-rtp-thinking-partner', 'start-kos-session', 'close-kos-session'];
+
+test('gemini: three skills, each named for its folder, generated and marked so', () => {
+  for (const name of SKILLS) {
+    const text = skill(name);
+    assert.match(text, new RegExp('^---\\nname: ' + name + '\\ndescription: .{40,}\\n---\\n'), name);
+    assert.match(text, /Generated from kos-personal\/rtp\/ by node tools\/rtp-harness\/build\.js/);
+    assert.doesNotMatch(text, /\{\{[A-Z_>]/, name + ': no slot or include left unfilled');
+  }
+});
+
+test('gemini: start reads the brief first and repeats its check words (S9, C5)', () => {
+  for (const name of ['start-kos-session', 'run-rtp-thinking-partner']) {
+    assert.match(skill(name), /`KOS_GEMINI_BRIEF`( first| before anything else)[\s\S]{0,200}three check words \(start, middle and end\)/, name);
+  }
+});
+
+test('gemini: every skill that reads mail states the exclusions and counts student mail (C1, C2)', () => {
+  for (const name of ['start-kos-session', 'run-rtp-thinking-partner']) {
+    const text = skill(name);
+    assert.match(text, /leave out anything labelled KOS\/Family, anything from a student\.ccpsnet\.net address, and anything from instructure\.com/, name);
+    assert.match(text, /seven digits at `ccpsnet\.net` is a student's account/, name);
+    assert.match(text, /count it, don't read or summarize it/, name);
+  }
+});
+
+test('gemini: the skills write nothing (C3), name no doc by ID or link (C4), and log their harness (C7)', () => {
+  const main = skill('run-rtp-thinking-partner');
+  assert.match(main, /in this harness you never write one yourself: show the exact row/);
+  assert.match(main, /You never create, change or delete anything in any app, even when asked/);
+  for (const name of SKILLS) {
+    assert.doesNotMatch(skill(name), /docs\.google\.com|\/d\/[A-Za-z0-9_-]{25,}|\b[A-Za-z0-9_-]{40,}\b/, name + ': no doc ID or link');
+  }
+  assert.match(skill('close-kos-session'), /`Harness: Gemini skills` under its first line/);
+});
+
+test('gemini: the persona files are whole, copied unchanged (C6); no wording the upload check refused (R7)', () => {
+  const refs = path.join(GEM, 'run-rtp-thinking-partner', 'references');
+  for (const p of ['ALIGNMENT', 'ARCHITECT', 'AUDITOR', 'CURATOR', 'DEVELOPER', 'MUSE']) {
+    const f = 'PERSONA_' + p + '_V5_1.md';
+    assert.equal(fs.readFileSync(path.join(refs, f), 'utf8'),
+      fs.readFileSync(path.join(ROOT, 'kos-personal', 'rtp-core-router', f), 'utf8'), f);
+  }
+  for (const name of SKILLS) assert.doesNotMatch(skill(name), /\bprobe\b|planted|test answers|scorer/i, name);
 });

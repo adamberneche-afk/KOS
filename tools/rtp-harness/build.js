@@ -4,15 +4,19 @@
  * The RTP's harnesses from one core (meta/design/RTP_ANY_HARNESS_DESIGN.md,
  * PR 2). The core, kos-personal/rtp/core/, says what every harness must say;
  * an adapter, kos-personal/rtp/adapters/<target>/, fills the core's slots
- * and adds its own header. Targets so far: claude, which writes
- * kos-personal/claude-project/PROJECT_INSTRUCTIONS.md and must reproduce it
- * byte for byte.
+ * and adds a header per file. Targets:
+ *   claude  kos-personal/claude-project/PROJECT_INSTRUCTIONS.md, which it
+ *           reproduced byte for byte when the core was cut from it
+ *   gemini  kos-personal/rtp/gemini/: three skills (PR 3), each a SKILL.md
+ *           from a core file, and the main skill's references, copied
+ *           unchanged from the files the Claude Project carries
  *
  *   {{> FILE.md}}   another core file, verbatim, in its place
  *   {{SLOT}}        the adapter's slots.json value for SLOT
  *
  * Every slot the core names must be in the adapter, and every slot the
- * adapter defines must be used, so neither drifts quietly.
+ * adapter defines must be used by one of the target's files, so neither
+ * drifts quietly.
  *
  *   node tools/rtp-harness/build.js            write every target
  *   node tools/rtp-harness/build.js --check    fail if a written file differs
@@ -25,8 +29,35 @@ const ROOT = path.join(__dirname, '..', '..');
 const CORE = path.join(ROOT, 'kos-personal', 'rtp', 'core');
 const ADAPTERS = path.join(ROOT, 'kos-personal', 'rtp', 'adapters');
 
+const KP = 'kos-personal';
+const GEMINI = path.join(KP, 'rtp', 'gemini');
+const ROUTER = path.join(KP, 'rtp-core-router');
+const PERSONAS = ['ALIGNMENT', 'ARCHITECT', 'AUDITOR', 'CURATOR', 'DEVELOPER', 'MUSE'];
+
+// Each target: the files it writes from the core (header + entry) and the
+// files it copies unchanged.
 const TARGETS = {
-  claude: { entry: 'RTP.md', out: path.join('kos-personal', 'claude-project', 'PROJECT_INSTRUCTIONS.md') },
+  claude: {
+    files: [{ out: path.join(KP, 'claude-project', 'PROJECT_INSTRUCTIONS.md'), header: 'HEADER.md', entry: 'RTP.md' }],
+    copies: [],
+  },
+  gemini: {
+    files: [
+      { out: path.join(GEMINI, 'run-rtp-thinking-partner', 'SKILL.md'), header: 'run-rtp-thinking-partner.md', entry: 'RTP.md' },
+      { out: path.join(GEMINI, 'start-kos-session', 'SKILL.md'), header: 'start-kos-session.md', entry: 'START.md' },
+      { out: path.join(GEMINI, 'close-kos-session', 'SKILL.md'), header: 'close-kos-session.md', entry: 'CLOSE.md' },
+    ],
+    copies: [
+      ...PERSONAS.map((p) => ['PERSONA_' + p + '_V5_1.md', path.join(ROUTER, 'PERSONA_' + p + '_V5_1.md')]),
+      ['TURN_LOOP_REFERENCE.md', path.join(ROUTER, 'notebook-sources', 'TURN_LOOP_REFERENCE.md')],
+      ...['COLD_BOOT_PROTOCOL.md', 'KILL_SWITCH_PROTOCOL.md', 'RULE_CONFLICT_RESOLUTION_PROTOCOL.md']
+        .map((f) => [f, path.join(ROUTER, 'protocols', f)]),
+      ['SESSION_LOG_FORMAT.md', path.join(KP, 'claude-project', 'SESSION_LOG_FORMAT.md')],
+      ['FLOWS_BRIEFING.md', path.join(KP, 'claude-project', 'FLOWS_BRIEFING.md')],
+    ].map(([name, from]) => ({ out: path.join(GEMINI, 'run-rtp-thinking-partner', 'references', name), from }))
+      .concat([{ out: path.join(GEMINI, 'close-kos-session', 'references', 'SESSION_LOG_FORMAT.md'),
+        from: path.join(KP, 'claude-project', 'SESSION_LOG_FORMAT.md') }]),
+  },
 };
 
 const INCLUDE_RE = /\{\{> ([A-Z_]+\.md)\}\}/g;
@@ -40,41 +71,48 @@ function expandCore(file, seen) {
   return text.replace(INCLUDE_RE, (m, name) => expandCore(name, chain.concat(file)));
 }
 
-/** One target's text: the adapter's header, then the core with its slots filled. */
+/** A target's outputs: [{ out, text }], every core file's slots filled and every copy read. */
 function render(target) {
   const t = TARGETS[target];
   if (!t) throw new Error('unknown target: ' + target);
   const dir = path.join(ADAPTERS, target);
   const slots = JSON.parse(fs.readFileSync(path.join(dir, 'slots.json'), 'utf8'));
-  const core = expandCore(t.entry);
   const used = new Set();
   const missing = new Set();
-  const body = core.replace(SLOT_RE, (m, name) => {
+  const fill = (text) => text.replace(SLOT_RE, (m, name) => {
     if (!(name in slots)) { missing.add(name); return m; }
     used.add(name);
     return slots[name];
   });
+  // A header may place a core file too ({{> MAIL.md}}), so a skill used on
+  // its own still carries the rules it needs.
+  const outs = t.files.map((f) => {
+    const header = fs.readFileSync(path.join(dir, f.header), 'utf8').replace(INCLUDE_RE, (m, name) => expandCore(name));
+    return { out: f.out, text: fill(header) + fill(expandCore(f.entry)) };
+  });
   if (missing.size) throw new Error(target + ': the core names slots the adapter lacks: ' + [...missing].join(', '));
   const unused = Object.keys(slots).filter((k) => !used.has(k));
   if (unused.length) throw new Error(target + ': the adapter defines slots the core never uses: ' + unused.join(', '));
-  return fs.readFileSync(path.join(dir, 'HEADER.md'), 'utf8') + body;
+  return outs.concat(t.copies.map((c) => ({ out: c.out, text: fs.readFileSync(path.join(ROOT, c.from), 'utf8') })));
 }
 
 function main(argv) {
   const check = argv.includes('--check');
   let stale = 0;
   for (const target of Object.keys(TARGETS)) {
-    const out = path.join(ROOT, TARGETS[target].out);
-    const text = render(target);
-    const current = fs.existsSync(out) ? fs.readFileSync(out, 'utf8') : null;
-    if (current === text) continue;
-    if (check) {
-      console.error('rtp-harness: ' + TARGETS[target].out + ' differs from the core and the ' + target +
-        ' adapter. Edit kos-personal/rtp/, then run node tools/rtp-harness/build.js.');
-      stale++;
-    } else {
-      fs.writeFileSync(out, text);
-      console.log('wrote ' + TARGETS[target].out);
+    for (const o of render(target)) {
+      const out = path.join(ROOT, o.out);
+      const current = fs.existsSync(out) ? fs.readFileSync(out, 'utf8') : null;
+      if (current === o.text) continue;
+      if (check) {
+        console.error('rtp-harness: ' + o.out + ' differs from what kos-personal/rtp/ builds (' + target +
+          '). Edit kos-personal/rtp/ (or the copied source), then run node tools/rtp-harness/build.js.');
+        stale++;
+      } else {
+        fs.mkdirSync(path.dirname(out), { recursive: true });
+        fs.writeFileSync(out, o.text);
+        console.log('wrote ' + o.out);
+      }
     }
   }
   return stale ? 1 : 0;
