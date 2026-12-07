@@ -26,6 +26,7 @@ const PR_FAMILIES = [
   { prefix: "COVERED_SO_FAR_DOC_ID_", what: "each course's Covered So Far doc (76)" },
   { prefix: "COVERED_SO_FAR_HASH_", what: "each course's Covered So Far content check (76)" },
   { suffix: "_LAST_RUN_ALERTED", what: "the nightly stages' late-run alerts (25)" },
+  { re: WORK_TEMPLATE_KEY_RE, what: "a form, slides or sheet part's template ID (02; a _CONFIG row works too)" },
 ];
 // Families nothing writes any more: safe to delete.
 const PR_DEAD_FAMILIES = [
@@ -36,18 +37,20 @@ function _prFamily_(key, list) {
   for (let i = 0; i < list.length; i++) {
     const f = list[i];
     if ((f.prefix && key.indexOf(f.prefix) === 0) || (f.suffix && key.length > f.suffix.length &&
-        key.slice(-f.suffix.length) === f.suffix)) return f;
+        key.slice(-f.suffix.length) === f.suffix) || (f.re && f.re.test(key))) return f;
   }
   return null;
 }
 
-// -> { total, used: [key], families: [{ what, count }], dead: [{ what, keys }], unused: [key] }
+// -> { total, used: [key], families: [{ what, count }], dead: [{ what, keys }], unused: [key],
+//      movable: [key] (in use, and a _CONFIG row would do as well) }
 function scriptPropertyReview_(keys) {
   const inCode = {};
   LEDGER_PROPERTY_KEYS_IN_CODE.concat(SHARED_CONFIG_KEYS, DASHBOARD_SETTING_KEYS).forEach(function (k) { inCode[k] = true; });
-  const out = { total: keys.length, used: [], families: [], dead: [], unused: [] };
+  const out = { total: keys.length, used: [], families: [], dead: [], unused: [], movable: [] };
   const fam = {}, dead = {};
   keys.slice().sort().forEach(function (k) {
+    if (SHARED_CONFIG_KEYS.indexOf(k) !== -1 || WORK_TEMPLATE_KEY_RE.test(k)) out.movable.push(k);
     if (inCode[k]) { out.used.push(k); return; }
     const f = _prFamily_(k, PR_FAMILIES);
     if (f) { fam[f.what] = (fam[f.what] || 0) + 1; return; }
@@ -67,6 +70,10 @@ function scriptPropertyReviewLines_(r) {
   r.families.forEach(function (f) { lines.push("[Props] In use, built at run time: " + f.count + ", " + f.what + "."); });
   const deadN = r.dead.reduce(function (n, d) { return n + d.keys.length; }, 0);
   r.dead.forEach(function (d) { lines.push("[Props] Not in use: " + d.keys.length + ", " + d.what + "."); });
+  if (r.movable.length) {
+    lines.push("[Props] In use, but a _CONFIG row (Key, Value) would do as well: " + r.movable.length + ": " +
+      r.movable.join(", ") + ". Add the row with the same value, then delete the property; showConfigSources() says which one is read.");
+  }
   lines.push("[Props] Not in use, left from removed code: " + r.unused.length + (r.unused.length ? ": " + r.unused.join(", ") : "") + ".");
   const gone = deadN + r.unused.length;
   lines.push(gone ? "[Props] deleteUnusedScriptProperties() deletes these " + gone + ", leaving " + (r.total - gone) + "."
