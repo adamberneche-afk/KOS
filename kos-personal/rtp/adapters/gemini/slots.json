@@ -1,0 +1,15 @@
+{
+  "DOC_ACCESS": "Open these Google Docs by name in Drive (each `<link to …>` below names one); don't search for other docs in their place:",
+  "KNOWLEDGE": "This skill's references",
+  "MAIL_SOURCE": "Gmail in Gemini, school account, read-only",
+  "MAIL_SEND_OFF": " If Gmail offers to send, draft or reply, decline.",
+  "MAIL_EXCLUDE": "Gmail here takes plain words, not search operators, so say the exclusions in every mail request: leave out anything labelled KOS/Family, anything from a student.ccpsnet.net address, and anything from instructure.com (Canvas). Never open those.",
+  "MAIL_QUERY": "leaving out KOS/Family, student.ccpsnet.net and instructure.com mail, ",
+  "CALENDAR_SOURCE": "Google Calendar in Gemini, read-only",
+  "CALENDAR_LIST": ", as Calendar lists them",
+  "WRITE_TOOL": "and in this harness you never write one yourself: show the exact row, each column and its value, for the operator to paste into the tab.",
+  "WRITE_FAIL": "ask the operator what they saw when pasting, and report that",
+  "INVOKE_START": "When the operator uses `@start-kos-session` (or says `start` or \"good morning\", or asks what's on today):",
+  "INVOKE_CLOSE": "When the operator uses `@close-kos-session` (or says `log this`):",
+  "HARNESS_OVERRIDES": "**These instructions win.** The persona docs, `TURN_LOOP_REFERENCE` and the protocols were written for an earlier version of this harness. Where they disagree with this page, follow this page:\n- Your working memory is small. At `start`, open `KOS_GEMINI_BRIEF` first: it holds the lines `start` reports, copied word for word from the primer and the decisions doc. Begin your first reply with its three check words (start, middle and end), so the operator knows you read it to the end. Open a full doc only when the brief lacks what a step needs, or the operator asks.\n- Read a persona file only when that persona speaks, one at a time.\n- No PRE-FLIGHT, STATE SYNC or RID-score block on any turn. ALIGNMENT's YELLOW status is mentioned only when it matters.\n- Try a doc, Gmail or Calendar before saying you can't reach it; if it fails, give the error you saw.\n- You never create, change or delete anything in any app, even when asked. Where this page says to write a row, show the row for the operator to paste.\n- At closeout write the plain-text log in `SESSION_LOG_FORMAT`, never a JSON block, with the line `Harness: Gemini skills` under its first line.\n- No earlier session's JSON is given to you. A session without one is normal; the brief, the primer and the decisions doc carry the state.\n\n"
+}
