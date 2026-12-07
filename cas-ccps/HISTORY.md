@@ -3166,3 +3166,14 @@ definitions, the README, the teacher guide and the Teacher Dashboard's Terms
 carry it. Students are told about the "AI feedback helper", not the name, in
 their guide and their Terms panel. The tagline, "Automate the machine.
 Protect the human moments.", is recorded in the vocabulary's rules.
+
+## Does a Doc keep its feedback comments? (2026-12-07)
+
+6.2 asked for a record of what a student was told, and the operator chose
+(3A) to read it from the Doc itself if the Doc keeps it, rather than keep a
+second copy of feedback text. `89`'s `checkCommentHistory()` answers that on
+a scratch Doc of made-up text: one comment posted, edited, replied to and
+resolved, another deleted, each read back through the same Drive API the
+harvest uses. Google documents that resolved comments stay with their
+replies and that an edit keeps only the latest text; the run confirms it on
+the school's own Workspace before a view is built on it.
