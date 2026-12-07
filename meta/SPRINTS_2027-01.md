@@ -127,7 +127,10 @@ All new files; no edits to 07 or 13.
   moments."
 - **Decided 12-07, the name:** "Classroom Agency System", defined at first
   use on each surface ("an AI system built to protect student and teacher
-  agency"), since "Agency" can read as "AI agent".
+  agency"), since "Agency" can read as "AI agent". **Applied:** the
+  vocabulary's definitions (family, teacher, district), the CAS README, the
+  teacher guide and the Teacher Dashboard's Terms; students get "AI feedback
+  helper" in their guide and Terms.
 - **Opt-out** for a student or family: the division's decision (5.2).
 - **For 5.2's meeting, also:** the students' ages (COPPA), the records
   officer's confirmation of the retention schedule, and device and home

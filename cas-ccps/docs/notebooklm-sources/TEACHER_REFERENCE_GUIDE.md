@@ -4,7 +4,7 @@
 
 Notebook source: TEACHER_REFERENCE_GUIDE.
 
-Look things up here when you have a question. Each section starts with what to do. The words match the Teacher Dashboard and its ❓ Terms panel.
+CAS, the Classroom Agency System, is an AI system built to protect student and teacher agency: it drafts feedback, finds evidence for competencies and suggests scores and ratings, and you review and decide. Look things up here when you have a question. Each section starts with what to do. The words match the Teacher Dashboard and its ❓ Terms panel.
 
 ⚙️
 
