@@ -12,7 +12,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const { loadProject, scanProperties } = require('../setup-guide/build.js');
+const { loadProject, scanProperties, scanResolverKeys } = require('../setup-guide/build.js');
 const { projectMap } = require('../lib/repo.js');
 
 const ROOT = path.join(__dirname, '..', '..');
@@ -20,6 +20,18 @@ const OUT = path.join(ROOT, 'cas-ccps', 'scripts', '88b_ConfigAuditKeysData.js')
 
 // The projects that publish their own settings' fingerprints to the Ledger.
 const PUBLISHERS = ['teacher-dashboard', 'student-dashboard', 'unified-manual'];
+
+// Every key the Ledger's code reads or writes, for 88d's property review.
+function ledgerKeysInCode() {
+  const files = projectMap()['cas-ccps:central-ledger'].files
+    .filter((f) => /\.(js|gs)$/.test(f) && !f.endsWith('88b_ConfigAuditKeysData.js'));
+  const project = loadProject(files, (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8'));
+  const scan = scanProperties(project);
+  // And the settings 00's getConfig_ resolves (the setup reference's table 3.0).
+  const shared = project.files.find((f) => f.base === '00_SharedConfig.js');
+  const resolved = shared ? [...scanResolverKeys(shared, project.files).keys.keys()] : [];
+  return [...new Set([...scan.keys.keys(), ...scan.writes.keys(), ...resolved])].sort();
+}
 
 function personSetKeys(name) {
   const files = projectMap()["cas-ccps:" + (name || "central-ledger")].files
@@ -35,7 +47,7 @@ function listLines(keys, indent) {
   return lines;
 }
 
-function render(keys, byProject) {
+function render(keys, byProject, inCode) {
   const lines = listLines(keys, '  ');
   const projects = [];
   Object.keys(byProject || {}).forEach((p) => projects.push('  ' + JSON.stringify(p) + ': [', ...listLines(byProject[p], '    '), '  ],'));
@@ -53,6 +65,10 @@ function render(keys, byProject) {
     'const CONFIG_AUDIT_PROJECT_KEYS = {',
     ...projects,
     '};',
+    '// Every key the Ledger\'s code reads or writes (88d\'s property review).',
+    'const LEDGER_PROPERTY_KEYS_IN_CODE = [',
+    ...listLines(inCode || [], '  '),
+    '];',
     '',
   ].join('\n');
 }
@@ -60,7 +76,7 @@ function render(keys, byProject) {
 function main(argv) {
   const byProject = {};
   PUBLISHERS.forEach((p) => { byProject[p] = personSetKeys(p); });
-  const src = render(personSetKeys(), byProject);
+  const src = render(personSetKeys(), byProject, ledgerKeysInCode());
   if (argv.includes('--check')) {
     const have = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8') : '';
     if (have !== src) {
@@ -75,4 +91,4 @@ function main(argv) {
 }
 
 if (require.main === module) process.exitCode = main(process.argv.slice(2));
-module.exports = { personSetKeys, render, PUBLISHERS };
+module.exports = { personSetKeys, ledgerKeysInCode, render, PUBLISHERS };

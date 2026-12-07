@@ -3229,3 +3229,16 @@ read by the project's code, never written, so the Unified Manual's
 wizard-written keys are not watched. The cloned sheets' projects read only
 the shared keys and publish nothing. A publish that fails logs and returns;
 it never stops the deploy report. Fingerprints only, never values.
+
+## The Ledger's Script Properties, reviewed and cleaned up (2026-12-07)
+
+The editor shows only 50 Script Properties and can't edit past that, and the
+Ledger had more. `reviewScriptProperties()` (88d) counts them by use: keys
+the code reads or writes by name (generated into 88b from the setup guide's
+scanner, with every setting 00 resolves), families the code builds at run
+time (the warm-up shadow digest's per-student marks, the pacing cache,
+Covered So Far, the stages' alerts), the old `M2_RUBRIC_` cache nothing has
+written since #384, and keys left from removed code (`CAS_ALERT_NTFY_TOPIC`
+among them). `deleteUnusedScriptProperties()` deletes only the last two.
+Family keys are counted, never listed: the shadow marks hold a student's
+address.
