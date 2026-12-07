@@ -373,7 +373,7 @@ function _agLessonLabel_(a) {
 // "min" so the unit is read from the back of the room; "–" for none.
 function _agMinutesRuns_(m, size) {
   if (!m) return [{ t: "–", size: size, bold: true, color: AG_CANOPY }];
-  return [{ t: String(m), size: size, bold: true, color: AG_CANOPY }, { t: " min", size: Math.max(7, size * 0.6), bold: false, color: AG_CANOPY }];
+  return [{ t: String(m), size: size, bold: true, color: AG_CANOPY }, { t: " min", size: Math.max(AG_MIN_PT, size * 0.6), bold: false, color: AG_CANOPY }];
 }
 
 // The bell schedule's lines for a day: [{ text, mine }], the course's
@@ -493,6 +493,11 @@ function _agCharEm_(c) {
 }
 const AG_LINE = 1.2;
 const AG_COL_BOTTOM = 290; // where the plan and the right column end; the learning targets below
+// The smallest text on a slide, read from the back of the room (8.8, U2).
+// Candidates until the operator checks one real slide: the bell schedule at
+// 12 pt, everything else at 10 pt (was 9 and 8.5).
+const AG_MIN_PT = 10;
+const AG_BELL_PT = 12;
 
 // Lines a paragraph takes at a size in a width, wrapping at spaces.
 function _agLines_(text, size, width) {
@@ -528,13 +533,20 @@ function _agFitSize_(paras, width, height, max, min) {
   return min;
 }
 // The paragraphs that fit at a size, the last cut with "…" when they don't.
+// A cut ends at the last whole sentence or clause that fits (8.8, U1: the
+// audit's render ended a target "…minimum…"); only a first clause too long
+// for the box is cut at a word.
 function _agClip_(paras, size, width, height) {
   const out = [];
+  const fits = function (t) { return _agHeight_(out.concat([t + "…"]), size, width) <= height; };
   for (let i = 0; i < paras.length; i++) {
     const next = out.concat([paras[i]]);
     if (_agHeight_(next, size, width) <= height) { out.push(paras[i]); continue; }
-    let t = String(paras[i]).trim();
-    while (t.length > 1 && _agHeight_(out.concat([t + "…"]), size, width) > height) {
+    const whole = String(paras[i]).trim();
+    const clause = _agClauseCut_(whole, fits);
+    if (clause) { out.push(clause + "…"); break; }
+    let t = whole;
+    while (t.length > 1 && !fits(t)) {
       const cut = t.replace(/\s*\S+$/, "");
       t = cut === t ? t.slice(0, -1) : cut; // a single long word: a letter at a time
     }
@@ -542,6 +554,21 @@ function _agClip_(paras, size, width, height) {
     break;
   }
   return out;
+}
+
+// The longest start of t that ends at a sentence or clause (after . ; : , or
+// a dash, or before a parenthesis) and fits, its closing mark dropped; ""
+// when none fits.
+function _agClauseCut_(t, fits) {
+  const ends = [];
+  const re = /[.;:,](?=\s)|\s[—–-](?=\s)|\s(?=\()/g;
+  let m;
+  while ((m = re.exec(t)) !== null) ends.push(m.index);
+  for (let k = ends.length - 1; k >= 0; k--) {
+    const head = t.slice(0, ends[k]).replace(/[\s,;:]+$/, "");
+    if (head.split(/\s+/).length >= 3 && fits(head)) return head;
+  }
+  return "";
 }
 
 // As many whole lines as fit, then "+N more" for the rest: { shown, hidden },
@@ -609,12 +636,12 @@ function agendaSlideSpec_(d) {
     let titleSize = baseSize;
     while (titleSize > 13 && !oneLine(titleSize)) titleSize -= 0.5;
     const single = oneLine(titleSize);
-    if (!single) titleSize = _agFitBold_(r.title, tw, rowH, baseSize, 9);
+    if (!single) titleSize = _agFitBold_(r.title, tw, rowH, baseSize, AG_MIN_PT);
     const showWord = word && rowH >= 26 && single;
     // A middle-anchored box shows text up to its own height, padding included.
-    const room = rowH + 2 * AG_INSET - (showWord ? baseSize * 0.62 * AG_LINE : 0);
+    const room = rowH + 2 * AG_INSET - (showWord ? Math.max(AG_MIN_PT, baseSize * 0.62) * AG_LINE : 0);
     const paras = [[run(_agClip_([r.title], titleSize * 1.08, tw, room)[0] || r.title, titleSize, { bold: true })]];
-    if (showWord) paras.push([run(word, Math.max(8.5, baseSize * 0.62), { color: AG_MUTED })]);
+    if (showWord) paras.push([run(word, Math.max(AG_MIN_PT, baseSize * 0.62), { color: AG_MUTED })]);
     text(L.x + 30, y, tw, rowH, paras, { valign: "middle" });
     periods.forEach(function (p, ci) {
       const m = p.minutes[i];
@@ -634,21 +661,21 @@ function agendaSlideSpec_(d) {
   const R = { x: 466, y: 76, w: 236 };
   let y = R.y;
   const bell = d.bell || [];
+  const notes = _agNoteLines_(d);
   if (bell.length) {
     text(R.x, y - 4, R.w, 30, [[run("Bell schedule", 13, { bold: true, color: AG_CANOPY })]], { valign: "middle" });
     y += 22;
-    const bSize = 10;
+    const bSize = _agBellSize_(bell, R.w, notes.length ? notes : ["None today."], function (bh) { return AG_COL_BOTTOM - (y + bh + 4 + 22); });
     const h = _agHeight_(bell.map(function (b) { return b.text; }), bSize * 1.1, R.w); // room for the bold lines
     text(R.x, y, R.w, h, bell.map(function (b) { return [run(b.text, bSize, { bold: b.mine, color: b.mine ? AG_CANOPY : AG_INK })]; }));
     y += h + 4;
   }
   // The teacher's announcements first, then what's due (5.14, 2026-12-05).
-  const notes = _agNoteLines_(d);
   text(R.x, y - 4, R.w, 30, [[run("Announcements", 13, { bold: true, color: AG_CANOPY })]], { valign: "middle" });
   y += 22;
   const lines = notes.length ? notes : ["None today."];
   const room = AG_COL_BOTTOM - y;
-  const aSize = _agFitSize_(lines, R.w, room, 11.5, 9);
+  const aSize = _agFitSize_(lines, R.w, room, 11.5, AG_MIN_PT);
   const clip = _agClipList_(lines, aSize, R.w, room);
   rect(R.x, y, R.w, room, AG_TINT);
   text(R.x, y, R.w, room, clip.shown.map(function (t) {
@@ -664,7 +691,7 @@ function agendaSlideSpec_(d) {
   const goals = (d.goals || []).slice(0, 3);
   if (goals.length) {
     const gap = 10, gw = (B.w - 8 - gap * (goals.length - 1)) / goals.length, gy = B.y + 24, gh = B.h - 28;
-    const gSize = Math.min.apply(null, goals.map(function (g) { return _agFitSize_([g], gw, gh, 13, 9); }));
+    const gSize = Math.min.apply(null, goals.map(function (g) { return _agFitSize_([g], gw, gh, 13, AG_MIN_PT); }));
     goals.forEach(function (g, i) {
       text(B.x + 4 + i * (gw + gap), gy, gw, gh, [[run(_agClip_([g], gSize, gw, gh)[0] || g, gSize, {})]]);
     });
@@ -676,6 +703,27 @@ function agendaSlideSpec_(d) {
 // the same slide): the date and schedule across the top; a column per
 // course (its lesson and day, its plan with each period's minutes, its
 // learning targets); the bell schedule and the announcements on the right.
+// The bell schedule's size: AG_BELL_PT, a half point smaller at a time down
+// to AG_MIN_PT while a teacher's period would wrap or what comes under it
+// (the announcements, at the floor, in roomBelow(height of the bell lines))
+// would not fit. The announcements win over a larger bell schedule.
+function _agBellSize_(bell, width, below, roomBelow) {
+  const texts = bell.map(function (b) { return b.text; });
+  for (let s = AG_BELL_PT; s > AG_MIN_PT; s -= 0.5) {
+    const wraps = bell.some(function (b) { return b.mine && _agLines_(b.text, s * 1.1, width) > 1; });
+    if (!wraps && _agHeight_(below, AG_MIN_PT, width) <= roomBelow(_agHeight_(texts, s * 1.1, width))) return s;
+  }
+  return AG_MIN_PT;
+}
+
+// An "I can" goal's core: up to "by", "using", "so that" or a comma, with
+// "…" for the rest; the whole goal when it has no such break.
+function _agGoalCore_(g) {
+  const t = String(g).trim();
+  const m = /^(.{12,}?)(?:,\s|\s(?:by|using|so that|while|through)\s)/.exec(t);
+  return m ? m[1].replace(/[\s,;:]+$/, "") + "…" : t;
+}
+
 function _agSpecMany_(d) {
   const el = [];
   const rect = function (x, y, w, h, fill) { el.push({ kind: "rect", x: x, y: y, w: w, h: h, fill: fill }); };
@@ -704,7 +752,7 @@ function _agSpecMany_(d) {
       run((dayOf ? "   " + dayOf : "") + (c.lastDay ? " · last day" : ""), 10.5, { bold: c.lastDay, color: c.lastDay ? "#7A460E" : AG_MUTED })]],
       { valign: "middle" });
     const title = (c.lessonNo ? c.lessonNo + " · " : "") + c.unitName;
-    const tSize = _agFitBold_(title, cw, 46, 14, 10);
+    const tSize = _agFitBold_(title, cw, 46, 14, AG_MIN_PT);
     text(x, top + 16, cw, 46, [[run(_agClip_([title], tSize * 1.08, cw, 46 + 2 * AG_INSET)[0] || title, tSize, { bold: true })]], { valign: "middle" });
 
     // The plan: a row per block; a minutes column per period meeting.
@@ -713,24 +761,32 @@ function _agSpecMany_(d) {
     const headY = top + 64;
     text(x, headY, cw - cols * colW, 22, [[run("Today's plan", 11, { bold: true, color: AG_CANOPY })]], { valign: "middle" });
     periods.forEach(function (p, pi) {
-      text(x + cw - (cols - pi) * colW - 14, headY, colW + 14, 22, [[run(cols === 1 ? "min" : "P" + p.period, 8, { bold: true, color: AG_MUTED })]],
+      text(x + cw - (cols - pi) * colW - 14, headY, colW + 14, 22, [[run(cols === 1 ? "min" : "P" + p.period, AG_MIN_PT, { bold: true, color: AG_MUTED })]],
         { align: "right", valign: "middle" });
     });
     const rows = c.rows || [];
     const rTop = headY + 22, rBottom = targetsY - 6;
     const rowH = rows.length ? Math.min(36, (rBottom - rTop) / rows.length) : 0;
-    const base = Math.max(9.5, Math.min(12.5, rowH * 0.42));
+    const base = Math.max(AG_MIN_PT + 0.5, Math.min(12.5, rowH * 0.42));
     rows.forEach(function (r, i) {
       const y = rTop + i * rowH;
       if (i % 2 === 0) rect(x, y, cw, rowH, AG_ROW);
-      const icon = (ITINERARY_MODES[r.mode] || "•").split(" ")[0];
+      const mode = ITINERARY_MODES[r.mode] || "";
+      const icon = mode.split(" ")[0] || "•";
+      let word = mode.split(" ").slice(1).join(" ");
+      if (word.toLowerCase() === String(r.title).toLowerCase()) word = "";
       text(x, y, 22, rowH, [[run(icon, base - 1, {})]], { align: "center", valign: "middle" });
       const tw = cw - 22 - cols * colW;
       let size = base;
-      while (size > 10 && _agLines_(r.title, size * 1.08, tw) > 1) size -= 0.5;
-      if (_agLines_(r.title, size * 1.08, tw) > 1) size = _agFitBold_(r.title, tw, rowH, base, 8.5);
-      const room = rowH + 2 * AG_INSET;
-      text(x + 22, y, tw, rowH, [[run(_agClip_([r.title], size * 1.08, tw, room)[0] || r.title, size, { bold: true })]], { valign: "middle" });
+      while (size > AG_MIN_PT && _agLines_(r.title, size * 1.08, tw) > 1) size -= 0.5;
+      const single = _agLines_(r.title, size * 1.08, tw) === 1;
+      if (!single) size = _agFitBold_(r.title, tw, rowH, base, AG_MIN_PT);
+      // The mode under a one-line title when the row has room for both (8.8, U1): a fit test, not a flag.
+      const showWord = word && single && (size + AG_MIN_PT) * AG_LINE <= rowH;
+      const room = rowH + 2 * AG_INSET - (showWord ? AG_MIN_PT * AG_LINE : 0);
+      const paras = [[run(_agClip_([r.title], size * 1.08, tw, room)[0] || r.title, size, { bold: true })]];
+      if (showWord) paras.push([run(word, AG_MIN_PT, { color: AG_MUTED })]);
+      text(x + 22, y, tw, rowH, paras, { valign: "middle" });
       periods.forEach(function (p, pi) {
         const m = p.minutes[i];
         text(x + cw - (cols - pi) * colW, y, colW, rowH, [_agMinutesRuns_(m, base)],
@@ -738,36 +794,42 @@ function _agSpecMany_(d) {
       });
     });
 
-    // Its learning targets: the first two "I can" goals.
-    const goals = (c.goals || []).slice(0, 2);
+    // Its learning targets: up to three "I can" goals (8.8, U1); what doesn't
+    // fit becomes "+N more", never a target cut mid-phrase.
+    const goals = (c.goals || []).slice(0, 3);
     rect(x, targetsY, cw, bottom - targetsY, AG_TINT);
     text(x, targetsY - 2, cw, 24, [[run("Learning targets", 10.5, { bold: true, color: AG_CANOPY })]], { valign: "middle" });
     if (goals.length) {
       const gh = bottom - targetsY - 20;
-      const gSize = _agFitSize_(goals.map(function (g) { return "• " + g; }), cw, gh, 10.5, 8.5);
-      const shownGoals = _agClip_(goals.map(function (g) { return "• " + g; }), gSize, cw, gh);
-      text(x, targetsY + 18, cw, gh, shownGoals.map(function (g) { return [run(g, gSize, {})]; }));
+      let bullets = goals.map(function (g) { return "• " + g; });
+      // Whole targets when they fit; else each one's "I can" core, so all of them still show.
+      if (_agHeight_(bullets, AG_MIN_PT, cw) > gh) bullets = goals.map(function (g) { return "• " + _agGoalCore_(g); });
+      const gSize = _agFitSize_(bullets, cw, gh, 10.5, AG_MIN_PT);
+      const shownGoals = _agClipList_(bullets, gSize, cw, gh).shown;
+      text(x, targetsY + 18, cw, gh, shownGoals.map(function (g) {
+        return [run(g, gSize, /^\+\d+ more/.test(g) ? { italic: true, color: AG_MUTED } : {})];
+      }));
     }
   });
 
   // The right column: the bell schedule, then the announcements.
   let y = top - 4;
   const bell = d.bell || [];
+  const notes = _agNoteLines_(d);
+  const goLine = "Before you go: submit on the Student Dashboard.";
+  const lines = (notes.length ? notes : ["None today."]).concat([goLine]);
   if (bell.length) {
     text(R.x, y, R.w, 26, [[run("Bell schedule", 12, { bold: true, color: AG_CANOPY })]], { valign: "middle" });
     y += 22;
-    const bSize = 9;
+    const bSize = _agBellSize_(bell, R.w, lines, function (bh) { return bottom - (y + bh + 2 + 24); });
     const h = _agHeight_(bell.map(function (b) { return b.text; }), bSize * 1.1, R.w);
     text(R.x, y, R.w, h, bell.map(function (b) { return [run(b.text, bSize, { bold: b.mine, color: b.mine ? AG_CANOPY : AG_INK })]; }));
     y += h + 2;
   }
   text(R.x, y, R.w, 26, [[run("Announcements", 12, { bold: true, color: AG_CANOPY })]], { valign: "middle" });
   y += 24;
-  const notes = _agNoteLines_(d);
-  const goLine = "Before you go: submit on the Student Dashboard.";
-  const lines = (notes.length ? notes : ["None today."]).concat([goLine]);
   const room = bottom - y;
-  const aSize = _agFitSize_(lines, R.w, room, 10.5, 8.5);
+  const aSize = _agFitSize_(lines, R.w, room, 10.5, AG_MIN_PT);
   // "Before you go" always stays last and isn't counted in "+N more".
   const clip = _agClipList_(lines.slice(0, -1), aSize, R.w, room - _agHeight_([goLine], aSize, R.w));
   rect(R.x, y, R.w, room, AG_TINT);

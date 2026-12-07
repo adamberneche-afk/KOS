@@ -3177,3 +3177,17 @@ resolved, another deleted, each read back through the same Drive API the
 harvest uses. Google documents that resolved comments stay with their
 replies and that an edit keeps only the latest text; the run confirms it on
 the school's own Workspace before a view is built on it.
+
+## The agenda reads from the back of the room (2026-12-07)
+
+8.8's U1 and U2. The audit's two-course render cut a learning target
+mid-phrase ("…minimum…") and set text as small as 8.5 pt. Now a cut ends at
+the last whole sentence or clause that fits (a comma, a dash, before a
+parenthesis); each course shows all three targets, as their "I can" cores
+when the whole ones don't fit; a row shows its mode under a one-line title
+when the row has room; and nothing on a slide is under `AG_MIN_PT` (10 pt),
+with the bell schedule at `AG_BELL_PT` (12 pt) unless that would cost the
+announcements a line. Both are candidates until the operator checks a real
+slide from the back of the room. On a full day a due line can now move to
+"+1 more" and the speaker notes, as A3 designed. U5 (the 8175 titles)
+waits on the operator's casing decision.
