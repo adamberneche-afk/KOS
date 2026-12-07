@@ -50,7 +50,9 @@ earlier is past; a 1-year record from 2024-25 or earlier is past.
 
 Kept on their own rules, outside the schedule: `StudioConfig` and `Flow2Drift`
 (39b, 2026-11-16: what Studio runs and the daily probe's results on fixed
-fixture text; no student data, kept as the system's own record), `WarmUpFlowReturn` (harvested
+fixture text; no student data, kept as the system's own record), `WarmUpGoals` (80: each teacher's warm-up
+goal per term, one row per change; no student data, kept as the record of
+what each grade was measured against), `WarmUpFlowReturn` (harvested
 rows deleted after 14 days by `41`), `TurnInCheckInput` and
 `TurnInCheckReturn` (Flow 6, `72`: an input row's copy of the answer is
 removed once its check is done, and finished rows of both are deleted after
@@ -498,6 +500,15 @@ SCRDecisionLog once a teacher actually confirms a rating.
 | **Read by** | `83_FamilyContactLog.js`: the student's page lists the teacher's own contacts with that family, newest first, up to 50. The Family Mail Sentinel (`60b`'s `_fmsContactsLogged_`, by the Ledger's ID): only the student's account, hashed as the mail log's family key, and the logged-at time, so a logged contact closes a waiting thread; it keeps nothing. |
 | **Visible to** | The authorized teacher only, via `_isAuthorizedTeacher_()`, and only for their own students this school year; each teacher sees only the contacts they logged |
 | **Retention** | `LEDGER_RETENTION_YEARS` (RECORD tier, 5 years) in 57's schedule, by `LoggedAt`; disposition only through the approved path |
+
+### WarmUpGoals
+| | |
+|---|---|
+| **Fields** | Teacher email, term, goal (points), set-at |
+| **Why collected** | **The warm-up goal a teacher sets for a term** in the Teacher Dashboard's Warm-up points panel (`80b`'s `setWarmUpGoal`, since 2026-12-07). Points earned count up to it as one formative grade; extra credit adds on top. One row per change, the latest winning |
+| **Read by** | `80`'s `readWarmUpGoals_`: the teacher's panel, the student's own grade and goal on the Student Dashboard, and the term report (`25`) |
+| **Visible to** | The authorized teacher sets and sees their own goals; a student sees only the goal of the teacher whose warm-ups they answered |
+| **Retention** | Kept: no student data; the record of what each term's grade was measured against |
 
 ### StudentHomeLanguage
 | | |

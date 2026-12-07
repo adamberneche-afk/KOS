@@ -1,5 +1,6 @@
 <!-- Warm-up points (80b_WarmUpPointsPanel.js): each student's points by
-     term, opened from More ▾. Read-only. -->
+     term, opened from More ▾, and the term's goal, which the teacher sets
+     here (setWarmUpGoal). -->
 <div class="modal-backdrop" id="wup-modal-backdrop" onclick="if(event.target===this)closeWarmUpPoints()">
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="wup-modal-title" style="max-width:820px">
     <div class="modal-header">
@@ -35,17 +36,33 @@ function closeWarmUpPoints() { _closePanel("wup-modal-backdrop"); }
 // One student's points for the chosen term, or the whole year summed.
 function _wupPoints(st) {
   const keys = _wupTerm === "*" ? Object.keys(st.terms) : [_wupTerm];
-  const p = { delivered: 0, scored: 0, earned: 0, extra: 0, possible: 0 };
+  const p = { delivered: 0, scored: 0, earned: 0, extra: 0, possible: 0, goal: 0, grade: 0 };
   keys.forEach(function (k) {
     const t = st.terms[k];
     if (!t) return;
-    ["delivered", "scored", "earned", "extra", "possible"].forEach(function (f) { p[f] += t[f]; });
+    ["delivered", "scored", "earned", "extra", "possible", "goal", "grade"].forEach(function (f) { p[f] += t[f]; });
   });
   p.percent = p.possible ? Math.round(100 * p.earned / p.possible) : null;
   return p;
 }
 
 function _wupSetSort(key) { _wupSort = key; renderWarmUpPoints(); }
+
+function saveWarmUpGoal() {
+  const box = document.getElementById("wup-goal");
+  const msg = document.getElementById("wup-goal-msg");
+  const btn = document.getElementById("wup-goal-save");
+  btn.disabled = true;
+  msg.textContent = "Saving…";
+  google.script.run
+    .withSuccessHandler(function (d) {
+      if (d && d.success) { _wup = d; renderWarmUpPoints(); document.getElementById("wup-goal-msg").textContent = "Saved."; return; }
+      btn.disabled = false;
+      msg.textContent = (d && d.error) || "The goal could not be saved.";
+    })
+    .withFailureHandler(function (e) { btn.disabled = false; msg.textContent = "Could not save: " + (e && e.message ? e.message : "unknown error"); })
+    .setWarmUpGoal(_wupTerm, Number(box.value));
+}
 
 function renderWarmUpPoints() {
   const body = document.getElementById("wup-modal-body");
@@ -63,12 +80,14 @@ function renderWarmUpPoints() {
     .filter(function (r) { return r.p.delivered > 0; });
   rows.sort(function (a, b) {
     if (_wupSort === "percent") return (a.p.percent === null ? 101 : a.p.percent) - (b.p.percent === null ? 101 : b.p.percent);
+    if (_wupSort === "grade") return (a.p.goal ? a.p.grade / a.p.goal : 0) - (b.p.goal ? b.p.grade / b.p.goal : 0);
     if (_wupSort === "period") return String(a.s.periods[0] || "").localeCompare(String(b.s.periods[0] || ""), undefined, { numeric: true });
     return a.s.name.localeCompare(b.s.name);
   });
-  let html = '<p style="font-size:13px;color:var(--text-secondary)">Each warm-up a student was given is worth ' + esc(String(d.max)) +
-    ' points once its day has passed. One not answered, or not checked yet (checking runs overnight), counts 0. ' +
-    'Extra credit is added on top and is not part of the percentage. Students see their own total, not this table.</p>';
+  let html = '<p style="font-size:13px;color:var(--text-secondary)">Warm-ups are practice. Each one a student was given is worth ' +
+    esc(String(d.max)) + ' points once its day has passed; one not answered, or not checked yet (checking runs overnight), counts 0. ' +
+    'The grade is the points earned up to the term\'s goal, plus extra credit on top, so a student need not answer every warm-up. ' +
+    'Students see their own grade and goal, not this table.</p>';
   html += '<div style="display:flex;gap:12px;flex-wrap:wrap;margin:8px 0;font-size:13px">' +
     '<label>Term <select id="wup-term" onchange="_wupTerm=this.value;renderWarmUpPoints()">' +
     d.terms.map(function (t) {
@@ -80,6 +99,16 @@ function renderWarmUpPoints() {
     '<option value="">All courses</option>' + courses.map(function (c) {
       return '<option value="' + esc(c) + '"' + (c === _wupCourse ? ' selected' : '') + '>' + esc(c) + '</option>';
     }).join("") + '</select></label></div>';
+  const term = d.terms.filter(function (t) { return t.term === _wupTerm && t.term; })[0];
+  if (term) {
+    html += '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0;font-size:13px">' +
+      '<label for="wup-goal">Goal for ' + esc(term.label) + '</label>' +
+      '<input id="wup-goal" type="number" min="1" max="10000" step="1" value="' + esc(String(term.goal)) + '" style="width:90px"' +
+      ' oninput="document.getElementById(\'wup-goal-save\').disabled=false"> points ' +
+      '<button type="button" id="wup-goal-save" class="btn" onclick="saveWarmUpGoal()" disabled>Save goal</button>' +
+      '<span id="wup-goal-msg" role="status" style="color:var(--text-secondary)">' +
+      (term.goalSet ? '' : 'Not set for this term yet: using ' + esc(String(term.goal)) + '.') + '</span></div>';
+  }
   if (!rows.length) {
     body.innerHTML = html + '<p style="font-size:13px">No warm-ups delivered for this term and course yet.</p>';
     return;
@@ -91,7 +120,7 @@ function renderWarmUpPoints() {
   };
   html += '<table style="width:100%;border-collapse:collapse;font-size:13px"><tr style="text-align:left;color:var(--text-secondary)">' +
     th("name", "Student") + th("period", "Period") + '<th style="padding:4px">Points</th>' + th("percent", "%") +
-    '<th style="padding:4px">Checked</th><th style="padding:4px">Extra credit</th></tr>';
+    '<th style="padding:4px">Checked</th><th style="padding:4px">Extra credit</th>' + th("grade", "Grade") + '</tr>';
   let earned = 0, possible = 0;
   rows.forEach(function (r) {
     earned += r.p.earned;
@@ -102,11 +131,12 @@ function renderWarmUpPoints() {
       '<td style="padding:6px 4px">' + esc(String(r.p.earned)) + ' / ' + esc(String(r.p.possible)) + '</td>' +
       '<td style="padding:6px 4px">' + (r.p.percent === null ? '—' : esc(String(r.p.percent)) + '%') + '</td>' +
       '<td style="padding:6px 4px">' + esc(String(r.p.scored)) + ' of ' + esc(String(r.p.delivered)) + '</td>' +
-      '<td style="padding:6px 4px">' + (r.p.extra ? '+' + esc(String(r.p.extra)) : '') + '</td></tr>';
+      '<td style="padding:6px 4px">' + (r.p.extra ? '+' + esc(String(r.p.extra)) : '') + '</td>' +
+      '<td style="padding:6px 4px">' + esc(String(r.p.grade)) + ' / ' + esc(String(r.p.goal)) + '</td></tr>';
   });
   html += '<tr style="border-top:2px solid #dadce0;font-weight:600"><td style="padding:6px 4px">Class</td><td></td>' +
     '<td style="padding:6px 4px">' + esc(String(earned)) + ' / ' + esc(String(possible)) + '</td>' +
-    '<td style="padding:6px 4px">' + (possible ? esc(String(Math.round(100 * earned / possible))) + '%' : '—') + '</td><td></td><td></td></tr></table>';
+    '<td style="padding:6px 4px">' + (possible ? esc(String(Math.round(100 * earned / possible))) + '%' : '—') + '</td><td></td><td></td><td></td></tr></table>';
   body.innerHTML = html;
 }
 </script>

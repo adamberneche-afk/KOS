@@ -1054,19 +1054,23 @@ function generateWarmUpReport() {
   // dashboards show): delivered warm-ups whose day has passed, each out of 10.
   const tally = warmUpPointsTally_(wrSheet.getDataRange().getValues().slice(1), {
     today: ymd_(generatedAt, "America/New_York"), teacherEmail: teacherEmail, termOf: warmUpTermOf_() });
-  const studentSummary = {}; // email → { name, generated, completed, totalPoints, possiblePoints, extraCredits }
+  const goals = readWarmUpGoals_(ss);
+  const studentSummary = {}; // email → { name, generated, completed, totalPoints, possiblePoints, extraCredits, grade, goal }
   Object.keys(tally.students).forEach(function (email) {
     const st = tally.students[email];
     Object.keys(st.terms).forEach(function (term) {
       if (currentTerm !== "All Terms" && term && term !== currentTerm) return;
       const t = st.terms[term];
       const s = studentSummary[email] || (studentSummary[email] =
-        { name: st.name, generated: 0, completed: 0, totalPoints: 0, possiblePoints: 0, extraCredits: 0 });
+        { name: st.name, generated: 0, completed: 0, totalPoints: 0, possiblePoints: 0, extraCredits: 0, grade: 0, goal: 0 });
+      const g = warmUpGrade_(t.earned, t.extra, warmUpGoalFor_(goals, teacherEmail, term).goal);
       s.generated += t.delivered;
       s.completed += t.scored;
       s.totalPoints += t.earned;
       s.possiblePoints += t.delivered * WUP_MAX;
       s.extraCredits += t.extra;
+      s.grade += g.grade;
+      s.goal += g.goal;
     });
   });
 
@@ -1129,7 +1133,7 @@ function generateWarmUpReport() {
     const ecStr        = s.extraCredits > 0 ? " (+" + s.extraCredits + " EC)" : "";
 
     body.appendParagraph(
-      s.name + "   " +
+      s.name + "   grade " + s.grade + "/" + s.goal + "   " +
       s.totalPoints + "/" + s.possiblePoints + " pts (" + pct + "%)" + ecStr + "   " +
       s.completed + "/" + s.generated + " completed (" + completionPct + "%)"
     ).editAsText().setFontSize(11);
