@@ -3142,3 +3142,17 @@ place. Flow 6 judges each by its own one-thing rule (72's TIC_ASKS) and its
 verdict now defers to it. The next-part and second-competency connections
 are gone, with their lookups. `reportTurnInAnswers(sinceYmd)` gives the
 counts by question kind, first answers apart, to compare before and after.
+
+## Feedback waits for the teacher when Flow 2 disagrees with itself (2026-12-07)
+
+7.2's hold, as the operator decided it: under the consistency threshold
+(80%, with 20 milestones compared), each new Flow 2 result is held, not
+posted. The harvest (37) marks its FlowInput and staging rows HELD, which
+frees the lane, so the turnstile never times it out and the teacher is not
+told the check failed. The doc's header and the student's card say "Your
+teacher may be reviewing this feedback", the operator's words ("may":
+the teacher is not bound to). The Teacher Dashboard shows HELD FOR YOUR
+REVIEW and the overnight email counts them. Nothing releases a held result
+but the teacher (`releaseHeldFeedback()`, after reading or editing it in
+FlowInput); one whose student resubmitted since is superseded, never
+delivered over the newer feedback.

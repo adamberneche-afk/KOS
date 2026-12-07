@@ -1081,16 +1081,9 @@ function harvestFlowInputResults() {
     const adminSs = SpreadsheetApp.openById(cfg.adminSsId);
     const stagingSheet = adminSs.getSheetByName(cfg.tabs.stagingPipeline);
 
-    // writeCompetencyEvidenceFromFlow2_ (15c_Flow2DirectEvaluationService.js)
-    // logs and no-ops if this tab doesn't exist yet rather than creating
-    // it — correct for that file's own DIRECT_GEMINI dev/test bridge
-    // (never the sole intended writer), but this harvest path IS the
-    // real, sole writer once Flow 2 runs this way. Self-heal here, same
-    // "create the tab if missing" convention every other long-lived tab
-    // in this system already follows (e.g. _ensureTurnInReviewColumns_,
-    // createSCRTabs_). The 9-column header is left to
-    // writeCompetencyEvidenceFromFlow2_'s own first real write, which
-    // already seeds it when the tab is empty.
+    // The evidence tab, made here: writeCompetencyEvidenceFromFlow2_ (15c)
+    // no-ops without it, and this harvest is its sole writer. Its first
+    // real write seeds the header.
     const evidenceTabName = TABS.competencyEvidence;
     if (!ledgerSs.getSheetByName(evidenceTabName)) {
       ledgerSs.insertSheet(evidenceTabName);
@@ -1109,9 +1102,13 @@ function harvestFlowInputResults() {
     let studioRows = null; // StudioConfig (39b), read once if a row is harvested
     const workTypes = {}; // fileId -> work type, from the Ledger, read once if needed
     let heldTwice = 0; // answers for submissions already delivered (not after a restart)
+    // 7.2's hold (39g): under the consistency threshold, new results wait for the teacher.
+    const hold = flow2HoldActive_(ledgerSs);
+    let held = 0;
 
     for (let i = 1; i < fiData.length; i++) {
-      if (String(fiData[i][FI.READY_STATUS]).trim() !== "EVALUATED") continue;
+      const ready = String(fiData[i][FI.READY_STATUS]).trim(); // RELEASED: a held result the teacher let go (39g)
+      if (ready !== "EVALUATED" && ready !== "RELEASED") continue;
       if (_fiIsProbeRow_(fiData[i])) continue; // 39b and 39e read them
 
       const rowNum = i + 1;
@@ -1200,6 +1197,7 @@ function harvestFlowInputResults() {
         }
         continue;
       }
+      if (hold && ready === "EVALUATED") { flow2HoldRow_(fiSheet, rowNum, fiData[i], stagingSheet, feedbackDocId); held++; continue; }
 
       try {
         // _parseFlow2Response_ — 15c_Flow2DirectEvaluationService.js,
@@ -1292,6 +1290,7 @@ function harvestFlowInputResults() {
       SpreadsheetApp.flush();
       Logger.log("[FlowInputBuilder] Harvested " + harvested + " row(s).");
     }
+    if (held) Logger.log("[FlowInputBuilder] Held for the teacher's review (39g): " + held + " result(s).");
     if (heldTwice) {
       // Many at once means something re-ran Flow 2 over delivered rows:
       // the overnight email says so (34c reads FI_HELD_TWICE_PROP).

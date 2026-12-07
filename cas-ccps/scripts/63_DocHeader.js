@@ -24,6 +24,7 @@ const DOC_FEEDBACK_STATES  = {
   // The dashboards' words (2026-10-22): Waiting for feedback, Passed,
   // Revise then submit again.
   CHECKING:      { text: "submitted {when}, waiting for feedback.", color: DOC_HEADER_GREY, bold: false },
+  HELD:          { text: "checked {when}. Your teacher may be reviewing this feedback.", color: DOC_HEADER_GREY, bold: false }, // 39g
   PASSED:        { text: "✅ Passed ({when}). See {where}.", color: "#184A34", bold: true },
   REVISE:        { text: "✏️ Revise, then submit again ({when}). Read {where} first.",
                    color: "#7A460E", bold: true },

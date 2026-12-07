@@ -669,7 +669,7 @@ function isSchoolDay_(ymd) {
 // never wraps beside the title.
 function resolveStudentPill_(status, pipeline, lastResult) {
   if (pipeline === "IN_PROCESS") return "Being checked";
-  if (pipeline === "QUEUED" || pipeline === "PENDING_INFERENCE") return "Waiting for feedback";
+  if (pipeline === "QUEUED" || pipeline === "PENDING_INFERENCE" || pipeline === "HELD") return "Waiting for feedback";
   switch (status) {
     case "ACTIVE":              return "Not started";
     case "PENDING": case "STAGED": return "Waiting for feedback";

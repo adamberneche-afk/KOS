@@ -2088,6 +2088,7 @@ function resolveStudentStatus_(status, pipeline, feedbackInComments, lastResult)
   // In line for its evaluation (submitted, not yet taken up): see
   // _dashData_'s queuedFiles.
   if (pipeline === "QUEUED" || pipeline === "PENDING_INFERENCE") return "Waiting for feedback…";
+  if (pipeline === "HELD") return "Waiting for feedback — your teacher may be reviewing this feedback"; // 7.2's hold (39g)
   switch (status) {
     case "ACTIVE":              return "Not started yet";
     case "PENDING": case "STAGED": return "Waiting for feedback…";
@@ -2141,7 +2142,7 @@ function resolveStudentClass_(status, pipeline, lastResult) {
   // color) — the distinction is carried by displayStatus's text, not a
   // separate color, since it's still fundamentally "in progress" to a
   // student with no action to take.
-  if (pipeline === "IN_PROCESS" || pipeline === "QUEUED" || pipeline === "PENDING_INFERENCE") return "IN_PROGRESS";
+  if (pipeline === "IN_PROCESS" || pipeline === "QUEUED" || pipeline === "PENDING_INFERENCE" || pipeline === "HELD") return "IN_PROGRESS";
   switch (status) {
     case "ACTIVE":              return "NOT_STARTED";
     case "PENDING": case "STAGED": return "IN_PROGRESS";
