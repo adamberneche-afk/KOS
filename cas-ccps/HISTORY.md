@@ -3156,3 +3156,13 @@ REVIEW and the overnight email counts them. Nothing releases a held result
 but the teacher (`releaseHeldFeedback()`, after reading or editing it in
 FlowInput); one whose student resubmitted since is superseded, never
 delivered over the newer feedback.
+
+## The name says what it is for (2026-12-07)
+
+"Agency" can read as "AI agent", so the operator kept the Classroom Agency
+System with its definition at first use: "an AI system built to protect
+student and teacher agency". The vocabulary's family, teacher and district
+definitions, the README, the teacher guide and the Teacher Dashboard's Terms
+carry it. Students are told about the "AI feedback helper", not the name, in
+their guide and their Terms panel. The tagline, "Automate the machine.
+Protect the human moments.", is recorded in the vocabulary's rules.

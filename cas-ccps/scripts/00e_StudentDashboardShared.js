@@ -30,6 +30,7 @@ function studentContextDocFor_(ss, cfg, email) {
 
 // What each dashboard's Terms panel explains: [word on screen, meaning].
 const CAS_STUDENT_TERMS = [
+  ["AI feedback helper", "The AI in this class. It reads your work and leaves feedback on your document. Your teacher decides your scores and ratings."],
   ["Competencies done", "Competencies in your course that your teacher has rated you able to do with limited supervision or better (1 to 3 on the state's 5-point scale), out of every competency in the course."],
   ["Competency rating", "Your teacher's rating of a competency on Virginia's 1 to 5 scale, where 1 is the highest: 1 Can teach others, 2 Without supervision, 3 Limited supervision, 4 With supervision, 5 Cannot perform. “Not rated yet” until your teacher decides."],
   ["Evidence", "What a checked piece of your work showed for a competency: Shown, Partly shown or Not shown yet. Each assignment counts once, at its best result, so an early draft doesn't count against you."],

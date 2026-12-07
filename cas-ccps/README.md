@@ -1,6 +1,6 @@
 # CAS — Classroom Agency System
 
-A district-deployed (`ccpsnet.net` / CCPS), FERPA-scoped, student-facing
+An AI system built to protect student and teacher agency. A district-deployed (`ccpsnet.net` / CCPS), FERPA-scoped, student-facing
 Google Apps Script platform for a Sports/Entertainment/Event Marketing
 course pair (course codes **8175** and **8177**). Built on the same
 no-external-API-keys, Gemini-native pattern used elsewhere in this repo's

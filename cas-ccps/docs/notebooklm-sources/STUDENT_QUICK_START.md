@@ -4,7 +4,7 @@
 
 Notebook source: STUDENT_QUICK_START.
 
-Write in your document. Press Submit for Feedback. Answer one question about your feedback. Paste your turn-in code into Canvas. Here's how each step works.
+Write in your document. Press Submit for Feedback. Answer one question about your feedback. Paste your turn-in code into Canvas. Here's how each step works. Your class uses an AI feedback helper: it reads your work and leaves feedback on your document. Your teacher decides your scores and ratings.
 
 📄 Open the assignment ✍️ Write under the grey line 📊 Submit for Feedback 💬 Answer the question about your feedback ✅ Paste your turn-in code into Canvas
 

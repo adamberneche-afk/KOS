@@ -11,14 +11,14 @@
  },
  "structure": {
   "ai": "The general technology.",
-  "cas": "The Classroom Agency System: the specific AI system used in this class. It is a system, not just a model: the code that runs the workflow, the Gemini step, and the teachers who decide. It also has parts that are not AI (the Teacher Dashboard, the Ledger, reports).",
+  "cas": "The Classroom Agency System: an AI system built to protect student and teacher agency, the specific one used in this class. It is a system, not just a model: the code that runs the workflow, the Gemini step, and the teachers who decide. It also has parts that are not AI (the Teacher Dashboard, the Ledger, reports).",
   "gemini": "The Google model CAS uses for one step. Named in documentation, not on student screens."
  },
  "definitions": {
   "student": "CAS is the AI feedback helper in this class. It reads your work and leaves feedback on your Doc. Your teacher decides your scores and ratings.",
-  "family": "CAS is a classroom system that uses AI, inside the school's Google accounts, to give students feedback and to suggest scores to the teacher. Teachers make every grade and rating decision.",
-  "teacher": "CAS is the AI system that drafts feedback, finds evidence for competencies, and suggests scores and ratings. You review and decide.",
-  "district": "CAS is an AI system, built on Google Workspace and Workspace Studio, that gives formative feedback and suggests competency ratings; every score and rating is decided by a teacher. Google's services process student work inside the district's accounts."
+  "family": "CAS, the Classroom Agency System, is an AI system built to protect student and teacher agency. It uses AI, inside the school's Google accounts, to give students feedback and to suggest scores to the teacher. Teachers make every grade and rating decision.",
+  "teacher": "CAS, the Classroom Agency System, is an AI system built to protect student and teacher agency. It drafts feedback, finds evidence for competencies, and suggests scores and ratings. You review and decide.",
+  "district": "CAS, the Classroom Agency System, is an AI system built to protect student and teacher agency, built on Google Workspace and Workspace Studio. It gives formative feedback and suggests competency ratings; every score and rating is decided by a teacher. Google's services process student work inside the district's accounts."
  },
  "terms": [
   {
@@ -113,7 +113,8 @@
   }
  ],
  "rules": [
-  "Say it once: define CAS at first use on each surface, then use CAS.",
+  "Say it once: define CAS at first use on each surface, then use CAS. For families, teachers and the district the definition names the Classroom Agency System and says what it is for (\"an AI system built to protect student and teacher agency\"), since Agency can read as AI agent (decided 2026-12-07). Students are told about the AI feedback helper, not the name.",
+  "The tagline (decided 2026-12-07): Automate the machine. Protect the human moments.",
   "Name the actor: CAS suggests, your teacher decides. Never a sentence where CAS grades, passes, approves or verifies a score or rating.",
   "Label AI output where it is read (see labels).",
   "Do not personify: CAS has no chat, no name beyond CAS, and no I.",

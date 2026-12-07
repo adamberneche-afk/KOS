@@ -22,6 +22,15 @@ test('there is a definition for each audience, and each says AI and CAS', () => 
   }
 });
 
+test('the name: families, teachers and the district get its definition; students get the AI feedback helper (12-07)', () => {
+  for (const who of ['family', 'teacher', 'district']) {
+    assert.match(v.definitions[who], /Classroom Agency System, is an AI system built to protect student and teacher agency/, who);
+  }
+  assert.match(v.definitions.student, /AI feedback helper/);
+  assert.doesNotMatch(v.definitions.student, /Agency/, 'students are not asked to parse the name');
+  assert.match(v.structure.cas, /an AI system built to protect student and teacher agency/);
+});
+
 test('students, families and teachers are told the teacher decides', () => {
   for (const who of ['student', 'family', 'teacher']) assert.match(v.definitions[who], /decid|decision/i, who);
 });

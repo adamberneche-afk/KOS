@@ -83,6 +83,7 @@ function scrAppendRetryDecision_(decisionLogSheet, decisionId, studentEmail, com
 }
 
 const CAS_TEACHER_TERMS = [
+  ["CAS", "The Classroom Agency System: an AI system built to protect student and teacher agency. It drafts feedback, finds evidence and suggests scores and ratings; you review and decide."],
   ["Competencies done", "For each course, the competencies you have rated 1 to 3 (limited supervision or better) in Competency ratings, out of every competency in the course (the CompetencyRegistry tab). Only your own confirmed ratings count."],
   ["Check", "One AI evaluation of a submission against the assignment’s criteria (Flow 2). A student can be checked many times."],
   ["Feedback checker", "The AI step that checks a submission and writes its feedback (Flow 2 in Studio). Its light on the waiting strip turns red when it has work and hasn’t answered for a while."],
