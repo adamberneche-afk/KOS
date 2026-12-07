@@ -199,7 +199,6 @@ run in a project, says where each value came from. `CENTRAL_LEDGER_SS_ID` is the
 | Key | Read | Default at the read | Written by code | Read in |
 |---|---|---|---|---|
 | `ARCHIVE_CONFIG_ID` | direct | — | no | 54_StudentAssignments.js |
-| `CAS_ALERT_NTFY_TOPIC` | via the constant MC_TOPIC_KEY | — | 86_MorningCheck.js | 86_MorningCheck.js |
 | `CAS_CANARY_TEST_MATRIX_SS_ID` | direct | — | no | 35_FlowPreflightAndCanary.js |
 | `CAS_CHAT_WEBHOOK_URL` | direct, via _pfCheckScriptProperty_() | — | no | 34_QueueWatchdog.js, 35_FlowPreflightAndCanary.js |
 | `CAS_OVERNIGHT_ARCHIVED` | via the constant ON_ARCHIVE_STATE_KEY | "null" | 34c_OvernightHealth.js | 34c_OvernightHealth.js |

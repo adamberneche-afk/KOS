@@ -135,7 +135,7 @@ shares each project's global scope.
 | `84_ClassMap.js` | teacher-dashboard |  | The class map (D12, Thread A): per course, each student against each competency with evidence this school year, from CompetencyEvidence. |
 | `85_HomeLanguage.js` | teacher-dashboard |  | A student's home language on their page, and a machine-translated copy of this week's parent report in it, behind a switch. |
 | `86_MorningCheck.js` | central-ledger |  | The last chance before class. |
-| `86b_AfternoonNotice.js` | central-ledger |  | The day's scheduled notice: Flow 2's checks, today's warm-ups, the Ledger's trigger time and any open system problem, in one push and one email. |
+| `86b_AfternoonNotice.js` | central-ledger |  | The day's scheduled notice: Flow 2's checks, today's warm-ups, the Ledger's trigger time and any open system problem, in one email. |
 | `87_ConfigTabReport.js` | central-ledger |  | Names each row of the Ledger's _CONFIG tab that no code reads, so a typo or an unsupported key is said instead of silently doing nothing. |
 | `88_ConfigChangeLog.js` | central-ledger |  | A record of every change to CAS's configuration: what changed, when it was seen, and who made it when that is known. |
 | `88b_ConfigAuditKeysData.js` | central-ledger | `build-config-audit-keys.js` | The Script Properties a person sets in the Central Ledger, which the config change log watches. |

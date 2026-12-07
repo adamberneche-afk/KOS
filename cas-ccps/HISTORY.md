@@ -3205,3 +3205,13 @@ Ledger rows made before keep their all-caps names; `lessonNameReadable_`
 (00) and the Student Dashboard's `titleCase` now show those in the same
 Title Case instead of sentence case. Canvas matching was already
 case-blind.
+
+## The scheduled notices move off ntfy to Google (2026-12-07)
+
+The last step of "making retired claims true" (12-06): the morning and
+afternoon notices (86, 86b) are now one email each to the teacher (the admin
+address when set), and nothing from them leaves Google. `casAlertPush_`,
+`makeCasAlertTopic()` and `sendCasAlertTest()` are deleted with the
+`CAS_ALERT_NTFY_TOPIC` property they used. ntfy stays for one thing only:
+the Family Mail Sentinel's safety push (60), a student who may be in
+danger, which is the one send outside the domain.

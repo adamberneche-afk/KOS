@@ -2,9 +2,9 @@
 // The morning check (86_MorningCheck.js, 6:15 a.m. on school days): today's
 // agenda made when the 9 p.m. rollout didn't make it, every warm-up for today
 // still waiting on Studio given the teacher's anchor (recorded so 34c counts
-// it), and every school day one scheduled notice at normal priority (ntfy
-// and email): what it did, or all clear, and the overnight count. Never an
-// urgent push: that channel is a student's safety only. Counts and dates only.
+// it), and every school day one scheduled notice by email: what it did, or
+// all clear, and the overnight count. Never a push: ntfy is a student's
+// safety only (60). Counts and dates only.
 // The whole Central Ledger project is loaded, as the trigger runs it.
 
 const test = require('node:test');
@@ -21,7 +21,7 @@ const ANCHOR = 'How does a team make money?';
 function setup() {
   const pushes = [];
   const env = loadGasFiles(FILES, ['runMorningCheck', 'morningCheck_', 'morningCheckAlert_', '_mcWarmUps_', 'getConfig_',
-    'makeCasAlertTopic', 'installMorningCheckTrigger', 'WQ_BASE_WIDTH', 'WFB_FLOW3_HEADERS'], {
+    'installMorningCheckTrigger', 'WQ_BASE_WIDTH', 'WFB_FLOW3_HEADERS'], {
     UrlFetchApp: {
       fetch(url, opts) {
         pushes.push({ url, payload: opts.payload, title: opts.headers.Title, priority: opts.headers.Priority });
@@ -97,27 +97,21 @@ test('a quiet morning has no lines; a missing agenda is made and said; one that 
   assert.match(fx.exported.morningCheck_(now).lines[0], /couldn't be made \(No lesson L09\.\)\. Make it from 📅 Lessons/);
 });
 
-test('the notice: one push to the topic at normal priority and the same text by email; with no topic, the email says why', () => {
+test('the notice: one email, no push; with no address it says so and sends nothing', () => {
   const fx = setup();
   const result = { day: '2026-11-30', lines: ['Today\'s agenda was missing: made it.',
     '40 warm-ups had no answer from Studio: your anchor question went out.'] };
-  assert.equal(fx.exported.morningCheckAlert_(result, 'Overnight check: all clear.').ok, false);
+  assert.equal(fx.exported.morningCheckAlert_(result, 'Overnight check: all clear.').ok, true);
   const sent = fx.sandbox.MailApp.__sent;
   assert.equal(sent.length, 1);
   assert.equal(sent[0].to, 'teacher@ccpsnet.net');
-  assert.match(sent[0].body, /^Mon 11-30: Today's agenda was missing: made it\. 40 warm-ups.* Overnight check: all clear\./);
-  assert.match(sent[0].body, /Run makeCasAlertTopic\(\) for pushes/);
+  assert.match(sent[0].subject, /^\[CAS\] CAS morning notice — Mon 11-30$/);
+  assert.match(sent[0].body, /^Mon 11-30: Today's agenda was missing: made it\. 40 warm-ups.* Overnight check: all clear\.$/);
+  assert.equal(fx.pushes.length, 0, 'nothing leaves Google');
 
-  const topic = fx.exported.makeCasAlertTopic();
-  assert.match(topic, /^kos-cas-[0-9a-f]{20}$/, 'a random name: ntfy topics are public');
-  assert.equal(fx.exported.makeCasAlertTopic(), topic, 'never replaced');
-  assert.equal(fx.exported.morningCheckAlert_(result, '').ok, true);
-  assert.equal(fx.pushes.length, 1);
-  assert.equal(fx.pushes[0].url, 'https://ntfy.sh/' + topic);
-  assert.match(fx.pushes[0].payload, /^Mon 11-30: Today's agenda was missing/);
-  assert.equal(fx.pushes[0].priority, 'default', 'scheduled, never urgent');
-  assert.equal(sent.length, 2, 'the email copy goes too');
-  assert.doesNotMatch(sent[1].body, /didn't go/);
+  fx.sandbox.PropertiesService.getScriptProperties().deleteProperty('TEACHER_EMAIL');
+  assert.deepEqual(JSON.parse(JSON.stringify(fx.exported.morningCheckAlert_(result, ''))), { ok: false, error: 'no recipient' });
+  assert.equal(sent.length, 1);
 });
 
 test('the trigger installs once, at about 6:15', () => {

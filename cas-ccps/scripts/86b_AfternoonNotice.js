@@ -3,14 +3,13 @@
 // BOUND TO: Central Ledger spreadsheet (cas-ccps:central-ledger)
 // TRIGGERS: runAfternoonNotice, daily at about 3:45 p.m. (installAfternoonNoticeTrigger()); nothing on a day that isn't a school day.
 //
-// PURPOSE: The day's scheduled notice: Flow 2's checks, today's warm-ups, the Ledger's trigger time and any open system problem, in one push and one email.
+// PURPOSE: The day's scheduled notice: Flow 2's checks, today's warm-ups, the Ledger's trigger time and any open system problem, in one email.
 //
 // The second of the two scheduled notices (the first is 86's morning
 // check). A problem with the system waits for one of them and never
 // interrupts (the operator, 12-06): the loud channel is for a student who
-// may be in danger only (60's safety push, its own topic). Sent through 86's
-// casNotice_: ntfy at normal priority on the CAS topic, and the same text by
-// email.
+// may be in danger only (60's safety push). Sent through 86's casNotice_:
+// one email to the teacher.
 //
 // DATA BOUNDARY: counts only: no student, course name, queue ID or file.
 // =============================================================================
