@@ -3117,3 +3117,12 @@ goal is set per term in the Warm-up points panel and kept in the Ledger's
 keeps the teacher's latest earlier goal, else 100). The panel adds a Grade
 column, the student sees their grade out of the goal, and the term report
 prints it. Points past the goal count for nothing beyond the extra credit.
+
+## Passed or Revise is formative (2026-12-07)
+
+D27's second half. The high-stakes statement found that a Passed or Revise
+result read as final. The result line in the feedback (doc and comment), the
+dashboard's glossary for Passed ✓ and Revise, and the student guide now say
+it is formative feedback that the teacher can review. The guide also says
+warm-ups are practice, counted up to the teacher's goal. The operator
+confirmed the goal's reading the same day: only extra credit counts past it.

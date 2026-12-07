@@ -83,7 +83,7 @@ Open your document and click **Comments** (top right). Each comment starts with 
 >
 > Feedback, Oct 22, 10:41 AM
 >
-> Result: ✅ Passed. Your work meets the standard.
+> Result: ✅ Passed. Your work meets the standard. Formative feedback: your teacher can review this.
 >
 > **Overall assessment**
 >
@@ -101,7 +101,7 @@ If your work needs more, the result line is different, and there's a list of wha
 
 > **Example comment: revise**
 >
-> Result: ✏️ Revise, then submit again.
+> Result: ✏️ Revise, then submit again. Formative feedback: your teacher can review this.
 >
 > **Required revisions**
 >
@@ -120,7 +120,7 @@ If your work needs more, the result line is different, and there's a list of wha
 A warm-up is a short question at the start of class. You answer it on your dashboard, in the **Warm-ups** card at the top.
 
 1. **Type your answer and press Save answer**: Find **Today's warm-up**. Type in the box, then press **Save answer**. You can change it until the end of the day: the button then says **Update answer**.
-2. **Read your score and feedback**: Warm-ups are checked overnight. Next time, **Last warm-up** shows your score out of 10 (Length, Grammar and Engagement) and your feedback. Length is about word count: 30 words or more gets the full length points.
+2. **Read your score and feedback**: Warm-ups are checked overnight. Next time, **Last warm-up** shows your score out of 10 (Length, Grammar and Engagement) and your feedback. Length is about word count: 30 words or more gets the full length points. Warm-ups are practice. Your points count up to your teacher's goal for the marking period, so you don't have to answer every one, and extra credit adds on top. The **✏️ Warm-ups** tab shows your points out of the goal.
 3. **Earn extra credit**: Under the feedback, reply to it in **at least 10 words** by the date shown (the end of your next class day), and press **Save reply**. Replies are checked overnight. Once it counts, you'll see “✓ Extra credit earned” and “+1 extra credit”.
 4. **Missed a warm-up?**: If you didn't answer last class's warm-up, **Last warm-up** shows it with a box until the end of your next class day. A late answer is scored, but you don't get feedback on it or a chance at extra credit.
 
@@ -241,8 +241,8 @@ The same list as **❓ What do these mean?** on your dashboard.
 - **Not started**: You haven’t submitted this one yet. Open your document, write under “Your response”, then press Submit for Feedback.
 - **Waiting for feedback**: Your work is in line to be checked. Nothing to do yet; check back in a few minutes.
 - **Being checked**: Your work is being read right now.
-- **Passed ✓**: Your work meets the standard for this assignment. You can still improve it and submit again.
-- **Revise**: Read the feedback, change your work, then press Submit for Feedback again.
+- **Passed ✓**: Your work meets the standard for this assignment. You can still improve it and submit again. This is formative feedback: your teacher can review it.
+- **Revise**: Read the feedback, change your work, then press Submit for Feedback again. This is formative feedback: your teacher can review it.
 - **Not yet**: The part of the assignment your last check didn’t find in your work yet. Start your revision there.
 - **Turned in**: Your teacher is reviewing your work. Nothing to do yet.
 - **Done ✓**: Your teacher confirmed this assignment.
