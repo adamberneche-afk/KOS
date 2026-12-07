@@ -2422,15 +2422,15 @@ function _tdLessonList_(lessonCtx, students) {
 function resolveDisplay_(ledger, pipeline) {
   if (pipeline === "IN_PROCESS")        return "EVALUATING NOW";
   if (pipeline === "PENDING_INFERENCE") return "QUEUED";
+  if (pipeline === "HELD")              return "HELD FOR YOUR REVIEW"; // 7.2's hold (39g): releaseHeldFeedback()
   switch (ledger) {
     case "ACTIVE":    return "NOT STARTED";
     // Made ahead by the nightly rollout (58); shared the night before.
     case "SCHEDULED": return "SCHEDULED";
     case "STAGED":    return "QUEUED";
     case "COMPLETE":  return "EVALUATED";
-    // NEW (Say/Do Ledger cas-ccps finding #1): a genuine-complete submission
-    // no longer lands directly on COMPLIANT — it stops here first, awaiting
-    // the teacher's own confirm/override.
+    // A genuine-complete submission stops here for the teacher's own
+    // confirm or override before COMPLIANT (Say/Do Ledger finding #1).
     case "PENDING_TEACHER_REVIEW": return "PENDING REVIEW";
     case "COMPLIANT": return "COMPLIANT ✓";
     default:          return ledger.startsWith("ERROR") ? "FLAGGED ⚠" : (ledger || "UNKNOWN");
@@ -2464,7 +2464,7 @@ function resolveClass_(display) {
   if (display === "QUEUED")         return "queued";
   if (display === "EVALUATED")      return "evaluated";
   if (display === "NOT STARTED")    return "not-started";
-  if (display === "PENDING REVIEW") return "pending-review";
+  if (display === "PENDING REVIEW" || display === "HELD FOR YOUR REVIEW") return "pending-review";
   if (display.includes("FLAGGED"))  return "flagged";
   return "unknown";
 }

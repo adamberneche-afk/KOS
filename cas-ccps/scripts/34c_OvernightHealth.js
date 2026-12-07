@@ -447,13 +447,14 @@ function _onFlow2Duplicates_(ss, now) {
   }
 }
 
-// The drift probe's warning (39b's flow2DriftLine_) and the consistency
-// test's (39e's flow2ConsistencyLine_). { problems, unreadable }.
+// The drift probe's warning (39b's flow2DriftLine_), the consistency
+// test's (39e's flow2ConsistencyLine_) and the feedback 7.2's hold keeps for
+// the teacher (39g's heldFeedbackLine_). { problems, unreadable }.
 function _onFlow2Drift_(ss, now) {
   try {
     const s = ss || SpreadsheetApp.openById(getConfig_().ledgerSsId);
     const line = [flow2DriftLine_(s, now), flow2ConsistencyLine_(s)].filter(String).join(" ");
-    return { problems: line ? [line] : [], unreadable: false };
+    return { problems: [line, heldFeedbackLine_(s)].filter(String), unreadable: false };
   } catch (e) {
     return { problems: ["Flow 2 drift probe: unavailable (" + e.message + ")"], unreadable: true };
   }

@@ -9,7 +9,7 @@ const path = require('path');
 const { loadGasFiles } = require('../harness/gas-sandbox');
 
 const S = (f) => path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', f);
-const FILES = ['00_SharedConfig.js', '00c_CentralLedgerShared.js', '00d_TeacherDashboardShared.js', '00e_StudentDashboardShared.js', '03_QueueBridge.js', '34_QueueWatchdog.js', '32_CompetencyRubricImporter.js', '37_FlowInputBuilder.js',
+const FILES = ['00_SharedConfig.js', '00c_CentralLedgerShared.js', '00d_TeacherDashboardShared.js', '00e_StudentDashboardShared.js', '03_QueueBridge.js', '34_QueueWatchdog.js', '32_CompetencyRubricImporter.js', '37_FlowInputBuilder.js', '39e_ConsistencyProbe.js', '39g_HeldFeedback.js',
   '41_WarmUpFlowBridge.js', '71_TurnInCodes.js', '72_TurnInCheckFlow.js', '64_LedgerCycle.js', '69_EvaluationHealth.js', '69b_FlowMeasures.js', '69c_DraftsPerStudent.js'].map(S);
 const DAY = (m, d, h) => new Date(2026, m - 1, d, h || 10, 0, 0);
 

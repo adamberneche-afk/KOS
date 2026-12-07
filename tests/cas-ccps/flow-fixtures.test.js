@@ -30,7 +30,7 @@ const S = (f) => path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', f);
 const FILES = [
   S('00_SharedConfig.js'), S('00f_SystemTextScreen.js'), S('00c_CentralLedgerShared.js'), S('00d_TeacherDashboardShared.js'), S('00e_StudentDashboardShared.js'), S('63_DocHeader.js'), S('22_LessonContextHandler.js'), S('23_StudentProfileManager.js'),
   S('24_WarmUpBridge.js'),
-  S('25_WarmUpWriter.js'), S('32_CompetencyRubricImporter.js'), S('37_FlowInputBuilder.js'), S('43_DeployVersionMarker_CentralLedger.js'), S('68_LessonParts.js'), S('39_FlowFixtures.js'),
+  S('25_WarmUpWriter.js'), S('32_CompetencyRubricImporter.js'), S('37_FlowInputBuilder.js'), S('39e_ConsistencyProbe.js'), S('39g_HeldFeedback.js'), S('43_DeployVersionMarker_CentralLedger.js'), S('68_LessonParts.js'), S('39_FlowFixtures.js'),
   S('55b_LessonAssignmentData.js'), S('41_WarmUpFlowBridge.js'), S('41c_WarmUpReadingLevel.js'),
   // 15b holds FLOW_2_SYSTEM_PROMPT and 40 holds substituteFlowPrompt_. Both
   // are bound to cas-ccps:central-ledger alongside everything above, so they

@@ -36,16 +36,19 @@ const BUILDER_PATH = path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', '37
 const PARTS_PATH = path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', '68_LessonParts.js');
 const ASSIGNMENTS_PATH = path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', '54_StudentAssignments.js');
 const PROMPTS_PATH = path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', '40_FlowPrompts.js');
+const CONSISTENCY_PATH = path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', '39e_ConsistencyProbe.js');
+const HELD_PATH = path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', '39g_HeldFeedback.js');
 
 function load(extraGlobals) {
   return loadGasFiles(
     [SHARED_CONFIG_PATH, ...SHARED_CONFIG_PATH_PARTS, path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', '32_CompetencyRubricImporter.js'), DOC_HEADER_PATH, QUEUE_BRIDGE_PATH, TURNIN_GATE_PATH, FLOW2_PROMPT_PATH, SERVICE_PATH, BUILDER_PATH, PARTS_PATH, PROMPTS_PATH,
-      ASSIGNMENTS_PATH],
+      ASSIGNMENTS_PATH, CONSISTENCY_PATH, HELD_PATH],
     [
       'buildFlowInputRows', 'harvestFlowInputResults', 'FI', 'FI_HEADERS', 'TABS',
       'STG_STATUS', 'STG_STUDENT_FILE_ID', 'STG_CONFIG_ID', 'STG_TEACHER_EMAIL',
       'LEDGER', '_fiCheckPlausibility_', '_fiDistinguishingWords_', 'recordStudentAssignment_',
       '_fiInsertEvaluation_', 'responseZoneBounds_', 'flow2HeldTwiceLine_',
+      'releaseHeldRows_', 'heldFeedbackLine_', 'heldFeedbackRows_', 'CP_HEADERS',
     ],
     extraGlobals,
   );
@@ -444,12 +447,24 @@ function harvestOneEvaluation(geminiOutput, opts = {}) {
   ledgerSs.getSheetByName('MatrixRegistry').appendRow(['Ms. Smith', 'teacher@example.com', 'matrix-ss-1', new Date()]);
   setUpTeacherMatrix(sandbox, 'matrix-ss-1').getSheetByName('TeacherMatrix').appendRow(
     teacherMatrixRow({ configId: configId, c1: 'COMP-1', c2: 'COMP-2', c3: 'COMP-3', c4: 'COMP-4' }));
+  if (opts.hold) seedLowConsistency(ledgerSs, exported);
   exported.buildFlowInputRows();
   const fiSheet = ledgerSs.getSheetByName('FlowInput');
   fiSheet.getRange(2, exported.FI.GEMINI_FULL_OUTPUT + 1).setValue(geminiOutput);
   fiSheet.getRange(2, exported.FI.READY_STATUS + 1).setValue('EVALUATED');
   exported.harvestFlowInputResults();
   return { exported, sandbox, doc, body: doc.getBody(), text: doc.getBody().getText(), comments, ledgerSs };
+}
+
+// The consistency test (39e) at 70%: six re-grades of one case, 24
+// milestones compared, under the 80% threshold.
+function seedLowConsistency(ledgerSs, exported) {
+  const tab = ledgerSs.insertSheet('Flow2Consistency');
+  tab.appendRow(exported.CP_HEADERS);
+  for (let i = 0; i < 6; i++) {
+    tab.appendRow(['', '', '8175-L05/as-written', '8175-L05', 'as-written', 'ANSWERED', 'APPROVED',
+      i % 2 ? 'MET,MET,NOT_MET,NOT_MET' : 'MET,MET,MET,MET', 'model-a', 'p1', 'c1']);
+  }
 }
 
 const APPROVED_OUTPUT =
@@ -1190,4 +1205,44 @@ test('harvest: on a pass the revisions read "To make it stronger (optional)", in
   assert.match(r, /\nREQUIRED REVISIONS\n- Add one real example\./, 'a Revise keeps it');
   const doc = harvestOneEvaluation(passed).text;
   assert.match(doc, /3\. TO MAKE IT STRONGER \(optional\)\n- Add one real example\./, 'in the doc, its number kept');
+});
+
+// ── 7.2's hold (39g, decided 2026-12-07) ───────────────────────────────────
+
+test('the hold: under the consistency threshold a result waits for the teacher; nothing reaches the student', () => {
+  const { exported, doc, text, ledgerSs } = harvestOneEvaluation(APPROVED_OUTPUT, { hold: true, withHeader: true });
+  const fi = ledgerSs.getSheetByName('FlowInput');
+  const staging = () => ledgerSs.getSheetByName('STAGING_PIPELINE').getRange(2, exported.STG_STATUS + 1).getValue();
+  assert.equal(fi.getRange(2, exported.FI.READY_STATUS + 1).getValue(), 'HELD');
+  assert.equal(staging(), 'HELD', 'the lane is freed: the turnstile never times a held result out');
+  assert.doesNotMatch(text, /── EVALUATION/, 'no feedback in the doc');
+  assert.match(doc.getHeader().getText().trim(), /^Feedback: checked .*\. Your teacher may be reviewing this feedback\.$/);
+  const ledger = ledgerSs.getSheetByName('Ledger').getDataRange().getValues()[1];
+  assert.equal(ledger[exported.LEDGER.LAST_RESULT] || '', '', 'no result on the Ledger');
+  const evidence = ledgerSs.getSheetByName('CompetencyEvidence');
+  assert.ok(!evidence || evidence.getLastRow() <= 1, 'no evidence');
+  assert.equal(exported.heldFeedbackLine_(ledgerSs),
+    'Flow 2 feedback held for your review: 1. reviewHeldFeedback() lists them; releaseHeldFeedback() posts them');
+  // A second harvest still holds it: the system never releases it.
+  exported.harvestFlowInputResults();
+  assert.equal(fi.getRange(2, exported.FI.READY_STATUS + 1).getValue(), 'HELD');
+  // The teacher releases it: delivered at the next harvest, though the hold is still on.
+  assert.deepEqual(JSON.parse(JSON.stringify(exported.releaseHeldRows_(fi))), { released: 1, superseded: 0 });
+  exported.harvestFlowInputResults();
+  assert.equal(fi.getRange(2, exported.FI.READY_STATUS + 1).getValue(), 'HARVESTED');
+  assert.match(doc.getBody().getText(), /── EVALUATION/, 'the feedback is in the doc now');
+  assert.equal(staging(), 'COMPLETE');
+  assert.equal(exported.heldFeedbackLine_(ledgerSs), '');
+});
+
+test('the hold: off above the threshold; a held result the student resubmitted since is superseded, never delivered', () => {
+  assert.match(harvestOneEvaluation(APPROVED_OUTPUT).text, /── EVALUATION/, 'no test results: delivered as before');
+  const { exported, ledgerSs } = harvestOneEvaluation(APPROVED_OUTPUT, { hold: true });
+  const fi = ledgerSs.getSheetByName('FlowInput');
+  fi.appendRow(flowInputRow(exported, { studentFileId: fi.getRange(2, exported.FI.STUDENT_FILE_ID + 1).getValue(),
+    configId: fi.getRange(2, exported.FI.CONFIG_ID + 1).getValue(), readyStatus: 'READY' }));
+  assert.deepEqual(JSON.parse(JSON.stringify(exported.heldFeedbackRows_(fi))).map((h) => [h.rowNum, h.superseded]), [[2, true]]);
+  assert.equal(exported.heldFeedbackLine_(ledgerSs), '', 'a superseded result is not waiting for anyone');
+  assert.deepEqual(JSON.parse(JSON.stringify(exported.releaseHeldRows_(fi, [2]))), { released: 0, superseded: 1 });
+  assert.equal(fi.getRange(2, exported.FI.READY_STATUS + 1).getValue(), 'SUPERSEDED');
 });
