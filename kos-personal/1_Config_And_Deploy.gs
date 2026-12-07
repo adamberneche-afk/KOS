@@ -297,6 +297,7 @@ const CFG = {
     ONBOARDING_DAY:     'KOS_ONBOARDING_DAY',
     ONBOARDING_START:   'KOS_ONBOARDING_START',
     ONBOARDING_CLOSED:  'KOS_ONBOARDING_CLOSED', // date the operator closed it out (closeOutOnboarding)
+    ONBOARDING_ANNOUNCED: 'KOS_ONBOARDING_ANNOUNCED', // date the primer announced the close-out (once)
 
     // Google Chat incoming webhook (optional). Unset by default — every
     // caller of _sendChatAlert() in 5_Error_And_Utilities.gs degrades to

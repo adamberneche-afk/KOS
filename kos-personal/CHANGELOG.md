@@ -6,6 +6,16 @@ This file holds the current plan of record's era; `node tools/archive/search.js 
 searches the archived ones entry by entry.
 <!-- /archive:pointer -->
 
+### The onboarding close-out is marked once, then one line (2026-12-07)
+
+L18, 4A (the operator, 12-07). The primer used to drop the onboarding line
+once `closeOutOnboarding()` ran, so the close-out passed without a word. The
+first primer after it now says the 21 days are done, once
+(`KOS_ONBOARDING_ANNOUNCED` records it after the primer is written, so a
+failed run says it again the next day); every later primer, the session
+block and the RTP's start brief show "Onboarding: closed <date>". 4B, the
+day-21 readout carried forward as a context document, is designed next.
+
 ### The lifespan lab tests the RTP's own rules (2026-12-06)
 
 RULES mode tests plain writing rules; what matters for the RTP is whether

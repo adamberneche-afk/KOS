@@ -100,7 +100,7 @@ function geminiBriefBlocks_(primerBlocks, decisions, words, stampTime, lastSessi
   out.push({ kind: 'p', text: 'What start reports, copied from KOS_LATEST_PRIMER and KOS_OPEN_DECISIONS. Quote these lines as written.' });
   out.push({ kind: 'h2', text: '90-Day Vision' });
   after('90-Day Vision').forEach((b) => out.push({ kind: 'p', text: text(b) }));
-  const onboarding = find(/^Onboarding Day/);
+  const onboarding = find(/^Onboarding( Day|:)/);
   if (onboarding) out.push({ kind: 'p', text: text(onboarding) });
   const debt = find(/^Moral debt:/);
   out.push({ kind: 'p', text: debt ? text(debt) : 'Moral debt: unknown (not in the primer).' });

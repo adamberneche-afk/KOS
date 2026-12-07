@@ -38,6 +38,8 @@ test('the brief copies start\'s lines from the primer as written, between three 
   assert.equal(t[0], 'Check word (start): amber');
   assert.ok(t.includes('My students are ready.'), 'the vision, exactly');
   assert.ok(t.includes('Onboarding Day 21 of 21'));
+  const closed = texts(exported.geminiBriefBlocks_(primer(exported, 'Onboarding: closed 2026-12-08'), DECISIONS, ['amber', 'cedar', 'violet'], '2026-12-09 06:08'));
+  assert.ok(closed.includes('Onboarding: closed 2026-12-08'), 'the compact line after the close-out (L18)');
   assert.ok(t.includes('Moral debt: 0.0 (MUSE suggests alternatives at 3.0).'));
   assert.ok(t.includes(STREAK), 'Threshold B\'s streak, as written');
   assert.ok(t.includes('Vector State (Data Quality OK)'));

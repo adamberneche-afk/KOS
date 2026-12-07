@@ -175,9 +175,9 @@ test('_primerBlocks_: the Data Quality status rides on the Vector State heading 
   assert.deepEqual([ok[k].text, ok[k + 1].text], ['Vector State (Data Quality OK)', 'Data Quality: OK.']);
 });
 
-test('a closed-out onboarding leaves no onboarding line in the primer (L15)', () => {
+test('a closed-out onboarding is one compact line at the top of the primer (L18)', () => {
   const { exported } = load();
-  const blocks = exported._primerBlocks_('', 'vision', VECTOR_FULL, SHADOW_FULL, QUALITY);
-  assert.ok(!blocks.some((b) => /Onboarding/.test(String(b.text || ''))), 'no onboarding line');
-  assert.equal(blocks[0].kind, 'h2', 'the primer starts at the vision');
+  const blocks = exported._primerBlocks_('Onboarding: closed 2026-12-08', 'vision', VECTOR_FULL, SHADOW_FULL, QUALITY);
+  assert.deepEqual(blocks[0], { kind: 'p', text: 'Onboarding: closed 2026-12-08' });
+  assert.equal(blocks.filter((b) => /Onboarding/.test(String(b.text || ''))).length, 1);
 });

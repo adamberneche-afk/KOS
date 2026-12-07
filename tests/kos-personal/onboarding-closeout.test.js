@@ -14,11 +14,12 @@ const KP = path.join(__dirname, '..', '..', 'kos-personal');
 const FILES = [
   path.join(KP, '1_Config_And_Deploy.gs'),
   path.join(KP, '5_Error_And_Utilities.gs'),
+  path.join(KP, '36_OnboardingCloseOut.gs'),
 ];
 
 function load(props) {
   const loaded = loadGasFiles(FILES,
-    ['previewOnboardingCloseOut', 'closeOutOnboarding', '_onboardingStatusLine_', 'CFG']);
+    ['previewOnboardingCloseOut', 'closeOutOnboarding', '_onboardingStatusLine_', '_onboardingPrimerLine_', '_onboardingAnnounced_', 'CFG']);
   const { exported, sandbox } = loaded;
   const ss = sandbox.SpreadsheetApp.create(exported.CFG.INDEX_NAME);
   sandbox.SpreadsheetApp._registry.set(ss.getId(), ss);
@@ -57,7 +58,14 @@ test('the preview changes nothing; the close-out records the date and a tracker 
   assert.equal(rows[0][0], 21);
   assert.equal(rows[0][2], 'ONBOARDING_CLOSED');
   assert.match(rows[0][3], /started 2026-09-14/);
-  assert.equal(exported._onboardingStatusLine_(props), '', 'closed out: no onboarding line');
+  assert.equal(exported._onboardingStatusLine_(props), 'Onboarding: closed ' + closed, 'closed out: the compact line (L18)');
+  // The first primer after the close-out marks it once, then the compact line.
+  const first = exported._onboardingPrimerLine_(props);
+  assert.equal(first.announce, true);
+  assert.match(first.line, new RegExp('^Onboarding: closed ' + closed + '\\. All 21 days are done: the RTP has its baseline'));
+  exported._onboardingAnnounced_(props, '2026-12-08');
+  assert.deepEqual(JSON.parse(JSON.stringify(exported._onboardingPrimerLine_(props))),
+    { line: 'Onboarding: closed ' + closed, announce: false }, 'announced once');
 });
 
 test('a second close-out reports the existing date and writes nothing', () => {
