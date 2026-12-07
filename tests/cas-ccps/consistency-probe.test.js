@@ -128,14 +128,17 @@ test('the report: re-grade agreement per version, and each voice against the sam
     'Flow 2 consistency (p2, model-a): no case graded twice yet.']);
 });
 
-test('the overnight line waits on the operator\'s threshold and on enough milestones compared', () => {
+test('the overnight line: the threshold (80% unless set), and only once enough milestones are compared', () => {
   const t = load();
   const tab = t.ss.insertSheet('Flow2Consistency');
   tab.appendRow(t.x.CP_HEADERS);
   for (let i = 0; i < 6; i++) tab.appendRow(ROW('8175-L05/as-written', '', i % 2 ? 'MET,MET,NOT_MET,NOT_MET' : 'MET,MET,MET,MET'));
-  assert.equal(t.x.flow2ConsistencyLine_(t.ss), '', 'no threshold set: report only');
+  assert.match(t.x.flow2ConsistencyLine_(t.ss), /agreed on 70% of milestones \(p1, model-a\), under the 80% threshold/,
+    'unset: the operator\'s interim 80% (12-07)');
+  t.props.setProperty('CONSISTENCY_MIN_AGREEMENT', 'not a number');
+  assert.match(t.x.flow2ConsistencyLine_(t.ss), /under the 80% threshold/, 'a bad value keeps the 80%');
   t.props.setProperty('CONSISTENCY_MIN_AGREEMENT', '0.8');
-  assert.match(t.x.flow2ConsistencyLine_(t.ss), /agreed on 70% of milestones \(p1, model-a\), under the 80% set/);
+  assert.match(t.x.flow2ConsistencyLine_(t.ss), /agreed on 70% of milestones \(p1, model-a\), under the 80% threshold/);
   t.props.setProperty('CONSISTENCY_MIN_AGREEMENT', '0.6');
   assert.equal(t.x.flow2ConsistencyLine_(t.ss), '');
   // Fewer than CP_MIN_COMPARED milestones compared: no line, however low.

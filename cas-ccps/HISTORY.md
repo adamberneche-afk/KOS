@@ -3095,3 +3095,13 @@ recorded only as one number. Before cutting it, 64 now records its parts
 (the run slot, the project's trigger list, settings and state, the rest)
 and shows them in showSetupStatus() and reportEvaluationHealth(). The cut
 goes where a school day's numbers say the time is.
+
+## 7.2's threshold and pause, decided (2026-12-07)
+
+The operator chose: under the consistency threshold, new AI feedback waits
+for the teacher's review instead of posting, so the teacher stays the
+decider when Flow 2 is least reliable. 80% until two weeks of results are
+in, then revisited. `39e` now holds 80% as its default
+(`CP_DEFAULT_MIN_AGREEMENT`; `CONSISTENCY_MIN_AGREEMENT` replaces it) and
+gives the hold its test (`consistencyBelow_`). The hold itself is the next
+build.
