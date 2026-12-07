@@ -266,8 +266,53 @@ say so to the operator.
 
 - Nothing about a new trigger until its note is written: `npm test` fails on a
   handler without one (`node tools/runbook/build.js --check` names it).
-- The two-week-absence drill (what happens to students and the nightly work
-  on days 1, 3, 7 and 14) and a tabletop run of this runbook (6.5's finish).
+- A tabletop run of this runbook (6.5's finish: the operator's).
+
+## A two-week absence
+
+What happens if nobody acts, read from the code. The nightly work keeps
+running: every trigger runs under the owner's authorization, the Ledger
+cycle stays under Google's daily limit on quiet days, and nothing is
+archived or deleted beyond the windows named here. Most of what goes wrong
+is something that waits on the teacher.
+
+**Before leaving (an hour that prevents most of it):**
+- Date every lesson for the absence in LessonSchedule and clear any HOLD
+  (`58` rolls out only dated, unheld lessons, two days ahead).
+- With Module 2 on, enter LessonContext for each period and day: a day
+  without a row gets no warm-up (`24`).
+- Release held feedback (`reviewHeldFeedback()`, `releaseHeldFeedback()`,
+  `39g`), and say who looks at the hold while you're out: nothing releases
+  it automatically, even after agreement recovers.
+- Confirm the unit drafts waiting on you (`08`): a draft over 7 days old is
+  abandoned at the next Monday run.
+- Name who sees a family safety message: the push (`60`) goes to the
+  owner's phone only.
+
+**Day 1.** A day with no LessonContext has no warm-up. With the hold on,
+every new Flow 2 result is held and the student reads "Your teacher may be
+reviewing this feedback". Work a teacher must confirm shows "Turned in".
+A family safety message is pushed once to the owner's phone, and only
+within 24 hours of arriving.
+
+**Day 3.** Turn-in checks Studio didn't answer after three tries are
+CHECK_FAILED (the student can send the answer again; codes otherwise come
+only from the teacher's grant). SCR suggestions stay unconfirmed. A row the
+watchdog reset three times is terminal and the student sees "Check
+stopped". The overnight email and the two notices keep counting all this.
+
+**Day 7.** Unit drafts from before the absence are abandoned at the Monday
+run (`abandonStaleDrafts`). If the Sunday review wasn't written, Monday's
+mail says so.
+
+**Day 14.** Turn-in check rows older than 14 days are pruned. Students past
+the last dated lesson see nothing new. Family threads are still listed
+(their window is 30 days); weekly parent reports are prepared and wait to
+be sent. A break inside the absence pauses the school-day jobs.
+
+**Coming back, in order:** the overnight email and `showSetupStatus()`;
+held feedback; CHECK_FAILED turn-ins and "Turned in" work; family mail on
+WAITING ON YOU; unit drafts marked ABANDONED; SCR suggestions.
 
 ## Every trigger in the code
 
