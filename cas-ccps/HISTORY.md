@@ -3254,3 +3254,15 @@ can't see. 88d now counts any `WORK_TEMPLATE_…` key as in use, and lists
 the in-use settings a `_CONFIG` row would hold as well. The operator puts
 the two IDs back as `_CONFIG` rows (the Back Room's is one already), which
 also keeps them out of the Script Properties.
+
+## The pacing guide's cache moves to CacheService (2026-12-07)
+
+After the first clean-up the Ledger still had 62 Script Properties, 20 of
+them the pacing guide's cache (one per unit, plus an index). A cache
+doesn't belong there: 31 now keeps it in CacheService for six hours, one
+entry per unit and the index written last, and reads the sheet on a miss.
+CacheService's 100 KB limit per value also retires the warm-up anchor's
+truncation and its full-text re-read (`_getFullPacingField_`), which only a
+unit over Script Properties' 9 KB could reach. 88d counts the old
+`M2_PACING_UNIT_` keys and index as not in use, so
+`deleteUnusedScriptProperties()` removes them: about 42 left.

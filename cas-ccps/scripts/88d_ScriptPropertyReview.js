@@ -9,7 +9,7 @@
 // (LEDGER_PROPERTY_KEYS_IN_CODE, generated into 88b from the setup guide's
 // scanner, with every setting 00 resolves) or when it belongs to a family of
 // keys the code builds at run time (PR_FAMILIES). A family the code no longer
-// writes (PR_DEAD_FAMILIES: the old rubric cache) is not in use. Everything
+// writes (PR_DEAD_FAMILIES: the old rubric and pacing caches) is not in use. Everything
 // else is left from code that has since been removed.
 //
 // reviewScriptProperties() logs the counts and names the unused keys;
@@ -22,7 +22,6 @@
 // Keys the code builds at run time: [prefix or suffix, what they are].
 const PR_FAMILIES = [
   { prefix: "M2_SHADOW_NOTIFIED_", what: "the warm-up shadow digest's sent marks, one per student and unit (25)" },
-  { prefix: "M2_PACING_UNIT_", what: "the pacing guide cache, one per unit (31)" },
   { prefix: "COVERED_SO_FAR_DOC_ID_", what: "each course's Covered So Far doc (76)" },
   { prefix: "COVERED_SO_FAR_HASH_", what: "each course's Covered So Far content check (76)" },
   { suffix: "_LAST_RUN_ALERTED", what: "the nightly stages' late-run alerts (25)" },
@@ -31,6 +30,8 @@ const PR_FAMILIES = [
 // Families nothing writes any more: safe to delete.
 const PR_DEAD_FAMILIES = [
   { prefix: "M2_RUBRIC_", what: "the old rubric cache (its writer was removed; importCompetencyRubrics() also clears it)" },
+  { prefix: "M2_PACING_UNIT_", what: "the old pacing guide cache, one per unit (31 caches it in CacheService now)" },
+  { prefix: "M2_PACING_GUIDE_INDEX", what: "the old pacing guide cache's index" },
 ];
 
 function _prFamily_(key, list) {

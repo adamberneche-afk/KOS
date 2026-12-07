@@ -26,7 +26,7 @@ const KEYS = {
   FEEDBACK_AS_COMMENT: 'all',                     // a dashboard setting set here (34c flags it)
   M2_SHADOW_NOTIFIED_pat_lee_example_org_U1: 'x', // a run-time family, counted not named
   M2_SHADOW_NOTIFIED_sam_ray_example_org_U2: 'x',
-  M2_PACING_UNIT_U1: '{}',
+  M2_PACING_UNIT_U1: '{}',                        // the old pacing cache (CacheService now)
   M2_STAGE1_LAST_RUN_ALERTED: 'x',
   M2_RUBRIC_8110_C01: '{}',                       // the dead cache
   M2_RUBRIC_8110_C02: '{}',
@@ -47,20 +47,20 @@ test('the review counts each kind, names only the unused keys, and changes nothi
   const r = JSON.parse(JSON.stringify(env.exported.reviewScriptProperties()));
   assert.equal(r.total, 12);
   assert.deepEqual(r.used, ['FEEDBACK_AS_COMMENT', 'LEDGER_CYCLE_TIMING', 'TEACHER_EMAIL']);
-  assert.deepEqual(r.families.map((f) => f.count).sort(), [1, 1, 1, 2]);
+  assert.deepEqual(r.families.map((f) => f.count).sort(), [1, 1, 2]);
   assert.deepEqual(r.movable, ['FEEDBACK_AS_COMMENT', 'WORK_TEMPLATE_8177_MADE_UP_PART_P2'], 'a _CONFIG row would do; TEACHER_EMAIL must stay here');
-  assert.deepEqual(r.dead[0].keys, ['M2_RUBRIC_8110_C01', 'M2_RUBRIC_8110_C02']);
+  assert.deepEqual(r.dead.map((d) => d.keys.join(' ')), ['M2_PACING_UNIT_U1', 'M2_RUBRIC_8110_C01 M2_RUBRIC_8110_C02']);
   assert.deepEqual(r.unused, ['CAS_ALERT_NTFY_TOPIC', 'OLD_EXPERIMENT_FLAG']);
   const log = env.sandbox.Logger.getLog ? env.sandbox.Logger.getLog() : '';
   assert.doesNotMatch(String(log), /pat_lee|sam_ray|kos-cas-made-up|example\.org/, 'no student key or value logged');
   assert.equal(Object.keys(env.props.getProperties()).length, 12);
 });
 
-test('the clean-up deletes the unused keys and the dead cache, never a key in use', () => {
+test('the clean-up deletes the unused keys and the dead caches, never a key in use', () => {
   const env = setup(KEYS);
-  assert.equal(env.exported.deleteUnusedScriptProperties(), 4);
+  assert.equal(env.exported.deleteUnusedScriptProperties(), 5);
   assert.deepEqual(Object.keys(env.props.getProperties()).sort(), ['FEEDBACK_AS_COMMENT', 'LEDGER_CYCLE_TIMING',
-    'M2_PACING_UNIT_U1', 'M2_SHADOW_NOTIFIED_pat_lee_example_org_U1', 'M2_SHADOW_NOTIFIED_sam_ray_example_org_U2',
+    'M2_SHADOW_NOTIFIED_pat_lee_example_org_U1', 'M2_SHADOW_NOTIFIED_sam_ray_example_org_U2',
     'M2_STAGE1_LAST_RUN_ALERTED', 'TEACHER_EMAIL', 'WORK_TEMPLATE_8177_MADE_UP_PART_P2'], 'a part\'s template is never deleted');
   assert.equal(env.exported.deleteUnusedScriptProperties(), 0, 'a second run finds nothing');
 });

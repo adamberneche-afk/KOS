@@ -24,7 +24,7 @@ const FILES = ['00_SharedConfig.js', '00c_CentralLedgerShared.js', '00d_TeacherD
   '27_LessonFrameGenerator.js', '31_PacingGuideManager.js', '32_CompetencyRubricImporter.js',
   '51_CourseYearBuilder.js', '55b_LessonAssignmentData.js', '55_LessonSchedule.js'].map(S);
 const EXPOSE = ['checkCourseData', 'previewUpcomingLessons', 'buildUpcomingLessonPlan_', 'onLessonContextSubmit_',
-  'resolveUnitForCourseDate_', 'getWarmUpAnchor_', '_loadPacingGuide_', 'installLessonPlanTrigger',
+  'resolveUnitForCourseDate_', 'getWarmUpAnchor_', '_loadPacingGuide_', '_clearPacingGuideCache_', 'installLessonPlanTrigger',
   'removeLessonPlanTrigger', 'CYB_NO_SCHOOL_2026_27', 'COURSE_DATA_EXPECTED', 'PG_HEADERS',
   'importCompetencyRegistry', 'competencyIdText_', 'removeDraftedLessons_', '_lessonPeriodText_'];
 
@@ -236,6 +236,17 @@ test('_loadPacingGuide_ reads Date cells in approx_start/approx_end back as YYYY
   const u = exported._loadPacingGuide_()[0];
   assert.equal(u.approx_start, '2026-08-25');
   assert.equal(u.approx_end, '2026-09-04');
+});
+
+test('the pacing guide is cached in CacheService, never Script Properties, and a re-import drops it', () => {
+  const { exported, ss, props } = setup();
+  const first = exported._loadPacingGuide_();
+  assert.equal(first.length, PACING.length);
+  assert.deepEqual(Object.keys(props.getProperties()).filter((k) => /^M2_PACING/.test(k)), [], 'no Script Property written');
+  ss.getSheetByName('PacingGuide').getRange(2, 4).setValue('Renamed after caching');
+  assert.equal(exported._loadPacingGuide_()[0].lesson_unit_name, first[0].lesson_unit_name, 'served from the cache');
+  exported._clearPacingGuideCache_();
+  assert.equal(exported._loadPacingGuide_()[0].lesson_unit_name, 'Renamed after caching', 'read fresh after the drop');
 });
 
 test('an 8177 class during S8-U2 gets its own unit and warm-up anchor, not 8175-only S7-U1', () => {

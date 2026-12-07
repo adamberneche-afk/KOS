@@ -241,7 +241,6 @@ run in a project, says where each value came from. `CENTRAL_LEDGER_SS_ID` is the
 | `M2_LAST_REPORT_DOC_ID` | direct | — | 26_CompetencyAlignmentLog.js | 26_CompetencyAlignmentLog.js |
 | `M2_LAST_REPORT_TERM` | direct | — | 26_CompetencyAlignmentLog.js | 26_CompetencyAlignmentLog.js |
 | `M2_LAST_REPORT_URL` | direct | — | 26_CompetencyAlignmentLog.js | 26_CompetencyAlignmentLog.js |
-| `M2_PACING_GUIDE_INDEX` | via the constant PACING_CACHE_KEY | — | 31_PacingGuideManager.js | 31_PacingGuideManager.js |
 | `M2_STAGE1B_LAST_RUN` | via _checkCronHealth_(), via the list ON_STAGES | — | 33_ArtifactCompetencyBridge.js | 25_WarmUpWriter.js, 34c_OvernightHealth.js |
 | `M2_STAGE1_LAST_RUN` | via _checkCronHealth_(), via the list ON_STAGES | — | 23_StudentProfileManager.js | 25_WarmUpWriter.js, 34c_OvernightHealth.js |
 | `M2_STAGE2_LAST_RUN` | via _checkCronHealth_(), via the list ON_STAGES | — | 25_WarmUpWriter.js | 24_WarmUpBridge.js, 34c_OvernightHealth.js |
@@ -343,7 +342,6 @@ Not resolved (the key is built at run time or passed in; read the code):
 | `M2_LAST_REPORT_DOC_ID` | direct | — | 26_CompetencyAlignmentLog.js | 26_CompetencyAlignmentLog.js |
 | `M2_LAST_REPORT_TERM` | direct | — | 26_CompetencyAlignmentLog.js | 26_CompetencyAlignmentLog.js |
 | `M2_LAST_REPORT_URL` | direct | — | 26_CompetencyAlignmentLog.js | 26_CompetencyAlignmentLog.js |
-| `M2_PACING_GUIDE_INDEX` | via the constant PACING_CACHE_KEY | — | 31_PacingGuideManager.js | 31_PacingGuideManager.js |
 | `MARKING_PERIOD_ENDS` | direct | — | no | 00_SharedConfig.js, 36_WeeklyParentReport.js |
 | `PARENT_REPORT_RETENTION_YEARS` | direct | — | no | 36_WeeklyParentReport.js |
 | `SHARED_CONFIG_LAST_GOOD` | via the constant SHARED_CONFIG_LAST_GOOD_PROP | "null" | 00_SharedConfig.js | 00_SharedConfig.js |
