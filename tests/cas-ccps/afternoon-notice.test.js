@@ -2,8 +2,8 @@
 // The afternoon notice (86b_AfternoonNotice.js, 3:45 p.m. on school days):
 // the second scheduled notice. Flow 2's checks today, today's warm-ups
 // answered of delivered, the Ledger's trigger time and its school-day
-// projection, and the count of open system problems, as one push at normal
-// priority and one email (86's casNotice_). Counts only.
+// projection, and the count of open system problems, as one email (86's
+// casNotice_). Counts only.
 // The whole Central Ledger project is loaded, as the trigger runs it.
 
 const test = require('node:test');
@@ -18,7 +18,7 @@ const FILES = PROJECT.files.map((f) => path.join(ROOT, f));
 function setup() {
   const pushes = [];
   const env = loadGasFiles(FILES, ['runAfternoonNotice', 'afternoonNotice_', 'installAfternoonNoticeTrigger',
-    'makeCasAlertTopic', 'EVAL_LOG_HEADERS', 'WQ', 'WQ_BASE_WIDTH'], {
+    'EVAL_LOG_HEADERS', 'WQ', 'WQ_BASE_WIDTH'], {
     UrlFetchApp: {
       fetch(url, opts) {
         pushes.push({ url, payload: opts.payload, title: opts.headers.Title, priority: opts.headers.Priority });
@@ -67,19 +67,19 @@ test('the lines: Flow 2 today, warm-ups answered of delivered, the Ledger, open 
   assert.doesNotMatch(lines.join(' '), /file-1|C1/);
 });
 
-test('the run: nothing on a weekend; a school day sends one push at normal priority and the email', () => {
+test('the run: nothing on a weekend; a school day sends one email and no push', () => {
   const fx = setup();
   fx.sandbox.localYmd_ = () => '2026-12-05'; // a Saturday
   assert.equal(fx.x.runAfternoonNotice(), null);
   assert.equal(fx.pushes.length + fx.sandbox.MailApp.__sent.length, 0);
   fx.sandbox.localYmd_ = () => '2026-12-07';
-  fx.x.makeCasAlertTopic();
   const lines = fx.x.runAfternoonNotice();
   assert.equal(lines.length, 4);
-  assert.equal(fx.pushes.length, 1);
-  assert.deepEqual([fx.pushes[0].title, fx.pushes[0].priority], ['CAS afternoon notice', 'default']);
-  assert.match(fx.pushes[0].payload, /Flow 2 today: no checks\. Warm-ups today: none delivered\./);
-  assert.equal(fx.sandbox.MailApp.__sent.length, 1);
+  assert.equal(fx.pushes.length, 0, 'nothing leaves Google');
+  const sent = fx.sandbox.MailApp.__sent;
+  assert.equal(sent.length, 1);
+  assert.match(sent[0].subject, /^\[CAS\] CAS afternoon notice — /);
+  assert.match(sent[0].body, /Flow 2 today: no checks\. Warm-ups today: none delivered\./);
 });
 
 test('one unreadable part says so and the rest still go; the trigger installs once', () => {

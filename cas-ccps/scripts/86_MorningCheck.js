@@ -18,27 +18,23 @@
 //      later finds the row DELIVERED and is set aside as a duplicate.
 //   3. The signal writer (34b): its last write over an hour old (or none) is
 //      a line too, since a stopped writer also stops the overnight email.
-//   4. The notice: every school day, one push through ntfy at normal
-//      priority (its own topic, Script Property CAS_ALERT_NTFY_TOPIC, from
-//      makeCasAlertTopic()) and the same text by email: what 1–3 did, or
-//      "all clear", and the overnight check's count (34c). The run is
-//      stamped in CAS_MORNING_CHECK_LAST.
+//   4. The notice: every school day, one email to the teacher (Google's
+//      own mail, nothing outside the domain): what 1–3 did, or "all clear",
+//      and the overnight check's count (34c). The run is stamped in
+//      CAS_MORNING_CHECK_LAST.
 //
 // SCHEDULED, NEVER URGENT (the operator, 12-06): a problem with the system
 // waits for a scheduled notice (this one, or 86b's at 3:45) and never
 // interrupts. The loud channel is for a student who may be in danger only:
-// the Family Mail Sentinel's safety push (60), on its own topic.
+// the Family Mail Sentinel's safety push (60), the one send outside Google.
 //
-// DATA BOUNDARY: the push and the email carry dates and counts only: no
-// student, course name, queue ID or file. ntfy is a public service, so the
-// topic is a random name, and nothing in a push could identify anyone.
+// DATA BOUNDARY: the email carries dates and counts only: no student,
+// course name, queue ID or file. It goes to the teacher's own address.
 // =============================================================================
 
 const MC_TRIGGER_FN = "runMorningCheck";
 const MC_HOUR = 6, MC_MINUTE = 15;
 const MC_LAST_KEY = "CAS_MORNING_CHECK_LAST";
-const MC_TOPIC_KEY = "CAS_ALERT_NTFY_TOPIC";
-const MC_NTFY_SERVER = "https://ntfy.sh";
 const MC_ALERT_TITLE = "CAS morning notice";
 const MC_NO_RETURN_REASON = "no warm-up from Studio by the 6:15 morning check";
 // Each anchor makes a doc; the rest are left for 41's own fallback, and said.
@@ -166,54 +162,17 @@ function _mcOvernightLine_(now) {
   }
 }
 
-// A scheduled notice: one push at normal priority, and the same text by
-// email (the record, and the way through when the push fails).
+// A scheduled notice: one email to the teacher (the admin address when one
+// is set). Returns { ok } or { ok:false, error }.
 function casNotice_(title, label, text) {
-  const topic = PropertiesService.getScriptProperties().getProperty(MC_TOPIC_KEY);
-  const pushed = topic ? casAlertPush_(topic, text, title) : { ok: false, error: "no " + MC_TOPIC_KEY };
   const cfg = getConfig_();
   const to = cfg.adminNotifyEmail || cfg.teacherEmail;
-  if (to) {
-    MailApp.sendEmail(casMail_(to, title + " — " + label, text + (pushed.ok ? "" :
-      "\n\n(The phone push didn't go: " + pushed.error + ". Run makeCasAlertTopic() for pushes.)")));
+  if (!to) {
+    Logger.log("[S86] " + title + " not sent: no TEACHER_EMAIL or ADMIN_NOTIFY_EMAIL.");
+    return { ok: false, error: "no recipient" };
   }
-  return pushed;
-}
-
-// One POST to ntfy. Returns { ok } or { ok:false, error }.
-function casAlertPush_(topic, text, title) {
-  try {
-    const res = UrlFetchApp.fetch(MC_NTFY_SERVER + "/" + encodeURIComponent(topic), {
-      method: "post", payload: text, muteHttpExceptions: true,
-      headers: { Title: title || MC_ALERT_TITLE, Priority: "default", Tags: "school" },
-    });
-    const code = res.getResponseCode();
-    return code >= 200 && code < 300 ? { ok: true } : { ok: false, error: "ntfy answered " + code };
-  } catch (e) {
-    return { ok: false, error: e.message };
-  }
-}
-
-// Run once: a random topic for this deployment's pushes. Won't replace one.
-function makeCasAlertTopic() {
-  requireScriptOwner_();
-  const props = PropertiesService.getScriptProperties();
-  let topic = props.getProperty(MC_TOPIC_KEY);
-  if (!topic) {
-    topic = "kos-cas-" + Utilities.getUuid().replace(/-/g, "").slice(0, 20);
-    props.setProperty(MC_TOPIC_KEY, topic);
-  }
-  Logger.log("In the ntfy app: + → Subscribe to topic → " + topic + " (server ntfy.sh). Then run sendCasAlertTest().");
-  return topic;
-}
-
-function sendCasAlertTest() {
-  requireScriptOwner_();
-  const topic = PropertiesService.getScriptProperties().getProperty(MC_TOPIC_KEY);
-  if (!topic) throw new Error("Run makeCasAlertTopic() first and subscribe to its topic in the ntfy app.");
-  const res = casAlertPush_(topic, "A test from the Central Ledger: the morning check's pushes reach this phone.");
-  Logger.log(res.ok ? "Sent." : "Not sent: " + res.error);
-  return res;
+  MailApp.sendEmail(casMail_(to, title + " — " + label, text));
+  return { ok: true };
 }
 
 function installMorningCheckTrigger() {

@@ -16,7 +16,7 @@ file: open the project, pick the function from the Run menu, run it.
 ## Is everything running? The first five minutes
 
 1. **The two notices** (school days): the 6:15 morning notice and the 3:45
-   afternoon notice arrive by ntfy and email. No morning notice by 6:30 on a
+   afternoon notice arrive by email. No morning notice by 6:30 on a
    school day is the first sign something stopped.
 2. **`showSetupStatus()`** (Central Ledger, `35_FlowPreflightAndCanary`):
    every expected trigger, each job's last run and today's trigger time.
