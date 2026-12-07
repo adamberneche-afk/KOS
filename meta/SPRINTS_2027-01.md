@@ -116,7 +116,7 @@ All new files; no edits to 07 or 13.
 | 8.7 | **An AI-literacy module for educators** | readiness review, section 2 | A short module and a completion record; the pilot requires professional development | A division owner |
 
 | 8.8 | **U1, U2, U5: the agenda's two-course layout, its sizes, the 8175 titles** | Resilience, U | Subtitles and all three targets when they fit, cut at a sentence; larger minimum sizes, checked from the back of the room; 8175's all-caps titles fixed at the source with an acronym list. **U1 and U2 built 12-07:** cuts end at a sentence or clause; three targets on two courses (each one's "I can" core when the whole ones don't fit); the mode under a row when it fits; floors `AG_MIN_PT` 10 and `AG_BELL_PT` 12 (the bell steps down before the announcements would). **U5 built 12-07** (the operator: Title Case): the 36 8175 headings fixed at the source, every generated file rebuilt, and an older Ledger row's all-caps name shown in the same Title Case | U2's floors: the operator checks a slide from the back of the room |
-| 8.9 | **S4: LeaderHub's scopes** | Resilience, S4 | Each scope beside the call that needs it; narrowed, or "can't, because" | — |
+| 8.9 | **S4: LeaderHub's scopes** | Resilience, S4 | Each scope beside the call that needs it; narrowed, or "can't, because". **Tabled 2026-12-07** ([`leader-hub/docs/scopes.md`](../leader-hub/docs/scopes.md)): seven of eight can't narrow, each with its reason. Drive is held, not narrowed: everything the app touches is a file it made, so `drive.file` would do, but whether `DriveApp` and the Org Sync relay accept it can't be checked from the repo. A four-step test on a copy settles it | The operator's test |
 
 ## Decisions waiting (from the 12-01 and 12-02 drafts)
 
