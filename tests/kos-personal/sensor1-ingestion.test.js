@@ -23,6 +23,7 @@ const FILES = [
   path.join(KP, '5_Error_And_Utilities.gs'),
   path.join(KP, '20_VectorClassifySessions.gs'), // VECTOR_CLASSIFY session parts
   path.join(KP, '2_Ingestion_Sensors.gs'),
+  path.join(KP, '37_SessionHarness.gs'),
   path.join(KP, '23_MoralDebt.gs'),
   path.join(KP, '27_FidelitySample.gs'), // the randomized fidelity draw at ingestion
   path.join(KP, '28_GeminiBrief.gs'), // the brief's Last session block at ingestion

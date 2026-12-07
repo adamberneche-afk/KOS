@@ -38,7 +38,8 @@
       "kos-personal/33_ReasonCodes.gs",
       "kos-personal/34_AccessProbe.gs",
       "kos-personal/35_LifespanLab.gs",
-      "kos-personal/36_OnboardingCloseOut.gs"
+      "kos-personal/36_OnboardingCloseOut.gs",
+      "kos-personal/37_SessionHarness.gs"
     ],
     "html": [
       "kos-personal/8_WebApp_UI.html",

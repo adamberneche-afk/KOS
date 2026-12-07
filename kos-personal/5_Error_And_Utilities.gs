@@ -865,7 +865,7 @@ function _getOrCreateSheet(ss, name) {
     [CFG.SMP_REGISTER_SHEET]: CFG.SMP_REGISTER_HEADERS,
     [CFG.SESSION_LOG_SHEET]: [
       'Session_UID','Timestamp','Session_Type',
-      'Cold_Start','RTP_Version','Session_Summary',
+      'Cold_Start','RTP_Version','Session_Summary','Harness',
     ],
     [CFG.COG_REGISTRY_SHEET]: [
       'Session_UID','Timestamp','Cog','Final_Status','Summary',

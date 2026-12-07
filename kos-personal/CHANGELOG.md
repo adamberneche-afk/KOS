@@ -6,6 +6,16 @@ This file holds the current plan of record's era; `node tools/archive/search.js 
 searches the archived ones entry by entry.
 <!-- /archive:pointer -->
 
+### Which harness wrote each session, and the end line (2026-12-07)
+
+The RTP on any LLM, PR 4. Every live doc now ends with `END <doc> —
+generated <time>`, written by the one writer they share, and the RTP's
+verification gate (both harnesses) reads a doc it didn't see the end of as
+`[PARTIAL — {doc}]`. `SESSION_LOG_FORMAT`'s `Source:` line becomes
+`Harness:`; intake reads it (or an older log's `Source:` line) into
+`SESSION_LOG`'s new Harness column (`37_SessionHarness.gs`), and the primer
+gives the week's count by harness under the streak line.
+
 ### The onboarding close-out is marked once, then one line (2026-12-07)
 
 L18, 4A (the operator, 12-07). The primer used to drop the onboarding line
