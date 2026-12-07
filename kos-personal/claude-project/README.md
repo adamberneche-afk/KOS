@@ -31,7 +31,7 @@ the live Project runs the 2026-11-09 paste.
 
 | File | What it is |
 |---|---|
-| `PROJECT_INSTRUCTIONS.md` | Paste into the Project's Instructions, after filling in the doc links |
+| `PROJECT_INSTRUCTIONS.md` | Paste into the Project's Instructions, after filling in the doc links. Generated from `kos-personal/rtp/` (core plus the `claude` adapter) by `node tools/rtp-harness/build.js`: edit there, never here |
 | `SESSION_LOG_FORMAT.md` | Upload as Project knowledge. The shape `log this` produces, matched to what the pipeline's intake reads |
 | `FLOWS_BRIEFING.md` | Upload as Project knowledge. What each pipeline behind the RTP's signals is for, what starts it, what it writes that the RTP reads, and what a stuck one looks like; hand-written from the code, and `tests/kos-personal/flows-briefing.test.js` fails when a file or function it names is renamed or removed. Re-upload after any change |
 
