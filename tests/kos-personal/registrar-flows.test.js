@@ -19,7 +19,7 @@ const EXPOSE = ['runRegistrarMicrobatch', 'runRegistrarProcessor', 'harvestRegis
   'installRegistrarFlowFixture', 'removeRegistrarFlowFixtures', 'checkRegistrarFlowBinding',
   'checkRegistrarFlowLiveness', 'runRegistrarFlowCanary', 'CFG', 'RG_STAGE1_TAB', 'RG_STAGE2_TAB',
   'RG_RETURN_TAB', 'RG_INPUT_HEADERS', 'RG_RETURN_HEADERS', 'RG_CELL_MAX', 'SR_GROUNDEDNESS_MIN_CHARS',
-  '_rgRetryFeedback_', 'RG_FEEDBACK_MAX'];
+  '_rgRetryFeedback_', 'RG_FEEDBACK_MAX', '_rgCheckEvidence_', 'registrarEvidenceLine_', 'getRegistrarStatus'];
 
 const STAGE1_OK = JSON.stringify({ doc_uid: '', intervention_triage: { human_intervention_required: false },
   architect_data: { topic: 'ticket pricing for a ballpark promoter' }, muse_data: {}, developer_data: {},
@@ -308,3 +308,76 @@ test('retry feedback on, Stage 2: the section sits after the source, before Stag
   assert.ok(in2[3].includes(DRAFT + '\n\nPREVIOUS ATTEMPT REJECTED (E_CURATOR_REJECT): Stage 2 judged Stage 1 invalid.\n\nSTAGE 1 OUTPUT TO VERIFY'), in2[3].slice(0, 400));
   assert.ok(in2[3].length <= env.x.RG_CELL_MAX);
 });
+
+// 7.6 (Loud Checks C3): Stage 1 quotes its draft; the harvest checks each
+// quote against the text the model was given. Made-up drafts.
+const EV_DRAFT = 'Students price a minor-league ballpark ticket for opening night.\n' +
+  'Each team writes a one-page plan that weighs “fan loyalty” against the cost of the promotion.   ' +
+  'The teacher reviews the plan with the class on Friday.';
+
+test('evidence: quotes verified against the draft; one shared word, a paraphrase or too few fail; a short draft needs one', () => {
+  const { x } = load();
+  const ok = { evidence: ['price a minor-league ballpark ticket', 'weighs "fan loyalty" against the cost'] };
+  assert.deepEqual(JSON.parse(JSON.stringify(x._rgCheckEvidence_(EV_DRAFT, ok, 2))), { ok: true }, 'curly quotes and spacing still verify');
+  const oneWord = x._rgCheckEvidence_(EV_DRAFT, { evidence: ['ballpark photosynthesis lesson', 'chlorophyll in the leaves'] }, 2);
+  assert.deepEqual([oneWord.ok, oneWord.code], [false, 'E_EVIDENCE_UNVERIFIED'], 'sharing one word is not a quote');
+  assert.match(oneWord.reason, /^evidence quote\(s\) 1, 2 of 2 not found/);
+  assert.doesNotMatch(oneWord.reason, /ballpark|chlorophyll/, 'positions, never the text');
+  const para = x._rgCheckEvidence_(EV_DRAFT, { evidence: ['students set a price for a ticket', 'teams write a short plan'] }, 2);
+  assert.equal(para.code, 'E_EVIDENCE_UNVERIFIED', 'a paraphrase is not a quote');
+  const missing = x._rgCheckEvidence_(EV_DRAFT, { architect_data: {} }, 2);
+  assert.deepEqual([missing.code, missing.reason], ['E_EVIDENCE_MISSING', '0 evidence quote(s); 2 needed (no evidence key).']);
+  assert.equal(x._rgCheckEvidence_(EV_DRAFT, { evidence: ['price a minor-league ballpark ticket'] }, 2).code, 'E_EVIDENCE_MISSING');
+  assert.equal(x._rgCheckEvidence_('Price one ticket.', { evidence: ['Price one ticket'] }, 2).ok, true, 'a short draft needs one');
+  assert.equal(x._rgCheckEvidence_(EV_DRAFT, { evidence: ['ticket', 'the plan'] }, 2).code, 'E_EVIDENCE_UNVERIFIED', 'under 12 characters');
+  assert.equal(x._rgCheckEvidence_(null, {}, 2).ok, true, 'no input row: nothing to check');
+});
+
+function stage1(evidence) {
+  return JSON.stringify({ doc_uid: '', evidence, intervention_triage: { human_intervention_required: false },
+    architect_data: { topic: 'ticket pricing for a ballpark promoter, fan loyalty and a one-page plan' },
+    muse_data: {}, developer_data: {}, aligner_data: {}, rtp_data: {} });
+}
+
+test('evidence, report mode (the default): nothing bounces; the week counts what enforce would', () => {
+  const env = load();
+  const fileId = queueDraft(env, EV_DRAFT);
+  env.x.runRegistrarMicrobatch();
+  const [in1] = inputRows(env, env.x.RG_STAGE1_TAB);
+  flowAnswers(env, in1[1], stage1(['students set a price for a ticket', 'teams write a short plan']));
+  env.x.runRegistrarProcessor();
+  assert.equal(ledgerRow(env, fileId)[2], 'READY_FOR_COG_2', 'reported, not bounced');
+  assert.match(env.x.registrarEvidenceLine_(), /^Evidence quotes \(report, week of \d{4}-\d{2}-\d{2}\): 1 Stage 1 output\(s\) checked; would bounce: E_EVIDENCE_UNVERIFIED 1\.$/);
+  assert.match(JSON.stringify(env.x.getRegistrarStatus().evidence), /would bounce: E_EVIDENCE_UNVERIFIED 1/);
+});
+
+test('evidence, enforce: an unverified quote bounces the draft with its code; verified quotes go on; off checks nothing', () => {
+  const env = load();
+  const props = env.sandbox.PropertiesService.getScriptProperties();
+  props.setProperty('REGISTRAR_EVIDENCE_MODE', 'enforce');
+  const fileId = queueDraft(env, EV_DRAFT);
+  env.x.runRegistrarMicrobatch();
+  let [in1] = inputRows(env, env.x.RG_STAGE1_TAB);
+  flowAnswers(env, in1[1], stage1(['students set a price for a ticket', 'teams write a short plan']));
+  env.x.runRegistrarProcessor();
+  const bounced = ledgerRow(env, fileId);
+  assert.equal(bounced[2], 'QUEUED_FOR_COG_1');
+  assert.match(bounced[7], /E_EVIDENCE_UNVERIFIED: Stage 1 evidence: evidence quote\(s\) 1, 2 of 2 not found/);
+  assert.equal(rows(env.ss.getSheetByName(env.x.RG_RETURN_TAB))[1][3], 'NO_EVIDENCE');
+  env.x.runRegistrarMicrobatch();
+  in1 = inputRows(env, env.x.RG_STAGE1_TAB).slice(-1)[0];
+  flowAnswers(env, in1[1], stage1(['price a minor-league ballpark ticket', 'The teacher reviews the plan with the class']));
+  env.x.runRegistrarProcessor();
+  assert.equal(ledgerRow(env, fileId)[2], 'READY_FOR_COG_2', 'verified quotes pass');
+
+  const off = load();
+  off.sandbox.PropertiesService.getScriptProperties().setProperty('REGISTRAR_EVIDENCE_MODE', 'off');
+  const f2 = queueDraft(off, EV_DRAFT);
+  off.x.runRegistrarMicrobatch();
+  const [o1] = inputRows(off, off.x.RG_STAGE1_TAB);
+  flowAnswers(off, o1[1], stage1([]));
+  off.x.runRegistrarProcessor();
+  assert.equal(ledgerRow(off, f2)[2], 'READY_FOR_COG_2');
+  assert.equal(off.x.registrarEvidenceLine_(), '', 'off: nothing checked, nothing counted');
+});
+

@@ -151,6 +151,8 @@ Output is counts plus the axiom ID and the offending key. Modes: `--report` (alw
 
 **What this does not prove.** A quote shows the output touched the source, not that its claims are right. That matches the essay's own limit (consistency, not truth), so the README says so.
 
+**Built 2026-12-07 (sprint 7.6), report by default.** `_rgCheckEvidence_` and the mode in `24_RegistrarFlows.gs`, after the word check on each Stage 1 return; the two codes in 33; the week's tally (`REGISTRAR_EVIDENCE_TALLY`, keyed by the week's Monday) in `getRegistrarStatus` and `reportBounceReasons()`. Two changes from the design, measured against the code: the Studio return harvest in kos-personal 12 is not touched (it checks the Curator path from Drive, not Registrar Stage 1, and 12 is over its size budget), and nothing is re-pasted: the prompt's source generates `16_FlowPrompts.gs`, and the push carries it (`kos-personal/prompts/README.md`). `enforce` waits on two weeks of report counts.
+
 **Acceptance.** Fixtures: a fabricated output sharing one word with the source is rejected; a paraphrase-only output is rejected; an output with verified quotes passes; curly-quote and whitespace differences in a quote still verify; a short source needs one quote.
 
 ## D1 — Property tests for the pure functions

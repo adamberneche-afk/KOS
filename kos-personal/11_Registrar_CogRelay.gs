@@ -784,7 +784,8 @@ function getRegistrarStatus() {
     };
 
     // The week's bounces by reason code (33), counts only.
-    return { success: true, counts, groups, total: lastRow - 1, bounceReasons: registrarBounceWeek_(ledger) };
+    return { success: true, counts, groups, total: lastRow - 1, bounceReasons: registrarBounceWeek_(ledger),
+      evidence: registrarEvidenceLine_() }; // 24: what the evidence check found this week
   } catch (e) {
     _reportError('getRegistrarStatus', e, null);
     return { success: false, message: e.message };

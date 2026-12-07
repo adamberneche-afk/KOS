@@ -356,6 +356,23 @@ function harvestRegistrarReturns() {
         out.notGrounded++;
         continue;
       }
+      const mode = _rgEvidenceMode_();
+      if (mode !== 'off') {
+        let parsed = null;
+        try { parsed = JSON.parse(text); } catch (e) { parsed = null; } // 11's validation bounces bad JSON
+        const ev = parsed ? _rgCheckEvidence_(sourceCache[rows[i][R.RELEASE_ID]], parsed,
+          PropertiesService.getScriptProperties().getProperty('REGISTRAR_EVIDENCE_MIN')) : { ok: true };
+        _rgEvidenceTally_(ev.ok ? '' : ev.code);
+        if (!ev.ok && mode === 'enforce') {
+          mark(i, 'NO_EVIDENCE', ev.reason);
+          _bounceRegistrarRow(ledger, sheetRow, data[idx], fallback,
+            ev.code === 'E_EVIDENCE_MISSING' ? 'E_EVIDENCE_MISSING' : 'E_EVIDENCE_UNVERIFIED', 'Stage 1 evidence: ' + ev.reason);
+          delete released[rel.fileId]; releasedChanged = true;
+          out.noEvidence = (out.noEvidence || 0) + 1;
+          continue;
+        }
+        if (!ev.ok) console.log('[RegistrarFlows] report: Stage 1 evidence would bounce (' + ev.code + '): ' + ev.reason);
+      }
     }
     const col = rel.stage === 1 ? RC.COG1_JSON : RC.COG2_JSON;
     ledger.getRange(sheetRow, col + 1).setValue(text);
@@ -400,6 +417,88 @@ function _rgCheckGrounded_(sourceText, outputText) {
   return { grounded: false,
     reason: 'the output shares none of the draft\'s ' + words.length + ' most distinguishing words (e.g. ' +
       words.slice(0, 5).join(', ') + ').' };
+}
+
+
+// ----------------------------------------------------------------
+// Evidence quotes (CAS sprint 7.6; Loud Checks C3). The word check above
+// passes an output that shares one word with its draft, and skips drafts
+// under SR_GROUNDEDNESS_MIN_CHARS. Stage 1 now quotes its draft: `evidence`,
+// verbatim quotes of 12 to 240 characters, each found in the text the
+// model was given (the input row, never a fresh read). It shows the
+// output touched its source, not that its claims are right. The word check
+// stays as a second gate and the Curator (Stage 2) as a third.
+//   REGISTRAR_EVIDENCE_MODE  off | report (default) | enforce
+//   REGISTRAR_EVIDENCE_MIN   quotes needed (default 2; a draft under 80 characters needs 1)
+// report logs and tallies what enforce would bounce and bounces nothing;
+// enforce bounces with E_EVIDENCE_MISSING or E_EVIDENCE_UNVERIFIED. A
+// reason names quote positions, never their text.
+// ----------------------------------------------------------------
+const RG_EVIDENCE_QUOTE_MIN = 12, RG_EVIDENCE_QUOTE_MAX = 240, RG_EVIDENCE_SHORT_SOURCE = 80;
+const RG_EVIDENCE_TALLY_PROP = 'REGISTRAR_EVIDENCE_TALLY';
+
+function _rgEvidenceMode_() {
+  const m = String(PropertiesService.getScriptProperties().getProperty('REGISTRAR_EVIDENCE_MODE') || 'report').trim().toLowerCase();
+  return m === 'off' || m === 'enforce' ? m : 'report';
+}
+
+// Both sides, compared: Unicode compatibility form, lowercase, curly quotes
+// and dashes straight, markdown markers gone, whitespace collapsed.
+function _rgEvidenceNorm_(t) {
+  return String(t || '').normalize('NFKC').toLowerCase()
+    .replace(/[‘’‚′]/g, "'").replace(/[“”„″]/g, '"').replace(/[–—]/g, '-')
+    .replace(/[*_`#>]+/g, '').replace(/\s+/g, ' ').trim();
+}
+
+/**
+ * { ok } or { ok: false, code, reason } for one Stage 1 output (parsed JSON)
+ * against the source text it was given. sourceText null: nothing to check.
+ */
+function _rgCheckEvidence_(sourceText, parsed, minQuotes) {
+  if (sourceText === null || sourceText === undefined) return { ok: true };
+  const src = _rgEvidenceNorm_(sourceText);
+  const need = src.length < RG_EVIDENCE_SHORT_SOURCE ? 1 : Math.max(1, Number(minQuotes) || 2);
+  const quotes = parsed && Array.isArray(parsed.evidence) ? parsed.evidence : [];
+  if (quotes.length < need) {
+    return { ok: false, code: 'E_EVIDENCE_MISSING',
+      reason: quotes.length + ' evidence quote(s); ' + need + ' needed' + (parsed && 'evidence' in parsed ? '' : ' (no evidence key)') + '.' };
+  }
+  const bad = [];
+  quotes.forEach(function (q, i) {
+    const n = _rgEvidenceNorm_(q);
+    if (typeof q !== 'string' || n.length < RG_EVIDENCE_QUOTE_MIN || n.length > RG_EVIDENCE_QUOTE_MAX || src.indexOf(n) === -1) bad.push(i + 1);
+  });
+  if (bad.length) {
+    return { ok: false, code: 'E_EVIDENCE_UNVERIFIED',
+      reason: 'evidence quote(s) ' + bad.join(', ') + ' of ' + quotes.length + ' not found verbatim in the draft, or not ' +
+        RG_EVIDENCE_QUOTE_MIN + '–' + RG_EVIDENCE_QUOTE_MAX + ' characters.' };
+  }
+  return { ok: true };
+}
+
+// report mode's tally, by the week's Monday: { week, checked, would: { code: n } }.
+function _rgEvidenceTally_(code) {
+  const props = PropertiesService.getScriptProperties();
+  const monday = new Date();
+  monday.setDate(monday.getDate() - (monday.getDay() + 6) % 7);
+  const week = 'week of ' + Utilities.formatDate(monday, Session.getScriptTimeZone(), 'yyyy-MM-dd');
+  let t;
+  try { t = JSON.parse(props.getProperty(RG_EVIDENCE_TALLY_PROP) || '{}'); } catch (e) { t = {}; }
+  if (t.week !== week) t = { week: week, checked: 0, would: {} };
+  t.checked++;
+  if (code) t.would[code] = (t.would[code] || 0) + 1;
+  props.setProperty(RG_EVIDENCE_TALLY_PROP, JSON.stringify(t));
+  return t;
+}
+
+// The week's line for getRegistrarStatus and reportBounceReasons; "" when nothing was checked.
+function registrarEvidenceLine_() {
+  let t;
+  try { t = JSON.parse(PropertiesService.getScriptProperties().getProperty(RG_EVIDENCE_TALLY_PROP) || '{}'); } catch (e) { t = {}; }
+  if (!t.checked) return '';
+  const would = Object.keys(t.would || {}).map(function (k) { return k + ' ' + t.would[k]; }).join(', ');
+  return 'Evidence quotes (' + _rgEvidenceMode_() + ', ' + t.week + '): ' + t.checked + ' Stage 1 output(s) checked; ' +
+    (would ? 'would bounce: ' + would : 'none would bounce') + '.';
 }
 
 
