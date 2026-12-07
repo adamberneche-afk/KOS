@@ -1,9 +1,8 @@
 'use strict';
 // tools/runbook/build.js (sprint 6.5, Resilience R1): meta/RUNBOOK.md's
 // trigger table is generated from the code's ScriptApp.newTrigger calls in
-// every project, and --check fails when it drifts. A handler is "noted" when
-// a "### " heading names it in backticks; one without notes is listed, not
-// failed (report mode).
+// every project, and --check fails when it drifts or a handler has no note
+// (a "### " heading naming it in backticks).
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -17,7 +16,8 @@ const DOC = fs.readFileSync(path.join(ROOT, 'meta', 'RUNBOOK.md'), 'utf8');
 
 test('the committed table matches the code (--check passes) and covers every project with a trigger', () => {
   const out = execFileSync(process.execPath, [path.join(ROOT, 'tools/runbook/build.js'), '--check'], { cwd: ROOT }).toString();
-  assert.match(out, /the trigger table matches the code/);
+  assert.match(out, /the trigger table matches the code, and every handler has a note/);
+  assert.ok(rb.triggers().every((r) => rb.noted(DOC).has(r.handler)), 'every handler has a note');
   const projects = new Set(rb.triggers().map((r) => r.project));
   for (const p of ['kos-personal', 'cas-ccps:central-ledger', 'cas-ccps:family-sentinel', 'leader-hub:app']) {
     assert.ok(projects.has(p), p);

@@ -7,7 +7,8 @@ student data or personal names: where a secret lives, it says so (Script
 Properties) and never what it is.
 
 **Every project's triggers** are in the table at the end, generated from the
-code (`node tools/runbook/build.js`; `npm run check` fails when it drifts).
+code (`node tools/runbook/build.js`; the tests fail when it drifts, or when a
+trigger has no note here).
 The notes cover the jobs whose failure would be noticed first; the table's
 Notes column says which. "Where" means the Apps Script project, then the
 file: open the project, pick the function from the Run menu, run it.
@@ -143,10 +144,128 @@ say so to the operator.
   block stops moving.
 - **Restart:** `setupAllTriggers()` (kos-personal).
 
+### `buildUpcomingLessons`
+
+- **Runs:** 2 a.m. daily (Central Ledger): the upcoming lesson plans.
+- **Ran?** Its run in the project's Executions page.
+- **Breaks first:** upcoming lesson plans aren't refreshed; students see no
+  change that day.
+- **Restart:** `installLessonPlanTrigger()` (Central Ledger,
+  `51_CourseYearBuilder`).
+
+### `dispatchFormSubmit`
+
+- **Runs:** on each intake form submission (Central Ledger, the form's
+  response sheet).
+- **Ran?** The new response gets its row processed (Executions shows the run).
+- **Breaks first:** a submitted intake form does nothing: no student
+  workspace is made.
+- **Restart:** `installFormSubmitTrigger()` (Central Ledger,
+  `18_FormSubmitDispatcher`). Never add a simple `onFormSubmit` function: it
+  conflicts with this trigger.
+
+### `runWeeklyParentReportPrep`, `runWeeklyStudentAggregation_`, `runWeeklySCRSuggestionUpdate_`, `buildWeeklyCanvasCartridge`
+
+- **Runs:** weekly (Central Ledger): Friday 5 a.m. the parent report drafts
+  for the teacher to review and send; Student Context docs; competency
+  suggestions; Friday 2 p.m. the next week's Canvas import file (lesson text
+  and dates only).
+- **Ran?** The week's drafts, docs and suggestions appear; Executions shows
+  each run.
+- **Breaks first:** that week's item is missing; nothing is sent to anyone
+  without the teacher.
+- **Restart:** `installWeeklyParentReportTrigger()` (`36_WeeklyParentReport`),
+  `setupStudentContextDocs()` (`29_StudentContextAggregator`),
+  `setupCompetencySuggestions()` (`30_SCRSuggestionEngine`),
+  `installWeeklyCanvasCartridge()` (`79_CanvasWeeklyCartridge`), Central
+  Ledger.
+
+### `runFlow2DriftProbe`, `runFlow2ConsistencyProbe`, `onLedgerChangeProbe`, `runLessonRolloutCatchUp`
+
+- **Runs:** measurement and repair, not daily work: the drift probe at
+  6 a.m. and the consistency test at 7 a.m. send fixed made-up text through
+  Flow 2 (Flow2Drift and Flow2Consistency tabs); the change probe, when
+  installed, logs each Ledger change; the rollout schedules its own catch-up
+  when a night stops short.
+- **Breaks first:** nothing a student sees: a measurement stops.
+- **Restart:** `installFlow2DriftProbe()` (`39b_Flow2Provenance`),
+  `installFlow2ConsistencyProbe()` (`39e_ConsistencyProbe`); the change probe
+  is optional (`installLedgerChangeProbe()` / `removeLedgerChangeProbe()`,
+  `64_LedgerCycle`); the catch-up needs nothing.
+
+### `runAgendaMail`
+
+- **Runs:** hourly (Family Mail Sentinel): reads mail labelled Agenda, puts
+  announcements on the agenda and proposes bell-day changes for the
+  teacher's approval (never applies them).
+- **Ran?** Each read message gets the label "Agenda/Read".
+- **Breaks first:** announcements stop reaching the agenda slide.
+- **Restart:** `installAgendaMailTrigger()` (Family Mail Sentinel,
+  `60c_AgendaMail`).
+
+### `pollForNewDrafts`, `abandonStaleDrafts`
+
+- **Runs:** in each teacher's Teacher Matrix sheet: every 5 minutes, the
+  review email for each new rubric draft; Mondays 7 a.m., drafts unconfirmed
+  for 7 days marked ABANDONED.
+- **Ran?** A draft's status moves from DRAFT to REVIEW_SENT.
+- **Breaks first:** the teacher gets no review email for a new draft.
+- **Restart:** open the sheet: its `onOpen()` installs both when missing.
+
+### `runMatrixTurnstile`, `buildStudioInputRows`, `harvestStudioReturns`, `processInferenceQueue`, `archiveFinishedStagingRows`
+
+- **Runs:** kos-personal's intake pipeline: every 5 minutes, sessions move
+  through STAGING_PIPELINE; every minute, rows go to Studio; every 5
+  minutes, Studio's answers come back; every 10 minutes, the queue; 2 a.m.,
+  finished rows are archived.
+- **Ran?** STAGING_PIPELINE rows move on; nothing sits at one status for
+  hours.
+- **Breaks first:** pasted sessions stop being classified and catalogued.
+- **Restart:** `setupAllTriggers()` (kos-personal, `1_Config_And_Deploy`).
+  `runMatrixTurnstile()` is safe to run by hand when rows stall.
+
+### `runRegistrarIntake`, `runRegistrarMicrobatch`, `runRegistrarProcessor`
+
+- **Runs:** kos-personal's Registrar: 1 a.m. daily (new files into
+  REGISTRAR_LEDGER), every 15 minutes (the next few items to Studio), every
+  10 minutes (each answer checked and routed).
+- **Ran?** `getRegistrarStatus()` (kos-personal, `11_Registrar_CogRelay`): the
+  week's counts and reason codes.
+- **Breaks first:** documents stop being registered; nothing a student sees.
+- **Restart:** `setupAllTriggers()` (kos-personal).
+
+### `runSmpReview`, `runVectorItemLabeler`, `runSemanticSweeper`, `sweepRootForExhaust`, `sensor3_externalTelemetry`, `onGovernanceEdit`
+
+- **Runs:** kos-personal's governance and housekeeping: SMP reviews every
+  10 minutes (idle when none is open); the vector labels hourly; the Drive
+  sweeps hourly (files filed by tag; loose files at the root moved); the
+  index's change and edit hooks.
+- **Ran?** Executions shows each run; an open SMP review finishes once
+  every cog has answered.
+- **Breaks first:** an SMP review or a file waits; nothing a student sees.
+- **Restart:** `setupAllTriggers()` (kos-personal).
+
+### `sendDailyErrorReport`
+
+- **Runs:** 8 a.m. daily (kos-personal): the day's Error_Log as one email.
+- **Ran?** The email arrives (or nothing, on a day with no errors).
+- **Breaks first:** errors still log, but nobody is told.
+- **Restart:** `setupAllTriggers()` (kos-personal).
+
+### `runClassifyBackfillTrigger`, `runAccessProbe`
+
+- **Runs:** temporary (kos-personal): the classify backfill every 15
+  minutes until done, then it removes its own trigger; the access probe
+  hourly during the Gemini trial.
+- **Breaks first:** nothing; a measurement or a backfill stops.
+- **Restart:** `installClassifyBackfillTrigger()` (`20_VectorClassifySessions`)
+  if a backfill is unfinished; `installAccessProbe()` / `removeAccessProbe()`
+  (`34_AccessProbe`).
+
 ## Not yet in this runbook
 
-- Notes for the remaining handlers (the table's "—" rows), added a few at a
-  time; `node tools/runbook/build.js --check` lists them.
+- Nothing about a new trigger until its note is written: `npm test` fails on a
+  handler without one (`node tools/runbook/build.js --check` names it).
 - The two-week-absence drill (what happens to students and the nightly work
   on days 1, 3, 7 and 14) and a tabletop run of this runbook (6.5's finish).
 
@@ -161,31 +280,31 @@ say so to the operator.
 | `backPropagateCompletions` | every `mins` (computed) min | `restoreLedgerTriggers()` (64_LedgerCycle.js) | yes |
 | `bridgeQueue` | every `mins` (computed) min | `restoreLedgerTriggers()` (64_LedgerCycle.js) | yes |
 | `buildFlowInputRows` | every `mins` (computed) min | `restoreLedgerTriggers()` (64_LedgerCycle.js) | yes |
-| `buildUpcomingLessons` | daily, about 02:00 | `installLessonPlanTrigger()` (51_CourseYearBuilder.js) | — |
+| `buildUpcomingLessons` | daily, about 02:00 | `installLessonPlanTrigger()` (51_CourseYearBuilder.js) | yes |
 | `buildWarmUpFlowInputs` | every `mins` (computed) min | `restoreLedgerTriggers()` (64_LedgerCycle.js) | yes |
 | `buildWarmUpQueues` | daily, about 03:30 | `installWarmUpTriggers_()` (24_WarmUpBridge.js) | yes |
-| `buildWeeklyCanvasCartridge` | Fridays, about 14:00 | `installWeeklyCanvasCartridge()` (79_CanvasWeeklyCartridge.js) | — |
-| `dispatchFormSubmit` | on form submit, (spreadsheet) | `installFormSubmitTrigger()` (18_FormSubmitDispatcher.js) | — |
+| `buildWeeklyCanvasCartridge` | Fridays, about 14:00 | `installWeeklyCanvasCartridge()` (79_CanvasWeeklyCartridge.js) | yes |
+| `dispatchFormSubmit` | on form submit, (spreadsheet) | `installFormSubmitTrigger()` (18_FormSubmitDispatcher.js) | yes |
 | `harvestFlowInputResults` | every `mins` (computed) min | `restoreLedgerTriggers()` (64_LedgerCycle.js) | yes |
 | `harvestWarmUpFlowReturns` | every `mins` (computed) min | `restoreLedgerTriggers()` (64_LedgerCycle.js) | yes |
-| `onLedgerChangeProbe` | on change, (spreadsheet) | `installLedgerChangeProbe()` (64_LedgerCycle.js) | — |
+| `onLedgerChangeProbe` | on change, (spreadsheet) | `installLedgerChangeProbe()` (64_LedgerCycle.js) | yes |
 | `registerDeliveredWarmUps` | every `mins` (computed) min | `restoreLedgerTriggers()` (64_LedgerCycle.js) | yes |
 | `reportDeployVersion` | every 6 h | `_installDeployVersionReportTrigger_()` (00_SharedConfig.js) | yes |
 | `runAfternoonNotice` | daily, about 15:00 | `installAfternoonNoticeTrigger()` (86b_AfternoonNotice.js) | yes |
 | `runAlignmentLogBackfill_` | every `mins` (computed) min | `restoreLedgerTriggers()` (64_LedgerCycle.js) | yes |
-| `runFlow2ConsistencyProbe` | daily, about 07:00 | `installFlow2ConsistencyProbe()` (39e_ConsistencyProbe.js) | — |
-| `runFlow2DriftProbe` | daily, about 06:00 | `installFlow2DriftProbe()` (39b_Flow2Provenance.js) | — |
+| `runFlow2ConsistencyProbe` | daily, about 07:00 | `installFlow2ConsistencyProbe()` (39e_ConsistencyProbe.js) | yes |
+| `runFlow2DriftProbe` | daily, about 06:00 | `installFlow2DriftProbe()` (39b_Flow2Provenance.js) | yes |
 | `runLedgerCycle` | every 1 min | `lcInstall_()` (64_LedgerCycle.js) | yes |
 | `runLessonRollout` | daily, about 21:00 | `installLessonRolloutTrigger()` (58_LessonRollout.js) | yes |
-| `runLessonRolloutCatchUp` | once, after ROLLOUT_CATCHUP_DELAY_MS | `_lrScheduleCatchUp_()` (58_LessonRollout.js) | — |
+| `runLessonRolloutCatchUp` | once, after ROLLOUT_CATCHUP_DELAY_MS | `_lrScheduleCatchUp_()` (58_LessonRollout.js) | yes |
 | `runMorningCheck` | daily, about 06:00 | `installMorningCheckTrigger()` (86_MorningCheck.js) | yes |
 | `runQueueWatchdog` | every `mins` (computed) min | `restoreLedgerTriggers()` (64_LedgerCycle.js) | yes |
 | `runStagingTurnstile` | every `mins` (computed) min | `restoreLedgerTriggers()` (64_LedgerCycle.js) | yes |
 | `runTurnInCheckFlow` | every `mins` (computed) min | `restoreLedgerTriggers()` (64_LedgerCycle.js) | yes |
 | `runWarmUpEvaluation` | daily, about 03:15 | `installWarmUpTriggers_()` (24_WarmUpBridge.js) | yes |
-| `runWeeklyParentReportPrep` | Fridays, about 05:00 | `installWeeklyParentReportTrigger()` (36_WeeklyParentReport.js) | — |
-| `runWeeklySCRSuggestionUpdate_` | every 7 days, about 04:00 | `installSCRTrigger_()` (30_SCRSuggestionEngine.js) | — |
-| `runWeeklyStudentAggregation_` | every 7 days, about 03:00 | `installStudentAggregatorTrigger_()` (29_StudentContextAggregator.js) | — |
+| `runWeeklyParentReportPrep` | Fridays, about 05:00 | `installWeeklyParentReportTrigger()` (36_WeeklyParentReport.js) | yes |
+| `runWeeklySCRSuggestionUpdate_` | every 7 days, about 04:00 | `installSCRTrigger_()` (30_SCRSuggestionEngine.js) | yes |
+| `runWeeklyStudentAggregation_` | every 7 days, about 03:00 | `installStudentAggregatorTrigger_()` (29_StudentContextAggregator.js) | yes |
 | `syncArtifactCompetencies` | daily, about 03:05 | `installArtifactSyncTrigger_()` (33_ArtifactCompetencyBridge.js) | yes |
 | `unlockReadyParts` | every `mins` (computed) min | `restoreLedgerTriggers()` (64_LedgerCycle.js) | yes |
 | `updateAllStudentProfiles` | daily, about 03:00 | `installWarmUpTriggers_()` (24_WarmUpBridge.js) | yes |
@@ -195,7 +314,7 @@ say so to the operator.
 | Handler | Schedule | Installed by | Notes |
 |---|---|---|---|
 | `reportDeployVersion` | every 6 h | `_installDeployVersionReportTrigger_()` (00_SharedConfig.js) | yes |
-| `runAgendaMail` | every 1 h | `installAgendaMailTrigger()` (60c_AgendaMail.js) | — |
+| `runAgendaMail` | every 1 h | `installAgendaMailTrigger()` (60c_AgendaMail.js) | yes |
 | `runFamilySentinel` | every 15 min | `installFamilySentinelTrigger()` (60_FamilyMailSentinel.js) | yes |
 
 **cas-ccps:master-student-template**
@@ -221,15 +340,15 @@ say so to the operator.
 | Handler | Schedule | Installed by | Notes |
 |---|---|---|---|
 | `reportDeployVersion` | every 6 h | `_installDeployVersionReportTrigger_()` (00_SharedConfig.js) | yes |
-| `runWeeklyParentReportPrep` | Fridays, about 05:00 | `installWeeklyParentReportTrigger()` (36_WeeklyParentReport.js) | — |
-| `runWeeklyStudentAggregation_` | every 7 days, about 03:00 | `installStudentAggregatorTrigger_()` (29_StudentContextAggregator.js) | — |
+| `runWeeklyParentReportPrep` | Fridays, about 05:00 | `installWeeklyParentReportTrigger()` (36_WeeklyParentReport.js) | yes |
+| `runWeeklyStudentAggregation_` | every 7 days, about 03:00 | `installStudentAggregatorTrigger_()` (29_StudentContextAggregator.js) | yes |
 
 **cas-ccps:teacher-matrix-sheet**
 
 | Handler | Schedule | Installed by | Notes |
 |---|---|---|---|
-| `abandonStaleDrafts` | Mondays, about 07:00 | `registerTriggersIfNeeded_()` (08_TeacherConfirmationStep.js) | — |
-| `pollForNewDrafts` | every 5 min | `registerTriggersIfNeeded_()` (08_TeacherConfirmationStep.js) | — |
+| `abandonStaleDrafts` | Mondays, about 07:00 | `registerTriggersIfNeeded_()` (08_TeacherConfirmationStep.js) | yes |
+| `pollForNewDrafts` | every 5 min | `registerTriggersIfNeeded_()` (08_TeacherConfirmationStep.js) | yes |
 | `reportDeployVersion` | every 6 h | `_installDeployVersionReportTrigger_()` (00_SharedConfig.js) | yes |
 
 **cas-ccps:unified-manual**
@@ -242,27 +361,27 @@ say so to the operator.
 
 | Handler | Schedule | Installed by | Notes |
 |---|---|---|---|
-| `archiveFinishedStagingRows` | daily, about 02:00 | `setupAllTriggers()` (1_Config_And_Deploy.gs) | — |
-| `buildStudioInputRows` | every 1 min | `setupAllTriggers()`, `installStudioInputTrigger()` (1_Config_And_Deploy.gs, 13_StudioInputBuilder.gs) | — |
+| `archiveFinishedStagingRows` | daily, about 02:00 | `setupAllTriggers()` (1_Config_And_Deploy.gs) | yes |
+| `buildStudioInputRows` | every 1 min | `setupAllTriggers()`, `installStudioInputTrigger()` (1_Config_And_Deploy.gs, 13_StudioInputBuilder.gs) | yes |
 | `generateDailyPrimer` | daily, about 06:00 | `setupAllTriggers()` (1_Config_And_Deploy.gs) | yes |
-| `harvestStudioReturns` | every 5 min | `setupAllTriggers()`, `installStudioReturnTrigger()` (1_Config_And_Deploy.gs, 12_StudioReturnHarvest.gs) | — |
-| `onGovernanceEdit` | on edit, (spreadsheet) | `setupAllTriggers()`, `installGovernanceTrigger()` (1_Config_And_Deploy.gs, 6_Governance.gs) | — |
-| `processInferenceQueue` | every 10 min | `setupAllTriggers()` (1_Config_And_Deploy.gs) | — |
+| `harvestStudioReturns` | every 5 min | `setupAllTriggers()`, `installStudioReturnTrigger()` (1_Config_And_Deploy.gs, 12_StudioReturnHarvest.gs) | yes |
+| `onGovernanceEdit` | on edit, (spreadsheet) | `setupAllTriggers()`, `installGovernanceTrigger()` (1_Config_And_Deploy.gs, 6_Governance.gs) | yes |
+| `processInferenceQueue` | every 10 min | `setupAllTriggers()` (1_Config_And_Deploy.gs) | yes |
 | `reportDeployVersion` | every 6 h | `setupAllTriggers()`, `_installDeployVersionReportTrigger_()` (1_Config_And_Deploy.gs, 17_DeployVersionReport.gs) | yes |
-| `runAccessProbe` | every 1 h | `installAccessProbe()` (34_AccessProbe.gs) | — |
-| `runClassifyBackfillTrigger` | every 15 min | `installClassifyBackfillTrigger()` (20_VectorClassifySessions.gs) | — |
-| `runMatrixTurnstile` | every 5 min | `setupAllTriggers()` (1_Config_And_Deploy.gs) | — |
-| `runRegistrarIntake` | daily, about 01:00 | `setupAllTriggers()` (1_Config_And_Deploy.gs) | — |
-| `runRegistrarMicrobatch` | every 15 min | `setupAllTriggers()` (1_Config_And_Deploy.gs) | — |
-| `runRegistrarProcessor` | every 10 min | `setupAllTriggers()` (1_Config_And_Deploy.gs) | — |
-| `runSemanticSweeper` | every 1 h | `setupAllTriggers()` (1_Config_And_Deploy.gs) | — |
-| `runSmpReview` | every 10 min | `setupAllTriggers()` (1_Config_And_Deploy.gs) | — |
-| `runVectorItemLabeler` | every 1 h | `setupAllTriggers()` (1_Config_And_Deploy.gs) | — |
-| `sendDailyErrorReport` | daily, about 08:00 | `setupAllTriggers()` (1_Config_And_Deploy.gs) | — |
+| `runAccessProbe` | every 1 h | `installAccessProbe()` (34_AccessProbe.gs) | yes |
+| `runClassifyBackfillTrigger` | every 15 min | `installClassifyBackfillTrigger()` (20_VectorClassifySessions.gs) | yes |
+| `runMatrixTurnstile` | every 5 min | `setupAllTriggers()` (1_Config_And_Deploy.gs) | yes |
+| `runRegistrarIntake` | daily, about 01:00 | `setupAllTriggers()` (1_Config_And_Deploy.gs) | yes |
+| `runRegistrarMicrobatch` | every 15 min | `setupAllTriggers()` (1_Config_And_Deploy.gs) | yes |
+| `runRegistrarProcessor` | every 10 min | `setupAllTriggers()` (1_Config_And_Deploy.gs) | yes |
+| `runSemanticSweeper` | every 1 h | `setupAllTriggers()` (1_Config_And_Deploy.gs) | yes |
+| `runSmpReview` | every 10 min | `setupAllTriggers()` (1_Config_And_Deploy.gs) | yes |
+| `runVectorItemLabeler` | every 1 h | `setupAllTriggers()` (1_Config_And_Deploy.gs) | yes |
+| `sendDailyErrorReport` | daily, about 08:00 | `setupAllTriggers()` (1_Config_And_Deploy.gs) | yes |
 | `sendWeeklyReview` | Mondays, about 06:00 | `setupAllTriggers()` (1_Config_And_Deploy.gs) | yes |
 | `sensor1_scanInboundSessions` | every 5 min | `setupAllTriggers()` (1_Config_And_Deploy.gs) | yes |
-| `sensor3_externalTelemetry` | on change, (spreadsheet) | `setupAllTriggers()` (1_Config_And_Deploy.gs) | — |
-| `sweepRootForExhaust` | every 1 h | `setupAllTriggers()` (1_Config_And_Deploy.gs) | — |
+| `sensor3_externalTelemetry` | on change, (spreadsheet) | `setupAllTriggers()` (1_Config_And_Deploy.gs) | yes |
+| `sweepRootForExhaust` | every 1 h | `setupAllTriggers()` (1_Config_And_Deploy.gs) | yes |
 
 **leader-hub:app**
 
