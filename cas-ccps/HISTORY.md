@@ -3191,3 +3191,17 @@ announcements a line. Both are candidates until the operator checks a real
 slide from the back of the room. On a full day a due line can now move to
 "+1 more" and the speaker notes, as A3 designed. U5 (the 8175 titles)
 waits on the operator's casing decision.
+
+## 8175's lesson titles in Title Case (2026-12-07)
+
+8.8's U5, the operator's choice: Title Case, like the other 300 lessons. The
+36 `## LESSON NN:` headings in `curriculum/lessons/8175/` are fixed at the
+source (small words lowercase except first or after "(", ":" or "?"; TikTok,
+USP, CHHS, SWOT, BHM, AI and PowerPoint kept), and every generated file is
+rebuilt from them (55b, the unit rubrics, the demo lessons, the Canvas
+cartridge, the zero-shot answers, LESSON_PARTS). The `title:` line in each
+file still records its Drive doc's name, which is how the doc is found.
+Ledger rows made before keep their all-caps names; `lessonNameReadable_`
+(00) and the Student Dashboard's `titleCase` now show those in the same
+Title Case instead of sentence case. Canvas matching was already
+case-blind.

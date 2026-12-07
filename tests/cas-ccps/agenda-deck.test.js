@@ -125,7 +125,7 @@ test('one deck a year, one slide a day: the plan with each period\'s minutes fro
   assert.ok(deck, 'the teacher\'s deck for the school year');
   assert.equal(deck.slides.length, 1, 'the new deck\'s blank slide removed');
   const t = deck.slides[0].text();
-  assert.match(t, /^L06 · SKILL DEVELOPMENT PLAN/m);
+  assert.match(t, /^L06 · Skill Development Plan/m);
   assert.match(t, /Wednesday, October 28/);
   assert.match(t, /^Schedule B$/m);
   assert.match(t, /^Day 2 of 2 · last day$/m, 'Oct 26 and 28 (27 is off); L07 starts the 29th');
@@ -138,7 +138,7 @@ test('one deck a year, one slide a day: the plan with each period\'s minutes fro
   assert.match(t, /^Learning targets$/m);
   assert.match(t, /I can plan to grow professionally/);
   const notes = deck.slides[0].notes.asString();
-  assert.match(notes, /^L06 SKILL DEVELOPMENT PLAN.*: today's plan, in detail:\n• Warm-up/);
+  assert.match(notes, /^L06 Skill Development Plan.*: today's plan, in detail:\n• Warm-up/);
   assert.match(notes, /YOUR NOTES \(kept when this slide is remade\):\nHow did today go\?/);
   assert.match(res.deckUrl, /#slide=id\.slide-\d+$/, 'the link opens at the day');
   assert.equal(sandbox.DriveApp.getFileById(deck.getId()).getParents().next().getName(), 'Agendas');
@@ -184,14 +184,14 @@ test('announcements and what\'s due: by date range and course; the plan fitted w
   assert.match(t, /^35 min\n85 min$/m, 'the plan fitted to period 1 and 3-Even on A (no Checkout Slip: the task takes its 5)');
   // 8.8 (U2): at the 10 pt floor the due line may move to "+1 more" and the speaker notes; it is never lost.
   const slideAndNotes = t + '\n' + yearDeck(decks).slides[0].notes.asString();
-  assert.match(slideAndNotes, /L06 SKILL DEVELOPMENT PLAN.* is due Wed, Oct 28, 11:59 p\.m\./, 'the school day before L07 starts');
+  assert.match(slideAndNotes, /L06 Skill Development Plan.* is due Wed, Oct 28, 11:59 p\.m\./, 'the school day before L07 starts');
   if (!/is due Wed, Oct 28/.test(t)) assert.match(t, /^\+1 more$/m, 'the slide says it is there');
   assert.match(t, /• Spirit week: wear green Friday\./);
   assert.match(t, /• Only on the 26th\./);
   assert.doesNotMatch(t, /Not this course/);
   const due = exported.makeAgendaDeck_('8175', '2026-10-28');
   const s28 = yearDeck(decks).slides[0];
-  assert.match(s28.text() + '\n' + s28.notes.asString(), /Due tonight, 11:59 p\.m\.: L06 SKILL DEVELOPMENT PLAN/, 'on the slide or, past the floor, in its notes');
+  assert.match(s28.text() + '\n' + s28.notes.asString(), /Due tonight, 11:59 p\.m\.: L06 Skill Development Plan/, 'on the slide or, past the floor, in its notes');
   assert.doesNotMatch(yearDeck(decks).slides[0].text(), /Only on the 26th/);
   assert.equal(due.success, true);
   assert.equal(exported.makeAgendaDeck_('8175', '2026-10-27').success, false, 'a day off');

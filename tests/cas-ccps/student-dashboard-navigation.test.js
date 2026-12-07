@@ -178,7 +178,7 @@ test('demo mode: a card from a closed term never shows; the reopened one does, a
 
 // ── Card information and the header (F16 items 6 and 7) ────────────────────
 
-test('every card: the name in sentence case, its lesson number chip, the part under it, one line on the task; no period line', () => {
+test('every card: an all-caps name (an older Ledger row) in Title Case (8.8, U5), its lesson number chip, the part under it, one line on the task; no period line', () => {
   const env = setUp();
   const data = env.data();
   const byId = Object.fromEntries(data.assignments.map((a) => [a.configId, a]));
@@ -187,18 +187,19 @@ test('every card: the name in sentence case, its lesson number chip, the part un
   assert.equal(byId['W-BIZ'].taskLine, 'The Corporate Scouting Report');
   assert.equal(byId['W-CUSTOM-A'].lessonNo, '', 'a teacher\'s own task has no chip');
   const { ctx } = page(env.exported);
-  assert.equal(ctx.sentenceCase('L01 EVOLUTION OF MARKETING (FROM TRADE TO TIKTOK)'), 'L01 evolution of marketing (from trade to TikTok)');
-  assert.equal(ctx.sentenceCase('CHHS BRAND AUDIT (INTERNAL ANALYSIS)'), 'CHHS brand audit (internal analysis)');
-  assert.equal(ctx.sentenceCase('The Business of the Game'), 'The Business of the Game', 'mixed case is left alone');
+  assert.equal(ctx.titleCase('L01 EVOLUTION OF MARKETING (FROM TRADE TO TIKTOK)'), 'L01 Evolution of Marketing (From Trade to TikTok)');
+  assert.equal(ctx.titleCase('WHO OWNS IT? (LICENSING AND LAW)'), 'Who Owns It? (Licensing and Law)');
+  assert.equal(ctx.titleCase('CHHS BRAND AUDIT (INTERNAL ANALYSIS)'), 'CHHS Brand Audit (Internal Analysis)');
+  assert.equal(ctx.titleCase('The Business of the Game'), 'The Business of the Game', 'mixed case is left alone');
   const named = Object.assign({}, byId['W-L07'], { unitName: 'L07 ETHICAL DILEMMAS DISCUSSION' });
   const h = ctx.cardHtml(named);
-  assert.match(h, /<div class="unit-name"><span class="lesson-chip">L07<\/span>Ethical dilemmas discussion<\/div>/);
+  assert.match(h, /<div class="unit-name"><span class="lesson-chip">L07<\/span>Ethical Dilemmas Discussion<\/div>/);
   assert.match(h, /<div class="task-line">Ethical Dilemmas in the Workplace<\/div>/);
   assert.doesNotMatch(h, /card-meta|Period 1/, 'the block header already says the period');
   const part = Object.assign({}, named, { part: { lesson: 'X', n: 2, count: 3, lessonName: 'L07 ETHICAL DILEMMAS DISCUSSION', title: 'The Debate' } });
-  assert.match(ctx.cardHtml(part), /Ethical dilemmas discussion<\/div><div class="part-sub">Part 2 of 3: The Debate<\/div>/);
+  assert.match(ctx.cardHtml(part), /Ethical Dilemmas Discussion<\/div><div class="part-sub">Part 2 of 3: The Debate<\/div>/);
   const dn = ctx.doNextHtml([Object.assign({}, part, { statusClass: 'NEEDS_ACTION' })]);
-  assert.match(dn, /<span class="lesson-chip">L07<\/span><a [^>]*>Ethical dilemmas discussion<\/a><span class="dn-meta">Part 2 of 3 · 8175 Sports Entertainment and Event Marketing<\/span>/);
+  assert.match(dn, /<span class="lesson-chip">L07<\/span><a [^>]*>Ethical Dilemmas Discussion<\/a><span class="dn-meta">Part 2 of 3 · 8175 Sports Entertainment and Event Marketing<\/span>/);
 });
 
 test('the first screen is the work: Do next first, the competency counts after the classes', () => {

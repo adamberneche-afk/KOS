@@ -65,7 +65,7 @@ test('the lesson doc: the plan, an itinerary with A and B minutes for the course
   assert.equal(res.created, true);
   const doc = sandbox.DocumentApp.openById(res.docId);
   const text = doc.getBody().getText();
-  assert.match(text, /^Lesson Plan — 8175 L06 SKILL DEVELOPMENT PLAN/);
+  assert.match(text, /^Lesson Plan — 8175 L06 Skill Development Plan/);
   assert.match(text, /Starts Mon Oct 26; the next lesson starts Thu Oct 29\./);
   assert.match(text, /Primary: 8175-20 Demonstrate professionalism\./);
   assert.match(text, /I can plan to grow professionally/);

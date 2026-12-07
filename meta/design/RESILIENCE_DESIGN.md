@@ -147,7 +147,7 @@ When the plan was fitted to a shorter period (the early-release render cut a 30-
 
 ## U5 — Lesson title casing
 
-All 36 8175 titles are ALL CAPS and the other 31 lessons are not. Find the generator for `55b_LessonAssignmentData.js` (the data file is 12,351 lines and almost certainly generated from `cas-ccps/curriculum/`); fix the titles at the source with an acronym exception list (CHHS, USP and similar), so display code never title-cases. Done when the 8175 titles read like 8177's and no acronym is mangled.
+All 36 8175 titles are ALL CAPS and the other 31 lessons are not. Find the generator for `55b_LessonAssignmentData.js` (the data file is 12,351 lines and almost certainly generated from `cas-ccps/curriculum/`); fix the titles at the source with an acronym exception list (CHHS, USP and similar), so display code never title-cases. Done when the 8175 titles read like 8177's and no acronym is mangled. **Built 12-07** (the operator chose Title Case): the `## LESSON NN:` headings in `curriculum/lessons/8175/`, with TikTok, USP, CHHS, SWOT, BHM, AI and PowerPoint kept; the Drive doc names (each file's `title:` line) unchanged. The display converters stay for Ledger rows made before, now in the same Title Case.
 
 ## X1–X4 — Discovery days
 
