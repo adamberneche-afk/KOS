@@ -47,16 +47,16 @@ The "Still open" lines are questions the drafts raised, left for when each lesso
 - [Value Is Personal: Features, Benefits and Utility](#8110-value-is-personal) (3 parts)
 - [What's in a Name? Brand Creation](#8110-whats-in-a-name) (3 parts)
 - [Workplace Communication, Active Listening, Etiquette & Overcoming Barriers](#8110-workplace-communication-and-etiquette) (3 parts)
-- [L01 EVOLUTION OF MARKETING (FROM TRADE TO TIKTOK)](#8175-L01) (4 parts)
-- [L15 OLYMPONOMICS (THE COST OF GLORY)](#8175-L15) (2 parts)
-- [L16 THE PRICE IS RIGHT (PRICING STRATEGIES)](#8175-L16) (2 parts)
-- [L21 WHO OWNS IT? (LICENSING AND LAW)](#8175-L21) (2 parts)
-- [L24 THE ART OF THE SALE (METHODS AND PROCESS)](#8175-L24) (3 parts)
-- [L25 BHM ENTREPRENEUR VALENTINE](#8175-L25) (3 parts)
-- [L26 PREPARING YOUR ELEVATOR PITCH](#8175-L26) (3 parts)
-- [L33 THE PAPER TRAIL (RESUMES AND APPLICATIONS)](#8175-L33) (4 parts)
-- [L34 INSIDE THE HIRING PROCESS](#8175-L34) (3 parts)
-- [L35 THE INTERVIEW SIMULATION (SPORTS AND EVENTS)](#8175-L35) (5 parts)
+- [L01 Evolution of Marketing (From Trade to TikTok)](#8175-L01) (4 parts)
+- [L15 Olymponomics (The Cost of Glory)](#8175-L15) (2 parts)
+- [L16 The Price Is Right (Pricing Strategies)](#8175-L16) (2 parts)
+- [L21 Who Owns It? (Licensing and Law)](#8175-L21) (2 parts)
+- [L24 The Art of the Sale (Methods and Process)](#8175-L24) (3 parts)
+- [L25 BHM Entrepreneur Valentine](#8175-L25) (3 parts)
+- [L26 Preparing Your Elevator Pitch](#8175-L26) (3 parts)
+- [L33 The Paper Trail (Resumes and Applications)](#8175-L33) (4 parts)
+- [L34 Inside the Hiring Process](#8175-L34) (3 parts)
+- [L35 The Interview Simulation (Sports and Events)](#8175-L35) (5 parts)
 - [The Brand Board Project](#8177-brand-board) (4 parts)
 - [Crafting the Management Perspective Company Description](#8177-chhs-school-store-company-description) (3 parts)
 - [Venue Operations & The Employee Handbook](#8177-employee-handbook-operations) (4 parts)
@@ -839,7 +839,7 @@ The "Still open" lines are questions the drafts raised, left for when each lesso
 
 <a id="8175-L01"></a>
 
-## L01 EVOLUTION OF MARKETING (FROM TRADE TO TIKTOK)
+## L01 Evolution of Marketing (From Trade to TikTok)
 
 `8175-L01` · approved 2026-10-28 (draft 1 of 2026-10-28; all 34 approved together, to be edited as they are taught)
 
@@ -868,7 +868,7 @@ The "Still open" lines are questions the drafts raised, left for when each lesso
 
 <a id="8175-L15"></a>
 
-## L15 OLYMPONOMICS (THE COST OF GLORY)
+## L15 Olymponomics (The Cost of Glory)
 
 `8175-L15` · approved 2026-10-28 (draft 1 of 2026-10-28; all 34 approved together, to be edited as they are taught)
 
@@ -899,7 +899,7 @@ The "Still open" lines are questions the drafts raised, left for when each lesso
 
 <a id="8175-L16"></a>
 
-## L16 THE PRICE IS RIGHT (PRICING STRATEGIES)
+## L16 The Price Is Right (Pricing Strategies)
 
 `8175-L16` · approved 2026-10-28 (draft 1 of 2026-10-28; all 34 approved together, to be edited as they are taught)
 
@@ -930,7 +930,7 @@ The "Still open" lines are questions the drafts raised, left for when each lesso
 
 <a id="8175-L21"></a>
 
-## L21 WHO OWNS IT? (LICENSING AND LAW)
+## L21 Who Owns It? (Licensing and Law)
 
 `8175-L21` · approved 2026-10-28 (draft 1 of 2026-10-28; all 34 approved together, to be edited as they are taught)
 
@@ -953,7 +953,7 @@ The "Still open" lines are questions the drafts raised, left for when each lesso
 
 <a id="8175-L24"></a>
 
-## L24 THE ART OF THE SALE (METHODS AND PROCESS)
+## L24 The Art of the Sale (Methods and Process)
 
 `8175-L24` · approved 2026-10-28 (draft 1 of 2026-10-28; all 34 approved together, to be edited as they are taught)
 
@@ -982,7 +982,7 @@ The "Still open" lines are questions the drafts raised, left for when each lesso
 
 <a id="8175-L25"></a>
 
-## L25 BHM ENTREPRENEUR VALENTINE
+## L25 BHM Entrepreneur Valentine
 
 `8175-L25` · approved 2026-11-30 (the operator, the D20 step-up batch; draft 1 of 2026-11-30)
 
@@ -1011,7 +1011,7 @@ The "Still open" lines are questions the drafts raised, left for when each lesso
 
 <a id="8175-L26"></a>
 
-## L26 PREPARING YOUR ELEVATOR PITCH
+## L26 Preparing Your Elevator Pitch
 
 `8175-L26` · approved 2026-11-30 (the operator, the D20 step-up batch; draft 1 of 2026-11-30)
 
@@ -1038,7 +1038,7 @@ The "Still open" lines are questions the drafts raised, left for when each lesso
 
 <a id="8175-L33"></a>
 
-## L33 THE PAPER TRAIL (RESUMES AND APPLICATIONS)
+## L33 The Paper Trail (Resumes and Applications)
 
 `8175-L33` · approved 2026-11-30 (the operator, the D20 step-up batch; draft 1 of 2026-11-30)
 
@@ -1071,7 +1071,7 @@ The "Still open" lines are questions the drafts raised, left for when each lesso
 
 <a id="8175-L34"></a>
 
-## L34 INSIDE THE HIRING PROCESS
+## L34 Inside the Hiring Process
 
 `8175-L34` · approved 2026-11-30 (the operator, the D20 step-up batch; draft 1 of 2026-11-30)
 
@@ -1098,7 +1098,7 @@ The "Still open" lines are questions the drafts raised, left for when each lesso
 
 <a id="8175-L35"></a>
 
-## L35 THE INTERVIEW SIMULATION (SPORTS AND EVENTS)
+## L35 The Interview Simulation (Sports and Events)
 
 `8175-L35` · approved 2026-11-30 (the operator, the D20 step-up batch; draft 1 of 2026-11-30)
 

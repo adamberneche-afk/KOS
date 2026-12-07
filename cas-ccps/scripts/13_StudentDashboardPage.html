@@ -984,22 +984,21 @@ function evalLine(a) {
 
 // The assignment's name as the card shows it (F16 item 6): the name
 // students see in Canvas, without a leading "L05 " the chip already shows,
-// and in sentence case when it is all capitals (8175's names): display only,
-// the source data is unchanged. A few words keep their own capitals.
-// The word list is 00's LESSON_NAME_CASE (2026-11-19), which the Student
-// Context doc uses too (lessonNameReadable_).
+// and in Title Case when it is all capitals (a Ledger row made before the
+// 8175 titles were fixed at the source, 8.8 U5): display only. A few words
+// keep their own capitals: 00's LESSON_NAME_CASE, which the Student
+// Context doc uses too (lessonNameReadable_, the same rule).
 const NAME_CASE = <?!= lessonNameCaseJson ?>;
-function sentenceCase(text) {
+function titleCase(text) {
   const t = String(text || "").trim();
   if (!t || /[a-z]/.test(t) || !/[A-Z]/.test(t)) return t;
-  let out = t.toLowerCase().replace(/[a-z]+/g, function (w) { return NAME_CASE[w] || w; });
-  out = out.replace(/my cause my cleats/g, "My Cause My Cleats");
-  return out.charAt(0).toUpperCase() + out.slice(1);
+  return t.toLowerCase().replace(/[a-z]+/g, function (w, at, all) { return NAME_CASE[w] || (/['’]$/.test(all.slice(0, at)) ||
+    (at && ["a","an","and","as","at","but","by","for","in","of","on","or","the","to","vs","into","from","with"].indexOf(w) !== -1 && !/[(:?]\s*$/.test(all.slice(0, at))) ? w : w.charAt(0).toUpperCase() + w.slice(1)); });
 }
 function cardName(a) {
   let name = String((a.part && a.part.lessonName) || a.unitName || "").trim();
   if (a.lessonNo) name = name.replace(/^L\d{1,3}\s+/, "");
-  return sentenceCase(name);
+  return titleCase(name);
 }
 function partLabel(a) {
   return a.part ? "Part " + a.part.n + " of " + a.part.count + (a.part.title ? ": " + a.part.title : "") : "";

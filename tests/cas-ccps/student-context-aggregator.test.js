@@ -393,7 +393,7 @@ test('appendWeeklySection_: student words, days without times, parts nested unde
   assert.equal(texts[0], 'Week of Nov 12 – 19, 2026');
   assert.equal(texts[1], 'Your assignments');
   assert.deepEqual(texts.slice(2, 8), [
-    'L01 Evolution of marketing (from trade to TikTok) — Passed ✓ · checked Nov 11',
+    'L01 Evolution of Marketing (From Trade to TikTok) — Passed ✓ · checked Nov 11',
     'The Venue Buyer\u2019s Product Pitch',
     'Part 1: The Product — Passed ✓ · checked Nov 12',
     'Part 2: The Why — Revise · checked Nov 17',

@@ -122,11 +122,11 @@ The CAS README is over its own 250-line budget and several table cells are essay
 
 ## U1 — Two-course agenda layout
 
-In `_agSpecMany_` the layout drops the mode subtitle and shows two learning targets, with the second cut mid-phrase (the audit's render showed "… minimum…"). Design: show the subtitle when the row height allows (a fit test, not a flag); show all three targets; replace the clipper's hard cut with a sentence-aware cut that ends at the last full sentence or clause that fits and adds "…" only if something was cut. Sprint 1's A3 owns the announcements side of the same file, so U1 starts after A3 merges. **Done when** the audit's two-course case re-renders with no mid-phrase cut.
+In `_agSpecMany_` the layout drops the mode subtitle and shows two learning targets, with the second cut mid-phrase (the audit's render showed "… minimum…"). Design: show the subtitle when the row height allows (a fit test, not a flag); show all three targets; replace the clipper's hard cut with a sentence-aware cut that ends at the last full sentence or clause that fits and adds "…" only if something was cut. Sprint 1's A3 owns the announcements side of the same file, so U1 starts after A3 merges. **Done when** the audit's two-course case re-renders with no mid-phrase cut. **Built 12-07** (8.8): the clause-aware `_agClip_`, three targets (their "I can" cores when the whole ones don't fit), the mode under a row by a fit test.
 
 ## U2 — Agenda legibility
 
-The single-course layout sets the bell schedule at 10 pt and lets announcements shrink to 9 pt; the two-course layout goes down to 8.5 pt, on a 720×405 pt slide. Raise the floors (candidate: 12 pt bell schedule, 10 pt announcements) and let the new `{shown, hidden}` rule from A3 absorb the lost space with "+N more". The operator checks one real slide from the back of the room before the floors are fixed; the numbers above are a starting point, not a finding.
+The single-course layout sets the bell schedule at 10 pt and lets announcements shrink to 9 pt; the two-course layout goes down to 8.5 pt, on a 720×405 pt slide. Raise the floors (candidate: 12 pt bell schedule, 10 pt announcements) and let the new `{shown, hidden}` rule from A3 absorb the lost space with "+N more". The operator checks one real slide from the back of the room before the floors are fixed; the numbers above are a starting point, not a finding. **Built 12-07** at those candidates (`AG_MIN_PT`, `AG_BELL_PT`); the bell schedule steps down to 10 pt before the announcements would lose a line, and a due line past the floor moves to "+1 more" and the speaker notes.
 
 ## U3 — Shortened-day cue (Could; decision D6)
 
@@ -147,7 +147,7 @@ When the plan was fitted to a shorter period (the early-release render cut a 30-
 
 ## U5 — Lesson title casing
 
-All 36 8175 titles are ALL CAPS and the other 31 lessons are not. Find the generator for `55b_LessonAssignmentData.js` (the data file is 12,351 lines and almost certainly generated from `cas-ccps/curriculum/`); fix the titles at the source with an acronym exception list (CHHS, USP and similar), so display code never title-cases. Done when the 8175 titles read like 8177's and no acronym is mangled.
+All 36 8175 titles are ALL CAPS and the other 31 lessons are not. Find the generator for `55b_LessonAssignmentData.js` (the data file is 12,351 lines and almost certainly generated from `cas-ccps/curriculum/`); fix the titles at the source with an acronym exception list (CHHS, USP and similar), so display code never title-cases. Done when the 8175 titles read like 8177's and no acronym is mangled. **Built 12-07** (the operator chose Title Case): the `## LESSON NN:` headings in `curriculum/lessons/8175/`, with TikTok, USP, CHHS, SWOT, BHM, AI and PowerPoint kept; the Drive doc names (each file's `title:` line) unchanged. The display converters stay for Ledger rows made before, now in the same Title Case.
 
 ## X1–X4 — Discovery days
 

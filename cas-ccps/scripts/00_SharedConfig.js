@@ -685,10 +685,10 @@ function resolveStudentPill_(status, pipeline, lastResult) {
   }
 }
 
-// A lesson's name as students read it (2026-11-19, from 13's card): an
-// all-capitals name (8175's) in sentence case, a few words keeping their own
-// capitals (LESSON_NAME_CASE, which 13's page uses too), and a leading
-// "L05 " kept as it is. Any other name is unchanged.
+// A lesson's name as students read it: an all-capitals name (a Ledger row made
+// before the 8175 titles were fixed at the source, 8.8 U5) in Title Case like
+// every other title, a few words keeping their own capitals (LESSON_NAME_CASE,
+// which 13's page uses too), and a leading "L05 " kept. Any other name is unchanged.
 const LESSON_NAME_CASE = { tiktok: "TikTok", usp: "USP", chhs: "CHHS", swot: "SWOT", bhm: "BHM", ai: "AI", i: "I",
   powerpoint: "PowerPoint", google: "Google", olympic: "Olympic", olymponomics: "Olymponomics", nil: "NIL",
   deca: "DECA", ceo: "CEO", pr: "PR", nfl: "NFL", nba: "NBA" };
@@ -696,9 +696,8 @@ function lessonNameReadable_(name) {
   const m = /^(L\d{1,3}\s+)?([\s\S]*)$/.exec(String(name || "").trim());
   const t = m[2].trim();
   if (!t || /[a-z]/.test(t) || !/[A-Z]/.test(t)) return (m[1] || "") + t;
-  let out = t.toLowerCase().replace(/[a-z]+/g, function (w) { return LESSON_NAME_CASE[w] || w; });
-  out = out.replace(/my cause my cleats/g, "My Cause My Cleats");
-  return (m[1] || "") + out.charAt(0).toUpperCase() + out.slice(1);
+  return (m[1] || "") + t.toLowerCase().replace(/[a-z]+/g, function (w, at, all) { return LESSON_NAME_CASE[w] || (/['’]$/.test(all.slice(0, at)) ||
+    (at && ["a","an","and","as","at","but","by","for","in","of","on","or","the","to","vs","into","from","with"].indexOf(w) !== -1 && !/[(:?]\s*$/.test(all.slice(0, at))) ? w : w.charAt(0).toUpperCase() + w.slice(1)); });
 }
 
 // ---------------------------------------------------------------------------

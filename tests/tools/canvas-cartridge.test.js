@@ -58,8 +58,8 @@ test('every manifest item points at a resource, and every resource file is in th
 test('the cartridges carry the teacher\'s lessons: one module and assignment per lesson, in teaching order', () => {
   const titles = (code) => course(code).c.modules.map((m) => m.title);
   assert.equal(titles('8175').length, 36);
-  assert.match(titles('8175')[0], /^L01 EVOLUTION OF MARKETING/);
-  assert.match(titles('8175')[5], /^L06 SKILL DEVELOPMENT PLAN/);
+  assert.match(titles('8175')[0], /^L01 Evolution of Marketing/);
+  assert.match(titles('8175')[5], /^L06 Skill Development Plan/);
   assert.ok(titles('8177').includes('Venue Operations & The Employee Handbook'));
   built.forEach((c) => c.modules.forEach((m) => assert.equal(m.items.length, 1, m.title)));
 });
@@ -77,7 +77,7 @@ test('a lesson assignment is the Canvas text without its title and submission li
   });
   const l01 = xml.map(([, x]) => x).find((x) => /L01/.test(x));
   assert.match(l01, /&lt;em&gt;next&lt;\/em&gt;/, 'a lesson\'s *emphasis* becomes <em>');
-  const l06 = xml.map(([, x]) => x).find((x) => /L06 SKILL DEVELOPMENT PLAN/.test(x));
+  const l06 = xml.map(([, x]) => x).find((x) => /L06 Skill Development Plan/.test(x));
   assert.match(l06, /Write a 100-word plan/);
   assert.match(l06, /&lt;h3&gt;The Task&lt;\/h3&gt;/, '"The Task:" becomes a heading');
   assert.doesNotMatch(l06, /Submit your plan as a Text Entry/, 'Canvas text-entry submission is replaced by the CAS link');

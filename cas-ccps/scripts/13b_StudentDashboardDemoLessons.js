@@ -79,7 +79,7 @@ const DASH_DEMO_LESSONS = [
     "lessons": [
       {
         "key": "8175-L01",
-        "unitName": "L01 EVOLUTION OF MARKETING (FROM TRADE TO TIKTOK)",
+        "unitName": "L01 Evolution of Marketing (From Trade to TikTok)",
         "subject": "Marketing (CTE)",
         "warmupAnchor": "How did your grandparents buy groceries compared to how you buy food today? (Think: Milkman vs. Instacart). What changed? Was it the *product* or the *process*?",
         "milestones": [
@@ -97,7 +97,7 @@ const DASH_DEMO_LESSONS = [
       },
       {
         "key": "8175-L02",
-        "unitName": "L02 INTRINSIC MOTIVATION (THE PASSION TEST)",
+        "unitName": "L02 Intrinsic Motivation (The Passion Test)",
         "subject": "Marketing (CTE)",
         "warmupAnchor": "What is one thing you would do for free for the rest of your life if money was not an issue? Be specific.",
         "milestones": [
@@ -115,7 +115,7 @@ const DASH_DEMO_LESSONS = [
       },
       {
         "key": "8175-L03",
-        "unitName": "L03 PERSONAL BRANDING (DEFINING YOUR USP)",
+        "unitName": "L03 Personal Branding (Defining Your USP)",
         "subject": "Marketing (CTE)",
         "warmupAnchor": "Write down three adjectives that your friends would use to describe you. Now, write down three adjectives that a teacher or boss would use to describe you. Are they different? Why?",
         "milestones": [
@@ -133,7 +133,7 @@ const DASH_DEMO_LESSONS = [
       },
       {
         "key": "8175-L04",
-        "unitName": "L04 PERSONAL BRAND ANALYSIS (PUBLIC FIGURES)",
+        "unitName": "L04 Personal Brand Analysis (Public Figures)",
         "subject": "Marketing (CTE)",
         "warmupAnchor": "Think of a celebrity or athlete who 'ruined' their reputation recently. Without naming names, write down one action they took that damaged their brand. How hard do you think it will be for them to fix it?",
         "milestones": [
@@ -151,7 +151,7 @@ const DASH_DEMO_LESSONS = [
       },
       {
         "key": "8175-L05",
-        "unitName": "L05 SOURCES OF SUPPORT (BUILDING GRIT)",
+        "unitName": "L05 Sources of Support (Building Grit)",
         "subject": "Marketing (CTE)",
         "warmupAnchor": "Who is the first person you call when you have bad news? Who is the first person you call when you have good news? Write down their names and why you trust them.",
         "milestones": [

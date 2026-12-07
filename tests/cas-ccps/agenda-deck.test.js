@@ -68,7 +68,8 @@ function fakeSlides(sandbox) {
 function load() {
   const env = loadGasFiles([S('00_SharedConfig.js'), S('00c_CentralLedgerShared.js'), S('00d_TeacherDashboardShared.js'), S('00e_StudentDashboardShared.js'), S('22_LessonContextHandler.js'), S('26_CompetencyAlignmentLog.js'),
     S('23_StudentProfileManager.js'), S('27_LessonFrameGenerator.js'), S('32_CompetencyRubricImporter.js'), S('55b_LessonAssignmentData.js'), S('00g_HeaderMap.js'), S('66_LessonDoc.js'), S('00j_CasEmblemData.js'), S('67_AgendaDeck.js'), S('68_LessonParts.js')],
-  ['makeOrRefreshLessonDoc_', 'makeAgendaDeck_', 'nextAgendaDay_', 'agendaSlideSpec_', 'agendaMissingDay_', 'getConfig_', '_agAnnouncements_'],
+  ['makeOrRefreshLessonDoc_', 'makeAgendaDeck_', 'nextAgendaDay_', 'agendaSlideSpec_', 'agendaMissingDay_', 'getConfig_', '_agAnnouncements_',
+    '_agClip_', '_agGoalCore_', 'AG_MIN_PT', 'AG_BELL_PT'],
   { Session: { getScriptTimeZone: () => 'America/New_York', getActiveUser: () => ({ getEmail: () => TEACHER }) } });
   const { sandbox } = env;
   const ss = sandbox.SpreadsheetApp.create('Central Ledger');
@@ -124,7 +125,7 @@ test('one deck a year, one slide a day: the plan with each period\'s minutes fro
   assert.ok(deck, 'the teacher\'s deck for the school year');
   assert.equal(deck.slides.length, 1, 'the new deck\'s blank slide removed');
   const t = deck.slides[0].text();
-  assert.match(t, /^L06 · SKILL DEVELOPMENT PLAN/m);
+  assert.match(t, /^L06 · Skill Development Plan/m);
   assert.match(t, /Wednesday, October 28/);
   assert.match(t, /^Schedule B$/m);
   assert.match(t, /^Day 2 of 2 · last day$/m, 'Oct 26 and 28 (27 is off); L07 starts the 29th');
@@ -137,7 +138,7 @@ test('one deck a year, one slide a day: the plan with each period\'s minutes fro
   assert.match(t, /^Learning targets$/m);
   assert.match(t, /I can plan to grow professionally/);
   const notes = deck.slides[0].notes.asString();
-  assert.match(notes, /^L06 SKILL DEVELOPMENT PLAN.*: today's plan, in detail:\n• Warm-up/);
+  assert.match(notes, /^L06 Skill Development Plan.*: today's plan, in detail:\n• Warm-up/);
   assert.match(notes, /YOUR NOTES \(kept when this slide is remade\):\nHow did today go\?/);
   assert.match(res.deckUrl, /#slide=id\.slide-\d+$/, 'the link opens at the day');
   assert.equal(sandbox.DriveApp.getFileById(deck.getId()).getParents().next().getName(), 'Agendas');
@@ -181,12 +182,16 @@ test('announcements and what\'s due: by date range and course; the plan fitted w
   assert.match(t, /Monday, October 26/);
   assert.match(t, /^Schedule A$/m);
   assert.match(t, /^35 min\n85 min$/m, 'the plan fitted to period 1 and 3-Even on A (no Checkout Slip: the task takes its 5)');
-  assert.match(t, /• L06 SKILL DEVELOPMENT PLAN.* is due Wed, Oct 28, 11:59 p\.m\./, 'the school day before L07 starts');
+  // 8.8 (U2): at the 10 pt floor the due line may move to "+1 more" and the speaker notes; it is never lost.
+  const slideAndNotes = t + '\n' + yearDeck(decks).slides[0].notes.asString();
+  assert.match(slideAndNotes, /L06 Skill Development Plan.* is due Wed, Oct 28, 11:59 p\.m\./, 'the school day before L07 starts');
+  if (!/is due Wed, Oct 28/.test(t)) assert.match(t, /^\+1 more$/m, 'the slide says it is there');
   assert.match(t, /• Spirit week: wear green Friday\./);
   assert.match(t, /• Only on the 26th\./);
   assert.doesNotMatch(t, /Not this course/);
   const due = exported.makeAgendaDeck_('8175', '2026-10-28');
-  assert.match(yearDeck(decks).slides[0].text(), /• Due tonight, 11:59 p\.m\.: L06 SKILL DEVELOPMENT PLAN/);
+  const s28 = yearDeck(decks).slides[0];
+  assert.match(s28.text() + '\n' + s28.notes.asString(), /Due tonight, 11:59 p\.m\.: L06 Skill Development Plan/, 'on the slide or, past the floor, in its notes');
   assert.doesNotMatch(yearDeck(decks).slides[0].text(), /Only on the 26th/);
   assert.equal(due.success, true);
   assert.equal(exported.makeAgendaDeck_('8175', '2026-10-27').success, false, 'a day off');
@@ -226,7 +231,7 @@ test('the layout: every box inside the slide, text sized to fit, the long title 
   });
   const texts = spec.elements.filter((e) => e.kind === 'text');
   const sizes = texts.flatMap((e) => e.paras.flat().map((r) => r.size));
-  assert.ok(Math.min(...sizes) >= 8.5, 'nothing smaller than 8.5 pt');
+  assert.ok(Math.min(...sizes) >= exported.AG_MIN_PT, 'nothing smaller than the floor (8.8, U2: 10 pt)');
   const ann = texts.find((e) => /^• A A/.test(e.paras[0][0].t));
   assert.match(ann.paras[0][0].t, /…$/, 'a long announcement is cut, not spilled');
   const long = texts.find((e) => /CHHS Brand Audit \(The Home Field Advantage\)/.test(e.paras[0][0].t));
@@ -368,5 +373,40 @@ test('the emblem sits in the band on both layouts, as the PNG Slides can place',
     const title = spec.elements.find((e) => e.kind === 'text' && e.y < band.h);
     assert.ok(title.x >= img[0].x + img[0].w, 'the title starts after the emblem');
   }
+});
+
+// 8.8 (U1, U2): no target cut mid-phrase, all three shown on two courses,
+// the mode under a row when it fits, and the floors from the back of the room.
+test('the clip ends at a sentence or clause; a goal\'s core is its "I can" part', () => {
+  const { exported: x } = load();
+  const long = 'I can figure out production costs by naming a real supplier with a link, listing each material\'s cost, minimum order and shipping.';
+  const cut = x._agClip_([long], 10, 240, 40)[0];
+  assert.match(cut, /…$/);
+  assert.doesNotMatch(cut, /minimum…|order…|a…$/, 'not mid-phrase: ' + cut);
+  assert.match(cut, /(link|cost)…$/, 'at a comma: ' + cut);
+  assert.equal(x._agClip_(['CHHS Brand Audit (The Home Field Advantage)'], 12, 120, 30)[0], 'CHHS Brand Audit…', 'before a parenthesis');
+  assert.equal(x._agGoalCore_('I can evaluate a school brand by explaining what the logo says'), 'I can evaluate a school brand…');
+  assert.equal(x._agGoalCore_('I can calculate margin, profit and break-even'), 'I can calculate margin…');
+  assert.equal(x._agGoalCore_('I can explain it'), 'I can explain it', 'no break: whole');
+});
+
+test('two courses: three targets each, the mode under a row, the bell readable, nothing under the floor', () => {
+  const { exported: x } = load();
+  const goal = (w) => 'I can ' + w + ' a thing by doing several careful steps, each one written out in full with its reasons and examples.';
+  const one = (code) => ({ code, lessonNo: 'L06', unitName: 'A Lesson', day: { n: 2, of: 3 },
+    rows: [{ mode: 'warmup', title: 'Warm-up' }, { mode: 'discuss', title: 'The Buyer\'s Dilemma' }, { mode: 'devices', title: 'Lab' }],
+    periods: [{ period: '4', minutes: [5, 10, 35] }], goals: [goal('plan'), goal('price'), goal('pitch')] });
+  const spec = x.agendaSlideSpec_({ dateLabel: 'Monday', scheduleLabel: 'Schedule A', announcements: [], due: [],
+    bell: [{ text: '1st  8:30–9:20  · 8175 P1', mine: true }, { text: '3rd  11:10–1:15  · 8175 P3-Odd', mine: true }],
+    courses: [one('8175'), one('8177')] });
+  const texts = spec.elements.filter((e) => e.kind === 'text');
+  const all = texts.map((e) => e.paras.map((p) => p.map((r) => r.t).join('')).join('\n')).join('\n');
+  for (const w of ['plan', 'price', 'pitch']) assert.equal((all.match(new RegExp('I can ' + w + ' a thing', 'g')) || []).length, 2, w + ' on both courses');
+  assert.doesNotMatch(all, /\+\d+ more/, 'no target left out');
+  assert.match(all, /The Buyer's Dilemma\nDiscussion/, 'the mode under a one-line title');
+  const sizes = texts.flatMap((e) => e.paras.flat().map((r) => r.size));
+  assert.ok(Math.min(...sizes) >= x.AG_MIN_PT, 'nothing under ' + x.AG_MIN_PT + ' pt');
+  const bell = texts.find((e) => /P3-Odd/.test(e.paras.map((p) => p[0].t).join(' ')));
+  assert.ok(bell.paras[0][0].size >= x.AG_MIN_PT && bell.paras[0][0].size <= x.AG_BELL_PT);
 });
 
