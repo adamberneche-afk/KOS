@@ -94,3 +94,31 @@ test('gemini: the persona files are whole, copied unchanged (C6); no wording the
   }
   for (const name of SKILLS) assert.doesNotMatch(skill(name), /\bprobe\b|planted|test answers|scorer/i, name);
 });
+
+// PR 5: the generic target, one system prompt and one context file.
+const GEN = path.join(ROOT, 'kos-personal', 'rtp', 'generic');
+
+test('generic: the prompt has no tools, reads what it is given, asks for the brief first, and names its harness', () => {
+  const p = fs.readFileSync(path.join(GEN, 'RTP_SYSTEM_PROMPT.md'), 'utf8');
+  assert.doesNotMatch(p, /\{\{[A-Z_>]/, 'nothing unfilled');
+  assert.match(p, /You have no tools here: no Drive, mail or calendar/);
+  assert.match(p, /ask for `KOS_GEMINI_BRIEF` first[\s\S]{0,200}three check words \(start, middle and end\)/);
+  assert.match(p, /you never write one yourself: show the exact row/);
+  assert.match(p, /`Harness: <this LLM's name>`/);
+  assert.match(p, /leave out anything labelled KOS\/Family, anything from a student\.ccpsnet\.net address, and anything from instructure\.com/);
+  assert.doesNotMatch(p, /connector|Gemini skills|@start-kos-session|docs\.google\.com/);
+});
+
+test('generic: the context file holds every knowledge file once, unchanged, under its own FILE line', () => {
+  const c = fs.readFileSync(path.join(GEN, 'RTP_CONTEXT.md'), 'utf8');
+  const { TARGETS } = require(BUILD);
+  const parts = TARGETS.generic.joins[0].parts;
+  assert.equal(parts.length, 12);
+  for (const [name, from] of parts) {
+    const at = c.indexOf('\n=== FILE: ' + name + ' ===\n\n');
+    assert.ok(at > 0, name);
+    assert.equal(c.indexOf('=== FILE: ' + name + ' ===', at + 2), -1, name + ' once');
+    assert.ok(c.includes(fs.readFileSync(path.join(ROOT, from), 'utf8')), name + ' unchanged');
+  }
+});
+

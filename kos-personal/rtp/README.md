@@ -13,7 +13,7 @@ What every harness must say is written once here; what differs is a slot.
 - **`adapters/<target>/`**: `slots.json` (each slot's value) and
   `HEADER.md` (the target's own preamble). `claude` writes
   `kos-personal/claude-project/PROJECT_INSTRUCTIONS.md`, and reproduces it
-  byte for byte. `gemini` writes `kos-personal/rtp/gemini/`: three skills to upload (its README says how), each `SKILL.md` from a core file, and the Claude Project's knowledge files copied unchanged into the main skill's `references/`. A skill header may place a core file too (`{{> MAIL.md}}` in `start-kos-session`), so a skill used on its own carries the rules it needs.
+  byte for byte. `gemini` writes `kos-personal/rtp/gemini/`: three skills to upload (its README says how), each `SKILL.md` from a core file, and the Claude Project's knowledge files copied unchanged into the main skill's `references/`. A skill header may place a core file too (`{{> MAIL.md}}` in `start-kos-session`), so a skill used on its own carries the rules it needs. `generic` writes `kos-personal/rtp/generic/`: one system prompt for any chat LLM and one context file joining the same knowledge files.
 - **`probe/`**: the `check-kos-connections` skill (Phase 0).
 
 To change the instructions, edit `core/` (or a slot), then run

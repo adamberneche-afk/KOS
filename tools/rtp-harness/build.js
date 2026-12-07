@@ -10,6 +10,8 @@
  *   gemini  kos-personal/rtp/gemini/: three skills (PR 3), each a SKILL.md
  *           from a core file, and the main skill's references, copied
  *           unchanged from the files the Claude Project carries
+ *   generic kos-personal/rtp/generic/: one system prompt for any chat LLM
+ *           and one context file joining the same knowledge files (PR 5)
  *
  *   {{> FILE.md}}   another core file, verbatim, in its place
  *   {{SLOT}}        the adapter's slots.json value for SLOT
@@ -33,6 +35,16 @@ const KP = 'kos-personal';
 const GEMINI = path.join(KP, 'rtp', 'gemini');
 const ROUTER = path.join(KP, 'rtp-core-router');
 const PERSONAS = ['ALIGNMENT', 'ARCHITECT', 'AUDITOR', 'CURATOR', 'DEVELOPER', 'MUSE'];
+// The knowledge every harness carries beside its instructions: [name, source].
+const KNOWLEDGE = [
+  ...PERSONAS.map((p) => ['PERSONA_' + p + '_V5_1.md', path.join(ROUTER, 'PERSONA_' + p + '_V5_1.md')]),
+  ['TURN_LOOP_REFERENCE.md', path.join(ROUTER, 'notebook-sources', 'TURN_LOOP_REFERENCE.md')],
+  ...['COLD_BOOT_PROTOCOL.md', 'KILL_SWITCH_PROTOCOL.md', 'RULE_CONFLICT_RESOLUTION_PROTOCOL.md']
+    .map((f) => [f, path.join(ROUTER, 'protocols', f)]),
+  ['SESSION_LOG_FORMAT.md', path.join(KP, 'claude-project', 'SESSION_LOG_FORMAT.md')],
+  ['FLOWS_BRIEFING.md', path.join(KP, 'claude-project', 'FLOWS_BRIEFING.md')],
+];
+const GENERIC = path.join(KP, 'rtp', 'generic');
 
 // Each target: the files it writes from the core (header + entry) and the
 // files it copies unchanged.
@@ -47,16 +59,14 @@ const TARGETS = {
       { out: path.join(GEMINI, 'start-kos-session', 'SKILL.md'), header: 'start-kos-session.md', entry: 'START.md' },
       { out: path.join(GEMINI, 'close-kos-session', 'SKILL.md'), header: 'close-kos-session.md', entry: 'CLOSE.md' },
     ],
-    copies: [
-      ...PERSONAS.map((p) => ['PERSONA_' + p + '_V5_1.md', path.join(ROUTER, 'PERSONA_' + p + '_V5_1.md')]),
-      ['TURN_LOOP_REFERENCE.md', path.join(ROUTER, 'notebook-sources', 'TURN_LOOP_REFERENCE.md')],
-      ...['COLD_BOOT_PROTOCOL.md', 'KILL_SWITCH_PROTOCOL.md', 'RULE_CONFLICT_RESOLUTION_PROTOCOL.md']
-        .map((f) => [f, path.join(ROUTER, 'protocols', f)]),
-      ['SESSION_LOG_FORMAT.md', path.join(KP, 'claude-project', 'SESSION_LOG_FORMAT.md')],
-      ['FLOWS_BRIEFING.md', path.join(KP, 'claude-project', 'FLOWS_BRIEFING.md')],
-    ].map(([name, from]) => ({ out: path.join(GEMINI, 'run-rtp-thinking-partner', 'references', name), from }))
+    copies: KNOWLEDGE.map(([name, from]) => ({ out: path.join(GEMINI, 'run-rtp-thinking-partner', 'references', name), from }))
       .concat([{ out: path.join(GEMINI, 'close-kos-session', 'references', 'SESSION_LOG_FORMAT.md'),
         from: path.join(KP, 'claude-project', 'SESSION_LOG_FORMAT.md') }]),
+  },
+  generic: {
+    files: [{ out: path.join(GENERIC, 'RTP_SYSTEM_PROMPT.md'), header: 'SYSTEM_HEADER.md', entry: 'RTP.md' }],
+    copies: [],
+    joins: [{ out: path.join(GENERIC, 'RTP_CONTEXT.md'), header: 'CONTEXT_HEADER.md', parts: KNOWLEDGE }],
   },
 };
 
@@ -93,7 +103,11 @@ function render(target) {
   if (missing.size) throw new Error(target + ': the core names slots the adapter lacks: ' + [...missing].join(', '));
   const unused = Object.keys(slots).filter((k) => !used.has(k));
   if (unused.length) throw new Error(target + ': the adapter defines slots the core never uses: ' + unused.join(', '));
-  return outs.concat(t.copies.map((c) => ({ out: c.out, text: fs.readFileSync(path.join(ROOT, c.from), 'utf8') })));
+  const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
+  // A join: one file holding several, each under its own "=== FILE:" line, unchanged.
+  const joins = (t.joins || []).map((j) => ({ out: j.out, text: fs.readFileSync(path.join(dir, j.header), 'utf8') +
+    j.parts.map(([name, from]) => '\n=== FILE: ' + name + ' ===\n\n' + read(from)).join('') }));
+  return outs.concat(t.copies.map((c) => ({ out: c.out, text: read(c.from) })), joins);
 }
 
 function main(argv) {
