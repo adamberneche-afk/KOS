@@ -3105,3 +3105,15 @@ in, then revisited. `39e` now holds 80% as its default
 (`CP_DEFAULT_MIN_AGREEMENT`; `CONSISTENCY_MIN_AGREEMENT` replaces it) and
 gives the hold its test (`consistencyBelow_`). The hold itself is the next
 build.
+
+## Warm-ups are practice, with a goal each teacher sets (2026-12-07)
+
+The operator decided (D27) that warm-ups are practice: points count up to a
+term goal as one formative grade, extra credit adds on top, and a student
+need not answer every warm-up. They set 100 for this term, then asked that
+each teacher set their own goal, to decide how tightly to measure it. The
+goal is set per term in the Warm-up points panel and kept in the Ledger's
+`WarmUpGoals` tab (one row per change, the latest winning; a term with none
+keeps the teacher's latest earlier goal, else 100). The panel adds a Grade
+column, the student sees their grade out of the goal, and the term report
+prints it. Points past the goal count for nothing beyond the extra credit.

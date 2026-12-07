@@ -13,6 +13,13 @@
 // apart and is not part of the percentage. A row's term is the one recorded
 // at delivery, or its lesson date's marking period when the row has none.
 //
+// THE GOAL: warm-ups are practice. Each teacher sets a term's goal (the
+// Warm-up points panel, 80b; the WarmUpGoals tab): points earned count up to
+// it as one formative grade, and extra credit is added on top, so a student
+// need not answer every warm-up and banks extra credit past the goal. A term
+// with no goal set keeps the teacher's latest earlier one, else
+// WUP_DEFAULT_GOAL.
+//
 // WHO SEES WHAT: the teacher sees every student's points by term (80b's
 // getWarmUpPoints). A student sees only their own total per term, earned
 // plus extra credit (studentWarmUpPoints_, through 13's getMyWarmUpHistory);
@@ -42,6 +49,44 @@ const WR_EXTRA_CREDIT_CHECKED = 13;
 const WR_COL_COUNT     = 14;
 
 const WUP_MAX = 10; // points a warm-up is worth, before extra credit
+
+const WARMUP_GOALS_TAB = "WarmUpGoals";
+const WUG_HEADERS = ["TeacherEmail", "Term", "Goal", "SetAt"];
+const WUP_DEFAULT_GOAL = 100; // the operator's goal for 2026-27 MP2 (D27)
+const WUP_GOAL_MAX = 10000;
+
+// teacher email → { term: goal } from WarmUpGoals; {} when the tab is missing.
+// A later row for the same teacher and term wins.
+function readWarmUpGoals_(ss) {
+  const sheet = ss.getSheetByName(WARMUP_GOALS_TAB);
+  const out = {};
+  if (!sheet || sheet.getLastRow() < 2) return out;
+  sheet.getRange(2, 1, sheet.getLastRow() - 1, WUG_HEADERS.length).getValues().forEach(function (r) {
+    const teacher = String(r[0] || "").trim().toLowerCase();
+    const term = String(r[1] || "").trim().toUpperCase();
+    const goal = Number(r[2]);
+    if (!teacher || !term || !(goal > 0)) return;
+    (out[teacher] || (out[teacher] = {}))[term] = Math.round(goal);
+  });
+  return out;
+}
+
+// A teacher's goal for a term: that term's, else their latest earlier term's,
+// else WUP_DEFAULT_GOAL. { goal, set } — set is false for the default or a
+// goal carried from an earlier term.
+function warmUpGoalFor_(goals, teacherEmail, term) {
+  const mine = (goals || {})[String(teacherEmail || "").trim().toLowerCase()] || {};
+  const t = String(term || "").trim().toUpperCase();
+  if (t && mine[t]) return { goal: mine[t], set: true };
+  const earlier = Object.keys(mine).filter(function (k) { return !t || k < t; }).sort();
+  return { goal: earlier.length ? mine[earlier[earlier.length - 1]] : WUP_DEFAULT_GOAL, set: false };
+}
+
+// The formative grade: points earned up to the goal, then extra credit on top.
+function warmUpGrade_(earned, extra, goal) {
+  const toward = Math.min(earned, goal);
+  return { goal: goal, toward: toward, grade: toward + extra };
+}
 
 // The tally. rows: WarmUpRegistry values without the header. opts:
 //   today:        "YYYY-MM-DD"; a warm-up counts once its lesson day is before it
@@ -96,29 +141,50 @@ function readWarmUpRegistryRows_(ss, cfg) {
   return sheet.getRange(2, 1, sheet.getLastRow() - 1, Math.max(WR_COL_COUNT, sheet.getLastColumn())).getValues();
 }
 
-// One term's points, out of the possible. tt: a tally's term entry.
-function warmUpTermSummary_(tt) {
+// One term's points, out of the possible, and its grade toward the goal.
+// tt: a tally's term entry.
+function warmUpTermSummary_(tt, goal) {
   const possible = tt.delivered * WUP_MAX;
+  const g = warmUpGrade_(tt.earned, tt.extra, goal);
   return { delivered: tt.delivered, scored: tt.scored, earned: tt.earned, extra: tt.extra, possible: possible,
-    percent: possible ? Math.round(100 * tt.earned / possible) : null };
+    percent: possible ? Math.round(100 * tt.earned / possible) : null, goal: g.goal, toward: g.toward, grade: g.grade };
 }
 
 // The signed-in student's own points this school year: one entry per term,
-// the current one first, each the points earned plus extra credit. Read
-// through 13's getMyWarmUpHistory, whose caller is the student.
+// the current one first, each the grade (points up to each teacher's goal,
+// plus extra credit) and the goal. Read through 13's getMyWarmUpHistory,
+// whose caller is the student.
 function studentWarmUpPoints_(ss, cfg, email, now) {
   const when = now || new Date();
   const current = currentTerm_(when);
-  const tally = warmUpPointsTally_(readWarmUpRegistryRows_(ss, cfg), {
-    today: ymd_(when, "America/New_York"), studentEmail: email,
-    schoolYear: _schoolYearOfTerm_(current) || _currentSchoolYear_(when), termOf: warmUpTermOf_() });
-  const mine = tally.students[String(email || "").trim().toLowerCase()];
-  const terms = mine ? Object.keys(mine.terms).filter(function (t) { return t; }) : [];
+  const rows = readWarmUpRegistryRows_(ss, cfg);
+  const me = String(email || "").trim().toLowerCase();
+  const byTeacher = {}; // each teacher's goal applies to their own warm-ups
+  rows.forEach(function (r) {
+    if (String(r[WR_STUDENT_EMAIL] || "").trim().toLowerCase() !== me) return;
+    const t = String(r[WR_TEACHER_EMAIL] || "").trim().toLowerCase();
+    (byTeacher[t] || (byTeacher[t] = [])).push(r);
+  });
+  const goals = readWarmUpGoals_(ss);
+  const byTerm = {};
+  Object.keys(byTeacher).forEach(function (teacher) {
+    const tally = warmUpPointsTally_(byTeacher[teacher], { today: ymd_(when, "America/New_York"), studentEmail: me,
+      schoolYear: _schoolYearOfTerm_(current) || _currentSchoolYear_(when), termOf: warmUpTermOf_() });
+    const mine = tally.students[me];
+    Object.keys(mine ? mine.terms : {}).forEach(function (t) {
+      if (!t) return;
+      const g = warmUpGrade_(mine.terms[t].earned, mine.terms[t].extra, warmUpGoalFor_(goals, teacher, t).goal);
+      const b = byTerm[t] || (byTerm[t] = { points: 0, goal: 0 });
+      b.points += g.grade;
+      b.goal += g.goal;
+    });
+  });
+  const terms = Object.keys(byTerm);
   if (current && terms.indexOf(current) < 0) terms.push(current);
   terms.sort().reverse();
   if (current) terms.sort(function (a, b) { return (b === current) - (a === current); });
   return terms.map(function (t) {
-    const tt = mine && mine.terms[t];
-    return { term: t, label: termLabel_(t), current: t === current, points: tt ? tt.earned + tt.extra : 0 };
+    const b = byTerm[t];
+    return { term: t, label: termLabel_(t), current: t === current, points: b ? b.points : 0, goal: b ? b.goal : null };
   });
 }

@@ -1,9 +1,10 @@
 'use strict';
 // Warm-up points (80_WarmUpPoints.js, 80b_WarmUpPointsPanel.js): every
 // delivered warm-up whose day has passed is worth 10, unscored counts 0,
-// extra credit is counted apart; the teacher sees every student by term, a
-// student sees only their own total per term, and the Warm-ups tab shows no
-// per-warm-up score.
+// extra credit is counted apart; the grade is the points up to the teacher's
+// goal for the term (set in the panel, 100 unless set) plus extra credit. The
+// teacher sees every student by term, a student sees only their own grade
+// and goal per term, and the Warm-ups tab shows no per-warm-up score.
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -15,7 +16,8 @@ const { extractInlineScripts } = require('../../tools/html-lint/check.js');
 const S = (f) => path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', f);
 const FILES = ['00_SharedConfig.js', '00c_CentralLedgerShared.js', '00d_TeacherDashboardShared.js', '00i_CasTheme.js', '00e_StudentDashboardShared.js',
   '80_WarmUpPoints.js', '07_TeacherDashboard.js', '80b_WarmUpPointsPanel.js', '81_FragileConcepts.js', '82_DoneForYou.js', '36b_LastWeekParentReport.js', '83_FamilyContactLog.js', '85_HomeLanguage.js', '84_ClassMap.js', '56_LessonPacing.js'].map(S);
-const EXPOSE = ['warmUpPointsTally_', 'studentWarmUpPoints_', 'warmUpPointsPayload_', 'getWarmUpPoints', 'buildDashboardHtml_', 'LEDGER'];
+const EXPOSE = ['warmUpPointsTally_', 'studentWarmUpPoints_', 'warmUpPointsPayload_', 'getWarmUpPoints', 'setWarmUpGoal',
+  'warmUpGoalFor_', 'readWarmUpGoals_', 'buildDashboardHtml_', 'LEDGER'];
 const TEACHER = 'teacher@example.com'; // the sandbox's default Session user
 const A = 'a@ccpsnet.net';
 const B = 'b@ccpsnet.net';
@@ -75,16 +77,50 @@ test('the tally: delivered warm-ups whose day has passed, out of 10; extra credi
     'another teacher\'s row and last year\'s are left out');
 });
 
-test('a student sees their own total per term, earned plus extra credit, the current term first', () => {
+test('a student sees their own grade and goal per term, earned plus extra credit, the current term first', () => {
   const env = setUp();
   const pts = env.exported.studentWarmUpPoints_(env.ss, { tabs: { warmUpRegistry: 'WarmUpRegistry' } }, A.toUpperCase(), NOW);
   assert.deepEqual(JSON.parse(JSON.stringify(pts)), [
-    { term: '2627_MP2', label: 'Marking period 2, 2026–27', current: true, points: 9 },
-    { term: '2627_MP1', label: 'Marking period 1, 2026–27', current: false, points: 20 },
+    { term: '2627_MP2', label: 'Marking period 2, 2026–27', current: true, points: 9, goal: 100 },
+    { term: '2627_MP1', label: 'Marking period 1, 2026–27', current: false, points: 20, goal: 100 },
   ]);
   const none = env.exported.studentWarmUpPoints_(env.ss, { tabs: { warmUpRegistry: 'WarmUpRegistry' } }, 'new@ccpsnet.net', NOW);
-  assert.deepEqual(JSON.parse(JSON.stringify(none)), [{ term: '2627_MP2', label: 'Marking period 2, 2026–27', current: true, points: 0 }],
+  assert.deepEqual(JSON.parse(JSON.stringify(none)), [{ term: '2627_MP2', label: 'Marking period 2, 2026–27', current: true, points: 0, goal: null }],
     'a student with none yet still sees this term, at 0');
+});
+
+test('the goal: the teacher sets it per term; points count up to it, extra credit on top; each teacher\'s own', () => {
+  const env = setUp();
+  const x = env.exported;
+  assert.equal(x.getWarmUpPoints().terms.find((t) => t.term === '2627_MP2').goal, 100, '100 until set');
+  const d = x.setWarmUpGoal('2627_mp1', 15);
+  assert.equal(d.success, true);
+  const mp1 = d.terms.find((t) => t.term === '2627_MP1');
+  assert.deepEqual([mp1.goal, mp1.goalSet], [15, true]);
+  const mp2 = d.terms.find((t) => t.term === '2627_MP2');
+  assert.deepEqual([mp2.goal, mp2.goalSet], [15, false], 'a later term keeps the latest earlier goal until set');
+  const avery = d.students.find((s) => s.name === 'Avery').terms['2627_MP1'];
+  assert.deepEqual([avery.earned, avery.extra, avery.toward, avery.grade, avery.goal], [19, 1, 15, 16, 15],
+    '19 earned counts as 15, then the extra credit');
+  assert.equal(x.setWarmUpGoal('2627_MP2', 40).terms.find((t) => t.term === '2627_MP2').goal, 40);
+  assert.equal(x.setWarmUpGoal('2627_MP2', 30).terms.find((t) => t.term === '2627_MP2').goal, 30, 'the latest row wins');
+  const tab = env.ss.getSheetByName('WarmUpGoals').getDataRange().getValues();
+  assert.deepEqual(tab[0], ['TeacherEmail', 'Term', 'Goal', 'SetAt']);
+  assert.equal(tab.length, 4, 'one row per change');
+  for (const [term, goal] of [['*', 50], ['', 50], ['2627_MP2', 0], ['2627_MP2', 2.5], ['2627_MP2', 'ten'], ['2627_MP2', 20000]]) {
+    assert.equal(x.setWarmUpGoal(term, goal).success, false, JSON.stringify([term, goal]));
+  }
+  assert.equal(env.ss.getSheetByName('WarmUpGoals').getLastRow(), 4, 'a bad goal writes nothing');
+  // The student sees the grade against their teacher's goal; another teacher's goal does not apply to them.
+  env.ss.getSheetByName('WarmUpGoals').appendRow(['someone@else.net', '2627_MP1', 5, new Date()]);
+  const pts = x.studentWarmUpPoints_(env.ss, { tabs: { warmUpRegistry: 'WarmUpRegistry' } }, A, NOW);
+  assert.deepEqual(pts.map((p) => [p.term, p.points, p.goal]), [['2627_MP2', 9, 30], ['2627_MP1', 16, 15]]);
+});
+
+test('setWarmUpGoal answers only the teacher', () => {
+  const env = setUp(A);
+  assert.deepEqual(JSON.parse(JSON.stringify(env.exported.setWarmUpGoal('2627_MP2', 1))), { success: false, error: 'Not authorized.' });
+  assert.equal(env.ss.getSheetByName('WarmUpGoals'), null);
 });
 
 test('the teacher\'s payload: every student by term, with course and period from the Ledger', () => {
@@ -93,9 +129,10 @@ test('the teacher\'s payload: every student by term, with course and period from
   const d = JSON.parse(JSON.stringify(env.exported.warmUpPointsPayload_(env.ss, cfg, NOW)));
   assert.equal(d.success, true);
   assert.equal(d.currentTerm, '2627_MP2');
-  assert.deepEqual(d.terms.map((t) => t.term), ['2627_MP1', '2627_MP2']);
+  assert.deepEqual(d.terms.map((t) => [t.term, t.goal, t.goalSet]), [['2627_MP1', 100, false], ['2627_MP2', 100, false]]);
   assert.deepEqual(d.students.map((s) => [s.name, s.courses, s.periods]), [['Avery', ['8175'], ['3']], ['Blake', ['8177'], ['5']]]);
-  assert.deepEqual(d.students[0].terms['2627_MP2'], { delivered: 2, scored: 1, earned: 8, extra: 1, possible: 20, percent: 40 });
+  assert.deepEqual(d.students[0].terms['2627_MP2'], { delivered: 2, scored: 1, earned: 8, extra: 1, possible: 20, percent: 40,
+    goal: 100, toward: 8, grade: 9 });
   assert.equal(JSON.stringify(d).indexOf('@'), -1, 'no email addresses in the payload');
 });
 
@@ -123,7 +160,9 @@ test('the panel: points out of the possible, the percentage and the class total;
   const d = JSON.parse(JSON.stringify(env.exported.warmUpPointsPayload_(env.ss, cfg, NOW)));
   const p = panel(env);
   const mp2 = p.show(d, '2627_MP2');
-  assert.match(mp2, /Avery<\/td><td[^>]*>3<\/td><td[^>]*>8 \/ 20<\/td><td[^>]*>40%<\/td><td[^>]*>1 of 2<\/td><td[^>]*>\+1<\/td>/);
+  assert.match(mp2, /Avery<\/td><td[^>]*>3<\/td><td[^>]*>8 \/ 20<\/td><td[^>]*>40%<\/td><td[^>]*>1 of 2<\/td><td[^>]*>\+1<\/td><td[^>]*>9 \/ 100<\/td>/);
+  assert.match(mp2, /id="wup-goal"[^>]*value="100"[\s\S]*Save goal[\s\S]*Not set for this term yet: using 100/, 'the goal box for one term');
+  assert.doesNotMatch(p.show(d, '*'), /id="wup-goal"/, 'no goal box for the whole year');
   assert.match(mp2, /Blake<\/td><td[^>]*>5<\/td><td[^>]*>6 \/ 10<\/td><td[^>]*>60%/);
   assert.match(mp2, /Class<\/td><td><\/td><td[^>]*>14 \/ 30<\/td><td[^>]*>47%/);
   assert.match(p.show(d, '*'), /Avery<\/td><td[^>]*>3<\/td><td[^>]*>27 \/ 40<\/td><td[^>]*>68%/, 'whole school year sums the terms');
@@ -138,9 +177,10 @@ test('the Warm-ups tab shows the points by term above the past warm-ups', () => 
   const ctx = vm.createContext({ esc: (s) => String(s), _wuPrevious: (w) => '<div>' + w.queueId + '</div>' });
   vm.runInContext(fn, ctx);
   const html = ctx.renderWarmUpHistory({ points: [
-    { term: '2627_MP2', label: 'Marking period 2, 2026–27', current: true, points: 9 },
-    { term: '2627_MP1', label: 'Marking period 1, 2026–27', current: false, points: 20 }], warmUps: [{ queueId: 'Q1' }] });
-  assert.match(html, /Your warm-up points[\s\S]*<b>9 points<\/b> · this marking period[\s\S]*<b>20 points<\/b> · Marking period 1/);
+    { term: '2627_MP2', label: 'Marking period 2, 2026–27', current: true, points: 9, goal: 100 },
+    { term: '2627_MP1', label: 'Marking period 1, 2026–27', current: false, points: 20, goal: null }], warmUps: [{ queueId: 'Q1' }] });
+  assert.match(html, /Your warm-up points[\s\S]*<b>9 of 100 points<\/b> · this marking period[\s\S]*<b>20 points<\/b> · Marking period 1/);
+  assert.match(html, /Warm-ups are practice\. Points count up to your teacher's goal, and extra credit adds on top\./);
   assert.match(html, /Q1/);
   assert.match(ctx.renderWarmUpHistory({ points: [], warmUps: [] }), /No past warm-ups yet/);
 });
@@ -162,5 +202,5 @@ test('the term report (25) uses the same tally: extra credit is no longer counte
   wr.appendRow(reg(A, 'Avery', '2026-11-18', '', '', '2627_MP2'));
   const r = env.exported.generateWarmUpReport();
   const text = env.sandbox.DocumentApp.openById(r.docId).getBody().getText();
-  assert.match(text, /Avery {3}8\/20 pts \(40%\) \(\+1 EC\) {3}1\/2 completed \(50%\)/);
+  assert.match(text, /Avery {3}grade 9\/100 {3}8\/20 pts \(40%\) \(\+1 EC\) {3}1\/2 completed \(50%\)/);
 });

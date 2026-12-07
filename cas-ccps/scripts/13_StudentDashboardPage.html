@@ -1580,8 +1580,8 @@ function toggleCompEvidence(on) {
 
 // Points by term, then past warm-ups newest first: feedback, no score (that showed once, on the card).
 function renderWarmUpHistory(d) {
-  const pts = (d.points || []).map(function (p) { return '<li><b>' + esc(String(p.points)) + ' points</b> · ' + (p.current ? 'this marking period' : esc(p.label)) + '</li>'; }).join("");
-  const head = pts ? '<section class="ctx-up" aria-labelledby="wu-pts-h"><h3 id="wu-pts-h">Your warm-up points</h3><ul>' + pts + '</ul></section>' : '';
+  const pts = (d.points || []).map(function (p) { return '<li><b>' + esc(String(p.points)) + (p.goal ? ' of ' + esc(String(p.goal)) : '') + ' points</b> · ' + (p.current ? 'this marking period' : esc(p.label)) + '</li>'; }).join("");
+  const head = pts ? '<section class="ctx-up" aria-labelledby="wu-pts-h"><h3 id="wu-pts-h">Your warm-up points</h3><ul>' + pts + '</ul><p class="rec-sub">Warm-ups are practice. Points count up to your teacher\'s goal, and extra credit adds on top.</p></section>' : '';
   if (!d.warmUps.length) return head + '<p class="rec-empty">No past warm-ups yet.</p>';
   return head + '<p class="rec-sub">Your warm-ups before today, newest first. Today\'s, and the last one while it is still open, are on the Assignments tab.</p>' +
     '<div class="card warmup-card">' + d.warmUps.map(function (w) { return _wuPrevious(w, "Warm-up"); }).join("") + '</div>';
