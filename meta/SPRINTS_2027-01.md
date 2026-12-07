@@ -38,7 +38,7 @@ built when the sprint starts.
 | 5.6 | **Unsupported claims in the impact record** | brand audit | `cas-ccps/docs/IMPACT_DASHBOARD.html` states that students now submit two to three drafts, that formative grading burden is eliminated, and that no student data leaves the school. Source each or remove it before any application | **Done 12-05.** None had a source: each is now what the deployment supports (processed only by Google services under the district's agreement; drafts per student to come from the baseline and logged outcomes; the teacher decides every score), and the district line no longer claims no DPA or procurement. The three are retired claims in `Vocabulary.json`, so `--check` fails if one returns. The notebook guide's retired names and claims fixed the same day |
 | 5.7 | **Apply the session package** | the 12-02 session | **Done 12-04 (#640).** The vocabularies' `--check`s join `npm run check` and CI after the operator reviews their `--scan` lists | — |
 | 5.8 | **File the drafts in the repo** | this session | Export the reviewed drafts as markdown: the AI-use notice, the confirmation request, the high-stakes statement, the readiness review, the brand audit, the vocabulary contract and the brand narrative into `cas-ccps/docs/compliance/`; the RTP disclosure into `kos-personal/docs/`; the architecture into `meta/ecosystem/` | The operator's edits |
-| 5.9 | **License headers** | ecosystem map | `cas-ccps/LICENSE` says Classroom Assessment System (the repo says Agency 28 times); `kos-personal/LICENSE` names the Knowledge Operating System. Decide what each covers, then update the headers and delete the known-inconsistency entries | The operator (legal text) |
+| 5.9 | **License headers** | ecosystem map | **12-07 (9A): names only, terms unchanged.** `cas-ccps/LICENSE` now says Classroom Agency System and its known-inconsistency entry is gone. `kos-personal/LICENSE` still names the Knowledge Operating System: what it covers stays the operator's | The operator (kos-personal's) |
 
 **Operator, this sprint:** the live check in 5.5; the notice's opt-out
 question (the division's decision); the account's administrators, for the
@@ -83,7 +83,7 @@ All new files; no edits to 07 or 13.
 | # | Item | From | Scope | Needs |
 |---|---|---|---|---|
 | 6.1 | **Ask my teacher to review, and an incident log** | readiness review, build 1 | A button on a feedback card in a new file (13f is free) writes a row to a new Ledger tab (`ReviewRequests`: when, which result, a short note, status, resolution, severity); the teacher's waiting queue lists them; counts feed Measures. In the FERPA data map and the retention schedule | 5.4 |
-| 6.2 | **A teacher-readable record of what a student was told** | readiness review, build 4 | First check whether the Doc's comment history survives edits and resolved comments. If it does not, a record at harvest time | A decision on keeping feedback text in the Ledger (more student data) |
+| 6.2 | **A teacher-readable record of what a student was told** | readiness review, build 4 | **12-07 (3A):** first check whether the Doc's comment history survives edits and resolved comments. If it does, a feedback history view that reads the Doc live (no new copy of feedback text). If it does not, back to the operator | The check |
 | 6.3 | **An administrator's usage view and alerts** | readiness review, build 3 | A read-only Sheet of weekly counts by course from `FlowMeasures` (no names), shared view-only with the division's administrator; the queue watchdog's alert goes to that address too | 5.2: who the administrator is |
 | 6.4 | **Configuration-change audit** | readiness review, build 7 | Find what already logs changes to Script Properties and Studio flow settings. If nothing does, a small append-only log written by the preflight. **Done 2026-12-06:** only ⚙ Settings logged (SettingsLog); `88` logs every _CONFIG row, person-set Ledger property and FlowPrompts text, by fingerprint, from 34c's 6-hourly setup checks rather than the preflight (which runs on a push, not on a hand edit). Other projects' properties are not covered | — |
 
@@ -120,15 +120,14 @@ All new files; no edits to 07 or 13.
 
 ## Decisions waiting (from the 12-01 and 12-02 drafts)
 
-- **"AI" or "AI feedback helper"** in the student definition. (The AI
-  labels' wording, 5.18, was approved 12-05.)
+- **Decided 12-07:** students see "AI feedback helper" (the AI labels'
+  wording, 5.18, was approved 12-05).
 - **Decided 12-05:** the brand's visual identity (the logo, the fonts, the colors), applied with 8.1. Not its claims (retired) or its tagline.
-- **The public tagline:** "Automate the prerequisite. Protect the human
-  moment." (recommended) or "Automate the machine so we're free to be
-  human."
-- **The name "Classroom Agency System"** with its definition each time
-  ("an AI system built to protect student and teacher agency"), since
-  "Agency" can read as "AI agent".
+- **Decided 12-07, the tagline:** "Automate the machine. Protect the human
+  moments."
+- **Decided 12-07, the name:** "Classroom Agency System", defined at first
+  use on each surface ("an AI system built to protect student and teacher
+  agency"), since "Agency" can read as "AI agent".
 - **Opt-out** for a student or family: the division's decision (5.2).
 - **For 5.2's meeting, also:** the students' ages (COPPA), the records
   officer's confirmation of the retention schedule, and device and home
