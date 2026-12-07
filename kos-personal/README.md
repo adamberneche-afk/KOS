@@ -83,6 +83,7 @@ appsscript.json            OAuth scopes, web app config                    ✅ i
 34_AccessProbe.gs          The access probe (Phase 0, design/RTP_ANY_HARNESS_DESIGN.md): a daily email to the operator and the brief's check words as known answers (PROBE_KEY), pasted replies scored with their conditions (PROBE_RESULTS), reportAccessProbe; installAccessProbe() ✅ in repo
 35_LifespanLab.gs          The lifespan lab: how long a chat stays reliable (CANARY, COLLISION, RULES, RTP_RULES: the RTP's own safeguards, RELAY), each run's answers in LIFESPAN_KEY, pasted replies graded in LIFESPAN_RESULTS against them, never against the chat; newLifespanCanary() etc., reportLifespan() ✅ in repo
 36_OnboardingCloseOut.gs   The 21-day onboarding's close-out (previewOnboardingCloseOut, closeOutOnboarding) and its primer line: announced once, then "Onboarding: closed <date>"
+37_SessionHarness.gs       Which harness wrote each session log (its Harness: line, or an older Source: line), SESSION_LOG's Harness column, and the primer's week count by harness
 archive/inference-service/ Optional Node.js managed-inference backend — ARCHIVED 2026-11-17 (dormant since D16; needs Google Cloud, off for the district)
 rtp-core-router/protocols/ governance/protocol docs                       ✅ filed in — see CHANGELOG.md. SMPs aren't kept here: `SMP_REGISTER` + `01.3_SMP_PROPOSALS` (meta/SMP_PROCESS.md)
 prompts/                   every Studio flow prompt, the .md the source    ✅ in repo — prompts/README.md lists each one's constant (2026-11-21)

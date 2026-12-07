@@ -165,6 +165,7 @@ One row per processed session.
 | D | Cold_Start | Boolean | Whether this was a cold-start session (no prior context) |
 | E | RTP_Version | String | System version at time of processing |
 | F | Session_Summary | String | 2-3 sentence summary from inference |
+| G | Harness | String | Intake rows: which harness wrote the log (`Claude Project`, `Gemini skills`, another LLM's name, or `unknown`), from its `Harness:` or older `Source:` line (`37_SessionHarness.gs`); added to an older sheet's header on the next intake |
 
 Two kinds of row share this sheet. A processed chunk writes one row per
 Curator chunk (`LOG-xxxxxxxx_CH01`, `_CH02`, ...). Intake writes one

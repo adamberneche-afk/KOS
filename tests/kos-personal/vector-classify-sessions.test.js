@@ -21,6 +21,7 @@ const FILES = [
   path.join(KP, '1_Config_And_Deploy.gs'),
   path.join(KP, '5_Error_And_Utilities.gs'),
   path.join(KP, '2_Ingestion_Sensors.gs'),
+  path.join(KP, '37_SessionHarness.gs'),
   path.join(KP, '4_Vector_Router.gs'),
   path.join(KP, '12_StudioReturnHarvest.gs'),
   path.join(KP, '13_StudioInputBuilder.gs'),

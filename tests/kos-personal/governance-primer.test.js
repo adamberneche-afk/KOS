@@ -96,6 +96,8 @@ test('_writeLatestPrimer_: a second run reuses the same doc ID and leaves no lef
   assert.equal(body.getChild(2).getText(), 'Notebook source: KOS_LATEST_PRIMER.',
     'the doc names itself, so a notebook search for the source name finds it');
   assert.match(body.getText(), /Data Quality\nStatus: OK/);
+  assert.equal(body.getChild(body.getNumChildren() - 1).getText(), 'END KOS_LATEST_PRIMER — generated 2026-09-11 06:00',
+    'the end line closes the doc, so a reader that saw it read the whole doc (the harness design, PR 4)');
 });
 
 test('_writeLatestPrimer_: a run that fails partway leaves no stamp, so the doc reads as stale', () => {

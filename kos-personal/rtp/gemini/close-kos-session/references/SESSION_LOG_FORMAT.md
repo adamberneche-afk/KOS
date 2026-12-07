@@ -23,7 +23,7 @@ Claude Project's knowledge; the Project instructions point to it.
 
 ```
 KOS SESSION LOG — {YYYY-MM-DD} — {one-line topic}
-Source: Claude Project (KOS Thinking Partner)
+Harness: {Claude Project, Gemini skills, or the LLM's name}
 
 [🧠 RTP — EXCHANGE 1]
 OPERATOR: {what the operator asked or said, faithfully; condense long

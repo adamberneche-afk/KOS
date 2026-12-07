@@ -864,9 +864,16 @@ function generateDailyPrimer() {
     blocks.splice(1, 0, { kind: 'p', text: moralDebtLine_(props, now) });
     // Threshold B's streak, under it (23_MoralDebt.gs).
     blocks.splice(2, 0, { kind: 'p', text: relationalStreakLine_(props) });
+    // The week's session logs by harness (37). Never holds back the primer.
+    let at = 3;
+    try {
+      blocks.splice(at, 0, { kind: 'p', text: harnessWeekLine_(_getSystemAsset(CFG.INDEX_NAME, 'INDEX_ID', false), now) });
+      at++;
+    } catch (hErr) {
+      _reportError('generateDailyPrimer:harness', hErr, null);
+    }
     // The randomized fidelity check (27_FidelitySample.gs): what's waiting, on
     // whom. A failure here is reported and never holds back the primer.
-    let at = 3;
     try { blocks.splice(at, 0, { kind: 'p', text: fidelityLine_(now) }); at++; } catch (fsErr) {
       _reportError('generateDailyPrimer:fidelity', fsErr, null);
     }
@@ -1183,6 +1190,12 @@ function _writeStableDoc_(folder, propKey, docName, title, stamp, blocks) {
   // survivor is dropped and the title and stamp go in at the top.
   const body = doc.getBody();
   _appendBlocks_(body, blocks.length ? blocks : [{ kind: 'p', text: '' }]);
+  // The end line (the harness design, PR 4): a reader that saw it read the
+  // whole doc. KOS_GEMINI_BRIEF writes its own.
+  const last = blocks.length ? String(blocks[blocks.length - 1].text || '') : '';
+  if (last.indexOf('END ' + docName) !== 0) {
+    body.appendParagraph('END ' + docName + ' — generated ' + ((/^Generated at: (\S+ \S+)/.exec(stamp) || [])[1] || ''));
+  }
   body.removeChild(body.getChild(0));
   body.insertParagraph(0, title).setHeading(DocumentApp.ParagraphHeading.HEADING1);
   body.insertParagraph(1, stamp);

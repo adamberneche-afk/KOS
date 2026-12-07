@@ -972,10 +972,13 @@ function _chunkAndQueue(rawText, payloadType, logUUID, rawFolder, staging, ss) {
   // follow the sheet's header: Session_Type is SENSOR_INTAKE, which tells
   // it from a processed session.
   try {
-    _getOrCreateSheet(ss, CFG.SESSION_LOG_SHEET).appendRow([
+    const sessionLog = _getOrCreateSheet(ss, CFG.SESSION_LOG_SHEET);
+    sessionHarnessHeader_(sessionLog); // 37: which harness wrote the log
+    sessionLog.appendRow([
       logUUID, new Date(), 'SENSOR_INTAKE', '',
       CFG.SYSTEM_VERSION,
       chunks.length + ' chunk(s) created (' + payloadType + ')',
+      sessionHarness_(rawText),
     ]);
   } catch (_) {}
 
