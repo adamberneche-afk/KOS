@@ -170,18 +170,12 @@
  "naming_rules": [
   "KOS is the whole: the repo and everything in it. It is not the name of any one system.",
   "RTP is the Recursive Thought Partner: the thinking partner (a Claude Project) and the state machine behind it, in kos-personal/. The folder keeps its name.",
-  "CAS means the Classroom Agency System. Its LICENSE header still says Classroom Assessment System.",
+  "CAS means the Classroom Agency System.",
   "Seven Bridges is the name of the sequestered advisor review. The name is not a count: there are six advisors.",
   "Each system is defined once per surface, then called by its short name. Never describe one system as part of another.",
   "Interfaces are the only connections between systems. A new one is added here first, with what it carries and what it never carries."
  ],
  "known_inconsistencies": [
-  {
-   "file": "cas-ccps/LICENSE",
-   "found": "CLASSROOM ASSESSMENT SYSTEM",
-   "should_be": "CLASSROOM AGENCY SYSTEM",
-   "note": "Every other use in the repo (28 in 19 files) says Classroom Agency System. Fix the header, then remove this entry."
-  },
   {
    "file": "kos-personal/LICENSE",
    "found": "KNOWLEDGE OPERATING SYSTEM",
