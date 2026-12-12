@@ -49,7 +49,7 @@ Numbered Q1 to Q10 so that they cannot be mistaken for the main plan's items.
 
 | # | Item | From | What it removes | Package |
 |---|---|---|---|---|
-| Q1 | **The operator's queue as data, and `showOperatorQueue()`** | 1 | Recalling a 12-step prose list and its dated steps | Operator loop |
+| Q1 | **The operator's queue as data** (built 2026-12-12: the handoff's table and a primer line; no `showOperatorQueue()`) | 1 | Recalling a 12-step prose list and its dated steps | Operator loop |
 | Q2 | **A size-based split for the code notebook** | 2 | Nine code sources too large for a Doc | Notebook pipeline |
 | Q3 | **A changed-files test runner** | 3 | A 4-minute run for a one-file change | Fast feedback |
 | Q4 | **The context builder picks the newest handoff and sprints** | 4 | Editing the builder for every new handoff | Notebook pipeline |
@@ -86,7 +86,7 @@ this table the lane has no item in it.
 | # | Item | Scope | Needs |
 |---|---|---|---|
 | Q3 | **Changed-files test runner, part two** | `npm run test:changed`; the rule for files that affect everything; the check that fails CI if the mapper misses a test | None |
-| Q1 | **The queue as data** | `meta/OPERATOR_QUEUE.json` (a table, one row per step, with a due column) rendered into the handoff and the daily primer; no Ledger copy | The operator moves the Dec 6 queue's open items into the file (about 30 minutes) |
+| Q1 | **The queue as data: built 2026-12-12, early** | `meta/OPERATOR_QUEUE.json` (a table, one row per step, with a due column) rendered into the handoff (`tools/operator-queue/`) and the daily primer (kos-personal 38); no Ledger copy | None: the Dec 12 queue was moved into the file with the build; the primer line needs the file in Drive once |
 
 ### Sprint 8 (Jan 25–Feb 5)
 

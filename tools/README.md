@@ -34,6 +34,7 @@ is to run the same command without it, then commit what changed.
 | [`cas-ccps/`](./cas-ccps/), [`kos-personal/`](./kos-personal/), [`leader-hub/`](./leader-hub/) | the lesson, rubric, prompt, cartridge and dashboard generators | by hand; tests check each output | the generator itself, e.g. `node tools/cas-ccps/build-lesson-assignments.js` (`--check`) |
 | [`notebook-codebase/`](./notebook-codebase/build.js) | the repo as Gemini notebook sources | by hand | `node tools/notebook-codebase/build.js` (`--out <dir>` writes or checks another folder) |
 | [`notebook-context/`](./notebook-context/build.js) | the "KOS Context" notebook | by hand | `node tools/notebook-context/build.js` (`--out <dir>` as above; [`notebook-docs/`](./notebook-docs/) then publishes it to standing Docs) |
+| [`operator-queue/`](./operator-queue/) | the operator's queue (`meta/OPERATOR_QUEUE.json`): rows checked, written into the newest handoff; the daily primer reads it from Drive | by hand; its test checks the handoff | `node tools/operator-queue/build.js` (`--check`; `--out <dir>` copies the JSON to a Drive-synced folder) |
 | [`lib/`](./lib/) | helpers the tools share: `zip.js`, `js-source.js`, `repo.js`, `prompt-constants.js` | (library; `tests/tools/tools-lib.test.js`) | |
 | [`check-all.js`](./check-all.js) | `npm run check` | by hand | `npm run check` / `npm run check:fast` |
 
@@ -338,9 +339,8 @@ exists rather than how its code works. A guide written for it
 the value proposition by audience, and which sources are dated), then
 copies of the North Star documents, the Economics of Depth paper and its
 assumptions audit, the value review and audits, the system READMEs and
-architecture, and the plan and handoff. The file list is chosen by hand in
-the generator, and a missing file stops the build. Output gitignored, as
-above; `--check` reports what changed. See `meta/notebook-context/README.md`.
+architecture, and the plan and handoff, a list chosen by hand (a missing file
+stops the build). Gitignored; `--check` says what changed (`meta/notebook-context/README.md`).
 
 ## [`tools/html-lint/`](./html-lint/check.js) — inline `<script>` syntax check
 

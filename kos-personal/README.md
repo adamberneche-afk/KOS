@@ -84,6 +84,7 @@ appsscript.json            OAuth scopes, web app config                    ✅ i
 35_LifespanLab.gs          The lifespan lab: how long a chat stays reliable (CANARY, COLLISION, RULES, RTP_RULES: the RTP's own safeguards, RELAY), each run's answers in LIFESPAN_KEY, pasted replies graded in LIFESPAN_RESULTS against them, never against the chat; newLifespanCanary() etc., reportLifespan() ✅ in repo
 36_OnboardingCloseOut.gs   The 21-day onboarding's close-out (previewOnboardingCloseOut, closeOutOnboarding) and its primer line: announced once, then "Onboarding: closed <date>"
 37_SessionHarness.gs       Which harness wrote each session log (its Harness: line, or an older Source: line), SESSION_LOG's Harness column, and the primer's week count by harness
+38_OperatorQueue.gs        The primer's operator-queue line: overdue, due today and this week, read from OPERATOR_QUEUE.json in Drive (tools/operator-queue/); newestDriveFileNamed_, which 26 uses too
 archive/inference-service/ Optional Node.js managed-inference backend — ARCHIVED 2026-11-17 (dormant since D16; needs Google Cloud, off for the district)
 rtp-core-router/protocols/ governance/protocol docs                       ✅ filed in — see CHANGELOG.md. SMPs aren't kept here: `SMP_REGISTER` + `01.3_SMP_PROPOSALS` (meta/SMP_PROCESS.md)
 prompts/                   every Studio flow prompt, the .md the source    ✅ in repo — prompts/README.md lists each one's constant (2026-11-21)

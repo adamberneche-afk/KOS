@@ -6,6 +6,16 @@ This file holds the current plan of record's era; `node tools/archive/search.js 
 searches the archived ones entry by entry.
 <!-- /archive:pointer -->
 
+### The operator's queue in the daily primer (2026-12-12)
+
+QoL lane Q1. The queue lives in the repo as `meta/OPERATOR_QUEUE.json`, one
+row per step with a due date; `38_OperatorQueue.gs` reads the newest copy
+named `OPERATOR_QUEUE.json` in Drive and adds one primer line: overdue, due
+today, due this week and undated, naming the overdue and today's steps and
+the function to run. A missing or unreadable file is said in the line; it
+never holds back the primer. The newest-file-by-name lookup moved from 26
+to `newestDriveFileNamed_` in 38, which both use. Reads only; no student data.
+
 ### Registrar Stage 1 quotes its draft, checked at harvest (2026-12-07)
 
 Loud Checks C3 (sprint 7.6). The Stage 1 prompt asks for two to four
