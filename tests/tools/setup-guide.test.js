@@ -74,6 +74,21 @@ test('Script Properties: literals, constants, helpers, lists and defaults resolv
   assert.deepEqual(exprs, ['getProperty("CHECKPOINT_" + x)', 'getProperty(PREFIX_KEY)']);
 });
 
+test('a write through setProperties counts, with literal keys or computed constant keys', () => {
+  const p = project({
+    'w.js': [
+      'const STATE_KEY = "MY_STATE";',
+      'function save(props) {',
+      '  props.getProperty(STATE_KEY); props.getProperty("PLAIN");',
+      '  props.setProperties({ PLAIN: "1", [STATE_KEY]: "{}" });',
+      '}',
+    ].join('\n'),
+  });
+  const s = sg.scanProperties(p);
+  assert.ok(s.writes.has('PLAIN'));
+  assert.ok(s.writes.has('MY_STATE'), 'a computed key resolves through its constant');
+});
+
 test('triggers: handler and schedule from literals, constants and per-entry lists; a parameter is not resolved', () => {
   const p = project({
     't.js': [

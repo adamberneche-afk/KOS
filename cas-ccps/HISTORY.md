@@ -3266,3 +3266,20 @@ truncation and its full-text re-read (`_getFullPacingField_`), which only a
 unit over Script Properties' 9 KB could reach. 88d counts the old
 `M2_PACING_UNIT_` keys and index as not in use, so
 `deleteUnusedScriptProperties()` removes them: about 42 left.
+
+## The Ledger cycle reads its settings and state in one call (2026-12-12)
+
+The cycle's own time was 3.8 s a run on 12-07, and 2.8 s of it was "settings
+and state": the job list, the last runs, errors, timing, each of the five
+cycle settings and the day-off cache, each a separate Script Properties
+call, plus a delete of the quiet-hours key on every run outside quiet hours
+whether or not it was there. `lcPropsSnapshot_` now reads every property
+once (`getProperties`) and serves those reads from memory; writes go
+through; a delete of a key that isn't there is skipped; and the last runs,
+errors and timing are written back in one `setProperties`. In the test's
+stand-in a cycle went from 23 property calls to 10 (13 single reads to 2).
+The run slot still claims and releases with single calls, so two cycles
+never overlap. The setup guide's scanner now reads `setProperties({ [CONST]: … })`
+as a write, so those keys stay listed as the cycle's own state, not settings
+a person sets. `showSetupStatus()`'s "the cycle's own time" line shows the
+live effect.
