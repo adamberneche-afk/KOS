@@ -13,14 +13,14 @@ const OPERATOR_QUEUE_ROWS = [
     "title": "Restore the two 8177 template IDs as _CONFIG rows",
     "function": "showConfigSources",
     "due": "2026-12-14",
-    "done": null
+    "done": "2026-12-12"
   },
   {
     "id": "push",
     "title": "Push the Central Ledger, the Family Mail Sentinel, both dashboards and kos-personal",
     "function": null,
     "due": "2026-12-14",
-    "done": null
+    "done": "2026-12-12"
   },
   {
     "id": "safety-alert-fixture",

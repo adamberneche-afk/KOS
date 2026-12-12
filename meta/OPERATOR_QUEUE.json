@@ -11,7 +11,7 @@
       "after": null,
       "kind": "manual",
       "note": "The originals, the Form \"Market Research — your survey\" and the deck \"Product Pitch — your deck\", are in Drive (Claude Code gave their IDs in chat, 12-12): add them as WORK_TEMPLATE_8177_MARKET_RESEARCH_SURVEY_DESIGN_P2 and WORK_TEMPLATE_8177_PRODUCT_PITCH_FINANCIAL_ANALYSIS_P6. Or, after the push, makeMissingWorkTemplates() (68b) makes blank ones; previewWorkTemplates() checks either way.",
-      "done": null
+      "done": "2026-12-12"
     },
     {
       "id": "push",
@@ -23,7 +23,7 @@
       "after": "restore-template-ids",
       "kind": "manual",
       "note": "node run.js --latest. The Central Ledger asks you to approve its Forms scope once (back since #728). The Teacher Dashboard now uses the Drive API (6.2's view): no new permission. The Student Dashboard and the Central Ledger carry 6.1's talk sign-up; its TalkRequests tab is made on the first request.",
-      "done": null
+      "done": "2026-12-12"
     },
     {
       "id": "safety-alert-fixture",
