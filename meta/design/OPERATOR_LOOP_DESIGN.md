@@ -1,6 +1,6 @@
 # Technical Design: The Operator's Loop
 
-> **Status: planned.** Each new function, file and tool this document names as new does not exist yet; it is a proposal until its item is built, and the item's PR removes it from this note.
+> **Status: Q1 built 2026-12-12** (as reviewed below, not as first written: no Ledger twin, no `showOperatorQueue()`, no `markQueueDone()`; see "Q1 as built"). Q9 and Q7 are planned: each new function, file and tool they name does not exist yet.
 
 > **Filed 2026-12-09** for the quality-of-life lane in [`SPRINTS_2027-03.md`](../SPRINTS_2027-03.md) (items Q1, Q7 and Q9). File and line references come from the Dec 6 handoff and a read of the repo on Dec 9 and **must be re-verified when each PR is picked up**.
 
@@ -23,22 +23,21 @@ The operator's loop is: push, run some functions in the editor, check some resul
 
 ## Q1: The queue as data
 
-**Problem.** The Dec 6 queue is prose in a handoff. A dated step (`reportWarmUpReadingLevel()` about 12-12, `reportFlow2Consistency()` about 12-14) is remembered or missed, and an item done on Tuesday still reads as open on Friday.
+**Problem.** The Dec 6 queue was prose in a handoff. A dated step was remembered or missed, and an item done on Tuesday still read as open on Friday.
 
-**Design.**
+**Q1 as built (2026-12-12).** [`meta/OPERATOR_QUEUE.json`](../OPERATOR_QUEUE.json), one row per step (`id`, `title`, `project`, `file`, `function`, `due`, `after`, `kind`, `note`, `done`; the fields and rules are in [`tools/operator-queue/README.md`](../../tools/operator-queue/README.md)).
 
-- `meta/OPERATOR_QUEUE.json`: one row per step with `id`, `title`, `project` (Central Ledger, kos-personal and so on), `function` (the name to run, or `null` when it is not a function), `due` (a date, or `null`), `after` (`"push"`, a sprint item id or `null`), `kind` (`run`, `decide`, `paste-log`, `manual`), and `note`. No student data; a test and `student-data-scan` cover it.
-- `tools/cas-ccps/build-operator-queue.js` generates the file's JS twin for the Central Ledger (a new numbered file after `88d`, the number chosen at pickup, with a sync test as `build-vocabulary.js` has for the vocabulary). `--check` fails when the twin is stale.
-- `showOperatorQueue()` in the Central Ledger prints, in order: overdue, due today, due this week, open and undated, and what was marked done in the last 7 days, each with the function to run and its project. `markQueueDone(id)` records the date in Script Properties (`OPQ_DONE:<id>`); done marks live there, not in the repo, so a push never undoes them.
-- One line is added to the afternoon notice (`86b`) when it has room: "N queue item(s) due or overdue." If the budget has no room, the line goes in a new file and `86b` calls it.
-- The handoff's "waiting" list is generated from the same file by the state page (Q5), so the two cannot disagree.
+- `tools/operator-queue/build.js` checks every row and writes the queue as a table into the newest handoff between its `operator-queue BEGIN` and `END` lines; the table has no date relative to today, so it is the same whenever it is built. Its test fails CI on a bad row or a stale handoff.
+- The daily primer (kos-personal `38_OperatorQueue.gs`) reads the newest `OPERATOR_QUEUE.json` in Drive and gives one line: overdue, due today, due this week and undated, naming the overdue and today's steps with the function to run. It is kos-personal, not the Ledger, because the primer is where the operator already starts the day and a kos-personal file needs no CAS push.
+- Done marks are the rows' `done` dates, set by Claude Code in a PR when the operator reports a step done. They are not in Script Properties, so a step is done in one place.
+- `kind` is `run`, `paste` (run and paste the output), `decide` or `manual`; the design's `paste-log` became `paste`, since a session log is not a step's output.
+- Not built: the 86b afternoon-notice line (the primer carries it), and the Ledger functions the first draft named.
 
-**Acceptance.**
+**Acceptance, as met.**
 
-- A row with a missing field, a bad date, an unknown `kind` or a `function` that is not defined in any project fails `npm test`.
-- With a fixed clock, a row due yesterday is overdue and a row due tomorrow is not.
-- `markQueueDone` for an unknown id says so and writes nothing.
-- The Dec 6 queue's 12 steps are in the file, and the dated ones sort correctly.
+- A row with a missing or unknown field, a bad date, an unknown `kind`, a `file` not deployed in its project, a `function` not declared there or ending in `_`, or an `after` naming no row fails `npm test` with the row's id.
+- With a fixed clock, a row due yesterday is overdue, one due today is today's, one due within six days is this week's, and a done row is not open.
+- The Dec 12 handoff's queue (12 steps, some with sub-steps) is in the file as 24 rows, and the dated ones sort by date.
 
 ## Q9: `afterPush()`
 

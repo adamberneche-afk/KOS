@@ -877,6 +877,10 @@ function generateDailyPrimer() {
     try { blocks.splice(at, 0, { kind: 'p', text: fidelityLine_(now) }); at++; } catch (fsErr) {
       _reportError('generateDailyPrimer:fidelity', fsErr, null);
     }
+    // The operator's queue (38_OperatorQueue.gs): overdue, today, this week.
+    try { blocks.splice(at, 0, { kind: 'p', text: operatorQueueLine_(now) }); at++; } catch (oqErr) {
+      _reportError('generateDailyPrimer:operatorQueue', oqErr, null);
+    }
     // L2: deferred decisions the intake held back as repeats (22_BriefingDocs.gs),
     // one line, only when there are any. Never holds back the primer.
     try {

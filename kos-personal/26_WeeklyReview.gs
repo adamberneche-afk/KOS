@@ -27,19 +27,9 @@ const WR_DOC_NAME = 'KOS_WEEKLY_REVIEW';
 const WR_STALE_HOURS = 36; // Sunday evening to Monday morning is about 11
 const WR_SCAN_MAX = 20;
 
-/** The newest Google Doc named KOS_WEEKLY_REVIEW, or null. */
+/** The newest Google Doc named KOS_WEEKLY_REVIEW, or null (38's helper). */
 function _wrNewestReview_() {
-  const it = DriveApp.getFilesByName(WR_DOC_NAME);
-  let newest = null;
-  let seen = 0;
-  while (it.hasNext() && seen < WR_SCAN_MAX) {
-    seen++;
-    const f = it.next();
-    if (f.isTrashed && f.isTrashed()) continue;
-    const at = f.getLastUpdated ? new Date(f.getLastUpdated()).getTime() : 0;
-    if (!newest || at > newest.at) newest = { file: f, at: at };
-  }
-  return newest;
+  return newestDriveFileNamed_(WR_DOC_NAME, WR_SCAN_MAX);
 }
 
 function _wrAdminEmail_() {

@@ -1,6 +1,6 @@
 # Test and Live-Verification Plan: The Operator's Loop
 
-> **Status: planned.** Each new function, file and tool this document names as new does not exist yet; it is a proposal until its item is built, and the item's PR removes it from this note.
+> **Status: Q1 built 2026-12-12** (its CI tests below are in `tests/tools/operator-queue.test.js` and `tests/kos-personal/operator-queue.test.js`; there is no Ledger twin, `showOperatorQueue()` or `markQueueDone()`, so those lines no longer apply). Q9 and Q7 are planned: each new function, file and tool they name does not exist yet.
 
 > **Filed 2026-12-09** with [`OPERATOR_LOOP_DESIGN.md`](./OPERATOR_LOOP_DESIGN.md); scheduled in [`SPRINTS_2027-03.md`](../SPRINTS_2027-03.md) (Q1, Q7, Q9). Where the two disagree on dates or order, the sprint file wins.
 
@@ -27,13 +27,12 @@ A test passing is not evidence that an alert reaches a phone. "It arrived" is wh
 
 **CI.**
 
-- Fixture queue files with one defect each (missing field, bad date, unknown `kind`, `function` defined in no project) fail with the row id named.
-- A fixed clock gives the overdue, due-today and later groups; a row with `due: null` is listed as undated.
-- `markQueueDone` writes `OPQ_DONE:<id>` only for a known id.
-- `build-operator-queue.js --check` fails when the Ledger twin differs from the JSON.
-- `student-data-scan` is clean on the queue file.
+- One defect per row (missing field, bad date, unknown `kind`, a `file` not deployed, a `function` declared nowhere in that file or ending in `_`, an `after` naming no row) fails with the row id named.
+- A fixed clock gives the overdue, due-today, this-week and undated groups; a done row is not open.
+- The newest handoff's table matches the JSON (`node tools/operator-queue/build.js --check`).
+- `student-data-scan` and the release check are clean on the queue file.
 
-**Live.** Run `showOperatorQueue()`; paste the output. Mark one step done, run it again, and confirm the step moved. Push, run it a third time, and confirm the done mark survived.
+**Live.** Put `OPERATOR_QUEUE.json` in Drive (`--out` to a synced folder, or Claude Code writes it), then read the next morning's primer line: the counts should match the handoff's table for that date. When a step is reported done and the file refreshed, the next primer no longer counts it.
 
 ## Q9: `afterPush()`
 
@@ -60,4 +59,4 @@ A test passing is not evidence that an alert reaches a phone. "It arrived" is wh
 
 ## What to paste back
 
-The `showOperatorQueue()` output, an `afterPush()` verdict after a real push, and the week's morning-check alert lines. Counts and function names only.
+The next primer's operator-queue line, an `afterPush()` verdict after a real push, and the week's morning-check alert lines. Counts and function names only.

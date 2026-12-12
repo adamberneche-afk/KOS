@@ -49,6 +49,9 @@ or `archive/INDEX.md`); 4.4 of `AUDIT_STRUCTURE_2026-11-20.md` filed the last ba
 - **`PILOT_EVALUATION_PLAN.md`** — the draft evaluation plan for the pilot
   (7.4): what is measured, the baseline, the unaided task, the workload
   sample and the equity check, each with its source and what it waits on.
+- **`OPERATOR_QUEUE.json`** — the operator's queue, one row per step with
+  its due date; written into the newest handoff and read by the daily primer
+  (`tools/operator-queue/`).
 - **`SPRINTS_2027-03.md`** — a quality-of-life lane beside the other two
   plans (Dec to Mar): the operator's queue as data, one verdict after a push,
   a changed-files test runner, the notebook sources as standing Google Docs,

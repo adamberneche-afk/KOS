@@ -41,6 +41,7 @@ debt rules; this file doesn't repeat them.
 ## Checks, docs and generated files
 
 - **Generated files are never hand-edited.** Run the generator; its `--check` (in CI or a test) fails while a committed copy is stale. [`tools/README.md`](../tools/README.md) lists them: lesson data, rubrics, cartridges, flow prompts, the guides' notebook copies, the setup guide reference. The codebase-notebook output isn't committed at all. (10-05, 10-06, 10-23, 11-01, 11-08)
+- **The handoff's operator queue is generated** from `meta/OPERATOR_QUEUE.json` (`node tools/operator-queue/build.js`). A new handoff copies the `operator-queue` BEGIN/END lines from the last one, or the test fails; a step the operator reports done gets its row's `done` date in the same PR. (12-12)
 - **The setup guide's reference is generated.** A change to a cas-ccps file list, Script Property, trigger or flow needs `node tools/setup-guide/build.js`. Two PRs can each pass and still leave main stale, so regenerate after the second one merges. (11-08)
 - **Write a function with parentheses in a doc only if it exists.** doc-currency fails a doc that names a missing one (`documented-function-missing`), plans included. Describe a planned function in words. (10-10, 10-12, 10-27)
 - **doc-currency checks Markdown only.** It reads `.html` for declarations, not facts, so an HTML guide is checked by hand. It skips a whole file when a "superseded"-style word (its `supersededMarkers`) is in the first `bannerScanLines` lines, which can hide a stale mention. (10-23)

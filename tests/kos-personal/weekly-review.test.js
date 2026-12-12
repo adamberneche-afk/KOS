@@ -10,7 +10,7 @@ const path = require('path');
 const { loadGasFiles } = require('../harness/gas-sandbox');
 
 const KP = path.join(__dirname, '..', '..', 'kos-personal');
-const FILES = ['1_Config_And_Deploy.gs', '5_Error_And_Utilities.gs', '26_WeeklyReview.gs'].map((f) => path.join(KP, f));
+const FILES = ['1_Config_And_Deploy.gs', '5_Error_And_Utilities.gs', '26_WeeklyReview.gs', '38_OperatorQueue.gs'].map((f) => path.join(KP, f));
 
 function setup() {
   const env = loadGasFiles(FILES, ['sendWeeklyReview']);
