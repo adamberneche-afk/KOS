@@ -35,7 +35,7 @@
       "after": "push",
       "kind": "run",
       "note": "familyAlertStatus() shows both sends.",
-      "done": null
+      "done": "2026-12-12"
     },
     {
       "id": "review-script-properties",
@@ -47,7 +47,7 @@
       "after": "push",
       "kind": "run",
       "note": null,
-      "done": null
+      "done": "2026-12-12"
     },
     {
       "id": "delete-unused-script-properties",
@@ -59,7 +59,7 @@
       "after": "review-script-properties",
       "kind": "run",
       "note": "Expect about 42.",
-      "done": null
+      "done": "2026-12-12"
     },
     {
       "id": "import-8110",

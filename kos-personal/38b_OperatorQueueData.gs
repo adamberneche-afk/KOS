@@ -27,21 +27,21 @@ const OPERATOR_QUEUE_ROWS = [
     "title": "Test the safety alert: a KOS TEST push and a TEST email",
     "function": "runFamilySafetyAlertFixture",
     "due": "2026-12-14",
-    "done": null
+    "done": "2026-12-12"
   },
   {
     "id": "review-script-properties",
     "title": "Review the Ledger's Script Properties",
     "function": "reviewScriptProperties",
     "due": "2026-12-14",
-    "done": null
+    "done": "2026-12-12"
   },
   {
     "id": "delete-unused-script-properties",
     "title": "Delete the unused Script Properties",
     "function": "deleteUnusedScriptProperties",
     "due": "2026-12-14",
-    "done": null
+    "done": "2026-12-12"
   },
   {
     "id": "import-8110",
