@@ -22,7 +22,7 @@ what the project is bound to (`tools/clasp-sync/DEPLOYMENT_RUNBOOK.md` §3.2b).
 | Project | Bound to | clasp create --type | Script files | run.js | .clasp.json template |
 |---|---|---|---|---|---|
 | `central-ledger` | Central Ledger spreadsheet | sheets | 83 | push (HEAD is what runs) | yes |
-| `family-sentinel` | Family Mail Sentinel spreadsheet, a private sheet the teacher owns (container-bound). Reads the teacher's Gmail through the advanced Gmail service; the only cas-ccps project with a Gmail scope, on purpose. | sheets | 7 | push (HEAD is what runs) | yes |
+| `family-sentinel` | Family Mail Sentinel spreadsheet, a private sheet the teacher owns (container-bound). Reads the teacher's Gmail through the advanced Gmail service; the only cas-ccps project with a Gmail scope, on purpose. | sheets | 8 | push (HEAD is what runs) | yes |
 | `master-student-template` | Master Student Template Google Doc (container-bound) | docs | 3 | push (HEAD is what runs) | yes |
 | `rubric-response-sheet` | Rubric Response Sheet (cloned per teacher) | sheets | 4 | push (HEAD is what runs) | yes |
 | `student-dashboard` | Standalone web app | standalone | 21 | promote (web app: push, version, move each listed deployment) | yes |
@@ -33,7 +33,7 @@ what the project is bound to (`tools/clasp-sync/DEPLOYMENT_RUNBOOK.md` §3.2b).
 Files per project (a file listed under more than one project is pasted into each):
 
 - `central-ledger`: `00_SharedConfig.js`, `00f_SystemTextScreen.js`, `00g_HeaderMap.js`, `00b_ScriptOwnerGuard.js`, `00c_CentralLedgerShared.js`, `02_Form1_IntakeAndWorkspaceGenerator.js`, `03_QueueBridge.js`, `04_Form2_TurnInGate.js`, `06_StagingPipeline_Turnstile.js`, `10_AdminRecoveryPanel.js`, `10b_RoutineChecks.js`, `15b_StudioFlowPrompts_Flow2_Revised.js`, `15c_Flow2DirectEvaluationService.js`, `18_FormSubmitDispatcher.js`, `22_LessonContextHandler.js`, `22b_CompetencyRegistryImporter.js`, `23_StudentProfileManager.js`, `24_WarmUpBridge.js`, `25_WarmUpWriter.js`, `26_CompetencyAlignmentLog.js`, `27_LessonFrameGenerator.js`, `29_StudentContextAggregator.js`, `30_SCRSuggestionEngine.js`, `30b_SCRRetryRemediation.js`, `31_PacingGuideManager.js`, `32_CompetencyRubricImporter.js`, `33_ArtifactCompetencyBridge.js`, `34_QueueWatchdog.js`, `34b_CasAttentionSignal.js`, `34c_OvernightHealth.js`, `35_FlowPreflightAndCanary.js`, `36_WeeklyParentReport.js`, `37_FlowInputBuilder.js`, `38_LedgerSchemaGuard.js`, `39_FlowFixtures.js`, `39b_Flow2Provenance.js`, `39c_ZeroShotAnswers.js`, `39d_ZeroShotFixture.js`, `39e_ConsistencyProbe.js`, `39f_ConsistencyCaseData.js`, `39g_HeldFeedback.js`, `40_FlowPrompts.js`, `41_WarmUpFlowBridge.js`, `41d_FlowKeyRepair.js`, `41e_WarmUpSetAsideReport.js`, `41c_WarmUpReadingLevel.js`, `42_FlowBuildSpec.js`, `43_DeployVersionMarker_CentralLedger.js`, `50_StudentDataAccess.js`, `51_CourseYearBuilder.js`, `52_CanvasRosterImport.js`, `53_AssignmentSeeder.js`, `53b_UnitAssignmentData.js`, `54_StudentAssignments.js`, `55_LessonSchedule.js`, `55b_LessonAssignmentData.js`, `57_RetentionSchedule.js`, `58_LessonRollout.js`, `63_DocHeader.js`, `64_LedgerCycle.js`, `66_LessonDoc.js`, `00j_CasEmblemData.js`, `67_AgendaDeck.js`, `68_LessonParts.js`, `69_EvaluationHealth.js`, `69b_FlowMeasures.js`, `69c_DraftsPerStudent.js`, `69c_LessonReport.js`, `71_TurnInCodes.js`, `71b_TurnInStudent.js`, `72_TurnInCheckFlow.js`, `76_CoveredSoFar.js`, `79_CanvasWeeklyCartridge.js`, `79b_CanvasCartridgeData.js`, `80_WarmUpPoints.js`, `86_MorningCheck.js`, `86b_AfternoonNotice.js`, `87_ConfigTabReport.js`, `88_ConfigChangeLog.js`, `88b_ConfigAuditKeysData.js`, `88c_ConfigFingerprints.js`, `88d_ScriptPropertyReview.js`, `89_CommentHistoryCheck.js`
-- `family-sentinel`: `00_SharedConfig.js`, `00h_SharedConfigWrite.js`, `60_FamilyMailSentinel.js`, `60b_FamilyMailFold.js`, `60c_AgendaMail.js`, `61_FamilyMailPrompt.js`, `62_DeployVersionMarker_FamilySentinel.js`
+- `family-sentinel`: `00_SharedConfig.js`, `00h_SharedConfigWrite.js`, `60_FamilyMailSentinel.js`, `60b_FamilyMailFold.js`, `60c_AgendaMail.js`, `60d_SafetyAlert.js`, `61_FamilyMailPrompt.js`, `62_DeployVersionMarker_FamilySentinel.js`
 - `master-student-template`: `00_SharedConfig.js`, `01_StudentDoc_ContainerScript.js`, `45_DeployVersionMarker_MasterStudentTemplate.js`
 - `rubric-response-sheet`: `00_SharedConfig.js`, `05_TeacherIntakePipeline.js`, `19_ClonedSheetConfig.js`, `46_DeployVersionMarker_RubricResponseSheet.js`
 - `student-dashboard`: `00_SharedConfig.js`, `00f_SystemTextScreen.js`, `00b_ScriptOwnerGuard.js`, `00e_StudentDashboardShared.js`, `00i_CasTheme.js`, `13_StudentDashboard.js`, `13b_StudentDashboardDemoLessons.js`, `13c_StudentDashboardLessons.js`, `13d_StudentDashboardReview.js`, `13e_StudentDashboardWarmUpCue.js`, `13g_StudentDashboardCards.js`, `49_DeployVersionMarker_StudentDashboard.js`, `88b_ConfigAuditKeysData.js`, `88c_ConfigFingerprints.js`, `63_DocHeader.js`, `71_TurnInCodes.js`, `71b_TurnInStudent.js`, `75_FormReader.js`, `77_SlidesReader.js`, `78_SheetReader.js`, `80_WarmUpPoints.js`
@@ -275,7 +275,9 @@ Not resolved (the key is built at run time or passed in; read the code):
 | `AGENDA_MAIL_LABEL` | via the constant AM_LABEL_KEY | `AM_LABEL_DEFAULT` | no | 60c_AgendaMail.js |
 | `CURRENT_TERM` | direct | — | no | 00_SharedConfig.js |
 | `DEPLOY_DRIFT_GITHUB_TOKEN` | direct | — | no | 00_SharedConfig.js |
-| `FAMILY_ALERT_NTFY_TOPIC` | direct | — | 60_FamilyMailSentinel.js | 60_FamilyMailSentinel.js |
+| `FAMILY_ALERT_EMAILED` | via the constant FMS_ALERT_EMAILED_KEY | "{}" | 60d_SafetyAlert.js | 60d_SafetyAlert.js |
+| `FAMILY_ALERT_LAST` | via the constant FMS_ALERT_LAST_KEY | "null" | 60d_SafetyAlert.js | 60d_SafetyAlert.js |
+| `FAMILY_ALERT_NTFY_TOPIC` | direct | — | 60d_SafetyAlert.js | 60_FamilyMailSentinel.js, 60d_SafetyAlert.js |
 | `FAMILY_SENTINEL_ENABLED` | via _fmsProp_() | — | no | 60_FamilyMailSentinel.js |
 | `FAMILY_SENTINEL_LAST_SCAN_AT` | direct | — | 60_FamilyMailSentinel.js | 60_FamilyMailSentinel.js |
 | `FAMILY_SENTINEL_SCAN_PENDING` | direct | "null" | 60_FamilyMailSentinel.js | 60_FamilyMailSentinel.js |
@@ -286,7 +288,7 @@ Not resolved (the key is built at run time or passed in; read the code):
 
 Not resolved (the key is built at run time or passed in; read the code):
 
-- `60_FamilyMailSentinel.js`, `sendFamilySafetyAlerts()`: `getProperty(dayKey)`
+- `60d_SafetyAlert.js`, `sendFamilySafetyAlerts()`: `getProperty(dayKey)`
 
 ### 3.3 `master-student-template`
 

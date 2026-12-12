@@ -98,7 +98,7 @@
       "why": "the sentinel's input tab QueuedAt: 60 writes it with new Date()"
     },
     "r[FMS_LOG.RECEIVED_AT]": {
-      "count": 5,
+      "count": 4,
       "why": "the sentinel log's ReceivedAt: 60 writes new Date(msg.receivedAt) or new Date(); a Date"
     },
     "a[FMS_LOG.RECEIVED_AT]": {
@@ -112,6 +112,12 @@
     "r[FMS_LOG.CLASSIFIED_AT]": {
       "count": 1,
       "why": "the sentinel log's ClassifiedAt: 60 writes new Date() when it applies the flow's answer; a Date"
+    }
+  },
+  "cas-ccps/scripts/60d_SafetyAlert.js": {
+    "r[FMS_LOG.RECEIVED_AT]": {
+      "count": 1,
+      "why": "the sentinel log's ReceivedAt: 60 writes new Date(msg.receivedAt) or new Date(); a Date"
     }
   },
   "cas-ccps/scripts/60b_FamilyMailFold.js": {
