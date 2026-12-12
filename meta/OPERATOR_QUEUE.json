@@ -22,7 +22,7 @@
       "due": "2026-12-14",
       "after": "restore-template-ids",
       "kind": "manual",
-      "note": "node run.js --latest",
+      "note": "node run.js --latest. The Central Ledger asks you to approve its Forms scope once (back since #728).",
       "done": null
     },
     {
