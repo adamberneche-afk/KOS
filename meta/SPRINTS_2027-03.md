@@ -1,0 +1,137 @@
+# Sprints, December to March: the quality-of-life lane
+
+> **Status: planned.** Each new function, file and tool this document names as new does not exist yet; it is a proposal until its item is built, and the item's PR removes it from this note.
+
+> **Reviewed against the code 2026-12-12** (the operator's request; each design carries its own note). **Kept, with changes:** Q1 (a table in the repo, no Ledger twin), Q2 (exclude generated data first; no 900k cap), Q3 (report-only before it gates), Q4 (keep or state the 10-26 plan), Q9 (a wrapper over `showSetupStatus()`, read-only), Q11. **Replaced:** Q7, by a line in the overnight email on the safety push's last send (the scheduled notices already moved to email). **Deferred:** Q5, until Q1. **Rejected:** Q6 and Q10 (they copy `importCourseData`/`checkCourseData` and `SOL_ALIGNMENT.md`; an "add a course" runbook instead) and Q8 (a heartbeat test would fail CI by the calendar).
+
+Laid out 2026-12-09 from the list of quality-of-life improvements the
+operator asked to have written up. It is a **lane that runs beside**
+[`SPRINTS_2027-01.md`](./SPRINTS_2027-01.md) and
+[`SPRINTS_2027-02.md`](./SPRINTS_2027-02.md), not a replacement for them: the
+sprint numbers are the same sprints, and every item here is capped so that it
+saves the operator more time than it costs.
+
+The aim is fewer things to remember and less waiting. Each item either turns
+something the operator has to recall into something that is told to them, or
+turns minutes of waiting into seconds, or stops a document from going stale
+on its own.
+
+Rules for every item are the ones in `SPRINTS_2027-01.md`: one PR each, on the
+session's branch, merged on the operator's "merge"; `npm run check` green; a
+file at its size budget takes new code in a new file; FERPA: made-up names
+only in tests; a public statement about CAS is made only when its proof
+exists. An item that touches what a student sees, or what is stored about a
+student, is a proposal until the operator says "build". None of the items
+below does either.
+
+**Operator load.** The lane's cap is about 2 hours of the operator's time in
+any sprint, taken from the sprint's 14 hours; the lane's builds are Claude
+Code's. Where an item has an operator step, it is named in the Needs column.
+
+**The documents.** Each work package has a design and a test plan, in the
+shape `meta/design/` already uses (principles, then per item: problem,
+design, acceptance). They are filed with this plan and are the first thing to
+read before an item is picked up. Their file and line references must be
+re-verified at pickup, as the older designs say.
+
+| Package | Items | Design | Test plan |
+|---|---|---|---|
+| The operator's loop | Q1, Q7, Q9 | [`OPERATOR_LOOP_DESIGN.md`](./design/OPERATOR_LOOP_DESIGN.md) | [`OPERATOR_LOOP_TESTS.md`](./design/OPERATOR_LOOP_TESTS.md) |
+| The notebook pipeline | Q2, Q4 | [`NOTEBOOK_PIPELINE_DESIGN.md`](./design/NOTEBOOK_PIPELINE_DESIGN.md) | [`NOTEBOOK_PIPELINE_TESTS.md`](./design/NOTEBOOK_PIPELINE_TESTS.md) |
+| Fast feedback | Q3, Q8 | [`FAST_FEEDBACK_DESIGN.md`](./design/FAST_FEEDBACK_DESIGN.md) | [`FAST_FEEDBACK_TESTS.md`](./design/FAST_FEEDBACK_TESTS.md) |
+| The state page | Q5 | [`STATE_PAGE_DESIGN.md`](./design/STATE_PAGE_DESIGN.md) | [`STATE_PAGE_TESTS.md`](./design/STATE_PAGE_TESTS.md) |
+| The course loader | Q6 (the readiness report), Q10 | [`COURSE_LOADER_DESIGN.md`](./design/COURSE_LOADER_DESIGN.md) | [`COURSE_LOADER_TESTS.md`](./design/COURSE_LOADER_TESTS.md) |
+
+## The items
+
+Numbered Q1 to Q10 so that they cannot be mistaken for the main plan's items.
+"From" names the improvement in the operator's list.
+
+| # | Item | From | What it removes | Package |
+|---|---|---|---|---|
+| Q1 | **The operator's queue as data, and `showOperatorQueue()`** | 1 | Recalling a 12-step prose list and its dated steps | Operator loop |
+| Q2 | **A size-based split for the code notebook** | 2 | Nine code sources too large for a Doc | Notebook pipeline |
+| Q3 | **A changed-files test runner** | 3 | A 4-minute run for a one-file change | Fast feedback |
+| Q4 | **The context builder picks the newest handoff and sprints** | 4 | Editing the builder for every new handoff | Notebook pipeline |
+| Q5 | **Deferred: a generated state page (date-free parts only, after Q1)** | 5 | A handoff's "waiting" list that can contradict the plan | State page |
+| Q6 | **Rejected: a course readiness report (copies `checkCourseData`)** | 9 | Checking a loaded course by hand | Course loader |
+| Q7 | **Replaced: the safety push's last send in the overnight email** | 7 | A safety push that can fail unseen (HTTP 429 on 12-07) | Operator loop |
+| Q8 | **Rejected: the decision log, compacted** | 8 | 153 of 154 entries saying the same thing | Fast feedback |
+| Q9 | **`afterPush()`: one verdict after a push** | 1 | Running the post-push checks in the right order | Operator loop |
+| Q10 | **Rejected: a course loader (copies `importCourseData`); an "add a course" runbook instead** | 9 | Loading a course by hand | Course loader |
+| Q11 | **The two skipped checks, run in a clone** | 6 | Two checks that never run on the zip | None; an operator step |
+
+## Schedule
+
+Sprint dates are the ones in the two main plans. Where a sprint is not in
+this table the lane has no item in it.
+
+### Sprint 5 (Dec 7–18): small and mostly no-regret
+
+| # | Item | Scope | Needs |
+|---|---|---|---|
+| Q4 | **Newest handoff, automatically** | `tools/notebook-context/build.js` picks the newest `HANDOFF_*.md`, `PLAN_*.md` and `SPRINTS_*.md` by name instead of a fixed list; a test fails if none exists. The README's stale mention of the Nov 19 handoff goes | Approval |
+| Q11 | **Run the skipped checks in a clone** | In a git clone, `npm run check`; record that all 10 steps pass on the same commit | The operator, 10 minutes |
+| Spike | **Publish the context notebook** | The first run of `tools/notebook-docs/`; the five checks in its README | The operator, about 1 hour |
+
+### Sprint 6 (Jan 4–8)
+
+| # | Item | Scope | Needs |
+|---|---|---|---|
+| Q8 | **Rejected** | An outside reviewer appends the log by commit, so a compaction PR conflicts with it, and a heartbeat test would fail `npm test` by the calendar. At most a one-off report | — |
+| Q3 | **Changed-files test runner, part one** | The mapper and `--list` mode: what it would run, without running it | None |
+
+### Sprint 7 (Jan 11–22)
+
+| # | Item | Scope | Needs |
+|---|---|---|---|
+| Q3 | **Changed-files test runner, part two** | `npm run test:changed`; the rule for files that affect everything; the check that fails CI if the mapper misses a test | None |
+| Q1 | **The queue as data** | `meta/OPERATOR_QUEUE.json` (a table, one row per step, with a due column) rendered into the handoff and the daily primer; no Ledger copy | The operator moves the Dec 6 queue's open items into the file (about 30 minutes) |
+
+### Sprint 8 (Jan 25–Feb 5)
+
+| # | Item | Scope | Needs |
+|---|---|---|---|
+| Q9 | **`afterPush()`** | One read-only Ledger function over `showSetupStatus()` and the config fingerprints, printing one verdict (no preflight write, no canary) | A push, to try it |
+| Q2 | **The code notebook split** | `notebook-codebase` leaves out the generated data files, as it does `79b`; then splits what is still over the Doc cap at file boundaries, with stable names | None |
+
+### Sprint 9 (Feb 8–19)
+
+| # | Item | Scope | Needs |
+|---|---|---|---|
+| Q2 | **Publish the code notebook** | The first run of the publisher on the split sources; the sources added to a notebook once | The operator, about 1 hour |
+| Q7 | **The safety push's last send, reported** | The overnight email (34c) gains one line: the Family Mail Sentinel's last safety push sent, failed (with the reason), or none in the window. No new trigger and no daily message; the push itself gains a retry on 429 and an email alongside it under 7.3 | None |
+
+### Sprint 10 (Feb 22–Mar 5)
+
+| # | Item | Scope | Needs |
+|---|---|---|---|
+| Q5 | **The state page** | `tools/state-page/build.js` writes `meta/STATE.md` from the checks, the sprint tables, the queue file and the notebook fingerprints; only its date-free parts are checked in; the dated view stays with the primer and the weekly review | Q1 |
+
+### Sprint 11 (Mar 8–19)
+
+| # | Item | Scope | Needs |
+|---|---|---|---|
+| Q6 | **Rejected** | `importCourseData()` and `checkCourseData()` (51) already load and verify a course against `courses.json`; `SOL_ALIGNMENT.md` already counts its correlations | — |
+| Q10 | **"Add a course", a runbook** | One page: `courses.json`, the sync, the builders, `importCourseData()`, then `checkCourseData()`; at most a `--course` filter on the existing tools | The 8110 import is its first use |
+
+## What the lane does not do
+
+| Not planned | Why |
+|---|---|
+| Replacing `npm test` with the changed-files runner | The full run stays the gate in CI; the runner is for the loop at the desk |
+| Running Apps Script functions from Node | It needs an executable API deployment and its authorization; Q1 and Q9 stay in the editor, where the queue's steps already run |
+| A trigger for the Docs publisher | It would count against the account's trigger time; add one only if the by-hand run proves tiresome |
+| A generated page for LeaderHub or the RTP | The state page covers the repo's checks and the CAS queue; the others can join if it proves useful |
+
+## Done when
+
+- The context notebook refreshes from standing Docs with one command and one
+  run, and the code notebook follows after Q2.
+- A change to one file is tested in seconds, and CI still runs everything.
+- The operator opens one page, `meta/STATE.md`, and one editor function,
+  `showOperatorQueue()`, to learn what is due; the handoff's waiting list is
+  generated from the same files and cannot disagree with them.
+- Every alert channel is proved by a message that is acknowledged each day.
+- The next course loads with a report that says what is missing before
+  anything is written.

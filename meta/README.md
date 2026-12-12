@@ -36,6 +36,24 @@ or `archive/INDEX.md`); 4.4 of `AUDIT_STRUCTURE_2026-11-20.md` filed the last ba
   review and the brand and ecosystem alignment, and the two 11-24 plans
   (Loud Checks; Resilience, Polish and Discovery) folded in 12-05, with what
   each item needs.
+- **`SPRINTS_2027-02.md`** — proposed, and conditional on 5.2 naming a sponsor; reviewed against the code 12-12. The pilot's sprints, February to July 2027: closing the
+  gaps the VDOE pilot audit found in CAS against Va. Code § 22.1-20.2:1 (the
+  training claim, a division administrator, the audit trail, guardrail
+  controls, professional development, the evaluation plan), with a crosswalk
+  from each adopted proposal to its item, the decisions it waits on, and
+  four design packages in `design/`.
+- **`PILOT_DOCUMENT_REGISTER.md`** — the 40 documents the pilot application
+  and its sponsor are likely to need, what each proves, its state, who
+  writes it and the sprint that produces it. Part E (the application
+  package) is an assumption until the Department publishes its guidelines.
+- **`PILOT_EVALUATION_PLAN.md`** — the draft evaluation plan for the pilot
+  (7.4): what is measured, the baseline, the unaided task, the workload
+  sample and the equity check, each with its source and what it waits on.
+- **`SPRINTS_2027-03.md`** — a quality-of-life lane beside the other two
+  plans (Dec to Mar): the operator's queue as data, one verdict after a push,
+  a changed-files test runner, the notebook sources as standing Google Docs,
+  a generated state page, and a course readiness report and loader; five
+  design packages in `design/`.
 - **`CI_FLOOR.md`** — the CI checks copied from the Mothership hub's floor
   (doc-link-check, doc-placeholder-check, secrets-doctor) and how the hub
   reads this repo; moved out of the root README 2026-11-21.
@@ -142,7 +160,12 @@ or `archive/INDEX.md`); 4.4 of `AUDIT_STRUCTURE_2026-11-20.md` filed the last ba
   (`RTP_ANY_HARNESS_DESIGN.md`, 12-05, approved 12-07): one core, generated
   Claude, Gemini and generic harnesses, sessions catalogued by harness. And
   the day-21 readout carried forward as the operator's working profile
-  (`RTP_WORKING_PROFILE_DESIGN.md`, L18 4B, 12-07, for review).
+  (`RTP_WORKING_PROFILE_DESIGN.md`, L18 4B, 12-07, for review). Filed 12-09,
+  all planned: the pilot packages (`PILOT_AUDIT_TRAIL_`, `PILOT_GUARDRAIL_CONTROLS_`,
+  `PILOT_RELIABILITY_`, `PILOT_DIVISION_ADMIN_`; scheduled in `SPRINTS_2027-02.md`),
+  the two student-facing designs from `SPRINTS_2027-01.md` (`REVIEW_REQUESTS_` for 6.1, `SAFETY_HOLD_` for 7.3), and the quality-of-life packages (`OPERATOR_LOOP_`, `NOTEBOOK_PIPELINE_`,
+  `FAST_FEEDBACK_`, `STATE_PAGE_`, `COURSE_LOADER_`; scheduled in
+  `SPRINTS_2027-03.md`), each as a `_DESIGN.md` and a `_TESTS.md`.
 - **`ecosystem/`** — the ecosystem map: `Ecosystem.json` (the source) and the
   generated `ECOSYSTEM.md`. KOS is the whole repo; RTP (`kos-personal/`), CAS and
   LeaderHub are its three systems; what connects them (two interfaces, each with

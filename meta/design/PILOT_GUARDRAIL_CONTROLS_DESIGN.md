@@ -1,0 +1,94 @@
+# Technical Design: The Pilot's Guardrail Controls
+
+> **Status: planned.** Each new function, file and tool this document names as new does not exist yet; it is a proposal until its item is built, and the item's PR removes it from this note.
+
+> **Filed 2026-12-09** for [`SPRINTS_2027-02.md`](../SPRINTS_2027-02.md) (items 9.1, 9.3, 10.2 and 13.3), from the VDOE pilot audit's findings on the training claim and on configurable moderation. Re-verify file and line references at pickup.
+
+> **Reviewed 2026-12-12 against the code** (four reviewers, the operator's request). Verdict: **adopt with changes.**
+> - **9.1: do not delete `15c` whole.** It also holds `_parseFlow2Response_`, `writeCompetencyEvidenceFromFlow2_` and `_generateEvidenceId_`, which Flow 2's harvest in `37` calls. Delete only `_callGeminiDirect_` and `runFlow2DirectGemini_`, the `DIRECT_GEMINI` config branch in 00, the key in `88b` (regenerated) and in 35's secrets list; rename what remains. The path is already parked (D16). History of the removal goes in HISTORY.md, not in the docs.
+> - **The host lint** fails existing code on day one (URLs built at run time in `01`, `34`, `07`, `00`, `60`): run it over the repo, seed an allowlist with reasons, then gate.
+> - **9.3:** `CONSISTENCY_MIN_AGREEMENT` is a Script Property (39e), not `_CONFIG`; current values must be read live (the change log holds fingerprints, up to 6 hours late). Make it a generated report rather than a panel in 07, which is over its size budget.
+> - **10.2:** the screen (`00f`) neutralizes tokens; its fixtures belong in CI. Sending second-language injection cases through the live probe costs Studio runs and mixes injection results into the consistency metric; keep them apart. Its "Dec 21" input is the 80% review, two months before 10.2.
+> - **13.3:** follow the per-course switch pattern (`pivotFlagFor_`, `TURN_IN_CODE_COURSES`); the morning check reads the switch directly.
+
+The statute asks that a division-managed platform keep student data from being used to train models outside the division's control, and that moderation be configurable. CAS has real guardrails, but one path could send student text outside Workspace, and a reviewer cannot see the guardrails as controls.
+
+## Principles that shape every item
+
+- **True by construction, not by promise.** The training claim is made checkable by removing the path and by a lint that fails if a new one appears.
+- **A guardrail is a named, documented, changeable thing.** Each has a plain-language name, what it does, its default, who can change it and where.
+- **A change to a guardrail is logged.** `ConfigChangeLog` (88) already records every `_CONFIG` row, person-set Ledger property and flow prompt; the panel reads from it.
+- **Anything a student sees is a proposal until the operator says "build".** The pause switch's student message is one.
+- **Made-up text only in tests.**
+- **No growth in files at their size budget.** `00_SharedConfig.js` may shrink here; a shrink lowers its entry in `tools/gas-lint/size-budgets.json` in the same PR.
+
+## 9.1: Remove the `DIRECT_GEMINI` path, and lint for hosts
+
+**Problem.** `15c_Flow2DirectEvaluationService.js` is an opt-in escape hatch: with `EVALUATION_MODE = "DIRECT_GEMINI"` and a `DIRECT_GEMINI_API_KEY` Script Property, Flow 2's evaluation calls Gemini directly from Apps Script. That sends student text through a path the district's Workspace agreement may not cover.
+
+**Design.**
+
+- Delete `15c_Flow2DirectEvaluationService.js` and the `evaluationMode` branch that reaches it (`00_SharedConfig.js` around line 156), the key from the secrets list in `35_FlowPreflightAndCanary.js` and from the generated audit-key lists (`88b`, regenerated), and the comments that describe it (`15b`). Docs that mention the hatch say it was removed, with the date.
+- A new gas-lint rule: every `UrlFetchApp.fetch` must go to a host on an allowlist in `tools/gas-lint/`, each entry with the file, the host and why it carries no student text (for example ntfy for alerts, the GitHub API for the drift probe, the chat webhook). A fetch to any other host, or with a URL that cannot be read statically, fails until it is added with a reason.
+- The processor register (9.2) and the data map state that CAS has one model route, Studio flows inside Workspace, and cite the lint.
+
+**Acceptance.**
+
+- No file mentions `DIRECT_GEMINI` or `15c` except the docs' removal note.
+- A fixture with a fetch to an unlisted host fails the lint; a listed one passes; a computed URL fails with its line.
+- Each allowlist entry has a reason, and a test fails on one without.
+- The existing Flow 2 tests pass without the hatch.
+
+## 9.3: Name the guardrails
+
+**Problem.** The submit-time screen (`00f_SystemTextScreen`, Unicode-hardened in #643), the shape gate on warm-up output, the consistency hold (`CONSISTENCY_MIN_AGREEMENT`) and the planned safety hold (7.3) work, but they are settings and code, not something a division reviewer can read.
+
+**Design.**
+
+- A read-only **Guardrails** panel under Admin Controls, in a new file, listing each guardrail: its name, a one-sentence description a teacher can read, what it protects against, its current value, its default, and the date and source of its last change (from `ConfigChangeLog`). The list is data in a new file; a test fails when a guardrail is added to the code without a row.
+- Editing stays where it is today. The panel links to the setting; it does not become a second way to change it.
+
+**Acceptance.**
+
+- Every guardrail the design lists appears with all fields, and a missing field fails a test.
+- The current value shown equals the live setting (stubbed), and the last-change date equals the log's.
+- A guardrail in the code with no row fails the coverage test.
+
+## 10.2: The guardrails card and adversarial fixtures
+
+**Problem.** The October review found student text could break out of the Flow 2 prompt; the screen guards it, but the screen is a blocklist and the consistency probe tests agreement, not hostile input.
+
+**Design.**
+
+- A one-page **guardrails card** in plain language: what the AI is stopped from doing, who can change it, and what a student or family can ask for. It is generated from the same data as the panel, so the two agree.
+- A fixture set for the consistency probe (`39d`, `39e`): instructions hidden in an answer, look-alike delimiters, instructions in a second language, instructions split across lines, and the Unicode spellings already caught. Agreement is reported **per case**, so one weak case is not averaged away.
+- The next review of the hold threshold after these fixtures exist reads the per-case results (the first, about Dec 21, comes before them).
+
+**Acceptance.**
+
+- The card's text is built from the panel's data; changing a guardrail's description changes both.
+- Each fixture case has a name, a made-up text and an expected outcome, and the probe reports each one.
+- A fixture the screen should catch but does not fails the test, naming the case.
+
+## 13.3: A pause switch per flow
+
+**Problem.** The only ways to stop a flow are removing its trigger or unsetting configuration, neither of which tells anyone anything.
+
+**Design.**
+
+- A per-flow setting, `FLOW_<n>_PAUSED`, in `_CONFIG` (and so in `ConfigChangeLog`). When set, the input builder (`37`) creates no new job for that flow, jobs already out are harvested as usual, and the teacher's dashboard and the morning check say which flows are paused.
+- **What a student sees is a proposal.** The suggested line is "AI feedback is paused; your teacher will look at your work." Nothing student-facing changes until the operator says "build".
+- A paused flow fails gracefully: no error, no retry storm, and no lost work; the pending work is created when the flow resumes.
+
+**Acceptance.**
+
+- With a flow paused, no new job is created and an in-flight job is still harvested.
+- Unpausing creates the waiting work once.
+- The dashboard and morning check list the paused flows.
+- Setting and clearing the pause each appear in `ConfigChangeLog`.
+
+## Not in this design
+
+- Changing what any guardrail does. This names, tests and exposes them.
+- The safety hold itself (7.3).
+- Calling any model from anywhere but Studio flows.
