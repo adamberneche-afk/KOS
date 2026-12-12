@@ -3346,3 +3346,26 @@ deleted comment's text, and held feedback (39g), which was never posted.
 It reads on request, not on load (one Drive call a file, 20 s at most), and
 `63` joins the Teacher Dashboard for its comment link rather than a copy.
 
+
+## A talk about feedback, not another typed message (2026-12-12)
+
+6.1 was designed (12-09) as "Ask my teacher to review": a button with an
+optional typed note, a teacher's typed line back, statuses Sent, Seen and
+Done. The 12-12 review found a typed note could disclose harm without ever
+passing 7.3's tripwire. The operator then changed the design on two counts:
+there has to be enough friction that students don't abuse it, and it should
+end in a face-to-face talk, not another typed message. Their choices: offered
+from the second Revise, 3 per marking period, one open at a time, a fixed
+reason.
+
+So `91b`'s card on a work that came back Revise at least twice says "Talk to
+my teacher about this feedback", with three fixed reasons and no text box.
+The server checks the rules under a lock against the signed-in student's own
+Ledger row (13's `findOwnLedgerRow_`) and appends a `TalkRequests` row
+(`91`). The Teacher Dashboard's Talk to list (`91d`, `91e`) shows the
+teacher's own students oldest first; Talked writes a fixed outcome (the
+feedback stands, was wrong, reteach) and a Concern flag once. The morning
+check counts open requests with no names; 57 holds the tab as working data
+until D-B. With no typed text either way, nothing here needs the system-text
+screen or the tripwire. The weekly counts into Measures, in the sprint's
+scope, wait until there are rows to count.

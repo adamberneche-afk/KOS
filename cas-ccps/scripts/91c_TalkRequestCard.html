@@ -1,0 +1,89 @@
+// "Talk with my teacher about this" (91b): the card's part, pasted into the
+// Student Dashboard's script block with 71b's. talkCardHtml(a) renders from
+// a.talk alone; talkSend is the only call to the server. A sign-up to talk in
+// class: a fixed reason, no typing. Uses the page's esc(), _lastDashData,
+// render() and scriptRun().
+var _tkOpen = {};   // configId -> the reasons are showing
+var _tkPick = {};   // configId -> the reason chosen
+var _tkMsgs = {};   // configId -> an error from this visit
+
+function _tkId(a) {
+  return "tk-" + String(a.configId || "").replace(/[^A-Za-z0-9_-]/g, "_");
+}
+
+function talkCardHtml(a) {
+  var t = a && a.talk;
+  if (!t) return "";
+  var id = _tkId(a);
+  var h = '<div class="tk" id="' + id + '"><div class="tk-h">Talk with your teacher</div>';
+  if (t.state === "ON_LIST") {
+    h += '<p class="tk-p">You’re on your teacher’s list. Bring this work to class and talk with them about the feedback.</p>';
+  } else if (t.state === "TALKED") {
+    h += '<p class="tk-p">You talked with your teacher about this feedback.</p>';
+  } else if (t.state === "OPEN_ELSEWHERE") {
+    h += '<p class="tk-p">You’re already on your teacher’s list for ' + esc(t.lesson) + '. Talk with them about that one first.</p>';
+  } else if (t.state === "USED_UP") {
+    h += '<p class="tk-p">You’ve used your ' + esc(String(t.cap)) + ' talk requests this marking period. Bring this up with your teacher in class.</p>';
+  } else if (t.state === "ASK") {
+    h += '<p class="tk-p">You’ve revised this and the feedback still says Revise. If you want to talk it through, your teacher will meet with you in class.</p>';
+    if (!_tkOpen[a.configId]) {
+      h += '<button type="button" class="btn" data-config="' + esc(a.configId) + '" aria-expanded="false" aria-controls="' + id + '-why" onclick="talkOpen(this)">Talk with my teacher about this</button>';
+    } else {
+      h += '<fieldset class="tk-reasons" id="' + id + '-why"><legend class="tk-p">Why do you want to talk about it?</legend>' +
+        (t.reasons || []).map(function (r) {
+          return '<label><input type="radio" name="' + id + '-r" value="' + esc(r.key) + '"' + (_tkPick[a.configId] === r.key ? ' checked' : '') +
+            ' data-config="' + esc(a.configId) + '" onchange="talkPick(this)"> ' + esc(r.label) + '</label>';
+        }).join("") + '</fieldset>' +
+        '<button type="button" class="btn" data-config="' + esc(a.configId) + '" data-file="' + esc(a.fileId) + '" onclick="talkSend(this)">Put me on the list</button>';
+    }
+  }
+  if (_tkMsgs[a.configId]) h += '<div class="tk-msg err" role="status">' + esc(_tkMsgs[a.configId]) + '</div>';
+  return h + '</div>';
+}
+
+function _tkRerender() {
+  if (typeof _lastDashData !== "undefined" && _lastDashData && typeof render === "function") render(_lastDashData);
+}
+
+function talkOpen(btn) {
+  _tkOpen[btn.getAttribute("data-config")] = true;
+  _tkRerender();
+}
+
+function talkPick(input) {
+  _tkPick[input.getAttribute("data-config")] = input.value;
+  delete _tkMsgs[input.getAttribute("data-config")];
+}
+
+function talkSend(btn) {
+  var configId = btn.getAttribute("data-config"), fileId = btn.getAttribute("data-file");
+  var reason = _tkPick[configId];
+  if (!reason) { _tkMsgs[configId] = "Choose why you want to talk about it."; _tkRerender(); return; }
+  btn.disabled = true;
+  btn.textContent = "Sending…";
+  scriptRun()
+    .withSuccessHandler(function (res) { talkDone(configId, res); })
+    .withFailureHandler(function () { talkDone(configId, null); })
+    .requestTeacherTalk(fileId, configId, reason);
+}
+
+// After a send: the card shows what the server now holds, or why not.
+function talkDone(configId, res) {
+  if (res && res.ok) {
+    delete _tkMsgs[configId];
+    delete _tkOpen[configId];
+  } else {
+    _tkMsgs[configId] = (res && res.error) || "The page didn’t answer. Try again in a minute, or tell your teacher in class.";
+  }
+  if (res && res.ok && res.talk && typeof _lastDashData !== "undefined" && _lastDashData) {
+    var list = _lastDashData.assignments || [];
+    var here = list.filter(function (a) { return a.configId === configId; })[0];
+    list.forEach(function (a) {
+      if (a.configId === configId) a.talk = res.talk;
+      // One active request at a time: the others say so now, not after a reload.
+      else if (a.talk && a.talk.state === "ASK") a.talk = { state: "OPEN_ELSEWHERE", lesson: (here && here.unitName) || "another assignment" };
+    });
+  }
+  if (typeof _dashCache !== "undefined") _dashCache = {};
+  _tkRerender();
+}

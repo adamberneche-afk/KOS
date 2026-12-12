@@ -15,14 +15,14 @@
     },
     {
       "id": "push",
-      "title": "Push the Central Ledger, the Family Mail Sentinel, the Teacher Dashboard and kos-personal",
+      "title": "Push the Central Ledger, the Family Mail Sentinel, both dashboards and kos-personal",
       "project": "Repo",
       "file": null,
       "function": null,
       "due": "2026-12-14",
       "after": "restore-template-ids",
       "kind": "manual",
-      "note": "node run.js --latest. The Central Ledger asks you to approve its Forms scope once (back since #728). The Teacher Dashboard now uses the Drive API (6.2's view): no new permission.",
+      "note": "node run.js --latest. The Central Ledger asks you to approve its Forms scope once (back since #728). The Teacher Dashboard now uses the Drive API (6.2's view): no new permission. The Student Dashboard and the Central Ledger carry 6.1's talk sign-up; its TalkRequests tab is made on the first request.",
       "done": null
     },
     {
@@ -119,6 +119,18 @@
       "after": "push",
       "kind": "manual",
       "note": "A student with feedback: their page, Show feedback history. Say whether it matches the comments on their doc and how long it took.",
+      "done": null
+    },
+    {
+      "id": "talk-request-check",
+      "title": "Try a talk sign-up as a test student, then mark it Talked",
+      "project": "Teacher Dashboard",
+      "file": null,
+      "function": null,
+      "due": "2026-12-16",
+      "after": "push",
+      "kind": "manual",
+      "note": "A test student's work back Revise twice: Talk to my teacher, a reason, Send. It shows on the Teacher Dashboard's Talk to list; mark it Talked. Say whether the student's card then says you talked, and whether the wording is clear.",
       "done": null
     },
     {

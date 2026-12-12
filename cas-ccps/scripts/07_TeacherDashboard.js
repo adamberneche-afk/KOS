@@ -2501,7 +2501,7 @@ function buildDashboardHtml_(cfg) {
     CLIENT_WORDS_JS: CLIENT_WORDS_JS,
     warmUpPointsPanel: warmUpPointsPanelHtml_(),
     fragileCard: fragileCardHtml_(),
-    doneForYouLine: doneForYouLineHtml_(),
+    doneForYouLine: doneForYouLineHtml_() + talkListPanelHtml_(), // 82, then 91e
     lastWeekReportCard: lastWeekReportCardHtml_(),
     familyContactPanel: feedbackHistoryPanelHtml_() + familyContactPanelHtml_() + homeLanguagePanelHtml_(), // 90b, 83b, 85b
     classMapPanel: classMapPanelHtml_(),

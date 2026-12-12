@@ -318,6 +318,13 @@ function _dashEnrichCards_(ctx, built) {
   } catch (e) {
     Logger.log("[S13] turn-in code not read: " + e.message);
   }
+  // Talk with my teacher (91b): a.talk on a card revised twice and still
+  // Revise, or one with a request on it.
+  try {
+    talkAttach_(ss, ctx.googleId, ctx.data, assignments, ctx.now);
+  } catch (e) {
+    Logger.log("[S13] talk requests not read: " + e.message);
+  }
 
   // Each lesson's part count (the student has every part, open or not),
   // and the locked parts of the lessons with a part open.

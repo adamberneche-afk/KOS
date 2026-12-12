@@ -2791,7 +2791,7 @@ function buildStudentDashboardHtml_(opts) {
   const demo = !!(opts && opts.demo);
   const canvasUrl = dashCanvasUrl_();
   return renderPageTemplate_("13_StudentDashboardPage", {
-    TURN_IN_CLIENT_CSS: TURN_IN_CLIENT_CSS,
+    TURN_IN_CLIENT_CSS: TURN_IN_CLIENT_CSS + TALK_CLIENT_CSS, // 71b, 91b
     DASH_TOUR_CSS: DASH_TOUR_CSS,
     CAS_THEME_HTML: CAS_THEME_HTML,
     canvasUrl: canvasUrl,
@@ -2804,7 +2804,7 @@ function buildStudentDashboardHtml_(opts) {
     CLIENT_ESC_JS: CLIENT_ESC_JS + WU_CUE_CLIENT_JS, // 13e: the warm-up cue renderer uses esc
     CLIENT_SAFE_DOC_URL_JS: CLIENT_SAFE_DOC_URL_JS,
     CLIENT_WORDS_JS: CLIENT_WORDS_JS,
-    turnInClientJs: turnInClientJs_(),
+    turnInClientJs: turnInClientJs_() + "\n" + talkClientJs_(), // 71b, 91c
     DASH_TOUR_JS: DASH_TOUR_JS,
     termsPanel: casTermsPanelHtml_("What these words mean", "The words you see on this page and in your assignment documents.", CAS_STUDENT_TERMS),
   });

@@ -1,72 +1,66 @@
-# Technical Design: Ask My Teacher to Review
+# Technical Design: Talk to My Teacher About Feedback
 
-> **Status: planned.** Each new function, file and tool this document names as new does not exist yet; it is a proposal until its item is built, and the item's PR removes it from this note.
+> **Status: built 2026-12-12** (item 6.1 in [`SPRINTS_2027-01.md`](../SPRINTS_2027-01.md)), in `cas-ccps/scripts/91_TalkRequests.js` (shared), `91b`/`91c` (Student Dashboard) and `91d`/`91e` (Teacher Dashboard). Not yet pushed or tried live. The weekly counts into `Measures` are not built yet (see the end).
 
-> **Filed 2026-12-09** for item 6.1 in [`SPRINTS_2027-01.md`](../SPRINTS_2027-01.md) (readiness review, build 1), and used by the pilot's audit trail ([`PILOT_AUDIT_TRAIL_DESIGN.md`](./PILOT_AUDIT_TRAIL_DESIGN.md)) and administrator report. **It changes what a student sees, so it is a proposal until the operator says "build".** Re-verify file and line references at pickup.
+> **Filed 2026-12-09** as "Ask my teacher to review": a button and an optional typed note, a teacher's typed line back, statuses Sent / Seen / Done. **Reviewed 2026-12-12** against the code (four reviewers): adopt with changes, the largest being that a free-text note can disclose harm and never passes 7.3's tripwire.
 
-> **Reviewed 2026-12-12 against the code** (four reviewers, the operator's request). Verdict: **adopt with changes.**
-> - The waiting strip is in `07_TeacherDashboard.js` (`_tdWaitingStrip_`), over its size budget, not in `00d`; the hook is one line, the code in a new file.
-> - The system-text screen neutralizes, it does not reject: a note is stored as `sheetSafeText_(neutralizeSystemText_(…))`, as turn-in answers are (`71`). The "rejected with the same message" test is wrong.
-> - The card's button means an edit to `13_StudentDashboardPage.html` (budget-listed): follow `71b`'s pattern.
-> - **A free-text note can disclose harm** and never passes 7.3's tripwire: run the tripwire over notes, or launch without the note field.
+> **The operator's decisions, 2026-12-12**, which replaced that design:
+> 1. *Enough friction that students don't abuse it.* It is offered only on work that came back Revise at least twice; one open request per student; 3 per marking period.
+> 2. *It should end in a face-to-face talk, not another typed message.* The student signs up for a talk; neither side types anything. The reason is one of three fixed choices; the teacher's outcome is one of three fixed choices. No note, no teacher line, no Seen step.
 
-A student who thinks the AI's feedback is wrong, or does not understand it, has no way to say so except to tell the teacher in person. The pilot's transparency test asks that a student can ask for a human review. This is the smallest build that gives it and gives the teacher a record.
+A student who thinks the AI's feedback is wrong, or does not understand it, can sign up to talk with the teacher about that piece of work. The teacher gets a short list of who to talk to and marks each talk done. The pilot's transparency test asks that a student can ask for a human review; this gives it, and gives the teacher a record.
 
-## Principles that shape the design
+## Principles
 
-- **A human decides.** Nothing about the request changes a score or a rating by itself. The teacher reads the work and the feedback, then acts through the controls that already exist.
-- **No new AI call.** The button writes a row and notifies a person.
-- **The student's note is student text.** It goes through the same screen as any student free text (`00f_SystemTextScreen`) and is stored under a retention rule, entered in the data map.
-- **Nothing in the Doc changes.** The feedback comment (`CAS feedback (AI), …`, built in `37_FlowInputBuilder.js`) stays as it is. The result line already says "Formative feedback: your teacher can review this."
-- **Safety is not routed here.** A request that mentions harm is the safety hold's job (7.3), and this design never treats a request as an alert.
-- **New code goes in a new file** (`13f` is free per the sprint row); `13_StudentDashboard.js` and `07_TeacherDashboard.js` are over their size budgets and may not grow.
+- **A human decides, in person.** Nothing about the request changes a score or a rating. The teacher talks with the student and acts through the controls that already exist.
+- **No typed text, either way.** The reason and the outcome are fixed choices, so there is no student text to screen and no harm disclosure that misses 7.3's tripwire. Safety is not routed here.
+- **No new AI call.** A tap writes a row.
+- **Nothing in the Doc changes.** The feedback comment stays as it is.
+- **New code in new files.** `13`, `13_StudentDashboardPage.html` and `07` are budget-listed: each gets one changed line.
 
-## What the student sees (a proposal)
+## Who may ask, and how often
 
-- On a feedback result, a button: **"Ask my teacher to look at this."** One optional short note (up to 300 characters): "What seems wrong or unclear?"
-- After sending: "Sent. Your teacher will look at it." Later, the card shows the status: **Sent**, **Seen**, **Done**. If the teacher added a line, the student sees it.
-- One open request per student per attempt; a second tap changes nothing and says so.
+Checked on the server (`91b`'s `_talkRequest_`), under a lock, against the signed-in student's own Ledger row (`findOwnLedgerRow_`, 13), never the page:
+
+| Rule | Value | Refusal shown |
+|---|---|---|
+| The work's latest result is Revise, and it has come back Revise at least twice | `TALK_MIN_REVISES` = 2 (counted in `EvaluationLog`) | "Not yet" |
+| Not already talked about at this attempt | | "You talked about this one" |
+| One open request at a time | | "You're on the list for <lesson>" |
+| A cap per marking period (`currentTerm_()`) | `TALK_PER_TERM` = 3 | "You've used your 3 talks this marking period" |
+| A reason from the fixed list | `TALK_REASONS` | |
+
+A second tap on the same work returns "already on the list" and writes nothing.
+
+## What the student sees
+
+On a work card that qualifies: **"Talk to my teacher about this feedback."** Opening it shows three choices (I don't understand it · I think it's wrong · Something else) and a button. After sending: "You're on the list. Your teacher will find you to talk." Once the teacher marks it, the card says they talked. The card never shows a text box (tested).
 
 ## The data
 
-A new Central Ledger tab, `ReviewRequests`:
-
-| Field | Holds |
-|---|---|
-| RequestedAt | Time |
-| ConfigID | The student's workspace ID, as in `EvaluationLog` |
-| LessonID, Attempt | Which result |
-| ResultRef | The `EvaluationLog` row it is about |
-| Note | The student's note, after the screen; may be empty |
-| Status | `OPEN`, `SEEN`, `RESOLVED` |
-| ResolvedAt, Resolution | When, and one of: feedback stands, feedback corrected, reteach, other |
-| TeacherLine | An optional line the teacher chose to show the student |
-| Severity | Teacher-set: routine or concern. A concern is a flag for the teacher's own follow-up; it sends nothing |
-
-The tab is entered in `FERPA_DATA_MAP.md` with its purpose, who reads it (the student's teacher and the operator), and its retention tier, which is decided with D-B and recorded as the operational tier until then. The same tab serves as the pilot's incident log.
+A new Central Ledger tab, `TalkRequests` (`91`'s `TALK_HEADERS`): RequestId, RequestedAt, Term, StudentEmail, StudentConfigID, StudentFileID, Attempt (the check count when asked), Reason, Status (`OPEN`, `TALKED`), TalkedAt, Outcome (the feedback stands · the feedback was wrong · reteach), Concern (a yes/no flag for the teacher's own follow-up; it sends nothing), TeacherEmail. It is in `FERPA_DATA_MAP.md` and in 57's retention schedule as working data until D-B decides its tier. The same tab serves as the pilot's incident log: an outcome of "the feedback was wrong" is the incident.
 
 ## What the teacher sees
 
-- The **waiting strip** (in `00d_TeacherDashboardShared.js` and the dashboard page) lists open requests with the student, lesson, attempt and note, oldest first, each linking to the student's Doc.
-- The teacher marks one Seen when opened and Resolved with a resolution and, if wanted, a line. A rating change is made in the existing controls and is joined to the request by id (7.1 records it); the request does not make the change.
-- A request open longer than a set number of school days appears in the morning check as a count.
+- A **Talk to** list at the top of the Teacher Dashboard (`91e`, loaded by `getTalkList()`), oldest first: the student, period, lesson, attempt, reason, how many days waiting, how many talks they've used this marking period, and a link to the work. Only the teacher's own students.
+- Each row: an outcome choice, a Concern box, and **Talked** (`markTalked()`), which writes the four cells once; marking an already-marked request changes nothing and says so.
+- The morning check (86) counts open requests and the oldest's age, no names.
 
-## What is measured
+## Acceptance (`tests/cas-ccps/talk-requests.test.js`)
 
-Weekly counts by course in `Measures`: opened, resolved, median hours to resolve, and the share of attempts with a request. Cells below the minimum group size are suppressed. These feed the administrator's report and the evaluation plan's safety-and-trust question.
+- Not offered until the second Revise; offered after it; a request writes one row with every field.
+- One open request at a time; a second tap on the same work writes nothing.
+- The file and ConfigID are checked against the signed-in student's own row.
+- The teacher's list shows only their own students; Talked writes once.
+- The fourth request in a marking period is refused.
+- The morning count; the card has no text box; the pages are wired.
 
-## Acceptance
+## Not built yet
 
-- The button writes one row; a second tap while one is open writes none.
-- A note that trips the screen is rejected with the same message as any other student text, and nothing is written.
-- No row exists for a request made by a student about another student's result: the ConfigID is taken from the signed-in student, never from the page.
-- Marking Seen and Resolved updates the row once each, and a rating change made afterward is joined by id without being made by this code.
-- The waiting strip lists open requests oldest first and drops a resolved one.
-- The weekly counts match the rows; a small cell is suppressed.
-- `student-data-scan` is clean on fixtures; the tab is in the data map and the retention check names it.
+- **Weekly counts into `Measures` (69b):** opened, talked, median days to talk, and the share by outcome, with small cells suppressed. A follow-up once there are rows to count.
 
 ## Not in this design
 
 - Any change to a score, rating, or the AI's feedback.
 - Anything that contacts a family, a counselor or another adult.
-- The history view of what a student was told (6.2).
+- The history view of what a student was told (6.2, `90`).

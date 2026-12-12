@@ -165,7 +165,7 @@ or `archive/INDEX.md`); 4.4 of `AUDIT_STRUCTURE_2026-11-20.md` filed the last ba
   (`RTP_WORKING_PROFILE_DESIGN.md`, L18 4B, 12-07, for review). Filed 12-09,
   all planned: the pilot packages (`PILOT_AUDIT_TRAIL_`, `PILOT_GUARDRAIL_CONTROLS_`,
   `PILOT_RELIABILITY_`, `PILOT_DIVISION_ADMIN_`; scheduled in `SPRINTS_2027-02.md`),
-  the two student-facing designs from `SPRINTS_2027-01.md` (`REVIEW_REQUESTS_` for 6.1, `SAFETY_HOLD_` for 7.3), and the quality-of-life packages (`OPERATOR_LOOP_`, `NOTEBOOK_PIPELINE_`,
+  the two student-facing designs from `SPRINTS_2027-01.md` (`REVIEW_REQUESTS_` for 6.1, built 12-12; `SAFETY_HOLD_` for 7.3), and the quality-of-life packages (`OPERATOR_LOOP_`, `NOTEBOOK_PIPELINE_`,
   `FAST_FEEDBACK_`, `STATE_PAGE_`, `COURSE_LOADER_`; scheduled in
   `SPRINTS_2027-03.md`), each as a `_DESIGN.md` and a `_TESTS.md`.
 - **`ecosystem/`** — the ecosystem map: `Ecosystem.json` (the source) and the
