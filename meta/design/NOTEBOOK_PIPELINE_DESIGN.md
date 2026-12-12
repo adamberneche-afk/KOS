@@ -43,7 +43,7 @@ NotebookLM syncs Google Docs from Drive, so the notebooks' sources become standi
 
 ## Q4: The newest handoff, automatically
 
-**Problem.** `tools/notebook-context/build.js` lists `meta/HANDOFF_2026-12-06.md` by name. Each new handoff means editing the builder, and the README still names the Nov 19 one.
+**Problem.** `tools/notebook-context/build.js` lists `meta/HANDOFF_2026-12-12.md` by name. Each new handoff means editing the builder, and the README still names the Nov 19 one.
 
 **Design.**
 
