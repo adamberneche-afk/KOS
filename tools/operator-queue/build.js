@@ -4,11 +4,10 @@
 // meta/OPERATOR_QUEUE.json, one row per step; this checks it and writes it
 // into the newest handoff, between the operator-queue BEGIN and END lines,
 // so the handoff's queue is never a second copy kept by hand. The daily
-// primer reads the same JSON from Drive (kos-personal 38_OperatorQueue).
+// primer reads the same JSON from main on GitHub (kos-personal 38_OperatorQueue).
 //
 //   node tools/operator-queue/build.js            write the handoff's block
 //   node tools/operator-queue/build.js --check    exit 1 if a row is bad or the block is stale
-//   node tools/operator-queue/build.js --out <dir>  also copy the JSON there (a Drive-synced folder)
 //
 // The block carries no dates relative to today, so it is the same whenever
 // it is built; overdue and due-today are the primer's, which knows the date.
@@ -18,10 +17,8 @@
 const fs = require('fs');
 const path = require('path');
 const { ROOT, projectMap } = require('../lib/repo.js');
-const { resolveOutDir } = require('../notebook-codebase/build.js');
 
 const QUEUE = path.join(ROOT, 'meta', 'OPERATOR_QUEUE.json');
-const QUEUE_NAME = 'OPERATOR_QUEUE.json';
 const BEGIN = '<!-- operator-queue BEGIN: written by node tools/operator-queue/build.js from meta/OPERATOR_QUEUE.json; edit the JSON, not this -->';
 const END = '<!-- operator-queue END -->';
 
@@ -198,15 +195,9 @@ function main(argv) {
     console.error(rel + ': ' + e.message);
     return 1;
   }
-  const outDir = resolveOutDir(null, args);
-  if (outDir) {
-    fs.mkdirSync(outDir, { recursive: true });
-    fs.writeFileSync(path.join(outDir, QUEUE_NAME), fs.readFileSync(QUEUE, 'utf8'));
-    console.log('Wrote ' + path.join(outDir, QUEUE_NAME));
-  }
   return 0;
 }
 
 if (require.main === module) process.exit(main());
 
-module.exports = { validate, render, withBlock, newestHandoff, readQueue, isDate, sortedOpen, BEGIN, END, KINDS, QUEUE, QUEUE_NAME, main };
+module.exports = { validate, render, withBlock, newestHandoff, readQueue, isDate, sortedOpen, BEGIN, END, KINDS, QUEUE, main };

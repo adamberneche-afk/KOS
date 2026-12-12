@@ -32,7 +32,7 @@ A test passing is not evidence that an alert reaches a phone. "It arrived" is wh
 - The newest handoff's table matches the JSON (`node tools/operator-queue/build.js --check`).
 - `student-data-scan` and the release check are clean on the queue file.
 
-**Live.** Put `OPERATOR_QUEUE.json` in Drive (`--out` to a synced folder, or Claude Code writes it), then read the next morning's primer line: the counts should match the handoff's table for that date. When a step is reported done and the file refreshed, the next primer no longer counts it.
+**Live.** After kos-personal is pushed, read the next morning's primer line: the counts should match the handoff's table for that date. When a step is marked done and the PR merges, the next primer no longer counts it.
 
 ## Q9: `afterPush()`
 

@@ -3,17 +3,17 @@
 // TRIGGERS: none (the daily primer calls it).
 //
 // PURPOSE: The operator's queue in the daily primer (QoL lane Q1): what is
-// overdue, due today and due this week, read from OPERATOR_QUEUE.json in
-// Drive. The file is the repo's meta/OPERATOR_QUEUE.json, put there by
-// `node tools/operator-queue/build.js --out <a Drive-synced folder>` or by
-// Claude Code; the newest copy by that name is read. The repo is where the
-// queue is edited; this only reads it.
+// overdue, due today and due this week, read each morning from
+// meta/OPERATOR_QUEUE.json on the repo's main branch (the repo is public), so
+// the primer follows every merged queue change with nothing to copy or sync.
+// The repo is where the queue is edited; this only reads it. Also holds
+// newestDriveFileNamed_, which the weekly review (26) uses.
 //
 // DATA BOUNDARY: reads one JSON file of step names, function names and
-// dates; writes nothing. No student data is in the file or the line.
+// dates over HTTPS; writes nothing. No student data is in the file or the line.
 // =============================================================================
 
-const OQ_FILE_NAME = 'OPERATOR_QUEUE.json';
+const OQ_SOURCE_URL = 'https://raw.githubusercontent.com/adamberneche-afk/KOS/main/meta/OPERATOR_QUEUE.json';
 const OQ_SCAN_MAX = 20;
 const OQ_LIST_MAX = 5;
 
@@ -74,30 +74,28 @@ function _oqList_(rows) {
   return shown + (rows.length > OQ_LIST_MAX ? '; and ' + (rows.length - OQ_LIST_MAX) + ' more' : '');
 }
 
-/** The primer's queue line. Never throws for a missing or bad file: it says so. */
+/** The primer's queue line. Never throws when main can't be read: it says so. */
 function operatorQueueLine_(now) {
   const at = now || new Date();
-  const found = newestDriveFileNamed_(OQ_FILE_NAME, OQ_SCAN_MAX);
-  if (!found) {
-    return 'Operator queue: no ' + OQ_FILE_NAME + ' in Drive yet (node tools/operator-queue/build.js --out <a Drive-synced folder>, or ask Claude Code to put it there).';
-  }
   let rows;
   try {
-    const parsed = JSON.parse(found.file.getBlob().getDataAsString());
+    const resp = UrlFetchApp.fetch(OQ_SOURCE_URL, { muteHttpExceptions: true, followRedirects: true });
+    const code = resp.getResponseCode();
+    if (code !== 200) throw new Error('HTTP ' + code);
+    const parsed = JSON.parse(resp.getContentText());
     rows = parsed && parsed.rows;
     if (!Array.isArray(rows)) throw new Error('no rows');
   } catch (e) {
-    return 'Operator queue: ' + OQ_FILE_NAME + ' could not be read (' + String(e && e.message || e).slice(0, 80) + ').';
+    return 'Operator queue: could not read meta/OPERATOR_QUEUE.json from the repo (' + String(e && e.message || e).slice(0, 80) + '); the newest handoff has the table.';
   }
   const g = operatorQueueGroups_(rows, at);
-  const updated = found.at ? Utilities.formatDate(new Date(found.at), Session.getScriptTimeZone(), 'yyyy-MM-dd') : 'unknown';
   const parts = [
     g.overdue.length + ' overdue',
     g.today.length + ' due today',
     g.week.length + ' due this week',
     g.undated.length + ' undated',
   ];
-  let line = 'Operator queue (file updated ' + updated + '): ' + parts.join(', ') + '.';
+  let line = 'Operator queue: ' + parts.join(', ') + '.';
   if (g.overdue.length) line += ' Overdue: ' + _oqList_(g.overdue) + '.';
   if (g.today.length) line += ' Today: ' + _oqList_(g.today) + '.';
   if (!g.overdue.length && !g.today.length && g.week.length) line += ' Next: ' + _oqName_(g.week[0]) + ', ' + g.week[0].due + '.';

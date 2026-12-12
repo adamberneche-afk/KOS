@@ -6,6 +6,15 @@ This file holds the current plan of record's era; `node tools/archive/search.js 
 searches the archived ones entry by entry.
 <!-- /archive:pointer -->
 
+### The queue line reads main, not a Drive copy (2026-12-12)
+
+`38_OperatorQueue.gs` fetches `meta/OPERATOR_QUEUE.json` from the repo's
+`main` branch each morning (the repo is public; the project already has the
+external-request scope) instead of the newest `OPERATOR_QUEUE.json` in
+Drive, so a merged queue change reaches the next primer with no copy to keep
+in sync. A failed fetch is said in the line and points to the handoff's
+table. The builder's `--out` copy went with it.
+
 ### The operator's queue in the daily primer (2026-12-12)
 
 QoL lane Q1. The queue lives in the repo as `meta/OPERATOR_QUEUE.json`, one
