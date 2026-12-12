@@ -90,7 +90,7 @@ prompts/                   every Studio flow prompt, the .md the source    ✅ i
 claude-project/            Claude Project instructions, session-log format, flows briefing ✅ in repo — replaces the RTP Gem (meta/PLAN_2026-10.md); FLOWS_BRIEFING.md (2026-11-15) tells the RTP what each pipeline behind its signals is for
 rtp/core/, rtp/adapters/   The RTP's instructions from one core: the core every harness carries and each harness's slots (claude writes claude-project/PROJECT_INSTRUCTIONS.md; gemini writes rtp/gemini/, three skills to upload; generic writes rtp/generic/, a prompt and a context file for any chat LLM); tools/rtp-harness/build.js ✅ in repo
 rtp/probe/                 The check-kos-connections skill the access probe's runs use (upload to Gemini; any harness can read it) ✅ in repo
-docs/                      One doc per feature, split out of this README on 2026-11-17 — see "Features" below and docs/README.md `docs/VOCABULARY.md` is generated from `data/Vocabulary.json` by `tools/kos-personal/build-vocabulary.js` (what KOS calls things, the claims it may make, the retired ones).
+docs/                      One doc per feature, split out of this README on 2026-11-17 — see "Features" below and docs/README.md; `docs/RTP_DISCLOSURE.md` is the draft disclosure to the district (unreviewed, unsent) `docs/VOCABULARY.md` is generated from `data/Vocabulary.json` by `tools/kos-personal/build-vocabulary.js` (what KOS calls things, the claims it may make, the retired ones).
 archive/studio-steps/      Archived custom Studio steps — SEPARATE Apps Script project, unpublishable without GCP; see its own README
 ```
 
