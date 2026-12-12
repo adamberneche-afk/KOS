@@ -248,23 +248,41 @@ function indexDoc(summary, unassigned) {
     '\n' + lists.join('\n');
 }
 
+// --out <dir> (or --out=<dir>) writes to, and checks, another folder: for
+// example a Drive for desktop folder that tools/notebook-docs publishes from.
+// With no --out, the default is meta/notebook-codebase/.
+function resolveOutDir(defaultDir, argv) {
+  const args = argv || process.argv;
+  const i = args.findIndex((a) => a === '--out' || a.startsWith('--out='));
+  if (i === -1) return defaultDir;
+  const value = args[i].startsWith('--out=') ? args[i].slice(6) : args[i + 1];
+  if (!value || value.startsWith('--')) throw new Error('--out needs a folder: --out <dir>');
+  return path.resolve(value);
+}
+
+function displayDir(dir) {
+  const rel = path.relative(ROOT, dir).split(path.sep).join('/');
+  return (rel && !rel.startsWith('..') ? rel : dir.split(path.sep).join('/')) + '/';
+}
+
 function main() {
   const check = process.argv.includes('--check');
+  const outDir = resolveOutDir(OUT_DIR);
   const { outputs, summary } = build();
   let stale = 0;
-  if (!check) fs.mkdirSync(OUT_DIR, { recursive: true });
+  if (!check) fs.mkdirSync(outDir, { recursive: true });
   Object.keys(outputs).sort().forEach((file) => {
-    const target = path.join(OUT_DIR, file);
+    const target = path.join(outDir, file);
     const current = fs.existsSync(target) ? fs.readFileSync(target, 'utf8') : null;
     if (current === outputs[file]) return;
     stale++;
-    if (check) console.log('stale: meta/notebook-codebase/' + file);
+    if (check) console.log('stale: ' + displayDir(outDir) + file);
     else fs.writeFileSync(target, outputs[file]);
   });
   if (!check) {
     const wanted = new Set(Object.keys(outputs));
-    fs.readdirSync(OUT_DIR).filter((f) => /^KOS_CODE_.*\.md$/.test(f) && !wanted.has(f))
-      .forEach((f) => fs.unlinkSync(path.join(OUT_DIR, f)));
+    fs.readdirSync(outDir).filter((f) => /^KOS_CODE_.*\.md$/.test(f) && !wanted.has(f))
+      .forEach((f) => fs.unlinkSync(path.join(outDir, f)));
   }
   summary.forEach((s) => {
     const flag = s.words > WORD_CAP ? '  OVER THE 500,000-WORD CAP' : s.words > WORD_TARGET ? '  (large: consider splitting)' : '';
@@ -272,11 +290,11 @@ function main() {
       s.words.toLocaleString('en-US').padStart(9) + ' words' + flag);
   });
   if (check) {
-    console.log(stale ? stale + ' source(s) stale. Run node tools/notebook-codebase/build.js' : 'All sources current.');
+    console.log(stale ? stale + ' source(s) stale. Run node tools/notebook-codebase/build.js' + (outDir === OUT_DIR ? '' : ' --out "' + outDir + '"') : 'All sources current.');
     process.exit(stale ? 1 : 0);
   }
-  console.log((stale ? 'Wrote ' + stale : 'No changes to') + ' source(s) in meta/notebook-codebase/.');
+  console.log((stale ? 'Wrote ' + stale : 'No changes to') + ' source(s) in ' + displayDir(outDir) + '.');
 }
 
-module.exports = { build, demote, fence, htmlToText, listFiles, SOURCES, WORD_CAP };
+module.exports = { build, demote, fence, htmlToText, listFiles, resolveOutDir, displayDir, SOURCES, WORD_CAP };
 if (require.main === module) main();
