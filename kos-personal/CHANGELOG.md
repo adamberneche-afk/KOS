@@ -9,11 +9,12 @@ searches the archived ones entry by entry.
 ### The operator's queue in the daily primer (2026-12-12)
 
 QoL lane Q1. The queue lives in the repo as `meta/OPERATOR_QUEUE.json`, one
-row per step with a due date; `38_OperatorQueue.gs` reads the newest copy
-named `OPERATOR_QUEUE.json` in Drive and adds one primer line: overdue, due
-today, due this week and undated, naming the overdue and today's steps and
-the function to run. A missing or unreadable file is said in the line; it
-never holds back the primer. The newest-file-by-name lookup moved from 26
+row per step with a due date. `tools/operator-queue/build.js` generates its
+rows into `38b_OperatorQueueData.gs` (Apps Script can't read the repo, so the
+queue travels as code with the push, as the cog personas do), and
+`38_OperatorQueue.gs` adds one primer line: overdue, due today, due this
+week and undated, against today's date, naming the overdue and today's
+steps and the function to run. The newest-file-by-name lookup moved from 26
 to `newestDriveFileNamed_` in 38, which both use. Reads only; no student data.
 
 ### Registrar Stage 1 quotes its draft, checked at harvest (2026-12-07)

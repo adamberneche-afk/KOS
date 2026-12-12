@@ -11,19 +11,22 @@ the only copy kept by hand:
   lines. The table carries no dates relative to today, so it is the same
   whenever it is built. A new handoff needs the two lines once; copy them
   from the last one.
-- **The daily primer.** kos-personal's `38_OperatorQueue.gs` reads the newest
-  `OPERATOR_QUEUE.json` in Drive and prints one line: how many steps are
-  overdue, due today, due this week and undated, with the overdue and
-  today's steps named and the function to run.
+- **The daily primer.** `build.js` also writes the rows into
+  `kos-personal/38b_OperatorQueueData.gs`. Apps Script can't read the repo
+  (GitHub can't send into the domain), so, like the cog personas, the queue
+  travels as generated code and goes out with kos-personal's push.
+  `38_OperatorQueue.gs` compares the due dates with today each morning and
+  prints one line: how many steps are overdue, due today, due this week and
+  undated, with the overdue and today's steps named and the function to run.
+  A done mark reaches the primer at the next kos-personal push.
 
 ```
-node tools/operator-queue/build.js              # write the handoff's table
-node tools/operator-queue/build.js --check      # exit 1 if a row is bad or the table is stale
-node tools/operator-queue/build.js --out <dir>  # also copy the JSON to <dir>, a folder Drive for desktop syncs
+node tools/operator-queue/build.js              # write the handoff's table and 38b
+node tools/operator-queue/build.js --check      # exit 1 if a row is bad or either is stale
 ```
 
-`tests/tools/operator-queue.test.js` runs the check, so CI fails on a bad row
-or a stale handoff.
+`tests/tools/operator-queue.test.js` runs the check, so CI fails on a bad row,
+a stale handoff or a stale 38b.
 
 ## A row
 
@@ -47,10 +50,3 @@ when the operator says a step is done (in a session or a pasted output).
 A done row stays, listed under "Done" in the handoff, until the handoff
 after next. The file holds step names, function names and dates only: no
 student data, no Drive IDs.
-
-## Getting it to Drive
-
-The primer reads whatever copy is newest. Two ways to put it there:
-`--out` into a folder Drive for desktop syncs (the notebook sources' folder
-works), or ask Claude Code to write it through the Drive connector after a
-queue PR merges. Until a copy exists, the primer's line says so.

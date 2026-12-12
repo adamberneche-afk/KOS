@@ -3,17 +3,17 @@
 // TRIGGERS: none (the daily primer calls it).
 //
 // PURPOSE: The operator's queue in the daily primer (QoL lane Q1): what is
-// overdue, due today and due this week, read from OPERATOR_QUEUE.json in
-// Drive. The file is the repo's meta/OPERATOR_QUEUE.json, put there by
-// `node tools/operator-queue/build.js --out <a Drive-synced folder>` or by
-// Claude Code; the newest copy by that name is read. The repo is where the
-// queue is edited; this only reads it.
+// overdue, due today and due this week. The rows are meta/OPERATOR_QUEUE.json,
+// generated into 38b_OperatorQueueData.gs by tools/operator-queue/build.js:
+// Apps Script can't read the repo, so the queue travels as code and reaches
+// the primer with kos-personal's next push. The dates are compared with today
+// here, so a pushed queue stays right day by day. Also holds
+// newestDriveFileNamed_, which the weekly review (26) uses.
 //
-// DATA BOUNDARY: reads one JSON file of step names, function names and
-// dates; writes nothing. No student data is in the file or the line.
+// DATA BOUNDARY: reads the generated rows (step names, function names and
+// dates); writes nothing. No student data is in the rows or the line.
 // =============================================================================
 
-const OQ_FILE_NAME = 'OPERATOR_QUEUE.json';
 const OQ_SCAN_MAX = 20;
 const OQ_LIST_MAX = 5;
 
@@ -74,30 +74,18 @@ function _oqList_(rows) {
   return shown + (rows.length > OQ_LIST_MAX ? '; and ' + (rows.length - OQ_LIST_MAX) + ' more' : '');
 }
 
-/** The primer's queue line. Never throws for a missing or bad file: it says so. */
-function operatorQueueLine_(now) {
+/** The primer's queue line, from the generated rows (38b) unless `rows` is given. */
+function operatorQueueLine_(now, rows) {
   const at = now || new Date();
-  const found = newestDriveFileNamed_(OQ_FILE_NAME, OQ_SCAN_MAX);
-  if (!found) {
-    return 'Operator queue: no ' + OQ_FILE_NAME + ' in Drive yet (node tools/operator-queue/build.js --out <a Drive-synced folder>, or ask Claude Code to put it there).';
-  }
-  let rows;
-  try {
-    const parsed = JSON.parse(found.file.getBlob().getDataAsString());
-    rows = parsed && parsed.rows;
-    if (!Array.isArray(rows)) throw new Error('no rows');
-  } catch (e) {
-    return 'Operator queue: ' + OQ_FILE_NAME + ' could not be read (' + String(e && e.message || e).slice(0, 80) + ').';
-  }
+  rows = rows || OPERATOR_QUEUE_ROWS;
   const g = operatorQueueGroups_(rows, at);
-  const updated = found.at ? Utilities.formatDate(new Date(found.at), Session.getScriptTimeZone(), 'yyyy-MM-dd') : 'unknown';
   const parts = [
     g.overdue.length + ' overdue',
     g.today.length + ' due today',
     g.week.length + ' due this week',
     g.undated.length + ' undated',
   ];
-  let line = 'Operator queue (file updated ' + updated + '): ' + parts.join(', ') + '.';
+  let line = 'Operator queue (as of the last kos-personal push): ' + parts.join(', ') + '.';
   if (g.overdue.length) line += ' Overdue: ' + _oqList_(g.overdue) + '.';
   if (g.today.length) line += ' Today: ' + _oqList_(g.today) + '.';
   if (!g.overdue.length && !g.today.length && g.week.length) line += ' Next: ' + _oqName_(g.week[0]) + ', ' + g.week[0].due + '.';
