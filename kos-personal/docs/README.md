@@ -7,3 +7,4 @@ One doc per feature, split out of `kos-personal/README.md` on 2026-11-17. The [R
 - [`vector-weight-calculation.md`](vector-weight-calculation.md): Vector weight calculation — a second Studio flow, GAS does the math (also session pairing, the `VECTOR_MATRIX` repair, the notebook briefing docs and `DECISION_REGISTER`, decision echoes, and migrating a live sheet).
 - [`registrar-cog-relay.md`](registrar-cog-relay.md): Registrar / Cog Relay — curriculum-drafts auditing pipeline (also the `VECTOR_*` docs and the Vector Item Labeler).
 - [`license.md`](license.md): License (Polyform Noncommercial 1.0.0 and the Fidelity Clause).
+- [`RTP_DISCLOSURE.md`](RTP_DISCLOSURE.md): the draft disclosure to the district of what the RTP reads and where it runs (D24, D-C); not reviewed, not sent.
