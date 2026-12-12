@@ -52,7 +52,7 @@ Numbered Q1 to Q10 so that they cannot be mistaken for the main plan's items.
 | Q1 | **The operator's queue as data** (built 2026-12-12: the handoff's table and a primer line; no `showOperatorQueue()`) | 1 | Recalling a 12-step prose list and its dated steps | Operator loop |
 | Q2 | **A size-based split for the code notebook** | 2 | Nine code sources too large for a Doc | Notebook pipeline |
 | Q3 | **A changed-files test runner** | 3 | A 4-minute run for a one-file change | Fast feedback |
-| Q4 | **The context builder picks the newest handoff and sprints** | 4 | Editing the builder for every new handoff | Notebook pipeline |
+| Q4 | **The context builder picks the newest handoff and sprints** (built 2026-12-12) | 4 | Editing the builder for every new handoff | Notebook pipeline |
 | Q5 | **Deferred: a generated state page (date-free parts only, after Q1)** | 5 | A handoff's "waiting" list that can contradict the plan | State page |
 | Q6 | **Rejected: a course readiness report (copies `checkCourseData`)** | 9 | Checking a loaded course by hand | Course loader |
 | Q7 | **Replaced: the safety push's last send in the overnight email** | 7 | A safety push that can fail unseen (HTTP 429 on 12-07) | Operator loop |
@@ -71,7 +71,7 @@ this table the lane has no item in it.
 
 | # | Item | Scope | Needs |
 |---|---|---|---|
-| Q4 | **Newest handoff, automatically** | `tools/notebook-context/build.js` picks the newest `HANDOFF_*.md`, `PLAN_*.md` and `SPRINTS_*.md` by name instead of a fixed list; a test fails if none exists. The README's stale mention of the Nov 19 handoff goes | Approval |
+| Q4 | **Newest handoff, automatically: built 2026-12-12** | `tools/notebook-context/build.js` picks the newest `HANDOFF_*.md`, `PLAN_*.md` and `SPRINTS_*.md` by name instead of a fixed list; a test fails if none exists. The README's stale mention of the Nov 19 handoff goes | Approved 12-12 |
 | Q11 | **Run the skipped checks in a clone** | In a git clone, `npm run check`; record that all 10 steps pass on the same commit | The operator, 10 minutes |
 | Spike | **Publish the context notebook** | The first run of `tools/notebook-docs/`; the five checks in its README | The operator, about 1 hour |
 

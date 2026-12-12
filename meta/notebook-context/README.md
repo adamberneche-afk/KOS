@@ -38,8 +38,11 @@ hand. A missing file stops the build.
   Change its "Where the promise and the system stand" section when a
   system's state changes, and its "Which sources are current and which are
   dated" table when a listed doc changes status.
-- **When a new handoff replaces `HANDOFF_2026-11-19.md`**, or a plan or
-  audit is superseded, change `SOURCES` and the guide together.
+- **A new handoff, plan or sprint plan needs nothing here**: the builder
+  takes the newest `HANDOFF_<date>.md`, every `PLAN_<month>.md` and every
+  `SPRINTS_<month>.md` from `meta/` by name, and the guide's
+  `meta/HANDOFF_<date>.md` becomes the newest one's name. When another
+  listed doc or audit is superseded, change `SOURCES` and the guide together.
   `tests/tools/notebook-context.test.js` fails if the guide doesn't name
   every source, or cites a file that doesn't exist.
 - **Rebuild and re-upload** after either, or when a listed doc changes.

@@ -11,7 +11,11 @@
 //   ... --out <dir>                                write to (or check) another folder
 //
 // Unlike the codebase notebook, this one is chosen by hand: SOURCES below
-// names every file, and a missing one stops the build. The first source
+// names every file, and a missing one stops the build. The dated files in
+// meta/ are found by name instead (datedFiles): the newest HANDOFF_<date>.md,
+// every PLAN_<month>.md newest first, and every SPRINTS_<month>.md oldest
+// first, so a new handoff or sprint plan needs no edit here; the guide's
+// `meta/HANDOFF_<date>.md` is written as the newest one's name. The first source
 // is meta/notebook-context/GUIDE.md, written for the notebook (what KOS
 // is, the North Stars, the value proposition by audience, which sources
 // are dated); edit it there, never in the output. The rest are copies,
@@ -77,10 +81,7 @@ const SOURCES = [
     'leader-hub/docs/deploy-drift-self-report.md',
     'meta/FLOW_DOCTRINE.md',
   ] },
-  { name: 'KOS_CONTEXT_DIRECTION', title: 'Where the work stands and where it is going', files: [
-    'meta/PLAN_2026-11.md',
-    'meta/PLAN_2026-10.md',
-    'meta/HANDOFF_2026-12-12.md',
+  { name: 'KOS_CONTEXT_DIRECTION', title: 'Where the work stands and where it is going', dated: true, files: [
     'meta/BACKLOG.md',
     'archive/2026-27-Q1/meta/CAS_DESIGN_THREADS_2026-10-16.md',
     'archive/2026-27-Q1/meta/CAS_COGNITIVE_EXHAUST_2026-10-16.md',
@@ -89,18 +90,50 @@ const SOURCES = [
   ] },
 ];
 
+const HANDOFF_TOKEN = 'meta/HANDOFF_<date>.md';
+
+// The dated files in a meta/ folder, by the date in their names:
+// { plans (newest first), handoff (the newest), sprints (oldest first) }.
+// No handoff or no plan stops the build: the notebook would say nothing
+// about where the work stands.
+function datedFiles(metaDir) {
+  const dir = metaDir || path.join(ROOT, 'meta');
+  const names = fs.readdirSync(dir);
+  const pick = (re) => names.filter((n) => re.test(n)).sort();
+  const handoffs = pick(/^HANDOFF_\d{4}-\d{2}-\d{2}\.md$/);
+  const plans = pick(/^PLAN_\d{4}-\d{2}\.md$/);
+  const sprints = pick(/^SPRINTS_\d{4}-\d{2}\.md$/);
+  if (!handoffs.length) throw new Error('notebook-context: no meta/HANDOFF_<yyyy-MM-dd>.md');
+  if (!plans.length) throw new Error('notebook-context: no meta/PLAN_<yyyy-MM>.md');
+  const rel = (n) => 'meta/' + n;
+  return { plans: plans.reverse().map(rel), handoff: rel(handoffs[handoffs.length - 1]), sprints: sprints.map(rel) };
+}
+
+// A source's files: the dated ones first (plans, the handoff, the sprints),
+// then its listed ones.
+function filesOf(s, dated) {
+  return s.dated ? dated.plans.concat([dated.handoff], dated.sprints, s.files) : s.files;
+}
+
 const words = (s) => (s.match(/\S+/g) || []).length;
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8').replace(/\r\n/g, '\n').trim();
 
+// The guide as the notebook gets it: GUIDE.md with the newest handoff's name.
+function renderGuide(text, dated) {
+  return text.split(HANDOFF_TOKEN).join(dated.handoff);
+}
+
 function build() {
+  const dated = datedFiles();
   const missing = SOURCES.flatMap((s) => s.files).concat(GUIDE).filter((p) => !fs.existsSync(path.join(ROOT, p)));
   if (missing.length) throw new Error('notebook-context: missing ' + missing.join(', ') + ' (update SOURCES)');
   const outputs = {};
   const summary = [];
-  outputs[GUIDE_NAME + '.md'] = read(GUIDE) + '\n';
+  outputs[GUIDE_NAME + '.md'] = renderGuide(read(GUIDE), dated) + '\n';
   summary.push({ name: GUIDE_NAME, files: [GUIDE], words: words(outputs[GUIDE_NAME + '.md']) });
   for (const s of SOURCES) {
-    const parts = s.files.map((p) => {
+    const files = filesOf(s, dated);
+    const parts = files.map((p) => {
       const body = demote(p.endsWith('.html') ? htmlToText(read(p)) : read(p));
       return '## ' + s.name + ' · ' + p + '\n\nFile: `' + p + '`\n\n' + body + '\n';
     });
@@ -108,11 +141,11 @@ function build() {
     // are checked once, where they live, not again here (the guide's copy
     // carries no marker, so it is checked).
     const text = '# ' + s.name + ' — ' + s.title + '\n\nNotebook source: ' + s.name + '.\n\n' +
-      'A point-in-time copy, made by `tools/notebook-context/build.js`, of ' + s.files.length + ' repo file(s), ' +
+      'A point-in-time copy, made by `tools/notebook-context/build.js`, of ' + files.length + ' repo file(s), ' +
       'each its own section headed by its path. Read `' + GUIDE_NAME + '` first: it says which of these are ' +
       'current and which are dated. Do not edit; regenerate.\n\n' + parts.join('\n');
     outputs[s.name + '.md'] = text;
-    summary.push({ name: s.name, files: s.files, words: words(text) });
+    summary.push({ name: s.name, files: files, words: words(text) });
   }
   return { outputs, summary };
 }
@@ -146,6 +179,6 @@ function main() {
   console.log((stale ? 'Wrote ' + stale : 'No changes to') + ' source(s) in ' + displayDir(outDir) + '.');
 }
 
-module.exports = { build, SOURCES, GUIDE, GUIDE_NAME, WORD_TARGET };
+module.exports = { build, datedFiles, filesOf, renderGuide, HANDOFF_TOKEN, SOURCES, GUIDE, GUIDE_NAME, WORD_TARGET };
 
 if (require.main === module) main();
