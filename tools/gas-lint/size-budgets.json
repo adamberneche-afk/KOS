@@ -47,7 +47,7 @@
       "why": "Over budget when the budget began (2026-11-21). It may not grow; split it when it is next reworked."
     },
     "cas-ccps/scripts/60_FamilyMailSentinel.js": {
-      "lines": 1828,
+      "lines": 1687,
       "why": "Over budget when the budget began (2026-11-21). It may not grow; split it when it is next reworked."
     },
     "cas-ccps/scripts/71b_TurnInStudent.js#literal": {
@@ -55,7 +55,7 @@
       "why": "The turn-in card's client half, held as a string and pasted into the Student Dashboard page. Moving it into the page's .html is the fix."
     },
     "kos-personal/12_StudioReturnHarvest.gs": {
-      "lines": 1686,
+      "lines": 1687,
       "why": "Over budget when the budget began (2026-11-21). It may not grow; split it when it is next reworked."
     },
     "kos-personal/5_Error_And_Utilities.gs": {

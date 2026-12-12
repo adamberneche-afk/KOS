@@ -3283,3 +3283,21 @@ never overlap. The setup guide's scanner now reads `setProperties({ [CONST]: …
 as a write, so those keys stay listed as the cycle's own state, not settings
 a person sets. `showSetupStatus()`'s "the cycle's own time" line shows the
 live effect.
+
+## The safety alert: retried, and an email beside it (2026-12-12)
+
+The Family Mail Sentinel's safety push, the one alert for a student who may
+be in danger, made one POST to ntfy.sh and gave up; the fixture failed on
+12-07 with ntfy's "too many requests" (HTTP 429), since ntfy limits by
+sender address and Apps Script shares Google's. The alert code moves out of
+60 (over its size budget) into `60d_SafetyAlert.js`: a push is tried up to
+three times in a run, waiting what ntfy asks (at most 10 s); each flagged
+thread also sends one email to the teacher's own address through the Gmail
+scope the project already holds (no new permission), with the same fixed
+sentence and whether the phone alert went; a thread is marked alerted only
+when the push goes, so the push is retried every run while the email is not
+repeated; and `familyAlertStatus()` gives the last result. With no topic set
+the email still goes. The overnight email can't report it: it is the
+Ledger's, and this is a separate project whose properties the Ledger can't
+read, so the alert's own email carries the failure instead (the review's Q7
+replacement, adjusted).

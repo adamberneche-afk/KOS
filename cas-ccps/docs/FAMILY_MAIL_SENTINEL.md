@@ -112,6 +112,7 @@ ANSWERED, FILED) stay on the last 7 days.
 | `KOS_FAMILY_SIGNAL` doc, and so Claude | Course, period, source, category, ask, hours waiting, repeat-contact count. Sensitive categories (accommodation, health, discipline, family situation, safety) show none of those, only "sensitive" and the wait. |
 | The KOS Project's own mail search | Nothing labeled `KOS/Family`, nothing from `student.ccpsnet.net` or Canvas; a student account's mail skipped unopened. |
 | ntfy (safety pushes only) | "A family message needs you now. Open Gmail, label KOS/Family/Now." and a count. Nothing else. |
+| Your own inbox (the safety email) | The same sentence, whether the phone alert went, and a line saying it carries no student or message detail. Sent through Gmail, inside Google. |
 
 The ask is withheld when it names a rostered student or the sender, uses a
 title or a capitalized name the roster doesn't hold, or shares no content
@@ -152,8 +153,18 @@ or "2 family messages need you now", at ntfy's urgent priority (on iPhone a
 time-sensitive notification, which Focus can be set to let through). No
 name, course, sender or word of the message reaches ntfy. One push per run
 however many threads; each thread once; at any hour, since only safety
-messages push; nothing older than 24 hours; at most 10 a day. A failed push
-is retried on the next run.
+messages push; nothing older than 24 hours; at most 10 a day.
+
+**And an email, so a failed push is never silent** (`60d_SafetyAlert.js`).
+ntfy.sh limits by sender address, and Apps Script shares Google's, so it can
+answer "too many requests" (it did on 2026-12-07). A push is tried up to
+three times in a run, waiting what ntfy asks (at most 10 seconds). Each
+flagged thread also sends one email to your own address, through the Gmail
+scope the project already has: the same sentence, then whether the phone
+alert went. A thread is marked alerted only when the push goes, so a failed
+push is tried again every run; the email is not repeated. The sentinel
+skips mail from your own address, so it never triages its own alert.
+`familyAlertStatus()` says how the last alert went, push and email.
 
 **What to know about ntfy.** Anyone who learned the topic name could read
 the pushes, which is why they carry only that sentence. The topic is a long

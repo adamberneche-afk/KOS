@@ -261,6 +261,7 @@
       "cas-ccps/scripts/60_FamilyMailSentinel.js",
       "cas-ccps/scripts/60b_FamilyMailFold.js",
       "cas-ccps/scripts/60c_AgendaMail.js",
+      "cas-ccps/scripts/60d_SafetyAlert.js",
       "cas-ccps/scripts/61_FamilyMailPrompt.js",
       "cas-ccps/scripts/62_DeployVersionMarker_FamilySentinel.js"
     ]

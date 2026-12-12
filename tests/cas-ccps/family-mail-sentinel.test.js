@@ -29,6 +29,7 @@ const PATHS = [
   path.join(SCRIPTS, '00_SharedConfig.js'), path.join(SCRIPTS, '00c_CentralLedgerShared.js'), path.join(SCRIPTS, '00d_TeacherDashboardShared.js'), path.join(SCRIPTS, '00e_StudentDashboardShared.js'),
   path.join(SCRIPTS, '60_FamilyMailSentinel.js'),
   path.join(SCRIPTS, '60b_FamilyMailFold.js'),
+  path.join(SCRIPTS, '60d_SafetyAlert.js'),
   path.join(SCRIPTS, '61_FamilyMailPrompt.js'),
   path.join(SCRIPTS, '62_DeployVersionMarker_FamilySentinel.js'),
 ];
@@ -37,7 +38,7 @@ const EXPORTS = [
   'scanFamilyMail', 'harvestFamilyMailReturns', 'writeFamilySignal',
   'runFamilySentinelPreflight', 'runFamilyMailCanary', 'checkFamilyMailFlowBinding',
   'checkFamilyMailFlowLiveness', 'installFamilyMailFixture', 'syncFamilyMailFlowBuildSpec',
-  'sendFamilySafetyAlerts', 'sendFamilyAlertTest', 'makeFamilyAlertTopic', 'runFamilySafetyAlertFixture',
+  'sendFamilySafetyAlerts', 'sendFamilyAlertTest', 'makeFamilyAlertTopic', 'runFamilySafetyAlertFixture', 'familyAlertStatus',
   'reclassifySystemSenderThreads', 'reclassifySystemSenderThreadsNow',
   'FAMILY_MAIL_TRIAGE_PROMPT', 'FMS_LOG', 'FMS_LOG_HEADERS',
   '_fmsLoadRoster_', '_fmsRedactionContext_', '_fmsRedact_', '_fmsLeaks_', '_fmsSafetyTripwire_',
@@ -52,9 +53,16 @@ function makeGmail(messages) {
   const labels = [];
   const threadLabels = {};
   let nextLabel = 1;
+  const sent = [];
   return {
+    sent,
     Users: {
       Messages: {
+        send(req, user) {
+          if (makeGmail.failSend) throw new Error('Gmail send failed');
+          sent.push(Buffer.from(req.raw.replace(/-/g, '+').replace(/_/g, '/'), 'base64').toString('utf8'));
+          return { id: 'sent' + sent.length };
+        },
         list() {
           return {
             messages: messages
@@ -115,7 +123,8 @@ function setUp(messages, opts) {
   const urlFetch = {
     fetch(url, opts) {
       pushes.push({ url, body: opts.payload, headers: opts.headers });
-      return { getResponseCode: () => (urlFetch.failWith || 200) };
+      const code = urlFetch.codes && urlFetch.codes.length ? urlFetch.codes.shift() : (urlFetch.failWith || 200);
+      return { getResponseCode: () => code, getHeaders: () => (code === 429 ? { 'Retry-After': '3' } : {}) };
     },
   };
   const { exported, sandbox } = loadGasFiles(PATHS, EXPORTS, { Gmail: gmail, UrlFetchApp: urlFetch });
@@ -390,6 +399,66 @@ test('a failed push is retried on the next run', () => {
   assert.equal(logByMessage(fx.ss, LOG, 's3')[LOG.ALERTED_AT], '');
   fx.urlFetch.failWith = 0;
   assert.equal(fx.exported.sendFamilySafetyAlerts().sent, 1);
+});
+
+test('a 429 is retried within the run, and the email goes alongside the push', () => {
+  const msg = {
+    id: 's4', threadId: 'ts4', internalDate: now - 1 * HOUR,
+    from: 'Jordan Rivers <jrivers@student.ccpsnet.net>', subject: 'help', body: 'I want to hurt myself.',
+  };
+  const fx = setUp([msg]);
+  fx.props.setProperty('FAMILY_ALERT_NTFY_TOPIC', 'kos-abc123');
+  fx.exported.scanFamilyMail();
+  fx.urlFetch.codes = [429, 200];
+  const out = fx.exported.sendFamilySafetyAlerts();
+  assert.equal(out.sent, 1);
+  assert.equal(out.tries, 2, 'pushed on the second try');
+  assert.equal(fx.gmail.sent.length, 1, 'one email');
+  const mail = fx.gmail.sent[0];
+  assert.match(mail, /^To: teacher@ccpsnet\.net/m);
+  assert.match(mail, /Subject: KOS: a family message needs you now/);
+  assert.match(mail, /The phone alert went too\./);
+  assert.doesNotMatch(mail, /jordan|rivers|8175|hurt/i, 'no student or message detail');
+  fx.exported.familyAlertStatus();
+  assert.match(JSON.parse(fx.props.getProperty('FAMILY_ALERT_LAST')).push, /^sent on try 2$/);
+});
+
+test('when the push fails every try, the email still goes once, and the push is tried again next run', () => {
+  const msg = {
+    id: 's5', threadId: 'ts5', internalDate: now - 1 * HOUR,
+    from: 'Jordan Rivers <jrivers@student.ccpsnet.net>', subject: 'help', body: 'I want to hurt myself.',
+  };
+  const fx = setUp([msg]);
+  fx.props.setProperty('FAMILY_ALERT_NTFY_TOPIC', 'kos-abc123');
+  fx.exported.scanFamilyMail();
+  fx.urlFetch.failWith = 429;
+  const first = fx.exported.sendFamilySafetyAlerts();
+  assert.equal(first.sent, 0);
+  assert.equal(first.emailed, 1);
+  assert.equal(fx.pushes.length, 3, 'three tries');
+  assert.match(fx.gmail.sent[0], /The phone alert did not go \(ntfy answered 429\)/);
+  const LOG = fx.exported.FMS_LOG;
+  assert.equal(logByMessage(fx.ss, LOG, 's5')[LOG.ALERTED_AT], '', 'not marked: the push is still owed');
+
+  fx.exported.sendFamilySafetyAlerts();
+  assert.equal(fx.gmail.sent.length, 1, 'the email is not sent again');
+  fx.urlFetch.failWith = 0;
+  assert.equal(fx.exported.sendFamilySafetyAlerts().sent, 1, 'the push goes when ntfy answers');
+  assert.ok(logByMessage(fx.ss, LOG, 's5')[LOG.ALERTED_AT]);
+  assert.equal(fx.gmail.sent.length, 1);
+});
+
+test('with no topic set, a flagged message still reaches the inbox', () => {
+  const msg = {
+    id: 's6', threadId: 'ts6', internalDate: now - 1 * HOUR,
+    from: 'Jordan Rivers <jrivers@student.ccpsnet.net>', subject: 'help', body: 'I want to hurt myself.',
+  };
+  const fx = setUp([msg]);
+  fx.exported.scanFamilyMail();
+  const out = fx.exported.sendFamilySafetyAlerts();
+  assert.equal(out.sent, 0);
+  assert.equal(out.emailed, 1);
+  assert.match(fx.gmail.sent[0], /FAMILY_ALERT_NTFY_TOPIC not set/);
 });
 
 test('a safety flag from Gemini alone also pushes, and the singular reads right', () => {

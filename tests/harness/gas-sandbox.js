@@ -1641,6 +1641,7 @@ function loadGasFiles(absPaths, exposeNames, extraGlobals = {}) {
       // all its iterations instantly, not actually wait real wall-clock
       // seconds per attempt.
       sleep() {},
+      base64EncodeWebSafe(data) { return Buffer.from(Array.isArray(data) ? Buffer.from(data) : String(data), 'utf8').toString('base64').replace(/\+/g, '-').replace(/\//g, '_'); },
       // Real Apps Script API — Utilities.parseCsv(csv), RFC 4180: quoted
       // fields may hold commas, doubled quotes and newlines. First needed by
       // cas-ccps 52_CanvasRosterImport.js (Canvas gradebook exports).
