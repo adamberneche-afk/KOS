@@ -1,0 +1,118 @@
+'use strict';
+// The Flow 3 timing report (41f): for each warm-up sent to Studio in the last
+// 14 days, when it was first sent against its 6:15 deadline, whether and
+// when Studio answered, and which fallback gave the anchor. A retry's later
+// send doesn't move the first send; fixture students and the canary are left
+// out; the reading names the likeliest fault. Counts and minutes only.
+
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const path = require('path');
+const { loadGasFiles } = require('../harness/gas-sandbox');
+
+const ROOT = path.join(__dirname, '..', '..');
+const PROJECT = require('../../tools/gas-lint/project-map.json')['cas-ccps:central-ledger'];
+const FILES = PROJECT.files.map((f) => path.join(ROOT, f));
+
+// New York times, written out so the host's zone doesn't matter.
+const T = (s) => new Date(s + '-05:00');
+const NOW = T('2026-12-12T12:00:00');
+
+function setup() {
+  const env = loadGasFiles(FILES, ['warmUpTiming_', 'WFB_FLOW3_HEADERS', 'WFB_RETURN_HEADERS']);
+  const x = env.exported;
+  const ss = env.sandbox.SpreadsheetApp.create('Central Ledger');
+  const input = ss.insertSheet('Flow3Input');
+  input.appendRow(x.WFB_FLOW3_HEADERS);
+  const ret = ss.insertSheet('WarmUpFlowReturn');
+  ret.appendRow(x.WFB_RETURN_HEADERS);
+  const col = (h) => x.WFB_FLOW3_HEADERS.indexOf(h);
+  const send = (at, id, lessonDate, gid) => {
+    const row = x.WFB_FLOW3_HEADERS.map(() => '');
+    row[col('Timestamp')] = at;
+    row[col('QueueID')] = id;
+    row[col('Status')] = 'READY';
+    row[col('LessonDate')] = lessonDate;
+    row[col('StudentGoogleID')] = gid || 'student@example.org';
+    input.appendRow(row);
+  };
+  const answer = (at, id, raw) => ret.appendRow([at, 3, id, raw, 'HARVESTED', 1, '']);
+  const anchor = (at, id, why) => ret.appendRow([at, 3, id, '', 'HARVESTED', 0, 'ANCHOR_FALLBACK: ' + why]);
+  return { x, ss, send, answer, anchor };
+}
+
+const MORNING = 'no warm-up from Studio by the 6:15 morning check';
+const RETRIES = 'no return from Studio after 2 retries';
+
+test('sent the day before and answered in time: on time; the reading says timing is fine', () => {
+  const t = setup();
+  t.send(T('2026-12-07T03:35:00'), 'WUQ-1', '2026-12-08');
+  t.answer(T('2026-12-07T03:50:00'), 'WUQ-1', 'A warm-up?');
+  t.send(T('2026-12-07T03:36:00'), 'WUQ-2', '2026-12-08');
+  t.answer(T('2026-12-07T04:06:00'), 'WUQ-2', 'Another?');
+  const r = t.x.warmUpTiming_(t.ss, NOW, 14);
+  assert.equal(r.jobs, 2);
+  assert.deepEqual(r.sent, { dayBefore: 2, morning: 0, late: 0 });
+  assert.deepEqual(r.answered, { early: 2, late: 0 });
+  assert.equal(r.waitMedianMin, 15);
+  assert.match(r.lines[r.lines.length - 1], /timing is not the problem/);
+});
+
+test('built at 6:15 by the morning check: sent late, anchored at once, the reading points at the 3:30 build', () => {
+  const t = setup();
+  ['A', 'B', 'C'].forEach((id) => {
+    t.send(T('2026-12-08T06:16:00'), 'WUQ-' + id, '2026-12-08');
+    t.anchor(T('2026-12-08T06:16:00'), 'WUQ-' + id, MORNING);
+    t.answer(T('2026-12-08T07:30:00'), 'WUQ-' + id, 'Late warm-up?');
+  });
+  const r = t.x.warmUpTiming_(t.ss, NOW, 14);
+  assert.deepEqual(r.sent, { dayBefore: 0, morning: 0, late: 3 });
+  assert.deepEqual(r.answered, { early: 0, late: 3 });
+  assert.equal(r.anchors.morning, 3);
+  assert.match(r.lines[r.lines.length - 1], /the 3:30 build \(24\) isn't making them the day before/);
+});
+
+test('sent in time but Studio never answers: the retries give the anchor; the reading points at Studio', () => {
+  const t = setup();
+  t.send(T('2026-12-09T03:35:00'), 'WUQ-1', '2026-12-10');
+  t.send(T('2026-12-09T04:05:00'), 'WUQ-1', '2026-12-10'); // a retry: the first send stays 3:35
+  t.send(T('2026-12-09T04:35:00'), 'WUQ-1', '2026-12-10');
+  t.anchor(T('2026-12-09T05:05:00'), 'WUQ-1', RETRIES);
+  t.send(T('2026-12-09T03:36:00'), 'WUQ-2', '2026-12-10');
+  t.anchor(T('2026-12-09T05:06:00'), 'WUQ-2', RETRIES);
+  const r = t.x.warmUpTiming_(t.ss, NOW, 14);
+  assert.equal(r.jobs, 2);
+  assert.deepEqual(r.sent, { dayBefore: 2, morning: 0, late: 0 });
+  assert.equal(r.never, 2);
+  assert.equal(r.anchors.retries, 2);
+  assert.equal(r.anchorAfterSendMedianMin, 90);
+  assert.match(r.lines[r.lines.length - 1], /Studio answered fewer than half/);
+});
+
+test('sent in time, answered after 6:15: Studio is slow', () => {
+  const t = setup();
+  t.send(T('2026-12-10T05:00:00'), 'WUQ-1', '2026-12-10');
+  t.answer(T('2026-12-10T06:40:00'), 'WUQ-1', 'Slow?');
+  const r = t.x.warmUpTiming_(t.ss, NOW, 14);
+  assert.deepEqual(r.sent, { dayBefore: 0, morning: 1, late: 0 });
+  assert.deepEqual(r.answered, { early: 0, late: 1 });
+  assert.match(r.lines[r.lines.length - 1], /Studio is slow \(median 100 min\)/);
+});
+
+test('fixtures, the canary and old rows are left out; nothing sent is said', () => {
+  const t = setup();
+  t.send(T('2026-12-10T05:00:00'), 'WUQ-CANARY-1', '2026-12-10');
+  t.send(T('2026-12-10T05:00:00'), 'WUQ-FIX', '2026-12-10', 'fixture@cas-test.invalid');
+  t.send(T('2026-11-01T05:00:00'), 'WUQ-OLD', '2026-11-02');
+  const r = t.x.warmUpTiming_(t.ss, NOW, 14);
+  assert.equal(r.jobs, 0);
+  assert.match(r.lines[1], /^None sent/);
+});
+
+test('the lines carry counts and minutes, never a queue ID or output', () => {
+  const t = setup();
+  t.send(T('2026-12-07T03:35:00'), 'WUQ-SECRET', '2026-12-08');
+  t.answer(T('2026-12-07T03:50:00'), 'WUQ-SECRET', 'Private warm-up text?');
+  const text = t.x.warmUpTiming_(t.ss, NOW, 14).lines.join('\n');
+  assert.doesNotMatch(text, /WUQ-SECRET|Private warm-up/);
+});

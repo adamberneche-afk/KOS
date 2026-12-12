@@ -48,7 +48,7 @@ const OPERATOR_QUEUE_ROWS = [
     "title": "Import 8110's course data",
     "function": "importCourseData",
     "due": "2026-12-14",
-    "done": null
+    "done": "2026-12-12"
   },
   {
     "id": "flow2-consistency",
@@ -61,6 +61,13 @@ const OPERATOR_QUEUE_ROWS = [
     "id": "setup-status",
     "title": "The setup status after a school day",
     "function": "showSetupStatus",
+    "due": "2026-12-15",
+    "done": null
+  },
+  {
+    "id": "warmup-timing",
+    "title": "Flow 3's timing: where the warm-ups' time goes",
+    "function": "reportWarmUpTiming",
     "due": "2026-12-15",
     "done": null
   },

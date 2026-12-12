@@ -71,7 +71,7 @@
       "after": "push",
       "kind": "run",
       "note": "First delete older copies of CompetencyRegistry.csv, CompetencyRubrics.json and PacingGuide_CAS_Context.json from Drive, empty the trash, and upload the repo's copies.",
-      "done": null
+      "done": "2026-12-12"
     },
     {
       "id": "flow2-consistency",
@@ -95,6 +95,18 @@
       "after": "push",
       "kind": "paste",
       "note": "Paste \"The cycle's own time\" and \"At this rate\": they pick the Ledger's next cut.",
+      "done": null
+    },
+    {
+      "id": "warmup-timing",
+      "title": "Flow 3's timing: where the warm-ups' time goes",
+      "project": "Central Ledger",
+      "file": "41f_WarmUpTiming",
+      "function": "reportWarmUpTiming",
+      "due": "2026-12-15",
+      "after": "push",
+      "kind": "paste",
+      "note": "Paste its five lines; the last names the likelier fault (the 3:30 build, or Studio), and the fix follows from it.",
       "done": null
     },
     {
