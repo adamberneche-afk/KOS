@@ -10,7 +10,7 @@
       "due": "2026-12-14",
       "after": null,
       "kind": "manual",
-      "note": "Find the Form \"Market Research — your survey\" and the Slides deck \"Product Pitch — your deck\" in Drive; add their IDs as WORK_TEMPLATE_8177_MARKET_RESEARCH_SURVEY_DESIGN_P2 and WORK_TEMPLATE_8177_PRODUCT_PITCH_FINANCIAL_ANALYSIS_P6 (the Pitch row may exist). showConfigSources() confirms.",
+      "note": "The originals, the Form \"Market Research — your survey\" and the deck \"Product Pitch — your deck\", are in Drive (Claude Code gave their IDs in chat, 12-12): add them as WORK_TEMPLATE_8177_MARKET_RESEARCH_SURVEY_DESIGN_P2 and WORK_TEMPLATE_8177_PRODUCT_PITCH_FINANCIAL_ANALYSIS_P6. Or, after the push, makeMissingWorkTemplates() (68b) makes blank ones; previewWorkTemplates() checks either way.",
       "done": null
     },
     {
@@ -22,7 +22,7 @@
       "due": "2026-12-14",
       "after": "restore-template-ids",
       "kind": "manual",
-      "note": "node run.js --latest",
+      "note": "node run.js --latest. The Central Ledger asks you to approve its Forms scope once (back since #728).",
       "done": null
     },
     {

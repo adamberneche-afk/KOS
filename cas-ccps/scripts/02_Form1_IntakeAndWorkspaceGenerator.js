@@ -92,8 +92,8 @@ function onFormSubmit_Intake(e) {
       studentName: studentName, googleId: googleId,
       teacherEmail: teacherEmail, unitConfigId: unitConfigId,
       reason: "\"" + unitConfigId + "\" is a " + res.workType + " part, and its template " + res.workType + " isn't set.",
-      fix:    "Set the part's WORK_TEMPLATE_… Script Property (or a row of the Central Ledger's _CONFIG tab) to the template " + res.workType + "'s ID " +
-              "(cas-ccps/docs/features/lesson-parts.md, work types), then have the student resubmit."
+      fix:    "Run makeMissingWorkTemplates() in the Central Ledger (it makes the blank template and its _CONFIG row), or set the part's " +
+              "WORK_TEMPLATE_… row yourself (lesson-parts.md, work types), then have the student resubmit."
     });
     return;
   }

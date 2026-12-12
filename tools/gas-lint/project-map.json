@@ -116,6 +116,7 @@
       "cas-ccps/scripts/00j_CasEmblemData.js",
       "cas-ccps/scripts/67_AgendaDeck.js",
       "cas-ccps/scripts/68_LessonParts.js",
+      "cas-ccps/scripts/68b_WorkTemplates.js",
       "cas-ccps/scripts/69_EvaluationHealth.js",
       "cas-ccps/scripts/69b_FlowMeasures.js",
       "cas-ccps/scripts/69c_DraftsPerStudent.js",
