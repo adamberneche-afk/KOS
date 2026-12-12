@@ -322,8 +322,8 @@ function renderedRoster(students, lessonView) {
   const html = renderDashboard().buildDashboardHtml_();
   const context = firstContextWith(html, ['render', 'setLessonView', 'backToDashboard']);
   // The page's blocks share one scope in a browser: the student page calls
-  // 36c's lastWeekReportHtml, 83b's contactLogHtml and 85b's homeLanguageHtml.
-  extractInlineScripts(html).filter((c) => /function (lastWeekReportHtml|contactLogHtml|homeLanguageHtml)\b/.test(c)).forEach((c) => vm.runInContext(c, context));
+  // 36c's lastWeekReportHtml, 83b's contactLogHtml, 85b's homeLanguageHtml and 90b's feedbackHistoryHtml.
+  extractInlineScripts(html).filter((c) => /function (lastWeekReportHtml|contactLogHtml|homeLanguageHtml|feedbackHistoryHtml)\b/.test(c)).forEach((c) => vm.runInContext(c, context));
   const els = {};
   const el = (id) => (els[id] = els[id] || {
     id, style: {}, value: 'ALL', innerHTML: '', options: [], classList: { add() {}, remove() {} },
