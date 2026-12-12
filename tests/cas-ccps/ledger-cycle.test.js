@@ -344,3 +344,26 @@ test('the cycle\'s own time is recorded in parts (run slot, trigger list, settin
   const report = env.exported.lcTimingReport_(env.props);
   assert.match(report.base, /^The cycle's own time \(outside its checks and jobs\): usually 1\.2 s a run: the run slot 0\.3 s, the trigger list 0\.9 s, settings and state 0 s, the rest 0 s\.$/);
 });
+
+test('a cycle reads its settings and state in one call and writes them back in one', () => {
+  const env = setup();
+  env.exported.installLedgerCycle();
+  env.exported.runLedgerCycle(); // a first run writes the state a later run reads
+  const count = { get: 0, getAll: 0, set: 0, setMany: 0, del: 0 };
+  const p = env.props;
+  const orig = { get: p.getProperty, getAll: p.getProperties, set: p.setProperty, setMany: p.setProperties, del: p.deleteProperty };
+  p.getProperty = function (k) { count.get++; return orig.get.call(this, k); };
+  p.getProperties = function () { count.getAll++; return orig.getAll.call(this); };
+  p.setProperty = function (k, v) { count.set++; return orig.set.call(this, k, v); };
+  p.setProperties = function (o, d) { count.setMany++; return orig.setMany.call(this, o, d); };
+  p.deleteProperty = function (k) { count.del++; return orig.del.call(this, k); };
+  env.sandbox.Date.now = () => WED_10AM + 30 * 60000;
+  const r = env.exported.runLedgerCycle();
+  assert.ok(r.ran.length > 0, 'jobs ran');
+  // The run slot (claim and release) and the quiet-hours skip still go to the
+  // service one key at a time; everything between is the one getProperties.
+  assert.ok(count.get <= 4, 'single reads: ' + count.get);
+  assert.equal(count.setMany, 1, 'the last runs, errors and timing written at once');
+  assert.ok(count.del <= 1, 'only the run slot is deleted: ' + count.del);
+  assert.ok(JSON.parse(p.getProperty('LEDGER_CYCLE_TIMING'))._base_settings, 'the settings part is still timed');
+});

@@ -352,7 +352,8 @@ function scanProperties(project) {
           () => unresolved.push({ file: file.base, fn: fn ? fn.name : '(top level)', expr: h + '(' + keyExpr + ')' }));
       }
     });
-    // Writes: setProperty("X", ...), setProperty(CONST, ...), setProperties({ X: ... }).
+    // Writes: setProperty("X", ...), setProperty(CONST, ...), setProperties({ X: ... }),
+    // setProperties({ [CONST]: ... }).
     const wre = /\.setProperty\s*\(/g;
     while ((m = wre.exec(file.code)) !== null) {
       const args = callArgs(file, m.index + m[0].length - 1);
@@ -372,6 +373,9 @@ function scanProperties(project) {
       const kre = /(?:^|[{,\s])(?:"([A-Z][A-Z0-9_]*)"|'([A-Z][A-Z0-9_]*)'|([A-Z][A-Z0-9_]*))\s*:/g;
       let km;
       while ((km = kre.exec(raw)) !== null) addWrite(km[1] || km[2] || km[3], file.base);
+      const cre = /\[\s*([A-Za-z_$][\w$]*)\s*\]\s*:/g;
+      const fn = enclosingFunction(file, m.index);
+      while ((km = cre.exec(raw)) !== null) resolveKeyExpr(project, file, fn, km[1], (key) => addWrite(key, file.base), () => {});
     }
   });
   return { keys, unresolved, writes };

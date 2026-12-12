@@ -210,9 +210,28 @@ const LC_TIMING_BASE = "_base";   // the cycle's own time: the run minus its che
 const LC_BASE_PARTS = [["_base_slot", "the run slot"], ["_base_triggers", "the trigger list"],
   ["_base_settings", "settings and state"], ["_base_rest", "the rest"]];
 
+// The Script Properties as one read: a run asked for its settings and state
+// one key at a time, about a dozen round trips (most of "settings and
+// state", 12-07). Reads come from the map; writes go through and update it;
+// a delete of a key that isn't there is skipped. setProperties: one write for
+// several keys (never deleting the others).
+function lcPropsSnapshot_(props) {
+  const map = props.getProperties() || {};
+  return {
+    getProperty: function (k) { return Object.prototype.hasOwnProperty.call(map, k) ? map[k] : null; },
+    setProperty: function (k, v) { props.setProperty(k, v); map[k] = String(v); return this; },
+    deleteProperty: function (k) {
+      if (!Object.prototype.hasOwnProperty.call(map, k)) return this;
+      props.deleteProperty(k); delete map[k]; return this;
+    },
+    setProperties: function (o) { props.setProperties(o, false); Object.keys(o).forEach(function (k) { map[k] = String(o[k]); }); return this; },
+  };
+}
+
 /** The cycle. Time trigger, every minute. */
 function runLedgerCycle() {
-  const props = PropertiesService.getScriptProperties();
+  const live = PropertiesService.getScriptProperties();
+  let props = live;
   _lcResolvedMemo_ = null; // the settings as they are now (lcSetting_)
   const started = Date.now();
   // Quiet hours, between full cycles: return before anything else.
@@ -235,6 +254,7 @@ function runLedgerCycle() {
     // it, so it doesn't run twice; installLedgerCycle() takes it back over.
     const own = ScriptApp.getProjectTriggers().map(function (t) { return t.getHandlerFunction(); });
     const tTriggers = Date.now();
+    props = lcPropsSnapshot_(live);
     const names = lcRecordedJobs_(props).filter(function (fn) { return own.indexOf(fn) === -1; });
     let last = {};
     try { last = JSON.parse(props.getProperty(LC_PROP_LAST) || "{}"); } catch (e) { last = {}; }
@@ -333,12 +353,14 @@ function runLedgerCycle() {
     parts.push(total - gateMs - jobMs - parts[0] - parts[1] - parts[2]);
     LC_BASE_PARTS.forEach(function (p, i) { lcNoteTiming_(timing, p[0], parts[i], started); });
     lcNoteTiming_(timing, LC_TIMING_CYCLE, total, started, result.deferred.length > 0);
-    props.setProperty(LC_PROP_LAST, JSON.stringify(last));
-    props.setProperty(LC_PROP_ERRORS, JSON.stringify(errs));
-    props.setProperty(LC_PROP_TIMING, JSON.stringify(timing));
+    props.setProperties({
+      [LC_PROP_LAST]: JSON.stringify(last),
+      [LC_PROP_ERRORS]: JSON.stringify(errs),
+      [LC_PROP_TIMING]: JSON.stringify(timing),
+    });
     ctx.save();
   } finally {
-    props.deleteProperty(LC_PROP_BUSY);
+    live.deleteProperty(LC_PROP_BUSY);
   }
   if (result.errors.length) Logger.log("[LC] Errors: " + result.errors.join(" | "));
   if (result.deferred.length) Logger.log("[LC] Out of time; next cycle: " + result.deferred.join(", "));
