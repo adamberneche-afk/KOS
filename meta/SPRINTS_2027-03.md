@@ -37,7 +37,7 @@ re-verified at pickup, as the older designs say.
 | Package | Items | Design | Test plan |
 |---|---|---|---|
 | The operator's loop | Q1, Q7, Q9 | [`OPERATOR_LOOP_DESIGN.md`](./design/OPERATOR_LOOP_DESIGN.md) | [`OPERATOR_LOOP_TESTS.md`](./design/OPERATOR_LOOP_TESTS.md) |
-| The notebook pipeline | Q2, Q4 | [`NOTEBOOK_PIPELINE_DESIGN.md`](./design/NOTEBOOK_PIPELINE_DESIGN.md) | [`NOTEBOOK_PIPELINE_TESTS.md`](./design/NOTEBOOK_PIPELINE_TESTS.md) |
+| The notebook pipeline | Q2, Q4, Q12 | [`NOTEBOOK_PIPELINE_DESIGN.md`](./design/NOTEBOOK_PIPELINE_DESIGN.md) | [`NOTEBOOK_PIPELINE_TESTS.md`](./design/NOTEBOOK_PIPELINE_TESTS.md) |
 | Fast feedback | Q3, Q8 | [`FAST_FEEDBACK_DESIGN.md`](./design/FAST_FEEDBACK_DESIGN.md) | [`FAST_FEEDBACK_TESTS.md`](./design/FAST_FEEDBACK_TESTS.md) |
 | The state page | Q5 | [`STATE_PAGE_DESIGN.md`](./design/STATE_PAGE_DESIGN.md) | [`STATE_PAGE_TESTS.md`](./design/STATE_PAGE_TESTS.md) |
 | The course loader | Q6 (the readiness report), Q10 | [`COURSE_LOADER_DESIGN.md`](./design/COURSE_LOADER_DESIGN.md) | [`COURSE_LOADER_TESTS.md`](./design/COURSE_LOADER_TESTS.md) |
@@ -58,6 +58,7 @@ Numbered Q1 to Q10 so that they cannot be mistaken for the main plan's items.
 | Q7 | **Replaced: the safety push's last send in the overnight email** | 7 | A safety push that can fail unseen (HTTP 429 on 12-07) | Operator loop |
 | Q8 | **Rejected: the decision log, compacted** | 8 | 153 of 154 entries saying the same thing | Fast feedback |
 | Q9 | **`afterPush()`: one verdict after a push** | 1 | Running the post-push checks in the right order | Operator loop |
+| Q12 | **The notebooks refresh with the push, no upkeep** (planned 2026-12-12, the operator's word: after the spike) | 12-12 | A refresh by hand (build, wait for the upload, `publishAll()`) that is skipped and leaves the notebook quietly stale | Notebook pipeline |
 | Q10 | **Rejected: a course loader (copies `importCourseData`); an "add a course" runbook instead** | 9 | Loading a course by hand | Course loader |
 | Q11 | **The two skipped checks, run in a clone** | 6 | Two checks that never run on the zip | None; an operator step |
 
@@ -78,6 +79,8 @@ this table the lane has no item in it.
 
 | # | Item | Scope | Needs |
 |---|---|---|---|
+| Q12a | **The push writes the notebook sources** (only once the spike's five checks pass) | After a push, `run.js` runs both notebook builders in the unpacked copy with `--out` to the folder named in the registry's `notebook-out.txt`; no file, no build, said in one line; a builder failure is reported and never fails the push | The spike passed; the operator writes `notebook-out.txt` once |
+| Q12b | **The publisher runs daily** (after Q12a) | `installDailyPublish()` in `Publish.gs`: one daily trigger for `publishAll()`, never two; `status()` shows the last scheduled run and what it wrote, skipped or failed | Q12a; the operator runs the installer once |
 | Q8 | **Rejected** | An outside reviewer appends the log by commit, so a compaction PR conflicts with it, and a heartbeat test would fail `npm test` by the calendar. At most a one-off report | — |
 | Q3 | **Changed-files test runner, part one** | The mapper and `--list` mode: what it would run, without running it | None |
 
@@ -121,13 +124,12 @@ this table the lane has no item in it.
 |---|---|
 | Replacing `npm test` with the changed-files runner | The full run stays the gate in CI; the runner is for the loop at the desk |
 | Running Apps Script functions from Node | It needs an executable API deployment and its authorization; Q1 and Q9 stay in the editor, where the queue's steps already run |
-| A trigger for the Docs publisher | It would count against the account's trigger time; add one only if the by-hand run proves tiresome |
 | A generated page for LeaderHub or the RTP | The state page covers the repo's checks and the CAS queue; the others can join if it proves useful |
 
 ## Done when
 
-- The context notebook refreshes from standing Docs with one command and one
-  run, and the code notebook follows after Q2.
+- The context notebook refreshes from standing Docs with nothing done by hand
+  beyond the push (Q12), and the code notebook follows after Q2.
 - A change to one file is tested in seconds, and CI still runs everything.
 - The operator opens one page, `meta/STATE.md`, and one editor function,
   `showOperatorQueue()`, to learn what is due; the handoff's waiting list is

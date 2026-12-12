@@ -274,7 +274,7 @@
       "due": null,
       "after": null,
       "kind": "manual",
-      "note": "tools/notebook-docs/README.md, one-time setup.",
+      "note": "tools/notebook-docs/README.md, one-time setup, then its five checks; paste each as passed or failed. They gate Q12 (the notebooks refreshing with the push, no upkeep).",
       "done": null
     },
     {

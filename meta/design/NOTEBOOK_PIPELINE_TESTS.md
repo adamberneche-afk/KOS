@@ -46,6 +46,17 @@
 
 **Live.** The next time a handoff is written, run the builder with no edits and confirm the new handoff is in the output.
 
+## Q12
+
+**Gate.** The spike's five checks, pasted back and recorded in the operator queue (`publish-context-notebook` done). Without check 2 (NotebookLM shows an overwritten Doc's text unaided), Q12 is not built.
+
+**CI.**
+
+- Q12a, in `tests/tools/clasp-run.test.js` with a fake clasp and fake builders: a pushing run with `notebook-out.txt` calls both builders with `--out <that folder>` in the unpacked copy; no file, neither is called and one line says so; `--rollback-to`, `--verify` and `--instructions` call neither; a builder that exits 1 is reported and the run's exit code is unchanged.
+- Q12b, in `tests/tools/notebook-docs.test.js`: `installDailyPublish()` twice leaves one trigger for `publishAll`; `removeDailyPublish()` leaves none; a run's record reaches `status()`; a run with every source unchanged writes no Doc.
+
+**Live.** Q12a: the next push writes the sources (their modified times change in the synced folder). Q12b: the morning after installing, `status()` shows the scheduled run, and a Doc whose source changed in that push shows the new text in NotebookLM.
+
 ## What to paste back
 
-The publisher's log after the first full run of the code notebook (names, actions and counts only).
+For the spike: the five checks, each passed or failed. Then the publisher's log after the first full run of the code notebook (names, actions and counts only).
