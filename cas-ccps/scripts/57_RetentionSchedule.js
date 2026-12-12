@@ -21,7 +21,8 @@
 //             TurnInChecks, TurnInOverrides, TurnInCanvasRuns, FamilyContactLog,
 //             StudentHomeLanguage.
 //   WORKING — queues, Flow inputs and profiles that feed the system but
-//             are not the record: 1 year. WarmUpQueue and the rest below.
+//             are not the record: 1 year. WarmUpQueue and the rest below,
+//             and TalkRequests until D-B decides its tier.
 // A student's workspace Doc (or form, or deck) follows its Ledger row; a
 // form, deck or sheet's snapshot Doc its FormSnapshots row; a warm-up Doc its WarmUpQueue row.
 //
@@ -143,6 +144,11 @@ function _retentionSchedule_() {
       archived: archivedIn(WQ.ARCHIVE_STATUS) },
     { label: "StudentProfiles", tier: RETENTION_TIER_WORKING, years: working,
       where: ledger(function (cfg) { return cfg.tabs.studentProfiles; }), dateCol: SP_LAST_UPDATED },
+    // Talk requests (91): who asked to talk about which feedback, and the
+    // outcome. Working until D-B sets its tier (the 6.1 design); it is also
+    // the pilot's incident log.
+    { label: "TalkRequests", tier: RETENTION_TIER_WORKING, years: working,
+      where: ledger(TALK_REQUESTS_TAB), dateCol: "RequestedAt" },
     { label: "WarmUpRegistry", tier: RETENTION_TIER_WORKING, years: working,
       where: ledger(function (cfg) { return cfg.tabs.warmUpRegistry; }), dateCol: WR_GENERATED_AT },
     { label: "WarmUpTextBox", tier: RETENTION_TIER_WORKING, years: working,

@@ -1188,7 +1188,7 @@ function cardHtml(a, opts) {
       ? `<div class="submit-msg ${_submitMsgs[a.fileId].ok ? "ok" : "err"}" role="status">${esc(_submitMsgs[a.fileId].text)}</div>`
       : ""
     }
-    ${turnInCardHtml(a)}
+    ${turnInCardHtml(a)}${talkCardHtml(a)}
     ${a.submittedAt
       ? `<div class="submitted-note">Last submitted ${esc(a.submittedAt)}</div>`
       : ""

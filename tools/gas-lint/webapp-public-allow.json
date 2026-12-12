@@ -14,7 +14,8 @@
     "getMyWaitingStatus": "status only, for the caller's own waiting cards: a card counts only when its Ledger row has the caller's account, ConfigID and file (as findOwnLedgerRow_); writes nothing (_dashWaitingStatus_)",
     "getMyFeedbackLink": "reads the feedback comment's link from the doc header (or, for a form, Slides or Sheets part, its feedback page's header, from FormSnapshots) of the caller's own row only (findOwnLedgerRow_ on the signed-in account, ConfigID and file); reads, never writes",
     "markMyTourSeen": "records that the signed-in account has seen Show me around: one Script Property of short hashes, never the account (dashTourSeen_); writes nothing else",
-    "retryMyCheck": "re-queues only the caller's own row (account, ConfigID and file, as findOwnLedgerRow_), only after a timeout (Ledger and staging at ERROR_TIMEOUT, nothing in flight), at most once per 10 minutes per card, server-enforced; changes one staging status cell, the admin re-queue's own write (_dashRetry_)"
+    "retryMyCheck": "re-queues only the caller's own row (account, ConfigID and file, as findOwnLedgerRow_), only after a timeout (Ledger and staging at ERROR_TIMEOUT, nothing in flight), at most once per 10 minutes per card, server-enforced; changes one staging status cell, the admin re-queue's own write (_dashRetry_)",
+    "requestTeacherTalk": "adds one talk request for the caller's own row only (findOwnLedgerRow_ on the signed-in account, ConfigID and file), with a fixed reason and no text; only after two Revise results on that work, one open at a time and three per marking period, server-enforced under a lock (_talkRequest_, 91b)"
   },
   "cas-ccps:teacher-dashboard": {
     "getMyStudentContext": "the My Context page the dashboard serves a non-teacher: the caller's own Student Context doc"

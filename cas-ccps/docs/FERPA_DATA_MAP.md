@@ -45,7 +45,7 @@ earlier is past; a 1-year record from 2024-25 or earlier is past.
 | | 5 years | `SCRDecisionLog` | `SCR_RETENTION_YEARS` |
 | | 5 years | `ParentReportLog` | `PARENT_REPORT_RETENTION_YEARS` |
 | Working data: queues, Flow inputs and profiles | 1 year | `WarmUpQueue` | `WARMUP_QUEUE_RETENTION_YEARS` (was 5 years) |
-| | 1 year | `StudentProfiles`, `WarmUpRegistry`, `WarmUpTextBox`, `WarmUpResponses`, `SCRSuggestions`, `FlowInput`, `Flow3Input`, `Flow4Input`, `Flow5Input`, `ReviewQueue`, `STAGING_PIPELINE` | `WORKING_DATA_RETENTION_YEARS` |
+| | 1 year | `StudentProfiles`, `WarmUpRegistry`, `WarmUpTextBox`, `WarmUpResponses`, `SCRSuggestions`, `FlowInput`, `Flow3Input`, `Flow4Input`, `Flow5Input`, `ReviewQueue`, `STAGING_PIPELINE`, `TalkRequests` (until D-B decides its tier) | `WORKING_DATA_RETENTION_YEARS` |
 | Student Docs | with their row | A student's workspace Doc follows its `Ledger` row; a warm-up Doc follows its `WarmUpQueue` row. Feedback posted as comments (`FEEDBACK_AS_COMMENT`) is part of the Doc and goes with it; the Teacher Dashboard's feedback history (`90_FeedbackHistory.js`) reads those comments live for the student's own teacher and keeps no copy | — |
 
 Kept on their own rules, outside the schedule: `StudioConfig` and `Flow2Drift`
@@ -500,6 +500,15 @@ SCRDecisionLog once a teacher actually confirms a rating.
 | **Read by** | `83_FamilyContactLog.js`: the student's page lists the teacher's own contacts with that family, newest first, up to 50. The Family Mail Sentinel (`60b`'s `_fmsContactsLogged_`, by the Ledger's ID): only the student's account, hashed as the mail log's family key, and the logged-at time, so a logged contact closes a waiting thread; it keeps nothing. |
 | **Visible to** | The authorized teacher only, via `_isAuthorizedTeacher_()`, and only for their own students this school year; each teacher sees only the contacts they logged |
 | **Retention** | `LEDGER_RETENTION_YEARS` (RECORD tier, 5 years) in 57's schedule, by `LoggedAt`; disposition only through the approved path |
+
+### TalkRequests
+| | |
+|---|---|
+| **Fields** | Request ID, requested-at, marking period, student email, the work's ConfigID and file ID, attempt (the check count when asked), reason (one of three fixed choices: "I don't understand it", "I think it's wrong", "Something else"), status (OPEN or TALKED), talked-at, outcome (one of three fixed choices: the feedback stands, the feedback was wrong, reteach), concern (a yes/no flag for the teacher's own follow-up), teacher email. No typed text from student or teacher. |
+| **Why collected** | **A student's sign-up to talk with the teacher face to face about AI feedback** (`91_TalkRequests.js`, 91b, 91d). Offered only on work that came back Revise at least twice; one open request per student, 3 per marking period. The talk itself happens in person and is not recorded here; the row records that it was asked for and that it happened. |
+| **Read by** | 91b: the student's own requests, for the card on their work. 91d: the Teacher Dashboard's "Talk to" list, the teacher's own students' open requests. 86's morning check: a count of open requests and the oldest's age, no names. |
+| **Visible to** | The student, their own requests only (by session identity); the authorized teacher, via `_isAuthorizedTeacher_()`, only requests for their own students |
+| **Retention** | Working data in 57's schedule, by `RequestedAt`, until D-B decides its tier |
 
 ### WarmUpGoals
 | | |

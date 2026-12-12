@@ -18,6 +18,8 @@
 //      later finds the row DELIVERED and is set aside as a duplicate.
 //   3. The signal writer (34b): its last write over an hour old (or none) is
 //      a line too, since a stopped writer also stops the overnight email.
+//      Students on the Talk to list (91) are a line: how many, and how old
+//      the oldest request is, so it is in front of the teacher before class.
 //   4. The notice: every school day, one email to the teacher (Google's
 //      own mail, nothing outside the domain): what 1–3 did, or "all clear",
 //      and the overnight check's count (34c). The run is stamped in
@@ -88,6 +90,14 @@ function morningCheck_(now) {
   // can say it stopped.
   const signal = _mcSignalLine_(PropertiesService.getScriptProperties().getProperty(CAS_SIGNAL_WRITTEN_KEY), now);
   if (signal) lines.push(signal);
+  // Students waiting to talk with the teacher about their feedback (91).
+  try {
+    const talk = talkOpenSummary_(ss, now);
+    if (talk.open) lines.push(talk.open + (talk.open === 1 ? " student is" : " students are") +
+      " on your Talk to list (Teacher Dashboard)" + (talk.oldestDays >= 2 ? ", the oldest " + talk.oldestDays + " days" : "") + ".");
+  } catch (e) {
+    lines.push("The Talk to list couldn't be read (" + e.message + ").");
+  }
   return { day: day, agenda: agenda, warmUps: warmUps, lines: lines };
 }
 

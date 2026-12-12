@@ -54,6 +54,7 @@ const TAB_NAMES = {
   WarmUpResponses: 'WarmUpResponses', SCRSuggestions: 'SCRSuggestions', FlowInput: 'FlowInput',
   Flow3Input: 'Flow3Input', Flow4Input: 'Flow4Input', Flow5Input: 'Flow5Input',
   ReviewQueue: 'ReviewQueue', STAGING_PIPELINE: 'STAGING_PIPELINE',
+  TalkRequests: 'TalkRequests',
 };
 const RECORD = ['Ledger', 'StudentAssignments', 'StudentDocRegistry', 'CompetencyEvidence', 'SCRDecisionLog', 'EvaluationLog', 'ReflectionLog',
   'ParentReportLog', 'PartUnlocks', 'FormSnapshots', 'TurnInCodes', 'TurnInChecks', 'TurnInOverrides', 'TurnInCanvasRuns', 'FamilyContactLog', 'StudentHomeLanguage'];

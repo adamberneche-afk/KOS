@@ -1,40 +1,33 @@
-# Test and Live-Verification Plan: Ask My Teacher to Review
+# Test and Live-Verification Plan: Talk to My Teacher About Feedback
 
-> **Status: planned.** Each new function, file and tool this document names as new does not exist yet; it is a proposal until its item is built, and the item's PR removes it from this note.
-
-> **Filed 2026-12-09** with [`REVIEW_REQUESTS_DESIGN.md`](./REVIEW_REQUESTS_DESIGN.md); item 6.1 in [`SPRINTS_2027-01.md`](../SPRINTS_2027-01.md). Made-up students, names and text only.
+> **Status: CI built 2026-12-12** with item 6.1 ([`REVIEW_REQUESTS_DESIGN.md`](./REVIEW_REQUESTS_DESIGN.md), [`SPRINTS_2027-01.md`](../SPRINTS_2027-01.md)); the live run waits on the push. Made-up students, names and text only.
 
 ## How proof is split
 
 | Layer | What it can prove | What it cannot |
 | --- | --- | --- |
-| CI (`node --test`, `student-data-scan`) | The row is written once, only for the signed-in student, with the screen applied; the strip, the counts and the data map agree | That a real student finds the button, or that the real dashboard renders it |
-| The operator's live run | One real submission end to end on a test student | Behavior at class scale |
+| CI (`tests/cas-ccps/talk-requests.test.js`, `student-data-scan`) | Eligibility, one row per request, only for the signed-in student, the caps, the teacher's list and Talked, the morning count, no text box | That a real student finds the button, or that the real dashboards render it |
+| The operator's live run | One request end to end on a test student: the card, the list, Talked, the card after | Behavior at class scale |
 | A student-facing read | That the wording is clear to a student | |
 
-## Baseline, captured before the build
+## Baseline, captured before the push
 
 | Baseline | How |
 | --- | --- |
 | How many students tell the teacher in person that feedback is wrong, in a week | The teacher's own count |
-| The feedback card's current wording | Copied into the PR |
 
-## CI
+## CI (built)
 
-- One tap writes one row with every field above; a second tap while open writes none and says so.
-- A note matching the injection screen is rejected and no row is written.
-- A request carrying another student's ConfigID is ignored: the ID comes from the session.
-- Seen then Resolved each update once; Resolved with a line stores the line; the student's view shows the status words from the design and the teacher's line.
-- The waiting strip fixture lists open requests oldest first and drops a resolved one.
-- A request older than the limit appears in the morning check as a count, not a name.
-- Weekly counts match the fixture rows; a cell under the minimum is suppressed.
-- `student-data-scan` is clean; the data map has the tab; the retention check names it.
-- A rating change made in the existing controls after a request is joined by id and the request code never writes a rating.
+- Not offered on a first Revise; offered on the second; the request writes one row with every field.
+- A second request while one is open is refused, naming the open lesson; a second tap on the same work writes nothing.
+- Another student's file is refused: the row is the signed-in student's own.
+- The teacher's list holds only their own students; Talked writes once and a second mark says so.
+- The fourth request in a marking period is refused; a new marking period resets it.
+- The morning check counts open requests, no names.
+- The student card has no text input.
 
-## Live
+## Live (after the push)
 
-On a test student: submit work, get feedback, tap the button with a made-up note, and confirm the row, the strip entry and the status the student sees. Resolve it and confirm the student's card changes. Paste the three screens with the names removed.
-
-## What to paste back
-
-The baseline count, the test student's three screens, and the first week's counts.
+1. As a test student with work returned Revise twice, sign up with a reason. The card says you're on the list.
+2. On the Teacher Dashboard, the Talk to list shows the request. Mark it Talked with an outcome.
+3. The student's card says you talked. The next morning check has no open count.

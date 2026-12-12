@@ -17,7 +17,7 @@ const OPERATOR_QUEUE_ROWS = [
   },
   {
     "id": "push",
-    "title": "Push the Central Ledger, the Family Mail Sentinel, the Teacher Dashboard and kos-personal",
+    "title": "Push the Central Ledger, the Family Mail Sentinel, both dashboards and kos-personal",
     "function": null,
     "due": "2026-12-14",
     "done": null
@@ -76,6 +76,13 @@ const OPERATOR_QUEUE_ROWS = [
     "title": "Open a student's feedback history on the Teacher Dashboard",
     "function": null,
     "due": "2026-12-15",
+    "done": null
+  },
+  {
+    "id": "talk-request-check",
+    "title": "Try a talk sign-up as a test student, then mark it Talked",
+    "function": null,
+    "due": "2026-12-16",
     "done": null
   },
   {
