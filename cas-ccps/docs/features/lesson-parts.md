@@ -73,9 +73,10 @@ part whose task still says to paste a link into this document.
   set fails as `NO_WORK_TEMPLATE` (a RolloutLog PROBLEM row; the run stops
   that lesson at the first). Nothing is stamped into a form.
 - **No FormApp at intake.** Copying and sharing are Drive calls. The
-  reader (4b) runs in the Student Dashboard; the Central Ledger has had no
-  Forms scope since 2026-11-22, and `makeMissingWorkTemplates()` (68b)
-  makes a blank form through the Drive advanced service instead.
+  reader (4b) runs in the Student Dashboard. The Central Ledger's Forms
+  scope (dropped 2026-11-22, back 2026-12-12) is for
+  `makeMissingWorkTemplates()` (68b), which makes a blank form with FormApp
+  and turns email collection off.
 - **The template is a blank form**: the title only (e.g. "Venue Market
   Research — your survey"), no questions and no description to fill in.
   Building the form is the student's work (8177-18, technologies and

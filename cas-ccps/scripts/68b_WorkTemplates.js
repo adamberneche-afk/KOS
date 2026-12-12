@@ -16,9 +16,9 @@
 //   makeMissingWorkTemplates()  for each part with no template set: a blank
 //                               file of its type in the running account's
 //                               Drive, then a _CONFIG row (key, file ID).
-// A form is made through the Drive advanced service (the Ledger has no Forms
-// scope); a deck with SlidesApp (one empty title slide); a sheet with
-// SpreadsheetApp (one empty tab). A key already set, as a Script Property or
+// A form is made with FormApp (no questions, email collection off, no
+// response sheet); a deck with SlidesApp (one empty title slide); a sheet
+// with SpreadsheetApp (one empty tab). A key already set, as a Script Property or
 // a _CONFIG row, is never replaced, even when its file is wrong: preview
 // names it and a person decides.
 //
@@ -101,12 +101,13 @@ function _wtMakeBlank_(part) {
   const description = "CAS template for " + part.partKey + ". Blank on purpose: the rollout copies it for each student. " + t.keep;
   let id;
   if (part.type === "form") {
-    if (typeof Drive === "undefined" || !Drive || !Drive.Files) throw new Error("the Drive advanced service is off");
-    id = Drive.Files.create({ name: title, mimeType: t.mime, description: description }).id;
+    const form = FormApp.create(title);
+    form.setCollectEmail(false); // 4b's reader fails a form that collects emails
+    id = form.getId();
   } else {
     id = (part.type === "slides" ? SlidesApp.create(title) : SpreadsheetApp.create(title)).getId();
-    DriveApp.getFileById(id).setDescription(description);
   }
+  DriveApp.getFileById(id).setDescription(description);
   return id;
 }
 

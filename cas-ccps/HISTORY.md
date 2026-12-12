@@ -3310,9 +3310,10 @@ part's type, so `68b_WorkTemplates.js` makes it: `previewWorkTemplates()`
 lists every form, slides and sheet part in PARTS.json with its template's
 state (OK, not set, missing, trashed, wrong type) and changes nothing;
 `makeMissingWorkTemplates()` makes a blank file for each unset one and adds
-its `_CONFIG` row. A set key is never replaced. The form is made through the
-Drive advanced service because the Ledger dropped its Forms scope on 11-22
-(`lesson-parts.md` said it kept one; corrected). Intake's `NO_WORK_TEMPLATE`
-mail now names the function. Keys and counts in the log; the file ID goes
-only into its row.
+its `_CONFIG` row. A set key is never replaced. The Central Ledger takes
+its Forms scope back (the operator's call, 12-12; dropped 11-22 when nothing
+used it) so the blank form is made with FormApp and its email collection is
+turned off, which a Drive-made form couldn't promise. The push asks for the
+new scope once. Intake's `NO_WORK_TEMPLATE` mail now names the function.
+Keys and counts in the log; the file ID goes only into its row.
 
