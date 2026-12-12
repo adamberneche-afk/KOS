@@ -107,7 +107,7 @@ function dayLabel(s) {
   const d = new Date(s + 'T00:00:00Z');
   return DAYS[d.getUTCDay()] + ' ' + s.slice(5);
 }
-const cell = (s) => String(s).replace(/\|/g, '\\|').replace(/\n/g, ' ');
+const cell = (s) => String(s).replace(/\\/g, '\\\\').replace(/\|/g, '\\|').replace(/\n/g, ' ');
 
 // Open rows by due date (undated last), then by their order in the file;
 // done rows after, newest first.

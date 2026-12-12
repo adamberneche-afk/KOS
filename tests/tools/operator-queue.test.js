@@ -91,3 +91,8 @@ test('newestHandoff picks the latest dated name', () => {
   assert.equal(path.basename(q.newestHandoff(dir)), 'HANDOFF_2026-12-12.md');
   fs.rmSync(dir, { recursive: true, force: true });
 });
+
+test('a backslash or a pipe in a note stays inside its table cell', () => {
+  const block = q.render({ rows: [row({ note: 'a\\|b | c' })] });
+  assert.ok(block.includes('a\\\\\\|b \\| c'), block);
+});
