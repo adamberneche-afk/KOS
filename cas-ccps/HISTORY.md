@@ -3330,3 +3330,19 @@ Flow3Input's send times and lesson dates and WarmUpFlowReturn's answers and
 fallbacks, and ends with one sentence naming the likelier fault. Read-only;
 counts and minutes. The fix waits for its numbers.
 
+## What a student was told, read from their files (2026-12-12)
+
+6.2's view, after `89`'s run showed a Doc keeps a resolved comment with its
+replies (3A). A student's page on the Teacher Dashboard has "Show feedback
+history": `90`'s `getFeedbackHistory()` reads, through the Drive API (v3,
+now enabled in the Teacher Dashboard's manifest; the drive scope was already
+there), the comments on each of the student's files this school year: a doc,
+a deck and its feedback page, a form's or a sheet's feedback page. It keeps
+the ones this account posted that start "CAS feedback (AI), " (the repost's
+test; a test holds the two equal), newest first by assignment, with the
+student's replies and when it was resolved. Nothing is copied or written.
+What Google doesn't keep is said on the panel: an edit's earlier text, a
+deleted comment's text, and held feedback (39g), which was never posted.
+It reads on request, not on load (one Drive call a file, 20 s at most), and
+`63` joins the Teacher Dashboard for its comment link rather than a copy.
+

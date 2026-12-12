@@ -1,0 +1,66 @@
+<!-- The feedback history on a student's page (90_FeedbackHistory.js): every AI
+     feedback comment the student was given this year, read from their Docs
+     when the teacher asks (it opens each file, so it is not read on load). -->
+<script>
+let _fh = null; // { key } before asking, { key, loading }, or { key, data }
+function feedbackHistoryHtml(data) {
+  const key = data && data.studentEmail;
+  if (!key) return "";
+  if (!_fh || _fh.key !== key) _fh = { key: key };
+  let h = '<div style="margin-top:14px"><h4>Feedback the student was given</h4>';
+  if (!_fh.loading && !_fh.data) {
+    return h + '<p style="font-size:12.5px;color:var(--text-secondary);margin:0 0 6px">Every AI feedback comment on their work this year, read from their Docs and decks now. Nothing is copied.</p>' +
+      '<button type="button" class="btn" onclick="loadFeedbackHistory()">Show feedback history</button></div>';
+  }
+  if (_fh.loading) return h + '<p role="status" style="font-size:13px;color:var(--text-secondary)">Reading the feedback comments on their work…</p></div>';
+  const d = _fh.data;
+  if (!d.success) return h + '<p style="font-size:13px;color:#b3261e">' + esc(d.error || "Could not load.") + '</p>' +
+    '<button type="button" class="btn" onclick="loadFeedbackHistory()">Try again</button></div>';
+  const list = d.assignments || [];
+  h += '<p style="font-size:12.5px;color:var(--text-secondary);margin:0 0 6px">' +
+    escNum(d.total) + ' feedback comment' + (d.total === 1 ? '' : 's') + ' on ' + escNum(list.length) + ' assignment' + (list.length === 1 ? '' : 's') + ', newest first.' +
+    (d.partial ? ' ' + escNum(d.notRead) + ' file' + (d.notRead === 1 ? ' was' : 's were') + ' not read in time; show it again for the rest.' : '') +
+    (d.unreadable ? ' ' + escNum(d.unreadable) + ' file' + (d.unreadable === 1 ? '' : 's') + ' could not be opened.' : '') + '</p>';
+  h += list.map(function (a) {
+    let s = '<div style="margin:8px 0"><strong style="font-size:13px">' + esc(a.lesson) + '</strong>';
+    if (!a.comments.length) {
+      return s + '<div style="font-size:12.5px;color:var(--text-secondary)">' + (a.asComment
+        ? 'No feedback comments yet.'
+        : 'This assignment\'s feedback is written into the doc itself, not as a comment.') + '</div></div>';
+    }
+    return s + '<ul style="font-size:13px;padding-left:18px;margin:4px 0">' + a.comments.map(fhCommentHtml).join("") + '</ul></div>';
+  }).join("");
+  if (!list.length) h += '<p style="font-size:12.5px;color:var(--text-secondary)">No feedback yet this year.</p>';
+  h += '<p style="font-size:12px;color:var(--text-secondary);margin-top:6px">From the files themselves: a comment shows its latest text (Google keeps no earlier version), and a deleted comment keeps no text. Held feedback (not yet posted) is not here.</p>' +
+    '<button type="button" class="btn" onclick="loadFeedbackHistory()">Read again</button>';
+  return h + '</div>';
+}
+function fhCommentHtml(c) {
+  const url = safeDocUrl(c.url);
+  let s = '<li style="margin-bottom:6px"><strong>' + esc(c.at) + '</strong>' +
+    (c.result ? ' · ' + esc(c.result) : '') + (c.onDeck ? ' · on their slides' : '') +
+    (c.deleted ? ' · deleted, its text is gone'
+      : c.resolved ? ' · resolved' + (c.resolvedAt ? ' ' + esc(c.resolvedAt) : '') : ' · open') +
+    (url && !c.deleted ? ' · <a href="' + esc(url) + '" target="_blank" rel="noopener">open it in the file</a>' : '');
+  if (c.text || c.replies.length) {
+    s += '<details><summary style="cursor:pointer;font-size:12.5px">What it said' +
+      (c.replies.length ? ', and ' + escNum(c.replies.length) + ' repl' + (c.replies.length === 1 ? 'y' : 'ies') : '') + '</summary>' +
+      (c.text ? '<div style="white-space:pre-wrap;background:#f8f9fa;border:1px solid #dadce0;border-radius:6px;padding:8px;margin:4px 0">' + esc(c.text) + '</div>' : '') +
+      c.replies.map(function (r) {
+        return '<div style="margin:2px 0 2px 10px"><em>' + (r.byYou ? 'You' : 'The student') + ', ' + esc(r.at) +
+          (r.action === 'resolve' ? ' (resolved it)' : r.action === 'reopen' ? ' (reopened it)' : '') + ':</em> ' + esc(r.text) + '</div>';
+      }).join("") + '</details>';
+  }
+  return s + '</li>';
+}
+function loadFeedbackHistory() {
+  if (!_fh) return;
+  const key = _fh.key;
+  _fh = { key: key, loading: true };
+  _refreshStudentPanel();
+  const done = function (d) { if (_fh && _fh.key === key) { _fh = { key: key, data: d }; _refreshStudentPanel(); } };
+  google.script.run.withSuccessHandler(done)
+    .withFailureHandler(function () { done({ success: false, error: "Could not read the feedback history. Try again." }); })
+    .getFeedbackHistory(key);
+}
+</script>

@@ -32,6 +32,7 @@ const KINDS = ['run', 'paste', 'decide', 'manual'];
 const CODE_PROJECTS = {
   'Central Ledger': 'cas-ccps:central-ledger',
   'Family Mail Sentinel': 'cas-ccps:family-sentinel',
+  'Teacher Dashboard': 'cas-ccps:teacher-dashboard',
   'kos-personal': 'kos-personal',
   'LeaderHub': 'leader-hub:app',
 };

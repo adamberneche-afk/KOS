@@ -2503,7 +2503,7 @@ function buildDashboardHtml_(cfg) {
     fragileCard: fragileCardHtml_(),
     doneForYouLine: doneForYouLineHtml_(),
     lastWeekReportCard: lastWeekReportCardHtml_(),
-    familyContactPanel: familyContactPanelHtml_() + homeLanguagePanelHtml_(), // 83b, then 85b
+    familyContactPanel: feedbackHistoryPanelHtml_() + familyContactPanelHtml_() + homeLanguagePanelHtml_(), // 90b, 83b, 85b
     classMapPanel: classMapPanelHtml_(),
     lessonPacingPanel: lessonPacingPanelHtml_(),
     termsPanel: casTermsPanelHtml_("Terms used on this dashboard", "What each word and number means. The sheets and Studio flows use the system's own names (Flow 2, SCRSuggestions, LessonSchedule).", CAS_TEACHER_TERMS),

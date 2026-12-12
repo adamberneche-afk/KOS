@@ -15,14 +15,14 @@
     },
     {
       "id": "push",
-      "title": "Push the Central Ledger, the Family Mail Sentinel and kos-personal",
+      "title": "Push the Central Ledger, the Family Mail Sentinel, the Teacher Dashboard and kos-personal",
       "project": "Repo",
       "file": null,
       "function": null,
       "due": "2026-12-14",
       "after": "restore-template-ids",
       "kind": "manual",
-      "note": "node run.js --latest. The Central Ledger asks you to approve its Forms scope once (back since #728).",
+      "note": "node run.js --latest. The Central Ledger asks you to approve its Forms scope once (back since #728). The Teacher Dashboard now uses the Drive API (6.2's view): no new permission.",
       "done": null
     },
     {
@@ -107,6 +107,18 @@
       "after": "push",
       "kind": "paste",
       "note": "Paste its five lines; the last names the likelier fault (the 3:30 build, or Studio), and the fix follows from it.",
+      "done": null
+    },
+    {
+      "id": "feedback-history-check",
+      "title": "Open a student's feedback history on the Teacher Dashboard",
+      "project": "Teacher Dashboard",
+      "file": null,
+      "function": null,
+      "due": "2026-12-15",
+      "after": "push",
+      "kind": "manual",
+      "note": "A student with feedback: their page, Show feedback history. Say whether it matches the comments on their doc and how long it took.",
       "done": null
     },
     {

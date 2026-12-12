@@ -34,7 +34,7 @@ a stale handoff or a stale 38b.
 |---|---|
 | `id` | lower-case words joined by hyphens; never reused |
 | `title` | the step, in a few words |
-| `project` | `Central Ledger`, `Family Mail Sentinel`, `kos-personal` or `LeaderHub` (projects with code), or `Repo`, `Drive`, `Gemini`, `Claude Project` |
+| `project` | `Central Ledger`, `Family Mail Sentinel`, `Teacher Dashboard`, `kos-personal` or `LeaderHub` (projects with code), or `Repo`, `Drive`, `Gemini`, `Claude Project` |
 | `file` | the deployed file the function is in, without its extension (`35_FlowPreflightAndCanary`), or `null` |
 | `function` | the function to run in the editor, or `null`; it must be declared in that file (or that project) and must not end in `_` |
 | `due` | `yyyy-MM-dd`, or `null` for undated |
