@@ -72,10 +72,10 @@ part whose task still says to paste a link into this document.
   the Student Dashboard needs no lesson data. A form part with no template
   set fails as `NO_WORK_TEMPLATE` (a RolloutLog PROBLEM row; the run stops
   that lesson at the first). Nothing is stamped into a form.
-- **No FormApp at intake.** Copying and sharing are Drive calls; the
-  Central Ledger keeps the Forms scope it has (decided 11-07), though the
-  reader (4b) runs in the Student Dashboard, so gas-lint still reports the
-  Ledger's as unused, as on main.
+- **No FormApp at intake.** Copying and sharing are Drive calls. The
+  reader (4b) runs in the Student Dashboard; the Central Ledger has had no
+  Forms scope since 2026-11-22, and `makeMissingWorkTemplates()` (68b)
+  makes a blank form through the Drive advanced service instead.
 - **The template is a blank form**: the title only (e.g. "Venue Market
   Research — your survey"), no questions and no description to fill in.
   Building the form is the student's work (8177-18, technologies and
@@ -174,12 +174,19 @@ Flow 2 reads a snapshot of it.
 
 **Marking a part as a form (the operator, or an agent at the operator's
 word):**
-1. Make the template: a new blank Google Form in the admin account's Drive,
-   titled for the part, no questions. Copy its file ID from its URL.
-2. In the Central Ledger's Apps Script editor, Project Settings, Script
-   Properties: add `WORK_TEMPLATE_` plus the part's key in capitals, `-`
-   as `_` (for the first, `WORK_TEMPLATE_8177_MARKET_RESEARCH_SURVEY_DESIGN_P2`;
-   55b's `workTemplateKey` after step 4 shows it) with that ID.
+1. Mark the part (steps 3 and 4), then after the push run
+   `makeMissingWorkTemplates()` in the Central Ledger (68b): it makes a
+   blank file of the part's type in the running account's Drive (a form
+   with no questions, a deck with one empty title slide, a sheet with one
+   empty tab), titled and described as a template, and adds its
+   `WORK_TEMPLATE_` row to the `_CONFIG` tab (the part's key in capitals,
+   `-` as `_`; 55b's `workTemplateKey`). `previewWorkTemplates()` first, if
+   you like: it lists every form, slides and sheet part and whether its
+   template is set and opens as the right type, and changes nothing. A key
+   already set (a Script Property or a `_CONFIG` row) is never replaced,
+   even when its file is wrong: preview names it, and a person fixes it.
+2. By hand instead: make the blank file, then add the key with its file ID
+   as a `_CONFIG` row or a Ledger Script Property.
 3. In `curriculum/lessons/PARTS.json`, on the part: `"workType": "form"`,
    and its exact checks, `"formChecks": {…}` (Phase 4b, above; for the
    survey part, `{"minQuestions": 3, "collectsEmail": false}`). Take the

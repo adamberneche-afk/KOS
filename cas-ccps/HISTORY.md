@@ -3301,3 +3301,18 @@ the email still goes. The overnight email can't report it: it is the
 Ledger's, and this is a separate project whose properties the Ledger can't
 read, so the alert's own email carries the failure instead (the review's Q7
 replacement, adjusted).
+
+## A part's blank template is made, not found (2026-12-12)
+
+Two `WORK_TEMPLATE_8177_*` properties were deleted on 12-07 and their IDs
+had to be looked up by hand. Each template is only a blank file of its
+part's type, so `68b_WorkTemplates.js` makes it: `previewWorkTemplates()`
+lists every form, slides and sheet part in PARTS.json with its template's
+state (OK, not set, missing, trashed, wrong type) and changes nothing;
+`makeMissingWorkTemplates()` makes a blank file for each unset one and adds
+its `_CONFIG` row. A set key is never replaced. The form is made through the
+Drive advanced service because the Ledger dropped its Forms scope on 11-22
+(`lesson-parts.md` said it kept one; corrected). Intake's `NO_WORK_TEMPLATE`
+mail now names the function. Keys and counts in the log; the file ID goes
+only into its row.
+

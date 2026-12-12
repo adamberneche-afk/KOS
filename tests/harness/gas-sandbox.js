@@ -639,6 +639,10 @@ class FakeDriveFile {
   getId() { return this.id; }
   getName() { return this.name; }
   getMimeType() { return this.mimeType; }
+  // Real Apps Script API — File.getDescription()/setDescription(). First
+  // needed by cas-ccps 68b_WorkTemplates.js, which labels each template it makes.
+  getDescription() { return this.description || null; }
+  setDescription(text) { this.description = String(text); return this; }
   // Real Apps Script API — File.getBlob(). The text a test or createFile()
   // put in _content, or the blob a test set as _blob (a fakeZipBlob(), say).
   getBlob() { return this._blob || makeFakeBlob(this._content || '', this.mimeType, this.name); }
