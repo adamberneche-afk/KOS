@@ -130,7 +130,7 @@ is [`HISTORY.md`](./HISTORY.md).
 | The teacher's lesson doc (script 66) | [`lesson-doc.md`](./docs/features/lesson-doc.md) |
 | The daily agenda deck (script 67) | [`agenda-deck.md`](./docs/features/agenda-deck.md) |
 | The Covered So Far docs (script 76) | [`covered-so-far.md`](./docs/features/covered-so-far.md) |
-| Lessons in parts (script 68) | [`lesson-parts.md`](./docs/features/lesson-parts.md) |
+| Lessons in parts (script 68); a form, slides or sheet part's blank template, made and its `_CONFIG` row added (68b: `previewWorkTemplates()`, `makeMissingWorkTemplates()`) | [`lesson-parts.md`](./docs/features/lesson-parts.md) |
 | Turn-in codes (script 71) | [`turn-in-codes.md`](./docs/features/turn-in-codes.md) |
 | Canvas roster import (script 52) | [`canvas-roster-import.md`](./docs/features/canvas-roster-import.md) |
 | The teacher's lessons, the LessonSchedule tab and lesson pacing (`56`) | [`lesson-schedule.md`](./docs/features/lesson-schedule.md) |
