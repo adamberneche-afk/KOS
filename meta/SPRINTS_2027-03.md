@@ -86,7 +86,7 @@ this table the lane has no item in it.
 | # | Item | Scope | Needs |
 |---|---|---|---|
 | Q3 | **Changed-files test runner, part two** | `npm run test:changed`; the rule for files that affect everything; the check that fails CI if the mapper misses a test | None |
-| Q1 | **The queue as data: built 2026-12-12, early** | `meta/OPERATOR_QUEUE.json` (a table, one row per step, with a due column) rendered into the handoff (`tools/operator-queue/`) and the daily primer (kos-personal 38); no Ledger copy | None: the Dec 12 queue was moved into the file with the build; the primer reads it from main |
+| Q1 | **The queue as data: built 2026-12-12, early** | `meta/OPERATOR_QUEUE.json` (a table, one row per step, with a due column) rendered into the handoff (`tools/operator-queue/`) and the daily primer (kos-personal 38, its rows generated into 38b); no Ledger copy | None: the Dec 12 queue was moved into the file with the build; the primer's copy (kos-personal 38b) is generated and goes out with the push |
 
 ### Sprint 8 (Jan 25–Feb 5)
 

@@ -40,7 +40,8 @@
       "kos-personal/35_LifespanLab.gs",
       "kos-personal/36_OnboardingCloseOut.gs",
       "kos-personal/37_SessionHarness.gs",
-      "kos-personal/38_OperatorQueue.gs"
+      "kos-personal/38_OperatorQueue.gs",
+      "kos-personal/38b_OperatorQueueData.gs"
     ],
     "html": [
       "kos-personal/8_WebApp_UI.html",

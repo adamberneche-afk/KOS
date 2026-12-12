@@ -1,5 +1,5 @@
 {
-  "_comment": "The operator's queue: one row per step. Edited by Claude Code in a PR; never by hand in Drive. node tools/operator-queue/build.js writes it into the newest handoff; the daily primer reads it from main on GitHub. Fields and rules: tools/operator-queue/README.md.",
+  "_comment": "The operator's queue: one row per step. Edited by Claude Code in a PR, never by hand. node tools/operator-queue/build.js writes it into the newest handoff and into kos-personal/38b_OperatorQueueData.gs for the daily primer. Fields and rules: tools/operator-queue/README.md.",
   "rows": [
     {
       "id": "restore-template-ids",

@@ -52,4 +52,5 @@
 !36_OnboardingCloseOut.gs
 !37_SessionHarness.gs
 !38_OperatorQueue.gs
+!38b_OperatorQueueData.gs
 !32b_DataQualityBanner.html

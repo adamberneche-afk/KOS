@@ -29,10 +29,10 @@ A test passing is not evidence that an alert reaches a phone. "It arrived" is wh
 
 - One defect per row (missing field, bad date, unknown `kind`, a `file` not deployed, a `function` declared nowhere in that file or ending in `_`, an `after` naming no row) fails with the row id named.
 - A fixed clock gives the overdue, due-today, this-week and undated groups; a done row is not open.
-- The newest handoff's table matches the JSON (`node tools/operator-queue/build.js --check`).
+- The newest handoff's table and kos-personal's `38b_OperatorQueueData.gs` match the JSON (`node tools/operator-queue/build.js --check`).
 - `student-data-scan` and the release check are clean on the queue file.
 
-**Live.** After kos-personal is pushed, read the next morning's primer line: the counts should match the handoff's table for that date. When a step is marked done and the PR merges, the next primer no longer counts it.
+**Live.** After kos-personal is pushed, read the next morning's primer line: the counts should match the handoff's table for that date. When a step is marked done and kos-personal is pushed, the next primer no longer counts it.
 
 ## Q9: `afterPush()`
 
