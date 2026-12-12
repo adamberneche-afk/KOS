@@ -27,7 +27,7 @@ const OPERATOR_QUEUE_ROWS = [
     "title": "Test the safety alert: a KOS TEST push and a TEST email",
     "function": "runFamilySafetyAlertFixture",
     "due": "2026-12-14",
-    "done": "2026-12-12"
+    "done": null
   },
   {
     "id": "review-script-properties",

@@ -34,8 +34,8 @@
       "due": "2026-12-14",
       "after": "push",
       "kind": "run",
-      "note": "familyAlertStatus() shows both sends.",
-      "done": "2026-12-12"
+      "note": "familyAlertStatus() shows both sends. 12-12: PASS on try 3 and the email arrived, but the phone showed no push; open until it does.",
+      "done": null
     },
     {
       "id": "review-script-properties",
