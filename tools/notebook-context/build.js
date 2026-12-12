@@ -8,6 +8,7 @@
 //
 //   node tools/notebook-context/build.js           write the sources
 //   node tools/notebook-context/build.js --check   exit 1 if any differs from disk
+//   ... --out <dir>                                write to (or check) another folder
 //
 // Unlike the codebase notebook, this one is chosen by hand: SOURCES below
 // names every file, and a missing one stops the build. The first source
@@ -21,7 +22,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const { demote, htmlToText } = require('../notebook-codebase/build.js');
+const { demote, htmlToText, resolveOutDir, displayDir } = require('../notebook-codebase/build.js');
 
 const ROOT = path.join(__dirname, '..', '..');
 const OUT_DIR = path.join(ROOT, 'meta', 'notebook-context');
@@ -118,29 +119,31 @@ function build() {
 
 function main() {
   const check = process.argv.includes('--check');
+  const outDir = resolveOutDir(OUT_DIR);
   const { outputs, summary } = build();
   let stale = 0;
+  if (!check) fs.mkdirSync(outDir, { recursive: true });
   Object.keys(outputs).sort().forEach((file) => {
-    const target = path.join(OUT_DIR, file);
+    const target = path.join(outDir, file);
     const current = fs.existsSync(target) ? fs.readFileSync(target, 'utf8') : null;
     if (current === outputs[file]) return;
     stale++;
-    if (check) console.log('stale: meta/notebook-context/' + file);
+    if (check) console.log('stale: ' + displayDir(outDir) + file);
     else fs.writeFileSync(target, outputs[file]);
   });
   if (!check) {
-    fs.readdirSync(OUT_DIR).filter((f) => /^KOS_CONTEXT_.*\.md$/.test(f) && !outputs[f])
-      .forEach((f) => fs.unlinkSync(path.join(OUT_DIR, f)));
+    fs.readdirSync(outDir).filter((f) => /^KOS_CONTEXT_.*\.md$/.test(f) && !outputs[f])
+      .forEach((f) => fs.unlinkSync(path.join(outDir, f)));
   }
   summary.forEach((s) => {
     console.log(s.name.padEnd(26) + String(s.files.length).padStart(3) + ' files ' +
       s.words.toLocaleString('en-US').padStart(8) + ' words' + (s.words > WORD_TARGET ? '  (large: consider splitting)' : ''));
   });
   if (check) {
-    console.log(stale ? stale + ' source(s) stale. Run node tools/notebook-context/build.js' : 'All sources current.');
+    console.log(stale ? stale + ' source(s) stale. Run node tools/notebook-context/build.js' + (outDir === OUT_DIR ? '' : ' --out "' + outDir + '"') : 'All sources current.');
     process.exit(stale ? 1 : 0);
   }
-  console.log((stale ? 'Wrote ' + stale : 'No changes to') + ' source(s) in meta/notebook-context/.');
+  console.log((stale ? 'Wrote ' + stale : 'No changes to') + ' source(s) in ' + displayDir(outDir) + '.');
 }
 
 module.exports = { build, SOURCES, GUIDE, GUIDE_NAME, WORD_TARGET };

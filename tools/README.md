@@ -32,8 +32,8 @@ is to run the same command without it, then commit what changed.
 | [`flow-harness-sync/`](./flow-harness-sync/) | cross-project sync of what must be identical | by hand; tests check it | `node tools/flow-harness-sync/sync-plausibility-phrases.js`, `sync-deploy-report.js`, `sync-sheet-timestamp.js` (`--check`) |
 | [`leaderhub-build/`](./leaderhub-build/) | assembles `student-leader-hub.html` | by hand; tests check it | `node tools/leaderhub-build/build.js` (`--check`) |
 | [`cas-ccps/`](./cas-ccps/), [`kos-personal/`](./kos-personal/), [`leader-hub/`](./leader-hub/) | the lesson, rubric, prompt, cartridge and dashboard generators | by hand; tests check each output | the generator itself, e.g. `node tools/cas-ccps/build-lesson-assignments.js` (`--check`) |
-| [`notebook-codebase/`](./notebook-codebase/build.js) | the repo as Gemini notebook sources | by hand | `node tools/notebook-codebase/build.js` |
-| [`notebook-context/`](./notebook-context/build.js) | the "KOS Context" notebook | by hand | `node tools/notebook-context/build.js` |
+| [`notebook-codebase/`](./notebook-codebase/build.js) | the repo as Gemini notebook sources | by hand | `node tools/notebook-codebase/build.js` (`--out <dir>` writes or checks another folder) |
+| [`notebook-context/`](./notebook-context/build.js) | the "KOS Context" notebook | by hand | `node tools/notebook-context/build.js` (`--out <dir>` as above; [`notebook-docs/`](./notebook-docs/) then publishes it to standing Docs) |
 | [`lib/`](./lib/) | helpers the tools share: `zip.js`, `js-source.js`, `repo.js`, `prompt-constants.js` | (library; `tests/tools/tools-lib.test.js`) | |
 | [`check-all.js`](./check-all.js) | `npm run check` | by hand | `npm run check` / `npm run check:fast` |
 
