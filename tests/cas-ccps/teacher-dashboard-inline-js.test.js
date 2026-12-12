@@ -27,7 +27,7 @@ const SCRIPTS = path.join(__dirname, '..', '..', 'cas-ccps', 'scripts');
 
 function renderDashboard() {
   const { exported } = loadGasFiles(
-    [path.join(SCRIPTS, '00_SharedConfig.js'), path.join(SCRIPTS, '00c_CentralLedgerShared.js'), path.join(SCRIPTS, '00d_TeacherDashboardShared.js'), path.join(SCRIPTS, '00i_CasTheme.js'), path.join(SCRIPTS, '00e_StudentDashboardShared.js'), path.join(SCRIPTS, '80_WarmUpPoints.js'), path.join(SCRIPTS, '07_TeacherDashboard.js'), path.join(SCRIPTS, '80b_WarmUpPointsPanel.js'), path.join(SCRIPTS, '81_FragileConcepts.js'), path.join(SCRIPTS, '82_DoneForYou.js'), path.join(SCRIPTS, '36b_LastWeekParentReport.js'), path.join(SCRIPTS, '83_FamilyContactLog.js'), path.join(SCRIPTS, '85_HomeLanguage.js'), path.join(SCRIPTS, '84_ClassMap.js'), path.join(SCRIPTS, '56_LessonPacing.js')],
+    [path.join(SCRIPTS, '00_SharedConfig.js'), path.join(SCRIPTS, '00c_CentralLedgerShared.js'), path.join(SCRIPTS, '00d_TeacherDashboardShared.js'), path.join(SCRIPTS, '00i_CasTheme.js'), path.join(SCRIPTS, '00e_StudentDashboardShared.js'), path.join(SCRIPTS, '80_WarmUpPoints.js'), path.join(SCRIPTS, '07_TeacherDashboard.js'), path.join(SCRIPTS, '80b_WarmUpPointsPanel.js'), path.join(SCRIPTS, '81_FragileConcepts.js'), path.join(SCRIPTS, '82_DoneForYou.js'), path.join(SCRIPTS, '36b_LastWeekParentReport.js'), path.join(SCRIPTS, '83_FamilyContactLog.js'), path.join(SCRIPTS, '85_HomeLanguage.js'), path.join(SCRIPTS, '90_FeedbackHistory.js'), path.join(SCRIPTS, '84_ClassMap.js'), path.join(SCRIPTS, '56_LessonPacing.js')],
     ['buildDashboardHtml_', 'buildMyContextHtml_'],
   );
   return exported;
@@ -322,8 +322,8 @@ function renderedRoster(students, lessonView) {
   const html = renderDashboard().buildDashboardHtml_();
   const context = firstContextWith(html, ['render', 'setLessonView', 'backToDashboard']);
   // The page's blocks share one scope in a browser: the student page calls
-  // 36c's lastWeekReportHtml, 83b's contactLogHtml and 85b's homeLanguageHtml.
-  extractInlineScripts(html).filter((c) => /function (lastWeekReportHtml|contactLogHtml|homeLanguageHtml)\b/.test(c)).forEach((c) => vm.runInContext(c, context));
+  // 36c's lastWeekReportHtml, 83b's contactLogHtml, 85b's homeLanguageHtml and 90b's feedbackHistoryHtml.
+  extractInlineScripts(html).filter((c) => /function (lastWeekReportHtml|contactLogHtml|homeLanguageHtml|feedbackHistoryHtml)\b/.test(c)).forEach((c) => vm.runInContext(c, context));
   const els = {};
   const el = (id) => (els[id] = els[id] || {
     id, style: {}, value: 'ALL', innerHTML: '', options: [], classList: { add() {}, remove() {} },

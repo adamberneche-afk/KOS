@@ -17,7 +17,7 @@ const OPERATOR_QUEUE_ROWS = [
   },
   {
     "id": "push",
-    "title": "Push the Central Ledger, the Family Mail Sentinel and kos-personal",
+    "title": "Push the Central Ledger, the Family Mail Sentinel, the Teacher Dashboard and kos-personal",
     "function": null,
     "due": "2026-12-14",
     "done": null
@@ -68,6 +68,13 @@ const OPERATOR_QUEUE_ROWS = [
     "id": "warmup-timing",
     "title": "Flow 3's timing: where the warm-ups' time goes",
     "function": "reportWarmUpTiming",
+    "due": "2026-12-15",
+    "done": null
+  },
+  {
+    "id": "feedback-history-check",
+    "title": "Open a student's feedback history on the Teacher Dashboard",
+    "function": null,
     "due": "2026-12-15",
     "done": null
   },
