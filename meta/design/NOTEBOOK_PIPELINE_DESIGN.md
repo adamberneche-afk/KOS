@@ -1,6 +1,6 @@
 # Technical Design: The Notebook Pipeline
 
-> **Status: planned.** Each new function, file and tool this document names as new does not exist yet (Q12's `installDailyPublish()`, `removeDailyPublish()` and `notebook-out.txt` included); it is a proposal until its item is built, and the item's PR removes it from this note.
+> **Status: Q4 built 2026-12-12** (see "Q4 as built"); Q2 and Q12 planned. Each new function, file and tool those two name as new does not exist yet (Q12's `installDailyPublish()`, `removeDailyPublish()` and `notebook-out.txt` included); it is a proposal until its item is built, and the item's PR removes it from this note.
 
 > **Filed 2026-12-09** for [`SPRINTS_2027-03.md`](../SPRINTS_2027-03.md) (items Q2 and Q4; Q12 added 2026-12-12). It builds on `tools/notebook-docs/` (the publisher that overwrites standing Google Docs) and on the two notebook builders. Re-verify file and line references at pickup.
 
@@ -51,6 +51,8 @@ NotebookLM syncs Google Docs from Drive, so the notebooks' sources become standi
 - The guide's "as of" line is derived from the newest handoff's date, not typed.
 - If no handoff or plan is found, the builder fails with a clear message, never writes a source without one.
 - The README's stale sentence is replaced with "the newest `HANDOFF_*.md`".
+
+**Q4 as built (2026-12-12).** Every `PLAN_<month>.md` is kept, newest first, not only the newest: the 12-12 review's point, since the context build listed October's plan and dropping it would drop its still-current design and decision record. The guide names the handoff as `meta/HANDOFF_<date>.md` in both places, and the builder writes the newest name there, so `GUIDE.md` never names a dated handoff (a test holds that). The output against `main` was compared before merging: the same eight `DIRECTION` sections in the same order, the four sprint plans added after the handoff, the guide one row longer (the sprint plans), nothing else changed.
 
 **Acceptance.**
 
