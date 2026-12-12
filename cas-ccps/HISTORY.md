@@ -3317,3 +3317,16 @@ turned off, which a Drive-made form couldn't promise. The push asks for the
 new scope once. Intake's `NO_WORK_TEMPLATE` mail now names the function.
 Keys and counts in the log; the file ID goes only into its row.
 
+## Flow 3's timing, measured before it is fixed (2026-12-12)
+
+The 12-07 runs found all 10 Flow 3 answers in 14 days arriving after the
+6:15 morning check, so the students got the anchor question. Two faults
+look the same from there and need opposite fixes: the warm-ups reach
+Studio only at 6:15 (the 3:30 build, 24, didn't make them the day before,
+so the morning check built and anchored them at once), or they reach it in
+time and Studio answers late or not at all (41's retries run out after
+about 90 minutes). `reportWarmUpTiming()` (41f) tells them apart from
+Flow3Input's send times and lesson dates and WarmUpFlowReturn's answers and
+fallbacks, and ends with one sentence naming the likelier fault. Read-only;
+counts and minutes. The fix waits for its numbers.
+

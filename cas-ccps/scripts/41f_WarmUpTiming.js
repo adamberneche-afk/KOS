@@ -1,0 +1,138 @@
+// =============================================================================
+// FILE: 41f_WarmUpTiming.js
+// BOUND TO: Central Ledger spreadsheet (cas-ccps:central-ledger)
+// TRIGGERS: none. reportWarmUpTiming() from the editor.
+//
+// PURPOSE: Where each Flow 3 warm-up's time went: when it was first sent to Studio against its 6:15 deadline, when Studio answered, and which fallback gave the teacher's anchor instead.
+//
+// The 12-07 runs found every Flow 3 answer arriving after the 6:15 morning
+// check (86), so students got the anchor. Two different faults look the same
+// from there: the jobs are sent too late (the 3:30 build, 24, didn't run, so
+// 86 built them at 6:15 and anchored them at once), or they are sent in time
+// and Studio answers late or not at all (41's retries run out after about 90
+// minutes, then the anchor). This tells them apart from what the sheets
+// already hold: Flow3Input's send times and lesson dates, and
+// WarmUpFlowReturn's answers and fallbacks (both kept 14 days).
+// A job's deadline is 6:15 on its lesson date, the morning check's time.
+//
+// DATA BOUNDARY: counts and minutes only; no queue ID, student or output.
+// Fixture students (.invalid) and the canary are left out.
+// =============================================================================
+const WT_DAYS = 14;
+
+// Editor: logs and returns the tally.
+function reportWarmUpTiming() {
+  requireScriptOwner_();
+  const r = warmUpTiming_(SpreadsheetApp.openById(getConfig_().ledgerSsId), new Date(), WT_DAYS);
+  r.lines.forEach(function (l) { Logger.log("[WT] " + l); });
+  return r;
+}
+
+// "before" when `ms` is before 6:15 on lesson day `ymd`, else "after".
+function _wtBeforeDeadline_(ms, ymd) {
+  const tz = Session.getScriptTimeZone();
+  const d = new Date(ms);
+  const day = ymd_(d, tz);
+  if (day !== ymd) return day < ymd;
+  return Utilities.formatDate(d, tz, "HH:mm") < ("0" + MC_HOUR).slice(-2) + ":" + ("0" + MC_MINUTE).slice(-2);
+}
+
+function _wtMedian_(xs) {
+  if (!xs.length) return null;
+  const s = xs.slice().sort(function (a, b) { return a - b; });
+  return s[Math.floor((s.length - 1) / 2)];
+}
+
+// { jobs, sent: { dayBefore, morning, late }, answered: { early, late },
+//   never, waitMedianMin, anchors: { retries, morning, other }, lines }
+function warmUpTiming_(ss, now, days) {
+  const since = now.getTime() - days * 86400000;
+  const tz = Session.getScriptTimeZone();
+  const jobs = {};
+  const inTab = ss.getSheetByName(WFB_INPUT_TABS[3]);
+  if (inTab && inTab.getLastRow() > 1) {
+    const col = function (h) { return WFB_FLOW3_HEADERS.indexOf(h); };
+    inTab.getRange(2, 1, inTab.getLastRow() - 1, WFB_FLOW3_HEADERS.length).getValues().forEach(function (r) {
+      const id = String(r[col("QueueID")] || "").trim();
+      const at = sheetTimestampMs_(r[col("Timestamp")]);
+      if (!id || isNaN(at) || at < since || id.indexOf(WFB_CANARY_PREFIX) === 0) return;
+      if (/\.invalid$/i.test(String(r[col("StudentGoogleID")] || "").trim())) return;
+      const ymd = wfbNormalizeDateIso_(r[col("LessonDate")]);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(ymd)) return;
+      const j = jobs[id] || (jobs[id] = { ymd: ymd, sent: at });
+      if (at < j.sent) j.sent = at;
+    });
+  }
+  const retTab = ss.getSheetByName(TABS.warmUpFlowReturn);
+  if (retTab && retTab.getLastRow() > 1) {
+    retTab.getRange(2, 1, retTab.getLastRow() - 1, WFB_RETURN_HEADERS.length).getValues().forEach(function (r) {
+      if (String(r[WFB_RET.FLOW] || "").trim() !== "3") return;
+      const j = jobs[String(r[WFB_RET.QUEUE_ID] || "").trim()];
+      const at = sheetTimestampMs_(r[WFB_RET.TIMESTAMP]);
+      if (!j || isNaN(at)) return;
+      const error = String(r[WFB_RET.ERROR] || "");
+      if (String(r[WFB_RET.RAW_OUTPUT] || "").trim()) {
+        if (j.answered === undefined || at < j.answered) j.answered = at;
+      } else if (error.indexOf(WFB_ANCHOR_FALLBACK + ":") === 0 && j.anchor === undefined) {
+        j.anchor = error.indexOf(MC_NO_RETURN_REASON) !== -1 ? "morning"
+          : error.indexOf(WFB_NO_RETURN_REASON) !== -1 ? "retries" : "other";
+        j.anchorAt = at;
+      }
+    });
+  }
+
+  const out = { jobs: 0, sent: { dayBefore: 0, morning: 0, late: 0 }, answered: { early: 0, late: 0 }, never: 0,
+    waitMedianMin: null, anchors: { retries: 0, morning: 0, other: 0 }, anchorAfterSendMedianMin: null, lines: [] };
+  const waits = [], anchorWaits = [];
+  Object.keys(jobs).forEach(function (id) {
+    const j = jobs[id];
+    out.jobs++;
+    const sentDay = ymd_(new Date(j.sent), tz);
+    if (!_wtBeforeDeadline_(j.sent, j.ymd)) out.sent.late++;
+    else if (sentDay < j.ymd) out.sent.dayBefore++;
+    else out.sent.morning++;
+    if (j.answered !== undefined) {
+      out.answered[_wtBeforeDeadline_(j.answered, j.ymd) ? "early" : "late"]++;
+      waits.push((j.answered - j.sent) / 60000);
+    } else {
+      out.never++;
+    }
+    if (j.anchor) {
+      out.anchors[j.anchor]++;
+      anchorWaits.push((j.anchorAt - j.sent) / 60000);
+    }
+  });
+  const m = _wtMedian_(waits), am = _wtMedian_(anchorWaits);
+  out.waitMedianMin = m === null ? null : Math.round(m);
+  out.anchorAfterSendMedianMin = am === null ? null : Math.round(am);
+
+  out.lines.push("Flow 3, last " + days + " days: " + out.jobs + " warm-up(s) sent to Studio (deadline: 6:15 on the lesson day).");
+  if (!out.jobs) {
+    out.lines.push("None sent. If warm-ups went out, they never reached Studio: check that buildWarmUpFlowInputs runs (showSetupStatus()).");
+    return out;
+  }
+  out.lines.push("First sent: " + out.sent.dayBefore + " the day before, " + out.sent.morning + " the same morning before 6:15, " +
+    out.sent.late + " after 6:15.");
+  out.lines.push("Studio answered: " + out.answered.early + " before 6:15, " + out.answered.late + " after; " + out.never +
+    " never. " + (out.waitMedianMin === null ? "No wait to measure." : "Median wait from first send: " + out.waitMedianMin + " min."));
+  out.lines.push("Anchor given: " + out.anchors.retries + " after the retries ran out, " + out.anchors.morning +
+    " by the 6:15 morning check, " + out.anchors.other + " for a bad answer" +
+    (out.anchorAfterSendMedianMin === null ? "." : "; median " + out.anchorAfterSendMedianMin + " min after first send."));
+  out.lines.push(_wtReading_(out));
+  return out;
+}
+
+// One plain sentence on what the numbers point at.
+function _wtReading_(o) {
+  if (o.sent.late * 2 >= o.jobs) {
+    return "Most warm-ups reached Studio only after 6:15: the 3:30 build (24) isn't making them the day before. Check its trigger (showSetupStatus()).";
+  }
+  const answered = o.answered.early + o.answered.late;
+  if (o.never * 2 >= o.jobs) {
+    return "Sent in time, but Studio answered fewer than half: check the Flow 3 run history in Studio (failed or skipped runs, its starter).";
+  }
+  if (o.answered.late > o.answered.early) {
+    return "Sent in time, and Studio answers, but after 6:15 for most: Studio is slow (median " + o.waitMedianMin + " min).";
+  }
+  return answered ? "Most answers arrive before 6:15: timing is not the problem in this window." : "Nothing answered yet in this window.";
+}
