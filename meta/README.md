@@ -66,14 +66,13 @@ or `archive/INDEX.md`); 4.4 of `AUDIT_STRUCTURE_2026-11-20.md` filed the last ba
   does what (Gemini runs the Google-side flows; a Claude Project is the
   thinking partner), CAS live by Oct 30 one feature a week, the kos-personal
   pipeline kept and repaired, and the RTP Gem frozen.
-- **`HANDOFF_2026-12-06.md`** — the repo-wide session handoff: what merged
-  12-05 and 12-06 (#665–#689: the agenda's email announcements, the RTP on
-  any LLM with its access probe, Gemini review and lifespan lab, the
-  accessibility audit and the CAS brand, drafts per student, the
-  configuration change log and the consistency test; the 12-06 push and
-  what the first runs showed), what is live
-  (nothing pushed since 12-04), the operator's queue (push first, before
-  Dec 18), the decisions waiting, and notes for an agent.
+- **`HANDOFF_2026-12-12.md`** — the repo-wide session handoff: what merged
+  12-06 to 12-12 (#690–#724: the scheduled notices and the runbook, the 12-07
+  decisions built, the RTP on any LLM, 7.6 and the small builds, the Ledger's
+  Script Properties under 50, the 12-09 bundle reviewed and filed, the
+  cycle's settings cost and the safety alert), what the 12-07 runs showed,
+  what is live, the operator's queue, the decisions waiting, and notes for
+  an agent.
 - **`RELEASE_AUDIT_2026-11-08.md`** — the first full-repo run of
   `tools/release-check` (plan item L1), before its CI gate turns on: counts
   per rule and per folder, the file list with every value redacted, git

@@ -6,7 +6,7 @@
 > below, not here: this doc keeps the standing rules and the deployment
 > reference. Its dated push notes (10-29 to 11-01) are in `HISTORY.md`.
 >
-> **The repo-wide handoff is [`meta/HANDOFF_2026-12-06.md`](../meta/HANDOFF_2026-12-06.md)**:
+> **The repo-wide handoff is [`meta/HANDOFF_2026-12-12.md`](../meta/HANDOFF_2026-12-12.md)**:
 > every system's state and the operator's queue in order. The other two
 > systems' state is there and in their own handoffs.
 >
