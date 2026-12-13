@@ -50,16 +50,16 @@ Numbered Q1 to Q10 so that they cannot be mistaken for the main plan's items.
 | # | Item | From | What it removes | Package |
 |---|---|---|---|---|
 | Q1 | **The operator's queue as data** (built 2026-12-12: the handoff's table and a primer line; no `showOperatorQueue()`) | 1 | Recalling a 12-step prose list and its dated steps | Operator loop |
-| Q2 | **A size-based split for the code notebook** | 2 | Nine code sources too large for a Doc | Notebook pipeline |
-| Q3 | **A changed-files test runner** | 3 | A 4-minute run for a one-file change | Fast feedback |
+| Q2 | **A size-based split for the code notebook** (built 2026-12-13, #738) | 2 | Nine code sources too large for a Doc | Notebook pipeline |
+| Q3 | **A changed-files test runner** (built 2026-12-13, #741) | 3 | A 4-minute run for a one-file change | Fast feedback |
 | Q4 | **The context builder picks the newest handoff and sprints** (built 2026-12-12) | 4 | Editing the builder for every new handoff | Notebook pipeline |
-| Q5 | **Deferred: a generated state page (date-free parts only, after Q1)** | 5 | A handoff's "waiting" list that can contradict the plan | State page |
+| Q5 | **A generated state page (date-free parts only)** (built 2026-12-13, #743, narrowed) | 5 | A handoff's "waiting" list that can contradict the plan | State page |
 | Q6 | **Rejected: a course readiness report (copies `checkCourseData`)** | 9 | Checking a loaded course by hand | Course loader |
-| Q7 | **Replaced: the safety push's last send in the overnight email** | 7 | A safety push that can fail unseen (HTTP 429 on 12-07) | Operator loop |
+| Q7 | **Replaced: the safety push's last send in the overnight email** (built 2026-12-13, #742) | 7 | A safety push that can fail unseen (HTTP 429 on 12-07) | Operator loop |
 | Q8 | **Rejected: the decision log, compacted** | 8 | 153 of 154 entries saying the same thing | Fast feedback |
-| Q9 | **`afterPush()`: one verdict after a push** | 1 | Running the post-push checks in the right order | Operator loop |
+| Q9 | **`afterPush()`: one verdict after a push** (built 2026-12-13, #740) | 1 | Running the post-push checks in the right order | Operator loop |
 | Q12 | **The notebooks refresh with the push, no upkeep** (planned 2026-12-12, the operator's word: after the spike) | 12-12 | A refresh by hand (build, wait for the upload, `publishAll()`) that is skipped and leaves the notebook quietly stale | Notebook pipeline |
-| Q10 | **Rejected: a course loader (copies `importCourseData`); an "add a course" runbook instead** | 9 | Loading a course by hand | Course loader |
+| Q10 | **Rejected: a course loader (copies `importCourseData`); an "add a course" runbook instead** (written 2026-12-13, #739) | 9 | Loading a course by hand | Course loader |
 | Q11 | **The two skipped checks, run in a clone** | 6 | Two checks that never run on the zip | None; an operator step |
 
 ## Schedule
