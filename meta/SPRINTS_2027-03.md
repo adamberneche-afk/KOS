@@ -82,13 +82,13 @@ this table the lane has no item in it.
 | Q12a | **The push writes the notebook sources** (only once the spike's five checks pass) | After a push, `run.js` runs both notebook builders in the unpacked copy with `--out` to the folder named in the registry's `notebook-out.txt`; no file, no build, said in one line; a builder failure is reported and never fails the push | The spike passed; the operator writes `notebook-out.txt` once |
 | Q12b | **The publisher runs daily** (after Q12a) | `installDailyPublish()` in `Publish.gs`: one daily trigger for `publishAll()`, never two; `status()` shows the last scheduled run and what it wrote, skipped or failed | Q12a; the operator runs the installer once |
 | Q8 | **Rejected** | An outside reviewer appends the log by commit, so a compaction PR conflicts with it, and a heartbeat test would fail `npm test` by the calendar. At most a one-off report | — |
-| Q3 | **Changed-files test runner, part one** | The mapper and `--list` mode: what it would run, without running it | None |
+| Q3 | **Changed-files test runner, part one** | The mapper and `--list` mode: what it would run, without running it. **Built 12-13 with part two:** a map traced from a full run, `npm run test:changed -- --list` | None |
 
 ### Sprint 7 (Jan 11–22)
 
 | # | Item | Scope | Needs |
 |---|---|---|---|
-| Q3 | **Changed-files test runner, part two** | `npm run test:changed`; the rule for files that affect everything; the check that fails CI if the mapper misses a test | None |
+| Q3 | **Changed-files test runner, part two** | `npm run test:changed`; the rule for files that affect everything; the check that fails CI if the mapper misses a test. **Built 12-13, early:** the run and the wide-file rule; the coverage check is the `--uncovered` report, not yet in CI (the review's "report until accurate") | None |
 | Q1 | **The queue as data: built 2026-12-12, early** | `meta/OPERATOR_QUEUE.json` (a table, one row per step, with a due column) rendered into the handoff (`tools/operator-queue/`) and the daily primer (kos-personal 38, its rows generated into 38b); no Ledger copy | None: the Dec 12 queue was moved into the file with the build; the primer's copy (kos-personal 38b) is generated and goes out with the push |
 
 ### Sprint 8 (Jan 25–Feb 5)

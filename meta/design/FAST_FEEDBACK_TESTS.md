@@ -30,6 +30,8 @@
 - The coverage test over every source file: any file selecting no tests and not on the exceptions list fails, naming the file.
 - Every entry on the exceptions list has a reason, and a test fails on an entry with none.
 
+**As built (2026-12-13).** The fixture is a map, not a repo: the tests are `tests/tools/test-changed.test.js` (selection, git-status parsing, the coverage report, a stale test, and the tracer on a throwaway test). The wide files are `package.json`, `tests/harness/` and the runner; `00_SharedConfig.js` selects the tests that read it, and unread code selects everything. The coverage check is the `--uncovered` report, with no exceptions list until it gates. The desk check was run: 43 of 311 test files, 21 seconds against 71, the same 3 failures for a planted bug.
+
 **Desk.** Make a one-line change to a numbered Ledger file; run `npm run test:changed`; record the seconds and the count. Then run `npm test` and confirm that no test the full run fails was left out of the quick one.
 
 ## Q8
