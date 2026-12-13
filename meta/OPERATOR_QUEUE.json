@@ -34,7 +34,7 @@
       "due": "2026-12-14",
       "after": "push",
       "kind": "run",
-      "note": "familyAlertStatus() shows both sends. 12-12: the email arrives; the push reaches the phone once ntfy is allowed in the Focus, but ntfy.sh often refuses it (Google's shared daily quota). Open until the phone channel is decided (ntfy-token)."",
+      "note": "familyAlertStatus() shows both sends. 12-12: the email arrives; the push reaches the phone once ntfy is allowed in the Focus, but ntfy.sh often refuses it (Google's shared daily quota). Open until the phone channel is decided (ntfy-token).",
       "done": null
     },
     {
@@ -46,7 +46,7 @@
       "due": "2026-12-14",
       "after": null,
       "kind": "manual",
-      "note": "Done as asked 12-12, but it does not help: ntfy.sh gives a free account no tier, so pushes are still counted by Google's shared address (429, daily quota, code 42908). The way out is ntfy's paid plan or Pushover; on hold by the operator 12-12."",
+      "note": "Done as asked 12-12, but it does not help: ntfy.sh gives a free account no tier, so pushes are still counted by Google's shared address (429, daily quota, code 42908). The way out is ntfy's paid plan or Pushover; on hold by the operator 12-12.",
       "done": null
     },
     {
