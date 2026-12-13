@@ -111,7 +111,7 @@ const OPERATOR_QUEUE_ROWS = [
     "title": "MARKING_PERIOD_ENDS as a _CONFIG row",
     "function": null,
     "due": "2026-12-16",
-    "done": null
+    "done": "2026-12-13"
   },
   {
     "id": "flow2-model-name",

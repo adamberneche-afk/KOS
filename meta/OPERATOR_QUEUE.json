@@ -178,8 +178,8 @@
       "due": "2026-12-16",
       "after": null,
       "kind": "manual",
-      "note": null,
-      "done": null
+      "note": "In the Ledger's _CONFIG tab: the four 2026-27 ends. Add next year's four before August.",
+      "done": "2026-12-13"
     },
     {
       "id": "flow2-model-name",
