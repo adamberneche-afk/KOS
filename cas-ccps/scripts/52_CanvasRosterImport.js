@@ -87,7 +87,7 @@ function _criLateJoinerResult_(r, what, acct) {
   if (!r.files) return { ok: false, message: r.message }; // no Config ID, no LIVE assignment, no export
   if (r.failed.length) return { ok: false, message: acct + " could not be enrolled in " + what + " (" + r.failed[0].reason + ")." };
   if (r.enrolled) return { ok: true, message: "Enrolled " + acct + " in " + what + (r.shareFailed
-    ? ", but sharing it with them failed: share it from Drive (its Ledger row's Notes says so)." : ".") };
+    ? ", but sharing it with them failed: the nightly rollout tries again, or share it from Drive (its Ledger row's Notes says so)." : ".") };
   if (r.planned.length) return { ok: true, message: acct + " would be enrolled in " + what + ", period " + r.planned[0].period + "." };
   const skip = r.skipped[0];
   return { ok: false, nothing: !!skip && skip.reason === "ALREADY_ENROLLED",

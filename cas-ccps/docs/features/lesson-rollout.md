@@ -11,6 +11,11 @@ Moved from `cas-ccps/README.md` on 2026-11-21 (meta/AUDIT_STRUCTURE_2026-11-20.m
    tomorrow (Ledger status `SCHEDULED`) are shared with their students and
    set `ACTIVE`, so the card appears on the Student Dashboard the night
    before the lesson.
+   **Share retry.** A doc whose student share failed at enrollment (an
+   `ACTIVE` row whose Notes says "Not shared with the student yet") is
+   shared again, whatever its lesson, and the note cleared: a
+   `SHARE_RETRY` row, or a `PROBLEM` row while it still fails. A locked
+   part's copy is `SCHEDULED` with no note, so the retry never opens it.
 2. **Seed.** Lessons starting within 2 days, and the current one, go into the
    TeacherMatrix as LIVE (`seedAssignments_`, script 53).
 3. **Enroll.** Each of those lessons is enrolled from the Canvas exports

@@ -3613,16 +3613,18 @@ and said the student wasn't in any export, sending the teacher to export
 again. It now reads what's typed through `canvasLoginAccount_` (00), the way
 the roster reads the export's SIS Login ID.
 
-## A student doc that couldn't be shared is noted and counted (2026-12-13)
+## A student doc that couldn't be shared is retried (2026-12-13)
 
 The same audit's defect 4, fixed on the operator's word the same day. When
 Drive refused to share a new doc with its student, intake only logged it
 and wrote the row ACTIVE, so the student had a card for a doc they couldn't
-open and no count anywhere said so. Now the row's Notes says the file isn't
-shared, `intakeStudent_` returns `shareFailed`, the roster counts it in its
-result and message, the nightly rollout writes a PROBLEM row (counts only),
-and the late-joiner menu says it. The row stays ACTIVE rather than
-SCHEDULED: the nightly release retries SCHEDULED rows only for tonight's
-lessons, so an earlier lesson's doc would have stayed hidden for good, and
-a later part's locked copy must never be shared by a retry. The teacher
-shares it from Drive.
+open and no count anywhere said so. Now the row's Notes carries
+`INTAKE_NOT_SHARED_NOTE` (00c), `intakeStudent_` returns `shareFailed`, the
+roster counts it, and the late-joiner menu says it. The nightly rollout
+then retries every such row, whatever its lesson (step 1b, a SHARE_RETRY
+row; a PROBLEM row while it still fails), and clears the note once the
+share works. The row stays ACTIVE rather than going SCHEDULED: the release
+step retries SCHEDULED rows only for tonight's lessons, and SCHEDULED is
+also how a later part's locked copy waits, so the note, which only an
+ACTIVE row carries, is what tells the two apart. The operator chose the
+automatic retry over leaving it to the teacher.

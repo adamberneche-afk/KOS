@@ -288,10 +288,9 @@ function intakeStudent_(cfg, s) {
 }
 
 // A student share that failed (an account Google doesn't know yet, a Drive
-// error): the doc is made and the row written, so a run never repeats it, and
-// the row's Notes says so for the teacher, who shares it from Drive. The run
-// counts it (52's shareFailed; 58's PROBLEM row).
-const INTAKE_NOT_SHARED_NOTE = "Not shared with the student: share this file with them from Drive.";
+// error): the doc is made and the row written ACTIVE, so no run makes it
+// again, and the row's Notes carries INTAKE_NOT_SHARED_NOTE (00c), which the
+// nightly rollout (58) retries. The run counts it (52's shareFailed).
 
 // A form, Slides or Sheets part's copy (Phase 4a/4c/4d, archive/2026-27-Q2/meta/STUDENT_WORK_PLAN_2026-10.md
 // §5): the part's template file copied with DriveApp, as the doc is (no

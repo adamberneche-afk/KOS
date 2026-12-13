@@ -16,7 +16,7 @@ const FILES = [S('00_SharedConfig.js'), S('00c_CentralLedgerShared.js'), S('00d_
   S('55b_LessonAssignmentData.js'), S('68_LessonParts.js')];
 
 function load() {
-  return loadGasFiles(FILES, ['shareToStudentDrive_', 'fetchAssignment_', 'getConfig_', 'intakeStudent_']);
+  return loadGasFiles(FILES, ['shareToStudentDrive_', 'fetchAssignment_', 'getConfig_', 'intakeStudent_', 'INTAKE_NOT_SHARED_NOTE']);
 }
 
 test('shareToStudentDrive_: the student can edit, the assigning teacher can comment, nobody else has access', () => {
@@ -173,7 +173,7 @@ test('intakeStudent_: a failed student share is noted on the Ledger row and retu
   const rows = ledger.getSheetByName('Ledger').getDataRange().getValues();
   assert.deepEqual(rows.slice(1).map((r) => [r[12], r[14]]), [
     ['ACTIVE', ''],
-    ['ACTIVE', 'Not shared with the student: share this file with them from Drive.'],
+    ['ACTIVE', exported.INTAKE_NOT_SHARED_NOTE],
   ]);
 });
 

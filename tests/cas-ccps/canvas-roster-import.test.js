@@ -564,7 +564,7 @@ test('a failed student share is counted in the result and its message, and the l
   assert.match(r.message, /1 NOT SHARED with the student/);
   const late = exported.enrollLateJoiner_('8175-L11', '2345678@ccpsnet.net', true);
   assert.equal(late.ok, true);
-  assert.match(late.message, /but sharing it with them failed: share it from Drive/);
+  assert.match(late.message, /but sharing it with them failed: the nightly rollout tries again/);
 });
 
 // X1 audit defect 3: a lesson in parts is typed by its own key; Part 1 is

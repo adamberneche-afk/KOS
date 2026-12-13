@@ -1,7 +1,7 @@
 // =============================================================================
 // FILE: 00c_CentralLedgerShared.js
 // BOUND TO: Central Ledger spreadsheet (cas-ccps:central-ledger)
-// PURPOSE: The Central Ledger's share of what 00 held: helpers only its own scripts call (the run-slot claim, the warm-up text box, Canvas title matching, Studio full-list notes, a work file's snapshot text).
+// PURPOSE: The Central Ledger's share of what 00 held: helpers only its own scripts call (the run-slot claim, the warm-up text box, Canvas title matching, Studio full-list notes, a work file's snapshot text, the not-shared note).
 // Moved out of 00_SharedConfig.js on 2026-11-21 (structure audit 4.6): 00 is
 // in all eight cas-ccps projects, and nothing outside this one calls these.
 // Named 00c/00d/00e so it sits right after 00 and 00b; every reference to
@@ -183,3 +183,10 @@ function _ensureEvaluationResultColumns_(sheet) {
   if (have.every((h, i) => String(h).trim() === LEDGER_LATER_HEADERS[i])) return;
   range.setValues([LEDGER_LATER_HEADERS.map((h, i) => String(have[i] || "").trim() || h)]);
 }
+
+// A Ledger row's Notes when its student's share failed at intake (02): the
+// file is made and the row ACTIVE, but the student can't open it yet. The
+// nightly rollout (58's _lrRetryShares_) retries the share and clears it.
+// Only an ACTIVE row ever carries it, so a part's locked (SCHEDULED) copy is
+// never shared by the retry.
+const INTAKE_NOT_SHARED_NOTE = "Not shared with the student yet: the nightly rollout retries; or share this file with them from Drive.";

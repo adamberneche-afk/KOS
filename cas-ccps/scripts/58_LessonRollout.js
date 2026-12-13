@@ -13,6 +13,10 @@
 //      made ahead of time (Ledger status SCHEDULED) is shared with its
 //      student as an editor and set ACTIVE, so it appears on the Student
 //      Dashboard the night before the lesson.
+//   1b. SHARE RETRY. Every ACTIVE Ledger row whose student share failed at
+//      intake (Notes INTAKE_NOT_SHARED_NOTE, 00c) is shared again, whatever
+//      its lesson; a success clears the note, a failure stays a PROBLEM row
+//      until it works or the teacher shares it from Drive.
 //   2. SEED. Lessons starting within ROLLOUT_LEAD_DAYS (2) and the current
 //      lesson go into the TeacherMatrix as LIVE (53's seedAssignments_).
 //   3. ENROLL. Each of those lessons is enrolled from the Canvas exports
@@ -286,6 +290,11 @@ function lessonRollout_(opts) {
   } catch (e) {
     log("-", "-", "-", "PROBLEM", 0, "release failed: " + e.message);
   }
+  try {
+    _lrRetryShares_(ss, cfg, opts.forceShadow === true, deadline, log);
+  } catch (e) {
+    log("-", "-", "-", "PROBLEM", 0, "share retry failed: " + e.message);
+  }
 
   // 2. Seed every lesson in the window that isn't in the TeacherMatrix yet.
   // A lesson in parts (68) seeds each part instead.
@@ -343,7 +352,7 @@ function lessonRollout_(opts) {
       }
       if (res.shareFailed) {
         log(mode, course, lesson, "PROBLEM", res.shareFailed,
-          "doc(s) made but not shared with the student; share each from Drive (the Ledger row's Notes says which)");
+          "doc(s) made but not shared with the student; the next run retries (the Ledger row's Notes says which)");
       }
       if (res.timedOut) {
         const left = Number(res.left) || 0;
@@ -647,6 +656,51 @@ function _lrRelease_(ss, cfg, plan, modes, deadline) {
     }
   }
   return out;
+}
+
+// Step 1b: the student shares that failed at intake, tried again. Per
+// course: a SHARE_RETRY row with how many were shared (or would be), and a
+// PROBLEM row with how many still fail. Counts only.
+const ROLLOUT_SHARE_RETRY = "SHARE_RETRY";
+function _lrRetryShares_(ss, cfg, forceShadow, deadline, log) {
+  const ledger = ss.getSheetByName(cfg.tabs.ledger);
+  if (!ledger || ledger.getLastRow() < 2) return;
+  const data = ledger.getRange(1, 1, ledger.getLastRow(), LEDGER_COL_COUNT).getValues();
+  const byCourse = {};
+  for (let i = 1; i < data.length; i++) {
+    if (String(data[i][LEDGER.NOTES]).trim() !== INTAKE_NOT_SHARED_NOTE) continue;
+    if (String(data[i][LEDGER.STATUS]).trim() !== "ACTIVE") continue;
+    const course = _cybCourseCode_(data[i][LEDGER.COURSE_NAME]) || "-";
+    const mode = !forceShadow && pivotFlagFor_("ROLLOUT_AUTO_APPLY", course) ? "APPLY" : "SHADOW";
+    const r = byCourse[course] || (byCourse[course] = { mode: mode, shared: 0, failed: 0, left: 0 });
+    if (mode !== "APPLY") { r.shared++; continue; }
+    if (Date.now() > deadline) { r.left++; continue; }
+    const fileId = String(data[i][LEDGER.FILE_ID]).trim();
+    const account = String(data[i][LEDGER.GOOGLE_ID]).trim();
+    try {
+      DriveApp.getFileById(fileId).addEditor(account);
+      if (workFileHasSnapshot_(workFileTypeOfUrl_(data[i][LEDGER.ADMIN_FILE_URL]))) shareFormSnapshot_(ss, fileId, account);
+      ledger.getRange(i + 1, LEDGER.NOTES + 1).setValue("");
+      r.shared++;
+    } catch (e) {
+      r.failed++;
+    }
+  }
+  Object.keys(byCourse).sort().forEach(function (course) {
+    const r = byCourse[course];
+    if (r.shared) {
+      log(r.mode, course, "-", ROLLOUT_SHARE_RETRY, r.shared, (r.mode === "APPLY" ? "shared" : "would share") +
+        " doc(s) whose share failed at enrollment");
+    }
+    if (r.failed) {
+      log(r.mode, course, "-", "PROBLEM", r.failed, "doc(s) still not shared with the student; the next run retries " +
+        "(the Ledger row's Notes says which; or share each from Drive)");
+    }
+    if (r.left) {
+      log(r.mode, course, "-", ROLLOUT_CONTINUES, r.left, "share retry stopped at the time budget: " + r.left +
+        " doc(s) left; the next run continues");
+    }
+  });
 }
 
 function _lrEnrollDetail_(res, mode, releaseNow) {

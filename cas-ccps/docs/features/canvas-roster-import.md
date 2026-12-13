@@ -68,6 +68,7 @@ MET. A part not yet in the Teacher Matrix is named with
 
 If Drive refuses to share a student's new doc with them (an account Google
 doesn't know yet, say), the doc and its Ledger row are still made, and the
-row's Notes says "Not shared with the student". The run counts it as NOT
-SHARED (the nightly rollout as a PROBLEM row) and the late-joiner menu says
-it; share that file with the student from Drive.
+row's Notes says "Not shared with the student yet". The run counts it as
+NOT SHARED and the late-joiner menu says it. The nightly rollout tries the
+share again each night and clears the note once it works; sharing the file
+from Drive also does the job.
