@@ -151,6 +151,8 @@ All 36 8175 titles are ALL CAPS and the other 31 lessons are not. Find the gener
 
 ## X1–X4 — Discovery days
 
+> **Done 2026-12-13** (7.7): the four audits are `meta/AUDIT_STUDENT_ACCOUNTS_`, `AUDIT_SUBMISSION_CHECK_` (the check is 74, the turn-in code's Check Canvas), `AUDIT_CURRICULUM_PLANNING_` and `AUDIT_DASHBOARD_UX_2026-12.md` (the earlier UX audit is archived, `UX_AUDIT_2026-10-22.md`). `pacingWhatIf_(rows, removedDays, isDay)` is in 56, not on 00's helpers alone: it also needs 56's `lessonPacing_`.
+
 Each is one day. The procedure is the same as the earlier audits: locate the code and docs, read the main paths, run the relevant tests and tools, render or exercise anything that can be exercised offline, and write an audit with *verified*, *defects*, *needs the operator* and *suggested order*. X2 begins by finding where the submission check lives. X3 includes one small pure function, `pacingWhatIf_(removedDays)`, returning which lessons would shift if given school days were lost, built on `schoolDayBefore_` and `lessonDueDay_`; it is the one idea from the essay review that earned a place, and it is exercised by Sprint 1's property tests. X4 begins by locating the repo's existing UX audit in `meta/`.
 
 ## Carry-ins F1–F4

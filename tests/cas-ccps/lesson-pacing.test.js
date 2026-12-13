@@ -12,7 +12,7 @@ const { loadGasFiles } = require('../harness/gas-sandbox');
 const S = (f) => path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', f);
 const FILES = [S('00_SharedConfig.js'), S('00c_CentralLedgerShared.js'), S('00d_TeacherDashboardShared.js'), S('00e_StudentDashboardShared.js'),
   S('80_WarmUpPoints.js'), S('07_TeacherDashboard.js'), S('84_ClassMap.js'), S('56_LessonPacing.js')];
-const EXPOSE = ['lessonPacing_', 'setCoursePacing', 'setLessonDays', 'setLessonStartDate', 'getLessonSchedule'];
+const EXPOSE = ['lessonPacing_', 'pacingWhatIf_', 'setCoursePacing', 'setLessonDays', 'setLessonStartDate', 'getLessonSchedule'];
 const TEACHER = 'teacher@example.com';
 const HOLIDAY = '2030-03-13'; // a Wednesday off
 
@@ -173,4 +173,50 @@ test('re-dating from a course start date asks first, then moves every lesson fro
   const t = tab(env);
   assert.deepEqual(['8175-L01', '8175-L02', '8175-L03', '8175-L04'].map((k) => t[k].start),
     ['2030-04-01', '2030-04-08', '2030-04-15', '2030-04-22']);
+});
+
+// pacingWhatIf_ (7.7, X3): what a lost school day would move. 2027 weekdays,
+// the year's last school day 2027-06-04 (the default SCHOOL_YEAR_DAYS).
+const inYear = (d) => { const w = new Date(d + 'T12:00:00Z').getUTCDay(); return w !== 0 && w !== 6 && d <= '2027-06-04'; };
+const moves = (out) => out.map((m) => [m.key, m.startFrom, m.startTo, m.dueFrom, m.dueTo, m.flags.join('+')].join(' '));
+
+test('what-if, pacing on: the lessons up to the next TYPED date move a day; that one and those after stay', () => {
+  const { exported } = load();
+  const out = exported.pacingWhatIf_([
+    { key: 'P-1', start: '2027-03-01', days: 3, source: 'TYPED' },
+    { key: 'P-2', start: '2027-03-04', days: 2, source: 'PACING' },
+    { key: 'P-3', start: '2027-03-08', days: 4, source: 'PACING' },
+    { key: 'P-4', start: '2027-03-22', days: 3, source: 'TYPED' },
+    { key: 'P-5', start: '2027-03-25', days: 2, source: 'PACING' },
+  ], ['2027-03-02'], inYear);
+  assert.deepEqual(moves(out), [
+    'P-1 2027-03-01 2027-03-01 2027-03-03 2027-03-04 ',
+    'P-2 2027-03-04 2027-03-05 2027-03-05 2027-03-08 ',
+    'P-3 2027-03-08 2027-03-09 2027-03-19 2027-03-19 ']);
+});
+
+test('what-if, pacing off: no start moves; only the due day before the lost day does', () => {
+  const { exported } = load();
+  const out = exported.pacingWhatIf_([
+    { key: 'X-L01', start: '2027-03-01' }, { key: 'X-L02', start: '2027-03-04' }, { key: 'X-L03', start: '2027-03-08' },
+  ], ['2027-03-03'], inYear);
+  assert.deepEqual(moves(out), ['X-L01 2027-03-01 2027-03-01 2027-03-03 2027-03-02 ']);
+});
+
+test('what-if: a one-day lesson whose own day is lost is flagged, its due day before its start', () => {
+  const { exported } = load();
+  const out = exported.pacingWhatIf_([{ key: 'T-A', start: '2027-03-15' }, { key: 'T-B', start: '2027-03-16' }],
+    ['2027-03-15'], inYear);
+  assert.deepEqual(moves(out), ['T-A 2027-03-15 2027-03-15 2027-03-15 2027-03-12 STARTS_ON_LOST_DAY+DUE_BEFORE_START']);
+});
+
+test('what-if: a lesson pushed past the year\'s last day is flagged OFF_THE_YEAR; a day that is not a school day, or after the last start, moves nothing', () => {
+  const { exported } = load();
+  const rows = [{ key: 'Y-1', start: '2027-06-01', days: 3, source: 'TYPED' }, { key: 'Y-2', start: '2027-06-04', days: 2, source: 'PACING' }];
+  assert.deepEqual(moves(exported.pacingWhatIf_(rows, ['2027-06-02'], inYear)), [
+    'Y-1 2027-06-01 2027-06-01 2027-06-03  ',
+    'Y-2 2027-06-04    OFF_THE_YEAR']);
+  const off = [{ key: 'X-L01', start: '2027-03-01' }, { key: 'X-L02', start: '2027-03-04' }];
+  assert.deepEqual(exported.pacingWhatIf_(off, ['2027-03-06', '2027-03-10', ''], inYear), []);
+  assert.deepEqual(exported.pacingWhatIf_(off, [], inYear), []);
 });
