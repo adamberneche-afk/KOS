@@ -675,7 +675,7 @@ const EVAL_FILTER_LABEL = {
 };
 // Who hasn't submitted (2026-10-28, the walk-through's ask): no Submit on
 // record (the Ledger's SubmissionTS) for the work in view.
-const notSubmitted = s => !s.submittedAt || s.submittedAt === "—";
+const notSubmitted = s => (!s.submittedAt || s.submittedAt === "—") && s.evalState === "NOT_CHECKED" && !s.checkCount;
 // Course, period and student filters (2026-10-27, archive/2026-27-Q1/meta/SPRINT_DASHBOARD_2026-11.md).
 // Page memory only: a reload starts unfiltered. "" means all. A narrower
 // filter resets when a wider one changes, and the lesson picker goes back
@@ -1220,7 +1220,7 @@ function _handleTurnInDecisionResult(res) {
     return;
   }
   closeScoreReviewModal();
-  showToast("✅ Score recorded — " + res.finalScore + "/5");
+  showToast("✅ Score recorded — " + scoreLabel(res.finalScore));
   loadData();
 }
 
@@ -1718,10 +1718,10 @@ let _ld = null; // { data, fields }
 
 const LD_STATUS_TEXT = {
   DRAFT: "Draft: saved, not submitted.",
-  SUBMITTED: "Submitted. It is imported this evening, or say “import the lesson drafts” in a Claude session to do it now.",
+  SUBMITTED: "Submitted. It is imported this evening.",
   PROPOSED: "The import has proposed the lesson below. Review it: accept it, or return it with a note.",
   RETURNED: "Returned with your note. Edit and submit it again.",
-  ACCEPTED: "Accepted. It goes live after the PR is merged and pushed.",
+  ACCEPTED: "Accepted. It goes live after the next update.",
   MERGED: "Merged.",
 };
 
@@ -3306,7 +3306,7 @@ If you expect to see students here:
         const rvScoreArg   = s.suggestedScore == null ? "null" : String(s.suggestedScore);
         const rvScoreNote  = s.suggestedScore == null
           ? "No AI-suggested score — assign one directly."
-          : "AI-suggested score: " + s.suggestedScore + "/5.";
+          : "AI-suggested score: " + scoreLabel(s.suggestedScore) + ".";
         reviewNextStep = '<div style="font-size:12px;color:#7A460E;margin-top:4px">' + rvScoreNote + '</div>' +
           '<button onclick="openScoreReview(\'' + rvConfigSafe + '\', \'' + rvNameSafe + '\', ' + rvScoreArg + ')" style="margin-top:6px;background:#E08E36;color:#1A2621;border:none;border-radius:4px;padding:4px 10px;font-size:12px;font-weight:600;cursor:pointer">Review Submission →</button>';
       } else if (s.statusClass === "held") reviewNextStep = heldRowStep(s); // 39j

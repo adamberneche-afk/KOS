@@ -352,11 +352,20 @@ test('a roster row shows when the work was submitted', () => {
   assert.equal((main.match(/· submitted /g) || []).length, 1, 'no "submitted —" for work never submitted');
 });
 
+test('a pending-review row names the suggested score as the review does: "3 — Solid", not "3/5" (dashboard audit #6)', () => {
+  const { main } = renderedRoster([rosterStudent({ statusClass: 'pending-review', status: 'Waiting for your review',
+    configId: 'W-1', suggestedScore: 3, evalState: 'NOT_PASSING', checkCount: 1 })]);
+  assert.match(main, /AI-suggested score: 3 — Solid\./);
+  assert.doesNotMatch(main, /\/5/);
+});
+
 test('who hasn\'t submitted: a count under the cards that filters the roster, and clears again', () => {
   const students = [
     rosterStudent({ name: 'A Student', submittedAt: 'Oct 21, 2026 9:05 AM' }),
     rosterStudent({ name: 'B Student', googleId: 'b@example.invalid' }),
     rosterStudent({ name: 'C Student', googleId: 'c@example.invalid', submittedAt: undefined }),
+    // Checked before SubmissionTS was recorded: no Submit on record, but not unsubmitted (dashboard audit #9).
+    rosterStudent({ name: 'D Student', googleId: 'd@example.invalid', evalState: 'PASSED', checkCount: 2, statusClass: 'complete' }),
   ];
   const { main, context, els, data } = renderedRoster(students);
   assert.match(main, /onclick="toggleEvalFilter\('NOT_SUBMITTED'\)" aria-pressed="false">📭 2 haven't submitted yet<\/button>/);
@@ -366,6 +375,7 @@ test('who hasn\'t submitted: a count under the cards that filters the roster, an
   assert.match(filtered, /Showing 2: haven&#39;t submitted yet/);
   assert.ok(filtered.includes('B Student') && filtered.includes('C Student'));
   assert.ok(!/>A Student</.test(filtered), 'a student who submitted is not listed');
+  assert.ok(!/>D Student</.test(filtered), 'a checked row is not listed');
   context.toggleEvalFilter('NOT_SUBMITTED');
   context.render(data);
   assert.doesNotMatch(els.main.innerHTML, /Showing 2:/, 'a second click clears it');

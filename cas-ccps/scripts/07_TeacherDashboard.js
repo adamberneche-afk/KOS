@@ -2441,7 +2441,7 @@ function resolveDisplay_(ledger, pipeline) {
 // audit fix-first 4): the row used to say FLAGGED with no reason.
 function _tdFlagReason_(ledgerStatus) {
   if (ledgerStatus === "ERROR_TIMEOUT") {
-    return "The check didn't finish in time. Next: follow the steps in the \"Feedback didn't finish\" email.";
+    return "The check didn't finish in time. Next: wait; it restarts by itself. If there's no feedback in an hour, ask the student to press Submit for Feedback again.";
   }
   if (ledgerStatus === "ERROR_EVALUATION") {
     return "The check ran, but its result couldn't be used. Next: ask the student to submit again.";

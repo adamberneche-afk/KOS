@@ -3799,3 +3799,15 @@ P2 listed one of each). Both now ask 00's `isSchoolDay_`, the rule pacing
 already used; 51 still seeds the tab first and still records such a day as
 `NO_SCHOOL`. The comments and the feature doc that said "weekends and
 NoSchoolDays" now name the whole rule.
+
+## Teacher Dashboard wording from the dashboard UX audit (2026-12-13)
+
+Four small fixes (#6, #9, #10, #11). A pending-review row and the toast
+after saving a score name the score as the review dialog does ("3 —
+Solid"), not "3/5". "Haven't submitted yet" counts only rows that are not
+checked and have no checks, so a row checked before SubmissionTS was
+recorded no longer counts. The lesson-draft states no longer name a Claude
+session or a PR: a submitted draft "is imported this evening", an accepted
+one "goes live after the next update". A timed-out row's reason gives the
+email's steps itself: wait, since the check restarts on its own, and after
+an hour have the student press Submit for Feedback again.
