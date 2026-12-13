@@ -61,7 +61,8 @@ its pacing instead of being set one by one: each lesson's length in school
 days (the tab's `days` column) and where its date came from (`date_source`:
 `TYPED`, a date the teacher set; `PACING`, worked out). With pacing on, a
 lesson starts when the one before it ends (its start plus its days, skipping
-weekends and `NoSchoolDays`; 5 days when it has no length), in the tab's row
+every day that isn't a school day: weekends, `NoSchoolDays`, `SCHOOL_DAYS_OFF`
+and days outside `SCHOOL_YEAR_DAYS`; 5 days when it has no length), in the tab's row
 order; a TYPED date stays, so moving one date moves the undated lessons after
 it, and the change asks first, naming them. Pacing is turned on per course in
 the panel (**Use pacing**), never by itself: each lesson's length is taken

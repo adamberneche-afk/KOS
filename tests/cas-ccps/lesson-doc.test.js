@@ -87,6 +87,20 @@ test('the lesson doc: the plan, an itinerary with A and B minutes for the course
   assert.equal(sandbox.DriveApp.getFileById(res.docId).getParents().next().getName(), 'Lesson Plans');
 });
 
+test('audit #4: a SCHOOL_DAYS_OFF day and a day past the year are no class meeting', () => {
+  const { exported, sandbox } = load();
+  const props = sandbox.PropertiesService.getScriptProperties();
+  props.setProperty('SCHOOL_DAYS_OFF', '2026-10-28');
+  let text = docText(sandbox, exported.makeOrRefreshLessonDoc_('8175-L06', { today: new sandbox.Date('2026-10-26T12:00:00Z') }).docId);
+  assert.match(text, /Mon Oct 26 · Schedule A/);
+  assert.doesNotMatch(text, /Oct 28 ·/, 'the district day off');
+  const after = load();
+  after.sandbox.PropertiesService.getScriptProperties().setProperty('SCHOOL_YEAR_DAYS', '2026-08-24,2026-10-26');
+  text = docText(after.sandbox, after.exported.makeOrRefreshLessonDoc_('8175-L06', { today: new after.sandbox.Date('2026-10-26T12:00:00Z') }).docId);
+  assert.match(text, /Mon Oct 26 · Schedule A/);
+  assert.doesNotMatch(text, /Oct 28 ·/, 'after the year\'s last school day');
+});
+
 test('class status counts by period, for this lesson only; a second call refreshes it and keeps the rest', () => {
   const { exported, sandbox, ss } = load();
   const first = exported.makeOrRefreshLessonDoc_('8175-L06', { today: new sandbox.Date('2026-10-27T12:00:00Z') });

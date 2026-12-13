@@ -29,10 +29,11 @@
  *                            the 3:30am warm-up queue builder (24) reads
  *                            tomorrow's lesson.
  *
- * Days off come from the NoSchoolDays tab, seeded from CYB_NO_SCHOOL_2026_27,
- * a copy of leader-hub's NO_SCHOOL_DEFAULT (tests/cas-ccps/
- * course-year-builder.test.js keeps the two in step). Edit the tab for
- * snow days. Weekends are always skipped. ODD/EVEN day types use
+ * A day is planned only if it is a school day (00's isSchoolDay_: the
+ * NoSchoolDays tab, SCHOOL_DAYS_OFF and SCHOOL_YEAR_DAYS). The tab is seeded
+ * from CYB_NO_SCHOOL_2026_27, a copy of leader-hub's NO_SCHOOL_DEFAULT
+ * (tests/cas-ccps/course-year-builder.test.js keeps the two in step). Edit
+ * the tab for snow days. ODD/EVEN day types use
  * getDayType_() (24), the same rule the warm-up builder uses.
  *
  * FERPA: everything written here is teacher-level and class-level
@@ -230,7 +231,7 @@ function buildUpcomingLessonPlan_(opts) {
       _lessonPeriodText_(r[LCTX.PERIOD_OR_CLASS]).toLowerCase()].join("|"));
   });
 
-  const noSchool = _cybNoSchoolDays_(ss);
+  _cybNoSchoolDays_(ss); // seeds the tab isSchoolDay_ reads
   const firstDay = units.reduce((m, u) => (!m || (u.approx_start && u.approx_start < m)) ? u.approx_start : m, "");
   const lastDay = units.reduce((m, u) => (u.approx_end > m ? u.approx_end : m), "");
   const today = opts.today ? new Date(opts.today.getTime()) : new Date();
@@ -242,7 +243,7 @@ function buildUpcomingLessonPlan_(opts) {
     const dateStr = localYmd_(day);
     const dow = day.getDay();
     if (dow === 0 || dow === 6) continue;
-    if (noSchool.has(dateStr)) { result.skipped.push({ date: dateStr, reason: "NO_SCHOOL" }); continue; }
+    if (!isSchoolDay_(dateStr)) { result.skipped.push({ date: dateStr, reason: "NO_SCHOOL" }); continue; }
     if (dateStr < firstDay || dateStr > lastDay) { result.skipped.push({ date: dateStr, reason: "OUTSIDE_PACING_GUIDE" }); continue; }
 
     const dayType = getDayType_(day);

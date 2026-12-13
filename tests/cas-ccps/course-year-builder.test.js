@@ -294,6 +294,15 @@ test('buildUpcomingLessons writes each lesson through onLessonContextSubmit_, wi
   assert.equal(rows(ss, 'LessonContext').length, want.length);
 });
 
+test('audit #5: a SCHOOL_DAYS_OFF day is skipped as NO_SCHOOL, like a NoSchoolDays one', () => {
+  const firstSchoolDay = expectedSlots()[0][0];
+  const { exported, ss, sandbox } = setup({ units: liveUnits(), schedule: SCHEDULE });
+  sandbox.PropertiesService.getScriptProperties().setProperty('SCHOOL_DAYS_OFF', firstSchoolDay);
+  const r = exported.buildUpcomingLessonPlan_({ apply: true, today: TODAY });
+  assert.ok(r.skipped.some((s) => s.date === firstSchoolDay && s.reason === 'NO_SCHOOL'));
+  assert.ok(!rows(ss, 'LessonContext').some((row) => row[3] === firstSchoolDay), 'nothing planned on the day off');
+});
+
 test('a slot that already has a lesson is left alone, and a no-school day is skipped', () => {
   const firstSchoolDay = expectedSlots()[0][0];
   const { exported, ss } = setup({ units: liveUnits(), schedule: SCHEDULE });

@@ -13,7 +13,7 @@
  * pacing on for a course (any of its rows has a date_source), its lessons in
  * the tab's row order are re-dated on every change: a TYPED date stays, and
  * every other lesson starts when the one before it ends (its start plus its
- * days, skipping weekends and NoSchoolDays; LP_DEFAULT_DAYS when it has no
+ * days, school days only (00's isSchoolDay_); LP_DEFAULT_DAYS when it has no
  * length). So changing one date moves the undated lessons after it.
  *
  * Pacing is turned on per course from the panel (setCoursePacing), never by
