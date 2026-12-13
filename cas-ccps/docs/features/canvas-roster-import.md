@@ -12,7 +12,10 @@ the only way in used to be the intake form. `52_CanvasRosterImport.js`
    its name from the `TEACHER_FOLDER_ID` folder if Central Ledger has that
    property, otherwise from anywhere in your own Drive (the setup wizard
    writes `TEACHER_*` properties into the Unified Manual project, not this one).
-   Before any assignment is LIVE you can run `prepareRosterSections()`: it
+   Only the newest export of each Canvas course is read (the part of the name
+   after "Grades-", a Drive copy's " (1)" ignored), so an older export left in
+   the folder can't keep a student who has left on the roster; a renamed file
+   without "Grades-" counts as its own course. Before any assignment is LIVE you can run `prepareRosterSections()`: it
    fills the `CanvasSectionMap` tab from the exports and logs each section's
    student count (and, once mapped, its period and course). It needs no
    Config ID and enrolls no one.

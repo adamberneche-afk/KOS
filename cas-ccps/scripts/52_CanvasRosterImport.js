@@ -13,7 +13,9 @@
  *      Upload the CSV(s) to your Drive. Canvas names them
  *      "<date>_Grades-<course>.csv"; any .csv with "Grades" in its name is
  *      read: from the TEACHER_FOLDER_ID folder when this project has that
- *      property, otherwise from anywhere in your own Drive. (The setup
+ *      property, otherwise from anywhere in your own Drive. Only the newest
+ *      export of each Canvas course counts (the part after "Grades-"), so a
+ *      student who left isn't kept on the roster by an older export. (The setup
  *      wizard writes TEACHER_* properties into the Unified Manual project,
  *      not this one.)
  *   1a. Before any assignment is LIVE: prepareRosterSections() fills the
@@ -41,10 +43,8 @@
  * Each student is set up by intakeStudent_() (02), the same function the
  * intake form uses: their own copy of the master template for that LIVE
  * assignment, shared with them and the assigning teacher, and a Ledger row
- * for the period and current term. A student who already has a Ledger row
- * for this teacher this term is skipped, so a re-run after a new export
- * only adds new students. Students who left the Canvas course are listed,
- * never removed.
+ * for the period and current term. A re-run after a new export only adds new
+ * students. Students who left the Canvas course are listed, never removed.
  *
  * Reads only three columns: Student, SIS Login ID and Section. Every grade
  * column is ignored. The roster never leaves the account: the CSVs stay in
@@ -365,8 +365,11 @@ function enrollCanvasRoster_(opts) {
 }
 
 /**
- * Canvas gradebook exports, newest first: in the TEACHER_FOLDER_ID folder
- * when this project has one, otherwise any you own in Drive.
+ * Canvas gradebook exports, newest first, the newest of each Canvas course
+ * only (criExportCourseKey_): in the TEACHER_FOLDER_ID folder when this
+ * project has one, otherwise any you own in Drive. An older export of a
+ * course would keep a student who has left on the roster, and the nightly
+ * rollout would keep making and sharing their lessons.
  */
 function _criFindExports_(cfg) {
   const out = [];
@@ -380,7 +383,26 @@ function _criFindExports_(cfg) {
     const name = String(f.getName());
     if (/grades/i.test(name) && /\.csv$/i.test(name)) out.push(f);
   }
-  return out.sort((a, b) => (b.getLastUpdated ? b.getLastUpdated() - a.getLastUpdated() : 0));
+  out.sort((a, b) => (b.getLastUpdated ? b.getLastUpdated() - a.getLastUpdated() : 0));
+  const seen = {};
+  const newest = out.filter(function (f) {
+    const key = criExportCourseKey_(f.getName());
+    if (seen[key]) return false;
+    seen[key] = true;
+    return true;
+  });
+  if (newest.length < out.length) Logger.log("[S52] " + (out.length - newest.length) + " older Canvas export(s) skipped: the newest of each course is read.");
+  return newest;
+}
+
+// Which Canvas course an export is of, from Canvas's name for it
+// ("2026-12-10T1430_Grades-74-C8175H.csv" → "74-c8175h"): the part after
+// "Grades-", without a Drive copy's " (1)". A name without "Grades-" is its
+// own course, so a renamed file is still read.
+function criExportCourseKey_(name) {
+  const n = String(name || "").trim().replace(/\.csv$/i, "").replace(/\s*\(\d+\)$/, "").trim();
+  const m = n.match(/grades-(.+)$/i);
+  return (m ? m[1] : n).trim().toLowerCase();
 }
 
 /**

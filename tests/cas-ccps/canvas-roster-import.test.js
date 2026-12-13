@@ -58,7 +58,7 @@ function setup(opts) {
   sandbox.DriveApp._registerFolder(folder);
   props.setProperty('TEACHER_FOLDER_ID', folder.getId());
   (opts.exports || [GRADEBOOK]).forEach((csv, i) => folder.addFile({
-    getName: () => '2026-10-04T1830_Grades-Course' + i + '.csv',
+    getName: () => (opts.names && opts.names[i]) || '2026-10-04T1830_Grades-Course' + i + '.csv',
     getLastUpdated: () => new Date(2026, 9, 4, 18, 30 + i),
     getBlob: () => ({ getDataAsString: () => csv }),
   }));
@@ -237,6 +237,29 @@ test('a row for an earlier unit doesn\'t block enrolling the same student in the
   const r = exported.applyRosterEnrollment('CFG-1');
   assert.deepEqual(calls.map((c) => c.googleId), ['1234567@ccpsnet.net', '2345678@ccpsnet.net']);
   assert.deepEqual(r.notInCanvas, []);
+});
+
+// X1's defect 1 (the 7.7 audit): the roster was the union of every export,
+// so a student who left stayed on it while an older export listed them.
+const LEFT = GRADEBOOK.split('\n').filter((l) => !/Chen, Ben/.test(l)).join('\n');
+
+test('only the newest export of a course is read: a student who left is not enrolled again, and is reported', () => {
+  const { exported, calls } = setup({ sectionMap: MAPPED, exports: [GRADEBOOK, LEFT],
+    names: ['2026-10-04T1830_Grades-Marketing.csv', '2026-12-10T1430_Grades-Marketing (1).csv'] });
+  const r = exported.applyRosterEnrollment('CFG-1');
+  assert.deepEqual(calls.map((c) => c.googleId), ['1234567@ccpsnet.net']);
+  assert.equal(r.files, 1);
+  const two = setup({ sectionMap: MAPPED, exports: [GRADEBOOK, LEFT],
+    names: ['2026-10-04T1830_Grades-Marketing P3.csv', '2026-12-10T1430_Grades-Marketing P5.csv'] });
+  assert.equal(two.exported.applyRosterEnrollment('CFG-1').files, 2, 'two Canvas courses: both read');
+});
+
+test('a student who left, still on a Ledger row, is listed as not in Canvas once only the newest export has them gone', () => {
+  const { exported } = setup({ sectionMap: MAPPED, exports: [GRADEBOOK, LEFT],
+    names: ['x_Grades-Marketing.csv', 'y_Grades-Marketing.csv'],
+    ledgerRows: [ledgerRow('2345678@ccpsnet.net', '2026-27', 'VDOE-C')],
+    assignments: [['VDOE-C', '2345678@ccpsnet.net', 'CFG-1']] });
+  assert.deepEqual(exported.previewRosterEnrollment('CFG-1').notInCanvas, ['2345678@ccpsnet.net']);
 });
 
 test('a student in two exports is enrolled once', () => {
