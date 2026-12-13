@@ -2288,9 +2288,9 @@ function sizeOverages(files, budgets) {
   return out;
 }
 
-function checkSizeBudgets() {
-  let cfg;
-  try { cfg = JSON.parse(readFile(SIZE_BUDGETS_PATH)); } catch (e) { return; }
+// The files the size budgets measure: [{ path, text }]. Hand-edited deployed
+// sources, the LeaderHub fragments and the READMEs outside archive/.
+function sizeBudgetFiles() {
   const isGenerated = isGeneratedSource;
   let built = [];
   try { built = [JSON.parse(readFile('tools/leaderhub-build/manifest.json')).output]; } catch (e) { built = []; }
@@ -2304,9 +2304,14 @@ function checkSizeBudgets() {
   // still count, so their budget entries never read as stale.
   try { tracked = require('../lib/repo.js').repoFiles(); } catch (e) { tracked = []; }
   tracked.filter((f) => /^leader-hub\/src\/.*\.html$/.test(f) || (/(^|\/)README\.md$/.test(f) && !f.startsWith('archive/'))).forEach((f) => paths.add(f));
-  const files = [...paths].filter((f) => exists(f) && !built.includes(f)).map((f) => ({ path: f, text: readFile(f) }))
+  return [...paths].filter((f) => exists(f) && !built.includes(f)).map((f) => ({ path: f, text: readFile(f) }))
     .filter((f) => !isGenerated(f.text));
-  const over = sizeOverages(files, cfg.budgets);
+}
+
+function checkSizeBudgets() {
+  let cfg;
+  try { cfg = JSON.parse(readFile(SIZE_BUDGETS_PATH)); } catch (e) { return; }
+  const over = sizeOverages(sizeBudgetFiles(), cfg.budgets);
   const listed = cfg.over || {};
   const seen = new Set();
   for (const o of over) {
@@ -2468,6 +2473,8 @@ function checkStaleFileRefs() {
 
 module.exports = {
   findSyntaxErrors,
+  sizeBudgetFiles,
+  SIZE_BUDGETS_PATH,
   findUnusedFiles,
   findSameNames,
   sizeOverages,
