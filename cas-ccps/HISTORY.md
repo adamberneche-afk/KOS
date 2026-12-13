@@ -3722,3 +3722,22 @@ report gains a line on what Studio wrote in the window (its Flow 3 rows,
 empty answers, keys matching no warm-up, and the characters around the
 keys by Unicode code) and readings for each: Flow 3 not running, RawOutput
 unbound, or QueueID unbound.
+
+## Packaging step 4's prep: another install's Canvas links, and the install order rehearsed (2026-12-13)
+
+The operator confirmed packaging is resumed and asked for step 4's prep (a
+sandbox install from the guide alone). Setup guide gap 4: every Canvas
+assignment links the operator's Student Dashboard, both in the committed
+cartridges and in 79b, which the Ledger's weekly cartridge (79) is built
+from, so another install's weekly cartridges would have sent its students to
+the operator's dashboard. `build-canvas-cartridge.js --student-url <url>
+--out <folder>` now builds an install's full cartridges outside the
+committed ones, and 79 puts the install's own `STUDENT_DASHBOARD_URL` in
+place of the link 79b was built with (`CANVAS_CARTRIDGE_DASHBOARD_URL`),
+saying so when it is unset. Gap 2, the first install's order, was rehearsed
+in the test sandbox with Drive, Sheets formatting and Forms stood in for:
+the wizard's admin half does what step 2 says; its teacher half builds the
+review form's competency and lesson-unit dropdowns before step 6 imports
+the course data, so they get placeholders, and Re-Run Setup resumes past
+them. Whether that form is still used is left for step 4.
+

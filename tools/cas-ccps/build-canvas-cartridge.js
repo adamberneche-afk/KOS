@@ -59,6 +59,11 @@
  *   node tools/cas-ccps/build-canvas-cartridge.js --check  exit 1 if either is out of date
  *   node tools/cas-ccps/build-canvas-cartridge.js --turn-in <selector>          write turn-in/<course>.imscc
  *   node tools/cas-ccps/build-canvas-cartridge.js --turn-in <selector> --print  print the hand-switch steps; write nothing
+ *   node tools/cas-ccps/build-canvas-cartridge.js --student-url <url> --out <folder>
+ *       another install's cartridges (packaging): every assignment links that
+ *       install's Student Dashboard; written to the folder, outside the
+ *       committed ones. The install's weekly cartridges need nothing: its
+ *       Ledger puts its own STUDENT_DASHBOARD_URL in (79).
  */
 
 const fs = require('fs');
@@ -82,9 +87,14 @@ const WEB_APP_URL_RE = /^https:\/\/script\.google\.com\/(a\/macros\/[^/]+|macros
 /** The Student Dashboard URL from data/deployment-urls.json; throws if it isn't a web app URL. */
 function studentDashboardUrl(file = DEPLOYMENT_URLS) {
   const url = String(JSON.parse(fs.readFileSync(file, 'utf8')).studentDashboardUrl || '').trim();
+  return checkedWebAppUrl(url, path.relative(ROOT, file) + ': studentDashboardUrl');
+}
+
+function checkedWebAppUrl(value, what) {
+  const url = String(value || '').trim();
   if (!WEB_APP_URL_RE.test(url)) {
-    throw new Error(path.relative(ROOT, file) + ': studentDashboardUrl must be the Student Dashboard ' +
-      'web app\'s /exec URL (its existing deployment), got ' + JSON.stringify(url));
+    throw new Error(what + ' must be the Student Dashboard web app\'s /exec URL (its existing deployment), got ' +
+      JSON.stringify(url));
   }
   return url;
 }
@@ -440,9 +450,10 @@ function withLessons(lessons) {
 }
 
 // opts.turnIn: a --turn-in selector (parseTurnIn); none builds today's cartridges.
+// opts.dashboardUrl: another install's Student Dashboard URL (--student-url).
 function build(opts) {
   const lessons = require('./build-lesson-assignments.js').build();
-  const dashboardUrl = studentDashboardUrl();
+  const dashboardUrl = opts && opts.dashboardUrl ? checkedWebAppUrl(opts.dashboardUrl, '--student-url') : studentDashboardUrl();
   const turnIn = opts && opts.turnIn != null ? parseTurnIn(opts.turnIn, lessons) : null;
   return withLessons(lessons).map((code) => buildLessonCourse(code, lessons, dashboardUrl, turnIn));
 }
@@ -482,6 +493,8 @@ function turnInSteps(spec, lessons) {
 function main() {
   const argv = process.argv.slice(2);
   const at = argv.indexOf('--turn-in');
+  const su = argv.indexOf('--student-url');
+  if (su !== -1) return mainInstall(argv[su + 1], argv[argv.indexOf('--out') + 1], argv);
   if (at !== -1) return mainTurnIn(argv[at + 1], argv.includes('--print'), argv.includes('--check'));
   const check = argv.includes('--check');
   const stale = [];
@@ -538,10 +551,38 @@ function gasData() {
     '// change the lessons (cas-ccps/curriculum/lessons/) and run the builder.',
     '// Every lesson\'s Canvas assignment, for the weekly cartridge (79).',
     '// =============================================================================',
+    '// The Student Dashboard URL the assignments below link; 79 puts the',
+    '// install\'s own STUDENT_DASHBOARD_URL in its place when that is set.',
+    'const CANVAS_CARTRIDGE_DASHBOARD_URL = ' + JSON.stringify(dashboardUrl) + ';',
     'const CANVAS_CARTRIDGE_COURSES = ' + JSON.stringify(ids, null, 2) + ';',
     'const CANVAS_CARTRIDGE_LESSONS = ' + JSON.stringify(out, null, 1) + ';',
     '',
   ].join('\n');
+}
+
+// --student-url <url> --out <folder>: another install's full cartridges, its
+// dashboard linked, into a folder outside the committed cartridges. 79b is
+// not written: an install's Ledger links its own dashboard at run time.
+function mainInstall(url, out, argv) {
+  try {
+    if (argv.includes('--check') || argv.includes('--turn-in')) {
+      throw new Error('--student-url builds another install\'s cartridges; it takes neither --check nor --turn-in.');
+    }
+    if (argv.indexOf('--out') === -1 || !out || /^--/.test(out)) throw new Error('--student-url needs --out <folder>.');
+    const dir = path.resolve(out);
+    if (dir === OUT_DIR || dir.startsWith(OUT_DIR + path.sep)) {
+      throw new Error('--out must be outside ' + path.relative(ROOT, OUT_DIR) + ': those are the committed cartridges.');
+    }
+    const courses = build({ dashboardUrl: url });
+    fs.mkdirSync(dir, { recursive: true });
+    courses.forEach((c) => {
+      fs.writeFileSync(path.join(dir, c.name), writeZip(c.entries));
+      console.log('Wrote ' + path.join(dir, c.name) + ': ' + c.modules.length + ' modules, linking the given Student Dashboard.');
+    });
+  } catch (e) {
+    console.error(e.message);
+    process.exit(2);
+  }
 }
 
 // --turn-in: the selected courses' cartridges into turn-in/ (git-ignored), or with --print the hand-switch steps.
@@ -565,5 +606,5 @@ function mainTurnIn(spec, print, check) {
 }
 
 if (require.main === module) main();
-module.exports = { build, gasData, GAS_DATA_PATH, buildCourse, buildLessonCourse, filterForCourse, blocksHtml, studentDashboardUrl, assignmentXml,
+module.exports = { build, gasData, checkedWebAppUrl, mainInstall, GAS_DATA_PATH, buildCourse, buildLessonCourse, filterForCourse, blocksHtml, studentDashboardUrl, assignmentXml,
   parseTurnIn, turnInAssignments, turnInSteps, TURN_IN_INSTRUCTION };

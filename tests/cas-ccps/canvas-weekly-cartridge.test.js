@@ -24,7 +24,7 @@ const plain = (o) => JSON.parse(JSON.stringify(o));
 function load(opts = {}) {
   const env = loadGasFiles(FILES, ['weeklyCanvasCartridge_', 'previewWeeklyCanvasCartridge', 'buildWeeklyCanvasCartridge',
     'installWeeklyCanvasCartridge', 'lessonDueDay_', 'cwcUtcStamp_', 'cwcAssignmentXml_', 'CANVAS_CARTRIDGE_LESSONS',
-    'LESSON_ORDER']);
+    'LESSON_ORDER', 'CANVAS_CARTRIDGE_DASHBOARD_URL']);
   const { sandbox } = env;
   const ss = sandbox.SpreadsheetApp.create('Central Ledger');
   sandbox.SpreadsheetApp._registry.set(ss.getId(), ss);
@@ -138,4 +138,34 @@ test('a preview writes nothing; a week with no lesson says so; the Friday trigge
   assert.match(friday.message, /^No lesson from /);
   assert.equal(env.exported.installWeeklyCanvasCartridge(), true);
   assert.equal(env.exported.installWeeklyCanvasCartridge(), false);
+});
+
+test('another install\'s cartridge links its own Student Dashboard (STUDENT_DASHBOARD_URL); unset, the built one, said', () => {
+  const OTHER = 'https://script.google.com/macros/s/AKfy-another-install_1/exec';
+  const probe = load();
+  const L = probe.exported.CANVAS_CARTRIDGE_LESSONS;
+  const [b] = probe.exported.LESSON_ORDER['8177'].filter((k) => L[k]);
+  const schedule = { '8177': [{ key: b, start: '2026-11-20' }] };
+  const now = new Date('2026-11-19T15:00:00-05:00');
+  const built = probe.exported.CANVAS_CARTRIDGE_DASHBOARD_URL;
+  assert.ok(L[b].url.includes(built), '79b links the URL it was built with');
+
+  const env = load({ schedule });
+  env.props.setProperty('STUDENT_DASHBOARD_URL', OTHER);
+  const logged = [];
+  env.sandbox.Logger.log = (m) => logged.push(String(m));
+  env.exported.weeklyCanvasCartridge_({ apply: true, now });
+  const xml = env.folder.files[0]._zipEntries.find((x) => /assignment\.xml$/.test(x.name)).text;
+  assert.ok(xml.includes('href=&quot;' + OTHER + '&quot;'), 'this install\'s dashboard');
+  assert.ok(!xml.includes(built), 'not the one 79b was built with');
+  assert.ok(!logged.some((l) => /STUDENT_DASHBOARD_URL isn't set/.test(l)));
+  assert.ok(!logged.join('\n').includes(OTHER), 'the log names no URL');
+
+  const unset = load({ schedule });
+  const said = [];
+  unset.sandbox.Logger.log = (m) => said.push(String(m));
+  unset.exported.weeklyCanvasCartridge_({ apply: true, now });
+  const xml2 = unset.folder.files[0]._zipEntries.find((x) => /assignment\.xml$/.test(x.name)).text;
+  assert.ok(xml2.includes(built), 'unset: the built link stays');
+  assert.ok(said.some((l) => /STUDENT_DASHBOARD_URL isn't set/.test(l)), 'and the run says so');
 });
