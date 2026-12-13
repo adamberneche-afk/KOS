@@ -46,10 +46,9 @@ hash, so a refresh rewrites only what changed.
 ## What it will not do
 
 - Write a source over 1,000,000 characters. A Doc holds about 1.02 million;
-  the source is reported `too-large` and left alone. Most of the code
-  notebook's sources are over it (the builder prints each source's size, and
-  `status()` marks them), so the code notebook needs its builder to split by
-  size before it can use this; the context sources fit.
+  the source is reported `too-large` and left alone. Both builders keep
+  every source under it: the code builder splits a large source into parts
+  (`_P01`, `_P02`…), and the context sources fit.
 - Delete or trash anything. A Doc whose source has gone stays, and `status()`
   names it.
 - Write into a Doc that was trashed or deleted. It finds or makes another
