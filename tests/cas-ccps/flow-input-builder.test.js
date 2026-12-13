@@ -42,7 +42,7 @@ const HELD_PATH = path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', '39g_H
 function load(extraGlobals) {
   return loadGasFiles(
     [SHARED_CONFIG_PATH, ...SHARED_CONFIG_PATH_PARTS, path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', '32_CompetencyRubricImporter.js'), DOC_HEADER_PATH, QUEUE_BRIDGE_PATH, TURNIN_GATE_PATH, FLOW2_PROMPT_PATH, SERVICE_PATH, BUILDER_PATH, PARTS_PATH, PROMPTS_PATH,
-      ASSIGNMENTS_PATH, CONSISTENCY_PATH, HELD_PATH],
+      ASSIGNMENTS_PATH, CONSISTENCY_PATH, HELD_PATH, path.join(path.dirname(HELD_PATH), '39h_HeldFeedbackRows.js')],
     [
       'buildFlowInputRows', 'harvestFlowInputResults', 'FI', 'FI_HEADERS', 'TABS',
       'STG_STATUS', 'STG_STUDENT_FILE_ID', 'STG_CONFIG_ID', 'STG_TEACHER_EMAIL',

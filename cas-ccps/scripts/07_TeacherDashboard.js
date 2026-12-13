@@ -2422,7 +2422,7 @@ function _tdLessonList_(lessonCtx, students) {
 function resolveDisplay_(ledger, pipeline) {
   if (pipeline === "IN_PROCESS")        return "EVALUATING NOW";
   if (pipeline === "PENDING_INFERENCE") return "QUEUED";
-  if (pipeline === "HELD")              return "HELD FOR YOUR REVIEW"; // 7.2's hold (39g): releaseHeldFeedback()
+  if (pipeline === "HELD")              return "HELD FOR YOUR REVIEW"; // 7.2's hold (39g): released from 39j's panel
   switch (ledger) {
     case "ACTIVE":    return "NOT STARTED";
     // Made ahead by the nightly rollout (58); shared the night before.
@@ -2464,7 +2464,7 @@ function resolveClass_(display) {
   if (display === "QUEUED")         return "queued";
   if (display === "EVALUATED")      return "evaluated";
   if (display === "NOT STARTED")    return "not-started";
-  if (display === "PENDING REVIEW" || display === "HELD FOR YOUR REVIEW") return "pending-review";
+  if (display === "PENDING REVIEW") return "pending-review"; if (display === "HELD FOR YOUR REVIEW") return "held"; // 39j
   if (display.includes("FLAGGED"))  return "flagged";
   return "unknown";
 }
@@ -2501,7 +2501,7 @@ function buildDashboardHtml_(cfg) {
     CLIENT_WORDS_JS: CLIENT_WORDS_JS,
     warmUpPointsPanel: warmUpPointsPanelHtml_(),
     fragileCard: fragileCardHtml_(),
-    doneForYouLine: doneForYouLineHtml_() + talkListPanelHtml_(), // 82, then 91e
+    doneForYouLine: doneForYouLineHtml_() + talkListPanelHtml_() + heldFeedbackPanelHtml_(), // 82, 91e, 39j
     lastWeekReportCard: lastWeekReportCardHtml_(),
     familyContactPanel: feedbackHistoryPanelHtml_() + familyContactPanelHtml_() + homeLanguagePanelHtml_(), // 90b, 83b, 85b
     classMapPanel: classMapPanelHtml_(),
