@@ -35,6 +35,17 @@ When re-grading the same work gives different results too often, holds each new 
 - Agreement below which feedback is held: 0.8 of milestones agreeing by default. Changed by the operator, in the Central Ledger's Script Properties (`CONSISTENCY_MIN_AGREEMENT`).
 - Milestones compared before the hold can start: 20 milestones by default. Changed by a code change to `39e_ConsistencyProbe.js`, pushed by the operator.
 
+### The pause switch per flow
+
+Stops one AI flow from being sent anything new, without losing work: what was already sent still comes back, and what waits goes once the flow is turned back on. While feedback is paused, a student's waiting card says "AI feedback is paused; your teacher will look at your work." While warm-ups are paused, students get the teacher's own warm-up.
+
+**Protects against:** An AI flow that is misbehaving, or that the division wants stopped, going on while someone decides what to do.
+
+- Flow 2, feedback on submitted work: running by default. Changed by the operator, in the Central Ledger's `_CONFIG` tab (`FLOW_2_PAUSED`: `all` pauses).
+- Flow 3, the warm-up written for each student: running by default. Changed by the operator, in the Central Ledger's `_CONFIG` tab (`FLOW_3_PAUSED`: `all` pauses).
+- Flow 4, warm-up scoring: running by default. Changed by the operator, in the Central Ledger's `_CONFIG` tab (`FLOW_4_PAUSED`: `all` pauses).
+- Flow 6, the turn-in answer check: running by default. Changed by the operator, in the Central Ledger's `_CONFIG` tab (`FLOW_6_PAUSED`: `all` pauses).
+
 The values in force now, and each one's last logged change, are in the Central Ledger: ⚙️ Admin Controls › 🛡 Guardrails.
 
 ## What they do not stop

@@ -69,7 +69,7 @@ header button:not([role="menuitem"]):focus-visible,header select:focus-visible{o
 .ws-lights{display:flex;gap:16px;flex-wrap:wrap}
 .ws-light{display:inline-flex;align-items:center;gap:6px}
 .ws-dot{width:12px;height:12px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.25)}
-.ws-ok .ws-dot{background:#2E7D5B}.ws-idle .ws-dot{background:#9aa0a6}.ws-red .ws-dot{background:#d93025}
+.ws-ok .ws-dot{background:#2E7D5B}.ws-idle .ws-dot{background:#9aa0a6}.ws-red .ws-dot{background:#d93025}.ws-paused .ws-dot{background:#E08E36}
 .ws-red{color:#b3261e;font-weight:600}
 .ws-wait{flex:1 1 320px}
 .ws-wait ul{margin:6px 0 0;padding-left:18px}
@@ -4290,7 +4290,7 @@ function _wsSchedule() {
 function _wsLight(label, h) {
   const words = h.state === "red"
     ? h.work + " waiting, no answer for " + (h.lastVerdictMin === null ? "a long time" : h.lastVerdictMin + " min")
-    : h.state === "ok" ? h.work + " being checked" : "nothing waiting";
+    : h.state === "ok" ? h.work + " being checked" : h.state === "paused" ? "paused" + (h.work ? ", finishing " + h.work + " already sent" : "") : "nothing waiting";
   // One answer written into several rows this week: Studio's Update row
   // step needs StagingRowRef (the copies were held back, not sent).
   const dup = h.duplicates ? "; " + h.duplicates + " answer(s) copied into another submission this week, held back. " +
@@ -4300,7 +4300,7 @@ function _wsLight(label, h) {
 }
 function waitStripHtml(d) {
   let h = '<div class="ws-lights" aria-label="Checkers">' + _wsLight("Feedback checker", d.health.flow2) +
-    _wsLight("Turn-in checker", d.health.flow6) + '</div>';
+    _wsLight("Turn-in checker", d.health.flow6) + ((d.health.paused || []).length ? '<span class="ws-light ws-paused">' + esc("Paused on purpose: " + d.health.paused.join("; ")) + '</span>' : '') + '</div>';
   const n = d.over.length;
   h += '<div class="ws-wait">' + (d.queueUnreadable ? esc("The review queue couldn't be read, so some waiting students may be missing. ") : "");
   if (!n) {

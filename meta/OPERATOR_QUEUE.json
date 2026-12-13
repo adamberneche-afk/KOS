@@ -494,6 +494,18 @@
       "done": null
     },
     {
+      "id": "flow-pause-live-check",
+      "title": "Pause one flow for a school day, then resume it",
+      "project": "Central Ledger",
+      "file": "00k_FlowPause",
+      "function": null,
+      "due": "2026-12-18",
+      "after": "push",
+      "kind": "manual",
+      "note": "After the push: a _CONFIG row FLOW_6_PAUSED = all (the turn-in check, the smallest). Check that the morning notice and the Teacher Dashboard say paused, and that a turn-in answer waits. Clear the row; the answer is checked within a few minutes.",
+      "done": null
+    },
+    {
       "id": "guardrails-view-check",
       "title": "The Guardrails view against the settings",
       "project": "Central Ledger",

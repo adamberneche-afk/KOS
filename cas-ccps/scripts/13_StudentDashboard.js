@@ -2380,7 +2380,7 @@ const DASH_FM_FLOW2_LABEL = "Flow 2 evaluation"; // 69b's FM_FLOWS label (69b is
 
 // { current: "IN_LINE" | "CHECKING", submitted, inLine, checking (time
 // labels, "" when not recorded), since (ms the current stage began, 0 when
-// not recorded), usualMin (number or null) }.
+// not recorded), usualMin (number or null), pausedNote (00k's line, or "") }.
 function dashStages_(row, pipeline, stagingStatus, stagingAt, usual, now) {
   const tz = Session.getScriptTimeZone();
   const label = function (ms) {
@@ -2399,7 +2399,7 @@ function dashStages_(row, pipeline, stagingStatus, stagingAt, usual, now) {
     inLine: label(inLineAt),
     checking: label(checkingAt),
     since: checking ? checkingAt : (inLineAt || sub),
-    usualMin: checking ? usual() : null
+    usualMin: checking ? usual() : null, pausedNote: checking ? "" : flowPausedStudentNote_() // 00k
   };
 }
 

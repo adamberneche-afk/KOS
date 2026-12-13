@@ -280,6 +280,8 @@ function _ticMaterialize_(ss, now, raw) {
     return true;
   });
   if (!pending.length) return result;
+  // Paused (00k): nothing sent, retried or failed; the answers wait.
+  if (flowPaused_(6)) { result.paused = pending.length; return result; }
 
   const input = ensureTab_(ss, TIC_INPUT_TAB, TIC_INPUT_HEADERS);
   const inRows = _ticValues_(input, TIC_INPUT_HEADERS.length);
@@ -484,7 +486,7 @@ function turnInCheckHasWork_(ctx) {
   const returns = ctx.rows("ledger", TIC_RETURN_TAB, TCR.HARVEST_STATUS + 1, 1);
   if (returns && returns.some(function (r) { return !String(r[0]).trim(); })) return true;
   const checks = ctx.rows("ledger", TURN_IN_CHECKS_TAB, TCHK.STATUS + 1, 1);
-  return !!checks && checks.some(function (r) { return String(r[0]).trim() === TURN_IN_PENDING; });
+  return !!checks && !flowPaused_(6) && checks.some(function (r) { return String(r[0]).trim() === TURN_IN_PENDING; });
 }
 
 /** Retries, failures and new input rows only. */

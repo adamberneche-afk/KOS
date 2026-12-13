@@ -635,7 +635,8 @@ function stageLineHtml(a) {
       '</li>';
   });
   h += '</ol>';
-  if (st.since && Date.now() - st.since > SLOW_MS) {
+  if (st.pausedNote) h += '<div class="slow-note">' + esc(st.pausedNote) + '</div>';
+  else if (st.since && Date.now() - st.since > SLOW_MS) {
     h += '<div class="slow-note">Taking a while. Your work is saved. ' +
       '<button type="button" class="chip" data-file="' + esc(a.fileId) + '" onclick="checkAgain(this)">Check again</button></div>';
   }

@@ -7,8 +7,9 @@
 //
 // One row per guardrail. The code that enforces one carries a
 // "GUARDRAIL: <id>" comment, and a test fails when a marker has no row here,
-// or a row has no marker. A setting is either a Script Property (changed in
-// the Central Ledger's Project Settings, and logged by 88) or a value in the
+// or a row has no marker. A setting is a Script Property (changed in the
+// Central Ledger's Project Settings, and logged by 88), a switch (a _CONFIG
+// row or a Script Property, 00k's pause) or a value in the
 // code (changed only by a code change and a push), in the row's `code` file
 // unless the setting names its own `file`. `default` is the value
 // the code uses when nothing is set; for a code setting a test holds it equal
@@ -51,6 +52,21 @@ const GUARDRAILS = [
     settings: [
       { label: "Agreement below which feedback is held", kind: "property", name: "CONSISTENCY_MIN_AGREEMENT", unit: "of milestones agreeing", default: 0.8 },
       { label: "Milestones compared before the hold can start", kind: "code", name: "CP_MIN_COMPARED", unit: "milestones", default: 20, file: "39e_ConsistencyProbe.js" },
+    ],
+  },
+  {
+    id: "flow-pause",
+    name: "The pause switch per flow",
+    does: "Stops one AI flow from being sent anything new, without losing work: what was already sent still comes back, and what waits goes once the flow is turned back on. While feedback is paused, a student's waiting card says \"AI feedback is paused; your teacher will look at your work.\" While warm-ups are paused, students get the teacher's own warm-up.",
+    protects: "An AI flow that is misbehaving, or that the division wants stopped, going on while someone decides what to do.",
+    code: "00k_FlowPause.js",
+    // One per flow in 00k's FLOW_PAUSE_FLOWS, and the line above is 00k's
+    // FLOW_PAUSED_STUDENT_LINE (a test holds both equal).
+    settings: [
+      { label: "Flow 2, feedback on submitted work", kind: "switch", name: "FLOW_2_PAUSED", unit: "", default: "running" },
+      { label: "Flow 3, the warm-up written for each student", kind: "switch", name: "FLOW_3_PAUSED", unit: "", default: "running" },
+      { label: "Flow 4, warm-up scoring", kind: "switch", name: "FLOW_4_PAUSED", unit: "", default: "running" },
+      { label: "Flow 6, the turn-in answer check", kind: "switch", name: "FLOW_6_PAUSED", unit: "", default: "running" },
     ],
   },
 ];

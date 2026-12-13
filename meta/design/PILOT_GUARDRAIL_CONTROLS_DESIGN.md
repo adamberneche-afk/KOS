@@ -1,6 +1,6 @@
 # Technical Design: The Pilot's Guardrail Controls
 
-> **Status: 9.1, 9.3 and 10.2 built 2026-12-13** (see each item's "as built"); 13.3 planned. Each new function, file and tool 13.3 names as new does not exist yet; it is a proposal until its item is built, and the item's PR removes it from this note.
+> **Status: all four built 2026-12-13** (see each item's "as built").
 
 > **Filed 2026-12-09** for [`SPRINTS_2027-02.md`](../SPRINTS_2027-02.md) (items 9.1, 9.3, 10.2 and 13.3), from the VDOE pilot audit's findings on the training claim and on configurable moderation. Re-verify file and line references at pickup.
 
@@ -105,6 +105,14 @@ The statute asks that a division-managed platform keep student data from being u
 - Unpausing creates the waiting work once.
 - The dashboard and morning check list the paused flows.
 - Setting and clearing the pause each appear in `ConfigChangeLog`.
+
+**13.3 as built (2026-12-13, the operator's go that day, with the student line approved word for word).** Measured first:
+- **Four flows, one switch each.** `FLOW_2_PAUSED`, `FLOW_3_PAUSED`, `FLOW_4_PAUSED` and `FLOW_6_PAUSED` ([`00k_FlowPause.js`](../../cas-ccps/scripts/00k_FlowPause.js), in the Ledger and both dashboards): a `_CONFIG` row or a Script Property of the same name, both logged by 88. Only `all` pauses, as the review's per-course pattern reads it; a course list is reported as not a pause rather than half-applied, because no flow's gate knows a row's course cheaply. Flow 1 (rubric intake) is the teacher's own and has no switch; the Family Mail Sentinel is another project and has none either.
+- **Where each one stops.** 2: the turnstile (`06`) releases nothing, so submissions wait at PENDING_INFERENCE (a row already released is in flight and is checked and harvested as usual). 3 and 4: `41` writes no input and retries none. 6: `72` sends, retries and fails nothing. The harvests are untouched.
+- **No lost work: the watchdog.** The queue watchdog (`34`) times a warm-up out to INCOMPLETE after about an hour at PENDING or PENDING_EVAL; a paused flow's statuses are never stale there. Staging rows at PENDING_INFERENCE were never watched.
+- **Warm-ups paused means the teacher's own.** The 6:15 morning check already gives every warm-up still waiting on Studio the teacher's anchor (`86`), so pausing Flow 3 needs no new path: students get the teacher's warm-up.
+- **What people see.** A student's card in line: "AI feedback is paused; your teacher will look at your work." in place of "Taking a while". The Teacher Dashboard's checker lights say paused (never red) and list every paused flow. The morning notice has a line per paused flow and for a switch that doesn't pause; the overnight check says a waiting line is paused instead of blaming a trigger. The 🛡 Guardrails view and the card list the four switches (a new `switch` kind in `93`).
+- **Size budgets.** `00`, `07`, `13` and `41` may not grow, so their changes are line for line; the new code is `00k`.
 
 ## Not in this design
 

@@ -11,7 +11,7 @@ const path = require('path');
 const { loadGasFiles } = require('../harness/gas-sandbox');
 
 const CC = path.join(__dirname, '..', '..', 'cas-ccps', 'scripts');
-const FILES = ['00_SharedConfig.js', '00f_SystemTextScreen.js', '00c_CentralLedgerShared.js', '00d_TeacherDashboardShared.js', '00e_StudentDashboardShared.js', '80_WarmUpPoints.js', '22_LessonContextHandler.js', '23_StudentProfileManager.js',
+const FILES = ['00_SharedConfig.js', '00k_FlowPause.js', '00f_SystemTextScreen.js', '00c_CentralLedgerShared.js', '00d_TeacherDashboardShared.js', '00e_StudentDashboardShared.js', '80_WarmUpPoints.js', '22_LessonContextHandler.js', '23_StudentProfileManager.js',
   '04_Form2_TurnInGate.js', '24_WarmUpBridge.js', '25_WarmUpWriter.js', '32_CompetencyRubricImporter.js', '37_FlowInputBuilder.js', '39e_ConsistencyProbe.js', '39g_HeldFeedback.js', '68_LessonParts.js', '03_QueueBridge.js',
   '40_FlowPrompts.js', '55b_LessonAssignmentData.js', '41_WarmUpFlowBridge.js', '41c_WarmUpReadingLevel.js']
   .map((f) => path.join(CC, f));
@@ -444,4 +444,24 @@ test('acceptFailedWarmUpFeedback scores feedback the check missed, but never an 
   assert.equal(row[4], 'HARVESTED');
   assert.match(row[6], /^ACCEPTED_BY_TEACHER: SUSPECT_FABRICATION/);
   assert.equal(fx.exported.acceptFailedWarmUpFeedback().scored, 0, 'a second run does nothing');
+});
+
+test('paused (13.3): Flow 3 and Flow 4 write no input and retry nothing; resumed, each queue row once', () => {
+  const fx = setup();
+  pending(fx, 3);
+  const props = fx.sandbox.PropertiesService.getScriptProperties();
+  props.setProperty('FLOW_3_PAUSED', 'all');
+  const res = fx.exported.buildWarmUpFlowInputs();
+  assert.equal(res.flow3, 0);
+  assert.equal(res.paused, 3);
+  const tab = fx.ss.getSheetByName('Flow3Input');
+  assert.equal(tab.getLastRow(), 1, 'no input while paused');
+  props.setProperty('FLOW_3_PAUSED', '');
+  assert.equal(fx.exported.buildWarmUpFlowInputs().flow3, 3);
+  assert.equal(fx.exported.buildWarmUpFlowInputs().flow3, 0, 'once');
+  // A row Studio never returned is not written again while its flow is paused.
+  for (let r = 2; r <= tab.getLastRow(); r++) tab.getRange(r, 1).setValue(new Date(Date.now() - 45 * 60 * 1000));
+  props.setProperty('FLOW_3_PAUSED', 'all');
+  assert.equal(fx.exported.buildWarmUpFlowInputs().retried, 0);
+  assert.equal(tab.getLastRow(), 4);
 });

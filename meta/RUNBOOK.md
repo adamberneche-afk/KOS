@@ -56,6 +56,7 @@ say so to the operator.
   own trigger again, for a rollback only.
 - **Ran?** Each has a line in `showSetupStatus()`'s TRIGGERS section.
 - **Restart:** `installLedgerCycle()`, not their own triggers.
+- **Pause one flow** (13.3): a `_CONFIG` row `FLOW_<n>_PAUSED` = `all` (2 feedback, 3 warm-ups, 4 warm-up scoring, 6 turn-in check); clear it to resume. Nothing new goes to that flow, what was sent comes back, and nothing waiting is lost: warm-ups fall back to the teacher's own at 6:15, and you can give turn-in codes by hand. The morning notice and the Teacher Dashboard say what is paused. Use this, not removing a trigger, to stop one flow.
 
 ### `updateAllStudentProfiles`, `syncArtifactCompetencies`, `runWarmUpEvaluation`, `buildWarmUpQueues`
 

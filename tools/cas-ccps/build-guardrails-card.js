@@ -75,8 +75,9 @@ function build(guardrails, data, results) {
     g.settings.forEach((s) => {
       const who = s.kind === 'property'
         ? 'the operator, in the Central Ledger\'s Script Properties (`' + s.name + '`)'
+        : s.kind === 'switch' ? 'the operator, in the Central Ledger\'s `_CONFIG` tab (`' + s.name + '`: `all` pauses)'
         : 'a code change to `' + (s.file || g.code) + '`, pushed by the operator';
-      L.push('- ' + s.label + ': ' + s.default + ' ' + s.unit + ' by default. Changed by ' + who + '.');
+      L.push('- ' + s.label + ': ' + s.default + (s.unit ? ' ' + s.unit : '') + ' by default. Changed by ' + who + '.');
     });
     L.push('');
   });

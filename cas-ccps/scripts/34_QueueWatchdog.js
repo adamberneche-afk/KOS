@@ -351,15 +351,17 @@ function _wdCheckWarmUpQueue_(ss, releaseMap, touchedKeys, dryRun) {
   if (!sheet) return _wdReportMissingTab_('WarmUpQueue');
   const C = WQ;
   const timeoutStatus = WD_TIMEOUT_STATUS.WARMUP_QUEUE;
+  // A paused flow's rows wait on purpose (00k): never stale, never timed out.
+  const paused3 = flowPaused_(3), paused4 = flowPaused_(4);
 
   const pending = _wdCheckSheet_(sheet, 'WarmUpQueue', C.STATUS, ['PENDING'],
-    WD_WARMUP_QUEUE_KNOWN_STATUSES, WD_STALE_MINS.WARMUP_PENDING, timeoutStatus,
+    WD_WARMUP_QUEUE_KNOWN_STATUSES, paused3 ? Infinity : WD_STALE_MINS.WARMUP_PENDING, timeoutStatus,
     releaseMap, touchedKeys, function (row) { return String(row[C.QUEUE_ID]).trim(); }, true, dryRun);
   const pendingBridge = _wdCheckSheet_(sheet, 'WarmUpQueue', C.STATUS, ['PENDING_BRIDGE'],
-    WD_WARMUP_QUEUE_KNOWN_STATUSES, WD_STALE_MINS.WARMUP_PENDING_BRIDGE, timeoutStatus,
+    WD_WARMUP_QUEUE_KNOWN_STATUSES, paused3 ? Infinity : WD_STALE_MINS.WARMUP_PENDING_BRIDGE, timeoutStatus,
     releaseMap, touchedKeys, function (row) { return String(row[C.QUEUE_ID]).trim(); }, false, dryRun);
   const pendingEval = _wdCheckSheet_(sheet, 'WarmUpQueue', C.STATUS, ['PENDING_EVAL'],
-    WD_WARMUP_QUEUE_KNOWN_STATUSES, WD_STALE_MINS.WARMUP_PENDING_EVAL, timeoutStatus,
+    WD_WARMUP_QUEUE_KNOWN_STATUSES, paused4 ? Infinity : WD_STALE_MINS.WARMUP_PENDING_EVAL, timeoutStatus,
     releaseMap, touchedKeys, function (row) { return String(row[C.QUEUE_ID]).trim(); }, false, dryRun);
   // Unknown-status scan only needs to run once per sheet, not once per
   // watched status — folded into the PENDING pass above via its own

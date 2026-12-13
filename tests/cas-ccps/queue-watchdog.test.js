@@ -22,7 +22,7 @@ const WATCHDOG_PATH = path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', '3
 
 function load(extraGlobals) {
   return loadGasFiles(
-    [SHARED_CONFIG_PATH, ...SHARED_CONFIG_PATH_PARTS, WATCHDOG_PATH, path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', '64_LedgerCycle.js')],
+    [SHARED_CONFIG_PATH, path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', '00k_FlowPause.js'), ...SHARED_CONFIG_PATH_PARTS, WATCHDOG_PATH, path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', '64_LedgerCycle.js')],
     ['runQueueWatchdog', 'installQueueWatchdogTrigger', 'removeQueueWatchdogTrigger'],
     extraGlobals,
   );
@@ -157,6 +157,27 @@ test('runQueueWatchdog (LIVE): a WarmUpQueue row stuck past threshold escalates 
   // terminal statuses (DELIVERED/SCORED/INCOMPLETE) -- STUDIO_TIMEOUT
   // would mean nothing to that reader.
   assert.equal(sheet.getRange(2, 9).getValue(), 'INCOMPLETE');
+});
+
+test('runQueueWatchdog (LIVE): a warm-up whose flow is paused (13.3) waits; it is not timed out', () => {
+  const { exported, sandbox } = load();
+  const ss = sandbox.SpreadsheetApp.create('Admin');
+  setUpConfig(sandbox, ss);
+  goLive(sandbox);
+  sandbox.PropertiesService.getScriptProperties().setProperty('FLOW_3_PAUSED', 'all');
+  sandbox.PropertiesService.getScriptProperties().setProperty('FLOW_4_PAUSED', 'all');
+  const sheet = ss.insertSheet('WarmUpQueue');
+  sheet.appendRow(new Array(21).fill('header'));
+  sheet.appendRow(warmUpRow('Q1', 'PENDING'));
+  sheet.appendRow(warmUpRow('Q2', 'PENDING_EVAL'));
+  const staleTs = Date.now() - 6 * 60 * 60 * 1000;
+  seedReleaseMap(sandbox, {
+    'WarmUpQueue:PENDING:Q1': staleTs, 'WarmUpQueue:PENDING:Q1:retries': 2,
+    'WarmUpQueue:PENDING_EVAL:Q2': staleTs, 'WarmUpQueue:PENDING_EVAL:Q2:retries': 2,
+  });
+  exported.runQueueWatchdog();
+  assert.equal(sheet.getRange(2, 9).getValue(), 'PENDING');
+  assert.equal(sheet.getRange(3, 9).getValue(), 'PENDING_EVAL');
 });
 
 // ── Fix #4: shared release-map key across WarmUpQueue's three passes ──────

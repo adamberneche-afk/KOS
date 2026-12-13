@@ -16,7 +16,7 @@ const MIN = 60 * 1000;
 
 function load(lanes, headers) {
   const env = loadGasFiles(
-    [path.join(SCRIPTS, '00_SharedConfig.js'), path.join(SCRIPTS, '00c_CentralLedgerShared.js'), path.join(SCRIPTS, '00d_TeacherDashboardShared.js'), path.join(SCRIPTS, '00e_StudentDashboardShared.js'), path.join(SCRIPTS, '06_StagingPipeline_Turnstile.js')],
+    [path.join(SCRIPTS, '00_SharedConfig.js'), path.join(SCRIPTS, '00k_FlowPause.js'), path.join(SCRIPTS, '00c_CentralLedgerShared.js'), path.join(SCRIPTS, '00d_TeacherDashboardShared.js'), path.join(SCRIPTS, '00e_StudentDashboardShared.js'), path.join(SCRIPTS, '06_StagingPipeline_Turnstile.js')],
     ['runStagingTurnstile', 'turnstileLanes_', 'TURNSTILE_DEFAULT_LANES', 'SHARED_CONFIG_KEYS'],
   );
   const ss = env.sandbox.SpreadsheetApp.create('Central Ledger');
@@ -105,4 +105,34 @@ test('turnstile: without a TeacherEmail column it stays the single global lane, 
   sheet.appendRow([new Date(), '3', 'f2', 'CFG', 'PENDING_INFERENCE']);
   exported.runStagingTurnstile();
   assert.deepEqual(sheet.getRange(2, 5, 2, 1).getValues().map((r) => r[0]), ['IN_PROCESS', 'PENDING_INFERENCE']);
+});
+
+test('turnstile: with Flow 2 paused (FLOW_2_PAUSED = all) nothing is released and nothing waiting times out; resumed, oldest first', () => {
+  const { exported, sheet, sandbox } = load(2);
+  const props = sandbox.PropertiesService.getScriptProperties();
+  props.setProperty('FLOW_2_PAUSED', 'all');
+  row(sheet, { status: 'IN_PROCESS', at: new Date(Date.now() - 3 * MIN) });
+  row(sheet, { at: new Date(Date.now() - 90 * MIN) });
+  row(sheet);
+  exported.runStagingTurnstile();
+  assert.deepEqual(statuses(sheet), ['IN_PROCESS', 'PENDING_INFERENCE', 'PENDING_INFERENCE'], 'in flight stays; nothing new');
+  props.setProperty('FLOW_2_PAUSED', 'off');
+  exported.runStagingTurnstile();
+  assert.deepEqual(statuses(sheet), ['IN_PROCESS', 'IN_PROCESS', 'PENDING_INFERENCE'], 'one free lane, the oldest');
+});
+
+test('turnstile: a course list is not a pause; only "all" pauses Flow 2', () => {
+  const { exported, sheet, sandbox } = load(1);
+  sandbox.PropertiesService.getScriptProperties().setProperty('FLOW_2_PAUSED', '8175');
+  row(sheet);
+  exported.runStagingTurnstile();
+  assert.deepEqual(statuses(sheet), ['IN_PROCESS']);
+});
+
+test('turnstile, single lane: paused releases nothing', () => {
+  const { exported, sheet, sandbox } = load(undefined, ['Timestamp', 'QueueRowRef', 'StudentFileID', 'ConfigID', 'Status']);
+  sandbox.PropertiesService.getScriptProperties().setProperty('FLOW_2_PAUSED', 'all');
+  sheet.appendRow([new Date(), '2', 'f', 'CFG', 'PENDING_INFERENCE']);
+  exported.runStagingTurnstile();
+  assert.equal(sheet.getRange(2, 5).getValue(), 'PENDING_INFERENCE');
 });

@@ -85,6 +85,23 @@ test('added, changed and removed, across the three sources, with fingerprints an
   assert.deepEqual(env.check(new Date(2026, 11, 7, 18)).changes, [], 'the snapshot moved forward');
 });
 
+test('pausing a flow and clearing the pause are each logged (13.3), from _CONFIG or a Script Property', () => {
+  const env = setup();
+  env.check(T0);
+  env.config.appendRow(['FLOW_2_PAUSED', 'all']);
+  env.props.setProperty('FLOW_6_PAUSED', 'all');
+  assert.deepEqual(env.check(T1).changes.map((c) => [c.source, c.key, c.change]), [
+    ['Script property', 'FLOW_6_PAUSED', 'ADDED'],
+    ['_CONFIG', 'FLOW_2_PAUSED', 'ADDED'],
+  ]);
+  env.config.getRange(env.config.getLastRow(), 2).setValue('');
+  env.props.deleteProperty('FLOW_6_PAUSED');
+  assert.deepEqual(env.check(new Date(2026, 11, 7, 18)).changes.map((c) => [c.source, c.key, c.change]), [
+    ['Script property', 'FLOW_6_PAUSED', 'REMOVED'],
+    ['_CONFIG', 'FLOW_2_PAUSED', 'CHANGED'],
+  ]);
+});
+
 test('a ⚙ Settings write since the last check is credited to the teacher SettingsLog names', () => {
   const env = setup();
   env.check(T0);

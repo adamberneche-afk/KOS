@@ -20,6 +20,8 @@
 //      a line too, since a stopped writer also stops the overnight email.
 //      Students on the Talk to list (91) are a line: how many, and how old
 //      the oldest request is, so it is in front of the teacher before class.
+//      A flow paused on purpose (00k's FLOW_<n>_PAUSED) is a line, and so
+//      is a switch set to a value that doesn't pause.
 //   4. The notice: every school day, one email to the teacher (Google's
 //      own mail, nothing outside the domain): what 1–3 did, or "all clear",
 //      and the overnight check's count (34c). The run is stamped in
@@ -80,7 +82,8 @@ function morningCheck_(now) {
       warmUps.error = e.message;
     }
     if (warmUps.built) lines.push(warmUps.built + " of today's warm-ups weren't built at 3:30: built now.");
-    if (warmUps.anchored) lines.push(warmUps.anchored + " warm-ups had no answer from Studio: your anchor question went out.");
+    if (warmUps.anchored) lines.push(warmUps.anchored + " warm-ups had no answer from Studio" +
+      (flowPaused_(3) ? " (Flow 3 is paused)" : "") + ": your anchor question went out.");
     if (warmUps.left) lines.push(warmUps.left + " warm-ups still have nothing (no anchor in the lesson, or no time left). " +
       "Check today's lesson context.");
     if (warmUps.error) lines.push("The warm-up check failed (" + warmUps.error + ").");
@@ -94,6 +97,8 @@ function morningCheck_(now) {
   const pushed = afterPushLine_(PropertiesService.getScriptProperties().getProperty(AP_LAST_KEY),
     String(DEPLOY_VERSION_SHA).slice(0, 7));
   if (pushed) lines.push(pushed);
+  // The flows paused on purpose, and a switch set to a value that doesn't pause (00k).
+  flowPauseLines_().forEach(function (l) { lines.push(l); });
   // Students waiting to talk with the teacher about their feedback (91).
   try {
     const talk = talkOpenSummary_(ss, now);

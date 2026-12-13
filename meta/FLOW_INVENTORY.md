@@ -158,6 +158,12 @@ the teacher's review queue (🎟 Turn-in codes). Its checks:
 `installTurnInCheckFixture()` / `removeTurnInCheckFixtures()` exercise it
 end to end (`cas-ccps/docs/TURN_IN_CHECK_FLOW.md`).
 
+Flows 2, 3, 4 and 6 each have a pause switch, `FLOW_<n>_PAUSED` = `all`
+in the Ledger's `_CONFIG` (`00k_FlowPause.js`): nothing new is sent, what
+was sent is harvested, and waiting work goes when it is cleared. A paused
+flow is not a dead one: its light on the Teacher Dashboard says paused,
+not red, and the morning notice names it.
+
 ## cas-ccps — Family Mail Triage Flow
 
 **What it does:** `60_FamilyMailSentinel.js` (project `cas-ccps:family-sentinel`,

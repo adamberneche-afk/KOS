@@ -170,6 +170,38 @@ test('switch off: the job reads and writes nothing, even with answers waiting', 
   assert.equal(fresh.ss.getSheetByName('TurnInCheckReturn'), null);
 });
 
+// ── Paused (13.3, 00k's FLOW_6_PAUSED) ─────────────────────────────────────
+
+test('paused: nothing is sent, retried or failed, and the answer waits; resumed, it is sent once', () => {
+  const env = load({ switch: '8177' });
+  const one = env.answer(ONE, 'VDOE-ONE-1', GENUINE);
+  env.props.setProperty('FLOW_6_PAUSED', 'all');
+  const res = plain(env.exported.runTurnInCheckFlow());
+  assert.equal(res.inputs.paused, 1);
+  assert.equal(res.inputs.written, 0);
+  assert.equal(env.rowsOf('TurnInCheckInput').length, 0, 'nothing sent while paused');
+  assert.equal(env.rowsOf('TurnInChecks')[0].Status, 'PENDING_CHECK');
+  env.props.setProperty('FLOW_6_PAUSED', '');
+  assert.equal(plain(env.exported.runTurnInCheckFlow()).inputs.written, 1);
+  assert.equal(plain(env.exported.runTurnInCheckFlow()).inputs.written, 0, 'once');
+  assert.deepEqual(env.rowsOf('TurnInCheckInput').map((r) => r.CheckID), [one]);
+});
+
+test('paused: an answer already sent is still harvested, and one Studio dropped is not failed', () => {
+  const env = load({ switch: '8177' });
+  const one = env.answer(ONE, 'VDOE-ONE-1', GENUINE);
+  const two = env.answer(TWO, 'VDOE-TWO-1', POINTS);
+  env.exported.runTurnInCheckFlow();
+  env.props.setProperty('FLOW_6_PAUSED', 'all');
+  env.flowReturns(one, ADDRESSES);
+  env.age(env.exported.TIC_RETRY_AFTER_MS * 10);
+  plain(env.exported.runTurnInCheckFlow());
+  const checks = Object.fromEntries(env.rowsOf('TurnInChecks').map((r) => [r.CheckID, r.Status]));
+  assert.equal(checks[one], 'ADDRESSES', 'the in-flight answer is applied');
+  assert.equal(checks[two], 'PENDING_CHECK', 'the dropped one waits, not failed or retried');
+  assert.equal(env.rowsOf('TurnInCheckInput').length, 2);
+});
+
 // ── Materialize ────────────────────────────────────────────────────────────
 
 test('one input row per PENDING_CHECK answer, the answer between its delimiters; none sent twice', () => {

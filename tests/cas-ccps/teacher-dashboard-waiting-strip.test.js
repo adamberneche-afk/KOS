@@ -127,6 +127,22 @@ test('a light is red only when the oldest work and the silence are both 10 minut
   assert.equal(plain(quiet6.exported.getWaitingStrip()).health.flow6.state, 'red');
 });
 
+test('a paused flow (13.3): its light says paused, never red, and the strip lists every paused flow', () => {
+  const env = load();
+  env.props.setProperty('FLOW_2_PAUSED', 'all');
+  env.props.setProperty('FLOW_3_PAUSED', 'all');
+  const d = plain(env.exported.getWaitingStrip());
+  assert.equal(d.health.flow2.state, 'paused', 'work and silence both old, but paused on purpose');
+  assert.equal(d.health.flow6.state, 'ok');
+  assert.deepEqual(d.health.paused, ['Flow 2, feedback on submitted work', 'Flow 3, the warm-up written for each student']);
+  const pg = page(env);
+  pg.strips()[0].ok(d);
+  const h = pg.els['wait-strip'].innerHTML;
+  assert.match(h, /ws-light ws-paused[^>]*>.*Feedback checker: paused, finishing 2 already sent/);
+  assert.match(h, /Paused on purpose: Flow 2, feedback on submitted work; Flow 3, the warm-up written for each student/);
+  assert.equal((pg.els['wait-strip-live'] || {}).textContent || '', '', 'a paused light is not announced as a fault');
+});
+
 test('only the configured teacher gets the strip; it isn\'t on the public allowlist', () => {
   const env = load('student@ccpsnet.net');
   assert.deepEqual(plain(env.exported.getWaitingStrip()), { success: false, error: 'Not authorized.' });

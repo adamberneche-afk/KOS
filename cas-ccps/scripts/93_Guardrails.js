@@ -6,7 +6,8 @@
 // PURPOSE: A read-only view of CAS's guardrails (93b's list) for a teacher or a division reviewer: each one's name, what it does and protects against, each setting's current value and default, who changes it and where, and its last logged change.
 //
 // Values are read live when the view opens: a Script Property from the
-// Ledger's properties, a code setting from the code that runs. The last
+// Ledger's properties, a switch (00k's pause) from _CONFIG or a property as
+// the code reads it, a code setting from the code that runs. The last
 // change comes from ConfigChangeLog (88), which sees a property change at its
 // next check, up to 6 hours late; a code setting changes only with a push,
 // and its history is in cas-ccps/HISTORY.md. Editing stays where it is: the
@@ -17,6 +18,7 @@
 // =============================================================================
 
 const GR_PROPERTY_SOURCE = "Script property"; // 88's CCL_SOURCES.prop
+const GR_CONFIG_SOURCE = "_CONFIG"; // 88's CCL_SOURCES.config
 const GR_CODE_HISTORY = "a code change and a push; see cas-ccps/HISTORY.md";
 
 // A code setting's value as the running code has it: a number, or a list's length.
@@ -40,13 +42,14 @@ function _grPropertyValue_(name) {
   }
 }
 
-// { key: { at, change, by } }: the newest ConfigChangeLog row per Script Property.
-function _grLastChanges_(ss) {
+// { key: { at, change, by } }: the newest ConfigChangeLog row per key from
+// one source (a Script Property unless named).
+function _grLastChanges_(ss, source) {
   const out = {};
   const sheet = ss && ss.getSheetByName(CCL_LOG_TAB);
   if (!sheet || sheet.getLastRow() < 2) return out;
   sheet.getRange(2, 1, sheet.getLastRow() - 1, CCL_LOG_HEADERS.length).getValues().forEach(function (r) {
-    if (String(r[1] || "").trim() !== GR_PROPERTY_SOURCE) return;
+    if (String(r[1] || "").trim() !== (source || GR_PROPERTY_SOURCE)) return;
     const key = String(r[2] || "").trim(), at = sheetTimestampMs_(r[0]);
     if (!key || isNaN(at) || (out[key] && out[key].at >= at)) return;
     out[key] = { at: at, change: String(r[3] || "").trim(), by: String(r[6] || "").trim() || CCL_NOT_RECORDED };
@@ -58,6 +61,8 @@ function _grLastChanges_(ss) {
 // code, settings: [{ label, kind, name, unit, value, default, state, who, lastChange }] }].
 function guardrailsReport_(ss, props, tz) {
   const changes = _grLastChanges_(ss);
+  const configChanges = _grLastChanges_(ss, GR_CONFIG_SOURCE);
+  const pause = flowPauseValues_();
   const day = function (ms) { return ymd_(new Date(ms), tz || "America/New_York"); };
   return GUARDRAILS.map(function (g) {
     return {
@@ -69,6 +74,16 @@ function guardrailsReport_(ss, props, tz) {
           out.state = "in the code";
           out.who = "A code change to " + (s.file || g.code) + ", pushed by the operator";
           out.lastChange = GR_CODE_HISTORY;
+          return out;
+        }
+        if (s.kind === "switch") {
+          const raw = pause[Number(s.name.replace(/\D/g, ""))] || "";
+          out.value = _flowPauseOn_(raw) ? "paused" : "running";
+          out.state = !raw ? "not set: running" : out.value === "paused" ? "set to \"all\""
+            : "set to \"" + raw + "\", which doesn't pause: only \"all\" does";
+          out.who = "The operator: the Central Ledger's _CONFIG tab (or a Script Property of the same name)";
+          const c = [changes[s.name], configChanges[s.name]].filter(Boolean).sort(function (a, b) { return b.at - a.at; })[0];
+          out.lastChange = c ? day(c.at) + ", " + c.change + " (" + c.by + ")" : "no change logged";
           return out;
         }
         const raw = props.getProperty(s.name);
@@ -90,7 +105,7 @@ function guardrailsLines_(report) {
   report.forEach(function (g) {
     lines.push(g.name + ": " + g.does);
     g.settings.forEach(function (s) {
-      lines.push("  " + s.label + ": " + s.value + " " + s.unit + " (default " + s.default + "; " + s.state +
+      lines.push("  " + s.label + ": " + s.value + (s.unit ? " " + s.unit : "") + " (default " + s.default + "; " + s.state +
         "). Changed by: " + s.who + ". Last change: " + s.lastChange + ".");
     });
   });

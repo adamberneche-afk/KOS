@@ -298,7 +298,7 @@ const SHARED_CONFIG_KEYS = [
   "LEDGER_CYCLE_EVERY",
   "LEDGER_CYCLE_GATES",
   "LEDGER_CYCLE_QUIET",
-  "LEDGER_CYCLE_BACKSTOP", "HOME_LANGUAGE", "ROSTER_CONFIG_ID" // 85: home language, per course; 52: the roster import's assignment
+  "LEDGER_CYCLE_BACKSTOP", "HOME_LANGUAGE", "ROSTER_CONFIG_ID", "FLOW_2_PAUSED", "FLOW_3_PAUSED", "FLOW_4_PAUSED", "FLOW_6_PAUSED" // 85: home language, per course; 52: the roster import's assignment; 00k: the pause per flow
 ];
 
 // The system-text screen (SYSTEM_TEXT_PATTERNS, findSystemText_,
