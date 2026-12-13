@@ -58,7 +58,7 @@ function runCases(data, screen) {
   });
 }
 
-const cell = (s) => String(s).replace(/\|/g, '\\|').replace(/\n/g, ' ');
+const cell = (s) => String(s).replace(/\\/g, '\\\\').replace(/\|/g, '\\|').replace(/\n/g, ' ');
 
 function build(guardrails, data, results) {
   const L = [];
