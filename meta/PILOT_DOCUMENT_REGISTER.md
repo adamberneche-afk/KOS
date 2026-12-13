@@ -30,7 +30,7 @@ tool writes it from the data; edit the data, not the file.
 | A2 | **The FERPA data map** | What student data is stored where, for what, and for how long | In repo | The operator | Each build | `cas-ccps/docs/FERPA_DATA_MAP.md` |
 | A3 | **The student data access policy** | Role-based access, in code and in writing | In repo | The operator | | `cas-ccps/docs/STUDENT_DATA_ACCESS_POLICY.md` |
 | A4 | **The processor register** | Who receives CAS data, what, under which terms | Draft in the repo; the terms column waits on the district | The operator, with district IT | 9.2 | `cas-ccps/docs/compliance/PROCESSOR_REGISTER.md` |
-| A5 | **The guardrails card** | What the AI is stopped from doing and who can change it | To write | The operator | 10.2 | `cas-ccps/docs/` and linked from the dashboards |
+| A5 | **The guardrails card** | What the AI is stopped from doing and who can change it | Draft, generated (`tools/cas-ccps/build-guardrails-card.js`); not reviewed; not yet linked from the dashboards | The operator | 10.2 | `cas-ccps/docs/compliance/GUARDRAILS_CARD.md`, then linked from the dashboards |
 | A6 | **The audit trail description** | What is logged (settings, access, AI responses, family contacts), where, for how long, who can read it | To write | The operator | 10.1, 12.3 | `cas-ccps/docs/` |
 | A7 | **The administrator guide** | What a division's administrator sees and can change | To write | The operator | 14.2 | The handover kit |
 | A8 | **The second operator's runbook** | Oversight that does not depend on one person | Written: `meta/RUNBOOK.md`, with its generated trigger table and "A two-week absence"; the tabletop run is left (6.5) | The operator | 6.5 | `meta/` |

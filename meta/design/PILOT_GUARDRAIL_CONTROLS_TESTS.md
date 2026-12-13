@@ -38,13 +38,13 @@
 
 ## 10.2
 
-**CI.**
+**CI** (built 2026-12-13, [`guardrails-card.test.js`](../../tests/tools/guardrails-card.test.js); the cases go through the screen, not the probe: see the design's "10.2 as built"). The card is current; a changed description reaches it; the cases file is well formed with every kind covered; each case meets its expectation, and one that doesn't is named. As planned:
 
 - The card is built from the panel's data; changing a description changes both.
 - Each adversarial fixture has a name, a made-up text and an expected outcome; the probe prints each.
 - A fixture the screen should block, passed through the screen, is blocked; one it misses fails the test and names the case.
 
-**Live.** Run the probe on the real lessons with the fixtures and paste the per-case results. This is the input to the Dec 21 threshold decision.
+**Live.** None: the cases never reach the model (the 12-12 review). The Dec 21 threshold review reads the probe's own results, as before. The operator reads the card (queue row `guardrails-card-read`).
 
 ## 13.3
 

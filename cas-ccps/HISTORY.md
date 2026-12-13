@@ -3511,3 +3511,19 @@ in a deployed file must be listed in `tools/gas-lint/outbound-hosts-allow.json`
 with the host and why it carries no student text, and a URL built at run
 time is listed by the expression that builds it. Its first run found 12
 calls in the three systems; the 11 that remain are listed.
+
+## The guardrails card, and the screen's test cases (2026-12-13)
+
+SPRINTS_2027-02 10.2. `cas-ccps/docs/compliance/GUARDRAILS_CARD.md` says in
+plain words what the guardrails stop, who changes each, what they don't
+stop, and what a student or family can ask for. It is generated from 93b's
+list, the one the 🛡 Guardrails view reads, so the two can't disagree. The
+attack cases (instructions hidden in an answer, prompt delimiters,
+look-alike spellings, a second language, a marker split up) are made-up
+text in `tools/cas-ccps/guardrails-screen-cases.json`, run through the real
+screen in CI and never sent to the model, as the 12-12 review asked. A
+case may pass the screen only by naming what else stands in its way. The
+first run found four the screen could catch and doesn't (a Cyrillic
+look-alike letter, a marker split by a line break or spelled out with
+spaces); they are marked as gaps, and the screen is unchanged until the
+operator decides.
