@@ -242,9 +242,9 @@ says each web app's live deployment is on the last push.
 5. Redeploy the Teacher Dashboard (`node run.js --only teacher-dashboard`).
 
 **Gap (courses).** The course data, lessons and Canvas cartridges in this
-repo are the operator's two courses. A teacher of other courses needs their
-own registry, pacing guide, rubrics and lessons; nothing generates those
-yet. `NoSchoolDays` is seeded from the operator's district calendar
+repo are the operator's courses. Adding another is
+[`ADD_A_COURSE.md`](ADD_A_COURSE.md); its lessons and competency data are
+still written for it, not generated. `NoSchoolDays` is seeded from the operator's district calendar
 (`51_CourseYearBuilder.js`); edit it for another calendar.
 
 **Check:** `checkCourseData()` reports the competency, rubric and unit

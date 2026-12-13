@@ -116,7 +116,7 @@ this table the lane has no item in it.
 | # | Item | Scope | Needs |
 |---|---|---|---|
 | Q6 | **Rejected** | `importCourseData()` and `checkCourseData()` (51) already load and verify a course against `courses.json`; `SOL_ALIGNMENT.md` already counts its correlations | — |
-| Q10 | **"Add a course", a runbook** | One page: `courses.json`, the sync, the builders, `importCourseData()`, then `checkCourseData()`; at most a `--course` filter on the existing tools | The 8110 import is its first use |
+| Q10 | **"Add a course", a runbook** | One page: `courses.json`, the sync, the builders, `importCourseData()`, then `checkCourseData()`; at most a `--course` filter on the existing tools. **Built 12-13:** `cas-ccps/docs/ADD_A_COURSE.md`, no new tool (the cartridge importer already takes `--course`; the others build every course, and the test suite checks them all) | The 8110 import is its first use |
 
 ## What the lane does not do
 

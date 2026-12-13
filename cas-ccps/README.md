@@ -31,6 +31,7 @@ PDF.
 |---|---|
 | Install CAS on a new account | [`docs/SETUP_GUIDE.md`](./docs/SETUP_GUIDE.md), with its generated [reference](./docs/SETUP_GUIDE_REFERENCE.md) |
 | Push the code live | `node tools/clasp-sync/run.js --latest` ([`tools/clasp-sync/`](../tools/clasp-sync/README.md)) |
+| Add a course | [`docs/ADD_A_COURSE.md`](./docs/ADD_A_COURSE.md): the repo steps, then the live ones, in order |
 | Find a script | [`docs/SCRIPT_INDEX.md`](./docs/SCRIPT_INDEX.md) (every file, its projects, its purpose) |
 | Understand a feature | [`docs/features/`](./docs/features/), one file each (table below) |
 | Check what student data goes where | [`docs/STUDENT_DATA_ACCESS_POLICY.md`](./docs/STUDENT_DATA_ACCESS_POLICY.md), [`docs/FERPA_DATA_MAP.md`](./docs/FERPA_DATA_MAP.md) |
