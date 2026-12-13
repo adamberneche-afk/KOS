@@ -86,6 +86,13 @@ function setup(opts) {
     row4[0] = 'CAS-8175-L11';
     tm.appendRow(row4);
   }
+  // A lesson in parts (8175-L15, two parts), LIVE part by part; opts.lateParts
+  // is how many of its parts are in the Teacher Matrix.
+  for (let n = 1; n <= (opts.lateParts || 0); n++) {
+    const rowP = row.slice();
+    rowP[0] = 'CAS-8175-L15-P' + n;
+    tm.appendRow(rowP);
+  }
   // A LIVE row with no CourseName.
   const row3 = row.slice();
   row3[0] = 'CFG-X'; row3[14] = '';
@@ -535,6 +542,49 @@ test('the late-joiner helper says why it can\'t: another course, not in an expor
   assert.match(exported.enrollLateJoiner_('8175-L11', '9999999@ccpsnet.net', false).message, /not in any Canvas gradebook export/);
   assert.match(exported.enrollLateJoiner_('8175-L99', '2345678@ccpsnet.net', false).message, /No LIVE assignment has Config ID CAS-8175-L99/);
   assert.match(exported.enrollLateJoiner_('', '', false).message, /Give the lesson/);
+  assert.equal(calls.length, 0);
+});
+
+// X1 audit defect 3: a lesson in parts is typed by its own key; Part 1 is
+// shared, the later parts made locked, as the nightly rollout makes them.
+test('the late-joiner helper, a lesson in parts: Part 1 shared, the later parts locked; a second run has nothing to do', () => {
+  const { exported, calls } = setup({ sectionMap: MAPPED, lateParts: 2 });
+  const preview = exported.enrollLateJoiner_('8175-L15', '2345678@ccpsnet.net', false);
+  assert.equal(preview.ok, true, preview.message);
+  assert.match(preview.message, /would be enrolled in 8175-L15 Part 1 \(CAS-8175-L15-P1\), period 3/);
+  assert.match(preview.message, /Part 2 \(CAS-8175-L15-P2\), locked, period 3/);
+  assert.equal(calls.length, 0, 'a preview enrolls no one');
+  const done = exported.enrollLateJoiner_('8175-L15', '2345678@ccpsnet.net', true);
+  assert.equal(done.ok, true, done.message);
+  assert.deepEqual(calls.map((c) => [c.unitConfigId, c.deferShare === true]),
+    [['CAS-8175-L15-P1', false], ['CAS-8175-L15-P2', true]]);
+  assert.match(done.message, /opens once the part before it is MET/);
+  const again = exported.enrollLateJoiner_('8175-L15', '2345678@ccpsnet.net', false);
+  assert.equal(again.ok, false);
+  assert.equal((again.message.match(/nothing to do/g) || []).length, 2, again.message);
+});
+
+test('the late-joiner helper, a lesson in parts: a later part not yet in the Teacher Matrix points to the catch-up', () => {
+  const { exported, calls } = setup({ sectionMap: MAPPED, lateParts: 1 });
+  const done = exported.enrollLateJoiner_('8175-L15', '2345678@ccpsnet.net', true);
+  assert.equal(done.ok, true, done.message);
+  assert.deepEqual(calls.map((c) => c.unitConfigId), ['CAS-8175-L15-P1']);
+  assert.match(done.message, /No LIVE assignment has Config ID CAS-8175-L15-P2.*applyLessonPartsCatchUp\("8175-L15"\)/);
+});
+
+test('the late-joiner helper, a lesson in parts with no part LIVE: stops at Part 1, enrolls no one', () => {
+  const { exported, calls } = setup({ sectionMap: MAPPED });
+  const r = exported.enrollLateJoiner_('8175-L15', '2345678@ccpsnet.net', true);
+  assert.equal(r.ok, false);
+  assert.match(r.message, /No LIVE assignment has Config ID CAS-8175-L15-P1/);
+  assert.doesNotMatch(r.message, /P2/);
+  assert.equal(calls.length, 0);
+});
+
+test('the late-joiner helper: a lesson in parts that students already have whole stays whole', () => {
+  const { exported, calls } = setup({ sectionMap: MAPPED, lateParts: 2, assignments: [['VDOE-W1', '1234567@ccpsnet.net', 'CAS-8175-L15']] });
+  const r = exported.enrollLateJoiner_('8175-L15', '2345678@ccpsnet.net', true);
+  assert.match(r.message, /No LIVE assignment has Config ID CAS-8175-L15\./, 'the whole lesson\'s ID, not a part\'s');
   assert.equal(calls.length, 0);
 });
 
