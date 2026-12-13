@@ -57,8 +57,8 @@ rows deleted after 14 days by `41`), `TurnInCheckInput` and
 `TurnInCheckReturn` (Flow 6, `72`: an input row's copy of the answer is
 removed once its check is done, and finished rows of both are deleted after
 14 days), the Family Mail Sentinel tabs (below),
-the CAS attention signal (overwritten every run), the `Measures` and
-`FlowMeasures` tabs (counts only, eight weeks, rewritten every run), and the
+the CAS attention signal (overwritten every run), the `Measures`,
+`FlowMeasures` and `TalkMeasures` tabs (counts only, eight weeks, rewritten every run), and the
 Canvas gradebook exports (deleted after enrolling).
 
 **Disposition.** Past its period, a row in a tab with an archive marker
@@ -506,7 +506,7 @@ SCRDecisionLog once a teacher actually confirms a rating.
 |---|---|
 | **Fields** | Request ID, requested-at, marking period, student email, the work's ConfigID and file ID, attempt (the check count when asked), reason (one of three fixed choices: "I don't understand it", "I think it's wrong", "Something else"), status (OPEN or TALKED), talked-at, outcome (one of three fixed choices: the feedback stands, the feedback was wrong, reteach), concern (a yes/no flag for the teacher's own follow-up), teacher email. No typed text from student or teacher. |
 | **Why collected** | **A student's sign-up to talk with the teacher face to face about AI feedback** (`91_TalkRequests.js`, 91b, 91d). Offered only on work that came back Revise at least twice; one open request per student, 3 per marking period. The talk itself happens in person and is not recorded here; the row records that it was asked for and that it happened. |
-| **Read by** | 91b: the student's own requests, for the card on their work. 91d: the Teacher Dashboard's "Talk to" list, the teacher's own students' open requests. 86's morning check: a count of open requests and the oldest's age, no names. |
+| **Read by** | 91b: the student's own requests, for the card on their work. 91d: the Teacher Dashboard's "Talk to" list, the teacher's own students' open requests. 86's morning check: a count of open requests and the oldest's age, no names. 91f, through 69's weekly report: counts by week and course in the `TalkMeasures` tab (requests, talks, days to talk, reasons, outcomes), no identifier. |
 | **Visible to** | The student, their own requests only (by session identity); the authorized teacher, via `_isAuthorizedTeacher_()`, only requests for their own students |
 | **Retention** | Working data in 57's schedule, by `RequestedAt`, until D-B decides its tier |
 

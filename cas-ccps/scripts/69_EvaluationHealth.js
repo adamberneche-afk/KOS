@@ -58,7 +58,7 @@ const EH_WQ_SNAPSHOT = 6;
 const EH_D8_FAILURE_BAR = 0.05;
 
 // Editor entry point: logs the weeks by course and by flow, Studio's runs
-// per day, and rewrites the Measures and FlowMeasures tabs.
+// per day, and rewrites the Measures, FlowMeasures and TalkMeasures tabs.
 function reportEvaluationHealth() {
   const out = evaluationHealth_({ write: true });
   out.rows.forEach(function (r) {
@@ -74,6 +74,7 @@ function reportEvaluationHealth() {
   }
   Logger.log("[S69] " + out.flowLine);
   out.draftLines.forEach(function (l) { Logger.log("[S69] Drafts per student: " + l); });
+  Logger.log("[S69] " + out.talkLine);
   // Whether the schedule or Studio holds feedback up (2026-11-14): the
   // Ledger cycle's run time today and each job's (64), beside Flow 2's wait
   // above. Names and numbers only.
@@ -180,8 +181,19 @@ function evaluationHealth_(opts) {
   } catch (e) {
     Logger.log("[S69] Drafts per student failed: " + e.message);
   }
+  // 6.1's talks about feedback (91f), beside the week's Revise count.
+  let talks = { rows: [], line: "Talks about feedback: unavailable (see the editor log)." };
+  try {
+    talks = talkMeasures_(ss, courseOf, now, firstWeek, function (week, course) {
+      const c = cells[week + "|" + course];
+      return c ? c.kinds.NEEDS_REVISION || 0 : 0;
+    });
+    if (o.write) _tmWriteTab_(ss, talks.rows);
+  } catch (e) {
+    Logger.log("[S69] Talk measures failed: " + e.message);
+  }
   return { rows: rows, line: line, flowRows: flows.rows, runs: flows.runs, flowLine: flows.line,
-    draftRows: drafts.rows, draftLines: drafts.lines };
+    draftRows: drafts.rows, draftLines: drafts.lines, talkRows: talks.rows, talkLine: talks.line };
 }
 
 function _ehRow_(c, stamp) {

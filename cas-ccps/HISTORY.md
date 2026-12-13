@@ -3400,3 +3400,17 @@ only for two weeks, then the operator decides whether the hard ones (a start
 on a day without school, a due day before its start) stop the rollout. R6
 (one workspace per student and assignment) is not built; it would read the
 whole Ledger every night.
+
+## Talks about feedback, counted by week (2026-12-13)
+
+6.1's last piece. `91f`'s `talkMeasures_()` runs with 69's weekly report and
+rewrites a TalkMeasures tab: per week and course, the requests (by the week
+asked), the ones still open, Flow 2's Revise count beside them, the talks (by
+the week talked), the median days from asking to talking, and the fixed
+reasons and outcomes. A request needs two Revises first, so requests per
+Revise shows how much of the work sent back led to one; "the feedback was
+wrong" is the pilot's incident count. It is a tab of its own, not columns in
+Measures: Measures is one row per Flow 2 week and course, and a talk is
+counted twice (asked, then talked), often in different weeks. Counts only,
+in the teacher's Ledger; the administrator's view (6.3) is where small cells
+get suppressed.
