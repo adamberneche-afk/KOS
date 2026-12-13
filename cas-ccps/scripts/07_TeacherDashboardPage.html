@@ -2390,9 +2390,8 @@ function _ticCanvasPane() {
         return '<option value="' + esc(f.id) + '"' + (f.id === chosen ? ' selected' : '') + '>' + esc(f.name + (f.updated ? " · " + f.updated : "")) + '</option>';
       }).join('');
     };
-    if (!c.files.zips.length || !c.files.exports.length) {
-      h += '<p class="tic-err">' + (!c.files.zips.length ? 'No ZIP in ' : 'No gradebook export (a .csv with “Grades” in its name) in ') + esc(c.files.folderName) + ' yet.</p>';
-    }
+    if (!c.files.zips.length || !c.files.exports.length) h += '<p class="tic-err">' + (!c.files.zips.length ? 'No ZIP in ' : 'No gradebook export (a .csv with “Grades” in its name) in ') + esc(c.files.folderName) + ' yet.</p>';
+    if (c.files.scanNote) h += '<p class="tic-err">' + esc(c.files.scanNote) + '</p>';
     h += '<label class="tic-label" for="tic-c-zip">Submissions ZIP</label><select id="tic-c-zip" data-tic="c-zip"><option value="">Choose the ZIP</option>' + opt(c.files.zips, c.zipId) + '</select>' +
       '<label class="tic-label" for="tic-c-export">Gradebook export</label><select id="tic-c-export" data-tic="c-export"><option value="">Choose the export</option>' + opt(c.files.exports, c.exportId) + '</select>' +
       '<label class="tic-label" for="tic-c-assignment">CAS assignment</label><select id="tic-c-assignment" data-tic="c-assignment"><option value="">Choose the assignment</option>' +

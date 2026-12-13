@@ -207,6 +207,15 @@ function _tccPoints_(cell) {
   return s && isFinite(n) && n > 0 ? n : null;
 }
 
+// An all-digit ID that isn't a student ID until zeros go in front of it:
+// what a spreadsheet app leaves of "0012345" ("12345"), which would read as
+// another account or none.
+function _tccLostZeros_(id) {
+  if (!/^\d+$/.test(id) || studentIdRegex_().test(id)) return false;
+  for (let z = "0"; z.length < 10; z += "0") if (studentIdRegex_().test(z + id)) return true;
+  return false;
+}
+
 // The export, read once: { ok, rows, header, iStudent, iId, iSis, iLogin,
 // identity: [column index, in the export's order], pointsRow (row index or
 // -1), students: [row index], columns: [{ index, header, title, points }] }
@@ -232,6 +241,10 @@ function tccParseExport_(text) {
       continue;
     }
     if (cell(r, out.iId) || cell(r, out.iSis) || cell(r, out.iLogin)) out.students.push(i);
+  }
+  if (out.students.some(function (r) { return _tccLostZeros_(cell(rows[r], out.iLogin)) || _tccLostZeros_(cell(rows[r], out.iSis)); })) {
+    return { ok: false, error: "The student IDs in that export lost their leading zeros (it was opened and saved in a spreadsheet app). " +
+      "Export the gradebook from Canvas again and put it in Drive without opening it." };
   }
   header.forEach(function (h, i) {
     if (out.identity.indexOf(i) !== -1) return;
@@ -393,8 +406,10 @@ function _tccFile_(f) {
 }
 
 // The newest ZIPs and gradebook exports: { zips, exports, files: { id: File },
-// folderName }. From TEACHER_FOLDER_ID when set (52's folder), else the
-// teacher's own Drive.
+// folderName, scanNote }. From TEACHER_FOLDER_ID when set (52's folder), else
+// the teacher's own Drive. The whole folder is read, not a title search:
+// Drive's title search matches only the start of a word, and a CSV's type
+// differs by computer. scanNote says when TCC_SCAN_MAX stopped the scan.
 function _tccListFiles_(cfg) {
   const zips = [], exports = [], files = {};
   const take = function (f) {
@@ -402,12 +417,14 @@ function _tccListFiles_(cfg) {
     if (/\.zip$/i.test(name)) { zips.push(f); files[f.getId()] = f; }
     else if (/grades/i.test(name) && /\.csv$/i.test(name)) { exports.push(f); files[f.getId()] = f; }
   };
+  let capped = false;
   const scan = function (it) {
     for (let n = 0; it.hasNext() && n < TCC_SCAN_MAX; n++) {
       const f = it.next();
       if (f.isTrashed && f.isTrashed()) continue;
       take(f);
     }
+    if (it.hasNext()) capped = true;
   };
   let folderName = "your Drive";
   if (cfg.teacherFolderId) {
@@ -421,7 +438,10 @@ function _tccListFiles_(cfg) {
   const newest = function (list) {
     return list.map(_tccFile_).sort(function (a, b) { return b.updatedMs - a.updatedMs; }).slice(0, TCC_LIST_MAX);
   };
-  return { zips: newest(zips), exports: newest(exports), files: files, folderName: folderName };
+  const scanNote = capped ? "Only the first " + TCC_SCAN_MAX + " files in " + folderName + " were looked at, so a newer ZIP or " +
+    "export may be missing. Move older files out of it." : "";
+  if (scanNote) Logger.log("[74] " + scanNote);
+  return { zips: newest(zips), exports: newest(exports), files: files, folderName: folderName, scanNote: scanNote };
 }
 
 // Where the report and the upload file go: the teacher's folder, else the
@@ -574,7 +594,7 @@ function getTurnInCanvasFiles() {
   try {
     const listed = _tccListFiles_(cfg);
     return { success: true, folderName: listed.folderName, inTeacherFolder: !!cfg.teacherFolderId,
-      zips: listed.zips, exports: listed.exports, assignments: _tipData_(cfg).assignments };
+      zips: listed.zips, exports: listed.exports, scanNote: listed.scanNote, assignments: _tipData_(cfg).assignments };
   } catch (e) {
     Logger.log("[74] getTurnInCanvasFiles failed: " + e.message);
     return _tipRefuse_("Couldn't list the files: " + e.message);
@@ -632,7 +652,7 @@ function runTurnInCanvasCheck() {
   const assignmentId = String(props.getProperty("TURN_IN_CANVAS_ASSIGNMENT") || "").trim();
   const listed = _tccListFiles_(cfg);
   if (!listed.zips.length || !listed.exports.length) {
-    const msg = "Put the submissions ZIP and a gradebook export in " + listed.folderName + " first.";
+    const msg = "Put the submissions ZIP and a gradebook export in " + listed.folderName + " first." + (listed.scanNote ? " " + listed.scanNote : "");
     Logger.log("[74] " + msg);
     return _tipRefuse_(msg);
   }
