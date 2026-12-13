@@ -1,8 +1,8 @@
 # Instructions for Claude Code in this repo
 
 Start with the newest handoff in `meta/` (`HANDOFF_<date>.md`) and the plan
-it points to (`meta/PLAN_<month>.md`). Where they disagree with a README
-or the code, the code wins.
+and sprint files it points to (`meta/PLAN_<month>.md`, `meta/SPRINTS_<month>.md`).
+Where they disagree with a README or the code, the code wins.
 
 ## Repo map and commands
 
