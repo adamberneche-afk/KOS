@@ -18,7 +18,7 @@ shares each project's global scope.
 |---|---|---|---|
 | `00_SharedConfig.js` | central-ledger, unified-manual, master-student-template, rubric-response-sheet, teacher-matrix-sheet, teacher-dashboard, student-dashboard, family-sentinel |  | Loaded by every CAS project: getConfig_() (every ID, from the Script Properties the setup wizard writes), the tab names (TABS), each tab's columns, and the shared helpers. |
 | `00b_ScriptOwnerGuard.js` | central-ledger, teacher-dashboard, student-dashboard |  | Refuses a web-app call from anyone but the script's own account (requireScriptOwner_). |
-| `00c_CentralLedgerShared.js` | central-ledger |  | The Central Ledger's share of what 00 held: helpers only its own scripts call (the run-slot claim, the warm-up text box, Canvas title matching, Studio full-list notes, a work file's snapshot text). |
+| `00c_CentralLedgerShared.js` | central-ledger |  | The Central Ledger's share of what 00 held: helpers only its own scripts call (the run-slot claim, the warm-up text box, Canvas title matching, Studio full-list notes, a work file's snapshot text, the … |
 | `00d_TeacherDashboardShared.js` | teacher-dashboard |  | The Teacher Dashboard's share of what 00 held: SCR suggestion ownership and the teacher's terms panel. |
 | `00e_StudentDashboardShared.js` | student-dashboard |  | The Student Dashboard's share of what 00 held: the reflection questions on Submit, the student's terms panel, the Context doc and form snapshot lookups. |
 | `00f_SystemTextScreen.js` | central-ledger, teacher-dashboard, student-dashboard |  | The screen that keeps system text (a feedback stamp, a prompt delimiter) out of a student's words before they reach a model. |

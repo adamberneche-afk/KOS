@@ -32,7 +32,7 @@ const EXPOSE = ['lessonRollout_', '_lrPlan_', 'previewLessonRollout', 'runLesson
   '_lrEnrollOrder_', 'ROLLOUT_CATCHUP_MAX', 'ROLLOUT_TIME_BUDGET_MS', 'ROLLOUT_DOCS_RESERVE_MS',
   'rolloutDayStatus_', 'rolloutSignalLines_', 'rolloutFinishedLine_',
   'previewLessonPartsCatchUp', 'applyLessonPartsCatchUp', 'lessonPartsCatchUp_', 'LESSON_ASSIGNMENTS',
-  'canvasAssignmentFor_', 'canvasExportAssignmentTitles_', '_lrExportsByCourse_'];
+  'canvasAssignmentFor_', 'canvasExportAssignmentTitles_', '_lrExportsByCourse_', 'INTAKE_NOT_SHARED_NOTE'];
 
 const FRI = new Date(2026, 9, 16, 21, 0); // Friday 2026-10-16, 9 p.m.
 // 8175: L06 started Oct 14 (current), L07 starts tomorrow, L08 on Sunday
@@ -58,10 +58,10 @@ function setup(opts) {
 
   const ledger = ss.insertSheet('Ledger');
   ledger.appendRow(new Array(23).fill('header'));
-  // [studentConfigId, account, status, lesson]
-  (opts.students || []).forEach(([sid, account, status, lesson]) => {
+  // [studentConfigId, account, status, lesson, notes?, courseName?]
+  (opts.students || []).forEach(([sid, account, status, lesson, notes, courseName]) => {
     const row = new Array(23).fill('');
-    row[1] = account; row[2] = sid; row[3] = 'file-' + sid; row[12] = status;
+    row[1] = account; row[2] = sid; row[3] = 'file-' + sid; row[10] = courseName || ''; row[12] = status; row[14] = notes || '';
     ledger.appendRow(row);
     sandbox.recordStudentAssignment_(ss, sid, account, lesson);
   });
@@ -254,6 +254,62 @@ test('RolloutLog never holds a student account or file ID', () => {
   exported.lessonRollout_({ today: FRI });
   const text = JSON.stringify(log());
   assert.ok(!/@ccpsnet\.net|\d{7}|file-|VDOE-/.test(text), text);
+});
+
+// X1 audit defect 4: a doc made but not shared with its student is a PROBLEM row.
+test('a doc enrolled but not shared with its student is a PROBLEM row, counts only', () => {
+  const { exported, log } = setup({ autoApply: 'all', enrollResult: () => ({ shareFailed: 2 }) });
+  exported.lessonRollout_({ today: FRI });
+  const rows = log().filter((r) => r[4] === 'PROBLEM' && /not shared with the student/.test(r[6]));
+  assert.ok(rows.length >= 1, JSON.stringify(log()));
+  assert.ok(rows.every((r) => r[5] === 2));
+});
+
+// The retry: an ACTIVE row whose share failed at intake is shared again
+// whatever its lesson, and its note cleared; a locked part (SCHEDULED, no
+// note) is never touched by it.
+const MKT = '8175 Sports Entertainment and Event Marketing';
+function retryFx(opts) {
+  const env = setup(Object.assign({ alreadySeeded: ['8175-L06', '8175-L07', '8177-handbook'] }, opts));
+  env.note = env.exported.INTAKE_NOT_SHARED_NOTE;
+  return env;
+}
+
+test('share retry: an earlier lesson\'s unshared doc is shared and its note cleared; a locked part is left alone', () => {
+  const fx = retryFx({ autoApply: 'all', students: [] });
+  fx.ledger.appendRow(Object.assign(new Array(23).fill(''), { 1: '1234567@ccpsnet.net', 2: 'VDOE-N', 3: 'file-VDOE-N',
+    10: MKT, 12: 'ACTIVE', 14: fx.note }));
+  fx.ledger.appendRow(Object.assign(new Array(23).fill(''), { 1: '2345678@ccpsnet.net', 2: 'VDOE-P', 3: 'file-VDOE-P',
+    10: MKT, 12: 'SCHEDULED', 14: '' }));
+  fx.sandbox.recordStudentAssignment_(fx.ss, 'VDOE-N', '1234567@ccpsnet.net', 'CAS-8175-L02');
+  fx.sandbox.recordStudentAssignment_(fx.ss, 'VDOE-P', '2345678@ccpsnet.net', 'CAS-8175-L15-P2');
+  fx.exported.lessonRollout_({ today: FRI });
+  assert.deepEqual(fx.shared, [['file-VDOE-N', '1234567@ccpsnet.net']]);
+  assert.equal(fx.ledger.getRange(2, 15).getValue(), '', 'the note is cleared');
+  assert.equal(fx.ledger.getRange(3, 13).getValue(), 'SCHEDULED', 'the locked part stays locked');
+  const row = fx.log().find((r) => r[4] === 'SHARE_RETRY');
+  assert.deepEqual([row[1], row[2], row[5]], ['APPLY', '8175', 1]);
+  assert.ok(!fx.log().some((r) => r[4] === 'PROBLEM' && /still not shared/.test(r[6])));
+});
+
+test('share retry: a share that still fails keeps its note and is a PROBLEM row; shadow only counts', () => {
+  const failing = retryFx({ autoApply: 'all', shareFails: true,
+    students: [['VDOE-N', '1234567@ccpsnet.net', 'ACTIVE', 'CAS-8175-L02', null, MKT]] });
+  failing.ledger.getRange(2, 15).setValue(failing.note);
+  failing.exported.lessonRollout_({ today: FRI });
+  assert.equal(failing.ledger.getRange(2, 15).getValue(), failing.note);
+  const problem = failing.log().find((r) => r[4] === 'PROBLEM' && /still not shared with the student/.test(r[6]));
+  assert.ok(problem, JSON.stringify(failing.log()));
+  assert.equal(problem[5], 1);
+
+  const shadow = retryFx({ students: [['VDOE-N', '1234567@ccpsnet.net', 'ACTIVE', 'CAS-8175-L02', null, MKT]] });
+  shadow.ledger.getRange(2, 15).setValue(shadow.note);
+  shadow.exported.lessonRollout_({ today: FRI });
+  assert.equal(shadow.shared.length, 0);
+  assert.equal(shadow.ledger.getRange(2, 15).getValue(), shadow.note);
+  const row = shadow.log().find((r) => r[4] === 'SHARE_RETRY');
+  assert.deepEqual([row[1], row[5]], ['SHADOW', 1]);
+  assert.match(row[6], /would share/);
 });
 
 test('previewLessonRollout is a dry run even with ROLLOUT_AUTO_APPLY on', () => {
