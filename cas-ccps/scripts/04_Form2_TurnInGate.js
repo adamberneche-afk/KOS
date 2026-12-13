@@ -13,8 +13,8 @@
 // longer calls it, and the handler, its rejection/notification helpers and
 // runForensicCheck_() are gone (cas-ccps/HISTORY.md, P0-04).
 //
-// What stays here are three helpers other files call: scanCompliance_ (15c,
-// 39, 39d), extractSuggestedScore_ (15c, 35, 37) and _lockDocAfterSubmission_
+// What stays here are three helpers other files call: scanCompliance_ (37b,
+// 39, 39d), extractSuggestedScore_ (37b, 35, 37) and _lockDocAfterSubmission_
 // (25). findLedgerRow_, _ensureTurnInReviewColumns_ and extractFileId_ were
 // deleted 2026-11-20 (meta/AUDIT_STRUCTURE_2026-11-20.md, 2.1): nothing in
 // this project called them (07 and 05 keep their own copies, in other

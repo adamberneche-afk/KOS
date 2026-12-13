@@ -3,15 +3,15 @@
 // CompetencyEvidence has two independent writers in two different GAS
 // projects — archive/2026-27-Q2/cas-ccps/archived/studio-steps/CommitStudentEvaluationStep.gs (the
 // real Studio Flow 2 write step) and
-// cas-ccps/scripts/15c_Flow2DirectEvaluationService.js's
-// writeCompetencyEvidenceFromFlow2_() (the manual/dev-testing
-// DIRECT_GEMINI bridge, in cas-ccps:central-ledger) — and its one
+// cas-ccps/scripts/37b_Flow2Evidence.js's
+// writeCompetencyEvidenceFromFlow2_() (37's harvest, in
+// cas-ccps:central-ledger) — and its one
 // reader, 30_SCRSuggestionEngine.js's aggregateEvidence_(), resolves
 // columns by header NAME, not position. Before Step 3's schema
 // reconciliation, the two writers disagreed on column count (3 vs 8),
 // so whichever ran first would seed a header the other writer's
 // positional row-array didn't match, silently misaligning every column
-// downstream (a 15c-seeded header would read the new step's
+// downstream (a 37b-seeded header would read the new step's
 // evidence_id as student_email). This test loads all three files —
 // both writers, and the real reader — and proves the aggregation comes
 // out correct regardless of which writer touches the tab first.
@@ -29,7 +29,7 @@ const SHARED_CONFIG_PATH = path.join(__dirname, '..', '..', 'cas-ccps', 'scripts
 const SHARED_CONFIG_PATH_PARTS = [path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', '00c_CentralLedgerShared.js'), path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', '00d_TeacherDashboardShared.js'), path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', '00e_StudentDashboardShared.js')];
 const FLOW2_PROMPT_PATH = path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', '15b_StudioFlowPrompts_Flow2_Revised.js');
 const TURNIN_GATE_PATH = path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', '04_Form2_TurnInGate.js');
-const SERVICE_PATH = path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', '15c_Flow2DirectEvaluationService.js');
+const SERVICE_PATH = path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', '37b_Flow2Evidence.js');
 const SCR_ENGINE_PATH = path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', '30_SCRSuggestionEngine.js');
 
 // Two independent sandboxes, one shared fake spreadsheet registry
@@ -51,7 +51,7 @@ function loadBothWriters() {
 function shareSpreadsheet(studio, central, ss) {
   studio.sandbox.SpreadsheetApp._registry.set(ss.getId(), ss);
   central.sandbox.SpreadsheetApp._registry.set(ss.getId(), ss);
-  // 15c's writeCompetencyEvidenceFromFlow2_ resolves the ledger via
+  // 37b's writeCompetencyEvidenceFromFlow2_ resolves the ledger via
   // getConfig_() (00_SharedConfig.js), which requires these two Script
   // Properties to be set -- same fixture setup
   // tests/cas-ccps/flow2-direct-evaluation.test.js's own
@@ -60,7 +60,7 @@ function shareSpreadsheet(studio, central, ss) {
   central.sandbox.PropertiesService.getScriptProperties().setProperty('ADMIN_SS_ID', 'fake-admin-ss');
 }
 
-test('CompetencyEvidence: the Studio step writes first, then 15c writes -- aggregateEvidence_ still reads both correctly', () => {
+test('CompetencyEvidence: the Studio step writes first, then 37b writes -- aggregateEvidence_ still reads both correctly', () => {
   const { studio, central } = loadBothWriters();
   const ss = studio.sandbox.SpreadsheetApp.create('Central Ledger');
   shareSpreadsheet(studio, central, ss);
@@ -80,13 +80,13 @@ test('CompetencyEvidence: the Studio step writes first, then 15c writes -- aggre
   assert.deepEqual(aggregates.get('bob@example.com|||CAS-1'), { metCount: 0, notMetCount: 1, partialCount: 0 });
 });
 
-test('CompetencyEvidence: 15c writes first, then the Studio step writes -- aggregateEvidence_ still reads both correctly', () => {
+test('CompetencyEvidence: 37b writes first, then the Studio step writes -- aggregateEvidence_ still reads both correctly', () => {
   const { studio, central } = loadBothWriters();
   const ss = studio.sandbox.SpreadsheetApp.create('Central Ledger');
   shareSpreadsheet(studio, central, ss);
-  // 15c's writer does NOT auto-create a missing tab (only the Studio
+  // 37b's writer does NOT auto-create a missing tab (only the Studio
   // step does); pre-create it the way Step 4's setup-script fix
-  // eventually will, so this test isolates the "15c seeds the header
+  // eventually will, so this test isolates the "37b seeds the header
   // first" question it's actually about.
   ss.insertSheet('CompetencyEvidence');
 
@@ -116,7 +116,7 @@ test('CompetencyEvidence: both writers seed byte-identical headers, so neither r
 
   const ss15cFirst = central.sandbox.SpreadsheetApp.create('Ledger B');
   shareSpreadsheet(studio, central, ss15cFirst);
-  // 15c's writer does NOT auto-create a missing tab (only the Studio
+  // 37b's writer does NOT auto-create a missing tab (only the Studio
   // step does -- see this project's plan on why that's intentional);
   // pre-create it here the way Step 4's setup-script fix eventually
   // will, so this test isolates the header-seeding question this test

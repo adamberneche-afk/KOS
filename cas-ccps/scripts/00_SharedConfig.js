@@ -99,7 +99,7 @@ const TABS = {
   scrSuggestions:     "SCRSuggestions",
   scrDecisionLog:     "SCRDecisionLog",
 
-  // ── Flow 2's evidence tab (15c_Flow2DirectEvaluationService.js's
+  // ── Flow 2's evidence tab (37b_Flow2Evidence.js's
   // writeCompetencyEvidenceFromFlow2_, this project's own
   // installSCRTrigger_ in 30_SCRSuggestionEngine.js) — same
   // "documented but never added" situation as scrSuggestions/
@@ -148,27 +148,12 @@ function getConfig_() {
     // so behavior is unchanged unless a project sets STUDENT_EMAIL_DOMAIN.
     studentEmailDomain:   p.STUDENT_EMAIL_DOMAIN     || SCHOOL_DEFAULTS.STUDENT_EMAIL_DOMAIN,
 
-    // ── Evaluation escape hatch (external product review, Finding 3,
-    // "this quarter"): the opt-in path is a direct Gemini API call
-    // (15c_Flow2DirectEvaluationService.js). Default "STUDIO" is today's
-    // unchanged behavior — Flow 2 (Student Evaluation) runs as a native
-    // Google Workspace Studio Flow, no code path in this repo calls it.
-    // Set EVALUATION_MODE = "DIRECT_GEMINI" as a Script Property, plus a
-    // DIRECT_GEMINI_API_KEY Script Property, to make Flow 2's evaluation
-    // logic testable/runnable without a live Studio Flow — see
-    // 15c_Flow2DirectEvaluationService.js's own header comment and
-    // cas-ccps/README.md's Finding 3 writeup.
-    // PARKED (D16, 2026-11-01): this is not a live switch. Nothing in the
-    // pipeline reads it; it only lets runFlow2DirectGemini_() (15c) run when
-    // called from the editor. Flow 2 always runs in Studio. Not listed by
-    // showSetupStatus() since then.
-    evaluationMode:       p.EVALUATION_MODE         || "STUDIO",
 
     // ── AI-feedback promise gate (external UX audit) ─────────────────────
     // 01_StudentDoc_ContainerScript.js used to tell every student "your
     // feedback will appear within 1-3 minutes" unconditionally, even
-    // though the live/default evaluation path (evaluationMode "STUDIO")
-    // has no working AI behind it until Flow 2 is actually built in
+    // though Flow 2's evaluation path
+    // had no working AI behind it until Flow 2 is actually built in
     // Studio — a promise the system had no way to keep and no way to
     // retract. Defaults false (today's real state for every deployment
     // that hasn't built Flow 2 yet); set AI_FLOWS_LIVE = "true" as a

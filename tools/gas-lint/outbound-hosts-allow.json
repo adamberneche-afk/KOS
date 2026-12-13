@@ -1,0 +1,62 @@
+{
+  "_comment": "gas-lint's outbound-host check (SPRINTS_2027-02 9.1): every UrlFetchApp call in a deployed file, by file. A literal URL is keyed by its host; a URL built at run time by its argument as written (spaces collapsed), with the host it reaches. Each says why it carries no student text to a model outside the district's Workspace. CAS has one model route: Studio flows inside Workspace. Classified 2026-12-13.",
+  "cas-ccps/scripts/00_SharedConfig.js": {
+    "api.github.com": {
+      "why": "The deploy-version report: the project's name, the pushed commit and a time to the repo's own dispatch endpoint. No student data."
+    }
+  },
+  "cas-ccps/scripts/01_StudentDoc_ContainerScript.js": {
+    "ids.serviceUrl": {
+      "host": "script.google.com",
+      "why": "The student's doc menu calls the school's own Student Dashboard web app, as the signed-in student; isSchoolServiceUrl_ refuses any URL that is not script.google.com/a/macros/<the school's domain>. It stays inside Workspace."
+    }
+  },
+  "cas-ccps/scripts/07_TeacherDashboard.js": {
+    "oauth2.googleapis.com": {
+      "why": "Google's tokeninfo check of LeaderHub's sign-in token: the token only. No student data."
+    }
+  },
+  "cas-ccps/scripts/34_QueueWatchdog.js": {
+    "url": {
+      "host": "chat.googleapis.com",
+      "why": "The watchdog's alert to the operator's Google Chat space (CAS_CHAT_WEBHOOK_URL): counts and row numbers, never a student's name or text (the file's data boundary). Chat is in Workspace."
+    }
+  },
+  "cas-ccps/scripts/60d_SafetyAlert.js": {
+    "FMS_NTFY_SERVER + \"/\" + encodeURIComponent(topic)": {
+      "host": "ntfy.sh",
+      "why": "The Family Mail Sentinel's safety push to the operator's phone: a count and a fixed title, no student or family detail, scrubbed by _fmsAlertScrub_. Not a model."
+    }
+  },
+  "kos-personal/17_DeployVersionReport.gs": {
+    "api.github.com": {
+      "why": "The deploy-version report: project name, commit and time to the repo's dispatch endpoint. kos-personal holds no student data."
+    }
+  },
+  "kos-personal/5_Error_And_Utilities.gs": {
+    "url": {
+      "host": "chat.googleapis.com",
+      "why": "kos-personal's alert to the operator's own Chat space (KOS_CHAT_WEBHOOK_URL). kos-personal holds no student data."
+    }
+  },
+  "leader-hub/DeployVersionReport.gs": {
+    "api.github.com": {
+      "why": "The deploy-version report: project name, commit and time to the repo's dispatch endpoint. No student data."
+    }
+  },
+  "leader-hub/Diagnostics.gs": {
+    "oauth2.googleapis.com": {
+      "why": "The sign-in diagnostic checks the advisor's own token with Google's tokeninfo: the token only."
+    },
+    "url": {
+      "host": "script.google.com",
+      "why": "The diagnostic calls CAS's own web app (lh_cas_ccps_api_url) for the pacing guide, with the advisor's token. Apps Script to Apps Script, inside Workspace; no student text is sent."
+    }
+  },
+  "leader-hub/EmailBridge.gs": {
+    "url": {
+      "host": "script.google.com",
+      "why": "A co-advisor's organization sync relays to the owner's LeaderHub bridge; LH_BRIDGE_URL_RE refuses anything but a script.google.com web app URL. Club data, inside Workspace; no CAS student text."
+    }
+  }
+}

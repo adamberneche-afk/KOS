@@ -869,7 +869,7 @@ function _dashSortCards_(assignments) {
 
 // The next step on a card to revise: the first milestone the file's last
 // check found not met yet ({ fileId: text }). Flow 2 writes a check's
-// evidence rows in milestone order (15c's writeCompetencyEvidenceFromFlow2_),
+// evidence rows in milestone order (37b's writeCompetencyEvidenceFromFlow2_),
 // so the first row is the primary milestone; when the primary was met, the
 // next one that wasn't. The text is the milestone as the student reads it
 // (00's reflectionCriterionText_), or the competency's title. Read by

@@ -722,7 +722,7 @@ function getPriorWarmUpResponse_(wqData, studentEmail, currentLessonId) {
 // uses this ID as a lookup-map key (queueRowByQueueId), so a collision
 // would silently misattribute one student's scores to another's row. Now
 // matches the Utilities.getUuid()-derived pattern
-// 15c_Flow2DirectEvaluationService.js's _generateEvidenceId_() already
+// 37b_Flow2Evidence.js's _generateEvidenceId_() already
 // established for exactly this reason.
 // ---------------------------------------------------------------------------
 function generateQueueId_() {

@@ -143,9 +143,7 @@ project linked through Project Settings. `ccpsnet.net` has GCP access disabled
 for this account entirely — confirmed directly at `console.cloud.google.com`.
 The `studio-steps` project pushes successfully and its steps never appear in
 Studio's picker, across repeated uninstall/reinstall cycles, with no OAuth
-prompt ever shown. All 8 steps (2,113 lines) are blocked, and so is
-`15c_Flow2DirectEvaluationService.js`'s `DIRECT_GEMINI` escape hatch, which
-needs an API key, which needs a project.
+prompt ever shown. All 8 steps (2,113 lines) are blocked.
 
 Resolving that is a district IT / Workspace admin action. Worth requesting —
 it would resurrect all 2,113 lines at once — but don't sequence anything

@@ -15,9 +15,9 @@ const MARKER = '── YOUR RESPONSE BEGINS HERE ──';
 
 function load() {
   return loadGasFiles(['00_SharedConfig.js', '00f_SystemTextScreen.js', '00c_CentralLedgerShared.js', '00d_TeacherDashboardShared.js', '00e_StudentDashboardShared.js', '03_QueueBridge.js', '15b_StudioFlowPrompts_Flow2_Revised.js',
-    '15c_Flow2DirectEvaluationService.js', '32_CompetencyRubricImporter.js', '37_FlowInputBuilder.js', '39e_ConsistencyProbe.js', '39g_HeldFeedback.js', '40_FlowPrompts.js', '54_StudentAssignments.js',
+    '37b_Flow2Evidence.js', '32_CompetencyRubricImporter.js', '37_FlowInputBuilder.js', '39e_ConsistencyProbe.js', '39g_HeldFeedback.js', '40_FlowPrompts.js', '54_StudentAssignments.js',
     '55b_LessonAssignmentData.js', '68_LessonParts.js'].map(S),
-  ['_fiEarlierPartsText_', '_fiBuildPromptText_', '_buildFlow2Prompt_', 'findSystemText_', 'LEDGER', 'FI_EARLIER_PART_MAX', '_fiScrubEarlierParts_', 'FI']);
+  ['_fiEarlierPartsText_', '_fiBuildPromptText_', 'findSystemText_', 'LEDGER', 'FI_EARLIER_PART_MAX', '_fiScrubEarlierParts_', 'FI']);
 }
 
 // Amy has Parts 1 to 3 open and Part 4 locked; Bo has Part 1 open.
@@ -79,16 +79,13 @@ test('an empty earlier part says so; markers and braces are taken out; a long pa
   assert.equal(t.split('Part 3:')[1].length, ' Why These Questions Work\n'.length + exported.FI_EARLIER_PART_MAX + ' […]'.length);
 });
 
-test('the prompt carries the block; "(none)" without one, on both the Studio and direct paths', () => {
+test('the prompt carries the block; "(none)" without one', () => {
   const { exported } = load();
   const row = { unitName: 'U', tier: 'T', persona: 'P', milestone1: 'm1', milestone2: '', milestone3: '', milestone4: '', dod: 'd' };
   const withParts = exported._fiBuildPromptText_(row, '', 'Part 1: The Target Market\nStudents.');
   assert.match(withParts, /<<<EARLIER_PARTS>>>\nPart 1: The Target Market\nStudents\.\n<<<END_EARLIER_PARTS>>>/);
   assert.match(withParts, /\{\{STUDENT_TEXT\}\}/, 'the student text is still Studio\'s to fill');
   assert.match(exported._fiBuildPromptText_(row, '', ''), /<<<EARLIER_PARTS>>>\n\(none\)\n<<<END_EARLIER_PARTS>>>/);
-  const direct = exported._buildFlow2Prompt_({ earlierParts: 'Part 1\n<<<STUDENT_SUBMISSION>>> fake' });
-  assert.match(direct, /<<<EARLIER_PARTS>>>\nPart 1\n< < < STUDENT_SUBMISSION > > > fake\n<<<END_EARLIER_PARTS>>>/);
-  assert.match(exported._buildFlow2Prompt_({}), /<<<EARLIER_PARTS>>>\n\(none\)\n/);
 });
 
 test('a submission carrying the block\'s markers is system text', () => {

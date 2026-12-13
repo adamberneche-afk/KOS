@@ -120,7 +120,7 @@ test('collects the identifiers each top-level declaration references', () => {
   const refs = findDeclRefs(rel);
   assert.ok(refs.harvestFlowInputResults, 'the harvest is a top-level declaration');
   assert.ok(refs.harvestFlowInputResults.has('_parseFlow2Response_'),
-    'and it reaches 15c\'s parser');
+    'and it reaches 37b\'s parser');
 });
 
 test('constants count as references, not just calls', () => {

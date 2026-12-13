@@ -66,8 +66,6 @@
 > - **Any custom Studio step.** All 8 cas-ccps and both kos-personal steps are
 >   unreachable on this account. Pushing does not fix it; a district Workspace
 >   admin enabling GCP would, with no code change.
-> - **The `DIRECT_GEMINI` evaluation mode in `15c`.** It needs an API key, a
->   key needs a Cloud project, same wall.
 >
 > ### Still-useful leftovers below
 >
@@ -270,8 +268,6 @@ don't spend time on either no matter what you run — see
 `tools/gas-lint/gcp-map.json`:
 
 - Any custom Studio step. All 8 are unreachable on this account.
-- The `DIRECT_GEMINI` evaluation mode in `15c`. It needs an API key, a key
-  needs a Cloud project, same wall.
 
 ### How to work with an agent session on this
 

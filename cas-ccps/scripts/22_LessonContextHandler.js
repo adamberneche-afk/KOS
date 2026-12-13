@@ -415,7 +415,7 @@ function writeErrorNote_(lcSheet, lessonId, note) {
 // FIXED: used to be Math.floor(Math.random() * 0xffff) — only 65,536
 // possible values/day with no uniqueness check against existing rows. Now
 // matches the Utilities.getUuid()-derived pattern
-// 15c_Flow2DirectEvaluationService.js's _generateEvidenceId_() already
+// 37b_Flow2Evidence.js's _generateEvidenceId_() already
 // established for exactly this reason (24_WarmUpBridge.js's
 // generateQueueId_() got the identical fix).
 // ---------------------------------------------------------------------------

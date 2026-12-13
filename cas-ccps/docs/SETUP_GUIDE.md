@@ -180,8 +180,7 @@ Ledger's `_CONFIG` tab for the keys a row may supply (reference §3.0).
    as well. Until it is `true`, neither promises students feedback within
    minutes (`00_SharedConfig.js`, `aiFlowsLive`).
 6. Leave unset: `GEMINI_API_KEY` and `FERPA_FLOW3_FULL_NAME_OVERRIDE`
-   (`10_AdminRecoveryPanel.js`'s health check alerts on them), and
-   `DIRECT_GEMINI_API_KEY` (parked).
+   (`10_AdminRecoveryPanel.js`'s health check alerts on them).
 
 Edits to `_CONFIG` reach every project within 10 minutes;
 `refreshSharedConfig()` in a project makes it immediate there.

@@ -22,7 +22,7 @@ This lists every party that can receive data from CAS or from the work around it
 | **Canvas** | CAS reads gradebook exports and submission downloads the teacher exports by hand (names, SIS IDs, student text), and writes a completion CSV the teacher uploads (`52`, `74`) | Yes, by the teacher's hand both ways | The district's Canvas agreement | Outside Workspace; the teacher moves every file |
 | **Families' email** (the weekly parent report) | The report text, which the teacher copies and sends from their own Gmail (`36`) | Yes: one student's teacher-confirmed record | The district's email policy | The one designed disclosure outside the domain |
 | **LeaderHub** (the teacher's separate web app) | On request, CAS's API returns the roster (name, email, period) to LeaderHub (`07`'s `getRoster`; parked, D16); LeaderHub also holds students' SCR scores the teacher enters | Yes | The operator's own deployment | Same account; parked |
-| **A direct Gemini API** (`15c`) | Nothing: the path is parked and no key is set | — | — | Planned for removal (9.1) |
+| **A direct Gemini API** | Nothing: the path was removed 2026-12-13 (9.1). CAS has one model route, Studio flows inside Workspace, and gas-lint's outbound-host check fails any call to a host not listed with why it carries no student text (`tools/gas-lint/outbound-hosts-allow.json`) | — | — | Removed |
 
 ## What this register does not say
 

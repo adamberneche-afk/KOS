@@ -64,7 +64,7 @@
       "cas-ccps/scripts/10_AdminRecoveryPanel.js",
       "cas-ccps/scripts/10b_RoutineChecks.js",
       "cas-ccps/scripts/15b_StudioFlowPrompts_Flow2_Revised.js",
-      "cas-ccps/scripts/15c_Flow2DirectEvaluationService.js",
+      "cas-ccps/scripts/37b_Flow2Evidence.js",
       "cas-ccps/scripts/18_FormSubmitDispatcher.js",
       "cas-ccps/scripts/22_LessonContextHandler.js",
       "cas-ccps/scripts/22b_CompetencyRegistryImporter.js",
@@ -307,7 +307,7 @@
     "leader-hub/drive-tools/LH_8177_Rename.gs",
     "leader-hub/drive-tools/LH_DriveDocSplitter.gs"
   ],
-  "_note_on_15b": "15b_StudioFlowPrompts_Flow2_Revised.js moved OUT of the excluded list above and into cas-ccps:central-ledger's real files (external product review, Finding 3) \u2014 it's now loaded into that live GAS project so 15c_Flow2DirectEvaluationService.js can reference FLOW_2_SYSTEM_PROMPT directly. This does NOT mean Flow 2 itself is deployed in Studio \u2014 it still isn't (see cas-ccps/README.md). 15b's own header comment explains the distinction.",
+  "_note_on_15b": "15b_StudioFlowPrompts_Flow2_Revised.js is in cas-ccps:central-ledger's real files so FLOW_2_SYSTEM_PROMPT has one source, read by 37 and 40. Flow 2 runs in Studio, which makes only the model call.",
   "_archived_not_linted": [
     "archive/2026-27-Q1/kos-personal/archive/studio-steps/ \u2014 kos-personal's two custom Workspace Studio steps (WriteCuratorOutputStep, WriteClassificationOutputStep), archived 2026-09-29. The org-wide GCP block means custom steps can never be installed on this account, and 12_StudioReturnHarvest.gs replaced them. Kept for reference and still covered by tests/kos-personal/write-*-step.test.js; not a deployable project, so gas-lint, clasp-sync and deploy-drift ignore it.",
     "archive/2026-27-Q2/cas-ccps/archived/studio-steps/ \u2014 the 8 custom Workspace Studio steps (and their manifest and clasp template under clasp/), archived 2026-11-17 (clean-up C1). The district's GCP block means a custom step never appears in Studio's picker; 37 and 41 replaced every one. No longer a project; its tests moved to archive/2026-27-Q2/tests/cas-ccps/archived/ and are not part of npm test (competency-evidence-schema-compat.test.js still reads CommitStudentEvaluationStep.gs as the writer of record).",

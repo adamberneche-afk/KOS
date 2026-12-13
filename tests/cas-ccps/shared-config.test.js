@@ -181,7 +181,7 @@ test('getConfig_: per-teacher values and secrets are never read from the shared 
   assert.equal(cfg.teacherDashboardUrl, '');
   assert.equal(cfg.teacherMatrixSsId, '');
   // M2_ENABLED: seven files read it straight from Script Properties.
-  ['TEACHER_EMAIL', 'TEACHER_DASHBOARD_URL', 'DEPLOY_DRIFT_GITHUB_TOKEN', 'DIRECT_GEMINI_API_KEY', 'M2_ENABLED']
+  ['TEACHER_EMAIL', 'TEACHER_DASHBOARD_URL', 'DEPLOY_DRIFT_GITHUB_TOKEN', 'GEMINI_API_KEY', 'M2_ENABLED']
     .forEach((k) => assert.ok(!exported.SHARED_CONFIG_KEYS.includes(k), k + ' must not be shareable'));
 });
 

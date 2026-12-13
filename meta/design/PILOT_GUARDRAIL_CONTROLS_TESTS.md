@@ -21,14 +21,14 @@
 
 ## 9.1
 
-**CI.**
+**CI** (built 2026-12-13: [`gas-lint-outbound-host.test.js`](../../tests/tools/gas-lint-outbound-host.test.js), and the Flow 2 suite with [`flow2-evidence.test.js`](../../tests/cas-ccps/flow2-evidence.test.js) in place of the direct-path tests). As built, no deployed file names a model API's host, and the GCP map declares no Gemini or Vertex surface; dated records keep their mentions of `15c`.
 
 - A search for `DIRECT_GEMINI` and `15c` finds only the docs' removal note.
-- Unlisted host: fails. Listed host: passes. A computed URL: fails with the line. An entry without a reason: fails.
+- Unlisted host: fails. Listed host: passes. A computed URL: fails with the line. An entry without a reason, or with no call left: fails. The repo's list matches its code.
 - The Flow 2 suite passes without the hatch.
 - Secrets lists and the generated audit-key files are regenerated and a stale one fails `--check`.
 
-**Live.** After the push, `showSetupStatus()` no longer lists the key, and one Flow 2 submission completes normally.
+**Live.** After the push, `showSetupStatus()` no longer lists the key, and one Flow 2 submission completes normally (queue row `direct-gemini-removed-check`).
 
 ## 9.3
 

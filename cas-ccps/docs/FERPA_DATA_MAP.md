@@ -398,15 +398,11 @@ outcome, ConfigID, evaluated-at timestamp, student file ID, archive status
 code paths that share this exact 9-column schema (confirmed the reader below
 resolves columns by header name, not position, so both writers must keep
 matching headers in matching order): `archive/2026-27-Q2/cas-ccps/archived/studio-steps/CommitStudentEvaluationStep.gs`
-and `15c_Flow2DirectEvaluationService.js`'s
-`writeCompetencyEvidenceFromFlow2_()` — neither of which is reachable on this
-account, and the live writer is `harvestFlowInputResults()`; see immediately
-below.
+and `37b_Flow2Evidence.js`'s `writeCompetencyEvidenceFromFlow2_()`, which
+`harvestFlowInputResults()` calls; see immediately below.
 
-**Corrected — who actually writes this tab.** Neither of those runs on this
-account. The first is a custom Studio step, which needs a standard Cloud
-project; the second is the opt-in `DIRECT_GEMINI` path, which needs an API
-key, which needs the same project. The live writer is
+**Corrected — who actually writes this tab.** The first does not run on this
+account: a custom Studio step needs a standard Cloud project. The live writer is
 `37_FlowInputBuilder.js`'s `harvestFlowInputResults()`, which calls that same
 `writeCompetencyEvidenceFromFlow2_()` from Apps Script on a time trigger — so
 the schema and header seeding described below are unchanged, and the tab is
@@ -741,6 +737,7 @@ their CAS document), under Canvas's own controls, outside cas-ccps.
 
 ## Trust surfaces and access boundaries
 
+- **One model route** (since 2026-12-13, SPRINTS_2027-02 9.1): student text reaches a model only through the Studio flows, inside the district's Workspace. No CAS file calls a model API: the direct-Gemini path was removed, and gas-lint's `outbound-host` check fails any `UrlFetchApp` call to a host not listed in `tools/gas-lint/outbound-hosts-allow.json` with why it carries no student text (today: the deploy report to GitHub, Google's token check, the operator's Chat alerts, the safety push to ntfy, and Apps Script web apps of the school's own).
 - **Teacher Dashboard** — gated by `_isAuthorizedTeacher_(cfg)`; a teacher only ever sees their own students' rows (Ledger's `TeacherEmail` column, StudentProfiles' `SP_TEACHER_EMAIL`).
 - **Every public function of a shared web app** (since 2026-10-31) — both dashboards run as the teacher with domain access and serve students a page, so a student can call any public function of the project through `google.script.run`, including ones shared in from other files. Until 2026-10-31, 36's `recordParentReportCopied` let a student overwrite a classmate's `ParentReportLog` row this way (KOS Audit Docket IV, High). Each such function now calls `_isAuthorizedTeacher_()`, or `requireScriptOwner_()` (`00b`: only the script's own account or a trigger), or acts only on the caller's own identity and is listed with the reason in `tools/gas-lint/webapp-public-allow.json`; gas-lint's `web-app-public-function` check fails anything else.
 - **Student Dashboard** — a student only ever sees their own row. Its record tabs (2026-10-27: Competencies, Warm-ups, My Context) read the student's own CompetencyEvidence, SCRDecisionLog final ratings, WarmUpQueue and WarmUpTextBox rows and Student Context doc, by the session's identity, never a parameter. SCRSuggestions (the AI's suggested ratings) stay teacher-only. Since 2026-11-01 the Competencies tab also says, for a rating of 3 or 4, what more work would unlock a re-rating, computed from the student's own evidence and the assignments' milestones; it never shows the rating a re-rating would give (an unreviewed value), and nothing new is stored.

@@ -3495,3 +3495,19 @@ are code constants, not settings, so their change history is a push and
 this file, not the log; only the hold's agreement threshold is a Script
 Property. Each guardrail's code carries a `GUARDRAIL: <id>` comment, and a
 test fails on a marker with no row, so a new guardrail has to be named.
+
+## The direct-Gemini path removed, and outbound hosts linted (2026-12-13)
+
+SPRINTS_2027-02 9.1, the operator's go on 12-13. An outside review had
+added `15c`, an opt-in path that sent Flow 2's prompt, student text
+included, straight to the Gemini API with a key in a Script Property. It
+was never wired in and was parked in D16, but while it existed the claim
+that student text never leaves Workspace for a model rested on a promise.
+The call, its mode switch (`EVALUATION_MODE`), its key and the prompt
+builder only it used are deleted; the result parser and evidence writer
+that 37's harvest calls are now `37b_Flow2Evidence.js`. gas-lint's new
+`outbound-host` check makes the claim checkable: every `UrlFetchApp` call
+in a deployed file must be listed in `tools/gas-lint/outbound-hosts-allow.json`
+with the host and why it carries no student text, and a URL built at run
+time is listed by the expression that builds it. Its first run found 12
+calls in the three systems; the 11 that remain are listed.
