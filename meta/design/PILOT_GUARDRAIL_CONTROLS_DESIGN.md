@@ -1,6 +1,6 @@
 # Technical Design: The Pilot's Guardrail Controls
 
-> **Status: planned.** Each new function, file and tool this document names as new does not exist yet; it is a proposal until its item is built, and the item's PR removes it from this note.
+> **Status: 9.3 built 2026-12-13** (see "9.3 as built"); 9.1, 10.2 and 13.3 planned. Each new function, file and tool those three name as new does not exist yet; it is a proposal until its item is built, and the item's PR removes it from this note.
 
 > **Filed 2026-12-09** for [`SPRINTS_2027-02.md`](../SPRINTS_2027-02.md) (items 9.1, 9.3, 10.2 and 13.3), from the VDOE pilot audit's findings on the training claim and on configurable moderation. Re-verify file and line references at pickup.
 
@@ -53,6 +53,13 @@ The statute asks that a division-managed platform keep student data from being u
 - Every guardrail the design lists appears with all fields, and a missing field fails a test.
 - The current value shown equals the live setting (stubbed), and the last-change date equals the log's.
 - A guardrail in the code with no row fails the coverage test.
+
+**9.3 as built (2026-12-13, the operator's go that day).** Measured first:
+- **Two of the three guardrails have no setting.** The screen's patterns (`00f`) and the shape gate's limits (`41`: 900 characters and three phrase lists) are constants in the code, so they change only with a push, and `ConfigChangeLog` never sees them. Their row says so and points to `cas-ccps/HISTORY.md`; only the hold's `CONSISTENCY_MIN_AGREEMENT` has a logged change. The hold also waits for 20 milestones compared (`CP_MIN_COMPARED`, `39e`), a second threshold the sprint row didn't name; it is listed.
+- **Where it lives.** Admin Controls is the Central Ledger's menu (`10`), not the Teacher Dashboard, so the view is a dialog there: ⚙️ Admin Controls › 🛡 Guardrails (`showGuardrails()`, [`93_Guardrails.js`](../../cas-ccps/scripts/93_Guardrails.js)), one menu line in `10`, no edit to `07` or `13`. It logs the same text, one line per setting (`guardrailsLines_`), for 10.2's card.
+- **Values are read live** when the view opens: the property through the rule its reader uses (`consistencyThreshold_`: an unset or invalid value shows the default and says so), a code setting from the running constant. A test holds each code setting's stated default equal to the code's value, so the list can't drift.
+- **Coverage.** The list is [`93b_GuardrailsList.js`](../../cas-ccps/scripts/93b_GuardrailsList.js) (not `*Data.js`, which is kept for generated files). The code that enforces each guardrail carries a `GUARDRAIL: <id>` comment (`00f`, `41`, `39g`); a marker with no row, a row with no marker or a marker outside the row's file fails. A guardrail added without a marker is not caught; the marker is the convention a reviewer of that PR checks.
+- **Not listed, on purpose:** Flow 2's integrity checks (D19: no second delivery, the run-key mismatch) guard correctness rather than what a student sees, and the safety hold (7.3) isn't built. Each gets a row and a marker when it is, or when the operator wants the integrity checks shown.
 
 ## 10.2: The guardrails card and adversarial fixtures
 

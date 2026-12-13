@@ -3480,3 +3480,18 @@ that stops is told the next morning without a daily test message. The
 handoff's earlier pushback (the line "wasn't possible") assumed the Ledger
 had to read the Sentinel's properties; the copy is the same move as the
 dashboards' fingerprints (88c).
+
+## The guardrails named (2026-12-13)
+
+SPRINTS_2027-02 9.3, the operator's go on 12-13. A division reviewer could
+not see CAS's guardrails as controls: they were a screen in 00f, a gate in
+41 and a threshold in 39e, readable only as code. Admin Controls ›
+🛡 Guardrails (93) shows each one from a list (93b): what it does, what it
+protects against, each setting's value now, its default, who changes it and
+where, and its last change in ConfigChangeLog. It is a dialog in the
+Ledger, not a panel in the Teacher Dashboard, which is over its size
+budget (the design's 12-12 review). Two of the three guardrails' settings
+are code constants, not settings, so their change history is a push and
+this file, not the log; only the hold's agreement threshold is a Script
+Property. Each guardrail's code carries a `GUARDRAIL: <id>` comment, and a
+test fails on a marker with no row, so a new guardrail has to be named.

@@ -9,6 +9,7 @@ function onOpen() {
   SpreadsheetApp.getUi()
     .createMenu("⚙️ Admin Controls")
     .addItem("🗒 Routine Checks",                    "showRoutineChecks")
+    .addItem("🛡 Guardrails",                        "showGuardrails")
     .addSeparator()
     .addItem("📊 Run System Health Check",            "runSystemHealthCheck")
     .addItem("🔄 Reset Stuck Pipeline Row",           "resetStuckRow")

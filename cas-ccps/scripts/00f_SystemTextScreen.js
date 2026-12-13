@@ -24,6 +24,7 @@
 // folded, with each token replaced. Stored student text is never changed.
 // =============================================================================
 
+// GUARDRAIL: system-text-screen (93b names it; 93 shows it)
 const SYSTEM_TEXT_PATTERNS = [
   /<<<\s*(END_)?STUDENT_SUBMISSION\s*>>>/i,
   /\[\s*SYSTEM\s*:/i,

@@ -458,6 +458,18 @@
       "done": null
     },
     {
+      "id": "guardrails-view-check",
+      "title": "The Guardrails view against the settings",
+      "project": "Central Ledger",
+      "file": "93_Guardrails",
+      "function": "showGuardrails",
+      "due": "2026-12-16",
+      "after": "push",
+      "kind": "manual",
+      "note": "Admin Controls › 🛡 Guardrails. Compare three settings with what they are: the hold's agreement with CONSISTENCY_MIN_AGREEMENT in Project Settings (or 0.8, not set), and two code settings with the repo. Say whether a teacher could read each description.",
+      "done": null
+    },
+    {
       "id": "safety-alert-backup",
       "title": "Who else gets a safety alert while the teacher is away",
       "project": "Repo",

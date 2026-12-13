@@ -275,6 +275,13 @@ const OPERATOR_QUEUE_ROWS = [
     "done": null
   },
   {
+    "id": "guardrails-view-check",
+    "title": "The Guardrails view against the settings",
+    "function": "showGuardrails",
+    "due": "2026-12-16",
+    "done": null
+  },
+  {
     "id": "safety-alert-backup",
     "title": "Who else gets a safety alert while the teacher is away",
     "function": null,
