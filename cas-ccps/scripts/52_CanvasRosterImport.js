@@ -195,14 +195,59 @@ function _unenrollMenu_(unenroll) {
   const ui = SpreadsheetApp.getUi();
   const title = unenroll ? "Unenroll a Student from a Course" : "Re-Enroll a Student in a Course";
   const ask = (q) => { const r = ui.prompt(title, q, ui.ButtonSet.OK_CANCEL); return r.getSelectedButton() === ui.Button.OK ? r.getResponseText() : null; };
-  const account = ask("The student's school Google account, or their student ID:");
-  if (account === null) return;
   const course = ask("The course (for example 8175):");
   if (course === null) return;
+  const account = ask(unenroll ? _unenrollLeftHint_(course) + "The student's school Google account, or their student ID:"
+    : "The student's school Google account, or their student ID:");
+  if (account === null) return;
   const preview = setStudentUnenrolled_(account, course, unenroll, false);
   if (!preview.ok) { ui.alert(title, preview.message, ui.ButtonSet.OK); return; }
   if (ui.alert(title, preview.message + "\n\nGo ahead?", ui.ButtonSet.YES_NO) !== ui.Button.YES) return;
   ui.alert(title, setStudentUnenrolled_(account, course, unenroll, true).message, ui.ButtonSet.OK);
+}
+
+// Who has left, shown in the Unenroll dialog so the accounts stay in Google:
+// the preview's log only counts them, since its log is pasted into sessions.
+function _unenrollLeftHint_(course) {
+  const left = rosterLeftAccounts_(course);
+  if (!left.course) return "";
+  if (!left.exports) return "No Canvas gradebook export found, so who has left can't be listed.\n\n";
+  return left.accounts.length
+    ? "In no Canvas export for " + left.course + " (" + left.accounts.length + "): " + left.accounts.join(", ") + "\n\n"
+    : "Every " + left.course + " student on the Ledger is in a Canvas export.\n\n";
+}
+
+// { course, exports, accounts }: this school year's students with a Ledger
+// row in the course (this teacher's, not ARCHIVED, not unenrolled) who are in
+// no Canvas gradebook export (the newest of each course). Accounts, for the
+// Unenroll dialog only; never logged.
+function rosterLeftAccounts_(course) {
+  const code = schoolCourseOf_(course);
+  const out = { course: code, exports: 0, accounts: [] };
+  if (!code) return out;
+  const cfg = getConfig_();
+  const files = _criFindExports_(cfg);
+  out.exports = files.length;
+  if (!files.length) return out;
+  const seen = {};
+  files.forEach(f => _criParseGradebook_(f.getBlob().getDataAsString("UTF-8")).forEach(s => { if (s.account) seen[s.account] = true; }));
+  const ss = SpreadsheetApp.openById(cfg.ledgerSsId);
+  const ledger = ss.getSheetByName(cfg.tabs.ledger);
+  const unenrolled = unenrolledSet_(ss), term = currentTerm_();
+  const teacher = String(cfg.teacherEmail || "").trim().toLowerCase();
+  const left = {};
+  if (ledger && ledger.getLastRow() > 1) {
+    ledger.getRange(2, 1, ledger.getLastRow() - 1, LEDGER_COL_COUNT).getValues().forEach(r => {
+      if (teacher && String(r[LEDGER.TEACHER_EMAIL] || "").trim().toLowerCase() !== teacher) return;
+      if (String(r[LEDGER.STATUS] || "").trim() === "ARCHIVED") return;
+      if (!sameSchoolYearTerm_(r[LEDGER.ACADEMIC_YEAR], term)) return;
+      if (schoolCourseOf_(r[LEDGER.COURSE_NAME]) !== code) return;
+      const a = String(r[LEDGER.GOOGLE_ID] || "").trim().toLowerCase();
+      if (a && !seen[a] && !isUnenrolled_(unenrolled, a, code)) left[a] = true;
+    });
+  }
+  out.accounts = Object.keys(left).sort();
+  return out;
 }
 
 function previewRosterEnrollment(assignmentConfigId) {
@@ -479,7 +524,7 @@ function enrollCanvasRoster_(opts) {
   }
   if (result.notInCanvas.length) {
     Logger.log("[S52] " + result.notInCanvas.length + " student(s) in the Ledger are not in any export " +
-      "(left the course?). Nothing was removed.");
+      "(left the course?). Nothing was removed; Admin Controls › Unenroll a Student from a Course lists them.");
   }
   return result;
 }
