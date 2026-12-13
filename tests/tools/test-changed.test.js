@@ -51,7 +51,7 @@ test('the harness, package.json and the runner itself select everything', () => 
   for (const p of ['package.json', 'package-lock.json', 'tests/harness/gas-sandbox.js', 'tools/test-changed/trace.js']) {
     const s = select([mod('cas-ccps/scripts/41_X.js'), mod(p)], MAP, TESTS);
     assert.equal(s.all, true, p);
-    assert.match(s.reason, new RegExp(p.replace(/\./g, '\\.')));
+    assert.ok(s.reason.includes(p), s.reason);
   }
 });
 
