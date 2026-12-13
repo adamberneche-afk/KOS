@@ -1,6 +1,6 @@
 # Technical Design: Fast Feedback
 
-> **Status: planned.** Each new function, file and tool this document names as new does not exist yet; it is a proposal until its item is built, and the item's PR removes it from this note.
+> **Status: Q3 built 2026-12-13** (see "Q3 as built": a traced map, not name matching, and the CI check still a report); Q8 rejected.
 
 > **Filed 2026-12-09** for [`SPRINTS_2027-03.md`](../SPRINTS_2027-03.md) (items Q3 and Q8). Re-verify file references at pickup.
 
@@ -39,6 +39,12 @@ The full test run takes about four minutes (3,255 tests on Dec 9), and the only 
 - A changed test file selects only itself.
 - An unrecognized path selects everything and prints why.
 - With no git, `--files` works; with neither, it exits with a usage message.
+
+**Q3 as built (2026-12-13).** Measured first: of 310 test files, 82 name `project-map.json` and 33 load whole projects by key, and many scan folders or run a generator in a child process, so a mapper reading test text would miss tests. The map is recorded instead: `--record` runs the whole suite with [`trace.js`](../../tools/test-changed/trace.js) preloaded into every process (child processes included), which records the repo files each test file reads, the folders it lists, and whether it sees the repo through git. The map is `.test-changed/map.json`, local and gitignored; a run refreshes the entries of the tests it ran, and a test edited since it was traced runs again.
+
+- Selection: a changed test runs; a source runs the tests that read it; an added or deleted file runs the tests that list its folder (or an ancestor) or call git; a test not in the map runs. `package.json`, `tests/harness/` and the runner itself select everything. `00_SharedConfig.js` is not a wide file: 176 of 310 test files read it, and those are the ones it selects. Code (`.js`, `.gs`, `.json`, `.html`) that no test read selects everything, as "an unrecognized path" did; a document no test reads selects nothing and is named.
+- `--uncovered` is the coverage check, as a report: source files no test reads (8 on the real repo, all tools run by hand), not counting the two notebook builders' tests, which read the whole repo without testing it. It is not in CI and has no exceptions list yet; it gates once it is accurate, per the review.
+- On the real repo: a change to `41f_WarmUpTiming.js` selects 43 of 311 test files and runs in 21 seconds against 71 for `npm test`; with a bug planted in 41f, the quick run and the full run failed the same 3 tests. A change to `package.json` selects all 311.
 
 ## Q8: The decision log, kept readable
 

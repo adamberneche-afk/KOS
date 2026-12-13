@@ -36,7 +36,7 @@ is to run the same command without it, then commit what changed.
 | [`notebook-context/`](./notebook-context/build.js) | the "KOS Context" notebook | by hand | `node tools/notebook-context/build.js` (`--out <dir>` as above; [`notebook-docs/`](./notebook-docs/) then publishes it to standing Docs) |
 | [`operator-queue/`](./operator-queue/) | the operator's queue (`meta/OPERATOR_QUEUE.json`): rows checked, written into the newest handoff and into kos-personal's `38b` for the daily primer | by hand; its test checks both | `node tools/operator-queue/build.js` (`--check`) |
 | [`lib/`](./lib/) | helpers the tools share: `zip.js`, `js-source.js`, `repo.js`, `prompt-constants.js` | (library; `tests/tools/tools-lib.test.js`) | |
-| [`check-all.js`](./check-all.js) | `npm run check` | by hand | `npm run check` / `npm run check:fast` |
+| [`check-all.js`](./check-all.js), [`test-changed/`](./test-changed/run.js) | `npm run check`; `test:changed` runs only the test files a change can break, from a traced map of what each reads | by hand (CI runs the whole suite) | `npm run check` / `npm run check:fast`; `npm run test:changed` (`--list` the selection and why, `--record` rebuilds the map, `--uncovered` source files no test reads) |
 
 What CI runs, in order, is `.github/workflows/gas-lint.yml`.
 
