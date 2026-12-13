@@ -3787,3 +3787,15 @@ it calls, the delete step names the computer's Downloads folder too
 (Canvas saves the ZIP there first) in the panel, the feature doc, the FERPA
 map and the teacher guide, and the feature doc says the panel offers the
 newest files for the teacher to pick.
+
+## The lesson doc, the agenda and the lesson builder count only school days (2026-12-13)
+
+The curriculum planning audit's #4, #5 and #8. The lesson doc's meetings
+(66's `_ldocMeetings_`, which the agenda's "Day n of m" and its next slide
+day use) and the nightly lesson builder (51) each read weekends and the
+NoSchoolDays tab themselves, so a district day off set in `SCHOOL_DAYS_OFF`,
+or a day past `SCHOOL_YEAR_DAYS`, counted as a class meeting (the audit's run
+P2 listed one of each). Both now ask 00's `isSchoolDay_`, the rule pacing
+already used; 51 still seeds the tab first and still records such a day as
+`NO_SCHOOL`. The comments and the feature doc that said "weekends and
+NoSchoolDays" now name the whole rule.

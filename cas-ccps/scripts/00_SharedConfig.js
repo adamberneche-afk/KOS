@@ -508,8 +508,8 @@ function _schoolIdPattern_(raw) {
   }
 }
 
-// The days off: the Ledger's NoSchoolDays tab (the district calendar, which the course builder (51) and
-// the lesson docs (66) read, and where a snow day is added), plus any extra in SCHOOL_DAYS_OFF. Read the
+// The days off: the Ledger's NoSchoolDays tab (the district calendar, seeded by 51, where a snow day is
+// added), plus any extra in SCHOOL_DAYS_OFF. Every date reader asks isSchoolDay_ (below). Read the
 // first time a day is checked, not with the profile: most runs never ask, and the profile is read on every one.
 let _schoolDaysOffCache_ = null;
 function schoolDaysOff_() {

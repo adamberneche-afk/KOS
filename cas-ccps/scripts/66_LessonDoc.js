@@ -216,18 +216,12 @@ function _ldocCourseBlocks_(ss, cfg, code) {
 }
 
 // The class meetings from start up to end (or LDOC_OPEN_END_DAYS school days):
-// [{ date, schedule, periods: [period] }], skipping weekends and NoSchoolDays.
+// [{ date, schedule, periods: [period] }], on school days only (00's
+// isSchoolDay_: no weekends, NoSchoolDays, SCHOOL_DAYS_OFF or days outside
+// SCHOOL_YEAR_DAYS).
 // ODD/EVEN periods follow the day of the month, as the warm-ups do (24).
 function _ldocMeetings_(ss, cfg, code, start, end) {
   const periods = _ldocCoursePeriods_(ss, cfg, code);
-  const off = {};
-  const ns = ss.getSheetByName(TABS.noSchoolDays);
-  if (ns && ns.getLastRow() > 1) {
-    ns.getRange(2, 1, ns.getLastRow() - 1, 1).getValues().forEach(function (r) {
-      const d = _normalizeLessonDateCell_(r[0]);
-      if (d) off[d] = true;
-    });
-  }
   const out = [];
   const p = start.split("-").map(Number);
   const day = new Date(Date.UTC(p[0], p[1] - 1, p[2]));
@@ -235,8 +229,7 @@ function _ldocMeetings_(ss, cfg, code, start, end) {
   for (let n = 0; n < 60 && out.length < LDOC_MAX_MEETING_DAYS; n++, day.setUTCDate(day.getUTCDate() + 1)) {
     const ymd = day.toISOString().slice(0, 10);
     if (end && ymd >= end) break;
-    const dow = day.getUTCDay();
-    if (dow === 0 || dow === 6 || off[ymd]) continue;
+    if (!isSchoolDay_(ymd)) continue;
     if (!end && schoolDays >= LDOC_OPEN_END_DAYS) break;
     schoolDays++;
     const parity = day.getUTCDate() % 2 === 1 ? "ODD" : "EVEN";
