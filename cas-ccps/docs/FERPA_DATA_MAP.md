@@ -280,7 +280,7 @@ marks or removes those rows yet.
 | **Why collected** | Completion credit in Canvas for a valid turn-in code (`meta/TURN_IN_CODE_PLAN_2026-11.md`, D17). The run row records what an uploaded grade rests on. |
 | **Written by** | The teacher downloads the ZIP and the export into their folder. `74` writes the report and the upload CSV into that folder (`TEACHER_FOLDER_ID`, else beside the export) and one `TurnInCanvasRuns` row, from the Teacher Dashboard's panel or `runTurnInCanvasCheck()` in the editor. |
 | **Visible to** | The ZIP, the report and the upload CSV: the teacher, in their own Drive. `TurnInCanvasRuns`: whoever can open the Central Ledger. Nothing goes to Canvas until the teacher uploads the CSV. |
-| **Retention** | The ZIP holds students' work and names: the panel asks the teacher to delete it after the run. The report and the upload CSV are the teacher's files. `TurnInCanvasRuns`: `LEDGER_RETENTION_YEARS` (counted in `checkRetentionSchedule()`). |
+| **Retention** | The ZIP holds students' work and names: the panel asks the teacher to delete it after the run, from Drive and from the computer's Downloads folder, where Canvas's Download Submissions saves it first. The report and the upload CSV are the teacher's files. `TurnInCanvasRuns`: `LEDGER_RETENTION_YEARS` (counted in `checkRetentionSchedule()`). |
 
 ### Canvas gradebook exports and CanvasSectionMap (S52)
 *Teacher's own Drive folder; Central Ledger tab*

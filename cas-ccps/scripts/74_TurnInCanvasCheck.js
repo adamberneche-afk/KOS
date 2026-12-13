@@ -72,14 +72,15 @@
 // TurnInCanvasRuns row per run: who, when, which assignment and column, the
 // counts. Nothing from the ZIP: no text, no names, no file names. The ZIP and
 // the export stay where the teacher put them; the panel asks the teacher to
-// delete the ZIP when done (it holds students' work and names).
+// delete the ZIP when done, from Drive and from the computer's Downloads
+// folder (it holds students' work and names).
 //
 // LIMITS. At most TCC_FILES_MAX files a run and TCC_TIME_BUDGET_MS of work
 // (about 120 files take seconds); past either, the run stops, says so, and
 // its upload file covers only the files read.
 //
 // WHO CAN CALL: the panel's functions check _isAuthorizedTeacher_() first;
-// runTurnInCanvasCheck() calls requireScriptOwner_(). None is on
+// runTurnInCanvasCheck() calls requireScriptOwnerInteractive_(). None is on
 // webapp-public-allow.json. Logs counts only.
 // =============================================================================
 
@@ -91,12 +92,12 @@ const TCC_OUTCOMES = ["VALID", "NO_CODE", "OTHER_STUDENTS_CODE", "WRONG_ASSIGNME
 const TCC_LABELS = {
   VALID: "Valid code",
   NO_CODE: "No code",
-  OTHER_STUDENTS_CODE: "Someone else's code",
+  OTHER_STUDENTS_CODE: "Someone else’s code",
   WRONG_ASSIGNMENT: "Their code, for another assignment",
-  INVALID_CODE: "Code doesn't check out",
+  INVALID_CODE: "Code doesn’t check out",
   NOT_ON_ROSTER: "Not on the gradebook export",
   NOT_TEXT_ENTRY: "Not a text entry",
-  UNREADABLE: "Couldn't read the file",
+  UNREADABLE: "Couldn’t read the file",
 };
 const TCC_IDENTITY_COLUMNS = ["student", "id", "sis user id", "sis login id", "section"];
 const TCC_FILES_MAX = 400;
@@ -177,7 +178,7 @@ function tccFindCodes_(text) {
   let invalid = 0;
   for (let i = t.indexOf("CAS"); i !== -1; i = t.indexOf("CAS", i + 3)) {
     if (i > 0 && /[A-Z0-9]/.test(t.charAt(i - 1))) continue;
-    const compact = t.slice(i, i + TCC_CODE_WINDOW).replace(/[\s\-_.:]/g, "");
+    const compact = t.slice(i, i + TCC_CODE_WINDOW).replace(/[\s\-_.:\u200B-\u200D\uFEFF]/g, "");
     const head = /^CAS([0-9OIL]{4})/.exec(compact);
     if (!head || !/\d/.test(head[1])) continue;
     let found = "";
@@ -304,14 +305,15 @@ function tccBestColumn_(columns, assignmentName, assignmentId) {
 
 // ctx: { exp, column (from exp.columns), assignmentId, codeIndex: { code:
 // { account, assignmentId } }, display(account) -> { student, period } }.
-// entry: { name, read() -> text }. Returns { outcome, rowsMatched, who, note,
-// titleMismatch }.
+// entry: { name, read() -> text }. Returns { outcome, rowsMatched (valid only),
+// rowsSeen (the export rows the file's ID matched, whatever the outcome), who,
+// note, titleMismatch }.
 function tccCheckEntry_(entry, ctx) {
   const file = tccParseFileName_(entry.name);
   const match = file.sisId ? tccMatchRoster_(ctx.exp, file.sisId) : { ok: false, why: "NO_ID" };
   const who = match.ok ? ctx.display(match.account, file.sisId)
     : { student: file.sisId ? "SIS ID " + file.sisId : "A file with no SIS ID in its name", period: "" };
-  const out = { outcome: "", rowsMatched: [], who: who, note: "", titleMismatch: false };
+  const out = { outcome: "", rowsMatched: [], rowsSeen: match.ok ? match.rows : [], who: who, note: "", titleMismatch: false };
   if (!file.text) { out.outcome = "NOT_TEXT_ENTRY"; return out; }
   if (!match.ok) {
     out.outcome = "NOT_ON_ROSTER";
@@ -358,7 +360,7 @@ function tccCheckEntry_(entry, ctx) {
 function tccEvaluate_(entries, ctx, deadline) {
   const counts = {};
   TCC_OUTCOMES.forEach(function (o) { counts[o] = 0; });
-  const out = { results: [], counts: counts, valid: {}, titleMismatch: 0, files: 0, stopped: "" };
+  const out = { results: [], counts: counts, valid: {}, seen: {}, titleMismatch: 0, files: 0, stopped: "" };
   for (let i = 0; i < entries.length; i++) {
     if (i >= TCC_FILES_MAX) { out.stopped = "More than " + TCC_FILES_MAX + " files: the first " + TCC_FILES_MAX + " were read."; break; }
     if (deadline && Date.now() > deadline) { out.stopped = "Out of time after " + i + " files: run it again on a smaller ZIP."; break; }
@@ -367,6 +369,7 @@ function tccEvaluate_(entries, ctx, deadline) {
     counts[r.outcome]++;
     if (r.titleMismatch) out.titleMismatch++;
     r.rowsMatched.forEach(function (row) { out.valid[row] = true; });
+    r.rowsSeen.forEach(function (row) { out.seen[row] = true; });
     out.results.push(r);
   }
   return out;
@@ -467,6 +470,7 @@ function _tccSaveReport_(folder, run, now) {
     ["Canvas column", run.column, "", ""],
     ["Run", _tccStamp_(now), "", ""],
     ["Files read", String(run.files), run.stopped || "", ""],
+    ["On the export, no file", run.noFile === null ? "" : String(run.noFile), run.noFile === null ? "Not counted: the run stopped early." : "", ""],
     ["", "", "", ""],
     ["Result", "Count", "", ""],
   ];
@@ -527,6 +531,15 @@ function _tccCodeIndex_(ss) {
   return index;
 }
 
+// How many students on the export (not Canvas's Test Student) no file in the
+// ZIP matched: a count only, so the report can say some didn't submit.
+function _tccNoFile_(exp, seen) {
+  return exp.students.filter(function (r) {
+    const name = String(exp.iStudent === -1 ? "" : exp.rows[r][exp.iStudent] || "").trim();
+    return !seen[r] && !/^student,\s*test$|^test student$/i.test(name);
+  }).length;
+}
+
 // opts: { assignmentId, column (a header), points?, zipFile, exportFile, now? }.
 // Returns what the panel shows (see runTurnInCanvasCheckFromPanel).
 function _tccRun_(cfg, opts) {
@@ -551,6 +564,7 @@ function _tccRun_(cfg, opts) {
   }
   const list = entries.filter(function (b) { return tccIsSubmissionEntry_(b.getName()); })
     .map(function (b) { return { name: b.getName(), read: function () { return b.getDataAsString("UTF-8"); } }; });
+  if (!list.length) return _tipRefuse_("That ZIP holds no submissions.");
   const ss = SpreadsheetApp.openById(cfg.ledgerSsId);
   const ctx = { exp: exp, column: column, assignmentId: assignmentId, codeIndex: _tccCodeIndex_(ss),
     display: _tccDisplay_(cfg, ss) };
@@ -563,12 +577,16 @@ function _tccRun_(cfg, opts) {
   }).sort(function (a, b) { return (order[a.outcome] - order[b.outcome]) || a.student.localeCompare(b.student); });
   const warnings = [];
   if (ev.stopped) warnings.push(ev.stopped);
+  if (ev.counts.NOT_TEXT_ENTRY === ev.files) {
+    warnings.push("None of the files is a text entry. Check you picked the ZIP of a text-entry assignment.");
+  }
   if (ev.titleMismatch) {
     warnings.push(ev.titleMismatch + " file" + (ev.titleMismatch === 1 ? "'s heading names" : "s' headings name") +
       " a different assignment than “" + column.title + "”. Check you picked the right ZIP and column.");
   }
   const run = { assignmentId: assignmentId, column: column.header, points: points, files: ev.files,
-    counts: ev.counts, rows: rows, stopped: ev.stopped, warnings: warnings };
+    counts: ev.counts, noFile: ev.stopped ? null : _tccNoFile_(exp, ev.seen), labels: TCC_LABELS, rows: rows,
+    stopped: ev.stopped, warnings: warnings };
 
   const folder = _tccOutputFolder_(cfg, opts.exportFile);
   const uploadName = "Turn-in upload — " + assignmentId + " — " + _tccStamp_(now) + ".csv";

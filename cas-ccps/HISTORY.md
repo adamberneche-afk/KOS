@@ -3772,3 +3772,18 @@ ZIPs and CSVs by query, was not built: Drive's title search matches only
 the start of a word and a CSV's type varies by computer, so the query
 could miss the very file. The scan stays whole, and the panel, the editor
 run and 52's log now say when the cap stopped it.
+
+## Check Canvas: the rest of the submission check audit (2026-12-13)
+
+Defects #3 to #10. An empty ZIP (or one holding only folders or `__MACOSX`)
+is refused instead of writing a blank upload file and a run row. A ZIP
+whose every file is not a text entry warns that it is likely the wrong ZIP.
+The panel and the report count the students on the export whom no file
+matched, so the report can say some didn't submit; the count is left out
+when the run stopped early, since the unread files would be counted. A
+zero-width space inside a code is ignored. The outcome labels are kept once,
+in 74, and sent with the result. The wording: 74's header names the guard
+it calls, the delete step names the computer's Downloads folder too
+(Canvas saves the ZIP there first) in the panel, the feature doc, the FERPA
+map and the teacher guide, and the feature doc says the panel offers the
+newest files for the teacher to pick.

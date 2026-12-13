@@ -205,7 +205,7 @@ A turn-in code is what a student pastes into the Canvas assignment for completio
 3. In **🎟 Turn-in codes**, open **Check Canvas**, press **Find files**, pick the CAS assignment and the gradebook column to fill (the closest name is picked for you), and press **Run the check**.
 4. Read the result and the report. Each submission is one of: valid code, no code, someone else's code, their code for another assignment, a code that doesn't check out (likely a typo), not on the gradebook export, not a text entry, or a file that couldn't be read.
 5. In Canvas Grades, choose **Import** and upload the upload file.
-6. **Delete the ZIP** from Drive. It holds students' work and names.
+6. **Delete the ZIP** from Drive and from your computer's Downloads folder. It holds students' work and names.
 
 > **The upload file only adds.** It fills one column: full points for each valid code, and a blank cell for everyone else. Canvas leaves a grade as it is when the cell is blank, so nothing you entered by hand is changed. The first time, run it on one assignment and read the report and the file before you upload anything.
 

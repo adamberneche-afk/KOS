@@ -43,7 +43,7 @@ const EXPOSE = ['LEDGER', 'getTurnInPanelData', 'turnInPanelIssueForCheck', 'tur
   'turnInPanelCloseAssignment', 'getTurnInCanvasFiles', 'getTurnInCanvasColumns', 'runTurnInCanvasCheckFromPanel',
   'runTurnInCanvasCheck', 'grantTurnInCode', 'openTurnInForAssignment', 'closeTurnInForAssignment',
   'tccParseFileName_', 'tccIsSubmissionEntry_', 'tccHtmlText_', 'tccFindCodes_', 'tccParseExport_', 'tccMatchRoster_',
-  'tccUploadCsv_', 'tccBestColumn_', 'turnInMakeCode_', 'TCC_FILES_MAX', 'TCC_RUN_HEADERS', 'buildDashboardHtml_',
+  'tccUploadCsv_', 'tccBestColumn_', 'turnInMakeCode_', 'TCC_FILES_MAX', 'TCC_RUN_HEADERS', 'TCC_LABELS', 'buildDashboardHtml_',
   'LESSON_ORDER', 'turnInCodeValid_'];
 
 const code = (exported, lesson, random) => exported.turnInMakeCode_('8177', lesson, random);
@@ -331,6 +331,8 @@ test('the Canvas check: every outcome, matched by SIS ID only, the report and th
   assert.match(res.rows.find((r) => r.outcome === 'WRONG_ASSIGNMENT').note, /CAS-8177-L07/);
   assert.match(res.rows.find((r) => r.outcome === 'INVALID_CODE').note, /check character/);
   assert.deepEqual(res.warnings, []);
+  assert.equal(res.noFile, 0, 'every student on the export has a file (the Test Student not counted)');
+  assert.deepEqual(res.labels, plain(env.exported.TCC_LABELS), 'the page shows 74\'s labels, one copy (audit #10)');
 
   // Names from file names appear nowhere: not in the result, the report, the
   // upload file or the run log.
@@ -369,6 +371,35 @@ test('the Canvas check: every outcome, matched by SIS ID only, the report and th
   // The retention schedule (57, another project) counts the same tab.
   const retention = require('fs').readFileSync(path.join(ROOT, 'cas-ccps/scripts/57_RetentionSchedule.js'), 'utf8');
   assert.match(retention, /label: "TurnInCanvasRuns", tier: RETENTION_TIER_RECORD[^}]*ledger\("TurnInCanvasRuns"\), dateCol: "RunAt"/);
+});
+
+test('audit #3–#5: an empty ZIP is refused; all uploads warn; students with no file are counted', () => {
+  const empty = load();
+  withFiles(empty, [{ name: '__MACOSX/._x_' + ID.jane + '_text.html', text: 'junk' }]);
+  assert.match(run(empty).error, /^That ZIP holds no submissions\.$/);
+  assert.equal(empty.tab('TurnInCanvasRuns'), null, 'no run logged');
+
+  const uploads = load();
+  withFiles(uploads, [{ name: 'doejane_' + ID.jane + '_31337_essay.docx', text: 'binary' },
+    { name: 'roerick_' + ID.rick + '_31338_essay.docx', text: 'binary' }]);
+  const u = run(uploads);
+  assert.equal(u.success, true, u.error);
+  assert.deepEqual(u.warnings, ['None of the files is a text entry. Check you picked the ZIP of a text-entry assignment.']);
+  assert.equal(u.noFile, 4, 'a file that is no text entry is still a file');
+
+  const one = load();
+  withFiles(one, [{ name: 'doejane_' + ID.jane + '_text.html', text: page('My code is ' + one.codes.jane) }]);
+  const o = run(one);
+  assert.equal(o.noFile, 5);
+  assert.deepEqual(o.warnings, []);
+  const report = one.sandbox.SpreadsheetApp._registry.get(o.reportUrl.split('/d/')[1].split('/')[0]);
+  assert.deepEqual(report.getSheets()[0].getDataRange().getValues()[4].slice(0, 2), ['On the export, no file', '5']);
+});
+
+test('audit #6: a zero-width space inside a code is ignored', () => {
+  const env = load();
+  const c = env.codes.jane;
+  assert.deepEqual(plain(env.exported.tccFindCodes_(c.slice(0, 9) + '\u200B' + c.slice(9))), { codes: [c], invalid: 0 });
 });
 
 test('a heading that names a different assignment is a warning, not a block', () => {
