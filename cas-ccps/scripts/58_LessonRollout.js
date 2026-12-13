@@ -467,6 +467,7 @@ function _lrCheckExports_(cfg, now, log, plan, modes) {
     files = _criFindExports_(cfg);
     const newest = files.length ? files[0].getLastUpdated() : null;
     const ageDays = newest ? Math.floor((now.getTime() - newest.getTime()) / 86400000) : null;
+    if ((files.skipped || []).length) log("-", "-", "-", "PROBLEM", files.skipped.length, files.skipped.length + " " + CRI_LOST_ZEROS_NOTE + files.skipped.join(", "));
     if (ageDays === null) log("-", "-", "-", "PROBLEM", 0, "no Canvas gradebook export found");
     else if (ageDays > ROLLOUT_STALE_EXPORT_DAYS) {
       log("-", "-", "-", "PROBLEM", ageDays, "the newest Canvas export is " + ageDays + " days old; export a fresh one");

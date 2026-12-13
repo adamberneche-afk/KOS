@@ -43,17 +43,13 @@
 
 // =============================================================================
 
-// The shadow matrix's two numbers (23 builds it, 25 emails on it). Constants
-// here, not in each file (dead-ends audit 2026-10-29): 23 and 25 used to
-// hard-code the same values beside config fields nothing read. Not read
-// through getConfig_(), which reads every Script Property: 23 uses them per
-// student.
+// The shadow matrix's two numbers (23 builds it, 25 emails on it). Not read
+// through getConfig_(), which reads every Script Property: 23 uses them per student.
 const SHADOW_MATRIX_CONFIDENCE_THRESHOLD = 0.75; // a unit's archetype "locks"; the teacher's digest
 const SHADOW_MATRIX_DECAY_FACTOR = 0.85;         // KOS-derived cross-unit decay
 
-// Every tab name, one place (structure audit 3.3, 2026-11-21). getConfig_()
-// hands out a copy as cfg.tabs; code without a cfg reads TABS directly. The
-// "cfg.tabs.x || \"Literal\"" fallbacks that repeated these names are gone.
+// Every tab name, one place. getConfig_() hands out a copy as cfg.tabs; code
+// without a cfg reads TABS directly.
 const TABS = {
   ledger:          "Ledger",
   reviewQueue:     "ReviewQueue",
@@ -627,6 +623,14 @@ function canvasLoginAccount_(sisLogin) {
   return account;
 }
 
+// An ID a spreadsheet app stripped of its leading zeros ("0012345" saved as "12345"): 74 refuses, 52 skips.
+function studentIdLostZeros_(id) {
+  const s = String(id || "").trim(), re = studentIdRegex_();
+  if (!/^\d+$/.test(s) || re.test(s)) return false;
+  for (let z = "0"; z.length < 10; z += "0") if (re.test(z + s)) return true;
+  return false;
+}
+
 // How messages describe a student account's ID: "7 digits" for the default
 // pattern, otherwise "the school's student ID".
 function studentIdDescription_() {
@@ -642,11 +646,8 @@ function isSchoolDay_(ymd) {
   return dow !== 0 && dow !== 6 && schoolDaysOff_().indexOf(day) === -1;
 }
 
-// The card's pill (moved from 13, 2026-11-19, so the Student Context doc
-// (29) says the same words): one or two words from the same vocabulary as
-// resolveStudentStatus_ and the Terms panel (CAS_STUDENT_TERMS, 00). The
-// rest of the status goes on its own line (studentStatusNote_), so the pill
-// never wraps beside the title.
+// The card's pill, here so the Student Context doc (29) says the same words: one or two words from
+// resolveStudentStatus_'s vocabulary; the rest goes on its own line (studentStatusNote_).
 function resolveStudentPill_(status, pipeline, lastResult) {
   if (pipeline === "IN_PROCESS") return "Being checked";
   if (pipeline === "QUEUED" || pipeline === "PENDING_INFERENCE" || pipeline === "HELD") return "Waiting for feedback";

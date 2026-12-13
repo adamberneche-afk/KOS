@@ -619,6 +619,22 @@ test('"no longer in Canvas" counts this course\'s students only, and not those a
   assert.deepEqual(r.notInCanvas, ['7654321@ccpsnet.net']);
 });
 
+test('an export whose IDs lost their leading zeros is skipped, said so, and makes no one "left" (the operator, 12-13)', () => {
+  const STRIPPED = ['Student,ID,SIS User ID,SIS Login ID,Section,Unit 1 Quiz (101),Current Score',
+    '"Zed, Zoe",17,S7,12345,8175 - Block 3,9,90'].join('\n'); // "0012345", saved by a spreadsheet app
+  const { exported } = setup({ sectionMap: MAPPED, exports: [GRADEBOOK, STRIPPED],
+    ledgerRows: [courseRow('7654321@ccpsnet.net', 'VDOE-L', MKT, 'ACTIVE')] });
+  const r = exported.enrollCanvasRoster_({ apply: false, assignmentConfigId: 'CFG-1', quiet: true });
+  assert.deepEqual([...r.skippedExports], ['2026-10-04T1830_Grades-Course1.csv']);
+  assert.ok(!r.planned.some((p) => /12345@|^12345$/.test(p.googleId || p.account || '')), 'no account made from the stripped ID');
+  assert.ok(r.planned.length > 0, 'the good export still enrolls');
+  assert.deepEqual([...r.notInCanvas], [], 'no one counted as left while an export is skipped');
+  assert.match(r.message, /1 Canvas export\(s\) skipped: their student IDs lost their leading zeros .*Grades-Course1\.csv$/);
+  const left = exported.rosterLeftAccounts_('8175');
+  assert.equal(left.skipped, 1);
+  assert.deepEqual([...left.accounts], []);
+});
+
 // The preview's log only counts who has left (it is pasted into sessions);
 // the Unenroll dialog names them, so the accounts stay in Google.
 test('who has left, by course, is named in the Unenroll dialog: the course is asked first', () => {
@@ -628,7 +644,7 @@ test('who has left, by course, is named in the Unenroll dialog: the course is as
     courseRow('1000002@ccpsnet.net', 'VDOE-U', MKT, 'ACTIVE'), courseRow('1000003@ccpsnet.net', 'VDOE-A', MKT, 'ARCHIVED'),
     courseRow('1234567@ccpsnet.net', 'VDOE-R', MKT, 'ACTIVE')] });
   exported.setStudentUnenrolled_('1000002', '8175', true, true);
-  assert.deepEqual(exported.rosterLeftAccounts_('8175'), { course: '8175', exports: 1, accounts: ['7654321@ccpsnet.net'] },
+  assert.deepEqual(exported.rosterLeftAccounts_('8175'), { course: '8175', exports: 1, skipped: 0, accounts: ['7654321@ccpsnet.net'] },
     'still in an export, archived or already unenrolled: not listed');
   assert.deepEqual(exported.rosterLeftAccounts_('8177').accounts, ['1000001@ccpsnet.net']);
   assert.equal(exported.rosterLeftAccounts_('').course, '');
