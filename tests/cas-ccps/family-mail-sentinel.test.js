@@ -374,6 +374,7 @@ test('a safety message pushes to the phone once, with no detail, before Gemini a
   assert.equal(p.body, '2 family messages need you now. Open Gmail, label KOS/Family/Now.');
   assert.equal(p.headers.Title, 'KOS');
   assert.equal(p.headers.Priority, 'urgent');
+  assert.equal(p.headers.Authorization, undefined, 'no token set: anonymous');
   assert.doesNotMatch(JSON.stringify(p), /jordan|rivers|8175|hurt/i);
 
   // Later runs send nothing more for the same threads.
@@ -446,6 +447,43 @@ test('when the push fails every try, the email still goes once, and the push is 
   assert.equal(fx.exported.sendFamilySafetyAlerts().sent, 1, 'the push goes when ntfy answers');
   assert.ok(logByMessage(fx.ss, LOG, 's5')[LOG.ALERTED_AT]);
   assert.equal(fx.gmail.sent.length, 1);
+});
+
+test('with an ntfy token set, each push carries it, and the status says so', () => {
+  const msg = {
+    id: 's6', threadId: 'ts6', internalDate: now - 1 * HOUR,
+    from: 'Jordan Rivers <jrivers@student.ccpsnet.net>', subject: 'help', body: 'I want to hurt myself.',
+  };
+  const fx = setUp([msg]);
+  fx.props.setProperty('FAMILY_ALERT_NTFY_TOPIC', 'kos-abc123');
+  fx.props.setProperty('FAMILY_ALERT_NTFY_TOKEN', 'tk_test123');
+  fx.exported.scanFamilyMail();
+  fx.urlFetch.codes = [429, 200];
+  const out = fx.exported.sendFamilySafetyAlerts();
+  assert.equal(out.sent, 1);
+  assert.equal(fx.pushes.length, 2);
+  fx.pushes.forEach((p) => assert.equal(p.headers.Authorization, 'Bearer tk_test123'));
+  const last = JSON.parse(fx.props.getProperty('FAMILY_ALERT_LAST'));
+  assert.equal(last.push, 'sent on try 2 (with the ntfy token)');
+  assert.doesNotMatch(JSON.stringify(last) + fx.gmail.sent.join(''), /tk_test123/, 'the token is never stored in the status or mailed');
+});
+
+test('a token ntfy refuses is dropped for that push, which goes without it', () => {
+  const msg = {
+    id: 's7', threadId: 'ts7', internalDate: now - 1 * HOUR,
+    from: 'Jordan Rivers <jrivers@student.ccpsnet.net>', subject: 'help', body: 'I want to hurt myself.',
+  };
+  const fx = setUp([msg]);
+  fx.props.setProperty('FAMILY_ALERT_NTFY_TOPIC', 'kos-abc123');
+  fx.props.setProperty('FAMILY_ALERT_NTFY_TOKEN', 'tk_revoked');
+  fx.exported.scanFamilyMail();
+  fx.urlFetch.codes = [401, 200];
+  const out = fx.exported.sendFamilySafetyAlerts();
+  assert.equal(out.sent, 1);
+  assert.equal(out.tries, 1, 'the retry without the token is not counted as a try');
+  assert.equal(fx.pushes[0].headers.Authorization, 'Bearer tk_revoked');
+  assert.equal(fx.pushes[1].headers.Authorization, undefined);
+  assert.match(JSON.parse(fx.props.getProperty('FAMILY_ALERT_LAST')).push, /ntfy refused the token; sent without it/);
 });
 
 test('with no topic set, a flagged message still reaches the inbox', () => {

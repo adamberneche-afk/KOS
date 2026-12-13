@@ -277,6 +277,7 @@ Not resolved (the key is built at run time or passed in; read the code):
 | `DEPLOY_DRIFT_GITHUB_TOKEN` | direct | — | no | 00_SharedConfig.js |
 | `FAMILY_ALERT_EMAILED` | via the constant FMS_ALERT_EMAILED_KEY | "{}" | 60d_SafetyAlert.js | 60d_SafetyAlert.js |
 | `FAMILY_ALERT_LAST` | via the constant FMS_ALERT_LAST_KEY | "null" | 60d_SafetyAlert.js | 60d_SafetyAlert.js |
+| `FAMILY_ALERT_NTFY_TOKEN` | via the constant FMS_ALERT_TOKEN_KEY | — | no | 60d_SafetyAlert.js |
 | `FAMILY_ALERT_NTFY_TOPIC` | direct | — | 60d_SafetyAlert.js | 60_FamilyMailSentinel.js, 60d_SafetyAlert.js |
 | `FAMILY_SENTINEL_ENABLED` | via _fmsProp_() | — | no | 60_FamilyMailSentinel.js |
 | `FAMILY_SENTINEL_LAST_SCAN_AT` | direct | — | 60_FamilyMailSentinel.js | 60_FamilyMailSentinel.js |

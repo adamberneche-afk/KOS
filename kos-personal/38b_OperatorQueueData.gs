@@ -13,14 +13,14 @@ const OPERATOR_QUEUE_ROWS = [
     "title": "Restore the two 8177 template IDs as _CONFIG rows",
     "function": "showConfigSources",
     "due": "2026-12-14",
-    "done": null
+    "done": "2026-12-12"
   },
   {
     "id": "push",
     "title": "Push the Central Ledger, the Family Mail Sentinel, both dashboards and kos-personal",
     "function": null,
     "due": "2026-12-14",
-    "done": null
+    "done": "2026-12-12"
   },
   {
     "id": "safety-alert-fixture",
@@ -30,18 +30,25 @@ const OPERATOR_QUEUE_ROWS = [
     "done": null
   },
   {
+    "id": "ntfy-token",
+    "title": "Save an ntfy.sh access token as FAMILY_ALERT_NTFY_TOKEN",
+    "function": "familyAlertStatus",
+    "due": "2026-12-14",
+    "done": null
+  },
+  {
     "id": "review-script-properties",
     "title": "Review the Ledger's Script Properties",
     "function": "reviewScriptProperties",
     "due": "2026-12-14",
-    "done": null
+    "done": "2026-12-12"
   },
   {
     "id": "delete-unused-script-properties",
     "title": "Delete the unused Script Properties",
     "function": "deleteUnusedScriptProperties",
     "due": "2026-12-14",
-    "done": null
+    "done": "2026-12-12"
   },
   {
     "id": "import-8110",

@@ -11,7 +11,7 @@
       "after": null,
       "kind": "manual",
       "note": "The originals, the Form \"Market Research — your survey\" and the deck \"Product Pitch — your deck\", are in Drive (Claude Code gave their IDs in chat, 12-12): add them as WORK_TEMPLATE_8177_MARKET_RESEARCH_SURVEY_DESIGN_P2 and WORK_TEMPLATE_8177_PRODUCT_PITCH_FINANCIAL_ANALYSIS_P6. Or, after the push, makeMissingWorkTemplates() (68b) makes blank ones; previewWorkTemplates() checks either way.",
-      "done": null
+      "done": "2026-12-12"
     },
     {
       "id": "push",
@@ -23,7 +23,7 @@
       "after": "restore-template-ids",
       "kind": "manual",
       "note": "node run.js --latest. The Central Ledger asks you to approve its Forms scope once (back since #728). The Teacher Dashboard now uses the Drive API (6.2's view): no new permission. The Student Dashboard and the Central Ledger carry 6.1's talk sign-up; its TalkRequests tab is made on the first request.",
-      "done": null
+      "done": "2026-12-12"
     },
     {
       "id": "safety-alert-fixture",
@@ -34,7 +34,19 @@
       "due": "2026-12-14",
       "after": "push",
       "kind": "run",
-      "note": "familyAlertStatus() shows both sends.",
+      "note": "familyAlertStatus() shows both sends. 12-12: PASS on try 3 and the email arrived, but the phone showed no push; open until it does.",
+      "done": null
+    },
+    {
+      "id": "ntfy-token",
+      "title": "Save an ntfy.sh access token as FAMILY_ALERT_NTFY_TOKEN",
+      "project": "Family Mail Sentinel",
+      "file": "60d_SafetyAlert",
+      "function": "familyAlertStatus",
+      "due": "2026-12-14",
+      "after": null,
+      "kind": "manual",
+      "note": "Free account at ntfy.sh, Account, Access tokens, Create; save it in Project Settings, Script Properties (never in chat). Then sendFamilyAlertTest(): its log says 'with the ntfy token'. First push the Family Mail Sentinel again (node run.js --latest) for 60d's token support.",
       "done": null
     },
     {
@@ -47,7 +59,7 @@
       "after": "push",
       "kind": "run",
       "note": null,
-      "done": null
+      "done": "2026-12-12"
     },
     {
       "id": "delete-unused-script-properties",
@@ -59,7 +71,7 @@
       "after": "review-script-properties",
       "kind": "run",
       "note": "Expect about 42.",
-      "done": null
+      "done": "2026-12-12"
     },
     {
       "id": "import-8110",
