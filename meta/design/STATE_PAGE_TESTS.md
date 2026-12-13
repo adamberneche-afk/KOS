@@ -1,6 +1,6 @@
 # Test and Live-Verification Plan: The State Page
 
-> **Status: planned.** Each new function, file and tool this document names as new does not exist yet; it is a proposal until its item is built, and the item's PR removes it from this note.
+> **Status: Q5 built 2026-12-13, narrowed** (the design's "Q5 as built"): the CI tests are `tests/tools/state-page.test.js`. The lines below on `state-runs.json` and `--waiting` no longer apply: neither was built, and neither exists.
 
 > **Filed 2026-12-09** with [`STATE_PAGE_DESIGN.md`](./STATE_PAGE_DESIGN.md); scheduled in [`SPRINTS_2027-03.md`](../SPRINTS_2027-03.md) (Q5).
 

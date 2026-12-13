@@ -42,6 +42,9 @@ a stale handoff or a stale 38b.
 | `kind` | `run` (run it), `paste` (run it and paste the output to Claude Code), `decide`, or `manual` |
 | `note` | what the title leaves out, or `null` |
 | `done` | the date the operator reported it done, or `null` |
+| `hold` | optional: `true` on a `decide` row that is paused with no date (no `due`). It is left out of the queue table and the primer, and goes on the handoff's On hold line |
+
+The open `decide` rows are also the handoff's "Decisions waiting on the operator" list, written between the `operator-queue-decisions` BEGIN and END lines; a new handoff copies both pairs of lines.
 
 ## Who changes it
 

@@ -42,7 +42,11 @@ or `archive/INDEX.md`); 4.4 of `AUDIT_STRUCTURE_2026-11-20.md` filed the last ba
   controls, professional development, the evaluation plan), with a crosswalk
   from each adopted proposal to its item, the decisions it waits on, and
   four design packages in `design/`.
-- **`PILOT_DOCUMENT_REGISTER.md`** — the 40 documents the pilot application
+- **`STATE.md`** — where the repo stands, one generated page: the newest
+  handoff and plans, the queue's open steps and decisions, the pilot's
+  documents by state, and what is near a size budget
+  (`tools/state-page/`; never edited by hand).
+- **`PILOT_DOCUMENT_REGISTER.md`** — the documents the pilot application
   and its sponsor are likely to need, what each proves, its state, who
   writes it and the sprint that produces it. Part E (the application
   package) is an assumption until the Department publishes its guidelines.

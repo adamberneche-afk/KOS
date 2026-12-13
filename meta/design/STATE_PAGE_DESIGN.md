@@ -1,6 +1,6 @@
 # Technical Design: The State Page
 
-> **Status: planned.** Each new function, file and tool this document names as new does not exist yet; it is a proposal until its item is built, and the item's PR removes it from this note.
+> **Status: Q5 built 2026-12-13, narrowed** (see "Q5 as built"): four sections, no date-dependent part. The `--waiting` option, `meta/state-runs.json` and `check-all.js --record` were not built and do not exist; the reasons are in "Q5 as built".
 
 > **Filed 2026-12-09** for [`SPRINTS_2027-03.md`](../SPRINTS_2027-03.md) (item Q5). Depends on the operator queue (Q1). Re-verify file references at pickup.
 
@@ -41,6 +41,23 @@ The repo has about 663,000 words of Markdown beside about 1.27 million words of 
 - A failed check run leaves `state-runs.json` as it was.
 - `student-data-scan` is clean on the page.
 - `--waiting` output has the same rows as the sprint tables.
+
+## Q5 as built (2026-12-13)
+
+Measured against the sources first, as the review asked. Four of the seven sections were built; each comes from a structured source, and a missing heading or column gives "source not found".
+
+- **Built:**
+  - *Where to start*: the newest handoff, the plans and the sprint plans, by the dates in their names (`datedFiles`, notebook-context).
+  - *Waiting on the operator*: the open rows of `OPERATOR_QUEUE.json`, counted by kind and by what they wait on, with the `decide` rows named. No due or overdue status: that depends on the date.
+  - *The pilot's documents*: the register's State column, counted by the register's own status words. A state outside them is named (today A8, "Written", and C3, "In the data map; unconfirmed"), not counted as done.
+  - *Near their limits*: how many files, literals and READMEs `size-budgets.json` holds, and the unlisted ones within 5% of a budget, named without their sizes so a one-line edit doesn't make the page stale.
+- **Not built, and why:**
+  - *The sprint in progress* and *due and overdue*: they depend on today's date (the review).
+  - *Decisions waiting* from the sprint files, and `--waiting`: there are no "Decisions waiting" tables. `SPRINTS_2027-01.md` has one such section, a bullet list mixing decided and open items, and the handoff's list was typed by hand. **Instead (the operator, 12-13: "put in decisions"):** the handoff's eleven decisions became `decide` rows in the queue, three of them `"hold": true` (D10, packaging step 4, the history rewrite). `tools/operator-queue/build.js` writes the handoff's "Decisions waiting on the operator" from those rows, between its own BEGIN and END lines, and the page names the same rows, so the two can't disagree.
+  - Open sprint items were also left out: the sprint tables don't record status consistently (3.1's "Done" is in its Scope text, Q-rows' in the Item, many built items have no mark).
+  - *Notebooks*: the outputs are gitignored, so the repo can't say whether they are current, and their fingerprints change with every PR.
+  - *Last full run* (`state-runs.json`, `check-all.js --record`): a file written by each run churns and conflicts (the review).
+- `--check` runs in `tests/tools/state-page.test.js`, like the other generators' checks. gas-lint's file collection for the size budgets became `sizeBudgetFiles()`, which the page reuses.
 
 ## Not in this design
 

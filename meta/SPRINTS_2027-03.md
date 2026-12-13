@@ -109,7 +109,7 @@ this table the lane has no item in it.
 
 | # | Item | Scope | Needs |
 |---|---|---|---|
-| Q5 | **The state page** | `tools/state-page/build.js` writes `meta/STATE.md` from the checks, the sprint tables, the queue file and the notebook fingerprints; only its date-free parts are checked in; the dated view stays with the primer and the weekly review | Q1 |
+| Q5 | **The state page** | `tools/state-page/build.js` writes `meta/STATE.md` from the checks, the sprint tables, the queue file and the notebook fingerprints; only its date-free parts are checked in; the dated view stays with the primer and the weekly review. **Built 12-13, early and narrowed:** where to start, the queue's open steps and decisions, the pilot documents by state, the size budgets; the handoff's decisions moved into the queue and its list generated; no sprint status, notebooks or run record (the design's "Q5 as built") | Q1 |
 
 ### Sprint 11 (Mar 8–19)
 
@@ -131,9 +131,10 @@ this table the lane has no item in it.
 - The context notebook refreshes from standing Docs with nothing done by hand
   beyond the push (Q12), and the code notebook follows after Q2.
 - A change to one file is tested in seconds, and CI still runs everything.
-- The operator opens one page, `meta/STATE.md`, and one editor function,
-  `showOperatorQueue()`, to learn what is due; the handoff's waiting list is
-  generated from the same files and cannot disagree with them.
+- The operator opens one page, `meta/STATE.md`, for where the repo stands,
+  and the handoff's queue table (and the primer) for what is due. The
+  handoff's decisions list is written from the queue's `decide` rows, as the
+  page's is.
 - Every alert channel is proved by a message that is acknowledged each day.
 - The next course loads with a report that says what is missing before
   anything is written.

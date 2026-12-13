@@ -3,7 +3,11 @@
 // operator-queue — the operator's queue as data (QoL lane Q1). One table,
 // meta/OPERATOR_QUEUE.json, one row per step; this checks it and writes it
 // into the newest handoff, between the operator-queue BEGIN and END lines,
-// so the handoff's queue is never a second copy kept by hand. It also writes
+// so the handoff's queue is never a second copy kept by hand. Its open
+// `decide` rows also become the handoff's "Decisions waiting on the
+// operator" list, between the operator-queue-decisions lines; a row with
+// "hold": true (a paused decision with no date) goes on its On hold line,
+// not in the queue table or the primer. It also writes
 // the rows into kos-personal/38b_OperatorQueueData.gs for the daily primer
 // (38_OperatorQueue): Apps Script can't read the repo, so the queue travels as
 // generated code and reaches the primer with kos-personal's next push.
@@ -24,8 +28,11 @@ const QUEUE = path.join(ROOT, 'meta', 'OPERATOR_QUEUE.json');
 const DATA_FILE = path.join(ROOT, 'kos-personal', '38b_OperatorQueueData.gs');
 const BEGIN = '<!-- operator-queue BEGIN: written by node tools/operator-queue/build.js from meta/OPERATOR_QUEUE.json; edit the JSON, not this -->';
 const END = '<!-- operator-queue END -->';
+const DEC_BEGIN = '<!-- operator-queue-decisions BEGIN: written by node tools/operator-queue/build.js from the decide rows in meta/OPERATOR_QUEUE.json -->';
+const DEC_END = '<!-- operator-queue-decisions END -->';
 
 const FIELDS = ['id', 'title', 'project', 'file', 'function', 'due', 'after', 'kind', 'note', 'done'];
+const OPTIONAL = ['hold'];   // true: a paused decision with no date
 const KINDS = ['run', 'paste', 'decide', 'manual'];
 // A project with code maps to its gas-lint project; the rest are places
 // where a step happens with no function to check.
@@ -69,7 +76,9 @@ function validate(queue, opts) {
     const err = (msg) => errors.push(name + ': ' + msg);
     if (!row || typeof row !== 'object') return err('not an object');
     FIELDS.forEach((f) => { if (!(f in row)) err('missing field "' + f + '"'); });
-    Object.keys(row).forEach((f) => { if (FIELDS.indexOf(f) < 0) err('unknown field "' + f + '"'); });
+    Object.keys(row).forEach((f) => { if (FIELDS.indexOf(f) < 0 && OPTIONAL.indexOf(f) < 0) err('unknown field "' + f + '"'); });
+    if ('hold' in row && (row.hold !== true || row.kind !== 'decide')) err('hold is only "true", on a decide row');
+    if (row.hold && row.due) err('a row on hold has no due date');
     if (typeof row.id !== 'string' || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(row.id)) err('id must be lower-case words joined by hyphens');
     else if (ids.has(row.id)) err('id used twice');
     else ids.add(row.id);
@@ -111,9 +120,9 @@ function dayLabel(s) {
 const cell = (s) => String(s).replace(/\\/g, '\\\\').replace(/\|/g, '\\|').replace(/\n/g, ' ');
 
 // Open rows by due date (undated last), then by their order in the file;
-// done rows after, newest first.
+// rows on hold are left out.
 function sortedOpen(rows) {
-  return rows.map((r, i) => ({ r, i })).filter((x) => !x.r.done)
+  return rows.map((r, i) => ({ r, i })).filter((x) => !x.r.done && !x.r.hold)
     .sort((a, b) => {
       const da = a.r.due || '9999', db = b.r.due || '9999';
       return da < db ? -1 : da > db ? 1 : a.i - b.i;
@@ -128,8 +137,10 @@ function render(queue) {
   const open = sortedOpen(rows);
   const done = rows.filter((r) => r.done).sort((a, b) => (a.done < b.done ? 1 : a.done > b.done ? -1 : 0));
   const dated = open.filter((r) => r.due).length;
+  const held = rows.filter((r) => r.hold && !r.done).length;
   const lines = [BEGIN, ''];
   lines.push('Open: ' + open.length + ' (' + dated + ' dated, ' + (open.length - dated) + ' undated). Done: ' + done.length + '. ' +
+    (held ? 'On hold: ' + held + ' (under Decisions waiting). ' : '') +
     'Overdue and due today are in the daily primer, which knows the date.');
   lines.push('');
   lines.push('| Due | Step | Run | Where | After |');
@@ -151,11 +162,24 @@ function render(queue) {
   return lines.join('\n');
 }
 
+// The handoff's "Decisions waiting on the operator" list: each open decide
+// row with its note, then one On hold line.
+function renderDecisions(queue) {
+  const open = queue.rows.filter((r) => r.kind === 'decide' && !r.done);
+  const lines = [DEC_BEGIN, ''];
+  open.filter((r) => !r.hold).forEach((r) => lines.push('- **' + r.title + '**' + (r.note ? ' ' + r.note : '') + ' `' + r.id + '`'));
+  const held = open.filter((r) => r.hold);
+  if (held.length) lines.push('- On hold (no date; not a question for the week): ' + held.map((r) => r.title + ' `' + r.id + '`').join('; ') + '.');
+  if (!open.length) lines.push('- None.');
+  lines.push('', DEC_END);
+  return lines.join('\n');
+}
+
 // kos-personal/38b_OperatorQueueData.gs: the rows as one constant, for the
 // primer. Only the fields the primer reads; no date, so it is the same
 // whenever it is built.
 function renderData(queue) {
-  const rows = queue.rows.map((r) => ({ id: r.id, title: r.title, function: r.function, due: r.due, done: r.done }));
+  const rows = queue.rows.filter((r) => !r.hold).map((r) => ({ id: r.id, title: r.title, function: r.function, due: r.due, done: r.done }));
   return [
     '// ================================================================',
     '// 38b_OperatorQueueData.gs — KOS v8.0',
@@ -180,14 +204,15 @@ function newestHandoff(root) {
 }
 
 // The handoff's text with its block replaced, or an error when it lacks
-// exactly one BEGIN/END pair (putting the two lines in a new handoff is the
-// one manual step).
-function withBlock(text, block) {
-  const a = text.indexOf(BEGIN), b = text.indexOf(END);
-  if (a < 0 || b < a || text.indexOf(BEGIN, a + 1) >= 0 || text.indexOf(END, b + 1) >= 0) {
-    throw new Error('needs exactly one operator-queue BEGIN/END pair:\n' + BEGIN + '\n' + END);
+// exactly one BEGIN/END pair (putting the lines in a new handoff is the one
+// manual step). begin/end: the queue's pair by default.
+function withBlock(text, block, begin, end) {
+  const open = begin || BEGIN, close = end || END;
+  const a = text.indexOf(open), b = text.indexOf(close);
+  if (a < 0 || b < a || text.indexOf(open, a + 1) >= 0 || text.indexOf(close, b + 1) >= 0) {
+    throw new Error('needs exactly one pair of these lines:\n' + open + '\n' + close);
   }
-  return text.slice(0, a) + block + text.slice(b + END.length);
+  return text.slice(0, a) + block + text.slice(b + close.length);
 }
 
 function main(argv) {
@@ -203,7 +228,7 @@ function main(argv) {
   const targets = [];
   try {
     const text = fs.readFileSync(handoff, 'utf8');
-    targets.push({ file: handoff, text, next: withBlock(text, render(queue)) });
+    targets.push({ file: handoff, text, next: withBlock(withBlock(text, render(queue)), renderDecisions(queue), DEC_BEGIN, DEC_END) });
   } catch (e) {
     console.error(path.relative(ROOT, handoff) + ': ' + e.message);
     return 1;
@@ -227,4 +252,4 @@ function main(argv) {
 
 if (require.main === module) process.exit(main());
 
-module.exports = { validate, render, renderData, withBlock, DATA_FILE, newestHandoff, readQueue, isDate, sortedOpen, BEGIN, END, KINDS, QUEUE, main };
+module.exports = { validate, render, renderData, renderDecisions, withBlock, DATA_FILE, newestHandoff, readQueue, isDate, sortedOpen, BEGIN, END, DEC_BEGIN, DEC_END, KINDS, QUEUE, main };
