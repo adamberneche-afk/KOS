@@ -111,7 +111,7 @@ const OPERATOR_QUEUE_ROWS = [
     "title": "Flow 3's timing: where the warm-ups' time goes",
     "function": "reportWarmUpTiming",
     "due": "2026-12-15",
-    "done": null
+    "done": "2026-12-13"
   },
   {
     "id": "feedback-history-check",
@@ -132,7 +132,7 @@ const OPERATOR_QUEUE_ROWS = [
     "title": "Check the live data for what can't be true",
     "function": "checkDataAxioms",
     "due": "2026-12-15",
-    "done": null
+    "done": "2026-12-13"
   },
   {
     "id": "data-axioms-gate",
@@ -265,7 +265,7 @@ const OPERATOR_QUEUE_ROWS = [
     "title": "afterPush(): its first verdict after the push",
     "function": "afterPush",
     "due": "2026-12-15",
-    "done": null
+    "done": "2026-12-13"
   },
   {
     "id": "safety-record-check",
@@ -293,7 +293,7 @@ const OPERATOR_QUEUE_ROWS = [
     "title": "After a fresh Canvas export, read the roster's skipped and not-in-Canvas counts",
     "function": "previewRosterEnrollment",
     "due": null,
-    "done": null
+    "done": "2026-12-13"
   },
   {
     "id": "held-feedback-panel-check",
