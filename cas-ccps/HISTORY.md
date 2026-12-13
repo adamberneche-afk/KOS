@@ -3741,3 +3741,17 @@ review form's competency and lesson-unit dropdowns before step 6 imports
 the course data, so they get placeholders, and Re-Run Setup resumes past
 them. Whether that form is still used is left for step 4.
 
+## A lesson's length asks before it re-dates the course (2026-12-13)
+
+The curriculum planning audit's one high defect: with pacing on,
+`setLessonDays` (56) wrote the new length and re-dated the course without
+asking, against the file's rule that every writer asks first. After a day
+off had been added, one length change also moved the lessons before it
+(the audit's run P3: three lessons moved a day each; a start already
+past can move, and the due dates shown with it). It now does what `setCoursePacing`
+does: without `confirmed`, it previews the re-dating and, when any date
+would move, returns the confirm and writes nothing. The confirm lists every
+move, the edited lesson's own included, since that one moves only when the
+calendar changed, and says so when a lesson up to this one moves. The 📅
+Lessons panel (56b) asks with it and, when declined, puts the box back. A
+length that moves nothing, or a course without pacing, saves as before.

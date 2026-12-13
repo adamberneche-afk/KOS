@@ -24,7 +24,7 @@
  * lesson. Every writer asks first, with what moves.
  *
  *   setCoursePacing(code, start, confirmed)   turn pacing on, or re-date from a start
- *   setLessonDays(key, days)                  a lesson's length
+ *   setLessonDays(key, days, confirmed)       a lesson's length
  *   lessonPacing_(rows, isDay, opts)          the rule itself, no sheet (tested)
  *   pacingWhatIf_(rows, removedDays, isDay)   what a lost school day would move (tested)
  *
@@ -259,8 +259,14 @@ function setCoursePacing(code, start, confirmed) {
   });
 }
 
-/** Sets one lesson's length in school days (1–60, or "" for the default); the course re-dated when pacing is on. */
-function setLessonDays(lessonKey, days) {
+/**
+ * Sets one lesson's length in school days (1–60, or "" for the default); the
+ * course re-dated when pacing is on. When that would move any other lesson
+ * (a day off added since the dates were set moves earlier ones too), returns
+ * { success: false, confirm } saying what moves, and writes nothing until
+ * confirmed.
+ */
+function setLessonDays(lessonKey, days, confirmed) {
   const cfg = getConfig_();
   if (!_isAuthorizedTeacher_(cfg)) return { success: false, error: "Not authorized." };
   const key = String(lessonKey || "").trim();
@@ -272,14 +278,31 @@ function setLessonDays(lessonKey, days) {
     const col = _lpColumns_(sheet, true);
     let found = null;
     sheet.getRange(2, 1, sheet.getLastRow() - 1, col.width).getValues().forEach(function (r, i) {
-      if (String(r[col.key]).trim() === key) found = { row: i + 2, code: String(r[col.course]).trim() };
+      if (String(r[col.key]).trim() === key) found = { row: i + 2, key: key, code: String(r[col.course]).trim(), lesson: String(r[col.lesson] || key).trim() };
     });
     if (!found) return { success: false, error: "No lesson " + key + " in LessonSchedule." };
-    sheet.getRange(found.row, col.days + 1).setValue(n === "" ? "" : Number(n));
-    if (lpPacingOn_(sheet, found.code)) lpReflow_(sheet, found.code, {}, true);
+    const value = n === "" ? "" : Number(n);
+    const pacing = lpPacingOn_(sheet, found.code);
+    if (pacing && !confirmed) {
+      const moves = lpReflow_(sheet, found.code, { edit: { key: key, days: value } }, false);
+      if (moves.length) return { success: false, confirm: _lpDaysConfirm_(sheet, found, n, moves) };
+    }
+    sheet.getRange(found.row, col.days + 1).setValue(value);
+    if (pacing) lpReflow_(sheet, found.code, {}, true);
     else SpreadsheetApp.flush();
     return _tdLessonSchedule_(cfg, new Date());
   });
+}
+
+// The setLessonDays confirm: every date that moves, and, when a lesson up to
+// this one moves, that the calendar changed since those dates were set.
+function _lpDaysConfirm_(sheet, found, n, moves) {
+  const keys = _lpCourseRows_(sheet, _lpColumns_(sheet, false), found.code).map(function (r) { return r.key; });
+  const at = keys.indexOf(found.key);
+  const earlier = moves.some(function (m) { return keys.indexOf(m.key) <= at; });
+  return "Make " + found.lesson + " " + (n === "" ? "the default " + LP_DEFAULT_DAYS : n) + " school days? " +
+    lpMovesText_(moves, null).replace(/^\d+ other /, moves.length + " ") +
+    (earlier ? " Lessons up to this one move too: a day off was added or removed since their dates were set." : "");
 }
 
 /** Adds each lesson's days and source, and each course's pacing flag, to 07's schedule. */
