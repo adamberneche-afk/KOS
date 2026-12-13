@@ -163,6 +163,8 @@ test('each check runs its job when something waits', () => {
       e.t.fi.appendRow(fiRow(e.x, { file: 'f-1', config: 'C-1', status: 'READY', at: e.clock.ms - 13 * MIN, ref: 3 }))],
     ['harvestFlowInputResults', 'an EVALUATED FlowInput row', (e) =>
       e.t.fi.appendRow(fiRow(e.x, { file: 'f-1', config: 'C-1', status: 'EVALUATED', at: e.clock.ms - MIN }))],
+    ['harvestFlowInputResults', 'a held result the teacher RELEASED (39g)', (e) =>
+      e.t.fi.appendRow(fiRow(e.x, { file: 'f-1', config: 'C-1', status: 'RELEASED', at: e.clock.ms - MIN }))],
     ['backPropagateCompletions', 'a COMPLETE staging row whose queue row is STAGED', (e) =>
       e.t.queue.getRange(2, 6).setValue('STAGED')],
     ['backPropagateCompletions', 'a timed-out staging row whose queue row is STAGED', (e) => {
@@ -190,6 +192,10 @@ test('the checks stay quiet for what their job would not act on', () => {
   // A COMPLETE staging row whose queue row is already COMPLETE, and the
   // fixture's READY row, which is never re-armed.
   env.t.fi.appendRow(fiRow(env.x, { file: 'f-fx', config: 'C-FX', status: 'READY', at: env.clock.ms - 99 * MIN, ref: 'FIXTURE' }));
+  // The drift probe's and the consistency cases' rows, which the harvest
+  // leaves EVALUATED for 39b and 39e to read: nothing for it to do.
+  env.t.fi.appendRow(fiRow(env.x, { file: 'f-p', config: 'C-P', status: 'EVALUATED', at: env.clock.ms - 99 * MIN, ref: 'PROBE' }));
+  env.t.fi.appendRow(fiRow(env.x, { file: 'f-p1', config: 'C-P', status: 'EVALUATED', at: env.clock.ms - 99 * MIN, ref: 'PROBE-C1' }));
   assert.deepEqual(env.run().ran, []);
   // The turn-in switch off everywhere: Flow 6 has nothing to do whatever waits.
   const off = setup({ props: { TURN_IN_CODE_COURSES: 'off' } });

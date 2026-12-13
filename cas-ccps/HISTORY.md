@@ -3414,3 +3414,26 @@ Measures: Measures is one row per Flow 2 week and course, and a talk is
 counted twice (asked, then talked), often in different weeks. Counts only,
 in the teacher's Ledger; the administrator's view (6.3) is where small cells
 get suppressed.
+
+## Two counts that were wrong in the live logs (2026-12-13)
+
+The operator's 12-13 logs showed two numbers that the code, not the system,
+got wrong.
+
+- **Warm-up timing (41f) said Studio answered none of 271.** Studio
+  wraps QueueIDs in quotes or invisible characters, and 41f compared them
+  raw, so no answer matched its job. It now cleans both sides with
+  `flowKey_` (00c), reads only Flow 3 rows, and counts the jobs found
+  only inside one answer that lists several QueueIDs (`flowKeyList_`):
+  Flow 3 bound a Full list, which the harvest sets aside. When half the
+  jobs or more are like that, the reading says to set Studio's step to
+  Repeat for each. Rerun `reportWarmUpTiming()` after the push for the true counts.
+- **The harvest ran every minute with nothing to do.** Setup status
+  showed `harvestFlowInputResults` ran 251 times in a day with its check
+  finding work each time. Its gate (37, `flowInputHarvestHasWork_`)
+  counted any EVALUATED FlowInput row, and the drift probe's and the
+  consistency cases' rows stay EVALUATED on purpose, for 39b and 39e to
+  read. The gate now skips probe rows. It also counts RELEASED rows
+  (39g's "the next harvest delivers it"), which only ran before because
+  the probe rows kept the gate true. The Ledger's daily trigger time
+  was at 81% of its budget; this is the first cut.

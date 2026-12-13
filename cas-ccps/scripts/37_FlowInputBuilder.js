@@ -534,12 +534,12 @@ function flowInputBuildHasWork_(ctx) {
   });
 }
 
-// harvestFlowInputResults has work when a FlowInput row is EVALUATED. Reads
-// FlowInput's ReadyStatus column. No FlowInput tab: the job returns at once.
+// harvestFlowInputResults has work when a FlowInput row is EVALUATED or RELEASED (39g) and isn't a
+// probe row, which stays EVALUATED for 39b and 39e. No FlowInput tab: the job returns at once.
 function flowInputHarvestHasWork_(ctx) {
-  const status = ctx.rows("ledger", ctx.cfg().tabs.flowInput || TABS.flowInput, FI.READY_STATUS + 1, 1);
-  if (status === null) return false;
-  return status.some(function (r) { return String(r[0]).trim() === "EVALUATED"; });
+  const a = FI.STAGING_ROW_REF, rows = ctx.rows("ledger", ctx.cfg().tabs.flowInput || TABS.flowInput, a + 1, FI.READY_STATUS - a + 1);
+  if (rows === null) return false;
+  return rows.some(function (r) { return /^(EVALUATED|RELEASED)$/.test(String(r[FI.READY_STATUS - a]).trim()) && !_fiIsProbeRow_(new Array(a).concat(r)); });
 }
 
 // Hop 1: Ledger, matched on ConfigID + FileID together — same fix

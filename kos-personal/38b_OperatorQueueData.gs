@@ -62,14 +62,14 @@ const OPERATOR_QUEUE_ROWS = [
     "title": "Flow 2's consistency report",
     "function": "reportFlow2Consistency",
     "due": "2026-12-14",
-    "done": null
+    "done": "2026-12-13"
   },
   {
     "id": "setup-status",
     "title": "The setup status after a school day",
     "function": "showSetupStatus",
     "due": "2026-12-15",
-    "done": null
+    "done": "2026-12-13"
   },
   {
     "id": "warmup-timing",
