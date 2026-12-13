@@ -49,7 +49,7 @@ push folder. A new scope means every user of that project approves again after t
 ### `central-ledger`
 
 - Time zone: America/New_York; runtime: V8
-- OAuth scopes: `spreadsheets`, `drive`, `documents`, `forms`, `presentations`, `script.send_mail`, `userinfo.email`, `script.scriptapp`, `script.external_request`
+- OAuth scopes: `spreadsheets`, `drive`, `documents`, `forms`, `presentations`, `script.send_mail`, `userinfo.email`, `script.scriptapp`, `script.external_request`, `script.container.ui`
 - Advanced services: `Drive` (drive v3)
 - Libraries: none
 - Web app: no
@@ -105,7 +105,7 @@ push folder. A new scope means every user of that project approves again after t
 ### `unified-manual`
 
 - Time zone: America/New_York; runtime: V8
-- OAuth scopes: `drive`, `spreadsheets`, `documents`, `forms`, `userinfo.email`, `script.external_request`, `script.scriptapp`
+- OAuth scopes: `drive`, `spreadsheets`, `documents`, `forms`, `userinfo.email`, `script.external_request`, `script.scriptapp`, `script.container.ui`
 - Advanced services: none
 - Library: `CentralLedger`, version 3, development mode off. Its library ID is pinned in the manifest to one install's project (not printed here).
 - Web app: no

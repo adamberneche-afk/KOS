@@ -51,7 +51,7 @@ const snapshot = (ss) => JSON.stringify(ss.getSheets().map((s) => [s.getName(),
 test('each broken row is named by tab and row, the hard ones marked, and nothing is written', () => {
   const env = setup();
   const before = snapshot(env.ss);
-  const r = env.exported.dataAxiomsReport_(env.ss, env.values);
+  const r = env.exported.dataAxiomsReport_(env.ss, env.values, '2026-12-01');
   assert.equal(snapshot(env.ss), before, 'read-only: no cell or tab changed');
   const by = Object.fromEntries(r.axioms.map((a) => [a.id, a]));
   const list = (id, k) => by[id][k].map((v) => (v.hard ? 'HARD ' : '') + v.where + ': ' + v.why);
@@ -83,6 +83,22 @@ test('each broken row is named by tab and row, the hard ones marked, and nothing
   assert.equal(r.warnings, 2);
   assert.equal(env.exported.dataAxiomsLine_(r),
     'Data axioms: 1 ok, 12 violation(s) (R1×5, R2×2, R3×3, R4×2), 3 of them hard; 2 warning(s). checkDataAxioms() names them.');
+});
+
+test('R1 skips a lesson that started before today, which can no longer be moved', () => {
+  const env = setup();
+  const r = env.exported.dataAxiomsReport_(env.ss, env.values, '2026-12-17');
+  const r1 = r.axioms.find((a) => a.id === 'R1');
+  // Rows 3 and 5 (12-16) both started: their clash is no longer named.
+  assert.deepEqual(r1.violations.map((v) => (v.hard ? 'HARD ' : '') + v.where + ': ' + v.why), [
+    "LessonSchedule row 4: a start date that can't be read",
+    'HARD LessonSchedule row 6: starts on a Saturday (2026-12-19)',
+    'HARD LessonSchedule row 7: starts on a day off (2026-12-21)',
+    'HARD LessonSchedule row 6: due 2026-12-18, before it starts (2026-12-19)',
+  ]);
+  // Every start in the past: nothing left to flag but the unreadable one.
+  const later = env.exported.dataAxiomsReport_(env.ss, env.values, '2027-01-04').axioms.find((a) => a.id === 'R1');
+  assert.deepEqual(later.violations.map((v) => v.where), ['LessonSchedule row 4']);
 });
 
 test('clean data: every axiom ok', () => {

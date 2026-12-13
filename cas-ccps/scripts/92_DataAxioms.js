@@ -13,6 +13,7 @@
 //   R1 LessonSchedule: each start date reads, a course's starts differ, each
 //      start is a school day, and each lesson's due day is not before its
 //      start. Hard: a start on a day without school, a due day before the start.
+//      A lesson that started before today is not checked: it can't be moved.
 //   R2 NoSchoolDays and SCHOOL_DAYS_OFF: each date reads. A weekend entry
 //      changes nothing and is a warning.
 //   R3 SCHEDULE_DAYS: each entry is "yyyy-MM-dd=NAME", a known schedule, on a
@@ -41,9 +42,10 @@ const DA_DOW = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday"
 
 // { axioms: [{ id, title, violations: [{ where, why, hard }], warnings: [...] }],
 //   violations, hard, warnings }. values: the resolved config values (tests
-// pass them); left out, they are read.
-function dataAxiomsReport_(ss, values) {
+// pass them); left out, they are read. today: yyyy-MM-dd (tests pass it).
+function dataAxiomsReport_(ss, values, today) {
   if (!values) values = _resolveConfigValues_().values || {};
+  if (!today) today = localYmd_(new Date());
   const profile = schoolProfile_(values);
   const by = {};
   const axioms = DA_AXIOMS.map(function (a) {
@@ -80,7 +82,7 @@ function dataAxiomsReport_(ss, values) {
     return "a day off";
   };
 
-  _daLessonStarts_(ss, isDay, notADay, bad.bind(null, "R1"));
+  _daLessonStarts_(ss, isDay, notADay, bad.bind(null, "R1"), today);
 
   // R3: the called days and the early releases.
   const minutes = profile.bell.classMinutes;
@@ -122,8 +124,9 @@ function dataAxiomsReport_(ss, values) {
 }
 
 // R1 over the LessonSchedule tab as typed: 00's lessonScheduleRows_ skips a
-// row whose date doesn't read, so the tab is read here directly.
-function _daLessonStarts_(ss, isDay, notADay, bad) {
+// row whose date doesn't read, so the tab is read here directly. A row that
+// started before today is kept as a neighbour for the due days but not flagged.
+function _daLessonStarts_(ss, isDay, notADay, bad, today) {
   const sheet = ss.getSheetByName(TABS.lessonSchedule);
   if (!sheet || sheet.getLastRow() < 2) return;
   const byCourse = {};
@@ -135,17 +138,19 @@ function _daLessonStarts_(ss, isDay, notADay, bad) {
     const where = TABS.lessonSchedule + " row " + (i + 2);
     const start = _schoolDateCell_(r[3]);
     if (!start) { bad(where, "a start date that can't be read"); return; }
-    if (!isDay(start)) bad(where, "starts on " + notADay(start) + " (" + start + ")", true);
-    (byCourse[code] = byCourse[code] || []).push({ key: key, start: start, where: where });
+    const past = start < today;
+    if (!past && !isDay(start)) bad(where, "starts on " + notADay(start) + " (" + start + ")", true);
+    (byCourse[code] = byCourse[code] || []).push({ key: key, start: start, where: where, past: past });
   });
   Object.keys(byCourse).forEach(function (code) {
     const rows = byCourse[code];
     const seen = {};
     rows.forEach(function (x) {
-      if (seen[x.start]) bad(x.where, "starts the same day as " + seen[x.start] + " (" + x.start + ")");
+      if (seen[x.start]) { if (!x.past) bad(x.where, "starts the same day as " + seen[x.start] + " (" + x.start + ")"); }
       else seen[x.start] = x.where;
     });
     rows.forEach(function (x) {
+      if (x.past) return;
       const due = lessonDueDay_(rows, x, isDay);
       if (due && due < x.start) bad(x.where, "due " + due + ", before it starts (" + x.start + ")", true);
     });

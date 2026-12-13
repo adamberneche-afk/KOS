@@ -3692,3 +3692,18 @@ form-submit handler. Live: delete the `dispatchFormSubmit` trigger on the
 Central Ledger, and the Student Registration forms (and any response tab
 they wrote) if they exist.
 
+## Fixes from the 12-13 runs (2026-12-13)
+
+Three things the operator's first runs after the 12-13 push showed.
+`showGuardrails` (and every Admin Controls dialog) failed: the Central
+Ledger's and Unified Manual's manifests listed their scopes explicitly and
+none was `script.container.ui`, which `showModalDialog` needs; both now
+carry it (the deploy report's scope lists and the setup reference follow).
+The master student template, also a `getUi()` caller, was left alone: each
+student's doc would have to be re-authorised. `previewRosterEnrollment`
+counted 6 students in no Canvas export but, by design, logs no accounts;
+the Unenroll dialog now asks for the course first and lists them there
+(`rosterLeftAccounts_`), since a dialog isn't pasted into sessions.
+`checkDataAxioms` reported 15 R1 violations, all on lessons already
+started; R1 now checks only lessons starting today or later, keeping the
+earlier ones as neighbours for the due days.

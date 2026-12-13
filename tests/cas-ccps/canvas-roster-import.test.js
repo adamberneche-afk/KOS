@@ -25,7 +25,8 @@ const FILES = ['00_SharedConfig.js', '00c_CentralLedgerShared.js', '00d_TeacherD
   '03_QueueBridge.js', '51_CourseYearBuilder.js', '52_CanvasRosterImport.js', '54_StudentAssignments.js', '55_LessonSchedule.js',
   '55b_LessonAssignmentData.js', '52c_Unenrolled.js', '68_LessonParts.js', '63_DocHeader.js'].map(S);
 const EXPOSE = ['previewRosterEnrollment', 'applyRosterEnrollment', 'prepareRosterSections', '_criParseGradebook_',
-  'repairRosterDuplicates_', 'enrollCanvasRoster_', 'enrollLateJoiner_', 'setStudentUnenrolled_'];
+  'repairRosterDuplicates_', 'enrollCanvasRoster_', 'enrollLateJoiner_', 'setStudentUnenrolled_', 'rosterLeftAccounts_',
+  'unenrollStudentFromCourse'];
 const TEACHER = 'owner.teacher@ccpsnet.net';
 
 function csvFile(id, name, csv, minute) {
@@ -616,6 +617,32 @@ test('"no longer in Canvas" counts this course\'s students only, and not those a
   exported.setStudentUnenrolled_('1000002', '8175', true, true);
   const r = exported.enrollCanvasRoster_({ apply: false, assignmentConfigId: 'CFG-1', quiet: true });
   assert.deepEqual(r.notInCanvas, ['7654321@ccpsnet.net']);
+});
+
+// The preview's log only counts who has left (it is pasted into sessions);
+// the Unenroll dialog names them, so the accounts stay in Google.
+test('who has left, by course, is named in the Unenroll dialog: the course is asked first', () => {
+  const MGT = '8177 Sports Entertainment and Event Management';
+  const { exported, sandbox } = setup({ sectionMap: MAPPED, ledgerRows: [
+    courseRow('7654321@ccpsnet.net', 'VDOE-L', MKT, 'ACTIVE'), courseRow('1000001@ccpsnet.net', 'VDOE-M', MGT, 'ACTIVE'),
+    courseRow('1000002@ccpsnet.net', 'VDOE-U', MKT, 'ACTIVE'), courseRow('1000003@ccpsnet.net', 'VDOE-A', MKT, 'ARCHIVED'),
+    courseRow('1234567@ccpsnet.net', 'VDOE-R', MKT, 'ACTIVE')] });
+  exported.setStudentUnenrolled_('1000002', '8175', true, true);
+  assert.deepEqual(exported.rosterLeftAccounts_('8175'), { course: '8175', exports: 1, accounts: ['7654321@ccpsnet.net'] },
+    'still in an export, archived or already unenrolled: not listed');
+  assert.deepEqual(exported.rosterLeftAccounts_('8177').accounts, ['1000001@ccpsnet.net']);
+  assert.equal(exported.rosterLeftAccounts_('').course, '');
+
+  const ui = sandbox.SpreadsheetApp.getUi();
+  const asked = [];
+  const answers = ['8175', '7654321'];
+  ui.prompt = (title, q) => { asked.push(q); return { getSelectedButton: () => ui.Button.OK, getResponseText: () => answers.shift() }; };
+  const alert = ui.alert.bind(ui);
+  ui.alert = (t, m, b) => { alert(t, m, b); return b === ui.ButtonSet.YES_NO ? ui.Button.YES : ui.Button.OK; };
+  exported.unenrollStudentFromCourse();
+  assert.match(asked[0], /^The course/);
+  assert.match(asked[1], /^In no Canvas export for 8175 \(1\): 7654321@ccpsnet\.net\n\nThe student's school Google account/);
+  assert.match(ui._calls[ui._calls.length - 1].message, /^Unenrolled 7654321@ccpsnet\.net from 8175/);
 });
 
 // X1 audit defect 3: a lesson in parts is typed by its own key; Part 1 is
