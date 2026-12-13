@@ -5,8 +5,8 @@
  * PURPOSE: Enrolls a class roster from Canvas gradebook exports.
  * ================================================================
  *
- * Enrolls a class roster from Canvas gradebook exports, so students don't
- * each have to submit the intake form before warm-ups and dashboards see
+ * Enrolls a class roster from Canvas gradebook exports: the way students
+ * get a Ledger row, which warm-ups and dashboards need before they see
  * them.
  *
  *   1. In each Canvas course: Grades → Export → Export Entire Gradebook.
@@ -40,8 +40,8 @@
  * (seedPeriodOverrides() below). A student who already has a Ledger row for
  * this assignment is skipped.
  *
- * Each student is set up by intakeStudent_() (02), the same function the
- * intake form uses: their own copy of the master template for that LIVE
+ * Each student is set up by intakeStudent_() (02): their own copy of the
+ * master template for that LIVE
  * assignment, shared with them and the assigning teacher, and a Ledger row
  * for the period and current term. A re-run after a new export only adds new
  * students. Students who left the Canvas course are counted, never removed:

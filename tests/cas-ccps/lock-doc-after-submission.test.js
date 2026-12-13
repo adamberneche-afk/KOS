@@ -37,36 +37,26 @@ test('_lockDocAfterSubmission_: an unopenable file is reported, never thrown', (
   assert.equal(res.failed.length, 1);
 });
 
-// P0-04: the Turn-In Form is retired. _lockSubmittedDoc_() and the handler
-// that called it are gone from 04; the helper above stays for 25's warm-ups.
-// A Form 2 submission reaching the dispatcher must change nothing.
-test('dispatchFormSubmit: a Turn-In Form submission is ignored by the only handler left', () => {
+// P0-04 retired the Turn-In Form; the intake form followed on 2026-12-13
+// (no one used it; the Canvas roster import enrolls students). The Ledger
+// project keeps no form-submit handler: _lockDocAfterSubmission_ above stays
+// for 25's warm-ups.
+test('the central-ledger project has no form-submit handler left', () => {
   // The whole central-ledger project, as GAS loads it.
   const files = require('../../tools/gas-lint/project-map.json')['cas-ccps:central-ledger'].files
     .map((f) => path.join(__dirname, '..', '..', f));
-  const { exported, sandbox } = loadGasFiles(files, ['dispatchFormSubmit']);
-  assert.equal(typeof sandbox.onTurnInSubmit, 'undefined', 'the turn-in handler is gone');
-  const ss = sandbox.SpreadsheetApp.create('Central Ledger');
-  sandbox.SpreadsheetApp._registry.set(ss.getId(), ss);
-  sandbox.PropertiesService.getScriptProperties().setProperty('CENTRAL_LEDGER_SS_ID', ss.getId());
-  const ledger = ss.insertSheet('Ledger');
-  ledger.appendRow(['h']);
-  const logs = [];
-  sandbox.Logger.log = (m) => logs.push(String(m));
-  const fileId = 'abcdefghijklmnopqrstuvwxyz0123';
-  exported.dispatchFormSubmit({ namedValues: {
-    'Your Google Account': ['1234567@ccpsnet.net'],
-    'Assignment Document Link': ['https://docs.google.com/document/d/' + fileId + '/edit'],
-  } });
-  assert.equal(ledger.getLastRow(), 1, 'nothing is written to the Ledger');
-  assert.ok(!logs.some((l) => /handler error/.test(l)), logs.join('\n'));
+  const { sandbox } = loadGasFiles(files, []);
+  ['onTurnInSubmit', 'dispatchFormSubmit', 'onFormSubmit_Intake', 'installFormSubmitTrigger']
+    .forEach((fn) => assert.equal(typeof sandbox[fn], 'undefined', fn + ' is gone'));
 });
 
-test('the setup wizard no longer creates or advertises a Turn-In Form', () => {
+test('the setup wizard no longer creates or advertises a Turn-In Form or a Student Registration form', () => {
   const src = require('fs').readFileSync(S('16_UnifiedManualSetup.js'), 'utf8');
   assert.doesNotMatch(src, /Assignment Turn-In"/, 'no form is created');
   assert.doesNotMatch(src, /TURNIN_FORM_URL\s*:|turninFormUrl\s*:|Turn-In Form",|Turn-In Form:\\n/,
     'no property, summary link or alert line points at one');
+  assert.doesNotMatch(src, /Student Registration|INTAKE_FORM_URL|intakeForm|openIntakeForm/,
+    'no intake form, property, menu item or summary line');
 });
 
 test('shared config no longer carries Turn-In Form fields', () => {

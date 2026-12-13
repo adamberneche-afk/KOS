@@ -41,8 +41,7 @@ function load() {
 // sensor3_externalTelemetry and onGovernanceEdit call
 // ScriptApp.newTrigger(...).forSpreadsheet(...).onChange()/.onEdit().
 // Until 2026-11-08 the sandbox's trigger builder lacked those methods, so
-// these two were left out here; it has them now (added with 18's
-// installFormSubmitTrigger), and load() sets INDEX_ID, so every handler is
+// these two were left out here; it has them now, and load() sets INDEX_ID, so every handler is
 // exercised.
 const SANDBOX_UNSUPPORTED = [];
 

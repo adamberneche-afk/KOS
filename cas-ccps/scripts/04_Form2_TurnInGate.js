@@ -9,8 +9,8 @@
 // checks were weak: it trusted a "[SYSTEM: APPROVED]" stamp anywhere in a
 // student-editable doc, matched an account the student typed, and its
 // revision-timing "forensic" check passed on any two quick autosaves and
-// passed outright when the Drive API failed. 18_FormSubmitDispatcher.js no
-// longer calls it, and the handler, its rejection/notification helpers and
+// passed outright when the Drive API failed. Nothing calls it, and the
+// handler, its rejection/notification helpers and
 // runForensicCheck_() are gone (cas-ccps/HISTORY.md, P0-04).
 //
 // What stays here are three helpers other files call: scanCompliance_ (37b,

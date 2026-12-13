@@ -37,7 +37,7 @@
 // TEACHER PROPERTIES (written automatically by Setup Script 16 — UnifiedManualSetup):
 //   TEACHER_NAME, TEACHER_EMAIL, TEACHER_SUBJECT
 //   TEACHER_MATRIX_SS_ID, TEACHER_FOLDER_ID
-//   RUBRIC_FORM_URL, INTAKE_FORM_URL, CONFIRM_REVIEW_FORM_URL
+//   RUBRIC_FORM_URL, CONFIRM_REVIEW_FORM_URL
 //   CONFIRM_REVIEW_FORM_ID, RUBRIC_QUEUE_TAB
 //   CONFIRM_ENTRY_DRAFT_ID ... CONFIRM_ENTRY_DOD
 
@@ -185,7 +185,6 @@ function getConfig_() {
     rubricFormUrl:        p.RUBRIC_FORM_URL           || "",
     confirmFormId:        p.CONFIRM_REVIEW_FORM_ID   || "",
     confirmFormUrl:       p.CONFIRM_REVIEW_FORM_URL  || "",
-    intakeFormUrl:        p.INTAKE_FORM_URL           || "",
 
     // ── Confirmation form entry IDs (for pre-fill URLs) ──
     confirmEntryDraftId:  p.CONFIRM_ENTRY_DRAFT_ID   || "",

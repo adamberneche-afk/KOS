@@ -117,7 +117,7 @@ const TRIGGER_CALL_RE = /ScriptApp\.newTrigger\(\s*(?:(['"])([^'"]+)\1|([A-Za-z_
 // the dead-ends audit's item 3, which found 12 registrations this tool
 // couldn't see):
 //   - a name bound to a literal: `const WD_TRIGGER_FN = 'runQueueWatchdog'`,
-//     or `const fn = "dispatchFormSubmit"` in the installing function: looked
+//     or `const fn = "<name>"` in the installing function: looked
 //     up in the same file, then in the project's other files;
 //   - a handler table: `ScriptApp.newTrigger(h.fn)` over a literal array of
 //     `{ fn: "name", … }` (and lcInstallJob_(fn), which installs only an

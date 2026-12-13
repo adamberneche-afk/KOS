@@ -7,7 +7,7 @@
   },
   "over": {
     "cas-ccps/scripts/00_SharedConfig.js": {
-      "lines": 2862,
+      "lines": 2861,
       "why": "Loaded by every CAS project: getConfig_, TABS, each tab's columns and the shared helpers; one-project code moved out in audit 4.6."
     },
     "cas-ccps/scripts/07_TeacherDashboard.js": {
@@ -35,7 +35,7 @@
       "why": "FLOW_2_SYSTEM_PROMPT: a prompt's length is its content, and 15b is its one source (structure audit 3.12)."
     },
     "cas-ccps/scripts/16_UnifiedManualSetup.js": {
-      "lines": 1738,
+      "lines": 1693,
       "why": "Over budget when the budget began (2026-11-21). It may not grow; split it when it is next reworked."
     },
     "cas-ccps/scripts/37_FlowInputBuilder.js": {

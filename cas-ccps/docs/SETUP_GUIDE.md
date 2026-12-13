@@ -257,9 +257,7 @@ All in the Central Ledger's editor (reference §4 lists every trigger and
 the function that installs it):
 
 1. `installIntakeTriggers()`: the three intake jobs (`bridgeQueue`,
-   `runStagingTurnstile`, `backPropagateCompletions`). If students will use
-   the intake form, also `installFormSubmitTrigger()` (`dispatchFormSubmit`
-   on form submit). Both are safe to run again.
+   `runStagingTurnstile`, `backPropagateCompletions`). Safe to run again.
 2. `installFlowInputTriggers()`, `installWarmUpFlowTriggers()`,
    `installQueueWatchdogTrigger()`, `installRegistrationTrigger()`.
 3. `previewLedgerCycle()`, then `installLedgerCycle()`: one
@@ -390,12 +388,12 @@ no PROBLEM rows. `showSetupStatus()`: the `[9]` lines are OK.
 Use a test student account in the student domain (from district IT), never
 a real student, and never Canvas's own "Test Student" (the roster import
 skips it). The account must be a student ID (seven digits) at the student
-domain: CAS refuses any other account, in the intake form and the roster.
+domain: CAS refuses any other account.
 And it must be enrolled in one Canvas section of the course as a real
 student, or it won't be in the gradebook export the roster reads.
 
-1. Put the account in a Canvas section's export (or submit the intake form
-   as it), and enroll it as in step 9.
+1. Put the account in a Canvas section's export, and enroll it as in
+   step 9.
 2. Signed in as the test student: open the Student Dashboard, open the
    assignment's doc, write an answer, **Submit for feedback**.
 3. Within a few minutes the doc's header line changes from "submitted …,
@@ -427,7 +425,7 @@ answered row; `showSetupStatus()`: the `[10]` lines are OK.
    only the second has been run, and its Ledger-tab workaround was a
    throwaway function.
 3. ~~**Three intake jobs without an installer**~~ **Closed 2026-11-08:**
-   `installIntakeTriggers()` and `installFormSubmitTrigger()` (step 7).
+   `installIntakeTriggers()` (step 7).
 4. **The Canvas cartridges** carry the operator's Student Dashboard URL
    (`cas-ccps/data/deployment-urls.json`, step 5).
 5. **The courses** (registry, pacing guide, rubrics, lessons, cartridges)

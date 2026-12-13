@@ -255,11 +255,11 @@ Where this page describes the doc menu, feedback at the top or end of the doc, S
       </div>
       <div>
         <p style="font-size:13px;margin-bottom:8px">The operational hub. All queues and pipeline tabs live here. All GAS orchestration runs in this project.</p>
-        <p style="font-size:12px;color:var(--text-dim)">Script 18 dispatches form submissions. Script 02 handles intake. Script 03 bridges queues. Script 06 is the turnstile. Script 10 provides admin controls.</p>
+        <p style="font-size:12px;color:var(--text-dim)">Script 02 makes each student's workspace. Script 03 bridges queues. Script 06 is the turnstile. Script 10 provides admin controls.</p>
       </div>
       <div class="project-triggers">
-        <strong>4 Triggers</strong>
-        dispatchFormSubmit<br>bridgeQueue (1 min)<br>backPropagateCompletions (2 min)<br>runStagingTurnstile (1 min)
+        <strong>3 Triggers</strong>
+        bridgeQueue (1 min)<br>backPropagateCompletions (2 min)<br>runStagingTurnstile (1 min)
       </div>
     </div>
 
@@ -439,7 +439,7 @@ Where this page describes the doc menu, feedback at the top or end of the doc, S
       <div class="col-row" style="font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text-dim)"><span></span><span>File</span><span>Project</span><span>Purpose</span></div>
       <div class="col-row"><span class="col-idx">00</span><span class="col-name">SharedConfig</span><span class="col-type" style="color:var(--text-dim)">All projects</span><span class="col-desc">getConfig_() — central config reader</span></div>
       <div class="col-row"><span class="col-idx">01</span><span class="col-name">StudentDoc</span><span class="col-type">Student Template</span><span class="col-desc">Student toolbar, evaluation submission, status check, readSystemIds()</span></div>
-      <div class="col-row"><span class="col-idx">02</span><span class="col-name">Form1Intake</span><span class="col-type">Central Ledger</span><span class="col-desc">onFormSubmit_Intake() — student registration, doc creation, prompt injection</span></div>
+      <div class="col-row"><span class="col-idx">02</span><span class="col-name">Form1Intake</span><span class="col-type">Central Ledger</span><span class="col-desc">intakeStudent_() — a student's doc made from the template, prompt injected, shared (called by the roster import and the rollout)</span></div>
       <div class="col-row"><span class="col-idx">03</span><span class="col-name">QueueBridge</span><span class="col-type">Central Ledger</span><span class="col-desc">bridgeQueue(), backPropagateCompletions(), post-processing, deduplication</span></div>
       <div class="col-row"><span class="col-idx">04</span><span class="col-name">TurnInGate</span><span class="col-type">Central Ledger</span><span class="col-desc">Shared helpers only (findLedgerRow_, scanCompliance_, extractSuggestedScore_, …); the turn-in handler was retired 2026-10-10</span></div>
       <div class="col-row"><span class="col-idx">05</span><span class="col-name">TeacherIntake</span><span class="col-type">Rubric Sheet</span><span class="col-desc">onTeacherRubricSubmit() — rubric validation, RubricQueue write, self-register trigger</span></div>
@@ -452,7 +452,6 @@ Where this page describes the doc menu, feedback at the top or end of the doc, S
       <div class="col-row"><span class="col-idx">15</span><span class="col-name">StudioPrompts</span><span class="col-type">Reference</span><span class="col-desc">Prompts and Studio Flow config reference — not deployed</span></div>
       <div class="col-row"><span class="col-idx">16</span><span class="col-name">UnifiedManualSetup</span><span class="col-type">Admin Manual</span><span class="col-desc">Admin + teacher setup wizard, role detection, menu management</span></div>
       <div class="col-row"><span class="col-idx">17</span><span class="col-name">MasterStudentTemplate</span><span class="col-type">Student Template</span><span class="col-desc">Architecture documentation stub — no operational functions</span></div>
-      <div class="col-row"><span class="col-idx">18</span><span class="col-name">FormSubmitDispatcher</span><span class="col-type">Central Ledger</span><span class="col-desc">dispatchFormSubmit() — routes to Script 02 (intake only since 2026-10-10), avoids reserved trigger name</span></div>
       <div class="col-row"><span class="col-idx">19</span><span class="col-name">ClonedSheetConfig</span><span class="col-type">Both master sheets</span><span class="col-desc">getSheetConfig_(), writeConfigTab_() — _CONFIG tab system for cloned projects</span></div>
       <div class="col-row"><span class="col-idx">20</span><span class="col-name">SetupCheckpoint</span><span class="col-type">Admin Manual</span><span class="col-desc">resumeOrCreate_(), checkpoint_() — transaction-safe setup state</span></div>
       <div class="col-row"><span class="col-idx">21</span><span class="col-name">AutoInstaller</span><span class="col-type">Admin Manual</span><span class="col-desc">runAutoInstaller() — Apps Script API installer, registry sheet reader, web app deployer</span></div>
@@ -553,7 +552,7 @@ Where this page describes the doc menu, feedback at the top or end of the doc, S
         <td><span class="status-chip chip-amber">Script 02 fails mid-registration</span></td>
         <td>Student has no document · no Ledger row (or partial)</td>
         <td>Teacher checks dashboard — student missing</td>
-        <td>Re-submit registration form — idempotent for most failures</td>
+        <td>Run the roster enrollment again — it skips students already enrolled</td>
       </tr>
       <tr>
         <td><span class="status-chip chip-amber">_CONFIG tab missing on cloned sheet</span></td>

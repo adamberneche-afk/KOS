@@ -4,7 +4,7 @@ Moved from `cas-ccps/README.md` on 2026-11-21 (meta/AUDIT_STRUCTURE_2026-11-20.m
 4.2); the README's "Features" table links every file in this folder.
 
 Warm-ups, profiles and dashboards only see a student with a Ledger row, and
-the only way in used to be the intake form. `52_CanvasRosterImport.js`
+this is how a student gets one. `52_CanvasRosterImport.js`
 (Central Ledger) enrolls a whole roster from Canvas gradebook exports:
 
 1. In each Canvas course, Grades → Export → Export Entire Gradebook, and
@@ -28,7 +28,7 @@ the only way in used to be the intake form. `52_CanvasRosterImport.js`
    code ending `-P01]` fills in period 1 for you; check it and correct it
    in the tab if it's wrong.
 3. `applyRosterEnrollment()` enrolls each student through
-   `intakeStudent_()` (02), the same function the intake form uses: their
+   `intakeStudent_()` (02): their
    doc for that assignment, shared with them and you, and a Ledger row.
 
 It reads only Student, SIS Login ID and Section, and refuses any login that
