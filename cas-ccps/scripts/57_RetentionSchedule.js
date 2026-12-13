@@ -56,7 +56,7 @@
 // both after 14 days), the Family Mail Sentinel tabs (60's own rules, FERPA_DATA_MAP),
 // PeriodOverride (52: no date column; cleared when the school year ends),
 // and tabs with no student data (RubricQueue, LessonContext, AlignmentLog,
-// LessonDrafts, and 69's Measures and 69b's FlowMeasures: counts only,
+// LessonDrafts, and 69's Measures, 69b's FlowMeasures and 91f's TalkMeasures: counts only,
 // rewritten whole on every run).
 // =============================================================================
 

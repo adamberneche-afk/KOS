@@ -138,7 +138,8 @@
       "cas-ccps/scripts/88c_ConfigFingerprints.js",
       "cas-ccps/scripts/88d_ScriptPropertyReview.js",
       "cas-ccps/scripts/89_CommentHistoryCheck.js",
-      "cas-ccps/scripts/91_TalkRequests.js"
+      "cas-ccps/scripts/91_TalkRequests.js",
+      "cas-ccps/scripts/91f_TalkMeasures.js"
     ],
     "html": ["cas-ccps/scripts/10c_RoutineChecksSidebar.html"
     ]

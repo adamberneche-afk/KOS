@@ -44,7 +44,7 @@ function _wtMedian_(xs) {
 }
 
 // { jobs, sent: { dayBefore, morning, late }, answered: { early, late },
-//   never, waitMedianMin, anchors: { retries, morning, other }, lines }
+//   listed (only in a several-job answer), never, waitMedianMin, anchors: { retries, morning, other }, lines }
 function warmUpTiming_(ss, now, days) {
   const since = now.getTime() - days * 86400000;
   const tz = Session.getScriptTimeZone();
@@ -53,7 +53,7 @@ function warmUpTiming_(ss, now, days) {
   if (inTab && inTab.getLastRow() > 1) {
     const col = function (h) { return WFB_FLOW3_HEADERS.indexOf(h); };
     inTab.getRange(2, 1, inTab.getLastRow() - 1, WFB_FLOW3_HEADERS.length).getValues().forEach(function (r) {
-      const id = String(r[col("QueueID")] || "").trim();
+      const id = flowKey_(r[col("QueueID")]);
       const at = sheetTimestampMs_(r[col("Timestamp")]);
       if (!id || isNaN(at) || at < since || id.indexOf(WFB_CANARY_PREFIX) === 0) return;
       if (/\.invalid$/i.test(String(r[col("StudentGoogleID")] || "").trim())) return;
@@ -66,10 +66,22 @@ function warmUpTiming_(ss, now, days) {
   const retTab = ss.getSheetByName(TABS.warmUpFlowReturn);
   if (retTab && retTab.getLastRow() > 1) {
     retTab.getRange(2, 1, retTab.getLastRow() - 1, WFB_RETURN_HEADERS.length).getValues().forEach(function (r) {
-      if (String(r[WFB_RET.FLOW] || "").trim() !== "3") return;
-      const j = jobs[String(r[WFB_RET.QUEUE_ID] || "").trim()];
+      // Read as the harvest reads it (41): Studio's QueueID cleaned by
+      // flowKey_, since Studio adds quotes around it; a list of QueueIDs is
+      // one answer for several warm-ups, which the harvest sets aside.
+      if (Number(r[WFB_RET.FLOW] || 0) !== 3) return;
       const at = sheetTimestampMs_(r[WFB_RET.TIMESTAMP]);
-      if (!j || isNaN(at)) return;
+      if (isNaN(at)) return;
+      const many = flowKeyList_(r[WFB_RET.QUEUE_ID]);
+      if (many.length) {
+        many.forEach(function (k) {
+          const lj = jobs[flowKey_(k)];
+          if (lj && (lj.listed === undefined || at < lj.listed)) lj.listed = at;
+        });
+        return;
+      }
+      const j = jobs[flowKey_(r[WFB_RET.QUEUE_ID])];
+      if (!j) return;
       const error = String(r[WFB_RET.ERROR] || "");
       if (String(r[WFB_RET.RAW_OUTPUT] || "").trim()) {
         if (j.answered === undefined || at < j.answered) j.answered = at;
@@ -81,7 +93,7 @@ function warmUpTiming_(ss, now, days) {
     });
   }
 
-  const out = { jobs: 0, sent: { dayBefore: 0, morning: 0, late: 0 }, answered: { early: 0, late: 0 }, never: 0,
+  const out = { jobs: 0, sent: { dayBefore: 0, morning: 0, late: 0 }, answered: { early: 0, late: 0 }, listed: 0, never: 0,
     waitMedianMin: null, anchors: { retries: 0, morning: 0, other: 0 }, anchorAfterSendMedianMin: null, lines: [] };
   const waits = [], anchorWaits = [];
   Object.keys(jobs).forEach(function (id) {
@@ -94,6 +106,8 @@ function warmUpTiming_(ss, now, days) {
     if (j.answered !== undefined) {
       out.answered[_wtBeforeDeadline_(j.answered, j.ymd) ? "early" : "late"]++;
       waits.push((j.answered - j.sent) / 60000);
+    } else if (j.listed !== undefined) {
+      out.listed++;
     } else {
       out.never++;
     }
@@ -113,8 +127,9 @@ function warmUpTiming_(ss, now, days) {
   }
   out.lines.push("First sent: " + out.sent.dayBefore + " the day before, " + out.sent.morning + " the same morning before 6:15, " +
     out.sent.late + " after 6:15.");
-  out.lines.push("Studio answered: " + out.answered.early + " before 6:15, " + out.answered.late + " after; " + out.never +
-    " never. " + (out.waitMedianMin === null ? "No wait to measure." : "Median wait from first send: " + out.waitMedianMin + " min."));
+  out.lines.push("Studio answered: " + out.answered.early + " before 6:15, " + out.answered.late + " after; " +
+    (out.listed ? out.listed + " only inside one answer for several warm-ups (set aside: Flow 3 bound a Full list in Studio); " : "") +
+    out.never + " never. " + (out.waitMedianMin === null ? "No wait to measure." : "Median wait from first send: " + out.waitMedianMin + " min."));
   out.lines.push("Anchor given: " + out.anchors.retries + " after the retries ran out, " + out.anchors.morning +
     " by the 6:15 morning check, " + out.anchors.other + " for a bad answer" +
     (out.anchorAfterSendMedianMin === null ? "." : "; median " + out.anchorAfterSendMedianMin + " min after first send."));
@@ -128,6 +143,9 @@ function _wtReading_(o) {
     return "Most warm-ups reached Studio only after 6:15: the 3:30 build (24) isn't making them the day before. Check its trigger (showSetupStatus()).";
   }
   const answered = o.answered.early + o.answered.late;
+  if (o.listed * 2 >= o.jobs) {
+    return "Studio answers, but one answer for several warm-ups at a time, which can't be split among students: in Studio, put Flow 3's Ask Gemini and its write step inside a Repeat for each.";
+  }
   if (o.never * 2 >= o.jobs) {
     return "Sent in time, but Studio answered fewer than half: check the Flow 3 run history in Studio (failed or skipped runs, its starter).";
   }

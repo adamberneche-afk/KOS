@@ -1,6 +1,6 @@
 # Technical Design: Talk to My Teacher About Feedback
 
-> **Status: built 2026-12-12** (item 6.1 in [`SPRINTS_2027-01.md`](../SPRINTS_2027-01.md)), in `cas-ccps/scripts/91_TalkRequests.js` (shared), `91b`/`91c` (Student Dashboard) and `91d`/`91e` (Teacher Dashboard). Not yet pushed or tried live. The weekly counts into `Measures` are not built yet (see the end).
+> **Status: built 2026-12-12** (item 6.1 in [`SPRINTS_2027-01.md`](../SPRINTS_2027-01.md)), in `cas-ccps/scripts/91_TalkRequests.js` (shared), `91b`/`91c` (Student Dashboard) and `91d`/`91e` (Teacher Dashboard). Not yet pushed or tried live.
 
 > **Filed 2026-12-09** as "Ask my teacher to review": a button and an optional typed note, a teacher's typed line back, statuses Sent / Seen / Done. **Reviewed 2026-12-12** against the code (four reviewers): adopt with changes, the largest being that a free-text note can disclose harm and never passes 7.3's tripwire.
 
@@ -55,9 +55,9 @@ A new Central Ledger tab, `TalkRequests` (`91`'s `TALK_HEADERS`): RequestId, Req
 - The fourth request in a marking period is refused.
 - The morning count; the card has no text box; the pages are wired.
 
-## Not built yet
+## What is measured
 
-- **Weekly counts into `Measures` (69b):** opened, talked, median days to talk, and the share by outcome, with small cells suppressed. A follow-up once there are rows to count.
+`91f`'s `talkMeasures_()`, run by 69's weekly report (`reportEvaluationHealth()`), rewrites a `TalkMeasures` tab in the Ledger: per week and course, requests (by the week asked), still open, Flow 2's Revise count and requests per Revise, talks (by the week talked), median days from asking to talking, the three reasons and the three outcomes, and concerns. Counts only. The report's log gets one line. The administrator's view (6.3) is where small cells get suppressed; the teacher's own tab keeps them.
 
 ## Not in this design
 

@@ -116,3 +116,27 @@ test('the lines carry counts and minutes, never a queue ID or output', () => {
   const text = t.x.warmUpTiming_(t.ss, NOW, 14).lines.join('\n');
   assert.doesNotMatch(text, /WUQ-SECRET|Private warm-up/);
 });
+
+test('Studio\'s QueueID with quotes around it still matches, as the harvest reads it', () => {
+  const t = setup();
+  t.send(T('2026-12-09T03:35:00'), 'WUQ-1', '2026-12-10');
+  t.answer(T('2026-12-09T03:50:00'), '"WUQ-1"', 'A warm-up?');
+  t.send(T('2026-12-09T03:36:00'), 'WUQ-2', '2026-12-10');
+  t.answer(T('2026-12-09T04:06:00'), ' WUQ-2\u200B', 'Another?');
+  const r = t.x.warmUpTiming_(t.ss, NOW, 14);
+  assert.deepEqual(r.answered, { early: 2, late: 0 });
+  assert.equal(r.never, 0);
+});
+
+test('one answer for several warm-ups is counted apart, and the reading points at Flow 3\'s Full list', () => {
+  const t = setup();
+  t.send(T('2026-12-09T03:35:00'), 'WUQ-1', '2026-12-10');
+  t.send(T('2026-12-09T03:35:00'), 'WUQ-2', '2026-12-10');
+  t.send(T('2026-12-09T03:35:00'), 'WUQ-3', '2026-12-10');
+  t.answer(T('2026-12-09T03:50:00'), '["WUQ-1", "WUQ-2"]', 'One for both?');
+  const r = t.x.warmUpTiming_(t.ss, NOW, 14);
+  assert.equal(r.listed, 2);
+  assert.equal(r.never, 1);
+  assert.match(r.lines[2], /2 only inside one answer for several warm-ups/);
+  assert.match(r.lines[r.lines.length - 1], /Repeat for each/);
+});

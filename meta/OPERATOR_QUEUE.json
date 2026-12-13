@@ -94,8 +94,8 @@
       "due": "2026-12-14",
       "after": null,
       "kind": "paste",
-      "note": null,
-      "done": null
+      "note": "12 of 12 re-grades agree; the dialect and short cases each came back 1 lower.",
+      "done": "2026-12-13"
     },
     {
       "id": "setup-status",
@@ -106,8 +106,8 @@
       "due": "2026-12-15",
       "after": "push",
       "kind": "paste",
-      "note": "Paste \"The cycle's own time\" and \"At this rate\": they pick the Ledger's next cut.",
-      "done": null
+      "note": "Ledger at 81% of its daily trigger time: the harvest ran 251 times on probe rows its gate counted (fixed in 37), and the watchdog took 1617 s.",
+      "done": "2026-12-13"
     },
     {
       "id": "warmup-timing",
@@ -118,7 +118,7 @@
       "due": "2026-12-15",
       "after": "push",
       "kind": "paste",
-      "note": "Paste its five lines; the last names the likelier fault (the 3:30 build, or Studio), and the fix follows from it.",
+      "note": "The 12-13 run said Studio answered 0 of 271: 41f compared Studio's quoted QueueIDs raw (fixed). Rerun after the push and paste its five lines again.",
       "done": null
     },
     {
@@ -178,8 +178,8 @@
       "due": "2026-12-16",
       "after": null,
       "kind": "manual",
-      "note": null,
-      "done": null
+      "note": "In the Ledger's _CONFIG tab: the four 2026-27 ends. Add next year's four before August.",
+      "done": "2026-12-13"
     },
     {
       "id": "flow2-model-name",
@@ -190,8 +190,8 @@
       "due": "2026-12-16",
       "after": null,
       "kind": "manual",
-      "note": null,
-      "done": null
+      "note": "Dropped: Studio's Ask Gemini step names no version (the stamp reports only \"Gemini\"), so the setup status no longer asks for it; the drift probe's shape check catches a model change.",
+      "done": "2026-12-13"
     },
     {
       "id": "compliance-drafts",

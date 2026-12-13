@@ -41,8 +41,8 @@
 const STUDIO_CONFIG_STALE_DAYS = 14;
 
 // The history from meta/FLOW2_VERSIONS_2026-11.md, seeded once by
-// installStudioConfig(). Model names were not recorded at the time: fill in
-// the Model cells by hand if they are known.
+// installStudioConfig(). The Model cell is optional: Studio's Ask Gemini step
+// doesn't name a version, so a model change shows in the drift probe instead.
 const STUDIO_CONFIG_HISTORY = [
   ["2026-11-13T08:00:00-05:00", "All", "Platform", "", "", "Studio hydrogen 4.1 release: no flow ran until new settings were chosen and permissions granted"],
   ["2026-11-13T13:00:00-05:00", "Flow 2", "Ask Gemini", "", "", "A new Gemini model (the operator's account; name not recorded)"],
@@ -60,8 +60,8 @@ function installStudioConfig() {
   const now = new Date();
   const rows = STUDIO_CONFIG_HISTORY.map(function (h) { return [new Date(h[0]), h[1], h[2], h[3], h[4], h[5], now]; });
   sheet.getRange(2, 1, rows.length, STUDIO_CONFIG_HEADERS.length).setValues(rows);
-  Logger.log("[StudioConfig] Seeded " + rows.length + " row(s) from the 11-13 to 11-15 history. Add the model " +
-             "names by hand if you know them; from now on recordStudioChange({...}) for each change.");
+  Logger.log("[StudioConfig] Seeded " + rows.length + " row(s) from the 11-13 to 11-15 history. From now on " +
+             "recordStudioChange({...}) for each change in Studio.");
   return { seeded: rows.length };
 }
 
@@ -108,14 +108,10 @@ function studioConfigLine_(ss, now) {
   const nowMs = (now || new Date()).getTime();
   if (!rows.length) {
     return "StudioConfig has no record of Flow 2: run installStudioConfig() once, then recordStudioChange({...}) " +
-      "for each change in Studio (which model Ask Gemini runs above all).";
+      "for each change in Studio.";
   }
   const last = Math.max.apply(null, rows.map(function (r) { return isNaN(r.recordedMs) ? r.fromMs : r.recordedMs; }));
   const days = Math.floor((nowMs - last) / 86400000);
-  if (!studioModelAt_(rows, nowMs)) {
-    return "StudioConfig names no model for Flow 2's Ask Gemini step: fill the Model cell, or " +
-      "recordStudioChange({ flow: \"Flow 2\", step: \"Ask Gemini\", model: \"…\" }).";
-  }
   if (days > STUDIO_CONFIG_STALE_DAYS) {
     return "StudioConfig's record of Flow 2 is " + days + " days old: check Studio, then confirmStudioConfig() " +
       "(or recordStudioChange({...}) if something changed).";

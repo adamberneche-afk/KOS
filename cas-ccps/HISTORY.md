@@ -3400,3 +3400,52 @@ only for two weeks, then the operator decides whether the hard ones (a start
 on a day without school, a due day before its start) stop the rollout. R6
 (one workspace per student and assignment) is not built; it would read the
 whole Ledger every night.
+
+## Talks about feedback, counted by week (2026-12-13)
+
+6.1's last piece. `91f`'s `talkMeasures_()` runs with 69's weekly report and
+rewrites a TalkMeasures tab: per week and course, the requests (by the week
+asked), the ones still open, Flow 2's Revise count beside them, the talks (by
+the week talked), the median days from asking to talking, and the fixed
+reasons and outcomes. A request needs two Revises first, so requests per
+Revise shows how much of the work sent back led to one; "the feedback was
+wrong" is the pilot's incident count. It is a tab of its own, not columns in
+Measures: Measures is one row per Flow 2 week and course, and a talk is
+counted twice (asked, then talked), often in different weeks. Counts only,
+in the teacher's Ledger; the administrator's view (6.3) is where small cells
+get suppressed.
+
+## Two counts that were wrong in the live logs (2026-12-13)
+
+The operator's 12-13 logs showed two numbers that the code, not the system,
+got wrong.
+
+- **Warm-up timing (41f) said Studio answered none of 271.** Studio
+  wraps QueueIDs in quotes or invisible characters, and 41f compared them
+  raw, so no answer matched its job. It now cleans both sides with
+  `flowKey_` (00c), reads only Flow 3 rows, and counts the jobs found
+  only inside one answer that lists several QueueIDs (`flowKeyList_`):
+  Flow 3 bound a Full list, which the harvest sets aside. When half the
+  jobs or more are like that, the reading says to set Studio's step to
+  Repeat for each. Rerun `reportWarmUpTiming()` after the push for the true counts.
+- **The harvest ran every minute with nothing to do.** Setup status
+  showed `harvestFlowInputResults` ran 251 times in a day with its check
+  finding work each time. Its gate (37, `flowInputHarvestHasWork_`)
+  counted any EVALUATED FlowInput row, and the drift probe's and the
+  consistency cases' rows stay EVALUATED on purpose, for 39b and 39e to
+  read. The gate now skips probe rows. It also counts RELEASED rows
+  (39g's "the next harvest delivers it"), which only ran before because
+  the probe rows kept the gate true. The Ledger's daily trigger time
+  was at 81% of its budget; this is the first cut.
+
+## Flow 2's model name is no longer asked for (2026-12-13)
+
+The setup status warned that StudioConfig named no model for Flow 2's Ask
+Gemini step. Studio doesn't show a version: the operator found only
+"Gemini", which is also all the stamp's `RUN_INFO` reports. A name that
+never changes is noise, so `studioConfigLine_` (39b) no longer warns about
+it; the Model cell stays, optional. StudioConfig still records changes in
+Studio and warns when the record is over 14 days old. A silent model change
+is caught by the drift probe's stamp, outcomes and shape. The prompt's
+`"model"` field stays, since removing it would change the prompt version
+and make the probe report a change that isn't one.
