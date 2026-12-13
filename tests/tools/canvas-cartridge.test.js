@@ -225,7 +225,7 @@ test('--student-url builds another install\'s cartridges into --out, linking its
   const { spawnSync } = require('child_process');
   const ROOT = path.join(__dirname, '..', '..');
   const CLI = path.join(ROOT, 'tools', 'cas-ccps', 'build-canvas-cartridge.js');
-  const OTHER = 'https://script.google.com/a/macros/school.example/s/AKfy-another-install_1/exec';
+  const OTHER = 'https://script.google.com/a/macros/school.example/s/AKfy_other-1/exec';
   const out = fs.mkdtempSync(path.join(os.tmpdir(), 'install-cartridges-'));
   const committed = path.join(ROOT, 'cas-ccps', 'curriculum', 'canvas-cartridges');
   const before = fs.readdirSync(committed).map((f) => [f, fs.statSync(path.join(committed, f)).mtimeMs]);

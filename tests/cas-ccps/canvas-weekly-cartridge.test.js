@@ -141,7 +141,7 @@ test('a preview writes nothing; a week with no lesson says so; the Friday trigge
 });
 
 test('another install\'s cartridge links its own Student Dashboard (STUDENT_DASHBOARD_URL); unset, the built one, said', () => {
-  const OTHER = 'https://script.google.com/macros/s/AKfy-another-install_1/exec';
+  const OTHER = 'https://script.google.com/macros/s/AKfy_other-1/exec';
   const probe = load();
   const L = probe.exported.CANVAS_CARTRIDGE_LESSONS;
   const [b] = probe.exported.LESSON_ORDER['8177'].filter((k) => L[k]);
