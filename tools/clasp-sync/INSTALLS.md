@@ -48,10 +48,12 @@ library pin when its ID is that registry's own Central Ledger.
 
 ## Still open for packaging
 
-- **The Canvas cartridges** carry the operator's Student Dashboard URL
-  (setup guide gap 4).
-- **The order of the first install** (gap 2) is checked by running it:
-  packaging step 4, a sandbox install from the guide alone.
+- **The order of the first install** (setup guide gap 2) is checked by
+  running it: packaging step 4, a sandbox install from the guide alone. A
+  sandbox rehearsal (2026-12-13) found one question for it: the review
+  form's dropdowns, built before the course data is imported.
+- The Canvas cartridges (gap 4) closed 2026-12-13: `build-canvas-cartridge.js
+  --student-url <url> --out <folder>` builds an install's own.
 
 Tests: `tests/tools/clasp-run.test.js` (`--init`, the account check, the
 project list, the library pin).

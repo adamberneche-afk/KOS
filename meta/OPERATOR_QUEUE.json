@@ -671,7 +671,7 @@
       "due": null,
       "after": null,
       "kind": "decide",
-      "note": "Packaging is paused until the operator is happy with CAS and KOS (PLAN_2026-11.md).",
+      "note": "Packaging resumed (confirmed 12-13); the prep is built (setup guide gaps 2 and 4). Waits on who runs it, a test student account from district IT, and whether the review form is still used (gap 2).",
       "done": null,
       "hold": true
     },

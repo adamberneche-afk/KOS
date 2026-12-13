@@ -13,7 +13,9 @@ the lesson, a link to the student's assignment dashboard to Submit for
 Feedback, and directions to submit the document's link (Website URL, 100
 points). The dashboard link is the Student Dashboard's one deployment URL,
 from `data/deployment-urls.json`; it never changes, because the web app is
-only ever versioned on that deployment. The lesson docs'
+only ever versioned on that deployment. Another install builds its own
+cartridges with `--student-url <its /exec URL> --out <folder>`, and its
+weekly cartridges (79) link its own `STUDENT_DASHBOARD_URL`. The lesson docs'
 teacher sections (bell ringer, hook, grading tip) are not included, and dates
 are not printed: they live in LessonSchedule. 8177's cartridge holds the 8177
 lessons with an approved prompt.

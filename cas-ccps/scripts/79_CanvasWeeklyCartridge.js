@@ -33,6 +33,12 @@
 // assignment_converter.rb, read 2026-11-19): the due date, published, the
 // submission type and 100 points.
 //
+// THE DASHBOARD LINK. 79b's assignments link the Student Dashboard it was
+// built with (CANVAS_CARTRIDGE_DASHBOARD_URL). This install's own
+// STUDENT_DASHBOARD_URL (_CONFIG, setup guide step 5) takes its place, so
+// another install's cartridges link its own dashboard; when it isn't set,
+// the built link stays and the run says so.
+//
 // THE DUE DATE. 11:59 p.m. on the school day before the next lesson of the
 // course starts (00's lessonDueDay_, which the Student Dashboard shows too):
 // a lesson runs until the next one starts (55). A course's last dated lesson
@@ -95,9 +101,20 @@ function _cwcEsc_(s) {
   return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
-// The assignment.xml with Canvas's settings block added before its end.
-function cwcAssignmentXml_(lesson, turnIn, dueUtc) {
-  const base = turnIn ? lesson.text : lesson.url;
+// This install's Student Dashboard /exec URL from STUDENT_DASHBOARD_URL, or ""
+// when it isn't set or isn't one.
+function cwcDashboardUrl_(cfg) {
+  const url = String(cfg.studentDashboardUrl || "").trim();
+  return /^https:\/\/script\.google\.com\/(a\/macros\/[^/]+|macros)\/s\/[A-Za-z0-9_-]+\/exec$/.test(url) ? url : "";
+}
+
+// The assignment.xml with Canvas's settings block added before its end, and
+// dashboardUrl (when given) in place of the one 79b was built with.
+function cwcAssignmentXml_(lesson, turnIn, dueUtc, dashboardUrl) {
+  let base = turnIn ? lesson.text : lesson.url;
+  if (dashboardUrl && dashboardUrl !== CANVAS_CARTRIDGE_DASHBOARD_URL) {
+    base = base.split(CANVAS_CARTRIDGE_DASHBOARD_URL).join(dashboardUrl);
+  }
   const settings = [
     "  <extensions>",
     "    <assignment identifier=\"" + lesson.assignmentId + "_canvas\" xmlns=\"http://canvas.instructure.com/xsd/cccv1p0\">",
@@ -170,6 +187,11 @@ function weeklyCanvasCartridge_(opts) {
   }
   const raw = _turnInSwitchRaw_();
   const lines = [];
+  const dashboardUrl = cwcDashboardUrl_(cfg);
+  if (!dashboardUrl) {
+    lines.push("[S79] STUDENT_DASHBOARD_URL isn't set to the Student Dashboard's /exec URL: the assignments link " +
+      "the dashboard the cartridge data was built with. Set it as a _CONFIG row (setup guide step 5).");
+  }
   Object.keys(all).forEach(function (course) {
     const rows = all[course] || [];
     const picked = rows.filter(function (r) { return r.start >= from && r.start <= to; });
@@ -198,7 +220,7 @@ function weeklyCanvasCartridge_(opts) {
     const blobs = [Utilities.newBlob(cwcManifestXml_(course, inCartridge), "application/xml", "imsmanifest.xml")];
     inCartridge.forEach(function (x) {
       const dueUtc = x.lesson.due ? cwcUtcStamp_(x.lesson.due, CWC_DUE_TIME, tz) : "";
-      blobs.push(Utilities.newBlob(cwcAssignmentXml_(x.data, x.lesson.turnIn, dueUtc), "application/xml",
+      blobs.push(Utilities.newBlob(cwcAssignmentXml_(x.data, x.lesson.turnIn, dueUtc, dashboardUrl), "application/xml",
         x.data.assignmentId + "/assignment.xml"));
     });
     const name = "Canvas " + course + " week of " + from + ".imscc";

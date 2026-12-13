@@ -6,6 +6,9 @@
 // change the lessons (cas-ccps/curriculum/lessons/) and run the builder.
 // Every lesson's Canvas assignment, for the weekly cartridge (79).
 // =============================================================================
+// The Student Dashboard URL the assignments below link; 79 puts the
+// install's own STUDENT_DASHBOARD_URL in its place when that is set.
+const CANVAS_CARTRIDGE_DASHBOARD_URL = "https://script.google.com/a/macros/ccpsnet.net/s/AKfycbxuuHCC2__vm_ecaUk5-S23qhgIalxy321_1u_rwIWis3XPljdX0HZbKc4-icgt-0lv/exec";
 const CANVAS_CARTRIDGE_COURSES = {
   "8110": {
     "manifest": "gc49c58b4f72b60c45d542bcb98e4f16c",

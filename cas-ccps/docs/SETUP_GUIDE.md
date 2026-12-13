@@ -210,10 +210,13 @@ is by hand, once per dashboard:
    (`cas-ccps/docs/LEADERHUB_CONNECTION_SETUP.md`;
    `runLeaderHubConnectionCheck()` in the Teacher Dashboard).
 
-**Gap (Canvas cartridges).** The Canvas course packages are built with the
-operator's Student Dashboard URL from `cas-ccps/data/deployment-urls.json`.
-Another install rebuilds them with its own URL
-(`tools/cas-ccps/build-canvas-cartridge.js`), and that file holds one URL.
+**Canvas cartridges (gap closed 2026-12-13).** The committed course
+packages link the operator's Student Dashboard. Another install builds its
+own with `node tools/cas-ccps/build-canvas-cartridge.js --student-url <its
+/exec URL> --out <a folder>`, and imports those. Its weekly cartridges
+(`buildWeeklyCanvasCartridge()`, 79) link the dashboard in its own
+`STUDENT_DASHBOARD_URL` (point 3), so set that first; while it is unset the
+run says so and the assignments link the operator's.
 
 **Check:** open the Teacher Dashboard's `/exec` URL signed in as the
 teacher: it loads (any other account is refused). `node run.js --verify`
@@ -423,11 +426,21 @@ answered row; `showSetupStatus()`: the `[10]` lines are OK.
 2. **The order of the first install.** Wizard first (this guide) versus
    `clasp create` everything first (the runbook, what the operator did):
    only the second has been run, and its Ledger-tab workaround was a
-   throwaway function.
+   throwaway function. **Rehearsed in the test sandbox, 2026-12-13** (not
+   live; Drive, Sheets formatting and Forms stood in for): the wizard's
+   admin half makes the folders, the Central Ledger with the five Module 1
+   tabs, the two MASTER sheets and the Manual's Script Properties, as step 2
+   says. Its teacher half builds the Assignment Review & Confirm form's
+   competency and lesson-unit dropdowns from the Ledger's CompetencyRegistry
+   and PacingGuide tabs, which step 6 imports later, so in this order they
+   get one placeholder choice each. "Re-Run Setup" resumes past the forms'
+   checkpoint and does not rebuild them. Open for step 4: whether that form
+   is still used; if it is, step 6 needs a way to refresh its dropdowns.
 3. ~~**Three intake jobs without an installer**~~ **Closed 2026-11-08:**
    `installIntakeTriggers()` (step 7).
-4. **The Canvas cartridges** carry the operator's Student Dashboard URL
-   (`cas-ccps/data/deployment-urls.json`, step 5).
+4. ~~**The Canvas cartridges**~~ **Closed 2026-12-13:** another install
+   builds its own with `--student-url` and `--out`; its weekly cartridges
+   use its `STUDENT_DASHBOARD_URL` (step 5).
 5. **The courses** (registry, pacing guide, rubrics, lessons, cartridges)
    and the no-school calendar are the operator's (step 6).
 6. **A test student account** (step 10).

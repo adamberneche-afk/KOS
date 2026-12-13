@@ -219,3 +219,34 @@ test('a lesson task\'s https:// address (a video link) is a link in Canvas; a tr
   assert.ok(html.includes('Soft skills (<a href="https://example.org/watch?v=a&amp;t=1">https://example.org/watch?v=a&amp;t=1</a>)'),
     html.slice(0, 600));
 });
+
+test('--student-url builds another install\'s cartridges into --out, linking its dashboard; never over the committed ones', () => {
+  const os = require('os');
+  const { spawnSync } = require('child_process');
+  const ROOT = path.join(__dirname, '..', '..');
+  const CLI = path.join(ROOT, 'tools', 'cas-ccps', 'build-canvas-cartridge.js');
+  const OTHER = 'https://script.google.com/a/macros/school.example/s/AKfy_other-1/exec';
+  const out = fs.mkdtempSync(path.join(os.tmpdir(), 'install-cartridges-'));
+  const committed = path.join(ROOT, 'cas-ccps', 'curriculum', 'canvas-cartridges');
+  const before = fs.readdirSync(committed).map((f) => [f, fs.statSync(path.join(committed, f)).mtimeMs]);
+  const gas = fs.readFileSync(path.join(ROOT, 'cas-ccps', 'scripts', '79b_CanvasCartridgeData.js'), 'utf8');
+  const run = (...args) => spawnSync(process.execPath, [CLI, ...args], { encoding: 'utf8' });
+
+  const r = run('--student-url', OTHER, '--out', out);
+  assert.equal(r.status, 0, r.stderr);
+  const made = fs.readdirSync(out).sort();
+  assert.deepEqual(made, build().map((c) => c.name).sort());
+  const built = studentDashboardUrl();
+  const xml = build({ dashboardUrl: OTHER }).flatMap((c) => c.entries).filter(([p]) => p.endsWith('assignment.xml'));
+  const holds = (text, part) => String(text).split(part).length > 1; // not includes(): CodeQL reads it as a URL check
+  assert.ok(xml.length > 50 && xml.every(([, x]) => holds(x, OTHER) && !holds(x, built)));
+  assert.deepEqual(fs.readdirSync(committed).map((f) => [f, fs.statSync(path.join(committed, f)).mtimeMs]), before,
+    'the committed cartridges untouched');
+  assert.equal(fs.readFileSync(path.join(ROOT, 'cas-ccps', 'scripts', '79b_CanvasCartridgeData.js'), 'utf8'), gas, '79b untouched');
+
+  assert.match(run('--student-url', 'https://example.com/x', '--out', out).stderr, /must be the Student Dashboard web app's \/exec URL/);
+  assert.match(run('--student-url', OTHER).stderr, /needs --out/);
+  assert.match(run('--student-url', OTHER, '--out', committed).stderr, /must be outside/);
+  assert.match(run('--student-url', OTHER, '--out', out, '--check').stderr, /takes neither --check nor --turn-in/);
+});
+
