@@ -16,6 +16,9 @@ const ROOT = path.join(__dirname, '..', '..');
 const PROJECT = require('../../tools/gas-lint/project-map.json')['cas-ccps:central-ledger'];
 const FILES = PROJECT.files.map((f) => path.join(ROOT, f));
 const DAY = '2099-01-05';
+// The pushed commit (43's marker), as afterPush() records it.
+const COMMIT = /const DEPLOY_VERSION_SHA = '([0-9a-f]{7})/.exec(
+  require('fs').readFileSync(path.join(ROOT, 'cas-ccps/scripts/43_DeployVersionMarker_CentralLedger.js'), 'utf8'))[1];
 const ANCHOR = 'How does a team make money?';
 
 function setup() {
@@ -38,6 +41,7 @@ function setup() {
   props.setProperty('TEACHER_EMAIL', 'teacher@ccpsnet.net');
   props.setProperty('WARMUP_TEXT_BOX', 'all'); // delivered to the text box: no Drive doc
   props.setProperty('CAS_SIGNAL_WRITTEN_AT', new Date().toISOString()); // the signal writer is running (5.17)
+  props.setProperty('AFTER_PUSH_LAST', JSON.stringify({ commit: COMMIT, verdict: 'PASS', attention: [] })); // 35b, this push checked
   const wq = ss.insertSheet('WarmUpQueue');
   wq.appendRow(new Array(21).fill('header'));
   return Object.assign(env, { ss, props, wq, pushes });
@@ -158,4 +162,16 @@ test('the trigger\'s run does nothing on a summer weekday', () => {
   assert.equal(fx.exported.runMorningCheck(), null);
   assert.equal(fx.props.getProperty('CAS_MORNING_CHECK_LAST'), null);
   assert.equal(fx.pushes.length + fx.sandbox.MailApp.__sent.length, 0);
+});
+
+test('a push with no afterPush() verdict, or one that said ATTENTION, is a line in the morning notice (35b)', () => {
+  const fx = setup();
+  const lines = () => fx.exported.morningCheck_(new Date(DAY + 'T11:15:00Z')).lines.filter((l) => /afterPush/.test(l));
+  assert.deepEqual(lines(), [], 'this push passed: no line');
+  fx.props.setProperty('AFTER_PUSH_LAST', JSON.stringify({ commit: '0000000', verdict: 'PASS', attention: [] }));
+  assert.deepEqual(lines(), ['No afterPush() since the push of ' + COMMIT + ': run it in the Central Ledger.'], 'an earlier push');
+  fx.props.deleteProperty('AFTER_PUSH_LAST');
+  assert.equal(lines().length, 1, 'never run');
+  fx.props.setProperty('AFTER_PUSH_LAST', JSON.stringify({ commit: COMMIT, verdict: 'ATTENTION', attention: ['Flow prompts'] }));
+  assert.deepEqual(lines(), ['afterPush() on ' + COMMIT + ' said ATTENTION (Flow prompts): run it again once those are fixed.']);
 });

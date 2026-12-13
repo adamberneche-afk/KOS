@@ -337,6 +337,14 @@ clean local build says nothing about whether a real Apps Script project
 actually authorized correctly, has the right OAuth scopes accepted, or has its
 triggers actually firing on Google's clock, not just installed.
 
+**After every push, `afterPush()` in the Central Ledger** (`35b`) gives one
+verdict, PASS or ATTENTION, from the read-only checks: the triggers and the
+setup checklist, the day's trigger time, the Ledger's columns, the flow
+prompts and the build spec, and whether the other projects still publish
+their settings. ATTENTION names each check and the function that fixes it;
+it fixes nothing itself. Until it has run on the pushed commit, the 6:15
+notice says so.
+
 ## What to read next
 
 `cas-ccps/HISTORY.md`'s final sections — the deployment record. They cover the

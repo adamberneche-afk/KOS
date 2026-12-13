@@ -432,6 +432,18 @@
       "kind": "manual",
       "note": null,
       "done": null
+    },
+    {
+      "id": "after-push-first-run",
+      "title": "afterPush(): its first verdict after the push",
+      "project": "Central Ledger",
+      "file": "35b_AfterPush",
+      "function": "afterPush",
+      "due": "2026-12-15",
+      "after": "push",
+      "kind": "paste",
+      "note": "Paste its verdict and the lines under it. Each CHECK line names its fix; the 6:15 notice reminds you until it has run on the pushed commit.",
+      "done": null
     }
   ]
 }

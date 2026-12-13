@@ -22,6 +22,7 @@ const ROUTINE_CHECKS = [
   { group: 'Weekly', name: 'previewRetentionDisposition', label: 'Retention disposition preview (report only)' },
   { group: 'Weekly', name: 'previewWeeklyCanvasCartridge', label: 'Canvas cartridge preview' },
   { group: 'Weekly', name: 'previewScrRetryThresholds', label: 'Re-rating threshold preview' },
+  { group: 'After a push', name: 'afterPush', label: 'After a push: one verdict (the read-only checks below, and more)' },
   { group: 'After a push', name: 'reportDeployVersion', label: 'Deploy versions' },
   { group: 'After a push', name: 'checkLedgerSchema', label: 'Ledger schema' },
   { group: 'After a push', name: 'checkFlowPrompts', label: 'Flow prompts' },

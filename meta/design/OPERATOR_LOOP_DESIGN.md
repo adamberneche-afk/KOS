@@ -1,6 +1,6 @@
 # Technical Design: The Operator's Loop
 
-> **Status: Q1 built 2026-12-12** (as reviewed below, not as first written: no Ledger twin, no `showOperatorQueue()`, no `markQueueDone()`; see "Q1 as built"). Q9 and Q7 are planned: each new function, file and tool they name does not exist yet.
+> **Status: Q1 built 2026-12-12** (as reviewed below, not as first written: no Ledger twin, no `showOperatorQueue()`, no `markQueueDone()`; see "Q1 as built"). Q9 built 2026-12-13 (see "Q9 as built"). Q7 is planned: each new function, file and tool it names does not exist yet.
 
 > **Filed 2026-12-09** for the quality-of-life lane in [`SPRINTS_2027-03.md`](../SPRINTS_2027-03.md) (items Q1, Q7 and Q9). File and line references come from the Dec 6 handoff and a read of the repo on Dec 9 and **must be re-verified when each PR is picked up**.
 
@@ -55,6 +55,17 @@ The operator's loop is: push, run some functions in the editor, check some resul
 - With every stubbed check ok, the verdict is PASS; with one failing or throwing, ATTENTION and that check named.
 - The function makes no `setProperty` call except its own verdict record, no trigger call, and no write to any sheet.
 - Run twice with nothing changed, it gives the same verdict.
+
+**Q9 as built (2026-12-13), as the review asked.** It is a thin, read-only wrapper.
+- **No preflight, canary or deploy report.** The preflight rewrites its Preflight tab and `reportDeployVersion` posts to GitHub, so neither is in it. `tools/deploy-drift` compares what each project runs with git.
+- **The checks, in order** (`35b_AfterPush.js`, `AFTER_PUSH_CHECKS`):
+  - from `showSetupStatus()`'s data (now `setupStatus_()`, unlogged): the triggers, the setup checklist and the day's trigger time (ALERT over 80%);
+  - 10b's three read-only after-push checks: `checkLedgerSchema()`, `checkFlowPrompts()` and `checkFlowBuildSpec()`;
+  - whether each project that publishes settings fingerprints (88c) did so in the last 12 hours, which shows its deploy report is still running.
+- **How a check reports.** Each returns `{ ok, detail }`; one that throws is ATTENTION. `showSetupStatus()`'s WARN lines are printed as notes and don't change the verdict.
+- **What it writes.** Only its own record, the `AFTER_PUSH_LAST` property: the commit from 43's marker, the time and the verdict. `getConfig_()`'s own settings cache aside, it writes nothing else.
+- **The morning notice (86)** names a pushed commit with no verdict, or one whose verdict was ATTENTION.
+- **The sidebar.** It is first in 10b's After a push group.
 
 ## Q7: A daily acknowledged alert
 

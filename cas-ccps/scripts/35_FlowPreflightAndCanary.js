@@ -930,6 +930,13 @@ const SETUP_STATUS_SECRETS = ["DIRECT_GEMINI_API_KEY", "GEMINI_API_KEY", "CAS_CH
   "STUDENT_DASHBOARD_URL", "TEACHER_DASHBOARD_URL", "DEPLOY_DRIFT_GITHUB_TOKEN"];
 
 function showSetupStatus() {
+  const status = setupStatus_();
+  status.lines.forEach(function (l) { Logger.log(l); });
+  return status;
+}
+
+// The status itself, unlogged: afterPush() (35b) reads it. Writes nothing.
+function setupStatus_() {
   const props = PropertiesService.getScriptProperties();
   const all = props.getProperties();
   const lines = [];
@@ -1068,8 +1075,8 @@ function showSetupStatus() {
   lines.push("  Not checked from this project: " + notChecked.join("; "));
 
   lines.push(missing.length ? "TO TURN ON: " + missing.join(", ") : "Every expected trigger is installed.");
-  lines.forEach(function (l) { Logger.log(l); });
-  return { lines: lines, missing: missing, checklist: checklist };
+  return { lines: lines, missing: missing, checklist: checklist,
+    level: cycleOn && timing ? timing.level : "", projection: cycleOn && timing ? timing.projection : "" };
 }
 
 // =============================================================================

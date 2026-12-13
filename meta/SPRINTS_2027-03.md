@@ -95,7 +95,7 @@ this table the lane has no item in it.
 
 | # | Item | Scope | Needs |
 |---|---|---|---|
-| Q9 | **`afterPush()`** | One read-only Ledger function over `showSetupStatus()` and the config fingerprints, printing one verdict (no preflight write, no canary) | A push, to try it |
+| Q9 | **`afterPush()`** | One read-only Ledger function over `showSetupStatus()` and the config fingerprints, printing one verdict (no preflight write, no canary). **Built 12-13** (`35b`): also the Ledger columns, the flow prompts and the build spec (10b's read-only after-push checks); its verdict is stored, and the 6:15 notice says when the pushed commit has none | A push, to try it |
 | Q2 | **The code notebook split** | `notebook-codebase` leaves out the generated data files, as it does `79b`; then splits what is still over the Doc cap at file boundaries, with stable names. **Built 12-13:** generated code left out by its header (13 files); 7 sources split into parts of at most 900,000 characters; 28 outputs | None |
 
 ### Sprint 9 (Feb 8–19)

@@ -22,7 +22,7 @@ test('the list is the operator\'s, in order, and every check exists in the Ledge
     'Morning: runSystemHealthCheck', 'Morning: reportEvaluationHealth', 'Morning: previewLedgerCycle',
     'Weekly: checkRetentionSchedule', 'Weekly: previewRetentionDisposition', 'Weekly: previewWeeklyCanvasCartridge',
     'Weekly: previewScrRetryThresholds',
-    'After a push: reportDeployVersion', 'After a push: checkLedgerSchema', 'After a push: checkFlowPrompts',
+    'After a push: afterPush', 'After a push: reportDeployVersion', 'After a push: checkLedgerSchema', 'After a push: checkFlowPrompts',
     'After a push: checkFlowBuildSpec', 'After a push: runFlowPreflightCheckNow', 'After a push: showSetupStatus']);
   const files = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools', 'gas-lint', 'project-map.json'), 'utf8'))['cas-ccps:central-ledger'].files;
   const src = files.map((f) => fs.readFileSync(path.join(ROOT, f), 'utf8')).join('\n');
