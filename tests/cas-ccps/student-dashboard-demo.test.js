@@ -16,7 +16,7 @@ const demoLessons = require('../../tools/cas-ccps/build-dashboard-demo-lessons.j
 const ALLOW = require('../../tools/gas-lint/webapp-public-allow.json');
 
 const SCRIPTS = path.join(__dirname, '..', '..', 'cas-ccps', 'scripts');
-const SD = ['00_SharedConfig.js', '00c_CentralLedgerShared.js', '00d_TeacherDashboardShared.js', '00i_CasTheme.js', '00e_StudentDashboardShared.js', '80_WarmUpPoints.js', '00b_ScriptOwnerGuard.js', '00k_FlowPause.js', '13_StudentDashboard.js', '91_TalkRequests.js', '91b_TalkRequestStudent.js', '13e_StudentDashboardWarmUpCue.js', '13b_StudentDashboardDemoLessons.js', '13c_StudentDashboardLessons.js', '13d_StudentDashboardReview.js',
+const SD = ['00_SharedConfig.js', '00c_CentralLedgerShared.js', '00d_TeacherDashboardShared.js', '00i_CasTheme.js', '00e_StudentDashboardShared.js', '80_WarmUpPoints.js', '00b_ScriptOwnerGuard.js', '00k_FlowPause.js', '13_StudentDashboard.js', '13g_StudentDashboardCards.js', '91_TalkRequests.js', '91b_TalkRequestStudent.js', '13e_StudentDashboardWarmUpCue.js', '13b_StudentDashboardDemoLessons.js', '13c_StudentDashboardLessons.js', '13d_StudentDashboardReview.js',
   '63_DocHeader.js', '71_TurnInCodes.js', '71b_TurnInStudent.js'].map((f) => path.join(SCRIPTS, f));
 const OWNER = 'teacher@ccpsnet.net';
 const KID = 'kid@ccpsnet.net';
@@ -40,7 +40,7 @@ function load(viewer, opts = {}) {
   for (const s of ['SpreadsheetApp', 'DocumentApp', 'DriveApp', 'MailApp', 'UrlFetchApp', 'LockService']) {
     globals[s] = tripwire(s, touched);
   }
-  const env = loadGasFiles(SD, ['getDemoDashboardData', 'doGet', 'buildStudentDashboardHtml_', 'DASH_DEMO_LESSONS', 'DASH_DEMO_PARTS_LESSON', 'DASH_DEMO_SLIDES_LESSON', 'DASH_DEMO_SHEET_LESSON'], globals);
+  const env = loadGasFiles(SD, ['getDemoDashboardData', 'doGet', 'buildStudentDashboardHtml_', 'DASH_DEMO_LESSONS', 'DASH_DEMO_PARTS_LESSON', 'DASH_DEMO_SLIDES_LESSON', 'DASH_DEMO_SHEET_LESSON', 'dashClassHeading_'], globals);
   if (opts.teacherEmail) env.sandbox.PropertiesService.getScriptProperties().setProperty('TEACHER_EMAIL', opts.teacherEmail);
   return Object.assign(env, { touched });
 }
@@ -50,6 +50,19 @@ const pillsOf = (d) => d.dashboard.assignments.map((a) => a.statusPill);
 test('the demo lessons file is up to date with 55b and the competency registry', () => {
   assert.equal(fs.readFileSync(demoLessons.TARGET_PATH, 'utf8'), demoLessons.expected(),
     'run: node tools/cas-ccps/build-dashboard-demo-lessons.js');
+});
+
+test('a class is headed by its period, course and teacher, not the Drive folder label', () => {
+  const { exported } = load(OWNER);
+  const h = exported.dashClassHeading_;
+  assert.equal(h('3O', '8177 Sports & Entertainment Management', 'Teacher'),
+    'Period 3, odd days · 8177 Sports & Entertainment Management · Teacher');
+  assert.equal(h('BLOCK 3-Even', 'C', 'T'), 'Period 3, even days · C · T');
+  assert.equal(h('1', 'C', ''), 'Period 1 · C');
+  assert.equal(h('Lab', 'C', 'T'), 'Block Lab · C · T', 'a block with no period is shown as written');
+  const d = JSON.parse(JSON.stringify(exported.getDemoDashboardData()));
+  const card = d.dashboard.assignments.find((a) => a.block === '3O');
+  assert.equal(card.classHeading, 'Period 3, odd days · ' + card.className + ' · Your teacher');
 });
 
 test('the teacher gets the fixture: both courses, every card state, the real lessons', () => {

@@ -178,6 +178,7 @@ function _dashDemoCard_(course, lesson, state, block, period, now) {
     canRetry:      false,
     part:          null,
     folderLabel:   block + " - " + className + " - " + teacherName,
+    classHeading:  dashClassHeading_(block, className, teacherName), // 13g
     demoQuestions: questions,
     // What the check "finds" after a demo Submit: the primary, not yet.
     demoNotYet:    primary ? primary.text : "",

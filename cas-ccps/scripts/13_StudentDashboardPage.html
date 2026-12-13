@@ -907,7 +907,7 @@ function render(data) {
     html += '<p class="filter-empty" role="status">Nothing here with these filters. <button type="button" class="chip" onclick="clearFilters()">Show all</button></p>';
   }
   sortedGroups.forEach(gk => {
-    html += `<div class="group-header">Block ${esc(gk)}</div>`;
+    html += `<div class="group-header">${esc(groups[gk][0].classHeading || "Block " + gk)}</div>`;
     // A lesson in parts (68) is one card (F16 item 4), where its first part
     // would be: the part to work on now, a stepper, and the rest on tap.
     const shownLessons = {};

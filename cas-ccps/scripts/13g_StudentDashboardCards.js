@@ -277,8 +277,22 @@ function _dashCardFromRow_(ctx, row, rowTerm, inTerm, part) {
     openPastTerm:  inTerm === "reopened",
     folderLabel:   String(row[LEDGER.BLOCK]).trim() + " - " +
                    String(row[LEDGER.CLASS_NAME]).trim() + " - " +
-                   String(row[LEDGER.TEACHER_NAME]).trim()
+                   String(row[LEDGER.TEACHER_NAME]).trim(),
+    classHeading:  dashClassHeading_(row[LEDGER.BLOCK], row[LEDGER.CLASS_NAME], row[LEDGER.TEACHER_NAME])
   };
+}
+
+// A class's heading on the student page, from its period, course and
+// teacher: "Period 3, odd days · 8177 Sports & Entertainment Management ·
+// <teacher>". A block that names no period ("Lab") is shown as written.
+// folderLabel stays the cards' grouping and sort key.
+function dashClassHeading_(block, className, teacherName) {
+  const raw = String(block || "").trim().replace(/^(block|period)\s*/i, "");
+  const m = /^(\d+)\s*-?\s*(o|odd|e|even)?$/i.exec(raw);
+  const half = m && m[2] ? (/^o/i.test(m[2]) ? ", odd days" : ", even days") : "";
+  const period = m ? "Period " + m[1] + half : raw ? "Block " + raw : "";
+  return [period, String(className || "").trim(), String(teacherName || "").trim()]
+    .filter(function (s) { return s; }).join(" · ");
 }
 
 // What the cards borrow from other tabs, added in place: order, due dates,
