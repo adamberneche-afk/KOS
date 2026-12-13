@@ -11,10 +11,10 @@
 //
 // Loaded together with 00_SharedConfig.js (getConfig_/LEDGER),
 // 03_QueueBridge.js (STG_* column constants), 04_Form2_TurnInGate.js
-// (scanCompliance_/extractSuggestedScore_, used by 15c's
+// (scanCompliance_/extractSuggestedScore_, used by 37b's
 // _parseFlow2Response_), 15b_StudioFlowPrompts_Flow2_Revised.js
-// (FLOW_2_SYSTEM_PROMPT, referenced by 15c), and
-// 15c_Flow2DirectEvaluationService.js (_parseFlow2Response_,
+// (FLOW_2_SYSTEM_PROMPT, referenced by 37b), and
+// 37b_Flow2Evidence.js (_parseFlow2Response_,
 // writeCompetencyEvidenceFromFlow2_, reused directly rather than
 // duplicated) — all bound to the same GAS project
 // (cas-ccps:central-ledger, see tools/gas-lint/project-map.json).
@@ -31,7 +31,7 @@ const DOC_HEADER_PATH = path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', 
 const QUEUE_BRIDGE_PATH = path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', '03_QueueBridge.js');
 const TURNIN_GATE_PATH = path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', '04_Form2_TurnInGate.js');
 const FLOW2_PROMPT_PATH = path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', '15b_StudioFlowPrompts_Flow2_Revised.js');
-const SERVICE_PATH = path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', '15c_Flow2DirectEvaluationService.js');
+const SERVICE_PATH = path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', '37b_Flow2Evidence.js');
 const BUILDER_PATH = path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', '37_FlowInputBuilder.js');
 const PARTS_PATH = path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', '68_LessonParts.js');
 const ASSIGNMENTS_PATH = path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', '54_StudentAssignments.js');

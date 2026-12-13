@@ -79,13 +79,8 @@ actually watching it in a real deployment; it sits there until
 `ERROR_TIMEOUT`, every time, unless someone processes it by hand. "Code
 exists" and "wired and live" are different facts — only the second one
 closes this gap; see `cas-ccps/README.md`'s Known Gap #1 for the current
-wording. External product review, Finding 3 ("this quarter" tier) added
-`15c_Flow2DirectEvaluationService.js` — an opt-in, `DIRECT_GEMINI`-mode
-escape hatch that makes Flow 2's evaluation logic actually
-callable/testable (`runFlow2DirectGemini_()`) without a live Studio Flow
-— but it is deliberately NOT wired into
-`06_StagingPipeline_Turnstile.js`'s automatic release loop; see that
-file's own header comment for why.
+wording. (A direct-Gemini escape hatch added for that review was never
+wired in, and was removed 2026-12-13, SPRINTS_2027-02 9.1.)
 
 **Corrected again, after the first live deployment.** The line that used to
 close this paragraph — "deploying [the custom steps, now `archive/2026-27-Q2/cas-ccps/archived/studio-steps/`] and wiring Flow 2
@@ -93,8 +88,7 @@ for real in Studio is still the intended production path" — is no longer
 true, and cannot become true on this account. A custom Studio step is a
 Workspace Add-on and needs a standard, non-default Cloud project; GCP is
 disabled org-wide for `ccpsnet.net`. `CommitStudentEvaluationStep.gs` is
-tested code that Studio will never load here, and `15c`'s `DIRECT_GEMINI`
-escape hatch needs an API key, which needs the same project. **The production
+tested code that Studio will never load here. **The production
 path is now the port:** `37_FlowInputBuilder.js` materializes one flat
 `FlowInput` row, the Flow makes one model call with native steps, and
 `harvestFlowInputResults()` applies the result on a time trigger.

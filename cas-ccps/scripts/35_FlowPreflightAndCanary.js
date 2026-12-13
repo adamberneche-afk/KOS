@@ -484,7 +484,7 @@ function runFlow2Canary() {
   // same millisecond would otherwise share a ConfigID, a teacher address and
   // every derived marker, and the second would resolve against the first's
   // fixtures. Same "+ random token" shape _generateEvidenceId_()
-  // (15c_Flow2DirectEvaluationService.js) already uses for the same reason.
+  // (37b_Flow2Evidence.js) already uses for the same reason.
   const stamp = String(new Date().getTime()) + '-' +
     Utilities.getUuid().replace(/-/g, '').substring(0, 6).toUpperCase();
   const configId = 'VDOE-CANARY-' + stamp;
@@ -925,7 +925,7 @@ const SETUP_STATUS_SWITCHES = [
   { key: "CURRENT_TERM",         unset: "from the marking period dates" },
 ];
 // Present or not; never the value.
-const SETUP_STATUS_SECRETS = ["DIRECT_GEMINI_API_KEY", "GEMINI_API_KEY", "CAS_CHAT_WEBHOOK_URL",
+const SETUP_STATUS_SECRETS = ["GEMINI_API_KEY", "CAS_CHAT_WEBHOOK_URL",
   "ADMIN_NOTIFY_EMAIL", "TEACHER_EMAIL", "TEACHER_FOLDER_ID", "ADMIN_ROOT_FOLDER_ID",
   "STUDENT_DASHBOARD_URL", "TEACHER_DASHBOARD_URL", "DEPLOY_DRIFT_GITHUB_TOKEN"];
 

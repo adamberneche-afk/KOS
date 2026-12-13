@@ -1,6 +1,6 @@
 # Technical Design: The Pilot's Guardrail Controls
 
-> **Status: 9.3 built 2026-12-13** (see "9.3 as built"); 9.1, 10.2 and 13.3 planned. Each new function, file and tool those three name as new does not exist yet; it is a proposal until its item is built, and the item's PR removes it from this note.
+> **Status: 9.1 and 9.3 built 2026-12-13** (see "9.1 as built" and "9.3 as built"); 10.2 and 13.3 planned. Each new function, file and tool those two name as new does not exist yet; it is a proposal until its item is built, and the item's PR removes it from this note.
 
 > **Filed 2026-12-09** for [`SPRINTS_2027-02.md`](../SPRINTS_2027-02.md) (items 9.1, 9.3, 10.2 and 13.3), from the VDOE pilot audit's findings on the training claim and on configurable moderation. Re-verify file and line references at pickup.
 
@@ -38,6 +38,12 @@ The statute asks that a division-managed platform keep student data from being u
 - A fixture with a fetch to an unlisted host fails the lint; a listed one passes; a computed URL fails with its line.
 - Each allowlist entry has a reason, and a test fails on one without.
 - The existing Flow 2 tests pass without the hatch.
+
+**9.1 as built (2026-12-13, the operator's go that day).** Measured first:
+- **More of `15c` was the hatch than the review named.** Besides `_callGeminiDirect_` and `runFlow2DirectGemini_`, its prompt builder `_buildFlow2Prompt_` and `_sanitizeFlow2StudentText_` served only that path (the live prompt is 37's `_fiBuildPromptText_`, and Submit screens student text with 00f), so they went too, with their tests. What remains, the result parser, the evidence writer, the evidence ID and the competency-ID repair, is [`37b_Flow2Evidence.js`](../../cas-ccps/scripts/37b_Flow2Evidence.js), named for 37's harvest that calls it. `getConfig_().evaluationMode`, `EVALUATION_MODE` and `DIRECT_GEMINI_API_KEY` are gone from 00, 35's secrets list and 88b (regenerated); 00 shrank by 16 lines and its budget with it. `GEMINI_API_KEY` stays on 35's list: 10's health check still alerts if it is set.
+- **The host lint** is gas-lint's `outbound-host` check, over every deployed `.js`/`.gs` file in all three systems, not only CAS. Its first run found 12 calls: 5 literal hosts and 7 URLs built at run time (the review named five files; `kos-personal/5` and LeaderHub's `Diagnostics` and `EmailBridge` are the rest). All 11 that remain are listed in [`outbound-hosts-allow.json`](../../tools/gas-lint/outbound-hosts-allow.json), keyed by host or by the argument as written, each with the host it reaches and why it carries no student text; the 12th was the Gemini call. A computed URL is listed by its argument, so a change to how it is built fails until reviewed. The gate is on from the start, since the list was made from that first run.
+- **The GCP map** dropped its `gemini-api-endpoint` surface, and its test now pins that no cas-ccps file declares a Gemini or Vertex surface.
+- **What still mentions it:** dated records (plans, audits, sprint and design history, HISTORY.md) keep their wording, as records do; current docs say it was removed.
 
 ## 9.3: Name the guardrails
 

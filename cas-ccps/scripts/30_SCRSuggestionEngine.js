@@ -1014,7 +1014,7 @@ function exportScrDecisionLogForAudit() {
 // archive/2026-27-Q2/cas-ccps/archived/studio-steps/CommitStudentEvaluationStep.gs's own writer
 // exactly (evidence_id/student_email/competency_id/milestone_text/
 // outcome/config_id/evaluated_at/student_file_id) — that step and
-// 15c_Flow2DirectEvaluationService.js's writeCompetencyEvidenceFromFlow2_
+// 37b_Flow2Evidence.js's writeCompetencyEvidenceFromFlow2_
 // both self-create this tab lazily on their own first write if it's
 // still missing at that point, so creating it here up front isn't
 // strictly required for correctness, only for aggregateEvidence_()
@@ -1049,7 +1049,7 @@ function createSCRTabs_() {
   // _archiveExpiredCompetencyEvidence_()/reactivateCompetencyEvidence()
   // below. Both real writers (this function and
   // archive/2026-27-Q2/cas-ccps/archived/studio-steps/CommitStudentEvaluationStep.gs /
-  // 15c_Flow2DirectEvaluationService.js) must stay byte-identical here —
+  // 37b_Flow2Evidence.js) must stay byte-identical here —
   // see tests/cas-ccps/competency-evidence-schema-compat.test.js.
   ensureTab_(ss, TABS.competencyEvidence, [
     "evidence_id", "student_email", "competency_id", "milestone_text",

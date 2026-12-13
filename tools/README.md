@@ -17,7 +17,7 @@ is to run the same command without it, then commit what changed.
 
 | Tool | What it is | Runs | The command (and its fix) |
 |---|---|---|---|
-| [`gas-lint/`](./gas-lint/) | static checks for the GAS systems | CI | `node tools/gas-lint/check.js`; `--stale-refs` lists comments naming files no longer in the repo; exceptions with why in `second-copy-allow.json`, `raw-sheet-date-allow.json`, `size-budgets.json` (the size ratchet) |
+| [`gas-lint/`](./gas-lint/) | static checks for the GAS systems | CI | `node tools/gas-lint/check.js`; `--stale-refs` lists comments naming files no longer in the repo; exceptions with why in `second-copy-allow.json`, `raw-sheet-date-allow.json`, `outbound-hosts-allow.json` (every outbound call's host and why it carries no student text), `size-budgets.json` (the size ratchet) |
 | [`doc-currency/`](./doc-currency/) | checks the docs against the code | CI | `node tools/doc-currency/check.js` |
 | [`setup-guide/`](./setup-guide/) | the CAS setup guide's reference, from the code; [`runbook/`](./runbook/build.js) uses its trigger scanner for `meta/RUNBOOK.md`'s table, every project (its test runs `--check`) | CI (`--check`) | `node tools/setup-guide/build.js`, `node tools/runbook/build.js`; the RTP's harnesses from one core, [`rtp-harness/`](./rtp-harness/build.js) (its test runs `--check`): `node tools/rtp-harness/build.js` |
 | [`archive/`](./archive/) | the archive's catalog, indexes and search | CI (`build.js --check`) | `node tools/archive/build.js`; file a doc with `file.js`, find one with `search.js` |

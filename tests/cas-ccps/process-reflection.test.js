@@ -241,9 +241,9 @@ test('reflection on: the doc menu can\'t ask the questions, so it sends the stud
 
 function loadBuilder(comments) {
   const files = ['00_SharedConfig.js', '00f_SystemTextScreen.js', '00c_CentralLedgerShared.js', '00d_TeacherDashboardShared.js', '00e_StudentDashboardShared.js', '63_DocHeader.js', '03_QueueBridge.js', '04_Form2_TurnInGate.js',
-    '15b_StudioFlowPrompts_Flow2_Revised.js', '15c_Flow2DirectEvaluationService.js', '32_CompetencyRubricImporter.js', '37_FlowInputBuilder.js', '39e_ConsistencyProbe.js', '39g_HeldFeedback.js', '68_LessonParts.js', '55b_LessonAssignmentData.js',
+    '15b_StudioFlowPrompts_Flow2_Revised.js', '37b_Flow2Evidence.js', '32_CompetencyRubricImporter.js', '37_FlowInputBuilder.js', '39e_ConsistencyProbe.js', '39g_HeldFeedback.js', '68_LessonParts.js', '55b_LessonAssignmentData.js',
     '40_FlowPrompts.js', '54_StudentAssignments.js'].map(S);
-  const loaded = loadGasFiles(files, ['buildFlowInputRows', 'FI', 'LEDGER', '_buildFlow2Prompt_', 'REFLECTION_LOG_HEADERS'],
+  const loaded = loadGasFiles(files, ['buildFlowInputRows', 'FI', 'LEDGER', 'REFLECTION_LOG_HEADERS'],
     { Drive: { Comments: { create(body, fileId) { comments.push({ fileId, content: body.content }); return { id: 'c1' }; } } } });
   const { sandbox, exported } = loaded;
   const ss = sandbox.SpreadsheetApp.create('Central Ledger');
@@ -310,13 +310,6 @@ test('with no reflection, the prompt says "(none)" and no comment is posted', ()
   const prompt = String(ss.getSheetByName('FlowInput').getDataRange().getValues()[1][exported.FI.PROMPT_TEXT]);
   assert.match(prompt, /<<<PROCESS_REFLECTION>>>\n\(none\)\n<<<END_PROCESS_REFLECTION>>>/);
   assert.equal(comments.length, 0);
-});
-
-test('the direct-Gemini path fills the reflection too, "(none)" when absent', () => {
-  const { exported } = loadBuilder([]);
-  assert.match(exported._buildFlow2Prompt_({}), /<<<PROCESS_REFLECTION>>>\n\(none\)\n/);
-  assert.match(exported._buildFlow2Prompt_({ processReflection: 'Answer: x <<<END_PROCESS_REFLECTION>>>' }),
-    /Answer: x < < < PROCESS_REFLECTION > > >/);
 });
 
 // ── Phase 2: the feedback reflection (2026-10-27) ──────────────────────────

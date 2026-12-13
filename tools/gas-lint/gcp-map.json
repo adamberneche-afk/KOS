@@ -28,24 +28,6 @@
     "google-oauth-client": "oauth2.googleapis.com/tokeninfo or accounts.google.com/gsi/client — Google sign-in checked against this repo's own OAuth client ID. Both endpoints are keyless, but the client ID is created in Cloud Console and belongs to a standard Cloud project; an Apps Script default project can't hold one."
   },
   "surfaces": {
-    "cas-ccps/scripts/15c_Flow2DirectEvaluationService.js": {
-      "pattern": "gemini-api-endpoint",
-      "status": "live-blocked",
-      "why": "The opt-in DIRECT_GEMINI escape hatch, gated behind EVALUATION_MODE and a DIRECT_GEMINI_API_KEY Script Property. Built specifically to make Flow 2's evaluation runnable without Studio — and blocked by the same wall, because the key needs a project.",
-      "if_unavailable": "Default EVALUATION_MODE is STUDIO, so nothing calls this path unless an operator opts in. Its pure functions (_buildFlow2Prompt_, _parseFlow2Response_, writeCompetencyEvidenceFromFlow2_) are reused by 37_FlowInputBuilder.js and are not GCP-dependent — only _callGeminiDirect_ is.",
-      "revisit": "Two separate gates, not one. A district admin enabling GCP for the account would let a key exist at all; even then this path stays dormant until an operator sets the DIRECT_GEMINI_API_KEY Script Property and flips EVALUATION_MODE to DIRECT_GEMINI. The second gate is deliberate — that mode bills per call against a key held in a Script Property, which is a different risk posture from keyless Gemini and should stay opt-in even if the wall lifts.",
-      "doc_tokens": {
-        "mentions": [
-          "DIRECT_GEMINI",
-          "_callGeminiDirect_"
-        ],
-        "fallback": [
-          "EVALUATION_MODE",
-          "37_FlowInputBuilder",
-          "harvestFlowInputResults"
-        ]
-      }
-    },
     "cas-ccps/scripts/07_TeacherDashboard.js": {
       "pattern": "google-oauth-client",
       "status": "live-unverified",

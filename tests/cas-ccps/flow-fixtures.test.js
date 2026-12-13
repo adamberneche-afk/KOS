@@ -40,12 +40,12 @@ const FILES = [
   // tests looked green. Load the real scope, so the tests see what Studio
   // would.
   S('15b_StudioFlowPrompts_Flow2_Revised.js'), S('40_FlowPrompts.js'),
-  // The harvest's own collaborators: 15c parses the answer and writes the
-  // evidence, 04 holds scanCompliance_/extractSuggestedScore_ that 15c reads
+  // The harvest's own collaborators: 37b parses the answer and writes the
+  // evidence, 04 holds scanCompliance_/extractSuggestedScore_ that 37b reads
   // with, and 03 holds the STG_* column map _fiMarkStagingComplete_ indexes
   // by. All four are bound to cas-ccps:central-ledger, so all four are in
   // scope in production (gas-lint Check K).
-  S('15c_Flow2DirectEvaluationService.js'), S('04_Form2_TurnInGate.js'),
+  S('37b_Flow2Evidence.js'), S('04_Form2_TurnInGate.js'),
   S('03_QueueBridge.js'),
 ];
 
@@ -565,7 +565,7 @@ test('the lead-in fixture builds a Flow 3 input carrying the last answer, and no
 // Three different things read a FlowInput row, and a fixture only proves
 // something if all three can use it: Studio's Flow (the row's chips plus the
 // student doc it points at), harvestFlowInputResults() (37_FlowInputBuilder.js),
-// and the pure parse/write functions in 15c that the harvest reuses.
+// and the pure parse/write functions in 37b that the harvest reuses.
 //
 // The gap found by this pass was in the document, not the row: the fixture's
 // student doc carried the response marker but NOT the "[CONFIG_ID: …]" footer.
@@ -861,7 +861,7 @@ test('the fixture is idempotent — a second install does not double the row', (
 // by construction: the test re-derives the shape from the code that wrote it.
 
 // What Flow 2 writes back. The three machine-readable markers are the ones
-// 15c's parser reads — [SYSTEM: ...] for compliance (04_Form2_TurnInGate.js's
+// 37b's parser reads — [SYSTEM: ...] for compliance (04_Form2_TurnInGate.js's
 // scanCompliance_), [SUGGESTED_SCORE: N], and the MILESTONE_OUTCOMES line.
 //
 // References the fixture's OWN rubric language (Campaign Pitch, target

@@ -225,14 +225,16 @@ test('every declared surface says what happens without GCP', () => {
   });
 });
 
-test('the known-blocked cas-ccps surfaces are still declared blocked', () => {
-  // Pinned deliberately. If someone flips either of these to live-ok, that
-  // should be because a district admin enabled GCP on the account — a real
-  // event worth a deliberate test change, not a quiet edit.
+test('no cas-ccps file reaches the Gemini API directly', () => {
+  // Pinned deliberately. The direct-Gemini path was removed 2026-12-13
+  // (SPRINTS_2027-02 9.1): CAS has one model route, Studio flows inside
+  // Workspace. A surface on the Gemini API or Vertex is a new route out,
+  // and gas-lint's outbound-host check fails its fetch too.
   // (cas-ccps's custom Studio steps were archived 2026-11-17, clean-up C1:
   // like kos-personal's, no longer a surface. Pinned in the test below.)
-  assert.equal(GCP_MAP.surfaces['cas-ccps/scripts/15c_Flow2DirectEvaluationService.js'].status,
-    'live-blocked');
+  const direct = Object.entries(GCP_MAP.surfaces)
+    .filter(([p, def]) => p.startsWith('cas-ccps/') && ['gemini-api-endpoint', 'vertex-endpoint'].includes(def.pattern));
+  assert.deepEqual(direct, []);
 });
 
 test('kos-personal\'s custom steps, blocked on the same account, are archived rather than declared', () => {

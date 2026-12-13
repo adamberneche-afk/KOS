@@ -4,7 +4,7 @@
 // milestone competency IDs) and nothing else in the row changes. Also pins
 // the generator fixes it carries: L07 no longer grades peer replies, its
 // thin competencies use the state definition, and a milestone holding
-// several competencies lists them all, each getting evidence (15c).
+// several competencies lists them all, each getting evidence (37b).
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -93,7 +93,7 @@ test('preview names the stale row and changes nothing; refresh rewrites only its
 });
 
 test('a milestone listing two competencies writes evidence for each', () => {
-  const env = loadGasFiles([S('00_SharedConfig.js'), S('00c_CentralLedgerShared.js'), S('00d_TeacherDashboardShared.js'), S('00e_StudentDashboardShared.js'), S('15c_Flow2DirectEvaluationService.js')],
+  const env = loadGasFiles([S('00_SharedConfig.js'), S('00c_CentralLedgerShared.js'), S('00d_TeacherDashboardShared.js'), S('00e_StudentDashboardShared.js'), S('37b_Flow2Evidence.js')],
     ['writeCompetencyEvidenceFromFlow2_']);
   const ss = env.sandbox.SpreadsheetApp.create('Central Ledger');
   env.sandbox.SpreadsheetApp._registry.set(ss.getId(), ss);

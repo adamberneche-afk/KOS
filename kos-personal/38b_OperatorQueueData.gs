@@ -275,6 +275,13 @@ const OPERATOR_QUEUE_ROWS = [
     "done": null
   },
   {
+    "id": "direct-gemini-removed-check",
+    "title": "The direct-Gemini path is gone from the live Ledger",
+    "function": "showSetupStatus",
+    "due": "2026-12-16",
+    "done": null
+  },
+  {
     "id": "guardrails-view-check",
     "title": "The Guardrails view against the settings",
     "function": "showGuardrails",

@@ -71,8 +71,8 @@
 // row (_fiLogEvaluation_), and marking the originating STAGING_PIPELINE
 // row COMPLETE, or ERROR_EVALUATION when the result can't be used. It reuses existing, already-tested functions rather than
 // duplicating them:
-//   _parseFlow2Response_()             — 15c_Flow2DirectEvaluationService.js
-//   writeCompetencyEvidenceFromFlow2_() — 15c_Flow2DirectEvaluationService.js
+//   _parseFlow2Response_()             — 37b_Flow2Evidence.js
+//   writeCompetencyEvidenceFromFlow2_() — 37b_Flow2Evidence.js
 // both already bound to this same project (see tools/gas-lint/project-map.json).
 //
 // WHAT THIS DELIBERATELY DOES NOT DO (yet):
@@ -1081,7 +1081,7 @@ function harvestFlowInputResults() {
     const adminSs = SpreadsheetApp.openById(cfg.adminSsId);
     const stagingSheet = adminSs.getSheetByName(cfg.tabs.stagingPipeline);
 
-    // The evidence tab, made here: writeCompetencyEvidenceFromFlow2_ (15c)
+    // The evidence tab, made here: writeCompetencyEvidenceFromFlow2_ (37b)
     // no-ops without it, and this harvest is its sole writer. Its first
     // real write seeds the header.
     const evidenceTabName = TABS.competencyEvidence;
@@ -1200,7 +1200,7 @@ function harvestFlowInputResults() {
       if (hold && ready === "EVALUATED") { flow2HoldRow_(fiSheet, rowNum, fiData[i], stagingSheet, feedbackDocId); held++; continue; }
 
       try {
-        // _parseFlow2Response_ — 15c_Flow2DirectEvaluationService.js,
+        // _parseFlow2Response_ — 37b_Flow2Evidence.js,
         // same project, already tested. Returns { complianceStatus,
         // suggestedScore, milestoneOutcomes, rawResponse }.
         const parsed = _parseFlow2Response_(geminiFullOutput);
@@ -1250,7 +1250,7 @@ function harvestFlowInputResults() {
           "3": String(fiData[i][FI.MILESTONE_3] || ""),
           "4": String(fiData[i][FI.MILESTONE_4] || ""),
         };
-        // writeCompetencyEvidenceFromFlow2_ — 15c_Flow2DirectEvaluationService.js,
+        // writeCompetencyEvidenceFromFlow2_ — 37b_Flow2Evidence.js,
         // same project, already tested. Skips any milestone with a blank
         // competency ID or no valid outcome — never guesses.
         writeCompetencyEvidenceFromFlow2_(
@@ -1513,8 +1513,7 @@ function _fiMarkStagingFailed_(stagingSheet, stagingRowRef, studentFileId, confi
 // archive/2026-27-Q2/cas-ccps/archived/studio-steps/CommitStudentEvaluationStep.gs's own
 // splitGeminiOutput_(), reimplemented here (not shared — GAS has no
 // cross-project function calls; see that file's own header on this
-// exact constraint, and 15c_Flow2DirectEvaluationService.js's parallel
-// note for _parseFlow2Response_ itself). Deliberately leaves any
+// exact constraint). Deliberately leaves any
 // [SUGGESTED_SCORE: N] line intact — 04_Form2_TurnInGate.js's
 // extractSuggestedScore_() reads that line directly out of the doc text
 // at turn-in time.

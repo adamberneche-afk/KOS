@@ -1971,6 +1971,83 @@ function checkRawSheetDates() {
 }
 
 // -----------------------------------------------------------------------
+// outbound-host (an error; SPRINTS_2027-02 9.1).
+//
+// Every UrlFetchApp.fetch in a deployed file goes to a host listed in
+// outbound-hosts-allow.json for that file, with why it carries no student
+// text to a model outside the district's Workspace. A literal URL is listed
+// by its host; a URL built at run time can't be read here, so it is listed
+// by the argument as written, with the host it reaches. An unlisted call
+// fails with its line, and so does an entry with no reason or no call left.
+// -----------------------------------------------------------------------
+const OUTBOUND_HOSTS_ALLOW_PATH = 'tools/gas-lint/outbound-hosts-allow.json';
+const OUTBOUND_HOSTS_ALLOW = require('./outbound-hosts-allow.json');
+
+// [{ line, expr, host }]: each UrlFetchApp.fetch/fetchAll call in `src`, its
+// first argument as written (spaces collapsed), and its host when the
+// argument starts with a literal URL (null when it is computed).
+function findOutboundFetches(src) {
+  const stripped = stripCommentsAndStrings(src);
+  const out = [];
+  const re = /\bUrlFetchApp\.fetch(All)?\s*\(/g;
+  let m;
+  while ((m = re.exec(stripped))) {
+    let i = m.index + m[0].length, depth = 1;
+    const start = i;
+    for (; i < stripped.length; i++) {
+      const c = stripped[i];
+      if (c === '(' || c === '[' || c === '{') depth++;
+      else if (c === ')' || c === ']' || c === '}') { depth--; if (!depth) break; }
+      else if (c === ',' && depth === 1) break;
+    }
+    const expr = src.slice(start, i).trim().replace(/\s+/g, ' ');
+    const lit = m[1] ? null : /^(['"`])https?:\/\/([A-Za-z0-9.-]+)(?=[\/'"`?#:]|$)/.exec(expr);
+    out.push({ line: stripped.slice(0, m.index).split('\n').length, expr, host: lit ? lit[2].toLowerCase() : null });
+  }
+  return out;
+}
+
+// { unlisted: [{ file, line, expr, host }], stale: [{ file, key }], noReason: [{ file, key }] }.
+// allow: { file: { <host, or the computed argument>: { why, host? } } }.
+function evaluateOutboundFetches(files, allow) {
+  const unlisted = [], stale = [], noReason = [];
+  const used = new Set();
+  for (const f of files) {
+    const listed = allow[f.path] || {};
+    for (const call of findOutboundFetches(f.src)) {
+      const key = call.host || call.expr;
+      if (listed[key]) used.add(f.path + '\u0000' + key);
+      else unlisted.push(Object.assign({ file: f.path }, call));
+    }
+  }
+  for (const [file, listed] of Object.entries(allow)) {
+    if (file.startsWith('_')) continue;
+    for (const [key, e] of Object.entries(listed)) {
+      if (!e || !String(e.why || '').trim()) noReason.push({ file, key });
+      if (!used.has(file + '\u0000' + key)) stale.push({ file, key });
+    }
+  }
+  return { unlisted, stale, noReason };
+}
+
+function checkOutboundHosts() {
+  const paths = new Set();
+  for (const [name, def] of Object.entries(PROJECT_MAP)) {
+    if (name.startsWith('_')) continue;
+    (def.files || []).filter((f) => /\.(js|gs)$/.test(f) && exists(f)).forEach((f) => paths.add(f));
+  }
+  const files = [...paths].sort().map((f) => ({ path: f, src: readFile(f) }));
+  const { unlisted, stale, noReason } = evaluateOutboundFetches(files, OUTBOUND_HOSTS_ALLOW);
+  for (const u of unlisted) {
+    err('outbound-host', `${u.file}:${u.line} — UrlFetchApp reaches ` + (u.host ? `${u.host}, which is not listed for this file`
+      : `a URL built at run time (${u.expr}), which can't be checked here`) + `. List it in ${OUTBOUND_HOSTS_ALLOW_PATH} ` +
+      `with the host and why it carries no student text, or don't call out.`, u.file);
+  }
+  for (const n of noReason) err('outbound-host', `${OUTBOUND_HOSTS_ALLOW_PATH}: ${n.file} "${n.key}" has no reason.`, OUTBOUND_HOSTS_ALLOW_PATH);
+  for (const s of stale) err('outbound-host', `${OUTBOUND_HOSTS_ALLOW_PATH} lists "${s.key}" for ${s.file}, which no longer calls it: remove the entry.`, OUTBOUND_HOSTS_ALLOW_PATH);
+}
+
+// -----------------------------------------------------------------------
 // Check N — bounded-loop convention (an error).
 //
 // A `while (x.hasNext())` loop over a Drive/Docs/Sheets iterator
@@ -2510,6 +2587,8 @@ module.exports = {
   evaluateOwnerGuardKinds,
   findRawSheetDates,
   evaluateRawSheetDates,
+  findOutboundFetches,
+  evaluateOutboundFetches,
   OWNER_GATE_RE,
   findMissingOAuthScopes,
   findUnusedOAuthScopes,
@@ -2550,6 +2629,7 @@ checkWebAppAuthChecks();
 checkWebAppPublicFunctions();
 checkOwnerGuardKinds();
 checkRawSheetDates();
+checkOutboundHosts();
 checkBoundedLoopConvention();
 checkSameProjectTypeofGuards();
 checkStaleFileRefs();

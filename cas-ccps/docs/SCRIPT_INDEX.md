@@ -43,7 +43,6 @@ shares each project's global scope.
 | `13e_StudentDashboardWarmUpCue.js` | student-dashboard |  | The line under today's warm-up saying what it was built from, so a student can see it was written for them. |
 | `13g_StudentDashboardCards.js` | student-dashboard |  | The student page's data: who is asking, their cards for this marking period, and what goes around them. |
 | `15b_StudioFlowPrompts_Flow2_Revised.js` | central-ledger |  | Flow 2's (Student Evaluation) system prompt, FLOW_2_SYSTEM_PROMPT, and its build spec. |
-| `15c_Flow2DirectEvaluationService.js` | central-ledger |  | Opt-in escape hatch for Flow 2 (Student Evaluation) — external product review, Finding 3, "this quarter" tier. |
 | `16_UnifiedManualSetup.js` | unified-manual |  | The setup wizard, for the admin and for each teacher: one document and script, the role decided when it runs. |
 | `18_FormSubmitDispatcher.js` | central-ledger |  | Single installable trigger entry point for the Ledger's form submissions. |
 | `19_ClonedSheetConfig.js` | unified-manual, rubric-response-sheet, teacher-matrix-sheet |  | Config persistence for cloned sheet projects, and the _CONFIG-tab writer used by the Unified Manual setup wizard. |
@@ -70,6 +69,7 @@ shares each project's global scope.
 | `36_WeeklyParentReport.js` | central-ledger, teacher-dashboard |  | Assembles a weekly, per-student progress report the teacher copies and emails to a family from their own account, and records when each was copied. |
 | `36b_LastWeekParentReport.js` | teacher-dashboard |  | Last week's parent report on a student's page, for a week whose report wasn't copied in time. |
 | `37_FlowInputBuilder.js` | central-ledger |  | Flow 2's Apps Script half: builds each flat input row for Studio and harvests the result. |
+| `37b_Flow2Evidence.js` | central-ledger |  | Reads a Flow 2 result (the compliance stamp, the suggested score, the milestone outcomes) and writes its CompetencyEvidence rows. |
 | `38_LedgerSchemaGuard.js` | central-ledger |  | Detect and safely repair positional drift in the Ledger tab's column schema. |
 | `39_FlowFixtures.js` | central-ledger |  | Persistent dummy data for every flow's trigger condition, so a flow can actually be BUILT and Test Run in Studio's UI. |
 | `39b_Flow2Provenance.js` | central-ledger |  | Records what runs Flow 2 (the StudioConfig tab) and runs the daily drift probe. |

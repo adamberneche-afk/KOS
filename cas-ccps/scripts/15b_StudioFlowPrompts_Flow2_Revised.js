@@ -1,11 +1,7 @@
 // =============================================================================
 // FILE: 15b_StudioFlowPrompts_Flow2_Revised.js
-// BOUND TO: Central Ledger spreadsheet (external product review, Finding 3,
-// "this quarter" — added to this project's real file list so
-// FLOW_2_SYSTEM_PROMPT has exactly one source of truth, read directly by
-// 15c_Flow2DirectEvaluationService.js's opt-in DIRECT_GEMINI escape hatch,
-// instead of that file needing its own separate copy that could drift out
-// of sync with what actually gets pasted into Studio).
+// BOUND TO: Central Ledger spreadsheet, so FLOW_2_SYSTEM_PROMPT has one
+// source of truth that 37 and 40 read directly.
 //
 // PURPOSE: Flow 2's (Student Evaluation) system prompt, FLOW_2_SYSTEM_PROMPT, and its build spec.
 //
@@ -14,8 +10,7 @@
 // Studio's Flow 2 makes only the model call, and 37 harvests the result;
 // 40's syncFlowPromptsToSheet() puts the same text on the FlowPrompts tab.
 // This constant is the one source of truth: edit it here, push, then run
-// syncFlowPromptsToSheet() (meta/FLOW_DOCTRINE.md rule 16). 15c's opt-in
-// direct-Gemini path reads it too. The step-by-step Studio design below
+// syncFlowPromptsToSheet() (meta/FLOW_DOCTRINE.md rule 16). The step-by-step Studio design below
 // (relay step, CompetencyEvidence write step) is the original, pre-redesign
 // build spec: Apps Script does those halves now (37's header). How this file
 // came to be loaded and when Flow 2 went live: cas-ccps/HISTORY.md.
@@ -88,12 +83,10 @@
 // ends. This file is a pasted-verbatim spec, so it cannot itself escape a
 // student submission that happens to contain those literal marker
 // strings -- that has to happen as a real processing step BEFORE
-// {{STUDENT_TEXT}} is substituted in, not as more prose here. The
-// DIRECT_GEMINI code path (15c_Flow2DirectEvaluationService.js's
-// _buildFlow2Prompt_) does this via _sanitizeFlow2StudentText_ -- do not
-// remove that call when editing 15c. A real Studio Flow build of Flow 2
-// still needs an equivalent sanitizing step of its own ahead of the
-// Gemini step; nothing in Studio provides this for free.
+// {{STUDENT_TEXT}} is substituted in, not as more prose here. Submit does
+// it: 00f's screen refuses a submission carrying system text (these
+// markers included), and 37 neutralizes the earlier parts and the
+// reflection it fills in itself.
 // =============================================================================
 const FLOW_2_SYSTEM_PROMPT = `
 You are an automated academic evaluation coach operating inside a secure,

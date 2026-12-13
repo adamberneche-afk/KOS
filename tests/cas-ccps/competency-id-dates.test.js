@@ -2,8 +2,8 @@
 // Competency IDs that Sheets stored as dates (2026-11-17): "8177-7" typed
 // into a plain cell is read back as July 1, 8177. competencyIdText_ (32,
 // from 2026-10-06, for the registry) turns such a cell back into its ID;
-// Flow 2's evidence writer (15c) formats the column as text first;
-// competencyIdDateRepair_ (15c) rewrites the old cells; the part unlock (68)
+// Flow 2's evidence writer (37b) formats the column as text first;
+// competencyIdDateRepair_ (37b) rewrites the old cells; the part unlock (68)
 // reads them through competencyIdText_.
 
 const test = require('node:test');
@@ -13,7 +13,7 @@ const { loadGasFiles, FakeSheet } = require('../harness/gas-sandbox');
 
 const S = (f) => path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', f);
 const load = (names) => loadGasFiles([S('00_SharedConfig.js'), S('00c_CentralLedgerShared.js'), S('00d_TeacherDashboardShared.js'), S('00e_StudentDashboardShared.js'), S('00b_ScriptOwnerGuard.js'),
-  S('15b_StudioFlowPrompts_Flow2_Revised.js'), S('04_Form2_TurnInGate.js'), S('32_CompetencyRubricImporter.js'), S('15c_Flow2DirectEvaluationService.js')], names);
+  S('15b_StudioFlowPrompts_Flow2_Revised.js'), S('04_Form2_TurnInGate.js'), S('32_CompetencyRubricImporter.js'), S('37b_Flow2Evidence.js')], names);
 
 test('competencyIdText_: a date is course-month; text is trimmed', () => {
   const { exported } = load(['competencyIdText_']);

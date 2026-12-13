@@ -9,7 +9,7 @@
 // (queueRowByQueueId[qId] = rowNum) — a same-day collision would silently
 // point that lookup at the wrong row, misattributing one student's scores
 // to another's. Both now use the Utilities.getUuid()-derived pattern
-// 15c_Flow2DirectEvaluationService.js's _generateEvidenceId_() already
+// 37b_Flow2Evidence.js's _generateEvidenceId_() already
 // established.
 //
 // Loaded together — same cas-ccps:central-ledger GAS project (see

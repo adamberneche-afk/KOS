@@ -216,7 +216,7 @@ const EXAMPLES_RULE = 'Judge each competency only by what this assignment asks t
  * The milestone lines. Flow 2 has four milestone slots. With more than four
  * competencies, a milestone holds several, and its competency ID cell lists
  * all of them ("8175-51, 8175-49") so its result counts as evidence for each
- * (15c's writeCompetencyEvidenceFromFlow2_), not only the first.
+ * (37b's writeCompetencyEvidenceFromFlow2_), not only the first.
  */
 function milestones(comps, workProduct, vocab) {
   const line = (r) => (r.competency_id ? r.competency_id + ' ' : '') + r.competency_text.replace(/\.$/, '').trim() + '.';

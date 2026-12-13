@@ -90,14 +90,15 @@ test('the rollout catch-up is named: pending with today\'s count, or none, and n
 test('switches show their value or what unset means; secrets only say set or not set', () => {
   const env = load();
   env.props.setProperty('M2_ENABLED', 'true');
-  env.props.setProperty('DIRECT_GEMINI_API_KEY', 'sk-secret-value');
+  env.props.setProperty('GEMINI_API_KEY', 'sk-secret-value');
   env.props.setProperty('CAS_CHAT_WEBHOOK_URL', 'https://chat.example/hook');
   const r = env.exported.showSetupStatus();
   const text = r.lines.join('\n');
   assert.match(text, /M2_ENABLED = true/);
   assert.match(text, /CAS_WATCHDOG_DRY_RUN = \(unset\) → dry run/);
-  assert.match(text, /DIRECT_GEMINI_API_KEY: set/);
-  assert.match(text, /GEMINI_API_KEY: not set/);
+  assert.match(text, /GEMINI_API_KEY: set/);
+  assert.match(text, /DEPLOY_DRIFT_GITHUB_TOKEN: not set/);
+  assert.doesNotMatch(text, /DIRECT_GEMINI/);
   assert.doesNotMatch(text, /sk-secret-value|chat\.example/);
   assert.match(text, /StudentDocRegistry: MISSING/);
 });
