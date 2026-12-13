@@ -118,7 +118,7 @@ const OPERATOR_QUEUE_ROWS = [
     "title": "Flow 2's model name in the StudioConfig tab",
     "function": null,
     "due": "2026-12-16",
-    "done": null
+    "done": "2026-12-13"
   },
   {
     "id": "compliance-drafts",

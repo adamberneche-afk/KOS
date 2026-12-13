@@ -62,7 +62,7 @@ test('StudioConfig: the history once, changes appended, the model in effect, the
   assert.match(t.x.studioConfigLine_(t.ss), /no record of Flow 2/);
   assert.equal(t.x.installStudioConfig().seeded, t.x.STUDIO_CONFIG_HISTORY.length);
   assert.equal(t.x.installStudioConfig().seeded, 0, 'seeded once');
-  assert.match(t.x.studioConfigLine_(t.ss), /names no model/);
+  assert.equal(t.x.studioConfigLine_(t.ss), '', 'no model named is not a warning: Studio names no version');
   assert.throws(() => t.x.recordStudioChange({ model: 'x' }), /flow, step/);
   t.x.recordStudioChange({ flow: 'Flow 2', step: 'Ask Gemini', model: 'model-a', from: '2026-11-13T13:00:00-05:00' });
   t.x.recordStudioChange({ flow: 'Flow 2', step: 'Ask Gemini', model: 'model-b', from: '2026-11-16T09:00:00-05:00' });

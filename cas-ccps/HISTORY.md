@@ -3437,3 +3437,15 @@ got wrong.
   (39g's "the next harvest delivers it"), which only ran before because
   the probe rows kept the gate true. The Ledger's daily trigger time
   was at 81% of its budget; this is the first cut.
+
+## Flow 2's model name is no longer asked for (2026-12-13)
+
+The setup status warned that StudioConfig named no model for Flow 2's Ask
+Gemini step. Studio doesn't show a version: the operator found only
+"Gemini", which is also all the stamp's `RUN_INFO` reports. A name that
+never changes is noise, so `studioConfigLine_` (39b) no longer warns about
+it; the Model cell stays, optional. StudioConfig still records changes in
+Studio and warns when the record is over 14 days old. A silent model change
+is caught by the drift probe's stamp, outcomes and shape. The prompt's
+`"model"` field stays, since removing it would change the prompt version
+and make the probe report a change that isn't one.

@@ -190,8 +190,8 @@
       "due": "2026-12-16",
       "after": null,
       "kind": "manual",
-      "note": null,
-      "done": null
+      "note": "Dropped: Studio's Ask Gemini step names no version (the stamp reports only \"Gemini\"), so the setup status no longer asks for it; the drift probe's shape check catches a model change.",
+      "done": "2026-12-13"
     },
     {
       "id": "compliance-drafts",
