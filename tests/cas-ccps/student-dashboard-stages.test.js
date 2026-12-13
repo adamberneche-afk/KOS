@@ -17,7 +17,7 @@ const { extractInlineScripts } = require('../../tools/html-lint/check.js');
 const ALLOW = require('../../tools/gas-lint/webapp-public-allow.json');
 
 const S = (f) => path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', f);
-const SD = ['00_SharedConfig.js', '00f_SystemTextScreen.js', '00c_CentralLedgerShared.js', '00d_TeacherDashboardShared.js', '00i_CasTheme.js', '00e_StudentDashboardShared.js', '00b_ScriptOwnerGuard.js', '13_StudentDashboard.js', '91_TalkRequests.js', '91b_TalkRequestStudent.js', '13g_StudentDashboardCards.js', '13e_StudentDashboardWarmUpCue.js', '13b_StudentDashboardDemoLessons.js',
+const SD = ['00_SharedConfig.js', '00k_FlowPause.js', '00f_SystemTextScreen.js', '00c_CentralLedgerShared.js', '00d_TeacherDashboardShared.js', '00i_CasTheme.js', '00e_StudentDashboardShared.js', '00b_ScriptOwnerGuard.js', '13_StudentDashboard.js', '91_TalkRequests.js', '91b_TalkRequestStudent.js', '13g_StudentDashboardCards.js', '13e_StudentDashboardWarmUpCue.js', '13b_StudentDashboardDemoLessons.js',
   '13c_StudentDashboardLessons.js', '13d_StudentDashboardReview.js', '63_DocHeader.js', '71_TurnInCodes.js',
   '71b_TurnInStudent.js'].map(S);
 const AMY = 'amy@ccpsnet.net';
@@ -145,6 +145,25 @@ test('the check for news carries the stage line too', () => {
   assert.match(c.stages.checking, /^\d{1,2}:\d\d [AP]M$/);
 });
 
+test('feedback paused (13.3): a card in line says so in the approved words; one being checked does not', () => {
+  const env = dash(AMY);
+  fixture(env);
+  env.props.setProperty('FLOW_2_PAUSED', 'all');
+  const data = JSON.parse(JSON.stringify(env.x.getStudentDashboardData()));
+  const by = Object.fromEntries(data.assignments.map((a) => [a.configId, a]));
+  assert.equal(by.A1.stages.pausedNote, 'AI feedback is paused; your teacher will look at your work.');
+  assert.equal(by.A3.stages.pausedNote, 'AI feedback is paused; your teacher will look at your work.', 'not yet bridged');
+  assert.equal(by.A2.stages.pausedNote, '', 'already sent: it comes back as usual');
+  const { ctx } = page(env);
+  const slow = Object.assign({}, by.A1, { stages: Object.assign({}, by.A1.stages, { since: NOW_MS - 30 * MIN }) });
+  const h = ctx.cardHtml(slow);
+  assert.match(h, /<div class="slow-note">AI feedback is paused; your teacher will look at your work\.<\/div>/);
+  assert.doesNotMatch(h, /Taking a while/, 'not "taking a while": it is paused on purpose');
+  env.props.setProperty('FLOW_2_PAUSED', '');
+  const after = JSON.parse(JSON.stringify(env.x.getStudentDashboardData()));
+  assert.equal(after.assignments.find((a) => a.configId === 'A1').stages.pausedNote, '', 'resumed: no note');
+});
+
 test('Try again: the student\'s own timed-out row goes back in line, in place, once per 10 minutes', () => {
   const env = dash(AMY);
   const { staging, queue } = fixture(env);
@@ -196,7 +215,7 @@ test('Try again refuses anyone else\'s row, a row that didn\'t time out, and no 
 
 // ── 37 builds no duplicate FlowInput row after a Try again ────────────────
 
-const LEDGER_FILES = ['00_SharedConfig.js', '00f_SystemTextScreen.js', '00c_CentralLedgerShared.js', '00d_TeacherDashboardShared.js', '00i_CasTheme.js', '00e_StudentDashboardShared.js', '63_DocHeader.js', '03_QueueBridge.js', '04_Form2_TurnInGate.js',
+const LEDGER_FILES = ['00_SharedConfig.js', '00k_FlowPause.js', '00f_SystemTextScreen.js', '00c_CentralLedgerShared.js', '00d_TeacherDashboardShared.js', '00i_CasTheme.js', '00e_StudentDashboardShared.js', '63_DocHeader.js', '03_QueueBridge.js', '04_Form2_TurnInGate.js',
   '15b_StudioFlowPrompts_Flow2_Revised.js', '37b_Flow2Evidence.js', '32_CompetencyRubricImporter.js', '37_FlowInputBuilder.js', '39e_ConsistencyProbe.js', '39g_HeldFeedback.js',
   '68_LessonParts.js', '40_FlowPrompts.js', '54_StudentAssignments.js', '55b_LessonAssignmentData.js',
   '06_StagingPipeline_Turnstile.js'].map(S);

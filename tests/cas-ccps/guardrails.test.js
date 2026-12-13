@@ -16,7 +16,8 @@ const ROOT = path.join(__dirname, '..', '..');
 const SCRIPTS = path.join(ROOT, 'cas-ccps', 'scripts');
 const MAP = require('../../tools/gas-lint/project-map.json');
 const FILES = MAP['cas-ccps:central-ledger'].files.map((f) => path.join(ROOT, f));
-const EXPOSE = ['GUARDRAILS', 'guardrailsReport_', 'guardrailsLines_', 'showGuardrails', 'CONFIG_AUDIT_PROP_KEYS'];
+const EXPOSE = ['GUARDRAILS', 'guardrailsReport_', 'guardrailsLines_', 'showGuardrails', 'CONFIG_AUDIT_PROP_KEYS',
+  'SHARED_CONFIG_KEYS', 'FLOW_PAUSE_FLOWS', 'FLOW_PAUSED_STUDENT_LINE', 'flowPauseKey_'];
 
 function setup(props) {
   const env = loadGasFiles(FILES, EXPOSE);
@@ -37,8 +38,10 @@ function fieldProblems(list) {
     const at = g.id || 'row ' + (i + 1);
     FIELDS.forEach((f) => { if (g[f] === undefined || g[f] === '' || (f === 'settings' && !g[f].length)) out.push(at + ': no ' + f); });
     (g.settings || []).forEach((s, j) => {
-      SETTING_FIELDS.forEach((f) => { if (s[f] === undefined || s[f] === '') out.push(at + ' setting ' + (j + 1) + ': no ' + f); });
-      if (s.kind && !['code', 'property'].includes(s.kind)) out.push(at + ' setting ' + (j + 1) + ': kind ' + s.kind);
+      SETTING_FIELDS.forEach((f) => {
+        if (s[f] === undefined || (s[f] === '' && !(f === 'unit' && s.kind === 'switch'))) out.push(at + ' setting ' + (j + 1) + ': no ' + f);
+      }); // a switch is "running" or "paused": no unit
+      if (s.kind && !['code', 'property', 'switch'].includes(s.kind)) out.push(at + ' setting ' + (j + 1) + ': kind ' + s.kind);
     });
   });
   return out;
@@ -48,7 +51,7 @@ const plain = (x) => JSON.parse(JSON.stringify(x));
 
 test('every guardrail the design lists has every field, and a missing one fails', () => {
   const list = plain(setup().exported.GUARDRAILS);
-  assert.deepEqual(list.map((g) => g.id), ['system-text-screen', 'warmup-shape-gate', 'low-agreement-hold']);
+  assert.deepEqual(list.map((g) => g.id), ['system-text-screen', 'warmup-shape-gate', 'low-agreement-hold', 'flow-pause']);
   assert.deepEqual(fieldProblems(list), []);
   const broken = plain(list);
   delete broken[1].protects;
@@ -99,6 +102,30 @@ test('a property shows its live value, and its last change is the log\'s newest 
   assert.match(bad.state, /"75", which isn't valid: the default applies/);
 });
 
+test('the pause switches (13.3): one per flow in 00k, the student line 00k\'s, the value and last change live', () => {
+  const env = setup({ FLOW_2_PAUSED: 'all', FLOW_6_PAUSED: '8175' });
+  const g = plain(env.exported.GUARDRAILS).find((x) => x.id === 'flow-pause');
+  assert.deepEqual(g.settings.map((s) => [s.label, s.name]),
+    plain(env.exported.FLOW_PAUSE_FLOWS).map((f) => [f.name, env.exported.flowPauseKey_(f.flow)]));
+  assert.ok(g.does.includes(env.exported.FLOW_PAUSED_STUDENT_LINE), 'the student line, word for word');
+  const log = env.ss.insertSheet('ConfigChangeLog');
+  log.appendRow(['When', 'Source', 'Key', 'Change', 'OldFingerprint', 'NewFingerprint', 'By']);
+  const D = env.sandbox.Date;
+  log.appendRow([new D('2026-12-10T12:00:00Z'), 'Script property', 'FLOW_2_PAUSED', 'ADDED', '', 'aa', 'not recorded']);
+  log.appendRow([new D('2026-12-12T12:00:00Z'), '_CONFIG', 'FLOW_2_PAUSED', 'CHANGED', 'aa', 'bb', 'a teacher']);
+  const rows = env.exported.guardrailsReport_(env.ss, env.props).find((x) => x.id === 'flow-pause').settings;
+  const by = Object.fromEntries(rows.map((s) => [s.name, s]));
+  assert.equal(by.FLOW_2_PAUSED.value, 'paused');
+  assert.equal(by.FLOW_2_PAUSED.state, 'set to "all"');
+  assert.equal(by.FLOW_2_PAUSED.lastChange, '2026-12-12, CHANGED (a teacher)', 'the newest of _CONFIG and the property');
+  assert.match(by.FLOW_2_PAUSED.who, /_CONFIG tab/);
+  assert.equal(by.FLOW_3_PAUSED.value, 'running');
+  assert.equal(by.FLOW_3_PAUSED.state, 'not set: running');
+  assert.equal(by.FLOW_3_PAUSED.lastChange, 'no change logged');
+  assert.equal(by.FLOW_6_PAUSED.value, 'running');
+  assert.match(by.FLOW_6_PAUSED.state, /"8175", which doesn't pause: only "all" does/);
+});
+
 test('a guardrail marked in the code with no row, or a row with no marker, fails', () => {
   const env = setup();
   const list = plain(env.exported.GUARDRAILS);
@@ -118,6 +145,7 @@ test('a guardrail marked in the code with no row, or a row with no marker, fails
         const file = s.file || g.code;
         assert.match(fs.readFileSync(path.join(SCRIPTS, file), 'utf8'), new RegExp('^const ' + s.name + ' = ', 'm'), g.id + ': ' + s.name + ' is declared in ' + file);
       }
+      else if (s.kind === 'switch') assert.ok(env.exported.SHARED_CONFIG_KEYS.includes(s.name), s.name + ' is a shared key, read from _CONFIG and logged by 88');
       else assert.ok(env.exported.CONFIG_AUDIT_PROP_KEYS.includes(s.name), s.name + ' is watched by the change log (88b)');
     });
   });

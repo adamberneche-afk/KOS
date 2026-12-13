@@ -140,8 +140,9 @@ function _onAdminChecks_(now) {
     }
     if (st.pendingStuckRows.length) {
       out.problems.push("Submissions queued " + STAGING_STUCK_PENDING_MINUTES + "+ minutes with no evaluation started: " +
-        st.pendingStuckRows.length + _onWhere_(st.where && st.where.pending) +
-        ". Check that the Turnstile trigger (06) is installed and running: a row this old usually means it isn't");
+        st.pendingStuckRows.length + _onWhere_(st.where && st.where.pending) + (flowPaused_(2)
+          ? ". Flow 2 is paused (FLOW_2_PAUSED): they go once it is cleared"
+          : ". Check that the Turnstile trigger (06) is installed and running: a row this old usually means it isn't"));
     }
     if (st.unknownStatusRows.length) {
       out.problems.push("STAGING_PIPELINE rows with an unknown status: " + st.unknownStatusRows.length +
@@ -283,14 +284,14 @@ function overnightHealth_(now, tz) {
         " of " + wu.today.total + ". Check WarmUpFlowReturn's Error column.");
     }
     if (wu.today.waiting > 0) {
-      problems.push("Today's warm-ups not delivered yet: " + wu.today.waiting + " of " + wu.today.total);
+      problems.push("Today's warm-ups not delivered yet: " + wu.today.waiting + " of " + wu.today.total + flowPauseNote_(3));
     }
     if (wu.tomorrow.error > 0) {
       problems.push("Tomorrow's warm-ups that failed to deliver (ERROR): " + wu.tomorrow.error +
         " of " + wu.tomorrow.total);
     }
     if (wu.stuckEval > 0) {
-      problems.push("Warm-ups from earlier days still waiting on scoring (Flow 4): " + wu.stuckEval);
+      problems.push("Warm-ups from earlier days still waiting on scoring (Flow 4): " + wu.stuckEval + flowPauseNote_(4));
     }
   }
 
@@ -474,8 +475,9 @@ function _onTurnInChecks_(ss, now) {
         "was issued; the student can send the answer again, or grantTurnInCode() gives one with a reason");
     }
     if (c && c.stalled > 0) {
-      problems.push("Turn-in answers waiting on the check for over an hour: " + c.stalled + " (is " +
-        "runTurnInCheckFlow running? showSetupStatus() says; checkTurnInCheckFlowLiveness() says whether Flow 6 answers)");
+      problems.push("Turn-in answers waiting on the check for over an hour: " + c.stalled + (flowPaused_(6)
+        ? flowPauseNote_(6) : " (is runTurnInCheckFlow running? showSetupStatus() says; " +
+        "checkTurnInCheckFlowLiveness() says whether Flow 6 answers)"));
     }
     return { problems: problems, unreadable: false };
   } catch (e) {

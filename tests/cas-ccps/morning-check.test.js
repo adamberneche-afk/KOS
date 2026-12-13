@@ -101,6 +101,23 @@ test('a quiet morning has no lines; a missing agenda is made and said; one that 
   assert.match(fx.exported.morningCheck_(now).lines[0], /couldn't be made \(No lesson L09\.\)\. Make it from 📅 Lessons/);
 });
 
+test('a paused flow is a line, and so is a switch that doesn\'t pause (13.3); with warm-ups paused, students get the anchor', () => {
+  const fx = setup();
+  fx.sandbox.agendaMissingDay_ = () => '';
+  const now = new fx.sandbox.Date('2026-11-30T11:15:00Z');
+  fx.props.setProperty('FLOW_2_PAUSED', 'all');
+  fx.props.setProperty('FLOW_6_PAUSED', '8175');
+  assert.deepEqual(fx.exported.morningCheck_(now).lines, [
+    'Paused on purpose: Flow 2, feedback on submitted work. Nothing new goes to it; waiting work goes once FLOW_2_PAUSED is cleared.',
+    'FLOW_6_PAUSED is "8175": only "all" pauses a flow, so Flow 6 is running.',
+  ]);
+  fx.props.setProperty('FLOW_3_PAUSED', 'all');
+  queue(fx, 'Q-PAUSED', DAY, 'PENDING');
+  const out = fx.exported._mcWarmUps_(fx.ss, fx.exported.getConfig_(), new Date(), DAY);
+  assert.equal(out.anchored, 1, 'the teacher\'s own warm-up, as when Studio doesn\'t answer');
+  assert.equal(statusOf(fx, 'Q-PAUSED'), 'DELIVERED');
+});
+
 test('the notice: one email, no push; with no address it says so and sends nothing', () => {
   const fx = setup();
   const result = { day: '2026-11-30', lines: ['Today\'s agenda was missing: made it.',

@@ -150,7 +150,7 @@ sprint's items around it.
 |---|---|---|---|---|
 | 13.1 | **Finish the module and its facilitator's guide** | Gap 10, 10A | Test it on one colleague who has not seen CAS; fix what confuses them; the completion record works end to end | 12.4 |
 | 13.2 | **Reading-level and language supports** | Gap 9, 9C | A plain-language option for feedback and text-to-speech friendly markup. A proposal until tested with students | 11.2's findings |
-| 13.3 | **A pause switch per flow** | Gap 5, 5B | A division control with a notice to teachers and students when a flow is paused; a paused flow fails gracefully and says why. New file | 9.3 |
+| 13.3 | **A pause switch per flow** (built 12-13: `00k`, `FLOW_<n>_PAUSED`) | Gap 5, 5B | A division control with a notice to teachers and students when a flow is paused; a paused flow fails gracefully and says why. New file | 9.3 |
 | 13.4 | **The accessibility conformance report** | Gap 9 | The audit's results from 8.1 and 11.1 in a form a division can attach: what was tested, how, what failed and was fixed, what remains | 12.1 |
 | W | **Watch VDOE** | | As above | |
 

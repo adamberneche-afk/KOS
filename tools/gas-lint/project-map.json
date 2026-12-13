@@ -54,6 +54,7 @@
     "files": [
       "cas-ccps/scripts/00_SharedConfig.js",
       "cas-ccps/scripts/00f_SystemTextScreen.js",
+      "cas-ccps/scripts/00k_FlowPause.js",
       "cas-ccps/scripts/00g_HeaderMap.js",
       "cas-ccps/scripts/00b_ScriptOwnerGuard.js",
       "cas-ccps/scripts/00c_CentralLedgerShared.js",
@@ -198,6 +199,7 @@
     "files": [
       "cas-ccps/scripts/00_SharedConfig.js",
       "cas-ccps/scripts/00f_SystemTextScreen.js",
+      "cas-ccps/scripts/00k_FlowPause.js",
       "cas-ccps/scripts/00g_HeaderMap.js",
       "cas-ccps/scripts/00b_ScriptOwnerGuard.js",
       "cas-ccps/scripts/00d_TeacherDashboardShared.js",
@@ -246,6 +248,7 @@
     "files": [
       "cas-ccps/scripts/00_SharedConfig.js",
       "cas-ccps/scripts/00f_SystemTextScreen.js",
+      "cas-ccps/scripts/00k_FlowPause.js",
       "cas-ccps/scripts/00b_ScriptOwnerGuard.js",
       "cas-ccps/scripts/00e_StudentDashboardShared.js",
       "cas-ccps/scripts/00i_CasTheme.js",

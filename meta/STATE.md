@@ -12,7 +12,7 @@ is in the daily primer and the weekly review, and what the running system does i
 
 ## Waiting on the operator
 
-- 41 open steps (run 4, paste 6, manual 18, decide 13): 9 wait on a push, 6 on another step, 26 on nothing. Each step, with its due date, is in the handoff's queue table.
+- 42 open steps (run 4, paste 6, manual 19, decide 13): 10 wait on a push, 6 on another step, 26 on nothing. Each step, with its due date, is in the handoff's queue table.
 - The decisions waiting (the handoff's "Decisions waiting on the operator" is written from the same rows):
   - Decide whether the hard data axioms stop the nightly rollout (`data-axioms-gate`)
   - Read the six compliance drafts and the RTP disclosure (`compliance-drafts`)

@@ -691,7 +691,7 @@ function _tdWaitingStrip_(cfg, now) {
 
   // STAGING_PIPELINE: each file's latest row, and Flow 2's work.
   const lastStage = {};
-  const flow2 = { work: 0, oldestAt: 0, lastVerdictAt: 0 };
+  const flow2 = { work: 0, oldestAt: 0, lastVerdictAt: 0, paused: flowPaused_(2) };
   const stg = ss.getSheetByName(cfg.tabs.stagingPipeline);
   const stgAll = stg && stg.getLastRow() > 1 ? stg.getDataRange().getValues() : [];
   const sh = stgAll.length ? stgAll[0].map(function (x) { return String(x).trim(); }) : [];
@@ -755,7 +755,7 @@ function _tdWaitingStrip_(cfg, now) {
   });
 
   // TurnInChecks: answers waiting for Flow 6, and its newest verdict.
-  const flow6 = { work: 0, oldestAt: 0, lastVerdictAt: 0 };
+  const flow6 = { work: 0, oldestAt: 0, lastVerdictAt: 0, paused: flowPaused_(6) };
   _tdTabRows_(ss, TURN_IN_CHECKS_TAB, TURN_IN_CHECK_HEADERS.length).forEach(function (r) {
     if (TD_SYNTHETIC_RE.test(String(r[TCHK.CHECK_ID] || "") + " " + String(r[TCHK.STUDENT_CONFIG_ID] || ""))) return;
     const st = String(r[TCHK.STATUS] || "").trim();
@@ -778,7 +778,7 @@ function _tdWaitingStrip_(cfg, now) {
     silentMin: TD_SILENT_MIN,
     waitingCount: waiting.length,
     over: over, queueUnreadable: queueUnreadable,
-    health: { flow2: _tdHealthLight_(flow2, t), flow6: _tdHealthLight_(flow6, t) },
+    health: { flow2: _tdHealthLight_(flow2, t), flow6: _tdHealthLight_(flow6, t), paused: pausedFlows_().map(function (f) { return f.name; }) },
     checkedAt: formatDate_(now)
   };
 }
@@ -808,7 +808,7 @@ function _tdHealthLight_(f, t) {
   const oldestMin = f.oldestAt ? Math.floor((t - f.oldestAt) / 60000) : null;
   const lastVerdictMin = f.lastVerdictAt ? Math.floor((t - f.lastVerdictAt) / 60000) : null;
   let state = "ok";
-  if (!f.work) state = "idle";
+  if (f.paused) state = "paused"; else if (!f.work) state = "idle";
   else if (oldestMin !== null && oldestMin >= TD_SILENT_MIN &&
     (lastVerdictMin === null || lastVerdictMin >= TD_SILENT_MIN)) state = "red";
   return { state: state, work: f.work, oldestMin: oldestMin, lastVerdictMin: lastVerdictMin,

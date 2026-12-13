@@ -554,7 +554,7 @@ function wfbRetryStaleInputs_(ss, tabs, budget, now) {
   }
   let retried = 0;
   // Not Flow 5 (retired 2026-11-01): a re-added Flow5Input row would wake it.
-  [3, 4].forEach(function (flow) {
+  [3, 4].filter(function (f) { return !flowPaused_(f); }).forEach(function (flow) { // 00k: a paused flow is not retried
     const sheet = tabs[flow];
     const lastRow = sheet.getLastRow();
     if (lastRow <= 1 || retried >= budget) return;
@@ -664,7 +664,7 @@ function buildWarmUpFlowInputs() {
   result.retried = wfbRetryStaleInputs_(ctx.ss, tabs, WFB_INPUTS_PER_RUN, new Date());
   result.fallback = wfbFallbackExhaustedInputs_(ctx.ss, tabs[3], wqSheet, new Date());
   let budget = WFB_INPUTS_PER_RUN - result.retried;
-  let textBox = null; // WarmUpTextBox rows, read once if a Flow 4 job needs them
+  let textBox = null; const paused = { 3: flowPaused_(3), 4: flowPaused_(4) }; // WarmUpTextBox rows, read once if a Flow 4 job needs them; 00k
   const baseline = wfbBaselineState_(data); // D6: who is still on baseline warm-ups
 
   for (let i = 0; i < data.length; i++) {
@@ -680,7 +680,7 @@ function buildWarmUpFlowInputs() {
     if (status === WFB_TRIGGER_STATUS[3] || status === WFB_TRIGGER_STATUS[5]) flow = 3;
     else if (status === WFB_TRIGGER_STATUS[4]) flow = 4;
     if (!flow) continue;
-
+    if (paused[flow]) { result.paused = (result.paused || 0) + 1; continue; } // waits for the switch (00k)
     if (seen[flow][queueId]) { result.skipped++; continue; }
     if (budget <= 0) { result.deferred++; continue; }
 

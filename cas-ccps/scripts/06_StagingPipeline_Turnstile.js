@@ -103,7 +103,7 @@ function runStagingTurnstile() {
 
     const now                = Date.now();
     const STALE_THRESHOLD_MS = TURNSTILE_STALE_MS; // 12 minutes, per row
-    const lanes              = turnstileLanes_();
+    const lanes              = flowPaused_(2) ? 0 : turnstileLanes_(); // 00k: paused, nothing is released
 
     const busyByTeacher       = {}; // teacher -> rows legitimately in flight
     const pendingByTeacher    = {};
@@ -161,7 +161,7 @@ function runStagingTurnstile() {
       Logger.log("[TURNSTILE] " + released + " row(s) released this cycle (up to " + lanes +
                  " per teacher).");
     } else {
-      Logger.log("[TURNSTILE] No open lanes with pending rows.");
+      Logger.log(lanes ? "[TURNSTILE] No open lanes with pending rows." : "[TURNSTILE] Flow 2 is paused (FLOW_2_PAUSED): nothing released.");
     }
 
   } catch (err) {
@@ -191,9 +191,10 @@ function turnstileHasWork_(ctx) {
   if (statusIdx === -1) return true;
   const multiLane = teacherIdx !== -1 && timestampIdx !== -1;
   const now = Date.now();
+  const paused = flowPaused_(2); // 00k: a waiting row isn't work then
   return rows.some(function (r) {
     const st = String(r[statusIdx]).trim();
-    if (st === "PENDING_INFERENCE") return true;
+    if (st === "PENDING_INFERENCE") return !paused;
     if (st !== "IN_PROCESS" || !multiLane) return false;
     const at = new Date(r[timestampIdx]).getTime();
     return !isNaN(at) && now - at > TURNSTILE_STALE_MS - 60 * 1000;
@@ -206,6 +207,7 @@ function turnstileHasWork_(ctx) {
 // in flight across every teacher, whatever FLOW2_PARALLEL_LANES says.
 // ---------------------------------------------------------------------------
 function runSingleLaneTurnstile_(sheet, data, statusIdx) {
+  if (flowPaused_(2)) { Logger.log("[TURNSTILE] Flow 2 is paused (FLOW_2_PAUSED): nothing released."); return; }
   const busy = data.some(
     (row, i) => i > 0 && String(row[statusIdx]).trim() === "IN_PROCESS"
   );

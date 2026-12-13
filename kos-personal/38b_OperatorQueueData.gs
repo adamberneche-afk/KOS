@@ -296,6 +296,13 @@ const OPERATOR_QUEUE_ROWS = [
     "done": null
   },
   {
+    "id": "flow-pause-live-check",
+    "title": "Pause one flow for a school day, then resume it",
+    "function": null,
+    "due": "2026-12-18",
+    "done": null
+  },
+  {
     "id": "guardrails-view-check",
     "title": "The Guardrails view against the settings",
     "function": "showGuardrails",

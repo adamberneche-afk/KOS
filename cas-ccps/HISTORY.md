@@ -3527,3 +3527,20 @@ first run found four the screen could catch and doesn't (a Cyrillic
 look-alike letter, a marker split by a line break or spelled out with
 spaces); they are marked as gaps, and the screen is unchanged until the
 operator decides.
+
+## A pause switch per flow (2026-12-13)
+
+SPRINTS_2027-02 13.3. Before, the only ways to stop an AI flow were to
+remove its trigger or unset its configuration, and neither told anyone.
+Now `FLOW_<n>_PAUSED` = `all` in the Ledger's `_CONFIG` pauses Flow 2
+(feedback), 3 (warm-ups), 4 (warm-up scoring) or 6 (the turn-in check):
+nothing new is sent, what was already sent is harvested, and waiting work
+goes once the row is cleared (`00k_FlowPause.js`). The queue watchdog
+would have timed a paused flow's warm-ups out after an hour, so it skips
+them; a paused Flow 3 reuses the 6:15 morning check's fallback, so
+students get the teacher's own warm-up. A student whose work waits reads
+"AI feedback is paused; your teacher will look at your work.", the line
+the operator approved; the Teacher Dashboard's lights say paused rather
+than red, and the morning notice names each paused flow. Only `all`
+pauses: no flow's gate knows a row's course cheaply, so a course list is
+reported as not a pause rather than half-applied.

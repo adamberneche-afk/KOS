@@ -48,9 +48,9 @@
 
 ## 13.3
 
-**CI.** Paused: no new job, in-flight job still harvested. Unpaused: the waiting work is created once. The dashboard and morning check list the paused flows. Both changes are in `ConfigChangeLog`.
+**CI** (built 2026-12-13; `flow-pause.test.js`, and beside each flow's own tests). Paused: no new job and no retry (`staging-turnstile`, `warmup-flow-pacing`, `turn-in-check-flow`), an in-flight one still harvested (`turn-in-check-flow`), nothing waiting timed out or failed (`queue-watchdog`, `turn-in-check-flow`). Unpaused: the waiting work goes once. The dashboard (`teacher-dashboard-waiting-strip`), the morning check (`morning-check`) and the student's card (`student-dashboard-stages`) say so. Setting and clearing are in `ConfigChangeLog` (`config-change-log`). Only `all` pauses (`flow-pause`).
 
-**Live.** Pause one flow for one school day on a test class; confirm nothing new is sent and the notice appears; unpause and confirm the work resumes.
+**Live.** Pause one flow for one school day on a test class; confirm nothing new is sent and the notice appears; unpause and confirm the work resumes (queue row `flow-pause-live-check`).
 
 ## What to paste back
 
