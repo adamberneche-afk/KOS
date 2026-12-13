@@ -3755,3 +3755,20 @@ move, the edited lesson's own included, since that one moves only when the
 calendar changed, and says so when a lesson up to this one moves. The 📅
 Lessons panel (56b) asks with it and, when declined, puts the box back. A
 length that moves nothing, or a course without pacing, saves as before.
+
+## Check Canvas refuses an export that lost its zeros, and says when its folder scan stopped (2026-12-13)
+
+The submission check audit's first two defects. #2: a gradebook export
+opened and re-saved in a spreadsheet app loses the leading zeros of its
+student IDs, and Check Canvas then read it as valid: every file "not on the
+roster", or a student's own code "someone else's". `tccParseExport_` (74)
+now refuses an export with any all-digit SIS Login or SIS User ID that
+zeros in front would make a student ID, and says to export again without
+opening it. 52's roster import reads the same exports and was left as it
+is: whether it should skip such an export or stop is the operator's call.
+#1: the folder scan stops at 500 files in Drive's order, so the newest ZIP
+could go unlisted with "No ZIP yet". The audit's first fix, listing only
+ZIPs and CSVs by query, was not built: Drive's title search matches only
+the start of a word and a CSV's type varies by computer, so the query
+could miss the very file. The scan stays whole, and the panel, the editor
+run and 52's log now say when the cap stopped it.

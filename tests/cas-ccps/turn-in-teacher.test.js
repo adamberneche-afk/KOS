@@ -267,6 +267,33 @@ test('the export: identity columns, the Points Possible row, the assignment colu
   assert.equal(env.exported.tccBestColumn_(exp.columns, 'Something else', 'CAS-8177-L09'), '');
 });
 
+test('audit #2: an export whose IDs lost their leading zeros is refused, panel and run alike', () => {
+  const env = load();
+  const stripped = exportCsv().replace(/,0+(\d)/g, ',$1'); // "0000001" saved by a spreadsheet app as "1"
+  const exp = plain(env.exported.tccParseExport_(stripped));
+  assert.equal(exp.ok, false);
+  assert.match(exp.error, /lost their leading zeros .*Export the gradebook from Canvas again/);
+  withFiles(env, standardZip(env), stripped);
+  const res = run(env);
+  assert.equal(res.success, false);
+  assert.match(res.error, /lost their leading zeros/);
+  // An all-digit ID that no zeros make a student ID (8 digits) is not this.
+  assert.equal(plain(env.exported.tccParseExport_(exportCsv().split(ID.kay).join('12345678'))).ok, true);
+});
+
+test('audit #1: a folder scan stopped by the 500-file cap says so, in the panel and the editor run', () => {
+  const env = load();
+  for (let i = 0; i < 500; i++) env.addFile('other-' + i, 'Context ' + i + '.txt', (f) => { f._content = 'x'; });
+  withFiles(env, standardZip(env));
+  const files = plain(env.exported.getTurnInCanvasFiles());
+  assert.equal(files.success, true);
+  assert.deepEqual(files.zips, []);
+  assert.match(files.scanNote, /^Only the first 500 files in Teacher were looked at, so a newer ZIP or export may be missing\. Move older files out of it\.$/);
+  const fewer = load();
+  withFiles(fewer, standardZip(fewer));
+  assert.equal(plain(fewer.exported.getTurnInCanvasFiles()).scanNote, '');
+});
+
 test('matching: SIS User ID first, then Canvas\'s ID; no row, or rows that disagree, is no match', () => {
   const env = load();
   const exp = env.exported.tccParseExport_(exportCsv());

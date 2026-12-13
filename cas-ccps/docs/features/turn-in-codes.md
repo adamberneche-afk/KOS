@@ -109,7 +109,9 @@ ignored):
   matched by its SIS ID only (`SIS User ID`, then Canvas's `ID`; the row's
   `SIS Login ID` is the account, `canvasLoginAccount_()` in `00`, as 52
   enrols), never by the name in the file name, which is never logged,
-  shown or stored. The code is read from the text box (spacing, case and
+  shown or stored. An export whose IDs lost their leading zeros (re-saved
+  in a spreadsheet app) is refused. The folder scan reads at most 500
+  files and says so when it stops there. The code is read from the text box (spacing, case and
   O/I/L tolerated; check character checked). Outcomes: `VALID`,
   `NO_CODE`, `OTHER_STUDENTS_CODE`, `WRONG_ASSIGNMENT`, `INVALID_CODE`,
   `NOT_ON_ROSTER`, `NOT_TEXT_ENTRY`, `UNREADABLE`. Out: a report (a Google

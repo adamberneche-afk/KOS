@@ -548,6 +548,7 @@ function _criFindExports_(cfg) {
     const name = String(f.getName());
     if (/grades/i.test(name) && /\.csv$/i.test(name)) out.push(f);
   }
+  if (it.hasNext()) Logger.log("[S52] Only the first 500 files were looked at, so a newer Canvas export may be missing. Move older files out of the teacher folder.");
   out.sort((a, b) => (b.getLastUpdated ? b.getLastUpdated() - a.getLastUpdated() : 0));
   const seen = {};
   const newest = out.filter(function (f) {
