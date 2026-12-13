@@ -156,6 +156,47 @@ test('getStudentDashboardData: in MP2, MP1 work is off the page and the start of
   assert.equal(exported.getStudentDashboardData().assignments.length, 1);
 });
 
+// X1 audit defect 12: a student whose only row is made ahead (SCHEDULED,
+// not shared yet) has nothing from an earlier marking period, so the page
+// gives the "nothing yet" text, which now says when a first lesson comes.
+test('getStudentDashboardData: a student with only a doc made ahead gets the "nothing yet" text, not "earlier marking periods"', () => {
+  const session = {
+    getActiveUser() { return { getEmail() { return 'Amy@ccpsnet.net'; } }; },
+    getEffectiveUser() { return { getEmail() { return 'admin@ccpsnet.net'; } }; },
+    getScriptTimeZone() { return 'America/New_York'; },
+  };
+  const { exported, sandbox } = loadGasFiles([S('00_SharedConfig.js'), S('00k_FlowPause.js'), S('00c_CentralLedgerShared.js'), S('00d_TeacherDashboardShared.js'), S('00e_StudentDashboardShared.js'), S('13_StudentDashboard.js'), S('91_TalkRequests.js'), S('91b_TalkRequestStudent.js'), S('13g_StudentDashboardCards.js'), S('13e_StudentDashboardWarmUpCue.js'), S('13c_StudentDashboardLessons.js'), S('71_TurnInCodes.js'), S('71b_TurnInStudent.js')],
+    ['getStudentDashboardData', 'LEDGER'], { Session: session });
+  const ss = ledgerWithTwoMarkingPeriods(sandbox, exported.LEDGER, 23);
+  sandbox.PropertiesService.getScriptProperties().setProperty('MARKING_PERIOD_ENDS', '2627_MP1=2020-01-01,2627_MP2=2099-12-31');
+  const L = exported.LEDGER;
+  ss.getSheetByName('Ledger').getRange(2, L.STATUS + 1).setValue('SCHEDULED');
+  ss.getSheetByName('Ledger').getRange(2, L.ACADEMIC_YEAR + 1).setValue('2627_MP2');
+  const data = exported.getStudentDashboardData();
+  assert.equal(data.assignments.length, 0);
+  assert.doesNotMatch(data.emptyReason, /earlier marking periods|Nothing is assigned yet in/);
+  assert.match(data.emptyReason, /your first lesson appears the night before it starts/);
+});
+
+// X1 audit defect 7: Re-Send Student Document Link shows the newest ACTIVE
+// lesson this school year, not the first row that matches.
+test('resendDocLinkRow_: the newest active row this school year wins; else the newest, said so', () => {
+  const { exported } = loadGasFiles([S('00_SharedConfig.js'), S('00k_FlowPause.js'), S('00c_CentralLedgerShared.js'), S('00d_TeacherDashboardShared.js'), S('00e_StudentDashboardShared.js'), S('10_AdminRecoveryPanel.js')],
+    ['resendDocLinkRow_', 'LEDGER']);
+  const L = exported.LEDGER;
+  const row = (id, when, status, term) => { const r = new Array(23).fill(''); r[L.TIMESTAMP] = new Date(when); r[L.GOOGLE_ID] = 'amy@ccpsnet.net';
+    r[L.STUDENT_NAME] = 'Amy'; r[L.FILE_ID] = id; r[L.STATUS] = status; r[L.ACADEMIC_YEAR] = term; return r; };
+  const data = [new Array(23).fill('h'),
+    row('old-year', '2025-10-01', 'ACTIVE', '2526_MP1'), row('l1', '2026-09-10', 'ACTIVE', '2627_MP1'),
+    row('l2', '2026-10-10', 'ACTIVE', '2627_MP1'), row('l3', '2026-10-20', 'SCHEDULED', '2627_MP1')];
+  const pick = exported.resendDocLinkRow_(data, 'amy', '2026-27');
+  assert.equal(pick.row[L.FILE_ID], 'l2');
+  assert.deepEqual([pick.current, pick.others], [true, 3]);
+  const none = exported.resendDocLinkRow_(data.slice(0, 2), 'amy@ccpsnet.net', '2026-27');
+  assert.deepEqual([none.row[L.FILE_ID], none.current], ['old-year', false]);
+  assert.equal(exported.resendDocLinkRow_(data, 'bo', '2026-27'), null);
+});
+
 // Sprint 1.4: the page reads the Ledger's own columns only, so a stray
 // value far to the right can't widen every view's read, and it logs its run
 // time and card count (counts only) so caching is decided on a measurement.

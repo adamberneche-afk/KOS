@@ -19,8 +19,9 @@ the only way in used to be the intake form. `52_CanvasRosterImport.js`
    fills the `CanvasSectionMap` tab from the exports and logs each section's
    student count (and, once mapped, its period and course). It needs no
    Config ID and enrolls no one.
-2. Set the Script Property `ROSTER_CONFIG_ID` to a LIVE assignment's Config ID
-   (the editor's Run button can't pass an argument; an ID passed in wins).
+2. Set `ROSTER_CONFIG_ID`, as a Script Property or a row of the Ledger's
+   `_CONFIG` tab, to a LIVE assignment's Config ID (the editor's Run button
+   can't pass an argument; an ID passed in wins over both).
    Then `previewRosterEnrollment()` against that assignment lists
    who would be enrolled and fills the `CanvasSectionMap` tab with every
    Canvas section; put each section's class period next to it. A section

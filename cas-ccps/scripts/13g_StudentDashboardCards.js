@@ -129,7 +129,7 @@ function _dashBuildCards_(ctx) {
     assignments:     [],
     locked:          [], // parts made but not open yet (68)
     closedTermRows:  0,  // left out: another marking period, not reopened
-    ownRows:         0,  // this school year, any status: "nothing yet" vs "not registered"
+    ownRows:         0,  // this school year, shown to the student (not SCHEDULED or ARCHIVED): "nothing this term" vs "nothing yet"
     // Walk-through finding 11: every lesson's doc is a new Ledger row with a
     // fresh Timestamp, so "just registered" fired for each new assignment.
     // A class counts as new only when its earliest row is (any term, any
@@ -143,7 +143,6 @@ function _dashBuildCards_(ctx) {
     // Access policy: only this school year's work is visible, whatever term
     // the page asks for.
     if (!_isCurrentSchoolYearRow_(row, ctx.year)) continue;
-    built.ownRows++;
 
     const regAt = row[LEDGER.TIMESTAMP] ? new Date(row[LEDGER.TIMESTAMP]) : null;
     if (regAt && !isNaN(regAt.getTime())) {
@@ -175,6 +174,9 @@ function _dashBuildCards_(ctx) {
       continue;
     }
     if (rowStatus === "ARCHIVED") continue;
+    // Counted only once the student can see it: a student whose rows are all
+    // made ahead (SCHEDULED) has nothing from an earlier marking period.
+    built.ownRows++;
 
     // The current marking period only (see above).
     const inTerm = _dashTermDecision_(rowTerm, ctx.scope, function () { return ctx.reopened(String(row[LEDGER.CONFIG_ID]).trim()); });
@@ -382,7 +384,7 @@ function _dashShapeResult_(ctx, built) {
           "If you expect to see assignments here:\n" +
           "• Make sure you are signed in with the correct Google account\n" +
           "• Check with your teacher that they have registered you\n" +
-          "• Wait a few minutes if you were just registered",
+          "• If you were just added to the class, your first lesson appears the night before it starts",
       term:        scope,
       termLabel:   scope ? termLabel_(scope) : "",
       closedTermRows: built.closedTermRows,

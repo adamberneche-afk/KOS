@@ -369,11 +369,16 @@ The courses run on the teacher's lessons and the `LessonSchedule` dates
    `ROLLOUT_AUTO_APPLY` to one course, then `all`. Docs are made two days
    ahead and shared the night before.
 4. Or by hand, per lesson: `previewAssignmentSeed()` / `seedAssignments()`,
-   then set `ROSTER_CONFIG_ID` to the lesson's Config ID and run
+   then set `ROSTER_CONFIG_ID` (a Script Property or a `_CONFIG` row) to
+   the lesson's Config ID and run
    `previewRosterEnrollment()` / `applyRosterEnrollment()`
    (`cas-ccps/DEPLOYMENT_HANDOFF.md`, Phase 6, step 17b).
 5. Import the Canvas cartridges once students have docs (step 18 there;
    see the gap in step 5).
+6. Later, one student at a time, from ⚙️ Admin Controls: **Enroll a
+   Student in an Earlier Lesson** for a late joiner, **Unenroll a Student
+   from a Course** for one who leaves (`meta/RUNBOOK.md`, "Students joining
+   and leaving").
 
 **Check:** the `RolloutLog` tab's would-seed and would-enroll counts, with
 no PROBLEM rows. `showSetupStatus()`: the `[9]` lines are OK.
@@ -384,7 +389,10 @@ no PROBLEM rows. `showSetupStatus()`: the `[9]` lines are OK.
 
 Use a test student account in the student domain (from district IT), never
 a real student, and never Canvas's own "Test Student" (the roster import
-skips it).
+skips it). The account must be a student ID (seven digits) at the student
+domain: CAS refuses any other account, in the intake form and the roster.
+And it must be enrolled in one Canvas section of the course as a real
+student, or it won't be in the gradebook export the roster reads.
 
 1. Put the account in a Canvas section's export (or submit the intake form
    as it), and enroll it as in step 9.
