@@ -72,3 +72,15 @@ row's Notes says "Not shared with the student yet". The run counts it as
 NOT SHARED and the late-joiner menu says it. The nightly rollout tries the
 share again each night and clears the note once it works; sharing the file
 from Drive also does the job.
+
+A student who leaves a course is unenrolled from ⚙️ Admin Controls ›
+Unenroll a Student from a Course: their account (or student ID) and the
+course, a preview, then Go ahead. It writes one row to the Ledger's
+`Unenrolled` tab and changes nothing else: their Ledger rows, docs,
+sharing, evidence and grades stay, and the Teacher Dashboard still shows
+their work, with an Unenrolled label beside the name. For that course, enrollment skips them (`UNENROLLED`), the
+nightly release leaves their docs made ahead unshared, the share retry and
+part unlocks pass them by, and they leave the period's warm-up list.
+Re-Enroll a Student in a Course undoes it. Nothing unenrolls anyone on its
+own: the rollout's ENROLL row says how many of the course's students are
+no longer in the newest Canvas export, which is when to look.

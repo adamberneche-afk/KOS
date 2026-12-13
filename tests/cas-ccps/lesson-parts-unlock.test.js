@@ -16,7 +16,7 @@ const PART = (n) => 'CAS-' + KEY.toUpperCase() + '-P' + n;
 const TEACHER = 'teacher@ccpsnet.net';
 
 function setup() {
-  const env = loadGasFiles([S('00_SharedConfig.js'), S('00c_CentralLedgerShared.js'), S('00d_TeacherDashboardShared.js'), S('00e_StudentDashboardShared.js'), S('00b_ScriptOwnerGuard.js'), S('32_CompetencyRubricImporter.js'), S('55b_LessonAssignmentData.js'), S('64_LedgerCycle.js'), S('68_LessonParts.js')],
+  const env = loadGasFiles([S('00_SharedConfig.js'), S('00c_CentralLedgerShared.js'), S('00d_TeacherDashboardShared.js'), S('00e_StudentDashboardShared.js'), S('00b_ScriptOwnerGuard.js'), S('32_CompetencyRubricImporter.js'), S('55b_LessonAssignmentData.js'), S('64_LedgerCycle.js'), S('52c_Unenrolled.js'), S('68_LessonParts.js')],
     ['unlockReadyParts', 'previewPartUnlocks', 'unlockNextPart_', 'partOfConfigId_', 'lessonPartsOf_', 'getConfig_',
       'partHeldSchoolDays_', 'partsHeldByFailure_', 'foldPartRows_', 'explainLockedParts']);
   const { sandbox } = env;
@@ -73,6 +73,23 @@ test('Part 2 unlocks when Part 1\'s latest check found its primary (8177-81) met
   assert.deepEqual(log[0], ['UnlockedAt', 'StudentConfigID', 'PartConfigID', 'By']);
   assert.deepEqual(log[1].slice(1), ['VDOE-A2', PART(2), 'PRIMARY_MET']);
   assert.equal(exported.unlockReadyParts().unlocked, 0, 'once');
+});
+
+// X1 audit defect 2: a student unenrolled from the course (52c's Unenrolled
+// tab) keeps their rows, but their locked parts stay locked.
+test('an unenrolled student\'s next part does not unlock, though its primary is met', () => {
+  const { exported, ledger, ev, shared, add, ss } = setup();
+  add('VDOE-A1', '1234567@ccpsnet.net', 1, 'ACTIVE');
+  add('VDOE-A2', '1234567@ccpsnet.net', 2, 'SCHEDULED');
+  ledger.getRange(2, 11, 2, 1).setValues([['8177 Sports Management'], ['8177 Sports Management']]);
+  ev.appendRow(['e2', 's', '8177-81', 'm', 'MET', 'C', '2026-10-27T16:00:00Z', 'file-VDOE-A1', '']);
+  const tab = ss.insertSheet('Unenrolled');
+  tab.appendRow(['StudentAccount', 'Course', 'UnenrolledAt', 'By']);
+  tab.appendRow(['1234567@ccpsnet.net', '8177', new Date(), TEACHER]);
+  assert.equal(exported.unlockReadyParts().unlocked, 0);
+  assert.deepEqual(shared, []);
+  tab.deleteRow(2);
+  assert.equal(exported.unlockReadyParts().unlocked, 1, 're-enrolled, it unlocks');
 });
 
 test('a later check that is no longer met does not unlock; an archived row does not count', () => {

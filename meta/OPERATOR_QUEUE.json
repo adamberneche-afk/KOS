@@ -490,7 +490,7 @@
       "due": null,
       "after": "push",
       "kind": "run",
-      "note": "One course, from the editor. The log says how many older exports were skipped (the newest of each Canvas course is read) and lists who is no longer in Canvas: counts are enough to paste. Those students' existing rows stay; what leaving should do is the audit's open decision.",
+      "note": "One course, from the editor. The log says how many older exports were skipped (the newest of each Canvas course is read) and lists who is no longer in Canvas: counts are enough to paste. Those students' existing rows stay until you unenroll one (Admin Controls › Unenroll a Student from a Course); the nightly RolloutLog's ENROLL row gives the same count per course.",
       "done": null
     },
     {

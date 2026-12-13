@@ -492,7 +492,7 @@ function getDashboardData(termFilter) {
   const unitMap   = {};
   const allTerms  = new Set();
   const year      = _currentSchoolYear_();
-  const lessonCtx = _tdLessonContext_(ss);
+  const lessonCtx = _tdLessonContext_(ss), unenrolledSet = unenrolledSet_(ss); // 52c: labelled, still shown
 
   for (let i = 1; i < ledgerData.length; i++) {
     const row = ledgerData[i];
@@ -553,7 +553,7 @@ function getDashboardData(termFilter) {
       period:      String(row[LEDGER.PERIOD]).trim(),
       // The course filter's key (ledgerRowCourseCode_, 00): "8175", "8177"
       // or "" when no name on the row names a course.
-      courseCode:  ledgerRowCourseCode_(row),
+      courseCode:  ledgerRowCourseCode_(row), unenrolled: isUnenrolled_(unenrolledSet, row[LEDGER.GOOGLE_ID], row[LEDGER.COURSE_NAME]),
       subject:     String(row[LEDGER.SUBJECT]).trim(),
       unitCode:    unitCode,
       configId:    String(row[LEDGER.CONFIG_ID]).trim(),

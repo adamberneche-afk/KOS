@@ -131,6 +131,7 @@ function buildWarmUpQueuesFor_(tomorrow, opts) {
   const scheduleData = scheduleSheet.getDataRange().getValues();
   const lcData       = lcSheet.getDataRange().getValues();
   const ledgerData   = ledgerSheet.getDataRange().getValues();
+  const unenrolled   = unenrolledSet_(ss); // 52c: a student unenrolled from the course gets no warm-up
   const wqData       = wqSheet.getDataRange().getValues();
 
   // ── Build competency lookup map ───────────────────────────────────────────
@@ -270,7 +271,7 @@ function buildWarmUpQueuesFor_(tomorrow, opts) {
 
     // ── Get enrolled students for this period ────────────────────────────
     const students = getEnrolledStudents_(
-      ledgerData, teacherEmail, period, currentTerm, courseCode
+      ledgerData, teacherEmail, period, currentTerm, courseCode, unenrolled
     );
 
     if (students.length === 0) {
@@ -552,10 +553,11 @@ function findLesson_(lcData, teacherEmail, period, dateStr) {
 // Returns all active students for this teacher + period from the Ledger.
 // Deduplicates by email — a student with multiple assignments in the same
 // period appears once. With courseCode ("8175"/"8177", for a shared period),
-// only that course's students: their Ledger CourseName decides it.
+// only that course's students: their Ledger CourseName decides it. A student
+// in unenrolled (52c's unenrolledSet_) for the row's course is left out.
 // Returns: [{ email, name }]
 // ---------------------------------------------------------------------------
-function getEnrolledStudents_(ledgerData, teacherEmail, period, currentTerm, courseCode) {
+function getEnrolledStudents_(ledgerData, teacherEmail, period, currentTerm, courseCode, unenrolled) {
   const seen     = new Set();
   const students = [];
 
@@ -573,6 +575,7 @@ function getEnrolledStudents_(ledgerData, teacherEmail, period, currentTerm, cou
     if (!sameSchoolYearTerm_(term, currentTerm)) continue;
     if (courseCode && courseCodeFromName_(row[LEDGER.COURSE_NAME]) !== courseCode) continue;
     if (!email || seen.has(email))              continue;
+    if (unenrolled && isUnenrolled_(unenrolled, email, row[LEDGER.COURSE_NAME])) continue;
 
     seen.add(email);
     students.push({

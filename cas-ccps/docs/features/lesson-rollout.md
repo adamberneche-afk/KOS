@@ -16,12 +16,16 @@ Moved from `cas-ccps/README.md` on 2026-11-21 (meta/AUDIT_STRUCTURE_2026-11-20.m
    shared again, whatever its lesson, and the note cleared: a
    `SHARE_RETRY` row, or a `PROBLEM` row while it still fails. A locked
    part's copy is `SCHEDULED` with no note, so the retry never opens it.
+   A student unenrolled from the course (the `Unenrolled` tab, from
+   Admin Controls) is left out of both, and of enrollment.
 2. **Seed.** Lessons starting within 2 days, and the current one, go into the
    TeacherMatrix as LIVE (`seedAssignments_`, script 53).
 3. **Enroll.** Each of those lessons is enrolled from the Canvas exports
    (`enrollCanvasRoster_`, script 52). A lesson whose release night hasn't
    come gets unshared `SCHEDULED` docs; the current lesson and tomorrow's
-   get shared ones, so late joiners can start at once.
+   get shared ones, so late joiners can start at once. Its row also counts
+   the course's students who are no longer in the newest Canvas export
+   ("no longer in Canvas"): unenroll them once they have left.
 4. **Lesson doc.** Each of those lessons gets the teacher's lesson doc once
    (script 66, below); later nights refresh its Class status.
 5. **Agenda.** The next school day's slide in the course's agenda deck

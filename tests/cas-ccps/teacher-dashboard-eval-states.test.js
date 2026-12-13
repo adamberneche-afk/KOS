@@ -97,6 +97,22 @@ test('getDashboardData: each row carries its course code, for the course filter'
   data.students.forEach(s => assert.equal(s.courseCode, '8175', s.name));
 });
 
+// X1 audit defect 2: a student unenrolled from the course (52c's Unenrolled
+// tab) is still listed, with their work, and carries the flag the page labels.
+test('getDashboardData: a student unenrolled from the course is still listed, flagged unenrolled', () => {
+  const { exported, sandbox } = load();
+  const ss = setUp(sandbox, exported);
+  const tab = ss.insertSheet('Unenrolled');
+  tab.appendRow(['StudentAccount', 'Course', 'UnenrolledAt', 'By']);
+  tab.appendRow(['bo@ccpsnet.net', '8175', new Date(), TEACHER]);
+  tab.appendRow(['amy@ccpsnet.net', '8177', new Date(), TEACHER]);
+  const by = Object.fromEntries(exported.getDashboardData('ALL').students.map(s => [s.name, s]));
+  assert.equal(by.Bo.unenrolled, true);
+  assert.equal(by.Bo.checkCount, 2, 'their work is still there');
+  assert.equal(by.Amy.unenrolled, false, 'unenrolled from another course only');
+  assert.equal(by.Cy.unenrolled, false);
+});
+
 test('getDashboardData: students are grouped by lesson, and the current lesson is the latest one started', () => {
   const { exported, sandbox } = load();
   setUp(sandbox, exported);

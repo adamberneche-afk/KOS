@@ -27,7 +27,7 @@ const S = (f) => path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', f);
 const FILES = ['00_SharedConfig.js', '00c_CentralLedgerShared.js', '00d_TeacherDashboardShared.js', '00e_StudentDashboardShared.js', '00g_HeaderMap.js', '00b_ScriptOwnerGuard.js', '22_LessonContextHandler.js', '23_StudentProfileManager.js',
   '29_StudentContextAggregator.js', '31_PacingGuideManager.js', '02_Form1_IntakeAndWorkspaceGenerator.js',
   '51_CourseYearBuilder.js', '52_CanvasRosterImport.js', '53b_UnitAssignmentData.js', '53_AssignmentSeeder.js',
-  '54_StudentAssignments.js', '55b_LessonAssignmentData.js', '55_LessonSchedule.js', '58_LessonRollout.js', '32_CompetencyRubricImporter.js', '66_LessonDoc.js', '00j_CasEmblemData.js', '67_AgendaDeck.js', '68_LessonParts.js', '63_DocHeader.js', '76_CoveredSoFar.js', '87_ConfigTabReport.js', '92_DataAxioms.js'].map(S);
+  '54_StudentAssignments.js', '55b_LessonAssignmentData.js', '55_LessonSchedule.js', '58_LessonRollout.js', '32_CompetencyRubricImporter.js', '66_LessonDoc.js', '00j_CasEmblemData.js', '67_AgendaDeck.js', '52c_Unenrolled.js', '68_LessonParts.js', '63_DocHeader.js', '76_CoveredSoFar.js', '87_ConfigTabReport.js', '92_DataAxioms.js'].map(S);
 const EXPOSE = ['lessonRollout_', '_lrPlan_', 'previewLessonRollout', 'runLessonRollout', 'runLessonRolloutCatchUp',
   '_lrEnrollOrder_', 'ROLLOUT_CATCHUP_MAX', 'ROLLOUT_TIME_BUDGET_MS', 'ROLLOUT_DOCS_RESERVE_MS',
   'rolloutDayStatus_', 'rolloutSignalLines_', 'rolloutFinishedLine_',
@@ -310,6 +310,23 @@ test('share retry: a share that still fails keeps its note and is a PROBLEM row;
   const row = shadow.log().find((r) => r[4] === 'SHARE_RETRY');
   assert.deepEqual([row[1], row[5]], ['SHADOW', 1]);
   assert.match(row[6], /would share/);
+});
+
+// X1 audit defect 2: an unenrolled student's docs made ahead are not
+// released, and the ENROLL row counts who is no longer in Canvas.
+test('release skips a student unenrolled from the course; the ENROLL row counts who left Canvas', () => {
+  const fx = setup({ autoApply: 'all', enrollResult: () => ({ notInCanvas: ['9999999@ccpsnet.net', '1000001@ccpsnet.net'] }),
+    students: [['VDOE-A', '1234567@ccpsnet.net', 'SCHEDULED', 'CAS-8175-L07', null, MKT],
+      ['VDOE-B', '2345678@ccpsnet.net', 'SCHEDULED', 'CAS-8175-L07', null, MKT]] });
+  const tab = fx.ss.insertSheet('Unenrolled');
+  tab.appendRow(['StudentAccount', 'Course', 'UnenrolledAt', 'By']);
+  tab.appendRow(['2345678@ccpsnet.net', '8175', new Date(), 't']);
+  fx.exported.lessonRollout_({ today: FRI });
+  assert.deepEqual(fx.shared, [['file-VDOE-A', '1234567@ccpsnet.net']]);
+  assert.equal(fx.ledger.getRange(3, 13).getValue(), 'SCHEDULED', 'the unenrolled student\'s doc stays unshared');
+  const enroll = fx.log().find((r) => r[4] === 'ENROLL');
+  assert.match(enroll[6], /2 no longer in Canvas \(Admin Controls › Unenroll a Student from a Course\)/);
+  assert.ok(!/@ccpsnet|\d{7}/.test(JSON.stringify(fx.log())), 'counts only');
 });
 
 test('previewLessonRollout is a dry run even with ROLLOUT_AUTO_APPLY on', () => {

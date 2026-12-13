@@ -44,7 +44,10 @@
  * intake form uses: their own copy of the master template for that LIVE
  * assignment, shared with them and the assigning teacher, and a Ledger row
  * for the period and current term. A re-run after a new export only adds new
- * students. Students who left the Canvas course are listed, never removed.
+ * students. Students who left the Canvas course are counted, never removed:
+ * the teacher unenrolls one from Admin Controls (setStudentUnenrolled_
+ * below; the Unenrolled tab, read by 52c), which keeps their records and
+ * takes them out of enrollment, the nightly rollout and the warm-ups.
  *
  * Reads only three columns: Student, SIS Login ID and Section. Every grade
  * column is ignored. The roster never leaves the account: the CSVs stay in
@@ -66,6 +69,7 @@ const CRI_LATE_REASONS = {
   SECTION_NOT_MAPPED: "is in a Canvas section with no period in CanvasSectionMap",
   INVALID_ACCOUNT: "is not a student account",
   UNRECORDED_WORKSPACE: "has a workspace from before assignments were recorded (run previewRosterRepair() first)",
+  UNENROLLED: "is unenrolled from this course (Admin Controls › Re-Enroll a Student in a Course first)",
 };
 function enrollLateJoiner_(lessonKey, account, apply) {
   const key = String(lessonKey || "").trim();
@@ -128,6 +132,79 @@ function enrollStudentInEarlierLesson() {
   if (!preview.ok) { ui.alert(title, preview.message, ui.ButtonSet.OK); return; }
   if (ui.alert(title, preview.message + "\n\nEnroll now?", ui.ButtonSet.YES_NO) !== ui.Button.YES) return;
   ui.alert(title, enrollLateJoiner_(key, account, true).message, ui.ButtonSet.OK);
+}
+
+// What unenrolling (or re-enrolling) this student from this course would
+// touch: { ok, course, rows, scheduled, listed, message }. With apply, it
+// writes (or removes) the tab's row.
+function setStudentUnenrolled_(account, course, unenroll, apply) {
+  const acct = canvasLoginAccount_(account); // 00: a bare student ID as the export reads it
+  const code = schoolCourseOf_(course);
+  if (!acct || !code) {
+    return { ok: false, message: "Give the student's account (or student ID) and the course (for example 8175)." };
+  }
+  const cfg = getConfig_();
+  const ss = SpreadsheetApp.openById(cfg.ledgerSsId);
+  const ledger = ss.getSheetByName(cfg.tabs.ledger);
+  let rows = 0, scheduled = 0;
+  if (ledger && ledger.getLastRow() > 1) {
+    ledger.getRange(2, 1, ledger.getLastRow() - 1, LEDGER_COL_COUNT).getValues().forEach(function (r) {
+      if (String(r[LEDGER.GOOGLE_ID] || "").trim().toLowerCase() !== acct) return;
+      if (schoolCourseOf_(r[LEDGER.COURSE_NAME]) !== code) return;
+      const st = String(r[LEDGER.STATUS] || "").trim();
+      if (st === "ARCHIVED") return;
+      rows++;
+      if (st === "SCHEDULED") scheduled++;
+    });
+  }
+  const listed = isUnenrolled_(unenrolledSet_(ss), acct, code);
+  const out = { ok: true, course: code, rows: rows, scheduled: scheduled, listed: listed, message: "" };
+  if (unenroll && listed) return Object.assign(out, { ok: false, message: acct + " is already unenrolled from " + code + "; nothing to do." });
+  if (!unenroll && !listed) return Object.assign(out, { ok: false, message: acct + " is not unenrolled from " + code + "; nothing to do." });
+  if (unenroll && !rows) {
+    return Object.assign(out, { ok: false, message: acct + " has no Ledger rows in " + code + "; check the account and the course." });
+  }
+  const kept = rows + " Ledger row(s) and their docs stay as they are";
+  out.message = unenroll
+    ? (apply ? "Unenrolled " : "Unenroll ") + acct + " from " + code + ": " + kept + "; no new lessons, " +
+      scheduled + " doc(s) made ahead stay unshared, and they leave the warm-up list."
+    : (apply ? "Re-enrolled " : "Re-enroll ") + acct + " in " + code + ": the nightly rollout and the warm-ups include them again" +
+      (scheduled ? ", and " + scheduled + " doc(s) made ahead are shared on their lessons' release nights." : ".");
+  if (!apply) return out;
+  let sheet = ss.getSheetByName(UNENROLLED_TAB);
+  if (unenroll) {
+    if (!sheet) {
+      sheet = ss.insertSheet(UNENROLLED_TAB);
+      sheet.getRange(1, 1, 1, UNENROLLED_HEADERS.length).setValues([UNENROLLED_HEADERS]);
+    }
+    sheet.appendRow([acct, code, new Date(), Session.getActiveUser().getEmail() || ""]);
+  } else {
+    const data = sheet.getDataRange().getValues();
+    for (let i = data.length - 1; i >= 1; i--) {
+      if (_unenrolledKey_(data[i][0], data[i][1]) === _unenrolledKey_(acct, code)) sheet.deleteRow(i + 1);
+    }
+  }
+  Logger.log("[S52] " + (unenroll ? "Unenrolled" : "Re-enrolled") + " a student in " + code + " (" + rows + " row(s) kept).");
+  return out;
+}
+
+// ⚙️ Admin Controls › Unenroll a Student from a Course / Re-Enroll (10's menu).
+// The Unenrolled tab (52c reads it): one row per account and course.
+function unenrollStudentFromCourse() { _unenrollMenu_(true); }
+function reenrollStudentInCourse() { _unenrollMenu_(false); }
+
+function _unenrollMenu_(unenroll) {
+  const ui = SpreadsheetApp.getUi();
+  const title = unenroll ? "Unenroll a Student from a Course" : "Re-Enroll a Student in a Course";
+  const ask = (q) => { const r = ui.prompt(title, q, ui.ButtonSet.OK_CANCEL); return r.getSelectedButton() === ui.Button.OK ? r.getResponseText() : null; };
+  const account = ask("The student's school Google account, or their student ID:");
+  if (account === null) return;
+  const course = ask("The course (for example 8175):");
+  if (course === null) return;
+  const preview = setStudentUnenrolled_(account, course, unenroll, false);
+  if (!preview.ok) { ui.alert(title, preview.message, ui.ButtonSet.OK); return; }
+  if (ui.alert(title, preview.message + "\n\nGo ahead?", ui.ButtonSet.YES_NO) !== ui.Button.YES) return;
+  ui.alert(title, setStudentUnenrolled_(account, course, unenroll, true).message, ui.ButtonSet.OK);
 }
 
 function previewRosterEnrollment(assignmentConfigId) {
@@ -284,6 +361,7 @@ function enrollCanvasRoster_(opts) {
   const enrolled = {};
   const unrecorded = {};
   const assignments = readStudentAssignments_(ss);
+  const unenrolled = unenrolledSet_(ss); // 52c
   const ledger = ss.getSheetByName(cfg.tabs.ledger);
   if (ledger && ledger.getLastRow() > 1) {
     ledger.getRange(2, 1, ledger.getLastRow() - 1, 19).getValues().forEach(r => {
@@ -291,7 +369,12 @@ function enrollCanvasRoster_(opts) {
       if (String(r[LEDGER.STATUS] || "").trim() === "ARCHIVED") return;
       if (!sameSchoolYearTerm_(r[LEDGER.ACADEMIC_YEAR], term)) return;
       const account = String(r[LEDGER.GOOGLE_ID] || "").trim().toLowerCase();
-      inTerm[account] = true;
+      // "Left the course": this course's students (or a row whose course
+      // can't be read), not already unenrolled from it.
+      const rowCourse = _cybCourseCode_(r[LEDGER.COURSE_NAME]);
+      if ((!rowCourse || rowCourse === assignmentCourse) && !isUnenrolled_(unenrolled, account, assignmentCourse)) {
+        inTerm[account] = true;
+      }
       const assignment = assignments.byStudent[String(r[LEDGER.CONFIG_ID] || "").trim()];
       if (assignment === configId) enrolled[account] = true;
       if (!assignment) unrecorded[account] = true;
@@ -321,6 +404,10 @@ function enrollCanvasRoster_(opts) {
     const course = _criSectionCourse_(s.section, period, courseByPeriod);
     if (course.code !== assignmentCourse) {
       result.skipped.push(Object.assign(row, { reason: "OTHER_COURSE", period: period }));
+      continue;
+    }
+    if (isUnenrolled_(unenrolled, s.account, assignmentCourse)) {
+      result.skipped.push(Object.assign(row, { reason: "UNENROLLED" }));
       continue;
     }
     if (enrolled[s.account]) {
