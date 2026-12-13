@@ -148,6 +148,22 @@ test('one deck a year, one slide a day: the plan with each period\'s minutes fro
   assert.deepEqual(res.courses, ['8175'], 'only 8175 is dated: its own layout');
 });
 
+test('a held next lesson still sets the due day, as the dashboard says, and the lesson doc and notes name the hold (the operator, 12-13)', () => {
+  const { exported, sandbox, ss, decks } = load();
+  const ls = ss.getSheetByName('LessonSchedule');
+  ls.getRange(1, 7).setValue('release');
+  ls.getRange(3, 7).setValue('HOLD'); // 8175-L07
+  const doc = exported.makeOrRefreshLessonDoc_('8175-L06', { today: new sandbox.Date('2026-10-26T12:00:00Z') });
+  const text = sandbox.DocumentApp.openById(doc.docId).getBody().getText();
+  assert.match(text, /the next lesson starts Thu Oct 29 \(8175-L07 is on hold: its student docs aren't out yet\)\./);
+  assert.match(text, /Due Wed Oct 28, 11:59 p\.m\./, 'the held lesson counts');
+  assert.equal(exported.makeAgendaDeck_('8175', '2026-10-26').success, true);
+  const slide = yearDeck(decks).slides[0];
+  assert.match(slide.text() + '\n' + slide.notes.asString(), /L06 Skill Development Plan.* is due Wed, Oct 28, 11:59 p\.m\./);
+  assert.match(slide.notes.asString(), /Next: 8175-L07 is on hold: its student docs aren't out yet\. Release it in 📅 Lessons/);
+  assert.doesNotMatch(slide.text(), /on hold/, 'the hold is for the teacher\'s notes, not the projected slide');
+});
+
 test('a new day goes on top of the same deck; remaking a day replaces its slide and keeps the teacher\'s notes', () => {
   const { exported, sandbox, ss, decks } = load();
   const doc = exported.makeOrRefreshLessonDoc_('8175-L06', { today: new sandbox.Date('2026-10-26T12:00:00Z') });
