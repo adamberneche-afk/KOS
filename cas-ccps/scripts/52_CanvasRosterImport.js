@@ -69,7 +69,7 @@ const CRI_LATE_REASONS = {
 };
 function enrollLateJoiner_(lessonKey, account, apply) {
   const key = String(lessonKey || "").trim();
-  const acct = String(account || "").trim().toLowerCase();
+  const acct = canvasLoginAccount_(account); // 00: a bare student ID gets the student email domain, as the export's does
   if (!key || !acct) return { ok: false, message: "Give the lesson (for example 8175-L11) and the student's account." };
   // A lesson in parts (68) is LIVE part by part, never as the whole lesson.
   const parts = lessonPartsOf_(key);
@@ -121,7 +121,7 @@ function enrollStudentInEarlierLesson() {
   const ask = (q) => { const r = ui.prompt(title, q, ui.ButtonSet.OK_CANCEL); return r.getSelectedButton() === ui.Button.OK ? r.getResponseText() : null; };
   const key = ask("The lesson, as in LessonSchedule (for example 8175-L11; a lesson in parts by its own key, as 8175-L15):");
   if (key === null) return;
-  const account = ask("The student's school Google account:");
+  const account = ask("The student's school Google account, or their student ID:");
   if (account === null) return;
   const preview = enrollLateJoiner_(key, account, false);
   if (!preview.ok) { ui.alert(title, preview.message, ui.ButtonSet.OK); return; }

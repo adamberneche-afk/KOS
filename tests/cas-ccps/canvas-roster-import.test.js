@@ -545,6 +545,16 @@ test('the late-joiner helper says why it can\'t: another course, not in an expor
   assert.equal(calls.length, 0);
 });
 
+// X1 audit defect 5: a bare student ID is read the way the export's login is.
+test('the late-joiner helper takes a bare student ID as the student\'s account', () => {
+  const { exported, calls } = setup({ sectionMap: MAPPED, lateLesson: true });
+  const preview = exported.enrollLateJoiner_('8175-L11', ' 2345678 ', false);
+  assert.equal(preview.ok, true, preview.message);
+  assert.match(preview.message, /2345678@ccpsnet\.net would be enrolled in 8175-L11/);
+  exported.enrollLateJoiner_('8175-L11', '2345678', true);
+  assert.deepEqual(calls.map((c) => c.googleId), ['2345678@ccpsnet.net']);
+});
+
 // X1 audit defect 3: a lesson in parts is typed by its own key; Part 1 is
 // shared, the later parts made locked, as the nightly rollout makes them.
 test('the late-joiner helper, a lesson in parts: Part 1 shared, the later parts locked; a second run has nothing to do', () => {
