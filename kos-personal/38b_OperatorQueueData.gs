@@ -93,6 +93,20 @@ const OPERATOR_QUEUE_ROWS = [
     "done": null
   },
   {
+    "id": "data-axioms-run",
+    "title": "Check the live data for what can't be true",
+    "function": "checkDataAxioms",
+    "due": "2026-12-15",
+    "done": null
+  },
+  {
+    "id": "data-axioms-gate",
+    "title": "Decide whether the hard data axioms stop the nightly rollout",
+    "function": null,
+    "due": "2027-01-04",
+    "done": null
+  },
+  {
     "id": "marking-period-ends",
     "title": "MARKING_PERIOD_ENDS as a _CONFIG row",
     "function": null,

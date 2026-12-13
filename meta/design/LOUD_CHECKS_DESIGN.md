@@ -84,6 +84,8 @@ Output is counts plus the axiom ID and the offending key. Modes: `--report` (alw
 
 ## B2 — `checkDataAxioms()`: runtime checks over live sheets
 
+> **Built 2026-12-13** in `cas-ccps/scripts/92_DataAxioms.js` (R1–R5; R6 not built, as it reads the whole Ledger). Differences from this design: a duplicate start date is a violation but not a hard one; the length warning in R4 was left out (the agenda clips and says what it hid); R5 reports warnings, as 87 does. Test: `tests/cas-ccps/data-axioms-runtime.test.js`.
+
 **Design.** A new CAS file (next free number, confirmed at PR start) with a read-only entry point. It reads `LessonSchedule` (through `lessonScheduleRows_`), the `NoSchoolDays` tab, the resolved `_CONFIG` values, `AgendaAnnouncements` and, last, the workspace tab. It prints per-axiom OK or violation counts with tab and row numbers only. The nightly rollout calls a summary function that logs one line (D5): "Data axioms: N ok, M violation(s) (R1×1, R4×1)". Per D4 nothing blocks for the first two weeks.
 
 | ID | Axiom |

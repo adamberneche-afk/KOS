@@ -1,0 +1,212 @@
+// =============================================================================
+// FILE: 92_DataAxioms.js
+// BOUND TO: Central Ledger spreadsheet (cas-ccps:central-ledger)
+// TRIGGERS: none of its own. Run checkDataAxioms() from the editor; the
+//           nightly lesson rollout (58) logs its one-line summary.
+//
+// PURPOSE: Reads the live calendar and schedule data and names each row that
+// can't be true (a lesson starting on a day without school, two lessons of a
+// course on one day, a date that can't be read), so a bad row is said, not
+// silently skipped or worked around. Read-only: it writes nothing.
+//
+// The axioms (Loud Checks B2, SPRINTS_2027-01 7.5):
+//   R1 LessonSchedule: each start date reads, a course's starts differ, each
+//      start is a school day, and each lesson's due day is not before its
+//      start. Hard: a start on a day without school, a due day before the start.
+//   R2 NoSchoolDays and SCHOOL_DAYS_OFF: each date reads. A weekend entry
+//      changes nothing and is a warning.
+//   R3 SCHEDULE_DAYS: each entry is "yyyy-MM-dd=NAME", a known schedule, on a
+//      school day. EARLY_RELEASE_DAYS: each reads and is a school day.
+//   R4 AgendaAnnouncements: each row usable by the agenda's rule (67's
+//      agendaAnnouncementRow_).
+//   R5 _CONFIG rows no code reads (87's configTabReport_): warnings.
+// R6 (one workspace per student and assignment) is not built: it reads the
+// whole Ledger, and the nightly run has no time for it.
+//
+// It reports only (decision D4): after two weeks of runs, the operator
+// decides whether the hard axioms stop the rollout.
+//
+// DATA: tab names, row numbers, setting names and reasons only. No student
+// data is read: none of these tabs holds any, and a value is never logged.
+// =============================================================================
+
+const DA_AXIOMS = [
+  ["R1", "Lesson start dates"],
+  ["R2", "Days off"],
+  ["R3", "Called days and early release"],
+  ["R4", "Agenda announcements"],
+  ["R5", "_CONFIG rows read by nothing"],
+];
+const DA_DOW = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+// { axioms: [{ id, title, violations: [{ where, why, hard }], warnings: [...] }],
+//   violations, hard, warnings }. values: the resolved config values (tests
+// pass them); left out, they are read.
+function dataAxiomsReport_(ss, values) {
+  if (!values) values = _resolveConfigValues_().values || {};
+  const profile = schoolProfile_(values);
+  const by = {};
+  const axioms = DA_AXIOMS.map(function (a) {
+    by[a[0]] = { id: a[0], title: a[1], violations: [], warnings: [] };
+    return by[a[0]];
+  });
+  const bad = function (id, where, why, hard) { by[id].violations.push({ where: where, why: why, hard: !!hard }); };
+  const warn = function (id, where, why) { by[id].warnings.push({ where: where, why: why }); };
+
+  // R2 first: the days off are what a school day means for R1 and R3.
+  const daysOff = profile.daysOff.slice();
+  _daConfigDates_(values, "SCHOOL_DAYS_OFF", bad.bind(null, "R2")).forEach(function (d) {
+    if (_daWeekend_(d)) warn("R2", "SCHOOL_DAYS_OFF " + d, "a " + _daDow_(d) + ": it changes nothing");
+  });
+  const offTab = ss.getSheetByName(TABS.noSchoolDays);
+  if (offTab && offTab.getLastRow() > 1) {
+    offTab.getRange(2, 1, offTab.getLastRow() - 1, 1).getValues().forEach(function (r, i) {
+      if (String(r[0] === null || r[0] === undefined ? "" : r[0]).trim() === "") return;
+      const d = _schoolDateCell_(r[0]);
+      const where = TABS.noSchoolDays + " row " + (i + 2);
+      if (!d) { bad("R2", where, "a date that can't be read"); return; }
+      if (_daWeekend_(d)) warn("R2", where, "a " + _daDow_(d) + ": it changes nothing");
+      if (daysOff.indexOf(d) === -1) daysOff.push(d);
+    });
+  }
+  const year = profile.yearDays;
+  const isDay = function (d) {
+    if (year.length >= 2 && (d < year[0] || d > year[year.length - 1])) return false;
+    return !_daWeekend_(d) && daysOff.indexOf(d) === -1;
+  };
+  const notADay = function (d) {
+    if (year.length >= 2 && (d < year[0] || d > year[year.length - 1])) return "outside the school year";
+    if (_daWeekend_(d)) return "a " + _daDow_(d);
+    return "a day off";
+  };
+
+  _daLessonStarts_(ss, isDay, notADay, bad.bind(null, "R1"));
+
+  // R3: the called days and the early releases.
+  const minutes = profile.bell.classMinutes;
+  String(values.SCHEDULE_DAYS || "").split(",").forEach(function (pair) {
+    const t = pair.trim();
+    if (!t) return;
+    const m = /^(\d{4}-\d{2}-\d{2})\s*=\s*([A-Za-z_]+)$/.exec(t);
+    const where = "SCHEDULE_DAYS entry " + JSON.stringify(t.slice(0, 40));
+    if (!m) { bad("R3", where, "not \"yyyy-MM-dd=SCHEDULE\""); return; }
+    if (!minutes[m[2].toUpperCase()]) { bad("R3", where, "no schedule named " + m[2].toUpperCase()); return; }
+    if (!isDay(m[1])) bad("R3", where, notADay(m[1]));
+  });
+  _daConfigDates_(values, "EARLY_RELEASE_DAYS", bad.bind(null, "R3")).forEach(function (d) {
+    if (!isDay(d)) bad("R3", "EARLY_RELEASE_DAYS " + d, notADay(d));
+  });
+
+  // R4: the agenda's own rule, row by row.
+  const ann = ss.getSheetByName(AGENDA_ANNOUNCE_TAB);
+  if (ann && ann.getLastRow() > 1) {
+    ann.getRange(2, 1, ann.getLastRow() - 1, AGENDA_ANNOUNCE_HEADERS.length).getValues().forEach(function (r, i) {
+      const a = agendaAnnouncementRow_(r);
+      if (a && a.why) bad("R4", AGENDA_ANNOUNCE_TAB + " row " + (i + 2), a.why);
+    });
+  }
+
+  // R5: 87's report, as warnings (it never fails a run).
+  configTabReport_(ss).ignored.forEach(function (x) {
+    warn("R5", CONFIG_TAB_NAME + " row " + x.row, x.key + " is read by nothing" +
+      (x.suggestion ? " (did you mean " + x.suggestion + "?)" : ""));
+  });
+
+  const count = function (k) { return axioms.reduce(function (n, a) { return n + a[k].length; }, 0); };
+  return {
+    axioms: axioms,
+    violations: count("violations"),
+    warnings: count("warnings"),
+    hard: axioms.reduce(function (n, a) { return n + a.violations.filter(function (v) { return v.hard; }).length; }, 0),
+  };
+}
+
+// R1 over the LessonSchedule tab as typed: 00's lessonScheduleRows_ skips a
+// row whose date doesn't read, so the tab is read here directly.
+function _daLessonStarts_(ss, isDay, notADay, bad) {
+  const sheet = ss.getSheetByName(TABS.lessonSchedule);
+  if (!sheet || sheet.getLastRow() < 2) return;
+  const byCourse = {};
+  sheet.getRange(2, 1, sheet.getLastRow() - 1, 4).getValues().forEach(function (r, i) {
+    const code = String(r[0]).trim(), key = String(r[1]).trim();
+    if (!code || !key) return;
+    const raw = String(r[3] === null || r[3] === undefined ? "" : r[3]).trim();
+    if (!raw) return; // not dated yet: pacing dates it
+    const where = TABS.lessonSchedule + " row " + (i + 2);
+    const start = _schoolDateCell_(r[3]);
+    if (!start) { bad(where, "a start date that can't be read"); return; }
+    if (!isDay(start)) bad(where, "starts on " + notADay(start) + " (" + start + ")", true);
+    (byCourse[code] = byCourse[code] || []).push({ key: key, start: start, where: where });
+  });
+  Object.keys(byCourse).forEach(function (code) {
+    const rows = byCourse[code];
+    const seen = {};
+    rows.forEach(function (x) {
+      if (seen[x.start]) bad(x.where, "starts the same day as " + seen[x.start] + " (" + x.start + ")");
+      else seen[x.start] = x.where;
+    });
+    rows.forEach(function (x) {
+      const due = lessonDueDay_(rows, x, isDay);
+      if (due && due < x.start) bad(x.where, "due " + due + ", before it starts (" + x.start + ")", true);
+    });
+  });
+}
+
+// A comma list of dates in a setting: each token that reads, and a violation
+// for each that doesn't.
+function _daConfigDates_(values, key, bad) {
+  const out = [];
+  const v = values[key];
+  const raw = v === undefined || v === null || String(v).trim() === "" ? SCHOOL_DEFAULTS[key] || "" : String(v);
+  raw.split(",").forEach(function (t) {
+    const s = t.trim();
+    if (!s) return;
+    const d = _schoolDateCell_(s);
+    if (d) out.push(d); else bad(key + " entry " + JSON.stringify(s.slice(0, 20)), "a date that can't be read");
+  });
+  return out;
+}
+
+function _daDowIndex_(d) {
+  const p = d.split("-").map(Number);
+  return new Date(Date.UTC(p[0], p[1] - 1, p[2])).getUTCDay();
+}
+function _daWeekend_(d) { const w = _daDowIndex_(d); return w === 0 || w === 6; }
+function _daDow_(d) { return DA_DOW[_daDowIndex_(d)]; }
+
+// "Data axioms: 4 ok, 2 violation(s) (R1×1, R4×1); 1 warning", one line.
+function dataAxiomsLine_(report) {
+  const ok = report.axioms.filter(function (a) { return !a.violations.length; }).length;
+  const which = report.axioms.filter(function (a) { return a.violations.length; })
+    .map(function (a) { return a.id + "×" + a.violations.length; });
+  return "Data axioms: " + ok + " ok, " + report.violations + " violation(s)" +
+    (which.length ? " (" + which.join(", ") + ")" : "") +
+    (report.hard ? ", " + report.hard + " of them hard" : "") +
+    (report.warnings ? "; " + report.warnings + " warning(s)" : "") + ". checkDataAxioms() names them.";
+}
+
+// The nightly rollout's line. It can never stop the rollout: report only.
+function logDataAxiomsSummary_(ss) {
+  try {
+    const line = dataAxiomsLine_(dataAxiomsReport_(ss));
+    Logger.log("[S92] " + line);
+    return line;
+  } catch (e) {
+    Logger.log("[S92] Data axioms could not run: " + String(e && e.message || e).slice(0, 160));
+    return "";
+  }
+}
+
+/** Editor: each axiom's result, and every violation and warning by tab and row. Changes nothing. */
+function checkDataAxioms() {
+  requireScriptOwner_();
+  const report = dataAxiomsReport_(SpreadsheetApp.openById(getConfig_().ledgerSsId));
+  Logger.log("[S92] " + dataAxiomsLine_(report));
+  report.axioms.forEach(function (a) {
+    Logger.log("[S92] " + a.id + " " + a.title + ": " + (a.violations.length ? a.violations.length + " violation(s)" : "ok") +
+      (a.warnings.length ? ", " + a.warnings.length + " warning(s)" : ""));
+    a.violations.forEach(function (v) { Logger.log("[S92]   " + (v.hard ? "HARD " : "") + v.where + ": " + v.why); });
+    a.warnings.forEach(function (w) { Logger.log("[S92]   warning, " + w.where + ": " + w.why); });
+  });
+  return report;
+}
