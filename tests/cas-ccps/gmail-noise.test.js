@@ -164,5 +164,5 @@ test('every MailApp/GmailApp send in cas-ccps/scripts goes through casMail_', ()
     });
   }
   assert.deepEqual(misses, []);
-  assert.ok(count >= 13, 'the sends found: ' + count);
+  assert.ok(count >= 11, 'the sends found (11 since the intake form went, 2026-12-13): ' + count);
 });

@@ -66,7 +66,6 @@
       "cas-ccps/scripts/10b_RoutineChecks.js",
       "cas-ccps/scripts/15b_StudioFlowPrompts_Flow2_Revised.js",
       "cas-ccps/scripts/37b_Flow2Evidence.js",
-      "cas-ccps/scripts/18_FormSubmitDispatcher.js",
       "cas-ccps/scripts/22_LessonContextHandler.js",
       "cas-ccps/scripts/22b_CompetencyRegistryImporter.js",
       "cas-ccps/scripts/23_StudentProfileManager.js",

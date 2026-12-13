@@ -66,7 +66,6 @@ function onOpen() {
       .addItem("⚠ Force Rebuild Workspace (Advanced)",  "forceRebuildTeacherWorkspace")
       .addSeparator()
       .addItem("📝 Create New Assignment",              "openRubricForm")
-      .addItem("👥 Register a Student",                 "openIntakeForm")
       .addItem("📊 Open My Dashboard",                  "openTeacherDashboard")
       .addToUi();
   }
@@ -444,8 +443,7 @@ function createAdminAssets_(adminEmail, orgName) {
       "   (tools/gas-lint/project-map.json lists them).\n\n" +
       "2. In Project Settings → Script Properties, add TEACHER_EMAIL and TEACHER_NAME.\n" +
       "   The dashboards need CENTRAL_LEDGER_SS_ID and ADMIN_SS_ID = " + ledgerSs.getId() + "\n\n" +
-      "3. In this spreadsheet's editor run installIntakeTriggers() (and\n" +
-      "   installFormSubmitTrigger() if students use the intake form), then\n" +
+      "3. In this spreadsheet's editor run installIntakeTriggers(), then\n" +
       "   previewLedgerCycle() and installLedgerCycle(): one cycle runs the\n" +
       "   frequent jobs, each at its own pace.\n\n" +
       "NOTE: The Ledger tab includes an AcademicYear column (column S, index 18).\n" +
@@ -650,9 +648,9 @@ function writeAdminSummaryPage_(result, adminEmail, orgName) {
   body.appendParagraph(result.ledgerSsUrl);
   body.appendParagraph(
     "Open the SETUP INSTRUCTIONS tab in this sheet for the exact steps.\n" +
-    "Scripts to bind: 00_SharedConfig.js, 02, 03, 04, 06, 10, 18.\n" +
+    "Scripts to bind: 00_SharedConfig.js, 02, 03, 04, 06, 10.\n" +
     "Triggers to set: bridgeQueue, backPropagateCompletions and runStagingTurnstile\n" +
-    "(each every 1 minute), onFormSubmit (Form 1 responses). Then run installLedgerCycle()\n" +
+    "(each every 1 minute). Then run installLedgerCycle()\n" +
     "(64): one cycle takes over the three timed triggers and runs each every minute."
   );
 
@@ -956,9 +954,9 @@ function createTeacherAssets_(teacherName, teacherEmail, subject, props) {
     return true;
   });
 
-  // ── FORMS (Rubric Upload, Confirmation Review, Student Intake) ────────────
+  // ── FORMS (Rubric Upload, Confirmation Review) ────────────
   // Bundled under one checkpoint, matching 20_SetupCheckpoint.js's single
-  // documented CHECKPOINT_TEACHER_FORMS key — the three forms aren't
+  // documented CHECKPOINT_TEACHER_FORMS key — the two forms aren't
   // independently resumable: the Confirmation form's entry IDs get baked
   // into the Matrix Sheet's _CONFIG right after this block, and the
   // ConfirmationResponses tab is inserted only once as part of this same
@@ -1039,41 +1037,11 @@ function createTeacherAssets_(teacherName, teacherEmail, subject, props) {
     confirmForm.setDestination(FormApp.DestinationType.SPREADSHEET, matrixSsId);
     DriveApp.getFileById(confirmForm.getId()).moveTo(teacherFolder);
 
-    // ── STUDENT INTAKE FORM (FORM 1) ───────────────────────────────────────────
-    const intakeForm = FormApp.create(safeName + " — Student Registration");
-    intakeForm.setDescription("Register a student for an assignment.");
-    intakeForm.setCollectEmail(false);
-
-    [
-      { title: "Student Google Account",   help: "Student's Google account (any domain).",          req: true  },
-      { title: "Student Full Name",        help: "",                                                 req: true  },
-      { title: "Class Name",               help: "e.g. AP Biology",                                 req: true  },
-      { title: "Subject",                  help: "",                                                 req: true  },
-      { title: "Course Name",              help: "Must match exactly the course name on the assignment.", req: true  },
-      { title: "Period",                   help: "e.g. 3",                                          req: true  },
-      { title: "Teacher Name",             help: "Pre-fill: " + teacherName,                        req: true  },
-      { title: "Teacher Email",            help: "Pre-fill: " + teacherEmail,                       req: false },
-      { title: "Assignment Config ID",     help: "The ConfigID from your Teacher Matrix.",           req: true  }
-    ].forEach(f => {
-      const item = intakeForm.addTextItem().setTitle(f.title).setRequired(f.req);
-      if (f.help) item.setHelpText(f.help);
-    });
-
-    intakeForm.addMultipleChoiceItem()
-      .setTitle("Block")
-      .setChoiceValues(["1","2O","2E","3O","3E","4O","4E"])
-      .setRequired(true);
-
-    intakeForm.setDestination(FormApp.DestinationType.SPREADSHEET, centralSsId);
-    DriveApp.getFileById(intakeForm.getId()).moveTo(teacherFolder);
-
     return {
       rubricFormId:    rubricForm.getId(),
       rubricFormUrl:   rubricForm.getPublishedUrl(),
       confirmFormId:   confirmForm.getId(),
       confirmFormUrl:  confirmForm.getPublishedUrl(),
-      intakeFormId:    intakeForm.getId(),
-      intakeFormUrl:   intakeForm.getPublishedUrl(),
       // ── EXTRACT CONFIRMATION FORM ENTRY IDS ─────────────────────────────────
       confirmEntryIds: extractFormEntryIds_(confirmForm)
     };
@@ -1104,8 +1072,6 @@ function createTeacherAssets_(teacherName, teacherEmail, subject, props) {
     rubricFormUrl:     formsResult.rubricFormUrl,
     confirmFormId:     formsResult.confirmFormId,
     confirmFormUrl:    formsResult.confirmFormUrl,
-    intakeFormId:      formsResult.intakeFormId,
-    intakeFormUrl:     formsResult.intakeFormUrl,
     confirmEntryIds:   formsResult.confirmEntryIds
   };
 }
@@ -1137,8 +1103,7 @@ function _verifyTeacherAssets_(result, teacherEmail) {
 
   [
     ["Rubric Upload Form",        result.rubricFormId,  result.rubricFormUrl],
-    ["Confirmation Review Form",  result.confirmFormId, result.confirmFormUrl],
-    ["Student Registration Form", result.intakeFormId,  result.intakeFormUrl]
+    ["Confirmation Review Form",  result.confirmFormId, result.confirmFormUrl]
   ].forEach(([label, id, url]) => {
     try { FormApp.openById(id); }
     catch (e) { missing.push(label + " (" + url + ")"); }
@@ -1252,7 +1217,6 @@ function persistTeacherProperties_(result, teacherName, teacherEmail, subject) {
     RUBRIC_FORM_URL:          result.rubricFormUrl,
     CONFIRM_REVIEW_FORM_ID:   result.confirmFormId,
     CONFIRM_REVIEW_FORM_URL:  result.confirmFormUrl,
-    INTAKE_FORM_URL:          result.intakeFormUrl,
     ...result.confirmEntryIds
   });
   Logger.log("[TEACHER SETUP] Teacher Script Properties written.");
@@ -1286,8 +1250,6 @@ function writeTeacherSummaryPage_(result, teacherName, teacherEmail, subject) {
 
   appendLink_(body, "📤  Assignment Rubric Upload Form", result.rubricFormUrl,
     "Use this to create new assignments. AI extracts your criteria automatically.");
-  appendLink_(body, "👥  Student Registration Form",     result.intakeFormUrl,
-    "Use this to register each student. Their document is created automatically.");
 
   body.appendParagraph("").appendHorizontalRule();
 
@@ -1366,7 +1328,6 @@ function writeTeacherSummaryPage_(result, teacherName, teacherEmail, subject) {
     ["Rubric Response SS ID", result.rubricSsId],
     ["Rubric Form ID",        result.rubricFormId],
     ["Confirm Form ID",       result.confirmFormId],
-    ["Intake Form ID",        result.intakeFormId],
     ["Teacher Folder ID",     result.teacherFolderId],
     ["RubricQueue Tab",       result.queueTabName]
   ].forEach(([k, v]) => appendKV_(body, k, v));
@@ -1381,11 +1342,6 @@ function writeTeacherSummaryPage_(result, teacherName, teacherEmail, subject) {
 function openRubricForm() {
   showLink_("Open your Rubric Upload Form to create a new assignment:",
     PropertiesService.getScriptProperties().getProperty("RUBRIC_FORM_URL"));
-}
-
-function openIntakeForm() {
-  showLink_("Open the Student Registration Form:",
-    PropertiesService.getScriptProperties().getProperty("INTAKE_FORM_URL"));
 }
 
 function openTeacherDashboard() {
@@ -1425,7 +1381,6 @@ function showTeacherSummary() {
     "Email:   " + (p.TEACHER_EMAIL   || "—") + "\n" +
     "Subject: " + (p.TEACHER_SUBJECT || "—") + "\n\n" +
     "Rubric Form:\n"     + (p.RUBRIC_FORM_URL  || "—") + "\n\n" +
-    "Registration Form:\n" + (p.INTAKE_FORM_URL  || "—") + "\n\n" +
     "Scroll to Your Teacher Setup Details for full information.",
     DocumentApp.getUi().ButtonSet.OK);
 }

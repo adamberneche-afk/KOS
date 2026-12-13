@@ -47,7 +47,7 @@ A pilot with more teachers and a third course cannot run on the Ledger's present
 
 **Design.**
 
-- From the inventory, pick the jobs that are polling for something that has an event: a form submission (the dispatcher already uses one, `18_FormSubmitDispatcher.js`), an edit, or a sheet change. Move only those that are light and not safety paths. Each move keeps the timer as a fallback at a long period, so a missed event is caught the next day.
+- From the inventory, pick the jobs that are polling for something that has an event: a form submission, an edit, or a sheet change. Move only those that are light and not safety paths. Each move keeps the timer as a fallback at a long period, so a missed event is caught the next day.
 - One change at a time, each measured against the share and reversible by a setting.
 
 **Acceptance.**

@@ -61,9 +61,9 @@ Workspace Studio reads the rubric, calls Gemini natively, extracts the structure
 
 Teacher receives an email with what the system extracted. Clicks the link — a form pre-filled with every extracted field. Edits anything wrong, clicks Submit. Assignment goes LIVE instantly.
 
-#### Registering students Per student
+#### Enrolling students Per class
 
-Uses the menu → "Register a Student" to open their Student Intake Form. Fills in student Google account, name, block, period, and the assignment Config ID. Script 02 creates the student's document and folder hierarchy automatically, shares the document into the student's Drive. Or, for a whole class at once, enroll from Canvas gradebook exports with `52_CanvasRosterImport.js` (see `docs/features/canvas-roster-import.md`).
+Enrolls the whole class from Canvas gradebook exports with `52_CanvasRosterImport.js` (see `docs/features/canvas-roster-import.md`). Script 02 makes each student's document and folder automatically, and the nightly rollout shares it into the student's Drive the night before the lesson. A student who joins late gets their lessons from Admin Controls › Enroll a Student in an Earlier Lesson.
 
 #### Monitoring progress Live
 

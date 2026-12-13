@@ -385,7 +385,7 @@ function _apiGetCompetencyRegistry_(cfg, email) {
  * Student-email-linking fix (Say/Do Ledger, Addendum 26 — "one source of
  * truth for both systems"). leader-hub's SCR grading grid has never had a
  * student-email field; cas-ccps's Ledger is the one place a student's real
- * email is captured (Form 1 intake, column "GoogleID" — misleadingly named,
+ * email is captured (roster intake, column "GoogleID" — misleadingly named,
  * holds the actual email address everywhere it's used). This is the first
  * doPost() action that returns student PII (name+email+period), unlike
  * getPacingGuide/getCompetencyRegistry — see LEADERHUB_CONNECTION_SETUP.md
@@ -416,11 +416,11 @@ function _apiGetRoster_(cfg, email) {
  * 00_SharedConfig.js — see getDashboardData() below), but a fresh,
  * correctly-scoped implementation.
  *
- * `className` is included for display context only — Form 1's "Course
- * Name" field is free text with no enum/validation at capture time, so it
+ * `className` is included for display context only — the Ledger's Course
+ * Name is a display name (Canvas's course name), not a code, so it
  * cannot be reliably cross-referenced against leader-hub's own "8175"/
- * "8177" course codes. `period` (LEDGER.PERIOD, also free text — Form 1's
- * help text is literally "e.g. 3") is included as a secondary
+ * "8177" course codes. `period` (LEDGER.PERIOD, from the section map or a
+ * PeriodOverride row) is included as a secondary
  * disambiguation signal for leader-hub's name-matching, not a hard join
  * key — the two systems use different period vocabularies ("3" here vs.
  * "3rd Odd" there).

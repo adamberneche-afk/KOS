@@ -145,7 +145,7 @@ test('safeDocUrl() allowlists only real Google Docs/Drive URLs in the served das
   );
 });
 
-// A student name comes from Form 1, so it's student-controlled. jsAttr()
+// A student name comes from outside CAS (the roster), so treat it as untrusted. jsAttr()
 // puts it inside onclick="f('...')": check the value survives the browser's
 // entity decoding and the JS parser intact, and can't break out.
 test('jsAttr() round-trips hostile names through a real onclick handler', () => {

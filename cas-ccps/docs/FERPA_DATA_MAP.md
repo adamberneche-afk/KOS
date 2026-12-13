@@ -288,7 +288,7 @@ marks or removes those rows yet.
 | | |
 |---|---|
 | **Fields** | The exports are Canvas's own gradebook CSVs and hold names, logins and grades. `52_CanvasRosterImport.js` reads only Student, SIS Login ID and Section, ignores every grade column, and writes nothing from them but the Ledger row `intakeStudent_()` writes for any enrolled student. `CanvasSectionMap` holds Canvas section names and class periods: no student data. |
-| **Why collected** | Enrolling a class roster without each student submitting the intake form. |
+| **Why collected** | Enrolling a class roster: the way a student gets a Ledger row. |
 | **Written by** | The teacher uploads the exports; S52 adds section names to `CanvasSectionMap`. |
 | **Visible to** | The exports: the teacher, in their own Drive. They are read by `52_CanvasRosterImport.js` in the Central Ledger project, which runs as the teacher (from the `TEACHER_FOLDER_ID` folder if set, otherwise any matching CSV the teacher owns). Since 2026-10-22 the execution log counts invalid accounts and failures by section and prints no SIS login or name. |
 | **Retention** | The exports are the teacher's files; delete them after enrolling, or after the Canvas check (S74, above), which reads the same exports' identity columns and Points Possible row. Nothing else is kept. |

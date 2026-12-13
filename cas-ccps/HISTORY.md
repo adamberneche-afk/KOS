@@ -3674,3 +3674,21 @@ size budget, the Module 5 comment in `TABS`, which described fallbacks no
 longer in 30, was cut to its heading (budget lowered to 2862). Defect 6, the
 intake form's duplicate check, was dropped: the operator said the same day
 that no one uses the form, so it is being retired instead.
+
+## The intake form retired (2026-12-13)
+
+The operator said no one uses the student intake form: students are
+enrolled from Canvas gradebook exports (52), and the nightly rollout shares
+each doc. So the form went instead of getting the student-accounts audit's
+defect 6 fix (a duplicate check). `18_FormSubmitDispatcher.js`
+(`dispatchFormSubmit`, `installFormSubmitTrigger()`) is deleted; `02` loses
+`onFormSubmit_Intake` and its rejection emails, keeping `intakeStudent_`
+for the roster import, the rollout and the late-joiner menu; the Unified
+Manual's setup wizard no longer makes a "Student Registration" form, sets
+`INTAKE_FORM_URL` or shows "Register a Student"; and the activation email
+says the roster gives each student their doc. The form's account tests
+moved to `intakeStudent_`, and a test holds the Ledger project to no
+form-submit handler. Live: delete the `dispatchFormSubmit` trigger on the
+Central Ledger, and the Student Registration forms (and any response tab
+they wrote) if they exist.
+

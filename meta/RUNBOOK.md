@@ -154,17 +154,6 @@ say so to the operator.
 - **Restart:** `installLessonPlanTrigger()` (Central Ledger,
   `51_CourseYearBuilder`).
 
-### `dispatchFormSubmit`
-
-- **Runs:** on each intake form submission (Central Ledger, the form's
-  response sheet).
-- **Ran?** The new response gets its row processed (Executions shows the run).
-- **Breaks first:** a submitted intake form does nothing: no student
-  workspace is made.
-- **Restart:** `installFormSubmitTrigger()` (Central Ledger,
-  `18_FormSubmitDispatcher`). Never add a simple `onFormSubmit` function: it
-  conflicts with this trigger.
-
 ### `runWeeklyParentReportPrep`, `runWeeklyStudentAggregation_`, `runWeeklySCRSuggestionUpdate_`, `buildWeeklyCanvasCartridge`
 
 - **Runs:** weekly (Central Ledger): Friday 5 a.m. the parent report drafts
@@ -352,7 +341,6 @@ WAITING ON YOU; unit drafts marked ABANDONED; SCR suggestions.
 | `buildWarmUpFlowInputs` | every `mins` (computed) min | `restoreLedgerTriggers()` (64_LedgerCycle.js) | yes |
 | `buildWarmUpQueues` | daily, about 03:30 | `installWarmUpTriggers_()` (24_WarmUpBridge.js) | yes |
 | `buildWeeklyCanvasCartridge` | Fridays, about 14:00 | `installWeeklyCanvasCartridge()` (79_CanvasWeeklyCartridge.js) | yes |
-| `dispatchFormSubmit` | on form submit, (spreadsheet) | `installFormSubmitTrigger()` (18_FormSubmitDispatcher.js) | yes |
 | `harvestFlowInputResults` | every `mins` (computed) min | `restoreLedgerTriggers()` (64_LedgerCycle.js) | yes |
 | `harvestWarmUpFlowReturns` | every `mins` (computed) min | `restoreLedgerTriggers()` (64_LedgerCycle.js) | yes |
 | `onLedgerChangeProbe` | on change, (spreadsheet) | `installLedgerChangeProbe()` (64_LedgerCycle.js) | yes |

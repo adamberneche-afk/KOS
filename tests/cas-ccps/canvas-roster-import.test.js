@@ -9,10 +9,10 @@
 // with every section seen and blocks enrollment until a period is set; a
 // student already in the Ledger for this teacher and term is skipped; a
 // preview enrolls no one; and each student is enrolled through
-// intakeStudent_ (02), the same path as the intake form.
+// intakeStudent_ (02).
 //
 // intakeStudent_ itself (template copy, sharing, Ledger row) is covered by
-// form1-intake-id-validation.test.js and student-data-access-intake.test.js;
+// student-data-access-intake.test.js;
 // here it is replaced with a recorder.
 
 const test = require('node:test');

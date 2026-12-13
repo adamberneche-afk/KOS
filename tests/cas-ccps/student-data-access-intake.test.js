@@ -177,6 +177,30 @@ test('intakeStudent_: a failed student share is noted on the Ledger row and retu
   ]);
 });
 
+// The account is checked before anything is opened or shared: a typo or a
+// wrong address would share the student's doc with someone else. (Moved
+// here from the intake form's tests when the form was retired, 2026-12-13.)
+test('intakeStudent_: only a district student account gets past the first check; nothing is opened before it', () => {
+  const { exported, sandbox } = load();
+  const props = sandbox.PropertiesService.getScriptProperties();
+  const ledger = sandbox.SpreadsheetApp.create('Central Ledger');
+  props.setProperty('CENTRAL_LEDGER_SS_ID', ledger.getId());
+  props.setProperty('ADMIN_SS_ID', 'fake-admin-ss');
+  const cfg = exported.getConfig_();
+  const opened = [];
+  const realOpen = sandbox.SpreadsheetApp.openById;
+  sandbox.SpreadsheetApp.openById = (id) => { opened.push(id); return realOpen(id); };
+  const intake = (id) => exported.intakeStudent_(cfg, { googleId: id, studentName: 'S', unitConfigId: 'CFG-1' });
+  ['12345@ccpsnet.net', '1234567@gmail.com', 'John Smith', ''].forEach((id) => {
+    assert.deepEqual(intake(id), { ok: false, code: 'INVALID_ACCOUNT' }, JSON.stringify(id));
+  });
+  assert.equal(opened.length, 0, 'a refused account opens nothing');
+  // A valid account, typed in capitals, gets past it (to the assignment
+  // lookup, which finds no MatrixRegistry here).
+  assert.deepEqual(intake('1234567@CCPSNET.NET'), { ok: false, code: 'NO_LIVE_ASSIGNMENT' });
+  assert.ok(opened.length > 0);
+});
+
 test('shareToStudentDrive_ returns false only when the student\'s share fails', () => {
   const { exported } = load();
   const quiet = { addEditor() {}, addCommenter() {} };

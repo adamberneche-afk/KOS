@@ -541,8 +541,8 @@ function sendActivationEmail_(email, name, configId, unitName) {
     "Ready for students — " + unitName,
     "Hello " + name + ",\n\n" +
     "\"" + unitName + "\" is set up and ready for students.\n\n" +
-    "Each student gets their own copy of the assignment doc when they fill in " +
-    "the Student Intake Form. You can follow their work on your Teacher Dashboard.\n\n" +
+    "Each student on your Canvas roster gets their own copy of the assignment doc, " +
+    "shared with them the night before the lesson. You can follow their work on your Teacher Dashboard.\n\n" +
     "If you need help with this assignment, give your system admin this code: " + configId + "\n\n" +
     "— Classroom Agency System"
   ));

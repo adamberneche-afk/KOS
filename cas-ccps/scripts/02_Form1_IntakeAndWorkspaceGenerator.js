@@ -2,156 +2,21 @@
 // FILE: 02_Form1_IntakeAndWorkspaceGenerator.js
 // BOUND TO: Central Ledger spreadsheet
 // PURPOSE: Intake: makes each student's work file from the master template, stamps its IDs, shares it and adds its Ledger row.
-//          On Form 1 submission — copies master student template (not teacher
-//          prompt doc directly), injects teacher prompt content into Zone 2,
-//          stamps system IDs as embedded fallback, completes three-zone structure,
-//          shares into student Drive folder, registers ledger row.
-//
-// FORM 1 DISAMBIGUATION:
-//   The central ledger receives responses from TWO forms — Form 1 (student
-//   intake) and Form 2 (turn-in). onFormSubmit identifies which form fired
-//   by checking for the presence of "Student Google Account" in namedValues.
-//   If absent, it's a turn-in response and this function exits immediately.
-//
-// TRIGGER: dispatched from 18_FormSubmitDispatcher.js → onFormSubmit_Intake
+//          intakeStudent_ copies the master student template (not the
+//          teacher's prompt doc), injects the teacher's prompt into Zone 2,
+//          stamps the system IDs as an embedded fallback, shares the file
+//          and registers the Ledger row. The Canvas roster import (52), the
+//          nightly rollout (58) and the late-joiner menu call it; nothing
+//          here runs on a trigger of its own.
 // =============================================================================
-
-function onFormSubmit_Intake(e) {
-  const r = e.namedValues;
-
-  // DISAMBIGUATION — exit immediately if this is a Turn-In Form submission
-  // Turn-in responses don't have "Student Google Account" field
-  if (!r["Student Google Account"]) {
-    Logger.log("onFormSubmit_Intake: not a Form 1 submission — skipping.");
-    return;
-  }
-
-  const cfg = getConfig_();
-
-  // Lowercased: Google account addresses are case-insensitive, and the
-  // student-ID check below is not, so "1234567@CCPSNET.NET" (a phone's
-  // auto-capitalization, or caps lock) was rejected as an invalid account.
-  const googleId     = (r["Student Google Account"]?.[0]?.trim() || "").toLowerCase();
-  const studentName  = r["Student Full Name"]?.[0]?.trim()      || "";
-  const block        = r["Block"]?.[0]?.trim()                  || "";
-  const className    = r["Class Name"]?.[0]?.trim()             || "";
-  const subject      = r["Subject"]?.[0]?.trim()                || "";
-  const courseName   = r["Course Name"]?.[0]?.trim()            || "";
-  const period       = r["Period"]?.[0]?.trim()                 || "";
-  const teacherName  = r["Teacher Name"]?.[0]?.trim()           || "";
-  const teacherEmail = r["Teacher Email"]?.[0]?.trim()          || "";
-  const unitConfigId = r["Assignment Config ID"]?.[0]?.trim()   || "";
-
-  if (!googleId || !studentName || !unitConfigId) {
-    Logger.log("Form 1 rejected — missing required fields.");
-    return;
-  }
-
-  // The intake form's "Student Google Account" field is free-text, not a
-  // validated picker — googleId below flows straight into addEditor()/
-  // addViewer() in shareToStudentDrive_(). _studentIdPattern_() (defined in
-  // 29_StudentContextAggregator.js, same shared GAS scope) already exists
-  // and is used correctly on the read/reporting side, but was never applied
-  // at this, the one call site that actually grants Drive access — a typo
-  // or a bad-faith entry here shares the class folder and student doc with
-  // an unrelated Google account while the real student is locked out.
-  const res = intakeStudent_(cfg, {
-    googleId: googleId, studentName: studentName, block: block, className: className,
-    subject: subject, courseName: courseName, period: period, teacherName: teacherName,
-    teacherEmail: teacherEmail, unitConfigId: unitConfigId
-  });
-  if (res.ok) {
-    if (res.shareFailed) Logger.log("Form 1 — workspace " + res.studentConfigId + " made but not shared with the student; its Ledger Notes says so.");
-    return;
-  }
-
-  if (res.code === "INVALID_ACCOUNT") {
-    Logger.log("Form 1 rejected — the account entered is not a valid student Google account (expected " + studentIdDescription_() + " @" + _studentEmailDomain_() + ").");
-    notifyIntakeRejected_(cfg, {
-      studentName: studentName, googleId: googleId,
-      teacherEmail: teacherEmail, unitConfigId: unitConfigId,
-      reason: "\"" + googleId + "\" is not a district student account. Student accounts " +
-              "are " + studentIdDescription_() + " @" + _studentEmailDomain_() + ".",
-      fix:    "Have the student resubmit the intake form with their school account."
-    });
-    return;
-  }
-
-  if (res.code === "NO_LIVE_ASSIGNMENT") {
-    Logger.log("Form 1 rejected — no LIVE assignment for ConfigID: " + unitConfigId);
-    notifyIntakeRejected_(cfg, {
-      studentName: studentName, googleId: googleId,
-      teacherEmail: teacherEmail, unitConfigId: unitConfigId,
-      reason: "No LIVE assignment has Assignment Config ID \"" + unitConfigId + "\".",
-      fix:    "Check that the ID on the form matches a row in your Teacher Matrix and " +
-              "that the row's status is LIVE, then have the student resubmit."
-    });
-    return;
-  }
-
-  if (res.code === "NO_WORK_TEMPLATE") {
-    Logger.log("Form 1 rejected — no template file set for the " + res.workType + " part " + unitConfigId);
-    notifyIntakeRejected_(cfg, {
-      studentName: studentName, googleId: googleId,
-      teacherEmail: teacherEmail, unitConfigId: unitConfigId,
-      reason: "\"" + unitConfigId + "\" is a " + res.workType + " part, and its template " + res.workType + " isn't set.",
-      fix:    "Run makeMissingWorkTemplates() in the Central Ledger (it makes the blank template and its _CONFIG row), or set the part's " +
-              "WORK_TEMPLATE_… row yourself (lesson-parts.md, work types), then have the student resubmit."
-    });
-    return;
-  }
-
-  if (res.code === "NO_MASTER_TEMPLATE") {
-    const errMsg =
-      "Student registration failed for " + studentName + ".\n\n" +
-      "REASON: The Master Student Template has not been configured.\n\n" +
-      "The system administrator needs to:\n" +
-      "  1. Create the Master Student Template Google Doc\n" +
-      "  2. Bind Scripts 00, 01 and 45 to it\n" +
-      "  3. Set MASTER_STUDENT_TEMPLATE_ID in the admin Script Properties\n\n" +
-      "Until this is done, no student documents can be created.\n\n" +
-      "Assignment Config ID: " + unitConfigId;
-
-    // Write error row to Ledger so it surfaces in dashboards and health check
-    registerLedger_(cfg, googleId, studentName, "ERROR-" + generateConfigId_(), "",
-                    block, className, teacherName, teacherEmail,
-                    subject, courseName, period, "");
-    // Override the status to ERROR after registering
-    try {
-      const ss    = SpreadsheetApp.openById(cfg.ledgerSsId);
-      const sheet = ss.getSheetByName(cfg.tabs.ledger);
-      const last  = sheet.getLastRow();
-      sheet.getRange(last, 13).setValue("ERROR: MASTER_TEMPLATE_NOT_CONFIGURED");
-    } catch (e) { /* non-fatal */ }
-
-    // Alert teacher by email
-    if (teacherEmail) {
-      MailApp.sendEmail(casMail_(
-        teacherEmail,
-        "⚠️ Student Registration Failed — " + studentName,
-        errMsg
-      ));
-    }
-
-    // Alert admin
-    if (cfg.adminNotifyEmail && cfg.adminNotifyEmail !== teacherEmail) {
-      MailApp.sendEmail(casMail_(cfg.adminNotifyEmail,
-        "⚠️ MASTER_STUDENT_TEMPLATE_ID Not Configured — Registration Failed",
-        errMsg
-      ));
-    }
-
-    Logger.log("Form 1 error — MASTER_STUDENT_TEMPLATE_ID not set.");
-  }
-}
 
 // ---------------------------------------------------------------------------
 // intakeStudent_ — the one path that creates a student's workspace
 // Validates the account, looks up the LIVE assignment, copies the master
 // template, stamps the doc, shares it with the student and the assigning
-// teacher, and writes the Ledger row. Called by onFormSubmit_Intake (Form 1)
-// and by 52_CanvasRosterImport.js, so a student enrolled from a Canvas
-// roster is set up exactly as one who submitted the form.
+// teacher, and writes the Ledger row. Called by 52_CanvasRosterImport.js
+// (the roster import, its late-joiner menu and parts catch-up) and 58's
+// nightly rollout.
 //
 // s: { googleId, studentName, block, className, subject, courseName,
 //      period, teacherName, teacherEmail, unitConfigId }
@@ -187,14 +52,10 @@ function intakeStudent_(cfg, s) {
   const teacherName = s.teacherName, teacherEmail = s.teacherEmail || "";
   const unitConfigId = s.unitConfigId;
 
-  // The intake form's "Student Google Account" field is free-text, not a
-  // validated picker — googleId below flows straight into addEditor()/
-  // addViewer() in shareToStudentDrive_(). _studentIdPattern_() (defined in
-  // 29_StudentContextAggregator.js, same shared GAS scope) already exists
-  // and is used correctly on the read/reporting side, but was never applied
-  // at this, the one call site that actually grants Drive access — a typo
-  // or a bad-faith entry here shares the class folder and student doc with
-  // an unrelated Google account while the real student is locked out.
+  // googleId flows straight into addEditor()/addViewer() in
+  // shareToStudentDrive_(), so only a district student account
+  // (_studentIdPattern_(), 29) gets past here: anything else would share the
+  // student's doc with an unrelated Google account.
   if (!_studentIdPattern_().test(googleId)) return { ok: false, code: "INVALID_ACCOUNT" };
 
   // Fetch LIVE assignment from Teacher Matrix via MatrixRegistry (once a run)
@@ -204,15 +65,14 @@ function intakeStudent_(cfg, s) {
   memo.assignments[unitConfigId] = assignment;
 
   // The assigning teacher is the owner of the matrix the assignment came
-  // from (MatrixRegistry). The form's "Teacher Email" is typed by the
-  // student, so it can't decide access or grading. Fall back to it only for
-  // a registry row with no email, and say so.
+  // from (MatrixRegistry), not the caller's teacherEmail. Fall back to it
+  // only for a registry row with no email, and say so.
   const assignedTeacherEmail = assignment.teacherEmail || teacherEmail.toLowerCase();
   if (!assignment.teacherEmail) {
-    Logger.log("Form 1 — MatrixRegistry has no TeacherEmail for the matrix holding " + unitConfigId +
-      "; using the form's Teacher Email (" + teacherEmail + ").");
+    Logger.log("Intake — MatrixRegistry has no TeacherEmail for the matrix holding " + unitConfigId +
+      "; using the caller's teacher email (" + teacherEmail + ").");
   } else if (teacherEmail && assignment.teacherEmail !== teacherEmail.toLowerCase()) {
-    Logger.log("Form 1 — the form says teacher " + teacherEmail + " but " + unitConfigId +
+    Logger.log("Intake — the caller says teacher " + teacherEmail + " but " + unitConfigId +
       " belongs to " + assignment.teacherEmail + "'s matrix; using the matrix owner.");
   }
 
@@ -488,40 +348,6 @@ function refreshFormSnapshots() {
 // Uses ConfigID prefix lookup to go directly to the right matrix SS
 // avoiding O(n×m) scan across all teacher spreadsheets
 // ---------------------------------------------------------------------------
-// Both rejections above used to end at Logger.log, which only the script
-// owner's execution log ever shows. The student got no document, the
-// teacher saw nothing, and the student simply never appeared. This emails
-// the teacher named on the form, and the admin, the same way the
-// MASTER_STUDENT_TEMPLATE_ID failure does. No Ledger row is written: the
-// account may be someone else's, or not an account at all, and the Ledger
-// is what other scripts share documents from.
-// Mail is best effort: a quota or bad-address failure is logged, never
-// thrown, so it can't turn a rejected submission into a failed trigger.
-function notifyIntakeRejected_(cfg, d) {
-  const subject = "⚠️ Student Registration Failed — " + (d.studentName || d.googleId || "unknown student");
-  const body =
-    "A student intake form submission was not processed, so no student document was created.\n\n" +
-    "Student: " + (d.studentName || "(blank)") + "\n" +
-    "Account entered: " + (d.googleId || "(blank)") + "\n" +
-    "Assignment Config ID: " + (d.unitConfigId || "(blank)") + "\n\n" +
-    "REASON: " + d.reason + "\n\n" +
-    "TO FIX: " + d.fix + "\n";
-
-  const recipients = [];
-  if (d.teacherEmail) recipients.push(d.teacherEmail);
-  if (cfg.adminNotifyEmail &&
-      cfg.adminNotifyEmail.toLowerCase() !== String(d.teacherEmail || "").toLowerCase()) {
-    recipients.push(cfg.adminNotifyEmail);
-  }
-  if (!recipients.length) {
-    Logger.log("Form 1 rejection not emailed — no Teacher Email on the form and no ADMIN_NOTIFY_EMAIL set.");
-  }
-  recipients.forEach(function (to) {
-    try { MailApp.sendEmail(casMail_(to, subject, body)); }
-    catch (e) { Logger.log("Form 1 rejection email to " + to + " failed: " + e.message); }
-  });
-}
-
 function fetchAssignment_(cfg, unitConfigId) {
   try {
     const centralSs = SpreadsheetApp.openById(cfg.ledgerSsId);
@@ -556,8 +382,8 @@ function fetchAssignment_(cfg, unitConfigId) {
               promptTemplateId: String(data[i][12]).trim(),
               courseName:       String(data[i][14] || "").trim(),
               // The matrix's owner is the teacher who assigned the work.
-              // This, not the form's student-typed "Teacher Email", decides
-              // who may see, comment on and grade the student's doc.
+              // This, not the caller's teacherEmail, decides who may see,
+              // comment on and grade the student's doc.
               teacherEmail:     String(regData[r][1] || "").trim().toLowerCase(),
               teacherName:      String(regData[r][0] || "").trim()
             };
