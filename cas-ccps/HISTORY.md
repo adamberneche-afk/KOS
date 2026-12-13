@@ -3641,7 +3641,8 @@ a SCHEDULED row's status is also how a locked part waits. For that course,
 enrollment skips the student (`UNENROLLED`), the nightly release and the
 share retry leave their rows alone, part unlocks and the held-part alert
 pass them by, and the warm-up list leaves them out. The Teacher Dashboard
-still shows their work, unmarked for now (07 is at its size budget).
+still shows their work, with an Unenrolled label beside the name (07 and
+its page, line for line, since both are at their size budgets).
 Re-enrolling deletes the row. The ENROLL row now counts the course's
 students missing from the newest export, the cue to unenroll; it used to
 count every course's, and only in the execution log.

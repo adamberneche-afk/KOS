@@ -78,7 +78,7 @@ Unenroll a Student from a Course: their account (or student ID) and the
 course, a preview, then Go ahead. It writes one row to the Ledger's
 `Unenrolled` tab and changes nothing else: their Ledger rows, docs,
 sharing, evidence and grades stay, and the Teacher Dashboard still shows
-their work. For that course, enrollment skips them (`UNENROLLED`), the
+their work, with an Unenrolled label beside the name. For that course, enrollment skips them (`UNENROLLED`), the
 nightly release leaves their docs made ahead unshared, the share retry and
 part unlocks pass them by, and they leave the period's warm-up list.
 Re-Enroll a Student in a Course undoes it. Nothing unenrolls anyone on its

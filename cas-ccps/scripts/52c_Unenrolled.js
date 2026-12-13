@@ -2,14 +2,14 @@
 // FILE: 52c_Unenrolled.js
 // BOUND TO: Central Ledger (cas-ccps:central-ledger: the rollout, the
 //   warm-ups, the part unlocks) AND the Teacher Dashboard
-//   (cas-ccps:teacher-dashboard: 68's part reads, which it also loads).
+//   (cas-ccps:teacher-dashboard: 07's label, and 68's part reads).
 // PURPOSE: Who is unenrolled from a course: the read side, records kept, out of the nightly rollout and the warm-ups.
 //
 // A student who leaves a course is listed in the Ledger's Unenrolled tab
 // (StudentAccount, Course, UnenrolledAt, By), one row per account and
 // course, by the teacher from ⚙️ Admin Controls. Nothing of theirs changes:
 // their Ledger rows, docs, sharing, evidence and grades stay as they are,
-// and the Teacher Dashboard still shows their work. What stops, for that
+// and the Teacher Dashboard still shows their work, labelled Unenrolled (07). What stops, for that
 // course:
 //   - enrollment (52): no new docs, skipped as UNENROLLED;
 //   - the nightly release and share retry (58): their docs made ahead stay
