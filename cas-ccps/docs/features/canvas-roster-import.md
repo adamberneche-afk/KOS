@@ -59,7 +59,7 @@ joins such a period later needs a row typed in by hand.
 
 A student who joins after a lesson went out is enrolled in it from ⚙️ Admin
 Controls › Enroll a Student in an Earlier Lesson: the lesson's key as in
-LessonSchedule and the student's account, a preview, then Enroll now. Only
+LessonSchedule and the student's account (or bare student ID), a preview, then Enroll now. Only
 that student is enrolled. A lesson in parts is typed by its own key (as
 `8175-L15`): Part 1 is shared at once and the later parts are made locked,
 as the nightly rollout makes them, each opening when the part before it is

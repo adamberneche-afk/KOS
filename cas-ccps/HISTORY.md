@@ -3604,3 +3604,11 @@ nightly rollout does: Part 1 shared, the rest made locked for
 `onlyAccounts`, so a second run makes only what the first missed. A lesson
 students already have whole stays whole (`lessonUsesParts_`), as in the
 catch-up. The bare-ID defect (5) is left for its own change.
+
+## The late-joiner menu takes a bare student ID (2026-12-13)
+
+The same audit's defect 5, fixed on the operator's word the same day. The
+menu only lower-cased the account, so a bare seven-digit ID matched no one
+and said the student wasn't in any export, sending the teacher to export
+again. It now reads what's typed through `canvasLoginAccount_` (00), the way
+the roster reads the export's SIS Login ID.
