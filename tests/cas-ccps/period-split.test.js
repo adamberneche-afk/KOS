@@ -33,8 +33,8 @@ function ledgerRow(account, period, course, status) {
 
 test('a text period label matches in the queue builder: meeting periods, enrolled students, the lesson key', () => {
   const { exported } = loadGasFiles([S('00_SharedConfig.js'), S('00k_FlowPause.js'), S('00c_CentralLedgerShared.js'), S('00d_TeacherDashboardShared.js'), S('00e_StudentDashboardShared.js'), S('80_WarmUpPoints.js'), S('22_LessonContextHandler.js'),
-    S('23_StudentProfileManager.js'), S('00g_HeaderMap.js'), S('24_WarmUpBridge.js')],
-  ['getPeriodsForDay_', 'getEnrolledStudents_', 'lessonPeriodKey_', 'sharedPeriods_']);
+    S('23_StudentProfileManager.js'), S('00g_HeaderMap.js'), S('52c_Unenrolled.js'), S('24_WarmUpBridge.js')],
+  ['getPeriodsForDay_', 'getEnrolledStudents_', 'lessonPeriodKey_', 'sharedPeriods_', 'unenrolledSet_']);
   const schedule = [['teacher_email', 'period', 'day_type', 'course_name', 'active']].concat(SCHEDULE);
   const periods = (t) => [...new Set(exported.getPeriodsForDay_(schedule, TEACHER, t).map((p) => p.period))];
   assert.deepEqual(periods('ODD'), ['1', '3-Odd']);
@@ -54,6 +54,10 @@ test('a text period label matches in the queue builder: meeting periods, enrolle
     ledgerRow('1000001@ccpsnet.net', '3-Odd', MKT), ledgerRow('1000002@ccpsnet.net', '3-Even', MKT)];
   assert.deepEqual(exported.getEnrolledStudents_(ledger, TEACHER, '3-Odd', '2026-27', '8175').map((s) => s.email),
     ['1000001@ccpsnet.net']);
+  // A student unenrolled from the course (52c) gets no warm-up.
+  const tab = { getLastRow: () => 2, getDataRange: () => ({ getValues: () => [['StudentAccount', 'Course'], ['1000001@ccpsnet.net', '8175']] }) };
+  const unenrolled = exported.unenrolledSet_({ getSheetByName: (n) => (n === 'Unenrolled' ? tab : null) });
+  assert.deepEqual(exported.getEnrolledStudents_(ledger, TEACHER, '3-Odd', '2026-27', '8175', unenrolled), []);
   const shared = exported.sharedPeriods_(exported.getPeriodsForDay_(schedule, TEACHER, 'ODD'));
   assert.equal(exported.lessonPeriodKey_('3-Odd', MKT, shared.has('3-Odd')), '3-Odd (8175)');
 });
@@ -167,7 +171,7 @@ test('with PeriodOverride, a plain export no longer moves period 3 back to "3"',
 
 function retireSetup() {
   const { exported, sandbox } = loadGasFiles([S('00_SharedConfig.js'), S('00k_FlowPause.js'), S('00c_CentralLedgerShared.js'), S('00d_TeacherDashboardShared.js'), S('00e_StudentDashboardShared.js'), S('80_WarmUpPoints.js'), S('22_LessonContextHandler.js'),
-    S('23_StudentProfileManager.js'), S('00g_HeaderMap.js'), S('24_WarmUpBridge.js')],
+    S('23_StudentProfileManager.js'), S('00g_HeaderMap.js'), S('52c_Unenrolled.js'), S('24_WarmUpBridge.js')],
   ['previewOffDayWarmUps', 'retireOffDayWarmUps', 'WQ_BASE_WIDTH', 'WQ', 'WTB_HEADERS', 'WTB']);
   const props = sandbox.PropertiesService.getScriptProperties();
   const ss = sandbox.SpreadsheetApp.create('Central Ledger');
@@ -229,7 +233,7 @@ test('34c leaves NOT_MEETING warm-ups out of today\'s count', () => {
     S('43_DeployVersionMarker_CentralLedger.js'), S('03_QueueBridge.js'), S('10_AdminRecoveryPanel.js'),
     S('15b_StudioFlowPrompts_Flow2_Revised.js'), S('23_StudentProfileManager.js'), S('25_WarmUpWriter.js'),
     S('29_StudentContextAggregator.js'), S('30_SCRSuggestionEngine.js'), S('34_QueueWatchdog.js'),
-    S('36_WeeklyParentReport.js'), S('32_CompetencyRubricImporter.js'), S('37_FlowInputBuilder.js'), S('39b_Flow2Provenance.js'), S('55b_LessonAssignmentData.js'), S('68_LessonParts.js'), S('38_LedgerSchemaGuard.js'), S('40_FlowPrompts.js'),
+    S('36_WeeklyParentReport.js'), S('32_CompetencyRubricImporter.js'), S('37_FlowInputBuilder.js'), S('39b_Flow2Provenance.js'), S('55b_LessonAssignmentData.js'), S('52c_Unenrolled.js'), S('68_LessonParts.js'), S('38_LedgerSchemaGuard.js'), S('40_FlowPrompts.js'),
     S('41_WarmUpFlowBridge.js'), S('54_StudentAssignments.js'), S('57_RetentionSchedule.js'), S('91_TalkRequests.js'), S('71_TurnInCodes.js'), S('71b_TurnInStudent.js'), S('72_TurnInCheckFlow.js')],
   ['overnightHealth_', 'syncFlowPromptsToSheet', 'LEDGER_HEADERS']);
   const ss = env.sandbox.SpreadsheetApp.create('Central Ledger');

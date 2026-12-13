@@ -214,6 +214,7 @@ function _lpReady_(ss, cfg) {
   if (!ledger || ledger.getLastRow() < 2) return { ledger: ledger, ready: [] };
   const assignmentOf = _lpAssignmentOf_(ss);
   const outcomes = _lpLatestOutcomes_(ss.getSheetByName(TABS.competencyEvidence));
+  const unenrolled = unenrolledSet_(ss); // 52c: an unenrolled student's parts stay locked
   const data = ledger.getRange(1, 1, ledger.getLastRow(), LEDGER_COL_COUNT).getValues();
   // Each student's part rows: { "<googleId>|<lessonKey>": { n: { rowIndex, row, sid } } }.
   const byStudent = {};
@@ -221,6 +222,7 @@ function _lpReady_(ss, cfg) {
     const sid = String(data[i][LEDGER.CONFIG_ID]).trim();
     const info = partOfConfigId_(assignmentOf[sid]);
     if (!info || String(data[i][LEDGER.STATUS]).trim() === "ARCHIVED") continue;
+    if (isUnenrolled_(unenrolled, data[i][LEDGER.GOOGLE_ID], data[i][LEDGER.COURSE_NAME])) continue;
     const k = String(data[i][LEDGER.GOOGLE_ID]).trim().toLowerCase() + "|" + info.lessonKey;
     (byStudent[k] = byStudent[k] || {})[info.n] = { rowIndex: i, row: data[i], sid: sid, info: info };
   }
@@ -492,10 +494,12 @@ function partsHeldByFailure_(ss, cfg, now) {
   if (!ledger || ledger.getLastRow() < 2) return out;
   const assignmentOf = _lpAssignmentOf_(ss);
   const data = ledger.getRange(2, 1, ledger.getLastRow() - 1, LEDGER_COL_COUNT).getValues();
+  const unenrolled = unenrolledSet_(ss); // 52c: no alert for a student who left
   const byStudent = {};
   data.forEach(function (r) {
     const info = partOfConfigId_(assignmentOf[String(r[LEDGER.CONFIG_ID]).trim()]);
     if (!info || String(r[LEDGER.STATUS]).trim() === "ARCHIVED") return;
+    if (isUnenrolled_(unenrolled, r[LEDGER.GOOGLE_ID], r[LEDGER.COURSE_NAME])) return;
     const k = String(r[LEDGER.GOOGLE_ID]).trim().toLowerCase() + "|" + info.lessonKey;
     (byStudent[k] = byStudent[k] || {})[info.n] = String(r[LEDGER.STATUS]).trim() === "SCHEDULED" ? null : r;
   });

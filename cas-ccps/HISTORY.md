@@ -3628,3 +3628,20 @@ step retries SCHEDULED rows only for tonight's lessons, and SCHEDULED is
 also how a later part's locked copy waits, so the note, which only an
 ACTIVE row carries, is what tells the two apart. The operator chose the
 automatic retry over leaving it to the teacher.
+
+## A student can be unenrolled from a course (2026-12-13)
+
+The same audit's defect 2, on the operator's decision the same day: an
+unenrolled state that keeps the records and leaves the nightly rollout,
+set by the teacher, never by the export. Admin Controls › Unenroll a
+Student from a Course (52) writes one row to the Ledger's `Unenrolled` tab,
+account and course; 52c reads it. No Ledger row changes status: a new
+status would have reached every reader that filters on it (19 files), and
+a SCHEDULED row's status is also how a locked part waits. For that course,
+enrollment skips the student (`UNENROLLED`), the nightly release and the
+share retry leave their rows alone, part unlocks and the held-part alert
+pass them by, and the warm-up list leaves them out. The Teacher Dashboard
+still shows their work, unmarked for now (07 is at its size budget).
+Re-enrolling deletes the row. The ENROLL row now counts the course's
+students missing from the newest export, the cue to unenroll; it used to
+count every course's, and only in the execution log.

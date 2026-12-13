@@ -17,6 +17,8 @@
 //      intake (Notes INTAKE_NOT_SHARED_NOTE, 00c) is shared again, whatever
 //      its lesson; a success clears the note, a failure stays a PROBLEM row
 //      until it works or the teacher shares it from Drive.
+//      A student unenrolled from the course (52c's Unenrolled tab) is left
+//      out of both, and of enrollment: their docs stay as they are.
 //   2. SEED. Lessons starting within ROLLOUT_LEAD_DAYS (2) and the current
 //      lesson go into the TeacherMatrix as LIVE (53's seedAssignments_).
 //   3. ENROLL. Each of those lessons is enrolled from the Canvas exports
@@ -632,9 +634,11 @@ function _lrRelease_(ss, cfg, plan, modes, deadline) {
   const ledger = ss.getSheetByName(cfg.tabs.ledger);
   if (!ledger || ledger.getLastRow() < 2) return out;
   const byStudent = readStudentAssignments_(ss).byStudent;
+  const unenrolled = unenrolledSet_(ss); // 52c: their docs stay unshared
   const data = ledger.getRange(1, 1, ledger.getLastRow(), LEDGER_COL_COUNT).getValues();
   for (let i = 1; i < data.length; i++) {
     if (String(data[i][LEDGER.STATUS]).trim() !== "SCHEDULED") continue;
+    if (isUnenrolled_(unenrolled, data[i][LEDGER.GOOGLE_ID], data[i][LEDGER.COURSE_NAME])) continue;
     const lesson = byStudent[String(data[i][LEDGER.CONFIG_ID]).trim()];
     const course = releasing[lesson];
     if (!course) continue;
@@ -667,9 +671,11 @@ function _lrRetryShares_(ss, cfg, forceShadow, deadline, log) {
   if (!ledger || ledger.getLastRow() < 2) return;
   const data = ledger.getRange(1, 1, ledger.getLastRow(), LEDGER_COL_COUNT).getValues();
   const byCourse = {};
+  const unenrolled = unenrolledSet_(ss); // 52c
   for (let i = 1; i < data.length; i++) {
     if (String(data[i][LEDGER.NOTES]).trim() !== INTAKE_NOT_SHARED_NOTE) continue;
     if (String(data[i][LEDGER.STATUS]).trim() !== "ACTIVE") continue;
+    if (isUnenrolled_(unenrolled, data[i][LEDGER.GOOGLE_ID], data[i][LEDGER.COURSE_NAME])) continue;
     const course = _cybCourseCode_(data[i][LEDGER.COURSE_NAME]) || "-";
     const mode = !forceShadow && pivotFlagFor_("ROLLOUT_AUTO_APPLY", course) ? "APPLY" : "SHADOW";
     const r = byCourse[course] || (byCourse[course] = { mode: mode, shared: 0, failed: 0, left: 0 });
@@ -707,7 +713,10 @@ function _lrEnrollDetail_(res, mode, releaseNow) {
   const verb = mode === "APPLY" ? "enrolled" : "would enroll";
   const shared = releaseNow ? "shared now" : "not shared until the night before";
   const skipped = res.skipped.length ? "; skipped " + _lrReasonCounts_(res.skipped) : "";
-  return verb + " (" + shared + ")" + skipped;
+  // Students with this course's rows who are in no export: unenroll them
+  // from Admin Controls once they have left (52c).
+  const gone = (res.notInCanvas || []).length;
+  return verb + " (" + shared + ")" + skipped + (gone ? "; " + gone + " no longer in Canvas (Admin Controls › Unenroll a Student from a Course)" : "");
 }
 
 // "ALREADY_ENROLLED 24, OTHER_COURSE 30": reason codes only, never accounts.

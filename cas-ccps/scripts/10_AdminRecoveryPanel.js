@@ -23,6 +23,8 @@ function onOpen() {
     .addSeparator()
     .addItem("📧 Re-Send Student Document Link",      "resendStudentDocLink")
     .addItem("➕ Enroll a Student in an Earlier Lesson", "enrollStudentInEarlierLesson")
+    .addItem("➖ Unenroll a Student from a Course",   "unenrollStudentFromCourse")
+    .addItem("↩️ Re-Enroll a Student in a Course",    "reenrollStudentInCourse")
     .addItem("✅ Manually Mark Student Compliant",    "manuallyMarkCompliant")
     .addSeparator()
     // Say/Do Ledger cas-ccps Extension 3 — exportScrDecisionLogForAudit()

@@ -23,9 +23,9 @@ const { loadGasFiles, FakeDriveFolder } = require('../harness/gas-sandbox');
 const S = (f) => path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', f);
 const FILES = ['00_SharedConfig.js', '00c_CentralLedgerShared.js', '00d_TeacherDashboardShared.js', '00e_StudentDashboardShared.js', '00g_HeaderMap.js', '29_StudentContextAggregator.js', '02_Form1_IntakeAndWorkspaceGenerator.js',
   '03_QueueBridge.js', '51_CourseYearBuilder.js', '52_CanvasRosterImport.js', '54_StudentAssignments.js', '55_LessonSchedule.js',
-  '55b_LessonAssignmentData.js', '68_LessonParts.js', '63_DocHeader.js'].map(S);
+  '55b_LessonAssignmentData.js', '52c_Unenrolled.js', '68_LessonParts.js', '63_DocHeader.js'].map(S);
 const EXPOSE = ['previewRosterEnrollment', 'applyRosterEnrollment', 'prepareRosterSections', '_criParseGradebook_',
-  'repairRosterDuplicates_', 'enrollCanvasRoster_', 'enrollLateJoiner_'];
+  'repairRosterDuplicates_', 'enrollCanvasRoster_', 'enrollLateJoiner_', 'setStudentUnenrolled_'];
 const TEACHER = 'owner.teacher@ccpsnet.net';
 
 function csvFile(id, name, csv, minute) {
@@ -565,6 +565,57 @@ test('a failed student share is counted in the result and its message, and the l
   const late = exported.enrollLateJoiner_('8175-L11', '2345678@ccpsnet.net', true);
   assert.equal(late.ok, true);
   assert.match(late.message, /but sharing it with them failed: the nightly rollout tries again/);
+});
+
+// X1 audit defect 2: unenrolling keeps a student's records and takes them
+// out of enrollment for that course; re-enrolling undoes it.
+const MKT = '8175 Sports Entertainment and Event Marketing';
+const courseRow = (account, sid, course, status) => [new Date(), account, sid, 'file-' + sid, 'S', '3', course, 'Mr. Owner',
+  TEACHER, course, course, '3', status, '', '', '', '', '', '2026-27'];
+
+test('unenroll: preview, then the Unenrolled tab; the rows stay, enrollment skips them; re-enroll undoes it', () => {
+  const { exported, ledgerSs, calls } = setup({ sectionMap: MAPPED, lateLesson: true, ledgerRows: [
+    courseRow('2345678@ccpsnet.net', 'VDOE-1', MKT, 'ACTIVE'), courseRow('2345678@ccpsnet.net', 'VDOE-2', MKT, 'SCHEDULED')],
+    assignments: [['VDOE-1', '2345678@ccpsnet.net', 'CAS-8175-L01'], ['VDOE-2', '2345678@ccpsnet.net', 'CAS-8175-L02']] });
+  const preview = exported.setStudentUnenrolled_('2345678', '8175', true, false);
+  assert.equal(preview.ok, true, preview.message);
+  assert.match(preview.message, /^Unenroll 2345678@ccpsnet\.net from 8175: 2 Ledger row\(s\) and their docs stay as they are;.*1 doc\(s\) made ahead stay unshared/);
+  assert.equal(ledgerSs.getSheetByName('Unenrolled'), null, 'a preview writes nothing');
+  assert.equal(exported.setStudentUnenrolled_('2345678', '8175', true, true).ok, true);
+  const tab = ledgerSs.getSheetByName('Unenrolled').getDataRange().getValues();
+  assert.deepEqual(tab[0], ['StudentAccount', 'Course', 'UnenrolledAt', 'By']);
+  assert.deepEqual(tab[1].slice(0, 2), ['2345678@ccpsnet.net', '8175']);
+  assert.deepEqual(ledgerSs.getSheetByName('Ledger').getDataRange().getValues().slice(1).map((r) => r[12]), ['ACTIVE', 'SCHEDULED'],
+    'the Ledger rows are not touched');
+  assert.match(exported.setStudentUnenrolled_('2345678@ccpsnet.net', '8175', true, false).message, /already unenrolled/);
+
+  const r = exported.enrollCanvasRoster_({ apply: true, assignmentConfigId: 'CFG-1', quiet: true });
+  assert.deepEqual(calls.map((c) => c.googleId), ['1234567@ccpsnet.net'], 'the unenrolled student gets no new doc');
+  assert.deepEqual(r.skipped.filter((s) => s.reason === 'UNENROLLED').map((s) => s.account), ['2345678@ccpsnet.net']);
+  assert.match(exported.enrollLateJoiner_('8175-L11', '2345678', false).message, /is unenrolled from this course/);
+
+  assert.equal(exported.setStudentUnenrolled_('2345678', '8175', false, true).ok, true);
+  assert.equal(ledgerSs.getSheetByName('Unenrolled').getLastRow(), 1, 'the row is gone');
+  exported.enrollCanvasRoster_({ apply: true, assignmentConfigId: 'CFG-1', quiet: true });
+  assert.ok(calls.some((c) => c.googleId === '2345678@ccpsnet.net'), 'enrolled again');
+});
+
+test('unenroll refuses: no account or course, no rows in that course, re-enrolling someone not unenrolled', () => {
+  const { exported } = setup({ sectionMap: MAPPED, ledgerRows: [courseRow('2345678@ccpsnet.net', 'VDOE-1', MKT, 'ACTIVE')] });
+  assert.match(exported.setStudentUnenrolled_('', '8175', true, false).message, /Give the student's account/);
+  assert.match(exported.setStudentUnenrolled_('2345678', '9999', true, false).message, /Give the student's account/);
+  assert.match(exported.setStudentUnenrolled_('2345678', '8177', true, false).message, /has no Ledger rows in 8177/);
+  assert.match(exported.setStudentUnenrolled_('2345678', '8175', false, false).message, /is not unenrolled from 8175/);
+});
+
+test('"no longer in Canvas" counts this course\'s students only, and not those already unenrolled', () => {
+  const MGT = '8177 Sports Entertainment and Event Management';
+  const { exported } = setup({ sectionMap: MAPPED, ledgerRows: [
+    courseRow('7777777@ccpsnet.net', 'VDOE-7', MKT, 'ACTIVE'), courseRow('8888888@ccpsnet.net', 'VDOE-8', MGT, 'ACTIVE'),
+    courseRow('6666666@ccpsnet.net', 'VDOE-6', MKT, 'ACTIVE')] });
+  exported.setStudentUnenrolled_('6666666', '8175', true, true);
+  const r = exported.enrollCanvasRoster_({ apply: false, assignmentConfigId: 'CFG-1', quiet: true });
+  assert.deepEqual(r.notInCanvas, ['7777777@ccpsnet.net']);
 });
 
 // X1 audit defect 3: a lesson in parts is typed by its own key; Part 1 is
