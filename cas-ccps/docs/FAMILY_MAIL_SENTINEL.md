@@ -209,6 +209,15 @@ shut its gateway in 2025.)
    ntfy, and Time Sensitive on). A Focus that doesn't allow it delivers the
    push silently: the message is in the ntfy app but no banner or sound
    (found 12-12, with Work on). Test with the phone locked and the Focus on.
+4b. **An ntfy.sh token (recommended):** ntfy.sh limits anonymous pushes by
+   sender address, and Apps Script shares Google's, so a push can be
+   refused (429) and wait for a retry. Sign up free at ntfy.sh, then
+   Account › Access tokens › Create access token, and save it in the Family
+   Mail Sentinel's Project Settings › Script Properties as
+   `FAMILY_ALERT_NTFY_TOKEN` (never in the repo, a sheet or chat). Pushes
+   then count against the account. `familyAlertStatus()` says whether the
+   token is set and whether the last push used it; if ntfy ever refuses it,
+   the push goes without it and the status says so.
 5. **Optional:** add parent addresses to `FamilyContacts` (parent email,
    student email), and the names students go by to `Nicknames` (student
    email, nicknames comma-separated: "Bobby, Rob"). A nickname is redacted

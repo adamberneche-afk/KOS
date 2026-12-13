@@ -30,6 +30,13 @@ const OPERATOR_QUEUE_ROWS = [
     "done": null
   },
   {
+    "id": "ntfy-token",
+    "title": "Save an ntfy.sh access token as FAMILY_ALERT_NTFY_TOKEN",
+    "function": "familyAlertStatus",
+    "due": "2026-12-14",
+    "done": null
+  },
+  {
     "id": "review-script-properties",
     "title": "Review the Ledger's Script Properties",
     "function": "reviewScriptProperties",

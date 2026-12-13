@@ -3369,3 +3369,15 @@ check counts open requests with no names; 57 holds the tab as working data
 until D-B. With no typed text either way, nothing here needs the system-text
 screen or the tripwire. The weekly counts into Measures, in the sprint's
 scope, wait until there are rows to count.
+
+## The safety push signs in to ntfy (2026-12-12)
+
+The operator's fixture run on 12-12 went through only on its third try:
+ntfy.sh limits anonymous pushes by sender address, and Apps Script shares
+Google's. `60d` now sends an ntfy.sh access token when
+`FAMILY_ALERT_NTFY_TOKEN` is set, so ntfy limits by the account. A token
+ntfy refuses (401 or 403) is dropped for that push, which goes at once
+without it, so a revoked token can never silence the alert; the status
+says which happened, and never holds the token. The same run found the
+other half on the phone: an iPhone Focus that doesn't allow ntfy delivers
+the push silently, so the setup guide now says to allow it in every Focus.

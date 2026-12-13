@@ -38,6 +38,18 @@
       "done": null
     },
     {
+      "id": "ntfy-token",
+      "title": "Save an ntfy.sh access token as FAMILY_ALERT_NTFY_TOKEN",
+      "project": "Family Mail Sentinel",
+      "file": "60d_SafetyAlert",
+      "function": "familyAlertStatus",
+      "due": "2026-12-14",
+      "after": null,
+      "kind": "manual",
+      "note": "Free account at ntfy.sh, Account, Access tokens, Create; save it in Project Settings, Script Properties (never in chat). Then sendFamilyAlertTest(): its log says 'with the ntfy token'. First push the Family Mail Sentinel again (node run.js --latest) for 60d's token support.",
+      "done": null
+    },
+    {
       "id": "review-script-properties",
       "title": "Review the Ledger's Script Properties",
       "project": "Central Ledger",

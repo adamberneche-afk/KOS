@@ -10,8 +10,12 @@
 //     (FAMILY_ALERT_NTFY_TOPIC). ntfy is a public service that limits by
 //     sender address, and Apps Script shares Google's addresses, so it can
 //     answer 429; a push is tried up to three times in a run, waiting what
-//     ntfy asks (at most 10 s). A thread is marked alerted only when the push
-//     goes, so a failed push is tried again every run.
+//     ntfy asks (at most 10 s). With an ntfy.sh access token
+//     (FAMILY_ALERT_NTFY_TOKEN, a Script Property, never logged) ntfy limits
+//     by the account instead; a token ntfy refuses (401 or 403) is dropped
+//     for that push, which goes anonymously, and the status says so. A
+//     thread is marked alerted only when the push goes, so a failed push is
+//     tried again every run.
 //   - one email to the teacher's own address through the Gmail scope the
 //     project already holds, once per thread, saying whether the phone push
 //     went. The sentinel skips mail from the teacher's own address, so it
@@ -27,6 +31,7 @@ const FMS_ALERT_WAIT_MS = [2000, 5000];   // before the 2nd and 3rd try, unless 
 const FMS_ALERT_WAIT_MAX_MS = 10000;
 const FMS_ALERT_EMAILED_KEY = "FAMILY_ALERT_EMAILED";   // { threadId: time } for the last 48 hours
 const FMS_ALERT_LAST_KEY = "FAMILY_ALERT_LAST";
+const FMS_ALERT_TOKEN_KEY = "FAMILY_ALERT_NTFY_TOKEN";   // an ntfy.sh access token (tk_…); optional
 const FMS_ALERT_EMAIL_SUBJECT = "KOS: a family message needs you now";
 
 // Alerts once for every thread that turned "needs you now" in the last
@@ -86,7 +91,8 @@ function sendFamilySafetyAlerts(now) {
   }
 
   props.setProperty(FMS_ALERT_LAST_KEY, JSON.stringify({ at: now.toISOString(), test: onlyFixture, threads: n,
-    push: push.ok ? "sent" + (push.tries > 1 ? " on try " + push.tries : "") : "failed: " + push.error,
+    push: (push.ok ? "sent" + (push.tries > 1 ? " on try " + push.tries : "") : "failed: " + push.error) +
+      (push.token === "used" ? " (with the ntfy token)" : push.token === "refused" ? " (ntfy refused the token; sent without it)" : ""),
     email: email.skipped ? "already sent" : email.ok ? "sent" : "failed: " + email.error }));
 
   if (!push.ok) {
@@ -141,20 +147,26 @@ function _fmsAlertEmail_(text, test, push) {
 // A POST to ntfy, tried up to FMS_ALERT_TRIES times on a 429, a 5xx or a
 // network error. "urgent" is ntfy's top priority (5): a long vibration
 // burst, and on iPhone a time-sensitive notification, which Focus can let
-// through. Returns { ok, tries } or { ok:false, error, tries }.
+// through. With FAMILY_ALERT_NTFY_TOKEN set, each try carries it; if ntfy
+// refuses it, the push goes on without it at once (not counted as a try).
+// Returns { ok, tries, token } or { ok:false, error, tries, token }, where
+// token is "used", "refused" or "none".
 function _fmsPush_(topic, text, priority, title) {
+  let token = String(PropertiesService.getScriptProperties().getProperty(FMS_ALERT_TOKEN_KEY) || "").trim();
+  let tokenState = token ? "used" : "none";
   let last = "";
   for (let attempt = 1; attempt <= FMS_ALERT_TRIES; attempt++) {
     let code = 0, wait = FMS_ALERT_WAIT_MS[attempt - 1] || 0;
     try {
-      const res = UrlFetchApp.fetch(FMS_NTFY_SERVER + "/" + encodeURIComponent(topic), {
-        method: "post",
-        payload: text,
-        headers: { Title: title || FMS_ALERT_TITLE, Priority: priority, Tags: "rotating_light" },
-        muteHttpExceptions: true,
-      });
+      let res = _fmsPost_(topic, text, priority, title, token);
       code = res.getResponseCode();
-      if (code >= 200 && code < 300) return { ok: true, tries: attempt };
+      if (token && (code === 401 || code === 403)) {
+        token = "";
+        tokenState = "refused";
+        res = _fmsPost_(topic, text, priority, title, "");
+        code = res.getResponseCode();
+      }
+      if (code >= 200 && code < 300) return { ok: true, tries: attempt, token: tokenState };
       last = "ntfy answered " + code;
       const after = _fmsRetryAfterMs_(res);
       if (after) wait = after;
@@ -162,10 +174,21 @@ function _fmsPush_(topic, text, priority, title) {
       last = String(e && e.message || e).slice(0, 120);
     }
     const retryable = !code || code === 429 || code >= 500;
-    if (!retryable || attempt === FMS_ALERT_TRIES) return { ok: false, error: last, tries: attempt };
+    if (!retryable || attempt === FMS_ALERT_TRIES) return { ok: false, error: last, tries: attempt, token: tokenState };
     Utilities.sleep(Math.min(wait, FMS_ALERT_WAIT_MAX_MS));
   }
-  return { ok: false, error: last, tries: FMS_ALERT_TRIES };
+  return { ok: false, error: last, tries: FMS_ALERT_TRIES, token: tokenState };
+}
+
+function _fmsPost_(topic, text, priority, title, token) {
+  const headers = { Title: title || FMS_ALERT_TITLE, Priority: priority, Tags: "rotating_light" };
+  if (token) headers.Authorization = "Bearer " + token;
+  return UrlFetchApp.fetch(FMS_NTFY_SERVER + "/" + encodeURIComponent(topic), {
+    method: "post",
+    payload: text,
+    headers: headers,
+    muteHttpExceptions: true,
+  });
 }
 
 // ntfy's Retry-After, in ms (seconds in the header), or 0.
@@ -186,7 +209,8 @@ function familyAlertStatus() {
   const line = last
     ? "Last safety alert " + last.at + (last.test ? " (a test)" : "") + ": phone push " + last.push + "; email " + last.email + "."
     : "No safety alert has been sent yet.";
-  Logger.log(line);
+  const token = PropertiesService.getScriptProperties().getProperty(FMS_ALERT_TOKEN_KEY);
+  Logger.log(line + " ntfy token: " + (token ? "set" : "not set (pushes are limited by Google's shared addresses)") + ".");
   return last;
 }
 
@@ -254,6 +278,6 @@ function sendFamilyAlertTest() {
   if (!topic) throw new Error("Run makeFamilyAlertTopic() first and subscribe to its topic in the ntfy app.");
   const push = _fmsPush_(topic, "Test. Family Mail Sentinel alerts will look like this.", "default");
   if (!push.ok) throw new Error("The test push failed: " + push.error);
-  Logger.log("Test push sent to " + topic + ". If the phone didn't show it, check the ntfy app's subscription and notification settings.");
+  Logger.log("Test push sent to " + topic + (push.token === "used" ? " with the ntfy token" : push.token === "refused" ? "; ntfy refused the token, so it went without it" : "") + ". If the phone didn't show it, check the ntfy app's subscription and notification settings.");
   return { sent: true };
 }
