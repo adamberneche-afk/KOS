@@ -13,7 +13,7 @@ const { loadGasFiles } = require('../harness/gas-sandbox');
 
 const S = (f) => path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', f);
 function pages() {
-  const { exported } = loadGasFiles([S('00_SharedConfig.js'), S('00k_FlowPause.js'), S('00c_CentralLedgerShared.js'), S('00d_TeacherDashboardShared.js'), S('00i_CasTheme.js'), S('00e_StudentDashboardShared.js'), S('13_StudentDashboard.js'), S('91_TalkRequests.js'), S('91b_TalkRequestStudent.js'), S('13g_StudentDashboardCards.js'), S('13e_StudentDashboardWarmUpCue.js'), S('13c_StudentDashboardLessons.js'), S('71_TurnInCodes.js'), S('71b_TurnInStudent.js'), S('07_TeacherDashboard.js'), S('80_WarmUpPoints.js'), S('80b_WarmUpPointsPanel.js'), S('81_FragileConcepts.js'), S('82_DoneForYou.js'), S('36b_LastWeekParentReport.js'), S('83_FamilyContactLog.js'), S('85_HomeLanguage.js'), S('90_FeedbackHistory.js'), S('91d_TalkRequestTeacher.js'), S('84_ClassMap.js'), S('56_LessonPacing.js')],
+  const { exported } = loadGasFiles([S('00_SharedConfig.js'), S('00k_FlowPause.js'), S('00c_CentralLedgerShared.js'), S('00d_TeacherDashboardShared.js'), S('00i_CasTheme.js'), S('00e_StudentDashboardShared.js'), S('13_StudentDashboard.js'), S('91_TalkRequests.js'), S('91b_TalkRequestStudent.js'), S('13g_StudentDashboardCards.js'), S('13e_StudentDashboardWarmUpCue.js'), S('13c_StudentDashboardLessons.js'), S('71_TurnInCodes.js'), S('71b_TurnInStudent.js'), S('07_TeacherDashboard.js'), S('80_WarmUpPoints.js'), S('80b_WarmUpPointsPanel.js'), S('81_FragileConcepts.js'), S('82_DoneForYou.js'), S('36b_LastWeekParentReport.js'), S('83_FamilyContactLog.js'), S('85_HomeLanguage.js'), S('90_FeedbackHistory.js'), S('91d_TalkRequestTeacher.js'), S('84_ClassMap.js'), S('56_LessonPacing.js'), S('39i_HeldFeedbackTeacher.js')],
     ['buildStudentDashboardHtml_', 'buildDashboardHtml_', 'CLIENT_WORDS_JS', 'CAS_STUDENT_TERMS', 'CAS_TEACHER_TERMS']);
   return { student: exported.buildStudentDashboardHtml_(), teacher: exported.buildDashboardHtml_(), exported };
 }
@@ -144,7 +144,7 @@ test('after a successful Submit, the card says it is waiting and Submit is gone'
 // the student isn't told to report what the teacher already knows, and the
 // teacher's row says why and what to do.
 test('a failed or timed-out check reads as the system\'s problem, with a next step for the teacher', () => {
-  const { exported } = loadGasFiles([S('00_SharedConfig.js'), S('00k_FlowPause.js'), S('00c_CentralLedgerShared.js'), S('00d_TeacherDashboardShared.js'), S('00i_CasTheme.js'), S('00e_StudentDashboardShared.js'), S('13_StudentDashboard.js'), S('91_TalkRequests.js'), S('91b_TalkRequestStudent.js'), S('13g_StudentDashboardCards.js'), S('13e_StudentDashboardWarmUpCue.js'), S('13c_StudentDashboardLessons.js'), S('71_TurnInCodes.js'), S('71b_TurnInStudent.js'), S('07_TeacherDashboard.js'), S('80_WarmUpPoints.js'), S('80b_WarmUpPointsPanel.js'), S('81_FragileConcepts.js'), S('82_DoneForYou.js'), S('36b_LastWeekParentReport.js'), S('83_FamilyContactLog.js'), S('85_HomeLanguage.js'), S('90_FeedbackHistory.js'), S('91d_TalkRequestTeacher.js'), S('84_ClassMap.js'), S('56_LessonPacing.js')],
+  const { exported } = loadGasFiles([S('00_SharedConfig.js'), S('00k_FlowPause.js'), S('00c_CentralLedgerShared.js'), S('00d_TeacherDashboardShared.js'), S('00i_CasTheme.js'), S('00e_StudentDashboardShared.js'), S('13_StudentDashboard.js'), S('91_TalkRequests.js'), S('91b_TalkRequestStudent.js'), S('13g_StudentDashboardCards.js'), S('13e_StudentDashboardWarmUpCue.js'), S('13c_StudentDashboardLessons.js'), S('71_TurnInCodes.js'), S('71b_TurnInStudent.js'), S('07_TeacherDashboard.js'), S('80_WarmUpPoints.js'), S('80b_WarmUpPointsPanel.js'), S('81_FragileConcepts.js'), S('82_DoneForYou.js'), S('36b_LastWeekParentReport.js'), S('83_FamilyContactLog.js'), S('85_HomeLanguage.js'), S('90_FeedbackHistory.js'), S('91d_TalkRequestTeacher.js'), S('84_ClassMap.js'), S('56_LessonPacing.js'), S('39i_HeldFeedbackTeacher.js')],
     ['resolveStudentStatus_', '_tdFlagReason_']);
   // Plain words and a next step since 2026-11-14: the card's Try again.
   assert.match(exported.resolveStudentStatus_('ERROR_TIMEOUT'), /^Check stopped ⚠ — it took too long\. Your work is saved\. Press Try again/);
@@ -158,7 +158,7 @@ test('a failed or timed-out check reads as the system\'s problem, with a next st
 // 7.2's hold (39g, 2026-12-07): a held result reads as waiting, with the
 // operator's line; the teacher's row says it is held for them.
 test('a result held for the teacher: "Waiting for feedback", and "Your teacher may be reviewing this feedback"', () => {
-  const { exported } = loadGasFiles([S('00_SharedConfig.js'), S('00k_FlowPause.js'), S('00c_CentralLedgerShared.js'), S('00d_TeacherDashboardShared.js'), S('00i_CasTheme.js'), S('00e_StudentDashboardShared.js'), S('13_StudentDashboard.js'), S('91_TalkRequests.js'), S('91b_TalkRequestStudent.js'), S('13g_StudentDashboardCards.js'), S('13e_StudentDashboardWarmUpCue.js'), S('13c_StudentDashboardLessons.js'), S('71_TurnInCodes.js'), S('71b_TurnInStudent.js'), S('07_TeacherDashboard.js'), S('80_WarmUpPoints.js'), S('80b_WarmUpPointsPanel.js'), S('81_FragileConcepts.js'), S('82_DoneForYou.js'), S('36b_LastWeekParentReport.js'), S('83_FamilyContactLog.js'), S('85_HomeLanguage.js'), S('90_FeedbackHistory.js'), S('91d_TalkRequestTeacher.js'), S('84_ClassMap.js'), S('56_LessonPacing.js')],
+  const { exported } = loadGasFiles([S('00_SharedConfig.js'), S('00k_FlowPause.js'), S('00c_CentralLedgerShared.js'), S('00d_TeacherDashboardShared.js'), S('00i_CasTheme.js'), S('00e_StudentDashboardShared.js'), S('13_StudentDashboard.js'), S('91_TalkRequests.js'), S('91b_TalkRequestStudent.js'), S('13g_StudentDashboardCards.js'), S('13e_StudentDashboardWarmUpCue.js'), S('13c_StudentDashboardLessons.js'), S('71_TurnInCodes.js'), S('71b_TurnInStudent.js'), S('07_TeacherDashboard.js'), S('80_WarmUpPoints.js'), S('80b_WarmUpPointsPanel.js'), S('81_FragileConcepts.js'), S('82_DoneForYou.js'), S('36b_LastWeekParentReport.js'), S('83_FamilyContactLog.js'), S('85_HomeLanguage.js'), S('90_FeedbackHistory.js'), S('91d_TalkRequestTeacher.js'), S('84_ClassMap.js'), S('56_LessonPacing.js'), S('39i_HeldFeedbackTeacher.js')],
     ['resolveStudentStatus_', 'resolveStudentPill_', 'resolveStudentClass_', 'studentStatusNote_', 'resolveDisplay_', 'resolveClass_']);
   const x = exported;
   assert.equal(x.resolveStudentPill_('STAGED', 'HELD', ''), 'Waiting for feedback');
@@ -166,7 +166,8 @@ test('a result held for the teacher: "Waiting for feedback", and "Your teacher m
   assert.equal(x.resolveStudentPill_('COMPLETE', 'HELD', 'PASSED'), 'Waiting for feedback', 'a resubmission held: not the old result');
   assert.equal(x.resolveStudentClass_('COMPLETE', 'HELD', 'PASSED'), 'IN_PROGRESS');
   assert.equal(x.resolveDisplay_('STAGED', 'HELD'), 'HELD FOR YOUR REVIEW');
-  assert.equal(x.resolveClass_('HELD FOR YOUR REVIEW'), 'pending-review');
+  assert.equal(x.resolveClass_('HELD FOR YOUR REVIEW'), 'held'); // 39j: its own row, not the score review
+  assert.equal(x.resolveClass_('PENDING REVIEW'), 'pending-review');
 });
 
 // UX audit fix-first 11 (2026-10-22): the doc's task drops the Canvas text's

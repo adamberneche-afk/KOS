@@ -3558,3 +3558,20 @@ starts, and one pushed past the year's last school day. It builds on 56's
 own `lessonPacing_` as well as 00's `lessonDueDay_`, which the design named
 alone: with pacing on the starts themselves move, which `lessonDueDay_`
 can't see. Nothing calls it yet; the 📅 Lessons panel is the place.
+
+## Held feedback released from the Teacher Dashboard (2026-12-13)
+
+The 7.7 dashboard UX audit's defect 1 (`meta/AUDIT_DASHBOARD_UX_2026-12.md`),
+fixed on the operator's word the same day. A Flow 2 result held by 7.2's
+hold showed on the dashboard as a turn-in review: "Waiting for your
+review" and a Review Submission button whose modal said the work had
+passed every check, then refused to save. The only release was
+`releaseHeldFeedback()` in the Ledger's editor. Now a held row has its own
+look and words ("Feedback held for you"); its Read and release button opens
+a panel (39j) with the result as it came back and Release, which marks the
+FlowInput row RELEASED for the next harvest, for this teacher's own work
+only (39i). The rows' reader and release moved from 39g to 39h, which both
+projects load, so the editor and the dashboard release the same way; the
+dashboard finds FlowInput's columns by header name, since it doesn't load
+37. Editing the wording before release stays in the FlowInput cell, which
+the panel names.

@@ -482,6 +482,18 @@
       "done": null
     },
     {
+      "id": "held-feedback-panel-check",
+      "title": "Release one held result from the Teacher Dashboard",
+      "project": "Teacher Dashboard",
+      "file": null,
+      "function": null,
+      "due": null,
+      "after": "push",
+      "kind": "manual",
+      "note": "Only when a result is next held (the hold is on only while the consistency test is under its threshold). The row says Feedback held for you; Read and release shows the result; after Release, the comment is on the student's doc within a few minutes, and the row no longer says held.",
+      "done": null
+    },
+    {
       "id": "discovery-audits-read",
       "title": "Read the four discovery audits and pick what to schedule",
       "project": "Repo",

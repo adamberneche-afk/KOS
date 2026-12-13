@@ -289,6 +289,13 @@ const OPERATOR_QUEUE_ROWS = [
     "done": null
   },
   {
+    "id": "held-feedback-panel-check",
+    "title": "Release one held result from the Teacher Dashboard",
+    "function": null,
+    "due": null,
+    "done": null
+  },
+  {
     "id": "discovery-audits-read",
     "title": "Read the four discovery audits and pick what to schedule",
     "function": null,

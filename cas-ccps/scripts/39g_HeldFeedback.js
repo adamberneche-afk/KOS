@@ -15,17 +15,18 @@
 // evidence. A held result is never released by the system, even once
 // agreement recovers: only the teacher releases it (releaseHeldFeedback),
 // after reading it in FlowInput's GeminiFullOutput cell and, if they choose,
-// editing it there. A held result whose student has submitted again since
-// is superseded on release, never delivered over the newer one.
+// editing it there, or from the Teacher Dashboard's held row (39i). A held
+// result whose student has submitted again since is superseded on release,
+// never delivered over the newer one.
 //
 // DATA BOUNDARY: reads and writes FlowInput and STAGING_PIPELINE rows and the
 // doc's header line; logs row numbers and counts only, no student name,
 // email or text.
 // =============================================================================
 
-const FI_HELD = "HELD";
-const FI_RELEASED = "RELEASED"; // released by the teacher: the next harvest delivers it, held or not
-const FI_SUPERSEDED = "SUPERSEDED";
+// FI_HELD, FI_RELEASED and FI_SUPERSEDED, and the rows' reader and release,
+// are in 39h, which the Teacher Dashboard loads too (39i's held-feedback panel).
+function fiHeldCols_() { return { file: FI.STUDENT_FILE_ID, config: FI.CONFIG_ID, status: FI.READY_STATUS }; }
 
 // GUARDRAIL: low-agreement-hold (93b names it; 93 shows it)
 // Whether new Flow 2 results are held now. A test that can't be read holds
@@ -52,21 +53,9 @@ function flow2HoldRow_(fiSheet, rowNum, row, stagingSheet, feedbackDocId) {
   setDocFeedbackStatus_(feedbackDocId, FI_HELD, {});
 }
 
-// The held rows: [{ rowNum, configId, superseded }], oldest first.
-// superseded: the same student file and assignment has a later FlowInput row.
+// The held rows: [{ rowNum, configId, fileId, superseded }], oldest first (39h).
 function heldFeedbackRows_(fiSheet) {
-  const data = fiSheet.getDataRange().getValues();
-  const out = [];
-  for (let i = 1; i < data.length; i++) {
-    if (String(data[i][FI.READY_STATUS]).trim() !== FI_HELD) continue;
-    const file = String(data[i][FI.STUDENT_FILE_ID]).trim(), config = String(data[i][FI.CONFIG_ID]).trim();
-    let superseded = false;
-    for (let j = i + 1; j < data.length && !superseded; j++) {
-      superseded = String(data[j][FI.STUDENT_FILE_ID]).trim() === file && String(data[j][FI.CONFIG_ID]).trim() === config;
-    }
-    out.push({ rowNum: i + 1, configId: config, superseded: superseded });
-  }
-  return out;
+  return heldRowsIn_(fiSheet.getDataRange().getValues(), fiHeldCols_());
 }
 
 // For the notices: how many results wait for the teacher (superseded ones
@@ -108,16 +97,7 @@ function releaseHeldFeedback(rowNums) {
   return releaseHeldRows_(fi, rowNums);
 }
 
-// { released, superseded }. A superseded row is marked SUPERSEDED, never
-// delivered: the student's later submission gets its own feedback.
+// { released, superseded } (39h).
 function releaseHeldRows_(fiSheet, rowNums) {
-  const only = Array.isArray(rowNums) && rowNums.length ? rowNums.map(Number) : null;
-  const out = { released: 0, superseded: 0 };
-  heldFeedbackRows_(fiSheet).forEach(function (h) {
-    if (only && only.indexOf(h.rowNum) === -1) return;
-    fiSheet.getRange(h.rowNum, FI.READY_STATUS + 1).setValue(h.superseded ? FI_SUPERSEDED : FI_RELEASED);
-    out[h.superseded ? "superseded" : "released"]++;
-  });
-  Logger.log("[Held] Released " + out.released + " (posted at the next harvest); superseded " + out.superseded + ".");
-  return out;
+  return releaseHeldIn_(fiSheet, fiHeldCols_(), rowNums);
 }

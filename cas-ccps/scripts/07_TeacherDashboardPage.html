@@ -3236,14 +3236,14 @@ If you expect to see students here:
     if (!units[key]) { units[key] = []; unitNames[key] = s.assignmentName; }
     units[key].push(s);
   });
-  const needsYou = s => (s.statusClass === "flagged" || s.statusClass === "pending-review") ? 0 : 1;
+  const needsYou = s => (s.statusClass === "flagged" || s.statusClass === "pending-review" || s.statusClass === "held") ? 0 : 1;
   Object.keys(units).forEach(k => units[k].sort((a, b) => needsYou(a) - needsYou(b) ||
     String(a.period).localeCompare(String(b.period), undefined, { numeric: true }) || a.name.localeCompare(b.name)));
 
   const badgeMap = {
     compliant:"badge-compliant", active:"badge-active", queued:"badge-queued",
     evaluated:"badge-evaluated", "not-started":"badge-not-started",
-    "pending-review":"badge-pending-review",
+    "pending-review":"badge-pending-review", "held":"badge-held",
     flagged:"badge-flagged", unknown:"badge-unknown"
   };
 
@@ -3310,8 +3310,8 @@ If you expect to see students here:
           : "AI-suggested score: " + s.suggestedScore + "/5.";
         reviewNextStep = '<div style="font-size:12px;color:#7A460E;margin-top:4px">' + rvScoreNote + '</div>' +
           '<button onclick="openScoreReview(\'' + rvConfigSafe + '\', \'' + rvNameSafe + '\', ' + rvScoreArg + ')" style="margin-top:6px;background:#E08E36;color:#1A2621;border:none;border-radius:4px;padding:4px 10px;font-size:12px;font-weight:600;cursor:pointer">Review Submission →</button>';
-      }
-      const pipelineBadge = ["active", "queued", "flagged", "pending-review"].includes(s.statusClass)
+      } else if (s.statusClass === "held") reviewNextStep = heldRowStep(s); // 39j
+      const pipelineBadge = ["active", "queued", "flagged", "pending-review", "held"].includes(s.statusClass)
         ? `<div class="status-badge ${badgeMap[s.statusClass] || 'badge-unknown'}">${esc(BADGE_WORDS[s.statusClass] || s.status)}</div>` : "";
       html += `<div class="student-row ${s.statusClass} es-${s.evalState}">
         <div>
@@ -3381,7 +3381,7 @@ function _populateTermDropdown(data) {
 // The roster's status badges: the server's codes stay (resolveClass_), the
 // words a teacher reads are these (2026-10-22).
 const BADGE_WORDS = { queued: "Waiting to be checked", active: "Being checked now",
-  flagged: "Couldn't be checked ⚠", "pending-review": "Waiting for your review" };
+  flagged: "Couldn't be checked ⚠", "pending-review": "Waiting for your review", held: "Feedback held for you" };
 
 // ── M4: STUDENT CONTEXT TAB ───────────────────────────────────────────────
 // FIXED (finding #9): this page is only ever built for the authorized
