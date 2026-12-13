@@ -482,6 +482,18 @@
       "done": null
     },
     {
+      "id": "discovery-audits-read",
+      "title": "Read the four discovery audits and pick what to schedule",
+      "project": "Repo",
+      "file": null,
+      "function": null,
+      "due": "2027-01-04",
+      "after": null,
+      "kind": "decide",
+      "note": "meta/AUDIT_STUDENT_ACCOUNTS_, AUDIT_SUBMISSION_CHECK_, AUDIT_CURRICULUM_PLANNING_ and AUDIT_DASHBOARD_UX_2026-12.md (7.7). Each ends in Needs the operator and a suggested order. The highs: a student who left keeps getting lessons while an older export lists them; a lesson's length edit re-dates the course without asking; held feedback can't be released from the Teacher Dashboard.",
+      "done": null
+    },
+    {
       "id": "decide-screen-gaps",
       "title": "Decide whether the screen should catch its four known gaps",
       "project": "Repo",

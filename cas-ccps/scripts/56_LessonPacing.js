@@ -26,6 +26,7 @@
  *   setCoursePacing(code, start, confirmed)   turn pacing on, or re-date from a start
  *   setLessonDays(key, days)                  a lesson's length
  *   lessonPacing_(rows, isDay, opts)          the rule itself, no sheet (tested)
+ *   pacingWhatIf_(rows, removedDays, isDay)   what a lost school day would move (tested)
  *
  * The readers (55, 58's rollout, the dashboards) read start_date as before.
  * FERPA: teacher-level only; no student data.
@@ -94,6 +95,43 @@ function lessonPacing_(rows, isDay, opts) {
     if (r.source === "TYPED" && !r.start) r.source = "PACING";
     if (r.source === "PACING") r.start = expected;
     prev = r;
+  });
+  return out;
+}
+
+/**
+ * What would move if the given school days were lost (a snow day, say), for
+ * one course: its rows in the tab's order, as lessonPacing_ takes them.
+ * Writes nothing. Each lesson's length is fixed under the calendar as it is
+ * first, so a lesson with no length shifts rather than shrinks; then, with
+ * pacing on, the course is re-dated without the lost days (with it off, no
+ * start moves and only due days do). Returns the lessons whose start or due
+ * day changes, or that are flagged: [{ key, startFrom, startTo, dueFrom,
+ * dueTo, flags }], flags from STARTS_ON_LOST_DAY, DUE_BEFORE_START and
+ * OFF_THE_YEAR (pushed past the year's last school day). A lost day that is
+ * not a school day changes nothing.
+ */
+function pacingWhatIf_(rows, removedDays, isDay) {
+  const ok = isDay || isSchoolDay_;
+  const lost = {};
+  (removedDays || []).forEach(function (d) { const day = String(d || "").trim(); if (day && ok(day)) lost[day] = true; });
+  if (!Object.keys(lost).length) return [];
+  const less = function (d) { return ok(d) && !lost[d]; };
+  const pacing = (rows || []).some(function (r) { return !!String(r.source || "").trim(); });
+  const before = pacing ? lessonPacing_(rows, ok) : (rows || []).map(function (r) { return { key: r.key, start: r.start || "" }; });
+  const after = pacing ? lessonPacing_(before, less) : before;
+  const dated = function (list) { return list.filter(function (r) { return r.start; }); };
+  const out = [];
+  before.forEach(function (b, i) {
+    const a = after[i];
+    const dueFrom = b.start ? lessonDueDay_(dated(before), b, ok) : "";
+    const dueTo = a.start ? lessonDueDay_(dated(after), a, less) : "";
+    const flags = [];
+    if (a.start && lost[a.start]) flags.push("STARTS_ON_LOST_DAY");
+    if (a.start && dueTo && dueTo < a.start) flags.push("DUE_BEFORE_START");
+    if (b.start && !a.start) flags.push("OFF_THE_YEAR");
+    if (a.start === b.start && dueFrom === dueTo && !flags.length) return;
+    out.push({ key: b.key, startFrom: b.start, startTo: a.start, dueFrom: dueFrom, dueTo: dueTo, flags: flags });
   });
   return out;
 }

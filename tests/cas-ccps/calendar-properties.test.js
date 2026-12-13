@@ -13,6 +13,8 @@
 //      minutes, for every lesson and block size and for random plans that fit.
 //   P5 the sheet timestamp reader round-trips Studio-format text, never
 //      returns NaN for it, and never throws on anything.
+//   P6 pacingWhatIf_: after any lost days, no start moves earlier, no TYPED
+//      start moves, and a moved start is a PACING lesson's.
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -21,8 +23,8 @@ const { loadGasFiles } = require('../harness/gas-sandbox');
 
 const S = (f) => path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', f);
 const X = loadGasFiles([S('00_SharedConfig.js'), S('00c_CentralLedgerShared.js'), S('00d_TeacherDashboardShared.js'),
-  S('00e_StudentDashboardShared.js'), S('55b_LessonAssignmentData.js')],
-['schoolDayBefore_', 'lessonDueDay_', 'bellScheduleFor_', 'bellClassMinutes_', 'itineraryFor_', 'sheetTimestampMs_',
+  S('00e_StudentDashboardShared.js'), S('55b_LessonAssignmentData.js'), S('56_LessonPacing.js')],
+['lessonPacing_', 'pacingWhatIf_', 'schoolDayBefore_', 'lessonDueDay_', 'bellScheduleFor_', 'bellClassMinutes_', 'itineraryFor_', 'sheetTimestampMs_',
   'BELL_DEFAULT_ROTATION', 'SCHOOL_DEFAULTS', 'LESSON_ASSIGNMENTS']).exported;
 
 const CASES = 500;
@@ -188,5 +190,27 @@ test('P5: the timestamp reader round-trips Studio-format text and never throws',
     const junk = r.pick([null, undefined, '', 42, {}, [], 'soon', text.slice(0, r.int(0, text.length)), new Date(want)]);
     const v = X.sheetTimestampMs_(junk);
     assert.equal(typeof v, 'number');
+  });
+});
+
+test('P6: a lost school day never moves a start earlier or a TYPED start, and moves only PACING lessons', () => {
+  forAll('P6', 6, (r) => {
+    const { isDay } = randomCalendar(r);
+    const n = r.int(1, 12);
+    let rows = [];
+    for (let i = 0; i < n; i++) {
+      const typed = i === 0 || r.next() < 0.25;
+      rows.push({ key: 'L' + i, start: typed ? randomDay(r) : '', days: r.int(1, 8), source: typed ? 'TYPED' : 'PACING' });
+    }
+    rows = X.lessonPacing_(rows, isDay);
+    const lostDays = [];
+    for (let k = r.int(1, 4); k > 0; k--) lostDays.push(randomDay(r));
+    const source = {};
+    rows.forEach((x) => { source[x.key] = x.source; });
+    X.pacingWhatIf_(rows, lostDays, isDay).forEach((m) => {
+      if (m.startTo === m.startFrom) return;
+      assert.equal(source[m.key], 'PACING', m.key + ' moved but is ' + source[m.key]);
+      if (m.startTo) assert.ok(m.startTo > m.startFrom, m.key + ' moved earlier: ' + m.startFrom + ' -> ' + m.startTo);
+    });
   });
 });

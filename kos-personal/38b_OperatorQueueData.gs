@@ -289,6 +289,13 @@ const OPERATOR_QUEUE_ROWS = [
     "done": null
   },
   {
+    "id": "discovery-audits-read",
+    "title": "Read the four discovery audits and pick what to schedule",
+    "function": null,
+    "due": "2027-01-04",
+    "done": null
+  },
+  {
     "id": "decide-screen-gaps",
     "title": "Decide whether the screen should catch its four known gaps",
     "function": null,

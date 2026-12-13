@@ -12,6 +12,11 @@ or `archive/INDEX.md`); 4.4 of `AUDIT_STRUCTURE_2026-11-20.md` filed the last ba
 - **`RUNBOOK.md`** — for a second operator (6.5): the first five minutes'
   checks, each priority job's schedule, proof it ran, what breaks first and
   how to restart it, and every trigger in the code (generated).
+- **`AUDIT_STUDENT_ACCOUNTS_`, `AUDIT_SUBMISSION_CHECK_`, `AUDIT_CURRICULUM_PLANNING_`,
+  `AUDIT_DASHBOARD_UX_2026-12.md`** — sprint 7.7's four discovery days
+  (2026-12-13): how a student enters and leaves CAS, the turn-in Canvas check,
+  the calendar and pacing tools, and the dashboards' UX; each with what was
+  verified, defects, what needs the operator and a suggested order.
 - **`AUDIT_ACCESSIBILITY_2026-12.md`** — sprint 8.1 (2026-12-05): both
   dashboards against WCAG 2.1 AA with the CAS brand applied; the method, what
   failed, the brand package's wrong contrast claims, and what is left.

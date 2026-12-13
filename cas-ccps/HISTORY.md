@@ -3544,3 +3544,17 @@ the operator approved; the Teacher Dashboard's lights say paused rather
 than red, and the morning notice names each paused flow. Only `all`
 pauses: no flow's gate knows a row's course cheaply, so a course list is
 reported as not a pause rather than half-applied.
+
+## What a lost school day would move (2026-12-13)
+
+SPRINTS_2027-01 7.7, X3. The discovery audit of the planning tools
+(`meta/AUDIT_CURRICULUM_PLANNING_2026-12.md`) found that adding a snow day
+re-dates nothing and reports nothing, so a teacher can't see what it does
+to the schedule. `pacingWhatIf_` in 56 answers it without writing: it fixes
+each lesson's length under the calendar as it is, re-dates the course
+without the lost days when pacing is on, and lists the starts and due days
+that change, flagging a lesson that starts on a lost day, one due before it
+starts, and one pushed past the year's last school day. It builds on 56's
+own `lessonPacing_` as well as 00's `lessonDueDay_`, which the design named
+alone: with pacing on the starts themselves move, which `lessonDueDay_`
+can't see. Nothing calls it yet; the 📅 Lessons panel is the place.
