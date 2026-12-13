@@ -21,13 +21,19 @@
 
 // What the card shows for one assignment, or null for nothing:
 //   { state: "READY", code, kind }         the code, with Copy, and what's next
-//   { state: "PENDING_CHECK" }             "Checking your answer…"
+//   { state: "PENDING_CHECK", paused }     "Checking your answer…", or 00k's paused line
 //   { state: "NOT_YET", reason, question } the reason, and the form again
 //   { state: "CHECK_FAILED", question }    the check couldn't run; the form again
 //   { state: "ANSWER", question }          the form
 //   { state: "TERM_CLOSED" }               ask the teacher
 // The question shows only once feedback has arrived; a code shows whenever
 // the student has one.
+// A waiting check: paused carries 00k's line while Flow 6 is paused, so the
+// card says so instead of "Checking your answer…".
+function _turnInPendingView_() {
+  return { state: TURN_IN_PENDING, paused: flowPaused_(6) ? FLOW_PAUSED_TURN_IN_LINE : "" };
+}
+
 function turnInView_(ss, cfg, row, now, cache) {
   const googleId = String(row[LEDGER.GOOGLE_ID] || "").trim();
   const studentConfigId = String(row[LEDGER.CONFIG_ID] || "").trim();
@@ -35,7 +41,7 @@ function turnInView_(ss, cfg, row, now, cache) {
   // kind: what the latest feedback says, so the card can say what's next.
   if (have) return { state: "READY", code: String(have[TCODE.CODE]), kind: turnInFeedbackKind_(row) };
   const check = _turnInLatestCheck_(ss, googleId, studentConfigId, cache);
-  if (check && String(check[TCHK.STATUS]).trim() === TURN_IN_PENDING) return { state: TURN_IN_PENDING };
+  if (check && String(check[TCHK.STATUS]).trim() === TURN_IN_PENDING) return _turnInPendingView_();
   const prompt = turnInPrompt_(ss, cfg, row, cache);
   if (!prompt) return null;
   if (!turnInTermOpen_(ss, row, now, cache)) return { state: "TERM_CLOSED" };
@@ -107,7 +113,7 @@ function _turnInSubmit_(configId, text, now) {
     // A second click while the first was being saved.
     const latest = _turnInLatestCheck_(ss, googleId, studentConfigId);
     if (latest && String(latest[TCHK.STATUS]).trim() === TURN_IN_PENDING) {
-      return Object.assign(_turnInRefuse_("ALREADY_CHECKING"), { turnIn: { state: TURN_IN_PENDING } });
+      return Object.assign(_turnInRefuse_("ALREADY_CHECKING"), { turnIn: _turnInPendingView_() });
     }
     const out = new Array(TURN_IN_CHECK_HEADERS.length).fill("");
     out[TCHK.CHECK_ID] = "TIC-" + String(Utilities.getUuid()).replace(/-/g, "").slice(0, 12);
@@ -130,7 +136,7 @@ function _turnInSubmit_(configId, text, now) {
   } finally {
     lock.releaseLock();
   }
-  return { ok: true, turnIn: { state: TURN_IN_PENDING } };
+  return { ok: true, turnIn: _turnInPendingView_() };
 }
 
 // ---------------------------------------------------------------------------
@@ -252,7 +258,7 @@ function turnInCardHtml(a) {
       (typeof CANVAS_URL === "string" && CANVAS_URL ? '<a class="act act-secondary ti-canvas" href="' + esc(CANVAS_URL) + '" target="_blank" rel="noopener">Open Canvas \\u2197<span class="wu-sr"> (opens in a new tab)</span></a>' : '') + '</div>';
     h += tiNextHtml(a, t.kind);
   } else if (t.state === "PENDING_CHECK") {
-    h += '<p class="ti-p">Checking your answer\\u2026 This takes a few minutes. This page checks for you and shows your code here when it\\u2019s ready.</p>';
+    h += '<p class="ti-p">' + (t.paused ? esc(t.paused) : 'Checking your answer\\u2026 This takes a few minutes. This page checks for you and shows your code here when it\\u2019s ready.') + '</p>';
   } else if (t.state === "TERM_CLOSED") {
     h += '<p class="ti-p">This marking period has ended, so this page can\\u2019t give a code for it. Ask your teacher.</p>';
   } else {

@@ -35,6 +35,10 @@ const FLOW_PAUSE_FLOWS = [
   { flow: 6, name: "Flow 6, the turn-in answer check" },
 ];
 const FLOW_PAUSED_STUDENT_LINE = "AI feedback is paused; your teacher will look at your work.";
+// The student's line while Flow 6 or Flow 4 is paused (the operator, 12-13),
+// in place of "Checking your answer…" and "Being checked".
+const FLOW_PAUSED_TURN_IN_LINE = "Turn-in checks are paused; your teacher can give you a code.";
+const FLOW_PAUSED_WARMUP_LINE = "Warm-up scoring is paused; your answer is saved.";
 
 function flowPauseKey_(n) { return "FLOW_" + n + "_PAUSED"; }
 
@@ -89,3 +93,10 @@ function flowPauseNote_(n, values) {
 
 // The line under a student's waiting card while feedback is paused, or "".
 function flowPausedStudentNote_() { return flowPaused_(2) ? FLOW_PAUSED_STUDENT_LINE : ""; }
+
+// flowPaused_, read once an execution: for a page that asks per row.
+let _flowPauseOnce_ = null;
+function flowPausedOnce_(n) {
+  if (!_flowPauseOnce_) _flowPauseOnce_ = flowPauseValues_();
+  return _flowPauseOn_(_flowPauseOnce_[n]);
+}

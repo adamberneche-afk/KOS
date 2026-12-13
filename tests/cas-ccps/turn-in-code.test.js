@@ -55,7 +55,7 @@ function load(opts) {
     'turnInInCurrentTerm_', 'TURN_IN_PASTE_MAX_SHARE', 'TURN_IN_ALPHABET', 'REFLECTION_MIN_WORDS',
     'TURN_IN_CODE_HEADERS', 'TURN_IN_CHECK_HEADERS', 'openTurnInForAssignment', 'closeTurnInForAssignment',
     'turnInOverrideCovers_', 'TURN_IN_OVERRIDE_HEADERS', 'turnInSwitchParse_', 'turnInSwitchCovers_',
-    'turnInOffEverywhere_', 'turnInAskKind_',
+    'turnInOffEverywhere_', 'turnInAskKind_', 'FLOW_PAUSED_TURN_IN_LINE',
   ], { Session: session, Logger: { log: (m) => logs.push(String(m)) } });
   const L = exported.LEDGER;
   const T = terms();
@@ -330,7 +330,7 @@ test('the screen turns down pasted system text and an over-long answer', () => {
 test('an answer that passes is kept as PENDING_CHECK, and the screen issues no code', () => {
   const env = load({ switch: '8177' });
   const res = plain(env.exported.submitTurnInAnswer('VDOE-AMY-1', '- ' + GENUINE));
-  assert.deepEqual(res, { ok: true, turnIn: { state: 'PENDING_CHECK' } });
+  assert.deepEqual(res, { ok: true, turnIn: { state: 'PENDING_CHECK', paused: '' } });
   const rows = env.tab('TurnInChecks');
   assert.deepEqual(rows[0], env.exported.TURN_IN_CHECK_HEADERS);
   assert.equal(rows.length, 2);
@@ -346,11 +346,25 @@ test('an answer that passes is kept as PENDING_CHECK, and the screen issues no c
   assert.equal(r.Status, 'PENDING_CHECK');
   assert.equal(r.Answer, "'- " + GENUINE, 'stored as words, never a formula');
   assert.equal(env.ss.getSheetByName('TurnInCodes'), null, 'no code from the screen');
-  assert.deepEqual(plain(env.exported.getMyTurnInState('VDOE-AMY-1')), { ok: true, turnIn: { state: 'PENDING_CHECK' } });
+  assert.deepEqual(plain(env.exported.getMyTurnInState('VDOE-AMY-1')), { ok: true, turnIn: { state: 'PENDING_CHECK', paused: '' } });
   assert.equal(env.dash().by['VDOE-AMY-1'].turnIn.state, 'PENDING_CHECK');
   const again = plain(env.exported.submitTurnInAnswer('VDOE-AMY-1', GENUINE_2));
   assert.equal(again.error, 'ALREADY_CHECKING');
   assert.equal(env.tab('TurnInChecks').length, 2, 'one answer waits at a time');
+});
+
+test('while Flow 6 is paused the waiting answer says so, in place of "Checking your answer…"', () => {
+  const env = load({ switch: '8177' });
+  env.props.setProperty('FLOW_6_PAUSED', 'all');
+  const line = env.exported.FLOW_PAUSED_TURN_IN_LINE;
+  assert.match(line, /your teacher can give you a code/);
+  const res = plain(env.exported.submitTurnInAnswer('VDOE-AMY-1', '- ' + GENUINE));
+  assert.deepEqual(res, { ok: true, turnIn: { state: 'PENDING_CHECK', paused: line } });
+  assert.equal(env.dash().by['VDOE-AMY-1'].turnIn.paused, line);
+  const { ctx } = page(env.exported);
+  const card = ctx.turnInCardHtml({ configId: 'X1', turnIn: { state: 'PENDING_CHECK', paused: line } });
+  assert.ok(card.indexOf(line) >= 0);
+  assert.doesNotMatch(card, /Checking your answer/);
 });
 
 test('a turned-down answer is not stored', () => {

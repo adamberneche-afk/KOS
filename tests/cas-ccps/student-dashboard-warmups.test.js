@@ -34,7 +34,7 @@ function wqRow({ googleId = ME, date, status, docId = '', extraCredit = '', feed
 // rows: [{ wq, tb? }] where tb is { warmup, response, submittedAt, reply }.
 function load(rows, viewer = ME) {
   const { exported, sandbox } = loadGasFiles(
-    [S('00_SharedConfig.js'), S('00f_SystemTextScreen.js'), S('00c_CentralLedgerShared.js'), S('00d_TeacherDashboardShared.js'), S('00i_CasTheme.js'), S('00e_StudentDashboardShared.js'), S('13_StudentDashboard.js'), S('91_TalkRequests.js'), S('91b_TalkRequestStudent.js'), S('13e_StudentDashboardWarmUpCue.js'), S('71_TurnInCodes.js'), S('71b_TurnInStudent.js')],
+    [S('00_SharedConfig.js'), S('00f_SystemTextScreen.js'), S('00c_CentralLedgerShared.js'), S('00d_TeacherDashboardShared.js'), S('00i_CasTheme.js'), S('00e_StudentDashboardShared.js'), S('00k_FlowPause.js'), S('13_StudentDashboard.js'), S('91_TalkRequests.js'), S('91b_TalkRequestStudent.js'), S('13e_StudentDashboardWarmUpCue.js'), S('71_TurnInCodes.js'), S('71b_TurnInStudent.js')],
     ['getStudentWarmUps_', 'resolveWarmUpStatus_', 'buildStudentDashboardHtml_', 'submitWarmUpAnswer', 'submitWarmUpReply'],
     { Session: { getActiveUser: () => ({ getEmail: () => viewer }), getScriptTimeZone: () => 'America/New_York' } });
   const ss = sandbox.SpreadsheetApp.create('Central Ledger');
@@ -297,6 +297,18 @@ test('resolveWarmUpStatus_: feedback is "below" for a text box, "in your doc" fo
   assert.match(exported.resolveWarmUpStatus_('SCORED', '2026-10-20', '2026-10-21', true).displayStatus, /below/);
   assert.match(exported.resolveWarmUpStatus_('SCORED', '2026-10-20', '2026-10-21', false).displayStatus, /in your doc/);
   assert.equal(exported.resolveWarmUpStatus_('DELIVERED', '2026-10-21', '2026-10-21', true).statusClass, 'NEEDS_ACTION');
+});
+
+test('while Flow 4 is paused a waiting warm-up says scoring is paused and the answer is saved', () => {
+  const { exported, ss, sandbox } = load([{ wq: wqRow({ date: '2026-10-20', status: 'PENDING_EVAL' }), tb: {} }]);
+  assert.match(exported.getStudentWarmUps_(ss, CFG, ME, NOW).previous.displayStatus, /^Being checked/);
+  sandbox.PropertiesService.getScriptProperties().setProperty('FLOW_4_PAUSED', 'all');
+  vm.runInContext('_flowPauseOnce_ = null', sandbox);
+  const shown = exported.getStudentWarmUps_(ss, CFG, ME, NOW).previous.displayStatus;
+  assert.equal(shown, 'Warm-up scoring is paused; your answer is saved.');
+  assert.equal(exported.resolveWarmUpStatus_('DELIVERED', '2026-10-20', '2026-10-21', true, true, '', { paused: true }).displayStatus, shown);
+  assert.equal(exported.resolveWarmUpStatus_('SCORED', '2026-10-20', '2026-10-21', true, true, '', { paused: true }).statusClass, 'DONE',
+    'a scored warm-up is unchanged');
 });
 
 test('every inline <script> the student dashboard serves parses as valid JS', () => {
