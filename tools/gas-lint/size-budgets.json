@@ -7,7 +7,7 @@
   },
   "over": {
     "cas-ccps/scripts/00_SharedConfig.js": {
-      "lines": 2866,
+      "lines": 2862,
       "why": "Loaded by every CAS project: getConfig_, TABS, each tab's columns and the shared helpers; one-project code moved out in audit 4.6."
     },
     "cas-ccps/scripts/07_TeacherDashboard.js": {
