@@ -177,46 +177,6 @@ test('intakeStudent_: a failed student share is noted on the Ledger row and retu
   ]);
 });
 
-// The intake form (skipIfEnrolled) makes nothing for a lesson the student
-// already has (audit X1 defect 6); a caller that checks first doesn't pass it.
-test('intakeStudent_: with skipIfEnrolled, a second submission for the same lesson makes nothing', () => {
-  const { exported, sandbox } = load();
-  const { FakeDriveFolder } = require('../harness/gas-sandbox');
-  const props = sandbox.PropertiesService.getScriptProperties();
-  const ledger = sandbox.SpreadsheetApp.create('Central Ledger');
-  sandbox.SpreadsheetApp._registry.set(ledger.getId(), ledger);
-  props.setProperty('CENTRAL_LEDGER_SS_ID', ledger.getId());
-  const matrix = sandbox.SpreadsheetApp.create('Matrix');
-  sandbox.SpreadsheetApp._registry.set(matrix.getId(), matrix);
-  const reg = ledger.insertSheet('MatrixRegistry');
-  reg.appendRow(['TeacherName', 'TeacherEmail', 'MatrixSsId', 'Created']);
-  reg.appendRow(['Ms. Owner', 'owner@ccpsnet.net', matrix.getId(), new Date()]);
-  const tm = matrix.insertSheet('TeacherMatrix');
-  tm.appendRow(new Array(15).fill('h'));
-  ['CFG-1', 'CFG-2'].forEach((id) => { const row = new Array(15).fill(''); row[0] = id; row[1] = 'Unit'; row[11] = 'LIVE'; tm.appendRow(row); });
-  ledger.insertSheet('Ledger').appendRow(new Array(19).fill('h'));
-  const root = new FakeDriveFolder('Admin', 'admin-root');
-  sandbox.DriveApp._registerFolder(root);
-  props.setProperty('ADMIN_ROOT_FOLDER_ID', root.getId());
-  const template = sandbox.DocumentApp.create('Master');
-  props.setProperty('MASTER_STUDENT_TEMPLATE_ID', template.getId());
-  const realFile = sandbox.DriveApp.getFileById.bind(sandbox.DriveApp);
-  sandbox.DriveApp.getFileById = (id) => {
-    const f = realFile(id);
-    if (id === template.getId()) f.makeCopy = (name) => realFile(sandbox.DocumentApp.create(name).getId());
-    return f;
-  };
-  const cfg = exported.getConfig_();
-  const intake = (unit, skip) => exported.intakeStudent_(cfg, { googleId: '1111111@ccpsnet.net', studentName: 'S', block: '3',
-    className: '8175 Marketing', subject: '8175', courseName: '8175 Marketing', period: '3',
-    teacherName: 'Ms. Owner', teacherEmail: 'owner@ccpsnet.net', unitConfigId: unit, skipIfEnrolled: skip });
-  assert.equal(intake('CFG-1', true).ok, true);
-  assert.deepEqual(intake('CFG-1', true), { ok: false, code: 'ALREADY_ENROLLED' });
-  assert.equal(intake('CFG-2', true).ok, true, 'another lesson is still made');
-  assert.equal(ledger.getSheetByName('Ledger').getLastRow() - 1, 2);
-  assert.equal(intake('CFG-1', false).ok, true, 'without the flag nothing is checked');
-});
-
 test('shareToStudentDrive_ returns false only when the student\'s share fails', () => {
   const { exported } = load();
   const quiet = { addEditor() {}, addCommenter() {} };

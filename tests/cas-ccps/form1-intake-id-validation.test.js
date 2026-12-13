@@ -224,23 +224,3 @@ test('onFormSubmit_Intake: a valid account typed in capitals is accepted, not re
   assert.equal(openByIdCalls.length, 1, 'a capitalized but valid account must clear the ID gate');
   assert.doesNotMatch(mailTo(sandbox).map((m) => m.body).join('\n'), /not a district student account/);
 });
-
-// Audit X1 defect 6: a second submission for a lesson the student already
-// has makes nothing and says so, as a notice rather than a failure. The
-// skip itself is intakeStudent_'s (student-data-access-intake.test.js).
-test('onFormSubmit_Intake: asks intake to skip an enrolled student, and a skip emails a notice, not a failure', () => {
-  const { exported, sandbox } = load();
-  setUpFixture(sandbox);
-  const asked = [];
-  sandbox.intakeStudent_ = (cfg, s) => { asked.push(s.skipIfEnrolled); return { ok: false, code: 'ALREADY_ENROLLED' }; };
-
-  exported.onFormSubmit_Intake(makeEvent());
-
-  assert.deepEqual(asked, [true]);
-  const sent = mailTo(sandbox);
-  assert.equal(sent.length, 1);
-  assert.match(sent[0].subject, /Student Already Registered — Alice Example$/);
-  assert.match(sent[0].body, /already has a document for this lesson/);
-  assert.match(sent[0].body, /Re-Send Student Document Link/);
-  assert.doesNotMatch(sent[0].body, /was not processed/);
-});

@@ -3665,17 +3665,12 @@ runbook gains "Students joining and leaving" and "The end of the school
 year", which clears `PeriodOverride` and the new `Unenrolled` tab; the
 data map lists `Unenrolled`. Defect 8 had gone with #753.
 
-## The intake form's duplicate check and two tab names (2026-12-13)
+## Two tab names into TABS (2026-12-13)
 
-The student-accounts audit's last two defects, on the operator's word. A
-second intake-form submission for a lesson the student already has made a
-second workspace; the form now asks `intakeStudent_` to skip it
-(`skipIfEnrolled`, checked against StudentAssignments as the roster import
-does), and the teacher gets a "Student Already Registered" notice that
-points to Re-Send Student Document Link. The roster import still checks
-before it calls, so it doesn't pass the flag. The form's retirement stays
-the operator's question. `CanvasSectionMap` and `PeriodOverride` moved to
-00's `TABS`; 52's two constants are gone, and the setup-status test pins
-the checklist's name to `TABS`. To keep 00 within its size budget, the
-Module 5 comment in `TABS`, which described fallbacks no longer in 30, was
-cut to its heading (budget lowered to 2862).
+The student-accounts audit's defect 14. `CanvasSectionMap` and
+`PeriodOverride` moved to 00's `TABS`; 52's two constants are gone, and the
+setup-status test pins the checklist's name to `TABS`. To keep 00 within its
+size budget, the Module 5 comment in `TABS`, which described fallbacks no
+longer in 30, was cut to its heading (budget lowered to 2862). Defect 6, the
+intake form's duplicate check, was dropped: the operator said the same day
+that no one uses the form, so it is being retired instead.
