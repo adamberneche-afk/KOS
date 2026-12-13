@@ -1517,6 +1517,8 @@ function makeHtmlOutput(content) {
     getTitle() { return this._title; },
     setXFrameOptionsMode(m) { this._xfo = m; return this; },
     addMetaTag() { return this; },
+    setWidth(w) { this._width = w; return this; },
+    setHeight(h) { this._height = h; return this; },
   };
 }
 function renderTemplateText(text, scope) {

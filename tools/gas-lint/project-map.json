@@ -135,6 +135,8 @@
       "cas-ccps/scripts/86b_AfternoonNotice.js",
       "cas-ccps/scripts/87_ConfigTabReport.js",
       "cas-ccps/scripts/92_DataAxioms.js",
+      "cas-ccps/scripts/93_Guardrails.js",
+      "cas-ccps/scripts/93b_GuardrailsList.js",
       "cas-ccps/scripts/88_ConfigChangeLog.js",
       "cas-ccps/scripts/88b_ConfigAuditKeysData.js",
       "cas-ccps/scripts/88c_ConfigFingerprints.js",

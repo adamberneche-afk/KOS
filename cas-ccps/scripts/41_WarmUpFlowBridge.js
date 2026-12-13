@@ -1370,7 +1370,7 @@ function wfbApplyFlow3_(wqSheet, found, queueId, raw, forcedFallback) {
   return fallback ? { ok: true, fallback: fallback } : { ok: true };
 }
 
-// ── Shape gate (Flow 3) ──────────────────────────────────────────────────────
+// ── Shape gate (Flow 3) ── GUARDRAIL: warmup-shape-gate (93b) ───────────────
 //
 // 2026-10-19: 18 of the first 126 delivered warm-ups were not warm-ups: the
 // Flow 3 prompt echoed back, a third-person description of it, or a list of

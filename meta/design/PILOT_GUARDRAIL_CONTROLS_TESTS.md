@@ -32,9 +32,9 @@
 
 ## 9.3
 
-**CI.** Every guardrail in the data file shows all fields; the shown value equals the stubbed live value; the last-change date equals the log's; a guardrail present in the code and absent from the data fails.
+**CI** (built 2026-12-13, [`guardrails.test.js`](../../tests/cas-ccps/guardrails.test.js)). Every guardrail in the list (`93b`) shows all fields, and a copy missing one fails; each code setting's default equals the running constant; the shown property value equals the stubbed one (set, unset and invalid); the last-change date is the log's newest for that key, other sources and keys ignored; a `GUARDRAIL:` marker with no row, or a row with no marker, fails; the view writes nothing.
 
-**Live.** Open the panel and compare three settings with the settings sheet.
+**Live.** Admin Controls › 🛡 Guardrails; compare three settings with Project Settings and the repo (queue row `guardrails-view-check`).
 
 ## 10.2
 

@@ -27,6 +27,7 @@ const FI_HELD = "HELD";
 const FI_RELEASED = "RELEASED"; // released by the teacher: the next harvest delivers it, held or not
 const FI_SUPERSEDED = "SUPERSEDED";
 
+// GUARDRAIL: low-agreement-hold (93b names it; 93 shows it)
 // Whether new Flow 2 results are held now. A test that can't be read holds
 // nothing (the overnight check reports an unreadable test on its own).
 function flow2HoldActive_(ss) {
