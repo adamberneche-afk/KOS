@@ -96,7 +96,7 @@ function panel() {
   const html = fs.readFileSync(S('39j_HeldFeedbackPanel.html'), 'utf8');
   const script = html.slice(html.indexOf('<script>') + 8, html.lastIndexOf('</script>'));
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-  const ctx = { esc, escNum: (n) => String(Number(n) || 0), jsAttr: (s) => esc(String(s).replace(/\\/g, '\\\\').replace(/'/g, "\\'")) };
+  const ctx = { document: { addEventListener() {} }, esc, escNum: (n) => String(Number(n) || 0), jsAttr: (s) => esc(String(s).replace(/\\/g, '\\\\').replace(/'/g, "\\'")) };
   vm.createContext(ctx);
   vm.runInContext(script + '\nthis.heldRowStep = heldRowStep; this.heldFeedbackBodyHtml = heldFeedbackBodyHtml;', ctx);
   return ctx;
