@@ -3590,3 +3590,17 @@ CAS course code in the name: if each period is its own Canvas course,
 that would drop every period's roster but one. A student who left now
 counts as not in Canvas; their existing rows stay as they are, since what
 leaving should do is still the operator's decision (the audit's defect 2).
+
+## The late-joiner menu takes a lesson in parts (2026-12-13)
+
+The 7.7 student-accounts audit's defect 3 (`meta/AUDIT_STUDENT_ACCOUNTS_2026-12.md`),
+fixed on the operator's word the same day. Enroll a Student in an Earlier
+Lesson looked up the whole lesson's Config ID, but a lesson in parts is
+LIVE only part by part, so "8175-L15" stopped with "No LIVE assignment" and
+nothing said to type a part's key or how the later parts would come. Now a
+lesson in parts enrolls the student in each part in one go, the way the
+nightly rollout does: Part 1 shared, the rest made locked for
+`unlockReadyParts` to open. Per part, one call to `enrollCanvasRoster_` with
+`onlyAccounts`, so a second run makes only what the first missed. A lesson
+students already have whole stays whole (`lessonUsesParts_`), as in the
+catch-up. The bare-ID defect (5) is left for its own change.

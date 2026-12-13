@@ -71,15 +71,47 @@ function enrollLateJoiner_(lessonKey, account, apply) {
   const key = String(lessonKey || "").trim();
   const acct = String(account || "").trim().toLowerCase();
   if (!key || !acct) return { ok: false, message: "Give the lesson (for example 8175-L11) and the student's account." };
+  // A lesson in parts (68) is LIVE part by part, never as the whole lesson.
+  const parts = lessonPartsOf_(key);
+  if (parts && lessonUsesParts_(SpreadsheetApp.openById(getConfig_().ledgerSsId), key)) {
+    return _criLateJoinerParts_(key, acct, parts, apply === true);
+  }
   const configId = lessonConfigId_(key);
   const r = enrollCanvasRoster_({ apply: apply === true, assignmentConfigId: configId, onlyAccounts: [acct], quiet: true });
+  return _criLateJoinerResult_(r, key + " (" + configId + ")", acct);
+}
+
+// One enrollment's outcome as the menu says it: ok, nothing (already has
+// it), and a message.
+function _criLateJoinerResult_(r, what, acct) {
   if (!r.files) return { ok: false, message: r.message }; // no Config ID, no LIVE assignment, no export
-  if (r.failed.length) return { ok: false, message: acct + " could not be enrolled in " + key + " (" + r.failed[0].reason + ")." };
-  if (r.enrolled) return { ok: true, message: "Enrolled " + acct + " in " + key + " (" + configId + ")." };
-  if (r.planned.length) return { ok: true, message: acct + " would be enrolled in " + key + " (" + configId + "), period " + r.planned[0].period + "." };
+  if (r.failed.length) return { ok: false, message: acct + " could not be enrolled in " + what + " (" + r.failed[0].reason + ")." };
+  if (r.enrolled) return { ok: true, message: "Enrolled " + acct + " in " + what + "." };
+  if (r.planned.length) return { ok: true, message: acct + " would be enrolled in " + what + ", period " + r.planned[0].period + "." };
   const skip = r.skipped[0];
-  return { ok: false, message: skip ? acct + " " + (CRI_LATE_REASONS[skip.reason] || skip.reason) + "; nothing to do."
-    : acct + " is not in any Canvas gradebook export. Export the course's gradebook again, then retry." };
+  return { ok: false, nothing: !!skip && skip.reason === "ALREADY_ENROLLED",
+    message: skip ? acct + " " + (CRI_LATE_REASONS[skip.reason] || skip.reason) + "; nothing to do."
+      : acct + " is not in any Canvas gradebook export. Export the course's gradebook again, then retry." };
+}
+
+// Part 1 shared now; the later parts made locked (SCHEDULED, unshared), as
+// the nightly rollout makes them, each opened by unlockReadyParts (68) once
+// the part before it is MET. A part already made is left alone, so a second
+// run fills in only what the first missed.
+function _criLateJoinerParts_(key, acct, parts, apply) {
+  const lines = [];
+  let ok = false, stop = false;
+  parts.forEach(function (p) {
+    if (stop) return;
+    const r = enrollCanvasRoster_({ apply: apply, assignmentConfigId: p.configId, onlyAccounts: [acct],
+      deferShare: p.n > 1, quiet: true });
+    const res = _criLateJoinerResult_(r, key + " Part " + p.n + " (" + p.configId + ")" + (p.n > 1 ? ", locked" : ""), acct);
+    if (p.n === 1 && !res.ok && !res.nothing) { stop = true; lines.push(res.message); return; }
+    if (res.ok) ok = true;
+    lines.push(r.files ? res.message : res.message + " (Part " + p.n + ": applyLessonPartsCatchUp(\"" + key + "\") seeds it.)");
+  });
+  if (ok && !stop) lines.push("Each locked part opens once the part before it is MET.");
+  return { ok: ok && !stop, message: lines.join("\n") };
 }
 
 // ⚙️ Admin Controls › Enroll a Student in an Earlier Lesson (10's menu).
@@ -87,7 +119,7 @@ function enrollStudentInEarlierLesson() {
   const ui = SpreadsheetApp.getUi();
   const title = "Enroll a Student in an Earlier Lesson";
   const ask = (q) => { const r = ui.prompt(title, q, ui.ButtonSet.OK_CANCEL); return r.getSelectedButton() === ui.Button.OK ? r.getResponseText() : null; };
-  const key = ask("The lesson, as in LessonSchedule (for example 8175-L11):");
+  const key = ask("The lesson, as in LessonSchedule (for example 8175-L11; a lesson in parts by its own key, as 8175-L15):");
   if (key === null) return;
   const account = ask("The student's school Google account:");
   if (account === null) return;
