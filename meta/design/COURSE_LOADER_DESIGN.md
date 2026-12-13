@@ -1,6 +1,6 @@
 # Technical Design: The Course Loader
 
-> **Status: planned.** Each new function, file and tool this document names as new does not exist yet; it is a proposal until its item is built, and the item's PR removes it from this note.
+> **Status: rejected 2026-12-12; superseded by [`cas-ccps/docs/ADD_A_COURSE.md`](../../cas-ccps/docs/ADD_A_COURSE.md) (2026-12-13).** Each new function, file and tool this document names does not exist, and will not be built.
 
 > **Filed 2026-12-09** for [`SPRINTS_2027-03.md`](../SPRINTS_2027-03.md) (items Q6 and Q10). It serves the pilot's handover kit (item 19.2 in [`SPRINTS_2027-02.md`](../SPRINTS_2027-02.md)). Re-verify file references at pickup.
 

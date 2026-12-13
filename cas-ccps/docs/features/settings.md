@@ -28,8 +28,9 @@ to be written into the code is now read through `schoolProfile_()` (`00`,
 "THE SCHOOL"). Each value is a shared key, so it can be set as a Script
 Property or in the Ledger's `_CONFIG` tab, and today's school is the default
 when a value is unset:
-- `SCHOOL_COURSES` (`8175=marketing,8177=management`): the courses and a word
-  that names each. It drives `schoolCourseOf_()`, the one course-from-name
+- `SCHOOL_COURSES` (the course table's list, today
+  `8110=exploration,8175=marketing,8177=management`): the courses and a word
+  that names each; set it only to override `courses.json`. It drives `schoolCourseOf_()`, the one course-from-name
   rule that 00, 24 and 51 share, and every "for each course" loop (53, 55, 65).
 - `STUDENT_EMAIL_DOMAIN` (`ccpsnet.net`) and `STUDENT_ID_PATTERN` (`\d{7}`):
   what a student account looks like (29's `_studentIdPattern_()`,

@@ -86,6 +86,66 @@
       "done": "2026-12-12"
     },
     {
+      "id": "8110-school-courses",
+      "title": "8110 go-live: check SCHOOL_COURSES leaves 8110 in",
+      "project": "Central Ledger",
+      "file": null,
+      "function": null,
+      "due": null,
+      "after": null,
+      "kind": "manual",
+      "note": "In the Central Ledger's Script Properties and _CONFIG tab: SCHOOL_COURSES unset (the course table's list is used), or listing 8110=exploration. cas-ccps/docs/ADD_A_COURSE.md, live step 5.",
+      "done": null
+    },
+    {
+      "id": "8110-lesson-dates",
+      "title": "8110 go-live: seed and date its lessons",
+      "project": "Central Ledger",
+      "file": "55_LessonSchedule",
+      "function": "seedLessonSchedule",
+      "due": null,
+      "after": null,
+      "kind": "run",
+      "note": "Then the Teacher Dashboard's Lessons panel: Course starts, from 8110's first day. Its lessons come from these dates, not the pacing guide.",
+      "done": null
+    },
+    {
+      "id": "8110-work-templates",
+      "title": "8110 go-live: its work templates",
+      "project": "Central Ledger",
+      "file": "68b_WorkTemplates",
+      "function": "makeMissingWorkTemplates",
+      "due": null,
+      "after": "8110-lesson-dates",
+      "kind": "run",
+      "note": "previewWorkTemplates() first.",
+      "done": null
+    },
+    {
+      "id": "8110-canvas",
+      "title": "8110 go-live: import 8110.imscc into its Canvas course, then the rosters",
+      "project": "Central Ledger",
+      "file": null,
+      "function": null,
+      "due": null,
+      "after": null,
+      "kind": "manual",
+      "note": "Settings, Import Course Content, once (a first import is safe). Then prepareRosterSections() and CanvasSectionMap (SETUP_GUIDE Step 9).",
+      "done": null
+    },
+    {
+      "id": "8110-rollout-preview",
+      "title": "8110 go-live: preview the rollout for 8110",
+      "project": "Central Ledger",
+      "file": "58_LessonRollout",
+      "function": "previewLessonRollout",
+      "due": null,
+      "after": "8110-canvas",
+      "kind": "paste",
+      "note": "Paste its 8110 lines: the docs it would make, and any PROBLEM row.",
+      "done": null
+    },
+    {
       "id": "flow2-consistency",
       "title": "Flow 2's consistency report",
       "project": "Central Ledger",
