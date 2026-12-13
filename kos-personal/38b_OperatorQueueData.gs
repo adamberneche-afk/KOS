@@ -58,6 +58,41 @@ const OPERATOR_QUEUE_ROWS = [
     "done": "2026-12-12"
   },
   {
+    "id": "8110-school-courses",
+    "title": "8110 go-live: check SCHOOL_COURSES leaves 8110 in",
+    "function": null,
+    "due": null,
+    "done": null
+  },
+  {
+    "id": "8110-lesson-dates",
+    "title": "8110 go-live: seed and date its lessons",
+    "function": "seedLessonSchedule",
+    "due": null,
+    "done": null
+  },
+  {
+    "id": "8110-work-templates",
+    "title": "8110 go-live: its work templates",
+    "function": "makeMissingWorkTemplates",
+    "due": null,
+    "done": null
+  },
+  {
+    "id": "8110-canvas",
+    "title": "8110 go-live: import 8110.imscc into its Canvas course, then the rosters",
+    "function": null,
+    "due": null,
+    "done": null
+  },
+  {
+    "id": "8110-rollout-preview",
+    "title": "8110 go-live: preview the rollout for 8110",
+    "function": "previewLessonRollout",
+    "due": null,
+    "done": null
+  },
+  {
     "id": "flow2-consistency",
     "title": "Flow 2's consistency report",
     "function": "reportFlow2Consistency",
