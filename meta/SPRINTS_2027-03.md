@@ -96,7 +96,7 @@ this table the lane has no item in it.
 | # | Item | Scope | Needs |
 |---|---|---|---|
 | Q9 | **`afterPush()`** | One read-only Ledger function over `showSetupStatus()` and the config fingerprints, printing one verdict (no preflight write, no canary) | A push, to try it |
-| Q2 | **The code notebook split** | `notebook-codebase` leaves out the generated data files, as it does `79b`; then splits what is still over the Doc cap at file boundaries, with stable names | None |
+| Q2 | **The code notebook split** | `notebook-codebase` leaves out the generated data files, as it does `79b`; then splits what is still over the Doc cap at file boundaries, with stable names. **Built 12-13:** generated code left out by its header (13 files); 7 sources split into parts of at most 900,000 characters; 28 outputs | None |
 
 ### Sprint 9 (Feb 8–19)
 

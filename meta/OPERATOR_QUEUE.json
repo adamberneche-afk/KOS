@@ -338,6 +338,18 @@
       "done": null
     },
     {
+      "id": "publish-code-notebook",
+      "title": "Publish the code notebook (its 28 sources, split to fit a Doc)",
+      "project": "Drive",
+      "file": null,
+      "function": null,
+      "due": null,
+      "after": "publish-context-notebook",
+      "kind": "manual",
+      "note": "Build with --out <the synced folder>, run publishAll(), and paste its log: every source written, none too-large. Add the Docs to a KOS Codebase notebook once.",
+      "done": null
+    },
+    {
       "id": "screen-reader-pass",
       "title": "A screen-reader pass on both dashboards",
       "project": "Repo",

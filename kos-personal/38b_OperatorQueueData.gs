@@ -205,6 +205,13 @@ const OPERATOR_QUEUE_ROWS = [
     "done": null
   },
   {
+    "id": "publish-code-notebook",
+    "title": "Publish the code notebook (its 28 sources, split to fit a Doc)",
+    "function": null,
+    "due": null,
+    "done": null
+  },
+  {
     "id": "screen-reader-pass",
     "title": "A screen-reader pass on both dashboards",
     "function": null,
