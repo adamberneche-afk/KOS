@@ -90,12 +90,7 @@ const TABS = {
   studentDocRegistry: "StudentDocRegistry",
   warmUpResponses:    "WarmUpResponses",
 
-  // ── Module 5 (30_SCRSuggestionEngine.js) — documented as expected by
-  // that file's own architectural notes but never actually added here
-  // until now; every existing reference already falls back to these
-  // exact same literal names via `|| "SCRSuggestions"`/`|| "SCRDecisionLog"`,
-  // so adding them is a no-op for current behavior, just makes the
-  // fallback unnecessary going forward.
+  // ── Module 5 (30_SCRSuggestionEngine.js) ──
   scrSuggestions:     "SCRSuggestions",
   scrDecisionLog:     "SCRDecisionLog",
 
@@ -129,6 +124,7 @@ const TABS = {
   flow2Duplicates:    "Flow2Duplicates",    // 37: one answer in several rows of a doc
   warmUpFlowReturn:   "WarmUpFlowReturn",   // 41: Flows 3 and 4's answers
   config:             "_CONFIG",            // the shared settings tab (see below)
+  canvasSectionMap: "CanvasSectionMap", periodOverride: "PeriodOverride", // 52: section → period; a student's own period
 };
 
 function getConfig_() {

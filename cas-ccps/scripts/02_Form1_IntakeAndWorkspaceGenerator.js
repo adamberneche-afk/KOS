@@ -58,7 +58,7 @@ function onFormSubmit_Intake(e) {
   const res = intakeStudent_(cfg, {
     googleId: googleId, studentName: studentName, block: block, className: className,
     subject: subject, courseName: courseName, period: period, teacherName: teacherName,
-    teacherEmail: teacherEmail, unitConfigId: unitConfigId
+    teacherEmail: teacherEmail, unitConfigId: unitConfigId, skipIfEnrolled: true
   });
   if (res.ok) {
     if (res.shareFailed) Logger.log("Form 1 — workspace " + res.studentConfigId + " made but not shared with the student; its Ledger Notes says so.");
@@ -73,6 +73,17 @@ function onFormSubmit_Intake(e) {
       reason: "\"" + googleId + "\" is not a district student account. Student accounts " +
               "are " + studentIdDescription_() + " @" + _studentEmailDomain_() + ".",
       fix:    "Have the student resubmit the intake form with their school account."
+    });
+    return;
+  }
+
+  if (res.code === "ALREADY_ENROLLED") {
+    Logger.log("Form 1 skipped — this account already has a workspace for " + unitConfigId + ".");
+    notifyIntakeRejected_(cfg, {
+      studentName: studentName, googleId: googleId, teacherEmail: teacherEmail, unitConfigId: unitConfigId,
+      title: "Student Already Registered", lead: "A student submitted the intake form again for a lesson they already have.",
+      reason: "This student already has a document for this lesson, so no second one was made.",
+      fix:    "Nothing to fix. If they lost the link, use Admin Controls › Re-Send Student Document Link in the Central Ledger."
     });
     return;
   }
@@ -202,6 +213,13 @@ function intakeStudent_(cfg, s) {
   const assignment = memo.assignments[unitConfigId] || fetchAssignment_(cfg, unitConfigId);
   if (!assignment) return { ok: false, code: "NO_LIVE_ASSIGNMENT" };
   memo.assignments[unitConfigId] = assignment;
+
+  // skipIfEnrolled (the form): a second submission for a lesson this student
+  // already has would make a second workspace. The roster import checks
+  // before it calls, so it doesn't pass this.
+  if (s.skipIfEnrolled && readStudentAssignments_(_intakeLedgerSs_(cfg)).enrolled.has(googleId + "|" + unitConfigId)) {
+    return { ok: false, code: "ALREADY_ENROLLED" };
+  }
 
   // The assigning teacher is the owner of the matrix the assignment came
   // from (MatrixRegistry). The form's "Teacher Email" is typed by the
@@ -498,9 +516,10 @@ function refreshFormSnapshots() {
 // Mail is best effort: a quota or bad-address failure is logged, never
 // thrown, so it can't turn a rejected submission into a failed trigger.
 function notifyIntakeRejected_(cfg, d) {
-  const subject = "⚠️ Student Registration Failed — " + (d.studentName || d.googleId || "unknown student");
+  // d.title and d.lead replace the subject's start and the first line (a skipped duplicate isn't a failure).
+  const subject = (d.title || "⚠️ Student Registration Failed") + " — " + (d.studentName || d.googleId || "unknown student");
   const body =
-    "A student intake form submission was not processed, so no student document was created.\n\n" +
+    (d.lead || "A student intake form submission was not processed, so no student document was created.") + "\n\n" +
     "Student: " + (d.studentName || "(blank)") + "\n" +
     "Account entered: " + (d.googleId || "(blank)") + "\n" +
     "Assignment Config ID: " + (d.unitConfigId || "(blank)") + "\n\n" +

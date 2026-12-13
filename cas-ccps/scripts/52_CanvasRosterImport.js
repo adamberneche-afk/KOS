@@ -54,8 +54,6 @@
  * your Drive, and the log shows accounts, not names.
  */
 
-const CRI_SECTION_MAP_TAB = "CanvasSectionMap";
-const CRI_PERIOD_OVERRIDE_TAB = "PeriodOverride";
 const CRI_TIME_BUDGET_MS = 5 * 60 * 1000;
 
 // One late joiner into one earlier lesson (U4, SPRINTS_2027-01 5.16): the
@@ -259,7 +257,7 @@ function prepareRosterSections() {
   });
   result.message = "Read " + result.files + " export(s): " + result.students + " student account(s) in " +
     result.sections.length + " section(s); " + result.unmapped.length + " section(s) still need a period in " +
-    CRI_SECTION_MAP_TAB + ". Nothing enrolled.";
+    TABS.canvasSectionMap + ". Nothing enrolled.";
   Logger.log("[S52] " + result.message);
   result.sections.forEach(s => Logger.log("[S52]   " + s.section + ": " + s.students + " student(s)" +
     (s.notStudentAccounts ? ", " + s.notStudentAccounts + " not a student account" : "") +
@@ -454,7 +452,7 @@ function enrollCanvasRoster_(opts) {
     (timedOut ? ". Stopped at the time budget with " + result.left + " left; run applyRosterEnrollment again to continue." : ".");
   Logger.log("[S52] " + result.message);
   if (result.unmappedSections.length) {
-    Logger.log("[S52] Put a class period next to each of these sections in the " + CRI_SECTION_MAP_TAB +
+    Logger.log("[S52] Put a class period next to each of these sections in the " + TABS.canvasSectionMap +
       " tab, then run again: " + result.unmappedSections.join(" | "));
   }
   const counts = {};
@@ -561,16 +559,16 @@ function _criParseGradebook_(text) {
  * section code ("-P01]" → 1) when the tab has none.
  */
 function _criSectionMap_(ss, sections) {
-  let sheet = ss.getSheetByName(CRI_SECTION_MAP_TAB);
+  let sheet = ss.getSheetByName(TABS.canvasSectionMap);
   if (!sheet) {
-    sheet = ss.insertSheet(CRI_SECTION_MAP_TAB);
+    sheet = ss.insertSheet(TABS.canvasSectionMap);
     sheet.getRange(1, 1, 1, 2).setValues([["canvas_section", "period"]]);
   }
   const map = {};
   const known = {};
   const width = Math.max(sheet.getLastColumn(), 2);
   const head = sheet.getRange(1, 1, 1, width).getValues()[0];
-  const c = hdrMap_(head, { section: "canvas_section", period: "period" }, CRI_SECTION_MAP_TAB);
+  const c = hdrMap_(head, { section: "canvas_section", period: "period" }, TABS.canvasSectionMap);
   if (sheet.getLastRow() > 1) {
     sheet.getRange(2, 1, sheet.getLastRow() - 1, width).getValues().forEach((r, i) => {
       const sec = String(r[c.section] || "").trim();
@@ -740,10 +738,10 @@ function _criTeacherEmail_(ss, cfg) {
 /** { "<account>": "<period>" } from the PeriodOverride tab; {} when there is none. */
 function _criPeriodOverrides_(ss) {
   const out = {};
-  const sheet = ss.getSheetByName(CRI_PERIOD_OVERRIDE_TAB);
+  const sheet = ss.getSheetByName(TABS.periodOverride);
   if (!sheet || sheet.getLastRow() < 2) return out;
   const values = sheet.getRange(1, 1, sheet.getLastRow(), Math.max(sheet.getLastColumn(), 2)).getValues();
-  const c = hdrMap_(values[0], { account: "student_account", period: "period" }, CRI_PERIOD_OVERRIDE_TAB);
+  const c = hdrMap_(values[0], { account: "student_account", period: "period" }, TABS.periodOverride);
   values.slice(1).forEach(r => {
     const account = String(r[c.account] || "").trim().toLowerCase();
     const period = String(r[c.period] || "").trim();
@@ -813,20 +811,20 @@ function seedPeriodOverrides_(opts) {
   }
   result.added = add.length;
   if (apply && add.length) {
-    let sheet = ss.getSheetByName(CRI_PERIOD_OVERRIDE_TAB);
+    let sheet = ss.getSheetByName(TABS.periodOverride);
     if (!sheet) {
-      sheet = ss.insertSheet(CRI_PERIOD_OVERRIDE_TAB);
+      sheet = ss.insertSheet(TABS.periodOverride);
       sheet.getRange(1, 1, 1, 2).setValues([["student_account", "period"]]);
     }
     const width = Math.max(sheet.getLastColumn(), 2);
     const c = hdrMap_(sheet.getRange(1, 1, 1, width).getValues()[0],
-      { account: "student_account", period: "period" }, CRI_PERIOD_OVERRIDE_TAB);
+      { account: "student_account", period: "period" }, TABS.periodOverride);
     const range = sheet.getRange(sheet.getLastRow() + 1, 1, add.length, width);
     range.setNumberFormat("@");
     range.setValues(add.map(a => hdrRow_(c, width, { account: a[0], period: a[1] })));
   }
   result.message = (apply ? "Added " : "DRY RUN: would add ") + result.added + " row(s) to " +
-    CRI_PERIOD_OVERRIDE_TAB + "; " + result.alreadyListed + " already listed" +
+    TABS.periodOverride + "; " + result.alreadyListed + " already listed" +
     (result.disagree ? ", " + result.disagree + " listed with a period the Ledger doesn't have (left as is)" : "") + ".";
   Logger.log("[S52] " + result.message);
   Object.keys(result.byPeriod).sort().forEach(p => Logger.log("[S52]   period " + p + ": " + result.byPeriod[p]));

@@ -1090,8 +1090,8 @@ function setupStatus_() {
 
 // Tabs, in guide order. `rows`: the tab must also have rows below its header.
 // Names as the code that makes each tab spells them (getConfig_().tabs,
-// FLOW_PROMPT_TAB in 40, FBS_TAB in 42, TABS.lessonSchedule in 55, CRI_SECTION_MAP_TAB in
-// 52, CONFIG_TAB_NAME in 00); the test pins them to those constants.
+// FLOW_PROMPT_TAB in 40, FBS_TAB in 42, TABS.lessonSchedule and
+// TABS.canvasSectionMap in 00, CONFIG_TAB_NAME in 00); the test pins them to those constants.
 const SETUP_CHECKLIST_TABS = [
   { step: 2, tab: "Ledger",             fix: "run the Unified Manual's setup wizard (⚙️ Assignment System menu)" },
   { step: 2, tab: "ReviewQueue",        fix: "run the Unified Manual's setup wizard" },
