@@ -3707,3 +3707,18 @@ the Unenroll dialog now asks for the course first and lists them there
 `checkDataAxioms` reported 15 R1 violations, all on lessons already
 started; R1 now checks only lessons starting today or later, keeping the
 earlier ones as neighbours for the due days.
+
+## A returned key keeps only key characters; the timing report reads Studio's side (2026-12-13)
+
+After the 12-13 push, with both the harvest's and 41f's key cleaning live,
+`reportWarmUpTiming()` still counted 291 warm-ups sent and none answered.
+The 12-04 fix had assumed Studio's two extra characters were straight
+quotes or invisible characters; which ones they are was never recorded,
+and its test tried only those. `flowKey_` (00c) now keeps only letters,
+digits, hyphens and underscores, the characters every key the code writes
+is made of, so curly quotes or anything else Studio adds go too; 41d's
+repair then picks up the returns that failed on such a key. The timing
+report gains a line on what Studio wrote in the window (its Flow 3 rows,
+empty answers, keys matching no warm-up, and the characters around the
+keys by Unicode code) and readings for each: Flow 3 not running, RawOutput
+unbound, or QueueID unbound.

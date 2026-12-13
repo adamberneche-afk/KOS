@@ -140,3 +140,38 @@ test('one answer for several warm-ups is counted apart, and the reading points a
   assert.match(r.lines[2], /2 only inside one answer for several warm-ups/);
   assert.match(r.lines[r.lines.length - 1], /Repeat for each/);
 });
+
+test('Studio\'s side is counted: its rows, empty answers, keys matching nothing, and the characters around keys by code', () => {
+  const t = setup();
+  t.send(T('2026-12-09T03:35:00'), 'WUQ-1', '2026-12-10');
+  t.answer(T('2026-12-09T03:50:00'), '\u201CWUQ-1\u201D', 'A warm-up?');
+  const r = t.x.warmUpTiming_(t.ss, NOW, 14);
+  assert.deepEqual(r.answered, { early: 1, late: 0 }, 'a curly-quoted key matches, as the harvest reads it');
+  const line = r.lines[r.lines.length - 2];
+  assert.equal(line, "Studio's Flow 3 rows: 1; 0 with an empty answer; 0 whose key matches no warm-up sent in these days. " +
+    'Characters around the keys (removed when read): U+201C ×1, U+201D ×1.');
+});
+
+test('the reading names Studio\'s fault: no Flow 3 row, empty answers, or keys matching nothing', () => {
+  let t = setup();
+  t.send(T('2026-12-09T03:35:00'), 'WUQ-1', '2026-12-10');
+  t.anchor(T('2026-12-09T05:05:00'), 'WUQ-1', RETRIES);
+  let r = t.x.warmUpTiming_(t.ss, NOW, 14);
+  assert.equal(r.studio.rows, 0, "the harvest's own anchor row is not Studio's");
+  assert.match(r.lines[r.lines.length - 1], /wrote no Flow 3 row in these days: Flow 3 isn't running/);
+
+  t = setup();
+  t.send(T('2026-12-09T03:35:00'), 'WUQ-1', '2026-12-10');
+  t.answer(T('2026-12-09T03:50:00'), 'WUQ-1', '');
+  r = t.x.warmUpTiming_(t.ss, NOW, 14);
+  assert.equal(r.studio.empty, 1);
+  assert.match(r.lines[r.lines.length - 1], /empty answer\. Bind the write step's RawOutput/);
+
+  t = setup();
+  t.send(T('2026-12-09T03:35:00'), 'WUQ-1', '2026-12-10');
+  t.answer(T('2026-12-09T03:50:00'), 'ROW7', 'A warm-up?');
+  r = t.x.warmUpTiming_(t.ss, NOW, 14);
+  assert.equal(r.studio.unmatched, 1);
+  assert.match(r.lines[r.lines.length - 1], /keys that match no warm-up\. Bind the write step's QueueID/);
+  assert.doesNotMatch(r.lines.join('\n'), /ROW7|A warm-up/);
+});

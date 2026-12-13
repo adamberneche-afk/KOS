@@ -52,6 +52,22 @@ test('a key comes back clean: quotes, brackets, spaces and invisible characters 
   assert.equal(flowKeyList_(`["${ID}", "WUQ-20990105-AAAAAAAAAAAA"]`).length, 2);
 });
 
+test('anything but letters, digits, hyphens and underscores goes: curly quotes, guillemets, a no-break space', () => {
+  const { flowKey_, flowKeyList_ } = setup().exported;
+  [`\u201C${ID}\u201D`, `\u2018${ID}\u2019`, `\u00AB${ID}\u00BB`, `\u00A0${ID}\u00A0`, `\u300C${ID}\u300D`, `${ID}.`]
+    .forEach((v) => assert.equal(flowKey_(v), ID, JSON.stringify(v)));
+  assert.equal(flowKey_('TIC-FIXTURE-ab12_3'), 'TIC-FIXTURE-ab12_3', 'a key the code writes is kept whole');
+  assert.deepEqual(flowKeyList_(`\u201C${ID}\u201D`), [], 'one curly-quoted key is not a Full list');
+});
+
+test('the harvest applies a return whose QueueID Studio wrapped in curly quotes', () => {
+  const fx = setup();
+  queue(fx, ID, '2099-01-05');
+  fx.ret.appendRow([new Date(), 3, `\u201C${ID}\u201D`, GOOD, '', 0, '']);
+  fx.exported.harvestWarmUpFlowReturns();
+  assert.equal(fx.ret.getRange(2, 5).getValue(), 'HARVESTED', fx.ret.getRange(2, 7).getValue());
+});
+
 test('the harvest applies a return whose QueueID Studio wrapped in quotes', () => {
   const fx = setup();
   queue(fx, ID, '2099-01-05');
