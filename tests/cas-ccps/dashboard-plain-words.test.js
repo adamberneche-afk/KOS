@@ -150,7 +150,8 @@ test('a failed or timed-out check reads as the system\'s problem, with a next st
   assert.match(exported.resolveStudentStatus_('ERROR_TIMEOUT'), /^Check stopped ⚠ — it took too long\. Your work is saved\. Press Try again/);
   assert.match(exported.resolveStudentStatus_('ERROR_EVALUATION'), /your teacher knows\. You can submit again/);
   assert.match(exported.resolveStudentStatus_('ERROR_OTHER'), /tell your teacher/);
-  assert.match(exported._tdFlagReason_('ERROR_TIMEOUT'), /didn't finish in time\. Next:/);
+  assert.match(exported._tdFlagReason_('ERROR_TIMEOUT'), /didn't finish in time\. Next: wait; it restarts by itself\. If there's no feedback in an hour, ask the student to press Submit for Feedback again\.$/);
+  assert.doesNotMatch(exported._tdFlagReason_('ERROR_TIMEOUT'), /email/, 'the steps are on the row (dashboard audit #11)');
   assert.match(exported._tdFlagReason_('ERROR_EVALUATION'), /ask the student to submit again/);
   assert.match(exported._tdFlagReason_('ERROR_X'), /Next: tell your system admin/);
 });
@@ -380,4 +381,12 @@ test('no system jargon in a teacher-visible string outside the Terms panel', () 
   assert.deepEqual(hits, []);
   assert.match(teacher, /_wsLight\("Feedback checker", d\.health\.flow2\)/);
   assert.match(teacher, /showToast\("✅ Competency rating recorded — " \+ scrLabel\(res\.finalRating\)\)/);
+});
+
+test('the lesson-draft states name no repo step (dashboard audit #10)', () => {
+  const page = require('fs').readFileSync(path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', '07_TeacherDashboardPage.html'), 'utf8');
+  const block = /const LD_STATUS_TEXT = \{([\s\S]*?)\};/.exec(page)[1];
+  assert.match(block, /SUBMITTED: "Submitted\. It is imported this evening\."/);
+  assert.match(block, /ACCEPTED: "Accepted\. It goes live after the next update\."/);
+  assert.doesNotMatch(block, /Claude session|\bPR\b|merged and pushed/);
 });
