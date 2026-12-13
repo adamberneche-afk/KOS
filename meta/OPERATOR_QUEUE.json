@@ -444,6 +444,18 @@
       "kind": "paste",
       "note": "Paste its verdict and the lines under it. Each CHECK line names its fix; the 6:15 notice reminds you until it has run on the pushed commit.",
       "done": null
+    },
+    {
+      "id": "safety-record-check",
+      "title": "The overnight email's safety push line",
+      "project": "Central Ledger",
+      "file": null,
+      "function": null,
+      "due": "2026-12-16",
+      "after": "push",
+      "kind": "manual",
+      "note": "Push the Family Mail Sentinel and the Central Ledger. The next CAS overnight email has a \"Safety push\" line (\"nothing recorded yet\" until the Sentinel has run since its push), and the Ledger gains a SafetyAlertRecord tab.",
+      "done": null
     }
   ]
 }

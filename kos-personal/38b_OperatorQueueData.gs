@@ -266,5 +266,12 @@ const OPERATOR_QUEUE_ROWS = [
     "function": "afterPush",
     "due": "2026-12-15",
     "done": null
+  },
+  {
+    "id": "safety-record-check",
+    "title": "The overnight email's safety push line",
+    "function": null,
+    "due": "2026-12-16",
+    "done": null
   }
 ];

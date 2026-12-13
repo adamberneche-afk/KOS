@@ -39,7 +39,8 @@
 //   - in the email only, once a day: Flow 2's week so far (69's
 //     evaluationHealth_), which also rewrites the Measures tab, and a second
 //     line: the other flows' week and Studio's runs per day (69b, which
-//     rewrites the FlowMeasures tab)
+//     rewrites the FlowMeasures tab); then the safety push's last send
+//     (60e: a failed push or a quiet Family Mail Sentinel is a problem line)
 //   - the checks the 6 a.m. health alert made, folded in here 2026-11-20 so
 //     one run reports everything (10's autoHealthAlert is retired): submissions
 //     stuck evaluating or queued and never started, STAGING_PIPELINE rows
@@ -681,7 +682,12 @@ function overnightMaybeMail_(health, now, tz) {
   const to = cfg.adminNotifyEmail || cfg.teacherEmail;
   if (!to) return false;
 
-  const n = health.problems.length;
+  // The safety push's last send (60e): a line, or a problem when it failed
+  // or the Family Mail Sentinel has gone quiet.
+  let safety;
+  try { safety = safetyAlertLine_(now, tz); } catch (e) { safety = { line: "Safety push: unavailable (" + e.message + ")" }; }
+  const problems = health.problems.concat(safety.problem ? [safety.problem] : []);
+  const n = problems.length;
   // Flow 2's week (69, 2026-11-01): one line, and the Measures tab rewritten
   // once a day. Its failure doesn't hold the email back.
   // Since 2026-11-08 a second line (69b): the other flows' week and
@@ -703,8 +709,8 @@ function overnightMaybeMail_(health, now, tz) {
     "Counts only. The same lines are in KOS_CAS_SIGNAL under LAST NIGHT.",
     "",
     measures,
-    "",
-  ].concat(n ? health.problems.map(function (p) { return "- " + p; }) : [health.allClear || "No problems found."])
+  ].concat(safety.line ? [safety.line] : []).concat([""])
+    .concat(n ? problems.map(function (p) { return "- " + p; }) : [health.allClear || "No problems found."])
     .join("\n");
   MailApp.sendEmail(casMail_(to, subject, body));
   props.setProperty(ON_MAIL_STATE_KEY, today);

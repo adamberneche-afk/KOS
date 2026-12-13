@@ -164,7 +164,10 @@ scope the project already has: the same sentence, then whether the phone
 alert went. A thread is marked alerted only when the push goes, so a failed
 push is tried again every run; the email is not repeated. The sentinel
 skips mail from your own address, so it never triages its own alert.
-`familyAlertStatus()` says how the last alert went, push and email.
+`familyAlertStatus()` says how the last alert went, push and email. Each run
+also copies that result to the Central Ledger's `SafetyAlertRecord` tab
+(no address, no topic), and the CAS overnight email says it: a failed push,
+or a sentinel that hasn't reported for 3 hours, is a problem line there.
 
 **What to know about ntfy.** Anyone who learned the topic name could read
 the pushes, which is why they carry only that sentence. The topic is a long

@@ -266,9 +266,8 @@ function runFamilySentinel() {
     Logger.log("Family Mail Sentinel is off (FAMILY_SENTINEL_ENABLED = false).");
     return { skipped: true };
   }
-  const lock = LockService.getScriptLock();
+  const lock = LockService.getScriptLock(), result = {};
   if (!lock.tryLock(20000)) return { skipped: true, reason: "another run holds the lock" };
-  const result = {};
   try {
     try { result.scan = scanFamilyMail(); } catch (e) { result.scan = { error: String(e) }; }
     // Texted before the harvest waits on Gemini: the tripwire alone is enough.
@@ -277,6 +276,7 @@ function runFamilySentinel() {
     try { result.retried = _fmsRetryStaleInputs_(); } catch (e) { result.retried = { error: String(e) }; }
     try { result.alertAfterHarvest = sendFamilySafetyAlerts(); } catch (e) { result.alertAfterHarvest = { error: String(e) }; }
     try { result.signal = writeFamilySignal(); } catch (e) { result.signal = { error: String(e) }; }
+    try { result.record = publishSafetyAlertRecord_(); } catch (e) { result.record = { error: String(e) }; } // 60e: the overnight email's line
   } finally {
     lock.releaseLock();
   }

@@ -3465,3 +3465,18 @@ became a log over `setupStatus_()`, so `afterPush()` can read the status
 without printing it. The verdict is kept in `AFTER_PUSH_LAST` with the
 pushed commit, and the 6:15 notice says when the commit 43 names has no
 verdict, or an ATTENTION one.
+
+## The safety push in the overnight email (2026-12-13)
+
+Q7, as the 12-12 review replaced it. The safety push failed with HTTP 429
+on 12-07, and the only sign was in the Family Mail Sentinel's own
+properties, which the Central Ledger can't read. The Sentinel now copies
+its last alert to one row of the Ledger's `SafetyAlertRecord` tab every
+run, when it changed or hourly (`publishSafetyAlertRecord_`, 60d), and the
+overnight email (34c) says it through `safetyAlertLine_` (60e, in both
+projects). A failed push in the last 24 hours is a problem line, and so is
+a Sentinel that has reported before and hasn't for 3 hours: a safety channel
+that stops is told the next morning without a daily test message. The
+handoff's earlier pushback (the line "wasn't possible") assumed the Ledger
+had to read the Sentinel's properties; the copy is the same move as the
+dashboards' fingerprints (88c).
