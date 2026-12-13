@@ -315,7 +315,7 @@ test('share retry: a share that still fails keeps its note and is a PROBLEM row;
 // X1 audit defect 2: an unenrolled student's docs made ahead are not
 // released, and the ENROLL row counts who is no longer in Canvas.
 test('release skips a student unenrolled from the course; the ENROLL row counts who left Canvas', () => {
-  const fx = setup({ autoApply: 'all', enrollResult: () => ({ notInCanvas: ['9999999@ccpsnet.net', '8888888@ccpsnet.net'] }),
+  const fx = setup({ autoApply: 'all', enrollResult: () => ({ notInCanvas: ['9999999@ccpsnet.net', '1000001@ccpsnet.net'] }),
     students: [['VDOE-A', '1234567@ccpsnet.net', 'SCHEDULED', 'CAS-8175-L07', null, MKT],
       ['VDOE-B', '2345678@ccpsnet.net', 'SCHEDULED', 'CAS-8175-L07', null, MKT]] });
   const tab = fx.ss.insertSheet('Unenrolled');

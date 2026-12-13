@@ -611,11 +611,11 @@ test('unenroll refuses: no account or course, no rows in that course, re-enrolli
 test('"no longer in Canvas" counts this course\'s students only, and not those already unenrolled', () => {
   const MGT = '8177 Sports Entertainment and Event Management';
   const { exported } = setup({ sectionMap: MAPPED, ledgerRows: [
-    courseRow('7777777@ccpsnet.net', 'VDOE-7', MKT, 'ACTIVE'), courseRow('8888888@ccpsnet.net', 'VDOE-8', MGT, 'ACTIVE'),
-    courseRow('6666666@ccpsnet.net', 'VDOE-6', MKT, 'ACTIVE')] });
-  exported.setStudentUnenrolled_('6666666', '8175', true, true);
+    courseRow('7654321@ccpsnet.net', 'VDOE-L', MKT, 'ACTIVE'), courseRow('1000001@ccpsnet.net', 'VDOE-M', MGT, 'ACTIVE'),
+    courseRow('1000002@ccpsnet.net', 'VDOE-U', MKT, 'ACTIVE')] });
+  exported.setStudentUnenrolled_('1000002', '8175', true, true);
   const r = exported.enrollCanvasRoster_({ apply: false, assignmentConfigId: 'CFG-1', quiet: true });
-  assert.deepEqual(r.notInCanvas, ['7777777@ccpsnet.net']);
+  assert.deepEqual(r.notInCanvas, ['7654321@ccpsnet.net']);
 });
 
 // X1 audit defect 3: a lesson in parts is typed by its own key; Part 1 is
