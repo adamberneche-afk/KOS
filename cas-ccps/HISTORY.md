@@ -3449,3 +3449,19 @@ Studio and warns when the record is over 14 days old. A silent model change
 is caught by the drift probe's stamp, outcomes and shape. The prompt's
 `"model"` field stays, since removing it would change the prompt version
 and make the probe report a change that isn't one.
+
+## One verdict after a push (2026-12-13)
+
+Q9. After a push the operator ran six checks from the Routine Checks
+sidebar and read each one, and a push whose check was skipped looked like
+one that passed. `afterPush()` (35b) runs the read-only ones in order and
+logs one verdict, PASS or ATTENTION, naming each check that needs a fix
+and the function that fixes it. The checks are the triggers, the setup
+checklist, the day's trigger time, the Ledger's columns, the flow prompts,
+the build spec, and whether the other projects still publish their
+settings' fingerprints. It leaves out the two after-push steps that write:
+the preflight (its tab) and the deploy report (GitHub). `showSetupStatus()`
+became a log over `setupStatus_()`, so `afterPush()` can read the status
+without printing it. The verdict is kept in `AFTER_PUSH_LAST` with the
+pushed commit, and the 6:15 notice says when the commit 43 names has no
+verdict, or an ATTENTION one.

@@ -259,5 +259,12 @@ const OPERATOR_QUEUE_ROWS = [
     "function": null,
     "due": null,
     "done": null
+  },
+  {
+    "id": "after-push-first-run",
+    "title": "afterPush(): its first verdict after the push",
+    "function": "afterPush",
+    "due": "2026-12-15",
+    "done": null
   }
 ];
