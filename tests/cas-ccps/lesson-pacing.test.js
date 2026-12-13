@@ -7,6 +7,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('path');
+const vm = require('vm');
 const { loadGasFiles } = require('../harness/gas-sandbox');
 
 const S = (f) => path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', f);
@@ -160,8 +161,35 @@ test('a lesson\'s length is checked, saved, and re-dates the course when pacing 
   assert.match(env.exported.setLessonDays('8175-L01', 2.5).error, /whole number/);
   assert.match(env.exported.setLessonDays('8175-L99', 3).error, /No lesson 8175-L99/);
   env.exported.setCoursePacing('8175', '', true);
-  env.exported.setLessonDays('8175-L03', 2);
+  const ask = env.exported.setLessonDays('8175-L03', 2, false);
+  assert.match(ask.confirm, /^Make Lesson 03 2 school days\? 1 lesson moves: Lesson 04 2030-03-26 → 2030-03-21\.$/);
+  assert.deepEqual(tab(env)['8175-L03'], { start: '2030-03-19', days: '', source: 'PACING' }, 'nothing written before the confirm');
+  env.exported.setLessonDays('8175-L03', 2, true);
+  assert.deepEqual(tab(env)['8175-L03'].days, '2');
   assert.deepEqual(tab(env)['8175-L04'], { start: '2030-03-21', days: '', source: 'PACING' });
+});
+
+test('a length that moves no other lesson saves without asking; with pacing off, it never asks', () => {
+  const env = setUp();
+  assert.equal(env.exported.setLessonDays('8175-L02', 4).success, true, 'pacing off');
+  assert.equal(tab(env)['8175-L02'].days, '4');
+  const env2 = setUp();
+  env2.exported.setCoursePacing('8175', '', true);
+  assert.equal(env2.exported.setLessonDays('8175-L04', 3).success, true, 'the last lesson: nothing after it');
+  assert.equal(tab(env2)['8175-L04'].days, '3');
+});
+
+test('audit run P3: after a day off is added, a length change asks, naming the earlier lessons it moves', () => {
+  const env = setUp();
+  env.exported.setCoursePacing('8175', '', true);
+  env.ls.getParent().getSheetByName('NoSchoolDays').appendRow(['2030-03-06', 'snow day']);
+  vm.runInContext('_schoolDaysOffCache_ = null', env.sandbox); // a new server call reads the tab afresh
+  const before = tab(env);
+  const ask = env.exported.setLessonDays('8175-L04', 3, false);
+  assert.match(ask.confirm, /Lesson 02 2030-03-11 → 2030-03-12; Lesson 03 2030-03-19 → 2030-03-20; Lesson 04 2030-03-26 → 2030-03-27\. Lessons up to this one move too: a day off was added/);
+  assert.deepEqual(tab(env), before, 'nothing written before the confirm');
+  env.exported.setLessonDays('8175-L04', 3, true);
+  assert.deepEqual(['8175-L02', '8175-L03', '8175-L04'].map((k) => tab(env)[k].start), ['2030-03-12', '2030-03-20', '2030-03-27']);
 });
 
 test('re-dating from a course start date asks first, then moves every lesson from it', () => {

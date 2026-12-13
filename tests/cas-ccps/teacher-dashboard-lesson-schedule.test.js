@@ -461,5 +461,21 @@ test('📅 Lessons: pacing controls (56b): Use pacing when off; when on, the cou
   assert.match(body, /id="lp-days-8175-L05" value="" placeholder="5"[\s\S]*?school days · from pacing/);
   page.calls.length = 0;
   page.ctx.lpSaveDays('8175-L05', '3');
-  assert.deepEqual(page.calls.map((c) => [c.name, c.args]), [['setLessonDays', ['8175-L05', '3']]]);
+  assert.deepEqual(page.calls.map((c) => [c.name, c.args]), [['setLessonDays', ['8175-L05', '3', false]]]);
+});
+
+test('📅 Lessons: a lesson\'s length that would move other lessons is confirmed first (56b); declined, the box goes back', () => {
+  const page = fakePage();
+  const box = page.fakeEl('lp-days-8175-L05', { value: '3', defaultValue: '' });
+  const msg = page.fakeEl('ls-8175-L05-msg');
+  page.ctx.lpSaveDays('8175-L05', '3');
+  page.win.confirmAnswer = false;
+  page.calls[0].ok({ success: false, confirm: 'Make Lesson 05 3 school days? 1 other lesson moves: Lesson 06 a → b.' });
+  assert.match(page.confirms[0], /Make Lesson 05 3 school days\?/);
+  assert.equal(page.calls.length, 1, 'nothing re-sent');
+  assert.equal(box.value, '');
+  assert.equal(msg.textContent, 'Not changed.');
+  page.win.confirmAnswer = true;
+  page.calls[0].ok({ success: false, confirm: 'Make Lesson 05 3 school days? …' });
+  assert.deepEqual(page.calls[1].args, ['8175-L05', '3', true]);
 });

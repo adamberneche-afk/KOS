@@ -54,11 +54,20 @@ function lpSetCourse(code, fromStart, confirmed) {
     .setCoursePacing(code, start, !!confirmed);
 }
 
-function lpSaveDays(key, value) {
+function lpSaveDays(key, value, confirmed) {
   _lsMsg(key, true, "Saving…");
   google.script.run
-    .withSuccessHandler(function(res) { _lsShow(res, key); })
+    .withSuccessHandler(function(res) {
+      if (res && res.confirm) {
+        if (window.confirm(res.confirm)) { lpSaveDays(key, value, true); return; }
+        const box = document.getElementById("lp-days-" + key);
+        if (box) box.value = box.defaultValue;
+        _lsMsg(key, true, "Not changed.");
+        return;
+      }
+      _lsShow(res, key);
+    })
     .withFailureHandler(function(e) { _lsMsg(key, false, "Not saved: " + (e && e.message ? e.message : "unknown error") + ". Try again."); })
-    .setLessonDays(key, value);
+    .setLessonDays(key, value, !!confirmed);
 }
 </script>
