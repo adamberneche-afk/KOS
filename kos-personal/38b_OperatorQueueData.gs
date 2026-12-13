@@ -273,5 +273,61 @@ const OPERATOR_QUEUE_ROWS = [
     "function": null,
     "due": "2026-12-16",
     "done": null
+  },
+  {
+    "id": "safety-alert-backup",
+    "title": "Who else gets a safety alert while the teacher is away",
+    "function": null,
+    "due": null,
+    "done": null
+  },
+  {
+    "id": "held-feedback-release",
+    "title": "Who releases held feedback while the teacher is away",
+    "function": null,
+    "due": null,
+    "done": null
+  },
+  {
+    "id": "pilot-picks",
+    "title": "The pilot's picks in SPRINTS_2027-02.md",
+    "function": null,
+    "due": null,
+    "done": null
+  },
+  {
+    "id": "working-profile-questions",
+    "title": "The working profile's four questions",
+    "function": null,
+    "due": null,
+    "done": null
+  },
+  {
+    "id": "suggested-score",
+    "title": "5.5: is the suggested score visible to a student?",
+    "function": null,
+    "due": null,
+    "done": null
+  },
+  {
+    "id": "kos-personal-license",
+    "title": "What kos-personal/LICENSE covers",
+    "function": null,
+    "due": null,
+    "done": null
+  },
+  {
+    "id": "p2-b7-pushback",
+    "title": "P2 and B.7's pushback",
+    "function": null,
+    "due": null,
+    "done": null
+  },
+  {
+    "id": "competency-graph-links",
+    "title": "The competency graph's links",
+    "function": null,
+    "due": null,
+    "done": null
   }
 ];

@@ -72,7 +72,8 @@ test('a long overdue list is cut at five', () => {
 test('the real generated rows load and count every open step', () => {
   const x = loadGasFiles(FILES, EXPOSE).exported;
   const rows = x.OPERATOR_QUEUE_ROWS;
-  const repo = require('../../meta/OPERATOR_QUEUE.json').rows;
+  // A decision on hold (no date) is left out of the primer's rows.
+  const repo = require('../../meta/OPERATOR_QUEUE.json').rows.filter((x) => !x.hold);
   assert.deepEqual(rows.map((x) => x.id), repo.map((x) => x.id));
   const g = x.operatorQueueGroups_(rows, NOW);
   const open = repo.filter((x) => !x.done).length;

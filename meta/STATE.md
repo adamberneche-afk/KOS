@@ -12,13 +12,21 @@ is in the daily primer and the weekly review, and what the running system does i
 
 ## Waiting on the operator
 
-- 29 open steps (run 4, paste 6, manual 15, decide 4): 7 wait on a push, 5 on another step, 17 on nothing. Each step, with its due date, is in the handoff's queue table.
-- The decisions in the queue:
+- 37 open steps (run 4, paste 6, manual 15, decide 12): 7 wait on a push, 5 on another step, 25 on nothing. Each step, with its due date, is in the handoff's queue table.
+- The decisions waiting (the handoff's "Decisions waiting on the operator" is written from the same rows):
   - Decide whether the hard data axioms stop the nightly rollout (`data-axioms-gate`)
   - Read the six compliance drafts and the RTP disclosure (`compliance-drafts`)
   - Decide the 80% hold threshold (`hold-threshold`)
   - REGISTRAR_EVIDENCE_MODE to enforce, if the counts hold (`registrar-evidence-enforce`)
-- Decisions not in the queue are listed by hand in the handoff's "Decisions waiting on the operator".
+  - Who else gets a safety alert while the teacher is away (`safety-alert-backup`)
+  - Who releases held feedback while the teacher is away (`held-feedback-release`)
+  - The pilot's picks in SPRINTS_2027-02.md (`pilot-picks`)
+  - The working profile's four questions (`working-profile-questions`)
+  - 5.5: is the suggested score visible to a student? (`suggested-score`)
+  - What kos-personal/LICENSE covers (`kos-personal-license`)
+  - P2 and B.7's pushback (`p2-b7-pushback`)
+  - The competency graph's links (`competency-graph-links`)
+- On hold, with no date: D10: the pilot's teachers, courses and start (`pilot-d10`); Packaging step 4: a sandbox install from the guide alone (`packaging-step-4`); The repo's history rewrite (`history-rewrite`).
 
 ## The pilot's documents
 

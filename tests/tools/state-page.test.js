@@ -40,6 +40,7 @@ function fixture() {
     { id: 'a', title: 'Run a thing', kind: 'run', after: 'push', done: null },
     { id: 'b', title: 'Decide a thing', kind: 'decide', after: null, done: null },
     { id: 'c', title: 'Done thing', kind: 'run', after: null, done: '2026-12-10' },
+    { id: 'd', title: 'Paused thing', kind: 'decide', after: null, done: null, hold: true },
   ] }));
   fs.writeFileSync(path.join(meta, 'PILOT_DOCUMENT_REGISTER.md'), [
     '# Register', '', '| # | Document | State | Lives in |', '|---|---|---|---|',
@@ -58,6 +59,7 @@ test('a fixture page names the newest handoff, counts the queue and the register
   assert.match(page, /2 open steps \(run 1, paste 0, manual 0, decide 1\): 1 wait on a push, 0 on another step, 1 on nothing/);
   assert.match(page, /  - Decide a thing \(`b`\)/);
   assert.doesNotMatch(page, /Done thing/);
+  assert.match(page, /- On hold, with no date: Paused thing \(`d`\)\./);
   assert.match(page, /  - in the repo, 1: A1\n  - draft, 1: A2\n  - to write, 1: A3\n/);
   assert.match(page, /1 files, 0 string literals, 0 READMEs/);
   assert.match(page, /not yet held: `a\.js`\./);

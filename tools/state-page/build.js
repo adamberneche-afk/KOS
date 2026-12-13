@@ -11,7 +11,7 @@
 //   - where to start: the newest handoff, the plans and the sprint plans
 //     (meta/, by the dates in their names; notebook-context's datedFiles)
 //   - waiting on the operator: meta/OPERATOR_QUEUE.json's open rows,
-//     counted, with the decisions named
+//     counted, with the decisions named and those on hold apart
 //   - the pilot's documents: meta/PILOT_DOCUMENT_REGISTER.md's State
 //     column, counted by the register's own status words
 //   - near their limits: gas-lint's size budgets (held files; unlisted ones
@@ -53,7 +53,8 @@ function whereToStart(metaDir) {
 
 function waitingOnOperator(queue) {
   if (!queue || !Array.isArray(queue.rows)) return [notFound('meta/OPERATOR_QUEUE.json "rows"')];
-  const open = queue.rows.filter((r) => !r.done);
+  const all = queue.rows.filter((r) => !r.done);
+  const open = all.filter((r) => !r.hold);
   const n = (f) => open.filter(f).length;
   const kinds = ['run', 'paste', 'manual', 'decide'].map((k) => k + ' ' + n((r) => r.kind === k)).join(', ');
   const out = [
@@ -63,10 +64,11 @@ function waitingOnOperator(queue) {
   ];
   const decide = open.filter((r) => r.kind === 'decide');
   if (decide.length) {
-    out.push('- The decisions in the queue:');
+    out.push('- The decisions waiting (the handoff\'s "Decisions waiting on the operator" is written from the same rows):');
     decide.forEach((r) => out.push('  - ' + r.title + ' (`' + r.id + '`)'));
   }
-  out.push('- Decisions not in the queue are listed by hand in the handoff\'s "Decisions waiting on the operator".');
+  const held = all.filter((r) => r.hold);
+  if (held.length) out.push('- On hold, with no date: ' + held.map((r) => r.title + ' (`' + r.id + '`)').join('; ') + '.');
   return out;
 }
 
