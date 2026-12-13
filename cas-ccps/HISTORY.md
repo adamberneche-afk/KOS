@@ -3575,3 +3575,18 @@ projects load, so the editor and the dashboard release the same way; the
 dashboard finds FlowInput's columns by header name, since it doesn't load
 37. Editing the wording before release stays in the FlowInput cell, which
 the panel names.
+
+## The roster reads the newest export of each course (2026-12-13)
+
+The 7.7 student-accounts audit's defect 1 (`meta/AUDIT_STUDENT_ACCOUNTS_2026-12.md`),
+fixed on the operator's word the same day. The roster was the union of
+every Canvas gradebook export in the folder, so a student who had left
+stayed on it while any older export still listed them, and the nightly
+rollout kept making and sharing their new lessons. `_criFindExports_` now
+keeps the newest export of each Canvas course, the course taken from
+Canvas's own file name (the part after "Grades-", a Drive copy's " (1)"
+ignored), and logs how many older ones it skipped. It doesn't group by the
+CAS course code in the name: if each period is its own Canvas course,
+that would drop every period's roster but one. A student who left now
+counts as not in Canvas; their existing rows stay as they are, since what
+leaving should do is still the operator's decision (the audit's defect 2).

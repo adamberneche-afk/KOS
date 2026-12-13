@@ -289,6 +289,13 @@ const OPERATOR_QUEUE_ROWS = [
     "done": null
   },
   {
+    "id": "roster-newest-export-check",
+    "title": "After a fresh Canvas export, read the roster's skipped and not-in-Canvas counts",
+    "function": "previewRosterEnrollment",
+    "due": null,
+    "done": null
+  },
+  {
     "id": "held-feedback-panel-check",
     "title": "Release one held result from the Teacher Dashboard",
     "function": null,
