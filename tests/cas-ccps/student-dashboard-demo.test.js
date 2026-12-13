@@ -241,7 +241,7 @@ test('Submit for Feedback walks the card through the reflection, being checked, 
   // The result came the real page's way (2026-11-14): its check for news,
   // answered by the demo's stub, then the polite banner.
   advance(1000);
-  assert.match(els['news-banner'].textContent, /^Feedback is ready: /);
+  assert.match(els['news-text'].textContent, /^Feedback is ready: /);
   assert.equal(card.waiting, false);
   assert.deepEqual(calls, ['getDemoDashboardData']);
 });

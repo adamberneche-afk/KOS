@@ -249,7 +249,7 @@
   .stages .st-time{font-weight:400;color:var(--text-secondary);margin-left:4px}
   .slow-note{font-size:13px;color:#3c4043;margin-top:6px}
   /* News while the page is open (2026-11-14): a card's feedback or code is ready. */
-  .news-banner{background:#EAF4EF;color:#184A34;font-size:14px;font-weight:500;padding-top:10px;padding-bottom:10px;border-bottom:1px solid #ceead6}
+  .news-banner{background:#EAF4EF;color:#184A34;font-size:14px;font-weight:500;padding-top:10px;padding-bottom:10px;border-bottom:1px solid #ceead6}.news-close{float:right;background:none;border:0;color:inherit;font-size:16px;cursor:pointer;padding:0 4px;line-height:1}
   .wu-recall summary{cursor:pointer;color:#1A2621;font-weight:500;padding:4px 0}
   .wu-recall .wu-prompt{margin:6px 0}
   .wu-ec{font-size:13px;color:#7A460E;font-weight:500;margin-bottom:6px}
@@ -332,7 +332,7 @@
      user action) and had none. -->
 <div id="new-registration-banner" class="main" role="status" aria-live="polite" style="display:none;padding-bottom:0"></div>
 <div id="refresh-note" class="main refresh-note" role="status" aria-live="polite" style="display:none"></div>
-<div id="news-banner" class="main news-banner" role="status" aria-live="polite" style="display:none"></div>
+<div id="news-banner" class="main news-banner" role="status" aria-live="polite" style="display:none"><button type="button" class="news-close" aria-label="Close this message" onclick="_newsSay('')">✕</button><span id="news-text"></span></div>
 <div id="main" class="main" style="display:none"></div>
 </div>
 <footer id="footer"></footer>
@@ -457,7 +457,7 @@ const POLL_JITTER_MS = DEMO ? 0 : 20000;
 const POLL_MAX_PER_VISIT = 60;
 const POLL_BACKOFF_MAX_MS = 5 * 60 * 1000;
 let _poll = { timer: null, busy: false, count: 0, errors: 0, stopped: "" };
-let _newsTitle = null; // the title before the news changed it
+let _newsTitle = null, _newsCards = []; // the title before the news changed it; the cards the banner names
 
 function _cardKey(a) { return a.fileId + "|" + a.configId; }
 function _turnInWaiting(a) { return !!(a && a.turnIn && a.turnIn.state === "PENDING_CHECK"); }
@@ -579,10 +579,10 @@ function _reloadFinished(finished) {
     })
     .getStudentDashboardData();
 }
-function _newsSay(text) {
-  const el = document.getElementById("news-banner");
-  if (!el) return;
-  el.textContent = text;
+function _newsSay(text, cards) { // it clears on ✕, or when the student opens a card it names
+  const el = document.getElementById("news-banner"), t = document.getElementById("news-text");
+  if (!el || !t) return;
+  t.textContent = text; _newsCards = text ? cards || [] : [];
   el.style.display = text ? "block" : "none";
 }
 // Typing in a box (a reflection, a warm-up, a turn-in answer): the page
@@ -597,7 +597,7 @@ function _announce(finished) {
   if (!finished || !finished.length) return;
   const said = finished.map(f => (f.kind === "code" ? "Your turn-in code is ready: "
     : f.kind === "answer" ? "Your answer was checked: " : "Feedback is ready: ") + cardName(f.a) + ".");
-  _newsSay(said.join(" "));
+  _newsSay(said.join(" "), finished.map(f => cardId(f.a)));
   if (typeof document !== "undefined") {
     if (_newsTitle === null) _newsTitle = document.title;
     const feedback = finished.some(f => f.kind === "feedback");
@@ -694,8 +694,7 @@ if (typeof document !== "undefined" && document.addEventListener) {
   document.addEventListener("pointerdown", _clearNewsTitle);
 }
 if (typeof window !== "undefined" && window.addEventListener) window.addEventListener("focus", _clearNewsTitle);
-// Leaving with typed, unsaved writing (a warm-up answer or reply, a reflection) asks first.
-// Nothing is kept in the browser (the operator's rule), so this is the only guard.
+// Leaving with typed, unsaved writing asks first: nothing is kept in the browser (the operator's rule).
 if (typeof window !== "undefined" && window.addEventListener) window.addEventListener("beforeunload", function (e) { if (hasUnsavedWriting()) { e.preventDefault(); e.returnValue = ""; } });
 function hasUnsavedWriting() {
   const typed = function (t) { return String(t || "").trim() !== ""; };
@@ -1646,6 +1645,8 @@ function stepMyContext(delta) {
 document.addEventListener("click", function (ev) {
   const b = ev.target && ev.target.closest ? ev.target.closest("[data-tab]") : null;
   if (b) showTab(b.getAttribute("data-tab"));
+  const c = ev.target && ev.target.closest ? ev.target.closest(".card") : null;
+  if (c && _newsCards.indexOf(c.id) !== -1) _newsSay("");
 });
 
 function renderWarmUps(data) {
