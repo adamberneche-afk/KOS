@@ -34,7 +34,7 @@
       "due": "2026-12-14",
       "after": "push",
       "kind": "run",
-      "note": "familyAlertStatus() shows both sends. 12-12: PASS on try 3 and the email arrived, but the phone showed no push; open until it does.",
+      "note": "familyAlertStatus() shows both sends. 12-12: the email arrives; the push reaches the phone once ntfy is allowed in the Focus, but ntfy.sh often refuses it (Google's shared daily quota). Open until the phone channel is decided (ntfy-token)."",
       "done": null
     },
     {
@@ -46,7 +46,7 @@
       "due": "2026-12-14",
       "after": null,
       "kind": "manual",
-      "note": "Free account at ntfy.sh, Account, Access tokens, Create; save it in Project Settings, Script Properties (never in chat). Then sendFamilyAlertTest(): its log says 'with the ntfy token'. First push the Family Mail Sentinel again (node run.js --latest) for 60d's token support.",
+      "note": "Done as asked 12-12, but it does not help: ntfy.sh gives a free account no tier, so pushes are still counted by Google's shared address (429, daily quota, code 42908). The way out is ntfy's paid plan or Pushover; on hold by the operator 12-12."",
       "done": null
     },
     {
