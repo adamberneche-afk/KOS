@@ -3381,3 +3381,22 @@ without it, so a revoked token can never silence the alert; the status
 says which happened, and never holds the token. The same run found the
 other half on the phone: an iPhone Focus that doesn't allow ntfy delivers
 the push silently, so the setup guide now says to allow it in every Focus.
+
+## The live data checked for what can't be true (2026-12-13)
+
+7.5, Loud Checks B2. `92`'s `checkDataAxioms()` reads the Ledger's calendar
+and schedule tabs and the resolved settings, and names each row that can't be
+true, by tab and row: R1, a LessonSchedule start that can't be read, two
+lessons of a course on one day, a start on a day without school, a due day
+before the start; R2, a day off that can't be read (a weekend one is a
+warning: it changes nothing); R3, a called day (SCHEDULE_DAYS) or an early
+release that isn't a school day, or names no schedule; R4, an agenda
+announcement the agenda can't use; R5, 87's ignored `_CONFIG` rows, as
+warnings. It reads LessonSchedule itself, since 00's reader skips a row
+whose date doesn't read, which is the silence this check exists to end. 67's
+row rule moved into `agendaAnnouncementRow_`, so the agenda and R4 apply one
+rule. The nightly rollout logs one line and can't be stopped by it: report
+only for two weeks, then the operator decides whether the hard ones (a start
+on a day without school, a due day before its start) stop the rollout. R6
+(one workspace per student and assignment) is not built; it would read the
+whole Ledger every night.

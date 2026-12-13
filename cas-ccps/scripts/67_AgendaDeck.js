@@ -421,28 +421,37 @@ function _agAnnouncements_(ss, code, ymd) {
   // A course cell may list several ("8175, 8177"); blank or "all" is every
   // course. A row that can't be used is logged by row number and reason, not
   // skipped silently (5.14, 2026-12-05).
-  const known = COURSE_TABLE.map(function (c) { return String(c.code).toLowerCase(); });
   const bad = {};
   const out = [];
   sheet.getRange(2, 1, sheet.getLastRow() - 1, AGENDA_ANNOUNCE_HEADERS.length).getValues().forEach(function (r, i) {
-    const text = String(r[3] || "").trim();
-    const typed = function (v) { return String(v === undefined || v === null ? "" : v).trim() !== ""; };
-    if (!text && !typed(r[0]) && !typed(r[1]) && !typed(r[2])) return; // a blank row
-    const day = function (v) { const d = _normalizeLessonDateCell_(v); return /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : ""; };
-    const from = day(r[0]);
-    const to = typed(r[1]) ? day(r[1]) : from;
-    const courses = String(r[2] || "").trim().toLowerCase().split(/[\s,;]+/).filter(Boolean);
-    const why = !text ? "no text" : !from ? "no readable \"from\" date" : !to ? "a \"to\" date that can't be read" :
-      to < from ? "\"to\" before \"from\"" :
-      courses.some(function (c) { return c !== "all" && known.indexOf(c) === -1; }) ? "a course that isn't one of this school's" : "";
-    if (why) { (bad[why] = bad[why] || []).push(i + 2); return; }
-    const mine = !courses.length || courses.indexOf("all") !== -1 || courses.indexOf(String(code).toLowerCase()) !== -1;
-    if (from <= ymd && ymd <= to && mine) out.push(text);
+    const a = agendaAnnouncementRow_(r);
+    if (!a) return; // a blank row
+    if (a.why) { (bad[a.why] = bad[a.why] || []).push(i + 2); return; }
+    const mine = !a.courses.length || a.courses.indexOf("all") !== -1 || a.courses.indexOf(String(code).toLowerCase()) !== -1;
+    if (a.from <= ymd && ymd <= a.to && mine) out.push(a.text);
   });
   Object.keys(bad).forEach(function (why) {
     Logger.log("[S67] AgendaAnnouncements: row(s) " + bad[why].join(", ") + " not used: " + why + ".");
   });
   return out;
+}
+
+// One AgendaAnnouncements row read: null when blank, else { text, from, to,
+// courses, why }, why being "" or the reason the row can't be used. The
+// agenda and the data axioms (92, R4) read rows by this one rule.
+function agendaAnnouncementRow_(r) {
+  const text = String(r[3] || "").trim();
+  const typed = function (v) { return String(v === undefined || v === null ? "" : v).trim() !== ""; };
+  if (!text && !typed(r[0]) && !typed(r[1]) && !typed(r[2])) return null;
+  const known = COURSE_TABLE.map(function (c) { return String(c.code).toLowerCase(); });
+  const day = function (v) { const d = _normalizeLessonDateCell_(v); return /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : ""; };
+  const from = day(r[0]);
+  const to = typed(r[1]) ? day(r[1]) : from;
+  const courses = String(r[2] || "").trim().toLowerCase().split(/[\s,;]+/).filter(Boolean);
+  const why = !text ? "no text" : !from ? "no readable \"from\" date" : !to ? "a \"to\" date that can't be read" :
+    to < from ? "\"to\" before \"from\"" :
+    courses.some(function (c) { return c !== "all" && known.indexOf(c) === -1; }) ? "a course that isn't one of this school's" : "";
+  return { text: text, from: from, to: to, courses: courses, why: why };
 }
 
 // The announcement lines in order: the teacher's first, then at most

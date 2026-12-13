@@ -34,7 +34,7 @@
       "due": "2026-12-14",
       "after": "push",
       "kind": "run",
-      "note": "familyAlertStatus() shows both sends. 12-12: PASS on try 3 and the email arrived, but the phone showed no push; open until it does.",
+      "note": "familyAlertStatus() shows both sends. 12-12: the email arrives; the push reaches the phone once ntfy is allowed in the Focus, but ntfy.sh often refuses it (Google's shared daily quota). Open until the phone channel is decided (ntfy-token).",
       "done": null
     },
     {
@@ -46,7 +46,7 @@
       "due": "2026-12-14",
       "after": null,
       "kind": "manual",
-      "note": "Free account at ntfy.sh, Account, Access tokens, Create; save it in Project Settings, Script Properties (never in chat). Then sendFamilyAlertTest(): its log says 'with the ntfy token'. First push the Family Mail Sentinel again (node run.js --latest) for 60d's token support.",
+      "note": "Done as asked 12-12, but it does not help: ntfy.sh gives a free account no tier, so pushes are still counted by Google's shared address (429, daily quota, code 42908). The way out is ntfy's paid plan or Pushover; on hold by the operator 12-12.",
       "done": null
     },
     {
@@ -143,6 +143,30 @@
       "after": "push",
       "kind": "manual",
       "note": "A test student's work back Revise twice: Talk to my teacher, a reason, Send. It shows on the Teacher Dashboard's Talk to list; mark it Talked. Say whether the student's card then says you talked, and whether the wording is clear.",
+      "done": null
+    },
+    {
+      "id": "data-axioms-run",
+      "title": "Check the live data for what can't be true",
+      "project": "Central Ledger",
+      "file": "92_DataAxioms",
+      "function": "checkDataAxioms",
+      "due": "2026-12-15",
+      "after": null,
+      "kind": "paste",
+      "note": "After the Central Ledger is pushed with 92. Paste the log: each axiom's result and each violation by tab and row. Each one is real (fix the row) or explained.",
+      "done": null
+    },
+    {
+      "id": "data-axioms-gate",
+      "title": "Decide whether the hard data axioms stop the nightly rollout",
+      "project": "Central Ledger",
+      "file": null,
+      "function": null,
+      "due": "2027-01-04",
+      "after": "data-axioms-run",
+      "kind": "decide",
+      "note": "After two weeks of the rollout's \"Data axioms:\" line: a lesson starting on a day without school, or due before it starts. Report only until then.",
       "done": null
     },
     {
