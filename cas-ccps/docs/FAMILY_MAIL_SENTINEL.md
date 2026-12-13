@@ -205,6 +205,10 @@ shut its gateway in 2025.)
    flagged message: a synthetic safety row goes through the real alert
    path, and the phone shows "KOS TEST / Test: A family message needs you
    now..."; the row is removed afterwards).
+   **Allow ntfy in every Focus** (Settings › Focus › each mode › Apps › Add
+   ntfy, and Time Sensitive on). A Focus that doesn't allow it delivers the
+   push silently: the message is in the ntfy app but no banner or sound
+   (found 12-12, with Work on). Test with the phone locked and the Focus on.
 5. **Optional:** add parent addresses to `FamilyContacts` (parent email,
    student email), and the names students go by to `Nicknames` (student
    email, nicknames comma-separated: "Bobby, Rob"). A nickname is redacted
