@@ -341,6 +341,10 @@ function lessonRollout_(opts) {
       if (res.failed.length) {
         log(mode, course, lesson, "PROBLEM", res.failed.length, "enrollment failed: " + _lrReasonCounts_(res.failed));
       }
+      if (res.shareFailed) {
+        log(mode, course, lesson, "PROBLEM", res.shareFailed,
+          "doc(s) made but not shared with the student; share each from Drive (the Ledger row's Notes says which)");
+      }
       if (res.timedOut) {
         const left = Number(res.left) || 0;
         log(mode, course, lesson, ROLLOUT_CONTINUES, left,

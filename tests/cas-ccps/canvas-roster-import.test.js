@@ -127,7 +127,7 @@ function setup(opts) {
     ledger.appendRow([new Date(), s.googleId, sid, 'file-' + sid, s.studentName, s.block, s.className, s.teacherName,
       s.teacherEmail, s.subject, s.courseName, s.period, 'ACTIVE', '', '', '', '', '', '2026-27']);
     sandbox.recordStudentAssignment_(ledgerSs, sid, s.googleId, s.unitConfigId);
-    return { ok: true, studentConfigId: sid };
+    return { ok: true, studentConfigId: sid, shareFailed: (opts.shareFails || []).includes(s.googleId) };
   };
   return { exported, sandbox, ledgerSs, calls };
 }
@@ -553,6 +553,18 @@ test('the late-joiner helper takes a bare student ID as the student\'s account',
   assert.match(preview.message, /2345678@ccpsnet\.net would be enrolled in 8175-L11/);
   exported.enrollLateJoiner_('8175-L11', '2345678', true);
   assert.deepEqual(calls.map((c) => c.googleId), ['2345678@ccpsnet.net']);
+});
+
+// X1 audit defect 4: a doc made but not shared is counted and said.
+test('a failed student share is counted in the result and its message, and the late-joiner helper says it', () => {
+  const { exported } = setup({ sectionMap: MAPPED, lateLesson: true, shareFails: ['2345678@ccpsnet.net'] });
+  const r = exported.enrollCanvasRoster_({ apply: true, assignmentConfigId: 'CFG-1', quiet: true });
+  assert.equal(r.enrolled, 2);
+  assert.equal(r.shareFailed, 1);
+  assert.match(r.message, /1 NOT SHARED with the student/);
+  const late = exported.enrollLateJoiner_('8175-L11', '2345678@ccpsnet.net', true);
+  assert.equal(late.ok, true);
+  assert.match(late.message, /but sharing it with them failed: share it from Drive/);
 });
 
 // X1 audit defect 3: a lesson in parts is typed by its own key; Part 1 is

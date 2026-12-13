@@ -86,7 +86,8 @@ function enrollLateJoiner_(lessonKey, account, apply) {
 function _criLateJoinerResult_(r, what, acct) {
   if (!r.files) return { ok: false, message: r.message }; // no Config ID, no LIVE assignment, no export
   if (r.failed.length) return { ok: false, message: acct + " could not be enrolled in " + what + " (" + r.failed[0].reason + ")." };
-  if (r.enrolled) return { ok: true, message: "Enrolled " + acct + " in " + what + "." };
+  if (r.enrolled) return { ok: true, message: "Enrolled " + acct + " in " + what + (r.shareFailed
+    ? ", but sharing it with them failed: share it from Drive (its Ledger row's Notes says so)." : ".") };
   if (r.planned.length) return { ok: true, message: acct + " would be enrolled in " + what + ", period " + r.planned[0].period + "." };
   const skip = r.skipped[0];
   return { ok: false, nothing: !!skip && skip.reason === "ALREADY_ENROLLED",
@@ -197,7 +198,7 @@ function prepareRosterSections() {
  *   lesson). deadline: stop by this time (ms) instead of after
  *   CRI_TIME_BUDGET_MS. quiet: log counts only, no student accounts.
  * @returns {{apply, files, students, planned: Object[], enrolled: number,
- *            skipped: Object[], failed: Object[], unmappedSections: string[],
+ *            shareFailed: number, skipped: Object[], failed: Object[], unmappedSections: string[],
  *            notInCanvas: string[], timedOut: boolean, left: number, message}}
  *   left: students still to enroll when the deadline stopped it (0 if not).
  */
@@ -211,7 +212,7 @@ function enrollCanvasRoster_(opts) {
   const configId = passed || // a Script Property first, then the Ledger's _CONFIG tab (5.13)
     String(_resolveConfigValues_().values.ROSTER_CONFIG_ID || "").trim();
   const cfg = getConfig_();
-  const result = { apply: apply, files: 0, students: 0, planned: [], enrolled: 0, skipped: [], failed: [],
+  const result = { apply: apply, files: 0, students: 0, planned: [], enrolled: 0, shareFailed: 0, skipped: [], failed: [],
     unmappedSections: [], notInCanvas: [], timedOut: false, left: 0, message: "" };
   const deadline = typeof opts.deadline === "number" ? opts.deadline : started + CRI_TIME_BUDGET_MS;
 
@@ -346,6 +347,7 @@ function enrollCanvasRoster_(opts) {
     });
     if (res.ok) {
       result.enrolled++;
+      if (res.shareFailed) result.shareFailed++; // made, but the student can't open it yet (02's Notes line)
       enrolled[s.account] = true;
     } else {
       result.failed.push(Object.assign(row, { reason: res.code }));
@@ -361,6 +363,7 @@ function enrollCanvasRoster_(opts) {
     : "DRY RUN: " + result.planned.length + " student(s) would be enrolled") +
     " in " + assignment.unitName + " (" + configId + ") from " + result.files + " export(s); " +
     result.skipped.length + " skipped" + (result.failed.length ? ", " + result.failed.length + " FAILED" : "") +
+    (result.shareFailed ? ", " + result.shareFailed + " NOT SHARED with the student (see the Ledger row's Notes)" : "") +
     (timedOut ? ". Stopped at the time budget with " + result.left + " left; run applyRosterEnrollment again to continue." : ".");
   Logger.log("[S52] " + result.message);
   if (result.unmappedSections.length) {

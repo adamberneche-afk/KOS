@@ -65,3 +65,9 @@ that student is enrolled. A lesson in parts is typed by its own key (as
 as the nightly rollout makes them, each opening when the part before it is
 MET. A part not yet in the Teacher Matrix is named with
 `applyLessonPartsCatchUp()`, which seeds it.
+
+If Drive refuses to share a student's new doc with them (an account Google
+doesn't know yet, say), the doc and its Ledger row are still made, and the
+row's Notes says "Not shared with the student". The run counts it as NOT
+SHARED (the nightly rollout as a PROBLEM row) and the late-joiner menu says
+it; share that file with the student from Drive.

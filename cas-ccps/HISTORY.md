@@ -3612,3 +3612,17 @@ menu only lower-cased the account, so a bare seven-digit ID matched no one
 and said the student wasn't in any export, sending the teacher to export
 again. It now reads what's typed through `canvasLoginAccount_` (00), the way
 the roster reads the export's SIS Login ID.
+
+## A student doc that couldn't be shared is noted and counted (2026-12-13)
+
+The same audit's defect 4, fixed on the operator's word the same day. When
+Drive refused to share a new doc with its student, intake only logged it
+and wrote the row ACTIVE, so the student had a card for a doc they couldn't
+open and no count anywhere said so. Now the row's Notes says the file isn't
+shared, `intakeStudent_` returns `shareFailed`, the roster counts it in its
+result and message, the nightly rollout writes a PROBLEM row (counts only),
+and the late-joiner menu says it. The row stays ACTIVE rather than
+SCHEDULED: the nightly release retries SCHEDULED rows only for tonight's
+lessons, so an earlier lesson's doc would have stayed hidden for good, and
+a later part's locked copy must never be shared by a retry. The teacher
+shares it from Drive.

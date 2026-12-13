@@ -60,7 +60,10 @@ function onFormSubmit_Intake(e) {
     subject: subject, courseName: courseName, period: period, teacherName: teacherName,
     teacherEmail: teacherEmail, unitConfigId: unitConfigId
   });
-  if (res.ok) return;
+  if (res.ok) {
+    if (res.shareFailed) Logger.log("Form 1 — workspace " + res.studentConfigId + " made but not shared with the student; its Ledger Notes says so.");
+    return;
+  }
 
   if (res.code === "INVALID_ACCOUNT") {
     Logger.log("Form 1 rejected — the account entered is not a valid student Google account (expected " + studentIdDescription_() + " @" + _studentEmailDomain_() + ").");
@@ -264,13 +267,13 @@ function intakeStudent_(cfg, s) {
   // teacher is added now, and the Ledger row is SCHEDULED until the rollout
   // shares the doc and sets it ACTIVE.
   const deferShare = s.deferShare === true;
-  shareToStudentDrive_(cfg, docFile, deferShare ? "" : googleId, assignedTeacherEmail);
+  const shared = shareToStudentDrive_(cfg, docFile, deferShare ? "" : googleId, assignedTeacherEmail);
 
-  // Register in Ledger
+  // Register in Ledger (a failed student share is noted on the row: INTAKE_NOT_SHARED_NOTE)
   registerLedger_(cfg, googleId, studentName, studentConfigId, fileId,
                   block, className, teacherName, assignedTeacherEmail,
                   subject, courseName, period, docFile.getUrl(),
-                  deferShare ? "SCHEDULED" : "ACTIVE");
+                  deferShare ? "SCHEDULED" : "ACTIVE", shared ? "" : INTAKE_NOT_SHARED_NOTE);
   recordStudentAssignment_(_intakeLedgerSs_(cfg), studentConfigId, googleId, unitConfigId);
 
   // No name: execution logs get copied out of the account (a roster import's
@@ -281,8 +284,14 @@ function intakeStudent_(cfg, s) {
     " | Period: " + period
   );
   return { ok: true, studentConfigId: studentConfigId, fileId: fileId, docUrl: docFile.getUrl(),
-    teacherEmail: assignedTeacherEmail };
+    teacherEmail: assignedTeacherEmail, shareFailed: !shared };
 }
+
+// A student share that failed (an account Google doesn't know yet, a Drive
+// error): the doc is made and the row written, so a run never repeats it, and
+// the row's Notes says so for the teacher, who shares it from Drive. The run
+// counts it (52's shareFailed; 58's PROBLEM row).
+const INTAKE_NOT_SHARED_NOTE = "Not shared with the student: share this file with them from Drive.";
 
 // A form, Slides or Sheets part's copy (Phase 4a/4c/4d, archive/2026-27-Q2/meta/STUDENT_WORK_PLAN_2026-10.md
 // §5): the part's template file copied with DriveApp, as the doc is (no
@@ -305,8 +314,9 @@ function _intakeWorkFile_(cfg, s, googleId, assignment, teacherEmail, templateId
   ], memo.folders);
   const file = DriveApp.getFileById(templateId).makeCopy(assignment.unitName + " — " + s.studentName, folder);
   const deferShare = s.deferShare === true;
+  let shared = true;
   if (!deferShare) {
-    try { file.addEditor(googleId); } catch (err) { Logger.log("Share warning for the student's account: " + err.message); }
+    try { file.addEditor(googleId); } catch (err) { shared = false; Logger.log("Share warning for the student's account: " + err.message); }
   }
   if (teacherEmail) {
     try { shareWithoutEmail_(file, teacherEmail, WORK_FILE_TEACHER_ROLE[type] || "commenter"); } catch (err) { Logger.log("Teacher access warning for " + teacherEmail + ": " + err.message); }
@@ -320,12 +330,13 @@ function _intakeWorkFile_(cfg, s, googleId, assignment, teacherEmail, templateId
   registerLedger_(cfg, googleId, s.studentName, studentConfigId, file.getId(),
                   s.block, s.className, s.teacherName, teacherEmail,
                   s.subject, s.courseName, s.period, url,
-                  deferShare ? "SCHEDULED" : "ACTIVE");
+                  deferShare ? "SCHEDULED" : "ACTIVE", shared ? "" : INTAKE_NOT_SHARED_NOTE);
   recordStudentAssignment_(_intakeLedgerSs_(cfg), studentConfigId, googleId, s.unitConfigId);
   recordFormSnapshot_(_intakeLedgerSs_(cfg), studentConfigId, file.getId(), snapshotDoc.getId(), s.unitConfigId);
   Logger.log((type === "form" ? "Form" : type === "sheet" ? "Sheet" : "Slides") + " workspace created — ConfigID: " + studentConfigId +
     " | Assignment: " + s.unitConfigId + " | Period: " + s.period);
-  return { ok: true, studentConfigId: studentConfigId, fileId: file.getId(), docUrl: url, teacherEmail: teacherEmail, workType: type };
+  return { ok: true, studentConfigId: studentConfigId, fileId: file.getId(), docUrl: url, teacherEmail: teacherEmail, workType: type,
+    shareFailed: !shared };
 }
 
 // What a snapshot doc calls the work it copies, by type.
@@ -859,6 +870,7 @@ function stampDocument_(fileId, configId, studentName, block,
 // ---------------------------------------------------------------------------
 // shareToStudentDrive_
 // ---------------------------------------------------------------------------
+// Returns false only when the student's share failed.
 function shareToStudentDrive_(cfg, docFile, googleId, teacherEmail) {
   // Access policy: a student's work is visible only to that student and the
   // teacher who assigned it. The doc used to be moved into a shared
@@ -867,10 +879,12 @@ function shareToStudentDrive_(cfg, docFile, googleId, teacherEmail) {
   // doc. It now stays in the admin folder it was copied into, shared
   // directly: the student can edit (until submission, see
   // 04_Form2_TurnInGate.js) and the assigning teacher can comment.
+  let shared = true;
   if (googleId) {
     try {
       docFile.addEditor(googleId);
     } catch (err) {
+      shared = false;
       Logger.log("Share warning for the student's account: " + err.message);
     }
   }
@@ -883,6 +897,7 @@ function shareToStudentDrive_(cfg, docFile, googleId, teacherEmail) {
       Logger.log("Teacher comment access warning for " + teacherEmail + ": " + err.message);
     }
   }
+  return shared;
 }
 
 // ---------------------------------------------------------------------------
@@ -924,7 +939,7 @@ function shareWithoutEmail_(file, email, role) {
 // ---------------------------------------------------------------------------
 function registerLedger_(cfg, googleId, studentName, configId, fileId,
                           block, className, teacherName, teacherEmail,
-                          subject, courseName, period, docUrl, status) {
+                          subject, courseName, period, docUrl, status, notes) {
   const ss    = _intakeLedgerSs_(cfg);
   const sheet = ss.getSheetByName(cfg.tabs.ledger);
 
@@ -947,7 +962,7 @@ function registerLedger_(cfg, googleId, studentName, configId, fileId,
     period,        // 11 Period
     status || "ACTIVE", // 12 Status (SCHEDULED: made ahead, not shared yet)
     "",            // 13 SubmissionTS
-    "",            // 14 Notes
+    notes || "",   // 14 Notes
     "",            // 15 LastEval
     docUrl,        // 16 AdminFileURL
     "",            // 17 StudentFileURL

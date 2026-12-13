@@ -119,6 +119,72 @@ test('intakeStudent_: a run of one lesson looks up the matrix, the prompt doc an
   assert.equal(ledger.getSheetByName('Ledger').getLastRow(), 4, 'three Ledger rows');
 });
 
+// X1 audit defect 4: a student share that fails is no longer only logged.
+// The doc and its row are still made (so no run repeats it), the row's Notes
+// says it isn't shared, and the result says so for the roster's count.
+test('intakeStudent_: a failed student share is noted on the Ledger row and returned as shareFailed', () => {
+  const { exported, sandbox } = load();
+  const { FakeDriveFolder } = require('../harness/gas-sandbox');
+  const props = sandbox.PropertiesService.getScriptProperties();
+  const ledger = sandbox.SpreadsheetApp.create('Central Ledger');
+  sandbox.SpreadsheetApp._registry.set(ledger.getId(), ledger);
+  props.setProperty('CENTRAL_LEDGER_SS_ID', ledger.getId());
+  const matrix = sandbox.SpreadsheetApp.create('Matrix');
+  sandbox.SpreadsheetApp._registry.set(matrix.getId(), matrix);
+  const reg = ledger.insertSheet('MatrixRegistry');
+  reg.appendRow(['TeacherName', 'TeacherEmail', 'MatrixSsId', 'Created']);
+  reg.appendRow(['Ms. Owner', 'owner@ccpsnet.net', matrix.getId(), new Date()]);
+  const tm = matrix.insertSheet('TeacherMatrix');
+  tm.appendRow(new Array(15).fill('h'));
+  const row = new Array(15).fill('');
+  row[0] = 'CFG-1'; row[1] = 'Unit 1'; row[11] = 'LIVE';
+  tm.appendRow(row);
+  ledger.insertSheet('Ledger').appendRow(new Array(19).fill('h'));
+  const root = new FakeDriveFolder('Admin', 'admin-root');
+  sandbox.DriveApp._registerFolder(root);
+  props.setProperty('ADMIN_ROOT_FOLDER_ID', root.getId());
+  const template = sandbox.DocumentApp.create('Master');
+  props.setProperty('MASTER_STUDENT_TEMPLATE_ID', template.getId());
+  // The copy's student share fails for one account, as Drive's does for an
+  // account Google doesn't know yet.
+  const realFile = sandbox.DriveApp.getFileById.bind(sandbox.DriveApp);
+  sandbox.DriveApp.getFileById = (id) => {
+    const f = realFile(id);
+    if (id === template.getId()) {
+      f.makeCopy = (name) => {
+        const copy = realFile(sandbox.DocumentApp.create(name).getId());
+        const add = copy.addEditor.bind(copy);
+        copy.addEditor = (who) => { if (who === '2222222@ccpsnet.net') throw new Error('Invalid email'); return add(who); };
+        return copy;
+      };
+    }
+    return f;
+  };
+  const cfg = exported.getConfig_();
+  const intake = (id) => exported.intakeStudent_(cfg, { googleId: id + '@ccpsnet.net', studentName: 'S' + id, block: '3',
+    className: '8175 Marketing', subject: '8175', courseName: '8175 Marketing', period: '3',
+    teacherName: 'Ms. Owner', teacherEmail: 'owner@ccpsnet.net', unitConfigId: 'CFG-1' });
+  const ok = intake('1111111');
+  const failed = intake('2222222');
+  assert.equal(ok.ok, true);
+  assert.equal(ok.shareFailed, false);
+  assert.equal(failed.ok, true, 'the doc is made: a rerun would only skip the student as already enrolled');
+  assert.equal(failed.shareFailed, true);
+  const rows = ledger.getSheetByName('Ledger').getDataRange().getValues();
+  assert.deepEqual(rows.slice(1).map((r) => [r[12], r[14]]), [
+    ['ACTIVE', ''],
+    ['ACTIVE', 'Not shared with the student: share this file with them from Drive.'],
+  ]);
+});
+
+test('shareToStudentDrive_ returns false only when the student\'s share fails', () => {
+  const { exported } = load();
+  const quiet = { addEditor() {}, addCommenter() {} };
+  assert.equal(exported.shareToStudentDrive_({}, quiet, '1234567@ccpsnet.net', ''), true);
+  assert.equal(exported.shareToStudentDrive_({}, quiet, '', 'teacher@ccpsnet.net'), true, 'a deferred share is not a failure');
+  const broken = { addEditor() { throw new Error('Invalid email'); }, addCommenter() {} };
+  assert.equal(exported.shareToStudentDrive_({}, broken, '1234567@ccpsnet.net', ''), false);
+});
 
 // ── Phase 4a: a part marked workType "form" gets a copy of its template form ──
 // Made, owned and shared as a doc is (DriveApp.makeCopy into the student's

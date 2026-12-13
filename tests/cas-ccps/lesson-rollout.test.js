@@ -256,6 +256,15 @@ test('RolloutLog never holds a student account or file ID', () => {
   assert.ok(!/@ccpsnet\.net|\d{7}|file-|VDOE-/.test(text), text);
 });
 
+// X1 audit defect 4: a doc made but not shared with its student is a PROBLEM row.
+test('a doc enrolled but not shared with its student is a PROBLEM row, counts only', () => {
+  const { exported, log } = setup({ autoApply: 'all', enrollResult: () => ({ shareFailed: 2 }) });
+  exported.lessonRollout_({ today: FRI });
+  const rows = log().filter((r) => r[4] === 'PROBLEM' && /not shared with the student/.test(r[6]));
+  assert.ok(rows.length >= 1, JSON.stringify(log()));
+  assert.ok(rows.every((r) => r[5] === 2));
+});
+
 test('previewLessonRollout is a dry run even with ROLLOUT_AUTO_APPLY on', () => {
   const { exported, seedCalls, enrollCalls, shared } = setup({
     autoApply: 'all', students: [['VDOE-A', '1234567@ccpsnet.net', 'SCHEDULED', 'CAS-8175-L07']],
