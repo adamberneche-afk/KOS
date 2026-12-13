@@ -20,7 +20,9 @@
 //     project already holds, once per thread, saying whether the phone push
 //     went. The sentinel skips mail from the teacher's own address, so it
 //     never triages its own alert.
-// The last result is kept (FAMILY_ALERT_LAST) and familyAlertStatus() says it.
+// The last result is kept (FAMILY_ALERT_LAST) and familyAlertStatus() says it;
+// 60's runFamilySentinel copies it to the Central Ledger every run
+// (publishSafetyAlertRecord_, for 60e's line in the overnight email).
 //
 // DATA BOUNDARY: both carry the same fixed wording and a count, never a
 // student, sender, course or message detail. No ID is logged.
@@ -33,6 +35,8 @@ const FMS_ALERT_EMAILED_KEY = "FAMILY_ALERT_EMAILED";   // { threadId: time } fo
 const FMS_ALERT_LAST_KEY = "FAMILY_ALERT_LAST";
 const FMS_ALERT_TOKEN_KEY = "FAMILY_ALERT_NTFY_TOKEN";   // an ntfy.sh access token (tk_…); optional
 const FMS_ALERT_EMAIL_SUBJECT = "KOS: a family message needs you now";
+const FMS_ALERT_RECORD_KEY = "SAFETY_ALERT_RECORD_PUBLISHED";   // what was last copied to the Ledger, and when
+const FMS_ALERT_RECORD_EVERY_MS = 60 * 60 * 1000;
 
 // Alerts once for every thread that turned "needs you now" in the last
 // FMS_ALERT_LOOKBACK_HOURS: one push with a count until it goes, and one
@@ -200,6 +204,39 @@ function _fmsRetryAfterMs_(res) {
   } catch (e) {
     return 0;
   }
+}
+
+// The overnight email's record (60e): copies FAMILY_ALERT_LAST to the
+// Ledger's SafetyAlertRecord tab when it changed, or an hour after the last
+// copy (so the Ledger sees the Sentinel is alive). Returns { published } or { published:false, reason }.
+function publishSafetyAlertRecord_(now) {
+  now = now ? new Date(now) : new Date();
+  const props = PropertiesService.getScriptProperties();
+  const raw = props.getProperty(FMS_ALERT_LAST_KEY) || "";
+  let state = {};
+  try { state = JSON.parse(props.getProperty(FMS_ALERT_RECORD_KEY) || "{}") || {}; } catch (e) { state = {}; }
+  if (state.raw === raw && now.getTime() - Number(state.at || 0) < FMS_ALERT_RECORD_EVERY_MS) return { published: false, reason: "unchanged" };
+  const ledgerId = getConfig_().ledgerSsId;
+  if (!ledgerId) return { published: false, reason: "no Central Ledger ID" };
+
+  let last = null;
+  try { last = JSON.parse(raw || "null"); } catch (e) { last = null; }
+  const topic = String(props.getProperty("FAMILY_ALERT_NTFY_TOPIC") || "").trim();
+  const row = last
+    ? [new Date(last.at), last.test === true, _fmsAlertScrub_(last.push, topic), _fmsAlertScrub_(last.email, topic), now]
+    : ["", "", "", "", now];
+  const sheet = ensureTab_(SpreadsheetApp.openById(ledgerId), SAR_TAB, SAR_HEADERS);
+  sheet.getRange(2, 1, 1, SAR_HEADERS.length).setValues([row]);
+  props.setProperty(FMS_ALERT_RECORD_KEY, JSON.stringify({ raw: raw, at: now.getTime() }));
+  return { published: true };
+}
+
+// A result with no web address and no topic in it: an Apps Script fetch
+// error can quote the address, and the topic is its last part.
+function _fmsAlertScrub_(text, topic) {
+  let s = String(text || "");
+  if (topic) s = s.split(topic).join("<topic>");
+  return s.replace(/https?:\/\/[^\s)"']+/g, "<address>").slice(0, 160);
 }
 
 /** Editor: the last safety alert's result, push and email. Changes nothing. */

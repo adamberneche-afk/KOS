@@ -1,6 +1,6 @@
 # Technical Design: The Operator's Loop
 
-> **Status: Q1 built 2026-12-12** (as reviewed below, not as first written: no Ledger twin, no `showOperatorQueue()`, no `markQueueDone()`; see "Q1 as built"). Q9 built 2026-12-13 (see "Q9 as built"). Q7 is planned: each new function, file and tool it names does not exist yet.
+> **Status: Q1 built 2026-12-12** (as reviewed below, not as first written: no Ledger twin, no `showOperatorQueue()`, no `markQueueDone()`; see "Q1 as built"). Q9 built 2026-12-13 (see "Q9 as built"). Q7 built 2026-12-13 as the review replaced it (see "Q7 as built"), not as first written below: no daily test message and no acknowledgment. Each function the first-written Q7 names (`ackAlert()` and the like) does not exist yet; it is a proposal that was replaced.
 
 > **Filed 2026-12-09** for the quality-of-life lane in [`SPRINTS_2027-03.md`](../SPRINTS_2027-03.md) (items Q1, Q7 and Q9). File and line references come from the Dec 6 handoff and a read of the repo on Dec 9 and **must be re-verified when each PR is picked up**.
 
@@ -85,6 +85,13 @@ The operator's loop is: push, run some functions in the editor, check some resul
 - Acknowledged before its time, nothing further is sent.
 - A failed send is recorded as a failure with its error text, never as sent.
 - The morning check line is present whether the heartbeat is on, off, acknowledged or overdue.
+
+**Q7 as built (2026-12-13), as the review replaced it.** The overnight email (34c) says the safety push's last send. The Central Ledger can't read the Family Mail Sentinel's Script Properties, so the Sentinel copies its last alert (`FAMILY_ALERT_LAST`) to one row of the Ledger's `SafetyAlertRecord` tab every run, when it changed or hourly (`publishSafetyAlertRecord_`, 60d), as the dashboards publish their fingerprints (88c). The tab's shape and the Ledger's reader, `safetyAlertLine_`, are in `60e`, which both projects include.
+
+- The line: the last send with its push and email results within 24 hours, "none in the last 24 hours" with the last one, "none sent yet", or "nothing recorded yet" before the Sentinel runs this code.
+- A problem line, counted in the subject: a push that failed in the last 24 hours (with ntfy's reason), or a Sentinel that has reported before and not for 3 hours (its trigger is off, or `FAMILY_SENTINEL_ENABLED` is false). The second is what the first design was after, a safety channel that stops without telling anyone, and it needs no daily message.
+- The record holds times, the test flag and the two results; a web address in an error and the ntfy topic are taken out before it is written.
+- The 429 retry and the email alongside the push were already built (60d, 7.3).
 
 ## Not in this design
 

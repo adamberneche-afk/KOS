@@ -14,7 +14,7 @@ const { loadGasFiles } = require('../harness/gas-sandbox');
 const S = (f) => path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', f);
 // 34c's setup checks reach 38, 40, 41 and 57, and those reach the rest
 // (the retention schedule names every record's tab and columns).
-const FILES = ['00_SharedConfig.js', '00c_CentralLedgerShared.js', '00d_TeacherDashboardShared.js', '00e_StudentDashboardShared.js', '80_WarmUpPoints.js', '22_LessonContextHandler.js', '50_StudentDataAccess.js', '34c_OvernightHealth.js', '58_LessonRollout.js', '00g_HeaderMap.js', '66_LessonDoc.js', '67_AgendaDeck.js', '87_ConfigTabReport.js', '88_ConfigChangeLog.js', '39e_ConsistencyProbe.js', '39g_HeldFeedback.js', '88b_ConfigAuditKeysData.js', '88c_ConfigFingerprints.js', '43_DeployVersionMarker_CentralLedger.js', '64_LedgerCycle.js',
+const FILES = ['00_SharedConfig.js', '00c_CentralLedgerShared.js', '00d_TeacherDashboardShared.js', '00e_StudentDashboardShared.js', '80_WarmUpPoints.js', '22_LessonContextHandler.js', '50_StudentDataAccess.js', '34c_OvernightHealth.js', '60e_SafetyAlertRecord.js', '58_LessonRollout.js', '00g_HeaderMap.js', '66_LessonDoc.js', '67_AgendaDeck.js', '87_ConfigTabReport.js', '88_ConfigChangeLog.js', '39e_ConsistencyProbe.js', '39g_HeldFeedback.js', '88b_ConfigAuditKeysData.js', '88c_ConfigFingerprints.js', '43_DeployVersionMarker_CentralLedger.js', '64_LedgerCycle.js',
   '03_QueueBridge.js', '10_AdminRecoveryPanel.js', '15b_StudioFlowPrompts_Flow2_Revised.js', '23_StudentProfileManager.js',
   '25_WarmUpWriter.js', '29_StudentContextAggregator.js', '30_SCRSuggestionEngine.js', '34_QueueWatchdog.js',
   '36_WeeklyParentReport.js', '32_CompetencyRubricImporter.js', '37_FlowInputBuilder.js', '39b_Flow2Provenance.js', '55b_LessonAssignmentData.js', '68_LessonParts.js', '38_LedgerSchemaGuard.js', '40_FlowPrompts.js',
@@ -176,10 +176,57 @@ test('the email goes once a day, not before 5 a.m., with the deployment and the 
   assert.match(sent()[0].body, /\nFlow 2 and warm-ups, week of 2026-10-19: nothing yet this week\.\n/, '69\'s line');
   assert.match(sent()[0].body, new RegExp('week\\.\\nOther flows this week: no other flow over 1 in 20 failed or left a job ' +
     'unreturned\\. Studio runs \\(CAS flows\\), last 14 days: none; limit not set — set STUDIO_DAILY_RUN_LIMIT from ' +
-    'Workspace Studio\'s quota\\.\\n\\n'), '69b\'s line: the second and last of the measures');
+    'Workspace Studio\'s quota\\.\\nSafety push: nothing recorded yet'), '69b\'s line: the second of the measures, then the safety push\'s');
   env.exported.overnightMaybeMail_({ problems: [], allClear: 'All clear: ok.' }, new Date('2026-10-20T10:00:00Z'));
   assert.match(sent()[1].subject, /2026-10-20: all clear/);
   assert.match(sent()[1].body, /All clear: ok\./);
+});
+
+// Q7: the safety push's last send (60e). The Family Mail Sentinel writes
+// one row to the Ledger's SafetyAlertRecord tab; the email says it.
+function safetyRow(env, row) {
+  const sh = env.ss.insertSheet('SafetyAlertRecord');
+  sh.appendRow(['LastAlertAt', 'Test', 'Push', 'Email', 'ReportedAt']);
+  sh.appendRow(row);
+}
+
+test('the email says the safety push\'s last send: sent, none lately, or none yet', () => {
+  const D = env => env.sandbox.Date;
+  let env = load();
+  safetyRow(env, [new (D(env))(HOURS(5).getTime()), true, 'sent on try 2', 'sent', new (D(env))(HOURS(0.5).getTime())]);
+  env.exported.overnightMaybeMail_({ problems: [], allClear: 'All clear: ok.' }, NOW);
+  let mail = env.sandbox.MailApp.getSentMessages()[0];
+  assert.match(mail.body, /\nSafety push 10-19 01:00 \(a test\): push sent on try 2; email sent\.\n/);
+  assert.match(mail.subject, /all clear/);
+
+  env = load();
+  safetyRow(env, [new (D(env))(HOURS(50).getTime()), false, 'sent', 'sent', new (D(env))(HOURS(0.5).getTime())]);
+  env.exported.overnightMaybeMail_({ problems: [], allClear: 'All clear: ok.' }, NOW);
+  mail = env.sandbox.MailApp.getSentMessages()[0];
+  assert.match(mail.body, /Safety push: none in the last 24 hours \(the last, 10-17 04:00: push sent; email sent\)\./);
+
+  env = load();
+  safetyRow(env, ['', '', '', '', new (D(env))(HOURS(0.5).getTime())]);
+  env.exported.overnightMaybeMail_({ problems: [], allClear: 'All clear: ok.' }, NOW);
+  assert.match(env.sandbox.MailApp.getSentMessages()[0].body, /Safety push: none sent yet; the Family Mail Sentinel last reported 10-19 05:30\./);
+});
+
+test('a failed safety push, or a quiet Family Mail Sentinel, is a problem line that counts', () => {
+  const D = env => env.sandbox.Date;
+  let env = load();
+  safetyRow(env, [new (D(env))(HOURS(2).getTime()), false, 'failed: ntfy answered 429', 'sent', new (D(env))(HOURS(0.2).getTime())]);
+  env.exported.overnightMaybeMail_({ problems: [], allClear: 'All clear: ok.' }, NOW);
+  let mail = env.sandbox.MailApp.getSentMessages()[0];
+  assert.match(mail.subject, /: 1 problem /);
+  assert.match(mail.body, /\n- Safety push 10-19 04:00: push failed: ntfy answered 429; email sent\. It is tried again every run/);
+  assert.doesNotMatch(mail.body, /All clear/);
+
+  env = load();
+  safetyRow(env, [new (D(env))(HOURS(30).getTime()), false, 'sent', 'sent', new (D(env))(HOURS(4).getTime())]);
+  env.exported.overnightMaybeMail_({ problems: ['Another problem'], allClear: '' }, NOW);
+  mail = env.sandbox.MailApp.getSentMessages()[0];
+  assert.match(mail.subject, /: 2 problems /);
+  assert.match(mail.body, /- Family Mail Sentinel: no report for 4 hours \(last 10-19 02:00\), so a safety alert may not go out/);
 });
 
 // UX audit fix-first 5 (2026-10-22): a Ledger cycle job still failing is a problem line.

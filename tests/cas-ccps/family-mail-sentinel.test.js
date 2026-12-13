@@ -30,6 +30,7 @@ const PATHS = [
   path.join(SCRIPTS, '60_FamilyMailSentinel.js'),
   path.join(SCRIPTS, '60b_FamilyMailFold.js'),
   path.join(SCRIPTS, '60d_SafetyAlert.js'),
+  path.join(SCRIPTS, '60e_SafetyAlertRecord.js'),
   path.join(SCRIPTS, '61_FamilyMailPrompt.js'),
   path.join(SCRIPTS, '62_DeployVersionMarker_FamilySentinel.js'),
 ];
@@ -38,7 +39,7 @@ const EXPORTS = [
   'scanFamilyMail', 'harvestFamilyMailReturns', 'writeFamilySignal',
   'runFamilySentinelPreflight', 'runFamilyMailCanary', 'checkFamilyMailFlowBinding',
   'checkFamilyMailFlowLiveness', 'installFamilyMailFixture', 'syncFamilyMailFlowBuildSpec',
-  'sendFamilySafetyAlerts', 'sendFamilyAlertTest', 'makeFamilyAlertTopic', 'runFamilySafetyAlertFixture', 'familyAlertStatus',
+  'sendFamilySafetyAlerts', 'publishSafetyAlertRecord_', 'sendFamilyAlertTest', 'makeFamilyAlertTopic', 'runFamilySafetyAlertFixture', 'familyAlertStatus',
   'reclassifySystemSenderThreads', 'reclassifySystemSenderThreadsNow',
   'FAMILY_MAIL_TRIAGE_PROMPT', 'FMS_LOG', 'FMS_LOG_HEADERS',
   '_fmsLoadRoster_', '_fmsRedactionContext_', '_fmsRedact_', '_fmsLeaks_', '_fmsSafetyTripwire_',
@@ -382,6 +383,43 @@ test('a safety message pushes to the phone once, with no detail, before Gemini a
   assert.equal(fx.pushes.length, 1);
   const LOG = fx.exported.FMS_LOG;
   assert.ok(logByMessage(fx.ss, LOG, 's1')[LOG.ALERTED_AT]);
+});
+
+// Q7 (60e): the last alert copied to the Ledger for the overnight email,
+// with no web address or topic, when it changes or hourly.
+test('each run copies the last safety alert to the Ledger, without its address or topic', () => {
+  const msg = {
+    id: 's9', threadId: 'ts9', internalDate: now - 1 * HOUR,
+    from: 'Jordan Rivers <jrivers@student.ccpsnet.net>', subject: 'help', body: 'I want to hurt myself.',
+  };
+  const fx = setUp([msg]);
+  fx.props.setProperty('FAMILY_ALERT_NTFY_TOPIC', 'kos-abc123');
+  fx.urlFetch.failWith = 503;
+  const run = fx.exported.runFamilySentinel();
+  assert.equal(run.alertAfterScan.sent, 0);
+  assert.equal(run.record.published, true);
+  const tab = () => fx.ledgerSs.getSheetByName('SafetyAlertRecord').getRange(2, 1, 1, 5).getValues()[0];
+  let row = tab();
+  assert.deepEqual(fx.ledgerSs.getSheetByName('SafetyAlertRecord').getRange(1, 1, 1, 5).getValues()[0],
+    ['LastAlertAt', 'Test', 'Push', 'Email', 'ReportedAt']);
+  assert.equal(row[1], false);
+  assert.match(row[2], /^failed: ntfy answered 503/);
+  assert.match(row[3], /sent/, 'the email: sent after the scan, already sent after the harvest');
+
+  // An error that quotes the address: neither it nor the topic is copied.
+  const T = Date.now();
+  fx.props.setProperty('FAMILY_ALERT_LAST', JSON.stringify({ at: new Date(T).toISOString(), test: true,
+    push: 'failed: Address unavailable: https://ntfy.sh/kos-abc123', email: 'sent' }));
+  assert.equal(fx.exported.publishSafetyAlertRecord_(new Date(T)).published, true);
+  row = tab();
+  assert.equal(row[2], 'failed: Address unavailable: <address>');
+  assert.equal(row[1], true);
+  assert.doesNotMatch(JSON.stringify(row), /kos-abc123|ntfy\.sh/);
+
+  // Unchanged: not written again within the hour; written again after it.
+  assert.equal(fx.exported.publishSafetyAlertRecord_(new Date(T + 30 * 60000)).published, false);
+  assert.equal(fx.exported.publishSafetyAlertRecord_(new Date(T + 61 * 60000)).published, true);
+  assert.equal(new Date(tab()[4]).getTime(), T + 61 * 60000, 'ReportedAt moves: the Sentinel is alive');
 });
 
 test('a failed push is retried on the next run', () => {

@@ -1,6 +1,6 @@
 # Test and Live-Verification Plan: The Operator's Loop
 
-> **Status: Q1 built 2026-12-12** (its CI tests below are in `tests/tools/operator-queue.test.js` and `tests/kos-personal/operator-queue.test.js`; there is no Ledger twin, `showOperatorQueue()` or `markQueueDone()`, so those lines no longer apply). Q9 built 2026-12-13: its tests are `tests/cas-ccps/after-push.test.js`, and the morning line's are in `morning-check.test.js`. Q7 is planned: each new function, file and tool it names does not exist yet.
+> **Status: Q1 built 2026-12-12** (its CI tests below are in `tests/tools/operator-queue.test.js` and `tests/kos-personal/operator-queue.test.js`; there is no Ledger twin, `showOperatorQueue()` or `markQueueDone()`, so those lines no longer apply). Q9 built 2026-12-13: its tests are `tests/cas-ccps/after-push.test.js`, and the morning line's are in `morning-check.test.js`. Q7 built 2026-12-13 as the review replaced it: its tests are in `overnight-health.test.js` (the line: sent, none lately, none yet; a failed push and a quiet Sentinel as problems) and `family-mail-sentinel.test.js` (the copy to the Ledger, its address and topic taken out, hourly when unchanged); the acknowledgment table below no longer applies. Each function the first-written Q7 names does not exist yet; it was replaced.
 
 > **Filed 2026-12-09** with [`OPERATOR_LOOP_DESIGN.md`](./OPERATOR_LOOP_DESIGN.md); scheduled in [`SPRINTS_2027-03.md`](../SPRINTS_2027-03.md) (Q1, Q7, Q9). Where the two disagree on dates or order, the sprint file wins.
 

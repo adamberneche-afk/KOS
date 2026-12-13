@@ -185,5 +185,15 @@
       "count": 1,
       "why": "AI_Queue's Timestamp: EmailBridge appends new Date() with each job"
     }
+  },
+  "cas-ccps/scripts/60e_SafetyAlertRecord.js": {
+    "row[4]": {
+      "count": 1,
+      "why": "SafetyAlertRecord ReportedAt: publishSafetyAlertRecord_ (60d, the Family Mail Sentinel) writes it as a Date"
+    },
+    "row[0]": {
+      "count": 1,
+      "why": "SafetyAlertRecord LastAlertAt: publishSafetyAlertRecord_ (60d) writes it as a Date, from the Sentinel's own record"
+    }
   }
 }
