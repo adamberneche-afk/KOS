@@ -102,9 +102,10 @@ ignored):
   (`_turnInGrant_`, the same internals as `grantTurnInCode()`).
 - **Open an assignment**: the open overrides; open or close one with a
   reason (`openTurnInForAssignment`'s internals).
-- **Check Canvas**: the newest submissions ZIP and gradebook export in the
-  folder 52 reads (`TEACHER_FOLDER_ID`, else the teacher's Drive); the
-  teacher picks the CAS assignment (an 8177 slug ID too, since
+- **Check Canvas**: offers the newest submissions ZIPs and gradebook
+  exports in the folder 52 reads (`TEACHER_FOLDER_ID`, else the teacher's
+  Drive), and the teacher picks one of each (the editor run takes the
+  newest); the teacher also picks the CAS assignment (an 8177 slug ID too, since
   2026-11-08) and the gradebook column (best title match preselected). Each `<sortable name>_[LATE_]<SIS ID>_text.html` is
   matched by its SIS ID only (`SIS User ID`, then Canvas's `ID`; the row's
   `SIS Login ID` is the account, `canvasLoginAccount_()` in `00`, as 52
@@ -127,8 +128,10 @@ ignored):
 
 The weekly routine: in Canvas, Download Submissions and Export the
 gradebook; drop both in the folder; Check Canvas; read the report; upload
-the CSV on the gradebook's Import page; delete the ZIP (it holds students'
-work and names).
+the CSV on the gradebook's Import page; delete the ZIP from Drive and from
+your computer's Downloads folder (it holds students' work and names).
+An empty ZIP is refused; a ZIP with no text entries gets a warning; the
+report counts the students on the export with no file.
 
 On the dashboards (Phase 3c, 2026-10-28) a lesson in parts is one lesson.
 The Teacher Dashboard shows one row per student on their furthest open

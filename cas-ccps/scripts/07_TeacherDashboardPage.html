@@ -2382,7 +2382,7 @@ function _ticCanvasPane() {
     '<li>Put both files in ' + (c.files ? '<b>' + esc(c.files.folderName) + '</b>' : 'your teacher folder in Drive') + ', then press <b>Find files</b>.</li>' +
     '<li>Pick the CAS assignment and the gradebook column to fill, and press <b>Run the check</b>.</li>' +
     '<li>Read the report. Then, in Canvas Grades, choose <b>Import</b> and upload the upload file.</li>' +
-    '<li>Delete the ZIP from Drive: it holds students’ work and names.</li></ol>' +
+    '<li>Delete the ZIP from Drive and from your computer’s Downloads folder: it holds students’ work and names.</li></ol>' +
     '<div class="tic-actions"><button type="button" class="tic-btn" data-tic="c-find"' + (c.busy ? ' disabled' : '') + '>' + (c.busy === "find" ? 'Looking…' : 'Find files') + '</button></div>';
   if (c.files) {
     const opt = function (list, chosen) {
@@ -2420,16 +2420,16 @@ function _ticCanvasPane() {
 }
 
 function _ticCanvasResult(r) {
-  const LABELS = { VALID: "Valid code", NO_CODE: "No code", OTHER_STUDENTS_CODE: "Someone else’s code", WRONG_ASSIGNMENT: "Their code, for another assignment",
-    INVALID_CODE: "Code doesn’t check out", NOT_ON_ROSTER: "Not on the gradebook export", NOT_TEXT_ENTRY: "Not a text entry", UNREADABLE: "Couldn’t read the file" };
+  const LABELS = r.labels || {}; // 74's TCC_LABELS, sent with the result
   let h = '<h3 class="tic-h3">Result: ' + esc(r.assignmentId) + ', ' + escNum(r.files) + ' file' + (r.files === 1 ? '' : 's') + '</h3>' +
     '<table class="tic-table"><caption class="tic-sr">Submissions by result</caption><thead><tr><th scope="col">Result</th><th scope="col">Submissions</th></tr></thead><tbody>' +
-    Object.keys(LABELS).map(function (k) { return '<tr><td>' + LABELS[k] + '</td><td>' + escNum(r.counts[k]) + '</td></tr>'; }).join('') + '</tbody></table>';
+    Object.keys(LABELS).map(function (k) { return '<tr><td>' + esc(LABELS[k]) + '</td><td>' + escNum(r.counts[k]) + '</td></tr>'; }).join('') +
+    (r.noFile === null || r.noFile === undefined ? '' : '<tr><td>On the export, no file</td><td>' + escNum(r.noFile) + '</td></tr>') + '</tbody></table>';
   (r.warnings || []).forEach(function (w) { h += '<p class="tic-note">' + esc(w) + '</p>'; });
   h += '<div class="tic-links"><a href="' + esc(r.reportUrl) + '" target="_blank" rel="noopener">Open the report ↗</a>' +
     '<a href="' + esc(r.uploadUrl) + '" target="_blank" rel="noopener">Open the upload file ↗</a></div>' +
     '<p class="tic-muted">The upload file (' + esc(r.uploadName) + ', in ' + esc(r.folderName) + ') fills only “' + esc(r.column) + '”: ' + escNum(r.points) + ' points for each valid code, and a blank cell for everyone else. Canvas leaves a grade as it is when the cell is blank, so the file only adds completion for valid codes. Upload it in Canvas Grades with Import.</p>' +
-    '<p class="tic-note">When you’re done, delete the ZIP from Drive: it holds students’ work and names.</p>';
+    '<p class="tic-note">When you’re done, delete the ZIP from Drive and from your computer’s Downloads folder: it holds students’ work and names.</p>';
   const rows = r.rows || [];
   if (rows.length) {
     h += '<table class="tic-table"><caption class="tic-sr">Each submission</caption><thead><tr><th scope="col">Student</th><th scope="col">Period</th><th scope="col">Result</th><th scope="col">Note</th></tr></thead><tbody>' +
