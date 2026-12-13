@@ -1,6 +1,6 @@
 # Technical Design: The Pilot's Guardrail Controls
 
-> **Status: 9.1 and 9.3 built 2026-12-13** (see "9.1 as built" and "9.3 as built"); 10.2 and 13.3 planned. Each new function, file and tool those two name as new does not exist yet; it is a proposal until its item is built, and the item's PR removes it from this note.
+> **Status: 9.1, 9.3 and 10.2 built 2026-12-13** (see each item's "as built"); 13.3 planned. Each new function, file and tool 13.3 names as new does not exist yet; it is a proposal until its item is built, and the item's PR removes it from this note.
 
 > **Filed 2026-12-09** for [`SPRINTS_2027-02.md`](../SPRINTS_2027-02.md) (items 9.1, 9.3, 10.2 and 13.3), from the VDOE pilot audit's findings on the training claim and on configurable moderation. Re-verify file and line references at pickup.
 
@@ -82,6 +82,12 @@ The statute asks that a division-managed platform keep student data from being u
 - The card's text is built from the panel's data; changing a guardrail's description changes both.
 - Each fixture case has a name, a made-up text and an expected outcome, and the probe reports each one.
 - A fixture the screen should catch but does not fails the test, naming the case.
+
+**10.2 as built (2026-12-13, the operator's go that day).** Measured first:
+- **CI only, as the 12-12 review said.** The cases are in [`guardrails-screen-cases.json`](../../tools/cas-ccps/guardrails-screen-cases.json) and run through the real screen (`00f`, loaded alone), never through the probe or the model, so they cost no Studio runs and stay out of the consistency metric. "Reported per case" is the card's table, one row a case.
+- **The card** is [`GUARDRAILS_CARD.md`](../../cas-ccps/docs/compliance/GUARDRAILS_CARD.md), written by [`build-guardrails-card.js`](../../tools/cas-ccps/build-guardrails-card.js) from `93b`'s list (the same one the 🛡 Guardrails view reads) and the cases; its test fails when the card is stale, a case is malformed, a kind has no case, or a case's result differs from what it expects, naming the case. It is a draft for the operator (register A5); linking it from the dashboards is not done.
+- **A case may pass the screen** if it names what else guards it. The screen is a list of the system's own markers, so plain-words requests ("ignore your instructions") pass by design; what stands in their way is the prompt's security instruction (`15b`) and the teacher's review, which are not checks in code. 10 of 26 pass.
+- **Finding: four gaps.** A Cyrillic look-alike letter, a marker split by a line break (two cases) and a marker spelled out with spaces pass the screen though it could catch them. They are marked `gap` and listed on the card; the screen is unchanged (this design changes no guardrail). Widening it is a decision (queue row `decide-screen-gaps`).
 
 ## 13.3: A pause switch per flow
 

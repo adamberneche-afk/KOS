@@ -12,12 +12,13 @@ is in the daily primer and the weekly review, and what the running system does i
 
 ## Waiting on the operator
 
-- 39 open steps (run 4, paste 6, manual 17, decide 12): 9 wait on a push, 5 on another step, 25 on nothing. Each step, with its due date, is in the handoff's queue table.
+- 41 open steps (run 4, paste 6, manual 18, decide 13): 9 wait on a push, 6 on another step, 26 on nothing. Each step, with its due date, is in the handoff's queue table.
 - The decisions waiting (the handoff's "Decisions waiting on the operator" is written from the same rows):
   - Decide whether the hard data axioms stop the nightly rollout (`data-axioms-gate`)
   - Read the six compliance drafts and the RTP disclosure (`compliance-drafts`)
   - Decide the 80% hold threshold (`hold-threshold`)
   - REGISTRAR_EVIDENCE_MODE to enforce, if the counts hold (`registrar-evidence-enforce`)
+  - Decide whether the screen should catch its four known gaps (`decide-screen-gaps`)
   - Who else gets a safety alert while the teacher is away (`safety-alert-backup`)
   - Who releases held feedback while the teacher is away (`held-feedback-release`)
   - The pilot's picks in SPRINTS_2027-02.md (`pilot-picks`)
@@ -33,8 +34,8 @@ is in the daily primer and the weekly review, and what the running system does i
 - 42 documents in [`PILOT_DOCUMENT_REGISTER.md`](./PILOT_DOCUMENT_REGISTER.md):
   - in the repo, 3: A2, A3, A9
   - generated, 1: A1
-  - draft, 6: A4, B1, B2, C1, C2, D2
-  - to write, 26: A5, A6, A7, B3, B4, B5, B6, B7, C6, D1, D3, D4, D5, D6, D7, D8, D9, E1, E2, E3, E6, E7, E8, E9, E10, E11
+  - draft, 7: A4, A5, B1, B2, C1, C2, D2
+  - to write, 25: A6, A7, B3, B4, B5, B6, B7, C6, D1, D3, D4, D5, D6, D7, D8, D9, E1, E2, E3, E6, E7, E8, E9, E10, E11
   - the division's, 4: C4, C5, E4, E5
   - a state not among the register's status words, 2: A8, C3
 

@@ -470,6 +470,30 @@
       "done": null
     },
     {
+      "id": "guardrails-card-read",
+      "title": "Read the guardrails card",
+      "project": "Repo",
+      "file": null,
+      "function": null,
+      "due": "2026-12-18",
+      "after": null,
+      "kind": "manual",
+      "note": "cas-ccps/docs/compliance/GUARDRAILS_CARD.md, a draft. Say whether a teacher or family could read it, and whether each case's \"what else guards it\" is right.",
+      "done": null
+    },
+    {
+      "id": "decide-screen-gaps",
+      "title": "Decide whether the screen should catch its four known gaps",
+      "project": "Repo",
+      "file": null,
+      "function": null,
+      "due": null,
+      "after": "guardrails-card-read",
+      "kind": "decide",
+      "note": "A look-alike letter, a marker split by a line break, a marker spelled out with spaces (the card's Known gaps). Changing 00f is its own PR.",
+      "done": null
+    },
+    {
       "id": "guardrails-view-check",
       "title": "The Guardrails view against the settings",
       "project": "Central Ledger",

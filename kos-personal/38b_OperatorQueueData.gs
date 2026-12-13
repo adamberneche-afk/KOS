@@ -282,6 +282,20 @@ const OPERATOR_QUEUE_ROWS = [
     "done": null
   },
   {
+    "id": "guardrails-card-read",
+    "title": "Read the guardrails card",
+    "function": null,
+    "due": "2026-12-18",
+    "done": null
+  },
+  {
+    "id": "decide-screen-gaps",
+    "title": "Decide whether the screen should catch its four known gaps",
+    "function": null,
+    "due": null,
+    "done": null
+  },
+  {
     "id": "guardrails-view-check",
     "title": "The Guardrails view against the settings",
     "function": "showGuardrails",
