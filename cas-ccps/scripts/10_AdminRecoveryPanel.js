@@ -785,8 +785,10 @@ function runSystemHealthCheck() {
 }
 
 // ---------------------------------------------------------------------------
-// resendStudentDocLink — looks up by Google ID or name, shows doc URL in alert
-// Since students have no email, writes the link into their doc's feedback zone
+// resendStudentDocLink — looks up by Google ID or name and shows the doc's
+// URL in an alert for the teacher to pass on (nothing is sent or written).
+// Of the student's rows, the newest ACTIVE one this school year (the lesson
+// they are most likely on); else their newest row of any kind, said so.
 // ---------------------------------------------------------------------------
 function resendStudentDocLink() {
   const ui  = SpreadsheetApp.getUi();
@@ -802,27 +804,37 @@ function resendStudentDocLink() {
   // external product review Finding 6.
   const ledgerSheet = ss.getSheetByName(cfg.tabs.ledger);
   const data = ledgerSheet.getRange(1, 1, Math.max(1, ledgerSheet.getLastRow()), LEDGER_COL_COUNT).getValues();
+  const pick = resendDocLinkRow_(data, term, _currentSchoolYear_());
+  if (!pick) { ui.alert("⚠️ No student found matching: " + term); return; }
 
+  const row = pick.row;
+  // A form part's copy (Phase 4a) is a form: its Ledger URL says so (00).
+  const docUrl = workFileUrl_(String(row[LEDGER.FILE_ID]).trim(), workFileTypeOfUrl_(row[LEDGER.ADMIN_FILE_URL]));
+  ui.alert(
+    "✅ Student Document Found",
+    "Student:  " + row[LEDGER.STUDENT_NAME] + "\n" +
+    "Document: " + docUrl + "\n" +
+    (pick.current ? "Their newest active lesson this school year" : "Their newest document (none is active this school year)") +
+    (pick.others ? "; " + pick.others + " other document(s) on file." : ".") + "\n\n" +
+    "Share this link with the student directly.",
+    ui.ButtonSet.OK
+  );
+}
+
+// The row to show: { row, current, others } or null. Rows match by Google ID
+// or name; the newest ACTIVE row of this school year wins, else the newest.
+function resendDocLinkRow_(data, term, year) {
+  const matches = [];
   for (let i = 1; i < data.length; i++) {
-    const rowGid  = String(data[i][1]).toLowerCase();
-    const rowName = String(data[i][4]).toLowerCase();
-    if (rowGid !== term && rowName !== term) continue;
-
-    const fileId  = String(data[i][3]).trim();
-    // A form part's copy (Phase 4a) is a form: its Ledger URL says so (00).
-    const docUrl  = workFileUrl_(fileId, workFileTypeOfUrl_(data[i][LEDGER.ADMIN_FILE_URL]));
-
-    ui.alert(
-      "✅ Student Document Found",
-      "Student:  " + data[i][4] + "\n" +
-      "Document: " + docUrl + "\n\n" +
-      "Share this link with the student directly.",
-      ui.ButtonSet.OK
-    );
-    return;
+    const r = data[i];
+    if (String(r[LEDGER.GOOGLE_ID]).toLowerCase() !== term && String(r[LEDGER.STUDENT_NAME]).toLowerCase() !== term) continue;
+    matches.push(r);
   }
-
-  ui.alert("⚠️ No student found matching: " + term);
+  if (!matches.length) return null;
+  const at = (r) => { const t = sheetTimestampMs_(r[LEDGER.TIMESTAMP]); return isNaN(t) ? 0 : t; };
+  const newest = (rows) => rows.reduce((a, b) => (at(b) >= at(a) ? b : a));
+  const active = matches.filter((r) => String(r[LEDGER.STATUS]).trim() === "ACTIVE" && _isCurrentSchoolYearRow_(r, year));
+  return { row: newest(active.length ? active : matches), current: active.length > 0, others: matches.length - 1 };
 }
 
 // ---------------------------------------------------------------------------

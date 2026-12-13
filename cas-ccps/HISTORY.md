@@ -3646,3 +3646,21 @@ its page, line for line, since both are at their size budgets).
 Re-enrolling deletes the row. The ENROLL row now counts the course's
 students missing from the newest export, the cue to unenroll; it used to
 count every course's, and only in the execution log.
+
+## The student-accounts audit's wording and docs (2026-12-13)
+
+The 7.7 student-accounts audit's defects 7 to 13, on the operator's word
+the same day. Re-Send Student Document Link shows the newest ACTIVE
+lesson this school year, not the first matching row (usually the oldest),
+and its header no longer claims it writes into the doc. The Student
+Dashboard counts only rows the student can see when it decides between
+"nothing this marking period" and "nothing yet", so a student whose only
+doc is made ahead isn't told their earlier work moved; the "nothing yet"
+text says a first lesson appears the night before it starts. The no-template
+email and the README name the Master Student Template's scripts as 00, 01
+and 45. The setup guide's step 9 names `ROSTER_CONFIG_ID`'s `_CONFIG` row
+and the late-joiner and unenroll menus; step 10 says the test account must
+be a seven-digit ID at the student domain, really enrolled in Canvas. The
+runbook gains "Students joining and leaving" and "The end of the school
+year", which clears `PeriodOverride` and the new `Unenrolled` tab; the
+data map lists `Unenrolled`. Defect 8 had gone with #753.

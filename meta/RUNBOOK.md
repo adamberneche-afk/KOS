@@ -315,6 +315,28 @@ be sent. A break inside the absence pauses the school-day jobs.
 held feedback; CHECK_FAILED turn-ins and "Turned in" work; family mail on
 WAITING ON YOU; unit drafts marked ABANDONED; SCR suggestions.
 
+## Students joining and leaving
+
+- **A student joins after a lesson went out:** ⚙️ Admin Controls › Enroll
+  a Student in an Earlier Lesson (52): the lesson's key, the account or
+  student ID, a preview, then Enroll now. A lesson in parts by its own key.
+  New lessons reach them through the nightly rollout once they are in the
+  newest Canvas export.
+- **A student leaves a course:** ⚙️ Admin Controls › Unenroll a Student from
+  a Course (52). Their records stay; the rollout, part unlocks and warm-ups
+  leave them out. The RolloutLog's ENROLL row says how many of a course's
+  students are no longer in Canvas. Re-Enroll undoes it.
+- **A doc that couldn't be shared:** its Ledger row's Notes says so and the
+  nightly rollout retries it (a PROBLEM row while it fails).
+
+## The end of the school year
+
+- Archive the year (⚙️ Admin Controls › Archive a Completed School Year).
+- Clear the `PeriodOverride` and `Unenrolled` tabs (keep their header
+  rows): both hold student accounts, have no date column the retention
+  schedule reads (57), and are good for one school year. Nothing clears
+  them automatically.
+
 ## Every trigger in the code
 
 <!-- runbook:triggers begin (node tools/runbook/build.js) -->

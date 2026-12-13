@@ -303,7 +303,19 @@ marks or removes those rows yet.
 | **Written by** | `seedPeriodOverrides()` (52), from the Ledger's own Period column; the teacher, for a student who joins later. |
 | **Read by** | 52 (`enrollCanvasRoster_`, which the rollout in 58 also runs, and `applyPeriodRelabel()`). |
 | **Visible to** | Whoever can open the Central Ledger: the same people as the Ledger. The execution log shows counts per period, never accounts. |
-| **Retention** | No date column, so not in the retention schedule (57). It holds the same fact as the Ledger's Period column and is good for one school year: clear it when the year ends. |
+| **Retention** | No date column, so not in the retention schedule (57). It holds the same fact as the Ledger's Period column and is good for one school year: clear it when the year ends (`meta/RUNBOOK.md`, "The end of the school year"). |
+
+### Unenrolled (S52c)
+*Central Ledger tab*
+
+| | |
+|---|---|
+| **Fields** | StudentAccount (district email), Course (a course code, e.g. `8175`), UnenrolledAt, By (the teacher's address). No names, no grades. |
+| **Why collected** | A student who leaves a course keeps their records; this tab says the nightly rollout, enrollment, part unlocks and the warm-ups should leave them out of that course. |
+| **Written by** | The teacher, from ⚙️ Admin Controls › Unenroll a Student from a Course (52); Re-Enroll deletes the row. |
+| **Read by** | 52c (`unenrolledSet_`), for 52, 58, 68, 24 and the Teacher Dashboard's Unenrolled label (07). |
+| **Visible to** | Whoever can open the Central Ledger: the same people as the Ledger. The execution log and RolloutLog show counts, never accounts. |
+| **Retention** | Good for one school year, like PeriodOverride: clear it when the year ends (`meta/RUNBOOK.md`, "The end of the school year"). Not in the retention schedule (57). |
 
 ### StudentProfiles
 *Teacher-scoped, one row per student per teacher*

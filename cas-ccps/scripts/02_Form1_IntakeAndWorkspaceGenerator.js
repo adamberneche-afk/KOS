@@ -107,7 +107,7 @@ function onFormSubmit_Intake(e) {
       "REASON: The Master Student Template has not been configured.\n\n" +
       "The system administrator needs to:\n" +
       "  1. Create the Master Student Template Google Doc\n" +
-      "  2. Bind Scripts 00, 01, 09, and 17 to it\n" +
+      "  2. Bind Scripts 00, 01 and 45 to it\n" +
       "  3. Set MASTER_STUDENT_TEMPLATE_ID in the admin Script Properties\n\n" +
       "Until this is done, no student documents can be created.\n\n" +
       "Assignment Config ID: " + unitConfigId;
