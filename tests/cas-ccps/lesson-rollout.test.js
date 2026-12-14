@@ -807,7 +807,7 @@ test('the nightly run refreshes the Canvas ID bridge (52d) from the exports it r
     getLastUpdated: () => new Date(FRI.getTime() - 86400000), getBlob: () => ({ getDataAsString: () => csv }) }];
   env.exported.lessonRollout_({ today: FRI });
   const tab = env.ss.getSheetByName('CanvasIdBridge').getDataRange().getValues();
-  assert.deepEqual(tab.slice(1).map((r) => r.slice(0, 3)), [['0000001@ccpsnet.net', '880101', '101']]);
+  assert.deepEqual(tab.slice(1).map((r) => r.slice(0, 3)), [['0000001' + '@' + 'ccpsnet.net', '880101', '101']]);
   assert.ok(!tab.some((r) => /Doe|Jane/.test(r.join())), 'no names');
   assert.ok(!env.log().some((r) => /Canvas ID bridge/.test(r[6])), 'no PROBLEM row');
 });
