@@ -26,6 +26,90 @@
       "done": "2026-12-12"
     },
     {
+      "id": "push-12-14",
+      "title": "Push the Student Dashboard, the Teacher Dashboard and the Central Ledger (#784–#786)",
+      "project": "Repo",
+      "file": null,
+      "function": null,
+      "due": "2026-12-15",
+      "after": null,
+      "kind": "manual",
+      "note": "node run.js --latest. The 12-14 push was at #783 (afterPush's commit); #784 is the Student Dashboard's load fix (the talk card), #785 Check Canvas with a dropped ZIP, #786 the Canvas ID bridge (a new file in the Ledger and the Teacher Dashboard).",
+      "done": null
+    },
+    {
+      "id": "canvas-id-bridge-refresh",
+      "title": "Fill the Canvas ID bridge once",
+      "project": "Central Ledger",
+      "file": "52_CanvasRosterImport",
+      "function": "refreshCanvasIdBridge",
+      "due": "2026-12-15",
+      "after": "push-12-14",
+      "kind": "run",
+      "note": "Its log line says how many exports it read and students it added. The nightly rollout keeps it up to date after this.",
+      "done": null
+    },
+    {
+      "id": "check-canvas-zip",
+      "title": "Check Canvas with the submissions ZIP alone",
+      "project": "Teacher Dashboard",
+      "file": null,
+      "function": null,
+      "due": "2026-12-16",
+      "after": "canvas-id-bridge-refresh",
+      "kind": "manual",
+      "note": "🎟 Turn-in codes › Check Canvas: drop a text-entry assignment's ZIP, pick the CAS assignment, Run. Say the counts and how many are Not matched to a student; drop that course's gradebook export once if any are.",
+      "done": null
+    },
+    {
+      "id": "notebooklm-teacher-guide",
+      "title": "Re-upload the teacher guide to NotebookLM",
+      "project": "Drive",
+      "file": null,
+      "function": null,
+      "due": "2026-12-18",
+      "after": null,
+      "kind": "manual",
+      "note": "cas-ccps/docs/notebooklm-sources/TEACHER_REFERENCE_GUIDE.md changed with #785 and #786 (Check Canvas): replace the old source with it.",
+      "done": null
+    },
+    {
+      "id": "studio-flow-check",
+      "title": "Which Studio flow was turned back on",
+      "project": "Gemini",
+      "file": null,
+      "function": null,
+      "due": "2026-12-15",
+      "after": null,
+      "kind": "manual",
+      "note": "12-14's screenshot shows the turned-on flow writing Flow = 5 to WarmUpFlowReturn; Flow 5 is retired (11-01) and Flow 3 writes the warm-ups. Say which flow it is, and that Flow 3's flow is on.",
+      "done": null
+    },
+    {
+      "id": "flow2-studio-confirm",
+      "title": "Flow 2’s probe changed: check Studio, then confirm",
+      "project": "Central Ledger",
+      "file": "39b_Flow2Provenance",
+      "function": "confirmStudioConfig",
+      "due": "2026-12-16",
+      "after": null,
+      "kind": "run",
+      "note": "afterPush() 12-14 warned: Flow 2's daily probe changed shape with no change of ours (model reported: Gemini). Check Studio's Ask Gemini step for Flow 2; if nothing changed, confirmStudioConfig(); if it did, recordStudioChange({...}).",
+      "done": null
+    },
+    {
+      "id": "warmup-timing-recheck",
+      "title": "Flow 3’s timing after a school day with its flow back on",
+      "project": "Central Ledger",
+      "file": "41f_WarmUpTiming",
+      "function": "reportWarmUpTiming",
+      "due": "2026-12-16",
+      "after": "studio-flow-check",
+      "kind": "paste",
+      "note": "12-14: 301 sent, 0 answered, and 0 Studio Flow 3 rows in 14 days, though the tab showed Flow 3 rows harvested that morning: paste the report, and the Timestamp, Flow and QueueID of the newest Flow 3 row, so Claude Code can tell a report bug from Studio.",
+      "done": null
+    },
+    {
       "id": "safety-alert-fixture",
       "title": "Test the safety alert: a KOS TEST push and a TEST email",
       "project": "Family Mail Sentinel",
@@ -34,7 +118,7 @@
       "due": "2026-12-14",
       "after": "push",
       "kind": "run",
-      "note": "familyAlertStatus() shows both sends. 12-12: the email arrives; the push reaches the phone once ntfy is allowed in the Focus, but ntfy.sh often refuses it (Google's shared daily quota). Open until the phone channel is decided (ntfy-token).",
+      "note": "familyAlertStatus() shows both sends. 12-12: the email arrives; the push reaches the phone once ntfy is allowed in the Focus, but ntfy.sh often refuses it (Google's shared daily quota). Open until the phone channel is decided (ntfy-token). 12-14 again: the email was sent; the push got 429 with the token set.",
       "done": null
     },
     {
@@ -200,9 +284,9 @@
       "file": null,
       "function": null,
       "due": "2026-12-16",
-      "after": "push",
+      "after": "push-12-14",
       "kind": "manual",
-      "note": "A test student's work back Revise twice: Talk to my teacher, a reason, Send. It shows on the Teacher Dashboard's Talk to list; mark it Talked. Say whether the student's card then says you talked, and whether the wording is clear.",
+      "note": "A test student's work back Revise twice: Talk to my teacher, a reason, Send. It shows on the Teacher Dashboard's Talk to list; mark it Talked. Say whether the student's card then says you talked, and whether the wording is clear. Needs #784 live: the Student Dashboard didn't load after the 12-14 push.",
       "done": null
     },
     {
@@ -283,10 +367,10 @@
       "project": "kos-personal",
       "file": "33_ReasonCodes",
       "function": "reportBounceReasons",
-      "due": "2026-12-18",
+      "due": "2026-12-21",
       "after": null,
       "kind": "run",
-      "note": "REGISTRAR_EVIDENCE_MODE stays on report until registrar-evidence-enforce.",
+      "note": "12-14: none in the last 7 days. REGISTRAR_EVIDENCE_MODE stays on report until registrar-evidence-enforce.",
       "done": null
     },
     {
@@ -538,7 +622,7 @@
       "due": "2026-12-18",
       "after": "push",
       "kind": "manual",
-      "note": "After the push: a _CONFIG row FLOW_6_PAUSED = all (the turn-in check, the smallest). Check that the morning notice and the Teacher Dashboard say paused, and that a turn-in answer waits. Clear the row; the answer is checked within a few minutes.",
+      "note": "After the push: a _CONFIG row FLOW_6_PAUSED = all (the turn-in check, the smallest). Check that the morning notice and the Teacher Dashboard say paused, and that a turn-in answer waits. Clear the row; the answer is checked within a few minutes. 12-14: _CONFIG has a row FLOW_6_PAUSED = FALSE, which doesn't pause (only all does); set it to all for this check, then delete the row.",
       "done": null
     },
     {
@@ -550,8 +634,8 @@
       "due": "2026-12-16",
       "after": "push",
       "kind": "manual",
-      "note": "Admin Controls › 🛡 Guardrails. Compare three settings with what they are: the hold's agreement with CONSISTENCY_MIN_AGREEMENT in Project Settings (or 0.8, not set), and two code settings with the repo. Say whether a teacher could read each description.",
-      "done": null
+      "note": "Admin Controls › 🛡 Guardrails. Compare three settings with what they are: the hold's agreement with CONSISTENCY_MIN_AGREEMENT in Project Settings (or 0.8, not set), and two code settings with the repo. Say whether a teacher could read each description. 12-14: pasted; the hold reads 0.8, not set, as Project Settings has it.",
+      "done": "2026-12-14"
     },
     {
       "id": "safety-alert-backup",
