@@ -131,6 +131,7 @@ test('the teacher\'s list, oldest first; Talked with an outcome; the card then s
   assert.deepEqual(list.open.map((q) => [q.studentEmail, q.attempt, q.reason, q.period, q.usedThisTerm]),
     [[BEN, 2, "I don't understand it", '2', 1], [AMY, 2, "I think it's wrong", '2', 1]]);
   assert.equal(list.open[1].workUrl, 'https://docs.google.com/document/d/fileA/edit');
+  assert.equal(list.open[1].workType, 'doc', 'the button names what it opens');
   assert.equal(list.cap, exported.TALK_PER_TERM);
   const amy = list.open[1].id;
   assert.equal(plain(exported.markTalked(amy, 'APPROVE')).success, false, 'only the three outcomes');
@@ -199,7 +200,7 @@ test('both pages place it, and the morning check carries the line', () => {
 // Dashboard UX audit #3 and #13: the teacher's talk list reloads on ↻ Refresh
 // and on a timer, says when a load fails, and keeps the "Marked" message
 // after the last student goes.
-function talkPanel() {
+function talkPanel(safeDocUrl = () => '') {
   const src = fs.readFileSync(S('91e_TalkListPanel.html'), 'utf8');
   const js = src.slice(src.indexOf('<script>') + 8, src.lastIndexOf('</script>'));
   const els = {};
@@ -214,7 +215,8 @@ function talkPanel() {
   const document = { hidden: false, getElementById: (id) => els[id] || null, createElement: () => ({ style: {}, setAttribute() {} }),
     addEventListener: (t, f) => { (listeners[t] = listeners[t] || []).push(f); } };
   const ctx = { document, google: { script: { get run() { return run({}); } } }, setInterval: (f, ms) => timers.push({ f, ms }),
-    esc: (s) => String(s), escNum: (n) => String(n), jsAttr: (s) => String(s), safeDocUrl: () => '' };
+    esc: (s) => String(s), escNum: (n) => String(n), jsAttr: (s) => String(s), safeDocUrl,
+    workTypeShort: (t) => (['form', 'slides', 'sheet'].includes(t) ? t : '') };
   vm.createContext(ctx);
   vm.runInContext(js, ctx);
   const click = (id) => (listeners.click || []).forEach((f) => f({ target: { closest: (sel) => (sel === '#' + id ? {} : null) } }));
@@ -273,4 +275,24 @@ test('marking the last student keeps the panel for its "Marked" message until th
   p.click('refresh-btn');
   p.last('getTalkList').ok({ success: true, open: [], cap: 3, outcomes: [] });
   assert.equal(p.els['talk-list'].hidden, true, 'read, and gone on the next load');
+});
+
+// The operator, 12-14: a button on each student in the list that opens the
+// work they asked about, in a new tab, labeled as the class list labels it.
+test('each student on the talk list has a button that opens their work', () => {
+  const real = (u) => (/^https:\/\/(docs|drive)\.google\.com\//.test(String(u || '')) ? String(u) : '');
+  const p = talkPanel(real);
+  const q = (over) => Object.assign({}, ONE.open[0], over);
+  p.last('getTalkList').ok(Object.assign({}, ONE, { open: [
+    q({ workUrl: 'https://docs.google.com/document/d/fileA/edit', workType: 'doc' }),
+    q({ id: 'TR-2', name: 'Student B', workUrl: 'https://docs.google.com/presentation/d/fileB/edit', workType: 'slides' }),
+    q({ id: 'TR-3', name: 'Student C', workUrl: 'javascript:alert(1)', workType: 'doc' }),
+    q({ id: 'TR-4', name: 'Student D', workUrl: '' })] }));
+  const items = p.els['talk-list'].innerHTML.split('<li>').slice(1);
+  assert.match(items[0], /<a class="doc-link" href="https:\/\/docs\.google\.com\/document\/d\/fileA\/edit" target="_blank" rel="noopener" aria-label="Open Student A's document \(new tab\)"[^>]*>Open document ↗<\/a>/);
+  assert.ok(items[0].indexOf('Open document') < items[0].indexOf('Lesson A'), 'beside the name, before the details');
+  assert.match(items[1], /href="https:\/\/docs\.google\.com\/presentation\/d\/fileB\/edit"[^>]*>Open slides ↗<\/a>/);
+  assert.doesNotMatch(items[2], /<a /, 'a link that is not Google Drive is not shown');
+  assert.doesNotMatch(items[3], /<a /, 'no work file, no button');
+  assert.doesNotMatch(p.els['talk-list'].innerHTML, /their work/, 'the old inline link is gone');
 });

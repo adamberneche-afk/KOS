@@ -3915,3 +3915,15 @@ are the dashboards' neutrals (about 110 uses across both pages), which the
 brand pass of 2026-12-05 kept on purpose, and the status filter bar matches
 the roster filters beside it. Moving the neutrals to theme tokens is its own
 pass, not part of this fix.
+
+## An Open button on the talk list (2026-12-14)
+
+Asked by the operator. Each student on the Teacher Dashboard's talk list
+now has an "Open document ↗" button beside their name, so the teacher can
+open the work the student asked about before the conversation. The label
+matches the class list's row (Open slides, form or sheet for those kinds of
+work), and the button is 44px tall on a phone like the dashboard's other
+controls. It replaces a small "their work" link that sat in the middle of
+the line. `getTalkList` (91d) now also returns each request's work type. A
+link that isn't Google Drive, or a request with no work file, shows no
+button.
