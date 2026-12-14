@@ -1,147 +1,118 @@
 <!-- Generated from ../USER_EXPERIENCE_REFERENCE.html by tools/cas-ccps/build-guide-notebook-sources.js. Edit the HTML guide, then re-run it. -->
 
-**Note, 2026-10-23: the Admin, Teacher and Student Experience sections, Document Anatomy and Folder Structure below describe the original Module 1 design.** The Full Pipeline at the end is current. What students and teachers do now:
-
-- **Students** open their document from the Student Dashboard (📚 My Assignments), write under the grey line, press *Submit for Feedback* on the dashboard (the district turns Apps Script off for student accounts, so the doc’s 📊 Feedback menu never appears for them), read the feedback as a comment on the document, answer warm-ups in the dashboard’s text box, and turn in on Canvas. Since 2026-11-09 the Canvas assignment takes a turn-in code for every lesson in both courses: once feedback is ready, the card asks one question built from that feedback, the answer is checked, and the card shows a code to copy and paste into the Canvas assignment’s text entry (the Canvas instructions say whether to paste a code or the document’s link). There is no Turn-In Form (retired 2026-10-10) and no one-time authorization. See `STUDENT_QUICK_START.html`.
-- **Teachers** work from the Teacher Dashboard: course, period and student filters and one student’s page (their parent report, Student Context by week and competencies done), lesson start dates and lesson drafts in 📅 Lessons, each feature on or off per course in ⚙ Settings, competency ratings in 🎓 Competency ratings, the ❓ Terms list. They do not upload rubrics or register students one at a time: the nightly lesson rollout (`58_LessonRollout.js`, about 9 p.m.) enrolls students from the Canvas roster and makes and shares each lesson’s documents. Grading is in Canvas. See `TEACHER_REFERENCE_GUIDE.html`.
-- **The student document** now has its who-and-what, the “Your dashboard” link and a “Feedback:” status line in the page header; then the title, the assignment in small text, a page break, a “Your response” heading at the top of the next page, the grey response line, the writing space and the CONFIG_ID line (`stampDocument_` in `02_Form1_IntakeAndWorkspaceGenerator.js`). With feedback as comments it has no feedback zone.
-- **Admins** deploy with `tools/clasp-sync/run.js` and follow `cas-ccps/DEPLOYMENT_HANDOFF.md`; `cas-ccps/docs/SETUP_GUIDE.md` is the install guide. The morning check is the CAS signal’s LAST NIGHT section and the daily email (`34c_OvernightHealth.js`).
-
-Classroom Agency System · Module 1
+Classroom Agency System
 
 # User Experience & Reference Guide
 
 Notebook source: USER_EXPERIENCE_REFERENCE.
 
-The role-by-role walkthroughs and structural reference material for Module 1 — extracted from an earlier deployment guide during the CAS/KOS reconciliation pass, and added as a fifth endorsed document alongside the deployment walkthrough (since archived), SYSTEM_ARCHITECTURE.html, STUDIO_FLOW_REFERENCE.html, and REGISTRY_SHEET_SETUP.md.
+Each role’s path through the system on one page, and the pipeline behind it. The step-by-step guides are `12_TeacherQuickStartGuide.html`, `TEACHER_REFERENCE_GUIDE.html` and `STUDENT_QUICK_START.html`; this page shows how the pieces fit, not every button.
 
-> **Provenance note:** this content originally lived in `DEPLOYMENT_AND_UX_GUIDE.html` alongside a deployment walkthrough that had drifted out of date and internally self-contradicted on which script is the live setup wizard. That deployment content has been marked superseded in the original file (archived, not deleted); the four sections below were confirmed unique — absent from every other doc in this set — and consistent with the rest of this repo, so they were kept and promoted here. For deployment, see `tools/clasp-sync/run.js` and `cas-ccps/DEPLOYMENT_HANDOFF.md` (`cas-ccps/docs/SETUP_GUIDE.md` is the install guide).
+> **Where each kind of work happens:** students write in their own Google document and do everything else on the Student Dashboard; teachers work from the Teacher Dashboard and grade in Canvas; the AI’s work runs in Workspace Studio flows the Central Ledger feeds. Each AI flow can be paused, and the AI’s feedback is held for the teacher while its grading isn’t consistent.
 
-## The Admin Experience (original Module 1 design)
-
-🔧
-
-### System Administrator
-
-Sets up once. Distributes teacher manuals. Monitors and recovers via the Admin Controls menu.
-
-#### One-time central setup ~2 hours
-
-Creates central spreadsheet, folders, deploys all shared scripts, configures two Studio Flows, deploys both web apps, creates master Teacher Manual with six Script Properties pre-set. Done once for the whole school.
-
-#### Per-teacher onboarding ~5 minutes per teacher
-
-Makes a copy of the master Teacher Manual, shares it with the teacher. After the teacher runs the setup wizard, the admin opens the teacher's two response sheets and sets Scripts 05 and 08 with their triggers. That's the full per-teacher admin workload.
-
-#### Ongoing monitoring On demand
-
-The ⚙️ Admin Controls menu in the central spreadsheet provides a System Health Check showing pipeline status, stuck rows, error counts, and flagged students in one alert. Twelve recovery operations are available without touching any script.
-
-## The Teacher Experience (original Module 1 design)
+## The Teacher Experience
 
 👩‍🏫
 
-### Instructor
+### Teacher
 
-Opens manual, runs wizard once, then uses the manual's menu for everything. No spreadsheets, no scripts, no technical knowledge needed.
+Works from the Teacher Dashboard. Sets lesson dates, reads what needs a person, and grades in Canvas. Students are enrolled and their documents made and shared without them.
 
-#### First open — run the setup wizard ~2 minutes
+#### Set lesson start dates 📅 Lessons
 
-Opens their Teacher Manual, sees the ⚙️ Assignment System menu, clicks "Run First-Time Setup". Answers three prompts (name, email, subject). Everything is created automatically. The manual updates itself with a setup summary page containing all personal links.
+A lesson runs from its start date until the next one starts. **Hold** keeps the nightly rollout from making or sharing a lesson’s documents (“Held: no student docs”) until the teacher presses Release. Lesson drafts are written in the same panel; features are switched on or off per course in ⚙ Settings.
 
-#### Creating an assignment ~5 minutes
+#### Students and documents, overnight Automatic
 
-Uses the menu → "Create New Assignment" to open their Rubric Upload Form. Pastes their evaluation rubric text and the Google Doc link of their student-facing prompt template. Submits.
+The nightly rollout (`58_LessonRollout.js`, about 9 p.m.) enrolls the Canvas roster, makes each student’s document and shares it the night before the lesson. No one registers students or uploads rubrics one at a time.
 
-#### Studio extracts the rubric automatically Studio Flow 1
+#### The morning check Each day
 
-Workspace Studio reads the rubric, calls Gemini natively, extracts the structured config (unit name, persona, four milestones, passing standard), and writes a DRAFT row to the teacher's Teacher Matrix. Script 08 detects the DRAFT and emails the teacher a pre-filled review form.
+The summary cards (Passed, Checked, not passing yet, Not checked yet, Needs attention) filter the class list; Needs attention comes first. On school days a notice at 6:15 names what waits on the teacher, in counts.
 
-#### Review and confirm extraction ~2 minutes
+#### Who is waiting Live
 
-Teacher receives an email with what the system extracted. Clicks the link — a form pre-filled with every extracted field. Edits anything wrong, clicks Submit. Assignment goes LIVE instantly.
+The waiting strip under the header lists the teacher’s own students who have waited more than 10 minutes for a check, longest first, with **Give a code** for a turn-in answer that isn’t being checked. A light for each checker turns red only when the oldest work and the silence are both 10 minutes old, and a paused flow shows as “Paused on purpose”. It says when it last checked, and says so when it couldn’t.
 
-#### Enrolling students Per class
+#### Students who asked to talk In person
 
-Enrolls the whole class from Canvas gradebook exports with `52_CanvasRosterImport.js` (see `docs/features/canvas-roster-import.md`). Script 02 makes each student's document and folder automatically, and the nightly rollout shares it into the student's Drive the night before the lesson. A student who joins late gets their lessons from Admin Controls › Enroll a Student in an Earlier Lesson.
+A student whose work has come back Revise twice can ask to talk about that feedback: a sign-up, not a message, one open at a time, three per marking period. “Students to talk to” lists them, each with a button that opens the work they asked about; after the conversation the teacher marks it **Talked** with an outcome. Nothing changes a score or the feedback.
 
-#### Monitoring progress Live
+#### Held feedback When it happens
 
-Opens the Teacher Dashboard from the menu. Sees every student's status grouped by unit — color-coded rows, evaluation timestamps, direct document links. Flagged submissions surface at the top.
+While re-grades of the same work disagree, new AI feedback waits for the teacher instead of posting. The student’s row says “Feedback held for you”; its panel shows the feedback as it came back, and **Release** posts it at the Ledger’s next harvest. The system never releases it on its own, and a held result the student has since replaced is never posted over the newer work.
 
-#### Receiving verified submissions Automatic
+#### Turn-in codes and grading Each week
 
-Email notification for every submission that passes all three checks. Contains student name, block, period, class, and a direct document link. Ready to grade — no manual verification needed.
+Each student’s code is checked from a Canvas submissions download in 🎟 Turn-in codes; a code can be given by hand, with a reason. Grading is in Canvas. Competency ratings are confirmed in 🎓 Competency ratings: the AI suggests, the teacher decides.
 
-## The Student Experience (original Module 1 design)
+## The Student Experience
 
 🎒
 
 ### Student
 
-No email. No setup. No account creation. Works entirely inside their Google Doc and a bookmarked dashboard URL.
+Opens everything from the Student Dashboard (📚 My Assignments). The district turns Apps Script off for student accounts, so the document has no menu for them: every button is on the dashboard.
 
-#### Document appears in their Drive Automatic
+#### Open and write Each lesson
 
-When the teacher registers them, Script 02 creates their document inside a shared class folder named **[Block] - [Class] - [Teacher]** — e.g. *2O - AP Biology - Ms. Carter*. The document appears in their Shared With Me. One right-click to add it to My Drive under **Assignments → 2O - AP Biology - Ms. Carter**.
+Opens the document from its card, writes under the grey line, and presses **Submit for Feedback** on the dashboard.
 
-#### One-time authorization First use only
+#### Wait for feedback Flow 2
 
-The first time they click the 📊 AI Evaluation Panel menu, Google shows a one-time authorization dialog. Click Allow. Never shown again. This is the only technical moment in the student's entire experience.
+The card shows each stage (Submitted, In line, Being checked) and checks for news by itself while the page is open. Feedback arrives as a comment on the document. While feedback is paused the card says “AI feedback is paused; your teacher will look at your work.”, and while it is held, that the teacher may be reviewing it.
 
-#### Reading and writing the assignment Student
+#### Revise, or ask to talk If it says Revise
 
-The document opens with a feedback zone at the top (initially showing "No feedback yet"), then the teacher's assignment prompt, then a clear divider: *── YOUR RESPONSE BEGINS HERE ──*. Student writes below it. The CONFIG_ID tracking token is at the bottom, out of the way.
+Revises and submits again. After a second Revise on the same work, the card offers **Talk with my teacher about this**.
 
-#### Requesting feedback Student
+#### Turn it in Canvas
 
-Clicks **📊 AI Evaluation Panel → Run Assignment Check**. Confirmation dialog tells them feedback arrives in 1–3 minutes.
+The Canvas assignment takes a turn-in code for every lesson in both courses. Once feedback is ready, the card asks one question built from that feedback, the answer is checked, and the card shows a code to copy and paste into the Canvas assignment’s text entry (the Canvas instructions say whether to paste a code or the document’s link).
 
-#### Feedback appears at the top of the document Studio Flow 2
+#### Warm-ups and the record Each day
 
-The evaluation report is prepended into the feedback zone — above the assignment prompt, immediately visible on open. Each report shows: result status, milestone-by-milestone breakdown, required revisions list, and a plain-language **WHAT TO DO NEXT** block. No system codes. No jargon. The most recent feedback is always first.
+Answers the day’s warm-up in the dashboard’s text box. The record tabs show competencies with the teacher’s confirmed rating, past warm-ups and the student’s own context doc.
 
-#### Revising and re-checking Student
+## The Admin Experience
 
-Revises in the response zone, runs another check. No limit on evaluations. Each one adds a new block at the top. Full feedback history preserved in the document. The status menu item shows current standing without scrolling.
+🔧
 
-#### Submitting Student
+### Operator
 
-Once the top of the document shows ✅ passing, opens the Turn-In Form (link shared by teacher), types their Google account identifier, pastes the document URL, submits. If validation fails for any reason, a plain-language notice is written directly into their document's feedback zone — they see it immediately on next open. No email needed at any point.
+Deploys, watches the overnight runs, and pauses a flow when it needs to stop.
 
-#### Student Dashboard Any time
+#### Deploy Each change
 
-Bookmarked URL shows all assignments across all teachers, grouped by block and class. Each card shows status, last feedback time, and a direct document link. Submitted assignments show confirmation in green.
+Pushes with `tools/clasp-sync/run.js` and follows `cas-ccps/DEPLOYMENT_HANDOFF.md`; `cas-ccps/docs/SETUP_GUIDE.md` is the install guide.
 
-## Document Anatomy (original Module 1 design)
+#### The morning check Each day
 
-Four zones. Created once by Script 02. Maintained throughout the assignment lifecycle.
+The CAS signal’s LAST NIGHT section and the daily email (`34c_OvernightHealth.js`) say what ran overnight and what needs a person.
 
-**Zone 1 — Feedback Header Written by Studio Flow 2 Read by student**
+#### Pause a flow When needed
 
-Evaluation reports prepend here — most recent always first. Starts with a placeholder. After first evaluation each block shows: result, milestone breakdown, required revisions, next-steps instructions, and a compliance stamp. Rejection notices from Form 2 also appear here. Maximum visibility on open.
+One switch per AI flow (`FLOW_2_PAUSED`, 3, 4 and 6): “all” pauses it, blank runs it. Nothing new is sent, nothing waiting fails or times out, and it all goes once the switch is cleared (`00k_FlowPause.js`). The morning lines and the waiting strip name a paused flow.
 
-**Zone 2 — Assignment Prompt Copied from teacher template Read by student**
+## The Student Document
 
-Exact copy of the teacher's uploaded prompt template document. Untouched after initial creation. Students read this — it is the assignment instructions. Studio Flow 2 does not read this zone; it reads only Zone 3.
+Made and stamped by `stampDocument_` in `02_Form1_IntakeAndWorkspaceGenerator.js`. From the top:
 
-**Zone 3 — Student Response Written by student Extracted for evaluation**
+#### Page header
 
-Begins at `── YOUR RESPONSE BEGINS HERE ──`. Everything between this line and the CONFIG_ID footer is the student's work. Scripts 01 and Studio Flow 2 extract from this zone exclusively by marker position.
+Who and what, the “Your dashboard” link, and a “Feedback:” status line.
 
-**Zone 4 — CONFIG_ID Footer Tamper-evident**
+#### Title and assignment
 
-Contains `[CONFIG_ID: VDOE-XXXXXX-YYYY]`. Placed below all student work. Scripts 01 and 04 scan for it here. If altered or missing, all validation fails. Students are instructed not to modify this section.
+The lesson’s title, then the assignment in small text, then a page break.
 
-## Folder Structure (original Module 1 design)
+#### Your response
 
-Admin Drive
+A “Your response” heading at the top of the next page, the grey response line, and the writing space below it.
 
-📁 Assignments/ 📁 Science/ 📁 Ms. Carter/ 📁 AP Biology — Teacher Matrix ← teacher's personal spreadsheet 📁 Period 3/ 📁 Emma Rodriguez/ 📄 Research Essay — Emma Rodriguez 📁 James Okafor/ 📄 Research Essay — James Okafor 📁 _Student Shared Folders/ 📁 2O - AP Biology - Ms. Carter/ ← older work only; no longer shared with the class 📄 Research Essay — Emma Rodriguez 📄 Research Essay — James Okafor
+#### CONFIG_ID line
 
-Student Drive (Emma's view)
-
-📁 My Drive/ 📁 Assignments/ ← added from Shared With Me with one right-click 📁 2O - AP Biology - Ms. Carter/ 📄 Research Essay — Emma Rodriguez 📁 3E - US History - Mr. Patel/ 📄 Primary Source Analysis — Emma Rodriguez
+Ties the document to its lesson. Feedback arrives as comments, so the document has no feedback zone.
 
 ## Full Pipeline
 
