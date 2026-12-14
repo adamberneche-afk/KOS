@@ -585,8 +585,7 @@ function _newsSay(text, cards) { // it clears on ✕, or when the student opens 
   t.textContent = text; _newsCards = text ? cards || [] : [];
   el.style.display = text ? "block" : "none";
 }
-// Typing in a box (a reflection, a warm-up, a turn-in answer): the page
-// doesn't move under the student.
+// Typing in a box (a reflection, a warm-up, a turn-in answer): the page doesn't move under the student.
 function _studentTyping() {
   const el = typeof document !== "undefined" ? document.activeElement : null;
   if (!el) return false;

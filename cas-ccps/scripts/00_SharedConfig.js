@@ -259,8 +259,7 @@ const SHARED_CONFIG_KEYS = [
   "SCHEDULE_DAYS",
   // Where Flow 2 feedback goes; read through feedbackAsCommentFor_().
   "FEEDBACK_AS_COMMENT",
-  // Warm-ups answered on the Student Dashboard; read through
-  // warmUpTextBoxFor_().
+  // Warm-ups answered on the Student Dashboard; read through warmUpTextBoxFor_().
   "WARMUP_TEXT_BOX",
   // The nightly lesson rollout's switch (58); read through pivotFlagFor_().
   // Missing until 2026-10-22, so a _CONFIG row was ignored though the docs

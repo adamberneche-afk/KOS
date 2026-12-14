@@ -416,8 +416,7 @@ function dashDemoFixture_(now) {
   const ratingOf = {};
   ratings.forEach(function (r) { ratingOf[r.competencyId] = r; });
 
-  // Competencies tab: getMyCompetencies's shape, for the competencies the
-  // demo lessons name.
+  // Competencies tab: getMyCompetencies's shape, for the competencies the demo lessons name.
   const compCourses = DASH_DEMO_LESSONS.map(function (course) {
     const areas = [];
     const areaOf = {};
@@ -1367,9 +1366,9 @@ function getMyContext() {
   }
 }
 
-// closesOn: "YYYY-MM-DD", the last day the student's last warm-up stays
-// open; null for any other warm-up.
-function _dashWarmUpView_(w, tz, today, closesOn, paused) { // paused: Flow 4 (00k); the demo passes none
+// closesOn: "YYYY-MM-DD", the last day the student's last warm-up stays open; null for any other warm-up.
+// paused: whether Flow 4 is paused (00k); the demo passes none.
+function _dashWarmUpView_(w, tz, today, closesOn, paused) {
   const status = String(w.row[WQ.STATUS] || "").trim();
   const tbRow = w.tb ? w.tb.row : null;
   let course = "";
