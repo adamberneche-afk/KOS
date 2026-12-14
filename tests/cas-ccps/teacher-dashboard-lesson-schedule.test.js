@@ -459,6 +459,11 @@ test('📅 Lessons: pacing controls (56b): Use pacing when off; when on, the cou
   assert.match(body, /id="lp-days-8175-L04" value="5"[^>]*aria-label="School days for Lesson 04"/);
   assert.match(body, /school days · set by you/);
   assert.match(body, /id="lp-days-8175-L05" value="" placeholder="5"[\s\S]*?school days · from pacing/);
+  assert.doesNotMatch(body, /lp-stale/, 'dates in step with the calendar: no note');
+  on.courses[0].stale = '1 lesson moves: Lesson 05 2026-11-27 → 2026-11-30.';
+  page.ctx.renderLessonSchedule(on);
+  body = page.els['lesson-schedule-modal-body'].innerHTML;
+  assert.match(body, /class="lp-stale"[^>]*>⚠ A day off was added or removed since these dates were set\. 1 lesson moves: Lesson 05 2026-11-27 → 2026-11-30\. <button[^>]*onclick="lpSetCourse\('8175', false\)">Update the dates<\/button>/);
   page.calls.length = 0;
   page.ctx.lpSaveDays('8175-L05', '3');
   assert.deepEqual(page.calls.map((c) => [c.name, c.args]), [['setLessonDays', ['8175-L05', '3', false]]]);

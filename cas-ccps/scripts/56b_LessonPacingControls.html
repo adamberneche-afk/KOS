@@ -1,5 +1,6 @@
 <!-- The pacing controls in the 📅 Lessons panel (56_LessonPacing.js): per
-     course, turn pacing on or re-date from a start date; per lesson, its
+     course, turn pacing on, re-date from a start date, or update dates a
+     calendar change left out of step; per lesson, its
      length in school days. renderLessonSchedule (07's page) calls the two
      _lp*Html functions; the server re-dates and sends the schedule back. -->
 <script>
@@ -17,7 +18,9 @@ function _lpCourseHtml(c) {
   return '<p style="font-size:12.5px;margin:0 0 6px"><label>Course starts <input type="date" id="lp-start-' + code + '" value="' + esc(first) + '"></label> ' +
     '<button style="font-size:12px" onclick="lpSetCourse(\'' + jsAttr(c.code) + '\', true)">Re-date the course from this</button> ' +
     '<span style="color:var(--text-secondary)">Pacing is on: a lesson starts when the one before it ends (its school days, skipping days off). A date you set stays.</span> ' +
-    '<span id="lp-msg-' + code + '" role="status" aria-live="polite"></span></p>';
+    '<span id="lp-msg-' + code + '" role="status" aria-live="polite"></span></p>' +
+    (c.stale ? '<p class="lp-stale" style="font-size:12.5px;margin:0 0 6px;padding:4px 8px;background:var(--color-ochre-wash);color:var(--color-ochre-text)">⚠ A day off was added or removed since these dates were set. ' + esc(c.stale) + ' ' +
+      '<button style="font-size:12px" onclick="lpSetCourse(\'' + jsAttr(c.code) + '\', false)">Update the dates</button></p>' : '');
 }
 
 function _lpDaysHtml(l) {

@@ -21,9 +21,11 @@
  * days to the next lesson's date), a date the pacing reproduces becomes
  * PACING with its value unchanged, the rest stay TYPED, and undated lessons
  * get dates. A course start date re-dates the whole course from the first
- * lesson. Every writer asks first, with what moves.
+ * lesson. A day off added or removed later re-dates nothing by itself: the
+ * panel says which lessons it would move (lpAddPacing_), and the teacher
+ * updates them. Every writer asks first, with what moves.
  *
- *   setCoursePacing(code, start, confirmed)   turn pacing on, or re-date from a start
+ *   setCoursePacing(code, start, confirmed)   turn pacing on, re-date from a start, or catch up with the calendar
  *   setLessonDays(key, days, confirmed)       a lesson's length
  *   lessonPacing_(rows, isDay, opts)          the rule itself, no sheet (tested)
  *   pacingWhatIf_(rows, removedDays, isDay)   what a lost school day would move (tested)
@@ -249,8 +251,11 @@ function setCoursePacing(code, start, confirmed) {
     const opts = date ? { start: date } : {};
     if (!confirmed) {
       const moves = lpReflow_(sheet, course, opts, false);
-      const what = date ? "Re-date " + course + " from " + date + "?" : "Turn on pacing for " + course + "?";
       const note = moves.length ? lpMovesText_(moves, null).replace(/^\d+ other /, moves.length + " ") : "No date changes.";
+      if (!date && lpPacingOn_(sheet, course)) {
+        return { success: false, confirm: "Update " + course + "'s dates to the school calendar as it is now? " + note };
+      }
+      const what = date ? "Re-date " + course + " from " + date + "?" : "Turn on pacing for " + course + "?";
       return { success: false, confirm: what + " Each lesson's length comes from the dates set now; a lesson then starts when the one before it ends. " + note };
     }
     lpReflow_(sheet, course, opts, true);
@@ -312,6 +317,10 @@ function lpAddPacing_(sheet, courses) {
     const byKey = {};
     _lpCourseRows_(sheet, col, c.code).forEach(function (r) { byKey[r.key] = r; });
     c.pacing = c.lessons.some(function (l) { return byKey[l.key] && byKey[l.key].source; });
+    // Dates out of step with the calendar (a day off added or removed since
+    // they were set): what re-dating now would move, written nowhere.
+    const stale = c.pacing ? lpReflow_(sheet, c.code, {}, false) : [];
+    c.stale = stale.length ? lpMovesText_(stale, null).replace(/^\d+ other /, stale.length + " ") : "";
     c.lessons.forEach(function (l) {
       const r = byKey[l.key] || {};
       l.days = lpDays_(r.days) || "";

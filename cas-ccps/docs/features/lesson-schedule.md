@@ -71,7 +71,9 @@ date the pacing reproduces is marked PACING with its value unchanged, and
 undated lessons get dates. **Course starts** re-dates the whole course from
 a new first date (a new school year, or a new course like 8110). Each lesson
 has a school-days box, and clearing a date returns that lesson to the pacing.
-Edit dates in the panel: in the sheet, a PACING date is recomputed on the
+A day off added or removed after the dates were set moves nothing by itself:
+the panel says which lessons it would move, and **Update the dates** re-dates
+them after asking. Edit dates in the panel: in the sheet, a PACING date is recomputed on the
 next change, so set `date_source` to `TYPED` for a date typed there.
 
 Each lesson there also has an **Edit** button (65, since 2026-10-21; phase 1

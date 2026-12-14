@@ -3843,3 +3843,15 @@ gone. A live tab that already has the stray header keeps it, read by
 nothing. The lesson doc (66) and the agenda (67) had their own LessonSchedule
 reader from before 00's `lessonScheduleRows_`; they read through 00's now,
 so there is one reader of that tab.
+
+## The 📅 Lessons panel shows dates a day off left out of step (2026-12-14)
+
+The curriculum planning audit's #2. With pacing on, a day off added to
+`NoSchoolDays` or `SCHOOL_DAYS_OFF` after the dates were set left PACING
+dates where they were, and nothing said so until the next edit in the panel
+moved them. Now loading the panel re-runs the pacing for each paced course
+without writing (56's `lpAddPacing_`), and when dates would move, it names
+them and offers **Update the dates**, which asks first. Nothing re-dates
+itself (the audit's suggestion; the operator can still decide otherwise).
+`pacingWhatIf_`, which answers "what if this day were lost", stays unused:
+the panel's check is the pacing under today's calendar.
