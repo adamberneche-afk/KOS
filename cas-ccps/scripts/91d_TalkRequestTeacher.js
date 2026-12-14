@@ -7,10 +7,10 @@
 //
 // A request is a sign-up for a face-to-face conversation in class (6.1, the
 // operator, 2026-12-12), so the list is for glancing at during class: who,
-// which period, which work and attempt, the reason they picked, and a link to
-// the work. After the conversation the teacher marks it Talked with an
-// outcome (the feedback stands, was wrong, or reteach) and, if wanted, a
-// concern for their own follow-up. Nothing is sent and nothing is typed
+// which period, which work and attempt, the reason they picked, and a button
+// that opens the work. After the conversation the teacher marks it Talked
+// with an outcome (the feedback stands, was wrong, or reteach) and, if
+// wanted, a concern for their own follow-up. Nothing is sent and nothing is typed
 // back to the student; their card says they talked. A rating change, if
 // any, is made in the controls that already exist.
 // WHO CAN CALL: both functions check _isAuthorizedTeacher_() first and act
@@ -76,12 +76,13 @@ function _talkList_(ss, cfg, now) {
     const r = rows[q.configId + "|" + q.fileId] || [];
     const l = lessons.lessons[lessons.assignmentOf[q.configId]];
     const used = talkStanding_(requests, q.email, term).used;
+    const type = workFileTypeOfUrl_(r[LEDGER.ADMIN_FILE_URL]);
     out.open.push({ id: q.id, studentEmail: q.email, name: String(r[LEDGER.STUDENT_NAME] || "").trim() || q.email,
       period: String(r[LEDGER.PERIOD] || "").trim(), assignment: (l && l.name) || String(r[LEDGER.COURSE_NAME] || "").trim() || q.configId,
       attempt: q.attempt, reason: TALK_REASONS[q.reason] || q.reason,
       requestedAt: q.requestedAt instanceof Date ? Utilities.formatDate(q.requestedAt, tz, "EEE MMM d, h:mm a") : "",
       days: q.requestedAt instanceof Date ? Math.floor((now.getTime() - q.requestedAt.getTime()) / 86400000) : 0,
-      workUrl: workFileUrl_(q.fileId, workFileTypeOfUrl_(r[LEDGER.ADMIN_FILE_URL])) || "", usedThisTerm: used });
+      workUrl: workFileUrl_(q.fileId, type) || "", workType: type, usedThisTerm: used });
   });
   return out;
 }
