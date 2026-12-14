@@ -91,6 +91,7 @@ const FIXTURES = {
       { id: '8175-12', text: 'Explain the role of sponsorship in sports marketing', pieces: 9, met: 3, partly: 4, notMet: 2, students: 8 },
       { id: '8175-14', text: 'Identify target markets for an event', pieces: 7, met: 3, partly: 2, notMet: 2, students: 7 },
       { id: '8175-9', text: 'Describe brand loyalty', pieces: 6, met: 4, partly: 1, notMet: 1, students: 6 }] }] }),
+  getTalkList: () => ({ success: true, open: [], cap: 3, outcomes: [] }), // no one waiting: the panel stays hidden
   getDoneForYou: () => ({ success: true, week: 'this', feedback: 42, warmups: 120, turnIns: 15, medianMin: 6 }),
 };
 

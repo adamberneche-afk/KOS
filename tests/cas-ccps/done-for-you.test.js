@@ -46,3 +46,31 @@ test('the server answers only the teacher; the line names no flow and no student
   assert.match(line, /"✓ Done for you " \+ when \+ ": "/);
   assert.match(fs.readFileSync(path.join(CC, '07_TeacherDashboardPage.html'), 'utf8'), /<\?!= doneForYouLine \?>/);
 });
+
+// Dashboard UX audit #3: ↻ Refresh reloads the line, which replaces the old
+// one rather than adding a second.
+test('↻ Refresh reloads the line, and a reload replaces it', () => {
+  const vm = require('vm');
+  const src = fs.readFileSync(path.join(CC, '82_DoneForYouLine.html'), 'utf8');
+  const nodes = {};
+  const main = { id: 'main', parentNode: { insertBefore(n) { nodes[n.id] = n; n.parentNode = this; }, removeChild(n) { delete nodes[n.id]; } } };
+  nodes.main = main;
+  const calls = [];
+  let click = null;
+  const ctx = {
+    document: { getElementById: (id) => nodes[id] || null, createElement: () => ({ style: {} }), addEventListener: (t, f) => { if (t === 'click') click = f; } },
+    google: { script: { run: { withSuccessHandler: (f) => ({ getDoneForYou: () => calls.push(f) }) } } },
+  };
+  vm.createContext(ctx);
+  vm.runInContext(src.slice(src.indexOf('<script>') + 8, src.lastIndexOf('</script>')), ctx);
+  calls[0]({ success: true, week: 'this', feedback: 2 });
+  assert.match(nodes['done-for-you'].textContent, /2 pieces of feedback/);
+  click({ target: { closest: (s) => (s === '#refresh-btn' ? {} : null) } });
+  assert.equal(calls.length, 2);
+  calls[1]({ success: true, week: 'this', feedback: 3 });
+  assert.match(nodes['done-for-you'].textContent, /3 pieces of feedback/);
+  assert.equal(Object.keys(nodes).filter((k) => k === 'done-for-you').length, 1);
+  calls.push(null);
+  click({ target: { closest: () => null } });
+  assert.equal(calls.length, 3, 'another click does not reload');
+});

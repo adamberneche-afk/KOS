@@ -195,3 +195,82 @@ test('both pages place it, and the morning check carries the line', () => {
   assert.match(fs.readFileSync(S('91e_TalkListPanel.html'), 'utf8'), /\.markTalked\(q\.id, outcome, concern\)/);
   assert.match(fs.readFileSync(S('86_MorningCheck.js'), 'utf8'), /talkOpenSummary_\(ss, now\)/);
 });
+
+// Dashboard UX audit #3 and #13: the teacher's talk list reloads on ↻ Refresh
+// and on a timer, says when a load fails, and keeps the "Marked" message
+// after the last student goes.
+function talkPanel() {
+  const src = fs.readFileSync(S('91e_TalkListPanel.html'), 'utf8');
+  const js = src.slice(src.indexOf('<script>') + 8, src.lastIndexOf('</script>'));
+  const els = {};
+  const el = (id) => (els[id] = els[id] || { id, hidden: false, innerHTML: '', style: {}, setAttribute() {}, focus() {},
+    disabled: false, textContent: '', value: '', checked: false, parentNode: { insertBefore(n) { els[n.id] = n; } } });
+  el('main');
+  const calls = [];
+  const listeners = {};
+  const timers = [];
+  const run = (h) => new Proxy({}, { get: (_, n) => n === 'withSuccessHandler' ? (f) => run(Object.assign({}, h, { ok: f }))
+    : n === 'withFailureHandler' ? (f) => run(Object.assign({}, h, { fail: f })) : (...args) => calls.push(Object.assign({ name: n, args }, h)) });
+  const document = { hidden: false, getElementById: (id) => els[id] || null, createElement: () => ({ style: {}, setAttribute() {} }),
+    addEventListener: (t, f) => { (listeners[t] = listeners[t] || []).push(f); } };
+  const ctx = { document, google: { script: { get run() { return run({}); } } }, setInterval: (f, ms) => timers.push({ f, ms }),
+    esc: (s) => String(s), escNum: (n) => String(n), jsAttr: (s) => String(s), safeDocUrl: () => '' };
+  vm.createContext(ctx);
+  vm.runInContext(js, ctx);
+  const click = (id) => (listeners.click || []).forEach((f) => f({ target: { closest: (sel) => (sel === '#' + id ? {} : null) } }));
+  const last = (name) => calls.filter((c) => c.name === name).at(-1);
+  return { ctx, els, calls, click, timers, last, document };
+}
+const ONE = { success: true, cap: 3, outcomes: [{ key: 'TALKED', label: 'Talked' }],
+  open: [{ id: 'TR-1', name: 'Student A', studentEmail: 'student1@example.invalid', assignment: 'Lesson A', attempt: 3, reason: 'r', requestedAt: 'Mon', days: 0, usedThisTerm: 1 }] };
+
+test('the talk list reloads on ↻ Refresh and every few minutes while the page is in view', () => {
+  const p = talkPanel();
+  assert.equal(p.calls.filter((c) => c.name === 'getTalkList').length, 1, 'loads once at start');
+  p.last('getTalkList').ok({ success: true, open: [], cap: 3, outcomes: [] });
+  assert.equal(p.els['talk-list'], undefined, 'no one waiting: nothing shown');
+  p.click('refresh-btn');
+  assert.equal(p.calls.filter((c) => c.name === 'getTalkList').length, 2, '↻ Refresh reloads it');
+  p.last('getTalkList').ok(ONE);
+  assert.match(p.els['talk-list'].innerHTML, /Talk to: 1 student/, 'a student who asked during class appears');
+  p.click('other-btn');
+  assert.equal(p.calls.filter((c) => c.name === 'getTalkList').length, 2, 'another click does not');
+  assert.equal(p.timers.length, 1);
+  assert.equal(p.timers[0].ms, 5 * 60 * 1000);
+  p.timers[0].f();
+  assert.equal(p.calls.filter((c) => c.name === 'getTalkList').length, 3, 'the timer reloads it');
+  p.document.hidden = true;
+  p.timers[0].f();
+  assert.equal(p.calls.filter((c) => c.name === 'getTalkList').length, 3, 'not while the page is out of view');
+});
+
+test('a talk list that fails to load says so, and keeps the list it had', () => {
+  let p = talkPanel();
+  p.last('getTalkList').fail(new Error('network'));
+  assert.equal(p.els['talk-list'].hidden, false);
+  assert.match(p.els['talk-list'].innerHTML, /Couldn't load the talk list, so someone who asked may be missing\. Press ↻ Refresh to try again\./);
+  p = talkPanel();
+  p.last('getTalkList').ok(ONE);
+  p.click('refresh-btn');
+  p.last('getTalkList').ok({ success: false, error: 'The talk list could not be read.' });
+  assert.match(p.els['talk-list'].innerHTML, /Couldn't load the talk list/);
+  assert.match(p.els['talk-list'].innerHTML, /Talk to: 1 student/, 'the list it had stays');
+  p.click('refresh-btn');
+  p.last('getTalkList').ok(ONE);
+  assert.doesNotMatch(p.els['talk-list'].innerHTML, /Couldn't load/, 'a good load clears it');
+});
+
+test('marking the last student keeps the panel for its "Marked" message until the next load', () => {
+  const p = talkPanel();
+  p.last('getTalkList').ok(ONE);
+  p.els['tk-out-0'] = { value: 'TALKED' };
+  p.els['tk-concern-0'] = { checked: false };
+  p.ctx.markTalkedFromList({ getAttribute: () => '0' });
+  p.last('markTalked').ok({ success: true, open: [], cap: 3, outcomes: [] });
+  assert.equal(p.els['talk-list'].hidden, false);
+  assert.match(p.els['talk-list'].innerHTML, /Marked: talked with Student A\./);
+  assert.doesNotMatch(p.els['talk-list'].innerHTML, /Talk to:/);
+  p.click('refresh-btn');
+  p.last('getTalkList').ok({ success: true, open: [], cap: 3, outcomes: [] });
+  assert.equal(p.els['talk-list'].hidden, true, 'read, and gone on the next load');
+});

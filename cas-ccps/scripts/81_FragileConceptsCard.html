@@ -5,7 +5,7 @@
 function loadFragileConcepts() {
   google.script.run
     .withSuccessHandler(renderFragileConcepts)
-    .withFailureHandler(function () { renderFragileConcepts({ success: false }); })
+    .withFailureHandler(function () { if (!document.getElementById("fragile-card")) renderFragileConcepts({ success: false }); }) // a failed reload keeps the card
     .getFragileConcepts();
 }
 
@@ -50,4 +50,5 @@ function renderFragileConcepts(d) {
 }
 
 loadFragileConcepts();
+document.addEventListener("click", function (e) { if (e.target && e.target.closest && e.target.closest("#refresh-btn")) loadFragileConcepts(); });
 </script>

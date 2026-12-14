@@ -1,12 +1,17 @@
 <!-- The "Talk to" list (91d_TalkRequestTeacher.js): students who asked to talk
      with the teacher about their feedback, oldest first, for a glance during
      class. Marked Talked with an outcome after the conversation. Nothing
-     shows when no one is waiting. -->
+     shows when no one is waiting. It reloads on ↻ Refresh and every
+     TK_RELOAD_MS while the page is in view, so a student who asks during
+     class appears; a load that fails says so. -->
 <script>
-let _tk = { data: null, open: true, msg: "" };
+const TK_RELOAD_MS = 5 * 60 * 1000;
+let _tk = { data: null, open: true, msg: "", failed: false };
 function talkListHtml(d) {
-  const list = d.open || [];
-  let h = '<div class="tk-head"><b>' + esc("Talk to: " + list.length + (list.length === 1 ? " student" : " students")) + '</b> ' +
+  const list = (d && d.success && d.open) || [];
+  const failed = _tk.failed ? '<p class="tk-failed">' + esc("Couldn't load the talk list, so someone who asked may be missing. Press ↻ Refresh to try again.") + '</p>' : '';
+  if (!list.length) return failed + '<span id="tk-msg" role="status" aria-live="polite">' + esc(_tk.msg) + '</span>';
+  let h = failed + '<div class="tk-head"><b>' + esc("Talk to: " + list.length + (list.length === 1 ? " student" : " students")) + '</b> ' +
     '<span class="tk-sub">asked to talk with you about their feedback, after revising twice</span> ' +
     '<button type="button" id="tk-toggle" aria-expanded="' + _tk.open + '" aria-controls="tk-list" onclick="toggleTalkList()">' + (_tk.open ? "Hide" : "Show") + '</button></div>';
   h += '<ul id="tk-list"' + (_tk.open ? '' : ' hidden') + '>' + list.map(function (q, i) {
@@ -27,7 +32,10 @@ function talkListHtml(d) {
 function renderTalkList() {
   const d = _tk.data;
   let el = document.getElementById("talk-list");
-  if (!d || !d.success || !(d.open || []).length) { if (el) el.hidden = true; return; }
+  // Shown while someone is waiting, a load failed, or a "Marked" message is
+  // still to be read (marking the last student leaves only the message).
+  const waiting = !!(d && d.success && (d.open || []).length);
+  if (!waiting && !_tk.failed && !_tk.msg) { if (el) el.hidden = true; return; }
   if (!el) {
     el = document.createElement("section");
     el.id = "talk-list";
@@ -46,9 +54,13 @@ function toggleTalkList() {
   const b = document.getElementById("tk-toggle");
   if (b && b.focus) b.focus();
 }
+// A load keeps the list it had when it fails; a good one clears the last message.
 function loadTalkList() {
-  google.script.run.withSuccessHandler(function (d) { _tk.data = d; renderTalkList(); })
-    .withFailureHandler(function () {}).getTalkList();
+  google.script.run.withSuccessHandler(function (d) {
+    _tk.failed = !(d && d.success);
+    if (!_tk.failed) { _tk.data = d; _tk.msg = ""; }
+    renderTalkList();
+  }).withFailureHandler(function () { _tk.failed = true; renderTalkList(); }).getTalkList();
 }
 function markTalkedFromList(btn) {
   const i = Number(btn.getAttribute("data-tk"));
@@ -70,4 +82,6 @@ function markTalkedFromList(btn) {
   google.script.run.withSuccessHandler(done).withFailureHandler(function () { done(null); }).markTalked(q.id, outcome, concern);
 }
 loadTalkList();
+document.addEventListener("click", function (e) { if (e.target && e.target.closest && e.target.closest("#refresh-btn")) loadTalkList(); });
+setInterval(function () { if (!document.hidden) loadTalkList(); }, TK_RELOAD_MS);
 </script>
