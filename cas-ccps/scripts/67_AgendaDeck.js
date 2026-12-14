@@ -86,6 +86,7 @@ function _agCourseDay_(ss, cfg, code, ymd) {
     schedule: meeting.schedule, meetingPeriods: meeting.periods,
     day: { n: at + 1, of: lesson.end ? meetings.length : 0 }, lastDay: at === meetings.length - 1 && !!lesson.end,
     rows: rows, periods: periods, due: _agDueLines_(ss, code, ymd, lesson), goals: _agGoals_(a),
+    heldNext: ldocNextHeld_(ss, code, lesson.start),
   };
 }
 
@@ -465,8 +466,9 @@ function _agNoteLines_(d) {
 
 // What is due, as the Student Dashboard's cards say it (00's lessonDueDay_):
 // a lesson due that night, and the current lesson's due day when later.
+// A HOLD lesson counts, as on the dashboard (66's _ldocDueDay_).
 function _agDueLines_(ss, code, ymd, lesson) {
-  const rows = (lessonScheduleRows_(ss, Session.getScriptTimeZone())[code] || []).filter(function (r) { return !r.hold; });
+  const rows = lessonScheduleRows_(ss, Session.getScriptTimeZone())[code] || [];
   const name = function (key) {
     const a = typeof LESSON_ASSIGNMENTS !== "undefined" ? LESSON_ASSIGNMENTS[key] : null;
     if (!a) return key;
@@ -916,6 +918,10 @@ function _agWriteNotes_(slide, courses, kept, hidden) {
       lines.push("• " + r.title + (ITINERARY_MODES[r.mode] ? " (" + ITINERARY_MODES[r.mode] + ")" : "") +
         (mins.length ? " — " + mins.join(", ") : "") + (r.detail ? ": " + String(r.detail).replace(/\s+/g, " ").trim() : ""));
     });
+    if (c.heldNext) {
+      lines.push("Next: " + c.heldNext + " is on hold: its student docs aren't out yet. Release it in 📅 Lessons, " +
+        "or change its date there if the class isn't moving on.");
+    }
     lines.push("");
   });
   lines.pop();

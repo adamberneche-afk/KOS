@@ -211,24 +211,27 @@ function _unenrollMenu_(unenroll) {
 function _unenrollLeftHint_(course) {
   const left = rosterLeftAccounts_(course);
   if (!left.course) return "";
+  if (left.skipped) return "A Canvas export was skipped (its student IDs lost their leading zeros), so who has left " +
+    "can't be listed. Export it again and put it in Drive without opening it.\n\n";
   if (!left.exports) return "No Canvas gradebook export found, so who has left can't be listed.\n\n";
   return left.accounts.length
     ? "In no Canvas export for " + left.course + " (" + left.accounts.length + "): " + left.accounts.join(", ") + "\n\n"
     : "Every " + left.course + " student on the Ledger is in a Canvas export.\n\n";
 }
 
-// { course, exports, accounts }: this school year's students with a Ledger
+// { course, exports, skipped, accounts }: this school year's students with a Ledger
 // row in the course (this teacher's, not ARCHIVED, not unenrolled) who are in
 // no Canvas gradebook export (the newest of each course). Accounts, for the
 // Unenroll dialog only; never logged.
 function rosterLeftAccounts_(course) {
   const code = schoolCourseOf_(course);
-  const out = { course: code, exports: 0, accounts: [] };
+  const out = { course: code, exports: 0, skipped: 0, accounts: [] };
   if (!code) return out;
   const cfg = getConfig_();
   const files = _criFindExports_(cfg);
   out.exports = files.length;
-  if (!files.length) return out;
+  out.skipped = (files.skipped || []).length;
+  if (!files.length || out.skipped) return out;
   const seen = {};
   files.forEach(f => _criParseGradebook_(f.getBlob().getDataAsString("UTF-8")).forEach(s => { if (s.account) seen[s.account] = true; }));
   const ss = SpreadsheetApp.openById(cfg.ledgerSsId);
@@ -274,7 +277,8 @@ function prepareRosterSections() {
   result.files = files.length;
   if (!files.length) {
     result.message = "No Canvas gradebook export (.csv with \"Grades\" in the name) found in " +
-      (cfg.teacherFolderId ? "your teacher folder (TEACHER_FOLDER_ID)." : "your Drive.");
+      (cfg.teacherFolderId ? "your teacher folder (TEACHER_FOLDER_ID)." : "your Drive.") +
+      ((files.skipped || []).length ? " " + files.skipped.length + " " + CRI_LOST_ZEROS_NOTE + files.skipped.join(", ") : "");
     Logger.log("[S52] " + result.message);
     return result;
   }
@@ -367,7 +371,8 @@ function enrollCanvasRoster_(opts) {
   result.files = files.length;
   if (!files.length) {
     result.message = "No Canvas gradebook export (.csv with \"Grades\" in the name) found in " +
-      (cfg.teacherFolderId ? "your teacher folder (TEACHER_FOLDER_ID)." : "your Drive.");
+      (cfg.teacherFolderId ? "your teacher folder (TEACHER_FOLDER_ID)." : "your Drive.") +
+      ((files.skipped || []).length ? " " + files.skipped.length + " " + CRI_LOST_ZEROS_NOTE + files.skipped.join(", ") : "");
     Logger.log("[S52] " + result.message);
     return result;
   }
@@ -427,7 +432,8 @@ function enrollCanvasRoster_(opts) {
   // alone even if they also lack a workspace for this assignment.
   const only = Array.isArray(opts.onlyAccounts)
     ? opts.onlyAccounts.map(a => String(a || "").trim().toLowerCase()).filter(Boolean) : null;
-  result.notInCanvas = only ? [] : Object.keys(inTerm).filter(a => !seenAccounts[a]);
+  result.skippedExports = files.skipped || [];
+  result.notInCanvas = only || result.skippedExports.length ? [] : Object.keys(inTerm).filter(a => !seenAccounts[a]);
 
   const unmapped = {};
   let timedOut = false;
@@ -494,7 +500,8 @@ function enrollCanvasRoster_(opts) {
     " in " + assignment.unitName + " (" + configId + ") from " + result.files + " export(s); " +
     result.skipped.length + " skipped" + (result.failed.length ? ", " + result.failed.length + " FAILED" : "") +
     (result.shareFailed ? ", " + result.shareFailed + " NOT SHARED with the student (see the Ledger row's Notes)" : "") +
-    (timedOut ? ". Stopped at the time budget with " + result.left + " left; run applyRosterEnrollment again to continue." : ".");
+    (timedOut ? ". Stopped at the time budget with " + result.left + " left; run applyRosterEnrollment again to continue." : ".") +
+    (result.skippedExports.length ? " " + result.skippedExports.length + " " + CRI_LOST_ZEROS_NOTE + result.skippedExports.join(", ") : "");
   Logger.log("[S52] " + result.message);
   if (result.unmappedSections.length) {
     Logger.log("[S52] Put a class period next to each of these sections in the " + TABS.canvasSectionMap +
@@ -558,7 +565,23 @@ function _criFindExports_(cfg) {
     return true;
   });
   if (newest.length < out.length) Logger.log("[S52] " + (out.length - newest.length) + " older Canvas export(s) skipped: the newest of each course is read.");
-  return newest;
+  // An export whose student IDs lost their leading zeros (re-saved in a
+  // spreadsheet app) is skipped, its course with it, never read as other
+  // accounts. The list keeps .skipped, the skipped files' names, for the
+  // callers to say so: the rollout's PROBLEM row, the enrollment's message
+  // and the Unenroll dialog (which then lists no one as left).
+  const usable = newest.filter(f => !criExportLostZeros_(f.getBlob().getDataAsString("UTF-8")));
+  usable.skipped = newest.filter(f => usable.indexOf(f) === -1).map(f => String(f.getName()));
+  if (usable.skipped.length) Logger.log("[S52] " + CRI_LOST_ZEROS_NOTE + usable.skipped.join(", "));
+  return usable;
+}
+
+const CRI_LOST_ZEROS_NOTE = "Canvas export(s) skipped: their student IDs lost their leading zeros (opened and saved in a " +
+  "spreadsheet app). Export the gradebook again and put it in Drive without opening it: ";
+
+// Whether any SIS Login ID in a gradebook export lost its leading zeros.
+function criExportLostZeros_(text) {
+  return _criParseGradebook_(text).some(s => studentIdLostZeros_(s.sisLogin));
 }
 
 // Which Canvas course an export is of, from Canvas's name for it

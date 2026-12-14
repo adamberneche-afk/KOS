@@ -3811,3 +3811,25 @@ session or a PR: a submitted draft "is imported this evening", an accepted
 one "goes live after the next update". A timed-out row's reason gives the
 email's steps itself: wait, since the check restarts on its own, and after
 an hour have the student press Submit for Feedback again.
+
+## Five audit decisions the operator made (2026-12-13)
+
+The operator decided the open questions of three December audits, each as
+recommended:
+- **Roster import (submission audit #2).** An export whose IDs lost their
+  leading zeros is skipped by 52 for the run, as 74 refuses one. The PROBLEM
+  row, the enrollment message and the Unenroll dialog say so, and no one
+  counts as left while an export is skipped, so a bad file can't list the
+  class as gone. Both read 00's `studentIdLostZeros_`.
+- **Holds (curriculum audit #3).** A held lesson is still taught on its
+  dates (55), so it counts for due days everywhere: 66 and 67 dropped their
+  `!r.hold` filter and agree with the dashboard and Canvas. The lesson doc
+  and the agenda's speaker notes name the hold; the projected slide doesn't.
+- **Pause lines (dashboard audit #2).** While Flow 6 or Flow 4 is paused the
+  student reads "Turn-in checks are paused; your teacher can give you a
+  code." or "Warm-up scoring is paused; your answer is saved." (00k), not
+  "Checking your answer…" or "Being checked". The demo reads no switch.
+- **Class heading (dashboard audit #8).** "Period 3, odd days · <course> ·
+  <teacher>" (13g's `dashClassHeading_`), not the Drive folder label.
+- **News banner (dashboard audit #14).** It clears when the student clicks
+  in a card it names, and has a ✕.

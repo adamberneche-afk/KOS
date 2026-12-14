@@ -178,6 +178,7 @@ function _dashDemoCard_(course, lesson, state, block, period, now) {
     canRetry:      false,
     part:          null,
     folderLabel:   block + " - " + className + " - " + teacherName,
+    classHeading:  dashClassHeading_(block, className, teacherName), // 13g
     demoQuestions: questions,
     // What the check "finds" after a demo Submit: the primary, not yet.
     demoNotYet:    primary ? primary.text : "",
@@ -415,8 +416,7 @@ function dashDemoFixture_(now) {
   const ratingOf = {};
   ratings.forEach(function (r) { ratingOf[r.competencyId] = r; });
 
-  // Competencies tab: getMyCompetencies's shape, for the competencies the
-  // demo lessons name.
+  // Competencies tab: getMyCompetencies's shape, for the competencies the demo lessons name.
   const compCourses = DASH_DEMO_LESSONS.map(function (course) {
     const areas = [];
     const areaOf = {};
@@ -1078,11 +1078,11 @@ function _dashWarmUpPair_(ss, cfg, googleId, now) {
     const cap = ymd_(_dashDayNoon_(prev.lessonDate, DASH_EC_DAYS), tz);
     const next = own.classDates.filter(function (d) { return d > prev.lessonDate; }).sort()[0];
     const closesOn = next && next < cap ? next : cap;
-    prevView = _dashWarmUpView_(prev, tz, today, closesOn);
+    prevView = _dashWarmUpView_(prev, tz, today, closesOn, flowPausedOnce_(4));
   }
   return {
     own: own.list,
-    current:  cur ? { w: cur, view: _dashWarmUpView_(cur, tz, today, null) } : null,
+    current:  cur ? { w: cur, view: _dashWarmUpView_(cur, tz, today, null, flowPausedOnce_(4)) } : null,
     previous: prev ? { w: prev, view: prevView } : null
   };
 }
@@ -1298,7 +1298,7 @@ function getMyWarmUpHistory() {
       .filter(function (w) { return w.lessonDate < today; })
       .reverse().slice(0, DASH_WARMUP_HISTORY_MAX);
     return { success: true, points: studentWarmUpPoints_(ss, cfg, email),
-      warmUps: past.map(function (w) { return Object.assign(_dashWarmUpView_(w, tz, today, null), { score: null }); }) };
+      warmUps: past.map(function (w) { return Object.assign(_dashWarmUpView_(w, tz, today, null, flowPausedOnce_(4)), { score: null }); }) };
   } catch (e) {
     Logger.log("[S13] getMyWarmUpHistory failed: " + e.message);
     return { success: false, error: "Your warm-ups could not be loaded. Try again in a minute." };
@@ -1366,9 +1366,9 @@ function getMyContext() {
   }
 }
 
-// closesOn: "YYYY-MM-DD", the last day the student's last warm-up stays
-// open; null for any other warm-up.
-function _dashWarmUpView_(w, tz, today, closesOn) {
+// closesOn: "YYYY-MM-DD", the last day the student's last warm-up stays open; null for any other warm-up.
+// paused: whether Flow 4 is paused (00k); the demo passes none.
+function _dashWarmUpView_(w, tz, today, closesOn, paused) {
   const status = String(w.row[WQ.STATUS] || "").trim();
   const tbRow = w.tb ? w.tb.row : null;
   let course = "";
@@ -1387,7 +1387,7 @@ function _dashWarmUpView_(w, tz, today, closesOn) {
   const late = savedLate || missed;
   const st = resolveWarmUpStatus_(status, w.lessonDate, today, !!tbRow, tbRow ? answered : null,
     Utilities.formatDate(_dashDayNoon_(w.lessonDate), tz, "EEE, MMM d"),
-    { late: late, lateOpen: missed && open });
+    { late: late, lateOpen: missed && open, paused: !!paused });
   const credited = Number(w.row[WQ.EXTRA_CREDIT] || 0) === 1;
   const ecOpen = open && status === "SCORED" && !credited && !late;
   const closesLabel = closesOn ? Utilities.formatDate(_dashDayNoon_(closesOn), tz, "EEE, MMM d") : "";
@@ -1464,10 +1464,10 @@ function resolveWarmUpStatus_(status, lessonDate, today, textBox, answered, date
       // Finding 15: a blank past answer isn't waiting for anything.
       return answered === false
         ? { displayStatus: "Not answered", statusClass: "NOT_STARTED" }
-        : { displayStatus: "Waiting to be checked", statusClass: "IN_PROGRESS" };
+        : { displayStatus: opts && opts.paused ? FLOW_PAUSED_WARMUP_LINE : "Waiting to be checked", statusClass: "IN_PROGRESS" };
     case "PENDING_EVAL":
     case "EVAL_ERROR":
-      return { displayStatus: "Being checked — your work is saved", statusClass: "IN_PROGRESS" };
+      return { displayStatus: opts && opts.paused ? FLOW_PAUSED_WARMUP_LINE : "Being checked — your work is saved", statusClass: "IN_PROGRESS" };
     case "SCORED":
       return late
         ? { displayStatus: "Checked — answered late, so no feedback", statusClass: "DONE" }

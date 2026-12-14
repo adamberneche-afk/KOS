@@ -15,7 +15,7 @@
       "why": "Over budget when the budget began (2026-11-21). It may not grow; split it when it is next reworked."
     },
     "cas-ccps/scripts/07_TeacherDashboardPage.html": {
-      "lines": 4368,
+      "lines": 4367,
       "why": "The Teacher Dashboard's whole page (audit 4.5 moved it out of its .js). Split by panel when next reworked."
     },
     "cas-ccps/scripts/13_StudentDashboard.js": {
@@ -55,7 +55,7 @@
       "why": "The turn-in card's client half, held as a string and pasted into the Student Dashboard page. Moving it into the page's .html is the fix."
     },
     "kos-personal/12_StudioReturnHarvest.gs": {
-      "lines": 1687,
+      "lines": 1686,
       "why": "Over budget when the budget began (2026-11-21). It may not grow; split it when it is next reworked."
     },
     "kos-personal/5_Error_And_Utilities.gs": {

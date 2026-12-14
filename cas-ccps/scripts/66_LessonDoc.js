@@ -85,7 +85,8 @@ function makeOrRefreshLessonDoc_(key, opts) {
   const docId = doc.getId();
   DriveApp.getFileById(docId).moveTo(_ldocFolder_(cfg));
   const body = doc.getBody();
-  _ldocWritePlan_(body, a, title, win, _ldocLinks_(ss, cfg, a.code), _ldocDueDay_(ss, a.code, win));
+  _ldocWritePlan_(body, a, title, win, _ldocLinks_(ss, cfg, a.code), _ldocDueDay_(ss, a.code, win),
+    win ? ldocNextHeld_(ss, a.code, win.start) : "");
   _ldocWriteItinerary_(body, a, blocks);
   _ldocWriteLookFors_(body, a);
   _ldocWriteParts_(body, key);
@@ -365,7 +366,7 @@ function _ldocCompetencyText_(a, id) {
   return m ? m.slice(id.length + 1) : "";
 }
 
-function _ldocWritePlan_(body, a, title, win, links, due) {
+function _ldocWritePlan_(body, a, title, win, links, due, held) {
   // A new doc starts with one empty paragraph: the title goes in it.
   const first = body.getNumChildren() ? body.getChild(0) : null;
   if (first && String(first.getType()) === "PARAGRAPH" && !first.getText()) {
@@ -375,7 +376,8 @@ function _ldocWritePlan_(body, a, title, win, links, due) {
     _ldocH_(body, title, 1);
   }
   const runs = win ? "Starts " + _ldocFmt_(win.start, "EEE MMM d") +
-    (win.end ? "; the next lesson starts " + _ldocFmt_(win.end, "EEE MMM d") : "; no next lesson dated yet") : "Not dated in LessonSchedule yet";
+    (win.end ? "; the next lesson starts " + _ldocFmt_(win.end, "EEE MMM d") + (held ? " (" + held + " is on hold: its student docs aren't out yet)" : "")
+      : "; no next lesson dated yet") : "Not dated in LessonSchedule yet";
   body.appendParagraph(a.courseName + ". " + runs + "." + (a.plan && a.plan.duration ? " The lesson plans " + a.plan.duration.toLowerCase() + "." : "") +
     (due ? " Due " + _ldocFmt_(due, "EEE MMM d") + ", 11:59 p.m. (the school day before the next lesson; the Student Dashboard's cards and the agenda say the same)." : ""));
   if (links && links.length) {
@@ -498,11 +500,24 @@ function _ldocLinks_(ss, cfg, code) {
 }
 
 // The lesson's due day (00's lessonDueDay_), or "" (no next lesson dated).
+// A HOLD lesson counts: HOLD keeps its student docs back, not its dates (55),
+// so the due day is the one the Student Dashboard and Canvas show.
 function _ldocDueDay_(ss, code, win) {
   if (!win) return "";
   try {
-    const rows = (lessonScheduleRows_(ss, Session.getScriptTimeZone())[code] || []).filter(function (r) { return !r.hold; });
-    return lessonDueDay_(rows, { start: win.start });
+    return lessonDueDay_(lessonScheduleRows_(ss, Session.getScriptTimeZone())[code] || [], { start: win.start });
+  } catch (e) {
+    return "";
+  }
+}
+
+// The next lesson after start, when it is on HOLD: its key, or "". The
+// lesson doc and the agenda's notes name it, so the teacher sees the hold
+// before the class reaches it (release it, or change its date).
+function ldocNextHeld_(ss, code, start) {
+  try {
+    const next = (lessonScheduleRows_(ss, Session.getScriptTimeZone())[code] || []).filter(function (r) { return r.start > start; })[0];
+    return next && next.hold ? next.key : "";
   } catch (e) {
     return "";
   }

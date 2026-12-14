@@ -202,6 +202,7 @@ function page(first, opts = {}) {
     now = until;
   };
   const fire = (type) => (listeners[type] || []).forEach((f) => f());
+  const clickIn = (id) => (listeners.click || []).forEach((f) => f({ target: { closest: (q) => (q === '.card' ? { id } : null) } }));
   const pending = (name) => calls.filter((c) => c.name === name && !c.done);
   const answer = (name, value) => { const c = pending(name)[0]; c.done = true; c.ok(JSON.parse(JSON.stringify(value))); };
   const failCall = (name) => { const c = pending(name)[0]; c.done = true; c.fail(new Error('network')); };
@@ -209,7 +210,7 @@ function page(first, opts = {}) {
   // The first load (the page asks for it as it opens).
   answer('getStudentDashboardData', first);
   advance(500);
-  return { ctx, els, calls, advance, fire, pending, answer, failCall, p, document, scrolled, timers: () => timers };
+  return { ctx, els, calls, advance, fire, clickIn, pending, answer, failCall, p, document, scrolled, timers: () => timers };
 }
 
 const polls = (pg) => pg.calls.filter((c) => c.name === 'getMyWaitingStatus');
@@ -233,7 +234,7 @@ test('the page asks about its waiting cards only, 20 to 40 seconds apart, and st
     notYet: 'Name the target market.', canSubmit: true }), card('A2', { waiting: false, statusPill: 'SHOULD NOT REPLACE' })]));
   assert.match(pg.els.main.innerHTML, /<b>Not yet:<\/b> Name the target market\./);
   assert.doesNotMatch(pg.els.main.innerHTML, /SHOULD NOT REPLACE/, 'only the finished card is taken from the load');
-  assert.equal(pg.els['news-banner'].textContent, 'Feedback is ready: Lesson A1.');
+  assert.equal(pg.els['news-text'].textContent, 'Feedback is ready: Lesson A1.');
   assert.equal(pg.els['news-banner'].style.display, 'block');
   assert.equal(pg.document.title, '(1) Feedback ready · My Assignments');
   assert.equal(pg.scrolled.length, 1, 'the card is scrolled into view');
@@ -285,7 +286,31 @@ test('a failed check backs off, doubling the wait; the checks stop at the cap wi
   }
   assert.equal(polls(pg).length, pg.p('POLL_MAX_PER_VISIT'));
   assert.equal(pg.p('_poll.stopped'), 'cap');
-  assert.match(pg.els['news-banner'].textContent, /stopped checking for news\. Press Refresh/);
+  assert.match(pg.els['news-text'].textContent, /stopped checking for news\. Press Refresh/);
+});
+
+test('the news banner clears when the student opens the card it names, or presses ✕', () => {
+  const finish = () => {
+    const pg = page(dashboard([card('A1'), card('A2', { waiting: false, statusClass: 'DONE', statusPill: 'Passed ✓' })]));
+    pg.advance(30000);
+    pg.answer('getMyWaitingStatus', { ok: true, cards: [card('A1', { waiting: false, statusClass: 'NEEDS_ACTION', statusPill: 'Revise' })] });
+    pg.answer('getStudentDashboardData', dashboard([card('A1', { waiting: false, statusClass: 'NEEDS_ACTION', statusPill: 'Revise' }),
+      card('A2', { waiting: false, statusClass: 'DONE', statusPill: 'Passed ✓' })]));
+    assert.equal(pg.els['news-banner'].style.display, 'block');
+    return pg;
+  };
+  let pg = finish();
+  pg.clickIn('card-A2');
+  assert.equal(pg.els['news-banner'].style.display, 'block', 'another card leaves it');
+  pg.clickIn('card-A1');
+  assert.equal(pg.els['news-banner'].style.display, 'none', 'opening the named card clears it');
+  assert.equal(pg.els['news-text'].textContent, '');
+  pg = finish();
+  pg.p("_newsSay('')"); // the ✕ button's onclick
+  assert.equal(pg.els['news-banner'].style.display, 'none');
+  pg.p('_newsSay("This page has stopped checking for news.")');
+  pg.clickIn('card-A1');
+  assert.equal(pg.els['news-banner'].style.display, 'block', 'a message that names no card stays until ✕');
 });
 
 test('news while the student types: the banner and title, but the page doesn\'t move', () => {
@@ -294,7 +319,7 @@ test('news while the student types: the banner and title, but the page doesn\'t 
   pg.advance(30000);
   pg.answer('getMyWaitingStatus', { ok: true, cards: [card('A1', { waiting: false, statusClass: 'DONE', statusPill: 'Passed ✓' })] });
   pg.answer('getStudentDashboardData', dashboard([card('A1', { waiting: false, statusClass: 'DONE', statusPill: 'Passed ✓' })]));
-  assert.equal(pg.els['news-banner'].textContent, 'Feedback is ready: Lesson A1.');
+  assert.equal(pg.els['news-text'].textContent, 'Feedback is ready: Lesson A1.');
   assert.deepEqual(pg.scrolled, [], 'no scroll while typing');
   // The full load failing still ends the wait, from the check's own answer.
   const pg2 = page(dashboard([card('A1')]));
@@ -317,7 +342,7 @@ test('a turn-in answer being checked: the code appears in place, large, with Cop
   assert.equal(pg.pending('getStudentDashboardData').length, 0, 'the code needs no full load');
   assert.match(pg.els.main.innerHTML, /class="ti-code"[^>]*value="CAS-8177-L05-7Q4K-M2XA"/);
   assert.match(pg.els.main.innerHTML, /class="act act-secondary ti-copy"[^>]*>Copy<\/button>/);
-  assert.equal(pg.els['news-banner'].textContent, 'Your turn-in code is ready: Lesson A1.');
+  assert.equal(pg.els['news-text'].textContent, 'Your turn-in code is ready: Lesson A1.');
   assert.equal(pg.document.title, '(1) Ready · My Assignments');
   pg.advance(30 * 60 * 1000);
   assert.equal(polls(pg).length, 1);
@@ -331,4 +356,5 @@ test('the page stores nothing in the browser and calls the server only through s
   assert.ok(news.length > 1000);
   assert.doesNotMatch(news, /localStorage|sessionStorage|indexedDB|google\.script\.run/);
   assert.match(html, /id="news-banner" class="main news-banner" role="status" aria-live="polite"/);
+  assert.match(html, /<button type="button" class="news-close" aria-label="Close this message" onclick="_newsSay\(''\)">✕<\/button><span id="news-text"><\/span>/);
 });

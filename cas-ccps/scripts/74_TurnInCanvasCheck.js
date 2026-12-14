@@ -208,15 +208,6 @@ function _tccPoints_(cell) {
   return s && isFinite(n) && n > 0 ? n : null;
 }
 
-// An all-digit ID that isn't a student ID until zeros go in front of it:
-// what a spreadsheet app leaves of "0012345" ("12345"), which would read as
-// another account or none.
-function _tccLostZeros_(id) {
-  if (!/^\d+$/.test(id) || studentIdRegex_().test(id)) return false;
-  for (let z = "0"; z.length < 10; z += "0") if (studentIdRegex_().test(z + id)) return true;
-  return false;
-}
-
 // The export, read once: { ok, rows, header, iStudent, iId, iSis, iLogin,
 // identity: [column index, in the export's order], pointsRow (row index or
 // -1), students: [row index], columns: [{ index, header, title, points }] }
@@ -243,7 +234,7 @@ function tccParseExport_(text) {
     }
     if (cell(r, out.iId) || cell(r, out.iSis) || cell(r, out.iLogin)) out.students.push(i);
   }
-  if (out.students.some(function (r) { return _tccLostZeros_(cell(rows[r], out.iLogin)) || _tccLostZeros_(cell(rows[r], out.iSis)); })) {
+  if (out.students.some(function (r) { return studentIdLostZeros_(cell(rows[r], out.iLogin)) || studentIdLostZeros_(cell(rows[r], out.iSis)); })) {
     return { ok: false, error: "The student IDs in that export lost their leading zeros (it was opened and saved in a spreadsheet app). " +
       "Export the gradebook from Canvas again and put it in Drive without opening it." };
   }
