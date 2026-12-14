@@ -237,6 +237,34 @@ test('the page: asks at once, then once a minute while in view; the strip lists 
   assert.equal(pg.strips().length, 4);
 });
 
+// Dashboard UX audit #4: the strip says when it last checked, and when a
+// check failed, instead of showing old data as current.
+test('the strip says when it last checked, and says so when a check fails', () => {
+  const env = load();
+  const pg = page(env);
+  pg.strips()[0].fail(new Error('network'));
+  assert.equal(pg.els['wait-strip'].hidden, false, 'a first check that fails is said, not hidden');
+  assert.match(pg.els['wait-strip'].innerHTML, /Couldn(?:'|&#39;)t check who is waiting for a check\. It tries again by itself\./);
+  pg.advance(2 * 60 * 1000);
+  const d = Object.assign(plain(env.exported.getWaitingStrip()), { checkedAt: 'Dec 14, 2026 9:00 AM' });
+  pg.strips()[1].ok(d);
+  assert.match(pg.els['wait-strip'].innerHTML, /<span class="ws-when">As of Dec 14, 2026 9:00 AM<\/span>/);
+  assert.doesNotMatch(pg.els['wait-strip'].innerHTML, /Couldn(?:'|&#39;)t check/);
+  pg.advance(60 * 1000);
+  pg.strips()[2].fail(new Error('network'));
+  let h = pg.els['wait-strip'].innerHTML;
+  assert.match(h, /<span class="ws-when">Couldn(?:'|&#39;)t check the queue just now; last checked Dec 14, 2026 9:00 AM\. It tries again by itself\.<\/span>/);
+  assert.match(h, /3 students waiting over 10 minutes/, 'the last good list stays');
+  pg.advance(2 * 60 * 1000);
+  pg.strips()[3].ok({ success: false, error: 'Not authorized.' });
+  assert.match(pg.els['wait-strip'].innerHTML, /Couldn(?:'|&#39;)t check the queue just now/, 'a refusal counts as a failed check');
+  pg.advance(4 * 60 * 1000);
+  pg.strips()[4].ok(Object.assign({}, d, { checkedAt: 'Dec 14, 2026 9:07 AM' }));
+  h = pg.els['wait-strip'].innerHTML;
+  assert.match(h, /As of Dec 14, 2026 9:07 AM/);
+  assert.doesNotMatch(h, /Couldn(?:'|&#39;)t check/);
+});
+
 // 2026-11-15: an answer the Ledger's harvest (37) found copied into another
 // submission's row this week shows on the Flow 2 light, read from the
 // Flow2Duplicates tab (dates only), since this project can't call 37.
@@ -266,6 +294,6 @@ test('an unreadable review queue is flagged, and the strip says some waiting stu
   assert.equal(d.queueUnreadable, true);
   assert.equal(d.waitingCount, 3, 'Bo, only in the unreadable queue, is not counted');
   assert.equal(plain(load().exported.getWaitingStrip()).queueUnreadable, false);
-  const page = require('fs').readFileSync(require('path').join(__dirname, '..', '..', 'cas-ccps', 'scripts', '07_TeacherDashboardPage.html'), 'utf8');
+  const page = require('fs').readFileSync(require('path').join(__dirname, '..', '..', 'cas-ccps', 'scripts', '07b_WaitStripPanel.html'), 'utf8');
   assert.match(page, /d\.queueUnreadable \? esc\("The review queue couldn't be read, so some waiting students may be missing\. "\)/);
 });
