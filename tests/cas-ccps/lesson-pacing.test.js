@@ -192,6 +192,25 @@ test('audit run P3: after a day off is added, a length change asks, naming the e
   assert.deepEqual(['8175-L02', '8175-L03', '8175-L04'].map((k) => tab(env)[k].start), ['2030-03-12', '2030-03-20', '2030-03-27']);
 });
 
+test('curriculum audit #2: a day off added later is shown as lessons out of step, and updating them asks first', () => {
+  const env = setUp();
+  const on = env.exported.setCoursePacing('8175', '', true);
+  assert.equal(on.courses.find((x) => x.code === '8175').stale, '', 'in step: no note');
+  assert.equal(on.courses.find((x) => x.code === '8177').stale, '', 'pacing off: no note');
+  env.ls.getParent().getSheetByName('NoSchoolDays').appendRow(['2030-03-06', 'snow day']);
+  vm.runInContext('_schoolDaysOffCache_ = null', env.sandbox);
+  const before = tab(env);
+  const c = env.exported.getLessonSchedule().courses.find((x) => x.code === '8175');
+  assert.match(c.stale, /^3 lessons move: Lesson 02 2030-03-11 → 2030-03-12; Lesson 03 2030-03-19 → 2030-03-20; Lesson 04 2030-03-26 → 2030-03-27\.$/);
+  assert.deepEqual(tab(env), before, 'loading the panel writes nothing');
+  const ask = env.exported.setCoursePacing('8175', '', false);
+  assert.match(ask.confirm, /^Update 8175's dates to the school calendar as it is now\? 3 lessons move: Lesson 02/);
+  assert.deepEqual(tab(env), before, 'nothing written before the confirm');
+  const done = env.exported.setCoursePacing('8175', '', true);
+  assert.deepEqual(['8175-L02', '8175-L03', '8175-L04'].map((k) => tab(env)[k].start), ['2030-03-12', '2030-03-20', '2030-03-27']);
+  assert.equal(done.courses.find((x) => x.code === '8175').stale, '', 'updated: the note goes');
+});
+
 test('re-dating from a course start date asks first, then moves every lesson from it', () => {
   const env = setUp();
   assert.match(env.exported.setCoursePacing('8175', '2030-3-1', true).error, /Not a date/);
