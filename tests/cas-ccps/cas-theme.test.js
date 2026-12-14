@@ -71,8 +71,8 @@ test('the dashboards use the brand palette: no old accent left, Ochre never text
   }
 });
 
-// The neutrals (Google's grey scale) are 00i's --neutral-N variables on every
-// page that carries the theme, so a later change of shade is one place. A raw
+// The neutrals are 00i's --neutral-N variables on every page that carries the
+// theme, so a change of shade is one place. A raw
 // grey is left only where a variable can't go: an SVG attribute, a JS value,
 // a comment, or the definition of another variable.
 const THEMED = ['07_TeacherDashboardPage.html', '13_StudentDashboardPage.html', '07_MyContextPage.html', '39j_HeldFeedbackPanel.html',
@@ -90,8 +90,19 @@ test('the dashboards\' greys are the theme\'s --neutral-N variables, defined onc
     });
   }
   const theme = read('00i_CasTheme.js');
-  const scale = { 900: '202124', 800: '3c4043', 700: '5f6368', 600: '80868b', 500: '9aa0a6', 300: 'dadce0', 200: 'e8eaed', 100: 'f1f3f4', 50: 'f8f9fa' };
-  for (const [n, hex] of Object.entries(scale)) assert.match(theme, new RegExp('--neutral-' + n + ':#' + hex + ';'), '--neutral-' + n);
+  const scale = {};
+  for (const n of [900, 800, 700, 600, 500, 300, 200, 100, 50]) {
+    const m = new RegExp('--neutral-' + n + ':(#[0-9a-f]{6});', 'i').exec(theme);
+    assert.ok(m, '--neutral-' + n + ' is defined once in 00i');
+    scale[n] = m[1];
+  }
+  // The text steps are body text on white, the canvas and the lightest wash
+  // (4.5:1); 700 is also a control's border (3:1, met by 4.5).
+  const lum = (h) => { const c = h.slice(1).match(/../g).map((x) => { const v = parseInt(x, 16) / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
+  const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
+  for (const t of [900, 800, 700]) {
+    for (const bg of ['#FFFFFF', '#F6F4EE', scale[100]]) assert.ok(ratio(scale[t], bg) >= 4.5, '--neutral-' + t + ' on ' + bg + ': ' + ratio(scale[t], bg).toFixed(2));
+  }
   const used = new Set(THEMED.flatMap((f) => [...read(f).matchAll(/var\(--neutral-(\d+)\)/g)].map((m) => m[1])));
   for (const n of used) assert.ok(n in scale, '--neutral-' + n + ' is not defined');
 });
