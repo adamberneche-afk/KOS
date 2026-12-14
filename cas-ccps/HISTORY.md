@@ -3903,3 +3903,15 @@ tries again by itself." A first check that fails says so instead of leaving
 the strip hidden. The strip's script moved out of 07's page (at its line
 budget) into `07b_WaitStripPanel.html`, included where the other panels are;
 07's page is 92 lines shorter.
+
+## The talk list in the brand palette (2026-12-14)
+
+The dashboard UX audit's #12, built smaller than proposed. The talk list was
+still Google's yellow; it is now the theme's Ochre wash, like the
+shakiest-concepts card below it. The yellow had slipped past the theme test
+because the test didn't scan five dashboard panel files (07b, 80c, 90b, 91c,
+91e); it does now. The audit also counted the Google greys as off-brand. They
+are the dashboards' neutrals (about 110 uses across both pages), which the
+brand pass of 2026-12-05 kept on purpose, and the status filter bar matches
+the roster filters beside it. Moving the neutrals to theme tokens is its own
+pass, not part of this fix.

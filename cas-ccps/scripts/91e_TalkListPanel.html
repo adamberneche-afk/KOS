@@ -40,7 +40,7 @@ function renderTalkList() {
     el = document.createElement("section");
     el.id = "talk-list";
     el.setAttribute("aria-label", "Students to talk to");
-    el.style.cssText = "margin:0;padding:8px 24px;background:#fff8e1;border-bottom:1px solid #f3e1a6;font-size:13px;color:#3c4043";
+    el.style.cssText = "margin:0;padding:8px 24px;background:var(--color-ochre-wash);border-bottom:1px solid var(--color-sunlit-parchment);font-size:13px;color:var(--color-deep-canopy)";
     const before = document.getElementById("fragile-card") || document.getElementById("main");
     if (!before || !before.parentNode) return;
     before.parentNode.insertBefore(el, before);

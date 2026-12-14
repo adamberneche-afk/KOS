@@ -55,7 +55,8 @@ test('both dashboards carry the theme after their own CSS, with the emblem in th
 const SURFACES = ['07_TeacherDashboardPage.html', '13_StudentDashboardPage.html', '13_StudentDashboard.js', '71b_TurnInStudent.js',
   '56b_LessonPacingControls.html', '81_FragileConceptsCard.html', '82_DoneForYouLine.html', '83b_FamilyContactPanel.html',
   '84b_ClassMapPanel.html', '85b_HomeLanguagePanel.html', '36c_LastWeekReportCard.html',
-  '07_MyContextPage.html', '63_DocHeader.js', '67_AgendaDeck.js', '39j_HeldFeedbackPanel.html'];
+  '07_MyContextPage.html', '63_DocHeader.js', '67_AgendaDeck.js', '39j_HeldFeedbackPanel.html',
+  '07b_WaitStripPanel.html', '80c_WarmUpPointsPanel.html', '90b_FeedbackHistoryPanel.html', '91c_TalkRequestCard.html', '91e_TalkListPanel.html'];
 const OLD = /#(1a73e8|1557b0|1967d2|c6dafc|e8f0fe|7627bb|9334e6|f3e8fd|d7c1f5|137333|1e8e3e|0b5f2e|0d652d|188038|1b5e20|e6f4ea|b7e1c4|00695c|00796b|e0f2f1|9c5000|b45f06|e37400|b06000|fef3e2|fef7e0|fff8e1|f9dc8f|f2d27a)\b/i;
 
 test('the dashboards use the brand palette: no old accent left, Ochre never text', () => {
