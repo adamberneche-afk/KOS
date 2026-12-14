@@ -169,8 +169,6 @@ function seedWarmUpPlan() {
     sheet = ss.insertSheet(WUP_TAB);
     sheet.getRange(1, 1, 1, WUP_HEADERS.length).setValues([WUP_HEADERS]).setFontWeight("bold");
     sheet.setFrozenRows(1);
-  } else if (String(sheet.getRange(1, LS_RELEASE_COL).getValue()).trim() !== "release") {
-    sheet.getRange(1, LS_RELEASE_COL).setValue("release").setFontWeight("bold");
   }
   const have = {};
   if (sheet.getLastRow() > 1) {

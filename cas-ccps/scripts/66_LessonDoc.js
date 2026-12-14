@@ -118,7 +118,7 @@ function _ldocThisWeek_(apply) {
   const today = ymd_(new Date(), Session.getScriptTimeZone());
   const lead = ymd_(new Date(Date.now() + 2 * 86400000), Session.getScriptTimeZone());
   const out = [];
-  const rows = _ldocScheduleRows_(ss);
+  const rows = lessonScheduleRows_(ss, Session.getScriptTimeZone());
   Object.keys(rows).forEach(function (code) {
     let current = null;
     rows[code].forEach(function (r) { if (r.start <= today) current = r; });
@@ -162,27 +162,11 @@ function _ldocFind_(reg, key) {
   return null;
 }
 
-// LessonSchedule's dated rows by course, in start order: { "8175": [{ key, start }] }.
-// Read here, not through 55, which is not in the Teacher Dashboard.
-function _ldocScheduleRows_(ss) {
-  const out = {};
-  const sheet = ss.getSheetByName(TABS.lessonSchedule);
-  if (!sheet || sheet.getLastRow() < 2) return out;
-  sheet.getRange(2, 1, sheet.getLastRow() - 1, 4).getValues().forEach(function (r) {
-    const code = String(r[0]).trim(), key = String(r[1]).trim();
-    const start = _normalizeLessonDateCell_(r[3]);
-    if (!code || !key || !/^\d{4}-\d{2}-\d{2}$/.test(start)) return;
-    (out[code] = out[code] || []).push({ key: key, start: start });
-  });
-  Object.keys(out).forEach(function (c) { out[c].sort(function (x, y) { return x.start < y.start ? -1 : x.start > y.start ? 1 : 0; }); });
-  return out;
-}
-
 // { start, end } for a lesson: end is the next lesson's start (not taught on
 // it), or "" when none is dated. null when the lesson has no date.
 function _ldocWindow_(ss, key) {
   const code = String(key).split("-")[0];
-  const rows = _ldocScheduleRows_(ss)[code] || [];
+  const rows = lessonScheduleRows_(ss, Session.getScriptTimeZone())[code] || [];
   for (let i = 0; i < rows.length; i++) {
     if (rows[i].key === key) return { start: rows[i].start, end: rows[i + 1] ? rows[i + 1].start : "" };
   }

@@ -156,6 +156,8 @@ test('WarmUpPlan: next week reviews five first-quarter lessons per course, witho
   sheet.getRange(2, 3).setValue('8175-L07');
   sheet.getRange(3, 3).setValue('8177-brand-board');
   assert.deepEqual(exported.seedWarmUpPlan(), { added: 0 });
+  assert.deepEqual(sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0], ['date', 'course', 'lesson_key', 'notes'],
+    'a re-seed leaves the header alone: WarmUpPlan has no release column');
   const { exported: fresh, ss: ss2 } = setup();
   fresh.seedLessonSchedule();
   fresh.seedWarmUpPlan();
