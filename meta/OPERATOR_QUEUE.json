@@ -35,7 +35,7 @@
       "after": null,
       "kind": "manual",
       "note": "node run.js --latest. The 12-14 push was at #783 (afterPush's commit); #784 is the Student Dashboard's load fix (the talk card), #785 Check Canvas with a dropped ZIP, #786 the Canvas ID bridge (a new file in the Ledger and the Teacher Dashboard).",
-      "done": null
+      "done": "2026-12-14"
     },
     {
       "id": "canvas-id-bridge-refresh",
@@ -622,8 +622,8 @@
       "due": "2026-12-18",
       "after": "push",
       "kind": "manual",
-      "note": "After the push: a _CONFIG row FLOW_6_PAUSED = all (the turn-in check, the smallest). Check that the morning notice and the Teacher Dashboard say paused, and that a turn-in answer waits. Clear the row; the answer is checked within a few minutes. 12-14: _CONFIG has a row FLOW_6_PAUSED = FALSE, which doesn't pause (only all does); set it to all for this check, then delete the row.",
-      "done": null
+      "note": "After the push: a _CONFIG row FLOW_6_PAUSED = all (the turn-in check, the smallest). Check that the morning notice and the Teacher Dashboard say paused, and that a turn-in answer waits. Clear the row; the answer is checked within a few minutes. 12-14: _CONFIG has a row FLOW_6_PAUSED = FALSE, which doesn't pause (only all does); set it to all for this check, then delete the row. Done 12-14: it paused and resumed as designed.",
+      "done": "2026-12-14"
     },
     {
       "id": "guardrails-view-check",

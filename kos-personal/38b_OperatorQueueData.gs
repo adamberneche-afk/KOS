@@ -27,7 +27,7 @@ const OPERATOR_QUEUE_ROWS = [
     "title": "Push the Student Dashboard, the Teacher Dashboard and the Central Ledger (#784–#786)",
     "function": null,
     "due": "2026-12-15",
-    "done": null
+    "done": "2026-12-14"
   },
   {
     "id": "canvas-id-bridge-refresh",
@@ -370,7 +370,7 @@ const OPERATOR_QUEUE_ROWS = [
     "title": "Pause one flow for a school day, then resume it",
     "function": null,
     "due": "2026-12-18",
-    "done": null
+    "done": "2026-12-14"
   },
   {
     "id": "guardrails-view-check",
