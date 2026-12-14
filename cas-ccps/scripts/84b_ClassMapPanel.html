@@ -54,7 +54,7 @@ function renderClassMap() {
       return '<option' + (p === _cmapPeriod ? ' selected' : '') + '>' + esc(p) + '</option>'; }).join("") + '</select></label>' : '') +
     '</div>';
   if (!c.competencies.length) return void (body.innerHTML = h + '<p style="font-size:13px;color:var(--text-secondary)">No evidence in ' + esc(c.course) + ' this school year yet.</p>');
-  h += '<div style="overflow:auto;max-height:65vh;border:1px solid #e8eaed;border-radius:6px"><table style="border-collapse:collapse;font-size:12px">' +
+  h += '<div style="overflow:auto;max-height:65vh;border:1px solid var(--neutral-200);border-radius:6px"><table style="border-collapse:collapse;font-size:12px">' +
     '<thead><tr><th scope="col" style="position:sticky;left:0;top:0;background:#fff;z-index:2;text-align:left;padding:4px 8px">Student</th>' +
     c.competencies.map(function (k) {
       return '<th scope="col" title="' + esc(k.text) + '" style="position:sticky;top:0;background:#fff;padding:4px 6px;white-space:nowrap">' + esc(k.id.split("-")[1] || k.id) + '</th>';
@@ -64,7 +64,7 @@ function renderClassMap() {
       esc(s.name) + (s.period ? ' <span style="color:var(--text-secondary)">P' + esc(s.period) + '</span>' : '') + '</th>';
     c.competencies.forEach(function (k) {
       const cell = s.cells[k.id];
-      if (!cell) { h += '<td style="border:1px solid #f1f3f4"></td>'; return; }
+      if (!cell) { h += '<td style="border:1px solid var(--neutral-100)"></td>'; return; }
       const st = CMAP_STATE[cell.state];
       h += '<td title="' + esc(k.id + ": " + st.word + " (" + cell.met + " met, " + cell.partly + " partly, " + cell.notMet + " not yet)") +
         '" style="border:1px solid #fff;text-align:center;min-width:28px;background:' + st.bg + ';color:' + st.fg + '">' +

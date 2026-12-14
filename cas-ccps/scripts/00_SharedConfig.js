@@ -1796,14 +1796,14 @@ function casTermsPanelHtml_(title, intro, entries) {
       return '<div class="cas-terms-item"><dt>' + _casHtml_(e[0]) + '</dt><dd>' + _casHtml_(e[1]) + '</dd></div>';
     }).join('') + '</dl></dialog>' +
     '<style>' +
-    '.cas-terms{width:min(520px,calc(100vw - 24px));max-height:85vh;margin:auto;border:1px solid #dadce0;border-radius:10px;padding:18px;color:#202124}' +
+    '.cas-terms{width:min(520px,calc(100vw - 24px));max-height:85vh;margin:auto;border:1px solid var(--neutral-300);border-radius:10px;padding:18px;color:var(--neutral-900)}' +
     '.cas-terms::backdrop{background:rgba(32,33,36,.55)}' +
     '.cas-terms-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}' +
     '.cas-terms-head h2{font-size:17px;margin:0}' +
-    '.cas-terms-head button{background:#fff;border:1px solid #5f6368;color:#202124;border-radius:6px;padding:6px 14px;font-size:14px;cursor:pointer}' +
-    '.cas-terms-intro{font-size:14px;color:#3c4043;margin:0 0 10px}' +
-    '.cas-terms dl{margin:0}.cas-terms-item{padding:9px 0;border-top:1px solid #e8eaed}' +
-    '.cas-terms dt{font-size:14px;font-weight:600}.cas-terms dd{margin:2px 0 0;font-size:14px;color:#3c4043;line-height:1.5}' +
+    '.cas-terms-head button{background:#fff;border:1px solid var(--neutral-700);color:var(--neutral-900);border-radius:6px;padding:6px 14px;font-size:14px;cursor:pointer}' +
+    '.cas-terms-intro{font-size:14px;color:var(--neutral-800);margin:0 0 10px}' +
+    '.cas-terms dl{margin:0}.cas-terms-item{padding:9px 0;border-top:1px solid var(--neutral-200)}' +
+    '.cas-terms dt{font-size:14px;font-weight:600}.cas-terms dd{margin:2px 0 0;font-size:14px;color:var(--neutral-800);line-height:1.5}' +
     '</style>' +
     '<script>' +
     'function casOpenTerms(){var d=document.getElementById("cas-terms");if(!d)return;if(d.showModal)d.showModal();else d.setAttribute("open","");}' +

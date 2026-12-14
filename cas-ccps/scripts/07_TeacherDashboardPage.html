@@ -10,7 +10,7 @@
    WCAG AA's 4.5:1), one token for every "muted" use. */
 :root{--text-secondary:#5f6368}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:"Google Sans",Roboto,Arial,sans-serif;background:#f8f9fa;color:#202124;font-size:14px}
+body{font-family:"Google Sans",Roboto,Arial,sans-serif;background:var(--neutral-50);color:var(--neutral-900);font-size:14px}
 
 /* ── HEADER ── */
 header{background:#1A2621;color:white;padding:16px 24px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
@@ -24,10 +24,10 @@ header button:not([role="menuitem"]):focus-visible,header select:focus-visible{o
 /* More ▾ (2026-11-08): the menu of the header's less-used tools. */
 .hdr-more{position:relative}
 #more-btn[aria-expanded="true"]{background:#ECE8DD}
-#more-menu{position:absolute;top:calc(100% + 6px);right:0;z-index:150;min-width:230px;background:white;border:1px solid #dadce0;border-radius:8px;box-shadow:0 6px 24px rgba(0,0,0,0.22);padding:6px 0;display:flex;flex-direction:column}
+#more-menu{position:absolute;top:calc(100% + 6px);right:0;z-index:150;min-width:230px;background:white;border:1px solid var(--neutral-300);border-radius:8px;box-shadow:0 6px 24px rgba(0,0,0,0.22);padding:6px 0;display:flex;flex-direction:column}
 #more-menu[hidden]{display:none}
 #more-menu.open-left{right:auto;left:0}
-#more-menu [role="menuitem"]{display:flex;align-items:center;gap:10px;width:100%;min-height:40px;padding:8px 16px;background:white;color:#202124;border:0;border-radius:0;font-size:14px;font-weight:400;font-family:inherit;text-align:left;text-decoration:none;cursor:pointer}
+#more-menu [role="menuitem"]{display:flex;align-items:center;gap:10px;width:100%;min-height:40px;padding:8px 16px;background:white;color:var(--neutral-900);border:0;border-radius:0;font-size:14px;font-weight:400;font-family:inherit;text-align:left;text-decoration:none;cursor:pointer}
 #more-menu [role="menuitem"] span[aria-hidden]{width:20px;text-align:center}
 #more-menu [role="menuitem"]:hover,#more-menu [role="menuitem"]:focus{background:#ECE8DD;color:#1A2621;outline:none}
 #more-menu [role="menuitem"]:focus-visible{outline:2px solid #1A2621;outline-offset:-2px}
@@ -47,10 +47,10 @@ header button:not([role="menuitem"]):focus-visible,header select:focus-visible{o
   #warmup-readiness-panel{gap:4px 16px !important;padding:8px 12px !important}
   .main .summary-card .count{font-size:22px}
 }
-#term-filter option{color:#202124;background:#fff}
+#term-filter option{color:var(--neutral-900);background:#fff}
 #refresh-btn:hover{background:rgba(0,0,0,0.35)}
 #term-filter{padding:6px 10px;border-radius:4px;border:1px solid rgba(255,255,255,0.4);background:rgba(255,255,255,0.15);color:white;font-size:13px;margin-left:0}
-#term-filter option{color:#202124;background:white}
+#term-filter option{color:var(--neutral-900);background:white}
 
 /* ── M2: NEW LESSON BUTTON ── */
 #new-lesson-btn{background:white;color:#1A2621;border:none;padding:7px 16px;border-radius:4px;cursor:pointer;font-size:13px;font-weight:600;letter-spacing:.2px;transition:background 0.15s}
@@ -58,18 +58,18 @@ header button:not([role="menuitem"]):focus-visible,header select:focus-visible{o
 
 /* ── LOADING ── */
 #loading{text-align:center;padding:60px 24px;color:var(--text-secondary)}
-.spinner{width:36px;height:36px;border:3px solid #e8eaed;border-top-color:#1A2621;border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 16px}
+.spinner{width:36px;height:36px;border:3px solid var(--neutral-200);border-top-color:#1A2621;border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 16px}
 @keyframes spin{to{transform:rotate(360deg)}}
 
 /* ── MAIN ── */
 .main{padding:20px 24px}
 /* Who is waiting, and is the checker answering (2026-11-14) */
-.wait-strip{background:#fff;border-bottom:1px solid #e8eaed;padding:10px 24px;font-size:13.5px;display:flex;flex-wrap:wrap;gap:6px 24px;align-items:flex-start}
+.wait-strip{background:#fff;border-bottom:1px solid var(--neutral-200);padding:10px 24px;font-size:13.5px;display:flex;flex-wrap:wrap;gap:6px 24px;align-items:flex-start}
 .wait-strip:empty{display:none}
 .ws-lights{display:flex;gap:16px;flex-wrap:wrap}
 .ws-light{display:inline-flex;align-items:center;gap:6px}
 .ws-dot{width:12px;height:12px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.25)}
-.ws-ok .ws-dot{background:#2E7D5B}.ws-idle .ws-dot{background:#9aa0a6}.ws-red .ws-dot{background:#d93025}.ws-paused .ws-dot{background:#E08E36}
+.ws-ok .ws-dot{background:#2E7D5B}.ws-idle .ws-dot{background:var(--neutral-500)}.ws-red .ws-dot{background:#d93025}.ws-paused .ws-dot{background:#E08E36}
 .ws-red{color:#b3261e;font-weight:600}
 .ws-wait{flex:1 1 320px}.ws-when{display:block;margin-top:2px;font-size:12px;color:var(--text-secondary)}
 .ws-wait ul{margin:6px 0 0;padding-left:18px}
@@ -85,22 +85,22 @@ header button:not([role="menuitem"]):focus-visible,header select:focus-visible{o
 /* Pending Review is purple: a quick, deliberate step, not trouble (amber, red). */
 .card-pending-review .count{color:#7A460E}
 .card-passed .count{color:#184A34}.card-passed-before .count{color:#184A34}
-.card-not-passing .count{color:#64706A}.card-not-checked .count{color:#5f6368}
+.card-not-passing .count{color:#64706A}.card-not-checked .count{color:var(--neutral-700)}
 .card-filter{cursor:pointer;transition:box-shadow .15s}
 .card-filter:hover{box-shadow:0 3px 10px rgba(0,0,0,.15)}
 .card-filter.card-active{outline:2px solid #1A2621}
 .lesson-picker{display:flex;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap}
 .lesson-picker label{font-size:13px;color:var(--text-secondary)}
-.lesson-picker select{padding:6px 10px;border-radius:4px;border:1px solid #dadce0;font-size:13px;max-width:100%}
+.lesson-picker select{padding:6px 10px;border-radius:4px;border:1px solid var(--neutral-300);font-size:13px;max-width:100%}
 .roster-filters{display:flex;align-items:center;gap:8px 16px;margin-bottom:10px;flex-wrap:wrap}
 .roster-filters label{font-size:13px;color:var(--text-secondary);display:flex;align-items:center;gap:6px}
-.roster-filters select{padding:6px 10px;border-radius:4px;border:1px solid #dadce0;font-size:13px;max-width:100%}
-.student-panel{background:#fff;border:1px solid #e8eaed;border-radius:8px;padding:14px 16px;margin-bottom:14px}
+.roster-filters select{padding:6px 10px;border-radius:4px;border:1px solid var(--neutral-300);font-size:13px;max-width:100%}
+.student-panel{background:#fff;border:1px solid var(--neutral-200);border-radius:8px;padding:14px 16px;margin-bottom:14px}
 .student-panel h3{font-size:15px;margin:0 0 2px}
 .student-panel h4{font-size:13px;margin:0 0 8px;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.3px}
 .student-panel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin-top:12px}
 .ctx-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;font-size:13px}
-.ctx-nav button{background:none;border:1px solid #5f6368;color:#3c4043;border-radius:4px;padding:3px 9px;font-size:12px;cursor:pointer}
+.ctx-nav button{background:none;border:1px solid var(--neutral-700);color:var(--neutral-800);border-radius:4px;padding:3px 9px;font-size:12px;cursor:pointer}
 .ctx-nav button[disabled]{opacity:.45;cursor:not-allowed}
 .ctx-week{font-size:13px;line-height:1.5;max-height:420px;overflow:auto}
 .ctx-week p{margin:0 0 6px}
@@ -112,7 +112,7 @@ header button:not([role="menuitem"]):focus-visible,header select:focus-visible{o
 .ctx-week .ctx-li.l1::before{content:"\25E6"}
 button[data-pr-copy]{background:#1A2621;color:#fff;border:none;border-radius:4px;padding:6px 12px;font-size:13px;cursor:pointer}
 button[data-pr-copy="subject"]{background:#fff;color:#1A2621;border:1px solid #1A2621}
-.setting-row{border:1px solid #e8eaed;border-radius:6px;margin:10px 0;padding:8px 12px}
+.setting-row{border:1px solid var(--neutral-200);border-radius:6px;margin:10px 0;padding:8px 12px}
 .setting-row legend{font-weight:600;font-size:14px;padding:0 4px}
 .setting-help{font-size:12.5px;color:var(--text-secondary);margin-bottom:8px;line-height:1.45}
 .setting-switches{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;margin-bottom:6px;align-items:center}
@@ -129,24 +129,24 @@ button[data-pr-copy="subject"]{background:#fff;color:#1A2621;border:1px solid #1
    layout where it was. */
 .name-link{background:none;border:none;padding:4px 2px;margin:-4px -2px;min-height:24px;font:inherit;color:#1A2621;cursor:pointer;text-align:left}
 .name-link:hover{text-decoration:underline}
-.roster-filters button{background:none;border:1px solid #5f6368;color:#3c4043;border-radius:4px;padding:4px 10px;font-size:12px;cursor:pointer}
+.roster-filters button{background:none;border:1px solid var(--neutral-700);color:var(--neutral-800);border-radius:4px;padding:4px 10px;font-size:12px;cursor:pointer}
 .badges{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
 .badge-passed-before{background:#EAF4EF;color:#184A34}
 .student-row.es-PASSED:not(.flagged){border-left-color:#2E7D5B}
 .student-row.es-PASSED_BEFORE:not(.flagged){border-left-color:#2E7D5B}
 .student-row.es-NOT_PASSING:not(.flagged){border-left-color:#64706A}
-.student-row.es-NOT_CHECKED:not(.flagged){border-left-color:#dadce0}
+.student-row.es-NOT_CHECKED:not(.flagged){border-left-color:var(--neutral-300)}
 .card-pending-review{cursor:pointer;transition:box-shadow .15s}
 .card-pending-review:hover{box-shadow:0 3px 10px rgba(0,0,0,.15)}
 .unit-section{margin-bottom:28px}
-.unit-header{font-size:13px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid #e8eaed}
-.student-row{background:white;border-radius:8px;padding:14px 16px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:flex-start;box-shadow:0 1px 2px rgba(0,0,0,.08);border-left:4px solid #dadce0;transition:box-shadow .15s,transform .1s}
+.unit-header{font-size:13px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--neutral-200)}
+.student-row{background:white;border-radius:8px;padding:14px 16px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:flex-start;box-shadow:0 1px 2px rgba(0,0,0,.08);border-left:4px solid var(--neutral-300);transition:box-shadow .15s,transform .1s}
 .student-row:hover{box-shadow:0 3px 10px rgba(0,0,0,.15);transform:translateY(-1px)}
 .student-row.compliant{border-left-color:#2E7D5B}
 .student-row.active{border-left-color:#1A2621}
 .student-row.queued{border-left-color:#64706A}
 .student-row.evaluated{border-left-color:#64706A}
-.student-row.not-started{border-left-color:#dadce0}
+.student-row.not-started{border-left-color:var(--neutral-300)}
 .student-row.pending-review{border-left-color:#E08E36}
 .student-row.flagged{border-left-color:#b3261e;background:#fef7f7}
 .student-name{font-weight:500;font-size:14px;margin-bottom:3px}
@@ -159,9 +159,9 @@ button[data-pr-copy="subject"]{background:#fff;color:#1A2621;border:1px solid #1
 .badge-active{background:#ECE8DD;color:#1A2621}
 .badge-queued{background:#ECE8DD;color:#1A2621}
 .badge-evaluated{background:#ECE8DD;color:#1A2621}
-.badge-not-started{background:#f1f3f4;color:var(--text-secondary)}
+.badge-not-started{background:var(--neutral-100);color:var(--text-secondary)}
 .badge-flagged{background:#fce8e6;color:#b3261e}
-.badge-unknown{background:#f1f3f4;color:var(--text-secondary)}
+.badge-unknown{background:var(--neutral-100);color:var(--text-secondary)}
 .badge-pending-review{background:#FDF3E7;color:#7A460E}
 footer{text-align:center;padding:16px;font-size:12px;color:var(--text-secondary)}
 
@@ -178,16 +178,16 @@ footer{text-align:center;padding:16px;font-size:12px;color:var(--text-secondary)
 .modal-close{background:none;border:none;color:white;font-size:22px;cursor:pointer;line-height:1;padding:0 4px;opacity:.8}
 .modal-close:hover{opacity:1}
 .modal-body{padding:24px}
-.modal-footer{padding:16px 24px;border-top:1px solid #e8eaed;display:flex;justify-content:flex-end;gap:10px;align-items:center}
+.modal-footer{padding:16px 24px;border-top:1px solid var(--neutral-200);display:flex;justify-content:flex-end;gap:10px;align-items:center}
 
 /* ── M2: FORM ELEMENTS ── */
 .field{margin-bottom:18px}
-.field label{display:block;font-size:13px;font-weight:500;color:#3c4043;margin-bottom:6px}
+.field label{display:block;font-size:13px;font-weight:500;color:var(--neutral-800);margin-bottom:6px}
 .field label .req{color:#b3261e;margin-left:2px}
 .field input[type="date"],
 .field input[type="text"],
 .field textarea,
-.field select{width:100%;padding:9px 12px;border:1px solid #dadce0;border-radius:6px;font-size:14px;font-family:inherit;color:#202124;background:white;transition:border-color 0.15s}
+.field select{width:100%;padding:9px 12px;border:1px solid var(--neutral-300);border-radius:6px;font-size:14px;font-family:inherit;color:var(--neutral-900);background:white;transition:border-color 0.15s}
 .field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:#1A2621;box-shadow:0 0 0 2px rgba(26,115,232,0.15)}
 .field textarea{resize:vertical;min-height:80px;line-height:1.5}
 .field .hint{font-size:12px;color:var(--text-secondary);margin-top:4px}
@@ -200,9 +200,9 @@ footer{text-align:center;padding:16px;font-size:12px;color:var(--text-secondary)
    they existed, reachable only via the (undiscoverable) arrow-key cycling
    in courseTabKeydown(). overflow-x:auto scopes scrolling to this element
    itself, so it isn't clipped by the parent's overflow:hidden. */
-.course-tabs{display:flex;gap:0;border-bottom:2px solid #e8eaed;margin-bottom:16px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.course-tabs{display:flex;gap:0;border-bottom:2px solid var(--neutral-200);margin-bottom:16px;overflow-x:auto;-webkit-overflow-scrolling:touch}
 .course-tab{font-size:13px;font-weight:500;color:var(--text-secondary);padding:10px 16px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;transition:all 0.15s;white-space:nowrap;display:flex;align-items:center;gap:6px;background:none;border-top:none;border-left:none;border-right:none}
-.course-tab:hover{color:#202124;background:#f8f9fa}
+.course-tab:hover{color:var(--neutral-900);background:var(--neutral-50)}
 .course-tab.active{color:#1A2621;border-bottom-color:#1A2621;font-weight:600}
 .course-tab .tab-badge{font-size:12px;background:#1A2621;color:white;border-radius:10px;padding:1px 6px;font-weight:600;display:none}
 .course-tab.active .tab-badge{background:#1A2621}
@@ -213,26 +213,26 @@ footer{text-align:center;padding:16px;font-size:12px;color:var(--text-secondary)
 /* ── M2: COMPETENCY CHECKLIST ── */
 .competency-loading{color:var(--text-secondary);font-size:13px;padding:8px 0}
 .strand-group{margin-bottom:14px}
-.strand-label{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text-secondary);margin-bottom:6px;padding:4px 0;border-bottom:1px solid #f1f3f4}
+.strand-label{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text-secondary);margin-bottom:6px;padding:4px 0;border-bottom:1px solid var(--neutral-100)}
 .competency-item{display:flex;align-items:flex-start;gap:10px;padding:6px 8px;border-radius:6px;cursor:pointer;transition:background 0.1s}
-.competency-item:hover{background:#f8f9fa}
+.competency-item:hover{background:var(--neutral-50)}
 .competency-item input[type="checkbox"]{margin-top:2px;flex-shrink:0;accent-color:#1A2621;width:15px;height:15px;cursor:pointer}
 .competency-item .c-num{font-family:monospace;font-size:12px;color:#1A2621;font-weight:700;white-space:nowrap;min-width:32px}
-.competency-item .c-text{font-size:13px;color:#3c4043;line-height:1.45}
+.competency-item .c-text{font-size:13px;color:var(--neutral-800);line-height:1.45}
 .competency-empty{font-size:13px;color:var(--text-secondary);padding:8px 0}
-.comp-container{max-height:260px;overflow-y:auto;border:1px solid #e8eaed;border-radius:6px;padding:8px 4px}
+.comp-container{max-height:260px;overflow-y:auto;border:1px solid var(--neutral-200);border-radius:6px;padding:8px 4px}
 
 /* ── M2: SUBMIT BUTTON ── */
 #submit-btn{background:#1A2621;color:white;border:none;padding:9px 22px;border-radius:6px;font-size:14px;font-weight:500;cursor:pointer;transition:background 0.15s}
 #submit-btn:hover{background:#1A2621}
-#submit-btn:disabled{background:#dadce0;color:var(--text-secondary);cursor:not-allowed}
+#submit-btn:disabled{background:var(--neutral-300);color:var(--text-secondary);cursor:not-allowed}
 .wr-stat{background:none;border:none;padding:0;font:inherit;color:#1A2621;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
 .wr-stat:hover{color:#174ea6}
 #cancel-btn{background:none;border:none;color:var(--text-secondary);font-size:14px;cursor:pointer;padding:9px 14px}
-#cancel-btn:hover{color:#202124}
+#cancel-btn:hover{color:var(--neutral-900)}
 
 /* ── M2: TOAST ── */
-.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#202124;color:white;padding:12px 20px;border-radius:8px;font-size:14px;z-index:400;opacity:0;transition:opacity 0.2s;pointer-events:none}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--neutral-900);color:white;padding:12px 20px;border-radius:8px;font-size:14px;z-index:400;opacity:0;transition:opacity 0.2s;pointer-events:none}
 .toast.show{opacity:1}
 .toast.error{background:#b3261e}
 
@@ -242,28 +242,28 @@ footer{text-align:center;padding:16px;font-size:12px;color:var(--text-secondary)
 /* ── Turn-in codes panel (73, 74; D17 stage 3) ── */
 .tic-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
 #turnin-modal-body{max-height:calc(100vh - 170px);overflow-y:auto}
-.tic-intro{font-size:13px;color:#3c4043;line-height:1.5;margin-bottom:10px}
+.tic-intro{font-size:13px;color:var(--neutral-800);line-height:1.5;margin-bottom:10px}
 .tic-note{font-size:13px;background:#FDF3E7;border:1px solid #E08E36;border-radius:6px;padding:8px 12px;margin-bottom:12px;line-height:1.45}
 .tic-muted{font-size:13px;color:var(--text-secondary);line-height:1.45}
-.tic-tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid #dadce0;margin:4px 0 14px}
-.tic-tabs button{background:none;border:none;border-bottom:3px solid transparent;padding:8px 10px;font:inherit;font-size:14px;color:#3c4043;cursor:pointer;min-height:40px}
+.tic-tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--neutral-300);margin:4px 0 14px}
+.tic-tabs button{background:none;border:none;border-bottom:3px solid transparent;padding:8px 10px;font:inherit;font-size:14px;color:var(--neutral-800);cursor:pointer;min-height:40px}
 .tic-tabs button[aria-selected="true"]{border-bottom-color:#1A2621;color:#1A2621;font-weight:600}
 .tic-tabs button:focus-visible,.tic-btn:focus-visible,.tic-input:focus-visible,#turnin-modal-body select:focus-visible,#turnin-modal-body textarea:focus-visible{outline:2px solid #1A2621;outline-offset:2px}
-.tic-item{border:1px solid #e8eaed;border-radius:8px;padding:14px;margin:12px 0}
+.tic-item{border:1px solid var(--neutral-200);border-radius:8px;padding:14px;margin:12px 0}
 .tic-item-h{font-size:14px;font-weight:600;margin-bottom:2px}
 .tic-meta{font-size:12.5px;color:var(--text-secondary);margin-bottom:8px}
 .tic-why{font-size:13px;line-height:1.45;margin-bottom:8px;padding:6px 10px;border-radius:6px}
 .tic-failed{background:#fce8e6}
 .tic-notyet{background:#FDF3E7}
 .tic-field{font-size:13px;line-height:1.45;margin-bottom:6px}
-.tic-label{display:block;font-size:12.5px;font-weight:600;color:#3c4043;margin:10px 0 3px}
+.tic-label{display:block;font-size:12.5px;font-weight:600;color:var(--neutral-800);margin:10px 0 3px}
 .tic-field .tic-label{display:inline;margin:0 4px 0 0}
-.tic-answer{margin:4px 0 0;padding:8px 10px;border-left:3px solid #dadce0;background:#f8f9fa;white-space:pre-wrap;font-size:13px}
-.tic-input,#turnin-modal-body select,#turnin-modal-body textarea{width:100%;box-sizing:border-box;font:inherit;font-size:14px;padding:7px 9px;border:1px solid #9aa0a6;border-radius:6px;background:#fff;min-height:36px}
+.tic-answer{margin:4px 0 0;padding:8px 10px;border-left:3px solid var(--neutral-300);background:var(--neutral-50);white-space:pre-wrap;font-size:13px}
+.tic-input,#turnin-modal-body select,#turnin-modal-body textarea{width:100%;box-sizing:border-box;font:inherit;font-size:14px;padding:7px 9px;border:1px solid var(--neutral-500);border-radius:6px;background:#fff;min-height:36px}
 .tic-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .tic-btn{background:#fff;color:#1A2621;border:1px solid #1A2621;border-radius:6px;padding:7px 14px;font:inherit;font-size:13px;font-weight:500;cursor:pointer;min-height:36px}
 .tic-btn.tic-primary{background:#1A2621;color:#fff;border-color:#1A2621}
-.tic-btn:disabled{background:#f1f3f4;color:var(--text-secondary);border-color:#dadce0;cursor:not-allowed}
+.tic-btn:disabled{background:var(--neutral-100);color:var(--text-secondary);border-color:var(--neutral-300);cursor:not-allowed}
 .tic-msg{font-size:13px;margin-top:6px;line-height:1.45}
 .tic-err{color:#b3261e;font-size:13px;line-height:1.45}
 .tic-ok{color:#184A34;font-size:13px;line-height:1.45}
@@ -272,8 +272,8 @@ footer{text-align:center;padding:16px;font-size:12px;color:var(--text-secondary)
 .tic-code{font-family:"Roboto Mono",Consolas,monospace;font-size:15px;letter-spacing:.5px}
 .tic-steps{font-size:13px;line-height:1.5;margin:0 0 10px 20px}
 .tic-table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0 12px}
-.tic-table th,.tic-table td{text-align:left;padding:5px 8px;border-bottom:1px solid #e8eaed;vertical-align:top}
-.tic-table th{font-weight:600;color:#3c4043}
+.tic-table th,.tic-table td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--neutral-200);vertical-align:top}
+.tic-table th{font-weight:600;color:var(--neutral-800)}
 .tic-links{display:flex;flex-wrap:wrap;gap:14px;margin:8px 0;font-size:14px}
 .tic-links a{color:#1A2621}
 .tic-h3{font-size:14px;font-weight:600;margin:16px 0 6px}
@@ -342,7 +342,7 @@ footer{text-align:center;padding:16px;font-size:12px;color:var(--text-secondary)
 </header>
 
 <!-- ── M2: Warm-Up Readiness Panel ── -->
-<div id="warmup-readiness-panel" style="display:none;background:#f8f9fa;border-bottom:1px solid #e8eaed;padding:10px 24px;font-size:12.5px;color:var(--text-secondary);gap:24px;align-items:center;flex-wrap:wrap">
+<div id="warmup-readiness-panel" style="display:none;background:var(--neutral-50);border-bottom:1px solid var(--neutral-200);padding:10px 24px;font-size:12.5px;color:var(--text-secondary);gap:24px;align-items:center;flex-wrap:wrap">
   <span id="wr-unit" style="font-weight:600;color:#1A2621"></span>
   <button type="button" class="wr-stat" id="wr-eval"></button>
   <button type="button" class="wr-stat" id="wr-warmup"></button>
@@ -841,7 +841,7 @@ function outsidePanelHtml(data) {
     '<summary>DECA and work-based learning: ' + escNum(list.length - unrated) + ' of ' + escNum(list.length) + ' rated</summary>' +
     '<p style="font-size:12px;color:var(--text-secondary);margin:6px 0">No lesson measures these, so there is no evidence or suggestion: rate them from what you know of the student\'s DECA and work-based learning. The student sees "Through DECA" or "Through work-based learning" until you do. You can change a rating; the newest counts.</p>';
   list.forEach(function (c, i) {
-    h += '<div style="border-top:1px solid #e8eaed;padding:6px 0"><strong>' + esc(c.id) + '</strong> ' + esc(c.text) +
+    h += '<div style="border-top:1px solid var(--neutral-200);padding:6px 0"><strong>' + esc(c.id) + '</strong> ' + esc(c.text) +
       ' · ' + (c.rating ? 'rated ' + esc(scrLabel(c.rating)) : esc(c.label) + ', not rated yet') + '<br>' +
       '<label style="font-size:12.5px">Rating <select id="outside-r-' + i + '">' +
       [1, 2, 3, 4, 5].map(n => '<option value="' + n + '"' + (c.rating === n ? ' selected' : '') + '>' + esc(scrLabel(n)) + '</option>').join('') +
@@ -882,7 +882,7 @@ function retryPanelHtml(data) {
     '<summary>Re-ratings: ' + escNum(ready) + ' ready of ' + escNum(list.length) + ' rated 3 or 4</summary>' +
     '<p style="font-size:12px;color:var(--text-secondary);margin:6px 0">A rating of 3 or 4 can be re-rated once the student has ' + escNum((data.retryThresholds || {}).minMet || 5) + ' pieces of work meeting it or a linked competency (milestones 2–4 of the assignments where it is the primary), with ' + escNum((data.retryThresholds || {}).linkedPerMiss || 2) + ' linked ones met for each time it was not met. The new rating is the usual rule over all its evidence; your first rating stays in the decision log.</p>';
   list.forEach(function (r, i) {
-    h += '<div style="border-top:1px solid #e8eaed;padding:6px 0">' +
+    h += '<div style="border-top:1px solid var(--neutral-200);padding:6px 0">' +
       '<strong>' + esc(r.competencyId) + '</strong> ' + esc(r.competencyText) + ' · rated ' + esc(scrLabel(r.currentRating)) + '<br>' +
       '<span style="font-size:12.5px;color:var(--text-secondary)">' + esc(retryNeedsText(r)) + '</span>';
     if (r.eligible && r.improved) {
@@ -933,7 +933,7 @@ function pastReportsHtml(list) {
     '<div style="font-size:12.5px;color:var(--text-secondary);margin-bottom:6px">' + (p.copiedAt ? 'Copied ' + esc(p.copiedAt) + '. ' : '') +
     'Subject: ' + esc(p.subject) + '</div>' +
     '<textarea readonly rows="8" aria-label="The report as copied" style="width:100%;box-sizing:border-box;font-size:12px;font-family:inherit;' +
-    'background:#f8f9fa;border:1px solid #dadce0;border-radius:6px;padding:10px">' + esc(p.text) + '</textarea>';
+    'background:var(--neutral-50);border:1px solid var(--neutral-300);border-radius:6px;padding:10px">' + esc(p.text) + '</textarea>';
 }
 function stepPastReport(delta) {
   _prPast = Math.max(0, _prPast + delta);
@@ -1108,7 +1108,7 @@ function renderStudentProfileModal(profile, fallbackName) {
       "Building confidence": "badge-queued", "Not yet enough data": "badge-unknown" };
     html += '<div style="display:flex;flex-direction:column;gap:10px">';
     units.forEach(function(u) {
-      html += '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;background:#f8f9fa;border-radius:8px">' +
+      html += '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;background:var(--neutral-50);border-radius:8px">' +
         '<div style="font-size:13px">' + esc(u.unitLabel || "") + '</div>' +
         '<div class="status-badge ' + (statusClass[u.status] || "badge-unknown") + '">' + esc(u.status || "") + '</div>' +
         '</div>';
@@ -1558,7 +1558,7 @@ function renderLessonSchedule(data) {
       '<th style="padding:4px">Status</th><th style="padding:4px">Starts</th><th style="padding:4px">Last rollout</th></tr>';
     c.lessons.forEach(function(l) {
       const id = 'ls-' + esc(l.key);
-      html += '<tr style="border-top:1px solid #e8eaed;vertical-align:top">' +
+      html += '<tr style="border-top:1px solid var(--neutral-200);vertical-align:top">' +
         '<td style="padding:6px 4px">' + esc(l.lesson) +
         ' <button style="font-size:12px" data-ld="edit" data-key="' + esc(l.key) + '">Edit</button>' +
         ' <span id="' + id + '-doc">' + _lsDocHtml(l.key, l.docUrl) + '</span>' +
@@ -1730,7 +1730,7 @@ function loadLessonDrafts() {
     .withSuccessHandler(function(res) {
       const box = document.getElementById("ld-drafts");
       if (!box || !res || !res.success || !res.drafts.length) return;
-      box.innerHTML = '<div style="border:1px solid #e8eaed;border-radius:6px;padding:8px 12px;margin:8px 0;font-size:13px">' +
+      box.innerHTML = '<div style="border:1px solid var(--neutral-200);border-radius:6px;padding:8px 12px;margin:8px 0;font-size:13px">' +
         '<strong>Lesson drafts</strong>' + res.drafts.map(function(d) {
           return '<div style="margin-top:4px">' + esc(d.lesson) + ' · <span style="font-weight:600">' + esc(d.status) + '</span>' +
             (d.missing && d.status === "DRAFT" ? ' <span style="color:#7A460E">(not ready: ' + esc(d.missing) + ')</span>' : '') +
@@ -1847,7 +1847,7 @@ function _ldRender(message) {
     'proposal is accepted, merged and pushed. Never name a student.</p>';
   if (message) h += '<div style="color:' + (message.ok ? '#184A34' : '#d93025') + ';font-size:13px;margin:6px 0">' + esc(message.text) + '</div>';
   if (draft) {
-    h += '<div style="background:#f1f3f4;border-radius:6px;padding:8px 12px;font-size:13px;margin:8px 0">' +
+    h += '<div style="background:var(--neutral-100);border-radius:6px;padding:8px 12px;font-size:13px;margin:8px 0">' +
       '<strong>' + esc(draft.status) + '</strong> ' + esc(LD_STATUS_TEXT[draft.status] || "") +
       (draft.reviewNote ? '<div>Your note: ' + esc(draft.reviewNote) + '</div>' : '') +
       (draft.prUrl ? '<div><a href="' + esc(draft.prUrl) + '" target="_blank" rel="noopener">The PR</a></div>' : '') + '</div>';
@@ -1898,7 +1898,7 @@ function _ldRender(message) {
   h += '<table style="width:100%;border-collapse:collapse;font-size:13px">';
   f.competencyIds.forEach(function(id) {
     const c = _ldCatalogItem(id), tier = _ldTierOf(id);
-    h += '<tr style="border-top:1px solid #e8eaed;vertical-align:top"><td style="padding:6px 4px">' +
+    h += '<tr style="border-top:1px solid var(--neutral-200);vertical-align:top"><td style="padding:6px 4px">' +
       '<details><summary><strong>' + esc(id) + '</strong> ' + esc(c ? c.text : "") + '</summary>' +
       (c ? '<div style="font-size:12px;color:var(--text-secondary)">' + esc(c.dutyArea) +
         (c.standard ? '<br>Standard: ' + esc(c.standard) : '') +
@@ -2679,7 +2679,7 @@ function parentReportCard(r, i) {
   const open = r.openCount > 0
     ? '<span style="color:#7A460E"> · ' + escNum(r.openCount) + ' still to finish</span>'
     : '';
-  return '<div style="border:1px solid #e8eaed;border-radius:8px;padding:14px;margin-bottom:12px">' +
+  return '<div style="border:1px solid var(--neutral-200);border-radius:8px;padding:14px;margin-bottom:12px">' +
       '<div style="font-weight:600;font-size:14px">' + esc(r.studentName || r.studentEmail) + '</div>' +
       '<div style="font-size:12.5px;color:var(--text-secondary);margin-bottom:10px">' +
         escNum(r.itemCount) + ' item' + (r.itemCount === 1 ? '' : 's') + ' this week' + open +
@@ -2688,11 +2688,11 @@ function parentReportCard(r, i) {
       '</div>' +
       '<label for="pr-subject-' + i + '" style="font-size:12px;color:var(--text-secondary)">Subject</label>' +
       '<input id="pr-subject-' + i + '" readonly value="' + esc(r.subject) + '" ' +
-        'style="width:100%;box-sizing:border-box;padding:6px 8px;border:1px solid #dadce0;border-radius:4px;font-size:13px;margin-bottom:8px">' +
+        'style="width:100%;box-sizing:border-box;padding:6px 8px;border:1px solid var(--neutral-300);border-radius:4px;font-size:13px;margin-bottom:8px">' +
       '<label for="pr-text-' + i + '" style="font-size:12px;color:var(--text-secondary)">Report</label>' +
       '<textarea id="pr-text-' + i + '" readonly rows="10" ' +
-        'style="width:100%;box-sizing:border-box;font-size:12px;font-family:inherit;background:#f8f9fa;' +
-        'border:1px solid #dadce0;border-radius:6px;padding:10px;margin-bottom:8px">' + esc(r.preview) + '</textarea>' +
+        'style="width:100%;box-sizing:border-box;font-size:12px;font-family:inherit;background:var(--neutral-50);' +
+        'border:1px solid var(--neutral-300);border-radius:6px;padding:10px;margin-bottom:8px">' + esc(r.preview) + '</textarea>' +
       '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">' +
         '<button class="btn" data-pr-copy="text" data-pr-i="' + i + '">Copy report</button>' +
         '<button class="btn" data-pr-copy="subject" data-pr-i="' + i + '">Copy subject</button>' +
@@ -2883,7 +2883,7 @@ function renderScrReviewModal(data) {
       '<p style="font-size:12px;color:var(--text-secondary);margin:0 0 10px">Ratings of 3 or 4 whose evidence now gives a better one. ' +
       'Open the student to see why and to re-rate.</p>';
     _scrRetries.forEach(function(r) {
-      html += '<div style="border:1px solid #e8eaed;border-radius:8px;padding:10px 14px;margin-bottom:8px;font-size:13px">' +
+      html += '<div style="border:1px solid var(--neutral-200);border-radius:8px;padding:10px 14px;margin-bottom:8px;font-size:13px">' +
         '<strong>' + esc(r.studentName) + '</strong> · ' + esc(r.competencyId) + ' ' + esc(r.competencyText) + '<br>' +
         'Rated ' + esc(scrLabel(r.currentRating)) + '; the evidence now gives ' + esc(scrLabel(r.newRating)) + '. ' +
         '<button type="button" onclick="closeScrReviewModal()" data-student="' + esc(String(r.studentEmail).toLowerCase()) + '" ' +
@@ -2898,7 +2898,7 @@ function renderScrReviewModal(data) {
       escNum(item.notMetCount) + ' not met, ' + escNum(item.partialCount) + ' partially met.';
 
     html +=
-      '<div style="border:1px solid #e8eaed;border-radius:8px;padding:14px;margin-bottom:12px">' +
+      '<div style="border:1px solid var(--neutral-200);border-radius:8px;padding:14px;margin-bottom:12px">' +
         '<div style="font-weight:600;font-size:14px">' + esc(item.studentName) + '</div>' +
         '<div style="font-size:12.5px;color:var(--text-secondary);margin-bottom:6px">' +
           esc(item.competencyText) + ' (' + esc(item.competencyId) + ')</div>' +
@@ -2913,7 +2913,7 @@ function renderScrReviewModal(data) {
         '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px">' +
           '<label for="scr-override-' + i + '" style="font-size:12.5px">Or enter 1–5</label>' +
           '<input id="scr-override-' + i + '" type="number" min="1" max="5" step="1" ' +
-            'style="width:70px;padding:6px 8px;border:1px solid #dadce0;border-radius:4px;font-size:13px">' +
+            'style="width:70px;padding:6px 8px;border:1px solid var(--neutral-300);border-radius:4px;font-size:13px">' +
           '<div class="hint" style="font-size:12px;color:var(--text-secondary)">1 is the highest (can teach others), 5 the lowest (cannot perform). The AI suggests only 2 to 4; 1 and 5 are yours to give.</div>' +
           '<button onclick="submitScrOverride(' + i + ')" style="background:none;border:1px solid #E08E36;color:#7A460E;' +
             'border-radius:4px;padding:5px 13px;font-size:13px;font-weight:500;cursor:pointer">Submit</button>' +
@@ -3216,9 +3216,9 @@ If you expect to see students here:
     studentsToShow = studentsToShow.filter(s =>
       _evalFilter === "FLAGGED" ? s.statusClass === "flagged"
         : _evalFilter === "NOT_SUBMITTED" ? notSubmitted(s) : s.evalState === _evalFilter);
-    html += `<div style="background:#f1f3f4;border-radius:8px;padding:10px 16px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
-      <span style="font-size:13px;color:#3c4043">Showing ${studentsToShow.length}: ${esc(EVAL_FILTER_LABEL[_evalFilter] || "")}</span>
-      <button onclick="toggleEvalFilter(null)" style="background:none;border:1px solid #5f6368;color:#3c4043;border-radius:4px;padding:4px 10px;font-size:12px;cursor:pointer">Clear filter</button>
+    html += `<div style="background:var(--neutral-100);border-radius:8px;padding:10px 16px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <span style="font-size:13px;color:var(--neutral-800)">Showing ${studentsToShow.length}: ${esc(EVAL_FILTER_LABEL[_evalFilter] || "")}</span>
+      <button onclick="toggleEvalFilter(null)" style="background:none;border:1px solid var(--neutral-700);color:var(--neutral-800);border-radius:4px;padding:4px 10px;font-size:12px;cursor:pointer">Clear filter</button>
     </div>`;
   }
 
@@ -4090,7 +4090,7 @@ function _showFrameLinkFallback(url) {
   if (!el) {
     el = document.createElement("div");
     el.id = "frame-link-fallback";
-    el.style.cssText = "position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:#202124;color:#fff;padding:12px 20px;border-radius:8px;font-size:14px;z-index:401;display:flex;align-items:center;gap:12px;box-shadow:0 4px 16px rgba(0,0,0,0.25)";
+    el.style.cssText = "position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:var(--neutral-900);color:#fff;padding:12px 20px;border-radius:8px;font-size:14px;z-index:401;display:flex;align-items:center;gap:12px;box-shadow:0 4px 16px rgba(0,0,0,0.25)";
     document.body.appendChild(el);
   }
   el.innerHTML = "";

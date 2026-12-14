@@ -3981,3 +3981,21 @@ at its size budget), and its inline styles move into it:
 - Talked is filled, as the step that finishes a request;
 - each student is separated by a rule;
 - every control is 44px tall on a phone.
+
+## The dashboards' greys as theme variables (2026-12-14)
+
+Asked by the operator; the pass the talk-list entry above set aside. The
+dashboards' neutrals (Google's grey scale: #202124 down to #f8f9fa) were
+written out about 180 times across 13 files. The 163 in CSS declarations on
+pages that carry the theme are now 00i's `--neutral-900` … `--neutral-50`,
+with the same values, so a change of shade is one place. What stays raw is
+where a variable can't go: the student guide's drawings of Google's own
+screens (SVG attributes), one JS color value, comments, and the two pages'
+own `--text-secondary` definitions. Off the dashboards, the greys in Google
+Docs and the Ledger's sidebar are untouched.
+
+How it was shown to change nothing: every element's computed colors (with
+::before and ::after) on both dashboards' made-up pages are identical before
+and after, and putting each hex back for its variable gives the old files
+byte for byte. `cas-theme.test.js` now fails on a raw grey in a themed
+file's CSS.

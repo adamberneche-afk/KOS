@@ -71,6 +71,31 @@ test('the dashboards use the brand palette: no old accent left, Ochre never text
   }
 });
 
+// The neutrals (Google's grey scale) are 00i's --neutral-N variables on every
+// page that carries the theme, so a later change of shade is one place. A raw
+// grey is left only where a variable can't go: an SVG attribute, a JS value,
+// a comment, or the definition of another variable.
+const THEMED = ['07_TeacherDashboardPage.html', '13_StudentDashboardPage.html', '07_MyContextPage.html', '39j_HeldFeedbackPanel.html',
+  '85b_HomeLanguagePanel.html', '90b_FeedbackHistoryPanel.html', '84b_ClassMapPanel.html', '80c_WarmUpPointsPanel.html',
+  '71b_TurnInStudent.js', '13_StudentDashboard.js', '00_SharedConfig.js', '07b_WaitStripPanel.html', '91e_TalkListPanel.html'];
+const GREY_DECL = /(?<![-\w])(color|background(-color)?|border(-(top|right|bottom|left))?(-color)?|outline(-color)?|box-shadow|text-decoration(-color)?|caret-color|accent-color)\s*:[^;{}"'`\n<>=]*#(202124|3c4043|5f6368|80868b|9aa0a6|dadce0|e8eaed|f1f3f4|f8f9fa)\b/i;
+test('the dashboards\' greys are the theme\'s --neutral-N variables, defined once in 00i', () => {
+  const fs = require('fs');
+  const read = (f) => fs.readFileSync(path.join(ROOT, 'cas-ccps', 'scripts', f), 'utf8');
+  for (const f of THEMED) {
+    read(f).split('\n').forEach((line, i) => {
+      if (/^\s*(\/\/|\/\*|\*)/.test(line)) return;
+      const m = GREY_DECL.exec(line);
+      assert.equal(m, null, f + ':' + (i + 1) + ' sets ' + (m && m[0]) + '; use var(--neutral-N)');
+    });
+  }
+  const theme = read('00i_CasTheme.js');
+  const scale = { 900: '202124', 800: '3c4043', 700: '5f6368', 600: '80868b', 500: '9aa0a6', 300: 'dadce0', 200: 'e8eaed', 100: 'f1f3f4', 50: 'f8f9fa' };
+  for (const [n, hex] of Object.entries(scale)) assert.match(theme, new RegExp('--neutral-' + n + ':#' + hex + ';'), '--neutral-' + n);
+  const used = new Set(THEMED.flatMap((f) => [...read(f).matchAll(/var\(--neutral-(\d+)\)/g)].map((m) => m[1])));
+  for (const n of used) assert.ok(n in scale, '--neutral-' + n + ' is not defined');
+});
+
 test('the emblem PNG (00j) is a PNG of its stated size, made from 00i\'s SVG as it is today', () => {
   const { CAS_EMBLEM_SVG } = loadGasFiles([THEME], ['CAS_EMBLEM_SVG']).exported;
   const { CAS_EMBLEM_PNG } = loadGasFiles([path.join(ROOT, 'cas-ccps', 'scripts', '00j_CasEmblemData.js')], ['CAS_EMBLEM_PNG']).exported;

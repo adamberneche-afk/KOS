@@ -125,7 +125,7 @@ function renderWarmUpPoints() {
   rows.forEach(function (r) {
     earned += r.p.earned;
     possible += r.p.possible;
-    html += '<tr style="border-top:1px solid #e8eaed">' +
+    html += '<tr style="border-top:1px solid var(--neutral-200)">' +
       '<td style="padding:6px 4px">' + esc(r.s.name) + (r.s.courses.length ? '' : ' <span style="color:var(--text-secondary)">(not on the roster)</span>') + '</td>' +
       '<td style="padding:6px 4px">' + esc(r.s.periods.join(", ")) + '</td>' +
       '<td style="padding:6px 4px">' + esc(String(r.p.earned)) + ' / ' + esc(String(r.p.possible)) + '</td>' +
@@ -134,7 +134,7 @@ function renderWarmUpPoints() {
       '<td style="padding:6px 4px">' + (r.p.extra ? '+' + esc(String(r.p.extra)) : '') + '</td>' +
       '<td style="padding:6px 4px">' + esc(String(r.p.grade)) + ' / ' + esc(String(r.p.goal)) + '</td></tr>';
   });
-  html += '<tr style="border-top:2px solid #dadce0;font-weight:600"><td style="padding:6px 4px">Class</td><td></td>' +
+  html += '<tr style="border-top:2px solid var(--neutral-300);font-weight:600"><td style="padding:6px 4px">Class</td><td></td>' +
     '<td style="padding:6px 4px">' + esc(String(earned)) + ' / ' + esc(String(possible)) + '</td>' +
     '<td style="padding:6px 4px">' + (possible ? esc(String(Math.round(100 * earned / possible))) + '%' : '—') + '</td><td></td><td></td><td></td></tr></table>';
   body.innerHTML = html;

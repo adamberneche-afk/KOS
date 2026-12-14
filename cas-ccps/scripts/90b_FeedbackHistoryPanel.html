@@ -45,7 +45,7 @@ function fhCommentHtml(c) {
   if (c.text || c.replies.length) {
     s += '<details><summary style="cursor:pointer;font-size:12.5px">What it said' +
       (c.replies.length ? ', and ' + escNum(c.replies.length) + ' repl' + (c.replies.length === 1 ? 'y' : 'ies') : '') + '</summary>' +
-      (c.text ? '<div style="white-space:pre-wrap;background:#f8f9fa;border:1px solid #dadce0;border-radius:6px;padding:8px;margin:4px 0">' + esc(c.text) + '</div>' : '') +
+      (c.text ? '<div style="white-space:pre-wrap;background:var(--neutral-50);border:1px solid var(--neutral-300);border-radius:6px;padding:8px;margin:4px 0">' + esc(c.text) + '</div>' : '') +
       c.replies.map(function (r) {
         return '<div style="margin:2px 0 2px 10px"><em>' + (r.byYou ? 'You' : 'The student') + ', ' + esc(r.at) +
           (r.action === 'resolve' ? ' (resolved it)' : r.action === 'reopen' ? ' (reopened it)' : '') + ':</em> ' + esc(r.text) + '</div>';
