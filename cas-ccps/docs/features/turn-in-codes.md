@@ -109,15 +109,19 @@ ignored):
   against the codes CAS issued (`TurnInCodes`). Each
   `<sortable name>_[LATE_]<SIS ID>_text.html` is matched by its ID only,
   never by the name in the file name, which is never logged, shown or
-  stored. Without an export the ID must be a student ID, and the account is
-  built from it (`canvasLoginAccount_()` in `00`, as 52 enrols); an ID that
-  isn't one (Canvas's own) is `NOT_ON_ROSTER`, with a note that the export
-  would match it. A gradebook export dropped beside the ZIP is optional: with
-  it, IDs are matched through it (`SIS User ID`, then Canvas's `ID`; the row's
+  stored. Canvas names the files by the SIS User ID, which in this district
+  is not the student ID in the school account, so without an export the ID
+  is looked up in the Canvas ID bridge (`52d`, the Ledger's
+  `CanvasIdBridge` tab: SIS User ID, then Canvas's `ID`, then the student
+  ID itself), which the nightly rollout refreshes from the gradebook exports
+  it already reads (`refreshCanvasIdBridge()` in the Ledger does it now); an
+  ID it doesn't hold is `NOT_ON_ROSTER`, never guessed. A gradebook export
+  dropped beside the ZIP is optional: it refreshes the bridge, and with it,
+  IDs are matched through it (`SIS User ID`, then Canvas's `ID`; the row's
   `SIS Login ID` is the account), the teacher picks the gradebook column
   (best title match preselected), and the run also makes an upload CSV. An
-  export whose IDs lost their leading zeros (re-saved in a spreadsheet app)
-  is refused. The code is read from the text box (spacing, case and O/I/L
+  export whose SIS Login IDs lost their leading zeros (re-saved in a
+  spreadsheet app) is refused. The code is read from the text box (spacing, case and O/I/L
   tolerated; check character checked). Outcomes: `VALID`, `NO_CODE`,
   `OTHER_STUDENTS_CODE`, `WRONG_ASSIGNMENT`, `INVALID_CODE`,
   `NOT_ON_ROSTER`, `NOT_TEXT_ENTRY`, `UNREADABLE`. Out: a report (a Google

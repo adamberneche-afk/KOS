@@ -4047,3 +4047,20 @@ The tab's page code moved out of 07's page, which is at its size budget,
 into `74b_CanvasCheckPanel.html`; 07's page is 171 lines shorter. The
 test harness now reads real ZIP bytes, as a dropped file arrives.
 
+
+## The Canvas ID bridge (2026-12-14)
+
+Check Canvas without an export treated a file's ID as the student ID in
+the school account. In this district Canvas names the files by the SIS
+User ID, a different number, so files went unmatched or could be matched
+to the wrong account. New `52d_CanvasIdBridge.js` keeps each student's
+SIS User ID and Canvas ID against their account in the Ledger's
+`CanvasIdBridge` tab (no names). The nightly rollout refreshes it from
+the gradebook exports it already reads; `refreshCanvasIdBridge()` in the
+Ledger does it on demand, and so does an export dropped on Check Canvas.
+Without an export, 74 now matches through the bridge (SIS User ID, then
+Canvas's ID, then the student ID itself) and never builds an account
+from an ID it doesn't hold. The export guard for lost leading zeros now
+reads the SIS Login ID only: a short SIS User ID is the district's own
+number, not a lost zero. The tab is cleared at the year's end with
+Unenrolled.

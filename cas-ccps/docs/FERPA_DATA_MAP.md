@@ -317,6 +317,18 @@ marks or removes those rows yet.
 | **Visible to** | Whoever can open the Central Ledger: the same people as the Ledger. The execution log and RolloutLog show counts, never accounts. |
 | **Retention** | Good for one school year, like PeriodOverride: clear it when the year ends (`meta/RUNBOOK.md`, "The end of the school year"). Not in the retention schedule (57). |
 
+### CanvasIdBridge (S52d)
+*Central Ledger tab*
+
+| | |
+|---|---|
+| **Fields** | Account (district email), SisUserId and CanvasId (Canvas's numbers for that student, from the gradebook export), UpdatedAt. No names, no grades. |
+| **Why collected** | Canvas names a submission's file by the SIS User ID, which is not the student ID in the school account; this tab lets the Canvas check (74) match a file to its student with the submissions ZIP alone. |
+| **Written by** | The nightly rollout (58) and `refreshCanvasIdBridge()` (52), from the newest gradebook export of each course; a gradebook export dropped on the Teacher Dashboard's Check Canvas tab (74). |
+| **Read by** | 52d (`canvasIdBridgeIndex_`), for the Canvas check (74). |
+| **Visible to** | Whoever can open the Central Ledger: the same people as the Ledger. The execution log shows counts, never accounts or IDs. |
+| **Retention** | Good for one school year, like Unenrolled: clear it when the year ends (`meta/RUNBOOK.md`, "The end of the school year"). Not in the retention schedule (57). |
+
 ### StudentProfiles
 *Teacher-scoped, one row per student per teacher*
 

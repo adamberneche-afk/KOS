@@ -217,7 +217,7 @@ A turn-in code is what a student pastes into the Canvas assignment for completio
 
 > **The upload file only adds.** It fills one column: full points for each valid code, and a blank cell for everyone else. Canvas leaves a grade as it is when the cell is blank, so nothing you entered by hand is changed. The first time, run it on one assignment and read the report and the file before you upload anything.
 
-Students are matched by their student ID, never by the name in a file name. A file whose ID isn't a student ID needs the gradebook export to be matched. The report shows them the way your dashboard does. Nothing from the ZIP is kept; each run adds one line with the counts to the TurnInCanvasRuns tab.
+Students are matched by the ID in each file's name, never by the name in it. Canvas names files by the SIS ID, not the student ID in the school account; CAS keeps the link between the two from the gradebook exports it reads each night, so the ZIP alone is enough. A student it hasn't seen in an export yet shows as Not matched to a student: drop the export beside the ZIP once and they match. The report shows them the way your dashboard does. Nothing from the ZIP is kept; each run adds one line with the counts to the TurnInCanvasRuns tab.
 
 🙋
 

@@ -460,7 +460,8 @@ function lessonRollout_(opts) {
 // matching Canvas assignment is a PROBLEM row, "not on Canvas: ...", a
 // warning only (the lesson still opens). The export is the only view of
 // Canvas there is (no API), so the check is as fresh as the last export; a
-// lesson in parts is one Canvas assignment, named by the lesson.
+// lesson in parts is one Canvas assignment, named by the lesson. The same
+// exports refresh the Canvas ID bridge (52d) for the Canvas check (74).
 function _lrCheckExports_(cfg, now, log, plan, modes) {
   let files = [];
   try {
@@ -475,6 +476,13 @@ function _lrCheckExports_(cfg, now, log, plan, modes) {
   } catch (e) {
     log("-", "-", "-", "PROBLEM", 0, "Canvas exports not checked: " + e.message);
     return;
+  }
+  // The Canvas ID bridge (52d), for the Teacher Dashboard's Canvas check.
+  try {
+    const b = refreshCanvasIdBridgeFromExports_(SpreadsheetApp.openById(cfg.ledgerSsId), files, now);
+    if (b.added || b.changed) Logger.log("[58] Canvas ID bridge: " + b.added + " added, " + b.changed + " updated.");
+  } catch (e) {
+    log("-", "-", "-", "PROBLEM", 0, "the Canvas ID bridge wasn't refreshed: " + e.message);
   }
   if (!plan || !files.length) return;
   try {
