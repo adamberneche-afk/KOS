@@ -537,6 +537,29 @@ function enrollCanvasRoster_(opts) {
 }
 
 /**
+ * The Canvas ID bridge (52d) from the newest export of each course: run once
+ * after a push, or whenever a check needs it before tonight's rollout, which
+ * refreshes it on its own. Logs counts only.
+ */
+function refreshCanvasIdBridge() {
+  requireScriptOwner_();
+  const cfg = getConfig_();
+  const r = refreshCanvasIdBridgeFromExports_(SpreadsheetApp.openById(cfg.ledgerSsId), _criFindExports_(cfg), new Date());
+  Logger.log("[S52] Canvas ID bridge: " + r.files + " export(s) read; " + r.added + " student(s) added, " + r.changed +
+    " updated; " + r.rows + " in all." + (r.files ? "" : " No Canvas gradebook export found."));
+  return r;
+}
+
+// files: _criFindExports_'s list (the newest of each course, lost zeros left out).
+function refreshCanvasIdBridgeFromExports_(ss, files, now) {
+  const entries = [];
+  (files || []).forEach(function (f) {
+    Array.prototype.push.apply(entries, canvasIdBridgeEntries_(f.getBlob().getDataAsString("UTF-8")));
+  });
+  return Object.assign({ files: (files || []).length }, updateCanvasIdBridge_(ss, entries, now));
+}
+
+/**
  * Canvas gradebook exports, newest first, the newest of each Canvas course
  * only (criExportCourseKey_): in the TEACHER_FOLDER_ID folder when this
  * project has one, otherwise any you own in Drive. An older export of a

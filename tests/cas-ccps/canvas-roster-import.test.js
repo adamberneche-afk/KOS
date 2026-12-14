@@ -21,12 +21,13 @@ const path = require('path');
 const { loadGasFiles, FakeDriveFolder } = require('../harness/gas-sandbox');
 
 const S = (f) => path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', f);
-const FILES = ['00_SharedConfig.js', '00c_CentralLedgerShared.js', '00d_TeacherDashboardShared.js', '00e_StudentDashboardShared.js', '00g_HeaderMap.js', '29_StudentContextAggregator.js', '02_Form1_IntakeAndWorkspaceGenerator.js',
+const FILES = ['00_SharedConfig.js', '00b_ScriptOwnerGuard.js', '00c_CentralLedgerShared.js', '00d_TeacherDashboardShared.js', '00e_StudentDashboardShared.js', '00g_HeaderMap.js', '29_StudentContextAggregator.js', '02_Form1_IntakeAndWorkspaceGenerator.js',
   '03_QueueBridge.js', '51_CourseYearBuilder.js', '52_CanvasRosterImport.js', '54_StudentAssignments.js', '55_LessonSchedule.js',
-  '55b_LessonAssignmentData.js', '52c_Unenrolled.js', '68_LessonParts.js', '63_DocHeader.js'].map(S);
+  '55b_LessonAssignmentData.js', '52c_Unenrolled.js', '52d_CanvasIdBridge.js', '68_LessonParts.js', '63_DocHeader.js'].map(S);
 const EXPOSE = ['previewRosterEnrollment', 'applyRosterEnrollment', 'prepareRosterSections', '_criParseGradebook_',
   'repairRosterDuplicates_', 'enrollCanvasRoster_', 'enrollLateJoiner_', 'setStudentUnenrolled_', 'rosterLeftAccounts_',
-  'unenrollStudentFromCourse'];
+  'unenrollStudentFromCourse', 'refreshCanvasIdBridge', 'canvasIdBridgeEntries_', 'canvasIdBridgeIndex_',
+  'canvasIdBridgeMatch_'];
 const TEACHER = 'owner.teacher@ccpsnet.net';
 
 function csvFile(id, name, csv, minute) {
@@ -748,4 +749,51 @@ test('CanvasSectionMap and PeriodOverride with their columns swapped: read, fill
   o.appendRow(['period', 'student_account']);
   o.appendRow(['3-Odd', '1234567@ccpsnet.net']);
   assert.deepEqual(Object.assign({}, x._criPeriodOverrides_(ss)), { '1234567@ccpsnet.net': '3-Odd' });
+});
+
+// ── The Canvas ID bridge (52d) ─────────────────────────────────────────────
+
+test('the Canvas ID bridge: each student\'s SIS User ID and Canvas ID against their account, from the newest exports', () => {
+  const later = GRADEBOOK.replace('"Rivera, Ana",11,S1,', '"Rivera, Ana",11,S1-NEW,');
+  const { exported, sandbox, ledgerSs } = setup({ exports: [GRADEBOOK] });
+  // Points Possible and the Test Student have no student account; a login
+  // that isn't a student ID is kept as Canvas gives it.
+  assert.deepEqual(JSON.parse(JSON.stringify(exported.canvasIdBridgeEntries_(GRADEBOOK))).map((e) => e.account), [
+    '1234567@ccpsnet.net', '2345678@ccpsnet.net', '3456789@ccpsnet.net', 'jdoe', 'teststudent', '4567890@ccpsnet.net']);
+  const r = exported.refreshCanvasIdBridge();
+  assert.deepEqual([r.files, r.added, r.changed], [1, 6, 0]);
+  const tab = () => ledgerSs.getSheetByName('CanvasIdBridge').getDataRange().getValues();
+  assert.deepEqual(tab()[0], ['Account', 'SisUserId', 'CanvasId', 'UpdatedAt']);
+  assert.deepEqual(tab()[1].slice(0, 3), ['1234567@ccpsnet.net', 'S1', '11']);
+  assert.ok(!tab().some((row) => /Rivera|Chen/.test(row.join())), 'no names');
+  // A second run changes nothing; a new SIS User ID updates the row in place.
+  assert.deepEqual([exported.refreshCanvasIdBridge().added, exported.refreshCanvasIdBridge().changed], [0, 0]);
+  const folder = sandbox.DriveApp.getFolderById('teacher-folder-1');
+  folder.addFile({ getName: () => '2026-10-05T1830_Grades-Course0.csv', getLastUpdated: () => new Date(2026, 9, 5, 18, 30),
+    getBlob: () => ({ getDataAsString: () => later }) });
+  const r2 = exported.refreshCanvasIdBridge();
+  assert.deepEqual([r2.added, r2.changed, r2.rows], [0, 1, 6]);
+  assert.equal(tab().length, 7);
+  assert.deepEqual(tab()[1].slice(0, 3), ['1234567@ccpsnet.net', 'S1-NEW', '11']);
+
+  const index = exported.canvasIdBridgeIndex_(ledgerSs);
+  const m = (id) => JSON.parse(JSON.stringify(exported.canvasIdBridgeMatch_(index, id)));
+  assert.deepEqual(m('s1-new'), { ok: true, rows: [], account: '1234567@ccpsnet.net', via: 'SIS User ID' });
+  assert.deepEqual(m('13'), { ok: true, rows: [], account: '3456789@ccpsnet.net', via: 'Canvas ID' });
+  assert.deepEqual(m('4567890'), { ok: true, rows: [], account: '4567890@ccpsnet.net', via: 'student ID' });
+  assert.deepEqual(m('S1'), { ok: false, why: 'NOT_IN_BRIDGE' }, 'an old SIS User ID is replaced, not kept');
+  assert.deepEqual(m(''), { ok: false, why: 'NO_ID' });
+});
+
+test('the Canvas ID bridge never guesses: an ID two accounts share is no match, and an empty cell keeps the ID', () => {
+  const clash = GRADEBOOK + '\n"Ng, Ola",17,S2,5678901,8175 - Block 3,5,50\n"Chen, Ben",,,2345678,8175 - Block 3,8,80';
+  const { exported, ledgerSs } = setup({ exports: [clash] });
+  exported.refreshCanvasIdBridge();
+  const index = exported.canvasIdBridgeIndex_(ledgerSs);
+  assert.deepEqual(JSON.parse(JSON.stringify(exported.canvasIdBridgeMatch_(index, 'S2'))), { ok: false, why: 'INCONSISTENT' });
+  // The second Chen row has no IDs: the first row's stay.
+  assert.deepEqual(JSON.parse(JSON.stringify(exported.canvasIdBridgeMatch_(index, '12'))).account, '2345678@ccpsnet.net');
+  const none = setup({ exports: [] });
+  const r = none.exported.refreshCanvasIdBridge();
+  assert.deepEqual([r.files, r.added, r.rows], [0, 0, 0]);
 });

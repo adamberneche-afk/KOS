@@ -27,7 +27,7 @@ const S = (f) => path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', f);
 const FILES = ['00_SharedConfig.js', '00c_CentralLedgerShared.js', '00d_TeacherDashboardShared.js', '00e_StudentDashboardShared.js', '00g_HeaderMap.js', '00b_ScriptOwnerGuard.js', '22_LessonContextHandler.js', '23_StudentProfileManager.js',
   '29_StudentContextAggregator.js', '31_PacingGuideManager.js', '02_Form1_IntakeAndWorkspaceGenerator.js',
   '51_CourseYearBuilder.js', '52_CanvasRosterImport.js', '53b_UnitAssignmentData.js', '53_AssignmentSeeder.js',
-  '54_StudentAssignments.js', '55b_LessonAssignmentData.js', '55_LessonSchedule.js', '58_LessonRollout.js', '32_CompetencyRubricImporter.js', '66_LessonDoc.js', '00j_CasEmblemData.js', '67_AgendaDeck.js', '52c_Unenrolled.js', '68_LessonParts.js', '63_DocHeader.js', '76_CoveredSoFar.js', '87_ConfigTabReport.js', '92_DataAxioms.js'].map(S);
+  '54_StudentAssignments.js', '55b_LessonAssignmentData.js', '55_LessonSchedule.js', '58_LessonRollout.js', '32_CompetencyRubricImporter.js', '66_LessonDoc.js', '00j_CasEmblemData.js', '67_AgendaDeck.js', '52c_Unenrolled.js', '52d_CanvasIdBridge.js', '68_LessonParts.js', '63_DocHeader.js', '76_CoveredSoFar.js', '87_ConfigTabReport.js', '92_DataAxioms.js'].map(S);
 const EXPOSE = ['lessonRollout_', '_lrPlan_', 'previewLessonRollout', 'runLessonRollout', 'runLessonRolloutCatchUp',
   '_lrEnrollOrder_', 'ROLLOUT_CATCHUP_MAX', 'ROLLOUT_TIME_BUDGET_MS', 'ROLLOUT_DOCS_RESERVE_MS',
   'rolloutDayStatus_', 'rolloutSignalLines_', 'rolloutFinishedLine_',
@@ -797,4 +797,17 @@ test('an export that can\'t be read is listed, not silently skipped', () => {
   assert.deepEqual(Object.keys(byName), ['8175']);
   const src = require('fs').readFileSync(require('path').join(__dirname, '..', '..', 'cas-ccps', 'scripts', '58_LessonRollout.js'), 'utf8');
   assert.match(src, /Canvas export\(s\) couldn't be read, so their courses/);
+});
+
+test('the nightly run refreshes the Canvas ID bridge (52d) from the exports it reads; accounts and IDs, no names', () => {
+  const env = setup();
+  const csv = '"Student","ID","SIS User ID","SIS Login ID","Section"\n"Points Possible",,,,\n' +
+    '"Doe, Jane","101","880101","0000001","8177 - Block 3"\n';
+  env.sandbox._criFindExports_ = () => [{ getName: () => '2026-10-15T1200_Grades-8177.csv',
+    getLastUpdated: () => new Date(FRI.getTime() - 86400000), getBlob: () => ({ getDataAsString: () => csv }) }];
+  env.exported.lessonRollout_({ today: FRI });
+  const tab = env.ss.getSheetByName('CanvasIdBridge').getDataRange().getValues();
+  assert.deepEqual(tab.slice(1).map((r) => r.slice(0, 3)), [['0000001@ccpsnet.net', '880101', '101']]);
+  assert.ok(!tab.some((r) => /Doe|Jane/.test(r.join())), 'no names');
+  assert.ok(!env.log().some((r) => /Canvas ID bridge/.test(r[6])), 'no PROBLEM row');
 });

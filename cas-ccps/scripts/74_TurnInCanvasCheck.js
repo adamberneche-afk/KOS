@@ -38,11 +38,13 @@
 // with the assignment's ID: the code is looked up in TurnInCodes, and the
 // assignment it was issued for decides VALID or WRONG_ASSIGNMENT.
 //
-// THE MATCH, by ID only (tccMatchId_). Without an export, the file's ID must
-// be a student ID itself (00's studentIdRegex_), and the account is built
-// from it as 52 enrols students (00's canvasLoginAccount_); any other ID (it
-// may be Canvas's own) is NOT_ON_ROSTER, and the note says the export would
-// match it. With an export (tccMatchRoster_), the ID is looked up in its
+// THE MATCH, by ID only (tccMatchId_). Canvas names the files by the SIS
+// User ID (or its own ID), not by the student ID in the school account.
+// Without an export, the ID is looked up in the Canvas ID bridge (52d: SIS
+// User ID, then Canvas's ID, then the student ID itself), which the nightly
+// rollout keeps from the gradebook exports; an ID it doesn't hold is
+// NOT_ON_ROSTER, and the note says how to add it. With an export
+// (tccMatchRoster_), which also refreshes the bridge, the ID is looked up in its
 // "SIS User ID" column, then in Canvas's "ID" column if no row has it there,
 // and the matching rows' "SIS Login ID" must be one value: that is the
 // account. No row, rows that disagree, or a row with no login:
@@ -239,7 +241,9 @@ function tccParseExport_(text) {
     }
     if (cell(r, out.iId) || cell(r, out.iSis) || cell(r, out.iLogin)) out.students.push(i);
   }
-  if (out.students.some(function (r) { return studentIdLostZeros_(cell(rows[r], out.iLogin)) || studentIdLostZeros_(cell(rows[r], out.iSis)); })) {
+  // The SIS Login ID only: the SIS User ID can be a different number, and
+  // a short one is not a lost zero.
+  if (out.students.some(function (r) { return studentIdLostZeros_(cell(rows[r], out.iLogin)); })) {
     return { ok: false, error: "The student IDs in that export lost their leading zeros (it was opened and saved in a spreadsheet app). " +
       "Export the gradebook from Canvas again and drop it here without opening it." };
   }
@@ -275,14 +279,11 @@ function tccMatchRoster_(exp, sisId) {
 }
 
 // The account for a file's ID: through the export when there is one, else
-// the ID itself when it is a student ID. { ok, rows, account, via } or
+// through the Canvas ID bridge (52d). { ok, rows, account, via } or
 // { ok: false, why }.
-function tccMatchId_(exp, sisId) {
-  if (exp) return tccMatchRoster_(exp, sisId);
-  const id = String(sisId || "").trim();
-  if (!id) return { ok: false, why: "NO_ID" };
-  if (!studentIdRegex_().test(id)) return { ok: false, why: "NOT_STUDENT_ID" };
-  return { ok: true, rows: [], account: canvasLoginAccount_(id), via: "file name" };
+function tccMatchId_(ctx, sisId) {
+  if (ctx.exp) return tccMatchRoster_(ctx.exp, sisId);
+  return canvasIdBridgeMatch_(ctx.bridge, sisId);
 }
 
 // The gradebook column that best matches an assignment's name: the most
@@ -310,23 +311,25 @@ function tccBestColumn_(columns, assignmentName, assignmentId) {
 // The check (pure apart from reading each entry)
 // ---------------------------------------------------------------------------
 
-// ctx: { exp (or null), column (from exp.columns, or null), assignmentId, codeIndex: { code:
+// ctx: { exp (or null), bridge (52d's index, without an export), column
+// (from exp.columns, or null), assignmentId, codeIndex: { code:
 // { account, assignmentId } }, display(account) -> { student, period } }.
 // entry: { name, read() -> text }. Returns { outcome, rowsMatched (valid only),
 // rowsSeen (the export rows the file's ID matched, whatever the outcome), who,
 // note, titleMismatch }.
 function tccCheckEntry_(entry, ctx) {
   const file = tccParseFileName_(entry.name);
-  const match = file.sisId ? tccMatchId_(ctx.exp, file.sisId) : { ok: false, why: "NO_ID" };
+  const match = file.sisId ? tccMatchId_(ctx, file.sisId) : { ok: false, why: "NO_ID" };
   const who = match.ok ? ctx.display(match.account, file.sisId)
     : { student: file.sisId ? "SIS ID " + file.sisId : "A file with no SIS ID in its name", period: "" };
   const out = { outcome: "", rowsMatched: [], rowsSeen: match.ok ? match.rows : [], who: who, note: "", titleMismatch: false };
   if (!file.text) { out.outcome = "NOT_TEXT_ENTRY"; return out; }
   if (!match.ok) {
     out.outcome = "NOT_ON_ROSTER";
-    out.note = match.why === "INCONSISTENT" ? "The ID matches gradebook rows for different students."
+    out.note = match.why === "INCONSISTENT" ? (ctx.exp ? "The ID matches gradebook rows for different students."
+        : "Two students share this ID in the gradebook exports.")
       : match.why === "NO_LOGIN" ? "That gradebook row has no SIS Login ID."
-      : match.why === "NOT_STUDENT_ID" ? "The file's ID isn't a student ID (it may be Canvas's own): drop the gradebook export too to match it."
+      : match.why === "NOT_IN_BRIDGE" ? "No gradebook export has listed this ID yet: drop the course's export here too, or upload it to Drive for tonight's rollout."
       : match.why === "NO_ID" ? "The file name has no ID." : "No gradebook row has this ID.";
     return out;
   }
@@ -528,8 +531,9 @@ function _tccRun_(cfg, opts) {
     .map(function (b) { return { name: b.getName(), read: function () { return b.getDataAsString("UTF-8"); } }; });
   if (!list.length) return _tipRefuse_("That ZIP holds no submissions.");
   const ss = SpreadsheetApp.openById(cfg.ledgerSsId);
-  const ctx = { exp: exp, column: column, assignmentId: assignmentId, codeIndex: _tccCodeIndex_(ss),
-    display: _tccDisplay_(cfg, ss) };
+  if (exp) updateCanvasIdBridge_(ss, canvasIdBridgeEntries_(String(opts.exportText)), now);
+  const ctx = { exp: exp, bridge: exp ? null : canvasIdBridgeIndex_(ss), column: column, assignmentId: assignmentId,
+    codeIndex: _tccCodeIndex_(ss), display: _tccDisplay_(cfg, ss) };
   const ev = tccEvaluate_(list, ctx, started + TCC_TIME_BUDGET_MS);
 
   const order = {};
@@ -541,6 +545,9 @@ function _tccRun_(cfg, opts) {
   if (ev.stopped) warnings.push(ev.stopped);
   if (ev.counts.NOT_TEXT_ENTRY === ev.files) {
     warnings.push("None of the files is a text entry. Check you picked the ZIP of a text-entry assignment.");
+  }
+  if (ctx.bridge && !ctx.bridge.rows) {
+    warnings.push("No gradebook export has been read yet, so no file could be matched to a student. Drop the course's export here too.");
   }
   if (ev.titleMismatch) {
     warnings.push(ev.titleMismatch + " file" + (ev.titleMismatch === 1 ? "'s heading names" : "s' headings name") +

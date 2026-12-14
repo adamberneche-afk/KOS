@@ -279,24 +279,48 @@ test('audit #2: an export whose IDs lost their leading zeros is refused, panel a
   assert.match(res.error, /lost their leading zeros/);
   // An all-digit ID that no zeros make a student ID (8 digits) is not this.
   assert.equal(plain(env.exported.tccParseExport_(exportCsv().split(ID.kay).join('12345678'))).ok, true);
+  // A short SIS User ID beside a whole student ID is the district's own number, not lost zeros.
+  assert.equal(plain(env.exported.tccParseExport_(exportCsv().replace(',' + ID.jane + ',' + ID.jane + ',', ',4417,' + ID.jane + ','))).ok, true);
 });
 
-test('no gradebook export: matched by the file name\'s student ID, a report and no upload file', () => {
+// The district's SIS User IDs, unlike the student IDs in the accounts: what
+// Canvas names the files by.
+const SIS = { jane: '880101', rick: '880102', pat: '880103', max: '880104', lia: '880105' };
+
+// The CanvasIdBridge tab (52d) as the nightly rollout leaves it; Kay has no
+// SIS User ID, only Canvas's own ID.
+function seedBridge(env) {
+  const t = env.ss.insertSheet('CanvasIdBridge');
+  t.appendRow(['Account', 'SisUserId', 'CanvasId', 'UpdatedAt']);
+  Object.keys(SIS).forEach((k, i) => t.appendRow([acct(k), SIS[k], String(101 + i), '2026-12-13T23:00:00Z']));
+  t.appendRow([acct('kay'), '', '1006', '2026-12-13T23:00:00Z']);
+}
+
+// standardZip's files, named by SIS User ID instead of the student ID.
+const bySis = (entries) => entries.map((e) => {
+  let name = e.name;
+  Object.keys(SIS).forEach((k) => { name = name.split('_' + ID[k] + '_').join('_' + SIS[k] + '_'); });
+  return { name, text: e.text };
+});
+
+test('no gradebook export: files named by SIS User ID are matched through the Canvas ID bridge; a report, no upload file', () => {
   const env = load();
-  withFiles(env, standardZip(env), '');
+  seedBridge(env);
+  withFiles(env, bySis(standardZip(env)), '');
   const res = run(env, { column: '' });
   assert.equal(res.success, true, res.error);
   assert.equal(res.files, 9);
-  // Kay's file carries Canvas's own ID (1006), which only the export can match.
-  assert.deepEqual(res.counts, { VALID: 1, NO_CODE: 1, OTHER_STUDENTS_CODE: 2, WRONG_ASSIGNMENT: 1, INVALID_CODE: 1,
+  assert.deepEqual(res.counts, { VALID: 2, NO_CODE: 1, OTHER_STUDENTS_CODE: 1, WRONG_ASSIGNMENT: 1, INVALID_CODE: 1,
     NOT_ON_ROSTER: 1, NOT_TEXT_ENTRY: 1, UNREADABLE: 1 });
   const by = {};
   res.rows.forEach((r) => { (by[r.outcome] = by[r.outcome] || []).push(r); });
-  assert.deepEqual(by.VALID.map((r) => r.student), ['Student One']);
-  // 0000099 is a student ID with no CAS row: matched by its ID, and Jane's code is someone else's.
-  assert.deepEqual(by.OTHER_STUDENTS_CODE.map((r) => r.student).sort(), ['Not on your CAS roster (SIS ID 0000099)', 'Student Two']);
-  assert.deepEqual(by.NOT_ON_ROSTER.map((r) => r.student), ['SIS ID 1006']);
-  assert.match(by.NOT_ON_ROSTER[0].note, /isn't a student ID .*drop the gradebook export too/);
+  // Kay's file carries Canvas's own ID (1006): the bridge has it too.
+  assert.deepEqual(by.VALID.map((r) => r.student).sort(), ['Student One', 'Student Six']);
+  assert.deepEqual(by.OTHER_STUDENTS_CODE.map((r) => r.student), ['Student Two']);
+  // 0000099 is in no export: never matched by guessing an account from it.
+  assert.deepEqual(by.NOT_ON_ROSTER.map((r) => r.student), ['SIS ID 0000099']);
+  assert.match(by.NOT_ON_ROSTER[0].note, /No gradebook export has listed this ID yet: drop the course's export here too/);
+  assert.deepEqual(res.warnings, []);
   assert.equal(res.column, '');
   assert.equal(res.noFile, null, 'no export to count against');
   assert.equal(res.uploadUrl, undefined);
@@ -307,6 +331,34 @@ test('no gradebook export: matched by the file name\'s student ID, a report and 
   assert.deepEqual(values[4].slice(0, 3), ['On the export, no file', '', 'Not counted: no gradebook export.']);
   assert.ok(env.folder.files.some((f) => f.id === report.getId()), 'the report is in the teacher\'s folder');
   assert.deepEqual(env.tab('TurnInCanvasRuns')[1].slice(2, 5), [L05, '', '9']);
+});
+
+test('no gradebook export and an empty bridge: nothing is matched, and the warning says to drop the export', () => {
+  const env = load();
+  withFiles(env, bySis(standardZip(env)), '');
+  const res = run(env, { column: '' });
+  assert.equal(res.success, true, res.error);
+  assert.equal(res.counts.NOT_ON_ROSTER, 8, 'every text entry, the empty one too');
+  assert.equal(res.counts.VALID, 0);
+  assert.match(res.warnings.join(' '), /No gradebook export has been read yet/);
+});
+
+test('a dropped export fills the bridge, so the next check needs only the ZIP; a file named by the student ID matches too', () => {
+  const env = load();
+  const csv = exportCsv().split('\n').map((line) => {
+    Object.keys(SIS).forEach((k) => { line = line.replace(',' + ID[k] + ',' + ID[k] + ',', ',' + SIS[k] + ',' + ID[k] + ','); });
+    return line;
+  }).join('\n');
+  withFiles(env, bySis(standardZip(env)), csv);
+  const first = run(env);
+  assert.equal(first.success, true, JSON.stringify(first));
+  assert.deepEqual(env.tab('CanvasIdBridge')[1].slice(0, 3), [acct('jane'), SIS.jane, '101']);
+  assert.ok(!env.tab('CanvasIdBridge').some((r) => /Doe|Roe|Jane/.test(r.join())), 'no names in the bridge');
+  withFiles(env, bySis(standardZip(env)), '');
+  const second = run(env, { column: '' });
+  assert.deepEqual(second.counts, Object.assign({}, first.counts, { NOT_ON_ROSTER: 1 }));
+  withFiles(env, [{ name: 'doejane_' + ID.jane + '_text.html', text: page('My code is ' + env.codes.jane) }], '');
+  assert.deepEqual(run(env, { column: '' }).counts.VALID, 1);
 });
 
 test('matching: SIS User ID first, then Canvas\'s ID; no row, or rows that disagree, is no match', () => {

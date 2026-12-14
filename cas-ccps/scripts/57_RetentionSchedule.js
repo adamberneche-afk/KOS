@@ -54,7 +54,8 @@
 // 14 days), TurnInCheckInput and TurnInCheckReturn (72 removes the answer
 // from an input row once its check is done, and deletes finished rows of
 // both after 14 days), the Family Mail Sentinel tabs (60's own rules, FERPA_DATA_MAP),
-// PeriodOverride (52: no date column) and Unenrolled (52c), both cleared at
+// PeriodOverride (52: no date column), Unenrolled (52c) and CanvasIdBridge
+// (52d), all cleared at
 // the school year's end (meta/RUNBOOK.md, "The end of the school year"),
 // and tabs with no student data (RubricQueue, LessonContext, AlignmentLog,
 // LessonDrafts, and 69's Measures, 69b's FlowMeasures and 91f's TalkMeasures: counts only,

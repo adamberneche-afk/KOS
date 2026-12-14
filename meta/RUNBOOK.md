@@ -321,8 +321,8 @@ WAITING ON YOU; unit drafts marked ABANDONED; SCR suggestions.
 ## The end of the school year
 
 - Archive the year (⚙️ Admin Controls › Archive a Completed School Year).
-- Clear the `PeriodOverride` and `Unenrolled` tabs (keep their header
-  rows): both hold student accounts, have no date column the retention
+- Clear the `PeriodOverride`, `Unenrolled` and `CanvasIdBridge` tabs (keep
+  their header rows): all three hold student accounts, have no date column the retention
   schedule reads (57), and are good for one school year. Nothing clears
   them automatically.
 
