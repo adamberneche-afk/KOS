@@ -3833,3 +3833,13 @@ recommended:
   <teacher>" (13g's `dashClassHeading_`), not the Drive folder label.
 - **News banner (dashboard audit #14).** It clears when the student clicks
   in a card it names, and has a ✕.
+
+## Two curriculum audit cleanups (2026-12-14)
+
+The curriculum planning audit's #6 and #7. `seedWarmUpPlan` (55) checked
+column 7 of WarmUpPlan, which is LessonSchedule's `release` column, and wrote
+"release" there on a re-seed; WarmUpPlan has four columns, so the branch is
+gone. A live tab that already has the stray header keeps it, read by
+nothing. The lesson doc (66) and the agenda (67) had their own LessonSchedule
+reader from before 00's `lessonScheduleRows_`; they read through 00's now,
+so there is one reader of that tab.

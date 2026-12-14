@@ -93,7 +93,7 @@ function _agCourseDay_(ss, cfg, code, ymd) {
 // The courses, in the school's order (00's schoolCourseCodes_), then any
 // other course LessonSchedule dates.
 function _agCourses_(ss) {
-  const dated = Object.keys(_ldocScheduleRows_(ss));
+  const dated = Object.keys(lessonScheduleRows_(ss, Session.getScriptTimeZone()));
   let order = [];
   try { order = schoolCourseCodes_(); } catch (e) { order = []; }
   return order.filter(function (c) { return dated.indexOf(c) !== -1; })
@@ -225,7 +225,7 @@ function agendaMissingDay_(ss, cfg, fromYmd, days) {
 
 // The course's lesson on a date: the latest start on or before it.
 function _agLessonOn_(ss, code, ymd) {
-  const rows = _ldocScheduleRows_(ss)[code] || [];
+  const rows = lessonScheduleRows_(ss, Session.getScriptTimeZone())[code] || [];
   let at = -1;
   rows.forEach(function (r, i) { if (r.start <= ymd) at = i; });
   if (at === -1) return null;
