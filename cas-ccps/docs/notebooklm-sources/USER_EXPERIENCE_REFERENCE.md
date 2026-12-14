@@ -32,7 +32,7 @@ The summary cards (Passed, Checked, not passing yet, Not checked yet, Needs atte
 
 #### Who is waiting Live
 
-The waiting strip under the header lists the teacher’s own students who have waited more than 10 minutes for a check, longest first, with **Give a code** for a turn-in answer that isn’t being checked. A light for each checker turns red only when the oldest work and the silence are both 10 minutes old, and a paused flow shows as “Paused on purpose”. It says when it last checked, and says so when it couldn’t.
+The waiting strip under the header lists the teacher’s own students who have waited more than 10 minutes for a check, longest first, each with **Give a code**, which opens 🎟 Turn-in codes on that student and assignment. A light for each checker turns red only when the oldest work and the silence are both 10 minutes old, and a paused flow shows as “Paused on purpose”. It says when it last checked, and says so when it couldn’t.
 
 #### Students who asked to talk In person
 

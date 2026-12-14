@@ -182,14 +182,14 @@ footer{background:var(--slate);color:rgba(255,255,255,0.72);text-align:center;pa
       <tr><td class="td-label">Teacher Dashboard</td><td>Your students' progress, lessons, feedback setting and competency ratings</td><td>The link your admin gave you, or <span class="inline-code">⚙️ Assignment System → 📊 Open My Dashboard</span> in your Teacher Manual</td></tr>
       <tr><td class="td-label">Student Dashboard</td><td>Where students press Submit for Feedback, answer warm-ups and see where each assignment stands</td><td>The “Your dashboard” link in every student document's page header, and in each Canvas assignment</td></tr>
       <tr><td class="td-label">Student documents</td><td>One Google Doc per student per lesson, where the student writes</td><td>“Open document ↗” on the student's row</td></tr>
-      <tr><td class="td-label">Canvas assignment</td><td>Where students turn in (their document's link) and where you grade</td><td>Your Canvas course</td></tr>
+      <tr><td class="td-label">Canvas assignment</td><td>Where students paste their turn-in code (or their document's link, where the assignment's instructions say so) and where you grade</td><td>Your Canvas course</td></tr>
       <tr><td class="td-label">Teacher Manual</td><td>The ⚙️ Assignment System menu and your setup details</td><td>Your Google Drive</td></tr>
     </tbody>
   </table>
 
   <div class="callout callout-rose">
     <span class="callout-icon" aria-hidden="true">🚫</span>
-    <div class="callout-body"><strong>Don't edit the system's spreadsheets by hand</strong> (the Central Ledger, the Teacher Matrix). The dashboard changes what you need. The one exception is a step a timeout email asks for.</div>
+    <div class="callout-body"><strong>Don't edit the system's spreadsheets by hand</strong> (the Central Ledger, the Teacher Matrix). The dashboard changes what you need. The exceptions are a step a timeout email asks for, and changing held feedback's wording in the cell its panel names.</div>
   </div>
 </div>
 
@@ -226,7 +226,7 @@ footer{background:var(--slate);color:rgba(255,255,255,0.72);text-align:center;pa
     <h2>Your Dashboard</h2>
   </div>
 
-  <p style="color:var(--mid);margin-bottom:20px">Open it, read the summary cards, act on Needs attention. Press <strong>↻ Refresh</strong> to see the latest: it doesn't update by itself.</p>
+  <p style="color:var(--mid);margin-bottom:20px">Open it, read the summary cards, act on Needs attention. Press <strong>↻ Refresh</strong> to see the latest. Only the waiting strip and the Talk to list update by themselves.</p>
 
   <p style="color:var(--mid);margin-bottom:20px"><strong>Course, Period, Student (the filters).</strong> Above the lesson picker. Pick a course, then a period, then a student; each list shows only what the one before it allows, and changing a course or period starts the narrower ones over. The lesson picker, the summary cards, the list and the warm-up readiness numbers all follow the filters. <strong>Clear filters</strong> shows everyone. They start over each time you open the dashboard.</p>
 
@@ -244,6 +244,12 @@ footer{background:var(--slate);color:rgba(255,255,255,0.72);text-align:center;pa
   <p style="color:var(--mid);margin-bottom:20px"><strong>Each student's row.</strong> Name; block, period and course; “N checks · last &lt;date&gt;” or “No checks yet”, with “· submitted &lt;time&gt;” once they've submitted; “First passed &lt;date&gt;”; the AI's suggested score from the last check (“3 — Solid (2–4, higher is better)”); <strong>Open document ↗</strong>; and badges on the right. Rows are grouped by lesson. In each lesson, rows that need you (Couldn&rsquo;t be checked ⚠, or Waiting for your review) come first, then the rest by period and name, which follows SpeedGrader. A Couldn&rsquo;t be checked ⚠ row also says why and what to do next.</p>
 
   <p style="color:var(--mid);margin-bottom:20px"><strong>Warm-up readiness strip</strong> (under the header, when warm-ups are on). The pacing guide unit, then “x of N students have had work checked”, “y answered a warm-up”, “building a personalized learning profile” and “ready for fully personalized feedback”. Click a number to show those students.</p>
+
+  <p style="color:var(--mid);margin-bottom:20px"><strong>Waiting strip</strong> (under the header). Who is waiting longest for something only the system or you can give. A light for each checker, the <strong>Feedback checker</strong> and the <strong>Turn-in checker</strong>, says how much work it has; it turns red only when the oldest work and the silence are both 10 minutes old, and then the flow needs looking at in Studio (tell your admin). A checker your admin has switched off shows as <strong>Paused on purpose</strong>. Under the lights: “No one waiting for a check”, or how many of your students have waited more than 10 minutes, with <strong>Show</strong> to list them, longest first, each with what they wait for (feedback, a turn-in answer, or a check that stopped) and <strong>Give a code</strong>, which opens 🎟 Turn-in codes on that student and assignment for you to add a reason. It checks every minute while the page is open and says when it last checked, or that it couldn't.</p>
+
+  <p style="color:var(--mid);margin-bottom:20px"><strong>Talk to</strong> (above the list, only when someone asked). A student whose work came back Revise twice can ask to talk with you about that feedback. It is a sign-up for a conversation in class, not a message: they pick a reason (“I don't understand it”, “I think it's wrong” or “Something else”) and type nothing. One request at a time, 3 per marking period. Each student shows their period, the assignment, the attempt, their reason, when they asked and how many requests they've used, with <strong>Open document ↗</strong> to read the work first. After you talk, pick how it came out (<strong>The feedback stands</strong>, <strong>The feedback was wrong</strong> or <strong>Reteach</strong>), tick <strong>Concern</strong> if you want to follow up, and press <strong>Talked</strong>; their card then says you talked. Nothing changes a score, a rating or the feedback: change those where you always do. The list checks for new requests every 5 minutes and on ↻ Refresh.</p>
+
+  <p style="color:var(--mid);margin-bottom:20px"><strong>Feedback held for you.</strong> When the feedback checker grades the same work differently on re-checks, new feedback waits for you instead of reaching the student. See <a href="#status">Understanding Status</a>.</p>
 
   <h3 style="font-size:15px;font-weight:600;margin:24px 0 12px">Header buttons</h3>
   <p style="color:var(--mid);margin-bottom:12px">The header keeps what you use every day. The other tools are under <strong>More ▾</strong>.</p>
@@ -309,6 +315,10 @@ footer{background:var(--slate);color:rgba(255,255,255,0.72);text-align:center;pa
     <div class="status-row">
       <div><span class="status-badge" style="background:#dbeafe;color:#1e40af;">Being checked now</span></div>
       <div class="status-desc">The check is running. The student sees the same words.</div>
+    </div>
+    <div class="status-row">
+      <div><span class="status-badge" style="background:#ECE8DD;color:#1A2621;">Feedback held for you</span></div>
+      <div class="status-desc">The check came back, but the feedback checker has been grading the same work differently on re-checks, so the feedback waits for you. The student's card says “your teacher may be reviewing this feedback”. Press <strong>Read and release →</strong> to read it as it came back, then <strong>Release to the student</strong>: it reaches their document within a few minutes. To change the wording first, edit the cell the panel names in the Central Ledger (the one time you edit that sheet). The system never releases it on its own. If the student has submitted again since, releasing clears it and the newer work gets its own feedback. These rows come first in their lesson.</div>
     </div>
     <div class="status-row">
       <div><span class="status-badge" style="background:#fce8e6;color:#b3261e;">Couldn't be checked ⚠</span></div>
@@ -579,8 +589,23 @@ footer{background:var(--slate);color:rgba(255,255,255,0.72);text-align:center;pa
       </tr>
       <tr>
         <td class="td-label">“How do I turn it in?”</td>
-        <td>They turn in on Canvas</td>
-        <td>Copy the document's link, open the Canvas assignment, Start Assignment → Website URL, paste, Submit Assignment</td>
+        <td>They turn in on Canvas, with a turn-in code</td>
+        <td>Once feedback is ready, their card asks one question about it. When the answer is checked, the card shows a code to copy and paste into the Canvas assignment's text entry. Where the Canvas instructions ask for the document's link instead, they paste that. See <a href="#turnin-codes">Turn-in Codes</a></td>
+      </tr>
+      <tr>
+        <td class="td-label">“My card says my teacher may be reviewing this feedback”</td>
+        <td>The feedback is held for you</td>
+        <td>Find the row that says <strong>Feedback held for you</strong> and press <strong>Read and release →</strong>. See <a href="#status">Understanding Status</a></td>
+      </tr>
+      <tr>
+        <td class="td-label">“It says AI feedback is paused” (or turn-in checks or warm-up scoring are paused)</td>
+        <td>Your admin switched that checker off for now. The waiting strip says <strong>Paused on purpose</strong></td>
+        <td>Nothing is lost: their work waits and goes once it is switched back on. Look at their work yourself if they need it now; for a turn-in answer, you can <strong>Give a code</strong></td>
+      </tr>
+      <tr>
+        <td class="td-label">“I asked to talk with you”</td>
+        <td>They're on your <strong>Talk to</strong> list</td>
+        <td>Talk in class, then mark it <strong>Talked</strong> with how it came out. See <a href="#dashboard">Your Dashboard</a></td>
       </tr>
     </tbody>
   </table>
@@ -594,7 +619,7 @@ footer{background:var(--slate);color:rgba(255,255,255,0.72);text-align:center;pa
     <h2>Grading and Competency Ratings</h2>
   </div>
 
-  <p style="color:var(--mid);margin-bottom:20px"><strong>Grade in Canvas.</strong> Each Canvas assignment asks for the student's document link (Website URL). The system doesn't send grades to Canvas. The AI's suggested score on a passing check, 2 (Adequate), 3 (Solid) or 4 (Exceptional), is a reference only. Higher is better.</p>
+  <p style="color:var(--mid);margin-bottom:20px"><strong>Grade in Canvas.</strong> Each Canvas assignment takes the student's turn-in code for completion credit (see <a href="#turnin-codes">Turn-in Codes</a>), or their document's link where its instructions say so. The system doesn't send grades to Canvas. The AI's suggested score on a passing check, 2 (Adequate), 3 (Solid) or 4 (Exceptional), is a reference only. Higher is better.</p>
 
   <p style="color:var(--mid);margin-bottom:20px"><strong>Rate competencies in 🎓 Competency ratings.</strong> Each item shows the student, the competency, “Evidence so far: n met, n not met, n partially met”, and the AI-suggested rating. Press <strong>Confirm</strong> to accept it, or type 1–5 under “Or enter 1–5” and press <strong>Submit</strong>. The list shows items with a suggestion. Items with too little evidence are counted under it (“N more have too little evidence for a suggestion yet”); <strong>Show them</strong> lists them, and you can still enter a rating.</p>
 
@@ -670,7 +695,7 @@ footer{background:var(--slate);color:rgba(255,255,255,0.72);text-align:center;pa
   </table>
 </div>
 
-<!-- WORDS (same words and meanings as CAS_TEACHER_TERMS in scripts/00_SharedConfig.js) -->
+<!-- WORDS (the same words and meanings as CAS_TEACHER_TERMS in scripts/00d_TeacherDashboardShared.js; dashboard-plain-words.test.js holds them equal) -->
 <div class="topic" id="words">
   <a class="topic-anchor"></a>
   <div class="topic-header">
@@ -679,24 +704,33 @@ footer{background:var(--slate);color:rgba(255,255,255,0.72);text-align:center;pa
   </div>
   <p style="color:var(--mid);margin-bottom:16px">The same list as <strong>❓ Terms</strong> on your dashboard.</p>
   <dl class="terms">
+    <div><dt>CAS</dt><dd>The Classroom Agency System: an AI system built to protect student and teacher agency. It drafts feedback, finds evidence and suggests scores and ratings; you review and decide.</dd></div>
     <div><dt>Competencies done</dt><dd>For each course, the competencies you have rated 1 to 3 (limited supervision or better) in Competency ratings, out of every competency in the course (the CompetencyRegistry tab). Only your own confirmed ratings count.</dd></div>
     <div><dt>Check</dt><dd>One AI evaluation of a submission against the assignment’s criteria (Flow 2). A student can be checked many times.</dd></div>
+    <div><dt>Feedback checker</dt><dd>The AI step that checks a submission and writes its feedback (Flow 2 in Studio). Its light on the waiting strip turns red when it has work and hasn’t answered for a while.</dd></div>
+    <div><dt>Turn-in checker</dt><dd>The AI step that reads a student’s answer about their feedback and decides on a turn-in code (Flow 6 in Studio).</dd></div>
     <div><dt>Passed / Not passing yet</dt><dd>Whether the latest check met the assignment’s criteria. “Passed before” means an earlier check passed and the latest needs revision.</dd></div>
     <div><dt>Waiting to be checked</dt><dd>Submitted and in line for its check.</dd></div>
     <div><dt>Being checked now</dt><dd>The check is running.</dd></div>
     <div><dt>Couldn’t be checked</dt><dd>The check failed or timed out, not the student’s work. The timeout email says what to do.</dd></div>
+    <div><dt>Waiting strip</dt><dd>The line under the header: your students who have waited more than 10 minutes for a check or a turn-in answer, longest first, each with Give a code, and a light for each checker. It checks every minute by itself while the page is open.</dd></div>
+    <div><dt>Feedback held for you</dt><dd>The feedback checker is grading the same work differently on re-checks, so new feedback waits for you instead of reaching the student. Read and release → shows it as it came back; Release to the student posts it within a few minutes. Nothing is released without you.</dd></div>
+    <div><dt>Paused on purpose</dt><dd>An AI checker your admin has switched off for now. Nothing new goes to it and nothing waiting fails or times out; the work goes once it is switched back on. Students see a line that says it is paused and what happens instead.</dd></div>
+    <div><dt>Talk to</dt><dd>Students who asked to talk with you about their feedback after it said Revise twice on the same work: a sign-up for a conversation in class, not a message, one at a time and 3 per marking period. Open document ↗ opens their work; after you talk, mark it Talked with how it came out.</dd></div>
     <div><dt>AI’s suggested score</dt><dd>On a passing check, the AI suggests 2 (Adequate), 3 (Solid) or 4 (Exceptional). Higher is better. It never suggests 1 or 5.</dd></div>
     <div><dt>Competency rating (SCR)</dt><dd>The Virginia CTE Student Competency Record, 1 to 5, where 1 is the highest: 1 Can teach others, 2 Without supervision, 3 Limited supervision, 4 With supervision, 5 Cannot perform. The AI suggests 2 to 4 once there are 3 pieces of evidence; 1 and 5 are yours alone.</dd></div>
     <div><dt>Competency tiers</dt><dd>Each assignment’s competencies are primary (must be shown to pass), secondary or tertiary (credited when shown).</dd></div>
     <div><dt>Warm-up readiness</dt><dd>How much the system knows about each student, from checks and warm-up answers. Click a number to see those students.</dd></div>
     <div><dt>Personalized learning profile</dt><dd>The system’s growing guess of what kind of warm-up works for a student; “ready for fully personalized feedback” means it’s confident.</dd></div>
     <div><dt>Student Context</dt><dd>One document per student that gathers their lessons, checks and warm-ups, updated weekly.</dd></div>
+    <div><dt>More ▾</dt><dd>The header’s menu of the tools used less often: ✉ Parent Reports, 🎓 Competency ratings, 📅 Lessons, ⚙ Settings, 👁 View as a student and ❓ Terms. Student Context, 🎟 Turn-in codes, ↻ Refresh and the year menu stay in the header.</dd></div>
     <div><dt>Current lesson</dt><dd>The lesson whose start date in 📅 Lessons is the latest on or before today, per course.</dd></div>
-    <div><dt>Rollout</dt><dd>The nightly job that makes and shares each lesson’s student documents from its start date (2 days ahead).</dd></div>
+    <div><dt>Rollout</dt><dd>The nightly job that makes and shares each lesson’s student documents from its start date (2 days ahead). As a trial run (its ⚙ Settings switch off) it only reports what it would do and changes nothing.</dd></div>
     <div><dt>Feedback as a comment</dt><dd>Where a student’s feedback goes: a comment on the document, or written into it. Set per course in ⚙ Settings.</dd></div>
     <div><dt>⚙ Settings</dt><dd>Turns each feature on or off per course (feedback as a comment, warm-ups on the Student Dashboard, the nightly lesson rollout, the reflection on Submit, the warm-up style lock, parent reports ready on Fridays) and sets the marking period end dates. Changes wait for Save changes, closing with unsaved changes asks first, and each saved change is kept in the SettingsLog tab.</dd></div>
     <div><dt>3-Odd / 3-Even</dt><dd>The two halves of period 3, which meet on alternate (odd or even) calendar dates.</dd></div>
     <div><dt>Marking period</dt><dd>A term code like 2627_MP1 is marking period 1 of 2026–27.</dd></div>
+    <div><dt>Turn-in code</dt><dd>The code a student pastes into the Canvas assignment for completion credit. The Student Dashboard gives it once they answer one question about their feedback and the check says the answer addresses it. In 🎟 Turn-in codes you can give one yourself (with a reason), open an assignment after its marking period, and check the codes in a Canvas submissions download.</dd></div>
   </dl>
 </div>
 

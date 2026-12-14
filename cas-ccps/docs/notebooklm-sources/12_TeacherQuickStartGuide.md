@@ -44,6 +44,7 @@ Need to change what a lesson says, or add one? Use **Edit** or **+ New lesson** 
 1. **Look at the summary cards**: Students, ✅ Passed, ↩️ Passed before, now revising, ✏️ Checked, not passing yet, ⚪ Not checked yet, and Needs attention. Click a card to show only those students. Click **Clear filter** to go back.
 2. **Deal with Needs attention first**: These rows say **Couldn't be checked ⚠**: the check failed or timed out. It isn't the student's fault. You also get an email for a timed-out check, and it says what to do.
 3. **Open a student's work**: Press **Open document ↗** on their row. Their feedback is in the document's comments.
+4. **Look at who is waiting, and who asked to talk**: The **waiting strip** under the header lists students waiting more than 10 minutes, with **Give a code**. The **Talk to** list shows students who asked to talk with you about their feedback; mark each one **Talked** after class. A row that says **Feedback held for you** needs you to read and release it.
 
 ## Quick Reference
 
@@ -57,7 +58,10 @@ Need to change what a lesson says, or add one? Use **Edit** or **+ New lesson** 
 | Rate competencies | 🎓 Competency ratings: confirm the suggestion, or enter 1–5 (1 is the highest) |
 | Look at one student | The Course, Period and Student filters, or click their name: their assignments, competencies done, this week's parent report and their Student Context by week |
 | See each student's history | Student Context: one document per student, updated weekly |
-| Grade | Canvas (SpeedGrader). Students submit their document's link there |
+| Grade | Canvas (SpeedGrader). Students paste their turn-in code there; check the codes each week in 🎟 Turn-in codes |
+| See who is waiting for a check | The waiting strip under the header: students waiting over 10 minutes, with Give a code |
+| Answer a student who asked to talk | The Talk to list: talk in class, then mark it Talked |
+| Release held feedback | The row that says Feedback held for you → Read and release → |
 | Send parent reports | ✉ Parent Reports: copy a student's report and paste it into an email you send from your own account. KOS never sends it |
 | See another part of the year | The menu that says “Whole school year”: pick a marking period |
 
@@ -77,12 +81,19 @@ Need to change what a lesson says, or add one? Use **Edit** or **+ New lesson** 
 
 The same list as **❓ Terms** on your dashboard.
 
+- **CAS**: The Classroom Agency System: an AI system built to protect student and teacher agency. It drafts feedback, finds evidence and suggests scores and ratings; you review and decide.
 - **Competencies done**: For each course, the competencies you have rated 1 to 3 (limited supervision or better) in Competency ratings, out of every competency in the course (the CompetencyRegistry tab). Only your own confirmed ratings count.
 - **Check**: One AI evaluation of a submission against the assignment’s criteria (Flow 2). A student can be checked many times.
+- **Feedback checker**: The AI step that checks a submission and writes its feedback (Flow 2 in Studio). Its light on the waiting strip turns red when it has work and hasn’t answered for a while.
+- **Turn-in checker**: The AI step that reads a student’s answer about their feedback and decides on a turn-in code (Flow 6 in Studio).
 - **Passed / Not passing yet**: Whether the latest check met the assignment’s criteria. “Passed before” means an earlier check passed and the latest needs revision.
 - **Waiting to be checked**: Submitted and in line for its check.
 - **Being checked now**: The check is running.
 - **Couldn’t be checked**: The check failed or timed out, not the student’s work. The timeout email says what to do.
+- **Waiting strip**: The line under the header: your students who have waited more than 10 minutes for a check or a turn-in answer, longest first, each with Give a code, and a light for each checker. It checks every minute by itself while the page is open.
+- **Feedback held for you**: The feedback checker is grading the same work differently on re-checks, so new feedback waits for you instead of reaching the student. Read and release → shows it as it came back; Release to the student posts it within a few minutes. Nothing is released without you.
+- **Paused on purpose**: An AI checker your admin has switched off for now. Nothing new goes to it and nothing waiting fails or times out; the work goes once it is switched back on. Students see a line that says it is paused and what happens instead.
+- **Talk to**: Students who asked to talk with you about their feedback after it said Revise twice on the same work: a sign-up for a conversation in class, not a message, one at a time and 3 per marking period. Open document ↗ opens their work; after you talk, mark it Talked with how it came out.
 - **AI’s suggested score**: On a passing check, the AI suggests 2 (Adequate), 3 (Solid) or 4 (Exceptional). Higher is better. It never suggests 1 or 5.
 - **Competency rating (SCR)**: The Virginia CTE Student Competency Record, 1 to 5, where 1 is the highest: 1 Can teach others, 2 Without supervision, 3 Limited supervision, 4 With supervision, 5 Cannot perform. The AI suggests 2 to 4 once there are 3 pieces of evidence; 1 and 5 are yours alone.
 - **Competency tiers**: Each assignment’s competencies are primary (must be shown to pass), secondary or tertiary (credited when shown).
@@ -91,8 +102,9 @@ The same list as **❓ Terms** on your dashboard.
 - **Student Context**: One document per student that gathers their lessons, checks and warm-ups, updated weekly.
 - **More ▾**: The header’s menu of the tools used less often: ✉ Parent Reports, 🎓 Competency ratings, 📅 Lessons, ⚙ Settings, 👁 View as a student and ❓ Terms. Student Context, 🎟 Turn-in codes, ↻ Refresh and the year menu stay in the header.
 - **Current lesson**: The lesson whose start date in 📅 Lessons is the latest on or before today, per course.
-- **Rollout**: The nightly job that makes and shares each lesson’s student documents from its start date (2 days ahead).
+- **Rollout**: The nightly job that makes and shares each lesson’s student documents from its start date (2 days ahead). As a trial run (its ⚙ Settings switch off) it only reports what it would do and changes nothing.
 - **Feedback as a comment**: Where a student’s feedback goes: a comment on the document, or written into it. Set per course in ⚙ Settings.
 - **⚙ Settings**: Turns each feature on or off per course (feedback as a comment, warm-ups on the Student Dashboard, the nightly lesson rollout, the reflection on Submit, the warm-up style lock, parent reports ready on Fridays) and sets the marking period end dates. Changes wait for Save changes, closing with unsaved changes asks first, and each saved change is kept in the SettingsLog tab.
 - **3-Odd / 3-Even**: The two halves of period 3, which meet on alternate (odd or even) calendar dates.
 - **Marking period**: A term code like 2627_MP1 is marking period 1 of 2026–27.
+- **Turn-in code**: The code a student pastes into the Canvas assignment for completion credit. The Student Dashboard gives it once they answer one question about their feedback and the check says the answer addresses it. In 🎟 Turn-in codes you can give one yourself (with a reason), open an assignment after its marking period, and check the codes in a Canvas submissions download.
