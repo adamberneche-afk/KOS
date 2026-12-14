@@ -70,3 +70,27 @@ test('the server answers only the teacher and returns counts; the card names no 
   const page = fs.readFileSync(path.join(CC, '07_TeacherDashboardPage.html'), 'utf8');
   assert.match(page, /<\?!= fragileCard \?>/);
 });
+
+// Dashboard UX audit #3: ↻ Refresh reloads the card; a reload that fails keeps it.
+test('↻ Refresh reloads the card, and a failed reload keeps what it showed', () => {
+  const vm = require('vm');
+  const src = fs.readFileSync(path.join(CC, '81_FragileConceptsCard.html'), 'utf8');
+  const nodes = { main: { parentNode: { insertBefore(n) { nodes[n.id] = n; } } } };
+  const calls = [];
+  let click = null;
+  const run = (h) => new Proxy({}, { get: (_, n) => n === 'withSuccessHandler' ? (f) => run(Object.assign({}, h, { ok: f }))
+    : n === 'withFailureHandler' ? (f) => run(Object.assign({}, h, { fail: f })) : () => calls.push(h) });
+  const ctx = { esc: String, document: { getElementById: (id) => nodes[id] || null,
+    createElement: () => ({ style: {}, setAttribute() {} }), addEventListener: (t, f) => { if (t === 'click') click = f; } },
+    google: { script: { get run() { return run({}); } } } };
+  vm.createContext(ctx);
+  vm.runInContext(src.slice(src.indexOf('<script>') + 8, src.lastIndexOf('</script>')), ctx);
+  calls[0].ok({ success: true, minEvidence: 3, courses: [{ course: '8175', tooFew: 1, concepts: [] }] });
+  const shown = nodes['fragile-card'].innerHTML;
+  assert.match(shown, /Not enough evidence yet/);
+  click({ target: { closest: (s) => (s === '#refresh-btn' ? {} : null) } });
+  assert.equal(calls.length, 2);
+  calls[1].fail(new Error('network'));
+  assert.equal(nodes['fragile-card'].innerHTML, shown);
+  assert.notEqual(nodes['fragile-card'].style.display, 'none');
+});

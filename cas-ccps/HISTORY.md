@@ -3877,3 +3877,17 @@ Refresh to try again.", with the server's reason when it sent one, as the
 Student Dashboard has since the 10-22 audit; the next good load puts "Last
 refreshed" back. The footer is a polite live region, so a screen reader
 hears it. Two comment blocks above `loadData` were shortened to pay for it.
+
+## The talk list keeps up during class (2026-12-14)
+
+The dashboard UX audit's #3 and #13. The Teacher Dashboard's talk list, the
+"Where the class is shakiest" card and the done-for-you line each loaded once
+per visit, and ↻ Refresh reloaded only the student list, so a student who
+asked to talk during class didn't appear. A failed talk-list load did
+nothing, which looks like no one asked. Now each panel listens for ↻ Refresh
+clicks itself (07's page, at its line budget, is unchanged). The talk list
+also reloads every 5 minutes while the page is in view, says when a load
+fails and keeps the list it had, and after the last student is marked Talked
+it stays to show the "Marked" message until the next load. The shakiest card
+keeps what it showed when a reload fails; the done-for-you line is replaced,
+not repeated.
