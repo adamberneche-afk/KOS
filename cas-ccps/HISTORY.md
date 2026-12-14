@@ -3999,3 +3999,19 @@ How it was shown to change nothing: every element's computed colors (with
 and after, and putting each hex back for its variable gives the old files
 byte for byte. `cas-theme.test.js` now fails on a raw grey in a themed
 file's CSS.
+
+## The dashboards' greys in the brand's warm neutrals (2026-12-14)
+
+The operator chose option B ("Parchment") from three rendered side by side:
+today's Google greys, the same greys tinted toward Deep Canopy, and this
+one. The nine `--neutral-N` values in 00i change and nothing else:
+- the text steps lean toward Deep Canopy (900 is Deep Canopy itself);
+- lines and fills come from Sunlit Parchment (100) and Warm Alabaster (50);
+- the two lightest line steps are warm tints between them.
+
+The darker fill broke one pairing. Weathered Loam text (`--text-secondary`)
+on Sunlit Parchment is 4.21:1. That pairing is the "Not checked yet" and
+"Unknown" badges and the student's "Not started" pill, which now use
+`--neutral-700` (5.27:1). axe finds nothing on either dashboard. The theme
+test now checks contrast instead of pinning hex values: 900, 800 and 700
+must each reach 4.5:1 on white, on the canvas and on the lightest wash.
