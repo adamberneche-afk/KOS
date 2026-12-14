@@ -352,9 +352,6 @@ Not resolved (the key is built at run time or passed in; read the code):
 | `MARKING_PERIOD_ENDS` | direct | — | no | 00_SharedConfig.js, 36_WeeklyParentReport.js |
 | `PARENT_REPORT_RETENTION_YEARS` | direct | — | no | 36_WeeklyParentReport.js |
 | `SHARED_CONFIG_LAST_GOOD` | via the constant SHARED_CONFIG_LAST_GOOD_PROP | "null" | 00_SharedConfig.js | 00_SharedConfig.js |
-| `TURN_IN_CANVAS_ASSIGNMENT` | direct | — | no | 74_TurnInCanvasCheck.js |
-| `TURN_IN_CANVAS_COLUMN` | direct | — | no | 74_TurnInCanvasCheck.js |
-| `TURN_IN_CANVAS_POINTS` | direct | — | no | 74_TurnInCanvasCheck.js |
 
 ### 3.7 `teacher-matrix-sheet`
 

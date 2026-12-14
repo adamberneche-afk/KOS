@@ -102,36 +102,42 @@ ignored):
   (`_turnInGrant_`, the same internals as `grantTurnInCode()`).
 - **Open an assignment**: the open overrides; open or close one with a
   reason (`openTurnInForAssignment`'s internals).
-- **Check Canvas**: offers the newest submissions ZIPs and gradebook
-  exports in the folder 52 reads (`TEACHER_FOLDER_ID`, else the teacher's
-  Drive), and the teacher picks one of each (the editor run takes the
-  newest); the teacher also picks the CAS assignment (an 8177 slug ID too, since
-  2026-11-08) and the gradebook column (best title match preselected). Each `<sortable name>_[LATE_]<SIS ID>_text.html` is
-  matched by its SIS ID only (`SIS User ID`, then Canvas's `ID`; the row's
-  `SIS Login ID` is the account, `canvasLoginAccount_()` in `00`, as 52
-  enrols), never by the name in the file name, which is never logged,
-  shown or stored. An export whose IDs lost their leading zeros (re-saved
-  in a spreadsheet app) is refused. The folder scan reads at most 500
-  files and says so when it stops there. The code is read from the text box (spacing, case and
-  O/I/L tolerated; check character checked). Outcomes: `VALID`,
-  `NO_CODE`, `OTHER_STUDENTS_CODE`, `WRONG_ASSIGNMENT`, `INVALID_CODE`,
+- **Check Canvas** (the panel's tab is `74b_CanvasCheckPanel.html`): the
+  teacher drops the submissions ZIP on the panel, or chooses it. The page
+  reads it and sends it to the check; it is never saved in Drive. The
+  teacher picks the CAS assignment (an 8177 slug ID too) and runs the check
+  against the codes CAS issued (`TurnInCodes`). Each
+  `<sortable name>_[LATE_]<SIS ID>_text.html` is matched by its ID only,
+  never by the name in the file name, which is never logged, shown or
+  stored. Without an export the ID must be a student ID, and the account is
+  built from it (`canvasLoginAccount_()` in `00`, as 52 enrols); an ID that
+  isn't one (Canvas's own) is `NOT_ON_ROSTER`, with a note that the export
+  would match it. A gradebook export dropped beside the ZIP is optional: with
+  it, IDs are matched through it (`SIS User ID`, then Canvas's `ID`; the row's
+  `SIS Login ID` is the account), the teacher picks the gradebook column
+  (best title match preselected), and the run also makes an upload CSV. An
+  export whose IDs lost their leading zeros (re-saved in a spreadsheet app)
+  is refused. The code is read from the text box (spacing, case and O/I/L
+  tolerated; check character checked). Outcomes: `VALID`, `NO_CODE`,
+  `OTHER_STUDENTS_CODE`, `WRONG_ASSIGNMENT`, `INVALID_CODE`,
   `NOT_ON_ROSTER`, `NOT_TEXT_ENTRY`, `UNREADABLE`. Out: a report (a Google
-  Sheet, students as the dashboard shows them) and an upload CSV for
-  Canvas's gradebook Import: the export's identity columns verbatim, its
-  Points Possible row, and the chosen column with full points for `VALID`
-  rows and a **blank** cell for every other (Canvas leaves a blank cell's
-  grade alone, so the file only adds completion). Both go in the folder;
-  the Ledger's `TurnInCanvasRuns` tab gets one counts-only row per run. At
-  most 400 files and 4 minutes a run. From the editor:
-  `runTurnInCanvasCheck()` with `TURN_IN_CANVAS_ASSIGNMENT` (and optionally
-  `TURN_IN_CANVAS_COLUMN`, `TURN_IN_CANVAS_POINTS`) as Script Properties.
+  Sheet, students as the dashboard shows them) and, with an export, an
+  upload CSV for Canvas's gradebook Import: the export's identity columns
+  verbatim, its Points Possible row, and the chosen column with full points
+  for `VALID` rows and a **blank** cell for every other (Canvas leaves a
+  blank cell's grade alone, so the file only adds completion). Both go in
+  the teacher's folder (`TEACHER_FOLDER_ID`, else My Drive); the Ledger's
+  `TurnInCanvasRuns` tab gets one counts-only row per run. A ZIP of at most
+  20 MB, an export of at most 5 MB, and at most 400 files and 4 minutes a
+  run.
 
-The weekly routine: in Canvas, Download Submissions and Export the
-gradebook; drop both in the folder; Check Canvas; read the report; upload
-the CSV on the gradebook's Import page; delete the ZIP from Drive and from
-your computer's Downloads folder (it holds students' work and names).
-An empty ZIP is refused; a ZIP with no text entries gets a warning; the
-report counts the students on the export with no file.
+The weekly routine: in Canvas, Download Submissions; drop the ZIP on Check
+Canvas; read the report. To fill the gradebook too, Export the gradebook,
+drop it beside the ZIP, pick the column, and upload the CSV on the
+gradebook's Import page. Then delete the ZIP from your computer's
+Downloads folder (it holds students' work and names). An empty ZIP is
+refused; a ZIP with no text entries gets a warning; with an export, the
+report counts the students on it with no file.
 
 On the dashboards (Phase 3c, 2026-10-28) a lesson in parts is one lesson.
 The Teacher Dashboard shows one row per student on their furthest open
