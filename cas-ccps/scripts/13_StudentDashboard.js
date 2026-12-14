@@ -2574,7 +2574,7 @@ function dashCanvasUrl_() {
 const DASH_TOUR_CSS = `
   #tour-spot{position:fixed;z-index:300;border-radius:10px;box-shadow:0 0 0 9999px rgba(32,33,36,0.62);pointer-events:none;transition:all .2s ease}
   #tour-spot.center{width:0;height:0;left:50%;top:40%}
-  #tour-card{position:fixed;z-index:301;width:min(360px,calc(100vw - 32px));background:#fff;color:#202124;border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,0.3);padding:18px 18px 14px}
+  #tour-card{position:fixed;z-index:301;width:min(360px,calc(100vw - 32px));background:#fff;color:var(--neutral-900);border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,0.3);padding:18px 18px 14px}
   #tour-card h2{font-size:17px;margin:0 0 6px}
   #tour-card p{font-size:14px;line-height:1.5;margin:0 0 10px}
   #tour-card .tour-n{font-size:12px;color:var(--text-secondary)}
@@ -2582,7 +2582,7 @@ const DASH_TOUR_CSS = `
   #tour-card .tour-actions .tour-gap{flex:1}
   #tour-card button{min-height:36px;padding:6px 14px;border-radius:6px;font-size:14px;font-family:inherit;cursor:pointer}
   #tour-card .tour-next{background:#2E7D5B;color:#fff;border:0}
-  #tour-card .tour-back,#tour-card .tour-skip{background:#fff;color:#1A2621;border:1px solid #dadce0}
+  #tour-card .tour-back,#tour-card .tour-skip{background:#fff;color:#1A2621;border:1px solid var(--neutral-300)}
   #tour-card .tour-skip{border:0;padding:6px 4px}
   #tour-card svg{display:block;width:100%;height:auto;margin:4px 0 10px}
 `;

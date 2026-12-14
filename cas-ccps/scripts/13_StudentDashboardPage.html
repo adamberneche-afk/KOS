@@ -5,17 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Assignments</title>
 <style>
-.dash-tabs{display:flex;gap:4px;flex-wrap:wrap;padding:10px 24px 0;border-bottom:1px solid #e8eaed;background:#fff}
+.dash-tabs{display:flex;gap:4px;flex-wrap:wrap;padding:10px 24px 0;border-bottom:1px solid var(--neutral-200);background:#fff}
 .dash-tabs button{background:none;border:none;border-bottom:3px solid transparent;padding:10px 14px;font-size:14px;cursor:pointer;color:var(--text-secondary)}
 .dash-tabs button[aria-selected="true"]{border-bottom-color:#2E7D5B;color:#184A34;font-weight:600}
 .rec-course{margin:6px 0 18px}
 .rec-course h2{font-size:17px;margin:0 0 4px}
 .rec-sub{font-size:13px;color:var(--text-secondary);margin-bottom:10px}
-.rec-area{background:#fff;border:1px solid #e8eaed;border-radius:8px;margin:0 0 10px;padding:4px 12px}
+.rec-area{background:#fff;border:1px solid var(--neutral-200);border-radius:8px;margin:0 0 10px;padding:4px 12px}
 .rec-area > summary{font-weight:600;font-size:14px;padding:8px 0;cursor:pointer}
-.rec-comp{border-top:1px solid #f1f3f4;padding:6px 0}
+.rec-comp{border-top:1px solid var(--neutral-100);padding:6px 0}
 .rec-comp > summary{cursor:pointer;font-size:14px;display:flex;gap:8px;flex-wrap:wrap;align-items:baseline}
-.rec-chip{font-size:12px;border-radius:10px;padding:1px 8px;background:#f1f3f4;color:#3c4043;white-space:nowrap}
+.rec-chip{font-size:12px;border-radius:10px;padding:1px 8px;background:var(--neutral-100);color:var(--neutral-800);white-space:nowrap}
 .rec-chip.done{background:#EAF4EF;color:#184A34}
 .rec-ev{font-size:13px;margin:6px 0 6px 18px;line-height:1.5}
 .rec-ev .rec-milestone{color:var(--text-secondary)}
@@ -26,17 +26,17 @@
 .rec-progress .nw{white-space:nowrap}
 .rec-ican,.rec-where{list-style:none;margin:4px 0 0;padding:0}
 .rec-ican li,.rec-where li{margin:3px 0}
-.rec-lists{display:flex;flex-wrap:wrap;gap:8px 28px;background:#fff;border:1px solid #e8eaed;border-radius:8px;padding:8px 14px;margin:0 0 10px;font-size:13.5px}
+.rec-lists{display:flex;flex-wrap:wrap;gap:8px 28px;background:#fff;border:1px solid var(--neutral-200);border-radius:8px;padding:8px 14px;margin:0 0 10px;font-size:13.5px}
 .rec-lists h3{font-size:13.5px;margin:4px 0}
 .rec-lists ul{margin:0 0 4px;padding-left:18px}
 .rec-flat{padding:4px 12px}
-.rv{margin-top:6px;padding:8px 10px;background:#f8f9fa;border-radius:6px}
+.rv{margin-top:6px;padding:8px 10px;background:var(--neutral-50);border-radius:6px}
 .rv-lesson{margin:0 0 8px;line-height:1.5}
 .rv-lesson:last-child{margin-bottom:0}
 .ctx-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;font-size:14px}
-.ctx-nav button{background:#fff;border:1px solid #5f6368;color:#3c4043;border-radius:4px;padding:4px 10px;font-size:13px;cursor:pointer}
+.ctx-nav button{background:#fff;border:1px solid var(--neutral-700);color:var(--neutral-800);border-radius:4px;padding:4px 10px;font-size:13px;cursor:pointer}
 .ctx-nav button[disabled]{opacity:.45;cursor:not-allowed}
-.ctx-week{background:#fff;border:1px solid #e8eaed;border-radius:8px;padding:12px 16px;font-size:14px;line-height:1.55}
+.ctx-week{background:#fff;border:1px solid var(--neutral-200);border-radius:8px;padding:12px 16px;font-size:14px;line-height:1.55}
 .ctx-week p{margin:0 0 6px}
 .ctx-week .ctx-h{font-weight:600;margin-top:10px}
 /* 2026-11-19: an assignment as a list item, a part nested under its lesson,
@@ -46,16 +46,16 @@
 .ctx-week .ctx-li.l1{margin-left:38px}
 .ctx-week .ctx-li.l1::before{content:"\25E6"}
 .ctx-week .ctx-asked{font-size:13px;color:var(--text-secondary);margin-bottom:2px}
-.ctx-up{background:#fff;border:1px solid #e8eaed;border-radius:8px;padding:10px 16px;margin-bottom:12px;font-size:14px}
+.ctx-up{background:#fff;border:1px solid var(--neutral-200);border-radius:8px;padding:10px 16px;margin-bottom:12px;font-size:14px}
 .ctx-up h3{font-size:15px;margin:0 0 6px}
 .ctx-up ul{margin:0;padding-left:18px}
 .ctx-up li{margin:0 0 4px}
-.due-line{font-size:13px;color:#3c4043;font-weight:500;margin-bottom:6px}
+.due-line{font-size:13px;color:var(--neutral-800);font-weight:500;margin-bottom:6px}
 .due-line.past{color:var(--text-secondary);font-weight:400}
 
-.demo-banner{background:#FDF3E7;color:#202124;border-bottom:1px solid #E08E36;padding:10px 24px;font-size:14px;font-weight:600}
-.demo-note{font-size:13px;margin-top:8px;color:#3c4043;background:#f1f3f4;border-radius:6px;padding:6px 10px}
-.competency-strip{display:flex;flex-wrap:wrap;gap:8px 20px;background:#fff;border:1px solid #e8eaed;border-radius:8px;padding:10px 14px;margin-bottom:14px;font-size:14px}
+.demo-banner{background:#FDF3E7;color:var(--neutral-900);border-bottom:1px solid #E08E36;padding:10px 24px;font-size:14px;font-weight:600}
+.demo-note{font-size:13px;margin-top:8px;color:var(--neutral-800);background:var(--neutral-100);border-radius:6px;padding:6px 10px}
+.competency-strip{display:flex;flex-wrap:wrap;gap:8px 20px;background:#fff;border:1px solid var(--neutral-200);border-radius:8px;padding:10px 14px;margin-bottom:14px;font-size:14px}
 
   /* FIXED (Say/Do Ledger cas-ccps finding #14): #80868b (used for
      secondary/meta text) is ~3.68:1 against white — below WCAG AA's
@@ -65,7 +65,7 @@
      matching the same fix in 07_TeacherDashboard.js. */
   :root{--text-secondary:#5f6368}
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:"Google Sans",Roboto,Arial,sans-serif;background:#f8f9fa;color:#202124;font-size:15px;min-height:100vh}
+  body{font-family:"Google Sans",Roboto,Arial,sans-serif;background:var(--neutral-50);color:var(--neutral-900);font-size:15px;min-height:100vh}
   header{background:#2E7D5B;color:white;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
   header h1{font-size:19px;font-weight:500}
   #account-label{font-size:13px;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -74,7 +74,7 @@
   .refresh-btn:focus-visible{outline:2px solid white;outline-offset:2px}
   a.canvas-btn{display:inline-flex;align-items:center;gap:4px;text-decoration:none;box-sizing:border-box}
   .term-line{font-size:13px;color:var(--text-secondary);margin:0 0 12px}
-  .past-term-note{font-size:13px;color:#3c4043;margin:0 0 8px}
+  .past-term-note{font-size:13px;color:var(--neutral-800);margin:0 0 8px}
   @media (max-width:480px){
     header{padding:14px 16px}
     .refresh-btn{min-height:44px}
@@ -91,30 +91,30 @@
      same animation, same purpose, just a needless 4px drift between the
      two "app shells." Border color intentionally stays green (this
      dashboard's own accent) vs the teacher side's blue. */
-  .spinner{width:36px;height:36px;border:3px solid #e8eaed;border-top-color:#2E7D5B;border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 16px}
+  .spinner{width:36px;height:36px;border:3px solid var(--neutral-200);border-top-color:#2E7D5B;border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 16px}
   @keyframes spin{to{transform:rotate(360deg)}}
   .main{padding:24px;max-width:700px;margin:0 auto}
   /* NEW (finding #7): "just registered" notice + My Info panel */
   .new-reg-notice{background:#EAF4EF;border:1px solid #2E7D5B;color:#184A34;border-radius:10px;padding:14px 18px;margin-bottom:16px;font-size:13.5px;line-height:1.5}
   .new-reg-notice strong{font-weight:600}
   .info-card{background:white;border-radius:12px;padding:16px 20px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.1);border-left:5px solid #1A2621}
-  .info-card .info-row{font-size:13.5px;color:#3c4043;margin-bottom:4px}
-  .info-card .info-row b{color:#202124;font-weight:600}
+  .info-card .info-row{font-size:13.5px;color:var(--neutral-800);margin-bottom:4px}
+  .info-card .info-row b{color:var(--neutral-900);font-weight:600}
   .info-card .correction-link{display:inline-block;margin-top:8px;font-size:13px;color:#1A2621;text-decoration:none;font-weight:500}
   .info-card .correction-link:hover{text-decoration:underline}
-  .group-header{font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--text-secondary);padding:4px 0 10px;border-bottom:2px solid #e8eaed;margin:28px 0 14px}
+  .group-header{font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--text-secondary);padding:4px 0 10px;border-bottom:2px solid var(--neutral-200);margin:28px 0 14px}
   .group-header:first-child{margin-top:0}
   .parts-head{font-size:15px;font-weight:600;margin:4px 0 8px}
   .parts-head span{font-size:12px;font-weight:400;color:var(--text-secondary);margin-left:6px}
-  .part-locked{background:#f8f9fa;border:1px dashed #dadce0;border-radius:12px;padding:12px 20px;margin-bottom:12px;font-size:14px;color:var(--text-secondary)}
+  .part-locked{background:var(--neutral-50);border:1px dashed var(--neutral-300);border-radius:12px;padding:12px 20px;margin-bottom:12px;font-size:14px;color:var(--text-secondary)}
   .part-locked div{font-size:12px;margin-top:2px}
-  .card{background:white;border-radius:12px;padding:18px 20px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.1);border-left:5px solid #dadce0;transition:box-shadow .15s,transform .1s}
+  .card{background:white;border-radius:12px;padding:18px 20px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.1);border-left:5px solid var(--neutral-300);transition:box-shadow .15s,transform .1s}
   .card:hover{box-shadow:0 3px 10px rgba(0,0,0,.15);transform:translateY(-1px)}
   /* Colors match the teacher dashboard's equivalent statusClass exactly
      (not-started/compliant/flagged already coincided; queued and evaluated
      were swapped here, so "orange" meant two different pipeline stages
      depending on which dashboard you were looking at). */
-  .card.NOT_STARTED{border-left-color:#dadce0}
+  .card.NOT_STARTED{border-left-color:var(--neutral-300)}
   .card.IN_PROGRESS{border-left-color:#64706A}
   .card.NEEDS_ACTION{border-left-color:#E08E36}
   .card.DONE{border-left-color:#2E7D5B}
@@ -122,19 +122,19 @@
   .card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:10px}
   .unit-name{font-size:16px;font-weight:600}
   /* F16: the lesson number chip, the part under the name, the task line. */
-  .lesson-chip{display:inline-block;font-size:12px;font-weight:600;color:#3c4043;background:#f1f3f4;border-radius:6px;padding:1px 7px;margin-right:6px;vertical-align:2px}
-  .part-sub{font-size:13.5px;color:#3c4043;margin-top:2px}
-  .task-line{font-size:13.5px;color:#3c4043;margin:-4px 0 8px;line-height:1.45}
+  .lesson-chip{display:inline-block;font-size:12px;font-weight:600;color:var(--neutral-800);background:var(--neutral-100);border-radius:6px;padding:1px 7px;margin-right:6px;vertical-align:2px}
+  .part-sub{font-size:13.5px;color:var(--neutral-800);margin-top:2px}
+  .task-line{font-size:13.5px;color:var(--neutral-800);margin:-4px 0 8px;line-height:1.45}
   .do-next .dn-meta{font-size:13px;color:var(--text-secondary)}
   /* F16 items 4 and 5: one card per lesson, its part stepper, the
      milestone marks. */
-  .stepper{font-size:13.5px;color:#3c4043;margin-top:2px}
+  .stepper{font-size:13.5px;color:var(--neutral-800);margin-top:2px}
   .stepper .dots{color:#184A34;margin-right:6px;display:inline-flex;gap:2px;vertical-align:middle}
   .stepper .dot{background:none;border:0;padding:2px 3px;margin:0;font:inherit;font-size:15px;line-height:1;color:#184A34;cursor:pointer;border-radius:4px;min-width:24px;min-height:24px}
   .stepper .dot:hover{background:#EAF4EF}
   .stepper .dot:focus-visible{outline:2px solid #1A2621;outline-offset:1px}
   .stepper .dot-shown{text-decoration:underline;text-underline-offset:3px}
-  .stepper .dot-locked{color:#9aa0a6}
+  .stepper .dot-locked{color:var(--neutral-500)}
   .marks{list-style:none;margin:0 0 10px;padding:0;font-size:13.5px;line-height:1.45}
   .marks li{margin:3px 0}
   .marks-cap{font-size:12px;color:var(--text-secondary);margin:2px 0 2px}
@@ -145,40 +145,40 @@
   .mark-MET{background:#EAF4EF;color:#184A34}
   .mark-PARTIALLY_MET{background:#FDF3E7;color:#7A460E}
   .mark-NOT_MET{background:#ECE8DD;color:#1A2621}
-  .mark-UNCHECKED{background:#f1f3f4;color:#3c4043}
+  .mark-UNCHECKED{background:var(--neutral-100);color:var(--neutral-800)}
   .lock-line{font-size:13px;color:var(--text-secondary);margin-top:8px}
-  .lock-line.lock-submit{color:#202124;background:#EAF4EF;border-left:3px solid #2E7D5B;padding:6px 10px;border-radius:4px}
+  .lock-line.lock-submit{color:var(--neutral-900);background:#EAF4EF;border-left:3px solid #2E7D5B;padding:6px 10px;border-radius:4px}
   .pill-submit{background:#EAF4EF;color:#184A34}
-  .parts-toggle{margin-top:10px;background:white;border:1px solid #5f6368;color:#3c4043;border-radius:6px;padding:6px 12px;font-size:13px;cursor:pointer;font-family:inherit}
+  .parts-toggle{margin-top:10px;background:white;border:1px solid var(--neutral-700);color:var(--neutral-800);border-radius:6px;padding:6px 12px;font-size:13px;cursor:pointer;font-family:inherit}
   .parts-toggle:focus-visible{outline:2px solid #1A2621;outline-offset:2px}
   .parts-list{margin-top:10px}
   /* F16 item 3: the sort control and the filter chips, above the classes. */
   .list-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:6px 0 4px;font-size:14px}
-  .list-controls select{font:inherit;font-size:14px;padding:6px 8px;border:1px solid #5f6368;border-radius:6px;background:white;color:#202124}
+  .list-controls select{font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--neutral-700);border-radius:6px;background:white;color:var(--neutral-900)}
   .chips{display:flex;flex-wrap:wrap;gap:6px}
-  .chip{font:inherit;font-size:13px;border:1px solid #5f6368;background:white;color:#3c4043;border-radius:16px;padding:5px 12px;cursor:pointer}
+  .chip{font:inherit;font-size:13px;border:1px solid var(--neutral-700);background:white;color:var(--neutral-800);border-radius:16px;padding:5px 12px;cursor:pointer}
   .chip[aria-pressed="true"]{background:#ECE8DD;border-color:#1A2621;color:#1A2621;font-weight:600}
   .chip:focus-visible,.list-controls select:focus-visible{outline:2px solid #1A2621;outline-offset:2px}
   .filter-empty{font-size:14px;color:var(--text-secondary);padding:16px 0}
-  .parts-list .card{box-shadow:none;border:1px solid #e8eaed;border-left-width:5px}
+  .parts-list .card{box-shadow:none;border:1px solid var(--neutral-200);border-left-width:5px}
   /* The header's menu (F16 item 7): Refresh in view, the rest in More ▾. */
   .hdr-more{position:relative}
-  #more-menu{position:absolute;top:calc(100% + 6px);right:0;z-index:150;min-width:230px;background:white;border:1px solid #dadce0;border-radius:8px;box-shadow:0 6px 24px rgba(0,0,0,0.22);padding:6px 0;display:flex;flex-direction:column}
+  #more-menu{position:absolute;top:calc(100% + 6px);right:0;z-index:150;min-width:230px;background:white;border:1px solid var(--neutral-300);border-radius:8px;box-shadow:0 6px 24px rgba(0,0,0,0.22);padding:6px 0;display:flex;flex-direction:column}
   #more-menu[hidden]{display:none}
-  #more-menu [role="menuitem"]{display:flex;align-items:center;gap:10px;width:100%;min-height:40px;padding:8px 16px;background:white;color:#202124;border:0;font-size:14px;font-family:inherit;text-align:left;cursor:pointer}
+  #more-menu [role="menuitem"]{display:flex;align-items:center;gap:10px;width:100%;min-height:40px;padding:8px 16px;background:white;color:var(--neutral-900);border:0;font-size:14px;font-family:inherit;text-align:left;cursor:pointer}
   #more-menu [role="menuitem"]:hover,#more-menu [role="menuitem"]:focus{background:#ECE8DD;color:#1A2621;outline:none}
   #more-menu [role="menuitem"]:focus-visible{outline:2px solid #1A2621;outline-offset:-2px}
-  #more-menu .menu-account{font-size:12px;color:var(--text-secondary);padding:4px 16px 8px;border-bottom:1px solid #e8eaed;margin-bottom:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:280px}
+  #more-menu .menu-account{font-size:12px;color:var(--text-secondary);padding:4px 16px 8px;border-bottom:1px solid var(--neutral-200);margin-bottom:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:280px}
   /* The same geometry as 07's .status-badge, so both dashboards match. */
   .pill{font-size:12px;font-weight:600;padding:4px 10px;border-radius:12px;line-height:1.35}
   /* A card's pill is one or two words (statusPill), so it stays on one
      line beside the title; the rest of the status is .status-note. */
   .card-top .pill{white-space:nowrap;flex-shrink:0}
-  .status-note{font-size:13.5px;color:#3c4043;margin:-4px 0 8px;line-height:1.45}
+  .status-note{font-size:13.5px;color:var(--neutral-800);margin:-4px 0 8px;line-height:1.45}
   .form-note{font-size:13px;color:var(--text-secondary);margin-top:6px;line-height:1.45}
   .next-step{font-size:14px;margin:0 0 8px;line-height:1.45}
   .next-step b{color:#7A460E}
-  .pill-NOT_STARTED{background:#f1f3f4;color:var(--text-secondary)}
+  .pill-NOT_STARTED{background:var(--neutral-100);color:var(--text-secondary)}
   .pill-IN_PROGRESS{background:#ECE8DD;color:#1A2621}
   .pill-NEEDS_ACTION{background:#FDF3E7;color:#7A460E}
   .pill-DONE{background:#EAF4EF;color:#184A34}
@@ -215,17 +215,17 @@
   .reflect{margin-top:12px;padding:12px;border:1px solid #ECE8DD;border-radius:8px;background:#f8fbff}
   .reflect-intro{font-size:13px;color:var(--text-secondary);margin-bottom:10px;line-height:1.45}
   .reflect-q{display:block;font-size:14px;font-weight:500;margin:10px 0 4px;line-height:1.4}
-  .reflect-goal{font-size:13px;color:var(--text-secondary);margin:10px 0 2px;line-height:1.4;padding-left:8px;border-left:3px solid #dadce0}
+  .reflect-goal{font-size:13px;color:var(--text-secondary);margin:10px 0 2px;line-height:1.4;padding-left:8px;border-left:3px solid var(--neutral-300)}
   .reflect-goal + .reflect-q{margin-top:4px}
-  .reflect-a{width:100%;box-sizing:border-box;font-family:inherit;font-size:14px;padding:8px;border:1px solid #9aa0a6;border-radius:6px;resize:vertical}
+  .reflect-a{width:100%;box-sizing:border-box;font-family:inherit;font-size:14px;padding:8px;border:1px solid var(--neutral-500);border-radius:6px;resize:vertical}
   .reflect-count{font-size:12px;color:var(--text-secondary);margin-top:2px}
   .reflect-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-  .reflect-cancel{background:white;color:#3c4043;border:1px solid #80868b;padding:8px 18px;border-radius:6px;font-size:14px;cursor:pointer;font-family:inherit}
-  .reflect-cancel:hover{background:#f1f3f4}
+  .reflect-cancel{background:white;color:var(--neutral-800);border:1px solid var(--neutral-600);padding:8px 18px;border-radius:6px;font-size:14px;cursor:pointer;font-family:inherit}
+  .reflect-cancel:hover{background:var(--neutral-100)}
   /* Warm-ups card: the last warm-up's feedback, then the current one. */
   .warmup-card{border-left-color:#1A2621}
   .warmup-card:hover{transform:none}
-  .wu-section{padding:12px 0;border-top:1px solid #e8eaed}
+  .wu-section{padding:12px 0;border-top:1px solid var(--neutral-200)}
   .wu-section:first-child{border-top:none;padding-top:0}
   .wu-section:last-child{padding-bottom:0}
   .wu-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:8px;flex-wrap:wrap}
@@ -237,17 +237,17 @@
   .wu-score b{font-size:18px}
   .wu-plus{color:#184A34;font-weight:600;font-size:13px}
   .wu-parts{color:var(--text-secondary);font-size:13px}
-  .wu-feedback{font-size:14px;line-height:1.55;background:#f1f3f4;border-radius:8px;padding:10px 12px;margin-bottom:10px;white-space:pre-line}
-  .wu-answer{font-size:14px;line-height:1.5;white-space:pre-line;color:#3c4043}
+  .wu-feedback{font-size:14px;line-height:1.55;background:var(--neutral-100);border-radius:8px;padding:10px 12px;margin-bottom:10px;white-space:pre-line}
+  .wu-answer{font-size:14px;line-height:1.5;white-space:pre-line;color:var(--neutral-800)}
   .wu-recall{margin-bottom:10px;font-size:14px}
   .refresh-note{color:#b3261e;font-size:13px;padding-bottom:0}
   /* Where the work is (2026-11-14): a waiting card's stages, with the times the sheets hold. */
   .stages{list-style:none;display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0 2px;padding:0;font-size:13px;color:var(--text-secondary)}
   .stages li{white-space:nowrap}
   .stages li.done{color:#184A34}
-  .stages li.now{color:#202124;font-weight:600}
+  .stages li.now{color:var(--neutral-900);font-weight:600}
   .stages .st-time{font-weight:400;color:var(--text-secondary);margin-left:4px}
-  .slow-note{font-size:13px;color:#3c4043;margin-top:6px}
+  .slow-note{font-size:13px;color:var(--neutral-800);margin-top:6px}
   /* News while the page is open (2026-11-14): a card's feedback or code is ready. */
   .news-banner{background:#EAF4EF;color:#184A34;font-size:14px;font-weight:500;padding-top:10px;padding-bottom:10px;border-bottom:1px solid #ceead6}.news-close{float:right;background:none;border:0;color:inherit;font-size:16px;cursor:pointer;padding:0 4px;line-height:1}
   .wu-recall summary{cursor:pointer;color:#1A2621;font-weight:500;padding:4px 0}
@@ -255,13 +255,13 @@
   .wu-ec{font-size:13px;color:#7A460E;font-weight:500;margin-bottom:6px}
   .wu-ec.done{color:#184A34}
   .wu-note{font-size:13px;color:var(--text-secondary);margin-top:6px}
-  .wu-text{width:100%;font-family:inherit;font-size:15px;line-height:1.5;padding:10px 12px;border:1px solid #dadce0;border-radius:8px;margin-bottom:8px;resize:vertical}
+  .wu-text{width:100%;font-family:inherit;font-size:15px;line-height:1.5;padding:10px 12px;border:1px solid var(--neutral-300);border-radius:8px;margin-bottom:8px;resize:vertical}
   .wu-text:focus{outline:2px solid #1A2621;outline-offset:1px;border-color:#1A2621}
   .wu-open{padding:6px 14px;font-size:13px}
   .wu-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
   .empty-state{text-align:center;padding:60px 24px;color:var(--text-secondary);white-space:pre-line}
   .empty-state .icon{font-size:48px;margin-bottom:16px}
-  footer{text-align:center;padding:20px;font-size:13px;color:var(--text-secondary);border-top:1px solid #e8eaed;margin-top:32px}
+  footer{text-align:center;padding:20px;font-size:13px;color:var(--text-secondary);border-top:1px solid var(--neutral-200);margin-top:32px}
   /* Touch screens (2026-11-07): every button, select and button-like link
      at least 44px tall; card buttons were about 37px. !important because
      the header's buttons and term menu set their own height. */

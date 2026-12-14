@@ -91,7 +91,7 @@ test('the panel draws each student\'s row with a colored, counted cell and a wor
   const h = body();
   assert.match(h, /<th scope="col" title="Explain &lt;sponsorship&gt;"[^>]*>12<\/th>/);
   assert.match(h, /<th scope="row"[^>]*>Amy <span[^>]*>P2<\/span><\/th><td title="8175-12: Shown \(1 met, 0 partly, 1 not yet\)"[^>]*background:#ceead6[^>]*><span[^>]*>Shown, <\/span>2<\/td>/);
-  assert.match(h, /Ben <span[^>]*>P4<\/span><\/th><td style="border:1px solid #f1f3f4"><\/td>/, 'no evidence: an empty cell');
+  assert.match(h, /Ben <span[^>]*>P4<\/span><\/th><td style="border:1px solid var\(--neutral-100\)"><\/td>/, 'no evidence: an empty cell');
   assert.match(h, /<option>2<\/option><option>4<\/option>/, 'a period choice when there is more than one');
   ctx._cmapSet('period', '4');
   assert.doesNotMatch(body(), /Amy/);

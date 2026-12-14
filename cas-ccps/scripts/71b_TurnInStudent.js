@@ -181,12 +181,12 @@ const TURN_IN_CLIENT_CSS = `
   .ti{margin-top:12px;padding:12px;border:1px solid #ECE8DD;border-radius:8px;background:#f8fbff}
   .ti-h{font-size:14px;font-weight:600;margin-bottom:6px}
   .ti-p{font-size:14px;line-height:1.45;margin:0 0 8px}
-  .ti-next{font-size:13.5px;line-height:1.45;margin:8px 0 0;color:#3c4043}
+  .ti-next{font-size:13.5px;line-height:1.45;margin:8px 0 0;color:var(--neutral-800)}
   .ti-notyet{font-size:14px;line-height:1.45;margin:0 0 8px}
   .ti-notyet b{color:#7A460E}
   .ti-q{display:block;font-size:14px;font-weight:500;margin:4px 0 6px;line-height:1.4}
-  .ti-goal{font-size:13px;color:var(--text-secondary);margin:4px 0 2px;line-height:1.4;padding-left:8px;border-left:3px solid #dadce0}
-  .ti-a{width:100%;box-sizing:border-box;font-family:inherit;font-size:14px;padding:8px;border:1px solid #9aa0a6;border-radius:6px;resize:vertical}
+  .ti-goal{font-size:13px;color:var(--text-secondary);margin:4px 0 2px;line-height:1.4;padding-left:8px;border-left:3px solid var(--neutral-300)}
+  .ti-a{width:100%;box-sizing:border-box;font-family:inherit;font-size:14px;padding:8px;border:1px solid var(--neutral-500);border-radius:6px;resize:vertical}
   .ti-count{font-size:12px;color:var(--text-secondary);margin:2px 0 8px}
   .ti-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
   /* Large, so it reads at a glance and copies cleanly (2026-11-14). */

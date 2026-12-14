@@ -54,6 +54,10 @@ const CAS_THEME_HTML = [
   ':root{--color-deep-canopy:#1A2621;--color-warm-alabaster:#F6F4EE;--color-sunlit-parchment:#ECE8DD;--color-heliotrope-ochre:#E08E36;',
   '--color-ochre-wash:#FDF3E7;--color-ochre-text:#7A460E;--color-photosynthesis-jade:#2E7D5B;--color-jade-wash:#EAF4EF;--color-jade-text:#184A34;',
   '--color-weathered-loam:#64706A;--text-secondary:#64706A;--font-serif:"Fraunces",Georgia,serif;',
+  // The neutrals the page templates use for body text, lines and washes:
+  // Google's grey scale, named by its steps, so they change in one place.
+  '--neutral-900:#202124;--neutral-800:#3c4043;--neutral-700:#5f6368;--neutral-600:#80868b;--neutral-500:#9aa0a6;',
+  '--neutral-300:#dadce0;--neutral-200:#e8eaed;--neutral-100:#f1f3f4;--neutral-50:#f8f9fa;',
   '--font-sans:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;--font-mono:"JetBrains Mono",ui-monospace,monospace}',
   'body{background:var(--color-warm-alabaster);color:var(--color-deep-canopy);font-family:var(--font-sans)}',
   'button,input,select,textarea{font-family:inherit}',
