@@ -3,7 +3,24 @@
      class. Marked Talked with an outcome after the conversation. Nothing
      shows when no one is waiting. It reloads on ↻ Refresh and every
      TK_RELOAD_MS while the page is in view, so a student who asks during
-     class appears; a load that fails says so. -->
+     class appears; a load that fails says so. Its look is styled here, in
+     the brand palette, since 07's page is at its size budget. -->
+<style>
+#talk-list{margin:0;padding:10px 24px;background:var(--color-ochre-wash);border-bottom:1px solid var(--color-sunlit-parchment);font-size:13px;color:var(--color-deep-canopy)}
+#talk-list .tk-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#talk-list .tk-sub,#talk-list .tk-failed{color:var(--text-secondary)}
+#talk-list ul{margin:8px 0 0;padding:0;list-style:none}
+#talk-list li{padding:8px 0;border-top:1px solid var(--color-sunlit-parchment)}
+#talk-list .tk-mark{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin-top:6px}
+#talk-list button,#talk-list select,#talk-list .tk-open{font:inherit;font-size:12.5px;min-height:28px;padding:2px 10px;border:1px solid var(--color-deep-canopy);border-radius:4px;color:var(--color-deep-canopy);background:var(--color-warm-alabaster);cursor:pointer}
+#talk-list .tk-name{border:none;background:none;padding:2px 0;font-weight:600;font-size:13px;text-decoration:underline;text-underline-offset:2px}
+#talk-list .tk-open{display:inline-flex;align-items:center;margin-left:6px;font-weight:600;text-decoration:none}
+#talk-list .tk-talked{background:var(--color-deep-canopy);color:var(--color-warm-alabaster);font-weight:600}
+#talk-list button:disabled{opacity:.6;cursor:default}
+#talk-list :focus-visible{outline:2px solid var(--color-deep-canopy);outline-offset:2px}
+#talk-list input[type=checkbox]{width:16px;height:16px;accent-color:var(--color-deep-canopy);vertical-align:middle}
+@media (pointer: coarse), (max-width:600px){#talk-list button,#talk-list select,#talk-list .tk-open{min-height:44px}}
+</style>
 <script>
 const TK_RELOAD_MS = 5 * 60 * 1000;
 let _tk = { data: null, open: true, msg: "", failed: false };
@@ -23,7 +40,7 @@ function talkListHtml(d) {
       '<div class="tk-mark"><label>After you talk: <select id="tk-out-' + i + '">' + (d.outcomes || []).map(function (o) {
         return '<option value="' + esc(o.key) + '">' + esc(o.label) + '</option>';
       }).join("") + '</select></label> <label><input type="checkbox" id="tk-concern-' + i + '"> Concern (for my follow-up)</label> ' +
-      '<button type="button" class="btn" data-tk="' + i + '" onclick="markTalkedFromList(this)">Talked</button></div></li>';
+      '<button type="button" class="tk-talked" data-tk="' + i + '" onclick="markTalkedFromList(this)">Talked</button></div></li>';
   }).join("") + '</ul>' +
   '<span id="tk-msg" role="status" aria-live="polite">' + esc(_tk.msg) + '</span>';
   return h;
@@ -32,8 +49,8 @@ function talkListHtml(d) {
 // row labels it (a doc, or the slides, form or sheet).
 function talkOpenLink(url, q) {
   const what = workTypeShort(q.workType) || "document";
-  return '<a class="doc-link" href="' + esc(url) + '" target="_blank" rel="noopener" aria-label="' + esc("Open " + q.name + "'s " + what + " (new tab)") +
-    '" style="display:inline-flex;align-items:center;margin:0 0 0 6px;padding:2px 10px;border:1px solid currentColor;border-radius:4px;font-size:12.5px;font-weight:600">Open ' + esc(what) + ' ↗</a>';
+  return '<a class="tk-open" href="' + esc(url) + '" target="_blank" rel="noopener" aria-label="' + esc("Open " + q.name + "'s " + what + " (new tab)") +
+    '">Open ' + esc(what) + ' ↗</a>';
 }
 function renderTalkList() {
   const d = _tk.data;
@@ -46,7 +63,6 @@ function renderTalkList() {
     el = document.createElement("section");
     el.id = "talk-list";
     el.setAttribute("aria-label", "Students to talk to");
-    el.style.cssText = "margin:0;padding:8px 24px;background:var(--color-ochre-wash);border-bottom:1px solid var(--color-sunlit-parchment);font-size:13px;color:var(--color-deep-canopy)";
     const before = document.getElementById("fragile-card") || document.getElementById("main");
     if (!before || !before.parentNode) return;
     before.parentNode.insertBefore(el, before);

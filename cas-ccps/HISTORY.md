@@ -3968,3 +3968,16 @@ meaning was out of date. Four terms are added to the Terms list (`00d`):
 Waiting strip, Feedback held for you, Paused on purpose, and Talk to. Both
 guides now carry that list word for word, and `dashboard-plain-words.test.js`
 fails when they differ.
+
+## The talk list's controls styled (2026-12-14)
+
+Asked by the operator. The talk list's Hide and Talked buttons, the
+student's name, the outcome menu and the Concern box were the browser's
+plain defaults. They are now in the brand palette. The panel gets its own
+`<style>` block in `91e` (as the held-feedback panel does, since 07's page is
+at its size budget), and its inline styles move into it:
+- the name reads as a link;
+- Open document ↗, Hide and the outcome menu are outlined;
+- Talked is filled, as the step that finishes a request;
+- each student is separated by a rule;
+- every control is 44px tall on a phone.
