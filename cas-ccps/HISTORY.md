@@ -3927,3 +3927,20 @@ controls. It replaces a small "their work" link that sat in the middle of
 the line. `getTalkList` (91d) now also returns each request's work type. A
 link that isn't Google Drive, or a request with no work file, shows no
 button.
+
+## The UX reference describes today's system (2026-12-14)
+
+The dashboard UX audit's #15. `docs/USER_EXPERIENCE_REFERENCE.html` still
+walked through the original Module 1 design (the Teacher Manual's setup
+wizard, rubric upload forms, the feedback zone in the document, the folder
+tree), under a 2026-10-23 note that summarized what had changed. The
+Admin, Teacher and Student sections are rewritten around today's
+dashboards: lesson dates and Hold, the overnight rollout, the morning check,
+the waiting strip, the talk list, held feedback, turn-in codes, and the
+pause switches. They point to the quick starts for the steps. Document
+Anatomy is now the student document as `stampDocument_` makes it; Folder
+Structure, which only described the old design, is gone, with its CSS; the
+Full Pipeline is kept. It was rewritten rather than archived because it is
+one of the user-guide notebook's four sources. The old sections are in git
+history. Not done here: the teacher reference guide and quick start don't
+yet mention the waiting strip, talk requests or held feedback.

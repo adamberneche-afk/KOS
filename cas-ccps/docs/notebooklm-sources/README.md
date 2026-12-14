@@ -23,8 +23,8 @@ copy is out of date, and `tests/tools/guide-notebook-sources.test.js` fails
 the build until the copies match. (They were hand conversions before, and
 went stale when the guides were rewritten from the code in #254.)
 
-`USER_EXPERIENCE_REFERENCE` is copied as written, including its own "out
-of date" banner: the guide, not the copy, is what to fix.
+`USER_EXPERIENCE_REFERENCE` is copied as written: the guide, not the copy,
+is what to fix.
 
 This README is not a notebook source; only the four `.md` files beside it
 are.
