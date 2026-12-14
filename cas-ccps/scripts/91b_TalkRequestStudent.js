@@ -130,8 +130,10 @@ function _talkRequest_(googleId, fileId, configId, reason, now) {
 // and refuses bare JS that builds markup ("Malformed HTML content"); they are
 // taken off here, since the page's script block is already open.
 function talkClientJs_() {
-  return renderPageTemplate_("91c_TalkRequestCard", {})
-    .replace(/^\s*<script>\s*/, "").replace(/\s*<\/script>\s*$/, "\n");
+  const html = renderPageTemplate_("91c_TalkRequestCard", {}).trim();
+  const open = "<script>", close = "</script>";
+  if (!html.startsWith(open) || !html.endsWith(close)) throw new Error("91c must be one <script> block");
+  return html.slice(open.length, html.length - close.length) + "\n";
 }
 
 const TALK_CLIENT_CSS = `
