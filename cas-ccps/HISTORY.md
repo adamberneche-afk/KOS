@@ -3891,3 +3891,15 @@ fails and keeps the list it had, and after the last student is marked Talked
 it stays to show the "Marked" message until the next load. The shakiest card
 keeps what it showed when a reload fails; the done-for-you line is replaced,
 not repeated.
+
+## The waiting strip says how fresh it is (2026-12-14)
+
+The dashboard UX audit's #4. The Teacher Dashboard's waiting strip asks once
+a minute; a failed call only backed off, so the last strip ("No one waiting
+for a check") stayed up with no time on it, and the server's `checkedAt` was
+never shown. The strip now ends "As of <time>", and after a failed or
+refused check, "Couldn't check the queue just now; last checked <time>. It
+tries again by itself." A first check that fails says so instead of leaving
+the strip hidden. The strip's script moved out of 07's page (at its line
+budget) into `07b_WaitStripPanel.html`, included where the other panels are;
+07's page is 92 lines shorter.
