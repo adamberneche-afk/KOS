@@ -211,6 +211,13 @@ code{font-family:monospace;font-size:12.5px;background:#f0f0ea;border:1px solid 
         <p>Press <strong>Open document ↗</strong> on their row. Their feedback is in the document's comments.</p>
       </div>
     </div>
+    <div class="step">
+      <div class="step-n">4</div>
+      <div class="step-body">
+        <strong>Look at who is waiting, and who asked to talk</strong>
+        <p>The <strong>waiting strip</strong> under the header lists students waiting more than 10 minutes, with <strong>Give a code</strong>. The <strong>Talk to</strong> list shows students who asked to talk with you about their feedback; mark each one <strong>Talked</strong> after class. A row that says <strong>Feedback held for you</strong> needs you to read and release it.</p>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -231,7 +238,10 @@ code{font-family:monospace;font-size:12.5px;background:#f0f0ea;border:1px solid 
       <tr><td>Rate competencies</td><td>🎓 Competency ratings: confirm the suggestion, or enter 1–5 (1 is the highest)</td></tr>
       <tr><td>Look at one student</td><td>The Course, Period and Student filters, or click their name: their assignments, competencies done, this week's parent report and their Student Context by week</td></tr>
       <tr><td>See each student's history</td><td>Student Context: one document per student, updated weekly</td></tr>
-      <tr><td>Grade</td><td>Canvas (SpeedGrader). Students submit their document's link there</td></tr>
+      <tr><td>Grade</td><td>Canvas (SpeedGrader). Students paste their turn-in code there; check the codes each week in 🎟 Turn-in codes</td></tr>
+      <tr><td>See who is waiting for a check</td><td>The waiting strip under the header: students waiting over 10 minutes, with Give a code</td></tr>
+      <tr><td>Answer a student who asked to talk</td><td>The Talk to list: talk in class, then mark it Talked</td></tr>
+      <tr><td>Release held feedback</td><td>The row that says Feedback held for you → Read and release →</td></tr>
       <tr><td>Send parent reports</td><td>✉ Parent Reports: copy a student's report and paste it into an email you send from your own account. KOS never sends it</td></tr>
       <tr><td>See another part of the year</td><td>The menu that says “Whole school year”: pick a marking period</td></tr>
     </tbody>
@@ -266,14 +276,21 @@ code{font-family:monospace;font-size:12.5px;background:#f0f0ea;border:1px solid 
     <h2 class="section-title">Words You'll See</h2>
   </div>
   <p style="color:var(--mid);margin-bottom:16px">The same list as <strong>❓ Terms</strong> on your dashboard.</p>
-  <!-- Same words and meanings as CAS_TEACHER_TERMS in scripts/00_SharedConfig.js -->
+  <!-- The same words and meanings as CAS_TEACHER_TERMS in scripts/00d_TeacherDashboardShared.js; dashboard-plain-words.test.js holds them equal -->
   <dl class="terms">
+    <div><dt>CAS</dt><dd>The Classroom Agency System: an AI system built to protect student and teacher agency. It drafts feedback, finds evidence and suggests scores and ratings; you review and decide.</dd></div>
     <div><dt>Competencies done</dt><dd>For each course, the competencies you have rated 1 to 3 (limited supervision or better) in Competency ratings, out of every competency in the course (the CompetencyRegistry tab). Only your own confirmed ratings count.</dd></div>
     <div><dt>Check</dt><dd>One AI evaluation of a submission against the assignment’s criteria (Flow 2). A student can be checked many times.</dd></div>
+    <div><dt>Feedback checker</dt><dd>The AI step that checks a submission and writes its feedback (Flow 2 in Studio). Its light on the waiting strip turns red when it has work and hasn’t answered for a while.</dd></div>
+    <div><dt>Turn-in checker</dt><dd>The AI step that reads a student’s answer about their feedback and decides on a turn-in code (Flow 6 in Studio).</dd></div>
     <div><dt>Passed / Not passing yet</dt><dd>Whether the latest check met the assignment’s criteria. “Passed before” means an earlier check passed and the latest needs revision.</dd></div>
     <div><dt>Waiting to be checked</dt><dd>Submitted and in line for its check.</dd></div>
     <div><dt>Being checked now</dt><dd>The check is running.</dd></div>
     <div><dt>Couldn’t be checked</dt><dd>The check failed or timed out, not the student’s work. The timeout email says what to do.</dd></div>
+    <div><dt>Waiting strip</dt><dd>The line under the header: your students who have waited more than 10 minutes for a check or a turn-in answer, longest first, each with Give a code, and a light for each checker. It checks every minute by itself while the page is open.</dd></div>
+    <div><dt>Feedback held for you</dt><dd>The feedback checker is grading the same work differently on re-checks, so new feedback waits for you instead of reaching the student. Read and release → shows it as it came back; Release to the student posts it within a few minutes. Nothing is released without you.</dd></div>
+    <div><dt>Paused on purpose</dt><dd>An AI checker your admin has switched off for now. Nothing new goes to it and nothing waiting fails or times out; the work goes once it is switched back on. Students see a line that says it is paused and what happens instead.</dd></div>
+    <div><dt>Talk to</dt><dd>Students who asked to talk with you about their feedback after it said Revise twice on the same work: a sign-up for a conversation in class, not a message, one at a time and 3 per marking period. Open document ↗ opens their work; after you talk, mark it Talked with how it came out.</dd></div>
     <div><dt>AI’s suggested score</dt><dd>On a passing check, the AI suggests 2 (Adequate), 3 (Solid) or 4 (Exceptional). Higher is better. It never suggests 1 or 5.</dd></div>
     <div><dt>Competency rating (SCR)</dt><dd>The Virginia CTE Student Competency Record, 1 to 5, where 1 is the highest: 1 Can teach others, 2 Without supervision, 3 Limited supervision, 4 With supervision, 5 Cannot perform. The AI suggests 2 to 4 once there are 3 pieces of evidence; 1 and 5 are yours alone.</dd></div>
     <div><dt>Competency tiers</dt><dd>Each assignment’s competencies are primary (must be shown to pass), secondary or tertiary (credited when shown).</dd></div>
@@ -282,11 +299,12 @@ code{font-family:monospace;font-size:12.5px;background:#f0f0ea;border:1px solid 
     <div><dt>Student Context</dt><dd>One document per student that gathers their lessons, checks and warm-ups, updated weekly.</dd></div>
     <div><dt>More ▾</dt><dd>The header’s menu of the tools used less often: ✉ Parent Reports, 🎓 Competency ratings, 📅 Lessons, ⚙ Settings, 👁 View as a student and ❓ Terms. Student Context, 🎟 Turn-in codes, ↻ Refresh and the year menu stay in the header.</dd></div>
     <div><dt>Current lesson</dt><dd>The lesson whose start date in 📅 Lessons is the latest on or before today, per course.</dd></div>
-    <div><dt>Rollout</dt><dd>The nightly job that makes and shares each lesson’s student documents from its start date (2 days ahead).</dd></div>
+    <div><dt>Rollout</dt><dd>The nightly job that makes and shares each lesson’s student documents from its start date (2 days ahead). As a trial run (its ⚙ Settings switch off) it only reports what it would do and changes nothing.</dd></div>
     <div><dt>Feedback as a comment</dt><dd>Where a student’s feedback goes: a comment on the document, or written into it. Set per course in ⚙ Settings.</dd></div>
     <div><dt>⚙ Settings</dt><dd>Turns each feature on or off per course (feedback as a comment, warm-ups on the Student Dashboard, the nightly lesson rollout, the reflection on Submit, the warm-up style lock, parent reports ready on Fridays) and sets the marking period end dates. Changes wait for Save changes, closing with unsaved changes asks first, and each saved change is kept in the SettingsLog tab.</dd></div>
     <div><dt>3-Odd / 3-Even</dt><dd>The two halves of period 3, which meet on alternate (odd or even) calendar dates.</dd></div>
     <div><dt>Marking period</dt><dd>A term code like 2627_MP1 is marking period 1 of 2026–27.</dd></div>
+    <div><dt>Turn-in code</dt><dd>The code a student pastes into the Canvas assignment for completion credit. The Student Dashboard gives it once they answer one question about their feedback and the check says the answer addresses it. In 🎟 Turn-in codes you can give one yourself (with a reason), open an assignment after its marking period, and check the codes in a Canvas submissions download.</dd></div>
   </dl>
 </div>
 

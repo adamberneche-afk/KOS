@@ -390,3 +390,19 @@ test('the lesson-draft states name no repo step (dashboard audit #10)', () => {
   assert.match(block, /ACCEPTED: "Accepted\. It goes live after the next update\."/);
   assert.doesNotMatch(block, /Claude session|\bPR\b|merged and pushed/);
 });
+
+// The teacher guides' "Words You'll See" say they are the dashboard's ❓ Terms
+// list; they had drifted (five terms missing, one meaning out of date). Each
+// guide's list is the Terms list, in order, word for word.
+test('both teacher guides list the same words and meanings as the Terms panel', () => {
+  const { exported } = pages();
+  const unhtml = (x) => x.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+  for (const doc of ['TEACHER_REFERENCE_GUIDE.html', '12_TeacherQuickStartGuide.html']) {
+    const html = require('fs').readFileSync(path.join(__dirname, '..', '..', 'cas-ccps', 'docs', doc), 'utf8');
+    const start = html.indexOf('<dl class="terms">');
+    const dl = html.slice(start, html.indexOf('</dl>', start));
+    const listed = [...dl.matchAll(/<dt>([\s\S]*?)<\/dt><dd>([\s\S]*?)<\/dd>/g)].map((m) => [unhtml(m[1]), unhtml(m[2])]);
+    assert.deepEqual(listed, exported.CAS_TEACHER_TERMS.map((t) => [t[0], t[1]]), doc);
+  }
+});
+

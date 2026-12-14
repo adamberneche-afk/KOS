@@ -3944,3 +3944,27 @@ Full Pipeline is kept. It was rewritten rather than archived because it is
 one of the user-guide notebook's four sources. The old sections are in git
 history. Not done here: the teacher reference guide and quick start don't
 yet mention the waiting strip, talk requests or held feedback.
+
+## The teacher guides catch up (2026-12-14)
+
+The follow-up to the UX audit's #15, asked by the operator. The teacher
+reference guide and quick start didn't mention the waiting strip, the talk
+list, held feedback or the pause switches, though teachers see all four.
+They do now:
+- the reference guide has a paragraph each in Your Dashboard, a "Feedback
+  held for you" badge in Understanding Status, and three new rows in When
+  Students Have Problems;
+- the quick start has a fourth morning-check step and three Quick Reference
+  rows.
+
+Both still told teachers that students turn in by pasting the document's
+link, and the reference guide that the dashboard "doesn't update by
+itself". Those are corrected to the turn-in code and to the two panels that
+refresh themselves.
+
+The guides' "Words You'll See" said they were the same list as the
+dashboard's ❓ Terms. They had drifted: five terms were missing and one
+meaning was out of date. Four terms are added to the Terms list (`00d`):
+Waiting strip, Feedback held for you, Paused on purpose, and Talk to. Both
+guides now carry that list word for word, and `dashboard-plain-words.test.js`
+fails when they differ.

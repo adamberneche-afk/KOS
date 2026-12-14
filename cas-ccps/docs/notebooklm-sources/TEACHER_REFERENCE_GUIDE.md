@@ -17,10 +17,10 @@ Work from the Teacher Dashboard. You rarely need anything else.
 | Teacher Dashboard | Your students' progress, lessons, feedback setting and competency ratings | The link your admin gave you, or ⚙️ Assignment System → 📊 Open My Dashboard in your Teacher Manual |
 | Student Dashboard | Where students press Submit for Feedback, answer warm-ups and see where each assignment stands | The “Your dashboard” link in every student document's page header, and in each Canvas assignment |
 | Student documents | One Google Doc per student per lesson, where the student writes | “Open document ↗” on the student's row |
-| Canvas assignment | Where students turn in (their document's link) and where you grade | Your Canvas course |
+| Canvas assignment | Where students paste their turn-in code (or their document's link, where the assignment's instructions say so) and where you grade | Your Canvas course |
 | Teacher Manual | The ⚙️ Assignment System menu and your setup details | Your Google Drive |
 
-> **Don't edit the system's spreadsheets by hand** (the Central Ledger, the Teacher Matrix). The dashboard changes what you need. The one exception is a step a timeout email asks for.
+> **Don't edit the system's spreadsheets by hand** (the Central Ledger, the Teacher Matrix). The dashboard changes what you need. The exceptions are a step a timeout email asks for, and changing held feedback's wording in the cell its panel names.
 
 📁
 
@@ -42,7 +42,7 @@ Open a student's document from their row. Each document is shared with that stud
 
 ## Your Dashboard
 
-Open it, read the summary cards, act on Needs attention. Press **↻ Refresh** to see the latest: it doesn't update by itself.
+Open it, read the summary cards, act on Needs attention. Press **↻ Refresh** to see the latest. Only the waiting strip and the Talk to list update by themselves.
 
 **Course, Period, Student (the filters).** Above the lesson picker. Pick a course, then a period, then a student; each list shows only what the one before it allows, and changing a course or period starts the narrower ones over. The lesson picker, the summary cards, the list and the warm-up readiness numbers all follow the filters. **Clear filters** shows everyone. They start over each time you open the dashboard.
 
@@ -59,6 +59,12 @@ Open it, read the summary cards, act on Needs attention. Press **↻ Refresh** t
 **Each student's row.** Name; block, period and course; “N checks · last <date>” or “No checks yet”, with “· submitted <time>” once they've submitted; “First passed <date>”; the AI's suggested score from the last check (“3 — Solid (2–4, higher is better)”); **Open document ↗**; and badges on the right. Rows are grouped by lesson. In each lesson, rows that need you (Couldn’t be checked ⚠, or Waiting for your review) come first, then the rest by period and name, which follows SpeedGrader. A Couldn’t be checked ⚠ row also says why and what to do next.
 
 **Warm-up readiness strip** (under the header, when warm-ups are on). The pacing guide unit, then “x of N students have had work checked”, “y answered a warm-up”, “building a personalized learning profile” and “ready for fully personalized feedback”. Click a number to show those students.
+
+**Waiting strip** (under the header). Who is waiting longest for something only the system or you can give. A light for each checker, the **Feedback checker** and the **Turn-in checker**, says how much work it has; it turns red only when the oldest work and the silence are both 10 minutes old, and then the flow needs looking at in Studio (tell your admin). A checker your admin has switched off shows as **Paused on purpose**. Under the lights: “No one waiting for a check”, or how many of your students have waited more than 10 minutes, with **Show** to list them, longest first, each with what they wait for (feedback, a turn-in answer, or a check that stopped) and **Give a code**, which opens 🎟 Turn-in codes on that student and assignment for you to add a reason. It checks every minute while the page is open and says when it last checked, or that it couldn't.
+
+**Talk to** (above the list, only when someone asked). A student whose work came back Revise twice can ask to talk with you about that feedback. It is a sign-up for a conversation in class, not a message: they pick a reason (“I don't understand it”, “I think it's wrong” or “Something else”) and type nothing. One request at a time, 3 per marking period. Each student shows their period, the assignment, the attempt, their reason, when they asked and how many requests they've used, with **Open document ↗** to read the work first. After you talk, pick how it came out (**The feedback stands**, **The feedback was wrong** or **Reteach**), tick **Concern** if you want to follow up, and press **Talked**; their card then says you talked. Nothing changes a score, a rating or the feedback: change those where you always do. The list checks for new requests every 5 minutes and on ↻ Refresh.
+
+**Feedback held for you.** When the feedback checker grades the same work differently on re-checks, new feedback waits for you instead of reaching the student. See Understanding Status.
 
 ### Header buttons
 
@@ -103,6 +109,8 @@ A second badge shows while a check is on its way, or when it failed:
 - **Waiting to be checked**: Submitted and in line for its check. The student's card says “Waiting for feedback…”.
 
 - **Being checked now**: The check is running. The student sees the same words.
+
+- **Feedback held for you**: The check came back, but the feedback checker has been grading the same work differently on re-checks, so the feedback waits for you. The student's card says “your teacher may be reviewing this feedback”. Press **Read and release →** to read it as it came back, then **Release to the student**: it reaches their document within a few minutes. To change the wording first, edit the cell the panel names in the Central Ledger (the one time you edit that sheet). The system never releases it on its own. If the student has submitted again since, releasing clears it and the newer work gets its own feedback. These rows come first in their lesson.
 
 - **Couldn't be checked ⚠**: The check failed or timed out. This isn't the student's work. A check still running after 12 minutes is stopped and lands here (the student’s card then says “Check stopped ⚠”, with a Try again button that puts it back in line). These rows are counted under Needs attention. See When Students Have Problems.
 
@@ -224,13 +232,16 @@ Students are matched by their SIS ID, never by the name in a file name. The repo
 | “I don't see the 📊 menu in my document” | Expected: that menu doesn't run for student accounts | Send them to their dashboard to press **Submit for Feedback** |
 | “I deleted part of my document” | They changed the assignment, the grey line or the bottom line | File → Version history → See version history to restore. If the grey line or the CONFIG_ID line is gone for good, contact your admin |
 | “My Info is wrong” | Their name, class, period or teacher is wrong on file | They can press ✉ Request a correction in My Info, which opens an email to you. Ask your admin to fix it |
-| “How do I turn it in?” | They turn in on Canvas | Copy the document's link, open the Canvas assignment, Start Assignment → Website URL, paste, Submit Assignment |
+| “How do I turn it in?” | They turn in on Canvas, with a turn-in code | Once feedback is ready, their card asks one question about it. When the answer is checked, the card shows a code to copy and paste into the Canvas assignment's text entry. Where the Canvas instructions ask for the document's link instead, they paste that. See Turn-in Codes |
+| “My card says my teacher may be reviewing this feedback” | The feedback is held for you | Find the row that says **Feedback held for you** and press **Read and release →**. See Understanding Status |
+| “It says AI feedback is paused” (or turn-in checks or warm-up scoring are paused) | Your admin switched that checker off for now. The waiting strip says **Paused on purpose** | Nothing is lost: their work waits and goes once it is switched back on. Look at their work yourself if they need it now; for a turn-in answer, you can **Give a code** |
+| “I asked to talk with you” | They're on your **Talk to** list | Talk in class, then mark it **Talked** with how it came out. See Your Dashboard |
 
 🎓
 
 ## Grading and Competency Ratings
 
-**Grade in Canvas.** Each Canvas assignment asks for the student's document link (Website URL). The system doesn't send grades to Canvas. The AI's suggested score on a passing check, 2 (Adequate), 3 (Solid) or 4 (Exceptional), is a reference only. Higher is better.
+**Grade in Canvas.** Each Canvas assignment takes the student's turn-in code for completion credit (see Turn-in Codes), or their document's link where its instructions say so. The system doesn't send grades to Canvas. The AI's suggested score on a passing check, 2 (Adequate), 3 (Solid) or 4 (Exceptional), is a reference only. Higher is better.
 
 **Rate competencies in 🎓 Competency ratings.** Each item shows the student, the competency, “Evidence so far: n met, n not met, n partially met”, and the AI-suggested rating. Press **Confirm** to accept it, or type 1–5 under “Or enter 1–5” and press **Submit**. The list shows items with a suggestion. Items with too little evidence are counted under it (“N more have too little evidence for a suggestion yet”); **Show them** lists them, and you can still enter a rating.
 
@@ -286,23 +297,32 @@ Use the year menu in the header. It starts on **Whole school year**. Pick a mark
 
 The same list as **❓ Terms** on your dashboard.
 
+- **CAS**: The Classroom Agency System: an AI system built to protect student and teacher agency. It drafts feedback, finds evidence and suggests scores and ratings; you review and decide.
 - **Competencies done**: For each course, the competencies you have rated 1 to 3 (limited supervision or better) in Competency ratings, out of every competency in the course (the CompetencyRegistry tab). Only your own confirmed ratings count.
 - **Check**: One AI evaluation of a submission against the assignment’s criteria (Flow 2). A student can be checked many times.
+- **Feedback checker**: The AI step that checks a submission and writes its feedback (Flow 2 in Studio). Its light on the waiting strip turns red when it has work and hasn’t answered for a while.
+- **Turn-in checker**: The AI step that reads a student’s answer about their feedback and decides on a turn-in code (Flow 6 in Studio).
 - **Passed / Not passing yet**: Whether the latest check met the assignment’s criteria. “Passed before” means an earlier check passed and the latest needs revision.
 - **Waiting to be checked**: Submitted and in line for its check.
 - **Being checked now**: The check is running.
 - **Couldn’t be checked**: The check failed or timed out, not the student’s work. The timeout email says what to do.
+- **Waiting strip**: The line under the header: your students who have waited more than 10 minutes for a check or a turn-in answer, longest first, each with Give a code, and a light for each checker. It checks every minute by itself while the page is open.
+- **Feedback held for you**: The feedback checker is grading the same work differently on re-checks, so new feedback waits for you instead of reaching the student. Read and release → shows it as it came back; Release to the student posts it within a few minutes. Nothing is released without you.
+- **Paused on purpose**: An AI checker your admin has switched off for now. Nothing new goes to it and nothing waiting fails or times out; the work goes once it is switched back on. Students see a line that says it is paused and what happens instead.
+- **Talk to**: Students who asked to talk with you about their feedback after it said Revise twice on the same work: a sign-up for a conversation in class, not a message, one at a time and 3 per marking period. Open document ↗ opens their work; after you talk, mark it Talked with how it came out.
 - **AI’s suggested score**: On a passing check, the AI suggests 2 (Adequate), 3 (Solid) or 4 (Exceptional). Higher is better. It never suggests 1 or 5.
 - **Competency rating (SCR)**: The Virginia CTE Student Competency Record, 1 to 5, where 1 is the highest: 1 Can teach others, 2 Without supervision, 3 Limited supervision, 4 With supervision, 5 Cannot perform. The AI suggests 2 to 4 once there are 3 pieces of evidence; 1 and 5 are yours alone.
 - **Competency tiers**: Each assignment’s competencies are primary (must be shown to pass), secondary or tertiary (credited when shown).
 - **Warm-up readiness**: How much the system knows about each student, from checks and warm-up answers. Click a number to see those students.
 - **Personalized learning profile**: The system’s growing guess of what kind of warm-up works for a student; “ready for fully personalized feedback” means it’s confident.
 - **Student Context**: One document per student that gathers their lessons, checks and warm-ups, updated weekly.
+- **More ▾**: The header’s menu of the tools used less often: ✉ Parent Reports, 🎓 Competency ratings, 📅 Lessons, ⚙ Settings, 👁 View as a student and ❓ Terms. Student Context, 🎟 Turn-in codes, ↻ Refresh and the year menu stay in the header.
 - **Current lesson**: The lesson whose start date in 📅 Lessons is the latest on or before today, per course.
-- **Rollout**: The nightly job that makes and shares each lesson’s student documents from its start date (2 days ahead).
+- **Rollout**: The nightly job that makes and shares each lesson’s student documents from its start date (2 days ahead). As a trial run (its ⚙ Settings switch off) it only reports what it would do and changes nothing.
 - **Feedback as a comment**: Where a student’s feedback goes: a comment on the document, or written into it. Set per course in ⚙ Settings.
 - **⚙ Settings**: Turns each feature on or off per course (feedback as a comment, warm-ups on the Student Dashboard, the nightly lesson rollout, the reflection on Submit, the warm-up style lock, parent reports ready on Fridays) and sets the marking period end dates. Changes wait for Save changes, closing with unsaved changes asks first, and each saved change is kept in the SettingsLog tab.
 - **3-Odd / 3-Even**: The two halves of period 3, which meet on alternate (odd or even) calendar dates.
 - **Marking period**: A term code like 2627_MP1 is marking period 1 of 2026–27.
+- **Turn-in code**: The code a student pastes into the Canvas assignment for completion credit. The Student Dashboard gives it once they answer one question about their feedback and the check says the answer addresses it. In 🎟 Turn-in codes you can give one yourself (with a reason), open an assignment after its marking period, and check the codes in a Canvas submissions download.
 
 Assignment System — Teacher Reference Guide · Contact your system admin for anything not covered here.
