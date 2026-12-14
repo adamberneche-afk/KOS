@@ -308,3 +308,29 @@ test('Space on View as a student follows the link (an <a> does not on its own)',
   assert.ok(r.prevented);
   assert.equal(p.els['demo-student-btn'].clicks, 1);
 });
+
+// Dashboard UX audit #5: a Refresh that fails while a cached copy is on
+// screen says so in the footer; it used to keep the old "Last refreshed".
+test('a failed Refresh over a cached copy says so in the footer, with when that copy loaded', () => {
+  const p = fakePage();
+  for (const id of ['footer', 'student-context-view']) p.els[id] = { id, style: {}, textContent: '' };
+  p.els['term-filter'].value = '2627_MP2';
+  const calls = [];
+  const run = (h) => new Proxy({}, { get: (_, n) => n === 'withSuccessHandler' ? (f) => run(Object.assign({}, h, { ok: f }))
+    : n === 'withFailureHandler' ? (f) => run(Object.assign({}, h, { fail: f })) : (...args) => calls.push(Object.assign({ name: n, args }, h)) });
+  p.ctx.google = { script: { get run() { return run({}); } } };
+  vm.runInContext('render = function (d) { document.getElementById("footer").textContent = "Last refreshed: " + d.generatedAt; };' +
+    '_dashCache["2627_MP2"] = { generatedAt: "Dec 14, 2026 9:00 AM", activeTerm: "2627_MP2" };', p.ctx);
+  p.ctx.loadData();
+  calls.at(-1).fail(new Error('network'));
+  assert.equal(p.els.footer.textContent, "Couldn't refresh. Showing what loaded at Dec 14, 2026 9:00 AM. Press ↻ Refresh to try again.");
+  assert.equal(p.els['refresh-btn'].disabled, false);
+  p.ctx.loadData();
+  calls.at(-1).ok({ error: 'Not authorized.' });
+  assert.match(p.els.footer.textContent, /^Couldn't refresh: Not authorized\. Showing what loaded at Dec 14/);
+  p.ctx.loadData();
+  calls.at(-1).ok({ generatedAt: 'Dec 14, 2026 9:05 AM', activeTerm: '2627_MP2', students: [] });
+  return new Promise((r) => setTimeout(r, 450)).then(() => {
+    assert.equal(p.els.footer.textContent, 'Last refreshed: Dec 14, 2026 9:05 AM', 'the next good load puts it back');
+  });
+});
