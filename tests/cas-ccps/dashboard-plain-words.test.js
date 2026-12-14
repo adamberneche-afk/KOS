@@ -396,13 +396,14 @@ test('the lesson-draft states name no repo step (dashboard audit #10)', () => {
 // guide's list is the Terms list, in order, word for word.
 test('both teacher guides list the same words and meanings as the Terms panel', () => {
   const { exported } = pages();
-  const unhtml = (x) => x.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+  // Compared as the guides store them: the Terms words escaped, as in HTML.
+  const asHtml = (x) => x.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   for (const doc of ['TEACHER_REFERENCE_GUIDE.html', '12_TeacherQuickStartGuide.html']) {
     const html = require('fs').readFileSync(path.join(__dirname, '..', '..', 'cas-ccps', 'docs', doc), 'utf8');
     const start = html.indexOf('<dl class="terms">');
     const dl = html.slice(start, html.indexOf('</dl>', start));
-    const listed = [...dl.matchAll(/<dt>([\s\S]*?)<\/dt><dd>([\s\S]*?)<\/dd>/g)].map((m) => [unhtml(m[1]), unhtml(m[2])]);
-    assert.deepEqual(listed, exported.CAS_TEACHER_TERMS.map((t) => [t[0], t[1]]), doc);
+    const listed = [...dl.matchAll(/<dt>([\s\S]*?)<\/dt><dd>([\s\S]*?)<\/dd>/g)].map((m) => [m[1], m[2]]);
+    assert.deepEqual(listed, exported.CAS_TEACHER_TERMS.map((t) => [asHtml(t[0]), asHtml(t[1])]), doc);
   }
 });
 
