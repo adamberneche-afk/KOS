@@ -289,7 +289,7 @@ test('each student on the talk list has a button that opens their work', () => {
     q({ id: 'TR-3', name: 'Student C', workUrl: 'javascript:alert(1)', workType: 'doc' }),
     q({ id: 'TR-4', name: 'Student D', workUrl: '' })] }));
   const items = p.els['talk-list'].innerHTML.split('<li>').slice(1);
-  assert.match(items[0], /<a class="doc-link" href="https:\/\/docs\.google\.com\/document\/d\/fileA\/edit" target="_blank" rel="noopener" aria-label="Open Student A's document \(new tab\)"[^>]*>Open document ↗<\/a>/);
+  assert.match(items[0], /<a class="tk-open" href="https:\/\/docs\.google\.com\/document\/d\/fileA\/edit" target="_blank" rel="noopener" aria-label="Open Student A's document \(new tab\)"[^>]*>Open document ↗<\/a>/);
   assert.ok(items[0].indexOf('Open document') < items[0].indexOf('Lesson A'), 'beside the name, before the details');
   assert.match(items[1], /href="https:\/\/docs\.google\.com\/presentation\/d\/fileB\/edit"[^>]*>Open slides ↗<\/a>/);
   assert.doesNotMatch(items[2], /<a /, 'a link that is not Google Drive is not shown');
