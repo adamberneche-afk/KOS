@@ -124,10 +124,16 @@ function _talkRequest_(googleId, fileId, configId, reason, now) {
   }
 }
 
-// The card's client half: its script (91c_TalkRequestCard.html, plain JS for
-// the page's script block, beside 71b's) and its styles (beside 71b's).
+// The card's client half: its script (91c_TalkRequestCard.html, for the
+// page's script block, beside 71b's) and its styles (beside 71b's). The file
+// keeps its own <script> tags because HtmlService parses a template as HTML
+// and refuses bare JS that builds markup ("Malformed HTML content"); they are
+// taken off here, since the page's script block is already open.
 function talkClientJs_() {
-  return renderPageTemplate_("91c_TalkRequestCard", {});
+  const html = renderPageTemplate_("91c_TalkRequestCard", {}).trim();
+  const open = "<script>", close = "</script>";
+  if (!html.startsWith(open) || !html.endsWith(close)) throw new Error("91c must be one <script> block");
+  return html.slice(open.length, html.length - close.length) + "\n";
 }
 
 const TALK_CLIENT_CSS = `

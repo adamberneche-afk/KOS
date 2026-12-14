@@ -4015,3 +4015,15 @@ on Sunlit Parchment is 4.21:1. That pairing is the "Not checked yet" and
 `--neutral-700` (5.27:1). axe finds nothing on either dashboard. The theme
 test now checks contrast instead of pinning hex values: 900, 800 and 700
 must each reach 4.5:1 on white, on the canvas and on the lightest wash.
+
+## The Student Dashboard failed to load after the push: the talk card's script (2026-12-14)
+
+After the 12-14 push the Student Dashboard showed "Exception: Malformed
+HTML content" with the talk card's script. `91c_TalkRequestCard.html` was
+bare JavaScript, and `talkClientJs_` evaluates it as a template, which
+HtmlService parses as HTML: the card's markup strings
+(`'<div class="tk" id="' + id`) are refused. The file now keeps its script
+inside `<script>` tags, which `talkClientJs_` takes off because the page's
+script block is already open. A test now fails on any template `.html` in
+the three systems that does not start with a tag.
+

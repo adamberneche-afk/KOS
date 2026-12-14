@@ -174,8 +174,34 @@ test('another teacher\'s requests are not on the list and can\'t be marked; the 
   assert.equal(plain(exported.talkOpenSummary_(ss)).open, 1);
 });
 
+// What talkClientJs_ hands the page: the file through renderPageTemplate_
+// (here, its text as is), its own <script> tags taken off.
+function talkClientJs() {
+  const { sandbox, exported } = loadGasFiles(FILES, ['talkClientJs_']);
+  sandbox.renderPageTemplate_ = (file) => fs.readFileSync(S(file + '.html'), 'utf8');
+  return exported.talkClientJs_();
+}
+
+test('every template file is HTML at its top level, so HtmlService will parse it', () => {
+  // Bare JS that builds markup ('<div class="tk" id="' + id) is refused as
+  // "Malformed HTML content" when the template is evaluated, and the whole
+  // Student Dashboard fails to load (91c, 12-14). Script goes inside <script>.
+  const dirs = ['cas-ccps/scripts', 'kos-personal', 'leader-hub'].map((d) => path.join(__dirname, '..', '..', d));
+  for (const dir of dirs) {
+    for (const f of fs.readdirSync(dir).filter((n) => n.endsWith('.html'))) {
+      assert.match(fs.readFileSync(path.join(dir, f), 'utf8'), /^\s*</, `${f} starts with a tag`);
+    }
+  }
+});
+
+test('the card script reaches the page without its own <script> tags', () => {
+  const js = talkClientJs();
+  assert.doesNotMatch(js, /<\/?script/i, 'the page\'s script block is already open');
+  assert.match(js, /function talkCardHtml\(a\)/);
+});
+
 test('the card has no text box: a fixed reason only, and each state reads plainly', () => {
-  const js = fs.readFileSync(S('91c_TalkRequestCard.html'), 'utf8');
+  const js = talkClientJs();
   assert.doesNotMatch(js, /<textarea|type="text"/, 'nothing to type');
   const ctx = { esc: (s) => String(s), document: {} };
   vm.createContext(ctx);
