@@ -17,6 +17,8 @@
 //   smallTargets    visible buttons, links, selects and inputs smaller than
 //                   44 × 44 CSS pixels on a phone (WCAG 2.5.5's size); a
 //                   control inside running text is still counted
+//   waitStrip       whether the waiting strip drew its lights and its
+//                   "waiting over" line (the fixture has two over the limit)
 //
 // tests/cas-ccps/teacher-dashboard-layout.test.js holds these to the numbers
 // in teacher-dashboard-layout.json, so a layout change can only make them
@@ -72,9 +74,18 @@ const FIXTURES = {
       m2Enabled: true,
     };
   },
-  getWaitingStrip: () => ({ success: true, overMin: 10, silentMin: 10,
-    health: { flow2: { state: 'ok', work: 1, label: '1 being checked' }, flow6: { state: 'ok', work: 0, label: 'idle' } },
-    waiting: [] }),
+  // _tdWaitingStrip_'s shape (07): two students over the limit, one red light.
+  getWaitingStrip: () => ({ success: true, overMin: 10, silentMin: 10, waitingCount: 3, queueUnreadable: false,
+    checkedAt: 'Nov 28, 2026 9:00 AM',
+    over: [
+      { name: 'Student B Example', googleId: 'student1@example.invalid', configId: 'CFG-1', assignment: 'L12 Sponsorship Deals', period: '1', kind: 'feedback', stopped: false, minutes: 24 },
+      { name: 'Student K Example', googleId: 'student10@example.invalid', configId: 'CFG-10', assignment: 'L09 Product Pitch', period: '3', kind: 'turnIn', stopped: false, minutes: 12 },
+    ],
+    health: {
+      flow2: { state: 'red', work: 2, oldestMin: 24, lastVerdictMin: 31 },
+      flow6: { state: 'ok', work: 1, oldestMin: 12, lastVerdictMin: 4 },
+      paused: [],
+    } }),
   getFragileConcepts: () => ({ success: true, minEvidence: 3, courses: [
     { course: '8175', tooFew: 2, concepts: [
       { id: '8175-12', text: 'Explain the role of sponsorship in sports marketing', pieces: 9, met: 3, partly: 4, notMet: 2, students: 8 },
@@ -109,6 +120,8 @@ async function measure(page, name) {
       overflowPx: Math.max(0, Math.round(doc.scrollWidth - doc.clientWidth)),
       firstRowTop: row ? Math.round(row.getBoundingClientRect().top + window.scrollY) : null,
       smallTargets: small.length,
+      waitStrip: !!document.querySelector('#wait-strip:not([hidden]) .ws-light.ws-red') &&
+        /2 students waiting over 10 minutes/.test((document.getElementById('wait-strip') || {}).textContent || ''),
     };
   }, { name, min: TARGET_MIN });
 }

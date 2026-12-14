@@ -3855,3 +3855,15 @@ them and offers **Update the dates**, which asks first. Nothing re-dates
 itself (the audit's suggestion; the operator can still decide otherwise).
 `pacingWhatIf_`, which answers "what if this day were lost", stays unused:
 the panel's check is the pacing under today's calendar.
+
+## The Teacher Dashboard's render fixture draws the waiting strip (2026-12-14)
+
+The dashboard UX audit's #7. `render-teacher-dashboard.js` answered
+`getWaitingStrip` with `waiting: []`, an old shape; the page reads `over` and
+`waitingCount`, so the strip threw and was never drawn, and neither the
+layout test nor the accessibility run (8.1) ever saw it. The fixture now
+has 07's shape (two students over the limit, a red feedback light), and the
+render measures `waitStrip`, so the layout test fails if the strip stops
+drawing. The rerun found the strip's Show button under 44px on a phone; it
+joined the page's 44px list. axe, the focus walk and reflow: 0 on every page.
+The layout baseline's first student row moved down by the strip's height.
