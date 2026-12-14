@@ -3867,3 +3867,13 @@ render measures `waitStrip`, so the layout test fails if the strip stops
 drawing. The rerun found the strip's Show button under 44px on a phone; it
 joined the page's 44px list. axe, the focus walk and reflow: 0 on every page.
 The layout baseline's first student row moved down by the strip's height.
+
+## The Teacher Dashboard says when a Refresh fails (2026-12-14)
+
+The dashboard UX audit's #5. A ↻ Refresh that failed while a cached copy was
+on screen did nothing visible: the footer kept "Last refreshed" with the old
+time. It now reads "Couldn't refresh. Showing what loaded at <time>. Press ↻
+Refresh to try again.", with the server's reason when it sent one, as the
+Student Dashboard has since the 10-22 audit; the next good load puts "Last
+refreshed" back. The footer is a polite live region, so a screen reader
+hears it. Two comment blocks above `loadData` were shortened to pay for it.

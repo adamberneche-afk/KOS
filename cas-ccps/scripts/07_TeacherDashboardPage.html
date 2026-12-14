@@ -355,7 +355,7 @@ footer{text-align:center;padding:16px;font-size:12px;color:var(--text-secondary)
 <main id="main" class="main" tabindex="-1" style="display:none"></main>
 <!-- ── M4: Student Context view — shown instead of #main while active ── -->
 <div id="student-context-view" class="main" style="display:none"></div>
-<footer id="footer"></footer>
+<footer id="footer" role="status" aria-live="polite"></footer>
 
 <!-- ── M2: LESSON CONTEXT MODAL ── -->
 <div class="modal-backdrop" id="modal-backdrop" onclick="handleBackdropClick(event)">
@@ -2989,20 +2989,18 @@ function _handleScrDecisionResult(res, i) {
 let _dashCache = {};
 let _loadGen = 0;
 let _isFirstLoad = true;
-// m2Enabled is a global admin setting, not per-term data — but it rides
-// along inside each cached term's response blob. Reading it straight off
-// whichever blob happens to be rendered meant switching between two
-// already-cached terms after an admin toggled M2_ENABLED could flicker
-// the "+ New Lesson" button based on stale per-term snapshots instead of
-// the actual current setting. Tracked here, independent of the cache,
-// and updated on every real fetch (never on a cache-hit render).
+// M2_ENABLED, a whole-install setting: updated on every real fetch, never
+// from a cached term's copy, so "+ New Lesson" can't flicker between terms.
 let _m2Enabled = false;
 
-// A round-trip that happens to finish in well under this many ms would
-// otherwise flash the spinner on and off almost instantly, which reads as
-// a glitch rather than "fast." Holding it up for a floor of MIN_SPINNER_MS
-// makes quick responses feel deliberate instead of jarring.
+// The spinner stays up at least this long, so a fast answer doesn't flash it.
 const MIN_SPINNER_MS = 400;
+// A Refresh that fails while a cached copy is on screen says so in the footer
+// (the next good load puts "Last refreshed" back).
+function _refreshFailed(cached, why) {
+  document.getElementById("footer").textContent = "Couldn't refresh" + (why ? ": " + String(why).replace(/\.$/, "") : "") + ". Showing what loaded at " +
+    (cached.generatedAt || "an earlier time") + ". Press ↻ Refresh to try again.";
+}
 function _afterMinSpinnerDelay(shownAt, myGen, fn) {
   const run = function() { if (myGen === _loadGen) fn(); };
   if (!shownAt) { run(); return; }
@@ -3059,7 +3057,7 @@ function loadData() {
       // message render() shows for {students:[]}, since those look
       // identical to a teacher otherwise and mean very different things.
       if (data && data.error) {
-        if (cached) { if (refreshBtn) refreshBtn.disabled = false; return; }
+        if (cached) { if (refreshBtn) refreshBtn.disabled = false; _refreshFailed(cached, data.error); return; }
         _afterMinSpinnerDelay(shownSpinnerAt, myGen, function() {
           loading.innerHTML = '<p style="color:#b3261e;padding:24px 24px 8px;">⚠ ' + esc(data.error) + '</p>';
           loading.style.display = "block";
@@ -3081,7 +3079,7 @@ function loadData() {
     })
     .withFailureHandler(function(e) {
       if (myGen !== _loadGen) return;
-      if (cached) { if (refreshBtn) refreshBtn.disabled = false; return; } // still showing valid (if slightly stale) cached data
+      if (cached) { if (refreshBtn) refreshBtn.disabled = false; _refreshFailed(cached, ""); return; } // the cached copy stays
       _afterMinSpinnerDelay(shownSpinnerAt, myGen, function() {
         loading.innerHTML =
           '<p style="color:#b3261e;padding:24px 24px 8px;">⚠ Something went wrong loading your class data. Try refreshing.</p>' +
