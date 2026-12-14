@@ -12,7 +12,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('path');
-const { loadGasFiles, FakeDriveFolder, FakeDriveFile, fakeZipBlob } = require('../harness/gas-sandbox');
+const { loadGasFiles, FakeDriveFolder, FakeDriveFile, zipBase64 } = require('../harness/gas-sandbox');
 const projectMap = require('../../tools/gas-lint/project-map.json');
 const allow = require('../../tools/gas-lint/webapp-public-allow.json');
 
@@ -40,8 +40,8 @@ function terms() {
 }
 
 const EXPOSE = ['LEDGER', 'getTurnInPanelData', 'turnInPanelIssueForCheck', 'turnInPanelGrant', 'turnInPanelOpenAssignment',
-  'turnInPanelCloseAssignment', 'getTurnInCanvasFiles', 'getTurnInCanvasColumns', 'runTurnInCanvasCheckFromPanel',
-  'runTurnInCanvasCheck', 'grantTurnInCode', 'openTurnInForAssignment', 'closeTurnInForAssignment',
+  'turnInPanelCloseAssignment', 'getTurnInCanvasColumns', 'runTurnInCanvasCheckFromPanel',
+  'grantTurnInCode', 'openTurnInForAssignment', 'closeTurnInForAssignment',
   'tccParseFileName_', 'tccIsSubmissionEntry_', 'tccHtmlText_', 'tccFindCodes_', 'tccParseExport_', 'tccMatchRoster_',
   'tccUploadCsv_', 'tccBestColumn_', 'turnInMakeCode_', 'TCC_FILES_MAX', 'TCC_RUN_HEADERS', 'TCC_LABELS', 'buildDashboardHtml_',
   'LESSON_ORDER', 'turnInCodeValid_'];
@@ -185,19 +185,19 @@ function standardZip(env) {
     { name: 'kaykim_1006_text.html', text: page(c.kay) },
     { name: 'nobody_0000099_text.html', text: page(c.jane) },
     { name: 'roerick_' + ID.rick + '_31337_essay.docx', text: 'binary' },
-    { name: 'blank_' + ID.max + '_text.html', unreadable: true },
+    { name: 'blank_' + ID.max + '_text.html', text: '' },
     { name: '__MACOSX/._doejane_' + ID.jane + '_text.html', text: 'junk' },
   ];
 }
 
+// What the panel (74b) sends for files dropped on it: the ZIP as base64, the
+// export's text ("" when none was dropped).
 function withFiles(env, entries, csv) {
-  env.addFile('zip-1', 'submissions.zip', (f) => { f._blob = fakeZipBlob(entries); });
-  env.addFile('csv-1', '2026-11-08T1200_Grades-8177_Sports.csv', (f) => { f._content = csv === undefined ? exportCsv() : csv; });
-  env.addFile('notes-1', 'Notes.txt', (f) => { f._content = 'x'; });
+  env.drop = { zipName: 'submissions.zip', zipBase64: zipBase64(entries), exportText: csv === undefined ? exportCsv() : csv };
 }
 
 const run = (env, extra) => plain(env.exported.runTurnInCanvasCheckFromPanel(Object.assign({
-  assignmentId: L05, column: COLUMN, zipId: 'zip-1', exportId: 'csv-1' }, extra || {})));
+  assignmentId: L05, column: COLUMN }, env.drop, extra || {})));
 
 // ── File names ─────────────────────────────────────────────────────────────
 
@@ -281,17 +281,32 @@ test('audit #2: an export whose IDs lost their leading zeros is refused, panel a
   assert.equal(plain(env.exported.tccParseExport_(exportCsv().split(ID.kay).join('12345678'))).ok, true);
 });
 
-test('audit #1: a folder scan stopped by the 500-file cap says so, in the panel and the editor run', () => {
+test('no gradebook export: matched by the file name\'s student ID, a report and no upload file', () => {
   const env = load();
-  for (let i = 0; i < 500; i++) env.addFile('other-' + i, 'Context ' + i + '.txt', (f) => { f._content = 'x'; });
-  withFiles(env, standardZip(env));
-  const files = plain(env.exported.getTurnInCanvasFiles());
-  assert.equal(files.success, true);
-  assert.deepEqual(files.zips, []);
-  assert.match(files.scanNote, /^Only the first 500 files in Teacher were looked at, so a newer ZIP or export may be missing\. Move older files out of it\.$/);
-  const fewer = load();
-  withFiles(fewer, standardZip(fewer));
-  assert.equal(plain(fewer.exported.getTurnInCanvasFiles()).scanNote, '');
+  withFiles(env, standardZip(env), '');
+  const res = run(env, { column: '' });
+  assert.equal(res.success, true, res.error);
+  assert.equal(res.files, 9);
+  // Kay's file carries Canvas's own ID (1006), which only the export can match.
+  assert.deepEqual(res.counts, { VALID: 1, NO_CODE: 1, OTHER_STUDENTS_CODE: 2, WRONG_ASSIGNMENT: 1, INVALID_CODE: 1,
+    NOT_ON_ROSTER: 1, NOT_TEXT_ENTRY: 1, UNREADABLE: 1 });
+  const by = {};
+  res.rows.forEach((r) => { (by[r.outcome] = by[r.outcome] || []).push(r); });
+  assert.deepEqual(by.VALID.map((r) => r.student), ['Student One']);
+  // 0000099 is a student ID with no CAS row: matched by its ID, and Jane's code is someone else's.
+  assert.deepEqual(by.OTHER_STUDENTS_CODE.map((r) => r.student).sort(), ['Not on your CAS roster (SIS ID 0000099)', 'Student Two']);
+  assert.deepEqual(by.NOT_ON_ROSTER.map((r) => r.student), ['SIS ID 1006']);
+  assert.match(by.NOT_ON_ROSTER[0].note, /isn't a student ID .*drop the gradebook export too/);
+  assert.equal(res.column, '');
+  assert.equal(res.noFile, null, 'no export to count against');
+  assert.equal(res.uploadUrl, undefined);
+  assert.ok(!env.folder.files.some((f) => /^Turn-in upload/.test(f.name)), 'no upload file');
+  const report = env.sandbox.SpreadsheetApp._registry.get(res.reportUrl.split('/d/')[1].split('/')[0]);
+  const values = report.getSheets()[0].getDataRange().getValues();
+  assert.deepEqual(values[1].slice(0, 2), ['Canvas column', 'None: no gradebook export']);
+  assert.deepEqual(values[4].slice(0, 3), ['On the export, no file', '', 'Not counted: no gradebook export.']);
+  assert.ok(env.folder.files.some((f) => f.id === report.getId()), 'the report is in the teacher\'s folder');
+  assert.deepEqual(env.tab('TurnInCanvasRuns')[1].slice(2, 5), [L05, '', '9']);
 });
 
 test('matching: SIS User ID first, then Canvas\'s ID; no row, or rows that disagree, is no match', () => {
@@ -427,14 +442,18 @@ test('no Points Possible for the column: the panel asks for the points, then use
   assert.equal(lines[1], '"Doe, Jane",101,' + ID.jane + ',' + ID.jane + ',8177 - Block 3,2');
 });
 
-test('the run refuses a wrong assignment ID, a column the export lacks, and files the folder doesn\'t offer', () => {
+test('the run refuses a wrong assignment ID, a column the export lacks, a missing or broken ZIP, and files too big', () => {
   const env = load();
   withFiles(env, standardZip(env));
   assert.match(run(env, { assignmentId: 'L05' }).error, /CAS assignment/);
   assert.match(run(env, { column: 'Nope (1)' }).error, /column/);
-  assert.match(run(env, { zipId: 'csv-1' }).error, /ZIP/);
-  assert.match(run(env, { exportId: 'notes-1' }).error, /export/);
-  assert.match(run(env, { zipId: 'somewhere-else' }).error, /ZIP/);
+  assert.match(run(env, { zipBase64: '' }).error, /^Drop the submissions ZIP first\.$/);
+  assert.match(run(env, { zipName: 'grades.csv' }).error, /^Drop the submissions ZIP first\.$/);
+  assert.match(run(env, { zipBase64: Buffer.from('not a zip').toString('base64') }).error, /^Couldn't open that ZIP/);
+  assert.match(run(env, { exportText: 'Name,Score\nA,1\n' }).error, /isn't a Canvas gradebook export/);
+  assert.match(run(env, { zipBase64: 'A'.repeat(Math.ceil(20 * 1024 * 1024 * 4 / 3) + 8) }).error, /too big for one check/);
+  assert.match(run(env, { exportText: 'x'.repeat(5 * 1024 * 1024 + 1) }).error, /too big to be a gradebook export/);
+  assert.equal(env.tab('TurnInCanvasRuns'), null, 'nothing logged');
 });
 
 test('a ZIP over the cap is read up to the cap and says so', () => {
@@ -449,27 +468,14 @@ test('a ZIP over the cap is read up to the cap and says so', () => {
   assert.equal(env.tab('TurnInCanvasRuns')[1][13], 'YES');
 });
 
-test('the panel lists the newest ZIPs and exports, and preselects the gradebook column', () => {
+test('the panel reads a dropped export\'s columns and preselects the gradebook column', () => {
   const env = load();
-  withFiles(env, standardZip(env));
-  const files = plain(env.exported.getTurnInCanvasFiles());
-  assert.equal(files.success, true);
-  assert.deepEqual(files.zips.map((f) => f.id), ['zip-1']);
-  assert.deepEqual(files.exports.map((f) => f.id), ['csv-1']);
-  assert.ok(files.assignments.some((a) => a.id === L05 && a.name === 'Lesson 5: Market Research'));
-  const cols = plain(env.exported.getTurnInCanvasColumns('csv-1', L05));
+  assert.ok(plain(env.exported.getTurnInPanelData()).assignments.some((a) => a.id === L05 && a.name === 'Lesson 5: Market Research'),
+    'the panel\'s assignments come with its data');
+  const cols = plain(env.exported.getTurnInCanvasColumns(exportCsv(), L05));
   assert.equal(cols.preselect, COLUMN);
   assert.equal(cols.hasPointsRow, true);
-});
-
-test('from the editor: the newest files, the assignment from TURN_IN_CANVAS_ASSIGNMENT', () => {
-  const env = load();
-  withFiles(env, standardZip(env));
-  env.props.setProperty('TURN_IN_CANVAS_ASSIGNMENT', L05);
-  const res = plain(env.exported.runTurnInCanvasCheck());
-  assert.equal(res.success, true, res.error);
-  assert.equal(res.column, COLUMN, 'the best-matching column');
-  assert.equal(res.counts.VALID, 2);
+  assert.match(plain(env.exported.getTurnInCanvasColumns('Name\nA\n', L05)).error, /isn't a Canvas gradebook export/);
 });
 
 // ── The panel: queue, grant, overrides ─────────────────────────────────────
@@ -560,22 +566,20 @@ test('every panel function refuses anyone but the teacher, and none is on the pu
     () => env.exported.turnInPanelGrant(acct('jane'), 'W-JANE-5', 'Let me in.'),
     () => env.exported.turnInPanelOpenAssignment(L05, 'Let me in.'),
     () => env.exported.turnInPanelCloseAssignment(L05, 'Let me in.'),
-    () => env.exported.getTurnInCanvasFiles(),
-    () => env.exported.getTurnInCanvasColumns('csv-1', L05),
-    () => env.exported.runTurnInCanvasCheckFromPanel({ assignmentId: L05, column: COLUMN, zipId: 'zip-1', exportId: 'csv-1' }),
+    () => env.exported.getTurnInCanvasColumns(exportCsv(), L05),
+    () => env.exported.runTurnInCanvasCheckFromPanel(Object.assign({ assignmentId: L05, column: COLUMN }, env.drop)),
   ];
   calls.forEach((call) => assert.deepEqual(plain(call()), { success: false, error: 'Not authorized.' }));
   assert.equal(env.tab('TurnInCodes').length, 4);
   assert.equal(env.ss.getSheetByName('TurnInOverrides'), null);
   assert.equal(env.ss.getSheetByName('TurnInCanvasRuns'), null);
   // The editor functions: the script's owner only.
-  assert.throws(() => env.exported.runTurnInCanvasCheck(), /Not authorized/);
   assert.throws(() => env.exported.grantTurnInCode(acct('jane'), 'W-JANE-5', 'Let me in.'), /Not authorized/);
   assert.throws(() => env.exported.openTurnInForAssignment(L05, 'Let me in.'), /Not authorized/);
   const listed = Object.keys(allow['cas-ccps:teacher-dashboard'] || {});
   for (const name of ['getTurnInPanelData', 'turnInPanelIssueForCheck', 'turnInPanelGrant', 'turnInPanelOpenAssignment',
-    'turnInPanelCloseAssignment', 'getTurnInCanvasFiles', 'getTurnInCanvasColumns', 'runTurnInCanvasCheckFromPanel',
-    'runTurnInCanvasCheck', 'getMyTurnInState', 'submitTurnInAnswer']) {
+    'turnInPanelCloseAssignment', 'getTurnInCanvasColumns', 'runTurnInCanvasCheckFromPanel',
+    'getMyTurnInState', 'submitTurnInAnswer']) {
     assert.ok(!listed.includes(name), name);
   }
   // The student functions aren't in the Teacher Dashboard project at all.
@@ -591,10 +595,12 @@ test('the dashboard has the Turn-in codes button and panel, and the panel calls 
   assert.match(html, /id="turnin-modal-backdrop"[\s\S]*role="dialog" aria-modal="true" aria-labelledby="turnin-modal-title"/);
   assert.match(html, /<div id="tic-live" class="tic-sr" role="status" aria-live="polite">/);
   const start = html.indexOf('// ── Turn-in codes (73_TurnInTeacherPanel.js');
-  const block = html.slice(start, html.indexOf('function openParentReportModal()'));
-  assert.ok(start > 0);
+  const canvas = html.indexOf('<!-- Check Canvas (74_TurnInCanvasCheck.js)');
+  const block = html.slice(start, html.indexOf('function openParentReportModal()')) +
+    html.slice(canvas, html.indexOf('</script>', canvas));
+  assert.ok(start > 0 && canvas > 0, 'the panel, and its Check Canvas tab (74b)');
   const called = [...new Set([...block.matchAll(/\.(getTurnIn\w+|turnInPanel\w+|runTurnIn\w+)\(/g)].map((m) => m[1]))].sort();
-  assert.deepEqual(called, ['getTurnInCanvasColumns', 'getTurnInCanvasFiles', 'getTurnInPanelData', 'runTurnInCanvasCheckFromPanel',
+  assert.deepEqual(called, ['getTurnInCanvasColumns', 'getTurnInPanelData', 'runTurnInCanvasCheckFromPanel',
     'turnInPanelCloseAssignment', 'turnInPanelGrant', 'turnInPanelIssueForCheck', 'turnInPanelOpenAssignment']);
   assert.ok(!/issue all|Issue all/.test(block), 'no bulk issue');
   assert.match(block, /delete the ZIP/);

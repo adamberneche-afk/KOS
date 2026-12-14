@@ -2501,7 +2501,7 @@ function buildDashboardHtml_(cfg) {
     CLIENT_WORDS_JS: CLIENT_WORDS_JS,
     warmUpPointsPanel: warmUpPointsPanelHtml_(),
     fragileCard: fragileCardHtml_(),
-    doneForYouLine: doneForYouLineHtml_() + talkListPanelHtml_() + heldFeedbackPanelHtml_() + renderPageTemplate_("07b_WaitStripPanel", {}), // 82, 91e, 39j, 07b
+    doneForYouLine: doneForYouLineHtml_() + talkListPanelHtml_() + heldFeedbackPanelHtml_() + renderPageTemplate_("07b_WaitStripPanel", {}) + canvasCheckPanelHtml_(), // 82, 91e, 39j, 07b, 74b
     lastWeekReportCard: lastWeekReportCardHtml_(),
     familyContactPanel: feedbackHistoryPanelHtml_() + familyContactPanelHtml_() + homeLanguagePanelHtml_(), // 90b, 83b, 85b
     classMapPanel: classMapPanelHtml_(),

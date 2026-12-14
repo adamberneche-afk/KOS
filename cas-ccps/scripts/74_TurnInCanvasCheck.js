@@ -1,18 +1,19 @@
 // =============================================================================
 // FILE: 74_TurnInCanvasCheck.js
 // BOUND TO: Teacher Dashboard (standalone web app, cas-ccps:teacher-dashboard)
-// TRIGGERS: none. From the Teacher Dashboard's Turn-in codes panel (07, 73),
-//           or runTurnInCanvasCheck() from the editor.
+// TRIGGERS: none. From the Teacher Dashboard's Turn-in codes panel (07, 73,
+//           74b).
 //
 // PURPOSE: the turn-in code, stage 3: the Canvas check
 // (meta/TURN_IN_CODE_PLAN_2026-11.md, D17; the Canvas facts are T3, verified
 // by the operator 2026-11-08). The teacher downloads an assignment's
-// submissions ZIP and a fresh gradebook export from Canvas and drops both in
-// the Drive folder 52's roster import reads exports from (TEACHER_FOLDER_ID,
-// else the teacher's own Drive). This reads every text entry in the ZIP,
-// finds the turn-in code in it, and checks the code belongs to that student
-// and that assignment. Out: a report, and a CSV for Canvas's gradebook
-// Upload page that gives full points for valid codes only.
+// submissions ZIP from Canvas and drops it on the panel (74b); the page reads
+// it and sends it here, and it is never saved in Drive. This reads every text
+// entry in the ZIP, finds the turn-in code in it, and checks the code against
+// the codes CAS issued (TurnInCodes): that it belongs to that student and that
+// assignment. Out: a report. With a fresh gradebook export dropped beside it
+// (optional), also a CSV for Canvas's gradebook Upload page that gives full
+// points for valid codes only.
 //
 // THE ZIP. One file per submission. A text entry is
 // "<sortable name>_[LATE_]<SIS ID>_text.html" (tccParseFileName_): the SIS ID
@@ -37,11 +38,14 @@
 // with the assignment's ID: the code is looked up in TurnInCodes, and the
 // assignment it was issued for decides VALID or WRONG_ASSIGNMENT.
 //
-// THE MATCH, by ID only (tccMatchRoster_): the file's SIS ID is looked up in
-// the export's "SIS User ID" column, then in Canvas's "ID" column if no row
-// has it there. The matching rows' "SIS Login ID" must be one value: that is
-// the student's account, built as 52 enrols students (00's
-// canvasLoginAccount_). No row, rows that disagree, or a row with no login:
+// THE MATCH, by ID only (tccMatchId_). Without an export, the file's ID must
+// be a student ID itself (00's studentIdRegex_), and the account is built
+// from it as 52 enrols students (00's canvasLoginAccount_); any other ID (it
+// may be Canvas's own) is NOT_ON_ROSTER, and the note says the export would
+// match it. With an export (tccMatchRoster_), the ID is looked up in its
+// "SIS User ID" column, then in Canvas's "ID" column if no row has it there,
+// and the matching rows' "SIS Login ID" must be one value: that is the
+// account. No row, rows that disagree, or a row with no login:
 // NOT_ON_ROSTER, never a guess. Then the code's TurnInCodes row (71):
 //   VALID               the code is this account's, for the chosen assignment
 //                       (its ConfigID, or a part of it: CAS-8177-L05-P2
@@ -51,11 +55,11 @@
 //   INVALID_CODE        something code-shaped whose check character fails,
 //                       or a well-formed code TurnInCodes doesn't hold
 //   NO_CODE             nothing code-shaped in the text
-//   NOT_ON_ROSTER       above
+//   NOT_ON_ROSTER       above: no student matched
 //   NOT_TEXT_ENTRY      a file upload, URL or other non-text submission
 //   UNREADABLE          a file that couldn't be read as text, or is empty
 //
-// THE UPLOAD FILE (tccUploadCsv_): the export's identity columns exactly as
+// THE UPLOAD FILE (tccUploadCsv_), only with an export: the export's identity columns exactly as
 // the export has them (Student, ID, SIS User ID, SIS Login ID, Section, in
 // its order) and ONE assignment column, the chosen gradebook column's header
 // verbatim. The export's "Points Possible" row is copied with the points.
@@ -67,21 +71,22 @@
 //
 // WHAT IS KEPT. The report (a Google Sheet: counts, then each submission's
 // student as the Teacher Dashboard shows them, from the Ledger, never the
-// file name) and the upload CSV are saved in the teacher's folder (or beside
-// the export when TEACHER_FOLDER_ID isn't set). The Ledger gets one
-// TurnInCanvasRuns row per run: who, when, which assignment and column, the
-// counts. Nothing from the ZIP: no text, no names, no file names. The ZIP and
-// the export stay where the teacher put them; the panel asks the teacher to
-// delete the ZIP when done, from Drive and from the computer's Downloads
-// folder (it holds students' work and names).
+// file name) and the upload CSV are saved in the teacher's folder
+// (TEACHER_FOLDER_ID, else My Drive). The Ledger gets one TurnInCanvasRuns
+// row per run: who, when, which assignment and column, the counts. Nothing
+// from the ZIP: no text, no names, no file names. The ZIP and the export are
+// read in memory for the run and kept nowhere; the panel asks the teacher to
+// delete the ZIP from the computer's Downloads folder (it holds students'
+// work and names).
 //
-// LIMITS. At most TCC_FILES_MAX files a run and TCC_TIME_BUDGET_MS of work
-// (about 120 files take seconds); past either, the run stops, says so, and
-// its upload file covers only the files read.
+// LIMITS. A ZIP of at most TCC_ZIP_MAX_BYTES and an export of at most
+// TCC_EXPORT_MAX_CHARS (74b checks the same before sending); at most
+// TCC_FILES_MAX files a run and TCC_TIME_BUDGET_MS of work (about 120 files
+// take seconds); past either, the run stops, says so, and its upload file
+// covers only the files read.
 //
-// WHO CAN CALL: the panel's functions check _isAuthorizedTeacher_() first;
-// runTurnInCanvasCheck() calls requireScriptOwnerInteractive_(). None is on
-// webapp-public-allow.json. Logs counts only.
+// WHO CAN CALL: the panel's functions check _isAuthorizedTeacher_() first.
+// None is on webapp-public-allow.json. Logs counts only.
 // =============================================================================
 
 const TCC_RUNS_TAB = "TurnInCanvasRuns";
@@ -95,15 +100,15 @@ const TCC_LABELS = {
   OTHER_STUDENTS_CODE: "Someone else’s code",
   WRONG_ASSIGNMENT: "Their code, for another assignment",
   INVALID_CODE: "Code doesn’t check out",
-  NOT_ON_ROSTER: "Not on the gradebook export",
+  NOT_ON_ROSTER: "Not matched to a student",
   NOT_TEXT_ENTRY: "Not a text entry",
   UNREADABLE: "Couldn’t read the file",
 };
 const TCC_IDENTITY_COLUMNS = ["student", "id", "sis user id", "sis login id", "section"];
 const TCC_FILES_MAX = 400;
 const TCC_TIME_BUDGET_MS = 4 * 60 * 1000;
-const TCC_SCAN_MAX = 500;      // Drive files looked at when listing the folder
-const TCC_LIST_MAX = 8;        // ZIPs and exports offered in the panel
+const TCC_ZIP_MAX_BYTES = 20 * 1024 * 1024; // the dropped ZIP (74b's TCC_ZIP_MAX)
+const TCC_EXPORT_MAX_CHARS = 5 * 1024 * 1024; // the dropped export (74b's TCC_CSV_MAX)
 const TCC_CODE_WINDOW = 60;    // characters read after each "CAS"
 // A CAS assignment ID: "CAS-8175-L05", a part ("CAS-8175-L05-P2"), or an
 // 8177 slug ("CAS-8177-THE-HYPE-MACHINE"; 2026-11-08: this used to take only
@@ -236,7 +241,7 @@ function tccParseExport_(text) {
   }
   if (out.students.some(function (r) { return studentIdLostZeros_(cell(rows[r], out.iLogin)) || studentIdLostZeros_(cell(rows[r], out.iSis)); })) {
     return { ok: false, error: "The student IDs in that export lost their leading zeros (it was opened and saved in a spreadsheet app). " +
-      "Export the gradebook from Canvas again and put it in Drive without opening it." };
+      "Export the gradebook from Canvas again and drop it here without opening it." };
   }
   header.forEach(function (h, i) {
     if (out.identity.indexOf(i) !== -1) return;
@@ -269,6 +274,17 @@ function tccMatchRoster_(exp, sisId) {
     via: bySis.length ? "SIS User ID" : "ID" };
 }
 
+// The account for a file's ID: through the export when there is one, else
+// the ID itself when it is a student ID. { ok, rows, account, via } or
+// { ok: false, why }.
+function tccMatchId_(exp, sisId) {
+  if (exp) return tccMatchRoster_(exp, sisId);
+  const id = String(sisId || "").trim();
+  if (!id) return { ok: false, why: "NO_ID" };
+  if (!studentIdRegex_().test(id)) return { ok: false, why: "NOT_STUDENT_ID" };
+  return { ok: true, rows: [], account: canvasLoginAccount_(id), via: "file name" };
+}
+
 // The gradebook column that best matches an assignment's name: the most
 // words in common (three letters or more), then the lesson number. "" when
 // nothing matches.
@@ -294,14 +310,14 @@ function tccBestColumn_(columns, assignmentName, assignmentId) {
 // The check (pure apart from reading each entry)
 // ---------------------------------------------------------------------------
 
-// ctx: { exp, column (from exp.columns), assignmentId, codeIndex: { code:
+// ctx: { exp (or null), column (from exp.columns, or null), assignmentId, codeIndex: { code:
 // { account, assignmentId } }, display(account) -> { student, period } }.
 // entry: { name, read() -> text }. Returns { outcome, rowsMatched (valid only),
 // rowsSeen (the export rows the file's ID matched, whatever the outcome), who,
 // note, titleMismatch }.
 function tccCheckEntry_(entry, ctx) {
   const file = tccParseFileName_(entry.name);
-  const match = file.sisId ? tccMatchRoster_(ctx.exp, file.sisId) : { ok: false, why: "NO_ID" };
+  const match = file.sisId ? tccMatchId_(ctx.exp, file.sisId) : { ok: false, why: "NO_ID" };
   const who = match.ok ? ctx.display(match.account, file.sisId)
     : { student: file.sisId ? "SIS ID " + file.sisId : "A file with no SIS ID in its name", period: "" };
   const out = { outcome: "", rowsMatched: [], rowsSeen: match.ok ? match.rows : [], who: who, note: "", titleMismatch: false };
@@ -309,14 +325,16 @@ function tccCheckEntry_(entry, ctx) {
   if (!match.ok) {
     out.outcome = "NOT_ON_ROSTER";
     out.note = match.why === "INCONSISTENT" ? "The ID matches gradebook rows for different students."
-      : match.why === "NO_LOGIN" ? "That gradebook row has no SIS Login ID." : "No gradebook row has this ID.";
+      : match.why === "NO_LOGIN" ? "That gradebook row has no SIS Login ID."
+      : match.why === "NOT_STUDENT_ID" ? "The file's ID isn't a student ID (it may be Canvas's own): drop the gradebook export too to match it."
+      : match.why === "NO_ID" ? "The file name has no ID." : "No gradebook row has this ID.";
     return out;
   }
   let html = "";
   try { html = String(entry.read() || ""); } catch (e) { html = ""; }
   if (!html.trim()) { out.outcome = "UNREADABLE"; return out; }
   const page = tccHtmlText_(html);
-  const title = String(ctx.column.title || "").toLowerCase().replace(/\s+/g, " ").trim();
+  const title = String(ctx.column ? ctx.column.title || "" : "").toLowerCase().replace(/\s+/g, " ").trim();
   if (page.heading && title && page.heading.toLowerCase().replace(/\s+/g, " ").indexOf(title) === -1) {
     out.titleMismatch = true;
   }
@@ -389,64 +407,12 @@ function tccUploadCsv_(exp, column, points, valid) {
 }
 
 // ---------------------------------------------------------------------------
-// Drive: the folder, the files, the outputs
+// Drive: the outputs
 // ---------------------------------------------------------------------------
 
-function _tccFile_(f) {
-  let updated = 0;
-  try { updated = f.getLastUpdated ? f.getLastUpdated().getTime() : 0; } catch (e) { updated = 0; }
-  return { id: f.getId(), name: String(f.getName()), updatedMs: updated,
-    updated: updated ? Utilities.formatDate(new Date(updated), Session.getScriptTimeZone(), "MMM d, h:mm a") : "" };
-}
-
-// The newest ZIPs and gradebook exports: { zips, exports, files: { id: File },
-// folderName, scanNote }. From TEACHER_FOLDER_ID when set (52's folder), else
-// the teacher's own Drive. The whole folder is read, not a title search:
-// Drive's title search matches only the start of a word, and a CSV's type
-// differs by computer. scanNote says when TCC_SCAN_MAX stopped the scan.
-function _tccListFiles_(cfg) {
-  const zips = [], exports = [], files = {};
-  const take = function (f) {
-    const name = String(f.getName());
-    if (/\.zip$/i.test(name)) { zips.push(f); files[f.getId()] = f; }
-    else if (/grades/i.test(name) && /\.csv$/i.test(name)) { exports.push(f); files[f.getId()] = f; }
-  };
-  let capped = false;
-  const scan = function (it) {
-    for (let n = 0; it.hasNext() && n < TCC_SCAN_MAX; n++) {
-      const f = it.next();
-      if (f.isTrashed && f.isTrashed()) continue;
-      take(f);
-    }
-    if (it.hasNext()) capped = true;
-  };
-  let folderName = "your Drive";
-  if (cfg.teacherFolderId) {
-    const folder = DriveApp.getFolderById(cfg.teacherFolderId);
-    folderName = String(folder.getName());
-    scan(folder.getFiles());
-  } else {
-    scan(DriveApp.searchFiles('title contains ".zip" and trashed = false and \'me\' in owners'));
-    scan(DriveApp.searchFiles('title contains "Grades" and trashed = false and \'me\' in owners'));
-  }
-  const newest = function (list) {
-    return list.map(_tccFile_).sort(function (a, b) { return b.updatedMs - a.updatedMs; }).slice(0, TCC_LIST_MAX);
-  };
-  const scanNote = capped ? "Only the first " + TCC_SCAN_MAX + " files in " + folderName + " were looked at, so a newer ZIP or " +
-    "export may be missing. Move older files out of it." : "";
-  if (scanNote) Logger.log("[74] " + scanNote);
-  return { zips: newest(zips), exports: newest(exports), files: files, folderName: folderName, scanNote: scanNote };
-}
-
-// Where the report and the upload file go: the teacher's folder, else the
-// folder the export is in, else My Drive.
-function _tccOutputFolder_(cfg, exportFile) {
-  if (cfg.teacherFolderId) return DriveApp.getFolderById(cfg.teacherFolderId);
-  try {
-    const parents = exportFile.getParents();
-    if (parents.hasNext()) return parents.next();
-  } catch (e) { /* fall through */ }
-  return DriveApp.getRootFolder();
+// Where the report and the upload file go: the teacher's folder, else My Drive.
+function _tccOutputFolder_(cfg) {
+  return cfg.teacherFolderId ? DriveApp.getFolderById(cfg.teacherFolderId) : DriveApp.getRootFolder();
 }
 
 function _tccStamp_(now) {
@@ -458,10 +424,11 @@ function _tccSaveReport_(folder, run, now) {
   const ss = SpreadsheetApp.create("Turn-in check — " + run.assignmentId + " — " + _tccStamp_(now));
   const values = [
     ["Turn-in check", run.assignmentId, "", ""],
-    ["Canvas column", run.column, "", ""],
+    ["Canvas column", run.column || "None: no gradebook export", "", ""],
     ["Run", _tccStamp_(now), "", ""],
     ["Files read", String(run.files), run.stopped || "", ""],
-    ["On the export, no file", run.noFile === null ? "" : String(run.noFile), run.noFile === null ? "Not counted: the run stopped early." : "", ""],
+    ["On the export, no file", run.noFile === null ? "" : String(run.noFile), run.noFile === null ?
+      (run.column ? "Not counted: the run stopped early." : "Not counted: no gradebook export.") : "", ""],
     ["", "", "", ""],
     ["Result", "Count", "", ""],
   ];
@@ -480,7 +447,7 @@ function _tccLogRun_(cfg, run, now) {
   const ss = SpreadsheetApp.openById(cfg.ledgerSsId);
   const sheet = ensureTab_(ss, TCC_RUNS_TAB, TCC_RUN_HEADERS);
   const row = [now.toISOString(), String(Session.getEffectiveUser().getEmail() || "").trim().toLowerCase(),
-    run.assignmentId, sheetSafeText_(run.column), String(run.files)]
+    run.assignmentId, sheetSafeText_(run.column || ""), String(run.files)]
     .concat(TCC_OUTCOMES.map(function (o) { return String(run.counts[o]); }))
     .concat([run.stopped ? "YES" : ""]);
   const at = sheet.getLastRow() + 1;
@@ -531,25 +498,29 @@ function _tccNoFile_(exp, seen) {
   }).length;
 }
 
-// opts: { assignmentId, column (a header), points?, zipFile, exportFile, now? }.
-// Returns what the panel shows (see runTurnInCanvasCheckFromPanel).
+// opts: { assignmentId, zipBlob, exportText? (with it: column (a header),
+// points?), now? }. Returns what the panel shows (see
+// runTurnInCanvasCheckFromPanel).
 function _tccRun_(cfg, opts) {
   const now = opts.now ? new Date(opts.now) : new Date();
   const started = Date.now();
   const assignmentId = String(opts.assignmentId || "").trim().toUpperCase();
   if (!TCC_ASSIGNMENT_RE.test(assignmentId)) return _tipRefuse_("Pick the CAS assignment (like CAS-8177-L05).");
-  const exp = tccParseExport_(opts.exportFile.getBlob().getDataAsString("UTF-8"));
-  if (!exp.ok) return _tipRefuse_(exp.error);
-  const column = exp.columns.filter(function (c) { return c.header === opts.column; })[0];
-  if (!column) return _tipRefuse_("Pick the gradebook column to fill: that one isn't in this export.");
-  const points = column.points || _tccPoints_(opts.points);
-  if (!points) {
-    return Object.assign(_tipRefuse_("The export has no Points Possible for that column. Enter the full points."),
-      { needPoints: true });
+  let exp = null, column = null, points = null;
+  if (String(opts.exportText || "").trim()) {
+    exp = tccParseExport_(String(opts.exportText));
+    if (!exp.ok) return _tipRefuse_(exp.error);
+    column = exp.columns.filter(function (c) { return c.header === opts.column; })[0];
+    if (!column) return _tipRefuse_("Pick the gradebook column to fill: that one isn't in this export.");
+    points = column.points || _tccPoints_(opts.points);
+    if (!points) {
+      return Object.assign(_tipRefuse_("The export has no Points Possible for that column. Enter the full points."),
+        { needPoints: true });
+    }
   }
   let entries;
   try {
-    entries = Utilities.unzip(opts.zipFile.getBlob());
+    entries = Utilities.unzip(opts.zipBlob);
   } catch (e) {
     return _tipRefuse_("Couldn't open that ZIP: " + e.message);
   }
@@ -575,15 +546,17 @@ function _tccRun_(cfg, opts) {
     warnings.push(ev.titleMismatch + " file" + (ev.titleMismatch === 1 ? "'s heading names" : "s' headings name") +
       " a different assignment than “" + column.title + "”. Check you picked the right ZIP and column.");
   }
-  const run = { assignmentId: assignmentId, column: column.header, points: points, files: ev.files,
-    counts: ev.counts, noFile: ev.stopped ? null : _tccNoFile_(exp, ev.seen), labels: TCC_LABELS, rows: rows,
+  const run = { assignmentId: assignmentId, column: column ? column.header : "", points: points, files: ev.files,
+    counts: ev.counts, noFile: ev.stopped || !exp ? null : _tccNoFile_(exp, ev.seen), labels: TCC_LABELS, rows: rows,
     stopped: ev.stopped, warnings: warnings };
 
-  const folder = _tccOutputFolder_(cfg, opts.exportFile);
-  const uploadName = "Turn-in upload — " + assignmentId + " — " + _tccStamp_(now) + ".csv";
-  const upload = folder.createFile(uploadName, tccUploadCsv_(exp, column, points, ev.valid), MimeType.CSV);
-  run.uploadName = uploadName;
-  run.uploadUrl = upload.getUrl();
+  const folder = _tccOutputFolder_(cfg);
+  if (exp) {
+    const uploadName = "Turn-in upload — " + assignmentId + " — " + _tccStamp_(now) + ".csv";
+    const upload = folder.createFile(uploadName, tccUploadCsv_(exp, column, points, ev.valid), MimeType.CSV);
+    run.uploadName = uploadName;
+    run.uploadUrl = upload.getUrl();
+  }
   run.reportUrl = _tccSaveReport_(folder, run, now);
   run.folderName = String(folder.getName());
   _tccLogRun_(cfg, run, now);
@@ -593,32 +566,24 @@ function _tccRun_(cfg, opts) {
 }
 
 // ---------------------------------------------------------------------------
-// The panel's server functions (teacher only) and the editor function
+// The panel's server functions (teacher only)
 // ---------------------------------------------------------------------------
 
-// The ZIPs and exports to pick from, and the teacher's CAS assignments.
-function getTurnInCanvasFiles() {
-  const cfg = getConfig_();
-  if (!_isAuthorizedTeacher_(cfg)) return _tipRefuse_("Not authorized.");
-  try {
-    const listed = _tccListFiles_(cfg);
-    return { success: true, folderName: listed.folderName, inTeacherFolder: !!cfg.teacherFolderId,
-      zips: listed.zips, exports: listed.exports, scanNote: listed.scanNote, assignments: _tipData_(cfg).assignments };
-  } catch (e) {
-    Logger.log("[74] getTurnInCanvasFiles failed: " + e.message);
-    return _tipRefuse_("Couldn't list the files: " + e.message);
-  }
+// The panel itself: its script and styles (74b), added to the Teacher
+// Dashboard's page by 07.
+function canvasCheckPanelHtml_() {
+  return renderPageTemplate_("74b_CanvasCheckPanel", {});
 }
 
-// One export's assignment columns, and the one that best matches the CAS
-// assignment's name.
-function getTurnInCanvasColumns(exportId, assignmentId) {
+// A dropped export's assignment columns, and the one that best matches the
+// CAS assignment's name.
+function getTurnInCanvasColumns(exportText, assignmentId) {
   const cfg = getConfig_();
   if (!_isAuthorizedTeacher_(cfg)) return _tipRefuse_("Not authorized.");
   try {
-    const file = _tccListFiles_(cfg).files[String(exportId || "")];
-    if (!file) return _tipRefuse_("That export isn't in the folder any more. Press Find files again.");
-    const exp = tccParseExport_(file.getBlob().getDataAsString("UTF-8"));
+    const text = String(exportText || "");
+    if (text.length > TCC_EXPORT_MAX_CHARS) return _tipRefuse_("That export is too big to be a gradebook export.");
+    const exp = tccParseExport_(text);
     if (!exp.ok) return _tipRefuse_(exp.error);
     const name = (_tipData_(cfg).assignments.filter(function (a) { return a.id === assignmentId; })[0] || {}).name || "";
     return { success: true, hasPointsRow: exp.pointsRow !== -1,
@@ -630,51 +595,28 @@ function getTurnInCanvasColumns(exportId, assignmentId) {
   }
 }
 
-// opts: { assignmentId, column, zipId, exportId, points? }. Both files must
-// be among the ones the folder offers.
+// opts: { assignmentId, zipName, zipBase64 (the dropped ZIP, from 74b),
+// exportText?, column?, points? }.
 function runTurnInCanvasCheckFromPanel(opts) {
   const cfg = getConfig_();
   if (!_isAuthorizedTeacher_(cfg)) return _tipRefuse_("Not authorized.");
   try {
     opts = opts || {};
-    const files = _tccListFiles_(cfg).files;
-    const zipFile = files[String(opts.zipId || "")], exportFile = files[String(opts.exportId || "")];
-    if (!zipFile || !/\.zip$/i.test(String(zipFile.getName()))) return _tipRefuse_("Pick the submissions ZIP.");
-    if (!exportFile || /\.zip$/i.test(String(exportFile.getName()))) return _tipRefuse_("Pick the gradebook export.");
-    return _tccRun_(cfg, { assignmentId: opts.assignmentId, column: opts.column, points: opts.points,
-      zipFile: zipFile, exportFile: exportFile });
+    const name = String(opts.zipName || "");
+    const b64 = String(opts.zipBase64 || "");
+    if (!/\.zip$/i.test(name) || !b64) return _tipRefuse_("Drop the submissions ZIP first.");
+    if (Math.floor(b64.length * 3 / 4) > TCC_ZIP_MAX_BYTES) return _tipRefuse_("That ZIP is too big for one check (over 20 MB).");
+    if (String(opts.exportText || "").length > TCC_EXPORT_MAX_CHARS) return _tipRefuse_("That export is too big to be a gradebook export.");
+    let zipBlob;
+    try {
+      zipBlob = Utilities.newBlob(Utilities.base64Decode(b64), "application/zip", name);
+    } catch (e) {
+      return _tipRefuse_("Couldn't read that ZIP: " + e.message);
+    }
+    return _tccRun_(cfg, { assignmentId: opts.assignmentId, zipBlob: zipBlob, exportText: opts.exportText,
+      column: opts.column, points: opts.points });
   } catch (e) {
     Logger.log("[74] runTurnInCanvasCheckFromPanel failed: " + e.message);
     return _tipRefuse_("The check didn't finish: " + e.message);
   }
-}
-
-// From the editor: the newest ZIP and export in the folder, for the CAS
-// assignment in the Script Property TURN_IN_CANVAS_ASSIGNMENT
-// ("CAS-8177-L05"), the column in TURN_IN_CANVAS_COLUMN (else the best
-// match), and TURN_IN_CANVAS_POINTS when the export has no Points Possible.
-// Logs the counts and the two files' links; the report has the students.
-function runTurnInCanvasCheck() {
-  requireScriptOwnerInteractive_();
-  const cfg = getConfig_();
-  const props = PropertiesService.getScriptProperties();
-  const assignmentId = String(props.getProperty("TURN_IN_CANVAS_ASSIGNMENT") || "").trim();
-  const listed = _tccListFiles_(cfg);
-  if (!listed.zips.length || !listed.exports.length) {
-    const msg = "Put the submissions ZIP and a gradebook export in " + listed.folderName + " first." + (listed.scanNote ? " " + listed.scanNote : "");
-    Logger.log("[74] " + msg);
-    return _tipRefuse_(msg);
-  }
-  const exportFile = listed.files[listed.exports[0].id];
-  let column = String(props.getProperty("TURN_IN_CANVAS_COLUMN") || "").trim();
-  if (!column) {
-    const exp = tccParseExport_(exportFile.getBlob().getDataAsString("UTF-8"));
-    const name = (_tipData_(cfg).assignments.filter(function (a) { return a.id === assignmentId.toUpperCase(); })[0] || {}).name;
-    column = exp.ok ? tccBestColumn_(exp.columns, name, assignmentId) : "";
-  }
-  const res = _tccRun_(cfg, { assignmentId: assignmentId, column: column,
-    points: props.getProperty("TURN_IN_CANVAS_POINTS"), zipFile: listed.files[listed.zips[0].id], exportFile: exportFile });
-  if (!res.success) Logger.log("[74] " + res.error);
-  else Logger.log("[74] Report: " + res.reportUrl + " Upload file: " + res.uploadUrl + ". Delete the ZIP when you're done.");
-  return res;
 }

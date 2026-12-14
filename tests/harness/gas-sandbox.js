@@ -13,7 +13,7 @@
 // LockService, AddOnsResponseService, DriveApp, DocumentApp, FormApp
 // (reading a form's structure only; see makeFormAppMock), SlidesApp (a
 // deck's structure only; makeSlidesAppMock), Utilities
-// (unzip only for fakeZipBlob(): see there), Logger, MailApp and ScriptApp.
+// (unzip reads real ZIP bytes, as zipBase64() builds them), Logger, MailApp and ScriptApp.
 //
 // GmailApp and ContentService remain deliberately unmocked — loading a file
 // that references them still works (those globals are only named inside
@@ -644,7 +644,7 @@ class FakeDriveFile {
   getDescription() { return this.description || null; }
   setDescription(text) { this.description = String(text); return this; }
   // Real Apps Script API — File.getBlob(). The text a test or createFile()
-  // put in _content, or the blob a test set as _blob (a fakeZipBlob(), say).
+  // put in _content, or the blob a test set as _blob (a Utilities.zip() result, say).
   getBlob() { return this._blob || makeFakeBlob(this._content || '', this.mimeType, this.name); }
   getUrl() { return 'https://fake-drive.example/file/' + this.id; }
   addCommenter(email) { if (this._roleOf(email) !== 'editor') this._setRole(email, 'commenter'); return this; }
@@ -707,12 +707,59 @@ function makeFakeBlob(text, contentType, name) {
   };
 }
 
-// A stand-in for a zip file's Blob, for Utilities.unzip() above. entries:
-// [{ name, text }] (or { name, unreadable: true } for an entry that can't be
-// read as text). Test setup, not a real API.
-function fakeZipBlob(entries) {
-  return { _zipEntries: entries.slice(), getName: () => 'submissions.zip', getContentType: () => 'application/zip',
-    getDataAsString: () => { throw new Error('A zip is not text.'); } };
+// A real ZIP archive, base64, the way a page's FileReader sends a dropped
+// file: entries [{ name, text }], stored uncompressed. Test setup, not a real
+// API; Utilities.unzip() below reads it back from newBlob(base64Decode(...)).
+function zipBase64(entries) {
+  const zlib = require('zlib');
+  const local = [], central = [];
+  let offset = 0;
+  for (const e of entries) {
+    const name = Buffer.from(e.name, 'utf8');
+    const data = Buffer.from(String(e.text || ''), 'utf8');
+    const crc = zlib.crc32(data);
+    const head = Buffer.alloc(30);
+    head.writeUInt32LE(0x04034b50, 0); head.writeUInt16LE(20, 4); head.writeUInt16LE(0x0800, 6);
+    head.writeUInt32LE(crc, 14); head.writeUInt32LE(data.length, 18); head.writeUInt32LE(data.length, 22);
+    head.writeUInt16LE(name.length, 26);
+    local.push(head, name, data);
+    const dir = Buffer.alloc(46);
+    dir.writeUInt32LE(0x02014b50, 0); dir.writeUInt16LE(20, 4); dir.writeUInt16LE(20, 6); dir.writeUInt16LE(0x0800, 8);
+    dir.writeUInt32LE(crc, 16); dir.writeUInt32LE(data.length, 20); dir.writeUInt32LE(data.length, 24);
+    dir.writeUInt16LE(name.length, 28); dir.writeUInt32LE(offset, 42);
+    central.push(dir, name);
+    offset += head.length + name.length + data.length;
+  }
+  const dirBuf = Buffer.concat(central);
+  const end = Buffer.alloc(22);
+  end.writeUInt32LE(0x06054b50, 0); end.writeUInt16LE(entries.length, 8); end.writeUInt16LE(entries.length, 10);
+  end.writeUInt32LE(dirBuf.length, 12); end.writeUInt32LE(offset, 16);
+  return Buffer.concat(local.concat([dirBuf, end])).toString('base64');
+}
+
+// The entries of real ZIP bytes (stored or deflated), from the central
+// directory: [{ name, text }]. Throws on bytes that aren't a ZIP.
+function readZipBytes(buf) {
+  const zlib = require('zlib');
+  let end = -1;
+  for (let i = buf.length - 22; i >= 0; i--) if (buf.readUInt32LE(i) === 0x06054b50) { end = i; break; }
+  if (end === -1) throw new Error('Could not unzip: not a zip archive.');
+  const count = buf.readUInt16LE(end + 10);
+  let at = buf.readUInt32LE(end + 16);
+  const out = [];
+  for (let n = 0; n < count; n++) {
+    if (buf.readUInt32LE(at) !== 0x02014b50) throw new Error('Could not unzip: a broken directory.');
+    const method = buf.readUInt16LE(at + 10), size = buf.readUInt32LE(at + 20);
+    const nameLen = buf.readUInt16LE(at + 28), extraLen = buf.readUInt16LE(at + 30), commentLen = buf.readUInt16LE(at + 32);
+    const name = buf.toString('utf8', at + 46, at + 46 + nameLen);
+    const lh = buf.readUInt32LE(at + 42);
+    const start = lh + 30 + buf.readUInt16LE(lh + 26) + buf.readUInt16LE(lh + 28);
+    const raw = buf.subarray(start, start + size);
+    const data = method === 8 ? zlib.inflateRawSync(raw) : raw;
+    out.push({ name: name, text: data.toString('utf8') });
+    at += 46 + nameLen + extraLen + commentLen;
+  }
+  return out;
 }
 
 function makeDriveAppMock() {
@@ -1700,20 +1747,20 @@ function loadGasFiles(absPaths, exposeNames, extraGlobals = {}) {
       },
       // Real Apps Script API — Utilities.unzip(blob): one blob per file in
       // the archive. First needed by cas-ccps 74_TurnInCanvasCheck.js (the
-      // Canvas submissions ZIP). The mock reads only a fakeZipBlob() (below):
-      // a test lists the archive's entries as { name, text } instead of
-      // building real zip bytes. Anything else throws, as a real call on a
-      // blob that isn't a zip does.
+      // Canvas submissions ZIP, dropped on the panel: real bytes, from
+      // newBlob(base64Decode(...)); zipBase64() below builds them). It also
+      // reads back what the zip() mock below makes. Anything else throws, as
+      // a real call on a blob that isn't a zip does.
       unzip(blob) {
-        if (!blob || !Array.isArray(blob._zipEntries)) throw new Error('Could not unzip: not a zip archive.');
-        return blob._zipEntries.map((e) => (e.unreadable
-          ? { getName: () => e.name, getContentType: () => null, getDataAsString: () => { throw new Error('Unreadable'); } }
-          : makeFakeBlob(e.text, null, e.name)));
+        if (blob && Array.isArray(blob._zipEntries)) return blob._zipEntries.map((e) => makeFakeBlob(e.text, null, e.name));
+        if (!blob || typeof blob.getBytes !== 'function') throw new Error('Could not unzip: not a zip archive.');
+        const buf = Buffer.from(blob.getBytes().map((b) => (b < 0 ? b + 256 : b)));
+        return readZipBytes(buf).map((e) => makeFakeBlob(e.text, null, e.name));
       },
       // Real Apps Script API — Utilities.zip(blobs, name): one zip blob, each
       // blob's name its path in the archive. First needed by cas-ccps 79 (the
       // weekly Canvas cartridge). The mock keeps the entries as { name, text },
-      // the shape fakeZipBlob() uses, so Utilities.unzip() reads it back.
+      // which Utilities.unzip() reads back.
       zip(blobs, name) {
         const entries = (blobs || []).map((b) => ({ name: b.getName(), text: b.getDataAsString() }));
         return { _zipEntries: entries, getName: () => name || 'archive.zip', getContentType: () => 'application/zip',
@@ -1795,6 +1842,6 @@ function makeStudioEvent(inputMap) {
 module.exports = {
   makeHtmlServiceMock,
   loadGasFile, loadGasFiles, FakeSheet, FakeSpreadsheet,
-  FakeDriveFolder, FakeDriveFile, FakeDoc, makeStudioEvent, fakeZipBlob,
+  FakeDriveFolder, FakeDriveFile, FakeDoc, makeStudioEvent, zipBase64,
   makeDriveAdvancedMock, makeWorkSheetMock,
 };

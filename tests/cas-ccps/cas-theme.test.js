@@ -56,7 +56,7 @@ const SURFACES = ['07_TeacherDashboardPage.html', '13_StudentDashboardPage.html'
   '56b_LessonPacingControls.html', '81_FragileConceptsCard.html', '82_DoneForYouLine.html', '83b_FamilyContactPanel.html',
   '84b_ClassMapPanel.html', '85b_HomeLanguagePanel.html', '36c_LastWeekReportCard.html',
   '07_MyContextPage.html', '63_DocHeader.js', '67_AgendaDeck.js', '39j_HeldFeedbackPanel.html',
-  '07b_WaitStripPanel.html', '80c_WarmUpPointsPanel.html', '90b_FeedbackHistoryPanel.html', '91c_TalkRequestCard.html', '91e_TalkListPanel.html'];
+  '07b_WaitStripPanel.html', '80c_WarmUpPointsPanel.html', '90b_FeedbackHistoryPanel.html', '91c_TalkRequestCard.html', '91e_TalkListPanel.html', '74b_CanvasCheckPanel.html'];
 const OLD = /#(1a73e8|1557b0|1967d2|c6dafc|e8f0fe|7627bb|9334e6|f3e8fd|d7c1f5|137333|1e8e3e|0b5f2e|0d652d|188038|1b5e20|e6f4ea|b7e1c4|00695c|00796b|e0f2f1|9c5000|b45f06|e37400|b06000|fef3e2|fef7e0|fff8e1|f9dc8f|f2d27a)\b/i;
 
 test('the dashboards use the brand palette: no old accent left, Ochre never text', () => {
@@ -77,7 +77,7 @@ test('the dashboards use the brand palette: no old accent left, Ochre never text
 // a comment, or the definition of another variable.
 const THEMED = ['07_TeacherDashboardPage.html', '13_StudentDashboardPage.html', '07_MyContextPage.html', '39j_HeldFeedbackPanel.html',
   '85b_HomeLanguagePanel.html', '90b_FeedbackHistoryPanel.html', '84b_ClassMapPanel.html', '80c_WarmUpPointsPanel.html',
-  '71b_TurnInStudent.js', '13_StudentDashboard.js', '00_SharedConfig.js', '07b_WaitStripPanel.html', '91e_TalkListPanel.html'];
+  '71b_TurnInStudent.js', '13_StudentDashboard.js', '00_SharedConfig.js', '07b_WaitStripPanel.html', '91e_TalkListPanel.html', '74b_CanvasCheckPanel.html'];
 const GREY_DECL = /(?<![-\w])(color|background(-color)?|border(-(top|right|bottom|left))?(-color)?|outline(-color)?|box-shadow|text-decoration(-color)?|caret-color|accent-color)\s*:[^;{}"'`\n<>=]*#(202124|3c4043|5f6368|80868b|9aa0a6|dadce0|e8eaed|f1f3f4|f8f9fa)\b/i;
 test('the dashboards\' greys are the theme\'s --neutral-N variables, defined once in 00i', () => {
   const fs = require('fs');

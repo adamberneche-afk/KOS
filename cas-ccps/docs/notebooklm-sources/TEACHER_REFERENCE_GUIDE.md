@@ -204,20 +204,20 @@ A turn-in code is what a student pastes into the Canvas assignment for completio
 | Review answers | Answers the check couldn't run on, and, if you tick the box, answers it said don't address the feedback yet. You see the student, the assignment, the milestone, the question, their answer and the check's reason. **Issue code** gives the code with your reason (that is how you overrule the check). **Leave it** changes nothing; the student can answer again |
 | Give a code | One student, one assignment, with your reason: for an exception or an outage. If they already have a code, you see that one. Copy it if you need to |
 | Open an assignment | After its marking period, an assignment gives no codes. Open one for every student on it, with a reason and an optional end date, and close it when you're done. Students still answer the question; opening gives no code by itself |
-| Check Canvas | Reads the codes students pasted in Canvas and makes a file that gives completion for each valid one (below) |
+| Check Canvas | Reads the codes students pasted in Canvas, checks each against the codes CAS gave out, and makes a report; with a gradebook export, also a file that gives completion for each valid one (below) |
 
 ### Each week: checking the codes in Canvas
 
-1. In Canvas, open the assignment and choose **Download Submissions** (a ZIP). In Grades, **Export** the entire gradebook (a CSV), fresh, so it lists everyone on the roster today.
-2. Put both files in your teacher folder in Drive (the one the roster import reads).
-3. In **🎟 Turn-in codes**, open **Check Canvas**, press **Find files**, pick the CAS assignment and the gradebook column to fill (the closest name is picked for you), and press **Run the check**.
-4. Read the result and the report. Each submission is one of: valid code, no code, someone else's code, their code for another assignment, a code that doesn't check out (likely a typo), not on the gradebook export, not a text entry, or a file that couldn't be read.
-5. In Canvas Grades, choose **Import** and upload the upload file.
-6. **Delete the ZIP** from Drive and from your computer's Downloads folder. It holds students' work and names.
+1. In Canvas, open the assignment and choose **Download Submissions** (a ZIP).
+2. In **🎟 Turn-in codes**, open **Check Canvas** and drop the ZIP on it (or choose it). It is read for the check and isn't saved in Drive.
+3. Pick the CAS assignment and press **Run the check**.
+4. Read the result and the report. Each submission is one of: valid code, no code, someone else's code, their code for another assignment, a code that doesn't check out (likely a typo), not matched to a student, not a text entry, or a file that couldn't be read.
+5. To fill the gradebook too: in Canvas Grades, **Export** the entire gradebook (a CSV, fresh, so it lists everyone on the roster today), drop it beside the ZIP, and pick the column to fill (the closest name is picked for you) before you run the check. Then in Canvas Grades, choose **Import** and upload the upload file.
+6. **Delete the ZIP** from your computer's Downloads folder. It holds students' work and names.
 
 > **The upload file only adds.** It fills one column: full points for each valid code, and a blank cell for everyone else. Canvas leaves a grade as it is when the cell is blank, so nothing you entered by hand is changed. The first time, run it on one assignment and read the report and the file before you upload anything.
 
-Students are matched by their SIS ID, never by the name in a file name. The report shows them the way your dashboard does. Nothing from the ZIP is kept; each run adds one line with the counts to the TurnInCanvasRuns tab.
+Students are matched by their student ID, never by the name in a file name. A file whose ID isn't a student ID needs the gradebook export to be matched. The report shows them the way your dashboard does. Nothing from the ZIP is kept; each run adds one line with the counts to the TurnInCanvasRuns tab.
 
 🙋
 

@@ -4027,3 +4027,23 @@ inside `<script>` tags, which `talkClientJs_` takes off because the page's
 script block is already open. A test now fails on any template `.html` in
 the three systems that does not start with a tag.
 
+## Check Canvas takes a dropped ZIP (2026-12-14)
+
+The operator asked for the Canvas check to accept a ZIP dropped into the
+checker and run it against the codes that were generated. Before, the
+teacher put the ZIP and a gradebook export in a Drive folder and pressed
+Find files, which listed every ZIP there, the repo's own downloads
+included. Now the teacher drops the ZIP on the Check Canvas tab (or
+chooses it); the page reads it and sends it to the check, and it is never
+saved in Drive. The gradebook export is optional. Without it, a file's ID
+must be a student ID and the account is built from it, as the roster
+import does; a file carrying Canvas's own ID is "Not matched to a
+student", and its note says the export would match it. With the export,
+the run matches through it as before and also makes the upload file.
+Retired with the folder listing: `getTurnInCanvasFiles`, the editor's
+`runTurnInCanvasCheck()` and its three `TURN_IN_CANVAS_*` Script
+Properties, and the 500-file scan cap in 74 (audit #1; 52 keeps its own).
+The tab's page code moved out of 07's page, which is at its size budget,
+into `74b_CanvasCheckPanel.html`; 07's page is 171 lines shorter. The
+test harness now reads real ZIP bytes, as a dropped file arrives.
+

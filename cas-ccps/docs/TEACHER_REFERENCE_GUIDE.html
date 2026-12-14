@@ -519,18 +519,18 @@ footer{background:var(--slate);color:rgba(255,255,255,0.72);text-align:center;pa
       <tr><td class="td-label">Review answers</td><td>Answers the check couldn't run on, and, if you tick the box, answers it said don't address the feedback yet. You see the student, the assignment, the milestone, the question, their answer and the check's reason. <strong>Issue code</strong> gives the code with your reason (that is how you overrule the check). <strong>Leave it</strong> changes nothing; the student can answer again</td></tr>
       <tr><td class="td-label">Give a code</td><td>One student, one assignment, with your reason: for an exception or an outage. If they already have a code, you see that one. Copy it if you need to</td></tr>
       <tr><td class="td-label">Open an assignment</td><td>After its marking period, an assignment gives no codes. Open one for every student on it, with a reason and an optional end date, and close it when you're done. Students still answer the question; opening gives no code by itself</td></tr>
-      <tr><td class="td-label">Check Canvas</td><td>Reads the codes students pasted in Canvas and makes a file that gives completion for each valid one (below)</td></tr>
+      <tr><td class="td-label">Check Canvas</td><td>Reads the codes students pasted in Canvas, checks each against the codes CAS gave out, and makes a report; with a gradebook export, also a file that gives completion for each valid one (below)</td></tr>
     </tbody>
   </table>
 
   <h3 style="font-size:15px;font-weight:600;margin:24px 0 12px">Each week: checking the codes in Canvas</h3>
   <ol style="color:var(--mid);margin:0 0 16px 20px;line-height:1.7">
-    <li>In Canvas, open the assignment and choose <strong>Download Submissions</strong> (a ZIP). In Grades, <strong>Export</strong> the entire gradebook (a CSV), fresh, so it lists everyone on the roster today.</li>
-    <li>Put both files in your teacher folder in Drive (the one the roster import reads).</li>
-    <li>In <strong>🎟 Turn-in codes</strong>, open <strong>Check Canvas</strong>, press <strong>Find files</strong>, pick the CAS assignment and the gradebook column to fill (the closest name is picked for you), and press <strong>Run the check</strong>.</li>
-    <li>Read the result and the report. Each submission is one of: valid code, no code, someone else's code, their code for another assignment, a code that doesn't check out (likely a typo), not on the gradebook export, not a text entry, or a file that couldn't be read.</li>
-    <li>In Canvas Grades, choose <strong>Import</strong> and upload the upload file.</li>
-    <li><strong>Delete the ZIP</strong> from Drive and from your computer's Downloads folder. It holds students' work and names.</li>
+    <li>In Canvas, open the assignment and choose <strong>Download Submissions</strong> (a ZIP).</li>
+    <li>In <strong>🎟 Turn-in codes</strong>, open <strong>Check Canvas</strong> and drop the ZIP on it (or choose it). It is read for the check and isn't saved in Drive.</li>
+    <li>Pick the CAS assignment and press <strong>Run the check</strong>.</li>
+    <li>Read the result and the report. Each submission is one of: valid code, no code, someone else's code, their code for another assignment, a code that doesn't check out (likely a typo), not matched to a student, not a text entry, or a file that couldn't be read.</li>
+    <li>To fill the gradebook too: in Canvas Grades, <strong>Export</strong> the entire gradebook (a CSV, fresh, so it lists everyone on the roster today), drop it beside the ZIP, and pick the column to fill (the closest name is picked for you) before you run the check. Then in Canvas Grades, choose <strong>Import</strong> and upload the upload file.</li>
+    <li><strong>Delete the ZIP</strong> from your computer's Downloads folder. It holds students' work and names.</li>
   </ol>
 
   <div class="callout callout-gold">
@@ -538,7 +538,7 @@ footer{background:var(--slate);color:rgba(255,255,255,0.72);text-align:center;pa
     <div class="callout-body"><strong>The upload file only adds.</strong> It fills one column: full points for each valid code, and a blank cell for everyone else. Canvas leaves a grade as it is when the cell is blank, so nothing you entered by hand is changed. The first time, run it on one assignment and read the report and the file before you upload anything.</div>
   </div>
 
-  <p style="color:var(--mid);margin-bottom:20px">Students are matched by their SIS ID, never by the name in a file name. The report shows them the way your dashboard does. Nothing from the ZIP is kept; each run adds one line with the counts to the TurnInCanvasRuns tab.</p>
+  <p style="color:var(--mid);margin-bottom:20px">Students are matched by their student ID, never by the name in a file name. A file whose ID isn't a student ID needs the gradebook export to be matched. The report shows them the way your dashboard does. Nothing from the ZIP is kept; each run adds one line with the counts to the TurnInCanvasRuns tab.</p>
 </div>
 
 <!-- STUDENT PROBLEMS -->
