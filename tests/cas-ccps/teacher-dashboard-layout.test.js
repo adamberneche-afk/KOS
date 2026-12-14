@@ -24,6 +24,7 @@ test('the Teacher Dashboard\'s layout is no worse than its baseline', { skip: !p
     const b = BASELINE[name];
     assert.ok(m[name].overflowPx <= b.overflowPx, name + ': ' + m[name].overflowPx + 'px of sideways scrolling');
     assert.ok(m[name].firstRowTop !== null, name + ': no student row rendered');
+    assert.ok(m[name].waitStrip, name + ': the waiting strip was not drawn (is the fixture\'s getWaitingStrip still 07\'s shape?)');
     assert.ok(m[name].firstRowTop <= b.firstRowTop + FONT_SLACK_PX,
       name + ': the first student row moved down to ' + m[name].firstRowTop + 'px (baseline ' + b.firstRowTop + ')');
     if ('smallTargets' in b) {
