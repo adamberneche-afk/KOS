@@ -50,7 +50,7 @@ The applicant is a school division, not a teacher. The Department's guidelines a
 
 **Medium**
 - One person builds, administers and teaches (6.5 second-operator runbook; 14.2).
-- The safety alert's channel is unproven. The scheduled system notices moved to email on 12-07; the family-safety push stays on ntfy.sh by decision, and its fixture failed with ntfy's "too many requests" (HTTP 429) on 12-07. It needs a retry, an email alongside it, and the result reported in the overnight check.
+- The safety alert is email only, to the teacher's own address inside Google (the ntfy.sh push was removed on 12-19 after it kept failing with "too many requests"); its result is reported in the overnight check.
 - Vendor dependence: the Gems retirement on 2027-06-01; Gmail stays off for Gemini until the skills review's fixes are verified.
 - No outcome evidence (5.3, 11.5).
 - Documentation volume (the state page and the handoff's generated waiting list).

@@ -110,8 +110,8 @@ shares each project's global scope.
 | `60_FamilyMailSentinel.js` | family-sentinel |  | Finds family mail in the inbox, labels it so Claude doesn't read it, and reports only how urgent it is. |
 | `60b_FamilyMailFold.js` | family-sentinel |  | The sentinel's helpers: accent folding, its Spanish safety terms, who counts as a student sender, and the contacts the teacher logged. |
 | `60c_AgendaMail.js` | family-sentinel |  | Puts the announcements and altered bell days that arrive by email on the agenda slide. |
-| `60d_SafetyAlert.js` | family-sentinel |  | The one urgent alert: a student or family message that may mean a student is in danger reaches the teacher's phone and inbox, and a failure is never silent. |
-| `60e_SafetyAlertRecord.js` | central-ledger, family-sentinel |  | The safety push's last send, in the overnight email, so a push that fails (ntfy answered 429 on 2026-12-07) or a Sentinel that stops running is seen the next morning. |
+| `60d_SafetyAlert.js` | family-sentinel |  | The one urgent alert: a student or family message that may mean a student is in danger reaches the teacher's inbox, and a failure is never silent. |
+| `60e_SafetyAlertRecord.js` | central-ledger, family-sentinel |  | The safety alert's last send, in the overnight email, so an alert that fails or a Sentinel that stops running is seen the next morning. |
 | `61_FamilyMailPrompt.js` | family-sentinel | `generate-family-mail-prompt.js` | The Family Mail Sentinel's triage prompt (60). |
 | `62_DeployVersionMarker_FamilySentinel.js` | family-sentinel |  | The Family Mail Sentinel project's deploy-version marker: the commit it was last pushed from, reported by 00's _reportDeployVersion_. |
 | `63_DocHeader.js` | central-ledger, teacher-dashboard, student-dashboard |  | The assignment doc's page header: who and what, a dashboard link, and the feedback line. |

@@ -61,12 +61,9 @@
 // first as "needs you now". Two independent checks set it: Gemini's safety
 // flag, and a keyword tripwire here (FMS_SAFETY_TERMS) that runs before
 // Gemini sees anything, so a Flow that is down cannot hide one.
-// sendFamilySafetyAlerts() then pushes a notification to the teacher's phone
-// through ntfy (the free ntfy app, subscribed to a private topic the
-// sentinel makes, Script Property FAMILY_ALERT_NTFY_TOPIC, never in the
-// repo): one push per run however many threads, each thread once, at any
-// hour. The push is FMS_ALERT_TITLE and FMS_ALERT_TEXT with a count. No
-// name, course or word of the message goes to ntfy.
+// sendFamilySafetyAlerts() then emails the teacher's own address: once per
+// thread, at any hour, FMS_ALERT_TEXT with a count. No name, course or word
+// of the message is in it.
 //
 // SENSITIVE categories (FMS_SENSITIVE_CATEGORIES) show no course, period or
 // ask: in a 21-student class, "IEP question, period 2" can identify a child.
@@ -91,12 +88,12 @@
 // CHECKS (rule 9): runFamilySentinelPreflight(), runFamilyMailCanary(),
 // checkFamilyMailFlowBinding(), checkFamilyMailFlowLiveness();
 // installFamilyMailFixture() gives the Flow a synthetic row to match;
-// runFamilySafetyAlertFixture() runs the phone alert path end to end.
+// runFamilySafetyAlertFixture() runs the alert path end to end.
 //
 // GMAIL: the advanced Gmail service (Gmail API v1), scope gmail.modify, for
-// reading messages and adding labels. Through Gmail it never sends, drafts,
-// archives, trashes or deletes. The one send is the safety push, through
-// ntfy, to the teacher's own phone (sendFamilySafetyAlerts()).
+// reading messages and adding labels, and for its one send: the safety
+// alert, to the teacher's own address (sendFamilySafetyAlerts()). It never
+// drafts, archives, trashes or deletes.
 // =============================================================================
 
 const FMS_INPUT_TAB = "FamilyMailInput";
@@ -193,14 +190,11 @@ const FMS_TRIGGER_HANDLER = "runFamilySentinel";
 const FMS_TRIGGER_MINUTES = 15;
 const FMS_SIGNAL_TITLE = "KOS_FAMILY_SIGNAL";
 
-// The whole push ntfy ever sees: no student, sender, course or message
-// detail; "{n}" is the only variable. Anyone who learned the topic name could
-// read it, which is why it carries nothing else.
-const FMS_ALERT_TITLE = "KOS";
+// The safety alert's whole text: no student, sender, course or message
+// detail; "{n}" is the only variable.
 const FMS_ALERT_TEXT = "{n} now. Open Gmail, label KOS/Family/Now.";
-const FMS_ALERT_LOOKBACK_HOURS = 24;  // older safety messages are not pushed
-const FMS_ALERT_DAILY_CAP = 10;       // pushes per day, in case something loops
-const FMS_NTFY_SERVER = "https://ntfy.sh";
+const FMS_ALERT_LOOKBACK_HOURS = 24;  // older safety messages are not alerted
+const FMS_ALERT_DAILY_CAP = 10;       // alert emails per day, in case something loops
 
 const FMS_CATEGORIES = {
   absence_makeup: "absence or makeup",
@@ -1466,9 +1460,9 @@ function runFamilySentinelPreflight() {
     const n = ScriptApp.getProjectTriggers().filter(function (t) { return t.getHandlerFunction() === FMS_TRIGGER_HANDLER; }).length;
     return { ok: n === 1, detail: n + " installed; want 1 (installFamilySentinelTrigger())" };
   });
-  check("safety pushes", function () {
-    const topic = PropertiesService.getScriptProperties().getProperty("FAMILY_ALERT_NTFY_TOPIC");
-    return { ok: !!topic, detail: topic ? "set; sendFamilyAlertTest() to confirm the phone gets it" : "FAMILY_ALERT_NTFY_TOPIC not set (makeFamilyAlertTopic()): safety messages won't reach the phone" };
+  check("safety alerts", function () {
+    const to = _fmsOperatorEmail_();
+    return { ok: !!to, detail: to ? "emailed to this account; runFamilySafetyAlertFixture() sends a TEST" : "no account address: safety alerts can't be emailed" };
   });
   check("signal doc", function () {
     const id = PropertiesService.getScriptProperties().getProperty("FAMILY_SIGNAL_DOC_ID");

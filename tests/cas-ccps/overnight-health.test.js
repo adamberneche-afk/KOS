@@ -176,53 +176,53 @@ test('the email goes once a day, not before 5 a.m., with the deployment and the 
   assert.match(sent()[0].body, /\nFlow 2 and warm-ups, week of 2026-10-19: nothing yet this week\.\n/, '69\'s line');
   assert.match(sent()[0].body, new RegExp('week\\.\\nOther flows this week: no other flow over 1 in 20 failed or left a job ' +
     'unreturned\\. Studio runs \\(CAS flows\\), last 14 days: none; limit not set — set STUDIO_DAILY_RUN_LIMIT from ' +
-    'Workspace Studio\'s quota\\.\\nSafety push: nothing recorded yet'), '69b\'s line: the second of the measures, then the safety push\'s');
+    'Workspace Studio\'s quota\\.\\nSafety alert: nothing recorded yet'), '69b\'s line: the second of the measures, then the safety alert\'s');
   env.exported.overnightMaybeMail_({ problems: [], allClear: 'All clear: ok.' }, new Date('2026-10-20T10:00:00Z'));
   assert.match(sent()[1].subject, /2026-10-20: all clear/);
   assert.match(sent()[1].body, /All clear: ok\./);
 });
 
-// Q7: the safety push's last send (60e). The Family Mail Sentinel writes
+// Q7: the safety alert's last send (60e). The Family Mail Sentinel writes
 // one row to the Ledger's SafetyAlertRecord tab; the email says it.
 function safetyRow(env, row) {
   const sh = env.ss.insertSheet('SafetyAlertRecord');
-  sh.appendRow(['LastAlertAt', 'Test', 'Push', 'Email', 'ReportedAt']);
+  sh.appendRow(['LastAlertAt', 'Test', 'Email', 'ReportedAt']);
   sh.appendRow(row);
 }
 
-test('the email says the safety push\'s last send: sent, none lately, or none yet', () => {
+test('the email says the safety alert\'s last send: sent, none lately, or none yet', () => {
   const D = env => env.sandbox.Date;
   let env = load();
-  safetyRow(env, [new (D(env))(HOURS(5).getTime()), true, 'sent on try 2', 'sent', new (D(env))(HOURS(0.5).getTime())]);
+  safetyRow(env, [new (D(env))(HOURS(5).getTime()), true, 'sent', new (D(env))(HOURS(0.5).getTime())]);
   env.exported.overnightMaybeMail_({ problems: [], allClear: 'All clear: ok.' }, NOW);
   let mail = env.sandbox.MailApp.getSentMessages()[0];
-  assert.match(mail.body, /\nSafety push 10-19 01:00 \(a test\): push sent on try 2; email sent\.\n/);
+  assert.match(mail.body, /\nSafety alert 10-19 01:00 \(a test\): email sent\.\n/);
   assert.match(mail.subject, /all clear/);
 
   env = load();
-  safetyRow(env, [new (D(env))(HOURS(50).getTime()), false, 'sent', 'sent', new (D(env))(HOURS(0.5).getTime())]);
+  safetyRow(env, [new (D(env))(HOURS(50).getTime()), false, 'sent', new (D(env))(HOURS(0.5).getTime())]);
   env.exported.overnightMaybeMail_({ problems: [], allClear: 'All clear: ok.' }, NOW);
   mail = env.sandbox.MailApp.getSentMessages()[0];
-  assert.match(mail.body, /Safety push: none in the last 24 hours \(the last, 10-17 04:00: push sent; email sent\)\./);
+  assert.match(mail.body, /Safety alert: none in the last 24 hours \(the last, 10-17 04:00: email sent\)\./);
 
   env = load();
-  safetyRow(env, ['', '', '', '', new (D(env))(HOURS(0.5).getTime())]);
+  safetyRow(env, ['', '', '', new (D(env))(HOURS(0.5).getTime())]);
   env.exported.overnightMaybeMail_({ problems: [], allClear: 'All clear: ok.' }, NOW);
-  assert.match(env.sandbox.MailApp.getSentMessages()[0].body, /Safety push: none sent yet; the Family Mail Sentinel last reported 10-19 05:30\./);
+  assert.match(env.sandbox.MailApp.getSentMessages()[0].body, /Safety alert: none sent yet; the Family Mail Sentinel last reported 10-19 05:30\./);
 });
 
-test('a failed safety push, or a quiet Family Mail Sentinel, is a problem line that counts', () => {
+test('a failed safety alert, or a quiet Family Mail Sentinel, is a problem line that counts', () => {
   const D = env => env.sandbox.Date;
   let env = load();
-  safetyRow(env, [new (D(env))(HOURS(2).getTime()), false, 'failed: ntfy answered 429', 'sent', new (D(env))(HOURS(0.2).getTime())]);
+  safetyRow(env, [new (D(env))(HOURS(2).getTime()), false, 'failed: Gmail send failed', new (D(env))(HOURS(0.2).getTime())]);
   env.exported.overnightMaybeMail_({ problems: [], allClear: 'All clear: ok.' }, NOW);
   let mail = env.sandbox.MailApp.getSentMessages()[0];
   assert.match(mail.subject, /: 1 problem /);
-  assert.match(mail.body, /\n- Safety push 10-19 04:00: push failed: ntfy answered 429; email sent\. It is tried again every run/);
+  assert.match(mail.body, /\n- Safety alert 10-19 04:00: email failed: Gmail send failed\. It is tried again every run/);
   assert.doesNotMatch(mail.body, /All clear/);
 
   env = load();
-  safetyRow(env, [new (D(env))(HOURS(30).getTime()), false, 'sent', 'sent', new (D(env))(HOURS(4).getTime())]);
+  safetyRow(env, [new (D(env))(HOURS(30).getTime()), false, 'sent', new (D(env))(HOURS(4).getTime())]);
   env.exported.overnightMaybeMail_({ problems: ['Another problem'], allClear: '' }, NOW);
   mail = env.sandbox.MailApp.getSentMessages()[0];
   assert.match(mail.subject, /: 2 problems /);

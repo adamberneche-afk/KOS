@@ -80,7 +80,7 @@ const OPERATOR_QUEUE_ROWS = [
   },
   {
     "id": "push-watchdog-fix",
-    "title": "Push the Central Ledger (the watchdog fixes and the idle warm-up sender)",
+    "title": "Push the Central Ledger (the watchdog fixes, the idle warm-up sender, the email-only safety alert)",
     "function": null,
     "due": "2026-12-21",
     "done": null
@@ -107,10 +107,17 @@ const OPERATOR_QUEUE_ROWS = [
     "done": null
   },
   {
+    "id": "push-sentinel-email-only",
+    "title": "Push the Family Mail Sentinel (the email-only safety alert), then delete the ntfy properties",
+    "function": null,
+    "due": "2026-12-21",
+    "done": null
+  },
+  {
     "id": "safety-alert-fixture",
-    "title": "Test the safety alert: a KOS TEST push and a TEST email",
+    "title": "Test the safety alert: a TEST email",
     "function": "runFamilySafetyAlertFixture",
-    "due": "2026-12-14",
+    "due": "2026-12-21",
     "done": null
   },
   {
@@ -118,7 +125,7 @@ const OPERATOR_QUEUE_ROWS = [
     "title": "Save an ntfy.sh access token as FAMILY_ALERT_NTFY_TOKEN",
     "function": "familyAlertStatus",
     "due": "2026-12-14",
-    "done": null
+    "done": "2026-12-19"
   },
   {
     "id": "review-script-properties",
@@ -353,9 +360,9 @@ const OPERATOR_QUEUE_ROWS = [
   },
   {
     "id": "safety-record-check",
-    "title": "The overnight email's safety push line",
+    "title": "The overnight email's safety alert line",
     "function": null,
-    "due": "2026-12-16",
+    "due": "2026-12-22",
     "done": null
   },
   {

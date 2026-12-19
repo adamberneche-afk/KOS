@@ -123,7 +123,7 @@
     },
     {
       "id": "push-watchdog-fix",
-      "title": "Push the Central Ledger (the watchdog fixes and the idle warm-up sender)",
+      "title": "Push the Central Ledger (the watchdog fixes, the idle warm-up sender, the email-only safety alert)",
       "project": "Repo",
       "file": null,
       "function": null,
@@ -170,15 +170,27 @@
       "done": null
     },
     {
+      "id": "push-sentinel-email-only",
+      "title": "Push the Family Mail Sentinel (the email-only safety alert), then delete the ntfy properties",
+      "project": "Family Mail Sentinel",
+      "file": null,
+      "function": null,
+      "due": "2026-12-21",
+      "after": null,
+      "kind": "manual",
+      "note": "node run.js --latest --only family-sentinel, the same day as the Central Ledger's push (both carry 60e; until both are pushed, the overnight line may misread the record). Then in the Sentinel's Script Properties delete FAMILY_ALERT_NTFY_TOPIC and FAMILY_ALERT_NTFY_TOKEN; the ntfy app can go too. For a phone notification, let the Gmail app notify for the subject \"KOS: a family message needs you now\".",
+      "done": null
+    },
+    {
       "id": "safety-alert-fixture",
-      "title": "Test the safety alert: a KOS TEST push and a TEST email",
+      "title": "Test the safety alert: a TEST email",
       "project": "Family Mail Sentinel",
       "file": "60d_SafetyAlert",
       "function": "runFamilySafetyAlertFixture",
-      "due": "2026-12-14",
-      "after": "push",
+      "due": "2026-12-21",
+      "after": "push-sentinel-email-only",
       "kind": "run",
-      "note": "familyAlertStatus() shows both sends. 12-12: the email arrives; the push reaches the phone once ntfy is allowed in the Focus, but ntfy.sh often refuses it (Google's shared daily quota). Open until the phone channel is decided (ntfy-token). 12-14 again: the email was sent; the push got 429 with the token set. 12-19: the emails arrive; the texts (pushes) still do not.",
+      "note": "Once the Family Mail Sentinel is pushed: runFamilySafetyAlertFixture() logs PASS and the inbox gets \"TEST: KOS: a family message needs you now\". familyAlertStatus() says the email was sent. Before 12-19 the email arrived every time and the ntfy push did not; the push is removed (email only, 12-19).",
       "done": null
     },
     {
@@ -190,8 +202,8 @@
       "due": "2026-12-14",
       "after": null,
       "kind": "manual",
-      "note": "Done as asked 12-12, but it does not help: ntfy.sh gives a free account no tier, so pushes are still counted by Google's shared address (429, daily quota, code 42908). The way out is ntfy's paid plan or Pushover; on hold by the operator 12-12.",
-      "done": null
+      "note": "Dropped 12-19: the operator chose email only, so the ntfy push, its topic and its token are removed. Delete the two properties in push-sentinel-email-only.",
+      "done": "2026-12-19"
     },
     {
       "id": "review-script-properties",
@@ -591,14 +603,14 @@
     },
     {
       "id": "safety-record-check",
-      "title": "The overnight email's safety push line",
+      "title": "The overnight email's safety alert line",
       "project": "Central Ledger",
       "file": null,
       "function": null,
-      "due": "2026-12-16",
-      "after": "push",
+      "due": "2026-12-22",
+      "after": "push-sentinel-email-only",
       "kind": "manual",
-      "note": "Push the Family Mail Sentinel and the Central Ledger. The next CAS overnight email has a \"Safety push\" line (\"nothing recorded yet\" until the Sentinel has run since its push), and the Ledger gains a SafetyAlertRecord tab.",
+      "note": "The next CAS overnight email has a \"Safety alert\" line (\"nothing recorded yet\" until the Sentinel has run since its push), and the Ledger's SafetyAlertRecord tab has four columns: LastAlertAt, Test, Email, ReportedAt.",
       "done": null
     },
     {
@@ -706,7 +718,7 @@
       "due": null,
       "after": null,
       "kind": "decide",
-      "note": "The Family Mail Sentinel's push and email go to the teacher only.",
+      "note": "The Family Mail Sentinel's safety email goes to the teacher only.",
       "done": null
     },
     {
