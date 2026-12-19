@@ -170,3 +170,56 @@ test('the view opens from Admin Controls, shows every guardrail, escapes text an
   const menu = fs.readFileSync(path.join(SCRIPTS, '10_AdminRecoveryPanel.js'), 'utf8');
   assert.match(menu, /\.addItem\("🛡 Guardrails",\s+"showGuardrails"\)/);
 });
+
+// "What they did" (93c's daily rows). Made-up counts.
+function countsRow(day, o) {
+  const r = { Date: day, Term: 'T', ScreenFound: 0, WarmUpsRefused: 0, HeldWaiting: 0, Superseded: 0, AgreedPct: '', Compared: '', HoldOn: 'no', FlowsPaused: '', WrittenAt: '' };
+  Object.assign(r, o);
+  return ['Date', 'Term', 'ScreenFound', 'WarmUpsRefused', 'HeldWaiting', 'Superseded', 'AgreedPct', 'Compared', 'HoldOn', 'FlowsPaused', 'WrittenAt'].map((k) => r[k]);
+}
+const dayBefore = (n) => {
+  const d = new Date();
+  d.setHours(12, 0, 0, 0);
+  d.setDate(d.getDate() - n);
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(d);
+};
+
+test('What they did: before the first daily row, the view says no counts yet', () => {
+  const env = setup();
+  const shown = [];
+  env.sandbox.SpreadsheetApp.getUi().showModalDialog = (out) => shown.push(out.getContent());
+  env.exported.showGuardrails();
+  assert.match(shown[0], /<h3>What they did<\/h3><p>No counts yet/);
+  assert.ok(shown[0].indexOf('What they did') < shown[0].indexOf('<h3>Settings</h3>'), 'counts first, then the settings');
+});
+
+test('What they did: sums over the last 7 and 30 days and the term, days on and paused, and what stands now', () => {
+  const env = setup();
+  const term = env.sandbox.currentTerm_(new Date());
+  const tab = env.ss.insertSheet('GuardrailCounts');
+  tab.appendRow(['Date', 'Term', 'ScreenFound', 'WarmUpsRefused', 'HeldWaiting', 'Superseded', 'AgreedPct', 'Compared', 'HoldOn', 'FlowsPaused', 'WrittenAt']);
+  tab.appendRow(countsRow(dayBefore(40), { Term: 'OLD', ScreenFound: 9 }));
+  tab.appendRow(countsRow(dayBefore(20), { Term: term, ScreenFound: 2, WarmUpsRefused: 1, FlowsPaused: '3' }));
+  tab.appendRow(countsRow(dayBefore(3), { Term: term, ScreenFound: 1, HoldOn: 'yes', FlowsPaused: '2 3' }));
+  tab.appendRow(countsRow(dayBefore(1), { Term: term, WarmUpsRefused: 4, HeldWaiting: 2, Superseded: 1, AgreedPct: 85, Compared: 40 }));
+  tab.appendRow(countsRow(dayBefore(0), { Term: term, ScreenFound: 50 })); // today's: not counted until tomorrow
+
+  const shown = [];
+  env.sandbox.SpreadsheetApp.getUi().showModalDialog = (out) => shown.push(out.getContent());
+  env.exported.showGuardrails();
+  const html = shown[0];
+  const row = (what) => {
+    const m = new RegExp('<td>' + what.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '</td><td><b>([^<]*)</b></td><td><b>([^<]*)</b></td><td><b>([^<]*)</b></td>').exec(html);
+    assert.ok(m, what);
+    return m.slice(1);
+  };
+  assert.deepEqual(row("System text found in a student's words (a retry counts again)"), ['1', '3', '3']);
+  assert.deepEqual(row("Warm-ups refused, the teacher's sent instead"), ['4', '5', '5']);
+  assert.deepEqual(row('Days the hold was on'), ['1', '1', '1']);
+  assert.deepEqual(row('Days Flow 3 was paused'), ['1', '2', '2']);
+  assert.deepEqual(row('Days Flow 2 was paused'), ['1', '1', '1']);
+  assert.deepEqual(row('Days with a count'), ['2 of 7', '3 of 30', '3']);
+  assert.match(html, /held for the teacher: 2/);
+  assert.match(html, /to date: 1/);
+  assert.match(html, /85% of 40 milestones agreed; the hold is off/);
+});

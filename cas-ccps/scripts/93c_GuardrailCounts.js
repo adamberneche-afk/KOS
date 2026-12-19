@@ -134,3 +134,62 @@ function _gcPruneScreen_(ss, now) {
   if (old) sheet.deleteRows(2, old);
   return old;
 }
+
+// ── The summary the Guardrails view (93) shows ──────────────────────────────
+// Over the last 7 and 30 days before today and the current term: the sums
+// of the daily counts, the days the hold was on and each flow was paused,
+// and how many days have a row (a day the watchdog didn't run has none);
+// "now" holds the newest row's held, superseded and agreement numbers.
+const GC_WINDOWS = [{ key: "week", days: 7 }, { key: "month", days: 30 }];
+
+function guardrailCountsSummary_(ss, now, tz) {
+  now = now ? new Date(now) : new Date();
+  tz = tz || Session.getScriptTimeZone();
+  const sheet = ss.getSheetByName(GC_TAB);
+  const rows = sheet && sheet.getLastRow() > 1
+    ? sheet.getRange(2, 1, sheet.getLastRow() - 1, GC_HEADERS.length).getValues() : [];
+  const col = {};
+  GC_HEADERS.forEach(function (h, i) { col[h] = i; });
+  const today = ymd_(now, tz);
+  const p = today.split("-").map(Number);
+  const daysAgo = function (n) { return ymd_(new Date(p[0], p[1] - 1, p[2] - n, 12), tz); };
+  const dated = rows.map(function (r) { return { day: cellYmd_(r[col.Date], tz), r: r }; })
+    .filter(function (x) { return x.day && x.day < today; });
+  const term = String(currentTerm_(now) || "");
+  const sets = {};
+  GC_WINDOWS.forEach(function (w) {
+    const from = daysAgo(w.days);
+    sets[w.key] = dated.filter(function (x) { return x.day >= from; });
+  });
+  sets.term = dated.filter(function (x) { return term && String(x.r[col.Term]) === term; });
+  const num = function (v) { const n = Number(v); return v === "" || isNaN(n) ? 0 : n; };
+  const totals = {};
+  Object.keys(sets).forEach(function (k) {
+    const s = sets[k];
+    const paused = {};
+    GC_PAUSE_FLOWS.forEach(function (n) {
+      paused[n] = s.filter(function (x) { return String(x.r[col.FlowsPaused]).split(/\s+/).indexOf(String(n)) !== -1; }).length;
+    });
+    totals[k] = {
+      daysRecorded: s.length,
+      since: s.length ? s[0].day : "",
+      screenFound: s.reduce(function (a, x) { return a + num(x.r[col.ScreenFound]); }, 0),
+      warmUpsRefused: s.reduce(function (a, x) { return a + num(x.r[col.WarmUpsRefused]); }, 0),
+      holdOnDays: s.filter(function (x) { return String(x.r[col.HoldOn]) === "yes"; }).length,
+      pausedDays: paused,
+    };
+  });
+  const latest = dated.length ? dated[dated.length - 1] : null;
+  return {
+    term: term,
+    totals: totals,
+    now: latest ? {
+      day: latest.day,
+      heldWaiting: latest.r[col.HeldWaiting],
+      superseded: latest.r[col.Superseded],
+      agreedPct: latest.r[col.AgreedPct],
+      compared: latest.r[col.Compared],
+      holdOn: latest.r[col.HoldOn],
+    } : null,
+  };
+}

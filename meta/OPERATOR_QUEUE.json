@@ -178,7 +178,7 @@
       "due": "2026-12-22",
       "after": "push-watchdog-fix",
       "kind": "manual",
-      "note": "The morning after the push, the Ledger has a GuardrailCounts tab with one row for the day before: its numbers plausible (FlowsPaused empty unless a flow is paused). A GuardrailScreen tab appears only once the screen finds something.",
+      "note": "The morning after the push, the Ledger has a GuardrailCounts tab with one row for the day before: its numbers plausible (FlowsPaused empty unless a flow is paused). A GuardrailScreen tab appears only once the screen finds something. Then open Admin Controls › 🛡 Guardrails: \"What they did\" shows that day in each column.",
       "done": null
     },
     {

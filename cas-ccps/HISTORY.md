@@ -4318,3 +4318,15 @@ results held and superseded, the re-grade agreement and whether the hold
 is on, and the paused flows. A released result is posted and its status
 moves on, so releases aren't counted. Counts start with the push; days
 before it have no row. The view's "What they did" section comes next.
+
+## The Guardrails view shows what they did (2026-12-19)
+
+⚙️ Admin Controls › 🛡 Guardrails opens with "What they did", from 93c's
+daily rows, before the settings: per guardrail, the last 7 days, the last
+30 days and the term so far (screen finds, warm-ups refused, days the hold
+was on, days each flow was paused, and how many days have a count, since a
+day the watchdog didn't run has none); then, as of the newest row, the
+Flow 2 results held, those superseded to date and the re-grade agreement.
+Today's row isn't counted until tomorrow. The same lines go to the log, and
+`guardrailCountsSummary_` (93c) is what the report to share will read.
+Before the first daily row the section says there are no counts yet.

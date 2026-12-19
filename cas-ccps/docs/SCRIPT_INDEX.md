@@ -159,6 +159,6 @@ shares each project's global scope.
 | `91d_TalkRequestTeacher.js` | teacher-dashboard |  | The teacher's "Talk to" list: students who asked to talk about their feedback (91), oldest first, and marking each one Talked with an outcome. |
 | `91f_TalkMeasures.js` | central-ledger |  | 6.1's weekly counts: how often students asked to talk about AI feedback, how soon the talk happened, and what it found. |
 | `92_DataAxioms.js` | central-ledger |  | Reads the live calendar and schedule data and names each row that can't be true (a lesson starting on a day without school, two lessons of a course on one day, a date that can't be read), so a bad row … |
-| `93_Guardrails.js` | central-ledger |  | A read-only view of CAS's guardrails (93b's list) for a teacher or a division reviewer: each one's name, what it does and protects against, each setting's current value and default, who changes it and … |
+| `93_Guardrails.js` | central-ledger |  | A read-only view of CAS's guardrails (93b's list) for a teacher or a division reviewer: what they did (93c's daily counts), then each one's name, what it does and protects against, each setting's … |
 | `93b_GuardrailsList.js` | central-ledger |  | The list of CAS's guardrails, in words a teacher or a division reviewer can read: what each does, what it protects against, its settings and their defaults, and who changes them where. |
 | `93c_GuardrailCounts.js` | central-ledger |  | What the guardrails did, one GuardrailCounts row per day: counts only, for the Guardrails view (93) and the report shared from it. |
