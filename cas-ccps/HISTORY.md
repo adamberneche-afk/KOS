@@ -4064,3 +4064,17 @@ from an ID it doesn't hold. The export guard for lost leading zeros now
 reads the SIS Login ID only: a short SIS User ID is the district's own
 number, not a lost zero. The tab is cleared at the year's end with
 Unenrolled.
+
+## The watchdog leaves undelivered warm-ups to 41 (2026-12-19)
+
+With the watchdog live (`CAS_WATCHDOG_DRY_RUN = false`), it timed out a
+warm-up left at PENDING for about an hour and marked it INCOMPLETE. When
+Flow 3 backed up, that caught warm-ups still waiting their turn: 41 paces
+Flow 3's inputs, retries an unanswered one for up to 90 minutes, and gives
+the teacher's anchor when the retries run out, and the 6:15 morning check
+gives it for any of the day left. A warm-up the student never saw was
+recorded INCOMPLETE, and once INCOMPLETE neither 41 nor the morning check
+delivers it (seen on 12-17, when Flow 3 had stalled and its backlog
+drained that afternoon). The watchdog now clocks a PENDING or
+PENDING_BRIDGE warm-up only once its lesson day has passed (or its date
+can't be read); PENDING_EVAL and the other queues are unchanged.

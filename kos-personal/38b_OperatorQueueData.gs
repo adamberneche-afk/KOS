@@ -48,7 +48,7 @@ const OPERATOR_QUEUE_ROWS = [
     "title": "Re-upload the teacher guide to NotebookLM",
     "function": null,
     "due": "2026-12-18",
-    "done": null
+    "done": "2026-12-19"
   },
   {
     "id": "studio-flow-check",
@@ -69,6 +69,13 @@ const OPERATOR_QUEUE_ROWS = [
     "title": "Flow 3’s timing after a school day with its flow back on",
     "function": "reportWarmUpTiming",
     "due": "2026-12-16",
+    "done": null
+  },
+  {
+    "id": "push-watchdog-fix",
+    "title": "Push the Central Ledger (the watchdog fix)",
+    "function": null,
+    "due": "2026-12-21",
     "done": null
   },
   {

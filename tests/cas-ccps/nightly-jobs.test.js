@@ -250,7 +250,10 @@ test('buildUpcomingLessons, the trigger\'s entry point, writes the planned lesso
   const before = rows(ss, 'LessonContext').length;
   const r = exported.buildUpcomingLessons();
   assert.equal(r.apply, true, 'the trigger writes; it is not a preview');
-  assert.ok(preview.planned.length > 0, 'the plan has lessons to draft');
+  // A week ahead with no school day (winter break: seen 2026-12-19) plans
+  // nothing; the trigger still writes rather than previews.
+  const noSchoolWeek = preview.planned.length === 0 && preview.skipped.some((s) => s.reason === 'NO_SCHOOL');
+  if (!noSchoolWeek) assert.ok(preview.planned.length > 0, 'the plan has lessons to draft');
   const drafted = preview.planned.filter((s) => !(s.date === ymd(TOMORROW) && s.period === '2')).length;
   assert.equal(r.written, drafted, JSON.stringify(r.failed));
   assert.equal(rows(ss, 'LessonContext').length, before + r.written);

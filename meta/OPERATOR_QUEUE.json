@@ -70,8 +70,8 @@
       "due": "2026-12-18",
       "after": null,
       "kind": "manual",
-      "note": "cas-ccps/docs/notebooklm-sources/TEACHER_REFERENCE_GUIDE.md changed with #785 and #786 (Check Canvas): replace the old source with it.",
-      "done": null
+      "note": "cas-ccps/docs/notebooklm-sources/TEACHER_REFERENCE_GUIDE.md changed with #785 and #786 (Check Canvas): replace the old source with it. Done 12-19 (the operator shared the notebook).",
+      "done": "2026-12-19"
     },
     {
       "id": "studio-flow-check",
@@ -107,6 +107,18 @@
       "after": "studio-flow-check",
       "kind": "paste",
       "note": "12-14: 301 sent, 0 answered, and 0 Studio Flow 3 rows in 14 days, though the tab showed Flow 3 rows harvested that morning: paste the report, and the Timestamp, Flow and QueueID of the newest Flow 3 row, so Claude Code can tell a report bug from Studio.",
+      "done": null
+    },
+    {
+      "id": "push-watchdog-fix",
+      "title": "Push the Central Ledger (the watchdog fix)",
+      "project": "Repo",
+      "file": null,
+      "function": null,
+      "due": "2026-12-21",
+      "after": null,
+      "kind": "manual",
+      "note": "node run.js --latest, once the watchdog PR merges. Until then, warm-ups still waiting on Flow 3 can be marked INCOMPLETE by the watchdog; setting CAS_WATCHDOG_DRY_RUN to true in the Ledger's Script Properties stops that in the meantime (it also stops the watchdog's other timeouts).",
       "done": null
     },
     {

@@ -32,7 +32,11 @@ const TEACHER = 'teacher@ccpsnet.net';
 const pad = (n) => String(n).padStart(2, '0');
 const ymd = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
 const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
-const TODAY = (() => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; })();
+// Today, moved back before a break: the plan looks a week ahead, and in a
+// break (winter break: seen 2026-12-19) that week has no school day. 22
+// takes a lesson up to 30 days back but only 7 ahead of the real today, so
+// the plan starts at the last week before it with three school days (below).
+let TODAY = (() => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; })();
 
 function parseCsv(text) {
   const rows = [];
@@ -141,6 +145,7 @@ function expectedSlots(noSchool) {
   }
   return out;
 }
+while (expectedSlots().length < 6) TODAY = addDays(TODAY, -1);
 
 // ── repo data ─────────────────────────────────────────────────────────
 

@@ -353,13 +353,25 @@ function _wdCheckWarmUpQueue_(ss, releaseMap, touchedKeys, dryRun) {
   const timeoutStatus = WD_TIMEOUT_STATUS.WARMUP_QUEUE;
   // A paused flow's rows wait on purpose (00k): never stale, never timed out.
   const paused3 = flowPaused_(3), paused4 = flowPaused_(4);
+  // A warm-up not yet delivered whose lesson is today or later is 41's to
+  // finish: it paces Flow 3's inputs, retries an unanswered one, and gives
+  // the teacher's anchor when the retries run out, and the 6:15 morning
+  // check (86) gives it for any of today's left. Timing it out here would
+  // mark a warm-up the student never saw INCOMPLETE. Only a row whose
+  // lesson day has passed (or whose date can't be read) is clocked.
+  const tz = Session.getScriptTimeZone();
+  const today = ymd_(new Date(), tz);
+  const notYetDue = function (row) {
+    const d = cellYmd_(row[C.LESSON_DATE], tz);
+    return d !== '' && d >= today;
+  };
 
   const pending = _wdCheckSheet_(sheet, 'WarmUpQueue', C.STATUS, ['PENDING'],
     WD_WARMUP_QUEUE_KNOWN_STATUSES, paused3 ? Infinity : WD_STALE_MINS.WARMUP_PENDING, timeoutStatus,
-    releaseMap, touchedKeys, function (row) { return String(row[C.QUEUE_ID]).trim(); }, true, dryRun);
+    releaseMap, touchedKeys, function (row) { return String(row[C.QUEUE_ID]).trim(); }, true, dryRun, notYetDue);
   const pendingBridge = _wdCheckSheet_(sheet, 'WarmUpQueue', C.STATUS, ['PENDING_BRIDGE'],
     WD_WARMUP_QUEUE_KNOWN_STATUSES, paused3 ? Infinity : WD_STALE_MINS.WARMUP_PENDING_BRIDGE, timeoutStatus,
-    releaseMap, touchedKeys, function (row) { return String(row[C.QUEUE_ID]).trim(); }, false, dryRun);
+    releaseMap, touchedKeys, function (row) { return String(row[C.QUEUE_ID]).trim(); }, false, dryRun, notYetDue);
   const pendingEval = _wdCheckSheet_(sheet, 'WarmUpQueue', C.STATUS, ['PENDING_EVAL'],
     WD_WARMUP_QUEUE_KNOWN_STATUSES, paused4 ? Infinity : WD_STALE_MINS.WARMUP_PENDING_EVAL, timeoutStatus,
     releaseMap, touchedKeys, function (row) { return String(row[C.QUEUE_ID]).trim(); }, false, dryRun);
@@ -394,9 +406,12 @@ function _wdReportMissingTab_(sheetLabel) {
 // as it would live — the ONE line skipped is the actual
 // sheet.getRange(...).setValue(timeoutStatus) write. See
 // runQueueWatchdog's own header for the full reasoning.
+//
+// notYetFn (optional): a watched row it returns true for is counted but
+// not clocked, so it can't time out (and its old clock is pruned).
 function _wdCheckSheet_(sheet, sheetLabel, statusCol, watchedStatuses, knownStatuses,
                           staleMins, timeoutStatus, releaseMap, touchedKeys, keyFn,
-                          scanUnknownToo, dryRun) {
+                          scanUnknownToo, dryRun, notYetFn) {
   const lastRow = sheet.getLastRow();
   if (lastRow <= 1) return { watched: 0, timedOut: 0, unknown: 0 };
 
@@ -415,6 +430,7 @@ function _wdCheckSheet_(sheet, sheetLabel, statusCol, watchedStatuses, knownStat
 
     if (watchedStatuses.indexOf(status) !== -1) {
       watched++;
+      if (notYetFn && notYetFn(row)) continue;
       // The key includes the row's OWN current status (fix #4 in this
       // file's header) — a row that legitimately transitions to a
       // different watched status (e.g. WarmUpQueue's PENDING ->
