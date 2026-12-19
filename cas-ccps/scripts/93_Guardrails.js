@@ -3,7 +3,7 @@
 // BOUND TO: Central Ledger spreadsheet (cas-ccps:central-ledger)
 // TRIGGERS: none. ⚙️ Admin Controls › 🛡 Guardrails runs showGuardrails().
 //
-// PURPOSE: A read-only view of CAS's guardrails (93b's list) for a teacher or a division reviewer: each one's name, what it does and protects against, each setting's current value and default, who changes it and where, and its last logged change.
+// PURPOSE: A read-only view of CAS's guardrails (93b's list) for a teacher or a division reviewer: what they did (93c's daily counts), then each one's name, what it does and protects against, each setting's current value and default, who changes it and where, and its last logged change.
 //
 // Values are read live when the view opens: a Script Property from the
 // Ledger's properties, a switch (00k's pause) from _CONFIG or a property as
@@ -13,8 +13,9 @@
 // and its history is in cas-ccps/HISTORY.md. Editing stays where it is: the
 // view links to Project Settings and never writes a setting.
 //
-// DATA BOUNDARY: reads 93b's settings and ConfigChangeLog's When, Source,
-// Key, Change and By; writes nothing. No student data.
+// DATA BOUNDARY: reads 93b's settings, GuardrailCounts (93c, counts only)
+// and ConfigChangeLog's When, Source, Key, Change and By; writes nothing.
+// No student data.
 // =============================================================================
 
 const GR_PROPERTY_SOURCE = "Script property"; // 88's CCL_SOURCES.prop
@@ -130,13 +131,67 @@ function _grHtml_(report, settingsUrl) {
     "<p>Read-only. Values are read now; a property change is logged at the next check, up to 6 hours later.</p>" + rows;
 }
 
+// "What they did": 93c's daily counts as rows of [guardrail, what, week,
+// month, term], then what stands now. Counts only.
+function guardrailCountsRows_(summary) {
+  const t = summary.totals;
+  const each = function (f) { return [f(t.week), f(t.month), f(t.term)]; };
+  const rows = [
+    ["The submit-time screen", "System text found in a student's words (a retry counts again)", each(function (x) { return x.screenFound; })],
+    ["The warm-up shape gate", "Warm-ups refused, the teacher's sent instead", each(function (x) { return x.warmUpsRefused; })],
+    ["The low-agreement hold", "Days the hold was on", each(function (x) { return x.holdOnDays; })],
+  ];
+  GC_PAUSE_FLOWS.forEach(function (n) {
+    rows.push(["The pause switch per flow", "Days Flow " + n + " was paused", each(function (x) { return x.pausedDays[n]; })]);
+  });
+  rows.push(["", "Days with a count", [t.week.daysRecorded + " of 7", t.month.daysRecorded + " of 30", t.term.daysRecorded]]);
+  return rows.map(function (r) { return [r[0], r[1]].concat(r[2]); });
+}
+
+function guardrailCountsNow_(summary) {
+  const n = summary.now;
+  if (!n) return [];
+  const agreed = n.agreedPct === "" ? "no case re-graded yet"
+    : n.agreedPct + "% of " + n.compared + " milestones agreed";
+  return [
+    "Flow 2 results held for the teacher: " + (n.heldWaiting === "" ? "unknown" : n.heldWaiting),
+    "Held results never delivered because the student submitted again, to date: " + (n.superseded === "" ? "unknown" : n.superseded),
+    "Re-grade agreement, newest Flow 2 version: " + agreed + "; the hold is " + (n.holdOn === "yes" ? "on" : n.holdOn === "no" ? "off" : "unknown"),
+  ];
+}
+
+function _grCountsHtml_(summary) {
+  const h = _casHtml_;
+  if (!summary.now) {
+    return "<h3>What they did</h3><p>No counts yet: the first row is written the morning after the push, for the day before.</p>";
+  }
+  const termHead = "This term" + (summary.term ? " (" + summary.term + (summary.totals.term.since ? ", since " + summary.totals.term.since : "") + ")" : "");
+  const rows = guardrailCountsRows_(summary).map(function (r) {
+    return "<tr>" + r.map(function (c, i) { return i > 1 ? "<td><b>" + h(c) + "</b></td>" : "<td>" + h(c) + "</td>"; }).join("") + "</tr>";
+  }).join("");
+  return "<h3>What they did</h3><p>Counts only, one row a day (93c), up to yesterday.</p>" +
+    "<table><tr><th>Guardrail</th><th>What</th><th>Last 7 days</th><th>Last 30 days</th><th>" + h(termHead) + "</th></tr>" + rows + "</table>" +
+    "<p>As of " + h(summary.now.day) + ":<br>" + guardrailCountsNow_(summary).map(h).join("<br>") + "</p>";
+}
+
 // ⚙️ Admin Controls › 🛡 Guardrails.
 function showGuardrails() {
   const ss = SpreadsheetApp.openById(getConfig_().ledgerSsId);
-  const report = guardrailsReport_(ss, PropertiesService.getScriptProperties(), Session.getScriptTimeZone());
+  const tz = Session.getScriptTimeZone();
+  const report = guardrailsReport_(ss, PropertiesService.getScriptProperties(), tz);
   guardrailsLines_(report).forEach(function (l) { Logger.log("[S93] " + l); });
+  let counts = "";
+  try {
+    const summary = guardrailCountsSummary_(ss, new Date(), tz);
+    guardrailCountsRows_(summary).forEach(function (r) { Logger.log("[S93] " + r.join(" | ")); });
+    guardrailCountsNow_(summary).forEach(function (l) { Logger.log("[S93] " + l); });
+    counts = _grCountsHtml_(summary);
+  } catch (e) {
+    counts = "<h3>What they did</h3><p>Unavailable: " + _casHtml_(e.message) + "</p>";
+  }
   let url = "";
   try { url = "https://script.google.com/home/projects/" + ScriptApp.getScriptId() + "/settings"; } catch (e) { /* the view still opens, unlinked */ }
-  SpreadsheetApp.getUi().showModalDialog(HtmlService.createHtmlOutput(_grHtml_(report, url)).setWidth(900).setHeight(600), "Guardrails");
+  const html = _grHtml_(report, url).replace("<p>Read-only.", function () { return counts + "<h3>Settings</h3><p>Read-only."; });
+  SpreadsheetApp.getUi().showModalDialog(HtmlService.createHtmlOutput(html).setWidth(900).setHeight(600), "Guardrails");
   return report;
 }
