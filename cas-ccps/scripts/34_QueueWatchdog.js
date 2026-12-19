@@ -372,8 +372,13 @@ function _wdCheckWarmUpQueue_(ss, releaseMap, touchedKeys, dryRun) {
   const pendingBridge = _wdCheckSheet_(sheet, 'WarmUpQueue', C.STATUS, ['PENDING_BRIDGE'],
     WD_WARMUP_QUEUE_KNOWN_STATUSES, paused3 ? Infinity : WD_STALE_MINS.WARMUP_PENDING_BRIDGE, timeoutStatus,
     releaseMap, touchedKeys, function (row) { return String(row[C.QUEUE_ID]).trim(); }, false, dryRun, notYetDue);
+  // An answered warm-up waiting for Flow 4's score is never timed out:
+  // INCOMPLETE would tell the student no response was written, and 25 would
+  // score the answer again as late (no feedback, no extra credit). Flow 4
+  // shares 41's pacing and retries and has no fallback, so a backlog can
+  // outlast any timeout; the row stays "being checked" and is alerted on.
   const pendingEval = _wdCheckSheet_(sheet, 'WarmUpQueue', C.STATUS, ['PENDING_EVAL'],
-    WD_WARMUP_QUEUE_KNOWN_STATUSES, paused4 ? Infinity : WD_STALE_MINS.WARMUP_PENDING_EVAL, timeoutStatus,
+    WD_WARMUP_QUEUE_KNOWN_STATUSES, paused4 ? Infinity : WD_STALE_MINS.WARMUP_PENDING_EVAL, null,
     releaseMap, touchedKeys, function (row) { return String(row[C.QUEUE_ID]).trim(); }, false, dryRun);
   // Unknown-status scan only needs to run once per sheet, not once per
   // watched status — folded into the PENDING pass above via its own
@@ -409,6 +414,8 @@ function _wdReportMissingTab_(sheetLabel) {
 //
 // notYetFn (optional): a watched row it returns true for is counted but
 // not clocked, so it can't time out (and its old clock is pruned).
+// timeoutStatus null: a row past the threshold is alerted on once and
+// never changed.
 function _wdCheckSheet_(sheet, sheetLabel, statusCol, watchedStatuses, knownStatuses,
                           staleMins, timeoutStatus, releaseMap, touchedKeys, keyFn,
                           scanUnknownToo, dryRun, notYetFn) {
@@ -449,7 +456,19 @@ function _wdCheckSheet_(sheet, sheetLabel, statusCol, watchedStatuses, knownStat
         releaseMap[retryKey] = retries;
         releaseMap[key] = nowMs; // reset the clock either way
 
-        if (retries >= WD_STUCK_THRESHOLD) {
+        if (retries >= WD_STUCK_THRESHOLD && timeoutStatus === null) {
+          // Alert only: said once, when the row first passes the threshold;
+          // the row is left in its status for its flow to finish.
+          if (retries === WD_STUCK_THRESHOLD) {
+            console.error('[Watchdog] ' + sheetLabel + ' row ' + rowNum + ' still at ' + status +
+              ' after ' + retries + ' stale checks; left as it is.');
+            _wdSendChatAlert_(
+              '🟠 Still waiting — ' + sheetLabel + ' row ' + rowNum + '\n' +
+              'At "' + status + '" for over ' + (staleMins * retries) + ' minutes. Left as it is, so the ' +
+              'work is kept: check the flow is turned on and answering.'
+            );
+          }
+        } else if (retries >= WD_STUCK_THRESHOLD) {
           if (!dryRun) {
             sheet.getRange(rowNum, statusCol + 1).setValue(timeoutStatus);
           }
@@ -780,4 +799,32 @@ function removeQueueWatchdogTrigger() {
   });
   Logger.log('[Watchdog] Removed ' + removed + ' ' + WD_TRIGGER_FN + ' trigger(s).');
   return removed;
+}
+
+// -----------------------------------------------------------------------
+// Answered warm-ups the watchdog marked INCOMPLETE while they waited for
+// Flow 4 (before it left PENDING_EVAL alone, 2026-12-19). Their sign: an
+// answer in response_text and no total score; 25 marks a blank warm-up
+// INCOMPLETE with an empty answer and 0s. Each goes back to PENDING_EVAL,
+// so 41 sends it to Flow 4 and it is scored as answered on time.
+// Preview first; both log counts only.
+// -----------------------------------------------------------------------
+function previewWatchdogIncompleteRepair() { return _wdRepairIncompletes_(false); }
+function repairWatchdogIncompletes() { return _wdRepairIncompletes_(true); }
+
+function _wdRepairIncompletes_(apply) {
+  requireScriptOwner_();
+  const sheet = SpreadsheetApp.openById(getConfig_().adminSsId).getSheetByName('WarmUpQueue');
+  const out = { found: 0, restored: 0 };
+  if (!sheet || sheet.getLastRow() < 2) return out;
+  const data = sheet.getRange(2, 1, sheet.getLastRow() - 1, WQ.RESPONSE_TEXT + 1).getValues();
+  data.forEach(function (r, i) {
+    if (String(r[WQ.STATUS]).trim() !== 'INCOMPLETE') return;
+    if (!String(r[WQ.RESPONSE_TEXT] || '').trim() || String(r[WQ.TOTAL_SCORE]).trim() !== '') return;
+    out.found++;
+    if (apply) { sheet.getRange(i + 2, WQ.STATUS + 1).setValue('PENDING_EVAL'); out.restored++; }
+  });
+  Logger.log('[Watchdog] Answered warm-ups marked INCOMPLETE while waiting for Flow 4: ' + out.found +
+    (apply ? '; ' + out.restored + ' put back to PENDING_EVAL for Flow 4.' : '. repairWatchdogIncompletes() puts them back.'));
+  return out;
 }

@@ -4078,3 +4078,17 @@ delivers it (seen on 12-17, when Flow 3 had stalled and its backlog
 drained that afternoon). The watchdog now clocks a PENDING or
 PENDING_BRIDGE warm-up only once its lesson day has passed (or its date
 can't be read); PENDING_EVAL and the other queues are unchanged.
+
+## The watchdog keeps answered warm-ups waiting for Flow 4 (2026-12-19)
+
+The second half of the watchdog review after #788. A warm-up the student
+answered waits at PENDING_EVAL for Flow 4's score; the watchdog marked it
+INCOMPLETE after about an hour (90 minutes at the operator's 30-minute
+cadence). The Student Dashboard then said no response was written, and
+25 scored the answer again the next night as late: no feedback, no extra
+credit. Flow 4 shares Flow 3's pacing and retries in 41 and has no
+fallback, so a backlog outlasts any timeout. The watchdog now never
+changes a PENDING_EVAL row: past the threshold it sends one alert and
+leaves the row "being checked". `previewWatchdogIncompleteRepair()` and
+`repairWatchdogIncompletes()` (34) put back to PENDING_EVAL the ones it
+had marked: INCOMPLETE with an answer and no total score.
