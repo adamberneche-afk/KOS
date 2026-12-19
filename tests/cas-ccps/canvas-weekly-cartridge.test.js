@@ -50,11 +50,13 @@ test('79b is the builder\'s output; each assignment is the full cartridge\'s, wi
     'run: node tools/cas-ccps/build-canvas-cartridge.js');
   const { exported } = load();
   const L = exported.CANVAS_CARTRIDGE_LESSONS;
-  const full = {};
+  const full = {}, url = {};
   cartridge.build().forEach((c) => c.entries.forEach(([p, v]) => { full[p] = String(v); }));
+  cartridge.build({ url: true }).forEach((c) => c.entries.forEach(([p, v]) => { url[p] = String(v); }));
   const keys = Object.keys(L);
   assert.ok(keys.length > 50);
-  keys.forEach((k) => assert.equal(L[k].url, full[L[k].assignmentId + '/assignment.xml'], k + ': the full cartridge\'s XML'));
+  keys.forEach((k) => assert.equal(L[k].text, full[L[k].assignmentId + '/assignment.xml'], k + ': the full cartridge\'s XML'));
+  keys.forEach((k) => assert.equal(L[k].url, url[L[k].assignmentId + '/assignment.xml'], k + ': the Website URL build\'s XML'));
   const k = keys[0];
   assert.match(L[k].text, /<format type="text"\/>/);
   assert.match(L[k].text, /To turn this in:/);

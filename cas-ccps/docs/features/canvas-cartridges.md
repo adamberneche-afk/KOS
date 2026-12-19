@@ -3,15 +3,15 @@
 Moved from `cas-ccps/README.md` on 2026-11-21 (meta/AUDIT_STRUCTURE_2026-11-20.md,
 4.2); the README's "Features" table links every file in this folder.
 
-`curriculum/canvas-cartridges/8175.imscc` and `8177.imscc` are Common
+`curriculum/canvas-cartridges/8110.imscc`, `8175.imscc` and `8177.imscc` are Common
 Cartridge 1.3 packages, one per course. Import one into its Canvas course
 with Settings → Import Course Content → Common Cartridge 1.x Package. Each
 holds a module per lesson the course has (above), in teaching order, with the
 lesson's assignment: its student prompt without the Canvas title and
 "Submission" lines, and directions to work in the student's CAS document for
 the lesson, a link to the student's assignment dashboard to Submit for
-Feedback, and directions to submit the document's link (Website URL, 100
-points). The dashboard link is the Student Dashboard's one deployment URL,
+Feedback, and directions to paste the turn-in code (Text Entry, 100
+points; below). The dashboard link is the Student Dashboard's one deployment URL,
 from `data/deployment-urls.json`; it never changes, because the web app is
 only ever versioned on that deployment. Another install builds its own
 cartridges with `--student-url <its /exec URL> --out <folder>`, and its
@@ -26,17 +26,20 @@ or an approved prompt; the tests fail while a committed cartridge is out of
 date. (The pacing-guide unit builder, `buildCourse`, is kept and tested.)
 
 **Turn-in codes (stage 4 of [`meta/TURN_IN_CODE_PLAN_2026-11.md`](../../../meta/TURN_IN_CODE_PLAN_2026-11.md), D17).**
-`--turn-in <selector>` makes the selected lessons' assignments a text entry
-(`<format type="text"/>`, which Canvas imports as Text Entry) whose
+Every committed cartridge's assignments are a text entry
+(`<format type="text"/>`, which Canvas imports as Text Entry), as this
+install's `TURN_IN_CODE_COURSES` is `all`. `--turn-in <selector>` builds a
+cartridge where only the selected lessons take the code. A text entry's
 description opens with the turn-in instruction ("To turn this in: open your
 assignment dashboard, answer the question about your feedback, then copy
-your turn-in code and paste it here.") and whose **How to submit** asks for
+your turn-in code and paste it here.") and its **How to submit** asks for
 the code. The selector is course codes and lesson ConfigIDs, comma-separated
 (`8177`, or `CAS-8177-THE-HYPE-MACHINE,CAS-8175-L05`); there is no unit
 selector, because the lesson data has no unit field, and a part is refused
-(Canvas has one assignment per lesson). The build goes to
-`canvas-cartridges/turn-in/` (git-ignored); without `--turn-in` the
-committed cartridges don't change. Points stay 100; the cartridge sets no
+(Canvas has one assignment per lesson). That build goes to
+`canvas-cartridges/turn-in/` (git-ignored), never over the committed
+cartridges. Another install's (`--student-url`) stay Website URL: an
+install starts with turn-in codes off. Points stay 100; the cartridge sets no
 assignment group, so move turn-in assignments to the formative group.
 
 **Re-importing into a course that has the cartridge:** the earlier import's

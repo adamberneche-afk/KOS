@@ -70,7 +70,7 @@ test('a lesson assignment is the Canvas text without its title and submission li
   assert.equal(xml.length, 36);
   xml.forEach(([p, x]) => {
     assert.match(x, /<gradable points_possible="100">true<\/gradable>/, p);
-    assert.match(x, /<format type="url"\/>/, p);
+    assert.match(x, /<format type="text"\/>/, p);
     assert.match(x, /assignment doc for this lesson|each part\\'s assignment doc|each part&#39;s assignment doc|each part's assignment doc/, p);
     assert.doesNotMatch(x, /CAS document|response zone|\*\w[^*]*\*/, p);
     assert.doesNotMatch(x, /Title: Assignment|<p>Project: |Bell Ringer|Grading Tip|Pacing guide dates/, p);
@@ -89,7 +89,7 @@ test('a lesson assignment is the Canvas text without its title and submission li
 // Audit #6 (2026-11-01): a lesson in parts (PARTS.json) stays one Canvas
 // assignment and grade; its page lists the parts and asks for the last
 // part's link.
-test('a lesson in parts lists its parts, each in order, and asks for the last part\'s link', () => {
+test('a lesson in parts lists its parts, each in order, and asks for the turn-in code once every part is done', () => {
   const parts = require('../../tools/cas-ccps/build-lesson-assignments.js').build().parts;
   const inParts = Object.keys(parts).filter((k) => parts[k].length > 1);
   assert.ok(inParts.length > 0);
@@ -103,7 +103,7 @@ test('a lesson in parts lists its parts, each in order, and asks for the last pa
       const x = xml.find((t) => t.indexOf('This lesson is in ' + list.length + ' parts') !== -1 &&
         list.every((p) => un(t).indexOf('<li>' + p.partTitle + '</li>') !== -1));
       assert.ok(x, k + ': no assignment lists its ' + list.length + ' parts');
-      assert.match(x, new RegExp('link to your Part ' + list.length + ' document'));
+      assert.match(x, /When you have finished every part and have your turn-in code/);
       assert.match(x, /&lt;ol&gt;/);
     });
   });
