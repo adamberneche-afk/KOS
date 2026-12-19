@@ -510,17 +510,22 @@ const AG_COL_BOTTOM = 290; // where the plan and the right column end; the learn
 const AG_MIN_PT = 10;
 const AG_BELL_PT = 12;
 
-// Lines a paragraph takes at a size in a width, wrapping at spaces.
+// Lines a paragraph takes at a size in a width, wrapping at spaces. A line
+// break in it (a doc cell of two paragraphs) starts a new line, as drawn.
 function _agLines_(text, size, width) {
   const room = Math.max(size, width - 2 * AG_INSET);
   const wordW = function (w) { let n = 0; for (let i = 0; i < w.length; i++) n += _agCharEm_(w[i]); return n * size; };
   const space = 0.28 * size;
-  let lines = 1, col = 0;
-  String(text).split(/\s+/).filter(Boolean).forEach(function (w) {
-    let ww = wordW(w);
-    if (col && col + space + ww > room) { lines++; col = 0; }
-    col += (col ? space : 0) + ww;
-    while (col > room) { lines++; col -= room; }
+  let lines = 0;
+  String(text).split(/\r?\n|\r|\v/).forEach(function (seg) {
+    let col = 0;
+    lines++;
+    seg.split(/\s+/).filter(Boolean).forEach(function (w) {
+      let ww = wordW(w);
+      if (col && col + space + ww > room) { lines++; col = 0; }
+      col += (col ? space : 0) + ww;
+      while (col > room) { lines++; col -= room; }
+    });
   });
   return lines;
 }

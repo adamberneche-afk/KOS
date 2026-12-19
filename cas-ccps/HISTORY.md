@@ -4193,3 +4193,14 @@ Teacher Dashboard shows every rating as "SCR 3 — Limited supervision"; the
 parent report's "Teacher's score: N out of 5" is now "Teacher's rating: 2
 (without supervision)", like its competency lines. The student's feedback
 never shows a mark, and doesn't now.
+
+## A warm-up on two lines fits its agenda row (2026-12-19)
+
+From the operator's class notes: "fix agenda spacing for warm-ups". A
+lesson doc's itinerary cell can hold two paragraphs ("Warm-up", then the
+question). The agenda slide's fitter (67's `_agLines_`) split text at any
+white space, so it counted the line break as a space: the title looked
+like one line, kept its full size and the mode word under it, and the
+drawn text ran out of its row. A line break now starts a new line in the
+count, so the title is sized for the lines it has and the mode word is
+left off, in the one-course and the several-course layouts alike.

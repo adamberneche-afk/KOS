@@ -69,7 +69,7 @@ function load() {
   const env = loadGasFiles([S('00_SharedConfig.js'), S('00c_CentralLedgerShared.js'), S('00d_TeacherDashboardShared.js'), S('00e_StudentDashboardShared.js'), S('22_LessonContextHandler.js'), S('26_CompetencyAlignmentLog.js'),
     S('23_StudentProfileManager.js'), S('27_LessonFrameGenerator.js'), S('32_CompetencyRubricImporter.js'), S('55b_LessonAssignmentData.js'), S('00g_HeaderMap.js'), S('66_LessonDoc.js'), S('00j_CasEmblemData.js'), S('67_AgendaDeck.js'), S('68_LessonParts.js')],
   ['makeOrRefreshLessonDoc_', 'makeAgendaDeck_', 'nextAgendaDay_', 'agendaSlideSpec_', 'agendaMissingDay_', 'getConfig_', '_agAnnouncements_',
-    '_agClip_', '_agGoalCore_', 'AG_MIN_PT', 'AG_BELL_PT'],
+    '_agClip_', '_agGoalCore_', '_agLines_', 'AG_MIN_PT', 'AG_BELL_PT', 'AG_INSET', 'AG_LINE'],
   { Session: { getScriptTimeZone: () => 'America/New_York', getActiveUser: () => ({ getEmail: () => TEACHER }) } });
   const { sandbox } = env;
   const ss = sandbox.SpreadsheetApp.create('Central Ledger');
@@ -253,6 +253,33 @@ test('the layout: every box inside the slide, text sized to fit, the long title 
   const long = texts.find((e) => /CHHS Brand Audit \(The Home Field Advantage\)/.test(e.paras[0][0].t));
   assert.ok(long, 'the long title whole, on two lines');
   assert.equal(long.paras.length, 1, 'no mode line under a two-line title');
+});
+
+// The operator's class notes (12-19): a warm-up whose itinerary cell holds two
+// paragraphs ran out of its row, because the fitter counted the line break as
+// a space. A line break starts a new line, and the row's text fits its row.
+test('a row title with a line break is measured as two lines and fits its row', () => {
+  const { exported: x } = load();
+  assert.equal(x._agLines_('Warm-up\nWhat did you choose?', 14, 400), 2);
+  assert.equal(x._agLines_('Warm-up What did you choose?', 14, 400), 1);
+  assert.equal(x._agLines_('a\r\nb\vc', 14, 400), 3);
+  const d = {
+    lessonNo: 'L02', unitName: 'Economics Basics', courseName: '8110 Marketing', dateLabel: 'Monday, January 4',
+    scheduleLabel: 'Schedule A', day: { n: 1, of: 2 }, lastDay: false,
+    rows: [{ mode: 'warmup', title: 'Warm-up\nWhat did you choose?' }, { mode: 'discuss', title: 'The Hook' },
+      { mode: 'devices', title: 'Parts 1 and 2' }, { mode: 'write', title: 'Exit ticket' }],
+    periods: [{ period: '1', minutes: [5, 10, 30, 5] }],
+    bell: [], announcements: [], due: [], goals: [],
+  };
+  const box = x.agendaSlideSpec_(d).elements.find((e) => e.kind === 'text' && /^Warm-up/.test(e.paras[0][0].t));
+  assert.ok(box, 'the warm-up row is drawn');
+  // Every paragraph in the box, as drawn (bold runs ~8% wider and taller).
+  const need = box.paras.reduce((h, p) => {
+    const r = p[0], sz = r.size * (r.bold ? 1.08 : 1);
+    return h + x._agLines_(r.t, sz, box.w) * sz * x.AG_LINE;
+  }, 0);
+  assert.ok(need <= box.h + 2 * x.AG_INSET + 0.01, 'the warm-up text fits its row: ' + need.toFixed(1) + ' > ' + (box.h + 2 * x.AG_INSET).toFixed(1));
+  assert.equal(box.paras.length, 1, 'no mode line under a title already on two lines');
 });
 
 // 5.14 (2026-12-05): no announcement vanishes. A course list matches each
