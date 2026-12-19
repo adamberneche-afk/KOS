@@ -44,6 +44,13 @@ const OPERATOR_QUEUE_ROWS = [
     "done": null
   },
   {
+    "id": "canvas-link-assignments",
+    "title": "Find any 8175 or 8177 Canvas assignment still asking for a link",
+    "function": null,
+    "due": "2027-01-08",
+    "done": null
+  },
+  {
     "id": "unenroll-left-students",
     "title": "Unenroll the students who left (about five)",
     "function": "unenrollStudentFromCourse",

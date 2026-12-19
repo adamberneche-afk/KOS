@@ -34,19 +34,21 @@
  * Stage<N>_Lesson_Cards.docx, data/CompetencyRubrics.json (through
  * build-unit-rubrics.js) and data/deployment-urls.json. The output is byte-for-byte reproducible.
  *
- * Turn-in codes (meta/TURN_IN_CODE_PLAN_2026-11.md, stage 4; D17). With
- * --turn-in, the selected lessons' assignments take a text entry instead of
- * a Website URL, and their description opens with the turn-in instruction:
- * the student pastes the turn-in code the assignment dashboard issues. The
+ * Turn-in codes (meta/TURN_IN_CODE_PLAN_2026-11.md, stage 4; D17). Every
+ * course's committed cartridge takes a text entry instead of a Website URL,
+ * its description opening with the turn-in instruction (the student pastes
+ * the turn-in code the assignment dashboard issues), since this install's
+ * TURN_IN_CODE_COURSES is "all". With --turn-in, a cartridge for only the
+ * selected lessons is written instead (the rest Website URL). The
  * selector is a comma-separated list of course codes (8177: every lesson the
  * course has) and lesson ConfigIDs as StudentAssignments records them
  * (CAS-8175-L05, CAS-8177-THE-HYPE-MACHINE; the CAS- prefix and case are
  * optional). The lesson data has no unit field, so there is no unit
  * selector, and a lesson in parts is named by its lesson, never a part:
- * Canvas keeps one assignment per lesson. Without --turn-in nothing changes:
- * the committed cartridges stay byte for byte as they were. A --turn-in
- * cartridge is written to canvas-cartridges/turn-in/ (git-ignored), never
- * over the committed ones. Points stay 100 (completion credit comes from the
+ * Canvas keeps one assignment per lesson. A --turn-in cartridge is written
+ * to canvas-cartridges/turn-in/ (git-ignored), never over the committed
+ * ones. Another install's cartridges (--student-url) stay Website URL: an
+ * install starts with turn-in codes off. Points stay 100 (completion credit comes from the
  * teacher's upload file, stage 3); the cartridge sets no assignment group, so
  * the teacher moves a turn-in assignment into the formative group by hand.
  *
@@ -60,7 +62,7 @@
  *   node tools/cas-ccps/build-canvas-cartridge.js --turn-in <selector>          write turn-in/<course>.imscc
  *   node tools/cas-ccps/build-canvas-cartridge.js --turn-in <selector> --print  print the hand-switch steps; write nothing
  *   node tools/cas-ccps/build-canvas-cartridge.js --student-url <url> --out <folder>
- *       another install's cartridges (packaging): every assignment links that
+ *       another install's cartridges (packaging), Website URL: every assignment links that
  *       install's Student Dashboard; written to the folder, outside the
  *       committed ones. The install's weekly cartridges need nothing: its
  *       Ledger puts its own STUDENT_DASHBOARD_URL in (79).
@@ -444,17 +446,19 @@ function manifestXml(code, courseTitle, modules, resources) {
 // (cas-ccps/curriculum/lessons/), so the cartridges carry those. buildCourse
 // (the pacing-guide units) is kept for reference and its tests.
 // The courses in the course table with at least one lesson: a course whose
-// lessons aren't written yet (8110, D20) gets no cartridge.
+// lessons aren't written yet gets no cartridge.
 function withLessons(lessons) {
   return Object.keys(rubrics.COURSES).filter((code) => (lessons.order[code] || []).length);
 }
 
-// opts.turnIn: a --turn-in selector (parseTurnIn); none builds today's cartridges.
+// opts.turnIn: a --turn-in selector (parseTurnIn); none: every course, the
+// committed cartridges. opts.url: every assignment Website URL (another install's).
 // opts.dashboardUrl: another install's Student Dashboard URL (--student-url).
 function build(opts) {
+  opts = opts || {};
   const lessons = require('./build-lesson-assignments.js').build();
-  const dashboardUrl = opts && opts.dashboardUrl ? checkedWebAppUrl(opts.dashboardUrl, '--student-url') : studentDashboardUrl();
-  const turnIn = opts && opts.turnIn != null ? parseTurnIn(opts.turnIn, lessons) : null;
+  const dashboardUrl = opts.dashboardUrl ? checkedWebAppUrl(opts.dashboardUrl, '--student-url') : studentDashboardUrl();
+  const turnIn = opts.url ? null : parseTurnIn(opts.turnIn != null ? opts.turnIn : withLessons(lessons).join(','), lessons);
   return withLessons(lessons).map((code) => buildLessonCourse(code, lessons, dashboardUrl, turnIn));
 }
 
@@ -573,7 +577,7 @@ function mainInstall(url, out, argv) {
     if (dir === OUT_DIR || dir.startsWith(OUT_DIR + path.sep)) {
       throw new Error('--out must be outside ' + path.relative(ROOT, OUT_DIR) + ': those are the committed cartridges.');
     }
-    const courses = build({ dashboardUrl: url });
+    const courses = build({ dashboardUrl: url, url: true });
     fs.mkdirSync(dir, { recursive: true });
     courses.forEach((c) => {
       fs.writeFileSync(path.join(dir, c.name), writeZip(c.entries));

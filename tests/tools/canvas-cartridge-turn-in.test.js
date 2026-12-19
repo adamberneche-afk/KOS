@@ -27,13 +27,21 @@ const html = (x) => x.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot
 
 const PILOT = 'CAS-8177-THE-HYPE-MACHINE';
 const def = B.build();
+const url = B.build({ url: true });
 const sel = B.build({ turnIn: PILOT + ',cas-8175-l05' });
 const course = (built, code) => built.find((c) => c.name === code + '.imscc');
 
-test('without --turn-in the cartridges are byte for byte the committed ones', () => {
+test('the committed cartridges take the turn-in code in every course; url: true is every assignment Website URL', () => {
   def.forEach((c) => assert.ok(fs.readFileSync(path.join(DIR, c.name)).equals(writeZip(c.entries)), c.name));
   B.build({}).forEach((c, i) => assert.ok(writeZip(c.entries).equals(writeZip(def[i].entries)), c.name));
+  const every = B.build({ turnIn: Object.keys(lessons.order).filter((k) => lessons.order[k].length).join(',') });
+  every.forEach((c, i) => assert.ok(writeZip(c.entries).equals(writeZip(def[i].entries)), c.name + ': every course selected'));
+  assert.deepEqual(def.map((c) => c.name), ['8110.imscc', '8175.imscc', '8177.imscc']);
   def.forEach((c) => Object.entries(files(c)).filter(([p]) => p.endsWith('assignment.xml')).forEach(([p, x]) => {
+    assert.match(x, /<submission_formats>\n {4}<format type="text"\/>\n {2}<\/submission_formats>/, p);
+    assert.match(x, /turn-in code/, p);
+  }));
+  url.forEach((c) => Object.entries(files(c)).filter(([p]) => p.endsWith('assignment.xml')).forEach(([p, x]) => {
     assert.match(x, /<submission_formats>\n {4}<format type="url"\/>\n {2}<\/submission_formats>/, p);
     assert.doesNotMatch(x, /turn-in code/, p);
   }));
@@ -53,7 +61,7 @@ test('a selected lesson takes a text entry and opens with the turn-in instructio
   body.slice(0, 300));
   assert.equal(body.split('\n')[0].split(/<[^>]+>/).join(''), B.TURN_IN_INSTRUCTION, 'the instruction, word for word');
   // The existing instructions stay below it; only "How to submit" asks for the code.
-  const plain = html(asg(course(def, '8177'), title));
+  const plain = html(asg(course(url, '8177'), title));
   ['This lesson is in 5 parts', 'Where to do this work', 'Get feedback', 'Submit for Feedback'].forEach((t) => {
     assert.ok(plain.includes(t) && h.includes(t), t);
   });
@@ -66,11 +74,11 @@ test('a selected lesson takes a text entry and opens with the turn-in instructio
   assert.match(bare, /When you have your turn-in code, choose/);
 });
 
-test('only the selected assignments change; the rest are the default bytes', () => {
+test('only the selected assignments change; the rest are the Website URL bytes', () => {
   const changed = [];
   sel.forEach((c, i) => {
     const a = files(c);
-    const b = files(def[i]);
+    const b = files(url[i]);
     assert.deepEqual(Object.keys(a), Object.keys(b));
     Object.keys(a).forEach((p) => { if (a[p] !== b[p]) changed.push(c.name + ' ' + p); });
   });
@@ -85,7 +93,7 @@ test('a course code selects every lesson of that course and nothing of the other
   const built = B.build({ turnIn: '8177' });
   Object.entries(files(course(built, '8177'))).filter(([p]) => p.endsWith('assignment.xml'))
     .forEach(([p, x]) => assert.match(x, /format type="text"/, p));
-  assert.ok(writeZip(course(built, '8175').entries).equals(writeZip(course(def, '8175').entries)));
+  assert.ok(writeZip(course(built, '8175').entries).equals(writeZip(course(url, '8175').entries)));
 });
 
 test('the selector: ConfigIDs with or without CAS-, any case, commas or spaces; units, parts and unknowns refused', () => {

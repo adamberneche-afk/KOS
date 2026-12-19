@@ -4138,3 +4138,19 @@ which leaves the also-shown rows out, and 37 stamps a check's rows with
 one time. The Revise question is now "What will you change to show this
 goal?", and Flow 6's check no longer requires a place in the work: the
 operator reversed the 12-07 choice that kept "where" for a Revise.
+
+## The committed Canvas cartridges take the turn-in code (2026-12-19)
+
+From the operator's class notes: "update Canvas cartridges for turn-in
+codes". Since 11-09 every Canvas assignment takes a turn-in code
+(`TURN_IN_CODE_COURSES` is `all`), but the three committed cartridges still
+asked for the document's link (Website URL): the text-entry version was
+behind `--turn-in`, written only to a git-ignored folder. The builder now
+writes every course's committed cartridge as Text Entry with the turn-in
+instruction; `--turn-in <selector>` still builds a cartridge for chosen
+lessons, and another install's cartridges (`--student-url`) stay Website
+URL. 79b, the weekly cartridge's data, is unchanged (it holds both). 8110's
+cartridge is right for its first import. 8175 and 8177 are already in
+Canvas, where a re-import duplicates modules: an assignment there still
+asking for a link (one the weekly cartridge didn't post) is switched by
+hand, with the steps from `--turn-in <its ConfigID> --print`.
