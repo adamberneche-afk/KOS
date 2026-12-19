@@ -111,7 +111,6 @@ const WFB_CANARY_PREFIX = "WUQ-CANARY-";
 // existing status machine, so Scripts 23/24/25 needed no change.
 const WFB_TRIGGER_STATUS = { 5: "PENDING_BRIDGE", 3: "PENDING", 4: "PENDING_EVAL" };
 
-
 // ── Archetype selection — ported from SelectWarmUpArchetypeStep.gs ───────────
 
 const WFB_ARCHETYPES = {
@@ -682,6 +681,7 @@ function buildWarmUpFlowInputs() {
     else if (status === WFB_TRIGGER_STATUS[4]) flow = 4;
     if (!flow) continue;
     if (paused[flow]) { result.paused = (result.paused || 0) + 1; continue; } // waits for the switch (00k)
+    if (flow === 3 && wfbExpireIfPast_(ctx.ss, wqSheet, row, i + 2, queueId)) { result.expired = (result.expired || 0) + 1; continue; } // 41g: its day passed
     if (seen[flow][queueId]) { result.skipped++; continue; }
     if (budget <= 0) { result.deferred++; continue; }
 
@@ -1154,9 +1154,7 @@ function wfbHarvestUnderLock_(result) {
     }
 
     if (outcome.ok) {
-      // A fallback is delivered, but noted so 34c can count it.
-      wfbMarkReturn_(returns, sheetRow, "HARVESTED",
-        outcome.fallback ? WFB_ANCHOR_FALLBACK + ": " + outcome.fallback : "", attempts);
+      wfbMarkReturn_(returns, sheetRow, "HARVESTED", wfbHarvestNote_(outcome), attempts); // 41g: a fallback or an expiry, noted for 34c
       wfbConsumeInputRow_(ctx.ss, flow, queueId);
       result.applied++;
       continue;
@@ -1230,6 +1228,7 @@ function wfbApplyFlow3_(wqSheet, found, queueId, raw, forcedFallback) {
   if (String(row[WQ.STATUS] || "").trim() === "DELIVERED") {
     return { ok: true, duplicate: true };
   }
+  if (wfbExpireIfPast_(null, wqSheet, row, found.sheetRow, queueId)) return { ok: true, expired: true }; // 41g: never sent after its day
   // A doc already recorded means a previous pass got as far as creating one.
   // Retrying would make a SECOND doc for the same student, which is worse
   // than stopping — same category as kos-personal's unretryable state.

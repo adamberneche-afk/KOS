@@ -100,6 +100,13 @@ const OPERATOR_QUEUE_ROWS = [
     "done": null
   },
   {
+    "id": "late-warmup-zeros-count",
+    "title": "Count the warm-ups delivered late and scored 0",
+    "function": null,
+    "due": "2026-12-21",
+    "done": null
+  },
+  {
     "id": "warmup-sender-every-5",
     "title": "Run the warm-up sender every 5 minutes again",
     "function": null,

@@ -13,7 +13,7 @@ const { loadGasFiles } = require('../harness/gas-sandbox');
 
 const CC = path.join(__dirname, '..', '..', 'cas-ccps', 'scripts');
 const FILES = ['00_SharedConfig.js', '00k_FlowPause.js', '00c_CentralLedgerShared.js', '00d_TeacherDashboardShared.js', '00e_StudentDashboardShared.js', '80_WarmUpPoints.js', '22_LessonContextHandler.js', '23_StudentProfileManager.js',
-  '04_Form2_TurnInGate.js', '25_WarmUpWriter.js', '32_CompetencyRubricImporter.js', '37_FlowInputBuilder.js', '39b_Flow2Provenance.js', '55b_LessonAssignmentData.js', '52c_Unenrolled.js', '68_LessonParts.js', '41_WarmUpFlowBridge.js', '41c_WarmUpReadingLevel.js']
+  '04_Form2_TurnInGate.js', '25_WarmUpWriter.js', '32_CompetencyRubricImporter.js', '37_FlowInputBuilder.js', '39b_Flow2Provenance.js', '55b_LessonAssignmentData.js', '52c_Unenrolled.js', '68_LessonParts.js', '41_WarmUpFlowBridge.js', '41c_WarmUpReadingLevel.js', '41g_WarmUpExpiry.js']
   .map((f) => path.join(CC, f));
 const EXPOSE = ['wfbApplyFlow3_', 'wfbFindQueueRow_', 'wfbWarmUpShapeProblem_', 'repairWarmUpTextBox',
   'harvestWarmUpFlowReturns', 'WQ_BASE_WIDTH', 'WQ', 'WTB', 'WTB_HEADERS'];
@@ -28,6 +28,10 @@ const FIELDS = '- Student: Sam\n- Unit: L02\n- Course: Sports Marketing';
 
 function setup() {
   const { exported, sandbox } = loadGasFiles(FILES, EXPOSE);
+  // These tests stand for a later night by dating a warm-up in the past, so
+  // each delivery here is on its own lesson day: expiry (41g) is tested in
+  // warmup-expiry.test.js.
+  sandbox.wfbExpireIfPast_ = (ss, wq, row) => String(row[8] || '').trim() === 'EXPIRED';
   const ss = sandbox.SpreadsheetApp.create('Central Ledger');
   sandbox.SpreadsheetApp._registry.set(ss.getId(), ss);
   const props = sandbox.PropertiesService.getScriptProperties();
@@ -177,7 +181,7 @@ test('34c counts fallbacks; 33 stamps a stop with its reason', () => {
     '43_DeployVersionMarker_CentralLedger.js', '03_QueueBridge.js', '10_AdminRecoveryPanel.js',
     '15b_StudioFlowPrompts_Flow2_Revised.js', '23_StudentProfileManager.js', '25_WarmUpWriter.js',
     '29_StudentContextAggregator.js', '30_SCRSuggestionEngine.js', '34_QueueWatchdog.js', '36_WeeklyParentReport.js',
-    '32_CompetencyRubricImporter.js', '37_FlowInputBuilder.js', '39b_Flow2Provenance.js', '55b_LessonAssignmentData.js', '52c_Unenrolled.js', '68_LessonParts.js', '38_LedgerSchemaGuard.js', '40_FlowPrompts.js', '41_WarmUpFlowBridge.js', '41c_WarmUpReadingLevel.js',
+    '32_CompetencyRubricImporter.js', '37_FlowInputBuilder.js', '39b_Flow2Provenance.js', '55b_LessonAssignmentData.js', '52c_Unenrolled.js', '68_LessonParts.js', '38_LedgerSchemaGuard.js', '40_FlowPrompts.js', '41_WarmUpFlowBridge.js', '41c_WarmUpReadingLevel.js', '41g_WarmUpExpiry.js',
     '54_StudentAssignments.js', '57_RetentionSchedule.js', '91_TalkRequests.js', '71_TurnInCodes.js', '71b_TurnInStudent.js', '72_TurnInCheckFlow.js'].map((f) => path.join(CC, f)), ['overnightHealth_']);
   const ss = env.sandbox.SpreadsheetApp.create('Central Ledger');
   env.sandbox.SpreadsheetApp._registry.set(ss.getId(), ss);

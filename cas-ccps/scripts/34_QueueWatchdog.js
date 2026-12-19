@@ -66,9 +66,10 @@ const WD_TERMINAL_FAILED_STATUSES = ['STUDIO_TIMEOUT', 'ERROR', 'ERROR_TIMEOUT',
 const WD_RUBRIC_QUEUE_KNOWN_STATUSES = ['PENDING_EXTRACTION', 'COMPLETE'];
 const WD_STAGING_PIPELINE_KNOWN_STATUSES = ['PENDING_INFERENCE', 'IN_PROCESS', 'COMPLETE'];
 // NOT_MEETING (24's retireOffDayWarmUps): a warm-up for a day the student's
-// period doesn't meet. Final; no flow picks it up.
+// period doesn't meet. EXPIRED (41g): not delivered by the end of its day,
+// never sent. Both final; no flow picks them up.
 const WD_WARMUP_QUEUE_KNOWN_STATUSES = [
-  'PENDING', 'PENDING_BRIDGE', 'PENDING_EVAL', 'DELIVERED', 'SCORED', 'INCOMPLETE', 'NOT_MEETING',
+  'PENDING', 'PENDING_BRIDGE', 'PENDING_EVAL', 'DELIVERED', 'SCORED', 'INCOMPLETE', 'NOT_MEETING', 'EXPIRED',
 ];
 
 function _wdIsKnownStatus_(status, knownList) {

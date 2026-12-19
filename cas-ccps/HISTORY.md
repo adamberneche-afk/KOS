@@ -4273,3 +4273,30 @@ None was ever registered, so the points (80, delivered warm-ups only)
 leave them out: no 0 was recorded, but a student had fewer chances to
 earn toward the term's goal. The repair leaves them, as what they should
 become is the operator's call.
+
+## A warm-up not delivered on its day is never sent (2026-12-19)
+
+After the 12-17 backlog cleared, Studio's answers for warm-ups whose
+lesson days had passed were delivered with their old dates. The 3:15
+scoring reads a warm-up's lesson date, not when it arrived, so a student
+who got one late in the day, or several at once, was scored "no response"
+before having a chance to answer: INCOMPLETE, 0 of 10, counted in the
+points. The card shows one current warm-up, so a student given several
+could answer only one.
+
+The operator's choice: such a warm-up is not delivered. `41g` marks a
+Flow 3 warm-up EXPIRED when its lesson day has passed, before its input
+is written (41's buildWarmUpFlowInputs, which also finishes an input
+already sent so no retry or fallback sends it again) and before a doc or
+text box is made from Studio's answer (wfbApplyFlow3_; the return is
+noted "EXPIRED: lesson day passed, not sent"). The anchor fallback, the
+repair of failed warm-ups and the morning check already delivered only a
+warm-up whose day hadn't passed; Studio's own returns now keep the same
+rule. An EXPIRED warm-up has no registry row, so it is neither scored nor
+counted in the points; the watchdog knows it as final. A paused Flow 3
+leaves its rows alone until it runs again; an undated row never expires.
+The 41 hooks are one line each (41 is at its size budget).
+
+The zeros already given are separate: `countLateDeliveredZeros`, a
+read-only snippet the operator runs in the Ledger, counts them (counts
+only) before deciding whether to reopen or excuse them.
