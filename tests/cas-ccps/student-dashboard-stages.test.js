@@ -18,7 +18,7 @@ const ALLOW = require('../../tools/gas-lint/webapp-public-allow.json');
 
 const S = (f) => path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', f);
 const SD = ['00_SharedConfig.js', '00k_FlowPause.js', '00f_SystemTextScreen.js', '00c_CentralLedgerShared.js', '00d_TeacherDashboardShared.js', '00i_CasTheme.js', '00e_StudentDashboardShared.js', '00b_ScriptOwnerGuard.js', '13_StudentDashboard.js', '91_TalkRequests.js', '91b_TalkRequestStudent.js', '13g_StudentDashboardCards.js', '13e_StudentDashboardWarmUpCue.js', '13b_StudentDashboardDemoLessons.js',
-  '13c_StudentDashboardLessons.js', '13d_StudentDashboardReview.js', '63_DocHeader.js', '71_TurnInCodes.js',
+  '13c_StudentDashboardLessons.js', '55c_Lessons.js', '13d_StudentDashboardReview.js', '63_DocHeader.js', '71_TurnInCodes.js',
   '71b_TurnInStudent.js'].map(S);
 const AMY = 'amy@ccpsnet.net';
 const BO = 'bo@ccpsnet.net';
@@ -217,7 +217,7 @@ test('Try again refuses anyone else\'s row, a row that didn\'t time out, and no 
 
 const LEDGER_FILES = ['00_SharedConfig.js', '00k_FlowPause.js', '00f_SystemTextScreen.js', '00c_CentralLedgerShared.js', '00d_TeacherDashboardShared.js', '00i_CasTheme.js', '00e_StudentDashboardShared.js', '63_DocHeader.js', '03_QueueBridge.js', '04_Form2_TurnInGate.js',
   '15b_StudioFlowPrompts_Flow2_Revised.js', '37b_Flow2Evidence.js', '32_CompetencyRubricImporter.js', '37_FlowInputBuilder.js', '39e_ConsistencyProbe.js', '39g_HeldFeedback.js',
-  '68_LessonParts.js', '40_FlowPrompts.js', '54_StudentAssignments.js', '55b_LessonAssignmentData.js',
+  '68_LessonParts.js', '40_FlowPrompts.js', '54_StudentAssignments.js', '55b_LessonAssignmentData.js', '55c_Lessons.js',
   '06_StagingPipeline_Turnstile.js'].map(S);
 
 test('after Try again the turnstile releases the row and 37 restarts the same FlowInput row, never a second', () => {

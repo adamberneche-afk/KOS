@@ -49,10 +49,10 @@ const CP_RANK = { MET: 2, PARTIALLY_MET: 1, NOT_MET: 0 };
 // PROBE-C<n> is the index + 1.
 function consistencyCases_() {
   if (typeof CONSISTENCY_VARIANTS !== "object" || typeof ZERO_SHOT_ANSWERS !== "object" ||
-      typeof LESSON_ASSIGNMENTS !== "object") return [];
+      !lessonAll_()) return [];
   const out = [];
   Object.keys(CONSISTENCY_VARIANTS).sort().forEach(function (lesson) {
-    if (!ZERO_SHOT_ANSWERS[lesson] || !LESSON_ASSIGNMENTS[lesson]) return;
+    if (!ZERO_SHOT_ANSWERS[lesson] || !lessonGet_(lesson)) return;
     out.push({ key: lesson + "/" + CP_AS_WRITTEN, lesson: lesson, variant: CP_AS_WRITTEN, text: ZERO_SHOT_ANSWERS[lesson] });
     Object.keys(CONSISTENCY_VARIANTS[lesson]).sort().forEach(function (v) {
       out.push({ key: lesson + "/" + v, lesson: lesson, variant: v, text: CONSISTENCY_VARIANTS[lesson][v] });
@@ -113,7 +113,7 @@ function runFlow2ConsistencyProbe(now) {
   _drClearProbes_(sheet, _cpIsRow_).forEach(function (p) {
     const n = Number(String(p.row[FI.STAGING_ROW_REF]).trim().slice(CP_REF_PREFIX.length));
     const c = cases[n - 1];
-    if (!c || String(p.row[FI.UNIT_NAME]).trim() !== String(LESSON_ASSIGNMENTS[c.lesson].unitName).trim()) return;
+    if (!c || String(p.row[FI.UNIT_NAME]).trim() !== String(lessonGet_(c.lesson).unitName).trim()) return;
     const m = _drMeasure_(p.row);
     tab.appendRow([p.row[FI.TIMESTAMP], at, c.key, c.lesson, c.variant, m.status, m.stamp, m.outcomes,
       m.model, m.promptVersion, m.codeVersion]);

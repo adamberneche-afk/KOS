@@ -420,7 +420,7 @@ function wfbBaselineQuestion_(n) {
     ". What did you do, and what helped you do it?";
 }
 
-function wfbHasLessons_(code) { return typeof LESSON_ORDER === "undefined" || (LESSON_ORDER[code] || []).length > 0; } // a fallback never lands on a course with no lessons yet
+function wfbHasLessons_(code) { return !lessonOrderAll_() || lessonOrder_(code).length > 0; } // a fallback never lands on a course with no lessons yet
 function wfbBuildBaselineFields_(lesson, profile, n) {
   const sk = WFB_BASELINE_SKILLS[n];
   const course = courseCodeFromName_(lesson.course_name) || schoolCourseCodes_().filter(wfbHasLessons_)[0] || "";

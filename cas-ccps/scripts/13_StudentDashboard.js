@@ -655,10 +655,10 @@ let _dashLessonIndex_ = null;
 function _dashLessonKeyOf_(assignmentId) {
   // 13c is in the Student Dashboard project; a project or test without it
   // gets no assigned order, never an error.
-  if (typeof DASH_LESSON_INFO === "undefined") return "";
+  if (!dashLessonInfoAll_()) return "";
   if (!_dashLessonIndex_) {
     _dashLessonIndex_ = {};
-    Object.keys(DASH_LESSON_INFO).forEach(function (k) { _dashLessonIndex_[k.toUpperCase()] = k; });
+    Object.keys(dashLessonInfoAll_()).forEach(function (k) { _dashLessonIndex_[k.toUpperCase()] = k; });
   }
   const id = parseCasId_(assignmentId);
   return id ? (_dashLessonIndex_[id.lessonKey] || "") : "";
@@ -697,7 +697,7 @@ function _dashAddDueDates_(assignments, schedule, now, isDay) {
 
 function _dashAddLessonInfo_(assignments) {
   assignments.forEach(function (a) {
-    const info = a.lessonKey && typeof DASH_LESSON_INFO !== "undefined" ? DASH_LESSON_INFO[a.lessonKey] : null;
+    const info = a.lessonKey && dashLessonInfoAll_() ? dashLessonInfoAll_()[a.lessonKey] : null;
     a.lessonNo = info ? "L" + String(info.n).padStart(2, "0") : "";
     let line = "";
     if (info && a.part && info.parts) line = info.parts[a.part.n - 1] || "";
@@ -718,12 +718,13 @@ function _dashAddLessonInfo_(assignments) {
 // the teacher rates it; nothing for them goes into "Next to practice".
 let _dashCompLessons_ = null;
 function _dashCompetencyLessons_(competencyId) {
-  if (typeof DASH_LESSON_INFO === "undefined" || typeof DASH_LESSON_ORDER === "undefined") return [];
+  const infoAll = dashLessonInfoAll_(), orderAll = dashLessonOrderAll_();
+  if (!infoAll || !orderAll) return [];
   if (!_dashCompLessons_) {
     _dashCompLessons_ = {};
-    Object.keys(DASH_LESSON_ORDER).forEach(function (code) {
-      DASH_LESSON_ORDER[code].forEach(function (key) {
-        const info = DASH_LESSON_INFO[key];
+    Object.keys(orderAll).forEach(function (code) {
+      orderAll[code].forEach(function (key) {
+        const info = infoAll[key];
         if (!info) return;
         // The Review panel (F17, SDV-N8; 13d): the lesson plan's one-line
         // recap of this competency there, the lesson's key terms and its
@@ -826,7 +827,7 @@ function _dashMarkWhere_(outcome, parts) {
 // lesson 13c doesn't know.
 function _dashAddMilestoneMarks_(assignments, best) {
   assignments.forEach(function (a) {
-    const info = a.lessonKey && typeof DASH_LESSON_INFO !== "undefined" ? DASH_LESSON_INFO[a.lessonKey] : null;
+    const info = a.lessonKey && dashLessonInfoAll_() ? dashLessonInfoAll_()[a.lessonKey] : null;
     const got = (best && best[a.lessonKey]) || {};
     a.milestones = info ? info.iCan.slice(0, info.m).filter(function (m) { return m.text; }).map(function (m) {
       const b = got[m.id] || null;
@@ -840,7 +841,7 @@ function _dashAddMilestoneMarks_(assignments, best) {
 
 // The lesson's place (1-based) in its course's teaching order, or null.
 function _dashLessonSeq_(lessonKey) {
-  const info = lessonKey && typeof DASH_LESSON_INFO !== "undefined" ? DASH_LESSON_INFO[lessonKey] : null;
+  const info = lessonKey && dashLessonInfoAll_() ? dashLessonInfoAll_()[lessonKey] : null;
   return info ? info.n : null;
 }
 

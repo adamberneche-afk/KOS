@@ -19,7 +19,7 @@ const FILES = ['00_SharedConfig.js', '00c_CentralLedgerShared.js', '00d_TeacherD
   '23_StudentProfileManager.js', '00g_HeaderMap.js', '24_WarmUpBridge.js', '26_CompetencyAlignmentLog.js',
   '27_LessonFrameGenerator.js', '31_PacingGuideManager.js', '32_CompetencyRubricImporter.js',
   '51_CourseYearBuilder.js', '53b_UnitAssignmentData.js', '53_AssignmentSeeder.js', '68_LessonParts.js', '54_StudentAssignments.js',
-  '55b_LessonAssignmentData.js', '55_LessonSchedule.js'].map(S);
+  '55b_LessonAssignmentData.js', '55c_Lessons.js', '55_LessonSchedule.js'].map(S);
 const EXPOSE = ['seedLessonSchedule', 'scheduledLessonUnit_', 'resolveUnitForCourseDate_', 'buildUpcomingLessonPlan_',
   'seedAssignments_', 'archiveAssignment_', 'recordStudentAssignment_', 'getWarmUpAnchor_', 'PG_HEADERS',
   'LESSON_ASSIGNMENTS', 'seedWarmUpPlan', 'plannedWarmUpUnit_', 'WARMUP_PLAN_SEED', 'plannedWarmUpRow_',

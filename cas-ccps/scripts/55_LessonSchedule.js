@@ -70,9 +70,9 @@ function seedLessonSchedule() {
     sheet.getRange(2, 2, sheet.getLastRow() - 1, 1).getValues().forEach(r => { have[String(r[0]).trim()] = true; });
   }
   const add = [];
-  schoolCourseCodes_().forEach(code => (LESSON_ORDER[code] || []).forEach(key => {
+  schoolCourseCodes_().forEach(code => lessonOrder_(code).forEach(key => {
     if (have[key]) return;
-    const a = LESSON_ASSIGNMENTS[key];
+    const a = lessonGet_(key);
     add.push([code, key, a.unitName, LS_FIRST_DATES[key] || "", lessonConfigId_(key), "", ""]);
   }));
   if (add.length) {
@@ -100,7 +100,7 @@ function _lsRows_() {
   try {
     // 00's reader (2026-11-19), so the Student Dashboard reads the tab the same way.
     const all = lessonScheduleRows_(SpreadsheetApp.openById(getConfig_().ledgerSsId), Session.getScriptTimeZone());
-    Object.keys(out).forEach(code => { out[code] = (all[code] || []).filter(r => LESSON_ASSIGNMENTS[r.key]); });
+    Object.keys(out).forEach(code => { out[code] = (all[code] || []).filter(r => lessonGet_(r.key)); });
   } catch (e) {
     Logger.log("[S55] LessonSchedule not read: " + e.message);
   }
@@ -122,7 +122,7 @@ function scheduledLessonUnit_(dateStr, code) {
 }
 
 function _lessonUnit_(key, code, start, end) {
-  const a = LESSON_ASSIGNMENTS[key];
+  const a = lessonGet_(key);
   const unit = {
     lesson_unit_id: a.key,
     lesson_unit_name: a.unitName,
@@ -178,7 +178,7 @@ function seedWarmUpPlan() {
   }
   const add = WARMUP_PLAN_SEED
     .filter(r => !have[r[0] + "|" + r[1]])
-    .map(r => [r[0], r[1], r[2], LESSON_ASSIGNMENTS[r[2]].unitName]);
+    .map(r => [r[0], r[1], r[2], lessonGet_(r[2]).unitName]);
   if (add.length) {
     const at = sheet.getLastRow() + 1;
     sheet.getRange(at, 1, add.length, WUP_HEADERS.length).setNumberFormat("@").setValues(add);
@@ -202,7 +202,7 @@ function _wupRows_() {
       sheet.getRange(2, 1, sheet.getLastRow() - 1, 3).getValues().forEach(r => {
         const date = _normalizeLessonDateCell_(r[0]);
         const code = String(r[1]).trim(), key = String(r[2]).trim();
-        const a = LESSON_ASSIGNMENTS[key];
+        const a = lessonGet_(key);
         if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !a || a.code !== code) {
           if (key) Logger.log("[S55] " + WUP_TAB + " row skipped: " + [date, code, key].join(" / "));
           return;
@@ -256,7 +256,7 @@ function plannedWarmUpUnit_(dateStr, code) {
  */
 function reviewWarmUpKey_(dateStr, code) {
   const pool = (_lsRows_()[code] || [])
-    .filter(r => r.start <= dateStr && LESSON_ASSIGNMENTS[r.key].warmupAnchor)
+    .filter(r => r.start <= dateStr && lessonGet_(r.key).warmupAnchor)
     .map(r => r.key);
   if (!pool.length) return "";
   return pool[_wupHash_(_wupPairStart_(dateStr) + "|" + code) % pool.length];

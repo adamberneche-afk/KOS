@@ -63,7 +63,7 @@ const AG_CANOPY = "#1A2621", AG_INK = "#1A2621", AG_MUTED = "#64706A", AG_TINT =
 function _agCourseDay_(ss, cfg, code, ymd) {
   const lesson = _agLessonOn_(ss, code, ymd);
   if (!lesson) return { error: "No " + code + " lesson is dated on or before " + ymd + " in LessonSchedule." };
-  const a = typeof LESSON_ASSIGNMENTS !== "undefined" ? LESSON_ASSIGNMENTS[lesson.key] : null;
+  const a = lessonGet_(lesson.key);
   if (!a) return { error: "No lesson " + lesson.key + "." };
   const meetings = _ldocMeetings_(ss, cfg, code, lesson.start, lesson.end);
   const at = meetings.map(function (m) { return m.date; }).indexOf(ymd);
@@ -365,7 +365,7 @@ function _agSchoolYear_(ymd) {
 function _agLessonLabel_(a) {
   const m = /^(L\d+)\s+(.*)$/.exec(String(a.unitName || ""));
   if (m) return { no: m[1], name: m[2] };
-  const order = typeof LESSON_ORDER !== "undefined" ? (LESSON_ORDER[a.code] || []) : [];
+  const order = lessonOrder_(a.code);
   const i = order.indexOf(a.key);
   return { no: i === -1 ? "" : "L" + String(i + 1).padStart(2, "0"), name: String(a.unitName || "") };
 }
@@ -468,7 +468,7 @@ function _agNoteLines_(d) {
 function _agDueLines_(ss, code, ymd, lesson) {
   const rows = lessonScheduleRows_(ss, Session.getScriptTimeZone())[code] || [];
   const name = function (key) {
-    const a = typeof LESSON_ASSIGNMENTS !== "undefined" ? LESSON_ASSIGNMENTS[key] : null;
+    const a = lessonGet_(key);
     if (!a) return key;
     const l = _agLessonLabel_(a);
     return (l.no ? l.no + " " : "") + l.name;

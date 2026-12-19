@@ -20,7 +20,7 @@ const FILES = [
   '50_StudentDataAccess.js', '64_LedgerCycle.js',
   // What 34c's setup checks reach (38, 40, 41, 57 and their collaborators).
   '03_QueueBridge.js', '15b_StudioFlowPrompts_Flow2_Revised.js', '25_WarmUpWriter.js', '29_StudentContextAggregator.js',
-  '32_CompetencyRubricImporter.js', '37_FlowInputBuilder.js', '39b_Flow2Provenance.js', '55b_LessonAssignmentData.js', '52c_Unenrolled.js', '68_LessonParts.js', '38_LedgerSchemaGuard.js', '40_FlowPrompts.js', '41_WarmUpFlowBridge.js',
+  '32_CompetencyRubricImporter.js', '37_FlowInputBuilder.js', '39b_Flow2Provenance.js', '55b_LessonAssignmentData.js', '55c_Lessons.js', '52c_Unenrolled.js', '68_LessonParts.js', '38_LedgerSchemaGuard.js', '40_FlowPrompts.js', '41_WarmUpFlowBridge.js',
   '54_StudentAssignments.js', '57_RetentionSchedule.js', '91_TalkRequests.js', '69_EvaluationHealth.js', '69b_FlowMeasures.js', '69c_DraftsPerStudent.js', '91f_TalkMeasures.js', '71_TurnInCodes.js', '71b_TurnInStudent.js', '72_TurnInCheckFlow.js',
 ].map(S);
 

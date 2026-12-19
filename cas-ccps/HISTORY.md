@@ -4330,3 +4330,15 @@ Flow 2 results held, those superseded to date and the re-grade agreement.
 Today's row isn't counted until tomorrow. The same lines go to the log, and
 `guardrailCountsSummary_` (93c) is what the report to share will read.
 Before the first daily row the section says there are no counts yet.
+
+## Lessons are read in one place (2026-12-19)
+
+Phase 1 of `meta/PLAN_COURSE_LIBRARY_2026-12.md`. Every reader of the
+lessons (55b's `LESSON_ASSIGNMENTS`, `LESSON_ORDER` and `LESSON_PARTS`, and
+13c's card text) now goes through `55c_Lessons.js`, in the Central Ledger and
+both dashboards: 18 files, about 60 lines. Nothing changes for a teacher or a
+student: the functions return the generated data itself, and
+`lesson-accessor.test.js` checks that for every lesson, course and part and
+fails a file that reads the data directly. Phase 2 adds the install's own
+`Lessons` tab behind the same functions.
+

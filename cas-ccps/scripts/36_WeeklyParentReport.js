@@ -245,9 +245,10 @@ function _prLessonTitles_() {
     const m = /^(?:Title:\s*)?(?:Assignment:\s*)?(.+)$/.exec(first);
     out[casConfigId_(key)] = (m ? m[1] : String(l.unitName || "")).trim();
   };
-  Object.keys(LESSON_ASSIGNMENTS).forEach(function (key) { add(key, LESSON_ASSIGNMENTS[key]); });
-  Object.keys(LESSON_PARTS).forEach(function (key) {
-    LESSON_PARTS[key].forEach(function (p) { add(p.key, p); });
+  const lessons = lessonAll_(), parts = lessonPartsAll_();
+  Object.keys(lessons).forEach(function (key) { add(key, lessons[key]); });
+  Object.keys(parts).forEach(function (key) {
+    parts[key].forEach(function (p) { add(p.key, p); });
   });
   return out;
 }
@@ -256,8 +257,9 @@ function _prLessonTitles_() {
 // ..."), which quote each competency's VDOE wording.
 function _prCompetencyText_() {
   const out = {};
-  Object.keys(LESSON_ASSIGNMENTS).forEach(function (key) {
-    (LESSON_ASSIGNMENTS[key].milestones || []).forEach(function (m) {
+  const lessons = lessonAll_();
+  Object.keys(lessons).forEach(function (key) {
+    (lessons[key].milestones || []).forEach(function (m) {
       const hit = /^(\d{4}-\d+)\s+(.+)$/.exec(String(m).trim());
       if (hit && !out[hit[1]]) out[hit[1]] = hit[2].replace(/\.\s*$/, "");
     });

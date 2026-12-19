@@ -62,7 +62,7 @@ const LDOC_BLOCK_NAMES = ["1st", "2nd", "3rd", "4th"];
 // or { success: false, error }.
 function makeOrRefreshLessonDoc_(key, opts) {
   const o = opts || {};
-  const a = typeof LESSON_ASSIGNMENTS !== "undefined" ? LESSON_ASSIGNMENTS[key] : null;
+  const a = lessonGet_(key);
   if (!a) return { success: false, error: "No lesson " + key + "." };
   const cfg = getConfig_();
   const ss = SpreadsheetApp.openById(cfg.ledgerSsId);

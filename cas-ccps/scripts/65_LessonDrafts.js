@@ -232,10 +232,10 @@ function _ldNewKey_(course, title, keep, otherDrafts) {
   const open = otherDrafts.filter(function (r) { return ["MERGED", "WITHDRAWN"].indexOf(r.status) === -1; })
     .map(function (r) { return r.lessonKey; });
   const numbered = new RegExp("^" + course + "-L(\\d+)$");
-  if (Object.keys(LESSON_ASSIGNMENTS).some(function (k) { return numbered.test(k); })) {
+  if (Object.keys(lessonAll_()).some(function (k) { return numbered.test(k); })) {
     if (keep) return keep;
     let n = 0;
-    Object.keys(LESSON_ASSIGNMENTS).concat(open).forEach(function (k) {
+    Object.keys(lessonAll_()).concat(open).forEach(function (k) {
       const m = numbered.exec(k);
       if (m) n = Math.max(n, Number(m[1]));
     });
@@ -335,7 +335,7 @@ function _ldCheckNew_(course, key, fields, catalog, otherDrafts) {
   if (!String(f.promptText || "").trim() && !String(f.brief || "").trim()) {
     issues.push("Write the student task, or a brief for the import to draft it from.");
   }
-  if (typeof LESSON_ASSIGNMENTS !== "undefined" && LESSON_ASSIGNMENTS[key]) {
+  if (lessonGet_(key)) {
     issues.push("A lesson " + key + " already exists; give the new one another title.");
   }
   if (/-untitled$/.test(key)) issues.push("Title is empty.");
@@ -395,7 +395,7 @@ function _ldTierIssues_(course, f, catalog) {
 
 /** A lesson from LESSON_ASSIGNMENTS (55b), with its editable fields and tiers. */
 function _ldLesson_(key) {
-  const a = (typeof LESSON_ASSIGNMENTS !== "undefined" && LESSON_ASSIGNMENTS[key]) || null;
+  const a = lessonGet_(key) || null;
   if (!a) return null;
   const tiered = (a.milestoneCompetencyIds || []).filter(Boolean);
   return {
@@ -443,8 +443,9 @@ function _ldCatalog_(course) {
 /** The course's tasks no lesson lists (the coverage view). */
 function _ldUncovered_(course, catalogList) {
   const covered = {};
-  Object.keys(typeof LESSON_ASSIGNMENTS !== "undefined" ? LESSON_ASSIGNMENTS : {}).forEach(function (k) {
-    const a = LESSON_ASSIGNMENTS[k];
+  const lessons = lessonAll_() || {};
+  Object.keys(lessons).forEach(function (k) {
+    const a = lessons[k];
     if (String(a.code) === String(course)) (a.competencyIds || []).forEach(function (id) { covered[id] = true; });
   });
   return catalogList.filter(function (c) { return !covered[c.id]; }).map(function (c) { return c.id; });

@@ -34,6 +34,7 @@ function current(dir, key) {
   vm.createContext(ctx);
   vm.runInContext(fs.readFileSync(path.join(dir, 'cas-ccps/scripts/55b_LessonAssignmentData.js'), 'utf8') +
     ';this.LA=LESSON_ASSIGNMENTS;', ctx);
+  vm.runInContext(fs.readFileSync(path.join(dir, 'cas-ccps/scripts/55c_Lessons.js'), 'utf8'), ctx);
   vm.runInContext(fs.readFileSync(path.join(dir, 'cas-ccps/scripts/65_LessonDrafts.js'), 'utf8') +
     ';this.lesson=_ldLesson_;', ctx);
   return JSON.parse(JSON.stringify(ctx.lesson(key).current));

@@ -30,7 +30,7 @@ const PATHS = [
   path.join(SCRIPTS, '29_StudentContextAggregator.js'),
   path.join(SCRIPTS, '36_WeeklyParentReport.js'),
   // Lesson titles and competency text (55b is in both of 36's projects).
-  path.join(SCRIPTS, '55b_LessonAssignmentData.js'),
+  path.join(SCRIPTS, '55b_LessonAssignmentData.js'), path.join(SCRIPTS, '55c_Lessons.js'),
 ];
 
 const EXPORTS = ['_parentReportsPastFor_', 
