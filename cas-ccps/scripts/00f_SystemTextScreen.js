@@ -28,7 +28,7 @@
 const SYSTEM_TEXT_PATTERNS = [
   /<<<\s*(END_)?STUDENT_SUBMISSION\s*>>>/i,
   /\[\s*SYSTEM\s*:/i,
-  /\[\s*SUGGESTED_SCORE/i,
+  /\[\s*(SUGGESTED_SCORE|SCR_RATING)/i,
   /\[\s*MILESTONE_OUTCOMES/i,
   /<<<\s*(END_)?PROCESS_REFLECTION\s*>>>/i,
   /<<<\s*(END_)?EARLIER_PARTS\s*>>>/i,

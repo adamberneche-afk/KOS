@@ -41,7 +41,7 @@ const FILES = [
   // would.
   S('15b_StudioFlowPrompts_Flow2_Revised.js'), S('40_FlowPrompts.js'),
   // The harvest's own collaborators: 37b parses the answer and writes the
-  // evidence, 04 holds scanCompliance_/extractSuggestedScore_ that 37b reads
+  // evidence, 04 holds scanCompliance_/extractScrRating_ that 37b reads
   // with, and 03 holds the STG_* column map _fiMarkStagingComplete_ indexes
   // by. All four are bound to cas-ccps:central-ledger, so all four are in
   // scope in production (gas-lint Check K).

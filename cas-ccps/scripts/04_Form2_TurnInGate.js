@@ -1,7 +1,7 @@
 // =============================================================================
 // FILE: 04_Form2_TurnInGate.js
 // BOUND TO: Central Ledger spreadsheet (cas-ccps:central-ledger)
-// PURPOSE: Three helpers left from the retired turn-in gate: scanCompliance_, extractSuggestedScore_ and _lockDocAfterSubmission_.
+// PURPOSE: Three helpers left from the retired turn-in gate: scanCompliance_, extractScrRating_ and _lockDocAfterSubmission_.
 //
 // RETIRED TURN-IN GATE (P0-04, 2026-10-10, meta/PRD_CAS_RESEARCH_PIVOT.md).
 // This file used to hold onTurnInSubmit(), the Turn-In Form (Form 2)
@@ -14,7 +14,7 @@
 // runForensicCheck_() are gone (cas-ccps/HISTORY.md, P0-04).
 //
 // What stays here are three helpers other files call: scanCompliance_ (37b,
-// 39, 39d), extractSuggestedScore_ (37b, 35, 37) and _lockDocAfterSubmission_
+// 39, 39d), extractScrRating_ (37b, 35, 37) and _lockDocAfterSubmission_
 // (25). findLedgerRow_, _ensureTurnInReviewColumns_ and extractFileId_ were
 // deleted 2026-11-20 (meta/AUDIT_STRUCTURE_2026-11-20.md, 2.1): nothing in
 // this project called them (07 and 05 keep their own copies, in other
@@ -31,28 +31,19 @@ function scanCompliance_(docText) {
 }
 
 // ---------------------------------------------------------------------------
-// extractSuggestedScore_ (Say/Do Ledger cas-ccps finding #1)
+// extractScrRating_
 //
-// Reads Flow 2's new [SUGGESTED_SCORE: N] marker — a completeness/effort read
-// adapted from the Warm-Up pipeline's 0-3 ENGAGEMENT band (25_WarmUpWriter.js),
-// scoped to N ∈ {2,3,4} for an already-APPROVED submission (1 and 5 are
-// reserved for a teacher's own judgment — see 30_SCRSuggestionEngine.js's
-// identical reserved-tier convention for competency SCR ratings — Flow 2's
-// prompt spec is written to never emit either).
-//
-// Returns the integer score, or null if the marker isn't present — which is
-// the expected, handled case for every submission evaluated before this
-// marker existed in the live Studio Flow (the prompt-text change in
-// archive/2026-27-Q2/cas-ccps/scripts/15_StudioFlowPrompts.js/15b_StudioFlowPrompts_Flow2_Revised.js only takes
-// effect once someone manually re-pastes it into the deployed Flow 2 — see
-// those files' own "NOT A DEPLOYED SCRIPT" banners). A submission with no
-// suggested score still lands in PENDING_TEACHER_REVIEW; the teacher just
-// has no "accept as suggested" fast path and must enter a score directly via
-// Override.
+// A passing check's mark, on the SCR scale (1 is the highest): Flow 2's
+// [SCR_RATING: N] line, N from 2 to 4 (1 and 5 are the teacher's alone, as
+// for competency ratings). A result from the prompt before it carries
+// [SUGGESTED_SCORE: N] on the old 5-highest scale, read as 6 - N. Returns
+// null when there is neither: a check that needs revision has no mark.
 // ---------------------------------------------------------------------------
-function extractSuggestedScore_(docText) {
-  const m = docText.match(/\[SUGGESTED_SCORE:\s*([2-4])\]/);
-  return m ? Number(m[1]) : null;
+function extractScrRating_(docText) {
+  const m = docText.match(/\[SCR_RATING:\s*([2-4])\]/);
+  if (m) return Number(m[1]);
+  const old = docText.match(/\[SUGGESTED_SCORE:\s*([2-4])\]/);
+  return old ? legacyScoreToScr_(old[1]) : null;
 }
 
 // =============================================================================

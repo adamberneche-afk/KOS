@@ -101,12 +101,24 @@ test('checkLedgerSchema: a 27-column Ledger (evaluation result columns added) al
   const { exported, sandbox } = load();
   const ss = setUp(sandbox);
   const sheet = ss.insertSheet('Ledger');
-  sheet.appendRow(exported.LEDGER_HEADERS.slice());
+  sheet.appendRow(exported.LEDGER_HEADERS.slice(0, 27));
   sheet.appendRow(canonicalRow(sandbox).concat(['', '', '', '', 2, 'PASSED', '', 3]));
 
   const result = exported.checkLedgerSchema();
   assert.equal(result.ok, true);
   assert.equal(result.width, 27);
+});
+
+test('checkLedgerSchema: a 28-column Ledger (the SCR rating column added) also reports ok', () => {
+  const { exported, sandbox } = load();
+  const ss = setUp(sandbox);
+  const sheet = ss.insertSheet('Ledger');
+  sheet.appendRow(exported.LEDGER_HEADERS.slice());
+  sheet.appendRow(canonicalRow(sandbox).concat(['', '', '', '', 2, 'PASSED', '', '', 2]));
+
+  const result = exported.checkLedgerSchema();
+  assert.equal(result.ok, true);
+  assert.equal(result.width, 28);
 });
 
 // ── Case A: header-only shift, safe to repair ────────────────────────────────

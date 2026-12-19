@@ -146,32 +146,31 @@ test('an item with only a suggested score prints no number and counts as pending
   assert.match(body, /Turned in; waiting for feedback/, 'the item says where the work stands instead');
 });
 
-test('an item with a confirmed score prints that number', () => {
+test('an item with a confirmed score prints it as an SCR rating, 1 the highest', () => {
   const { exported, sandbox } = load();
   const fx = setUpFixture(sandbox, exported, {
     ledgerRows: [
+      // FinalScore is stored on the old 5-highest scale: 4 there is SCR 2.
       (sb, ts) => ledgerRow(sb, {
         timestamp: ts, googleId: '1234567@ccpsnet.net', name: 'Alice',
-        suggestedScore: 4, finalScore: 3, decidedBy: 'teacher@ccpsnet.net',
+        suggestedScore: 3, finalScore: 4, decidedBy: 'teacher@ccpsnet.net',
       }),
     ],
   });
 
   const report = exported.generateWeeklyParentReports(fx.now).reports[0];
-  assert.equal(report.thisWeek[0].score, 3);
+  assert.equal(report.thisWeek[0].score, 2);
   assert.equal(report.confirmedCount, 1);
   assert.equal(report.pendingCount, 0);
 
   const body = exported.renderWeeklyParentReportText_(report);
-  assert.match(body, /Teacher's score: 3 out of 5/);
-  // The teacher overrode 4 down to 3. Only the decision may be shown.
-  assert.ok(!/score: 4/.test(body), 'the overridden suggestion must not appear');
+  assert.match(body, /Teacher's rating: 2 \(without supervision\)/);
+  assert.doesNotMatch(body, /out of 5/);
+  // The teacher changed the suggestion (SCR 3). Only the decision may be shown.
+  assert.ok(!/rating: 3/.test(body), 'the overridden suggestion must not appear');
 });
 
-test('a confirmed score of zero is reported as a score, not as pending', () => {
-  // `cell || null` would turn a real 0 into "awaiting review" — the exact
-  // slip _turnInScoreOrNull_ exists to prevent, and the one that would
-  // misinform a parent in the direction that matters.
+test('a stored mark outside 1 to 5 is no rating: counted as pending, never printed', () => {
   const { exported, sandbox } = load();
   const fx = setUpFixture(sandbox, exported, {
     ledgerRows: [
@@ -182,10 +181,9 @@ test('a confirmed score of zero is reported as a score, not as pending', () => {
   });
 
   const report = exported.generateWeeklyParentReports(fx.now).reports[0];
-  assert.equal(report.thisWeek[0].score, 0);
-  assert.equal(report.confirmedCount, 1);
-  assert.equal(report.pendingCount, 0);
-  assert.match(exported.renderWeeklyParentReportText_(report), /Teacher's score: 0 out of 5/);
+  assert.equal(report.thisWeek[0].score, null);
+  assert.equal(report.pendingCount, 1);
+  assert.doesNotMatch(exported.renderWeeklyParentReportText_(report), /Teacher's rating/);
 });
 
 test('work assigned this week but never submitted still appears', () => {

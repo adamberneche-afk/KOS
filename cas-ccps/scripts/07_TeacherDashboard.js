@@ -514,14 +514,10 @@ function getDashboardData(termFilter) {
     const displayStatus = resolveDisplay_(ledgerStatus, pipelineStatus[fileId]);
     const statusClass  = resolveClass_(displayStatus);
 
-    // Say/Do Ledger cas-ccps finding #1: LEDGER.TURN_IN_SUGGESTED_SCORE
-    // (column 20, index 19) — may not exist yet on a Ledger where no
-    // submission has ever gone through markPendingReview_() (which self-heals
-    // the column via _ensureTurnInReviewColumns_), so this can genuinely be
-    // undefined here, not just an empty string.
-    const suggestedScoreRaw = row[LEDGER.TURN_IN_SUGGESTED_SCORE];
-    const suggestedScore = (suggestedScoreRaw === undefined || suggestedScoreRaw === "")
-      ? null : Number(suggestedScoreRaw);
+    // A turn-in awaiting review's suggested mark (LEDGER.TURN_IN_SUGGESTED_SCORE,
+    // possibly absent on an older Ledger), stored on the old 5-highest scale
+    // and shown as an SCR rating.
+    const suggestedRating = legacyScoreToScr_(row[LEDGER.TURN_IN_SUGGESTED_SCORE]);
 
     const studentConfigId = String(row[LEDGER.CONFIG_ID]).trim();
     // A part of a lesson (68) counts under its lesson: it is in LessonSchedule
@@ -530,7 +526,7 @@ function getDashboardData(termFilter) {
     const assignmentId    = partInfo ? partInfo.lessonConfigId : (lessonCtx.assignmentOf[studentConfigId] || "");
     const lesson          = lessonCtx.lessons[assignmentId];
     const lastResult      = String(row[LEDGER.LAST_RESULT] || "").trim();
-    const scoreRaw        = row[LEDGER.LAST_SUGGESTED_SCORE];
+    const ratingRaw       = row[LEDGER.LAST_SCR_RATING];
 
     students.push({
       // The lesson this workspace is for (StudentAssignments → LessonSchedule).
@@ -545,7 +541,7 @@ function getDashboardData(termFilter) {
       evalState:       _tdEvalState_(lastResult, row[LEDGER.FIRST_PASSED_AT]),
       checkCount:      Number(row[LEDGER.CHECK_COUNT]) || 0,
       firstPassedAt:   row[LEDGER.FIRST_PASSED_AT] ? formatDate_(row[LEDGER.FIRST_PASSED_AT]) : null,
-      lastSuggestedScore: (scoreRaw === undefined || scoreRaw === "") ? null : Number(scoreRaw),
+      lastScrRating: (ratingRaw === undefined || ratingRaw === "") ? legacyScoreToScr_(row[LEDGER.LAST_SUGGESTED_SCORE]) : Number(ratingRaw),
       name:        String(row[LEDGER.STUDENT_NAME]).trim()  || "—",
       googleId:    String(row[LEDGER.GOOGLE_ID]).trim(),
       block:       String(row[LEDGER.BLOCK]).trim(),
@@ -565,7 +561,7 @@ function getDashboardData(termFilter) {
       lastEval:    row[LEDGER.LAST_EVAL] ? formatDate_(row[LEDGER.LAST_EVAL]) : "Never",
       submittedAt: row[LEDGER.SUBMISSION_TS] ? formatDate_(row[LEDGER.SUBMISSION_TS]) : "—",
       flagReason:  statusClass === "flagged" ? _tdFlagReason_(ledgerStatus) : "",
-      suggestedScore: suggestedScore,
+      suggestedRating: suggestedRating,
       // A form, Slides or Sheets part's copy (Phase 4a/4c/4d) links to the file: its Ledger URL says so (00).
       docUrl:      workFileUrl_(fileId, workFileTypeOfUrl_(row[LEDGER.ADMIN_FILE_URL])),
       workType:    workFileTypeOfUrl_(row[LEDGER.ADMIN_FILE_URL])
@@ -865,28 +861,29 @@ function _recordTurnInDecision_(cfg, configId, teacherEmail, overrideScore, deci
       return { success: false, error: "This submission is not awaiting review (current status: " + currentStatus + ")." };
     }
 
-    const rowSuggested = data[i][LEDGER.TURN_IN_SUGGESTED_SCORE];
-    const suggestedScore = (rowSuggested === "" || rowSuggested === undefined) ? null : Number(rowSuggested);
-    if (decisionType === "CONFIRMED" && suggestedScore === null) {
-      return { success: false, error: "No suggested score to confirm — use Override to assign a score directly." };
+    // SuggestedScore and FinalScore keep the old 5-highest scale (00's
+    // legacyScoreToScr_ turns either way); the teacher decides an SCR rating.
+    const suggestedRating = legacyScoreToScr_(data[i][LEDGER.TURN_IN_SUGGESTED_SCORE]);
+    if (decisionType === "CONFIRMED" && suggestedRating === null) {
+      return { success: false, error: "No suggested rating to confirm — enter an SCR rating directly." };
     }
 
-    const finalScore = decisionType === "CONFIRMED" ? suggestedScore : Number(overrideScore);
-    if (!Number.isInteger(finalScore) || finalScore < 1 || finalScore > 5) {
-      return { success: false, error: "Score must be an integer from 1 to 5." };
+    const finalRating = decisionType === "CONFIRMED" ? suggestedRating : Number(overrideScore);
+    if (!Number.isInteger(finalRating) || finalRating < 1 || finalRating > 5) {
+      return { success: false, error: "The SCR rating must be a whole number from 1 to 5." };
     }
 
     const rowIndex = i + 1;
     sheet.getRange(rowIndex, LEDGER.STATUS + 1).setValue("COMPLIANT"); // terminal — same status every other health check/report already expects
     sheet.getRange(rowIndex, LEDGER.NOTES + 1).setValue(
-      "Reviewed by teacher — final score " + finalScore + "/5 (" + decisionType.toLowerCase() + ")."
+      "Reviewed by teacher — SCR rating " + finalRating + " (" + decisionType.toLowerCase() + ")."
     );
-    sheet.getRange(rowIndex, LEDGER.TURN_IN_FINAL_SCORE + 1).setValue(finalScore);
+    sheet.getRange(rowIndex, LEDGER.TURN_IN_FINAL_SCORE + 1).setValue(legacyScoreToScr_(finalRating));
     sheet.getRange(rowIndex, LEDGER.TURN_IN_SCORE_DECIDED_BY + 1).setValue(teacherEmail);
     sheet.getRange(rowIndex, LEDGER.TURN_IN_SCORE_DECIDED_AT + 1).setValue(new Date());
     SpreadsheetApp.flush();
 
-    return { success: true, finalScore: finalScore };
+    return { success: true, finalRating: finalRating };
   }
 
   return { success: false, error: "No ledger row found with ConfigID: " + configId };

@@ -28,6 +28,7 @@ const NAMES = {
   TURN_IN_SCORE_DECIDED_BY: 'ScoreDecidedBy', TURN_IN_SCORE_DECIDED_AT: 'ScoreDecidedAt',
   CHECK_COUNT: 'CheckCount', LAST_RESULT: 'LastResult', FIRST_PASSED_AT: 'FirstPassedAt',
   LAST_SUGGESTED_SCORE: 'LastSuggestedScore',
+  LAST_SCR_RATING: 'LastScrRating',
 };
 
 test('every LEDGER index names its header in LEDGER_HEADERS, and every header has an index', () => {

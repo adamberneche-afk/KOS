@@ -11,7 +11,7 @@
 //
 // Loaded together with 00_SharedConfig.js (getConfig_/LEDGER),
 // 03_QueueBridge.js (STG_* column constants), 04_Form2_TurnInGate.js
-// (scanCompliance_/extractSuggestedScore_, used by 37b's
+// (scanCompliance_/extractScrRating_, used by 37b's
 // _parseFlow2Response_), 15b_StudioFlowPrompts_Flow2_Revised.js
 // (FLOW_2_SYSTEM_PROMPT, referenced by 37b), and
 // 37b_Flow2Evidence.js (_parseFlow2Response_,
@@ -359,7 +359,7 @@ test('harvestFlowInputResults: writes feedback to the doc, CompetencyEvidence ro
   const geminiOutput =
     'Great work overall. Here is your detailed feedback.\n' +
     '[SYSTEM: APPROVED]\n' +
-    '[SUGGESTED_SCORE: 4]\n' +
+    '[SCR_RATING: 2]\n' +
     // Every milestone MET: an untiered APPROVED needs that (2026-11-15).
     '[MILESTONE_OUTCOMES: {"1":"MET","2":"MET","3":"MET","4":"MET"}]';
   const fiSheet = ledgerSs.getSheetByName('FlowInput');
@@ -373,7 +373,7 @@ test('harvestFlowInputResults: writes feedback to the doc, CompetencyEvidence ro
   assert.ok(docText.indexOf('Your work meets the standard. Formative feedback: your teacher can review this.') !== -1, 'formative (D27)');
   assert.ok(docText.indexOf('Great work overall') !== -1, 'the actual report text is present');
   assert.ok(docText.indexOf('[MILESTONE_OUTCOMES:') === -1, 'the machine-readable line must never reach the student');
-  assert.ok(docText.indexOf('[SUGGESTED_SCORE: 4]') !== -1, 'the suggested-score line must survive — 04_Form2_TurnInGate.js reads it at turn-in time');
+  assert.ok(docText.indexOf('[SCR_RATING: 2]') !== -1, 'the SCR-rating line must survive — 04_Form2_TurnInGate.js reads it at turn-in time');
   // Each evaluation carries its own next steps: a passing one suggests
   // turning in on Canvas and still offers another check.
   assert.ok(docText.indexOf('WHAT TO DO NEXT') !== -1, 'the block carries its next steps');
@@ -391,11 +391,12 @@ test('harvestFlowInputResults: writes feedback to the doc, CompetencyEvidence ro
   assert.equal(fiSheet.getRange(2, exported.FI.READY_STATUS + 1).getValue(), 'HARVESTED');
 
   // The result reaches the Ledger for the Teacher Dashboard.
-  const ledgerRowValues = ledgerSs.getSheetByName('Ledger').getRange(2, 1, 1, 27).getValues()[0];
+  const ledgerRowValues = ledgerSs.getSheetByName('Ledger').getRange(2, 1, 1, 28).getValues()[0];
   assert.equal(ledgerRowValues[exported.LEDGER.CHECK_COUNT], 1);
   assert.equal(ledgerRowValues[exported.LEDGER.LAST_RESULT], 'PASSED');
   assert.equal(Object.prototype.toString.call(ledgerRowValues[exported.LEDGER.FIRST_PASSED_AT]), '[object Date]');
-  assert.equal(ledgerRowValues[exported.LEDGER.LAST_SUGGESTED_SCORE], 4);
+  assert.equal(ledgerRowValues[exported.LEDGER.LAST_SCR_RATING], 2);
+  assert.equal(ledgerRowValues[exported.LEDGER.LAST_SUGGESTED_SCORE], '');
 });
 
 // ── where the evaluation lands in the student's doc ──────────────────

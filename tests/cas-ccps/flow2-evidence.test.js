@@ -53,22 +53,22 @@ test('_parseFlow2MilestoneOutcomes_: malformed JSON inside the brackets returns 
 
 // ── _parseFlow2Response_ — full structured read ─────────────────────────────
 
-test('_parseFlow2Response_: an approved response with a suggested score and outcomes parses all three fields', () => {
+test('_parseFlow2Response_: an approved response with an SCR rating and outcomes parses all three fields', () => {
   const { exported } = load(['_parseFlow2Response_']);
   const response = [
     '1. OVERALL ASSESSMENT\nMeets the DOD.\n',
     '[SYSTEM: APPROVED]',
-    '[SUGGESTED_SCORE: 3]',
+    '[SCR_RATING: 2]',
     '[MILESTONE_OUTCOMES: {"1":"MET","2":"MET","3":"MET","4":"MET"}]',
   ].join('\n');
   const parsed = exported._parseFlow2Response_(response);
   assert.equal(parsed.complianceStatus, 'APPROVED');
-  assert.equal(parsed.suggestedScore, 3);
+  assert.equal(parsed.scrRating, 2);
   assert.deepEqual(parsed.milestoneOutcomes, { '1': 'MET', '2': 'MET', '3': 'MET', '4': 'MET' });
   assert.equal(parsed.rawResponse, response);
 });
 
-test('_parseFlow2Response_: a revision-required response has no suggested score, per the prompt\'s own rule', () => {
+test('_parseFlow2Response_: a revision-required response has no SCR rating, per the prompt\'s own rule', () => {
   const { exported } = load(['_parseFlow2Response_']);
   const response = [
     '[SYSTEM: REVISION_REQUIRED]',
@@ -76,7 +76,16 @@ test('_parseFlow2Response_: a revision-required response has no suggested score,
   ].join('\n');
   const parsed = exported._parseFlow2Response_(response);
   assert.equal(parsed.complianceStatus, 'REVISION_REQUIRED');
-  assert.equal(parsed.suggestedScore, null);
+  assert.equal(parsed.scrRating, null);
+});
+
+test('_parseFlow2Response_: an older result\'s [SUGGESTED_SCORE: N] (5 the highest) is read on the SCR scale, as 6 - N', () => {
+  const { exported } = load(['_parseFlow2Response_']);
+  const rated = (line) => exported._parseFlow2Response_('[SYSTEM: APPROVED]\n' + line + '\n[MILESTONE_OUTCOMES: {"1":"MET"}]').scrRating;
+  assert.deepEqual([2, 3, 4].map((n) => rated('[SUGGESTED_SCORE: ' + n + ']')), [4, 3, 2]);
+  assert.deepEqual([2, 3, 4].map((n) => rated('[SCR_RATING: ' + n + ']')), [2, 3, 4]);
+  assert.equal(rated('[SCR_RATING: 1]'), null, 'the AI never gives 1 or 5');
+  assert.equal(rated('[SCR_RATING: 5]'), null);
 });
 
 // ── writeCompetencyEvidenceFromFlow2_ ───────────────────────────────────────

@@ -42,12 +42,12 @@ function setUp(sandbox, exported, opts) {
   props.setProperty('ADMIN_SS_ID', ss.getId());
   props.setProperty('TEACHER_EMAIL', TEACHER);
   const ledger = ss.insertSheet('Ledger');
-  ledger.appendRow(new Array(27).fill('h'));
+  ledger.appendRow(new Array(28).fill('h'));
   [
     ledgerRow(exported, 'Amy', 'VDOE-A', 'f-a'),
-    ledgerRow(exported, 'Bo', 'VDOE-B', 'f-b', { [L.CHECK_COUNT]: 2, [L.LAST_RESULT]: 'NEEDS_REVISION' }),
+    ledgerRow(exported, 'Bo', 'VDOE-B', 'f-b', { [L.CHECK_COUNT]: 2, [L.LAST_RESULT]: 'NEEDS_REVISION', [L.LAST_SCR_RATING]: 3 }),
     ledgerRow(exported, 'Cy', 'VDOE-C', 'f-c', { [L.CHECK_COUNT]: 1, [L.LAST_RESULT]: 'PASSED',
-      [L.FIRST_PASSED_AT]: new Date('2026-10-09T12:00:00'), [L.LAST_SUGGESTED_SCORE]: 3 }),
+      [L.FIRST_PASSED_AT]: new Date('2026-10-09T12:00:00'), [L.LAST_SUGGESTED_SCORE]: 4 }),
     ledgerRow(exported, 'Di', 'VDOE-D', 'f-d', { [L.CHECK_COUNT]: 3, [L.LAST_RESULT]: 'NEEDS_REVISION',
       [L.FIRST_PASSED_AT]: new Date('2026-10-09T12:00:00') }),
     ledgerRow(exported, 'Ed', 'VDOE-E', 'f-e'),
@@ -83,10 +83,11 @@ test('getDashboardData: each student carries its state, checks, first pass and s
   assert.equal(by.Bo.evalState, 'NOT_PASSING');
   assert.equal(by.Bo.checkCount, 2);
   assert.equal(by.Cy.evalState, 'PASSED');
-  assert.equal(by.Cy.lastSuggestedScore, 3);
+  assert.equal(by.Cy.lastScrRating, 2, 'an older 5-highest mark, 4, is shown as SCR 2');
+  assert.equal(by.Bo.lastScrRating, 3, 'LastScrRating as written');
   assert.ok(by.Cy.firstPassedAt);
   assert.equal(by.Di.evalState, 'PASSED_BEFORE');
-  assert.equal(by.Di.lastSuggestedScore, null);
+  assert.equal(by.Di.lastScrRating, null);
 });
 
 test('getDashboardData: each row carries its course code, for the course filter', () => {

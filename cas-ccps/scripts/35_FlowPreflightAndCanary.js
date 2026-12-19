@@ -635,7 +635,7 @@ function runFlow2Canary() {
     const cannedOutput =
       'CANARY EVALUATION. This text stands in for a real Gemini response.\n' +
       '[SYSTEM: APPROVED]\n' +
-      '[SUGGESTED_SCORE: 3]\n' +
+      '[SCR_RATING: 3]\n' +
       // The run line (37, 2026-11-16): recorded, then stripped.
       '[RUN_INFO: ' + runInfo + ']\n' +
       // Every milestone MET: an untiered APPROVED needs that (37's
@@ -677,10 +677,10 @@ function runFlow2Canary() {
       return fail('Run line stripped before the student sees it',
         'The [RUN_INFO: ...] line reached the student.');
     }
-    if (docText.indexOf('[SUGGESTED_SCORE: 3]') === -1) {
-      return fail('Suggested-score line preserved in the doc',
-        '04_Form2_TurnInGate.js\'s extractSuggestedScore_() reads that line out of the ' +
-        'doc at turn-in time — stripping it would silently lose the score.');
+    if (docText.indexOf('[SCR_RATING: 3]') === -1) {
+      return fail('SCR-rating line preserved in the doc',
+        '04_Form2_TurnInGate.js\'s extractScrRating_() reads that line out of the ' +
+        'doc at turn-in time — stripping it would silently lose the rating.');
     }
     record('Harvest wrote correct, correctly-filtered feedback ' +
       (inComments ? 'as a comment on the doc' : 'into the doc'), true);

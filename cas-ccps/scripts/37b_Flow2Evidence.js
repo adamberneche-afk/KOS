@@ -4,7 +4,7 @@
 // TRIGGERS: none of its own. 37's harvest calls the parser and the evidence
 //           writer; repairCompetencyIdDates() runs from the editor.
 //
-// PURPOSE: Reads a Flow 2 result (the compliance stamp, the suggested score, the milestone outcomes) and writes its CompetencyEvidence rows.
+// PURPOSE: Reads a Flow 2 result (the compliance stamp, the SCR rating, the milestone outcomes) and writes its CompetencyEvidence rows.
 //
 // Flow 2's model call happens only in Studio, inside the district's
 // Workspace; this file never calls a model (gas-lint's outbound-host check
@@ -53,13 +53,13 @@ function _parseFlow2MilestoneOutcomes_(responseText) {
 
 // ---------------------------------------------------------------------------
 // _parseFlow2Response_ — the full structured read of a Flow 2 response,
-// combining the compliance stamp and suggested-score markers
+// combining the compliance stamp and SCR-rating markers
 // 04_Form2_TurnInGate.js already parses identically (scanCompliance_(),
-// extractSuggestedScore_() — same project, called directly, no
+// extractScrRating_() — same project, called directly, no
 // duplicated logic) with the new milestone-outcomes line above.
 //
 // Returns { complianceStatus: "APPROVED"|"REVISION_REQUIRED"|"NONE",
-//           suggestedScore: 2|3|4|null,
+//           scrRating: 2|3|4|null,
 //           milestoneOutcomes: {...}|null,
 //           rawResponse: string }
 // ---------------------------------------------------------------------------
@@ -67,7 +67,7 @@ function _parseFlow2Response_(responseText) {
   const text = String(responseText || "");
   return {
     complianceStatus: scanCompliance_(text),
-    suggestedScore: extractSuggestedScore_(text),
+    scrRating: extractScrRating_(text),
     milestoneOutcomes: _parseFlow2MilestoneOutcomes_(text),
     rawResponse: text,
   };

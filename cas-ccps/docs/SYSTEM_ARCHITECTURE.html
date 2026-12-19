@@ -423,7 +423,7 @@ Where this page describes the doc menu, feedback at the top or end of the doc, S
 
   <p>Students turn in on Canvas by submitting their document's link, and the teacher grades there. CAS has no turn-in step: its job is feedback and keeping the SCR current. The Turn-In Form (Form 2) and its gate in Script 04 were retired on 2026-10-10 (P0-04, <code>meta/PRD_CAS_RESEARCH_PIVOT.md</code>). <code>dispatchFormSubmit</code> (Script 18) calls only the intake handler, so a submission to an old Turn-In Form is ignored. The setup wizard no longer creates the form.</p>
 
-  <p>Script 04 keeps only helpers that other files call: <code>findLedgerRow_</code>, <code>scanCompliance_</code>, <code>extractSuggestedScore_</code>, <code>_ensureTurnInReviewColumns_</code>, <code>_lockDocAfterSubmission_</code> and <code>extractFileId_</code>.</p>
+  <p>Script 04 keeps only helpers that other files call: <code>findLedgerRow_</code>, <code>scanCompliance_</code>, <code>extractScrRating_</code>, <code>_ensureTurnInReviewColumns_</code>, <code>_lockDocAfterSubmission_</code> and <code>extractFileId_</code>.</p>
 </div>
 
 <!-- SCRIPT PROJECTS -->
@@ -441,7 +441,7 @@ Where this page describes the doc menu, feedback at the top or end of the doc, S
       <div class="col-row"><span class="col-idx">01</span><span class="col-name">StudentDoc</span><span class="col-type">Student Template</span><span class="col-desc">Student toolbar, evaluation submission, status check, readSystemIds()</span></div>
       <div class="col-row"><span class="col-idx">02</span><span class="col-name">Form1Intake</span><span class="col-type">Central Ledger</span><span class="col-desc">intakeStudent_() — a student's doc made from the template, prompt injected, shared (called by the roster import and the rollout)</span></div>
       <div class="col-row"><span class="col-idx">03</span><span class="col-name">QueueBridge</span><span class="col-type">Central Ledger</span><span class="col-desc">bridgeQueue(), backPropagateCompletions(), post-processing, deduplication</span></div>
-      <div class="col-row"><span class="col-idx">04</span><span class="col-name">TurnInGate</span><span class="col-type">Central Ledger</span><span class="col-desc">Shared helpers only (findLedgerRow_, scanCompliance_, extractSuggestedScore_, …); the turn-in handler was retired 2026-10-10</span></div>
+      <div class="col-row"><span class="col-idx">04</span><span class="col-name">TurnInGate</span><span class="col-type">Central Ledger</span><span class="col-desc">Shared helpers only (findLedgerRow_, scanCompliance_, extractScrRating_, …); the turn-in handler was retired 2026-10-10</span></div>
       <div class="col-row"><span class="col-idx">05</span><span class="col-name">TeacherIntake</span><span class="col-type">Rubric Sheet</span><span class="col-desc">onTeacherRubricSubmit() — rubric validation, RubricQueue write, self-register trigger</span></div>
       <div class="col-row"><span class="col-idx">06</span><span class="col-name">Turnstile</span><span class="col-type">Central Ledger</span><span class="col-desc">runStagingTurnstile() — releases one IN_PROCESS row per cycle</span></div>
       <div class="col-row"><span class="col-idx">07</span><span class="col-name">TeacherDashboard</span><span class="col-type">Standalone</span><span class="col-desc">doGet(), getDashboardData(term) — teacher web app, Execute as: Me</span></div>

@@ -433,7 +433,7 @@ function renderWeeklyParentReportText_(report) {
       let line = "  • " + item.label + when + ": " + (item.stageWords || "with your teacher");
       if (item.score !== null && item.score !== undefined) {
         // Only a score the teacher decided. See this file's header.
-        line += ". Teacher's score: " + item.score + " out of 5";
+        line += ". Teacher's rating: " + (SCR_RATING_LABELS[item.score] ? item.score + " (" + SCR_RATING_LABELS[item.score].toLowerCase() + ")" : item.score);
       }
       lines.push(line);
     });
