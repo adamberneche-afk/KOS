@@ -1,0 +1,125 @@
+# Teachers build their own courses: lessons in the Ledger, a shared library
+
+Proposed 2026-12-19, from the operator's answers that day. It is the plan for
+packaging steps 4 and 5 (`PLAN_2026-11.md`, "Packaging CAS for more
+teachers") and replaces the repo-only path in
+[`cas-ccps/docs/ADD_A_COURSE.md`](../cas-ccps/docs/ADD_A_COURSE.md) for any
+teacher but the operator. Nothing here is built yet; each phase is its own PR.
+
+## What the operator decided (2026-12-19)
+
+1. **Packaging is back on.**
+2. **Step 4's sandbox install is run by a pilot teacher**, the one whose course
+   is not yet in CAS. They need tools to build their own curriculum, and a
+   guide for both.
+3. **Teachers design their own lessons**, with a thinking partner that helps
+   them gather the materials, documents and data a lesson needs and tie it
+   into their CAS install.
+4. **Lessons live in each install's Central Ledger.** A course library is
+   kept as well, for teachers who choose to share.
+5. **Access to the library depends on sharing:** a teacher who builds
+   curriculum and shares it gets the library, as spokes do with the
+   Mothership hub.
+6. **The thinking partner comes in two forms:** a Claude Project, and Gemini
+   skills (Gems are being phased out).
+
+## Where it stands (measured 2026-12-19)
+
+- **Lessons are code today.** The builder (`build-lesson-assignments.js`, 860
+  lines of Node) turns the lesson files into `55b_LessonAssignmentData.js`
+  (93 lessons, about 13 KB each, 3 MB in all). Other generators make 13b,
+  13c, 13d, 53b and 79b from 55b. 14 Ledger files read `LESSON_ASSIGNMENTS`
+  directly. The Student Dashboard reads `DASH_LESSON_INFO` (13c).
+- **The teacher-side authoring half exists.** The Teacher Dashboard's 📅 Lessons
+  panel already edits a lesson and starts a new one (`65_LessonDrafts.js`),
+  checked with the builder's rules. What the teacher writes becomes a
+  `LessonDrafts` row. But only a Claude Code session can turn a draft into a
+  lesson, and it reads only the operator's Ledger.
+- **A new course's competencies** come from its CTE Resource Center export,
+  through a Node importer (`import-cartridge-rubrics.js`). The Ledger then
+  loads them from Drive files (`importCourseData()`, 51).
+- **The repo is public (D11).** Anything in it can be read by anyone, so
+  shared lessons kept in this repo couldn't be withheld from teachers who
+  haven't shared. See decision C1.
+- **The old rubric review form** (`08_TeacherConfirmationStep.js`, the
+  Assignment Review & Confirm form) is not how lessons are authored. The
+  lessons panel and the thinking partner are. Retire it once phase 3 is
+  live, after checking that the operator's own install no longer uses it.
+
+## The design
+
+**One lesson record, two sources.** A lesson is a 55b record wherever it
+lives. One accessor answers "which lessons does this install teach": the
+library's lessons built into the code (55b), overlaid by the install's own
+`Lessons` tab, which wins for the same key. The tab holds one row per lesson:
+key, course, status and the built record as JSON, which fits in a cell.
+An install with no rows runs exactly as today.
+
+**The builder runs in Apps Script too.** Its rules move into one file that
+the Ledger runs and the Node tools load, so there is one copy, not two (the
+second-copy rule). A teacher's accepted draft is built in their own Ledger
+and goes live on their next rollout, with no repo step and no push.
+
+**A course starts in the Ledger.** "Start a course" takes the course's CTE
+Resource Center export from the teacher's Drive (the Ledger already unzips:
+74) and writes the CompetencyRegistry and CompetencyRubrics rows. The course
+then needs one `courses.json` row's worth of settings, kept in the Ledger.
+
+**The thinking partner works from the course outward.** The kit holds:
+- the lesson format and the builder's rules, as a checklist;
+- the course's competencies, exported from the teacher's Ledger;
+- how to gather materials: the teacher's Drive docs, VDOE's framework, and
+  sources the teacher names.
+
+Its output is a lesson in a block the lessons panel pastes in ("Paste from
+your designer"), checked there with the same rules. The kit is generated
+from the repo's own files (as `tools/rtp-harness/` does for the RTP) into two
+targets: Claude Project instructions and knowledge files, and Gemini skills.
+It carries no operator data. Each teacher sets it up in their own account.
+
+**Sharing and the library.** "Share this lesson" exports a lesson's record:
+lesson text only, scanned for student data before it leaves. An accepted
+contribution joins the library. A teacher whose contribution was accepted
+gets library access; the import adds a library lesson to their `Lessons`
+tab, where they can adapt it.
+
+## Decisions needed (queue rows)
+
+| # | Decision | Options | Leaning |
+|---|---|---|---|
+| C1 | **Where the library lives, given the repo is public** (`library-home`) | (a) a shared Drive folder: access is folder membership, granted on a first accepted contribution, and the Ledger imports from it; (b) a private GitHub repo, hub-style: access is a GitHub invitation, and teachers need GitHub accounts; (c) this repo, open to all: no gating | (a): teachers already live in Drive, the lessons live in the Ledger, and the gate is one sharing setting the operator controls. The operator's own three courses stay public in this repo either way |
+| C2 | **Who may share what** (`curriculum-license`) | Who owns lessons a teacher writes for their district (often the district); the license shared lessons carry; whether sharing stays inside the district for now | Inside the district for the pilot; the license is chosen with the district before anyone outside joins |
+| C3 | **How a Gemini skill is packaged** (`designer-gemini-format`) | The operator's own RTP skills (L21) are the working example | Build the kit from the shape of the operator's working skills |
+
+## Phases (one PR each, in order)
+
+1. **One lesson accessor.** Route the 14 readers of `LESSON_ASSIGNMENTS`, and
+   13's `DASH_LESSON_INFO`, through one function. Proven mechanical: the same
+   test count, and byte-identical output for every lesson.
+2. **The `Lessons` tab overlay.** The accessor merges the tab over 55b.
+   The Student Dashboard reads the same overlay (its card text built from the
+   record). The data axioms (92) check the tab's records.
+3. **The builder in Apps Script.** Move its rules into one shared file (the
+   Node tool loads it). The dashboard's drafts build into the teacher's own
+   `Lessons` tab: preview, accept, live. The repo import
+   (`LESSON_IMPORT_PROCEDURE.md`) stays for the operator's courses.
+4. **Start a course in the Ledger:** from the CTE export, plus the course's
+   settings. Canvas: the weekly cartridges (79) include the install's lessons.
+5. **The designer kit,** both targets, and the lessons panel's paste-in.
+6. **The library:** share, review, access and import, once C1 and C2 are
+   decided.
+7. **The teacher guide,** "Build your course in CAS": setup (the existing
+   `SETUP_GUIDE.md`), start a course, design lessons with the designer, check
+   them, roll them out, share. Then step 4: the pilot teacher installs and
+   builds their first unit from the guides alone, with a test student
+   account.
+
+Phases 1–3 are worth having even if the library waits. 1 and 2 change nothing
+a teacher sees; 3 lets the operator's own drafts go live without a repo step.
+The pilot needs 1–5 and 7; 6 can follow.
+
+## Not in scope
+
+Student data in any shared lesson or kit (never: counts only); a hosted
+service outside Google (the same boundary as today); a second writer on this
+repo.

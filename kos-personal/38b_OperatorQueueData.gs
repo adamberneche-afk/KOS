@@ -518,5 +518,33 @@ const OPERATOR_QUEUE_ROWS = [
     "function": null,
     "due": null,
     "done": null
+  },
+  {
+    "id": "packaging-step-4",
+    "title": "Packaging step 4: a sandbox install from the guide alone",
+    "function": null,
+    "due": null,
+    "done": null
+  },
+  {
+    "id": "library-home",
+    "title": "C1: where the course library lives (the repo is public)",
+    "function": null,
+    "due": "2027-01-08",
+    "done": null
+  },
+  {
+    "id": "curriculum-license",
+    "title": "C2: who may share lessons, and under what license",
+    "function": null,
+    "due": "2027-01-08",
+    "done": null
+  },
+  {
+    "id": "designer-gemini-format",
+    "title": "C3: show Claude Code how a Gemini skill is packaged",
+    "function": null,
+    "due": "2027-01-15",
+    "done": null
   }
 ];

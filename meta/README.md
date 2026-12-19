@@ -58,6 +58,10 @@ or `archive/INDEX.md`); 4.4 of `AUDIT_STRUCTURE_2026-11-20.md` filed the last ba
 - **`PILOT_EVALUATION_PLAN.md`** — the draft evaluation plan for the pilot
   (7.4): what is measured, the baseline, the unaided task, the workload
   sample and the equity check, each with its source and what it waits on.
+- **`PLAN_COURSE_LIBRARY_2026-12.md`** — packaging steps 4 and 5 (proposed
+  2026-12-19): lessons in each install's Central Ledger, the builder in Apps
+  Script, a course started in the Ledger, a designer kit (Claude Project and
+  Gemini skills), and a course library that teachers who share can use.
 - **`OPERATOR_QUEUE.json`** — the operator's queue, one row per step with
   its due date; written into the newest handoff and read by the daily primer
   (`tools/operator-queue/`).

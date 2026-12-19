@@ -899,9 +899,44 @@
       "due": null,
       "after": null,
       "kind": "decide",
-      "note": "Packaging resumed (confirmed 12-13); the prep is built (setup guide gaps 2 and 4). Waits on who runs it, a test student account from district IT, and whether the review form is still used (gap 2).",
-      "done": null,
-      "hold": true
+      "note": "On again 12-19: a pilot teacher runs it and builds their own course from the guides (PLAN_COURSE_LIBRARY_2026-12.md, phase 7). Still needs a test student account from district IT.",
+      "done": null
+    },
+    {
+      "id": "library-home",
+      "title": "C1: where the course library lives (the repo is public)",
+      "project": "Repo",
+      "file": null,
+      "function": null,
+      "due": "2027-01-08",
+      "after": null,
+      "kind": "decide",
+      "note": "PLAN_COURSE_LIBRARY_2026-12.md, C1: a shared Drive folder (leaning), a private GitHub repo, or this public repo with no gate. Needed before phase 6.",
+      "done": null
+    },
+    {
+      "id": "curriculum-license",
+      "title": "C2: who may share lessons, and under what license",
+      "project": "Repo",
+      "file": null,
+      "function": null,
+      "due": "2027-01-08",
+      "after": null,
+      "kind": "decide",
+      "note": "PLAN_COURSE_LIBRARY_2026-12.md, C2: who owns lessons a teacher writes, the license shared lessons carry, and whether sharing stays in the district for the pilot (leaning). Needed before phase 6.",
+      "done": null
+    },
+    {
+      "id": "designer-gemini-format",
+      "title": "C3: show Claude Code how a Gemini skill is packaged",
+      "project": "Gemini",
+      "file": null,
+      "function": null,
+      "due": "2027-01-15",
+      "after": null,
+      "kind": "paste",
+      "note": "PLAN_COURSE_LIBRARY_2026-12.md, C3: the file layout of one of your working RTP skills (names and headings, not its text), so the designer kit's Gemini target matches. Needed before phase 5.",
+      "done": null
     },
     {
       "id": "history-rewrite",
