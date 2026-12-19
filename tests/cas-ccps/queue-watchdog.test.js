@@ -180,6 +180,35 @@ test('runQueueWatchdog (LIVE): a warm-up whose flow is paused (13.3) waits; it i
   assert.equal(sheet.getRange(3, 9).getValue(), 'PENDING_EVAL');
 });
 
+test('runQueueWatchdog (LIVE): an undelivered warm-up for today or later is 41\'s to finish, never timed out; a past day\'s still is', () => {
+  const { exported, sandbox } = load();
+  const ss = sandbox.SpreadsheetApp.create('Admin');
+  setUpConfig(sandbox, ss);
+  goLive(sandbox);
+  const sheet = ss.insertSheet('WarmUpQueue');
+  sheet.appendRow(new Array(21).fill('header'));
+  const ymd = (offsetDays) => {
+    const d = new Date(Date.now() + offsetDays * 86400000);
+    return sandbox.Utilities.formatDate(d, 'America/New_York', 'yyyy-MM-dd');
+  };
+  const dated = (id, status, date) => { const r = warmUpRow(id, status); r[5] = date; return r; };
+  sheet.appendRow(dated('QT', 'PENDING', ymd(0)));            // today's, still pacing through Flow 3
+  sheet.appendRow(dated('QN', 'PENDING', new Date(Date.now() + 86400000))); // tomorrow's, as a Date cell
+  sheet.appendRow(dated('QB', 'PENDING_BRIDGE', ymd(1)));
+  sheet.appendRow(dated('QP', 'PENDING', ymd(-1)));           // yesterday's: truly stuck
+  const staleTs = Date.now() - 6 * 60 * 60 * 1000;
+  const map = {};
+  [['QT', 'PENDING'], ['QN', 'PENDING'], ['QB', 'PENDING_BRIDGE'], ['QP', 'PENDING']].forEach(([id, st]) => {
+    map['WarmUpQueue:' + st + ':' + id] = staleTs;
+    map['WarmUpQueue:' + st + ':' + id + ':retries'] = 2;
+  });
+  seedReleaseMap(sandbox, map);
+  exported.runQueueWatchdog();
+  assert.deepEqual([2, 3, 4, 5].map((r) => sheet.getRange(r, 9).getValue()), ['PENDING', 'PENDING', 'PENDING_BRIDGE', 'INCOMPLETE']);
+  const after = readReleaseMap(sandbox);
+  assert.equal(after['WarmUpQueue:PENDING:QT'], undefined, 'the held row\'s old clock is pruned');
+});
+
 // ── Fix #4: shared release-map key across WarmUpQueue's three passes ──────
 
 test('runQueueWatchdog: a row that legitimately transitioned PENDING -> PENDING_EVAL does NOT inherit its old PENDING clock', () => {
