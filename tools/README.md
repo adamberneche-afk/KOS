@@ -35,7 +35,7 @@ is to run the same command without it, then commit what changed.
 | [`notebook-codebase/`](./notebook-codebase/build.js) | the repo as Gemini notebook sources | by hand | `node tools/notebook-codebase/build.js` (`--out <dir>` writes or checks another folder) |
 | [`notebook-context/`](./notebook-context/build.js) | the "KOS Context" notebook | by hand | `node tools/notebook-context/build.js` (`--out <dir>` as above; [`notebook-docs/`](./notebook-docs/) then publishes it to standing Docs) |
 | [`operator-queue/`](./operator-queue/), [`state-page/`](./state-page/build.js) | the operator's queue (`meta/OPERATOR_QUEUE.json`): rows checked, written into the newest handoff and into kos-personal's `38b` for the daily primer; `meta/STATE.md`, where the repo stands, from the queue, the pilot register and the size budgets | by hand; their tests check each | `node tools/operator-queue/build.js`, `node tools/state-page/build.js` (`--check`) |
-| [`lib/`](./lib/) | helpers the tools share: `zip.js`, `js-source.js`, `repo.js`, `prompt-constants.js` | (library; `tests/tools/tools-lib.test.js`) | |
+| [`lib/`](./lib/) | helpers the tools share: `zip.js`, `js-source.js`, `repo.js`, `prompt-constants.js`, `gas-script.js` | (library; `tests/tools/tools-lib.test.js`) | |
 | [`check-all.js`](./check-all.js), [`test-changed/`](./test-changed/run.js) | `npm run check`; `test:changed` runs only the test files a change can break, from a traced map of what each reads | by hand (CI runs the whole suite) | `npm run check` / `npm run check:fast`; `npm run test:changed` (`--list` the selection and why, `--record` rebuilds the map, `--uncovered` source files no test reads) |
 
 What CI runs, in order, is `.github/workflows/gas-lint.yml`.
@@ -59,9 +59,9 @@ Structure audit 3.9 (2026-11-21): the tools had re-solved the same jobs in their
 - `declarations.js`: the lexer-based declaration finder (moved from
   `tests/harness/cut-declarations.js`, which re-exports it), so gas-lint's
   second-copy check reads function bodies the way the tests cut them.
+- `gas-script.js`: `runGasScript(file, names)` runs a cas-ccps script that calls no Apps Script service and returns its named declarations, so a tool uses the code the Ledger runs instead of a copy (the lesson builders and `55d_LessonRules.js`).
 - `block-sync.js`: copying one canonical Apps Script block between BEGIN and END lines into several files (the deploy report, the timestamp parser).
-- `prompt-constants.js`: `escapeForTemplateLiteral` and
-  `replaceTemplateConstant`, for every prompt generator (cas-ccps's and
+- `prompt-constants.js`: `escapeForTemplateLiteral` and `replaceTemplateConstant`, for every prompt generator (cas-ccps's and
   leader-hub's each had a copy). The replacement is passed as a function, so
   a `$&` in a prompt is never read as a pattern.
 

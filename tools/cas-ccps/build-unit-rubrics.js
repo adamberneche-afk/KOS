@@ -180,63 +180,14 @@ function unitRubric(unit, code, rubrics, decks) {
 // The TeacherMatrix persona Flow 2 evaluates in, per course.
 const PERSONAS = Object.fromEntries(COURSE_ROWS.map((c) => [c.code, c.persona]));
 
-/**
- * Four TeacherMatrix milestones from a unit's competencies, in order: one
- * competency each when there are four or fewer (the rest are the work
- * product and the vocabulary), or the list split into four runs. Each
- * milestone's competency ID is its first competency's.
- */
-/**
- * A competency's criteria lines. The state indicators, each once (17 records
- * repeat one). When the only indicator is the competency's own wording (22
- * records, e.g. 8175-6 conflict resolution), Flow 2 had nothing specific to
- * look for; the state task list's definition says what the work must show.
- */
-function evidenceLines(r) {
-  const text = String(r.competency_text || '').replace(/\.$/, '').trim().toLowerCase();
-  const inds = (r.demonstration_indicators || []).filter((ind, i, all) => all.indexOf(ind) === i);
-  const thin = !inds.length || inds.every((ind) => String(ind).replace(/\.$/, '').trim().toLowerCase() === text);
-  if (thin && r.definition) return ['    * ' + String(r.definition).trim()];
-  if (thin) return [];
-  // Examples, not a checklist (2026-10-20): a 100-word plan was failed for
-  // missing 14 interview steps the assignment never asked for.
-  return ['    Evidence can include (examples, not all required):']
-    .concat(inds.map((ind) => '    * ' + ind));
-}
-
-/**
- * How Flow 2 reads the criteria: the task decides what is required; the
- * lines under each competency are examples of evidence.
- */
-const EXAMPLES_RULE = 'Judge each competency only by what this assignment asks the student to do. The lines under ' +
-  'a competency are examples of what evidence can look like, not a checklist: one specific, well-done example ' +
-  'that fits the task is enough, and a part of a competency the task does not ask for is never required.';
-
-/**
- * The milestone lines. Flow 2 has four milestone slots. With more than four
- * competencies, a milestone holds several, and its competency ID cell lists
- * all of them ("8175-51, 8175-49") so its result counts as evidence for each
- * (37b's writeCompetencyEvidenceFromFlow2_), not only the first.
- */
-function milestones(comps, workProduct, vocab) {
-  const line = (r) => (r.competency_id ? r.competency_id + ' ' : '') + r.competency_text.replace(/\.$/, '').trim() + '.';
-  const out = [];
-  if (comps.length <= 4) {
-    comps.forEach((r) => out.push({ text: line(r), id: r.competency_id }));
-    const extra = [
-      'The planned work product is complete and applied to the class conglomerate: ' + workProduct,
-      vocab ? 'Uses the unit vocabulary accurately: ' + vocab + '.' : 'Uses specific examples, not general statements.',
-      'Uses specific examples, not general statements.',
-    ];
-    while (out.length < 4) out.push({ text: extra[out.length - comps.length], id: '' });
-  } else {
-    for (let i = 0; i < 4; i++) {
-      const run = comps.slice(Math.floor(i * comps.length / 4), Math.floor((i + 1) * comps.length / 4));
-      out.push({ text: run.map(line).join(' '), id: run.map((r) => r.competency_id).filter(Boolean).join(', ') });
-    }
-  }
-  return { milestones: out.map((m) => m.text), milestoneCompetencyIds: out.map((m) => m.id) };
-}
+// The lesson rules (milestones, criteria lines, the examples rule) are the
+// Ledger's own, in 55d_LessonRules.js, so a lesson built here or in the Ledger
+// is built the same.
+const RULES = require('../lib/gas-script.js').runGasScript('55d_LessonRules.js',
+  ['lessonMilestones_', 'lessonEvidenceLines_', 'LESSON_EXAMPLES_RULE']);
+const milestones = RULES.lessonMilestones_;
+const evidenceLines = RULES.lessonEvidenceLines_;
+const EXAMPLES_RULE = RULES.LESSON_EXAMPLES_RULE;
 
 function all() {
   const { pacing, rubrics } = load();

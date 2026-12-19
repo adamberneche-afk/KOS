@@ -27,7 +27,10 @@
 
 const fs = require('fs');
 const path = require('path');
-const { load, COURSES, COURSE_ROWS, milestones, evidenceLines, EXAMPLES_RULE, PERSONAS } = require('./build-unit-rubrics.js');
+const { load, COURSES, COURSE_ROWS, milestones, PERSONAS } = require('./build-unit-rubrics.js');
+// The lesson rules are the Ledger's own (55d), so a lesson built here or in the Ledger is built the same.
+const RULES = require('../lib/gas-script.js').runGasScript('55d_LessonRules.js',
+  ['lessonApplyTiers_', 'lessonDefinitionOfDone_']);
 const courseRow = (code) => COURSE_ROWS.find((c) => c.code === String(code));
 
 const ROOT = path.join(__dirname, '..', '..');
@@ -109,78 +112,11 @@ const OBJECTIVES_FILE = path.join(LESSONS, 'STUDENT_CRITERIA.json');
 const studentObjectives = () => (fs.existsSync(OBJECTIVES_FILE) ? JSON.parse(fs.readFileSync(OBJECTIVES_FILE, 'utf8')) : {});
 // Keys starting with _ are notes, not assignments.
 
-const TIER_RULE = 'PASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 ' +
-  'and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.';
-
-/** Milestones and the Definition of Done from an assignment's tiers. Throws on a tier that doesn't fit. */
+/** Milestones and the Definition of Done from an assignment's tiers (55d). Throws on a tier that doesn't fit. */
 function applyTiers(a, comps, t, grading, vocab) {
-  const byId = {};
-  comps.forEach((r) => { if (r.competency_id) byId[r.competency_id] = r; });
-  const secondary = t.secondary || [];
-  const tertiary = t.tertiary || [];
-  const all = [t.primary].concat(secondary, tertiary);
-  const where = 'COMPETENCY_TIERS.json ' + a.key + ': ';
-  if (!t.primary) throw new Error(where + 'no primary');
-  if (secondary.length > 2) throw new Error(where + 'more than two secondaries');
-  all.forEach((id) => { if (!byId[id]) throw new Error(where + id + ' is not one of the lesson\'s competencies'); });
-  if (new Set(all).size !== all.length) throw new Error(where + 'a competency is in two tiers');
-  const missing = Object.keys(byId).filter((id) => all.indexOf(id) === -1);
-  if (missing.length) throw new Error(where + 'no tier for ' + missing.join(', '));
-
-  const line = (r) => r.competency_id + ' ' + r.competency_text.replace(/\.$/, '').trim() + '.';
-  const ms = [
-    { text: line(byId[t.primary]), id: t.primary },
-    { text: line(byId[secondary[0]] || byId[t.primary]), id: secondary[0] || '' },
-    secondary[1]
-      ? { text: line(byId[secondary[1]]), id: secondary[1] }
-      : { text: 'Uses specific examples from the student\'s own work, not general statements.', id: '' },
-    { text: 'Completes every part of the task the assignment asks for.', id: '' },
-  ];
-  if (!secondary.length) ms[1] = { text: vocab ? 'Uses the lesson vocabulary accurately: ' + vocab + '.' :
-    'Explains the reasoning behind each part, in the student\'s own words.', id: '' };
-  // The student sees what the work needs to show, in the task itself: each
-  // competency as their own "I can" objective, or its title if it has none.
+  // Each competency as the student's own "I can" objective, or its title if it has none.
   const objectives = a.criteriaOverride || studentObjectives()[a.key] || {};
-  const plainLine = (id) => '- ' + (objectives[id] || byId[id].competency_text).replace(/\.$/, '').trim();
-  // Before a closing "Submission:" part, which the Canvas cartridge drops.
-  const checklist = 'What your work needs to show:\n\n' +
-    [plainLine(t.primary) + ' (required)'].concat(secondary.map(plainLine)).join('\n') +
-    (tertiary.length ? '\n\nYou can also show:\n\n' + tertiary.map(plainLine).join('\n') : '');
-  const task = String(a.promptText || '').trim();
-  const sub = task.search(/\n\nSubmission:\s*\n/);
-  a.promptText = sub === -1 ? task + '\n\n' + checklist : task.slice(0, sub) + '\n\n' + checklist + task.slice(sub);
-  a.milestones = ms.map((m) => m.text);
-  a.milestoneCompetencyIds = ms.map((m) => m.id);
-  a.tertiaryCompetencyIds = tertiary.slice();
-  a.objectives = {};
-  all.forEach((id) => { if (objectives[id]) a.objectives[id] = objectives[id]; });
-
-  const block = (ids) => ids.flatMap((id) => ['- ' + line(byId[id]), ...evidenceLines(byId[id])]);
-  return [
-    'ASSIGNMENT: ' + a.unitName,
-    'COURSE: ' + a.courseName,
-    'COMPETENCIES ASSESSED: ' + [t.primary].concat(secondary).join(', '),
-    '',
-    'THE TASK (what the student was asked to do)',
-    String(a.promptText || '').trim(),
-    '',
-    'PRIMARY COMPETENCY (Milestone 1; must be MET)',
-    ...block([t.primary]),
-    '',
-    'SECONDARY COMPETENCIES (must be at least PARTIALLY MET)',
-    ...(secondary.length ? block(secondary) : ['- None for this assignment.']),
-    '',
-    'TERTIARY COMPETENCIES (never required; name any the work clearly shows under ALSO SHOWN)',
-    ...(tertiary.length ? tertiary.map((id) => '- ' + line(byId[id])) : ['- None for this assignment.']),
-    ...(gradable(grading) ? ['', 'TEACHER GRADING NOTES', gradable(grading)] : []),
-    '',
-    TIER_RULE,
-    '',
-    'PASSING STANDARD',
-    'The work does every part of the task the assignment asks for, in the student\'s own words' +
-      (vocab ? ', using the lesson vocabulary accurately (' + vocab + ')' : '') + '. ' +
-      'Specific examples, not general statements. ' + EXAMPLES_RULE,
-  ].join('\n');
+  return RULES.lessonApplyTiers_(a, comps, t, grading, vocab, objectives, 'COMPETENCY_TIERS.json ' + a.key + ': ');
 }
 const competencyMap = () => (fs.existsSync(MAP_FILE) ? JSON.parse(fs.readFileSync(MAP_FILE, 'utf8')) : {});
 const review = [];
@@ -219,49 +155,7 @@ function reviewFile() {
   ].join('\n');
 }
 
-/**
- * The teacher's grading notes, less what Flow 2 can't see. It reads only the
- * student's doc, so a note about work done elsewhere (L07's "reply to two
- * classmates" on the discussion board) would fail every student; that part
- * is graded by the teacher in Canvas.
- */
-const ELSEWHERE = /peer repl|repl(y|ies) to .*classmates|classmates'? posts/i;
-
-function gradable(grading) {
-  const lines = String(grading || '').split('\n');
-  const kept = lines.filter((l) => !ELSEWHERE.test(l));
-  const note = kept.length < lines.length
-    ? ['', 'Peer replies are graded by the teacher outside this document. Do not look for them here or count their absence.']
-    : [];
-  return kept.concat(note).join('\n').replace(/\n{3,}/g, '\n\n').trim();
-}
-
-function definitionOfDone(a, comps, grading, vocab) {
-  return [
-    'ASSIGNMENT: ' + a.unitName,
-    'COURSE: ' + a.courseName,
-    'COMPETENCIES ASSESSED: ' + (comps.map((r) => r.competency_id).filter(Boolean).join(', ') || '(see criteria)'),
-    '',
-    // What the student was asked to do, word for word, so the criteria are
-    // judged against the task (2026-10-20).
-    'THE TASK (what the student was asked to do)',
-    String(a.promptText || '').trim(),
-    '',
-    'CRITERIA',
-    ...comps.flatMap((r) => [
-      '- ' + (r.competency_id ? r.competency_id + ' ' : '') + String(r.competency_text).replace(/\.$/, '') + '.',
-      ...evidenceLines(r),
-    ]),
-    ...(gradable(grading) ? ['', 'TEACHER GRADING NOTES', gradable(grading)] : []),
-    '',
-    'PASSING STANDARD',
-    'The work passes when it does every part of the task the assignment asks for, in the student\'s own words, ' +
-      'and that work shows each competency listed in at least one specific way' +
-      (vocab ? ', using the lesson vocabulary accurately (' + vocab + ')' : '') + '. ' +
-      'Specific examples, not general statements. Work that skips a part of the task, or restates the prompt ' +
-      'without doing it, does not pass. ' + EXAMPLES_RULE,
-  ].join('\n');
-}
+const definitionOfDone = RULES.lessonDefinitionOfDone_;
 
 // The "lesson-nn" format (8175's): L<NN>.md, "## LESSON NN:", a COMPETENCY ALIGNMENT list.
 function lessonNn(code, file, rubrics) {

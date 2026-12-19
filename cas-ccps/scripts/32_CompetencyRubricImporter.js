@@ -62,12 +62,13 @@ const CR_COMPETENCY_TEXT          = 4;
 const CR_DEMONSTRATION_STANDARD   = 5;
 const CR_DEMONSTRATION_INDICATORS = 6;
 const CR_SKILL_QUESTIONS          = 7;
-const CR_COL_COUNT                = 8;
+const CR_DEFINITION               = 8; // the state task list's definition; a lesson's criteria when the indicators only restate the task
+const CR_COL_COUNT                = 9;
 
 const CR_HEADERS = [
   "competency_id", "course", "task_number", "duty_area",
   "competency_text", "demonstration_standard",
-  "demonstration_indicators", "skill_questions"
+  "demonstration_indicators", "skill_questions", "definition"
 ];
 
 const RUBRIC_JSON_FILENAME = "CompetencyRubrics.json";
@@ -134,7 +135,8 @@ function importCompetencyRubrics() {
     String(r.competency_text         || "").trim(),
     String(r.demonstration_standard  || "").trim(),
     JSON.stringify(r.demonstration_indicators || []),
-    JSON.stringify(r.skill_questions          || [])
+    JSON.stringify(r.skill_questions          || []),
+    String(r.definition              || "").trim()
   ]);
 
   // ── Batch write ────────────────────────────────────────────────────────────
@@ -341,7 +343,8 @@ function _loadAllRubrics_() {
       demonstration_standard:   String(row[CR_DEMONSTRATION_STANDARD] || "").trim(),
       demonstration_indicators: indicators,
       skill_questions:          questions,
-      archetype_question_map:   _buildArchetypeQuestionMap_(questions)
+      archetype_question_map:   _buildArchetypeQuestionMap_(questions),
+      definition:               String(row[CR_DEFINITION]             || "").trim()
     };
   }
 

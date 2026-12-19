@@ -9,7 +9,9 @@
 // an import (an agent session, by hand or on the evening Routine) turns a
 // SUBMITTED draft into repo files on a branch, writes a proposal back, and
 // the teacher who submitted it accepts it or returns it. Only an accepted
-// draft is merged and pushed.
+// draft is merged and pushed. With LESSON_DRAFTS_BUILD=LEDGER (65b), a
+// submitted draft is built here and PROPOSED at once, and accepting it puts
+// the lesson live in the Ledger's Lessons tab (MERGED, with no repo step).
 //
 //   DRAFT -> SUBMITTED -> PROPOSED -> ACCEPTED -> MERGED
 //                ^            |
@@ -95,6 +97,7 @@ function getLessonEditor(lessonKey) {
     uncovered: _ldUncovered_(lesson.course, catalog.list),
     draft: open ? _ldView_(open, catalog) : null,
     labels: LD_FIELD_LABELS,
+    buildsHere: ldBuildsInLedger_(),
   };
 }
 
@@ -113,7 +116,7 @@ function _ldNewEditor_(course, d) {
     lesson: { key: d ? d.lessonKey : "", course: course, title: d && d.fields.title ? d.fields.title : "New " + course + " lesson",
       source: "", current: _ldEmpty_() },
     catalog: catalog.list, catalogAvailable: catalog.available, uncovered: _ldUncovered_(course, catalog.list),
-    draft: d ? _ldView_(d, catalog) : null, labels: LD_FIELD_LABELS,
+    draft: d ? _ldView_(d, catalog) : null, labels: LD_FIELD_LABELS, buildsHere: ldBuildsInLedger_(),
   };
 }
 
@@ -262,7 +265,20 @@ function submitLessonDraft(draftId) {
       return { success: false, error: "Not submitted. Fix these first.", issues: check.issues,
         draft: _ldView_(_ldFind_(cfg, draftId), catalog) };
     }
-    _ldWrite_(sheet, d.sheetRow, { status: "SUBMITTED" });
+    if (ldBuildsInLedger_()) { // built here at once (65b), not by the repo import
+      const built = ldBuildLesson_(d, _loadAllRubrics_());
+      if (built.issues) {
+        _ldWrite_(sheet, d.sheetRow, { missing: built.issues.join("; ") });
+        SpreadsheetApp.flush();
+        return { success: false, error: "Not submitted. Fix these first.", issues: built.issues,
+          draft: _ldView_(_ldFind_(cfg, draftId), catalog) };
+      }
+      const p = ldBuildProposal_(built);
+      _ldWrite_(sheet, d.sheetRow, { status: "PROPOSED", proposal_json: JSON.stringify(p.proposal),
+        proposal_note: sheetSafeText_(p.note) });
+    } else {
+      _ldWrite_(sheet, d.sheetRow, { status: "SUBMITTED" });
+    }
     SpreadsheetApp.flush();
     return { success: true, draft: _ldView_(_ldFind_(cfg, draftId), catalog) };
   });
@@ -283,8 +299,14 @@ function reviewLessonProposal(draftId, accept, note) {
     const text = String(note || "").trim();
     if (!accept && !text) return { success: false, error: "Say what to change when you return a proposal." };
     if (LD_EMAIL_RE.test(text)) return { success: false, error: "The note holds an email address; leave it out." };
+    // A proposal built here (65b) goes live in the Lessons tab; the import's waits for the merge.
+    const here = accept && d.proposal && d.proposal.builtIn === LDB_LEDGER;
+    if (here) {
+      const live = ldMakeLive_(cfg, d);
+      if (!live.success) return live;
+    }
     _ldWrite_(_ldSheet_(cfg), d.sheetRow, {
-      status: accept ? "ACCEPTED" : "RETURNED", review_note: sheetSafeText_(text), updated_at: new Date(),
+      status: here ? "MERGED" : accept ? "ACCEPTED" : "RETURNED", review_note: sheetSafeText_(text), updated_at: new Date(),
     });
     SpreadsheetApp.flush();
     return { success: true, draft: _ldView_(_ldFind_(cfg, draftId), _ldCatalog_(d.course)) };

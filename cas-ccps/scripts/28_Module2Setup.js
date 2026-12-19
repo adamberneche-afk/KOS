@@ -1045,7 +1045,7 @@ function _createM2WarmUpTabs_(ss) {
   ensureTab_(ss, TABS.competencyRubrics, [
     "competency_id","course","task_number","duty_area",
     "competency_text","demonstration_standard",
-    "demonstration_indicators","skill_questions"
+    "demonstration_indicators","skill_questions","definition"
   ]);
 }
 
