@@ -93,7 +93,7 @@ tab, where they can adapt it.
 
 ## Phases (one PR each, in order)
 
-1. **One lesson accessor.** **Built 2026-12-19 (this PR):** `55c_Lessons.js`; 18 files
+1. **One lesson accessor.** **Built 2026-12-19 (#805):** `55c_Lessons.js`; 18 files
    read lessons only through it (`lesson-accessor.test.js` fails any other read),
    and it returns the generated data itself for every lesson, course and part.
 2. **The `Lessons` tab overlay.** The accessor merges the tab over 55b.
