@@ -4267,5 +4267,9 @@ queue, rows watched, waiting too long, and timed out this run.
 
 `previewWatchdogIncompleteRepair()` also counts the warm-ups the old
 watchdog marked INCOMPLETE that were never delivered (no answer, no word
-count, no DELIVERED_AT); the repair leaves them, as what they should
+count, no DELIVERED_AT): how many, across how many students, the most for
+one student, and the warm-ups still PENDING after their day, counts only.
+None was ever registered, so the points (80, delivered warm-ups only)
+leave them out: no 0 was recorded, but a student had fewer chances to
+earn toward the term's goal. The repair leaves them, as what they should
 become is the operator's call.

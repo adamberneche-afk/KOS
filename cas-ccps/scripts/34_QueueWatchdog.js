@@ -541,7 +541,9 @@ function removeQueueWatchdogTrigger() {
 // PENDING_EVAL, so 41 sends them to Flow 4 and they are scored as answered
 // on time. Never-delivered ones (no delivered_at, no word count: 25 always
 // writes one) are counted, not changed: what they should become is the
-// operator's call. Preview first; both log counts only.
+// operator's call. They were never registered, so 80's points leave them
+// out. Preview first; both log counts only (students touched, the most for
+// one student), never who.
 // -----------------------------------------------------------------------
 function previewWatchdogIncompleteRepair() { return _wdRepairIncompletes_(false); }
 function repairWatchdogIncompletes() { return _wdRepairIncompletes_(true); }
@@ -549,23 +551,41 @@ function repairWatchdogIncompletes() { return _wdRepairIncompletes_(true); }
 function _wdRepairIncompletes_(apply) {
   requireScriptOwner_();
   const sheet = SpreadsheetApp.openById(getConfig_().adminSsId).getSheetByName('WarmUpQueue');
-  const out = { found: 0, restored: 0, neverDelivered: 0 };
+  const out = { found: 0, restored: 0, neverDelivered: 0, students: 0, mostForOneStudent: 0, pendingPastDay: 0 };
   if (!sheet || sheet.getLastRow() < 2) return out;
+  const tz = Session.getScriptTimeZone();
+  const today = ymd_(new Date(), tz);
   const width = Math.min(sheet.getLastColumn(), WQ.DELIVERED_AT + 1);
   const data = sheet.getRange(2, 1, sheet.getLastRow() - 1, width).getValues();
+  const perStudent = {};
   data.forEach(function (r, i) {
-    if (String(r[WQ.STATUS]).trim() !== 'INCOMPLETE') return;
+    const status = String(r[WQ.STATUS]).trim();
+    if (status === 'PENDING' || status === 'PENDING_BRIDGE') {
+      const d = cellYmd_(r[WQ.LESSON_DATE], tz);
+      if (d && d < today) out.pendingPastDay++;
+      return;
+    }
+    if (status !== 'INCOMPLETE') return;
     const answer = String(r[WQ.RESPONSE_TEXT] || '').trim();
     if (!answer && String(r[WQ.WORD_COUNT]).trim() === '' && String(r[WQ.DELIVERED_AT] === undefined ? '' : r[WQ.DELIVERED_AT]).trim() === '') {
       out.neverDelivered++;
+      const who = String(r[WQ.STUDENT_EMAIL] || '').trim().toLowerCase();
+      perStudent[who] = (perStudent[who] || 0) + 1;
       return;
     }
     if (!answer || String(r[WQ.TOTAL_SCORE]).trim() !== '') return;
     out.found++;
     if (apply) { sheet.getRange(i + 2, WQ.STATUS + 1).setValue('PENDING_EVAL'); out.restored++; }
   });
+  Object.keys(perStudent).forEach(function (k) {
+    out.students++;
+    out.mostForOneStudent = Math.max(out.mostForOneStudent, perStudent[k]);
+  });
   Logger.log('[Watchdog] Answered warm-ups marked INCOMPLETE while waiting for Flow 4: ' + out.found +
     (apply ? '; ' + out.restored + ' put back to PENDING_EVAL for Flow 4.' : '. repairWatchdogIncompletes() puts them back.') +
-    ' Never delivered and marked INCOMPLETE: ' + out.neverDelivered + ' (left as they are).');
+    ' Never delivered and marked INCOMPLETE: ' + out.neverDelivered + ' across ' + out.students +
+    ' student(s), at most ' + out.mostForOneStudent + ' for one student (' + out.mostForOneStudent * WUP_MAX +
+    ' points they had no chance to earn toward the goal; none is in the points, which count delivered warm-ups only);' +
+    ' left as they are. Still PENDING after their lesson day: ' + out.pendingPastDay + '.');
   return out;
 }

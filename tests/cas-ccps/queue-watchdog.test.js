@@ -22,7 +22,7 @@ const WATCHDOG_PATH = path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', '3
 
 function load(extraGlobals) {
   return loadGasFiles(
-    [SHARED_CONFIG_PATH, path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', '00b_ScriptOwnerGuard.js'), path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', '00k_FlowPause.js'), ...SHARED_CONFIG_PATH_PARTS, WATCHDOG_PATH, path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', '64_LedgerCycle.js')],
+    [SHARED_CONFIG_PATH, path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', '00b_ScriptOwnerGuard.js'), path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', '00k_FlowPause.js'), ...SHARED_CONFIG_PATH_PARTS, WATCHDOG_PATH, path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', '64_LedgerCycle.js'), path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', '80_WarmUpPoints.js')],
     ['runQueueWatchdog', 'installQueueWatchdogTrigger', 'removeQueueWatchdogTrigger', 'previewWatchdogIncompleteRepair',
       'repairWatchdogIncompletes'],
     extraGlobals,
@@ -249,7 +249,7 @@ test('a backlog of 500 stuck warm-ups: one read of the tab, a small alert state,
   assert.equal(healthCell(ss.getSheetByName('Health'), 7, 3), 500);
 });
 
-test('the repair: an answered warm-up marked INCOMPLETE with no score goes back to PENDING_EVAL; a blank or scored one stays; a never-delivered one is counted, not changed', () => {
+test('the repair: an answered warm-up marked INCOMPLETE with no score goes back to PENDING_EVAL; a blank or scored one stays; never-delivered ones are counted per student, not changed', () => {
   const { exported, sandbox } = load();
   const ss = sandbox.SpreadsheetApp.create('Admin');
   setUpConfig(sandbox, ss);
@@ -260,13 +260,19 @@ test('the repair: an answered warm-up marked INCOMPLETE with no score goes back 
   sheet.appendRow(row('Q2', 'INCOMPLETE', '', 0));                             // 25's: nothing written
   sheet.appendRow(row('Q3', 'INCOMPLETE', 'An answer.', 0));                   // scored
   sheet.appendRow(row('Q4', 'PENDING_EVAL', 'Waiting.', ''));
-  sheet.appendRow(row('Q5', 'INCOMPLETE', '', ''));                            // the watchdog's, never delivered
+  const undelivered = (id, who) => { const r = row(id, 'INCOMPLETE', '', ''); r[2] = who; return r; };
+  sheet.appendRow(undelivered('Q5', 'a@example.invalid'));                    // the watchdog's, never delivered
+  sheet.appendRow(undelivered('Q6', 'b@example.invalid'));
+  sheet.appendRow(undelivered('Q7', 'A@example.invalid'));                    // the same student as Q5
+  sheet.appendRow(warmUpRow('Q8', 'PENDING', { date: '2026-01-05' }));        // never sent, its day passed
+  sheet.appendRow(warmUpRow('Q9', 'PENDING', { date: '2099-01-05' }));        // its day is to come
   sheet.getRange(3, 12).setValue(0);                                           // 25 always writes a word count
   sheet.getRange(4, 12).setValue(2);
-  assert.deepEqual(JSON.parse(JSON.stringify(exported.previewWatchdogIncompleteRepair())), { found: 1, restored: 0, neverDelivered: 1 });
+  assert.deepEqual(JSON.parse(JSON.stringify(exported.previewWatchdogIncompleteRepair())), { found: 1, restored: 0, neverDelivered: 3, students: 2, mostForOneStudent: 2, pendingPastDay: 1 });
   assert.equal(sheet.getRange(2, 9).getValue(), 'INCOMPLETE', 'a preview changes nothing');
-  assert.deepEqual(JSON.parse(JSON.stringify(exported.repairWatchdogIncompletes())), { found: 1, restored: 1, neverDelivered: 1 });
-  assert.deepEqual([2, 3, 4, 5, 6].map((r) => sheet.getRange(r, 9).getValue()), ['PENDING_EVAL', 'INCOMPLETE', 'INCOMPLETE', 'PENDING_EVAL', 'INCOMPLETE']);
+  assert.deepEqual(JSON.parse(JSON.stringify(exported.repairWatchdogIncompletes())), { found: 1, restored: 1, neverDelivered: 3, students: 2, mostForOneStudent: 2, pendingPastDay: 1 });
+  assert.deepEqual([2, 3, 4, 5, 6, 7, 8, 9].map((r) => sheet.getRange(r, 9).getValue()),
+    ['PENDING_EVAL', 'INCOMPLETE', 'INCOMPLETE', 'PENDING_EVAL', 'INCOMPLETE', 'INCOMPLETE', 'INCOMPLETE', 'PENDING']);
   assert.equal(exported.repairWatchdogIncompletes().found, 0, 'a second run finds none');
 });
 
