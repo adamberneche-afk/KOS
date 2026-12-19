@@ -38,7 +38,9 @@ function load(teacher) {
 // The page's reader, run with a google.script.run that answers from the server.
 function reader(server, opts) {
   const html = fs.readFileSync(path.join(ROOT, 'cas-ccps/scripts/07c_DashboardPackScript.html'), 'utf8');
-  const js = html.trim().replace(/^<script>/, '').replace(/<\/script>$/, '');
+  const t = html.trim(), open = '<script>', close = '</script>';
+  assert.ok(t.startsWith(open) && t.endsWith(close), 'one <script> block, as 07c\'s dashPackClientJs_ requires');
+  const js = t.slice(open.length, t.length - close.length);
   const asked = [];
   const run = () => {
     let ok, fail;
