@@ -261,7 +261,7 @@ function _drShape_(output) {
   const label = /MILESTONE 1[ \t]*--[ \t]*\[/i.test(text) ? "--[]" :
     /MILESTONE 1[ \t]*--[ \t]*\w+([ \t]+\w+)?\./i.test(text) ? "--." :
     /MILESTONE 1[ \t]*--/i.test(text) ? "--" : /MILESTONE 1[ \t]*:/i.test(text) ? ":" : "?";
-  const lines = [["[SYSTEM:", "S"], ["[SUGGESTED_SCORE:", "SC"], ["[ALSO_SHOWN:", "A"], ["[RUN_INFO:", "R"],
+  const lines = [["[SYSTEM:", "S"], ["[SUGGESTED_SCORE:", "SC"], ["[SCR_RATING:", "SR"], ["[ALSO_SHOWN:", "A"], ["[RUN_INFO:", "R"],
     ["[MILESTONE_OUTCOMES:", "O"]].filter(function (l) { return text.indexOf(l[0]) !== -1; })
     .map(function (l) { return l[1]; });
   return parts.join(" ") + " | " + label + " | " + lines.join(",");

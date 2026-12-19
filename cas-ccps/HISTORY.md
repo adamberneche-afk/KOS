@@ -4169,15 +4169,27 @@ per lesson: they are already in Canvas, where a re-import duplicates
 modules, and their units are not real units. The assignments, 79b and the
 weekly cartridge are unchanged.
 
-## The Teacher Dashboard tells its two 1-to-5 scales apart (2026-12-19)
+## A check's mark is an SCR rating, 1 the highest (2026-12-19)
 
-From the operator's class notes: "fix SCR scale". The SCR competency
-rating (1 is the highest) and Flow 2's turn-in score (5 is the highest)
-were both shown as "3 — …", and the turn-in score was called only "the
-suggested score". Every competency rating on the Teacher Dashboard now
-reads "SCR 3 — Limited supervision", and every turn-in score is called a
-turn-in score with "5 is the highest" beside it; the score's override says
-it is not the SCR rating. The Terms panel and both teacher guides say the
-same, and the reference guide's note that the suggested score tops out at
-4 now says 5. The scales themselves, the SCR rule and the student's page
-are unchanged.
+From the operator's class notes ("fix SCR scale"), then their decision:
+one scale for both measurements, the SCR's, because it is the standard
+the school measures and shares, and feedback follows it. A first version
+(#796) only named the two scales apart; the operator asked for one.
+
+Flow 2 rated a passing check 2, 3 or 4 with 4 the highest ("Adequate",
+"Solid", "Exceptional"), the reverse of the SCR rating beside it. The
+prompt now asks for `[SCR_RATING: N]`, 2 (Without supervision) to 4 (With
+supervision); 1 and 5 stay the teacher's. `extractScrRating_` (04, renamed
+from extractSuggestedScore_) reads it, and reads an older result's
+`[SUGGESTED_SCORE: N]` as 6 − N, so a result from before the push is still
+right. A check writes its rating to the Ledger's new LastScrRating column
+and clears the old LastSuggestedScore; EvaluationLog has a new ScrRating
+column. Nothing stored is rewritten: the older 5-highest columns
+(SuggestedScore, FinalScore, LastSuggestedScore, EvaluationLog's
+SuggestedScore) are read through `legacyScoreToScr_` (00), and the review of
+a pending turn-in, which nothing has created since the turn-in gate was
+retired, stores the teacher's SCR rating back on that old scale. The
+Teacher Dashboard shows every rating as "SCR 3 — Limited supervision"; the
+parent report's "Teacher's score: N out of 5" is now "Teacher's rating: 2
+(without supervision)", like its competency lines. The student's feedback
+never shows a mark, and doesn't now.

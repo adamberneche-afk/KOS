@@ -34,28 +34,30 @@ test('neither dashboard uses a text colour that fails contrast, or text under 12
   }
 });
 
-test('term codes, SCR ratings and suggested scores are shown in words', () => {
+test('term codes and SCR ratings are shown in words', () => {
   const { exported } = pages();
   const ctx = {};
-  vm.runInNewContext(exported.CLIENT_WORDS_JS + '\nthis.f = { termLabel, scrLabel, scoreLabel };', ctx);
+  vm.runInNewContext(exported.CLIENT_WORDS_JS + '\nthis.f = { termLabel, scrLabel };', ctx);
   assert.equal(ctx.f.termLabel('2627_MP1'), 'Marking period 1, 2026–27');
   assert.equal(ctx.f.termLabel('2025-26'), '2025-26', 'an older code is shown as it is');
   assert.equal(ctx.f.scrLabel(1), '1 — Can teach others');
   assert.equal(ctx.f.scrLabel(5), '5 — Cannot perform');
-  assert.equal(ctx.f.scoreLabel(4), '4 — Exceptional');
+  assert.equal(typeof ctx.scoreLabel, 'undefined', 'one scale: no second label set');
 });
 
-test('the Teacher Dashboard keeps its two 1-to-5 scales apart: every SCR rating says SCR, every turn-in score says turn-in', () => {
-  const { teacher } = pages();
+test('the Teacher Dashboard has one scale: every rating, a check\'s included, is an SCR rating, 1 the highest', () => {
+  const { teacher, exported } = pages();
   const script = teacher.slice(teacher.indexOf('<script>'));
   const scr = (script.match(/[^\n]*scrLabel\([^\n]*/g) || []).filter((l) => !/function scrLabel/.test(l));
-  assert.ok(scr.length >= 10);
+  assert.ok(scr.length >= 12);
   scr.forEach((line) => assert.match(line, /SCR ['"] \+ scrLabel\(/, line.trim()));
-  assert.doesNotMatch(teacher, /AI-suggested score|suggested score, last check|Or enter a different score|Higher is better|Or enter 1–5|"✅ Score recorded/);
-  assert.match(teacher, /AI-suggested turn-in score/);
-  assert.match(teacher, /Or enter a different turn-in score \(1–5, 5 is the highest\)/);
-  assert.match(teacher, /Not the SCR rating, where 1 is the highest/);
-  assert.match(teacher, /Or enter an SCR rating 1–5/);
+  assert.doesNotMatch(teacher, /scoreLabel|FLOW2_SCORE_LABELS|Adequate|Exceptional|turn-in score|Higher is better|5 is the highest|out of 5|\/5\b/);
+  assert.match(teacher, /The AI-suggested rating is <strong>/);
+  assert.match(teacher, /Or enter a different SCR rating \(1–5, 1 is the highest\)/);
+  assert.match(teacher, /AI's suggested rating, last check: <b>\$\{esc\('SCR ' \+ scrLabel\(s\.lastScrRating\)\)\}/);
+  const term = exported.CAS_TEACHER_TERMS.find((t) => t[0] === 'AI’s suggested rating');
+  assert.ok(term, 'the Terms panel explains the check\'s rating');
+  assert.match(term[1], /SCR scale, where 1 is the highest/);
 });
 
 test('the dashboards no longer show the jargon the audit found', () => {

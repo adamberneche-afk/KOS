@@ -283,28 +283,6 @@ function buildValidatedStudentRoster_(ledgerSheet) {
 }
 
 // ---------------------------------------------------------------------------
-// _turnInScoreOrNull_
-// Normalizes one Ledger turn-in score cell to a number or null.
-//
-// Exists because `cell || null` is wrong here in a way that matters: a
-// student who genuinely scored 0 would come back as null, i.e. as "not yet
-// scored". In the aggregator that is a cosmetic slip; in a parent-facing
-// report it is the difference between "your child scored 0" and "awaiting
-// teacher review", so the distinction is worth a named function rather than
-// an inline truthiness check each caller has to remember to get right.
-//
-// Empty string, null and undefined all mean the same thing — no score. The
-// undefined case is real, not defensive: on a Ledger created before
-// _ensureTurnInReviewColumns_() (07_TeacherDashboard.js) added columns
-// 20-23, those cells don't exist at all.
-// ---------------------------------------------------------------------------
-function _turnInScoreOrNull_(cell) {
-  if (cell === null || cell === undefined || cell === "") return null;
-  const n = Number(cell);
-  return isNaN(n) ? null : n;
-}
-
-// ---------------------------------------------------------------------------
 // getWeeklyAssignments_
 // Returns Map<email, [{ status, courseName, configId, lastEval,
 //   studentFileURL, timestamp, suggestedScore, finalScore, scoreDecidedBy,
@@ -355,21 +333,16 @@ function getWeeklyAssignments_(ledgerSheet, windowStart, opts) {
       studentFileURL: String(row[LEDGER.STUDENT_FILE_URL] || "").trim(),
       timestamp: effectiveTs,
 
-      // Turn-in review scores (Ledger cols 20-23, LEDGER.TURN_IN_*).
-      //
-      // Read through _turnInScoreOrNull_ rather than `|| null`, because a
-      // legitimately-zero score must survive: `0 || null` is null, which
-      // would silently promote a real "scored 0" to "not yet scored". On a
-      // Ledger created before _ensureTurnInReviewColumns_() existed these
-      // cells are undefined, which the helper reports as null — genuinely
-      // "no score", the same answer as an empty cell.
+      // Turn-in review marks (LEDGER.TURN_IN_*), stored on the old 5-highest
+      // scale and carried as SCR ratings (legacyScoreToScr_, 00): null for an
+      // empty cell, an absent column on an older Ledger, or a value outside 1-5.
       //
       // suggestedScore is carried but is NOT for parent-facing output: it
       // is an AI value no teacher has acted on. Callers that render to
       // anyone other than the teacher must use finalScore only. See
       // 36_WeeklyParentReport.js, which is why these four are here.
-      suggestedScore: _turnInScoreOrNull_(row[LEDGER.TURN_IN_SUGGESTED_SCORE]),
-      finalScore: _turnInScoreOrNull_(row[LEDGER.TURN_IN_FINAL_SCORE]),
+      suggestedScore: legacyScoreToScr_(row[LEDGER.TURN_IN_SUGGESTED_SCORE]),
+      finalScore: legacyScoreToScr_(row[LEDGER.TURN_IN_FINAL_SCORE]),
       scoreDecidedBy: String(row[LEDGER.TURN_IN_SCORE_DECIDED_BY] || "").trim(),
       scoreDecidedAt: row[LEDGER.TURN_IN_SCORE_DECIDED_AT] || null,
 

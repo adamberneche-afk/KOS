@@ -30,7 +30,7 @@ shares each project's global scope.
 | `01_StudentDoc_ContainerScript.js` | master-student-template |  | The student doc's own menu, kept for the teacher; students submit from the Student Dashboard (13). |
 | `02_Form1_IntakeAndWorkspaceGenerator.js` | central-ledger |  | Intake: makes each student's work file from the master template, stamps its IDs, shares it and adds its Ledger row. |
 | `03_QueueBridge.js` | central-ledger |  | Moves PENDING ReviewQueue rows into the staging pipeline, and closes out finished evaluations on the queue and the Ledger. |
-| `04_Form2_TurnInGate.js` | central-ledger |  | Three helpers left from the retired turn-in gate: scanCompliance_, extractSuggestedScore_ and _lockDocAfterSubmission_. |
+| `04_Form2_TurnInGate.js` | central-ledger |  | Three helpers left from the retired turn-in gate: scanCompliance_, extractScrRating_ and _lockDocAfterSubmission_. |
 | `05_TeacherIntakePipeline.js` | rubric-response-sheet |  | Validates teacher rubric submission, writes a pointer row to RubricQueue for Workspace Studio Flow 1 to process. |
 | `06_StagingPipeline_Turnstile.js` | central-ledger |  | Releases staged submissions to Flow 2 in per-teacher lanes, up to FLOW2_PARALLEL_LANES at once per teacher. |
 | `07_TeacherDashboard.js` | teacher-dashboard |  | The Teacher Dashboard web app: the teacher's own students from the Ledger, and the teacher's lesson and review tools. |
@@ -69,7 +69,7 @@ shares each project's global scope.
 | `36_WeeklyParentReport.js` | central-ledger, teacher-dashboard |  | Assembles a weekly, per-student progress report the teacher copies and emails to a family from their own account, and records when each was copied. |
 | `36b_LastWeekParentReport.js` | teacher-dashboard |  | Last week's parent report on a student's page, for a week whose report wasn't copied in time. |
 | `37_FlowInputBuilder.js` | central-ledger |  | Flow 2's Apps Script half: builds each flat input row for Studio and harvests the result. |
-| `37b_Flow2Evidence.js` | central-ledger |  | Reads a Flow 2 result (the compliance stamp, the suggested score, the milestone outcomes) and writes its CompetencyEvidence rows. |
+| `37b_Flow2Evidence.js` | central-ledger |  | Reads a Flow 2 result (the compliance stamp, the SCR rating, the milestone outcomes) and writes its CompetencyEvidence rows. |
 | `38_LedgerSchemaGuard.js` | central-ledger |  | Detect and safely repair positional drift in the Ledger tab's column schema. |
 | `39_FlowFixtures.js` | central-ledger |  | Persistent dummy data for every flow's trigger condition, so a flow can actually be BUILT and Test Run in Studio's UI. |
 | `39b_Flow2Provenance.js` | central-ledger |  | Records what runs Flow 2 (the StudioConfig tab) and runs the daily drift probe. |

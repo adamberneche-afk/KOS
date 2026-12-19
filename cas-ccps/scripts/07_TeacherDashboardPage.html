@@ -1126,7 +1126,7 @@ function closeStudentProfileModal() {
 // NEW (Say/Do Ledger cas-ccps finding #1). Opened from a PENDING_TEACHER_REVIEW
 // roster row's "Review Submission" button (see render() below). Unlike the
 // read-only profile modal above, this one has real controls — accept the
-// AI-suggested turn-in score as-is, or override it — either action round-trips to
+// AI-suggested SCR rating as-is, or enter another — either action round-trips to
 // teacherConfirmTurnInScore()/teacherOverrideTurnInScore() and, on success,
 // closes the modal and refreshes the roster.
 function openScoreReview(configId, name, suggestedScore) {
@@ -1159,26 +1159,26 @@ function renderScoreReviewModal(configId, suggestedScore) {
 
   if (suggestedScore) {
     html += '<p style="font-size:13px;color:var(--text-secondary);margin-bottom:14px">' +
-      'This submission passed all automated checks. The AI-suggested turn-in score is <strong>' +
-      esc(scoreLabel(suggestedScore)) + '</strong> (5 is the highest; it suggests 2 to 4).</p>' +
+      'This submission passed all automated checks. The AI-suggested rating is <strong>' +
+      esc('SCR ' + scrLabel(suggestedScore)) + '</strong> (1 is the highest; it suggests 2 to 4).</p>' +
       '<button id="score-review-accept-btn" onclick="submitTurnInConfirm(\'' + safeConfigId + '\')" ' +
       'style="width:100%;background:#1A2621;color:white;border:none;padding:10px;border-radius:6px;' +
       'font-size:14px;font-weight:500;cursor:pointer;margin-bottom:14px">Accept ' +
-      esc(scoreLabel(suggestedScore)) + ' as the final score</button>';
+      esc('SCR ' + scrLabel(suggestedScore)) + ' as the final rating</button>';
   } else {
     html += '<p style="font-size:13px;color:var(--text-secondary);margin-bottom:14px">' +
       'This submission passed all automated checks, but was evaluated before AI scoring was ' +
-      'added to the feedback checker — assign a turn-in score directly below.</p>';
+      'added to the feedback checker — enter an SCR rating directly below.</p>';
   }
 
   html += '<div class="field" style="margin-bottom:10px">' +
-    '<label for="score-review-override">Or enter a different turn-in score (1–5, 5 is the highest)</label>' +
+    '<label for="score-review-override">Or enter a different SCR rating (1–5, 1 is the highest)</label>' +
     '<input type="number" id="score-review-override" min="1" max="5" step="1" placeholder="1–5" style="width:100px">' +
-    '<div class="hint">Not the SCR rating, where 1 is the highest. The AI suggests only 2 to 4; 1 and 5 are yours to give.</div>' +
+    '<div class="hint">The AI suggests only 2 to 4; 1 and 5 are yours to give.</div>' +
     '</div>' +
     '<button id="score-review-override-btn" onclick="submitTurnInOverride(\'' + safeConfigId + '\')" ' +
     'style="width:100%;background:none;border:1px solid #1A2621;color:#1A2621;padding:9px;border-radius:6px;' +
-    'font-size:14px;font-weight:500;cursor:pointer">Submit this score instead</button>';
+    'font-size:14px;font-weight:500;cursor:pointer">Submit this rating instead</button>';
 
   body.innerHTML = html;
 }
@@ -1220,7 +1220,7 @@ function _handleTurnInDecisionResult(res) {
     return;
   }
   closeScoreReviewModal();
-  showToast("✅ Turn-in score recorded — " + scoreLabel(res.finalScore));
+  showToast("✅ Rating recorded — SCR " + scrLabel(res.finalRating));
   loadData();
 }
 
@@ -3129,10 +3129,10 @@ If you expect to see students here:
       if (s.statusClass === "pending-review") {
         const rvConfigSafe = jsAttr(s.configId);
         const rvNameSafe   = jsAttr(s.name);
-        const rvScoreArg   = s.suggestedScore == null ? "null" : String(s.suggestedScore);
-        const rvScoreNote  = s.suggestedScore == null
-          ? "No AI-suggested turn-in score — assign one directly."
-          : "AI-suggested turn-in score: " + scoreLabel(s.suggestedScore) + " (5 is the highest).";
+        const rvScoreArg   = s.suggestedRating == null ? "null" : String(s.suggestedRating);
+        const rvScoreNote  = s.suggestedRating == null
+          ? "No AI-suggested rating — enter one directly."
+          : "AI-suggested rating: SCR " + scrLabel(s.suggestedRating) + ".";
         reviewNextStep = '<div style="font-size:12px;color:#7A460E;margin-top:4px">' + rvScoreNote + '</div>' +
           '<button onclick="openScoreReview(\'' + rvConfigSafe + '\', \'' + rvNameSafe + '\', ' + rvScoreArg + ')" style="margin-top:6px;background:#E08E36;color:#1A2621;border:none;border-radius:4px;padding:4px 10px;font-size:12px;font-weight:600;cursor:pointer">Review Submission →</button>';
       } else if (s.statusClass === "held") reviewNextStep = heldRowStep(s); // 39j
@@ -3145,7 +3145,7 @@ If you expect to see students here:
           ${s.part ? partLine(s) : ""}
           <div class="last-eval">${s.checkCount ? s.checkCount + " check" + (s.checkCount === 1 ? "" : "s") + " · last " + esc(s.lastEval) : "No checks yet"}${s.submittedAt && s.submittedAt !== "—" ? " · submitted " + esc(s.submittedAt) : ""}</div>
           ${s.firstPassedAt ? `<div class="last-eval">First passed ${esc(s.firstPassedAt)}</div>` : ""}
-          ${s.lastSuggestedScore != null ? `<div class="last-eval">AI's suggested turn-in score, last check: <b>${esc(scoreLabel(s.lastSuggestedScore))}</b> (5 is the highest)</div>` : ""}
+          ${s.lastScrRating != null ? `<div class="last-eval">AI's suggested rating, last check: <b>${esc('SCR ' + scrLabel(s.lastScrRating))}</b></div>` : ""}
           ${safeDocUrl(s.docUrl)
             ? `<a class="doc-link" href="${esc(safeDocUrl(s.docUrl))}" target="_blank">${workTypeShort(s.workType) ? "Open " + workTypeShort(s.workType) : "Open document"} ↗</a>`
             : '<span style="color:var(--text-secondary);font-size:13px;">Document not yet available</span>'

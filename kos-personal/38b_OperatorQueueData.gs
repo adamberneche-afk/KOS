@@ -87,7 +87,7 @@ const OPERATOR_QUEUE_ROWS = [
   },
   {
     "id": "push-watchdog-fix",
-    "title": "Push the Central Ledger, the Student Dashboard and the Teacher Dashboard (watchdog, warm-up sender, safety alert, turn-in goal, score scales)",
+    "title": "Push the Central Ledger, the Student Dashboard and the Teacher Dashboard (watchdog, warm-up sender, safety alert, turn-in goal, one SCR scale)",
     "function": null,
     "due": "2026-12-21",
     "done": null

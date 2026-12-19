@@ -352,10 +352,10 @@ test('a roster row shows when the work was submitted', () => {
   assert.equal((main.match(/· submitted /g) || []).length, 1, 'no "submitted —" for work never submitted');
 });
 
-test('a pending-review row names the suggested score as the review does: "3 — Solid", not "3/5" (dashboard audit #6)', () => {
+test('a pending-review row names the suggested rating as the review does: "SCR 3 — Limited supervision", not "3/5" (dashboard audit #6)', () => {
   const { main } = renderedRoster([rosterStudent({ statusClass: 'pending-review', status: 'Waiting for your review',
-    configId: 'W-1', suggestedScore: 3, evalState: 'NOT_PASSING', checkCount: 1 })]);
-  assert.match(main, /AI-suggested turn-in score: 3 — Solid \(5 is the highest\)\./);
+    configId: 'W-1', suggestedRating: 3, evalState: 'NOT_PASSING', checkCount: 1 })]);
+  assert.match(main, /AI-suggested rating: SCR 3 — Limited supervision\./);
   assert.doesNotMatch(main, /\/5/);
 });
 

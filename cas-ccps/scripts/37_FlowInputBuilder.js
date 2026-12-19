@@ -1202,7 +1202,7 @@ function harvestFlowInputResults() {
       try {
         // _parseFlow2Response_ — 37b_Flow2Evidence.js,
         // same project, already tested. Returns { complianceStatus,
-        // suggestedScore, milestoneOutcomes, rawResponse }.
+        // scrRating, milestoneOutcomes, rawResponse }.
         const parsed = _parseFlow2Response_(geminiFullOutput);
         // The outcomes and the stamp _fiCheckResultShape_ checked: the last
         // outcomes line, and a stamp the outcomes agree with. Before
@@ -1265,10 +1265,10 @@ function harvestFlowInputResults() {
         }
 
         const recorded = recordEvaluationResult_(ledgerSs.getSheetByName(cfg.tabs.ledger), studentFileId, configId,
-          parsed.complianceStatus, parsed.suggestedScore);
+          parsed.complianceStatus, parsed.scrRating);
         _fiLogEvaluation_(ledgerSs, cfg, studentFileId, configId,
           parsed.complianceStatus === "APPROVED" ? "PASSED" : "NEEDS_REVISION", recorded,
-          parsed.suggestedScore, prov);
+          parsed.scrRating, prov);
 
         if (stagingSheet) {
           _fiMarkStagingComplete_(stagingSheet, stagingRowRef, studentFileId, configId);
@@ -1326,9 +1326,9 @@ function _fiDocIdFromUrl_(url) {
 // recordEvaluationResult_ — the evaluation's result on the student's Ledger
 // row, for the Teacher Dashboard: one more check, the latest result, when it
 // first passed (kept even if a later check needs revision) and the latest
-// suggested score. The result was only ever written into the doc before, so
+// SCR rating, clearing an older 5-highest mark. The result was only ever written into the doc before, so
 // "checked but not passing" and "never checked" looked the same.
-function recordEvaluationResult_(ledgerSheet, fileId, configId, complianceStatus, suggestedScore) {
+function recordEvaluationResult_(ledgerSheet, fileId, configId, complianceStatus, scrRating) {
   if (!ledgerSheet) return;
   const data = ledgerSheet.getRange(1, 1, Math.max(1, ledgerSheet.getLastRow()), LEDGER_COL_COUNT).getValues();
   for (let i = 1; i < data.length; i++) {
@@ -1338,11 +1338,10 @@ function recordEvaluationResult_(ledgerSheet, fileId, configId, complianceStatus
     const passed = complianceStatus === "APPROVED";
     const firstPassed = data[i][LEDGER.FIRST_PASSED_AT] || (passed ? new Date() : "");
     const checkCount = (Number(data[i][LEDGER.CHECK_COUNT]) || 0) + 1;
-    ledgerSheet.getRange(i + 1, LEDGER.CHECK_COUNT + 1, 1, 4).setValues([[
+    ledgerSheet.getRange(i + 1, LEDGER.CHECK_COUNT + 1, 1, 5).setValues([[
       checkCount,
       passed ? "PASSED" : "NEEDS_REVISION",
-      firstPassed,
-      suggestedScore == null ? "" : suggestedScore,
+      firstPassed, "", scrRating == null ? "" : scrRating,
     ]]);
     return { attempt: checkCount, submittedAt: data[i][LEDGER.SUBMISSION_TS] };
   }
@@ -1365,18 +1364,18 @@ function recordEvaluationResult_(ledgerSheet, fileId, configId, complianceStatus
 // CodeVersion, PromptVersion, PromptHash, RunCheck, ModelReported. An older
 // tab gets the new headers on its next write; its older rows stay blank there.
 const EVAL_LOG_HEADERS = ["EvaluatedAt", "ConfigID", "StudentFileID", "Attempt", "Result",
-  "SubmittedAt", "WaitMinutes", "SuggestedScore",
-  "CodeVersion", "PromptVersion", "PromptHash", "RunCheck", "ModelReported", "ModelConfigured"];
+  "SubmittedAt", "WaitMinutes", "SuggestedScore", // older rows: the 5-highest mark; new rows: ScrRating
+  "CodeVersion", "PromptVersion", "PromptHash", "RunCheck", "ModelReported", "ModelConfigured", "ScrRating"];
 
-function _fiLogEvaluation_(ledgerSs, cfg, fileId, configId, result, recorded, suggestedScore, prov) {
+function _fiLogEvaluation_(ledgerSs, cfg, fileId, configId, result, recorded, scrRating, prov) {
   try {
-    _fiAppendEvaluationLog_(ledgerSs, cfg, fileId, configId, result, recorded, suggestedScore, prov);
+    _fiAppendEvaluationLog_(ledgerSs, cfg, fileId, configId, result, recorded, scrRating, prov);
   } catch (e) {
     Logger.log("[FlowInputBuilder] EvaluationLog write failed (" + result + "): " + e.message);
   }
 }
 
-function _fiAppendEvaluationLog_(ledgerSs, cfg, fileId, configId, result, recorded, suggestedScore, prov) {
+function _fiAppendEvaluationLog_(ledgerSs, cfg, fileId, configId, result, recorded, scrRating, prov) {
   const name = TABS.evaluationLog;
   let sheet = ledgerSs.getSheetByName(name);
   if (!sheet) {
@@ -1401,9 +1400,9 @@ function _fiAppendEvaluationLog_(ledgerSs, cfg, fileId, configId, result, record
   const sentMs = sheetTimestampMs_(submittedAt);
   const wait = !submittedAt || isNaN(sentMs) || sentMs > now.getTime() ? "" : Math.round((now.getTime() - sentMs) / 60000);
   sheet.appendRow([now, configId, fileId, recorded ? recorded.attempt : "", result,
-    isNaN(sentMs) || !submittedAt ? "" : new Date(sentMs), wait, suggestedScore == null ? "" : suggestedScore,
+    isNaN(sentMs) || !submittedAt ? "" : new Date(sentMs), wait, "",
     p.codeVersion || "", p.promptVersion || "", p.promptHash || "", p.runCheck || "", p.model || "",
-    p.modelConfigured || ""]);
+    p.modelConfigured || "", scrRating == null ? "" : scrRating]);
 }
 
 // The answers left out as second deliveries, for the overnight email:
@@ -1514,8 +1513,8 @@ function _fiMarkStagingFailed_(stagingSheet, stagingRowRef, studentFileId, confi
 // splitGeminiOutput_(), reimplemented here (not shared — GAS has no
 // cross-project function calls; see that file's own header on this
 // exact constraint). Deliberately leaves any
-// [SUGGESTED_SCORE: N] line intact — 04_Form2_TurnInGate.js's
-// extractSuggestedScore_() reads that line directly out of the doc text
+// [SCR_RATING: N] line intact — 04_Form2_TurnInGate.js's
+// extractScrRating_() reads that line directly out of the doc text
 // at turn-in time.
 function _fiStripMilestoneOutcomesLine_(fullText) {
   return String(fullText || "")
@@ -1836,15 +1835,15 @@ function _fiFormatFeedbackComment_(studentFacingReport, complianceStatus) {
 
 // The report as a student reads it in a comment (2026-11-16, UX audit item
 // 1): the result line above already says Passed or Revise, and the Ledger
-// keeps the stamp and the suggested score, so the comment drops the
-// [SYSTEM: …] and [SUGGESTED_SCORE: …] lines (the prompt says a student is
-// never told a score), the headings of the machine sections ("4. COMPLIANCE
+// keeps the stamp and the rating, so the comment drops the [SYSTEM: …],
+// [SCR_RATING: …] and older [SUGGESTED_SCORE: …] lines (a student is
+// never told a mark), the headings of the machine sections ("4. COMPLIANCE
 // STAMP", "5b. ALSO-SHOWN LINE"…), and the numbers on the section headings,
 // which the model often gets wrong ("1. REQUIRED REVISIONS" after "2.").
-// Feedback written into the doc keeps them: 04 reads the score line there.
+// Feedback written into the doc keeps them: 04 reads the rating line there.
 const FI_COMMENT_SECTIONS_RE = /^(\s*)\d+[a-z]?\.\s*(OVERALL ASSESSMENT|MILESTONE BREAKDOWN|REQUIRED REVISIONS|YOUR PROCESS|ALSO SHOWN)\b/i;
-const FI_MACHINE_HEADING_RE = /^\s*(\d+[a-z]?\.\s*)?(COMPLIANCE STAMP|SUGGESTED SCORE|ALSO-SHOWN LINE|RUN LINE|MACHINE-READABLE OUTCOME LINE)\s*:?\s*$/i;
-const FI_MACHINE_LINE_RE = /^\s*\[(SYSTEM|SUGGESTED_SCORE)\s*:[^\]]*\]\s*$/i;
+const FI_MACHINE_HEADING_RE = /^\s*(\d+[a-z]?\.\s*)?(COMPLIANCE STAMP|SCR RATING|SUGGESTED SCORE|ALSO-SHOWN LINE|RUN LINE|MACHINE-READABLE OUTCOME LINE)\s*:?\s*$/i;
+const FI_MACHINE_LINE_RE = /^\s*\[(SYSTEM|SCR_RATING|SUGGESTED_SCORE)\s*:[^\]]*\]\s*$/i;
 
 function _fiCleanCommentReport_(report) {
   return String(report || "").split("\n")

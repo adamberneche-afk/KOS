@@ -372,6 +372,7 @@ test('LEDGER: matches registerLedger_\'s real column order exactly', () => {
     LAST_RESULT: 24,
     FIRST_PASSED_AT: 25,
     LAST_SUGGESTED_SCORE: 26,
+    LAST_SCR_RATING: 27,
   });
 });
 

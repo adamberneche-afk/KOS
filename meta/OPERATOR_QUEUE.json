@@ -135,14 +135,14 @@
     },
     {
       "id": "push-watchdog-fix",
-      "title": "Push the Central Ledger, the Student Dashboard and the Teacher Dashboard (watchdog, warm-up sender, safety alert, turn-in goal, score scales)",
+      "title": "Push the Central Ledger, the Student Dashboard and the Teacher Dashboard (watchdog, warm-up sender, safety alert, turn-in goal, one SCR scale)",
       "project": "Repo",
       "file": null,
       "function": null,
       "due": "2026-12-21",
       "after": null,
       "kind": "manual",
-      "note": "node run.js --latest. Covers #788, #789, #790, #792, the turn-in goal fix (the Student and Teacher Dashboards carry 71) and the Teacher Dashboard's score wording (SCR ratings and turn-in scores told apart). Until the Ledger is pushed, the watchdog can mark warm-ups waiting on Flow 3 or Flow 4 INCOMPLETE; setting CAS_WATCHDOG_DRY_RUN to true in the Ledger's Script Properties stops that in the meantime (it also stops the watchdog's other timeouts).",
+      "note": "node run.js --latest. Covers #788, #789, #790, #792, the turn-in goal fix (the Student and Teacher Dashboards carry 71) and #796, one SCR scale for a check's mark (the Ledger and the Teacher Dashboard must go together: the Ledger writes the new LastScrRating column the dashboard reads). Until the Ledger is pushed, the watchdog can mark warm-ups waiting on Flow 3 or Flow 4 INCOMPLETE; setting CAS_WATCHDOG_DRY_RUN to true in the Ledger's Script Properties stops that in the meantime (it also stops the watchdog's other timeouts).",
       "done": null
     },
     {

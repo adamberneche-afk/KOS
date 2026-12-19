@@ -1755,9 +1755,9 @@ function competencyCompletionFor_(ratings, totals, courses) {
 // The Virginia CTE Student Competency Record scale: 1 is the HIGHEST.
 const SCR_RATING_LABELS = { 1: "Can teach others", 2: "Without supervision",
   3: "Limited supervision", 4: "With supervision", 5: "Cannot perform" };
-// The turn-in score (Flow 2 suggests it on a passing check, 15b): 1 to 5, 5 the
-// highest, the opposite of the SCR's; it suggests only 2, 3 or 4.
-const FLOW2_SCORE_LABELS = { 2: "Adequate", 3: "Solid", 4: "Exceptional" };
+// A check's mark is on this scale too. Marks stored before it (the Ledger's
+// SuggestedScore, FinalScore and LastSuggestedScore, EvaluationLog's SuggestedScore) ran 5-highest: 6 - n.
+function legacyScoreToScr_(n) { const v = n === "" || n == null ? NaN : Number(n); return v >= 1 && v <= 5 && v % 1 === 0 ? 6 - v : null; }
 
 // Client copies of the above, plus termLabel() ("2627_MP1" -> "Marking
 // period 1, 2026-27"). Interpolate as `${CLIENT_WORDS_JS}` in a dashboard's
@@ -1770,13 +1770,11 @@ function termLabel_(t) {
 
 const CLIENT_WORDS_JS =
   "var SCR_RATING_LABELS = " + JSON.stringify(SCR_RATING_LABELS) + ";\n" +
-  "var FLOW2_SCORE_LABELS = " + JSON.stringify(FLOW2_SCORE_LABELS) + ";\n" +
   "function termLabel(t) {\n" +
   "  var m = /^(\\d{2})(\\d{2})_MP(\\d)$/.exec(String(t || ''));\n" +
   "  return m ? 'Marking period ' + m[3] + ', 20' + m[1] + '\\u2013' + m[2] : String(t || '');\n" +
   "}\n" +
-  "function scrLabel(n) { return SCR_RATING_LABELS[n] ? n + ' \\u2014 ' + SCR_RATING_LABELS[n] : String(n); }\n" +
-  "function scoreLabel(n) { return FLOW2_SCORE_LABELS[n] ? n + ' \\u2014 ' + FLOW2_SCORE_LABELS[n] : String(n); }\n";
+  "function scrLabel(n) { return SCR_RATING_LABELS[n] ? n + ' \\u2014 ' + SCR_RATING_LABELS[n] : String(n); }\n";
 
 function _casHtml_(s) {
   return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
@@ -1876,7 +1874,8 @@ const LEDGER = {
   CHECK_COUNT:            23,  // evaluations returned
   LAST_RESULT:            24,  // PASSED | NEEDS_REVISION
   FIRST_PASSED_AT:        25,  // when an evaluation first passed; never cleared
-  LAST_SUGGESTED_SCORE:   26,  // Flow 2's [SUGGESTED_SCORE: N] on the latest check, "" if none
+  LAST_SUGGESTED_SCORE:   26,  // the latest check's mark on the old 5-highest scale; cleared by a newer check
+  LAST_SCR_RATING:        27,  // the latest check's SCR rating (extractScrRating_), "" if none
 };
 
 // Dates, one set of helpers (structure audit 3.5, 2026-11-21; the files wrote
@@ -2087,7 +2086,7 @@ const LEDGER_HEADERS = [
   "CourseName", "Period", "Status", "SubmissionTS", "Notes",
   "LastEval", "AdminFileURL", "StudentFileURL", "AcademicYear",
   "SuggestedScore", "FinalScore", "ScoreDecidedBy", "ScoreDecidedAt",
-  "CheckCount", "LastResult", "FirstPassedAt", "LastSuggestedScore",
+  "CheckCount", "LastResult", "FirstPassedAt", "LastSuggestedScore", "LastScrRating",
 ];
 const LEDGER_BASE_WIDTH = 19;
 

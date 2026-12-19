@@ -24,23 +24,26 @@ function load() {
 }
 
 const cells = (exported, sheet) => {
-  const r = sheet.getRange(2, 1, 1, 27).getValues()[0];
+  const r = sheet.getRange(2, 1, 1, 28).getValues()[0];
   return { count: r[exported.LEDGER.CHECK_COUNT], result: r[exported.LEDGER.LAST_RESULT],
-    firstPassed: r[exported.LEDGER.FIRST_PASSED_AT], score: r[exported.LEDGER.LAST_SUGGESTED_SCORE] };
+    firstPassed: r[exported.LEDGER.FIRST_PASSED_AT], score: r[exported.LEDGER.LAST_SCR_RATING],
+    oldScore: r[exported.LEDGER.LAST_SUGGESTED_SCORE] };
 };
 
 test('recordEvaluationResult_: revise, pass, revise — counts every check and keeps when it first passed', () => {
   const { exported, sheet } = load();
+  sheet.getRange(2, exported.LEDGER.LAST_SUGGESTED_SCORE + 1).setValue(4);
   exported.recordEvaluationResult_(sheet, 'file-1', 'VDOE-1', 'REVISION_REQUIRED', null);
   let c = cells(exported, sheet);
   assert.deepEqual([c.count, c.result, c.firstPassed, c.score], [1, 'NEEDS_REVISION', '', '']);
+  assert.equal(c.oldScore, '', 'a check clears the old 5-highest mark');
 
-  exported.recordEvaluationResult_(sheet, 'file-1', 'VDOE-1', 'APPROVED', 3);
+  exported.recordEvaluationResult_(sheet, 'file-1', 'VDOE-1', 'APPROVED', 2);
   c = cells(exported, sheet);
   assert.equal(c.count, 2);
   assert.equal(c.result, 'PASSED');
   assert.equal(Object.prototype.toString.call(c.firstPassed), '[object Date]');
-  assert.equal(c.score, 3);
+  assert.equal(c.score, 2, 'the SCR rating goes in LastScrRating');
   const passedAt = c.firstPassed;
 
   exported.recordEvaluationResult_(sheet, 'file-1', 'VDOE-1', 'REVISION_REQUIRED', null);
@@ -53,7 +56,7 @@ test('recordEvaluationResult_: another row is untouched, and the headers are fil
   exported.recordEvaluationResult_(sheet, 'file-other', 'VDOE-1', 'APPROVED', 4);
   assert.equal(cells(exported, sheet).count, '');
   exported.recordEvaluationResult_(sheet, 'file-1', 'VDOE-1', 'APPROVED', 4);
-  assert.deepEqual(sheet.getRange(1, 20, 1, 8).getValues()[0], exported.LEDGER_LATER_HEADERS);
+  assert.deepEqual(sheet.getRange(1, 20, 1, 9).getValues()[0], exported.LEDGER_LATER_HEADERS);
 });
 
 test('_ensureEvaluationResultColumns_: keeps headers already there, fills only the blanks', () => {
@@ -61,7 +64,7 @@ test('_ensureEvaluationResultColumns_: keeps headers already there, fills only t
   sheet.getRange(1, 20, 1, 4).setValues([['SuggestedScore', 'FinalScore', 'ScoreDecidedBy', 'ScoreDecidedAt']]);
   sheet.getRange(1, 25).setValue('LastResult');
   exported._ensureEvaluationResultColumns_(sheet);
-  assert.deepEqual(sheet.getRange(1, 20, 1, 8).getValues()[0], exported.LEDGER_LATER_HEADERS);
+  assert.deepEqual(sheet.getRange(1, 20, 1, 9).getValues()[0], exported.LEDGER_LATER_HEADERS);
 });
 
 // One EvaluationLog row per Flow 2 result (2026-10-23): the Ledger keeps
@@ -92,7 +95,10 @@ test('_fiLogEvaluation_: each result is a row with its attempt and minutes waite
   assert.deepEqual(rows[0], exported.EVAL_LOG_HEADERS.slice());
   assert.equal(rows.length, 3, 'appended, not overwritten');
   assert.deepEqual(rows.slice(1).map((r) => [r[1], r[2], r[3], r[4], r[6], r[7]]),
-    [['VDOE-1', 'file-1', 1, 'NEEDS_REVISION', 42, ''], ['VDOE-1', 'file-1', 2, 'PASSED', 42, 3]]);
+    [['VDOE-1', 'file-1', 1, 'NEEDS_REVISION', 42, ''], ['VDOE-1', 'file-1', 2, 'PASSED', 42, '']]);
+  const iScr = exported.EVAL_LOG_HEADERS.indexOf('ScrRating');
+  assert.equal(iScr, exported.EVAL_LOG_HEADERS.length - 1, 'the SCR rating is a new last column; SuggestedScore keeps older rows');
+  assert.deepEqual(rows.slice(1).map((r) => r[iScr]), ['', 3]);
   assert.equal(Object.prototype.toString.call(rows[1][0]), '[object Date]');
   assert.equal(Object.prototype.toString.call(rows[1][5]), '[object Date]');
 });

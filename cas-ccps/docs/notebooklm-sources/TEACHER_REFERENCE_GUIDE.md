@@ -56,7 +56,7 @@ Open it, read the summary cards, act on Needs attention. Press **↻ Refresh** t
 
 **Summary cards.** Students, ✅ Passed, ↩️ Passed before, now revising, ✏️ Checked, not passing yet, ⚪ Not checked yet, and Needs attention. Click a card to show only those students; **Clear filter** shows everyone again. In All assignments the first card counts assignments, since a student has one row per assignment. Under the cards, **📭 n haven't submitted yet** shows only the students with no Submit on record for the work in view (they're among the ⚪ Not checked yet); click it again to show everyone.
 
-**Each student's row.** Name; block, period and course; “N checks · last <date>” or “No checks yet”, with “· submitted <time>” once they've submitted; “First passed <date>”; the AI's suggested turn-in score from the last check (“3 — Solid (5 is the highest)”); **Open document ↗**; and badges on the right. Rows are grouped by lesson. In each lesson, rows that need you (Couldn’t be checked ⚠, or Waiting for your review) come first, then the rest by period and name, which follows SpeedGrader. A Couldn’t be checked ⚠ row also says why and what to do next.
+**Each student's row.** Name; block, period and course; “N checks · last <date>” or “No checks yet”, with “· submitted <time>” once they've submitted; “First passed <date>”; the AI's suggested rating from the last check (“SCR 3 — Limited supervision”); **Open document ↗**; and badges on the right. Rows are grouped by lesson. In each lesson, rows that need you (Couldn’t be checked ⚠, or Waiting for your review) come first, then the rest by period and name, which follows SpeedGrader. A Couldn’t be checked ⚠ row also says why and what to do next.
 
 **Warm-up readiness strip** (under the header, when warm-ups are on). The pacing guide unit, then “x of N students have had work checked”, “y answered a warm-up”, “building a personalized learning profile” and “ready for fully personalized feedback”. Click a number to show those students.
 
@@ -241,7 +241,7 @@ Students are matched by the ID in each file's name, never by the name in it. Can
 
 ## Grading and Competency Ratings
 
-**Grade in Canvas.** Each Canvas assignment takes the student's turn-in code for completion credit (see Turn-in Codes), or their document's link where its instructions say so. The system doesn't send grades to Canvas. The AI's suggested turn-in score on a passing check, 2 (Adequate), 3 (Solid) or 4 (Exceptional), is a reference only. 5 is the highest.
+**Grade in Canvas.** Each Canvas assignment takes the student's turn-in code for completion credit (see Turn-in Codes), or their document's link where its instructions say so. The system doesn't send grades to Canvas. The AI's suggested rating on a passing check, SCR 2, 3 or 4 (1 is the highest), is a reference only.
 
 **Rate competencies in 🎓 Competency ratings.** Each item shows the student, the competency, “Evidence so far: n met, n not met, n partially met”, and the AI-suggested rating. Press **Confirm** to accept it, or type 1–5 under “Or enter 1–5” and press **Submit**. The list shows items with a suggestion. Items with too little evidence are counted under it (“N more have too little evidence for a suggestion yet”); **Show them** lists them, and you can still enter a rating.
 
@@ -257,7 +257,7 @@ Students are matched by the ID in each file's name, never by the name in it. Can
 
 **Lessons in parts.** Some lessons run as parts, each its own document. A student's next part opens on its own once their latest check of the part before meets its main competency. On the Teacher Dashboard, a student's row shows their part, and **Open Part n now** opens the next one by hand. If a check didn't finish (it timed out or came back unusable) and the next part has stayed locked for a school day, the row says so in red: open the part, or ask the student to submit again. The overnight email counts these students. In Canvas a lesson in parts is still one assignment and one grade: the student turns in the link to their last part.
 
-> **The two scales run in opposite directions.** On a competency rating (SCR), 1 is the highest. On a turn-in score, 5 is the highest. The dashboard names each one: “SCR 3 — Limited supervision” is a competency rating, a “turn-in score” of “3 — Solid” is not. Changing a suggested rating from 2 to 4 lowers it.
+> **One scale, 1 is the highest.** Competency ratings and the AI's rating of a passing check both use the SCR scale, shown as “SCR 3 — Limited supervision”. Changing a suggested rating from 2 to 4 lowers it. Changing a suggested rating from 2 to 4 lowers it.
 
 **Competencies done.** For each course, a student's competencies you have rated 1 to 3 (limited supervision or better), out of every competency in the course: 113 for 8175, 108 for 8177. Only your confirmed ratings count, not the AI's suggestions, and a later rating replaces an earlier one. It shows on the student's page and in Student Context; students see their own on their dashboard, counting every teacher's ratings.
 
@@ -287,7 +287,7 @@ Use the year menu in the header. It starts on **Whole school year**. Pick a mark
 | Activity and delay days | ✅ Yes | ⚙ Settings → Activity and delay days |
 | Student details (name, class, period) | ❌ Ask your admin | They come from the Canvas roster |
 | A student's document | 💬 Comment only | The student edits; you can comment |
-| Grades | ✅ In Canvas | The suggested score is a reference; the grade is yours |
+| Grades | ✅ In Canvas | The suggested rating is a reference; the grade is yours |
 | Competency ratings | ✅ Yes | 🎓 Competency ratings: confirm, or enter 1–5 |
 | The system's spreadsheets | ❌ Don't edit | Except a step a timeout email asks for |
 
@@ -310,7 +310,7 @@ The same list as **❓ Terms** on your dashboard.
 - **Feedback held for you**: The feedback checker is grading the same work differently on re-checks, so new feedback waits for you instead of reaching the student. Read and release → shows it as it came back; Release to the student posts it within a few minutes. Nothing is released without you.
 - **Paused on purpose**: An AI checker your admin has switched off for now. Nothing new goes to it and nothing waiting fails or times out; the work goes once it is switched back on. Students see a line that says it is paused and what happens instead.
 - **Talk to**: Students who asked to talk with you about their feedback after it said Revise twice on the same work: a sign-up for a conversation in class, not a message, one at a time and 3 per marking period. Open document ↗ opens their work; after you talk, mark it Talked with how it came out.
-- **AI’s suggested turn-in score**: On a passing check, the AI suggests a turn-in score of 2 (Adequate), 3 (Solid) or 4 (Exceptional), on a scale of 1 to 5 where 5 is the highest: the opposite of an SCR rating. It never suggests 1 or 5.
+- **AI’s suggested rating**: On a passing check, the AI rates the work on the SCR scale, where 1 is the highest: 2 (Without supervision), 3 (Limited supervision) or 4 (With supervision). It never suggests 1 or 5.
 - **Competency rating (SCR)**: The Virginia CTE Student Competency Record, 1 to 5, where 1 is the highest: 1 Can teach others, 2 Without supervision, 3 Limited supervision, 4 With supervision, 5 Cannot perform. The AI suggests 2 to 4 once there are 3 pieces of evidence; 1 and 5 are yours alone.
 - **Competency tiers**: Each assignment’s competencies are primary (must be shown to pass), secondary or tertiary (credited when shown).
 - **Warm-up readiness**: How much the system knows about each student, from checks and warm-up answers. Click a number to see those students.
