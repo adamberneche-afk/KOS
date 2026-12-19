@@ -398,7 +398,7 @@ const OPERATOR_QUEUE_ROWS = [
     "title": "The direct-Gemini path is gone from the live Ledger",
     "function": "showSetupStatus",
     "due": "2026-12-16",
-    "done": null
+    "done": "2026-12-19"
   },
   {
     "id": "guardrails-card-read",

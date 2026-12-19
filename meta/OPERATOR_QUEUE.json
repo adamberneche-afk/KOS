@@ -670,8 +670,8 @@
       "due": "2026-12-16",
       "after": "push",
       "kind": "manual",
-      "note": "After the Central Ledger push: the editor shows 37b_Flow2Evidence and no 15c; showSetupStatus() no longer lists DIRECT_GEMINI_API_KEY; the next Flow 2 result is delivered as usual (its feedback and evidence rows appear).",
-      "done": null
+      "note": "After the Central Ledger push: the editor shows 37b_Flow2Evidence and no 15c; showSetupStatus() no longer lists DIRECT_GEMINI_API_KEY; the next Flow 2 result is delivered as usual (its feedback and evidence rows appear). 12-19: the operator confirmed it is gone.",
+      "done": "2026-12-19"
     },
     {
       "id": "guardrails-card-read",
