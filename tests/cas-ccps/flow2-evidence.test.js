@@ -167,3 +167,16 @@ test('writeCompetencyEvidenceFromFlow2_: a missing CompetencyEvidence tab return
   );
   assert.deepEqual(result, { written: 0, skipped: 0 });
 });
+
+test('writeCompetencyEvidenceFromFlow2_: a given check time stamps every row, so a check\'s two writes share one evaluated_at', () => {
+  const { exported, sandbox } = load(['writeCompetencyEvidenceFromFlow2_']);
+  const ss = setUpLedgerFixture(sandbox);
+  const evidenceSheet = ss.insertSheet('CompetencyEvidence');
+  const at = new sandbox.Date('2026-10-25T10:00:00Z');
+  exported.writeCompetencyEvidenceFromFlow2_('student@example.invalid', 'C', 'file-1',
+    { '1': 'CAS-1' }, { '1': 'Milestone one text' }, { '1': 'NOT_MET' }, at);
+  exported.writeCompetencyEvidenceFromFlow2_('student@example.invalid', 'C', 'file-1',
+    { '1': 'CAS-9' }, { '1': 'Also shown (tertiary competency)' }, { '1': 'MET' }, at);
+  const times = evidenceSheet.getRange(2, 7, 2, 1).getValues().map((r) => r[0].getTime());
+  assert.deepEqual(times, [at.getTime(), at.getTime()]);
+});

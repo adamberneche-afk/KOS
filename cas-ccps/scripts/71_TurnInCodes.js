@@ -273,11 +273,31 @@ function turnInSwitchCoversRow_(ss, row, raw, cache) {
 // The question, from the student's own feedback
 // ---------------------------------------------------------------------------
 
+// The milestone_text of the CompetencyEvidence row 37 writes for the
+// tertiary competencies a check also showed: always MET, never a goal.
+// 37 writes it as a literal (its tests load no 71); a test keeps them equal.
+const EVIDENCE_ALSO_SHOWN_TEXT = "Also shown (tertiary competency)";
+
+// One student file's last check (here, as 71 is in every project that
+// reads it: 13's "Not yet:" line and 00e's Submit shortfall too): of its
+// CompetencyEvidence rows (already this file's, not archived), the graded milestones at the newest
+// evaluated_at, in sheet order (primary first). The "also shown" rows are
+// left out: they are never the goal to ask about, and older ones carry a
+// later time than the rest of their check. iText -1: no milestone_text column.
+function lastCheckRows_(rows, iAt, iText) {
+  const graded = iText === -1 ? rows : rows.filter(function (r) { return String(r[iText]).trim() !== EVIDENCE_ALSO_SHOWN_TEXT; });
+  if (!graded.length) return [];
+  const at = function (r) { return sheetTimestampMs_(r[iAt]) || 0; };
+  const latest = Math.max.apply(null, graded.map(at));
+  return graded.filter(function (r) { return at(r) === latest; });
+}
+
 // The latest check's milestones for one student file, from
 // CompetencyEvidence (read by header, as 13's _dashNotYet_ and 00's
 // reflectionShortfall_ read it): { primary, notYet }. primary is the first
-// row of the latest check (Flow 2 writes them in milestone order, primary
-// first); notYet is the first one not MET, the same text as the card's
+// graded row of the latest check (lastCheckRows_: Flow 2 writes them in
+// milestone order, primary first, and the "also shown" rows are never a
+// goal); notYet is the first one not MET, the same text as the card's
 // "Not yet:" line. Each is the milestone as the student reads it, or the
 // competency's title. "" when there is no check on file.
 function turnInMilestones_(ss, cfg, fileId, cache) {
@@ -295,8 +315,7 @@ function turnInMilestones_(ss, cfg, fileId, cache) {
     return String(r[iFile]).trim() === fileId && (iArch === -1 || !String(r[iArch]).trim());
   });
   if (!mine.length) return out;
-  const latest = Math.max.apply(null, mine.map(function (r) { return sheetTimestampMs_(r[iAt]) || 0; }));
-  const last = mine.filter(function (r) { return (sheetTimestampMs_(r[iAt]) || 0) === latest; });
+  const last = lastCheckRows_(mine, iAt, iText);
   let names = null;
   const textOf = function (r) {
     if (!r) return "";
@@ -327,12 +346,12 @@ function turnInFeedbackKind_(row) {
 //   PASSED_FIRST  passed on the first check: explain the idea to someone
 //                 outside the class, in everyday words
 //   PASSED        passed after revising: what changed that made it work
-//   NOT_YET       Revise: what will change, and where
+//   NOT_YET       Revise: what will change
 // The goal shows on its own line above it (turnInGoals_).
 function turnInQuestion_(kind, milestone) {
   const m = String(milestone || "").trim();
   if (!m) return "";
-  if (kind === "NOT_YET") return "What will you change to show this goal, and where in your work?";
+  if (kind === "NOT_YET") return "What will you change to show this goal?";
   if (kind === "PASSED_FIRST") return "How would you explain this to someone outside this class?";
   if (kind === "PASSED") return "What did you change that made it work?";
   return "";

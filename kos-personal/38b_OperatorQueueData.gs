@@ -80,7 +80,7 @@ const OPERATOR_QUEUE_ROWS = [
   },
   {
     "id": "push-watchdog-fix",
-    "title": "Push the Central Ledger (the watchdog fixes, the idle warm-up sender, the email-only safety alert)",
+    "title": "Push the Central Ledger, the Student Dashboard and the Teacher Dashboard (watchdog, warm-up sender, safety alert, turn-in goal)",
     "function": null,
     "due": "2026-12-21",
     "done": null
@@ -111,6 +111,13 @@ const OPERATOR_QUEUE_ROWS = [
     "title": "Push the Family Mail Sentinel (the email-only safety alert), then delete the ntfy properties",
     "function": null,
     "due": "2026-12-21",
+    "done": null
+  },
+  {
+    "id": "turn-in-goal-check",
+    "title": "A turn-in on a lesson with tertiary competencies shows its primary goal",
+    "function": null,
+    "due": "2026-12-22",
     "done": null
   },
   {
