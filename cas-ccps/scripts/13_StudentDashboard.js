@@ -71,7 +71,7 @@ function getDemoDashboardData() {
   if (!_dashDemoAllowed_()) {
     return { error: "Demo mode is for teachers. Open the dashboard without ?demo=1 to see your own assignments." };
   }
-  return dashDemoFixture_(new Date());
+  lessonsUseBuiltInOnly_(); return dashDemoFixture_(new Date()); // the demo opens no sheet
 }
 
 // Each course's lessons in order get these states (13b holds five each),

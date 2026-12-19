@@ -4342,3 +4342,18 @@ student: the functions return the generated data itself, and
 fails a file that reads the data directly. Phase 2 adds the install's own
 `Lessons` tab behind the same functions.
 
+## The Lessons tab (2026-12-19)
+
+Phase 2 of `meta/PLAN_COURSE_LIBRARY_2026-12.md`. An install's own lessons
+are rows of the Central Ledger's `Lessons` tab (55c's
+`LESSONS_TAB_HEADERS`). A LIVE row wins over the built-in lesson with its
+key, in its place unless it gives a position, or adds one (at its position,
+or last in its course); its parts and Student Dashboard card are its own,
+and the cards are numbered again in teaching order. Other statuses are
+ignored, and a row that can't be used is skipped whole and named by the
+data axioms' new R7. The tab is read once a run and cached for 10 minutes;
+without it, or with no LIVE row, every reader gets the generated data as
+before. The Student Dashboard takes only the cards (it has no lesson
+records), and its demo reads only the built-in lessons, since it opens no
+sheet. Nothing writes the tab yet: phase 3's builder will.
+

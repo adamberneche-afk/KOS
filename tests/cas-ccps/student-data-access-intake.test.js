@@ -112,7 +112,8 @@ test('intakeStudent_: a run of one lesson looks up the matrix, the prompt doc an
     FakeDriveFolder.prototype.getFoldersByName = realFind;
   }
   assert.equal(opened[matrix.getId()], 1, 'the matrix is read once');
-  assert.ok(opened[ledger.getId()] <= 3, 'the Ledger opens don\'t grow with the students: ' + opened[ledger.getId()]);
+  // At most 4: one of them is the Lessons tab's read (55c), once a run.
+  assert.ok(opened[ledger.getId()] <= 4, 'the Ledger opens don\'t grow with the students: ' + opened[ledger.getId()]);
   assert.equal(promptOpens, 1, 'the prompt doc is read once');
   assert.deepEqual(looked.filter((n) => n === '8175').length, 1, 'a shared folder level is looked up once');
   assert.equal(looked.filter((n) => /^S\d$/.test(n)).length, 3, 'each student\'s own folder is still found or made');
