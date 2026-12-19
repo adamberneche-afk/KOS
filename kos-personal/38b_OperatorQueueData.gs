@@ -34,13 +34,20 @@ const OPERATOR_QUEUE_ROWS = [
     "title": "Fill the Canvas ID bridge once",
     "function": "refreshCanvasIdBridge",
     "due": "2026-12-15",
-    "done": null
+    "done": "2026-12-19"
   },
   {
     "id": "check-canvas-zip",
     "title": "Check Canvas with the submissions ZIP alone",
     "function": null,
     "due": "2026-12-16",
+    "done": null
+  },
+  {
+    "id": "unenroll-left-students",
+    "title": "Unenroll the students who left (about five)",
+    "function": "unenrollStudentFromCourse",
+    "due": "2026-12-21",
     "done": null
   },
   {
@@ -202,7 +209,7 @@ const OPERATOR_QUEUE_ROWS = [
     "title": "Try a talk sign-up as a test student, then mark it Talked",
     "function": null,
     "due": "2026-12-16",
-    "done": null
+    "done": "2026-12-19"
   },
   {
     "id": "data-axioms-run",
