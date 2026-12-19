@@ -4216,3 +4216,8 @@ runs across the course's column, with its minutes on a line under it:
 A two-line itinerary cell keeps "Warm-up" as the heading with its minutes
 beside it and the question under them; that row grows by up to two lines,
 the other rows giving up height down to what their own two lines need.
+
+The bell schedule marks a block with the periods meeting in it ("· P1"),
+each once, without the course codes it carried on the two-course slide
+("· 8175 P1, 8177 P1"): the operator's call, period and times being what
+the class reads it for.

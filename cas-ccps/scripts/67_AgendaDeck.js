@@ -120,7 +120,7 @@ function makeAgendaDeck_(code, ymd) {
   const many = courses.length > 1;
   const meets = [];
   courses.forEach(function (c) {
-    c.meetingPeriods.forEach(function (p) { meets.push({ period: p, label: many ? c.code + " P" + p : "P" + p }); });
+    c.meetingPeriods.forEach(function (p) { if (meets.indexOf(p) === -1) meets.push(p); });
   });
   let announcements = [];
   courses.forEach(function (c) {
@@ -377,19 +377,17 @@ function _agMinutesRuns_(m, size) {
   return [{ t: String(m), size: size, bold: true, color: AG_CANOPY }, { t: " min", size: Math.max(AG_MIN_PT, size * 0.6), bold: false, color: AG_CANOPY }];
 }
 
-// The bell schedule's lines for a day: [{ text, mine }], the course's
-// blocks marked; then what falls between blocks, and the lunch waves when
-// the 3rd block meets. [] when the schedule's times aren't known.
+// The bell schedule's lines for a day: [{ text, mine }], the blocks the
+// day's periods meet in marked with those periods ("P3-Odd"), not the
+// courses; then what falls between blocks, and the lunch waves when the 3rd
+// block meets. [] when the schedule's times aren't known.
 function _agBellLines_(schedule, periods) {
   const t = bellTimes_(schedule);
   if (!t) return [];
-  // periods: "3-Odd", or { period, label } ("8175 P3-Odd" on a slide with
-  // more than one course).
   const mine = {};
   (periods || []).forEach(function (p) {
-    const period = typeof p === "string" ? p : p.period;
-    const b = bellBlockOf_(period);
-    if (b) (mine[b] = mine[b] || []).push(typeof p === "string" ? "P" + p : p.label);
+    const b = bellBlockOf_(p);
+    if (b && (mine[b] = mine[b] || []).indexOf("P" + p) === -1) mine[b].push("P" + p);
   });
   const out = t.blocks.map(function (time, i) {
     const b = i + 1;

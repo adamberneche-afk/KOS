@@ -69,7 +69,7 @@ function load() {
   const env = loadGasFiles([S('00_SharedConfig.js'), S('00c_CentralLedgerShared.js'), S('00d_TeacherDashboardShared.js'), S('00e_StudentDashboardShared.js'), S('22_LessonContextHandler.js'), S('26_CompetencyAlignmentLog.js'),
     S('23_StudentProfileManager.js'), S('27_LessonFrameGenerator.js'), S('32_CompetencyRubricImporter.js'), S('55b_LessonAssignmentData.js'), S('00g_HeaderMap.js'), S('66_LessonDoc.js'), S('00j_CasEmblemData.js'), S('67_AgendaDeck.js'), S('68_LessonParts.js')],
   ['makeOrRefreshLessonDoc_', 'makeAgendaDeck_', 'nextAgendaDay_', 'agendaSlideSpec_', 'agendaMissingDay_', 'getConfig_', '_agAnnouncements_',
-    '_agClip_', '_agGoalCore_', '_agLines_', 'AG_MIN_PT', 'AG_BELL_PT', 'AG_INSET', 'AG_LINE'],
+    '_agClip_', '_agGoalCore_', '_agLines_', '_agBellLines_', 'AG_MIN_PT', 'AG_BELL_PT', 'AG_INSET', 'AG_LINE'],
   { Session: { getScriptTimeZone: () => 'America/New_York', getActiveUser: () => ({ getEmail: () => TEACHER }) } });
   const { sandbox } = env;
   const ss = sandbox.SpreadsheetApp.create('Central Ledger');
@@ -358,7 +358,7 @@ test('the renderer draws the same spec: a box per element, in points', () => {
 });
 
 
-test('both courses on the same slide: a column each, the bell marking each course\'s periods; either course\'s button makes the one slide', () => {
+test('both courses on the same slide: a column each, the bell marking the periods that meet; either course\'s button makes the one slide', () => {
   const { exported, ss, decks } = load();
   ss.getSheetByName('LessonSchedule').appendRow(['8177', '8177-product-pitch-financial-analysis', 'L06', '2026-10-26', '', '']);
   const res = exported.makeAgendaDeck_('8175', '2026-10-29'); // odd: 8175 P1 and P3-Odd, 8177 P4
@@ -371,15 +371,22 @@ test('both courses on the same slide: a column each, the bell marking each cours
   assert.match(t, /^8175\s+Day 1/m);
   assert.match(t, /^8177\s+Day \d+/m);
   assert.match(t, /The Venue Buyer's Product Pitch/);
-  assert.match(t, /· 8175 P1/);
-  assert.match(t, /· 8175 P3-Odd/);
-  assert.match(t, /· 8177 P4/);
+  assert.match(t, /^1st {2}\S+ {2}· P1$/m, 'the bell shows the period and its times, not the course');
+  assert.match(t, /^3rd {2}\S+ {2}· P3-Odd$/m);
+  assert.match(t, /^4th {2}\S+ {2}· P4$/m);
+  assert.doesNotMatch(t, /· 817[57] P/);
   assert.equal((t.match(/^Learning targets$/gm) || []).length, 2, 'each course\'s own');
   assert.match(deck.slides[0].notes.asString(), /^8175 · L07 .*: today's plan, in detail:[\s\S]*\n8177 · L06 The Venue Buyer's Product Pitch: today's plan/m);
   const again = exported.makeAgendaDeck_('8177', '2026-10-29');
   assert.equal(again.created, false, 'the same day\'s slide');
   assert.equal(deck.slides.length, 1);
   assert.match(exported.makeAgendaDeck_('8177', '2026-10-28').error, /No 8177 period meets on 2026-10-28/, 'period 4 meets odd days');
+});
+
+test('the bell marks a period once when both courses meet in it, with no course code', () => {
+  const { exported: x } = load();
+  const lines = x._agBellLines_('A', ['1', '2', '3-Even', '1', '2', '3-Even']).filter((l) => l.mine).map((l) => l.text);
+  assert.deepEqual(lines.map((t) => t.replace(/^(\S+) {2}\S+/, '$1')), ['1st  · P1', '2nd  · P2', '3rd  · P3-Even']);
 });
 
 // 2026-12-05: a lesson doc made before the change still reads right: its
@@ -464,7 +471,7 @@ test('two courses: three targets each, the mode under a row, the bell readable, 
     rows: [{ mode: 'warmup', title: 'Warm-up' }, { mode: 'discuss', title: 'The Buyer\'s Dilemma' }, { mode: 'devices', title: 'Lab' }],
     periods: [{ period: '4', minutes: [5, 10, 35] }], goals: [goal('plan'), goal('price'), goal('pitch')] });
   const spec = x.agendaSlideSpec_({ dateLabel: 'Monday', scheduleLabel: 'Schedule A', announcements: [], due: [],
-    bell: [{ text: '1st  8:30–9:20  · 8175 P1', mine: true }, { text: '3rd  11:10–1:15  · 8175 P3-Odd', mine: true }],
+    bell: [{ text: '1st  8:30–9:20  · P1', mine: true }, { text: '3rd  11:10–1:15  · P3-Odd', mine: true }],
     courses: [one('8175'), one('8177')] });
   const texts = spec.elements.filter((e) => e.kind === 'text');
   const all = texts.map((e) => e.paras.map((p) => p.map((r) => r.t).join('')).join('\n')).join('\n');
