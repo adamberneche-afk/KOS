@@ -12,7 +12,7 @@ is in the daily primer and the weekly review, and what the running system does i
 
 ## Waiting on the operator
 
-- 51 open steps (run 5, paste 7, manual 24, decide 15): 3 wait on a push, 18 on another step, 30 on nothing. Each step, with its due date, is in the handoff's queue table.
+- 55 open steps (run 5, paste 8, manual 24, decide 18): 3 wait on a push, 18 on another step, 34 on nothing. Each step, with its due date, is in the handoff's queue table.
 - The decisions waiting (the handoff's "Decisions waiting on the operator" is written from the same rows):
   - Say who the guardrails report is for (`guardrails-report-audience`)
   - Decide whether the hard data axioms stop the nightly rollout (`data-axioms-gate`)
@@ -29,7 +29,10 @@ is in the daily primer and the weekly review, and what the running system does i
   - What kos-personal/LICENSE covers (`kos-personal-license`)
   - P2 and B.7's pushback (`p2-b7-pushback`)
   - The competency graph's links (`competency-graph-links`)
-- On hold, with no date: D10: the pilot's teachers, courses and start (`pilot-d10`); Packaging step 4: a sandbox install from the guide alone (`packaging-step-4`); The repo's history rewrite (`history-rewrite`).
+  - Packaging step 4: a sandbox install from the guide alone (`packaging-step-4`)
+  - C1: where the course library lives (the repo is public) (`library-home`)
+  - C2: who may share lessons, and under what license (`curriculum-license`)
+- On hold, with no date: D10: the pilot's teachers, courses and start (`pilot-d10`); The repo's history rewrite (`history-rewrite`).
 
 ## The pilot's documents
 
