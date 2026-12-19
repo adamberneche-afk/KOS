@@ -591,13 +591,10 @@ a student account's mail (seven digits at `ccpsnet.net`), so Claude does not
 open these messages; mail that arrives between two 15-minute scans
 is the remaining gap (`docs/FAMILY_MAIL_SENTINEL.md`).
 
-**The one send outside the domain.** For a safety message, the sentinel
-pushes a notification to the teacher's own phone through ntfy.sh, a public
-notification service, on a private random topic
-(`FAMILY_ALERT_NTFY_TOPIC`). The push is fixed wording and a count, "A
-family message needs you now. Open Gmail, label KOS/Family/Now.", with no
-student, sender, course or message detail, so no education record leaves.
-The Central Ledger's scheduled notices (`86`, `86b`) are email to the
+**The safety alert stays inside Google.** For a safety message, the
+sentinel emails the teacher's own address through Gmail: fixed wording and a
+count, "A family message needs you now. Open Gmail, label KOS/Family/Now.",
+with no student, sender, course or message detail. The Central Ledger's scheduled notices (`86`, `86b`) are email to the
 teacher's own address, inside Google: a date and counts ("40 warm-ups had no
 answer from Studio"), never a student, course name or file.
 

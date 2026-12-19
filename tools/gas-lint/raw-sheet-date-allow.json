@@ -187,7 +187,7 @@
     }
   },
   "cas-ccps/scripts/60e_SafetyAlertRecord.js": {
-    "row[4]": {
+    "row[3]": {
       "count": 1,
       "why": "SafetyAlertRecord ReportedAt: publishSafetyAlertRecord_ (60d, the Family Mail Sentinel) writes it as a Date"
     },

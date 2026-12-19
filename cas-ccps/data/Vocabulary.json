@@ -207,14 +207,14 @@
     ]
    },
    {
-    "claim": "Phone alerts sent outside the domain carry fixed wording and a count, never a student, sender, course or message detail",
+    "claim": "The safety alert is an email to the teacher's own address with fixed wording and a count, never a student, sender, course or message detail",
     "files": [
      "cas-ccps/docs/FERPA_DATA_MAP.md",
-     "cas-ccps/scripts/86_MorningCheck.js"
+     "cas-ccps/scripts/60d_SafetyAlert.js"
     ],
     "proof": [
      {
-      "file": "cas-ccps/docs/FERPA_DATA_MAP.md",
+      "file": "cas-ccps/scripts/60d_SafetyAlert.js",
       "pattern": "fixed wording and a count"
      }
     ]
@@ -293,7 +293,7 @@
    "phrase": "zero external servers / API egress / network calls",
    "pattern": "zero external",
    "severity": "fail",
-   "why": "CAS calls ntfy.sh, GitHub, Google Translate and Gemini.",
+   "why": "CAS calls GitHub, Google Translate and Gemini.",
    "say_instead": "Every outside call is listed; alerts carry counts only."
   },
   {

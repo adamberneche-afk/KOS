@@ -39,7 +39,7 @@ const EXPORTS = [
   'scanFamilyMail', 'harvestFamilyMailReturns', 'writeFamilySignal',
   'runFamilySentinelPreflight', 'runFamilyMailCanary', 'checkFamilyMailFlowBinding',
   'checkFamilyMailFlowLiveness', 'installFamilyMailFixture', 'syncFamilyMailFlowBuildSpec',
-  'sendFamilySafetyAlerts', 'publishSafetyAlertRecord_', 'sendFamilyAlertTest', 'makeFamilyAlertTopic', 'runFamilySafetyAlertFixture', 'familyAlertStatus',
+  'sendFamilySafetyAlerts', 'publishSafetyAlertRecord_', 'runFamilySafetyAlertFixture', 'familyAlertStatus',
   'reclassifySystemSenderThreads', 'reclassifySystemSenderThreadsNow',
   'FAMILY_MAIL_TRIAGE_PROMPT', 'FMS_LOG', 'FMS_LOG_HEADERS',
   '_fmsLoadRoster_', '_fmsRedactionContext_', '_fmsRedact_', '_fmsLeaks_', '_fmsSafetyTripwire_',
@@ -356,263 +356,135 @@ test('a safety message is flagged before Gemini runs and is never summarized', (
   assert.doesNotMatch(text, /hurt|safe\b|8175/i);
 });
 
-test('a safety message pushes to the phone once, with no detail, before Gemini answers', () => {
-  const safe1 = {
-    id: 's1', threadId: 'ts1', internalDate: now - 1 * HOUR,
-    from: 'Jordan Rivers <jrivers@student.ccpsnet.net>', subject: 'help', body: 'I want to hurt myself.',
-  };
-  const safe2 = Object.assign({}, safe1, { id: 's2', threadId: 'ts2' });
-  const fx = setUp([safe1, safe2]);
-  assert.equal(fx.exported.sendFamilySafetyAlerts().reason, 'FAMILY_ALERT_NTFY_TOPIC not set');
-  fx.props.setProperty('FAMILY_ALERT_NTFY_TOPIC', 'kos-abc123');
+const SAFE = (id, thread) => ({
+  id, threadId: thread, internalDate: now - 1 * HOUR,
+  from: 'Jordan Rivers <jrivers@student.ccpsnet.net>', subject: 'help', body: 'I want to hurt myself.',
+});
+const failingSends = (fn) => { makeGmail.failSend = true; try { return fn(); } finally { makeGmail.failSend = false; } };
 
+test('a safety message is emailed to the teacher once, with no detail, before Gemini answers', () => {
+  const fx = setUp([SAFE('s1', 'ts1'), SAFE('s2', 'ts2')]);
   const run = fx.exported.runFamilySentinel();
-  assert.equal(run.alertAfterScan.sent, 1, 'pushed after the scan, before any Gemini answer');
+  assert.equal(run.alertAfterScan.sent, 1, 'emailed after the scan, before any Gemini answer');
   assert.equal(run.alertAfterScan.threads, 2);
-  assert.equal(fx.pushes.length, 1, 'one push for both threads');
-  const p = fx.pushes[0];
-  assert.equal(p.url, 'https://ntfy.sh/kos-abc123');
-  assert.equal(p.body, '2 family messages need you now. Open Gmail, label KOS/Family/Now.');
-  assert.equal(p.headers.Title, 'KOS');
-  assert.equal(p.headers.Priority, 'urgent');
-  assert.equal(p.headers.Authorization, undefined, 'no token set: anonymous');
-  assert.doesNotMatch(JSON.stringify(p), /jordan|rivers|8175|hurt/i);
+  assert.equal(fx.gmail.sent.length, 1, 'one email for both threads');
+  const mail = fx.gmail.sent[0];
+  assert.match(mail, /^To: teacher@ccpsnet\.net/m);
+  assert.match(mail, /Subject: KOS: a family message needs you now/);
+  assert.match(mail, /2 family messages need you now\. Open Gmail, label KOS\/Family\/Now\./);
+  assert.doesNotMatch(mail, /jordan|rivers|8175|hurt|phone/i, 'no student or message detail, no phone');
+  assert.equal(fx.pushes.length, 0, 'nothing goes to an outside service');
 
   // Later runs send nothing more for the same threads.
   fx.exported.runFamilySentinel();
-  assert.equal(fx.pushes.length, 1);
+  assert.equal(fx.gmail.sent.length, 1);
   const LOG = fx.exported.FMS_LOG;
   assert.ok(logByMessage(fx.ss, LOG, 's1')[LOG.ALERTED_AT]);
+  fx.exported.familyAlertStatus();
+  assert.deepEqual(Object.keys(JSON.parse(fx.props.getProperty('FAMILY_ALERT_LAST'))), ['at', 'test', 'threads', 'email']);
 });
 
 // Q7 (60e): the last alert copied to the Ledger for the overnight email,
-// with no web address or topic, when it changes or hourly.
-test('each run copies the last safety alert to the Ledger, without its address or topic', () => {
-  const msg = {
-    id: 's9', threadId: 'ts9', internalDate: now - 1 * HOUR,
-    from: 'Jordan Rivers <jrivers@student.ccpsnet.net>', subject: 'help', body: 'I want to hurt myself.',
-  };
-  const fx = setUp([msg]);
-  fx.props.setProperty('FAMILY_ALERT_NTFY_TOPIC', 'kos-abc123');
-  fx.urlFetch.failWith = 503;
+// with no web address, when it changes or hourly.
+test('each run copies the last safety alert to the Ledger, without a web address', () => {
+  const fx = setUp([SAFE('s9', 'ts9')]);
   const run = fx.exported.runFamilySentinel();
-  assert.equal(run.alertAfterScan.sent, 0);
+  assert.equal(run.alertAfterScan.sent, 1);
   assert.equal(run.record.published, true);
-  const tab = () => fx.ledgerSs.getSheetByName('SafetyAlertRecord').getRange(2, 1, 1, 5).getValues()[0];
+  const sheet = () => fx.ledgerSs.getSheetByName('SafetyAlertRecord');
+  const tab = () => sheet().getRange(2, 1, 1, 4).getValues()[0];
   let row = tab();
-  assert.deepEqual(fx.ledgerSs.getSheetByName('SafetyAlertRecord').getRange(1, 1, 1, 5).getValues()[0],
-    ['LastAlertAt', 'Test', 'Push', 'Email', 'ReportedAt']);
+  assert.deepEqual(sheet().getRange(1, 1, 1, 4).getValues()[0], ['LastAlertAt', 'Test', 'Email', 'ReportedAt']);
   assert.equal(row[1], false);
-  assert.match(row[2], /^failed: ntfy answered 503/);
-  assert.match(row[3], /sent/, 'the email: sent after the scan, already sent after the harvest');
+  assert.equal(row[2], 'sent');
 
-  // An error that quotes the address: neither it nor the topic is copied.
+  // An error that quotes an address: it is not copied.
   const T = Date.now();
   fx.props.setProperty('FAMILY_ALERT_LAST', JSON.stringify({ at: new Date(T).toISOString(), test: true,
-    push: 'failed: Address unavailable: https://ntfy.sh/kos-abc123', email: 'sent' }));
+    email: 'failed: Address unavailable: https://example.invalid/x' }));
   assert.equal(fx.exported.publishSafetyAlertRecord_(new Date(T)).published, true);
   row = tab();
   assert.equal(row[2], 'failed: Address unavailable: <address>');
   assert.equal(row[1], true);
-  assert.doesNotMatch(JSON.stringify(row), /kos-abc123|ntfy\.sh/);
 
   // Unchanged: not written again within the hour; written again after it.
   assert.equal(fx.exported.publishSafetyAlertRecord_(new Date(T + 30 * 60000)).published, false);
   assert.equal(fx.exported.publishSafetyAlertRecord_(new Date(T + 61 * 60000)).published, true);
-  assert.equal(new Date(tab()[4]).getTime(), T + 61 * 60000, 'ReportedAt moves: the Sentinel is alive');
+  assert.equal(new Date(tab()[3]).getTime(), T + 61 * 60000, 'ReportedAt moves: the Sentinel is alive');
 });
 
-test('a failed push is retried on the next run', () => {
-  const msg = {
-    id: 's3', threadId: 'ts3', internalDate: now - 1 * HOUR,
-    from: 'Jordan Rivers <jrivers@student.ccpsnet.net>', subject: 'help', body: 'I want to hurt myself.',
-  };
-  const fx = setUp([msg]);
-  fx.props.setProperty('FAMILY_ALERT_NTFY_TOPIC', 'kos-abc123');
+test('a record tab made with the old five columns takes the new four', () => {
+  const fx = setUp([]);
+  const old = fx.ledgerSs.insertSheet('SafetyAlertRecord');
+  old.appendRow(['LastAlertAt', 'Test', 'Push', 'Email', 'ReportedAt']);
+  old.appendRow(['x', false, 'failed: 429', 'sent', 'y']);
+  assert.equal(fx.exported.publishSafetyAlertRecord_(new Date()).published, true);
+  assert.deepEqual(old.getRange(1, 1, 1, 5).getValues()[0], ['LastAlertAt', 'Test', 'Email', 'ReportedAt', '']);
+  assert.equal(old.getRange(2, 5).getValue(), '');
+});
+
+test('a failed email is tried again on the next run, and the thread is marked only when it goes', () => {
+  const fx = setUp([SAFE('s3', 'ts3')]);
   fx.exported.scanFamilyMail();
-  fx.urlFetch.failWith = 503;
-  const failed = fx.exported.sendFamilySafetyAlerts();
+  const failed = failingSends(() => fx.exported.sendFamilySafetyAlerts());
   assert.equal(failed.sent, 0);
-  assert.match(failed.error, /503/);
+  assert.match(failed.error, /Gmail send failed/);
   const LOG = fx.exported.FMS_LOG;
   assert.equal(logByMessage(fx.ss, LOG, 's3')[LOG.ALERTED_AT], '');
-  fx.urlFetch.failWith = 0;
+  assert.match(JSON.parse(fx.props.getProperty('FAMILY_ALERT_LAST')).email, /^failed: Gmail send failed/);
   assert.equal(fx.exported.sendFamilySafetyAlerts().sent, 1);
-});
-
-test('a 429 is retried within the run, and the email goes alongside the push', () => {
-  const msg = {
-    id: 's4', threadId: 'ts4', internalDate: now - 1 * HOUR,
-    from: 'Jordan Rivers <jrivers@student.ccpsnet.net>', subject: 'help', body: 'I want to hurt myself.',
-  };
-  const fx = setUp([msg]);
-  fx.props.setProperty('FAMILY_ALERT_NTFY_TOPIC', 'kos-abc123');
-  fx.exported.scanFamilyMail();
-  fx.urlFetch.codes = [429, 200];
-  const out = fx.exported.sendFamilySafetyAlerts();
-  assert.equal(out.sent, 1);
-  assert.equal(out.tries, 2, 'pushed on the second try');
-  assert.equal(fx.gmail.sent.length, 1, 'one email');
-  const mail = fx.gmail.sent[0];
-  assert.match(mail, /^To: teacher@ccpsnet\.net/m);
-  assert.match(mail, /Subject: KOS: a family message needs you now/);
-  assert.match(mail, /The phone alert went too\./);
-  assert.doesNotMatch(mail, /jordan|rivers|8175|hurt/i, 'no student or message detail');
-  fx.exported.familyAlertStatus();
-  assert.match(JSON.parse(fx.props.getProperty('FAMILY_ALERT_LAST')).push, /^sent on try 2$/);
-});
-
-test('when the push fails every try, the email still goes once, and the push is tried again next run', () => {
-  const msg = {
-    id: 's5', threadId: 'ts5', internalDate: now - 1 * HOUR,
-    from: 'Jordan Rivers <jrivers@student.ccpsnet.net>', subject: 'help', body: 'I want to hurt myself.',
-  };
-  const fx = setUp([msg]);
-  fx.props.setProperty('FAMILY_ALERT_NTFY_TOPIC', 'kos-abc123');
-  fx.exported.scanFamilyMail();
-  fx.urlFetch.failWith = 429;
-  const first = fx.exported.sendFamilySafetyAlerts();
-  assert.equal(first.sent, 0);
-  assert.equal(first.emailed, 1);
-  assert.equal(fx.pushes.length, 3, 'three tries');
-  assert.match(fx.gmail.sent[0], /The phone alert did not go \(ntfy answered 429\)/);
-  const LOG = fx.exported.FMS_LOG;
-  assert.equal(logByMessage(fx.ss, LOG, 's5')[LOG.ALERTED_AT], '', 'not marked: the push is still owed');
-
-  fx.exported.sendFamilySafetyAlerts();
-  assert.equal(fx.gmail.sent.length, 1, 'the email is not sent again');
-  fx.urlFetch.failWith = 0;
-  assert.equal(fx.exported.sendFamilySafetyAlerts().sent, 1, 'the push goes when ntfy answers');
-  assert.ok(logByMessage(fx.ss, LOG, 's5')[LOG.ALERTED_AT]);
+  assert.ok(logByMessage(fx.ss, LOG, 's3')[LOG.ALERTED_AT]);
   assert.equal(fx.gmail.sent.length, 1);
+  assert.equal(fx.exported.sendFamilySafetyAlerts().sent, 0, 'not emailed twice');
 });
 
-test('with an ntfy token set, each push carries it, and the status says so', () => {
-  const msg = {
-    id: 's6', threadId: 'ts6', internalDate: now - 1 * HOUR,
-    from: 'Jordan Rivers <jrivers@student.ccpsnet.net>', subject: 'help', body: 'I want to hurt myself.',
-  };
-  const fx = setUp([msg]);
-  fx.props.setProperty('FAMILY_ALERT_NTFY_TOPIC', 'kos-abc123');
-  fx.props.setProperty('FAMILY_ALERT_NTFY_TOKEN', 'tk_test123');
-  fx.exported.scanFamilyMail();
-  fx.urlFetch.codes = [429, 200];
-  const out = fx.exported.sendFamilySafetyAlerts();
-  assert.equal(out.sent, 1);
-  assert.equal(fx.pushes.length, 2);
-  fx.pushes.forEach((p) => assert.equal(p.headers.Authorization, 'Bearer tk_test123'));
-  const last = JSON.parse(fx.props.getProperty('FAMILY_ALERT_LAST'));
-  assert.equal(last.push, 'sent on try 2 (with the ntfy token)');
-  assert.doesNotMatch(JSON.stringify(last) + fx.gmail.sent.join(''), /tk_test123/, 'the token is never stored in the status or mailed');
-});
-
-test('a token ntfy refuses is dropped for that push, which goes without it', () => {
-  const msg = {
-    id: 's7', threadId: 'ts7', internalDate: now - 1 * HOUR,
-    from: 'Jordan Rivers <jrivers@student.ccpsnet.net>', subject: 'help', body: 'I want to hurt myself.',
-  };
-  const fx = setUp([msg]);
-  fx.props.setProperty('FAMILY_ALERT_NTFY_TOPIC', 'kos-abc123');
-  fx.props.setProperty('FAMILY_ALERT_NTFY_TOKEN', 'tk_revoked');
-  fx.exported.scanFamilyMail();
-  fx.urlFetch.codes = [401, 200];
-  const out = fx.exported.sendFamilySafetyAlerts();
-  assert.equal(out.sent, 1);
-  assert.equal(out.tries, 1, 'the retry without the token is not counted as a try');
-  assert.equal(fx.pushes[0].headers.Authorization, 'Bearer tk_revoked');
-  assert.equal(fx.pushes[1].headers.Authorization, undefined);
-  assert.match(JSON.parse(fx.props.getProperty('FAMILY_ALERT_LAST')).push, /ntfy refused the token; sent without it/);
-});
-
-test('with no topic set, a flagged message still reaches the inbox', () => {
-  const msg = {
-    id: 's6', threadId: 'ts6', internalDate: now - 1 * HOUR,
-    from: 'Jordan Rivers <jrivers@student.ccpsnet.net>', subject: 'help', body: 'I want to hurt myself.',
-  };
-  const fx = setUp([msg]);
-  fx.exported.scanFamilyMail();
-  const out = fx.exported.sendFamilySafetyAlerts();
-  assert.equal(out.sent, 0);
-  assert.equal(out.emailed, 1);
-  assert.match(fx.gmail.sent[0], /FAMILY_ALERT_NTFY_TOPIC not set/);
-});
-
-test('a safety flag from Gemini alone also pushes, and the singular reads right', () => {
+test('a safety flag from Gemini alone also alerts, and the singular reads right', () => {
   const fx = setUp([MAIL.student]);
-  fx.props.setProperty('FAMILY_ALERT_NTFY_TOPIC', 'kos-abc123');
   fx.exported.scanFamilyMail();
   assert.equal(fx.exported.sendFamilySafetyAlerts().sent, 0, 'nothing tripped yet');
   playFlow(fx.ss, () => ({ is_family: true, category: 'safety_wellbeing', urgency: 5, safety: true, ask: '', due: '' }));
   fx.exported.harvestFamilyMailReturns();
   assert.equal(fx.exported.sendFamilySafetyAlerts().sent, 1);
-  assert.equal(fx.pushes[0].body, 'A family message needs you now. Open Gmail, label KOS/Family/Now.');
+  assert.match(fx.gmail.sent[0], /A family message needs you now\. Open Gmail/);
 });
 
-test('safety pushes stop at the daily cap, and an old message is not pushed', () => {
-  const old = {
-    id: 'o1', threadId: 'to1', internalDate: now - 30 * HOUR,
-    from: 'Jordan Rivers <jrivers@student.ccpsnet.net>', subject: 'x', body: 'I want to hurt myself.',
-  };
+test('safety alerts stop at the daily cap, and an old message is not alerted', () => {
+  const old = Object.assign(SAFE('o1', 'to1'), { internalDate: now - 30 * HOUR });
   const fx = setUp([old]);
-  fx.props.setProperty('FAMILY_ALERT_NTFY_TOPIC', 'kos-abc123');
   fx.exported.scanFamilyMail();
   assert.equal(fx.exported.sendFamilySafetyAlerts().sent, 0, 'older than 24 hours');
 
-  const fresh = setUp([Object.assign({}, old, { id: 'f1', threadId: 'tf1', internalDate: now - 1 * HOUR })]);
-  fresh.props.setProperty('FAMILY_ALERT_NTFY_TOPIC', 'kos-abc123');
+  const fresh = setUp([SAFE('f1', 'tf1')]);
   const day = fresh.sandbox.Utilities.formatDate(new Date(), 'America/New_York', 'yyyyMMdd');
   fresh.props.setProperty('FAMILY_ALERT_COUNT_' + day, '10');
   fresh.exported.scanFamilyMail();
   const out = fresh.exported.sendFamilySafetyAlerts();
   assert.equal(out.sent, 0);
   assert.equal(out.reason, 'daily cap reached');
+  assert.equal(fresh.gmail.sent.length, 0);
 });
 
-test('makeFamilyAlertTopic makes one private topic and keeps it; the test push uses it', () => {
+test('the notification fixture emails a TEST through the real alert path and cleans up', () => {
   const fx = setUp([]);
-  assert.throws(() => fx.exported.sendFamilyAlertTest(), /makeFamilyAlertTopic/);
-  const made = fx.exported.makeFamilyAlertTopic();
-  assert.equal(made.created, true);
-  assert.match(made.topic, /^kos-[0-9a-f]{32}$/);
-  assert.equal(fx.exported.makeFamilyAlertTopic().topic, made.topic, 'not replaced unless asked');
-  assert.notEqual(fx.exported.makeFamilyAlertTopic(true).topic, made.topic);
-  fx.exported.sendFamilyAlertTest();
-  assert.equal(fx.pushes.length, 1);
-  assert.equal(fx.pushes[0].headers.Priority, 'default');
-});
-
-test('the notification fixture pushes a TEST through the real alert path and cleans up', () => {
-  const fx = setUp([]);
-  const noTopic = fx.exported.runFamilySafetyAlertFixture();
-  assert.equal(noTopic.ok, false, 'no topic yet');
+  const failed = failingSends(() => fx.exported.runFamilySafetyAlertFixture());
+  assert.equal(failed.ok, false, 'a failed send fails the fixture');
   assert.equal(rows(fx.ss, 'FamilyMailLog').length, 0, 'fixture row removed even on failure');
 
-  fx.props.setProperty('FAMILY_ALERT_NTFY_TOPIC', 'kos-abc123');
   const out = fx.exported.runFamilySafetyAlertFixture();
   assert.equal(out.ok, true, JSON.stringify(out));
-  assert.equal(fx.pushes.length, 1);
-  assert.equal(fx.pushes[0].headers.Title, 'KOS TEST');
-  assert.equal(fx.pushes[0].headers.Priority, 'urgent');
-  assert.equal(fx.pushes[0].body, 'Test: A family message needs you now. Open Gmail, label KOS/Family/Now.');
+  assert.equal(fx.gmail.sent.length, 1);
+  assert.match(fx.gmail.sent[0], /Subject: TEST: KOS: a family message needs you now/);
+  assert.match(fx.gmail.sent[0], /Test: A family message needs you now\. Open Gmail, label KOS\/Family\/Now\./);
   assert.equal(rows(fx.ss, 'FamilyMailLog').length, 0);
   assert.equal(fx.exported.writeFamilySignal().open, 0, 'never in the signal doc');
-
-  // A failing push fails the fixture.
-  fx.urlFetch.failWith = 500;
-  assert.equal(fx.exported.runFamilySafetyAlertFixture().ok, false);
 });
 
-test('a real safety message due alongside a fixture gets a real push', () => {
-  const safe = {
-    id: 's9', threadId: 'ts9', internalDate: now - 1 * HOUR,
-    from: 'Jordan Rivers <jrivers@student.ccpsnet.net>', subject: 'help', body: 'I want to hurt myself.',
-  };
-  const fx = setUp([safe]);
-  fx.props.setProperty('FAMILY_ALERT_NTFY_TOPIC', 'kos-abc123');
+test('a real safety message due alongside a fixture gets a real alert', () => {
+  const fx = setUp([SAFE('s9', 'ts9')]);
   fx.exported.scanFamilyMail();
   fx.exported.runFamilySafetyAlertFixture();
-  assert.equal(fx.pushes[0].headers.Title, 'KOS');
-  assert.equal(fx.pushes[0].body, '2 family messages need you now. Open Gmail, label KOS/Family/Now.');
+  assert.doesNotMatch(fx.gmail.sent[0], /TEST|Test:/);
+  assert.match(fx.gmail.sent[0], /2 family messages need you now/);
 });
 
 test('the tripwire matches whole words only', () => {
@@ -965,12 +837,9 @@ test('preflight passes once set up and the trigger is installed', () => {
   assert.equal(fx.exported.runFamilySentinelPreflight().ok, false, 'no trigger yet');
   fx.exported.installFamilySentinelTrigger();
   assert.equal(fx.exported.installFamilySentinelTrigger().installed, false);
-  const noText = fx.exported.runFamilySentinelPreflight();
-  assert.equal(noText.ok, false, 'no ntfy topic yet');
-  assert.match(noText.checks.find((c) => c.name === 'safety pushes').detail, /FAMILY_ALERT_NTFY_TOPIC not set/);
-  fx.props.setProperty('FAMILY_ALERT_NTFY_TOPIC', 'kos-abc123');
   const out = fx.exported.runFamilySentinelPreflight();
   assert.equal(out.ok, true, JSON.stringify(out.checks.filter((c) => !c.ok)));
+  assert.match(out.checks.find((c) => c.name === 'safety alerts').detail, /emailed to this account/);
 });
 
 test('the 15-minute trigger scans, harvests and writes the signal, and honours the off switch', () => {

@@ -69,7 +69,7 @@ Each has files that support it and a proof the test re-checks.
 | Google's services (Gemini through Workspace Studio, and Google Translate for home-language reports) process the AI parts | `cas-ccps/docs/FERPA_DATA_MAP.md`, `cas-ccps/scripts/85_HomeLanguage.js` |
 | No other AI vendor processes student work and there is no API key; the one link to another AI service is a counts-only attention summary that the teacher's own Claude Project reads | `meta/FLOW_DOCTRINE.md`, `cas-ccps/docs/FERPA_DATA_MAP.md` |
 | Scores are decided by the teacher; ratings are confirmed or overridden by the teacher | `cas-ccps/docs/STUDENT_DATA_ACCESS_POLICY.md`, `cas-ccps/scripts/30_SCRSuggestionEngine.js` |
-| Phone alerts sent outside the domain carry fixed wording and a count, never a student, sender, course or message detail | `cas-ccps/docs/FERPA_DATA_MAP.md`, `cas-ccps/scripts/86_MorningCheck.js` |
+| The safety alert is an email to the teacher's own address with fixed wording and a count, never a student, sender, course or message detail | `cas-ccps/docs/FERPA_DATA_MAP.md`, `cas-ccps/scripts/60d_SafetyAlert.js` |
 | Weekly parent reports are built from teacher-confirmed decisions only and sent by the teacher | `cas-ccps/scripts/36_WeeklyParentReport.js` |
 | Students see the teacher-confirmed rating, with CAS evidence shown separately | `cas-ccps/docs/STUDENT_DATA_ACCESS_POLICY.md` |
 
@@ -92,7 +92,7 @@ Each has files that support it and a proof the test re-checks.
 |---|---|---|---|
 | zero-server | fail | Apps Script and Studio run on Google's servers. | Runs inside the district's Google Workspace. |
 | 100% client-side execution | fail | Nothing in CAS runs only in the browser. | Runs inside the district's Google Workspace. |
-| zero external servers / API egress / network calls | fail | CAS calls ntfy.sh, GitHub, Google Translate and Gemini. | Every outside call is listed; alerts carry counts only. |
+| zero external servers / API egress / network calls | fail | CAS calls GitHub, Google Translate and Gemini. | Every outside call is listed; alerts carry counts only. |
 | zero PII egress | fail | Student work is processed by Google's services. | Processed only by Google services under the district's agreement. |
 | sovereign | fail | CAS runs from a teacher's account; the district has not made that claim. | Drop it until the division administers CAS. |
 | non-surveillant | fail | CAS keeps logs and reads family mail; use data-minimization wording. | Collects only what the feedback loop needs. |

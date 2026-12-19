@@ -22,12 +22,6 @@
       "why": "The watchdog's alert to the operator's Google Chat space (CAS_CHAT_WEBHOOK_URL): counts and row numbers, never a student's name or text (the file's data boundary). Chat is in Workspace."
     }
   },
-  "cas-ccps/scripts/60d_SafetyAlert.js": {
-    "FMS_NTFY_SERVER + \"/\" + encodeURIComponent(topic)": {
-      "host": "ntfy.sh",
-      "why": "The Family Mail Sentinel's safety push to the operator's phone: a count and a fixed title, no student or family detail, scrubbed by _fmsAlertScrub_. Not a model."
-    }
-  },
   "kos-personal/17_DeployVersionReport.gs": {
     "api.github.com": {
       "why": "The deploy-version report: project name, commit and time to the repo's dispatch endpoint. kos-personal holds no student data."

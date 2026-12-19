@@ -33,7 +33,7 @@ I am preparing to describe CAS to others, including a possible state pilot, and 
 ## What CAS does with student data
 
 - It runs inside the district's Google Workspace. Google's services (Gemini through Workspace Studio, and Google Translate for home-language reports) process the AI parts.
-- No other AI company processes student work, and no AI API key is configured. (Family email is triaged by Gemini inside Workspace after redaction; the disclosure explains it.) The attached processor register lists every outside party and what it receives. The one phone alert, a safety alert sent through ntfy.sh (a public notification service), carries fixed wording and a count, never a student, sender, course or message detail.
+- No other AI company processes student work, and no AI API key is configured. (Family email is triaged by Gemini inside Workspace after redaction; the disclosure explains it.) The attached processor register lists every outside party and what it receives. The safety alert is an email to the teacher's own address, inside Google, with fixed wording and a count, never a student, sender, course or message detail.
 - The other link is my own AI thinking partner, described in the separate disclosure. It runs under my district account; it reads two name-free documents from my Drive (a counts-only CAS signal and a family-mail signal with no names or message text), and its Drive, Gmail, Calendar and Sheets connections are limited by instructions, not by permissions. The disclosure states what that means plainly.
 - The code is public. Automated checks block new student data, Drive IDs and exports from entering it; older commits in its public history still hold some Drive IDs.
 

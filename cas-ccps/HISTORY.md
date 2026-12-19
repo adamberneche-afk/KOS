@@ -4105,3 +4105,20 @@ input and return tabs, even when nothing waited. Now a run with no
 warm-up at a flow's trigger status reads the status column only and ends,
 so the job can run every 5 minutes again for little trigger time; runs
 with work are unchanged.
+
+## The safety alert is email only (2026-12-19)
+
+The Family Mail Sentinel's phone push went through ntfy.sh, which limits
+by sender address; Apps Script shares Google's, so pushes were refused
+("too many requests", 429) from 12-07 on, and an ntfy.sh access token did
+not help (a free account has no tier of its own). The email beside the
+push arrived every time. The operator chose email only on 12-19 over a
+paid ntfy plan or Pushover. The push, its topic and token properties
+(`FAMILY_ALERT_NTFY_TOPIC`, `FAMILY_ALERT_NTFY_TOKEN`),
+`makeFamilyAlertTopic()`, `sendFamilyAlertTest()` and the ntfy.sh entry in
+gas-lint's outbound-host list are gone. A thread is now marked alerted
+when its email goes, so a failed send is retried every run; the preflight
+checks the account address instead of the topic; the Ledger's
+`SafetyAlertRecord` tab drops its Push column (the Sentinel rewrites the
+header), and the overnight line reads "Safety alert". Nothing CAS sends
+leaves Google now, so ntfy.sh is off the processor register.
