@@ -651,8 +651,8 @@ function buildWarmUpFlowInputs() {
   if (lastRow <= 1) return result;
 
   // Idle (most of the day): nothing waits to write, retry or fall back on; one column is read.
-  const live = [WFB_TRIGGER_STATUS[3], WFB_TRIGGER_STATUS[4], WFB_TRIGGER_STATUS[5]];
-  if (!wqSheet.getRange(2, WQ.STATUS + 1, lastRow - 1, 1).getValues().some(function (r) { return live.indexOf(String(r[0]).trim()) !== -1; })) return result;
+  const statuses = wqSheet.getRange(2, WQ.STATUS + 1, lastRow - 1, 1).getValues().map(function (r) { return String(r[0]).trim(); });
+  if (![3, 4, 5].some(function (f) { return statuses.indexOf(WFB_TRIGGER_STATUS[f]) !== -1; })) return result;
 
   const data = wqSheet.getRange(2, 1, lastRow - 1, WQ_BASE_WIDTH).getValues();
   const tabs = {
@@ -677,9 +677,8 @@ function buildWarmUpFlowInputs() {
     const queueId = String(row[WQ.QUEUE_ID] || "").trim();
     if (!queueId) continue;
 
-    // A PENDING_BRIDGE row (Flow 5's, now Flow 3's) goes to Flow 3, which writes its lead-in.
     let flow = 0;
-    if (status === WFB_TRIGGER_STATUS[3] || status === WFB_TRIGGER_STATUS[5]) flow = 3;
+    if (status === WFB_TRIGGER_STATUS[3] || status === WFB_TRIGGER_STATUS[5]) flow = 3; // 5's PENDING_BRIDGE: Flow 3 writes its lead-in
     else if (status === WFB_TRIGGER_STATUS[4]) flow = 4;
     if (!flow) continue;
     if (paused[flow]) { result.paused = (result.paused || 0) + 1; continue; } // waits for the switch (00k)
