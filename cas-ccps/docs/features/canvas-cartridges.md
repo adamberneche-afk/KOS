@@ -5,9 +5,12 @@ Moved from `cas-ccps/README.md` on 2026-11-21 (meta/AUDIT_STRUCTURE_2026-11-20.m
 
 `curriculum/canvas-cartridges/8110.imscc`, `8175.imscc` and `8177.imscc` are Common
 Cartridge 1.3 packages, one per course. Import one into its Canvas course
-with Settings → Import Course Content → Common Cartridge 1.x Package. Each
-holds a module per lesson the course has (above), in teaching order, with the
-lesson's assignment: its student prompt without the Canvas title and
+with Settings → Import Course Content → Common Cartridge 1.x Package. 8175's
+and 8177's hold a module per lesson the course has (above), in teaching order,
+with the lesson's assignment. 8110's (`UNIT_MODULE_COURSES`) holds a module per
+unit, from each lesson file's `**Unit:**` line, and in it each lesson's
+overview page (its learning objectives, worded to the student, and its
+vocabulary) and then its assignment. An assignment is its student prompt without the Canvas title and
 "Submission" lines, and directions to work in the student's CAS document for
 the lesson, a link to the student's assignment dashboard to Submit for
 Feedback, and directions to paste the turn-in code (Text Entry, 100

@@ -76,7 +76,8 @@ const { textOf, loadDecks, findCard } = require('./lesson-cards.js');
 const rubrics = require('./build-unit-rubrics.js');
 
 const ROOT = path.join(__dirname, '..', '..');
-const OUT_DIR = path.join(ROOT, 'cas-ccps', 'curriculum', 'canvas-cartridges');
+const CURRICULUM = path.join(ROOT, 'cas-ccps', 'curriculum');
+const OUT_DIR = path.join(CURRICULUM, 'canvas-cartridges');
 const TURN_IN_OUT_DIR = path.join(OUT_DIR, 'turn-in');
 // The weekly cartridge's data (2026-11-19): every lesson's assignment, both
 // ways (Website URL, and the turn-in text entry), for 79_CanvasWeeklyCartridge.js
@@ -376,15 +377,52 @@ function buildCourse(code, decks, data, dashboardUrl) {
   return { name: code + '.imscc', entries: [['imsmanifest.xml', manifestXml(code, courseTitle, modules, resources)], ...files], modules };
 }
 
+// The courses whose cartridge has one module per unit (each lesson file's
+// "**Unit:**" line, in teaching order), each lesson a page and then its
+// assignment. The others keep one module per lesson: their units are not
+// real units, and their courses were imported that way.
+const UNIT_MODULE_COURSES = ['8110'];
+
+/** The lesson file's "**Unit:**" line, or '' when it has none. */
+function lessonUnit(source) {
+  const text = fs.readFileSync(path.join(CURRICULUM, source), 'utf8');
+  const m = /^\*\*Unit:\*\*\s*(.+?)\s*$/m.exec(text);
+  return m ? m[1] : '';
+}
+
+/**
+ * A lesson's student page: its learning objectives and its vocabulary. The
+ * background, key terms and videos are in the assignment, the next item, so
+ * the page doesn't repeat them; the teacher's plan is not for students.
+ */
+function lessonPageHtml(a) {
+  const text = fs.readFileSync(path.join(CURRICULUM, a.source), 'utf8');
+  const lines = text.split('\n');
+  const at = lines.findIndex((l) => /^#+.*Learning Objectives/i.test(l));
+  const goals = [];
+  for (let i = at + 1; at !== -1 && i < lines.length && !/^#/.test(lines[i]); i++) {
+    const m = /^\s*(?:\d+\.|-)\s+(.+)$/.exec(lines[i]);
+    // Written for the teacher ("students will be able to"); the page speaks to the student.
+    if (m) goals.push(m[1].replace(/\*\*/g, '').replace(/\btheir own\b/g, 'your own').replace(/\bfit them\b/g, 'fit you').trim());
+  }
+  const vocab = String(a.vocabulary || '').split(',').map((w) => w.trim()).filter(Boolean);
+  return [
+    ...(goals.length ? ['<h3>In this lesson you will</h3>', '<ol>\n' + goals.map((g) => '<li>' + inline(g) + '</li>').join('\n') + '\n</ol>'] : []),
+    ...(vocab.length ? ['<h3>Vocabulary</h3>', '<p>' + vocab.map(esc).join(', ') + '</p>'] : []),
+    '<p>The assignment for this lesson is the next item in this module.</p>',
+  ].join('\n');
+}
+
 /**
  * [[path, content], ...] for one course's cartridge from the teacher's own
- * lessons (build-lesson-assignments.js), in teaching order: one module per
- * lesson, holding its assignment. The lesson docs' teacher sections (bell
- * ringer, hook, grading tip) are not student pages, so there is no lesson
- * page; dates live in the LessonSchedule tab, so none are printed.
+ * lessons (build-lesson-assignments.js), in teaching order. A course in
+ * UNIT_MODULE_COURSES gets one module per unit, each lesson a page and its
+ * assignment; any other, one module per lesson holding its assignment. Dates
+ * live in the LessonSchedule tab, so none are printed.
  */
 function buildLessonCourse(code, lessons, dashboardUrl, turnIn) {
   const courseTitle = code + ' ' + rubrics.COURSES[code];
+  const byUnit = UNIT_MODULE_COURSES.includes(code);
   const files = [];
   const resources = [];
   const modules = [];
@@ -397,8 +435,22 @@ function buildLessonCourse(code, lessons, dashboardUrl, turnIn) {
       ? assignmentXml(asgId, a.unitName, a.promptText, null, dashboardUrl, parts, { turnIn: true })
       : assignmentXml(asgId, a.unitName, a.promptText, null, dashboardUrl, parts)]);
     resources.push({ id: asgId, type: 'assignment_xmlv1p0', href: asgHref });
-    modules.push({ id: ident(code, 'lesson-module', key), title: a.unitName,
-      items: [{ id: ident(code, 'lesson-item', key), ref: asgId, title: a.unitName }] });
+    const asgItem = { id: ident(code, 'lesson-item', key), ref: asgId, title: a.unitName };
+    if (!byUnit) {
+      modules.push({ id: ident(code, 'lesson-module', key), title: a.unitName, items: [asgItem] });
+      return;
+    }
+    const unit = lessonUnit(a.source);
+    if (!unit) throw new Error(a.source + ': no **Unit:** line, which ' + code + "'s unit modules need");
+    const last = modules[modules.length - 1];
+    const mod = last && last.title === unit ? last
+      : modules[modules.push({ id: ident(code, 'unit-module', modules.length + 1), title: unit, items: [] }) - 1];
+    const pageTitle = a.unitName + ': overview';
+    const pageId = ident(code, 'lesson-page', key);
+    const pageHref = 'wiki_content/' + key + '-overview.html';
+    files.push([pageHref, page(pageTitle, lessonPageHtml(a))]);
+    resources.push({ id: pageId, type: 'webcontent', href: pageHref });
+    mod.items.push({ id: ident(code, 'lesson-page-item', key), ref: pageId, title: pageTitle }, asgItem);
   });
   return { name: code + '.imscc', entries: [['imsmanifest.xml', manifestXml(code, courseTitle, modules, resources)], ...files], modules };
 }
@@ -610,5 +662,5 @@ function mainTurnIn(spec, print, check) {
 }
 
 if (require.main === module) main();
-module.exports = { build, gasData, checkedWebAppUrl, mainInstall, GAS_DATA_PATH, buildCourse, buildLessonCourse, filterForCourse, blocksHtml, studentDashboardUrl, assignmentXml,
+module.exports = { build, gasData, UNIT_MODULE_COURSES, checkedWebAppUrl, mainInstall, GAS_DATA_PATH, buildCourse, buildLessonCourse, filterForCourse, blocksHtml, studentDashboardUrl, assignmentXml,
   parseTurnIn, turnInAssignments, turnInSteps, TURN_IN_INSTRUCTION };
