@@ -701,6 +701,7 @@ function makeFakeBlob(text, contentType, name) {
   let n = name === undefined ? null : name;
   return {
     getDataAsString: () => String(text),
+    getBytes: () => Array.from(Buffer.from(String(text), 'utf8'), (b) => (b > 127 ? b - 256 : b)),
     getName: () => n,
     setName(v) { n = v; return this; },
     getContentType: () => contentType || null,
@@ -1738,6 +1739,17 @@ function loadGasFiles(absPaths, exposeNames, extraGlobals = {}) {
       // needed by cas-ccps 67_AgendaDeck.js (the emblem's PNG, 00j).
       base64Decode(data) {
         return Array.from(Buffer.from(String(data), 'base64'), b => (b > 127 ? b - 256 : b));
+      },
+      // Real Apps Script API: standard base64 of a byte array or a string.
+      // First needed by cas-ccps 07c_DashboardPack.js (the packed roster).
+      base64Encode(data) {
+        return (typeof data === 'string' ? Buffer.from(data, 'utf8') : Buffer.from(Array.from(data, (b) => (b < 0 ? b + 256 : b)))).toString('base64');
+      },
+      // Real Apps Script API: Utilities.gzip(blob), a blob of the gzipped bytes.
+      // First needed by cas-ccps 07c_DashboardPack.js.
+      gzip(blob) {
+        const buf = require('zlib').gzipSync(Buffer.from(blob.getBytes().map((b) => (b < 0 ? b + 256 : b))));
+        return { getBytes: () => Array.from(buf, (b) => (b > 127 ? b - 256 : b)), getContentType: () => 'application/x-gzip', getName: () => null };
       },
       newBlob(bytes, contentType, name) {
         if (typeof bytes === 'string') return makeFakeBlob(bytes, contentType, name);

@@ -206,6 +206,18 @@
       "done": null
     },
     {
+      "id": "dashboard-load-times",
+      "title": "Read the dashboards' load times after the push",
+      "project": "Teacher Dashboard",
+      "file": null,
+      "function": null,
+      "due": "2026-12-22",
+      "after": "push-watchdog-fix",
+      "kind": "manual",
+      "note": "Open the Teacher Dashboard twice and note how long each takes to show the roster. In its Apps Script project, Executions: the getDashboardDataPacked runs' \"[S07] page data\" lines (ms to build and pack, rows, sizes). In the Student Dashboard's project, a few \"[S13] page data\" lines. Paste the numbers to Claude Code (times and counts only): they pick the next step.",
+      "done": null
+    },
+    {
       "id": "safety-alert-fixture",
       "title": "Test the safety alert: a TEST email",
       "project": "Family Mail Sentinel",

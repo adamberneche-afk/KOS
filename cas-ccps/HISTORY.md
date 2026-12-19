@@ -4221,3 +4221,22 @@ The bell schedule marks a block with the periods meeting in it ("· P1"),
 each once, without the course codes it carried on the two-course slide
 ("· 8175 P1, 8177 P1"): the operator's call, period and times being what
 the class reads it for.
+
+## The Teacher Dashboard's roster is sent packed (2026-12-19)
+
+From the operator's class notes: "speed up loading dashboards". Measured
+first, in the test sandbox and a browser (no live numbers yet): the
+Teacher Dashboard opens with five server calls in parallel and builds no
+data into the page; `getDashboardData` reads each tab once. Its answer is
+one object per student per lesson, every one repeating the student's
+name, account, course and doc link, so it grows with each lesson rolled
+out: 2.7 MB for 150 students on 30 lessons, carried by google.script.run,
+which is slow with large objects. `getDashboardDataPacked` (07c) sends the
+same answer as gzipped JSON in base64 (the made-up roster: 35 KB), and the
+page's reader opens it back into that object, so nothing past `loadData`
+changes. A browser without DecompressionStream, or a copy that won't open,
+asks `getDashboardData` as before. Each load logs "[S07] page data: …"
+(time to build and pack, rows, sizes; counts only) in the project's
+Executions, beside the Student Dashboard's "[S13] page data", so the next
+step can be chosen from real numbers.
+
