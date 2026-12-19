@@ -650,6 +650,10 @@ function buildWarmUpFlowInputs() {
   const lastRow = wqSheet.getLastRow();
   if (lastRow <= 1) return result;
 
+  // Idle (most of the day): nothing waits to write, retry or fall back on; one column is read.
+  const live = [WFB_TRIGGER_STATUS[3], WFB_TRIGGER_STATUS[4], WFB_TRIGGER_STATUS[5]];
+  if (!wqSheet.getRange(2, WQ.STATUS + 1, lastRow - 1, 1).getValues().some(function (r) { return live.indexOf(String(r[0]).trim()) !== -1; })) return result;
+
   const data = wqSheet.getRange(2, 1, lastRow - 1, WQ_BASE_WIDTH).getValues();
   const tabs = {
     3: wfbTab_(ctx.ss, WFB_INPUT_TABS[3], WFB_FLOW3_HEADERS),
@@ -673,9 +677,7 @@ function buildWarmUpFlowInputs() {
     const queueId = String(row[WQ.QUEUE_ID] || "").trim();
     if (!queueId) continue;
 
-    // Flow 5 is retired (2026-11-01, merged into Flow 3): no Flow5Input row
-    // is written. A row 24 queued at PENDING_BRIDGE before then goes to
-    // Flow 3 like any PENDING row, and Flow 3 writes its lead-in.
+    // A PENDING_BRIDGE row (Flow 5's, now Flow 3's) goes to Flow 3, which writes its lead-in.
     let flow = 0;
     if (status === WFB_TRIGGER_STATUS[3] || status === WFB_TRIGGER_STATUS[5]) flow = 3;
     else if (status === WFB_TRIGGER_STATUS[4]) flow = 4;
@@ -2455,8 +2457,7 @@ function removeWarmUpFlowFixtures() {
   if (returns && returns.getLastRow() > 1) {
     const data = returns.getRange(2, 1, returns.getLastRow() - 1, WFB_RETURN_HEADERS.length).getValues();
     for (let i = data.length - 1; i >= 0; i--) {
-      // Trimmed (2026-11-09): checkFlowBinding() found the 11-01 canary's
-      // row by its trimmed QueueID while this skipped it.
+      // Trimmed, as checkFlowBinding() finds it.
       if (String(data[i][WFB_RET.QUEUE_ID] || "").trim().indexOf(WFB_CANARY_PREFIX) !== 0) continue;
       returns.deleteRow(i + 2);
       removed.returns++;
