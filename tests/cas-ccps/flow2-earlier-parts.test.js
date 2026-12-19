@@ -16,7 +16,7 @@ const MARKER = '── YOUR RESPONSE BEGINS HERE ──';
 function load() {
   return loadGasFiles(['00_SharedConfig.js', '00f_SystemTextScreen.js', '00c_CentralLedgerShared.js', '00d_TeacherDashboardShared.js', '00e_StudentDashboardShared.js', '03_QueueBridge.js', '15b_StudioFlowPrompts_Flow2_Revised.js',
     '37b_Flow2Evidence.js', '32_CompetencyRubricImporter.js', '37_FlowInputBuilder.js', '39e_ConsistencyProbe.js', '39g_HeldFeedback.js', '40_FlowPrompts.js', '54_StudentAssignments.js',
-    '55b_LessonAssignmentData.js', '68_LessonParts.js'].map(S),
+    '55b_LessonAssignmentData.js', '55c_Lessons.js', '68_LessonParts.js'].map(S),
   ['_fiEarlierPartsText_', '_fiBuildPromptText_', 'findSystemText_', 'LEDGER', 'FI_EARLIER_PART_MAX', '_fiScrubEarlierParts_', 'FI']);
 }
 

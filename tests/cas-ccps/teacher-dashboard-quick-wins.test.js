@@ -58,7 +58,7 @@ test('the turn-in notices name no setting key (teacher-visible strings only)', (
 
 test('"Today\'s lesson" comes from LessonSchedule, per course', () => {
   const { exported: x, sandbox } = loadGasFiles(
-    [path.join(CC, '00_SharedConfig.js'), path.join(CC, '55b_LessonAssignmentData.js'), path.join(CC, '23_StudentProfileManager.js')],
+    [path.join(CC, '00_SharedConfig.js'), path.join(CC, '55b_LessonAssignmentData.js'), path.join(CC, '55c_Lessons.js'), path.join(CC, '23_StudentProfileManager.js')],
     ['_spmScheduledLessonsLabel_', 'LESSON_ASSIGNMENTS']);
   const keys = Object.keys(x.LESSON_ASSIGNMENTS);
   const ss = sandbox.SpreadsheetApp.create('Ledger');

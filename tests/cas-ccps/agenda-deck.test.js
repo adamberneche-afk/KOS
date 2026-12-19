@@ -67,7 +67,7 @@ function fakeSlides(sandbox) {
 
 function load() {
   const env = loadGasFiles([S('00_SharedConfig.js'), S('00c_CentralLedgerShared.js'), S('00d_TeacherDashboardShared.js'), S('00e_StudentDashboardShared.js'), S('22_LessonContextHandler.js'), S('26_CompetencyAlignmentLog.js'),
-    S('23_StudentProfileManager.js'), S('27_LessonFrameGenerator.js'), S('32_CompetencyRubricImporter.js'), S('55b_LessonAssignmentData.js'), S('00g_HeaderMap.js'), S('66_LessonDoc.js'), S('00j_CasEmblemData.js'), S('67_AgendaDeck.js'), S('68_LessonParts.js')],
+    S('23_StudentProfileManager.js'), S('27_LessonFrameGenerator.js'), S('32_CompetencyRubricImporter.js'), S('55b_LessonAssignmentData.js'), S('55c_Lessons.js'), S('00g_HeaderMap.js'), S('66_LessonDoc.js'), S('00j_CasEmblemData.js'), S('67_AgendaDeck.js'), S('68_LessonParts.js')],
   ['makeOrRefreshLessonDoc_', 'makeAgendaDeck_', 'nextAgendaDay_', 'agendaSlideSpec_', 'agendaMissingDay_', 'getConfig_', '_agAnnouncements_',
     '_agClip_', '_agGoalCore_', '_agLines_', '_agBellLines_', 'AG_MIN_PT', 'AG_BELL_PT', 'AG_INSET', 'AG_LINE'],
   { Session: { getScriptTimeZone: () => 'America/New_York', getActiveUser: () => ({ getEmail: () => TEACHER }) } });

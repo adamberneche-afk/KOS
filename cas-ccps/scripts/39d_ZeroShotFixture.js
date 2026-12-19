@@ -40,21 +40,21 @@ const ZS = { KEY: 0, COURSE: 1, CHECKED_AT: 2, M1: 3, STAMP: 7, FIRST_MET: 8, AL
 
 // The lessons with a cold answer, in a fixed order: n in Z<n> is the index + 1.
 function zeroShotKeys_() {
-  if (typeof ZERO_SHOT_ANSWERS !== "object" || typeof LESSON_ASSIGNMENTS !== "object") return [];
-  return Object.keys(ZERO_SHOT_ANSWERS).filter(function (k) { return !!LESSON_ASSIGNMENTS[k]; }).sort();
+  if (typeof ZERO_SHOT_ANSWERS !== "object" || !lessonAll_()) return [];
+  return Object.keys(ZERO_SHOT_ANSWERS).filter(function (k) { return !!lessonGet_(k); }).sort();
 }
 
 // The work-file type of a lesson's first part that isn't a doc ("form",
 // "slides", "sheet"), or "": a pasted answer can't make that file, so the
 // lesson's whole-lesson result is read with it in mind.
 function zeroShotFilePart_(key) {
-  const parts = (typeof LESSON_PARTS === "object" && LESSON_PARTS[key]) || [];
+  const parts = lessonParts_(key) || [];
   const p = parts.filter(function (q) { return q && q.workFileNow && q.workFileNow !== "doc"; })[0];
   return p ? String(p.workFileNow) : "";
 }
 
 function _zsSpec_(key, n) {
-  const a = LESSON_ASSIGNMENTS[key];
+  const a = lessonGet_(key);
   return {
     ref: "FIXTURE-" + (ZS_REF_BASE + n), configSuffix: ZS_CONFIG_PREFIX + n,
     docTitle: "[FIXTURE] Zero-shot: " + a.unitName,
@@ -155,7 +155,7 @@ function checkZeroShotFixture() {
     const n = _zsN_(r[FI.CONFIG_ID]);
     if (!n) return;
     const key = keys[n - 1];
-    if (!key || String(r[FI.UNIT_NAME]).trim() !== String(LESSON_ASSIGNMENTS[key].unitName).trim()) {
+    if (!key || String(r[FI.UNIT_NAME]).trim() !== String(lessonGet_(key).unitName).trim()) {
       Logger.log("[ZeroShot] Row for Z" + n + " doesn't match its lesson (the answers changed since it was sent); skipped. " +
         "removeFlow2Fixture() clears it.");
       return;
@@ -185,7 +185,7 @@ function zeroShotResultRow_(key, output, when) {
   const ms = ["1", "2", "3", "4"].map(function (k) { return o[k] || ""; });
   const firstMet = ms[0] === "MET";
   const allMet = ms.every(function (v) { return v === "MET"; });
-  return [key, String(LESSON_ASSIGNMENTS[key].code || key.split("-")[0]), when].concat(ms)
+  return [key, String(lessonGet_(key).code || key.split("-")[0]), when].concat(ms)
     .concat([stamp, firstMet ? "YES" : "NO", allMet ? "YES" : "NO", zeroShotFilePart_(key)]);
 }
 

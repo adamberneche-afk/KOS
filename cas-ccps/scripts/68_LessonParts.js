@@ -62,7 +62,7 @@ function partHeldSchoolDays_(failedAtMs, now) {
 
 // The lesson's parts, or null when it has none: [{ key, configId, n, a }].
 function lessonPartsOf_(lessonKey) {
-  const parts = typeof LESSON_PARTS !== "undefined" ? LESSON_PARTS[lessonKey] : null;
+  const parts = lessonParts_(lessonKey);
   if (!parts || !parts.length) return null;
   return parts.map(function (a) { return { key: a.key, configId: casConfigId_(a.key), n: a.part, a: a }; });
 }
@@ -71,9 +71,9 @@ function lessonPartsOf_(lessonKey) {
 // n, count, part, next } (next is the following part or null), or null for
 // anything else. lessonConfigId is the whole lesson's (LessonSchedule's).
 function partOfConfigId_(configId) {
-  if (typeof LESSON_PARTS === "undefined") return null;
+  if (!lessonPartsAll_()) return null;
   const id = String(configId || "").trim().toUpperCase();
-  const lessons = Object.keys(LESSON_PARTS);
+  const lessons = Object.keys(lessonPartsAll_());
   for (let i = 0; i < lessons.length; i++) {
     const parts = lessonPartsOf_(lessons[i]);
     for (let j = 0; j < parts.length; j++) {

@@ -28,7 +28,7 @@ function golden(name, actual) {
 
 test('the pacing guide: what each unit resolves to for each course, and its warm-up anchor', () => {
   const { exported, sandbox } = loadGasFiles([S('00_SharedConfig.js'), S('00c_CentralLedgerShared.js'), S('00d_TeacherDashboardShared.js'),
-    S('00e_StudentDashboardShared.js'), S('22_LessonContextHandler.js'), S('31_PacingGuideManager.js'), S('55b_LessonAssignmentData.js'), S('55_LessonSchedule.js')], ['resolveUnitForCourseDate_', 'getWarmUpAnchor_', 'PG_HEADERS', 'schoolCourseOf_']);
+    S('00e_StudentDashboardShared.js'), S('22_LessonContextHandler.js'), S('31_PacingGuideManager.js'), S('55b_LessonAssignmentData.js'), S('55c_Lessons.js'), S('55_LessonSchedule.js')], ['resolveUnitForCourseDate_', 'getWarmUpAnchor_', 'PG_HEADERS', 'schoolCourseOf_']);
   const ss = sandbox.SpreadsheetApp.create('Central Ledger');
   const props = sandbox.PropertiesService.getScriptProperties();
   props.setProperty('ADMIN_SS_ID', ss.getId());

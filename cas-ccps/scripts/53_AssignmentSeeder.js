@@ -174,7 +174,7 @@ function refreshAssignments() {
 /** ConfigID -> repo assignment, for every lesson and unit the repo has. */
 function _asByConfigId_() {
   const out = {};
-  const lessons = typeof LESSON_ASSIGNMENTS !== "undefined" ? LESSON_ASSIGNMENTS : {};
+  const lessons = lessonAll_() || {};
   Object.keys(lessons).forEach(k => { out[lessonConfigId_(k)] = lessons[k]; });
   Object.keys(UNIT_ASSIGNMENTS).forEach(k => {
     const a = UNIT_ASSIGNMENTS[k];
@@ -267,7 +267,7 @@ function _asAssignment_(id, code) {
   // A lesson's part ("8177-…-P2", 68) seeds like a lesson of its own.
   const part = partOfConfigId_(casConfigId_(id));
   if (part) return part.part.a.code === code ? { a: part.part.a, configId: part.part.configId } : "OTHER_COURSE";
-  const lessons = typeof LESSON_ASSIGNMENTS !== "undefined" ? LESSON_ASSIGNMENTS : {};
+  const lessons = lessonAll_() || {};
   if (lessons[id]) {
     return lessons[id].code === code ? { a: lessons[id], configId: lessonConfigId_(id) } : "OTHER_COURSE";
   }
@@ -283,7 +283,7 @@ function _asAssignment_(id, code) {
 function _asUnits_(opts) {
   // A course with no lessons and no unit rubrics (8110 until its lessons are written) has nothing to seed.
   const seedable = function (code) {
-    return ((typeof LESSON_ORDER !== "undefined" && LESSON_ORDER[code]) || []).length > 0 ||
+    return lessonOrder_(code).length > 0 ||
       Object.keys(UNIT_ASSIGNMENTS).some(function (k) { return k.slice(-code.length - 1) === "_" + code; });
   };
   const prop = opts.units ||
@@ -361,7 +361,7 @@ function videoLinkRefresh_(opts) {
   const apply = !!(opts && opts.apply === true);
   const cfg = getConfig_();
   const ss = SpreadsheetApp.openById(cfg.ledgerSsId);
-  const lessons = typeof LESSON_ASSIGNMENTS !== "undefined" ? LESSON_ASSIGNMENTS : {};
+  const lessons = lessonAll_() || {};
   const byConfig = {};
   Object.keys(lessons).forEach(k => {
     if ((lessons[k].videos || []).length) byConfig[lessonConfigId_(k)] = { key: k, videos: lessons[k].videos };

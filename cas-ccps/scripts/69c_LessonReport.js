@@ -51,19 +51,19 @@ const LR_HEADERS = ["Course", "LessonKey", "Lesson", "FirstCheck", "LastCheck", 
 
 // "CAS-8175-L24-P2" -> { key: "8175-L24", part: 2 }, or null.
 function lrLessonOf_(assignmentId) {
-  if (typeof LESSON_ASSIGNMENTS !== "object") return null;
+  if (!lessonAll_()) return null;
   const id = parseCasId_(assignmentId);
   if (!id) return null;
   const want = id.lessonKey.toLowerCase();
-  const key = Object.keys(LESSON_ASSIGNMENTS).filter(function (k) { return k.toLowerCase() === want; })[0];
+  const key = Object.keys(lessonAll_()).filter(function (k) { return k.toLowerCase() === want; })[0];
   return key ? { key: key, part: id.part } : null;
 }
 
 // The first goal's competency for a lesson or one of its parts.
 function lrFirstGoal_(key, part) {
-  let a = LESSON_ASSIGNMENTS[key];
-  if (part && typeof LESSON_PARTS === "object" && LESSON_PARTS[key]) {
-    a = LESSON_PARTS[key].filter(function (p) { return Number(p.part) === part; })[0] || a;
+  let a = lessonGet_(key);
+  if (part && lessonParts_(key)) {
+    a = lessonParts_(key).filter(function (p) { return Number(p.part) === part; })[0] || a;
   }
   return a && a.milestoneCompetencyIds ? String(a.milestoneCompetencyIds[0] || "").trim() : "";
 }
@@ -174,7 +174,7 @@ function lessonReportRows_(inp) {
     });
     const flags = ["A", "B", "C"].filter(function (k) { return heldIn[k].length >= LR_MIN_SECTIONS; });
     const zs = inp.zeroShot[key];
-    const a = LESSON_ASSIGNMENTS[key];
+    const a = lessonGet_(key);
     return {
       key: key, course: String(a.code || key.split("-")[0]), name: a.unitName,
       first: isFinite(l.first) ? new Date(l.first) : "", last: isFinite(l.last) ? new Date(l.last) : "",

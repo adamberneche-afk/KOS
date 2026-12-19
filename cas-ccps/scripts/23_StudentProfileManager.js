@@ -876,7 +876,7 @@ function _spmScheduledLessonsLabel_(ss, todayStr) {
   return Object.keys(rows).sort().map(function (code) {
     let at = null;
     rows[code].forEach(function (r) { if (r.start <= todayStr) at = r; });
-    const a = at && LESSON_ASSIGNMENTS[at.key];
+    const a = at && lessonGet_(at.key);
     return a ? code + ": " + a.unitName : "";
   }).filter(String).join(" · ");
 }

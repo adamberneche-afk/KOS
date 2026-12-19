@@ -231,12 +231,12 @@ function turnInSwitchParse_(raw) {
 // { "CAS-8175-L05": true, "CAS-8175-L05-P2": true, … } from 55b, or null in
 // a project without it (the Student Dashboard).
 function _turnInKnownLessons_() {
-  if (typeof LESSON_ASSIGNMENTS === "undefined") return null;
+  if (!lessonAll_()) return null;
   const out = {};
-  Object.keys(LESSON_ASSIGNMENTS).forEach(function (k) { out[casConfigId_(k)] = true; });
-  if (typeof LESSON_PARTS !== "undefined") {
-    Object.keys(LESSON_PARTS).forEach(function (k) {
-      (LESSON_PARTS[k] || []).forEach(function (p) { out[casConfigId_(p.key)] = true; });
+  Object.keys(lessonAll_()).forEach(function (k) { out[casConfigId_(k)] = true; });
+  if (lessonPartsAll_()) {
+    Object.keys(lessonPartsAll_()).forEach(function (k) {
+      (lessonParts_(k) || []).forEach(function (p) { out[casConfigId_(p.key)] = true; });
     });
   }
   return out;
@@ -643,10 +643,10 @@ function turnInLessonOf_(assignmentId) {
 // lesson itself or the one a part belongs to; 0 when it isn't there or the
 // project has no 55b.
 function _turnInLessonPosition_(id) {
-  if (typeof LESSON_ORDER === "undefined") return 0;
+  if (!lessonOrderAll_()) return 0;
   const m = /^CAS-(\d{4})-(.+)$/.exec(id);
   if (!m) return 0;
-  const order = (LESSON_ORDER[m[1]] || []).map(function (k) { return String(k).toUpperCase(); });
+  const order = lessonOrder_(m[1]).map(function (k) { return String(k).toUpperCase(); });
   const at = function (key) { return order.indexOf(key) + 1; };
   return at(m[1] + "-" + m[2]) || at(m[1] + "-" + m[2].replace(/-P\d+$/, ""));
 }

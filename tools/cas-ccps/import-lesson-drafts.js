@@ -49,6 +49,7 @@ const LESSONS = path.join(ROOT, 'cas-ccps', 'curriculum', 'lessons');
 const TIERS_FILE = path.join(LESSONS, 'COMPETENCY_TIERS.json');
 const DATA_55B = path.join(ROOT, 'cas-ccps', 'scripts', '55b_LessonAssignmentData.js');
 const DRAFTS_GS = path.join(ROOT, 'cas-ccps', 'scripts', '65_LessonDrafts.js');
+const LESSONS_GS = path.join(ROOT, 'cas-ccps', 'scripts', '55c_Lessons.js');
 const RUBRICS = path.join(ROOT, 'cas-ccps', 'data', 'CompetencyRubrics.json');
 // A course's row in the course table; its format picks the lesson file shapes below.
 const courseRow = (code) => require('./sync-course-table.js').courses().find((c) => c.code === String(code)) || {};
@@ -84,6 +85,7 @@ function context() {
   const ctx = { console };
   vm.createContext(ctx);
   vm.runInContext(fs.readFileSync(DATA_55B, 'utf8') + '\n;this.LESSON_ASSIGNMENTS = LESSON_ASSIGNMENTS;', ctx);
+  vm.runInContext(fs.readFileSync(LESSONS_GS, 'utf8'), ctx);
   vm.runInContext(fs.readFileSync(DRAFTS_GS, 'utf8') +
     '\n;this._ldCheck_ = _ldCheck_; this._ldCheckNew_ = _ldCheckNew_; this._ldLesson_ = _ldLesson_;' +
     ' this._ldCleanFields_ = _ldCleanFields_;', ctx);

@@ -71,7 +71,7 @@ function writeCoveredSoFar_(opts) {
   const today = localYmd_(o.today || new Date());
   const props = PropertiesService.getScriptProperties();
   // A course whose lessons aren't written yet (8110, D20) gets no doc.
-  const hasLessons = function (code) { return typeof LESSON_ORDER === "undefined" || (LESSON_ORDER[code] || []).length > 0; };
+  const hasLessons = function (code) { return !lessonOrderAll_() || lessonOrder_(code).length > 0; };
   return schoolCourseCodes_().filter(hasLessons).map(function (code) {
     const out = { course: code, taught: 0, written: false, created: false, error: "" };
     try {
@@ -100,11 +100,11 @@ function writeCoveredSoFar_(opts) {
  * lines: [{ text, heading?, item? }] }. heading: 1 or 2; item: a bullet.
  */
 function coveredSoFarContent_(code, today) {
-  const order = (typeof LESSON_ORDER !== "undefined" && LESSON_ORDER[code]) || [];
+  const order = lessonOrder_(code);
   const rows = _lsRows_()[code] || [];
   const taught = rows.filter(function (r) { return r.start <= today; });
   const later = rows.filter(function (r) { return r.start > today; });
-  const first = LESSON_ASSIGNMENTS[order[0]] || (taught[0] && LESSON_ASSIGNMENTS[taught[0].key]);
+  const first = lessonGet_(order[0]) || (taught[0] && lessonGet_(taught[0].key));
   const courseName = first && first.courseName ? first.courseName : code;
   const title = COVERED_TITLE_PREFIX + courseName;
   const lines = [{ text: title }];
@@ -132,7 +132,7 @@ function coveredSoFarContent_(code, today) {
 
   if (taught.length) add("Lessons taught", { heading: 1 });
   taught.forEach(function (r, i) {
-    const a = LESSON_ASSIGNMENTS[r.key];
+    const a = lessonGet_(r.key);
     const now = i === taught.length - 1;
     add(r.start + " · " + _covLessonName_(order, r.key) + (now ? " (being taught now)" : ""), { heading: 2 });
     _covLessonLines_(a).forEach(function (l) { lines.push(l); });
@@ -151,7 +151,7 @@ function coveredSoFarContent_(code, today) {
 
 // "Lesson 6: L06 SKILL DEVELOPMENT PLAN": its number in teaching order.
 function _covLessonName_(order, key) {
-  const a = LESSON_ASSIGNMENTS[key];
+  const a = lessonGet_(key);
   const n = order.indexOf(key);
   return (n === -1 ? "" : "Lesson " + (n + 1) + ": ") + (a ? a.unitName : key);
 }
@@ -180,7 +180,7 @@ function _covLessonLines_(a) {
   if (also.length) text("Also touches competencies: " + also.join(", "));
   const vocab = String(a.vocabulary || "").trim();
   if (vocab) text("Key concepts: " + vocab);
-  const parts = typeof LESSON_PARTS !== "undefined" && LESSON_PARTS[a.key] ? LESSON_PARTS[a.key] : [];
+  const parts = lessonParts_(a.key) || [];
   if (parts.length) {
     text("Parts: " + parts.map(function (p) {
       const name = String(p.unitName || "");

@@ -4,7 +4,7 @@ Proposed 2026-12-19, from the operator's answers that day. It is the plan for
 packaging steps 4 and 5 (`PLAN_2026-11.md`, "Packaging CAS for more
 teachers") and replaces the repo-only path in
 [`cas-ccps/docs/ADD_A_COURSE.md`](../cas-ccps/docs/ADD_A_COURSE.md) for any
-teacher but the operator. Nothing here is built yet; each phase is its own PR.
+teacher but the operator. Each phase is its own PR; phase 1 is built.
 
 ## What the operator decided (2026-12-19)
 
@@ -93,9 +93,9 @@ tab, where they can adapt it.
 
 ## Phases (one PR each, in order)
 
-1. **One lesson accessor.** Route the 14 readers of `LESSON_ASSIGNMENTS`, and
-   13's `DASH_LESSON_INFO`, through one function. Proven mechanical: the same
-   test count, and byte-identical output for every lesson.
+1. **One lesson accessor.** **Built 2026-12-19 (#805):** `55c_Lessons.js`; 18 files
+   read lessons only through it (`lesson-accessor.test.js` fails any other read),
+   and it returns the generated data itself for every lesson, course and part.
 2. **The `Lessons` tab overlay.** The accessor merges the tab over 55b.
    The Student Dashboard reads the same overlay (its card text built from the
    record). The data axioms (92) check the tab's records.

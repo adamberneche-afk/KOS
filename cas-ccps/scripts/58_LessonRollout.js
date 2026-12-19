@@ -497,7 +497,7 @@ function _lrCheckExports_(cfg, now, log, plan, modes) {
       const mode = (modes && modes[course]) || "SHADOW";
       plan[course].lessons.forEach(function (l) {
         const lesson = lessonConfigId_(l.key);
-        const a = LESSON_ASSIGNMENTS[l.key];
+        const a = lessonGet_(l.key);
         const name = a ? a.unitName : l.key;
         const when = l.start <= localYmd_(now) ? "is open now" :
           "opens " + Utilities.formatDate(new Date(l.start + "T12:00:00"), Session.getScriptTimeZone(), "EEE MMM d");

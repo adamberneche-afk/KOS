@@ -48,7 +48,7 @@ test('a new doc makes an address in the task a link (the URL only, not its ")")'
 // 55b sets it inside the sandbox instead.
 function loadRefresh(videos) {
   const files = ['00_SharedConfig.js', '00c_CentralLedgerShared.js', '00d_TeacherDashboardShared.js', '00e_StudentDashboardShared.js', '63_DocHeader.js', '02_Form1_IntakeAndWorkspaceGenerator.js', '53b_UnitAssignmentData.js',
-    '53_AssignmentSeeder.js', '54_StudentAssignments.js', '55_LessonSchedule.js', '55b_LessonAssignmentData.js'].map(S);
+    '53_AssignmentSeeder.js', '54_StudentAssignments.js', '55_LessonSchedule.js', '55b_LessonAssignmentData.js', '55c_Lessons.js'].map(S);
   if (videos) {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'video-links-'));
     const f = path.join(dir, 'set-videos.js');

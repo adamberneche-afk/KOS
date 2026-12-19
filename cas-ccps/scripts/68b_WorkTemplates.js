@@ -36,8 +36,8 @@ const WT_TYPES = {
 // a template for, in PARTS.json order.
 function workTemplateParts_() {
   const out = [];
-  Object.keys(LESSON_PARTS).forEach(function (lessonKey) {
-    (LESSON_PARTS[lessonKey] || []).forEach(function (a) {
+  Object.keys(lessonPartsAll_()).forEach(function (lessonKey) {
+    (lessonParts_(lessonKey) || []).forEach(function (a) {
       if (!workFileHasSnapshot_(a.workFileNow) || !a.workTemplateKey) return;
       out.push({
         partKey: a.key, templateKey: String(a.workTemplateKey), type: a.workFileNow,
