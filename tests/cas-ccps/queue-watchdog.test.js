@@ -1,10 +1,10 @@
 'use strict';
-// Regression tests for 34_QueueWatchdog.js — the four confirmed blocking
-// defects from the Studio Steps adoption review (unbounded
-// PropertiesService growth, wrong terminal status per queue, wrong
-// mutex, shared release-map key across WarmUpQueue's three passes),
-// plus the non-blocking fixes (known-status completeness, unknown-
-// status wiring, missing-tab handling, dry-run default).
+// 34_QueueWatchdog.js: the stuck contract. A row's age is read from the row
+// itself; the watchdog sets a stuck row only to its owner's own timeout
+// status (RubricQueue STUDIO_TIMEOUT, STAGING_PIPELINE ERROR_TIMEOUT) and
+// reports a stuck warm-up without changing it; alerts are once a day per
+// kind and nothing is kept per row. Also: the document lock, known and
+// unknown statuses, a missing tab, dry run by default, the repair.
 //
 // Loaded together with 00_SharedConfig.js because this file calls
 // getConfig_() — both are bound to the same GAS project
@@ -34,36 +34,51 @@ function setUpConfig(sandbox, adminSs) {
   sandbox.PropertiesService.getScriptProperties().setProperty('CENTRAL_LEDGER_SS_ID', 'fake-ledger-ss');
 }
 
-function seedReleaseMap(sandbox, map) {
-  sandbox.PropertiesService.getScriptProperties().setProperty('CAS_WATCHDOG_RELEASED', JSON.stringify(map));
+const MIN = 60 * 1000;
+const ago = (mins) => new Date(Date.now() - mins * MIN);
+function chat(sent) {
+  return { UrlFetchApp: { fetch: (url, opts) => { sent.push(JSON.parse(opts.payload).text); return { getResponseCode: () => 200 }; } } };
 }
-function readReleaseMap(sandbox) {
-  const raw = sandbox.PropertiesService.getScriptProperties().getProperty('CAS_WATCHDOG_RELEASED');
-  return raw ? JSON.parse(raw) : {};
+function withChat(sandbox) {
+  sandbox.PropertiesService.getScriptProperties().setProperty('CAS_CHAT_WEBHOOK_URL', 'https://chat.example/webhook');
 }
 
 function goLive(sandbox) {
   sandbox.PropertiesService.getScriptProperties().setProperty('CAS_WATCHDOG_DRY_RUN', 'false');
 }
 
-// RubricQueue: 10 columns, TIMESTAMP..STATUS(9).
-function rubricRow(status) {
+// RubricQueue: 10 columns, TIMESTAMP(0)..STATUS(9).
+function rubricRow(status, at) {
   const r = new Array(10).fill('');
+  r[0] = at === undefined ? '' : at;
   r[9] = status;
   return r;
 }
-// STAGING_PIPELINE: 6 columns, STATUS at index 5.
-function stagingRow(status) {
+// STAGING_PIPELINE: 6 columns, TIMESTAMP(0), STATUS(5).
+function stagingRow(status, at) {
   const r = new Array(6).fill('');
+  r[0] = at === undefined ? '' : at;
   r[5] = status;
   return r;
 }
-// WarmUpQueue: 21 columns, QUEUE_ID=0, STATUS=8.
-function warmUpRow(queueId, status) {
-  const r = new Array(21).fill('');
+// WarmUpQueue: 24 columns, QUEUE_ID=0, LESSON_DATE=5, STATUS=8,
+// DELIVERED_AT=22, ANSWERED_AT=23.
+function warmUpRow(queueId, status, o) {
+  const r = new Array(24).fill('');
   r[0] = queueId;
   r[8] = status;
+  if (o && o.date !== undefined) r[5] = o.date;
+  if (o && o.delivered !== undefined) r[22] = o.delivered;
+  if (o && o.answered !== undefined) r[23] = o.answered;
   return r;
+}
+function warmUpSheet(ss) {
+  const sheet = ss.insertSheet('WarmUpQueue');
+  sheet.appendRow(new Array(24).fill('header'));
+  return sheet;
+}
+function ymdIn(sandbox, offsetDays) {
+  return sandbox.Utilities.formatDate(new Date(Date.now() + offsetDays * 86400000), 'America/New_York', 'yyyy-MM-dd');
 }
 
 function healthCell(sheet, row, col) { return sheet.getRange(row, col).getValue(); }
@@ -97,225 +112,162 @@ test('runQueueWatchdog: a lock already held by another run skips this run entire
 
 // ── Fix #2: terminal status per queue, and #1: fixes are exercised live ────
 
-test('runQueueWatchdog (LIVE): a RubricQueue row stuck past threshold escalates to STUDIO_TIMEOUT', () => {
-  const { exported, sandbox } = load();
+test('the contract (LIVE): a RubricQueue row queued over 90 minutes ago is set to STUDIO_TIMEOUT, Flow 1\'s own; a younger one is left', () => {
+  const sent = [];
+  const { exported, sandbox } = load(chat(sent));
   const ss = sandbox.SpreadsheetApp.create('Admin');
   setUpConfig(sandbox, ss);
   goLive(sandbox);
+  withChat(sandbox);
   const sheet = ss.insertSheet('RubricQueue');
   sheet.appendRow(new Array(10).fill('header'));
-  sheet.appendRow(rubricRow('PENDING_EXTRACTION'));
-
-  const staleTs = Date.now() - 31 * 60 * 1000;
-  seedReleaseMap(sandbox, {
-    'RubricQueue:PENDING_EXTRACTION:row:2': staleTs,
-    'RubricQueue:PENDING_EXTRACTION:row:2:retries': 2, // one more stale check escalates
-  });
-
+  sheet.appendRow(rubricRow('PENDING_EXTRACTION', ago(91)));
+  sheet.appendRow(rubricRow('PENDING_EXTRACTION', ago(80)));
   exported.runQueueWatchdog();
-  assert.equal(sheet.getRange(2, 10).getValue(), 'STUDIO_TIMEOUT');
+  assert.deepEqual([2, 3].map((r) => sheet.getRange(r, 10).getValue()), ['STUDIO_TIMEOUT', 'PENDING_EXTRACTION']);
+  assert.ok(sent.some((m) => /RubricQueue: 1 row waiting over 90 min for Flow 1: set to STUDIO_TIMEOUT \(row 2\)/.test(m)), sent.join('\n'));
 });
 
-test('runQueueWatchdog (LIVE): a STAGING_PIPELINE row stuck past threshold escalates to ERROR_TIMEOUT, not STUDIO_TIMEOUT', () => {
+test('the contract (LIVE): a STAGING_PIPELINE row in process over 90 minutes is set to ERROR_TIMEOUT, 06\'s own; 06\'s own window is left to 06', () => {
   const { exported, sandbox } = load();
   const ss = sandbox.SpreadsheetApp.create('Admin');
   setUpConfig(sandbox, ss);
   goLive(sandbox);
   const sheet = ss.insertSheet('STAGING_PIPELINE');
   sheet.appendRow(new Array(6).fill('header'));
-  sheet.appendRow(stagingRow('IN_PROCESS'));
-
-  const staleTs = Date.now() - 31 * 60 * 1000;
-  seedReleaseMap(sandbox, {
-    'STAGING_PIPELINE:IN_PROCESS:row:2': staleTs,
-    'STAGING_PIPELINE:IN_PROCESS:row:2:retries': 2,
-  });
-
+  sheet.appendRow(stagingRow('IN_PROCESS', ago(95)));
+  sheet.appendRow(stagingRow('IN_PROCESS', ago(30)));
+  // A Studio flow's "Now." text, which new Date() can't read: aged all the same.
+  sheet.appendRow(stagingRow('IN_PROCESS', 'October 20, 2026 at 3:29 AM EDT'));
   exported.runQueueWatchdog();
-  // ERROR_TIMEOUT is what 03_QueueBridge.js's backPropagateCompletions()
-  // and 06_StagingPipeline_Turnstile.js's own recovery already write and
-  // read -- STUDIO_TIMEOUT would have silently orphaned this row.
-  assert.equal(sheet.getRange(2, 6).getValue(), 'ERROR_TIMEOUT');
+  // ERROR_TIMEOUT is what 06 writes and 03's backPropagateCompletions() drains.
+  assert.deepEqual([2, 3, 4].map((r) => sheet.getRange(r, 6).getValue()), ['ERROR_TIMEOUT', 'IN_PROCESS', 'ERROR_TIMEOUT']);
 });
 
-test('runQueueWatchdog (LIVE): a WarmUpQueue row stuck past threshold escalates to INCOMPLETE, not STUDIO_TIMEOUT', () => {
-  const { exported, sandbox } = load();
+test('the contract (LIVE): a warm-up never delivered is never marked INCOMPLETE; once its day has passed it is reported, once a day', () => {
+  const sent = [];
+  const { exported, sandbox } = load(chat(sent));
   const ss = sandbox.SpreadsheetApp.create('Admin');
   setUpConfig(sandbox, ss);
   goLive(sandbox);
-  const sheet = ss.insertSheet('WarmUpQueue');
-  sheet.appendRow(new Array(21).fill('header'));
-  sheet.appendRow(warmUpRow('Q1', 'PENDING'));
-
-  const staleTs = Date.now() - 21 * 60 * 1000;
-  seedReleaseMap(sandbox, {
-    'WarmUpQueue:PENDING:Q1': staleTs,
-    'WarmUpQueue:PENDING:Q1:retries': 2,
-  });
-
+  withChat(sandbox);
+  const sheet = warmUpSheet(ss);
+  sheet.appendRow(warmUpRow('QT', 'PENDING', { date: ymdIn(sandbox, 0) }));                       // today's: 41's
+  sheet.appendRow(warmUpRow('QN', 'PENDING', { date: new Date(Date.now() + 86400000) }));         // tomorrow's, a Date cell
+  sheet.appendRow(warmUpRow('QB', 'PENDING_BRIDGE', { date: ymdIn(sandbox, 1) }));
+  sheet.appendRow(warmUpRow('QP', 'PENDING', { date: ymdIn(sandbox, -1) }));                      // yesterday's: stuck
+  sheet.appendRow(warmUpRow('QX', 'PENDING_BRIDGE', { date: ymdIn(sandbox, -3) }));
   exported.runQueueWatchdog();
-  // INCOMPLETE is one of 25_WarmUpWriter.js's own three recognized
-  // terminal statuses (DELIVERED/SCORED/INCOMPLETE) -- STUDIO_TIMEOUT
-  // would mean nothing to that reader.
-  assert.equal(sheet.getRange(2, 9).getValue(), 'INCOMPLETE');
+  assert.deepEqual([2, 3, 4, 5, 6].map((r) => sheet.getRange(r, 9).getValue()),
+    ['PENDING', 'PENDING', 'PENDING_BRIDGE', 'PENDING', 'PENDING_BRIDGE'], 'no warm-up changed');
+  const said = sent.join('\n');
+  assert.match(said, /WarmUpQueue: 1 row never delivered, lesson day passed \(row 5\)/);
+  assert.match(said, /WarmUpQueue: 1 row never delivered, lesson day passed \(row 6\)/);
+  assert.doesNotMatch(said, /QP|QX/, 'row numbers, never a queue id');
+  const health = ss.getSheetByName('Health');
+  assert.equal(healthCell(health, 7, 3), 2, 'two waiting too long');
+  assert.equal(healthCell(health, 7, 4), 0, 'none timed out');
+  const told = () => sent.filter((m) => /never delivered/.test(m)).length;
+  const before = told();
+  exported.runQueueWatchdog();
+  assert.equal(told(), before, 'the same day: not said again');
 });
 
-test('runQueueWatchdog (LIVE): a warm-up whose flow is paused (13.3) waits; it is not timed out', () => {
-  const { exported, sandbox } = load();
+test('the contract (LIVE): an answered warm-up waiting over an hour for Flow 4 is reported, never changed; its age is from answered_at, else delivered_at', () => {
+  const sent = [];
+  const { exported, sandbox } = load(chat(sent));
   const ss = sandbox.SpreadsheetApp.create('Admin');
   setUpConfig(sandbox, ss);
   goLive(sandbox);
+  withChat(sandbox);
+  const sheet = warmUpSheet(ss);
+  sheet.appendRow(warmUpRow('Q1', 'PENDING_EVAL', { answered: ago(61) }));
+  sheet.appendRow(warmUpRow('Q2', 'PENDING_EVAL', { answered: ago(20), delivered: ago(300) }));
+  sheet.appendRow(warmUpRow('Q3', 'PENDING_EVAL', { delivered: ago(120) }));
+  sheet.appendRow(warmUpRow('Q4', 'PENDING_EVAL'));
+  exported.runQueueWatchdog();
+  assert.deepEqual([2, 3, 4, 5].map((r) => sheet.getRange(r, 9).getValue()), ['PENDING_EVAL', 'PENDING_EVAL', 'PENDING_EVAL', 'PENDING_EVAL']);
+  const said = sent.join('\n');
+  assert.match(said, /WarmUpQueue: 2 rows answered, waiting over 60 min for Flow 4 \(left "being checked"\) \(rows 2, 4\)/);
+  assert.match(said, /WarmUpQueue: 1 row at PENDING_EVAL with no time to read its age from \(row 5\)/);
+});
+
+test('the contract (LIVE): a paused flow\'s warm-ups wait on purpose: not changed, not reported', () => {
+  const sent = [];
+  const { exported, sandbox } = load(chat(sent));
+  const ss = sandbox.SpreadsheetApp.create('Admin');
+  setUpConfig(sandbox, ss);
+  goLive(sandbox);
+  withChat(sandbox);
   sandbox.PropertiesService.getScriptProperties().setProperty('FLOW_3_PAUSED', 'all');
   sandbox.PropertiesService.getScriptProperties().setProperty('FLOW_4_PAUSED', 'all');
-  const sheet = ss.insertSheet('WarmUpQueue');
-  sheet.appendRow(new Array(21).fill('header'));
-  sheet.appendRow(warmUpRow('Q1', 'PENDING'));
-  sheet.appendRow(warmUpRow('Q2', 'PENDING_EVAL'));
-  const staleTs = Date.now() - 6 * 60 * 60 * 1000;
-  seedReleaseMap(sandbox, {
-    'WarmUpQueue:PENDING:Q1': staleTs, 'WarmUpQueue:PENDING:Q1:retries': 2,
-    'WarmUpQueue:PENDING_EVAL:Q2': staleTs, 'WarmUpQueue:PENDING_EVAL:Q2:retries': 2,
-  });
+  const sheet = warmUpSheet(ss);
+  sheet.appendRow(warmUpRow('Q1', 'PENDING', { date: ymdIn(sandbox, -2) }));
+  sheet.appendRow(warmUpRow('Q2', 'PENDING_EVAL', { answered: ago(600) }));
   exported.runQueueWatchdog();
   assert.equal(sheet.getRange(2, 9).getValue(), 'PENDING');
   assert.equal(sheet.getRange(3, 9).getValue(), 'PENDING_EVAL');
+  assert.doesNotMatch(sent.join('\n'), /WarmUpQueue/);
 });
 
-test('runQueueWatchdog (LIVE): an undelivered warm-up for today or later is 41\'s to finish, never timed out; a past day\'s still is', () => {
+test('the contract (LIVE): a row whose age can\'t be read is reported, never changed', () => {
+  const sent = [];
+  const { exported, sandbox } = load(chat(sent));
+  const ss = sandbox.SpreadsheetApp.create('Admin');
+  setUpConfig(sandbox, ss);
+  goLive(sandbox);
+  withChat(sandbox);
+  const sheet = ss.insertSheet('STAGING_PIPELINE');
+  sheet.appendRow(new Array(6).fill('header'));
+  sheet.appendRow(stagingRow('IN_PROCESS', ''));
+  exported.runQueueWatchdog();
+  assert.equal(sheet.getRange(2, 6).getValue(), 'IN_PROCESS');
+  assert.match(sent.join('\n'), /STAGING_PIPELINE: 1 row at IN_PROCESS with no time to read its age from \(row 2\)/);
+});
+
+// The per-row clocks it kept before were one Script Property, which Apps
+// Script caps at 9 KB: a backlog of a few hundred rows would have stopped
+// every run.
+test('a backlog of 500 stuck warm-ups: one read of the tab, a small alert state, the old per-row clocks deleted', () => {
   const { exported, sandbox } = load();
   const ss = sandbox.SpreadsheetApp.create('Admin');
   setUpConfig(sandbox, ss);
   goLive(sandbox);
-  const sheet = ss.insertSheet('WarmUpQueue');
-  sheet.appendRow(new Array(21).fill('header'));
-  const ymd = (offsetDays) => {
-    const d = new Date(Date.now() + offsetDays * 86400000);
-    return sandbox.Utilities.formatDate(d, 'America/New_York', 'yyyy-MM-dd');
-  };
-  const dated = (id, status, date) => { const r = warmUpRow(id, status); r[5] = date; return r; };
-  sheet.appendRow(dated('QT', 'PENDING', ymd(0)));            // today's, still pacing through Flow 3
-  sheet.appendRow(dated('QN', 'PENDING', new Date(Date.now() + 86400000))); // tomorrow's, as a Date cell
-  sheet.appendRow(dated('QB', 'PENDING_BRIDGE', ymd(1)));
-  sheet.appendRow(dated('QP', 'PENDING', ymd(-1)));           // yesterday's: truly stuck
-  const staleTs = Date.now() - 6 * 60 * 60 * 1000;
-  const map = {};
-  [['QT', 'PENDING'], ['QN', 'PENDING'], ['QB', 'PENDING_BRIDGE'], ['QP', 'PENDING']].forEach(([id, st]) => {
-    map['WarmUpQueue:' + st + ':' + id] = staleTs;
-    map['WarmUpQueue:' + st + ':' + id + ':retries'] = 2;
-  });
-  seedReleaseMap(sandbox, map);
+  const props = sandbox.PropertiesService.getScriptProperties();
+  props.setProperty('CAS_WATCHDOG_RELEASED', JSON.stringify({ 'WarmUpQueue:PENDING:Q1': 1 }));
+  const sheet = warmUpSheet(ss);
+  for (let i = 0; i < 500; i++) sheet.appendRow(warmUpRow('Q' + i, i % 2 ? 'PENDING_EVAL' : 'PENDING', { date: ymdIn(sandbox, -1), answered: ago(120) }));
+  let reads = 0;
+  const proto = Object.getPrototypeOf(sheet);
+  const real = proto.getDataRange;
+  proto.getDataRange = function () { if (this.getName() === 'WarmUpQueue') reads++; return real.apply(this, arguments); };
   exported.runQueueWatchdog();
-  assert.deepEqual([2, 3, 4, 5].map((r) => sheet.getRange(r, 9).getValue()), ['PENDING', 'PENDING', 'PENDING_BRIDGE', 'INCOMPLETE']);
-  const after = readReleaseMap(sandbox);
-  assert.equal(after['WarmUpQueue:PENDING:QT'], undefined, 'the held row\'s old clock is pruned');
+  assert.equal(reads, 1, 'WarmUpQueue read once a run');
+  assert.equal(props.getProperty('CAS_WATCHDOG_RELEASED'), null);
+  const state = props.getProperty('CAS_WATCHDOG_ALERTED');
+  assert.ok(state.length < 200, 'a date per kind: ' + state);
+  assert.equal(healthCell(ss.getSheetByName('Health'), 7, 3), 500);
 });
 
-test('runQueueWatchdog (LIVE): an answered warm-up waiting for Flow 4 is never timed out; it is alerted on once', () => {
-  const sent = [];
-  const { exported, sandbox } = load({
-    UrlFetchApp: { fetch: (url, opts) => { sent.push(JSON.parse(opts.payload).text); return { getResponseCode: () => 200 }; } },
-  });
-  const ss = sandbox.SpreadsheetApp.create('Admin');
-  setUpConfig(sandbox, ss);
-  goLive(sandbox);
-  sandbox.PropertiesService.getScriptProperties().setProperty('CAS_CHAT_WEBHOOK_URL', 'https://chat.example/webhook');
-  const sheet = ss.insertSheet('WarmUpQueue');
-  sheet.appendRow(new Array(21).fill('header'));
-  sheet.appendRow(warmUpRow('QE', 'PENDING_EVAL'));
-  const staleTs = Date.now() - 6 * 60 * 60 * 1000;
-  seedReleaseMap(sandbox, { 'WarmUpQueue:PENDING_EVAL:QE': staleTs, 'WarmUpQueue:PENDING_EVAL:QE:retries': 2 });
-  exported.runQueueWatchdog();
-  assert.equal(sheet.getRange(2, 9).getValue(), 'PENDING_EVAL', 'the student\'s answer stays "being checked"');
-  assert.equal(sent.filter((m) => /Still waiting .*WarmUpQueue row 2/s.test(m)).length, 1);
-  // Later checks leave it, and don't alert again.
-  const map = readReleaseMap(sandbox);
-  map['WarmUpQueue:PENDING_EVAL:QE'] = staleTs;
-  seedReleaseMap(sandbox, map);
-  exported.runQueueWatchdog();
-  assert.equal(sheet.getRange(2, 9).getValue(), 'PENDING_EVAL');
-  assert.equal(sent.filter((m) => /Still waiting/.test(m)).length, 1, 'said once');
-});
-
-test('the repair: an answered warm-up marked INCOMPLETE with no score goes back to PENDING_EVAL; a blank or scored one stays', () => {
+test('the repair: an answered warm-up marked INCOMPLETE with no score goes back to PENDING_EVAL; a blank or scored one stays; a never-delivered one is counted, not changed', () => {
   const { exported, sandbox } = load();
   const ss = sandbox.SpreadsheetApp.create('Admin');
   setUpConfig(sandbox, ss);
   const sheet = ss.insertSheet('WarmUpQueue');
   sheet.appendRow(new Array(24).fill('header'));
-  const row = (id, status, answer, total) => { const r = warmUpRow(id, status).concat(['', '', '']); r[18] = answer; r[16] = total; return r; };
+  const row = (id, status, answer, total) => { const r = warmUpRow(id, status); r[18] = answer; r[16] = total; return r; };
   sheet.appendRow(row('Q1', 'INCOMPLETE', 'My answer about the event.', ''));  // the watchdog's
   sheet.appendRow(row('Q2', 'INCOMPLETE', '', 0));                             // 25's: nothing written
   sheet.appendRow(row('Q3', 'INCOMPLETE', 'An answer.', 0));                   // scored
   sheet.appendRow(row('Q4', 'PENDING_EVAL', 'Waiting.', ''));
-  assert.deepEqual(JSON.parse(JSON.stringify(exported.previewWatchdogIncompleteRepair())), { found: 1, restored: 0 });
+  sheet.appendRow(row('Q5', 'INCOMPLETE', '', ''));                            // the watchdog's, never delivered
+  sheet.getRange(3, 12).setValue(0);                                           // 25 always writes a word count
+  sheet.getRange(4, 12).setValue(2);
+  assert.deepEqual(JSON.parse(JSON.stringify(exported.previewWatchdogIncompleteRepair())), { found: 1, restored: 0, neverDelivered: 1 });
   assert.equal(sheet.getRange(2, 9).getValue(), 'INCOMPLETE', 'a preview changes nothing');
-  assert.deepEqual(JSON.parse(JSON.stringify(exported.repairWatchdogIncompletes())), { found: 1, restored: 1 });
-  assert.deepEqual([2, 3, 4, 5].map((r) => sheet.getRange(r, 9).getValue()), ['PENDING_EVAL', 'INCOMPLETE', 'INCOMPLETE', 'PENDING_EVAL']);
+  assert.deepEqual(JSON.parse(JSON.stringify(exported.repairWatchdogIncompletes())), { found: 1, restored: 1, neverDelivered: 1 });
+  assert.deepEqual([2, 3, 4, 5, 6].map((r) => sheet.getRange(r, 9).getValue()), ['PENDING_EVAL', 'INCOMPLETE', 'INCOMPLETE', 'PENDING_EVAL', 'INCOMPLETE']);
   assert.equal(exported.repairWatchdogIncompletes().found, 0, 'a second run finds none');
-});
-
-// ── Fix #4: shared release-map key across WarmUpQueue's three passes ──────
-
-test('runQueueWatchdog: a row that legitimately transitioned PENDING -> PENDING_EVAL does NOT inherit its old PENDING clock', () => {
-  const { exported, sandbox } = load();
-  const ss = sandbox.SpreadsheetApp.create('Admin');
-  setUpConfig(sandbox, ss);
-  goLive(sandbox);
-  const sheet = ss.insertSheet('WarmUpQueue');
-  sheet.appendRow(new Array(21).fill('header'));
-  // The row is NOW at PENDING_EVAL -- it already moved on from PENDING.
-  sheet.appendRow(warmUpRow('Q1', 'PENDING_EVAL'));
-
-  // Simulate the OLD, buggy key shape (no status embedded) holding an
-  // ancient timestamp from when this row was still PENDING. Under the
-  // fix, PENDING_EVAL's own key is a DIFFERENT string, so this old key
-  // is simply irrelevant now, not read at all.
-  const ancientTs = Date.now() - 10 * 60 * 60 * 1000; // 10 hours ago
-  seedReleaseMap(sandbox, { 'WarmUpQueue:Q1': ancientTs });
-
-  exported.runQueueWatchdog();
-  // Must NOT have escalated -- a fresh clock for PENDING_EVAL just started.
-  assert.equal(sheet.getRange(2, 9).getValue(), 'PENDING_EVAL');
-
-  const map = readReleaseMap(sandbox);
-  assert.ok(map['WarmUpQueue:PENDING_EVAL:Q1'], 'a fresh, status-scoped key must now exist');
-  assert.ok(!map['WarmUpQueue:PENDING_EVAL:Q1:retries'], 'first sighting -- no retries yet');
-});
-
-// ── Fix #1: unbounded PropertiesService growth (pruning) ───────────────────
-
-test('runQueueWatchdog: prunes a release-map key whose row has since moved on to a different status', () => {
-  const { exported, sandbox } = load();
-  const ss = sandbox.SpreadsheetApp.create('Admin');
-  setUpConfig(sandbox, ss);
-  const sheet = ss.insertSheet('RubricQueue');
-  sheet.appendRow(new Array(10).fill('header'));
-  sheet.appendRow(rubricRow('COMPLETE')); // no longer PENDING_EXTRACTION
-
-  seedReleaseMap(sandbox, {
-    'RubricQueue:PENDING_EXTRACTION:row:2': Date.now() - 60000, // stale leftover from before it completed
-    'SomeOtherKey:from:a:deleted:row': Date.now() - 999999999,
-  });
-
-  exported.runQueueWatchdog();
-  const map = readReleaseMap(sandbox);
-  assert.deepEqual(map, {}, 'both untouched keys must be pruned -- neither row is being watched this run');
-});
-
-test('runQueueWatchdog: does NOT prune a key that is still actively being tracked this run', () => {
-  const { exported, sandbox } = load();
-  const ss = sandbox.SpreadsheetApp.create('Admin');
-  setUpConfig(sandbox, ss);
-  const sheet = ss.insertSheet('RubricQueue');
-  sheet.appendRow(new Array(10).fill('header'));
-  sheet.appendRow(rubricRow('PENDING_EXTRACTION')); // still in flight
-
-  const recentTs = Date.now() - 5000;
-  seedReleaseMap(sandbox, { 'RubricQueue:PENDING_EXTRACTION:row:2': recentTs });
-
-  exported.runQueueWatchdog();
-  const map = readReleaseMap(sandbox);
-  assert.ok(map['RubricQueue:PENDING_EXTRACTION:row:2'], 'a row still in flight must keep its key');
 });
 
 // ── Non-blocking fix: known-status completeness (no false "unknown" alarms) ─
@@ -431,26 +383,25 @@ test('runQueueWatchdog: a missing tab sends a Chat alert naming which tab', () =
 
 // ── Dry run: on by default, real escalation needs an explicit opt-out ──────
 
-test('runQueueWatchdog: DRY RUN (default, no CAS_WATCHDOG_DRY_RUN set) never writes the escalation status to the sheet', () => {
-  const { exported, sandbox } = load();
+test('runQueueWatchdog: DRY RUN (default, no CAS_WATCHDOG_DRY_RUN set) never writes the timeout status, and says what it would do once a day', () => {
+  const sent = [];
+  const { exported, sandbox } = load(chat(sent));
   const ss = sandbox.SpreadsheetApp.create('Admin');
   setUpConfig(sandbox, ss);
+  withChat(sandbox);
   // CAS_WATCHDOG_DRY_RUN deliberately left unset.
   const sheet = ss.insertSheet('RubricQueue');
   sheet.appendRow(new Array(10).fill('header'));
-  sheet.appendRow(rubricRow('PENDING_EXTRACTION'));
-
-  seedReleaseMap(sandbox, {
-    'RubricQueue:PENDING_EXTRACTION:row:2': Date.now() - 31 * 60 * 1000,
-    'RubricQueue:PENDING_EXTRACTION:row:2:retries': 2,
-  });
+  sheet.appendRow(rubricRow('PENDING_EXTRACTION', ago(120)));
 
   exported.runQueueWatchdog();
   assert.equal(sheet.getRange(2, 10).getValue(), 'PENDING_EXTRACTION', 'the row must be untouched in dry run');
-
   const health = ss.getSheetByName('Health');
   assert.match(healthCell(health, 1, 1), /DRY RUN/);
-  assert.equal(healthCell(health, 5, 3), 1, 'the Health tab still reports it as "would have timed out" this run');
+  assert.equal(healthCell(health, 5, 4), 1, 'the Health tab still reports it as "would have timed out" this run');
+  assert.equal(sent.filter((m) => /\[DRY RUN\] would be set to STUDIO_TIMEOUT/.test(m)).length, 1);
+  exported.runQueueWatchdog();
+  assert.equal(sent.filter((m) => /would be set to/.test(m)).length, 1, 'not again the same day');
 });
 
 // ── Chat alert graceful degradation ─────────────────────────────────────────

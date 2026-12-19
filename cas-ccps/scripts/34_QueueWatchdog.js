@@ -1,203 +1,75 @@
 // =============================================================================
 // FILE: 34_QueueWatchdog.js
 // BOUND TO: Central Ledger spreadsheet
-// TRIGGERS: runQueueWatchdog — time-driven, every 10 minutes (see setup note
-//           at the bottom of this file)
+// TRIGGERS: runQueueWatchdog — every 10 minutes, in the Ledger cycle (64)
+//           or its own trigger (installQueueWatchdogTrigger)
 //
-// PURPOSE: Watches the Studio-flow queues for stale, timed-out and unknown-status rows, and alerts and escalates.
-//          kos-personal has had real staleness/timeout/unknown-status
-// monitoring since an actual production incident (10_Turnstile.gs's own
-// comments: "Say/Do Ledger kos-personal finding #2, closed" — a row with
-// no Studio flow ever completing it used to cycle forever, Retry_Count
-// climbing without bound, completely invisible). This gives cas-ccps a
-// tighter, Chat-alerting, auto-escalating layer on top of what already
-// exists for its three Studio-flow-driven queues.
+// PURPOSE: The backstop over the Studio-flow queues. It finds rows waiting
+//          longer than their owner allows and rows with a status no code
+//          writes, says so in Chat (CAS_CHAT_WEBHOOK_URL, else the log) and
+//          on the Health tab, and feeds the CAS attention signal (34b).
 //
-// A CORRECTION TO THIS FILE'S OWN EARLIER SELF-ASSESSMENT: an initial
-// drop of this file claimed "cas-ccps has none of this for any of its
-// three queues — confirmed by grep." That grep missed real, already-
-// deployed coverage — confirmed directly, not assumed:
-//   - RubricQueue: 34c's overnight check (10's autoHealthAlert until 2026-11-20) already
-//     flags a PENDING_EXTRACTION row stuck past 2 hours, admin-email,
-//     once daily.
-//   - STAGING_PIPELINE: the same overnight check also flags stuck
-//     IN_PROCESS/PENDING_INFERENCE rows daily, AND
-//     06_StagingPipeline_Turnstile.js's own runStagingTurnstile()
-//     already auto-demotes a row stuck IN_PROCESS past 12 minutes to
-//     ERROR_TIMEOUT every single minute — genuine, working, already-
-//     deployed staleness *recovery*, not just alerting.
-//   - WarmUpQueue is the one queue with genuinely zero existing
-//     coverage of any kind.
-// This file is still worth landing for all three: it adds a materially
-// different layer (10-minute Chat-alerting cadence, auto-escalation to
-// a terminal status, unknown-status detection) that the existing
-// daily-email/fast-turnstile mechanisms don't provide, and it acts as a
-// backstop specifically for the case those existing mechanisms
-// themselves stop running (a deleted trigger, a quota exhaustion) — at
-// a threshold long enough (see WD_STUCK_THRESHOLD below) that it never
-// fires ahead of 06's own 12-minute recovery in the normal case, only
-// once something has been stuck for far longer than that fast layer
-// should ever allow.
+// THE STUCK CONTRACT. Each watched status has an owner, the code that moves
+// a row on from it, retries it and decides what becomes of it. The watchdog
+// reads a row's age from the row itself and changes a row only to the
+// status its owner writes for a row it gave up on; everywhere else it
+// reports and leaves the row to its owner. WD_CONTRACT below is the whole
+// list:
+//   RubricQueue PENDING_EXTRACTION   owner Flow 1. Age from Timestamp (the
+//                                    row's queueing). After 90 min:
+//                                    STUDIO_TIMEOUT, Flow 1's own "gave up"
+//                                    (the canary, 35, and 69b read it).
+//   STAGING_PIPELINE IN_PROCESS      owner 06, which times a row out at 12
+//                                    min. Age from Timestamp (06 stamps it on
+//                                    release). After 90 min, so only when 06
+//                                    has stopped running: ERROR_TIMEOUT, 06's
+//                                    own status, which 03's backprop drains.
+//   WarmUpQueue PENDING,             owner 41 (pacing, retries, the anchor
+//     PENDING_BRIDGE                 fallback) and the 6:15 check (86). Stuck
+//                                    once its lesson day has passed: never
+//                                    delivered. Reported, never changed:
+//                                    INCOMPLETE means the student wrote
+//                                    nothing, and they never saw it.
+//   WarmUpQueue PENDING_EVAL         owner 41, sending it to Flow 4. Age from
+//                                    answered_at (else delivered_at). After
+//                                    60 min: reported, never changed (the
+//                                    answer stays "being checked").
+// A paused flow's rows (00k) wait on purpose and are never stuck. A row
+// whose age can't be read is counted and reported, never changed.
 //
-// FIXES APPLIED HERE, per the Studio Steps adoption review, before
-// this file was considered safe to land — all four were confirmed
-// against real reader/writer code, not assumed:
-//   1. UNBOUNDED PropertiesService GROWTH (a repeat of a bug class this
-//      repo has already been burned by — kos-personal/10_Turnstile.gs's
-//      own pruning). An earlier drop copied the release-map read/write
-//      helpers verbatim but dropped the pruning step entirely — every
-//      row that ever passed through a watched status left a permanent
-//      entry. Fixed: runQueueWatchdog() now tracks every release-map
-//      key actually touched during a run (_wdTouchedKeys_ below) and
-//      prunes everything else after all three queues are scanned —
-//      any key belonging to a row that has since moved to a different
-//      status, been resolved, or been removed from its sheet entirely
-//      naturally stops being touched and gets dropped.
-//   2. WRONG TERMINAL STATUS orphaned rows downstream. STUDIO_TIMEOUT
-//      (kos-personal's own terminal-status name) means nothing to
-//      cas-ccps's real readers: 03_QueueBridge.js's own
-//      backPropagateCompletions() only recognizes ERROR_TIMEOUT and
-//      COMPLETE for STAGING_PIPELINE (`if (stagingStatus !== "COMPLETE")
-//      continue;` — a STUDIO_TIMEOUT row matches neither branch and
-//      would sit there forever, ReviewQueue never closed, teacher never
-//      notified — strictly worse than the STAGING_PIPELINE staleness
-//      handling that already exists). Fixed: WD_TIMEOUT_STATUS below
-//      maps each queue to the terminal status ITS OWN real readers
-//      already understand — STAGING_PIPELINE escalates to ERROR_TIMEOUT
-//      (exactly what 06_StagingPipeline_Turnstile.js already writes on
-//      its own stale-IN_PROCESS path, and what 03's backprop already
-//      drains), WarmUpQueue escalates to INCOMPLETE (already one of the
-//      three terminal statuses 25_WarmUpWriter.js's own registry scan
-//      recognizes). RubricQueue keeps STUDIO_TIMEOUT — confirmed no
-//      downstream reader depends on its specific terminal value beyond
-//      "did it leave PENDING_EXTRACTION" (10_AdminRecoveryPanel.js's own
-//      check), so nothing there breaks.
-//   3. WRONG MUTEX. Used LockService.getScriptLock() — a project-wide
-//      lock that blocks every OTHER execution in this entire GAS
-//      project while held, unlike every real writer to these same
-//      cells (03_QueueBridge.js:54, 06_StagingPipeline_Turnstile.js:21,
-//      08_TeacherConfirmationStep.js:203), which all use
-//      getDocumentLock() (scoped to this spreadsheet only). Fixed:
-//      switched to getDocumentLock(), same convention.
-//   4. SHARED RELEASE-MAP KEY ACROSS WarmUpQueue's THREE STATUS PASSES.
-//      The key was sheetLabel + ':' + queueId — the SAME key whether a
-//      row was at PENDING, PENDING_BRIDGE, or PENDING_EVAL. A row that
-//      legitimately transitioned PENDING -> PENDING_EVAL inherited its
-//      OLD, possibly-ancient firstSeenMs from the PENDING phase,
-//      instantly reading as stale the moment the PENDING_EVAL pass
-//      first looked at it — an early, false escalation for a row that
-//      had just made real, normal progress. Fixed: the release-map key
-//      now includes the row's OWN current status, so each phase gets
-//      its own independent clock.
+// Alerts: one Chat message per run with everything new: a timeout written
+// (each time), and each kind of stuck, undated or unknown-status row at
+// most once a day (CAS_WATCHDOG_ALERTED, one date per kind, so it stays
+// small). Nothing is kept per row.
 //
-// ALSO FIXED (non-blocking but confirmed real):
-//   - WD_STAGING_PIPELINE_KNOWN_STATUSES was missing PENDING_INFERENCE
-//     — a real, routine, momentary status every staged row passes
-//     through (03_QueueBridge.js:128, 06_StagingPipeline_Turnstile.js:88)
-//     — which would have alerted as "unrecognized status" on every
-//     single row, forever. Added.
-//   - WD_WARMUP_QUEUE_KNOWN_STATUSES was missing INCOMPLETE — a real,
-//     routine terminal status for a zero-response warm-up
-//     (25_WarmUpWriter.js's own stampIncomplete_) — same permanent
-//     false-alarm risk. Added.
-//   - scanUnknownToo was only ever passed for WarmUpQueue's PENDING
-//     pass, contradicting this file's own header claim of "an unknown-
-//     status catch-all per queue." Wired true for RubricQueue and
-//     STAGING_PIPELINE's single-pass checks too, so the claim is
-//     actually true now.
-//   - A missing tab used to return a silent all-clear
-//     ({watched:0,timedOut:0,unknown:0}) — a monitor that fails silent-
-//     healthy on the one condition (a renamed/deleted tab) it should be
-//     loudest about. Fixed: logs an error, sends a Chat alert, and
-//     reports sheetMissing:true so the Health tab shows it distinctly
-//     rather than as a clean zero.
-//   - No dry-run mode. Fixed: CAS_WATCHDOG_DRY_RUN script property,
-//     defaulting to dry-run TRUE (anything other than the literal
-//     string "false" stays in dry-run) — deploying this file for the
-//     first time is safe by construction; going live needs a deliberate
-//     opt-out. See the dry-run section below for exactly what it does
-//     and doesn't skip.
+// DRY RUN by default: unless CAS_WATCHDOG_DRY_RUN is the string "false",
+// every read, count and alert happens and the timeout write is skipped
+// ("would time out", once a day).
 //
-// DELIBERATELY MIRRORS kos-personal's PATTERN, NOT REINVENTED:
-//   - Staleness tracked via a PropertiesService-backed release map
-//     (10_Turnstile.gs's _readReleaseMap_/_writeReleaseMap_), not a new
-//     sheet column — avoids touching RubricQueue/STAGING_PIPELINE/
-//     WarmUpQueue's existing schemas at all.
-//   - A row stuck past its threshold escalates to a terminal status
-//     instead of resetting forever — kos-personal's own fix for the
-//     exact "cycles invisibly forever" failure mode (see fix #2 above
-//     for why the specific status differs per queue here, unlike
-//     kos-personal's single STUDIO_TIMEOUT).
-//   - An unknown-status catch-all per queue (10_Turnstile.gs's
-//     _alertOnUnknownStatuses_), memoized so a standing unknown status
-//     doesn't re-alert every run.
-//   - A Chat webhook alert (5_Error_And_Utilities.gs's _sendChatAlert),
-//     using cas-ccps's OWN script property (CAS_CHAT_WEBHOOK_URL, not
-//     kos-personal's KOS_CHAT_WEBHOOK_URL) — a different Google account
-//     and Chat space per SMP-004's account bifurcation.
-//
-// ONE THING THIS FILE CANNOT MIRROR: kos-personal's Retry_Count lives on
-// STAGING_PIPELINE itself (a real column, SC.RETRY_COUNT). None of
-// cas-ccps's three queues has an equivalent column, and none of RubricQueue
-// or (cas-ccps's own) STAGING_PIPELINE has a true unique-row identifier the
-// way WarmUpQueue's Queue_ID or kos-personal's Payload_UID does. Handled
-// two ways below, both tracked entirely in the PropertiesService release
-// map rather than any sheet column:
-//   - WarmUpQueue rows are keyed by Queue_ID (a real, generated UID).
-//   - RubricQueue and STAGING_PIPELINE rows are keyed by sheet row number.
-//     This is a real tradeoff, not a hidden one: a row number is stable
-//     for as long as nothing above it is deleted or reordered, which
-//     holds for how both sheets are actually used today (rows are marked
-//     COMPLETE/terminal in place, never deleted, by anything currently in
-//     this codebase) — but it's worth knowing if that ever changes.
+// DATA: queue rows' statuses and times. Alerts and logs carry tab names,
+// row numbers, counts and dates, never a student's name, email or answer.
 // =============================================================================
 
-// -----------------------------------------------------------------------
-// RubricQueue's columns are 00_SharedConfig.js's RBQ (this file's own map,
-// derived from 05's appendRow() when 05's RQ05 had drifted, was folded in
-// 2026-11-21).
-// STAGING_PIPELINE (cas-ccps's own — Flow 2's trigger tab, not
-// kos-personal's identically-named sheet on a different account).
-// Confirmed from 03_QueueBridge.js's bridgeQueue().
+// STAGING_PIPELINE's columns, from 03_QueueBridge.js's bridgeQueue().
 const WD_STAGING_PIPELINE_COLUMNS = {
   TIMESTAMP: 0, QUEUE_ROW_REF: 1, STUDENT_FILE_ID: 2, CONFIG_ID: 3,
   TEACHER_EMAIL: 4, STATUS: 5,
 };
-// WarmUpQueue's columns are 00_SharedConfig.js's WQ (this file's own map,
-// WD_WARMUP_QUEUE_COLUMNS, was folded into it 2026-11-21). ARCHIVE_STATUS (21)
-// is self-healing: _ensureWarmUpQueueArchiveColumn_ below.
+// RubricQueue's columns are 00's RBQ; WarmUpQueue's are 00's WQ.
+// ARCHIVE_STATUS (21) is self-healing: _ensureWarmUpQueueArchiveColumn_ below.
 
-// -----------------------------------------------------------------------
-// Known statuses per queue. Anything NOT in a queue's known list is
-// treated as unknown — see checkUnknownStatuses_ below. Terminal-failure
-// statuses use a shared list matched by prefix (mirrors
-// TERMINAL_FAILED_STATUSES in kos-personal/5_Error_And_Utilities.gs)
-// since more than one queue can produce these.
-//
-// EXTRACTION_ERROR is listed here even though nothing writes it today —
-// see this file's closing section on the Flow 1 gap this watchdog can't
-// fix by itself, only make visible once the flow's own wiring is fixed
-// to write it.
-// -----------------------------------------------------------------------
+// Every status a queue's own code writes. Anything else, and not a
+// terminal failure (matched by prefix: more than one queue writes these),
+// is reported as unknown. EXTRACTION_ERROR is for Flow 1 once it writes one
+// (setup note 4 below).
 const WD_TERMINAL_FAILED_STATUSES = ['STUDIO_TIMEOUT', 'ERROR', 'ERROR_TIMEOUT', 'ERROR_EVALUATION', 'EVAL_ERROR', 'EXTRACTION_ERROR'];
-
 const WD_RUBRIC_QUEUE_KNOWN_STATUSES = ['PENDING_EXTRACTION', 'COMPLETE'];
 const WD_STAGING_PIPELINE_KNOWN_STATUSES = ['PENDING_INFERENCE', 'IN_PROCESS', 'COMPLETE'];
-// NOT_MEETING (24's retireOffDayWarmUps, 2026-10-19): a warm-up queued for a
-// day the student's period doesn't meet. Final, and no flow picks it up.
+// NOT_MEETING (24's retireOffDayWarmUps): a warm-up for a day the student's
+// period doesn't meet. Final; no flow picks it up.
 const WD_WARMUP_QUEUE_KNOWN_STATUSES = [
   'PENDING', 'PENDING_BRIDGE', 'PENDING_EVAL', 'DELIVERED', 'SCORED', 'INCOMPLETE', 'NOT_MEETING',
 ];
-
-// The terminal status each queue escalates a stuck row to — deliberately
-// NOT a single shared constant (see fix #2 in this file's own header):
-// each value here is one a real, already-existing reader in this queue's
-// own downstream code already understands.
-const WD_TIMEOUT_STATUS = {
-  RUBRIC_QUEUE: 'STUDIO_TIMEOUT',
-  STAGING_PIPELINE: 'ERROR_TIMEOUT',
-  WARMUP_QUEUE: 'INCOMPLETE',
-};
 
 function _wdIsKnownStatus_(status, knownList) {
   const s = String(status);
@@ -205,53 +77,75 @@ function _wdIsKnownStatus_(status, knownList) {
   return WD_TERMINAL_FAILED_STATUSES.some(function (prefix) { return s.indexOf(prefix) === 0; });
 }
 
-// -----------------------------------------------------------------------
-// Staleness thresholds. cas-ccps's Studio flows are all single-pass
-// (one Gemini call, sometimes two for Flow 2's optional Auditor step) —
-// tighter than kos-personal's 30-minute default felt reasonable for the
-// three WarmUpQueue statuses specifically, since Flows 3/4/5 are each
-// simpler than kos-personal's Curator flow. RubricQueue and
-// STAGING_PIPELINE kept at 30 to match kos-personal's own default until
-// there's a reason to tune them differently.
-//
-// STAGING_PIPELINE specifically: kept well above
-// 06_StagingPipeline_Turnstile.js's own 12-minute stale-IN_PROCESS
-// threshold on purpose — this file's role there is a backstop for the
-// case that fast layer itself has stopped running, not a competing
-// faster response. At 30 stale-minutes x WD_STUCK_THRESHOLD stale
-// resets below, this watchdog's own escalation can only ever fire after
-// something has been stuck roughly 7.5x longer than 06's own recovery
-// window — it should essentially never win that race under normal
-// operation.
-// -----------------------------------------------------------------------
-const WD_STALE_MINS = {
-  RUBRIC_QUEUE: 30,
-  STAGING_PIPELINE: 30,
-  WARMUP_PENDING: 20,
-  WARMUP_PENDING_BRIDGE: 20,
-  WARMUP_PENDING_EVAL: 20,
+const WD_RUBRIC_STUCK_MIN = 90;
+const WD_STAGING_STUCK_MIN = 90; // 06 times out at 12: this is for 06 not running
+const WD_EVAL_STUCK_MIN = 60;
+
+// The contract, per queue: for each watched status, how a row is judged
+// (stuck(row, ctx) -> "ok", "stuck" or "undated"), what a stuck row is
+// called in an alert, and the owner's own status to write (null: report
+// only). ctx: { nowMs, today, tz, paused3, paused4 }.
+const WD_CONTRACT = {
+  RubricQueue: {
+    statusCol: function () { return RBQ.STATUS; },
+    known: WD_RUBRIC_QUEUE_KNOWN_STATUSES,
+    watch: {
+      PENDING_EXTRACTION: {
+        stuck: function (row, ctx) { return _wdAgeOver_(row[RBQ.TIMESTAMP], WD_RUBRIC_STUCK_MIN, ctx); },
+        what: 'waiting over ' + WD_RUBRIC_STUCK_MIN + ' min for Flow 1',
+        timeoutStatus: 'STUDIO_TIMEOUT',
+      },
+    },
+  },
+  STAGING_PIPELINE: {
+    statusCol: function () { return WD_STAGING_PIPELINE_COLUMNS.STATUS; },
+    known: WD_STAGING_PIPELINE_KNOWN_STATUSES,
+    watch: {
+      IN_PROCESS: {
+        stuck: function (row, ctx) { return _wdAgeOver_(row[WD_STAGING_PIPELINE_COLUMNS.TIMESTAMP], WD_STAGING_STUCK_MIN, ctx); },
+        what: 'in process over ' + WD_STAGING_STUCK_MIN + ' min (06 times these out at 12: is it running?)',
+        timeoutStatus: 'ERROR_TIMEOUT',
+      },
+    },
+  },
+  WarmUpQueue: {
+    statusCol: function () { return WQ.STATUS; },
+    known: WD_WARMUP_QUEUE_KNOWN_STATUSES,
+    watch: {
+      PENDING: { stuck: _wdUndeliveredPastDay_, what: 'never delivered, lesson day passed', timeoutStatus: null },
+      PENDING_BRIDGE: { stuck: _wdUndeliveredPastDay_, what: 'never delivered, lesson day passed', timeoutStatus: null },
+      PENDING_EVAL: {
+        stuck: function (row, ctx) {
+          if (ctx.paused4) return 'ok';
+          const a = row[WQ.ANSWERED_AT];
+          const answered = a === '' || a === null || a === undefined ? row[WQ.DELIVERED_AT] : a;
+          return _wdAgeOver_(answered, WD_EVAL_STUCK_MIN, ctx);
+        },
+        what: 'answered, waiting over ' + WD_EVAL_STUCK_MIN + ' min for Flow 4 (left "being checked")',
+        timeoutStatus: null,
+      },
+    },
+  },
 };
-const WD_STUCK_THRESHOLD = 3; // stale resets before escalating to a terminal status
+
+function _wdAgeOver_(cell, minutes, ctx) {
+  const ms = cell === '' || cell === null || cell === undefined ? NaN : sheetTimestampMs_(cell);
+  if (isNaN(ms)) return 'undated';
+  return ctx.nowMs - ms > minutes * 60 * 1000 ? 'stuck' : 'ok';
+}
+
+// A warm-up not yet delivered is 41's and the morning check's until its
+// lesson day is over.
+function _wdUndeliveredPastDay_(row, ctx) {
+  if (ctx.paused3) return 'ok';
+  const d = cellYmd_(row[WQ.LESSON_DATE], ctx.tz);
+  if (d === '') return 'undated';
+  return d < ctx.today ? 'stuck' : 'ok';
+}
 
 // =============================================================================
-// runQueueWatchdog — main entry point. Fully headless, matching
-// kos-personal's runMatrixTurnstile(): no ui.alert, errors don't propagate
-// out and abort the whole run, one queue's problem doesn't hide another's.
-//
-// DRY RUN, ON BY DEFAULT: reads CAS_WATCHDOG_DRY_RUN as a Script
-// Property. Anything other than the exact string "false" (unset,
-// "true", a typo — all of them) keeps this run in dry-run mode. In dry
-// run, every scan, staleness clock, retry count, Chat alert, and Health
-// tab write happens exactly as it would live — the ONE thing skipped is
-// the actual terminal-status write to the monitored sheet itself (see
-// _wdCheckSheet_ below). This means a row that would have escalated
-// keeps sitting in its original watched status after a dry run, so if
-// it's still genuinely stuck it will be flagged again on a later run —
-// unlike a live escalation, which removes the row from the watched list
-// entirely. That's the correct, expected difference: dry run observes,
-// it doesn't fix anything, so of course an unresolved problem keeps
-// showing up. Set CAS_WATCHDOG_DRY_RUN = "false" once you've watched at
-// least one full cycle and are comfortable with what it reports.
+// runQueueWatchdog — headless: one queue's problem doesn't hide another's,
+// and a failed run says so in Chat and in the CAS signal.
 // =============================================================================
 function runQueueWatchdog() {
   const lock = LockService.getDocumentLock();
@@ -264,26 +158,26 @@ function runQueueWatchdog() {
   try {
     const cfg = getConfig_();
     const ss = SpreadsheetApp.openById(cfg.adminSsId);
-    const releaseMap = _wdReadReleaseMap_();
-    const dryRun = PropertiesService.getScriptProperties().getProperty('CAS_WATCHDOG_DRY_RUN') !== 'false';
+    const props = PropertiesService.getScriptProperties();
+    const dryRun = props.getProperty('CAS_WATCHDOG_DRY_RUN') !== 'false';
     signalInput.dryRun = dryRun;
-    const touchedKeys = new Set(); // every release-map key this run actually looked at — see _wdPruneReleaseMap_
+    const tz = Session.getScriptTimeZone();
+    const ctx = { nowMs: Date.now(), today: ymd_(new Date(), tz), tz: tz, paused3: flowPaused_(3), paused4: flowPaused_(4) };
+    const findings = [];
 
     const results = {
-      rubricQueue: _wdCheckRubricQueue_(ss, releaseMap, touchedKeys, dryRun),
-      stagingPipeline: _wdCheckStagingPipeline_(ss, releaseMap, touchedKeys, dryRun),
-      warmUpQueue: _wdCheckWarmUpQueue_(ss, releaseMap, touchedKeys, dryRun),
+      rubricQueue: _wdCheckQueue_(ss, 'RubricQueue', ctx, dryRun, findings),
+      stagingPipeline: _wdCheckQueue_(ss, 'STAGING_PIPELINE', ctx, dryRun, findings),
+      warmUpQueue: _wdCheckQueue_(ss, 'WarmUpQueue', ctx, dryRun, findings),
     };
 
-    _wdPruneReleaseMap_(releaseMap, touchedKeys);
-    _wdWriteReleaseMap_(releaseMap);
+    _wdAlert_(findings, ctx.today, dryRun);
+    props.deleteProperty('CAS_WATCHDOG_RELEASED'); // the per-row clocks it kept before the contract
     _wdWriteHealthTab_(ss, results, dryRun);
     signalInput.results = results;
 
-    const totalTimedOut = results.rubricQueue.timedOut + results.stagingPipeline.timedOut +
-      results.warmUpQueue.timedOut;
-    const totalUnknown = results.rubricQueue.unknown + results.stagingPipeline.unknown +
-      results.warmUpQueue.unknown;
+    const totalTimedOut = results.rubricQueue.timedOut + results.stagingPipeline.timedOut + results.warmUpQueue.timedOut;
+    const totalUnknown = results.rubricQueue.unknown + results.stagingPipeline.unknown + results.warmUpQueue.unknown;
     if (totalTimedOut > 0 || totalUnknown > 0) {
       console.log('[Watchdog]' + (dryRun ? ' [DRY RUN]' : '') + ' ' + totalTimedOut +
         ' row(s) timed out, ' + totalUnknown + ' unknown-status row(s) this run.');
@@ -304,244 +198,84 @@ function runQueueWatchdog() {
   }
 }
 
-// -----------------------------------------------------------------------
-// Per-queue check functions. Each: scans rows in a watched status,
-// checks the release map for how long the row's been in that status,
-// escalates past WD_STUCK_THRESHOLD stale checks, and counts unknown
-// statuses. Returns { watched, timedOut, unknown, sheetMissing? } for
-// the health tab / summary. A missing tab is reported loudly (log +
-// Chat alert), not silently folded into a clean all-zero result.
-// -----------------------------------------------------------------------
-
-function _wdCheckRubricQueue_(ss, releaseMap, touchedKeys, dryRun) {
-  const sheet = ss.getSheetByName('RubricQueue');
-  if (!sheet) return _wdReportMissingTab_('RubricQueue');
-  const C = RBQ;
-  return _wdCheckSheet_(sheet, 'RubricQueue', C.STATUS, ['PENDING_EXTRACTION'],
-    WD_RUBRIC_QUEUE_KNOWN_STATUSES, WD_STALE_MINS.RUBRIC_QUEUE, WD_TIMEOUT_STATUS.RUBRIC_QUEUE,
-    releaseMap, touchedKeys, function (row, rowNum) { return 'row:' + rowNum; }, true, dryRun);
-  // no true UID for RubricQueue — see file header. scanUnknownToo=true.
-}
-
-function _wdCheckStagingPipeline_(ss, releaseMap, touchedKeys, dryRun) {
-  const sheet = ss.getSheetByName('STAGING_PIPELINE');
-  if (!sheet) return _wdReportMissingTab_('STAGING_PIPELINE');
-  const C = WD_STAGING_PIPELINE_COLUMNS;
-  return _wdCheckSheet_(sheet, 'STAGING_PIPELINE', C.STATUS, ['IN_PROCESS'],
-    WD_STAGING_PIPELINE_KNOWN_STATUSES, WD_STALE_MINS.STAGING_PIPELINE, WD_TIMEOUT_STATUS.STAGING_PIPELINE,
-    releaseMap, touchedKeys, function (row, rowNum) { return 'row:' + rowNum; }, true, dryRun);
-}
-
-// WarmUpQueue watches THREE statuses with different thresholds and (for
-// PENDING_BRIDGE specifically) the highest practical value of all of
-// this: a row stuck at PENDING_BRIDGE means Flow 5 never picked it up —
-// exactly the new failure mode the Flow 5/Flow 3 ordering fix
-// (24_WarmUpBridge.js, a later step in this adoption) introduces if
-// Flow 5 itself is ever misconfigured or turned off in Studio. Before
-// that fix, this risk didn't exist because there was no PENDING_BRIDGE
-// status at all — worth being direct that this watchdog is partly
-// covering a risk that later fix creates, not just pre-existing ones.
-// PENDING_BRIDGE is watched here even though nothing writes it yet
-// (that fix lands after this one, per this adoption's own landing
-// order) — deliberately, so monitoring is already live the moment it
-// starts being written, rather than needing a third change to this
-// file later.
-function _wdCheckWarmUpQueue_(ss, releaseMap, touchedKeys, dryRun) {
-  const sheet = ss.getSheetByName('WarmUpQueue');
-  if (!sheet) return _wdReportMissingTab_('WarmUpQueue');
-  const C = WQ;
-  const timeoutStatus = WD_TIMEOUT_STATUS.WARMUP_QUEUE;
-  // A paused flow's rows wait on purpose (00k): never stale, never timed out.
-  const paused3 = flowPaused_(3), paused4 = flowPaused_(4);
-  // A warm-up not yet delivered whose lesson is today or later is 41's to
-  // finish: it paces Flow 3's inputs, retries an unanswered one, and gives
-  // the teacher's anchor when the retries run out, and the 6:15 morning
-  // check (86) gives it for any of today's left. Timing it out here would
-  // mark a warm-up the student never saw INCOMPLETE. Only a row whose
-  // lesson day has passed (or whose date can't be read) is clocked.
-  const tz = Session.getScriptTimeZone();
-  const today = ymd_(new Date(), tz);
-  const notYetDue = function (row) {
-    const d = cellYmd_(row[C.LESSON_DATE], tz);
-    return d !== '' && d >= today;
+// One read of a queue's tab, every row judged by its status's contract.
+// Returns { watched, waiting, timedOut, unknown } (or sheetMissing) for the
+// Health tab and the signal; adds what to say to findings.
+function _wdCheckQueue_(ss, label, ctx, dryRun, findings) {
+  const sheet = ss.getSheetByName(label);
+  if (!sheet) return _wdReportMissingTab_(label);
+  const out = { watched: 0, waiting: 0, timedOut: 0, unknown: 0 };
+  if (sheet.getLastRow() <= 1) return out;
+  const c = WD_CONTRACT[label];
+  const col = c.statusCol();
+  const data = sheet.getDataRange().getValues();
+  const note = function (kind, rowNum, text, always) {
+    let f = findings.find(function (x) { return x.kind === kind; });
+    if (!f) { f = { kind: kind, label: label, text: text, rows: [], always: !!always }; findings.push(f); }
+    f.rows.push(rowNum);
   };
-
-  const pending = _wdCheckSheet_(sheet, 'WarmUpQueue', C.STATUS, ['PENDING'],
-    WD_WARMUP_QUEUE_KNOWN_STATUSES, paused3 ? Infinity : WD_STALE_MINS.WARMUP_PENDING, timeoutStatus,
-    releaseMap, touchedKeys, function (row) { return String(row[C.QUEUE_ID]).trim(); }, true, dryRun, notYetDue);
-  const pendingBridge = _wdCheckSheet_(sheet, 'WarmUpQueue', C.STATUS, ['PENDING_BRIDGE'],
-    WD_WARMUP_QUEUE_KNOWN_STATUSES, paused3 ? Infinity : WD_STALE_MINS.WARMUP_PENDING_BRIDGE, timeoutStatus,
-    releaseMap, touchedKeys, function (row) { return String(row[C.QUEUE_ID]).trim(); }, false, dryRun, notYetDue);
-  // An answered warm-up waiting for Flow 4's score is never timed out:
-  // INCOMPLETE would tell the student no response was written, and 25 would
-  // score the answer again as late (no feedback, no extra credit). Flow 4
-  // shares 41's pacing and retries and has no fallback, so a backlog can
-  // outlast any timeout; the row stays "being checked" and is alerted on.
-  const pendingEval = _wdCheckSheet_(sheet, 'WarmUpQueue', C.STATUS, ['PENDING_EVAL'],
-    WD_WARMUP_QUEUE_KNOWN_STATUSES, paused4 ? Infinity : WD_STALE_MINS.WARMUP_PENDING_EVAL, null,
-    releaseMap, touchedKeys, function (row) { return String(row[C.QUEUE_ID]).trim(); }, false, dryRun);
-  // Unknown-status scan only needs to run once per sheet, not once per
-  // watched status — folded into the PENDING pass above via its own
-  // scanUnknownToo=true (that pass already loops over every row in the
-  // sheet, not just PENDING ones, so it alone sees the whole tab). The
-  // other two passes leave scanUnknownToo false so an unknown status
-  // isn't triple-counted across all three passes for the same row —
-  // this is the fix for the review's finding that the ORIGINAL zip's
-  // now-removed third branch (a scanUnknownToo=false pass silently
-  // tallying an unknown count that its own return statement then
-  // discarded) was genuinely dead code, not a real safety net.
-  return {
-    watched: pending.watched + pendingBridge.watched + pendingEval.watched,
-    timedOut: pending.timedOut + pendingBridge.timedOut + pendingEval.timedOut,
-    unknown: pending.unknown,
-  };
+  for (let i = 1; i < data.length; i++) {
+    const row = data[i];
+    // A row cleared by hand isn't a queue row.
+    if (row.every(function (v) { return v === '' || v === null; })) continue;
+    const status = String(row[col]).trim();
+    const rule = c.watch[status];
+    if (!rule) {
+      if (!_wdIsKnownStatus_(status, c.known)) {
+        out.unknown++;
+        note(label + ':unknown:' + status, i + 1, 'status "' + status + '", which no code writes');
+      }
+      continue;
+    }
+    out.watched++;
+    const verdict = rule.stuck(row, ctx);
+    if (verdict === 'ok') continue;
+    if (verdict === 'undated') {
+      out.waiting++;
+      note(label + ':' + status + ':undated', i + 1, 'at ' + status + ' with no time to read its age from');
+    } else if (rule.timeoutStatus && !dryRun) {
+      sheet.getRange(i + 1, col + 1).setValue(rule.timeoutStatus);
+      out.timedOut++;
+      note(label + ':' + status + ':timedOut', i + 1, rule.what + ': set to ' + rule.timeoutStatus, true);
+    } else if (rule.timeoutStatus) {
+      out.timedOut++;
+      note(label + ':' + status + ':wouldTimeOut', i + 1, rule.what + ': [DRY RUN] would be set to ' + rule.timeoutStatus);
+    } else {
+      out.waiting++;
+      note(label + ':' + status + ':stuck', i + 1, rule.what);
+    }
+  }
+  return out;
 }
 
 function _wdReportMissingTab_(sheetLabel) {
   const msg = sheetLabel + ' tab not found — the watchdog cannot monitor this queue at all.';
   console.error('[Watchdog] ' + msg);
   _wdSendChatAlert_('🔴 ' + msg);
-  return { watched: 0, timedOut: 0, unknown: 0, sheetMissing: true };
+  return { watched: 0, waiting: 0, timedOut: 0, unknown: 0, sheetMissing: true };
 }
 
-// Shared scan logic for one sheet + one watched status. scanUnknownToo
-// runs the unknown-status catch-all as part of this same pass.
-//
-// dryRun: when true, every read, clock, and alert below happens exactly
-// as it would live — the ONE line skipped is the actual
-// sheet.getRange(...).setValue(timeoutStatus) write. See
-// runQueueWatchdog's own header for the full reasoning.
-//
-// notYetFn (optional): a watched row it returns true for is counted but
-// not clocked, so it can't time out (and its old clock is pruned).
-// timeoutStatus null: a row past the threshold is alerted on once and
-// never changed.
-function _wdCheckSheet_(sheet, sheetLabel, statusCol, watchedStatuses, knownStatuses,
-                          staleMins, timeoutStatus, releaseMap, touchedKeys, keyFn,
-                          scanUnknownToo, dryRun, notYetFn) {
-  const lastRow = sheet.getLastRow();
-  if (lastRow <= 1) return { watched: 0, timedOut: 0, unknown: 0 };
-
-  const data = sheet.getDataRange().getValues();
-  const nowMs = new Date().getTime();
-  const staleMs = staleMins * 60 * 1000;
-  let watched = 0, timedOut = 0, unknown = 0;
-
-  for (let i = 1; i < data.length; i++) {
-    const row = data[i];
-    const rowNum = i + 1;
-    // A fully blank row (cleared by hand, not deleted) isn't a queue row;
-    // counting it as an unknown status would be a false alarm.
-    if (row.every(function (c) { return c === '' || c === null; })) continue;
-    const status = String(row[statusCol]).trim();
-
-    if (watchedStatuses.indexOf(status) !== -1) {
-      watched++;
-      if (notYetFn && notYetFn(row)) continue;
-      // The key includes the row's OWN current status (fix #4 in this
-      // file's header) — a row that legitimately transitions to a
-      // different watched status (e.g. WarmUpQueue's PENDING ->
-      // PENDING_EVAL) starts a fresh clock under a new key, rather than
-      // inheriting a stale timestamp from its previous phase.
-      const key = sheetLabel + ':' + status + ':' + keyFn(row, rowNum);
-      touchedKeys.add(key);
-      const firstSeenMs = releaseMap[key];
-
-      if (!firstSeenMs) {
-        releaseMap[key] = nowMs; // first time seen in this status
-      } else if (nowMs - firstSeenMs > staleMs) {
-        const retryKey = key + ':retries';
-        touchedKeys.add(retryKey);
-        const retries = (releaseMap[retryKey] || 0) + 1;
-        releaseMap[retryKey] = retries;
-        releaseMap[key] = nowMs; // reset the clock either way
-
-        if (retries >= WD_STUCK_THRESHOLD && timeoutStatus === null) {
-          // Alert only: said once, when the row first passes the threshold;
-          // the row is left in its status for its flow to finish.
-          if (retries === WD_STUCK_THRESHOLD) {
-            console.error('[Watchdog] ' + sheetLabel + ' row ' + rowNum + ' still at ' + status +
-              ' after ' + retries + ' stale checks; left as it is.');
-            _wdSendChatAlert_(
-              '🟠 Still waiting — ' + sheetLabel + ' row ' + rowNum + '\n' +
-              'At "' + status + '" for over ' + (staleMins * retries) + ' minutes. Left as it is, so the ' +
-              'work is kept: check the flow is turned on and answering.'
-            );
-          }
-        } else if (retries >= WD_STUCK_THRESHOLD) {
-          if (!dryRun) {
-            sheet.getRange(rowNum, statusCol + 1).setValue(timeoutStatus);
-          }
-          timedOut++;
-          delete releaseMap[key];
-          delete releaseMap[retryKey];
-          console.error('[Watchdog]' + (dryRun ? ' [DRY RUN]' : '') + ' ' + sheetLabel + ' row ' + rowNum +
-            (dryRun ? ' would escalate to ' : ' -> ') + timeoutStatus +
-            ' after ' + retries + ' stale checks (status was ' + status + ').');
-          _wdSendChatAlert_(
-            '🔴 ' + (dryRun ? '[DRY RUN] would escalate to ' + timeoutStatus : timeoutStatus + ' — escalated') +
-            ' — ' + sheetLabel + ' row ' + rowNum + '\n' +
-            'Stuck at "' + status + '" for over ' + (staleMins * retries) + ' minutes.\n' +
-            'A Studio flow likely never picked this row up — check the flow is turned on ' +
-            'and its trigger condition matches this status.'
-          );
-        }
-      }
-      // else: still within the staleness window, nothing to do yet.
-    } else if (scanUnknownToo && !_wdIsKnownStatus_(status, knownStatuses)) {
-      unknown++;
-      const alertKey = sheetLabel + ':unknown:' + rowNum + ':' + status;
-      touchedKeys.add(alertKey);
-      if (!releaseMap[alertKey]) {
-        releaseMap[alertKey] = nowMs;
-        console.error('[Watchdog] ' + sheetLabel + ' row ' + rowNum +
-          ' has unrecognized status "' + status + '".');
-        _wdSendChatAlert_(
-          '⚠️ Unrecognized status — ' + sheetLabel + ' row ' + rowNum + '\n' +
-          '"' + status + '" doesn’t match any known or terminal-failure status. ' +
-          'Alerting once; this row won’t re-alert unless the status text changes.'
-        );
-      }
-    }
-  }
-
-  return { watched: watched, timedOut: timedOut, unknown: scanUnknownToo ? unknown : 0 };
-}
-
-// -----------------------------------------------------------------------
-// Release map — PropertiesService-backed { "sheet:status:key": timestampMs },
-// same storage pattern as kos-personal's KOS_TURNSTILE_RELEASED
-// (10_Turnstile.gs), separate property key so the two never collide.
-// -----------------------------------------------------------------------
-function _wdReadReleaseMap_() {
-  try {
-    const raw = PropertiesService.getScriptProperties().getProperty('CAS_WATCHDOG_RELEASED');
-    return raw ? JSON.parse(raw) : {};
-  } catch (e) {
-    console.warn('[Watchdog] Release map corrupt — resetting. ' + e.message);
-    return {};
-  }
-}
-
-function _wdWriteReleaseMap_(map) {
-  PropertiesService.getScriptProperties()
-    .setProperty('CAS_WATCHDOG_RELEASED', JSON.stringify(map));
-}
-
-// Drops every release-map key NOT touched during this run — see
-// runQueueWatchdog's own header, fix #1. Every row still in a watched
-// status gets its key touched every single run (the scan is a full pass
-// over every row, not incremental), so anything left over belongs to a
-// row that has since moved to an untracked status (resolved normally,
-// escalated, or archived/deleted) and is safe to drop. This is what
-// keeps CAS_WATCHDOG_RELEASED from growing without bound over the
-// system's lifetime — the same failure class already fixed once in
-// kos-personal/10_Turnstile.gs, which this port had otherwise
-// silently reintroduced.
-function _wdPruneReleaseMap_(releaseMap, touchedKeys) {
-  Object.keys(releaseMap).forEach(function (key) {
-    if (!touchedKeys.has(key)) delete releaseMap[key];
+// One Chat message for the run: a timeout written every time, any other
+// kind once a day. CAS_WATCHDOG_ALERTED keeps the day each kind was last
+// said, only for kinds still found, so it stays a few entries long.
+function _wdAlert_(findings, today, dryRun) {
+  const props = PropertiesService.getScriptProperties();
+  let said = {};
+  try { said = JSON.parse(props.getProperty('CAS_WATCHDOG_ALERTED') || '{}') || {}; } catch (e) { said = {}; }
+  const lines = [];
+  const kept = {};
+  findings.forEach(function (f) {
+    kept[f.kind] = said[f.kind] || '';
+    if (!f.always && said[f.kind] === today) return;
+    kept[f.kind] = today;
+    const shown = f.rows.slice(0, 5).join(', ') + (f.rows.length > 5 ? ', …' : '');
+    lines.push('• ' + f.label + ': ' + f.rows.length + ' row' + (f.rows.length === 1 ? '' : 's') + ' ' + f.text + ' (row' + (f.rows.length === 1 ? ' ' : 's ') + shown + ')');
+    console.error('[Watchdog]' + (dryRun ? ' [DRY RUN]' : '') + ' ' + lines[lines.length - 1].slice(2));
   });
+  props.setProperty('CAS_WATCHDOG_ALERTED', JSON.stringify(kept));
+  if (lines.length) {
+    _wdSendChatAlert_('🟠 cas-ccps queues' + (dryRun ? ' [DRY RUN]' : '') + '\n' + lines.join('\n'));
+  }
 }
 
 // -----------------------------------------------------------------------
@@ -558,29 +292,28 @@ function _wdWriteHealthTab_(ss, results, dryRun) {
   if (!sheet) sheet = ss.insertSheet('Health');
   sheet.clear();
 
-  const watchedCell = function (r) { return r.sheetMissing ? 'TAB MISSING' : r.watched; };
-  const timedOutCell = function (r) { return r.sheetMissing ? '—' : r.timedOut; };
-  const unknownCell = function (r) { return r.sheetMissing ? '—' : r.unknown; };
+  const cell = function (r, k) { return r.sheetMissing ? (k === 'watched' ? 'TAB MISSING' : '—') : r[k]; };
+  const line = function (name, r) { return [name, cell(r, 'watched'), cell(r, 'waiting'), cell(r, 'timedOut')]; };
 
   const rows = [
-    ['cas-ccps Queue Health' + (dryRun ? ' (DRY RUN)' : ''), '', ''],
-    ['Last checked', new Date(), ''],
-    ['', '', ''],
-    ['Queue', 'Watched (in-flight)', 'Timed out this run'],
-    ['RubricQueue (Flow 1)', watchedCell(results.rubricQueue), timedOutCell(results.rubricQueue)],
-    ['STAGING_PIPELINE (Flow 2)', watchedCell(results.stagingPipeline), timedOutCell(results.stagingPipeline)],
-    ['WarmUpQueue (Flows 3/4/5)', watchedCell(results.warmUpQueue), timedOutCell(results.warmUpQueue)],
-    ['', '', ''],
-    ['Unknown-status rows found', '', ''],
-    ['RubricQueue', unknownCell(results.rubricQueue), ''],
-    ['STAGING_PIPELINE', unknownCell(results.stagingPipeline), ''],
-    ['WarmUpQueue', unknownCell(results.warmUpQueue), ''],
+    ['cas-ccps Queue Health' + (dryRun ? ' (DRY RUN)' : ''), '', '', ''],
+    ['Last checked', new Date(), '', ''],
+    ['', '', '', ''],
+    ['Queue', 'Watched (in-flight)', 'Waiting too long (left to its flow)', 'Timed out this run'],
+    line('RubricQueue (Flow 1)', results.rubricQueue),
+    line('STAGING_PIPELINE (Flow 2)', results.stagingPipeline),
+    line('WarmUpQueue (Flows 3/4/5)', results.warmUpQueue),
+    ['', '', '', ''],
+    ['Unknown-status rows found', '', '', ''],
+    ['RubricQueue', cell(results.rubricQueue, 'unknown'), '', ''],
+    ['STAGING_PIPELINE', cell(results.stagingPipeline, 'unknown'), '', ''],
+    ['WarmUpQueue', cell(results.warmUpQueue, 'unknown'), '', ''],
   ];
-  sheet.getRange(1, 1, rows.length, 3).setValues(rows);
+  sheet.getRange(1, 1, rows.length, 4).setValues(rows);
   sheet.getRange(2, 2).setNumberFormat('yyyy-mm-dd hh:mm'); // a bare date hides whether the trigger runs
   sheet.getRange(1, 1).setFontWeight('bold').setFontSize(14);
-  sheet.getRange(4, 1, 1, 3).setFontWeight('bold');
-  sheet.autoResizeColumns(1, 3);
+  sheet.getRange(4, 1, 1, 4).setFontWeight('bold');
+  sheet.autoResizeColumns(1, 4);
 }
 
 // =============================================================================
@@ -784,7 +517,7 @@ function _wdSendChatAlert_(message) {
 
 const WD_TRIGGER_FN = 'runQueueWatchdog';
 
-// Safe to re-run: a second copy would race the first over the release map.
+// Safe to re-run: a second copy would run every check twice.
 // Through 64's lcInstallJob_ (2026-11-20, audit 1.1): into the Ledger cycle
 // when it is installed, its own 10-minute trigger only when it isn't. True
 // when something was added.
@@ -802,12 +535,13 @@ function removeQueueWatchdogTrigger() {
 }
 
 // -----------------------------------------------------------------------
-// Answered warm-ups the watchdog marked INCOMPLETE while they waited for
-// Flow 4 (before it left PENDING_EVAL alone, 2026-12-19). Their sign: an
-// answer in response_text and no total score; 25 marks a blank warm-up
-// INCOMPLETE with an empty answer and 0s. Each goes back to PENDING_EVAL,
-// so 41 sends it to Flow 4 and it is scored as answered on time.
-// Preview first; both log counts only.
+// Warm-ups the watchdog marked INCOMPLETE before the stuck contract.
+// Answered ones (an answer in response_text, no total score; 25 marks a
+// blank warm-up INCOMPLETE with an empty answer and 0s) go back to
+// PENDING_EVAL, so 41 sends them to Flow 4 and they are scored as answered
+// on time. Never-delivered ones (no delivered_at, no word count: 25 always
+// writes one) are counted, not changed: what they should become is the
+// operator's call. Preview first; both log counts only.
 // -----------------------------------------------------------------------
 function previewWatchdogIncompleteRepair() { return _wdRepairIncompletes_(false); }
 function repairWatchdogIncompletes() { return _wdRepairIncompletes_(true); }
@@ -815,16 +549,23 @@ function repairWatchdogIncompletes() { return _wdRepairIncompletes_(true); }
 function _wdRepairIncompletes_(apply) {
   requireScriptOwner_();
   const sheet = SpreadsheetApp.openById(getConfig_().adminSsId).getSheetByName('WarmUpQueue');
-  const out = { found: 0, restored: 0 };
+  const out = { found: 0, restored: 0, neverDelivered: 0 };
   if (!sheet || sheet.getLastRow() < 2) return out;
-  const data = sheet.getRange(2, 1, sheet.getLastRow() - 1, WQ.RESPONSE_TEXT + 1).getValues();
+  const width = Math.min(sheet.getLastColumn(), WQ.DELIVERED_AT + 1);
+  const data = sheet.getRange(2, 1, sheet.getLastRow() - 1, width).getValues();
   data.forEach(function (r, i) {
     if (String(r[WQ.STATUS]).trim() !== 'INCOMPLETE') return;
-    if (!String(r[WQ.RESPONSE_TEXT] || '').trim() || String(r[WQ.TOTAL_SCORE]).trim() !== '') return;
+    const answer = String(r[WQ.RESPONSE_TEXT] || '').trim();
+    if (!answer && String(r[WQ.WORD_COUNT]).trim() === '' && String(r[WQ.DELIVERED_AT] === undefined ? '' : r[WQ.DELIVERED_AT]).trim() === '') {
+      out.neverDelivered++;
+      return;
+    }
+    if (!answer || String(r[WQ.TOTAL_SCORE]).trim() !== '') return;
     out.found++;
     if (apply) { sheet.getRange(i + 2, WQ.STATUS + 1).setValue('PENDING_EVAL'); out.restored++; }
   });
   Logger.log('[Watchdog] Answered warm-ups marked INCOMPLETE while waiting for Flow 4: ' + out.found +
-    (apply ? '; ' + out.restored + ' put back to PENDING_EVAL for Flow 4.' : '. repairWatchdogIncompletes() puts them back.'));
+    (apply ? '; ' + out.restored + ' put back to PENDING_EVAL for Flow 4.' : '. repairWatchdogIncompletes() puts them back.') +
+    ' Never delivered and marked INCOMPLETE: ' + out.neverDelivered + ' (left as they are).');
   return out;
 }

@@ -60,12 +60,11 @@
 //      simultaneously.
 //
 //   2. THE WATCHDOG WILL NOTICE THEM. 34_QueueWatchdog.js watches exactly
-//      these statuses for staleness, so a fixture left in place past
-//      WD_STALE_MINS will be reported as a stuck row. It defaults to dry-run
-//      (CAS_WATCHDOG_DRY_RUN), so it alerts rather than escalating anything —
-//      but if you've turned dry-run off, a stale fixture can be auto-moved to
-//      the timeout status. Either way that's the watchdog doing its job, not
-//      misfiring. Run removeFlowFixtures() when you're done building.
+//      these statuses, so a fixture left in place past its contract's
+//      limit (WD_CONTRACT) is reported as stuck, and with dry run off a
+//      Flow 1 or Flow 2 fixture is set to its timeout status. That's the
+//      watchdog doing its job, not misfiring. Run removeFlowFixtures() when
+//      you're done building.
 // =============================================================================
 
 const FX_CONFIG_PREFIX = "VDOE-FIXTURE-";

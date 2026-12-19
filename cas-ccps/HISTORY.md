@@ -4240,3 +4240,32 @@ asks `getDashboardData` as before. Each load logs "[S07] page data: …"
 Executions, beside the Student Dashboard's "[S13] page data", so the next
 step can be chosen from real numbers.
 
+
+## The watchdog keeps to its queues' owners (2026-12-19)
+
+From the operator's class notes: the watchdog broke, and it felt like a
+bigger issue underneath. It was: the watchdog kept its own clock per row
+(when it had first "released" a row, in one Script Property capped near
+9 KB, about 140 rows, so a backlog would have broken every run) and wrote
+outcomes only a queue's owner should decide, which is how #788 and #789
+happened. It read WarmUpQueue three times a run.
+
+Now one table, `WD_CONTRACT`, says for each queue which statuses it watches
+and when a row is stuck, reading the row's own time (RubricQueue's and
+staging's TIMESTAMP, a warm-up's lesson date, ANSWERED_AT or DELIVERED_AT).
+Only where the owner already has a timeout status does the watchdog write
+it: RubricQueue PENDING_EXTRACTION over 90 minutes becomes STUDIO_TIMEOUT
+(the 35 canary and 69b read it), staging IN_PROCESS over 90 becomes
+ERROR_TIMEOUT (06 times these out at 12, so one past 90 means 06 isn't
+running). A warm-up is never changed: one still PENDING after its lesson
+day, or answered and waiting on Flow 4 over 60 minutes, is reported, and
+left to 41 and 25. A paused flow's rows are left alone. Each tab is read
+once; one Chat message a run carries every finding, and a kind of finding
+is said at most once a day (`CAS_WATCHDOG_ALERTED`, one date per kind);
+the old property is deleted on the first run. The Health tab shows, per
+queue, rows watched, waiting too long, and timed out this run.
+
+`previewWatchdogIncompleteRepair()` also counts the warm-ups the old
+watchdog marked INCOMPLETE that were never delivered (no answer, no word
+count, no DELIVERED_AT); the repair leaves them, as what they should
+become is the operator's call.

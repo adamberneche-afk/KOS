@@ -62,7 +62,7 @@ shares each project's global scope.
 | `31_PacingGuideManager.js` | central-ledger, teacher-dashboard |  | Manages the PacingGuide tab — imports the JSON pacing guide, resolves lesson dates to unit IDs, and supplies warmup_anchor seeds to Script 24 for inclusion in WarmUpQueue snapshots. |
 | `32_CompetencyRubricImporter.js` | central-ledger, teacher-dashboard |  | Imports CompetencyRubrics.json into the CompetencyRubrics tab, and exports lookup functions used by Script 24 when building WarmUpQueue lesson context snapshots, and by Script 27 when compiling a … |
 | `33_ArtifactCompetencyBridge.js` | central-ledger |  | Connects Module 1 work artifacts to Module 2 competency tracking. |
-| `34_QueueWatchdog.js` | central-ledger |  | Watches the Studio-flow queues for stale, timed-out and unknown-status rows, and alerts and escalates. |
+| `34_QueueWatchdog.js` | central-ledger |  | The backstop over the Studio-flow queues. |
 | `34b_CasAttentionSignal.js` | central-ledger |  | Writes the CAS attention signal: counts of what needs the teacher, the only view of CAS the KOS Claude Project has. |
 | `34c_OvernightHealth.js` | central-ledger |  | The morning check on the night's runs (2026-10-18). |
 | `35_FlowPreflightAndCanary.js` | central-ledger |  | Two flow diagnostics: a structural preflight check, and canaries that seed, verify and clean up a test row. |
