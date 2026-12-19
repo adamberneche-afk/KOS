@@ -96,7 +96,7 @@ tab, where they can adapt it.
 1. **One lesson accessor.** **Built 2026-12-19 (#805):** `55c_Lessons.js`; 18 files
    read lessons only through it (`lesson-accessor.test.js` fails any other read),
    and it returns the generated data itself for every lesson, course and part.
-2. **The `Lessons` tab overlay.** **Built 2026-12-19 (this PR):** 55c reads the tab
+2. **The `Lessons` tab overlay.** **Built 2026-12-19 (#806):** 55c reads the tab
    once a run (cached 10 minutes); a LIVE row replaces or adds a lesson, with its
    parts and card; the Student Dashboard's cards follow it; a bad row is skipped
    and named by the data axioms' R7. Nothing writes the tab until phase 3.
