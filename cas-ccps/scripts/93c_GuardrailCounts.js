@@ -1,0 +1,136 @@
+// =============================================================================
+// FILE: 93c_GuardrailCounts.js
+// BOUND TO: Central Ledger spreadsheet (cas-ccps:central-ledger)
+// TRIGGERS: none of its own. 34b's runQueueWatchdog() calls
+// recordGuardrailCountsDaily_() every run; it writes once a day, the first
+// run after midnight, the row for the day just ended.
+//
+// PURPOSE: What the guardrails did, one GuardrailCounts row per day: counts only, for the Guardrails view (93) and the report shared from it.
+//
+// Each day's row, and where each number comes from:
+//   ScreenFound     the times the system-text screen (00f) found system text
+//                   in a student's words that day: one GuardrailScreen row
+//                   each, written by 00f in all three projects. A retry or a
+//                   re-read of the same text counts again.
+//   WarmUpsRefused  generated warm-ups refused that day by the shape or
+//                   plausibility check (41), the teacher's own sent instead:
+//                   WarmUpFlowReturn rows noted ANCHOR_FALLBACK, not counting
+//                   the ones Studio never answered (41's and 86's no-return
+//                   fallbacks). Those rows are pruned after 14 days, so the
+//                   count is taken daily.
+//   HeldWaiting     Flow 2 results held for the teacher (39g) and not yet
+//                   released, when the row is written.
+//   Superseded      held results never delivered because the student
+//                   submitted again (39h), all to date.
+//   AgreedPct,      the newest Flow 2 version's re-grade agreement (39e), in
+//   Compared        percent, over the milestones compared; blank until any.
+//   HoldOn          yes when that agreement, over enough milestones, is under
+//                   the threshold, so new feedback is held.
+//   FlowsPaused     the flows paused (00k) when the row is written: "2 3".
+// A number that can't be read is left blank and the rest are written. A day
+// the watchdog didn't run at all gets no row. GuardrailScreen rows older than
+// 30 days are deleted once counted.
+//
+// DATA BOUNDARY: reads statuses, times and notes; writes dates and counts.
+// No student name, address, file or text.
+// =============================================================================
+
+const GC_TAB = "GuardrailCounts";
+const GC_HEADERS = ["Date", "Term", "ScreenFound", "WarmUpsRefused", "HeldWaiting", "Superseded",
+  "AgreedPct", "Compared", "HoldOn", "FlowsPaused", "WrittenAt"];
+const GC_PAUSE_FLOWS = [2, 3, 4, 6];
+const GC_SCREEN_KEEP_DAYS = 30;
+
+// Writes the row for the day before `now` unless it is there. True when written.
+function recordGuardrailCountsDaily_(now, tz) {
+  now = now ? new Date(now) : new Date();
+  tz = tz || Session.getScriptTimeZone();
+  const ss = SpreadsheetApp.openById(getConfig_().ledgerSsId);
+  const day = _gcDayBefore_(now, tz);
+  let tab = ss.getSheetByName(GC_TAB);
+  if (!tab) {
+    tab = ss.insertSheet(GC_TAB);
+    tab.appendRow(GC_HEADERS);
+  }
+  const last = tab.getLastRow();
+  if (last > 1 && cellYmd_(tab.getRange(last, 1).getValue(), tz) === day) return false;
+  tab.appendRow(guardrailCountsFor_(ss, day, now, tz));
+  _gcPruneScreen_(ss, now);
+  return true;
+}
+
+// "YYYY-MM-DD" of the day before now, in tz.
+function _gcDayBefore_(now, tz) {
+  const p = ymd_(now, tz).split("-").map(Number);
+  return ymd_(new Date(p[0], p[1] - 1, p[2] - 1, 12), tz);
+}
+
+// The row for `day`, in GC_HEADERS order.
+function guardrailCountsFor_(ss, day, now, tz) {
+  const read = function (fn) {
+    try { return fn(); } catch (e) { console.error("[GuardrailCounts] " + e.message); return ""; }
+  };
+  const p = day.split("-").map(Number);
+  const agreement = read(function () {
+    const reports = consistencyReport_(_cpRows_(ss));
+    return reports[reports.length - 1] || null;
+  });
+  const fiStatuses = read(function () { return _gcColumn_(ss.getSheetByName(TABS.flowInput), FI.READY_STATUS); });
+  return [
+    day,
+    read(function () { return currentTerm_(new Date(p[0], p[1] - 1, p[2], 12)); }),
+    read(function () { return _gcScreenFound_(ss, day, tz); }),
+    read(function () { return _gcWarmUpsRefused_(ss, day, tz); }),
+    read(function () { return heldFeedbackCount_(ss); }),
+    fiStatuses === "" ? "" : fiStatuses.filter(function (s) { return s === FI_SUPERSEDED; }).length,
+    agreement && agreement.compared ? Math.round(100 * agreement.agreed / agreement.compared) : "",
+    agreement ? agreement.compared : "",
+    read(function () { return consistencyBelow_(ss) ? "yes" : "no"; }),
+    read(function () { return GC_PAUSE_FLOWS.filter(function (n) { return flowPaused_(n); }).join(" "); }),
+    now,
+  ];
+}
+
+// One column's values below the header, trimmed; [] for a missing or empty tab.
+function _gcColumn_(sheet, col) {
+  if (!sheet || sheet.getLastRow() < 2) return [];
+  return sheet.getRange(2, col + 1, sheet.getLastRow() - 1, 1).getValues()
+    .map(function (r) { return String(r[0]).trim(); });
+}
+
+function _gcOnDay_(value, day, tz) {
+  const ms = sheetTimestampMs_(value);
+  return !isNaN(ms) && ymd_(new Date(ms), tz) === day;
+}
+
+function _gcScreenFound_(ss, day, tz) {
+  const sheet = ss.getSheetByName(GR_SCREEN_TAB);
+  if (!sheet || sheet.getLastRow() < 2) return 0;
+  return sheet.getRange(2, 1, sheet.getLastRow() - 1, 1).getValues()
+    .filter(function (r) { return _gcOnDay_(r[0], day, tz); }).length;
+}
+
+function _gcWarmUpsRefused_(ss, day, tz) {
+  const sheet = ss.getSheetByName(TABS.warmUpFlowReturn);
+  if (!sheet || sheet.getLastRow() < 2) return 0;
+  const prefix = WFB_ANCHOR_FALLBACK + ": ";
+  const notRefused = [prefix + WFB_NO_RETURN_REASON, prefix + MC_NO_RETURN_REASON];
+  return sheet.getRange(2, 1, sheet.getLastRow() - 1, WFB_RETURN_HEADERS.length).getValues()
+    .filter(function (r) {
+      const note = String(r[WFB_RET.ERROR] || "").trim();
+      return note.indexOf(prefix) === 0 && notRefused.indexOf(note) === -1 && _gcOnDay_(r[WFB_RET.TIMESTAMP], day, tz);
+    }).length;
+}
+
+// Deletes GuardrailScreen rows older than GC_SCREEN_KEEP_DAYS (they are in
+// order, oldest first). Rows with no readable time are kept.
+function _gcPruneScreen_(ss, now) {
+  const sheet = ss.getSheetByName(GR_SCREEN_TAB);
+  if (!sheet || sheet.getLastRow() < 2) return 0;
+  const cutoff = now.getTime() - GC_SCREEN_KEEP_DAYS * 24 * 60 * 60 * 1000;
+  const when = sheet.getRange(2, 1, sheet.getLastRow() - 1, 1).getValues();
+  let old = 0;
+  while (old < when.length && sheetTimestampMs_(when[old][0]) < cutoff) old++;
+  if (old) sheet.deleteRows(2, old);
+  return old;
+}

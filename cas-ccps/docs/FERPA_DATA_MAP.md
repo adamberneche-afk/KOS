@@ -624,6 +624,15 @@ version marker, teacher account, time zone); no student name, email, queue
 ID, file ID or student text. With more than one deployment, each one's admin
 address decides who sees its counts.
 
+### GuardrailScreen and GuardrailCounts (00f, 93c)
+| | |
+|---|---|
+| **Where** | Two Central Ledger tabs. `GuardrailScreen`: one row each time the system-text screen (`00f`, in the Ledger and both dashboards) finds system text in a student's words. `GuardrailCounts`: one row a day, written by `93c` from the queue watchdog's first run after midnight. |
+| **Fields** | `GuardrailScreen`: the time only. `GuardrailCounts`: the date, the term and counts: screen finds, warm-ups refused, Flow 2 results held and superseded, the re-grade agreement and whether the hold is on, the paused flows. No student name, address, file, text or token. |
+| **Why collected** | So the teacher and a division reviewer can see what the guardrails did, in the Guardrails view (93) and a report shared from it. |
+| **Read by** | The teacher; whoever the teacher shares the view or report with. |
+| **Retention** | `GuardrailScreen` rows are deleted 30 days after they are counted. `GuardrailCounts` keeps a row per day, counts only. |
+
 ### RubricQueue
 Teacher-authored rubric text only — no student PII. Included for completeness
 since it's a central, shared tab.

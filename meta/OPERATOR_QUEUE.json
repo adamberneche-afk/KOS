@@ -170,6 +170,18 @@
       "done": null
     },
     {
+      "id": "guardrail-counts-first-row",
+      "title": "The first GuardrailCounts row after the push",
+      "project": "Central Ledger",
+      "file": "93c_GuardrailCounts",
+      "function": null,
+      "due": "2026-12-22",
+      "after": "push-watchdog-fix",
+      "kind": "manual",
+      "note": "The morning after the push, the Ledger has a GuardrailCounts tab with one row for the day before: its numbers plausible (FlowsPaused empty unless a flow is paused). A GuardrailScreen tab appears only once the screen finds something.",
+      "done": null
+    },
+    {
       "id": "warmup-sender-every-5",
       "title": "Run the warm-up sender every 5 minutes again",
       "project": "Central Ledger",
@@ -670,8 +682,8 @@
       "due": "2026-12-16",
       "after": "push",
       "kind": "manual",
-      "note": "After the Central Ledger push: the editor shows 37b_Flow2Evidence and no 15c; showSetupStatus() no longer lists DIRECT_GEMINI_API_KEY; the next Flow 2 result is delivered as usual (its feedback and evidence rows appear).",
-      "done": null
+      "note": "After the Central Ledger push: the editor shows 37b_Flow2Evidence and no 15c; showSetupStatus() no longer lists DIRECT_GEMINI_API_KEY; the next Flow 2 result is delivered as usual (its feedback and evidence rows appear). 12-19: the operator confirmed it is gone.",
+      "done": "2026-12-19"
     },
     {
       "id": "guardrails-card-read",

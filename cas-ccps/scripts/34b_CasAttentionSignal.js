@@ -229,6 +229,12 @@ function writeCasSignal_(watchdog, now) {
   } catch (e) {
     console.error("[CasSignal] Retention archiving failed: " + e.message);
   }
+  // What the guardrails did yesterday: one GuardrailCounts row a day (93c).
+  try {
+    recordGuardrailCountsDaily_(now, tz);
+  } catch (e) {
+    console.error("[CasSignal] Guardrail counts failed: " + e.message);
+  }
 
   // ── Last night (34c): the 3 a.m. runs and warm-ups; emailed once a day ──
   let lastNight;

@@ -107,6 +107,13 @@ const OPERATOR_QUEUE_ROWS = [
     "done": null
   },
   {
+    "id": "guardrail-counts-first-row",
+    "title": "The first GuardrailCounts row after the push",
+    "function": null,
+    "due": "2026-12-22",
+    "done": null
+  },
+  {
     "id": "warmup-sender-every-5",
     "title": "Run the warm-up sender every 5 minutes again",
     "function": null,
@@ -398,7 +405,7 @@ const OPERATOR_QUEUE_ROWS = [
     "title": "The direct-Gemini path is gone from the live Ledger",
     "function": "showSetupStatus",
     "due": "2026-12-16",
-    "done": null
+    "done": "2026-12-19"
   },
   {
     "id": "guardrails-card-read",

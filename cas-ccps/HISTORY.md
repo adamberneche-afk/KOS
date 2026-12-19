@@ -4300,3 +4300,21 @@ The 41 hooks are one line each (41 is at its size budget).
 The zeros already given are separate: `countLateDeliveredZeros`, a
 read-only snippet the operator runs in the Ledger, counts them (counts
 only) before deciding whether to reopen or excuse them.
+
+## What the guardrails did, one row a day (2026-12-19)
+
+The operator chose an admin view of the guardrails for now, and a report
+to share later, built from that view's numbers. The Guardrails view (93)
+showed only settings; what each guardrail did wasn't kept: the screen
+replaced system text and counted nothing, and the warm-ups the shape gate
+refused were noted on WarmUpFlowReturn rows pruned after 14 days.
+
+Now the screen (00f, in all three projects) adds a row with the time,
+nothing else, to the Ledger's GuardrailScreen tab each time it finds
+system text, and 93c writes one GuardrailCounts row a day from the
+watchdog's first run after midnight: screen finds, warm-ups refused (the
+shape and plausibility checks, not the ones Studio never answered), Flow 2
+results held and superseded, the re-grade agreement and whether the hold
+is on, and the paused flows. A released result is posted and its status
+moves on, so releases aren't counted. Counts start with the push; days
+before it have no row. The view's "What they did" section comes next.
