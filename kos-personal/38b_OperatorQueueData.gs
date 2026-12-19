@@ -23,6 +23,55 @@ const OPERATOR_QUEUE_ROWS = [
     "done": "2026-12-12"
   },
   {
+    "id": "push-12-14",
+    "title": "Push the Student Dashboard, the Teacher Dashboard and the Central Ledger (#784–#786)",
+    "function": null,
+    "due": "2026-12-15",
+    "done": "2026-12-14"
+  },
+  {
+    "id": "canvas-id-bridge-refresh",
+    "title": "Fill the Canvas ID bridge once",
+    "function": "refreshCanvasIdBridge",
+    "due": "2026-12-15",
+    "done": null
+  },
+  {
+    "id": "check-canvas-zip",
+    "title": "Check Canvas with the submissions ZIP alone",
+    "function": null,
+    "due": "2026-12-16",
+    "done": null
+  },
+  {
+    "id": "notebooklm-teacher-guide",
+    "title": "Re-upload the teacher guide to NotebookLM",
+    "function": null,
+    "due": "2026-12-18",
+    "done": null
+  },
+  {
+    "id": "studio-flow-check",
+    "title": "Which Studio flow was turned back on",
+    "function": null,
+    "due": "2026-12-15",
+    "done": null
+  },
+  {
+    "id": "flow2-studio-confirm",
+    "title": "Flow 2’s probe changed: check Studio, then confirm",
+    "function": "confirmStudioConfig",
+    "due": "2026-12-16",
+    "done": null
+  },
+  {
+    "id": "warmup-timing-recheck",
+    "title": "Flow 3’s timing after a school day with its flow back on",
+    "function": "reportWarmUpTiming",
+    "due": "2026-12-16",
+    "done": null
+  },
+  {
     "id": "safety-alert-fixture",
     "title": "Test the safety alert: a KOS TEST push and a TEST email",
     "function": "runFamilySafetyAlertFixture",
@@ -173,7 +222,7 @@ const OPERATOR_QUEUE_ROWS = [
     "id": "bounce-reasons",
     "title": "Read the Registrar's bounce reasons (weekly)",
     "function": "reportBounceReasons",
-    "due": "2026-12-18",
+    "due": "2026-12-21",
     "done": null
   },
   {
@@ -321,14 +370,14 @@ const OPERATOR_QUEUE_ROWS = [
     "title": "Pause one flow for a school day, then resume it",
     "function": null,
     "due": "2026-12-18",
-    "done": null
+    "done": "2026-12-14"
   },
   {
     "id": "guardrails-view-check",
     "title": "The Guardrails view against the settings",
     "function": "showGuardrails",
     "due": "2026-12-16",
-    "done": null
+    "done": "2026-12-14"
   },
   {
     "id": "safety-alert-backup",
