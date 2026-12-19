@@ -154,7 +154,7 @@
       "due": "2026-12-21",
       "after": "push-watchdog-fix",
       "kind": "paste",
-      "note": "Paste the preview's line (answered; never delivered, across how many students and the most for one; still PENDING past their day), then run repairWatchdogIncompletes(): each answered one goes back to PENDING_EVAL and Flow 4 scores it as answered on time. The never-delivered ones are left as they are until you decide what they should become.",
+      "note": "Paste the preview's line (answered; never delivered, across how many students and the most for one; still PENDING past their day), then run repairWatchdogIncompletes(): each answered one goes back to PENDING_EVAL and Flow 4 scores it as answered on time. Never delivered: the operator reports those warm-ups were sent later, once the watchdog was off and the pipeline unstuck, so expect 0 or only stale rows; nothing to build. A count above 0 is worth a look.",
       "done": null
     },
     {
