@@ -4092,3 +4092,16 @@ changes a PENDING_EVAL row: past the threshold it sends one alert and
 leaves the row "being checked". `previewWatchdogIncompleteRepair()` and
 `repairWatchdogIncompletes()` (34) put back to PENDING_EVAL the ones it
 had marked: INCOMPLETE with an answer and no total score.
+
+## The warm-up sender is cheap when idle (2026-12-19)
+
+On 11-19 the operator slowed `buildWarmUpFlowInputs` to every 30 minutes
+(`LEDGER_CYCLE_EVERY`) to keep the Ledger cycle under the 6-hour daily
+trigger quota. It still writes at most 10 inputs a run, so Flow 3 could
+send 20 warm-ups an hour instead of 120: a night's 300 took about 15
+hours, and on 12-17 a stall left 278 waiting behind the cap. Every run read
+the whole WarmUpQueue (its two snapshot columns are most of it) and the
+input and return tabs, even when nothing waited. Now a run with no
+warm-up at a flow's trigger status reads the status column only and ends,
+so the job can run every 5 minutes again for little trigger time; runs
+with work are unchanged.

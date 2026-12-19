@@ -63,6 +63,24 @@ test('a run writes at most WFB_INPUTS_PER_RUN input rows; the rest follow on lat
   assert.equal(fx.ss.getSheetByName('Flow3Input').getLastRow() - 1, 25, 'each queue row once');
 });
 
+test('idle: with no warm-up waiting, a run reads only the status column and touches no input or return tab', () => {
+  const fx = setup();
+  const row = new Array(fx.exported.WQ_BASE_WIDTH).fill('');
+  row[0] = 'WQ-DONE'; row[6] = '{"big":"snapshot"}'; row[8] = 'SCORED';
+  fx.wq.appendRow(row);
+  const reads = [];
+  const getRange = fx.wq.getRange.bind(fx.wq);
+  fx.wq.getRange = (...a) => { reads.push(a.slice(1).join(',')); return getRange(...a); };
+  assert.deepEqual(JSON.parse(JSON.stringify(fx.exported.buildWarmUpFlowInputs())),
+    { flow3: 0, flow4: 0, skipped: 0, errors: 0, retried: 0, deferred: 0, fallback: 0 });
+  assert.deepEqual(reads, ['9,1,1'], 'the status column only');
+  assert.equal(fx.ss.getSheetByName('Flow3Input'), null, 'no input tab made or read');
+  assert.equal(fx.ss.getSheetByName('WarmUpFlowReturn'), null);
+  // A warm-up waiting again: the next run builds its input.
+  pending(fx, 1);
+  assert.equal(fx.exported.buildWarmUpFlowInputs().flow3, 1);
+});
+
 test('a READY row with no return after 30 minutes is written again, at most twice; a returned one is not', () => {
   const fx = setup();
   const tab = fx.ss.insertSheet('Flow3Input');

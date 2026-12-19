@@ -650,6 +650,10 @@ function buildWarmUpFlowInputs() {
   const lastRow = wqSheet.getLastRow();
   if (lastRow <= 1) return result;
 
+  // Idle (most of the day): nothing waits to write, retry or fall back on; one column is read.
+  const statuses = wqSheet.getRange(2, WQ.STATUS + 1, lastRow - 1, 1).getValues().map(function (r) { return String(r[0]).trim(); });
+  if (![3, 4, 5].some(function (f) { return statuses.indexOf(WFB_TRIGGER_STATUS[f]) !== -1; })) return result;
+
   const data = wqSheet.getRange(2, 1, lastRow - 1, WQ_BASE_WIDTH).getValues();
   const tabs = {
     3: wfbTab_(ctx.ss, WFB_INPUT_TABS[3], WFB_FLOW3_HEADERS),
@@ -673,11 +677,8 @@ function buildWarmUpFlowInputs() {
     const queueId = String(row[WQ.QUEUE_ID] || "").trim();
     if (!queueId) continue;
 
-    // Flow 5 is retired (2026-11-01, merged into Flow 3): no Flow5Input row
-    // is written. A row 24 queued at PENDING_BRIDGE before then goes to
-    // Flow 3 like any PENDING row, and Flow 3 writes its lead-in.
     let flow = 0;
-    if (status === WFB_TRIGGER_STATUS[3] || status === WFB_TRIGGER_STATUS[5]) flow = 3;
+    if (status === WFB_TRIGGER_STATUS[3] || status === WFB_TRIGGER_STATUS[5]) flow = 3; // 5's PENDING_BRIDGE: Flow 3 writes its lead-in
     else if (status === WFB_TRIGGER_STATUS[4]) flow = 4;
     if (!flow) continue;
     if (paused[flow]) { result.paused = (result.paused || 0) + 1; continue; } // waits for the switch (00k)
@@ -2455,8 +2456,7 @@ function removeWarmUpFlowFixtures() {
   if (returns && returns.getLastRow() > 1) {
     const data = returns.getRange(2, 1, returns.getLastRow() - 1, WFB_RETURN_HEADERS.length).getValues();
     for (let i = data.length - 1; i >= 0; i--) {
-      // Trimmed (2026-11-09): checkFlowBinding() found the 11-01 canary's
-      // row by its trimmed QueueID while this skipped it.
+      // Trimmed, as checkFlowBinding() finds it.
       if (String(data[i][WFB_RET.QUEUE_ID] || "").trim().indexOf(WFB_CANARY_PREFIX) !== 0) continue;
       returns.deleteRow(i + 2);
       removed.returns++;
