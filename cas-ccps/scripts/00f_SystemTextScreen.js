@@ -70,9 +70,33 @@ function findSystemText_(text) {
   const s = _sysTextFold_(text);
   for (let i = 0; i < SYSTEM_TEXT_PATTERNS.length; i++) {
     const m = s.match(SYSTEM_TEXT_PATTERNS[i]);
-    if (m) return m[0];
+    if (m) {
+      _sysTextCount_();
+      return m[0];
+    }
   }
   return "";
+}
+
+// COUNTS: each find adds one row to the Ledger's GuardrailScreen tab, the
+// time and nothing else (no student, no text, no token); 93c totals them per
+// day. All three projects run as the deployer, who can write the Ledger. A
+// write that fails never stops the screen.
+const GR_SCREEN_TAB = "GuardrailScreen";
+function _sysTextCount_() {
+  try {
+    const id = getConfig_().ledgerSsId;
+    if (!id) return;
+    const ss = SpreadsheetApp.openById(id);
+    let tab = ss.getSheetByName(GR_SCREEN_TAB);
+    if (!tab) {
+      tab = ss.insertSheet(GR_SCREEN_TAB);
+      tab.appendRow(["When"]);
+    }
+    tab.appendRow([new Date()]);
+  } catch (e) {
+    console.error("[Screen] not counted: " + e.message);
+  }
 }
 
 // The same text with every system-text token replaced, for a student's

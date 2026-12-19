@@ -107,6 +107,13 @@ const OPERATOR_QUEUE_ROWS = [
     "done": null
   },
   {
+    "id": "guardrail-counts-first-row",
+    "title": "The first GuardrailCounts row after the push",
+    "function": null,
+    "due": "2026-12-22",
+    "done": null
+  },
+  {
     "id": "warmup-sender-every-5",
     "title": "Run the warm-up sender every 5 minutes again",
     "function": null,
