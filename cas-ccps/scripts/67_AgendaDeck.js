@@ -732,6 +732,25 @@ function _agBellSize_(bell, width, below, roomBelow) {
   return AG_MIN_PT;
 }
 
+// A block's minutes on a slide with more than one course: "5 min" when
+// every period meeting has the same; else each amount with its periods, in
+// order ("35 min P1 · 85 min P2, P3-Even"). Runs, the numbers bold.
+function _agMinutesLine_(periods, i, size) {
+  const groups = [];
+  periods.forEach(function (p) {
+    const m = p.minutes[i] || 0;
+    const g = groups.find(function (x) { return x.m === m; });
+    if (g) g.periods.push("P" + p.period); else groups.push({ m: m, periods: ["P" + p.period] });
+  });
+  const out = [];
+  groups.forEach(function (g, gi) {
+    if (gi) out.push({ t: "  ·  ", size: size, color: AG_MUTED });
+    out.push({ t: g.m ? String(g.m) : "–", size: size, bold: true, color: AG_CANOPY });
+    out.push({ t: (g.m ? " min" : "") + (groups.length > 1 ? " " + g.periods.join(", ") : ""), size: size, color: AG_CANOPY });
+  });
+  return out;
+}
+
 // An "I can" goal's core: up to "by", "using", "so that" or a comma, with
 // "…" for the rest; the whole goal when it has no such break.
 function _agGoalCore_(g) {
@@ -771,43 +790,64 @@ function _agSpecMany_(d) {
     const tSize = _agFitBold_(title, cw, 46, 14, AG_MIN_PT);
     text(x, top + 16, cw, 46, [[run(_agClip_([title], tSize * 1.08, cw, 46 + 2 * AG_INSET)[0] || title, tSize, { bold: true })]], { valign: "middle" });
 
-    // The plan: a row per block; a minutes column per period meeting.
+    // The plan: a row per block, its title across the column and its minutes
+    // under it ("35 min P1 · 85 min P2, P3-Even"); a column per period would
+    // leave the title too narrow to read.
     const periods = (c.periods || []).filter(function (p) { return p.minutes && p.minutes.some(function (m) { return m; }); });
-    const colW = 58, cols = periods.length; // room for "35 min" on one line
     const headY = top + 64;
-    text(x, headY, cw - cols * colW, 22, [[run("Today's plan", 11, { bold: true, color: AG_CANOPY })]], { valign: "middle" });
-    periods.forEach(function (p, pi) {
-      text(x + cw - (cols - pi) * colW - 14, headY, colW + 14, 22, [[run(cols === 1 ? "min" : "P" + p.period, AG_MIN_PT, { bold: true, color: AG_MUTED })]],
-        { align: "right", valign: "middle" });
-    });
+    text(x, headY, cw, 22, [[run("Today's plan", 11, { bold: true, color: AG_CANOPY })]], { valign: "middle" });
     const rows = c.rows || [];
     const rTop = headY + 22, rBottom = targetsY - 6;
-    const rowH = rows.length ? Math.min(36, (rBottom - rTop) / rows.length) : 0;
-    const base = Math.max(AG_MIN_PT + 0.5, Math.min(12.5, rowH * 0.42));
+    const even = rows.length ? Math.min(36, (rBottom - rTop) / rows.length) : 0;
+    const base = Math.max(AG_MIN_PT + 0.5, Math.min(12.5, even * 0.42));
+    const tw = cw - 22;
+    const small = AG_MIN_PT + 0.5;
+    const split = function (t) { return String(t).split(/\r?\n|\r|\v/).map(function (p) { return p.trim(); }).filter(Boolean); };
+    // A row with a question under its heading grows by up to two lines,
+    // the other rows giving up height down to what their two lines need.
+    const extra = rows.map(function (r) {
+      const rest = split(r.title).slice(1).join(" ");
+      return rest ? (Math.min(3, _agLines_(rest, small * 1.08, tw)) - 1) * small * 1.08 * AG_LINE : 0;
+    });
+    const avail = rBottom - rTop, more = extra.reduce(function (a, h) { return a + h; }, 0);
+    const rowMin = Math.min(even, (base + small) * 1.08 * AG_LINE + 2);
+    const plain = rows.length ? Math.max(rowMin, Math.min(even, (avail - more) / rows.length)) : 0;
+    const give = more ? Math.min(1, (avail - plain * rows.length) / more) : 0;
+    const rowHs = extra.map(function (h) { return plain + h * give; });
+    let y = rTop;
     rows.forEach(function (r, i) {
-      const y = rTop + i * rowH;
+      const rowH = rowHs[i];
+      if (i) y += rowHs[i - 1];
       if (i % 2 === 0) rect(x, y, cw, rowH, AG_ROW);
       const mode = ITINERARY_MODES[r.mode] || "";
       const icon = mode.split(" ")[0] || "•";
       let word = mode.split(" ").slice(1).join(" ");
-      if (word.toLowerCase() === String(r.title).toLowerCase()) word = "";
       text(x, y, 22, rowH, [[run(icon, base - 1, {})]], { align: "center", valign: "middle" });
-      const tw = cw - 22 - cols * colW;
+      // A title of two lines (a warm-up and its question): the first is the
+      // heading, its minutes beside it; the rest under them, as room allows.
+      const parts = split(r.title);
+      const head = parts[0] || "", rest = parts.slice(1).join(" ");
+      if (word.toLowerCase() === head.toLowerCase()) word = "";
+      const mins = _agMinutesLine_(periods, i, small);
       let size = base;
-      while (size > AG_MIN_PT && _agLines_(r.title, size * 1.08, tw) > 1) size -= 0.5;
-      const single = _agLines_(r.title, size * 1.08, tw) === 1;
-      if (!single) size = _agFitBold_(r.title, tw, rowH, base, AG_MIN_PT);
-      // The mode under a one-line title when the row has room for both (8.8, U1): a fit test, not a flag.
-      const showWord = word && single && (size + AG_MIN_PT) * AG_LINE <= rowH;
-      const room = rowH + 2 * AG_INSET - (showWord ? AG_MIN_PT * AG_LINE : 0);
-      const paras = [[run(_agClip_([r.title], size * 1.08, tw, room)[0] || r.title, size, { bold: true })]];
-      if (showWord) paras.push([run(word, AG_MIN_PT, { color: AG_MUTED })]);
+      while (size > AG_MIN_PT && _agLines_(head, size * 1.08, tw) > 1) size -= 0.5;
+      const one = function (t, sz) { return _agClip_([t], sz, tw, sz * AG_LINE + 2 * AG_INSET)[0] || ""; };
+      const paras = [];
+      if (rest) {
+        const line = [run(one(head, size * 1.08), size, { bold: true })];
+        if (mins.length) line.push(run("   ", small, {}));
+        paras.push(line.concat(mins));
+        const q = _agClip_([rest], small, tw, rowH + 2 * AG_INSET - size * 1.08 * AG_LINE)[0];
+        if (q) paras.push([run(q, small, {})]);
+      } else {
+        paras.push([run(one(head, size * 1.08), size, { bold: true })]);
+        if (mins.length) {
+          const plain = mins.map(function (m) { return m.t; }).join("");
+          if (word && _agLines_(plain + "  ·  " + word, small * 1.08, tw) === 1) mins.push(run("  ·  " + word, small, { color: AG_MUTED }));
+          paras.push(mins);
+        }
+      }
       text(x + 22, y, tw, rowH, paras, { valign: "middle" });
-      periods.forEach(function (p, pi) {
-        const m = p.minutes[i];
-        text(x + cw - (cols - pi) * colW, y, colW, rowH, [_agMinutesRuns_(m, base)],
-          { align: "right", valign: "middle" });
-      });
     });
 
     // Its learning targets: up to three "I can" goals (8.8, U1); what doesn't

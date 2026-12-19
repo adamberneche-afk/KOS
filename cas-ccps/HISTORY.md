@@ -4194,7 +4194,7 @@ parent report's "Teacher's score: N out of 5" is now "Teacher's rating: 2
 (without supervision)", like its competency lines. The student's feedback
 never shows a mark, and doesn't now.
 
-## A warm-up on two lines fits its agenda row (2026-12-19)
+## The two-course agenda slide's plan is readable (2026-12-19)
 
 From the operator's class notes: "fix agenda spacing for warm-ups". A
 lesson doc's itinerary cell can hold two paragraphs ("Warm-up", then the
@@ -4204,3 +4204,15 @@ like one line, kept its full size and the mode word under it, and the
 drawn text ran out of its row. A line break now starts a new line in the
 count, so the title is sized for the lines it has and the mode word is
 left off, in the one-course and the several-course layouts alike.
+
+The operator's live deck (one slide a day, 8175 and 8177 side by side)
+showed why the itinerary was unreadable: `_agSpecMany_` gave each course
+column a minutes column per period meeting, 58 pt each, so with three
+periods a block's title had 48 pt and drew as "Survey…", "The…"; its
+learning targets were already cut to their cores. Each block's title now
+runs across the course's column, with its minutes on a line under it:
+"5 min" when every period has the same, else each amount with its periods
+("35 min P1 · 85 min P2, P3-Even"), the mode word after them when it fits.
+A two-line itinerary cell keeps "Warm-up" as the heading with its minutes
+beside it and the question under them; that row grows by up to two lines,
+the other rows giving up height down to what their own two lines need.

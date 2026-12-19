@@ -433,6 +433,30 @@ test('the clip ends at a sentence or clause; a goal\'s core is its "I can" part'
   assert.equal(x._agGoalCore_('I can explain it'), 'I can explain it', 'no break: whole');
 });
 
+// The live two-course slide gave each block's title 48 pt beside three
+// period columns ("Survey…", "The…"): the title now has the column's width,
+// the minutes under it, grouped by period.
+test('two courses: each block\'s title whole across its column, its minutes under it by period, a warm-up\'s question under its heading', () => {
+  const { exported: x } = load();
+  const one = (code, warm) => ({ code, lessonNo: 'L10', unitName: 'Survey Results Analysis & Management Decisions', day: { n: 1 },
+    rows: [{ mode: 'warmup', title: warm }, { mode: 'devices', title: 'The "Data Dump"' }, { mode: 'devices', title: 'Finding the Story in the Data' },
+      { mode: 'devices', title: 'The Executive Analysis Lab' }],
+    periods: [{ period: '1', minutes: [5, 10, 10, 25] }, { period: '2', minutes: [5, 20, 20, 55] }, { period: '3-Even', minutes: [5, 20, 20, 55] }],
+    goals: ['I can evaluate survey results.'] });
+  const spec = x.agendaSlideSpec_({ dateLabel: 'Friday, December 18', scheduleLabel: 'Schedule A', announcements: [], due: [], bell: [],
+    courses: [one('8175', 'Warm-up'), one('8177', 'Warm-up\nWhat makes a survey question biased?')] });
+  const texts = spec.elements.filter((e) => e.kind === 'text').map((e) => e.paras.map((p) => p.map((r) => r.t).join('')).join('\n'));
+  for (const t of ['The "Data Dump"', 'Finding the Story in the Data', 'The Executive Analysis Lab']) {
+    assert.equal(texts.filter((s) => s.startsWith(t + '\n')).length, 2, t + ': whole, on both courses');
+  }
+  assert.ok(texts.includes('Warm-up\n5 min'), 'the same minutes in every period: once');
+  assert.ok(texts.includes('The Executive Analysis Lab\n25 min P1  ·  55 min P2, P3-Even'), 'different minutes: each with its periods');
+  assert.ok(texts.includes('Warm-up   5 min\nWhat makes a survey question biased?'), 'the question whole, under the heading and its minutes');
+  assert.doesNotMatch(texts.join('\n'), /^P1$|…/m, 'no period column and nothing cut');
+  const sizes = spec.elements.filter((e) => e.kind === 'text').flatMap((e) => e.paras.flat().map((r) => r.size));
+  assert.ok(Math.min(...sizes) >= x.AG_MIN_PT);
+});
+
 test('two courses: three targets each, the mode under a row, the bell readable, nothing under the floor', () => {
   const { exported: x } = load();
   const goal = (w) => 'I can ' + w + ' a thing by doing several careful steps, each one written out in full with its reasons and examples.';
@@ -446,7 +470,7 @@ test('two courses: three targets each, the mode under a row, the bell readable, 
   const all = texts.map((e) => e.paras.map((p) => p.map((r) => r.t).join('')).join('\n')).join('\n');
   for (const w of ['plan', 'price', 'pitch']) assert.equal((all.match(new RegExp('I can ' + w + ' a thing', 'g')) || []).length, 2, w + ' on both courses');
   assert.doesNotMatch(all, /\+\d+ more/, 'no target left out');
-  assert.match(all, /The Buyer's Dilemma\nDiscussion/, 'the mode under a one-line title');
+  assert.match(all, /The Buyer's Dilemma\n10 min {2}· {2}Discussion/, 'the mode after the minutes, under a one-line title');
   const sizes = texts.flatMap((e) => e.paras.flat().map((r) => r.size));
   assert.ok(Math.min(...sizes) >= x.AG_MIN_PT, 'nothing under ' + x.AG_MIN_PT + ' pt');
   const bell = texts.find((e) => /P3-Odd/.test(e.paras.map((p) => p[0].t).join(' ')));
