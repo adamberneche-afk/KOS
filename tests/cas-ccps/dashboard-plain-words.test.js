@@ -45,6 +45,19 @@ test('term codes, SCR ratings and suggested scores are shown in words', () => {
   assert.equal(ctx.f.scoreLabel(4), '4 — Exceptional');
 });
 
+test('the Teacher Dashboard keeps its two 1-to-5 scales apart: every SCR rating says SCR, every turn-in score says turn-in', () => {
+  const { teacher } = pages();
+  const script = teacher.slice(teacher.indexOf('<script>'));
+  const scr = (script.match(/[^\n]*scrLabel\([^\n]*/g) || []).filter((l) => !/function scrLabel/.test(l));
+  assert.ok(scr.length >= 10);
+  scr.forEach((line) => assert.match(line, /SCR ['"] \+ scrLabel\(/, line.trim()));
+  assert.doesNotMatch(teacher, /AI-suggested score|suggested score, last check|Or enter a different score|Higher is better|Or enter 1–5|"✅ Score recorded/);
+  assert.match(teacher, /AI-suggested turn-in score/);
+  assert.match(teacher, /Or enter a different turn-in score \(1–5, 5 is the highest\)/);
+  assert.match(teacher, /Not the SCR rating, where 1 is the highest/);
+  assert.match(teacher, /Or enter an SCR rating 1–5/);
+});
+
 test('the dashboards no longer show the jargon the audit found', () => {
   const { student, teacher } = pages();
   for (const gone of ['All Terms', 'Last evaluation:', 'Queued for evaluation', 'Flagged ⚠ — see your teacher']) {
@@ -380,7 +393,7 @@ test('no system jargon in a teacher-visible string outside the Terms panel', () 
   const hits = strings.concat(text).map(words).filter((s) => /[a-z]{3,} [a-z]{2,}/i.test(s) && JARGON.test(s) && !ADMIN.test(s));
   assert.deepEqual(hits, []);
   assert.match(teacher, /_wsLight\("Feedback checker", d\.health\.flow2\)/);
-  assert.match(teacher, /showToast\("✅ Competency rating recorded — " \+ scrLabel\(res\.finalRating\)\)/);
+  assert.match(teacher, /showToast\("✅ Competency rating recorded — SCR " \+ scrLabel\(res\.finalRating\)\)/);
 });
 
 test('the lesson-draft states name no repo step (dashboard audit #10)', () => {

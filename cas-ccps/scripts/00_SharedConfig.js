@@ -1755,8 +1755,8 @@ function competencyCompletionFor_(ratings, totals, courses) {
 // The Virginia CTE Student Competency Record scale: 1 is the HIGHEST.
 const SCR_RATING_LABELS = { 1: "Can teach others", 2: "Without supervision",
   3: "Limited supervision", 4: "With supervision", 5: "Cannot perform" };
-// Flow 2's suggested score on a passing check (15b): 4 is the highest; it
-// only ever suggests 2, 3 or 4.
+// The turn-in score (Flow 2 suggests it on a passing check, 15b): 1 to 5, 5 the
+// highest, the opposite of the SCR's; it suggests only 2, 3 or 4.
 const FLOW2_SCORE_LABELS = { 2: "Adequate", 3: "Solid", 4: "Exceptional" };
 
 // Client copies of the above, plus termLabel() ("2627_MP1" -> "Marking

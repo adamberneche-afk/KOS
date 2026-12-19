@@ -842,9 +842,9 @@ function outsidePanelHtml(data) {
     '<p style="font-size:12px;color:var(--text-secondary);margin:6px 0">No lesson measures these, so there is no evidence or suggestion: rate them from what you know of the student\'s DECA and work-based learning. The student sees "Through DECA" or "Through work-based learning" until you do. You can change a rating; the newest counts.</p>';
   list.forEach(function (c, i) {
     h += '<div style="border-top:1px solid var(--neutral-200);padding:6px 0"><strong>' + esc(c.id) + '</strong> ' + esc(c.text) +
-      ' · ' + (c.rating ? 'rated ' + esc(scrLabel(c.rating)) : esc(c.label) + ', not rated yet') + '<br>' +
+      ' · ' + (c.rating ? 'rated ' + esc('SCR ' + scrLabel(c.rating)) : esc(c.label) + ', not rated yet') + '<br>' +
       '<label style="font-size:12.5px">Rating <select id="outside-r-' + i + '">' +
-      [1, 2, 3, 4, 5].map(n => '<option value="' + n + '"' + (c.rating === n ? ' selected' : '') + '>' + esc(scrLabel(n)) + '</option>').join('') +
+      [1, 2, 3, 4, 5].map(n => '<option value="' + n + '"' + (c.rating === n ? ' selected' : '') + '>' + esc('SCR ' + scrLabel(n)) + '</option>').join('') +
       '</select></label> <button type="button" onclick="saveOutsideRating(' + i + ')" style="background:#E08E36;color:#1A2621;border:none;' +
       'border-radius:4px;padding:4px 10px;font-size:12.5px;font-weight:600;cursor:pointer">Save</button>' +
       '<div id="outside-msg-' + i + '" role="status" aria-live="polite" style="font-size:12.5px"></div></div>';
@@ -865,7 +865,7 @@ function saveOutsideRating(i) {
       if (!r || !r.success) { msg.style.color = "#b3261e"; msg.textContent = (r && r.error) || "Not saved."; return; }
       c.rating = r.rating;
       msg.style.color = "#184A34";
-      msg.textContent = "Saved: " + scrLabel(r.rating) + ".";
+      msg.textContent = "Saved: SCR " + scrLabel(r.rating) + ".";
       if (_studentDetail && _studentDetail.key === key) _loadStudentDetail(key);
     })
     .withFailureHandler(function (e) { msg.style.color = "#b3261e"; msg.textContent = "Not saved: " + ((e && e.message) || "unknown error"); })
@@ -883,18 +883,18 @@ function retryPanelHtml(data) {
     '<p style="font-size:12px;color:var(--text-secondary);margin:6px 0">A rating of 3 or 4 can be re-rated once the student has ' + escNum((data.retryThresholds || {}).minMet || 5) + ' pieces of work meeting it or a linked competency (milestones 2–4 of the assignments where it is the primary), with ' + escNum((data.retryThresholds || {}).linkedPerMiss || 2) + ' linked ones met for each time it was not met. The new rating is the usual rule over all its evidence; your first rating stays in the decision log.</p>';
   list.forEach(function (r, i) {
     h += '<div style="border-top:1px solid var(--neutral-200);padding:6px 0">' +
-      '<strong>' + esc(r.competencyId) + '</strong> ' + esc(r.competencyText) + ' · rated ' + esc(scrLabel(r.currentRating)) + '<br>' +
+      '<strong>' + esc(r.competencyId) + '</strong> ' + esc(r.competencyText) + ' · rated ' + esc('SCR ' + scrLabel(r.currentRating)) + '<br>' +
       '<span style="font-size:12.5px;color:var(--text-secondary)">' + esc(retryNeedsText(r)) + '</span>';
     if (r.eligible && r.improved) {
       h += '<br><button type="button" onclick="confirmRetry(' + i + ')" style="margin-top:4px;background:#E08E36;color:#1A2621;border:none;' +
-        'border-radius:4px;padding:5px 12px;font-size:12.5px;font-weight:600;cursor:pointer">Re-rate ' + esc(scrLabel(r.newRating)) + '</button>';
+        'border-radius:4px;padding:5px 12px;font-size:12.5px;font-weight:600;cursor:pointer">Re-rate ' + esc('SCR ' + scrLabel(r.newRating)) + '</button>';
     }
     h += '<div id="retry-msg-' + i + '" role="status" aria-live="polite" style="font-size:12.5px"></div></div>';
   });
   return h + '</details>';
 }
 function retryNeedsText(r) {
-  if (r.eligible && r.improved) return 'Ready: the evidence now gives ' + scrLabel(r.newRating) + '.';
+  if (r.eligible && r.improved) return 'Ready: the evidence now gives SCR ' + scrLabel(r.newRating) + '.';
   if (!(r.secondaryIds || []).length) return 'No assignment has this as its primary with linked competencies yet, so there is no retry path.';
   const parts = [];
   if (r.needMet) parts.push(r.needMet + ' more piece' + (r.needMet === 1 ? '' : 's') + ' meeting it or a linked competency');
@@ -1126,7 +1126,7 @@ function closeStudentProfileModal() {
 // NEW (Say/Do Ledger cas-ccps finding #1). Opened from a PENDING_TEACHER_REVIEW
 // roster row's "Review Submission" button (see render() below). Unlike the
 // read-only profile modal above, this one has real controls — accept the
-// AI-suggested score as-is, or override it — either action round-trips to
+// AI-suggested turn-in score as-is, or override it — either action round-trips to
 // teacherConfirmTurnInScore()/teacherOverrideTurnInScore() and, on success,
 // closes the modal and refreshes the roster.
 function openScoreReview(configId, name, suggestedScore) {
@@ -1159,8 +1159,8 @@ function renderScoreReviewModal(configId, suggestedScore) {
 
   if (suggestedScore) {
     html += '<p style="font-size:13px;color:var(--text-secondary);margin-bottom:14px">' +
-      'This submission passed all automated checks. The AI-suggested score is <strong>' +
-      esc(scoreLabel(suggestedScore)) + '</strong> (it suggests 2 to 4; higher is better).</p>' +
+      'This submission passed all automated checks. The AI-suggested turn-in score is <strong>' +
+      esc(scoreLabel(suggestedScore)) + '</strong> (5 is the highest; it suggests 2 to 4).</p>' +
       '<button id="score-review-accept-btn" onclick="submitTurnInConfirm(\'' + safeConfigId + '\')" ' +
       'style="width:100%;background:#1A2621;color:white;border:none;padding:10px;border-radius:6px;' +
       'font-size:14px;font-weight:500;cursor:pointer;margin-bottom:14px">Accept ' +
@@ -1168,13 +1168,13 @@ function renderScoreReviewModal(configId, suggestedScore) {
   } else {
     html += '<p style="font-size:13px;color:var(--text-secondary);margin-bottom:14px">' +
       'This submission passed all automated checks, but was evaluated before AI scoring was ' +
-      'added to the feedback checker — assign a score directly below.</p>';
+      'added to the feedback checker — assign a turn-in score directly below.</p>';
   }
 
   html += '<div class="field" style="margin-bottom:10px">' +
-    '<label for="score-review-override">Or enter a different score (1–5)</label>' +
+    '<label for="score-review-override">Or enter a different turn-in score (1–5, 5 is the highest)</label>' +
     '<input type="number" id="score-review-override" min="1" max="5" step="1" placeholder="1–5" style="width:100px">' +
-    '<div class="hint">Higher is better. The AI suggests only 2 to 4; 1 and 5 are yours to give.</div>' +
+    '<div class="hint">Not the SCR rating, where 1 is the highest. The AI suggests only 2 to 4; 1 and 5 are yours to give.</div>' +
     '</div>' +
     '<button id="score-review-override-btn" onclick="submitTurnInOverride(\'' + safeConfigId + '\')" ' +
     'style="width:100%;background:none;border:1px solid #1A2621;color:#1A2621;padding:9px;border-radius:6px;' +
@@ -1220,7 +1220,7 @@ function _handleTurnInDecisionResult(res) {
     return;
   }
   closeScoreReviewModal();
-  showToast("✅ Score recorded — " + scoreLabel(res.finalScore));
+  showToast("✅ Turn-in score recorded — " + scoreLabel(res.finalScore));
   loadData();
 }
 
@@ -2713,7 +2713,7 @@ function renderScrReviewModal(data) {
     _scrRetries.forEach(function(r) {
       html += '<div style="border:1px solid var(--neutral-200);border-radius:8px;padding:10px 14px;margin-bottom:8px;font-size:13px">' +
         '<strong>' + esc(r.studentName) + '</strong> · ' + esc(r.competencyId) + ' ' + esc(r.competencyText) + '<br>' +
-        'Rated ' + esc(scrLabel(r.currentRating)) + '; the evidence now gives ' + esc(scrLabel(r.newRating)) + '. ' +
+        'Rated ' + esc('SCR ' + scrLabel(r.currentRating)) + '; the evidence now gives ' + esc('SCR ' + scrLabel(r.newRating)) + '. ' +
         '<button type="button" onclick="closeScrReviewModal()" data-student="' + esc(String(r.studentEmail).toLowerCase()) + '" ' +
         'style="background:none;border:1px solid #1A2621;color:#1A2621;border-radius:4px;padding:2px 9px;font-size:12px;cursor:pointer">Open student</button></div>';
     });
@@ -2732,14 +2732,14 @@ function renderScrReviewModal(data) {
           esc(item.competencyText) + ' (' + esc(item.competencyId) + ')</div>' +
         '<div style="font-size:12px;color:var(--text-secondary);margin-bottom:10px">' + evidenceNote + '</div>' +
         (suggested
-          ? '<p style="font-size:13px;margin-bottom:10px">AI-suggested rating: <strong>' + esc(scrLabel(suggested)) + '</strong></p>' +
+          ? '<p style="font-size:13px;margin-bottom:10px">AI-suggested SCR rating: <strong>' + esc('SCR ' + scrLabel(suggested)) + '</strong></p>' +
             '<button onclick="submitScrConfirm(' + i + ')" style="margin-right:8px;background:#E08E36;color:#1A2621;' +
             'border:none;border-radius:4px;padding:6px 14px;font-size:13px;font-weight:600;cursor:pointer">Confirm ' +
-            esc(scrLabel(suggested)) + '</button>'
+            esc('SCR ' + scrLabel(suggested)) + '</button>'
           : '<p style="font-size:13px;color:var(--text-secondary);margin-bottom:10px">Not enough evidence yet for ' +
             'an AI suggestion — enter a rating directly below if you\'re ready to decide.</p>') +
         '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px">' +
-          '<label for="scr-override-' + i + '" style="font-size:12.5px">Or enter 1–5</label>' +
+          '<label for="scr-override-' + i + '" style="font-size:12.5px">Or enter an SCR rating 1–5</label>' +
           '<input id="scr-override-' + i + '" type="number" min="1" max="5" step="1" ' +
             'style="width:70px;padding:6px 8px;border:1px solid var(--neutral-300);border-radius:4px;font-size:13px">' +
           '<div class="hint" style="font-size:12px;color:var(--text-secondary)">1 is the highest (can teach others), 5 the lowest (cannot perform). The AI suggests only 2 to 4; 1 and 5 are yours to give.</div>' +
@@ -2804,7 +2804,7 @@ function _handleScrDecisionResult(res, i) {
     }
     return;
   }
-  showToast("✅ Competency rating recorded — " + scrLabel(res.finalRating));
+  showToast("✅ Competency rating recorded — SCR " + scrLabel(res.finalRating));
   _scrQueue.splice(i, 1);
   renderScrReviewModal({ success: true, suggestions: _scrQueue });
 }
@@ -3131,8 +3131,8 @@ If you expect to see students here:
         const rvNameSafe   = jsAttr(s.name);
         const rvScoreArg   = s.suggestedScore == null ? "null" : String(s.suggestedScore);
         const rvScoreNote  = s.suggestedScore == null
-          ? "No AI-suggested score — assign one directly."
-          : "AI-suggested score: " + scoreLabel(s.suggestedScore) + ".";
+          ? "No AI-suggested turn-in score — assign one directly."
+          : "AI-suggested turn-in score: " + scoreLabel(s.suggestedScore) + " (5 is the highest).";
         reviewNextStep = '<div style="font-size:12px;color:#7A460E;margin-top:4px">' + rvScoreNote + '</div>' +
           '<button onclick="openScoreReview(\'' + rvConfigSafe + '\', \'' + rvNameSafe + '\', ' + rvScoreArg + ')" style="margin-top:6px;background:#E08E36;color:#1A2621;border:none;border-radius:4px;padding:4px 10px;font-size:12px;font-weight:600;cursor:pointer">Review Submission →</button>';
       } else if (s.statusClass === "held") reviewNextStep = heldRowStep(s); // 39j
@@ -3145,7 +3145,7 @@ If you expect to see students here:
           ${s.part ? partLine(s) : ""}
           <div class="last-eval">${s.checkCount ? s.checkCount + " check" + (s.checkCount === 1 ? "" : "s") + " · last " + esc(s.lastEval) : "No checks yet"}${s.submittedAt && s.submittedAt !== "—" ? " · submitted " + esc(s.submittedAt) : ""}</div>
           ${s.firstPassedAt ? `<div class="last-eval">First passed ${esc(s.firstPassedAt)}</div>` : ""}
-          ${s.lastSuggestedScore != null ? `<div class="last-eval">AI's suggested score, last check: <b>${esc(scoreLabel(s.lastSuggestedScore))}</b> (2–4, higher is better)</div>` : ""}
+          ${s.lastSuggestedScore != null ? `<div class="last-eval">AI's suggested turn-in score, last check: <b>${esc(scoreLabel(s.lastSuggestedScore))}</b> (5 is the highest)</div>` : ""}
           ${safeDocUrl(s.docUrl)
             ? `<a class="doc-link" href="${esc(safeDocUrl(s.docUrl))}" target="_blank">${workTypeShort(s.workType) ? "Open " + workTypeShort(s.workType) : "Open document"} ↗</a>`
             : '<span style="color:var(--text-secondary);font-size:13px;">Document not yet available</span>'

@@ -4168,3 +4168,16 @@ assignment, and the teacher's plan stays out. 8175 and 8177 keep a module
 per lesson: they are already in Canvas, where a re-import duplicates
 modules, and their units are not real units. The assignments, 79b and the
 weekly cartridge are unchanged.
+
+## The Teacher Dashboard tells its two 1-to-5 scales apart (2026-12-19)
+
+From the operator's class notes: "fix SCR scale". The SCR competency
+rating (1 is the highest) and Flow 2's turn-in score (5 is the highest)
+were both shown as "3 — …", and the turn-in score was called only "the
+suggested score". Every competency rating on the Teacher Dashboard now
+reads "SCR 3 — Limited supervision", and every turn-in score is called a
+turn-in score with "5 is the highest" beside it; the score's override says
+it is not the SCR rating. The Terms panel and both teacher guides say the
+same, and the reference guide's note that the suggested score tops out at
+4 now says 5. The scales themselves, the SCR rule and the student's page
+are unchanged.
