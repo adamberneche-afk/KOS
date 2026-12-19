@@ -142,7 +142,7 @@
       "due": "2026-12-21",
       "after": null,
       "kind": "manual",
-      "note": "node run.js --latest. Covers #788, #789, #790, #792, the turn-in goal fix (the Student and Teacher Dashboards carry 71) #797, the readable two-course agenda plan, and #796, one SCR scale for a check's mark (the Ledger and the Teacher Dashboard must go together: the Ledger writes the new LastScrRating column the dashboard reads). Until the Ledger is pushed, the watchdog can mark warm-ups waiting on Flow 3 or Flow 4 INCOMPLETE; setting CAS_WATCHDOG_DRY_RUN to true in the Ledger's Script Properties stops that in the meantime (it also stops the watchdog's other timeouts).",
+      "note": "node run.js --latest. Covers #788, #789, #790, #792, the turn-in goal fix (the Student and Teacher Dashboards carry 71) #797, the readable two-course agenda plan, and #796, one SCR scale for a check's mark, #799, the watchdog keeping to its queues' owners ( it never changes a warm-up) (the Ledger and the Teacher Dashboard must go together: the Ledger writes the new LastScrRating column the dashboard reads). Until the Ledger is pushed, the watchdog can mark warm-ups waiting on Flow 3 or Flow 4 INCOMPLETE; setting CAS_WATCHDOG_DRY_RUN to true in the Ledger's Script Properties stops that in the meantime (it also stops the watchdog's other timeouts).",
       "done": null
     },
     {
@@ -154,7 +154,7 @@
       "due": "2026-12-21",
       "after": "push-watchdog-fix",
       "kind": "paste",
-      "note": "Paste the preview's count, then run repairWatchdogIncompletes(): each goes back to PENDING_EVAL and Flow 4 scores it as answered on time.",
+      "note": "Paste the preview's line (answered; never delivered, across how many students and the most for one; still PENDING past their day), then run repairWatchdogIncompletes(): each answered one goes back to PENDING_EVAL and Flow 4 scores it as answered on time. Never delivered: the operator reports those warm-ups were sent later, once the watchdog was off and the pipeline unstuck, so expect 0 or only stale rows; nothing to build. A count above 0 is worth a look.",
       "done": null
     },
     {

@@ -921,7 +921,7 @@ const SETUP_STATUS_TRIGGERS = [
 const SETUP_STATUS_SWITCHES = [
   { key: "M2_ENABLED",           unset: "false (warm-ups off)" },
   { key: "AI_FLOWS_LIVE",        unset: "false" },
-  { key: "CAS_WATCHDOG_DRY_RUN", unset: "dry run (reports stuck rows, releases none)" },
+  { key: "CAS_WATCHDOG_DRY_RUN", unset: "dry run (reports stuck rows, times out none)" },
   { key: "CURRENT_TERM",         unset: "from the marking period dates" },
 ];
 // Present or not; never the value.

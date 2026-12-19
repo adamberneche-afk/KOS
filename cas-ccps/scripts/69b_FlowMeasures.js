@@ -138,10 +138,13 @@ function _fmValues_(sheet, width) {
   return sheet.getRange(2, 1, sheet.getLastRow() - 1, width).getValues();
 }
 
+// A send with no answer this long after it is counted as never answered.
+const FM_NO_ANSWER_MIN = 30;
+
 // Flow 1: one RubricQueue row per rubric upload (05), on the admin sheet.
 function _fmFlow1_(ctx) {
   const C = RBQ;
-  const timeoutMs = WD_STALE_MINS.RUBRIC_QUEUE * 60000;
+  const timeoutMs = FM_NO_ANSWER_MIN * 60000;
   const admin = ctx.cfg.adminSsId && ctx.cfg.adminSsId !== ctx.cfg.ledgerSsId
     ? SpreadsheetApp.openById(ctx.cfg.adminSsId) : ctx.ss;
   const sheet = admin.getSheetByName(TABS.rubricQueue);
@@ -154,7 +157,7 @@ function _fmFlow1_(ctx) {
     c.sent++;
     c.runs++;
     if (status === "COMPLETE") c.returned++;
-    else if (status === WD_TIMEOUT_STATUS.RUBRIC_QUEUE) c.never++;
+    else if (status === WD_CONTRACT.RubricQueue.watch.PENDING_EXTRACTION.timeoutStatus) c.never++;
     else if (ctx.now.getTime() - at >= timeoutMs) c.never++;
     else c.waiting++;
   });
@@ -175,7 +178,7 @@ function _fmFlow2_(ctx) {
     (logged[key] = logged[key] || []).push(ms);
   });
   Object.keys(logged).forEach(function (k) { logged[k].sort(function (a, b) { return a - b; }); });
-  const timeoutMs = WD_STALE_MINS.STAGING_PIPELINE * 60000;
+  const timeoutMs = FM_NO_ANSWER_MIN * 60000;
   rows.forEach(function (r) {
     const status = String(r[FI.READY_STATUS] || "").trim();
     if (!status) return; // built, not yet READY: not sent

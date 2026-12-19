@@ -278,7 +278,8 @@ the function that installs it):
 6. `checkLedgerSchema()`, then `runFlowPreflightCheck()`.
 
 The queue watchdog starts in dry run (`CAS_WATCHDOG_DRY_RUN`, reference
-§3.1); set it to `false` when you want it to release stuck rows.
+§3.1); set it to `false` when you want it to time out stuck RubricQueue
+and staging rows. It never changes a warm-up: those it only reports.
 
 The cycle checks each job on the way to feedback before running it, holds
 the jobs without a check in quiet hours (when it checks only every 5
