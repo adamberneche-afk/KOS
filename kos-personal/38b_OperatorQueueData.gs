@@ -73,8 +73,15 @@ const OPERATOR_QUEUE_ROWS = [
   },
   {
     "id": "push-watchdog-fix",
-    "title": "Push the Central Ledger (the watchdog fix)",
+    "title": "Push the Central Ledger (the watchdog fixes)",
     "function": null,
+    "due": "2026-12-21",
+    "done": null
+  },
+  {
+    "id": "watchdog-incomplete-repair",
+    "title": "Put back answered warm-ups the watchdog marked INCOMPLETE",
+    "function": "previewWatchdogIncompleteRepair",
     "due": "2026-12-21",
     "done": null
   },

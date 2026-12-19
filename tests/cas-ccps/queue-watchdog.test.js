@@ -22,8 +22,9 @@ const WATCHDOG_PATH = path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', '3
 
 function load(extraGlobals) {
   return loadGasFiles(
-    [SHARED_CONFIG_PATH, path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', '00k_FlowPause.js'), ...SHARED_CONFIG_PATH_PARTS, WATCHDOG_PATH, path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', '64_LedgerCycle.js')],
-    ['runQueueWatchdog', 'installQueueWatchdogTrigger', 'removeQueueWatchdogTrigger'],
+    [SHARED_CONFIG_PATH, path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', '00b_ScriptOwnerGuard.js'), path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', '00k_FlowPause.js'), ...SHARED_CONFIG_PATH_PARTS, WATCHDOG_PATH, path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', '64_LedgerCycle.js')],
+    ['runQueueWatchdog', 'installQueueWatchdogTrigger', 'removeQueueWatchdogTrigger', 'previewWatchdogIncompleteRepair',
+      'repairWatchdogIncompletes'],
     extraGlobals,
   );
 }
@@ -207,6 +208,50 @@ test('runQueueWatchdog (LIVE): an undelivered warm-up for today or later is 41\'
   assert.deepEqual([2, 3, 4, 5].map((r) => sheet.getRange(r, 9).getValue()), ['PENDING', 'PENDING', 'PENDING_BRIDGE', 'INCOMPLETE']);
   const after = readReleaseMap(sandbox);
   assert.equal(after['WarmUpQueue:PENDING:QT'], undefined, 'the held row\'s old clock is pruned');
+});
+
+test('runQueueWatchdog (LIVE): an answered warm-up waiting for Flow 4 is never timed out; it is alerted on once', () => {
+  const sent = [];
+  const { exported, sandbox } = load({
+    UrlFetchApp: { fetch: (url, opts) => { sent.push(JSON.parse(opts.payload).text); return { getResponseCode: () => 200 }; } },
+  });
+  const ss = sandbox.SpreadsheetApp.create('Admin');
+  setUpConfig(sandbox, ss);
+  goLive(sandbox);
+  sandbox.PropertiesService.getScriptProperties().setProperty('CAS_CHAT_WEBHOOK_URL', 'https://chat.example/webhook');
+  const sheet = ss.insertSheet('WarmUpQueue');
+  sheet.appendRow(new Array(21).fill('header'));
+  sheet.appendRow(warmUpRow('QE', 'PENDING_EVAL'));
+  const staleTs = Date.now() - 6 * 60 * 60 * 1000;
+  seedReleaseMap(sandbox, { 'WarmUpQueue:PENDING_EVAL:QE': staleTs, 'WarmUpQueue:PENDING_EVAL:QE:retries': 2 });
+  exported.runQueueWatchdog();
+  assert.equal(sheet.getRange(2, 9).getValue(), 'PENDING_EVAL', 'the student\'s answer stays "being checked"');
+  assert.equal(sent.filter((m) => /Still waiting .*WarmUpQueue row 2/s.test(m)).length, 1);
+  // Later checks leave it, and don't alert again.
+  const map = readReleaseMap(sandbox);
+  map['WarmUpQueue:PENDING_EVAL:QE'] = staleTs;
+  seedReleaseMap(sandbox, map);
+  exported.runQueueWatchdog();
+  assert.equal(sheet.getRange(2, 9).getValue(), 'PENDING_EVAL');
+  assert.equal(sent.filter((m) => /Still waiting/.test(m)).length, 1, 'said once');
+});
+
+test('the repair: an answered warm-up marked INCOMPLETE with no score goes back to PENDING_EVAL; a blank or scored one stays', () => {
+  const { exported, sandbox } = load();
+  const ss = sandbox.SpreadsheetApp.create('Admin');
+  setUpConfig(sandbox, ss);
+  const sheet = ss.insertSheet('WarmUpQueue');
+  sheet.appendRow(new Array(24).fill('header'));
+  const row = (id, status, answer, total) => { const r = warmUpRow(id, status).concat(['', '', '']); r[18] = answer; r[16] = total; return r; };
+  sheet.appendRow(row('Q1', 'INCOMPLETE', 'My answer about the event.', ''));  // the watchdog's
+  sheet.appendRow(row('Q2', 'INCOMPLETE', '', 0));                             // 25's: nothing written
+  sheet.appendRow(row('Q3', 'INCOMPLETE', 'An answer.', 0));                   // scored
+  sheet.appendRow(row('Q4', 'PENDING_EVAL', 'Waiting.', ''));
+  assert.deepEqual(JSON.parse(JSON.stringify(exported.previewWatchdogIncompleteRepair())), { found: 1, restored: 0 });
+  assert.equal(sheet.getRange(2, 9).getValue(), 'INCOMPLETE', 'a preview changes nothing');
+  assert.deepEqual(JSON.parse(JSON.stringify(exported.repairWatchdogIncompletes())), { found: 1, restored: 1 });
+  assert.deepEqual([2, 3, 4, 5].map((r) => sheet.getRange(r, 9).getValue()), ['PENDING_EVAL', 'INCOMPLETE', 'INCOMPLETE', 'PENDING_EVAL']);
+  assert.equal(exported.repairWatchdogIncompletes().found, 0, 'a second run finds none');
 });
 
 // ── Fix #4: shared release-map key across WarmUpQueue's three passes ──────
