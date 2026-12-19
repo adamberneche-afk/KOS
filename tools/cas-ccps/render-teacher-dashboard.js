@@ -93,6 +93,8 @@ const FIXTURES = {
       { id: '8175-9', text: 'Describe brand loyalty', pieces: 6, met: 4, partly: 1, notMet: 1, students: 6 }] }] }),
   getTalkList: () => ({ success: true, open: [], cap: 3, outcomes: [] }), // no one waiting: the panel stays hidden
   getDoneForYou: () => ({ success: true, week: 'this', feedback: 42, warmups: 120, turnIns: 15, medianMin: 6 }),
+  // What 07c sends: the same roster, gzipped JSON in base64.
+  getDashboardDataPacked: () => ({ packed: require('zlib').gzipSync(JSON.stringify(FIXTURES.getDashboardData())).toString('base64') }),
 };
 
 // The page as 07 builds it, with google.script.run answered from FIXTURES.

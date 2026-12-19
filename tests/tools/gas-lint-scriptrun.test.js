@@ -169,7 +169,10 @@ test('the cas-ccps teacher dashboard specifically is covered', () => {
   const rel = 'cas-ccps/scripts/07_TeacherDashboardPage.html';
   const found = findGoogleScriptRunCalls(rel, fs.readFileSync(path.join(REPO_ROOT, rel), 'utf8'));
   assert.ok(found.calls.length >= 10, `expected >=10 calls, found ${found.calls.length}`);
-  assert.ok(found.calls.some((c) => c.name === 'getDashboardData'));
+  // The roster's own calls are in its reader (07c), part of the page's script.
+  const reader = 'cas-ccps/scripts/07c_DashboardPackScript.html';
+  const roster = findGoogleScriptRunCalls(reader, fs.readFileSync(path.join(REPO_ROOT, reader), 'utf8')).calls.map((c) => c.name);
+  assert.ok(roster.includes('getDashboardData') && roster.includes('getDashboardDataPacked'), roster.join(', '));
 });
 
 test('leader-hub\'s multi-line chains are covered', () => {

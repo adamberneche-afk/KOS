@@ -128,6 +128,13 @@ const OPERATOR_QUEUE_ROWS = [
     "done": null
   },
   {
+    "id": "dashboard-load-times",
+    "title": "Read the dashboards' load times after the push",
+    "function": null,
+    "due": "2026-12-22",
+    "done": null
+  },
+  {
     "id": "safety-alert-fixture",
     "title": "Test the safety alert: a TEST email",
     "function": "runFamilySafetyAlertFixture",

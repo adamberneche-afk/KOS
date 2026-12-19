@@ -2876,7 +2876,7 @@ function loadData() {
     shownSpinnerAt = Date.now();
   }
 
-  google.script.run
+  _dashRun() // 07c: the roster packed, when the browser can unpack it
     .withSuccessHandler(function(data) {
       if (myGen !== _loadGen) return; // a newer request already superseded this one
       // getDashboardData() returns { error } instead of throwing when the
@@ -3202,7 +3202,7 @@ function _populateTermDropdown(data) {
 
 <?!= CLIENT_ESC_JS ?>
 <?!= CLIENT_SAFE_DOC_URL_JS ?>
-<?!= CLIENT_WORDS_JS ?>
+<?!= CLIENT_WORDS_JS ?><?!= dashPackJs ?>
 // The roster's status badges: the server's codes stay (resolveClass_), the
 // words a teacher reads are these (2026-10-22).
 const BADGE_WORDS = { queued: "Waiting to be checked", active: "Being checked now",
