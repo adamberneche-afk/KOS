@@ -69,7 +69,7 @@ function load() {
   const env = loadGasFiles([S('00_SharedConfig.js'), S('00c_CentralLedgerShared.js'), S('00d_TeacherDashboardShared.js'), S('00e_StudentDashboardShared.js'), S('22_LessonContextHandler.js'), S('26_CompetencyAlignmentLog.js'),
     S('23_StudentProfileManager.js'), S('27_LessonFrameGenerator.js'), S('32_CompetencyRubricImporter.js'), S('55b_LessonAssignmentData.js'), S('00g_HeaderMap.js'), S('66_LessonDoc.js'), S('00j_CasEmblemData.js'), S('67_AgendaDeck.js'), S('68_LessonParts.js')],
   ['makeOrRefreshLessonDoc_', 'makeAgendaDeck_', 'nextAgendaDay_', 'agendaSlideSpec_', 'agendaMissingDay_', 'getConfig_', '_agAnnouncements_',
-    '_agClip_', '_agGoalCore_', 'AG_MIN_PT', 'AG_BELL_PT'],
+    '_agClip_', '_agGoalCore_', '_agLines_', '_agBellLines_', 'AG_MIN_PT', 'AG_BELL_PT', 'AG_INSET', 'AG_LINE'],
   { Session: { getScriptTimeZone: () => 'America/New_York', getActiveUser: () => ({ getEmail: () => TEACHER }) } });
   const { sandbox } = env;
   const ss = sandbox.SpreadsheetApp.create('Central Ledger');
@@ -255,6 +255,33 @@ test('the layout: every box inside the slide, text sized to fit, the long title 
   assert.equal(long.paras.length, 1, 'no mode line under a two-line title');
 });
 
+// The operator's class notes (12-19): a warm-up whose itinerary cell holds two
+// paragraphs ran out of its row, because the fitter counted the line break as
+// a space. A line break starts a new line, and the row's text fits its row.
+test('a row title with a line break is measured as two lines and fits its row', () => {
+  const { exported: x } = load();
+  assert.equal(x._agLines_('Warm-up\nWhat did you choose?', 14, 400), 2);
+  assert.equal(x._agLines_('Warm-up What did you choose?', 14, 400), 1);
+  assert.equal(x._agLines_('a\r\nb\vc', 14, 400), 3);
+  const d = {
+    lessonNo: 'L02', unitName: 'Economics Basics', courseName: '8110 Marketing', dateLabel: 'Monday, January 4',
+    scheduleLabel: 'Schedule A', day: { n: 1, of: 2 }, lastDay: false,
+    rows: [{ mode: 'warmup', title: 'Warm-up\nWhat did you choose?' }, { mode: 'discuss', title: 'The Hook' },
+      { mode: 'devices', title: 'Parts 1 and 2' }, { mode: 'write', title: 'Exit ticket' }],
+    periods: [{ period: '1', minutes: [5, 10, 30, 5] }],
+    bell: [], announcements: [], due: [], goals: [],
+  };
+  const box = x.agendaSlideSpec_(d).elements.find((e) => e.kind === 'text' && /^Warm-up/.test(e.paras[0][0].t));
+  assert.ok(box, 'the warm-up row is drawn');
+  // Every paragraph in the box, as drawn (bold runs ~8% wider and taller).
+  const need = box.paras.reduce((h, p) => {
+    const r = p[0], sz = r.size * (r.bold ? 1.08 : 1);
+    return h + x._agLines_(r.t, sz, box.w) * sz * x.AG_LINE;
+  }, 0);
+  assert.ok(need <= box.h + 2 * x.AG_INSET + 0.01, 'the warm-up text fits its row: ' + need.toFixed(1) + ' > ' + (box.h + 2 * x.AG_INSET).toFixed(1));
+  assert.equal(box.paras.length, 1, 'no mode line under a title already on two lines');
+});
+
 // 5.14 (2026-12-05): no announcement vanishes. A course list matches each
 // course in it; a row that can't be used is logged by row number and reason;
 // the teacher's lines come first, at most two due lines; an overflow becomes
@@ -331,7 +358,7 @@ test('the renderer draws the same spec: a box per element, in points', () => {
 });
 
 
-test('both courses on the same slide: a column each, the bell marking each course\'s periods; either course\'s button makes the one slide', () => {
+test('both courses on the same slide: a column each, the bell marking the periods that meet; either course\'s button makes the one slide', () => {
   const { exported, ss, decks } = load();
   ss.getSheetByName('LessonSchedule').appendRow(['8177', '8177-product-pitch-financial-analysis', 'L06', '2026-10-26', '', '']);
   const res = exported.makeAgendaDeck_('8175', '2026-10-29'); // odd: 8175 P1 and P3-Odd, 8177 P4
@@ -344,15 +371,22 @@ test('both courses on the same slide: a column each, the bell marking each cours
   assert.match(t, /^8175\s+Day 1/m);
   assert.match(t, /^8177\s+Day \d+/m);
   assert.match(t, /The Venue Buyer's Product Pitch/);
-  assert.match(t, /· 8175 P1/);
-  assert.match(t, /· 8175 P3-Odd/);
-  assert.match(t, /· 8177 P4/);
+  assert.match(t, /^1st {2}\S+ {2}· P1$/m, 'the bell shows the period and its times, not the course');
+  assert.match(t, /^3rd {2}\S+ {2}· P3-Odd$/m);
+  assert.match(t, /^4th {2}\S+ {2}· P4$/m);
+  assert.doesNotMatch(t, /· 817[57] P/);
   assert.equal((t.match(/^Learning targets$/gm) || []).length, 2, 'each course\'s own');
   assert.match(deck.slides[0].notes.asString(), /^8175 · L07 .*: today's plan, in detail:[\s\S]*\n8177 · L06 The Venue Buyer's Product Pitch: today's plan/m);
   const again = exported.makeAgendaDeck_('8177', '2026-10-29');
   assert.equal(again.created, false, 'the same day\'s slide');
   assert.equal(deck.slides.length, 1);
   assert.match(exported.makeAgendaDeck_('8177', '2026-10-28').error, /No 8177 period meets on 2026-10-28/, 'period 4 meets odd days');
+});
+
+test('the bell marks a period once when both courses meet in it, with no course code', () => {
+  const { exported: x } = load();
+  const lines = x._agBellLines_('A', ['1', '2', '3-Even', '1', '2', '3-Even']).filter((l) => l.mine).map((l) => l.text);
+  assert.deepEqual(lines.map((t) => t.replace(/^(\S+) {2}\S+/, '$1')), ['1st  · P1', '2nd  · P2', '3rd  · P3-Even']);
 });
 
 // 2026-12-05: a lesson doc made before the change still reads right: its
@@ -406,6 +440,30 @@ test('the clip ends at a sentence or clause; a goal\'s core is its "I can" part'
   assert.equal(x._agGoalCore_('I can explain it'), 'I can explain it', 'no break: whole');
 });
 
+// The live two-course slide gave each block's title 48 pt beside three
+// period columns ("Survey…", "The…"): the title now has the column's width,
+// the minutes under it, grouped by period.
+test('two courses: each block\'s title whole across its column, its minutes under it by period, a warm-up\'s question under its heading', () => {
+  const { exported: x } = load();
+  const one = (code, warm) => ({ code, lessonNo: 'L10', unitName: 'Survey Results Analysis & Management Decisions', day: { n: 1 },
+    rows: [{ mode: 'warmup', title: warm }, { mode: 'devices', title: 'The "Data Dump"' }, { mode: 'devices', title: 'Finding the Story in the Data' },
+      { mode: 'devices', title: 'The Executive Analysis Lab' }],
+    periods: [{ period: '1', minutes: [5, 10, 10, 25] }, { period: '2', minutes: [5, 20, 20, 55] }, { period: '3-Even', minutes: [5, 20, 20, 55] }],
+    goals: ['I can evaluate survey results.'] });
+  const spec = x.agendaSlideSpec_({ dateLabel: 'Friday, December 18', scheduleLabel: 'Schedule A', announcements: [], due: [], bell: [],
+    courses: [one('8175', 'Warm-up'), one('8177', 'Warm-up\nWhat makes a survey question biased?')] });
+  const texts = spec.elements.filter((e) => e.kind === 'text').map((e) => e.paras.map((p) => p.map((r) => r.t).join('')).join('\n'));
+  for (const t of ['The "Data Dump"', 'Finding the Story in the Data', 'The Executive Analysis Lab']) {
+    assert.equal(texts.filter((s) => s.startsWith(t + '\n')).length, 2, t + ': whole, on both courses');
+  }
+  assert.ok(texts.includes('Warm-up\n5 min'), 'the same minutes in every period: once');
+  assert.ok(texts.includes('The Executive Analysis Lab\n25 min P1  ·  55 min P2, P3-Even'), 'different minutes: each with its periods');
+  assert.ok(texts.includes('Warm-up   5 min\nWhat makes a survey question biased?'), 'the question whole, under the heading and its minutes');
+  assert.doesNotMatch(texts.join('\n'), /^P1$|…/m, 'no period column and nothing cut');
+  const sizes = spec.elements.filter((e) => e.kind === 'text').flatMap((e) => e.paras.flat().map((r) => r.size));
+  assert.ok(Math.min(...sizes) >= x.AG_MIN_PT);
+});
+
 test('two courses: three targets each, the mode under a row, the bell readable, nothing under the floor', () => {
   const { exported: x } = load();
   const goal = (w) => 'I can ' + w + ' a thing by doing several careful steps, each one written out in full with its reasons and examples.';
@@ -413,13 +471,13 @@ test('two courses: three targets each, the mode under a row, the bell readable, 
     rows: [{ mode: 'warmup', title: 'Warm-up' }, { mode: 'discuss', title: 'The Buyer\'s Dilemma' }, { mode: 'devices', title: 'Lab' }],
     periods: [{ period: '4', minutes: [5, 10, 35] }], goals: [goal('plan'), goal('price'), goal('pitch')] });
   const spec = x.agendaSlideSpec_({ dateLabel: 'Monday', scheduleLabel: 'Schedule A', announcements: [], due: [],
-    bell: [{ text: '1st  8:30–9:20  · 8175 P1', mine: true }, { text: '3rd  11:10–1:15  · 8175 P3-Odd', mine: true }],
+    bell: [{ text: '1st  8:30–9:20  · P1', mine: true }, { text: '3rd  11:10–1:15  · P3-Odd', mine: true }],
     courses: [one('8175'), one('8177')] });
   const texts = spec.elements.filter((e) => e.kind === 'text');
   const all = texts.map((e) => e.paras.map((p) => p.map((r) => r.t).join('')).join('\n')).join('\n');
   for (const w of ['plan', 'price', 'pitch']) assert.equal((all.match(new RegExp('I can ' + w + ' a thing', 'g')) || []).length, 2, w + ' on both courses');
   assert.doesNotMatch(all, /\+\d+ more/, 'no target left out');
-  assert.match(all, /The Buyer's Dilemma\nDiscussion/, 'the mode under a one-line title');
+  assert.match(all, /The Buyer's Dilemma\n10 min {2}· {2}Discussion/, 'the mode after the minutes, under a one-line title');
   const sizes = texts.flatMap((e) => e.paras.flat().map((r) => r.size));
   assert.ok(Math.min(...sizes) >= x.AG_MIN_PT, 'nothing under ' + x.AG_MIN_PT + ' pt');
   const bell = texts.find((e) => /P3-Odd/.test(e.paras.map((p) => p[0].t).join(' ')));

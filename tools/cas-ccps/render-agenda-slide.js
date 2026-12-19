@@ -59,7 +59,7 @@ function sampleDay(x, ymd, lessons, announcements) {
   const schedule = x.bellScheduleFor_(ymd, {});
   return {
     dateLabel: one[0].dateLabel, scheduleLabel: one[0].scheduleLabel,
-    bell: x._agBellLines_(schedule, [].concat(...lessons.map((l) => l.periods.map((p) => ({ period: p, label: l.key.split('-')[0] + ' P' + p }))))),
+    bell: x._agBellLines_(schedule, [].concat(...lessons.map((l) => l.periods))),
     announcements, due: one.map((d) => d.due[1]).concat(['SAMPLE Due tonight, 11:59 p.m.: L05 The Previous Lesson']).reverse(),
     courses: one.map((d, i) => Object.assign({ code: lessons[i].key.split('-')[0] }, d)),
   };
