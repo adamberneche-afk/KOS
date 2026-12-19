@@ -111,14 +111,14 @@
     },
     {
       "id": "push-watchdog-fix",
-      "title": "Push the Central Ledger (the watchdog fixes)",
+      "title": "Push the Central Ledger (the watchdog fixes and the idle warm-up sender)",
       "project": "Repo",
       "file": null,
       "function": null,
       "due": "2026-12-21",
       "after": null,
       "kind": "manual",
-      "note": "node run.js --latest, once #788 and #789 merge. Until then, the watchdog can mark warm-ups waiting on Flow 3 or Flow 4 INCOMPLETE; setting CAS_WATCHDOG_DRY_RUN to true in the Ledger's Script Properties stops that in the meantime (it also stops the watchdog's other timeouts).",
+      "note": "node run.js --latest, once #788, #789 and the idle warm-up sender's PR merge. Until then, the watchdog can mark warm-ups waiting on Flow 3 or Flow 4 INCOMPLETE; setting CAS_WATCHDOG_DRY_RUN to true in the Ledger's Script Properties stops that in the meantime (it also stops the watchdog's other timeouts).",
       "done": null
     },
     {
@@ -131,6 +131,30 @@
       "after": "push-watchdog-fix",
       "kind": "paste",
       "note": "Paste the preview's count, then run repairWatchdogIncompletes(): each goes back to PENDING_EVAL and Flow 4 scores it as answered on time.",
+      "done": null
+    },
+    {
+      "id": "warmup-sender-every-5",
+      "title": "Run the warm-up sender every 5 minutes again",
+      "project": "Central Ledger",
+      "file": "64_LedgerCycle",
+      "function": null,
+      "due": "2026-12-21",
+      "after": "push-watchdog-fix",
+      "kind": "manual",
+      "note": "After the push with the idle warm-up sender: in _CONFIG's LEDGER_CYCLE_EVERY, change \"buildWarmUpFlowInputs\":30 to 5 (or remove it: 5 is the default). Flow 3 can then send 120 warm-ups an hour, not 20.",
+      "done": null
+    },
+    {
+      "id": "trigger-time-after-sender",
+      "title": "The Ledger cycle’s trigger time after a school day",
+      "project": "Central Ledger",
+      "file": "69_EvaluationHealth",
+      "function": "reportEvaluationHealth",
+      "due": "2026-12-22",
+      "after": "warmup-sender-every-5",
+      "kind": "paste",
+      "note": "Its projected share of the 6-hour daily trigger quota, with the sender back at 5 minutes. Over 100%: set it to 10 and say so.",
       "done": null
     },
     {

@@ -73,7 +73,7 @@ const OPERATOR_QUEUE_ROWS = [
   },
   {
     "id": "push-watchdog-fix",
-    "title": "Push the Central Ledger (the watchdog fixes)",
+    "title": "Push the Central Ledger (the watchdog fixes and the idle warm-up sender)",
     "function": null,
     "due": "2026-12-21",
     "done": null
@@ -83,6 +83,20 @@ const OPERATOR_QUEUE_ROWS = [
     "title": "Put back answered warm-ups the watchdog marked INCOMPLETE",
     "function": "previewWatchdogIncompleteRepair",
     "due": "2026-12-21",
+    "done": null
+  },
+  {
+    "id": "warmup-sender-every-5",
+    "title": "Run the warm-up sender every 5 minutes again",
+    "function": null,
+    "due": "2026-12-21",
+    "done": null
+  },
+  {
+    "id": "trigger-time-after-sender",
+    "title": "The Ledger cycle’s trigger time after a school day",
+    "function": "reportEvaluationHealth",
+    "due": "2026-12-22",
     "done": null
   },
   {
