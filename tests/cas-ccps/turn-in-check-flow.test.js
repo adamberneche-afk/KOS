@@ -216,8 +216,8 @@ test('one input row per PENDING_CHECK answer, the answer between its delimiters;
   const p = inputs[0].PromptText;
   assert.equal(env.exported.ticAnswerInPrompt_(p), GENUINE);
   assert.match(p, /Milestone: Develop a market research project/);
-  assert.match(p, /The feedback says this milestone is not met yet\. An answer addresses it when it says what the student will change/);
-  assert.match(p, /Not yet: Develop a market research project\. What will you change to show this goal, and where in your work\?/);
+  assert.match(p, /The feedback says this milestone is not met yet\. The question asks what they will change\. An answer addresses it when it names a change the student will make/);
+  assert.match(p, /Not yet: Develop a market research project\. What will you change to show this goal\?/);
   assert.match(inputs[1].PromptText, /showed this milestone on the first try\. The question asks them to explain it to someone outside the class/,
     'a first-try pass is judged as an explanation');
   assert.match(inputs[1].PromptText, /It does not need to point to a place in their work\./, 'one ask, not two (12-07)');

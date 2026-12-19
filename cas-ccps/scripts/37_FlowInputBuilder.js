@@ -1253,15 +1253,15 @@ function harvestFlowInputResults() {
         // writeCompetencyEvidenceFromFlow2_ — 37b_Flow2Evidence.js,
         // same project, already tested. Skips any milestone with a blank
         // competency ID or no valid outcome — never guesses.
+        const checkedAt = new Date();
         writeCompetencyEvidenceFromFlow2_(
           studentEmail, configId, studentFileId,
-          competencyIds, milestoneTexts, parsed.milestoneOutcomes
+          competencyIds, milestoneTexts, parsed.milestoneOutcomes, checkedAt
         );
-        // A tertiary competency the work showed counts as MET evidence;
-        // one it didn't show records nothing (never required).
+        // A tertiary competency shown is MET evidence; one not shown records nothing.
         if (alsoShown.length) {
           writeCompetencyEvidenceFromFlow2_(studentEmail, configId, studentFileId,
-            { "1": alsoShown.join(", ") }, { "1": "Also shown (tertiary competency)" }, { "1": "MET" });
+            { "1": alsoShown.join(", ") }, { "1": "Also shown (tertiary competency)" }, { "1": "MET" }, checkedAt);
         }
 
         const recorded = recordEvaluationResult_(ledgerSs.getSheetByName(cfg.tabs.ledger), studentFileId, configId,

@@ -191,17 +191,16 @@ function reflectionShortfall_(ss, cfg, fileId, criteria) {
   if (!sheet || sheet.getLastRow() < 2) return null;
   const rows = sheet.getDataRange().getValues();
   const h = rows[0].map(function (x) { return String(x).trim(); });
-  const iFile = h.indexOf("student_file_id"), iComp = h.indexOf("competency_id"),
+  const iFile = h.indexOf("student_file_id"), iComp = h.indexOf("competency_id"), iText = h.indexOf("milestone_text"),
     iOut = h.indexOf("outcome"), iAt = h.indexOf("evaluated_at"), iArch = h.indexOf("archive_status");
   if (iFile === -1 || iComp === -1 || iOut === -1 || iAt === -1) return null;
   const mine = rows.slice(1).filter(function (r) {
     return String(r[iFile]).trim() === fileId && (iArch === -1 || !String(r[iArch]).trim());
   });
   if (!mine.length) return null;
-  const latest = Math.max.apply(null, mine.map(function (r) { return sheetTimestampMs_(r[iAt]) || 0; }));
   const primary = criteria[0];
-  const last = mine.filter(function (r) {
-    return (sheetTimestampMs_(r[iAt]) || 0) === latest && String(r[iComp]).trim() === primary.id;
+  const last = lastCheckRows_(mine, iAt, iText).filter(function (r) {
+    return String(r[iComp]).trim() === primary.id;
   })[0];
   if (!last) return null;
   return String(last[iOut]).trim().toUpperCase() === "MET" ? null : primary;

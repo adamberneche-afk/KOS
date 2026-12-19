@@ -4122,3 +4122,19 @@ checks the account address instead of the topic; the Ledger's
 `SafetyAlertRecord` tab drops its Push column (the Sentinel rewrites the
 header), and the overnight line reads "Safety alert". Nothing CAS sends
 leaves Google now, so ntfy.sh is off the processor register.
+
+## The turn-in asks about the primary goal, and a Revise no longer asks "where" (2026-12-19)
+
+The operator's class notes for the week: the turn-in "is asking for
+tertiary milestones and still asking 'where in your work'". When a check
+also showed a tertiary competency, 37 wrote its "Also shown (tertiary
+competency)" row in a second write, a moment after the rest of the check.
+The three readers of "the last check" (71's turn-in question, 13's "Not
+yet:" line and 00e's Submit shortfall) took the rows at the newest time,
+so they found only that row: the turn-in showed "Also shown (tertiary
+competency)" as the goal, the card lost its "Not yet:" line, and the
+Submit question lost its goal. All three now read `lastCheckRows_` (00),
+which leaves the also-shown rows out, and 37 stamps a check's rows with
+one time. The Revise question is now "What will you change to show this
+goal?", and Flow 6's check no longer requires a place in the work: the
+operator reversed the 12-07 choice that kept "where" for a Revise.

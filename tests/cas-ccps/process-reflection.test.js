@@ -340,7 +340,7 @@ test('a resubmission with a shortfall: Evidence plus one Feedback question, F1 n
 });
 
 test('the shortfall is the primary when the last check found it not met; met, unchecked or archived is none', () => {
-  const { exported, sandbox } = loadGasFiles([S('00_SharedConfig.js'), S('00f_SystemTextScreen.js'), S('00c_CentralLedgerShared.js'), S('00d_TeacherDashboardShared.js'), S('00e_StudentDashboardShared.js')], ['reflectionShortfall_']);
+  const { exported, sandbox } = loadGasFiles([S('00_SharedConfig.js'), S('00f_SystemTextScreen.js'), S('00c_CentralLedgerShared.js'), S('00d_TeacherDashboardShared.js'), S('00e_StudentDashboardShared.js'), S('71_TurnInCodes.js')], ['reflectionShortfall_']);
   const ss = sandbox.SpreadsheetApp.create('Central Ledger');
   const ev = ss.insertSheet('CompetencyEvidence');
   ev.appendRow(['evidence_id', 'student_email', 'competency_id', 'milestone_text', 'outcome', 'config_id', 'evaluated_at', 'student_file_id', 'archive_status']);
@@ -356,6 +356,9 @@ test('the shortfall is the primary when the last check found it not met; met, un
   assert.equal(short(), null, 'an archived row does not count');
   ev.appendRow(['e5', 's', '8177-83', 'm', 'PARTIALLY_MET', 'C', '2026-10-28T15:00:00Z', 'FILE-2', '']);
   assert.equal(short(), null, 'another student file');
+  ev.appendRow(['e6', 's', '8177-83', 'm', 'NOT_MET', 'C', '2026-10-29T15:00:00Z', 'FILE-1', '']);
+  ev.appendRow(['e7', 's', '8177-12', 'Also shown (tertiary competency)', 'MET', 'C', '2026-10-29T15:00:02Z', 'FILE-1', '']);
+  assert.deepEqual(short(), CRITERIA[0], 'a later "also shown" row is not the last check');
 });
 
 test('Flow 2\'s prompt marks the feedback answer and asks whether the revision carries it out', () => {

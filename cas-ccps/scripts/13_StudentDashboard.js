@@ -901,9 +901,8 @@ function _dashNotYet_(ss, cfg, fileIds, preread) {
   let names = null;
   Object.keys(byFile).forEach(function (f) {
     const mine = byFile[f];
-    const latest = Math.max.apply(null, mine.map(function (r) { return sheetTimestampMs_(r[iAt]) || 0; }));
-    const short = mine.filter(function (r) {
-      return (sheetTimestampMs_(r[iAt]) || 0) === latest && String(r[iOut]).trim().toUpperCase() !== "MET";
+    const short = lastCheckRows_(mine, iAt, iText).filter(function (r) {
+      return String(r[iOut]).trim().toUpperCase() !== "MET";
     })[0];
     if (!short) return;
     let text = iText === -1 ? "" : reflectionCriterionText_(short[iText]);

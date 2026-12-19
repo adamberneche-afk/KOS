@@ -136,8 +136,7 @@ const TIC_GRADE_WORDS_RE = /\b(grade|graded|grades|score|scored|scores)\b/i;
 // ---------------------------------------------------------------------------
 
 // What a good answer does, by the question's kind (71's turnInAskKind_):
-// one thing each, never two (2026-12-07, the operator: passing students
-// stalled on "what" and "where" both).
+// one thing each, never two, and never a place in the work.
 const TIC_ASKS = {
   PASSED_FIRST: "The feedback says the student's work showed this milestone on the first try. The question asks " +
     "them to explain it to someone outside the class. An answer addresses it when it explains the milestone's idea " +
@@ -146,8 +145,9 @@ const TIC_ASKS = {
   PASSED: "The feedback says the student's work now shows this milestone, after revising. The question asks what " +
     "they changed. An answer addresses it when it names a change they made and connects it to the milestone. It " +
     "does not need to say where in their work.",
-  NOT_YET: "The feedback says this milestone is not met yet. An answer addresses it when it says what the student " +
-    "will change, where in the work, and how that change will show the milestone."
+  NOT_YET: "The feedback says this milestone is not met yet. The question asks what they will change. An answer " +
+    "addresses it when it names a change the student will make and connects it to the milestone. It does not need " +
+    "to say where in their work."
 };
 
 function ticFeedbackKind_(kind) {

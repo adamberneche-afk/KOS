@@ -123,14 +123,14 @@
     },
     {
       "id": "push-watchdog-fix",
-      "title": "Push the Central Ledger (the watchdog fixes, the idle warm-up sender, the email-only safety alert)",
+      "title": "Push the Central Ledger, the Student Dashboard and the Teacher Dashboard (watchdog, warm-up sender, safety alert, turn-in goal)",
       "project": "Repo",
       "file": null,
       "function": null,
       "due": "2026-12-21",
       "after": null,
       "kind": "manual",
-      "note": "node run.js --latest, once #788, #789 and the idle warm-up sender's PR merge. Until then, the watchdog can mark warm-ups waiting on Flow 3 or Flow 4 INCOMPLETE; setting CAS_WATCHDOG_DRY_RUN to true in the Ledger's Script Properties stops that in the meantime (it also stops the watchdog's other timeouts).",
+      "note": "node run.js --latest. Covers #788, #789, #790, #792 and the turn-in goal fix (the Student and Teacher Dashboards carry 71). Until the Ledger is pushed, the watchdog can mark warm-ups waiting on Flow 3 or Flow 4 INCOMPLETE; setting CAS_WATCHDOG_DRY_RUN to true in the Ledger's Script Properties stops that in the meantime (it also stops the watchdog's other timeouts).",
       "done": null
     },
     {
@@ -179,6 +179,18 @@
       "after": null,
       "kind": "manual",
       "note": "node run.js --latest --only family-sentinel, the same day as the Central Ledger's push (both carry 60e; until both are pushed, the overnight line may misread the record). Then in the Sentinel's Script Properties delete FAMILY_ALERT_NTFY_TOPIC and FAMILY_ALERT_NTFY_TOKEN; the ntfy app can go too. For a phone notification, let the Gmail app notify for the subject \"KOS: a family message needs you now\".",
+      "done": null
+    },
+    {
+      "id": "turn-in-goal-check",
+      "title": "A turn-in on a lesson with tertiary competencies shows its primary goal",
+      "project": "Teacher Dashboard",
+      "file": null,
+      "function": null,
+      "due": "2026-12-22",
+      "after": "push-watchdog-fix",
+      "kind": "manual",
+      "note": "After the push, open a card whose last check also showed a tertiary competency (or the demo): the turn-in box names the lesson's goal, never \"Also shown (tertiary competency)\"; a Revise asks \"What will you change to show this goal?\". Re-upload the student quick start to NotebookLM (its Revise line changed).",
       "done": null
     },
     {

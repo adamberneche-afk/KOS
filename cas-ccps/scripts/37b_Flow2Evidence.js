@@ -116,9 +116,10 @@ function _generateEvidenceId_(now) {
 // Skips any milestone where the competency ID is blank, OR where
 // milestoneOutcomes has no valid outcome for it — matching the exact
 // "skip, never guess or write a row with a missing key" rule that file's
-// DEPENDENCY note specifies. Returns { written, skipped }.
+// DEPENDENCY note specifies. now: the check's time, so every row a check
+// writes shares one evaluated_at (default: now). Returns { written, skipped }.
 // ---------------------------------------------------------------------------
-function writeCompetencyEvidenceFromFlow2_(studentEmail, configId, studentFileId, competencyIds, milestoneTexts, milestoneOutcomes) {
+function writeCompetencyEvidenceFromFlow2_(studentEmail, configId, studentFileId, competencyIds, milestoneTexts, milestoneOutcomes, now) {
   const cfg = getConfig_();
   const ss = SpreadsheetApp.openById(cfg.ledgerSsId);
   const evidenceSheet = ss.getSheetByName(TABS.competencyEvidence);
@@ -130,7 +131,7 @@ function writeCompetencyEvidenceFromFlow2_(studentEmail, configId, studentFileId
   let written = 0;
   let skipped = 0;
   const rows = [];
-  const now = new Date();
+  now = now || new Date();
 
   ["1", "2", "3", "4"].forEach((milestoneNum) => {
     // A milestone that holds several competencies lists them all

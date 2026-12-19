@@ -55,7 +55,7 @@ function load(opts) {
     'turnInInCurrentTerm_', 'TURN_IN_PASTE_MAX_SHARE', 'TURN_IN_ALPHABET', 'REFLECTION_MIN_WORDS',
     'TURN_IN_CODE_HEADERS', 'TURN_IN_CHECK_HEADERS', 'openTurnInForAssignment', 'closeTurnInForAssignment',
     'turnInOverrideCovers_', 'TURN_IN_OVERRIDE_HEADERS', 'turnInSwitchParse_', 'turnInSwitchCovers_',
-    'turnInOffEverywhere_', 'turnInAskKind_', 'FLOW_PAUSED_TURN_IN_LINE',
+    'turnInOffEverywhere_', 'turnInAskKind_', 'FLOW_PAUSED_TURN_IN_LINE', 'EVIDENCE_ALSO_SHOWN_TEXT',
   ], { Session: session, Logger: { log: (m) => logs.push(String(m)) } });
   const L = exported.LEDGER;
   const T = terms();
@@ -115,6 +115,15 @@ function load(opts) {
   };
   return { exported, sandbox, ss, props, state, L, T, ledger, rows, dash, tab, logs };
 }
+
+// A check that also showed a tertiary competency: the harvest's "also shown"
+// row (always MET) could carry a later time than the rest of its check.
+const alsoShown = (env, id, primaryOutcome, at, laterAt) => {
+  const ev = env.ss.getSheetByName('CompetencyEvidence');
+  ev.appendRow(['e', '', '8177-83', '8177-83 Develop a market research project.', primaryOutcome, id, new Date(at), 'f-' + id, '']);
+  ev.appendRow(['e', '', '8177-79', '8177-79 Identify sources of data for market research.', 'MET', id, new Date(at), 'f-' + id, '']);
+  ev.appendRow(['e', '', '8177-12', 'Also shown (tertiary competency)', 'MET', id, new Date(laterAt), 'f-' + id, '']);
+};
 
 const GENUINE = 'I will add a survey of twenty fans to section two and a chart of what they said, ' +
   'so my plan rests on real data instead of my guesses.';
@@ -230,7 +239,7 @@ test('the question comes from the student\'s own feedback: Not yet on a card to 
   assert.equal(rev.notYet, 'Develop a market research project');
   assert.deepEqual(rev.turnIn, {
     state: 'ANSWER', kind: 'NOT_YET', minWords: exported.REFLECTION_MIN_WORDS,
-    question: 'What will you change to show this goal, and where in your work?',
+    question: 'What will you change to show this goal?',
     goals: [{ label: 'Not yet', text: 'Develop a market research project' }],
   });
   assert.equal(rev.turnIn.goals[0].text, rev.notYet, 'the same milestone as the card\'s "Not yet:" line');
@@ -248,12 +257,12 @@ test('the question comes from the student\'s own feedback: Not yet on a card to 
 // 2026-12-07 (the operator): one ask each, never the Submit reflection again.
 // A first-try pass explains the idea to someone outside the class; a pass
 // after revising says what changed; a Revise says what and where.
-test('the question by its ask: explain it (first-try pass), what changed (pass after revising), what and where (Revise)', () => {
+test('the question by its ask: explain it (first-try pass), what changed (pass after revising), what will change (Revise)', () => {
   const { exported } = load();
   const q = exported.turnInQuestion_;
   assert.equal(q('PASSED_FIRST', 'Shown thing'), 'How would you explain this to someone outside this class?');
   assert.equal(q('PASSED', 'Shown thing'), 'What did you change that made it work?');
-  assert.equal(q('NOT_YET', 'Missed thing'), 'What will you change to show this goal, and where in your work?');
+  assert.equal(q('NOT_YET', 'Missed thing'), 'What will you change to show this goal?');
   assert.equal(q('PASSED_FIRST', ''), '', 'no milestone on file: no question');
   const ask = (last, checks) => { const r = new Array(27).fill(''); r[exported.LEDGER.LAST_RESULT] = last;
     r[exported.LEDGER.CHECK_COUNT] = checks; return exported.turnInAskKind_(r); };
@@ -371,7 +380,7 @@ test('a turned-down answer is not stored', () => {
   const env = load({ switch: '8177' });
   assert.equal(env.exported.submitTurnInAnswer('VDOE-AMY-1', 'too short').error, 'SHORT');
   assert.equal(env.exported.submitTurnInAnswer('VDOE-AMY-1',
-    'Not yet: Develop a market research project. What will you change to show this goal, and where in your work?').error, 'PASTED',
+    'Not yet: Develop a market research project. What will you change to show this goal?').error, 'PASTED',
     'the goal and the question pasted back');
   assert.equal(env.ss.getSheetByName('TurnInChecks'), null);
   assert.equal(env.exported.submitTurnInAnswer('VDOE-AMY-3', GENUINE).error, 'NO_FEEDBACK');
@@ -391,7 +400,7 @@ test('NOT_YET stores the reason for the student, issues no code, and the form co
   const view = plain(env.exported.getMyTurnInState('VDOE-AMY-1')).turnIn;
   assert.equal(view.state, 'NOT_YET');
   assert.equal(view.reason, 'Say which section you will change.');
-  assert.equal(view.question, 'What will you change to show this goal, and where in your work?');
+  assert.equal(view.question, 'What will you change to show this goal?');
   assert.equal(env.exported.applyTurnInVerdict_(id, 'ADDRESSES', '').error, 'ALREADY_DECIDED', 'one verdict per answer');
   assert.equal(env.exported.submitTurnInAnswer('VDOE-AMY-1', GENUINE_2).ok, true, 'the student rewrites');
 });
@@ -598,7 +607,7 @@ test('the card renders each state from its data alone, with no server call', () 
   const a = by['VDOE-AMY-1'];
   const form = ctx.cardHtml(a);
   assert.match(form, /<div class="ti" role="group" aria-labelledby="ti-VDOE-AMY-1-h">/);
-  assert.match(form, /<div class="ti-goal"><b>Not yet:<\/b> Develop a market research project<\/div><label class="ti-q" for="ti-VDOE-AMY-1-a">What will you change to show this goal, and where in your work\?<\/label>/);
+  assert.match(form, /<div class="ti-goal"><b>Not yet:<\/b> Develop a market research project<\/div><label class="ti-q" for="ti-VDOE-AMY-1-a">What will you change to show this goal\?<\/label>/);
   assert.match(form, /<textarea id="ti-VDOE-AMY-1-a" class="ti-a"/);
   assert.match(form, />Send answer<\/button>/);
   assert.equal((form.match(/act-primary/g) || []).length, 1, 'still one filled button on the card');
@@ -862,4 +871,22 @@ test('the reflection step uses the card\'s buttons, one filled', () => {
   assert.match(html, /<button type="button" class="act act-secondary"[^>]*onclick="cancelReflection\(this\)">Cancel<\/button>/);
   assert.doesNotMatch(html, /class="submit-btn"|class="reflect-cancel"/);
   assert.equal((html.match(/act-primary/g) || []).length, 1, 'one filled button: the questions\' Submit');
+});
+
+test('a check that also showed a tertiary competency asks about the primary, never "Also shown"', () => {
+  const env = load({ switch: '8177' });
+  alsoShown(env, 'VDOE-AMY-1', 'NOT_MET', '2026-10-25T10:00:00', '2026-10-25T10:00:02');
+  alsoShown(env, 'VDOE-AMY-2', 'MET', '2026-10-25T10:00:00', '2026-10-25T10:00:02');
+  const { by } = env.dash();
+  assert.equal(by['VDOE-AMY-1'].notYet, 'Develop a market research project', 'the card\'s Not yet line stays');
+  assert.deepEqual(plain(by['VDOE-AMY-1'].turnIn.goals), [{ label: 'Not yet', text: 'Develop a market research project' }]);
+  assert.deepEqual(plain(by['VDOE-AMY-2'].turnIn.goals), [{ label: 'You showed', text: 'Develop a market research project' }]);
+  assert.doesNotMatch(JSON.stringify(plain(by)), /Also shown/);
+});
+
+test('the "also shown" text the readers leave out is the text 37\'s harvest writes', () => {
+  const env = load();
+  const src = require('fs').readFileSync(require('path').join(__dirname, '../../cas-ccps/scripts/37_FlowInputBuilder.js'), 'utf8');
+  assert.ok(src.includes('{ "1": ' + JSON.stringify(env.exported.EVIDENCE_ALSO_SHOWN_TEXT) + ' }'),
+    '37 writes the tertiary row with EVIDENCE_ALSO_SHOWN_TEXT');
 });
