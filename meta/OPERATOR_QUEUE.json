@@ -47,7 +47,7 @@
       "after": "push-12-14",
       "kind": "run",
       "note": "Its log line says how many exports it read and students it added. The nightly rollout keeps it up to date after this.",
-      "done": null
+      "done": "2026-12-19"
     },
     {
       "id": "check-canvas-zip",
@@ -59,6 +59,18 @@
       "after": "canvas-id-bridge-refresh",
       "kind": "manual",
       "note": "🎟 Turn-in codes › Check Canvas: drop a text-entry assignment's ZIP, pick the CAS assignment, Run. Say the counts and how many are Not matched to a student; drop that course's gradebook export once if any are.",
+      "done": null
+    },
+    {
+      "id": "unenroll-left-students",
+      "title": "Unenroll the students who left (about five)",
+      "project": "Central Ledger",
+      "file": "52_CanvasRosterImport",
+      "function": "unenrollStudentFromCourse",
+      "due": "2026-12-21",
+      "after": "canvas-id-bridge-refresh",
+      "kind": "manual",
+      "note": "⚙️ Admin Controls › Unenroll a Student from a Course, once per student and course. The dialog lists who is in no Canvas export for that course. Their work and grades stay; the rollout, sharing, part unlocks and warm-ups stop for that course. Re-Enroll undoes it.",
       "done": null
     },
     {
@@ -106,7 +118,7 @@
       "due": "2026-12-16",
       "after": "studio-flow-check",
       "kind": "paste",
-      "note": "12-14: 301 sent, 0 answered, and 0 Studio Flow 3 rows in 14 days, though the tab showed Flow 3 rows harvested that morning: paste the report, and the Timestamp, Flow and QueueID of the newest Flow 3 row, so Claude Code can tell a report bug from Studio.",
+      "note": "12-14: 301 sent, 0 answered, and 0 Studio Flow 3 rows in 14 days, though the tab showed Flow 3 rows harvested that morning: paste the report, and the Timestamp, Flow and QueueID of the newest Flow 3 row, so Claude Code can tell a report bug from Studio. 12-19: the 12-17 backlog cleared.",
       "done": null
     },
     {
@@ -166,7 +178,7 @@
       "due": "2026-12-14",
       "after": "push",
       "kind": "run",
-      "note": "familyAlertStatus() shows both sends. 12-12: the email arrives; the push reaches the phone once ntfy is allowed in the Focus, but ntfy.sh often refuses it (Google's shared daily quota). Open until the phone channel is decided (ntfy-token). 12-14 again: the email was sent; the push got 429 with the token set.",
+      "note": "familyAlertStatus() shows both sends. 12-12: the email arrives; the push reaches the phone once ntfy is allowed in the Focus, but ntfy.sh often refuses it (Google's shared daily quota). Open until the phone channel is decided (ntfy-token). 12-14 again: the email was sent; the push got 429 with the token set. 12-19: the emails arrive; the texts (pushes) still do not.",
       "done": null
     },
     {
@@ -334,8 +346,8 @@
       "due": "2026-12-16",
       "after": "push-12-14",
       "kind": "manual",
-      "note": "A test student's work back Revise twice: Talk to my teacher, a reason, Send. It shows on the Teacher Dashboard's Talk to list; mark it Talked. Say whether the student's card then says you talked, and whether the wording is clear. Needs #784 live: the Student Dashboard didn't load after the 12-14 push.",
-      "done": null
+      "note": "A test student's work back Revise twice: Talk to my teacher, a reason, Send. It shows on the Teacher Dashboard's Talk to list; mark it Talked. Say whether the student's card then says you talked, and whether the wording is clear. Needs #784 live: the Student Dashboard didn't load after the 12-14 push. 12-19: it works, and it gave the context needed for the talks.",
+      "done": "2026-12-19"
     },
     {
       "id": "data-axioms-run",
