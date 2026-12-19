@@ -13,7 +13,7 @@ const { loadGasFiles } = require('../harness/gas-sandbox');
 
 const CC = path.join(__dirname, '..', '..', 'cas-ccps', 'scripts');
 const FILES = ['00_SharedConfig.js', '00c_CentralLedgerShared.js', '00d_TeacherDashboardShared.js', '00e_StudentDashboardShared.js', '80_WarmUpPoints.js', '22_LessonContextHandler.js', '23_StudentProfileManager.js',
-  '04_Form2_TurnInGate.js', '02_Form1_IntakeAndWorkspaceGenerator.js', '25_WarmUpWriter.js', '32_CompetencyRubricImporter.js', '37_FlowInputBuilder.js', '39e_ConsistencyProbe.js', '39g_HeldFeedback.js', '68_LessonParts.js', '03_QueueBridge.js', '41_WarmUpFlowBridge.js', '41c_WarmUpReadingLevel.js']
+  '04_Form2_TurnInGate.js', '02_Form1_IntakeAndWorkspaceGenerator.js', '25_WarmUpWriter.js', '32_CompetencyRubricImporter.js', '37_FlowInputBuilder.js', '39e_ConsistencyProbe.js', '39g_HeldFeedback.js', '68_LessonParts.js', '03_QueueBridge.js', '41_WarmUpFlowBridge.js', '41c_WarmUpReadingLevel.js', '41g_WarmUpExpiry.js']
   .map((f) => path.join(CC, f));
 const EXPOSE = ['wfbApplyFlow3_', 'wfbFindQueueRow_', '_registerDeliveredWarmUps_', 'runWarmUpEvaluation',
   'warmUpTextBoxFor_', 'WQ_BASE_WIDTH', 'WQ', 'WQ', 'WQ',
@@ -29,6 +29,10 @@ function daysAgoStr(k) {
 
 function setup(flag) {
   const { exported, sandbox } = loadGasFiles(FILES, EXPOSE);
+  // These tests stand for a later night by dating a warm-up in the past, so
+  // each delivery here is on its own lesson day: expiry (41g) is tested in
+  // warmup-expiry.test.js.
+  sandbox.wfbExpireIfPast_ = (ss, wq, row) => String(row[8] || '').trim() === 'EXPIRED';
   const ss = sandbox.SpreadsheetApp.create('Central Ledger');
   sandbox.SpreadsheetApp._registry.set(ss.getId(), ss);
   const props = sandbox.PropertiesService.getScriptProperties();

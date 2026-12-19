@@ -306,7 +306,7 @@ test('runQueueWatchdog: INCOMPLETE (a real, routine WarmUpQueue terminal status)
 
 // 2026-10-23: the live signal counted 47 "unknown" WarmUpQueue rows, all
 // NOT_MEETING (set by 24's retireOffDayWarmUps since the period split).
-test('runQueueWatchdog: NOT_MEETING (an off-day warm-up, 24) is never flagged unknown', () => {
+test('runQueueWatchdog: NOT_MEETING (an off-day warm-up, 24) and EXPIRED (never sent, 41g) are never flagged unknown', () => {
   const { exported, sandbox } = load();
   const ss = sandbox.SpreadsheetApp.create('Admin');
   setUpConfig(sandbox, ss);
@@ -314,6 +314,7 @@ test('runQueueWatchdog: NOT_MEETING (an off-day warm-up, 24) is never flagged un
   sheet.appendRow(new Array(21).fill('header'));
   sheet.appendRow(warmUpRow('Q1', 'NOT_MEETING'));
   sheet.appendRow(warmUpRow('Q2', 'NOT_A_STATUS'));
+  sheet.appendRow(warmUpRow('Q3', 'EXPIRED'));
 
   exported.runQueueWatchdog();
   const health = ss.getSheetByName('Health');
