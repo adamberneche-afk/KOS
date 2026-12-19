@@ -100,7 +100,7 @@ tab, where they can adapt it.
    once a run (cached 10 minutes); a LIVE row replaces or adds a lesson, with its
    parts and card; the Student Dashboard's cards follow it; a bad row is skipped
    and named by the data axioms' R7. Nothing writes the tab until phase 3.
-3. **The builder in Apps Script.** **Built 2026-12-19 (this PR):** the tier,
+3. **The builder in Apps Script.** **Built 2026-12-19 (#807):** the tier,
    milestone and definition-of-done rules are one file, `55d_LessonRules.js`,
    which both Node builders run (every generator's `--check` unchanged). With
    `LESSON_DRAFTS_BUILD=LEDGER` on the Teacher Dashboard (65b), a submitted
