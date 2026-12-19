@@ -310,7 +310,7 @@
       "due": null,
       "after": null,
       "kind": "manual",
-      "note": "Settings, Import Course Content, once (a first import is safe). Then prepareRosterSections() and CanvasSectionMap (SETUP_GUIDE Step 9). 8110.imscc takes the turn-in code (Text Entry) as of 12-19. Wait for its unit-module version (modules by unit, a lesson page with each assignment) before the first import, since a re-import duplicates modules.",
+      "note": "Settings, Import Course Content, once (a first import is safe). Then prepareRosterSections() and CanvasSectionMap (SETUP_GUIDE Step 9). 8110.imscc takes the turn-in code (Text Entry) and has a module per unit, each lesson an overview page then its assignment (12-19). Import it once that PR is merged; a re-import duplicates modules.",
       "done": null
     },
     {

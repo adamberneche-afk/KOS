@@ -12,7 +12,8 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
-const { build, buildCourse, studentDashboardUrl } = require('../../tools/cas-ccps/build-canvas-cartridge.js');
+const B = require('../../tools/cas-ccps/build-canvas-cartridge.js');
+const { build, buildCourse, studentDashboardUrl } = B;
 const rubrics = require('../../tools/cas-ccps/build-unit-rubrics.js');
 const { loadDecks } = require('../../tools/cas-ccps/lesson-cards.js');
 const { readZip, writeZip } = require('../../tools/lib/zip.js');
@@ -61,7 +62,31 @@ test('the cartridges carry the teacher\'s lessons: one module and assignment per
   assert.match(titles('8175')[0], /^L01 Evolution of Marketing/);
   assert.match(titles('8175')[5], /^L06 Skill Development Plan/);
   assert.ok(titles('8177').includes('Venue Operations & The Employee Handbook'));
-  built.forEach((c) => c.modules.forEach((m) => assert.equal(m.items.length, 1, m.title)));
+  built.filter((c) => !B.UNIT_MODULE_COURSES.includes(c.name.replace('.imscc', '')))
+    .forEach((c) => c.modules.forEach((m) => assert.equal(m.items.length, 1, m.title)));
+});
+
+test('8110\'s cartridge has one module per unit, each lesson an overview page and then its assignment', () => {
+  assert.deepEqual(B.UNIT_MODULE_COURSES, ['8110']);
+  const { c, files } = course('8110');
+  const lessons = require('../../tools/cas-ccps/build-lesson-assignments.js').build();
+  const order = lessons.order['8110'];
+  assert.deepEqual(c.modules.map((m) => m.title), [
+    'Unit 1 — Value and the Functions of Marketing', 'Unit 2 — Economics', 'Unit 3 — Product',
+    'Unit 4 — Distribution and Promotion', 'February — Black History Month', 'Unit 5 — Selling, Service and Pricing',
+    'Unit 6 — Communication and Careers', 'Unit 7 — The Business Plan']);
+  const items = c.modules.flatMap((m) => m.items);
+  assert.equal(items.length, order.length * 2);
+  order.forEach((key, i) => {
+    const title = lessons.assignments[key].unitName;
+    assert.equal(items[2 * i].title, title + ': overview');
+    assert.equal(items[2 * i + 1].title, title, 'the assignment follows its page, in teaching order');
+  });
+  const pg = files['wiki_content/8110-economics-basics-overview.html'];
+  assert.match(pg, /<h3>In this lesson you will<\/h3>/);
+  assert.match(pg, /an example from your own life/, 'the objectives speak to the student');
+  assert.match(pg, /<h3>Vocabulary<\/h3>\n<p>scarcity, opportunity cost,/);
+  assert.doesNotMatch(pg, /Instructional Sequence|Recorded Lesson|Warm-up|Bell Ringer|Competency \d/, 'no teacher plan on a student page');
 });
 
 test('a lesson assignment is the Canvas text without its title and submission lines, and sends students to CAS', () => {

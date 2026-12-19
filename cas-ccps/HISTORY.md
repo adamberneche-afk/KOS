@@ -4154,3 +4154,17 @@ cartridge is right for its first import. 8175 and 8177 are already in
 Canvas, where a re-import duplicates modules: an assignment there still
 asking for a link (one the weekly cartridge didn't post) is switched by
 hand, with the steps from `--turn-in <its ConfigID> --print`.
+
+## 8110's Canvas cartridge has a module per unit (2026-12-19)
+
+From the operator's class notes: "update Canvas for module structure with
+lesson content", 8110 first, before its first import. Each 8110 lesson file
+names its unit, so 8110's cartridge now holds one module per unit (eight,
+with the February Black History Month lesson its own), and in it each
+lesson's overview page and then its assignment. The page carries the
+lesson's learning objectives, reworded from "students will" to the student,
+and its vocabulary; the background, key terms and videos stay in the
+assignment, and the teacher's plan stays out. 8175 and 8177 keep a module
+per lesson: they are already in Canvas, where a re-import duplicates
+modules, and their units are not real units. The assignments, 79b and the
+weekly cartridge are unchanged.
