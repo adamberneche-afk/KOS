@@ -87,7 +87,7 @@ const OPERATOR_QUEUE_ROWS = [
   },
   {
     "id": "push-watchdog-fix",
-    "title": "Push the Central Ledger, the Student Dashboard and the Teacher Dashboard (watchdog, warm-up sender, safety alert, turn-in goal, one SCR scale, agenda plan)",
+    "title": "Push the Central Ledger, both dashboards and the Family Mail Sentinel (#787–#802)",
     "function": null,
     "due": "2026-12-21",
     "done": null
@@ -111,6 +111,13 @@ const OPERATOR_QUEUE_ROWS = [
     "title": "The first GuardrailCounts row after the push",
     "function": null,
     "due": "2026-12-22",
+    "done": null
+  },
+  {
+    "id": "guardrails-report-audience",
+    "title": "Say who the guardrails report is for",
+    "function": null,
+    "due": "2027-01-04",
     "done": null
   },
   {
@@ -412,7 +419,7 @@ const OPERATOR_QUEUE_ROWS = [
     "title": "Read the guardrails card",
     "function": null,
     "due": "2026-12-18",
-    "done": null
+    "done": "2026-12-19"
   },
   {
     "id": "roster-newest-export-check",
