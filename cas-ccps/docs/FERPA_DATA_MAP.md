@@ -633,6 +633,13 @@ address decides who sees its counts.
 | **Read by** | The teacher; whoever the teacher shares the view or report with. |
 | **Retention** | `GuardrailScreen` rows are deleted 30 days after they are counted. `GuardrailCounts` keeps a row per day, counts only. |
 
+### Lessons (55c)
+Teacher-authored lesson definitions only, no student data: each row is one
+of the install's own lessons (its 55b-shaped record, parts and card as JSON,
+who changed it and when), read by the Ledger and both dashboards in place of
+or beside the built-in lessons. The import that will write it runs the same
+checks as the lesson editor, which refuses a field holding an email address.
+
 ### RubricQueue
 Teacher-authored rubric text only — no student PII. Included for completeness
 since it's a central, shared tab.

@@ -21,6 +21,8 @@
 //   R4 AgendaAnnouncements: each row usable by the agenda's rule (67's
 //      agendaAnnouncementRow_).
 //   R5 _CONFIG rows no code reads (87's configTabReport_): warnings.
+//   R7 Lessons: each LIVE row usable (55c's lessonsTabParse_); a row that
+//      isn't is skipped by every reader, and named here.
 // R6 (one workspace per student and assignment) is not built: it reads the
 // whole Ledger, and the nightly run has no time for it.
 //
@@ -37,6 +39,7 @@ const DA_AXIOMS = [
   ["R3", "Called days and early release"],
   ["R4", "Agenda announcements"],
   ["R5", "_CONFIG rows read by nothing"],
+  ["R7", "Lessons tab rows"],
 ];
 const DA_DOW = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
@@ -113,6 +116,15 @@ function dataAxiomsReport_(ss, values, today) {
     warn("R5", CONFIG_TAB_NAME + " row " + x.row, x.key + " is read by nothing" +
       (x.suggestion ? " (did you mean " + x.suggestion + "?)" : ""));
   });
+
+  // R7: read from the tab itself, not the cached copy the readers use.
+  const lessons = ss.getSheetByName(LESSONS_TAB);
+  if (lessons && lessons.getLastRow() >= 2) {
+    lessonsTabParse_(lessons.getRange(1, 1, lessons.getLastRow(),
+      Math.min(lessons.getLastColumn(), LESSONS_TAB_HEADERS.length)).getValues()).problems.forEach(function (p) {
+      bad("R7", LESSONS_TAB + " row " + p.row + (p.key ? " (" + p.key + ")" : ""), p.why + "; the row is not used", false);
+    });
+  }
 
   const count = function (k) { return axioms.reduce(function (n, a) { return n + a[k].length; }, 0); };
   return {

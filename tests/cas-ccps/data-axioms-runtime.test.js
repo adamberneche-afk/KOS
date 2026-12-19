@@ -82,7 +82,7 @@ test('each broken row is named by tab and row, the hard ones marked, and nothing
   assert.equal(r.hard, 3);
   assert.equal(r.warnings, 2);
   assert.equal(env.exported.dataAxiomsLine_(r),
-    'Data axioms: 1 ok, 12 violation(s) (R1×5, R2×2, R3×3, R4×2), 3 of them hard; 2 warning(s). checkDataAxioms() names them.');
+    'Data axioms: 2 ok, 12 violation(s) (R1×5, R2×2, R3×3, R4×2), 3 of them hard; 2 warning(s). checkDataAxioms() names them.');
 });
 
 test('R1 skips a lesson that started before today, which can no longer be moved', () => {
@@ -106,7 +106,7 @@ test('clean data: every axiom ok', () => {
   const empty = env.sandbox.SpreadsheetApp.create('An empty Ledger');
   const r = env.exported.dataAxiomsReport_(empty, {});
   assert.equal(r.violations, 0);
-  assert.equal(env.exported.dataAxiomsLine_(r), 'Data axioms: 5 ok, 0 violation(s). checkDataAxioms() names them.');
+  assert.equal(env.exported.dataAxiomsLine_(r), 'Data axioms: 6 ok, 0 violation(s). checkDataAxioms() names them.');
 });
 
 test('the editor run logs tab, row and reason only; the nightly line never throws', () => {
