@@ -209,7 +209,7 @@ test('What they did: sums over the last 7 and 30 days and the term, days on and 
   env.exported.showGuardrails();
   const html = shown[0];
   const row = (what) => {
-    const m = new RegExp('<td>' + what.replace(/[()]/g, '\\$&') + '</td><td><b>([^<]*)</b></td><td><b>([^<]*)</b></td><td><b>([^<]*)</b></td>').exec(html);
+    const m = new RegExp('<td>' + what.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '</td><td><b>([^<]*)</b></td><td><b>([^<]*)</b></td><td><b>([^<]*)</b></td>').exec(html);
     assert.ok(m, what);
     return m.slice(1);
   };
