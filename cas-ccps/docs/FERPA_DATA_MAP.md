@@ -637,8 +637,9 @@ address decides who sees its counts.
 Teacher-authored lesson definitions only, no student data: each row is one
 of the install's own lessons (its 55b-shaped record, parts and card as JSON,
 who changed it and when), read by the Ledger and both dashboards in place of
-or beside the built-in lessons. The import that will write it runs the same
-checks as the lesson editor, which refuses a field holding an email address.
+or beside the built-in lessons. 65b writes it when a teacher accepts a draft
+built in the Ledger, after the lesson editor's checks, which refuse a field
+holding an email address; `updated_by` is the teacher's account.
 
 ### RubricQueue
 Teacher-authored rubric text only — no student PII. Included for completeness

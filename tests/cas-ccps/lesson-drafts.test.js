@@ -16,15 +16,18 @@ const { loadGasFiles } = require('../harness/gas-sandbox');
 
 const S = (f) => path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', f);
 const FILES = ['00_SharedConfig.js', '00c_CentralLedgerShared.js', '00d_TeacherDashboardShared.js', '00e_StudentDashboardShared.js', '07_TeacherDashboard.js', '32_CompetencyRubricImporter.js',
-  '55b_LessonAssignmentData.js', '55c_Lessons.js', '65_LessonDrafts.js'].map(S);
+  '55b_LessonAssignmentData.js', '55c_Lessons.js', '55d_LessonRules.js', '65_LessonDrafts.js', '65b_LessonDraftBuild.js'].map(S);
 const EXPOSE = ['getLessonEditor', 'getNewLessonEditor', 'listLessonDrafts', 'saveLessonDraft', 'submitLessonDraft',
-  'reviewLessonProposal', 'withdrawLessonDraft', 'LD_HEADERS', 'LD', '_ldSafePrUrl_'];
+  'reviewLessonProposal', 'withdrawLessonDraft', 'LD_HEADERS', 'LD', '_ldSafePrUrl_', 'lessonGet_', 'lessonOrder_',
+  'lessonAll_', 'lessonParts_', '_ldLesson_', 'ldBuildLesson_', '_loadAllRubrics_'];
 const TEACHER = 'teacher@example.com'; // the sandbox's default Session user
 
 // 8175-L04 lists 8175-2, -56, -86, -105, -57; primary 56, secondary 105 and 2,
 // tertiary 57 and 86 (COMPETENCY_TIERS.json).
 // 8175-33 (the CTSO task) is in no lesson: it is covered through DECA.
 const RUBRIC_IDS = ['8175-2', '8175-33', '8175-56', '8175-57', '8175-86', '8175-105', '8175-106'];
+
+const REPO_RUBRICS = require('../../cas-ccps/data/CompetencyRubrics.json').competency_rubrics;
 
 function setUp(opts) {
   const o = opts || {};
@@ -35,12 +38,19 @@ function setUp(opts) {
   props.setProperty('CENTRAL_LEDGER_SS_ID', ss.getId());
   props.setProperty('ADMIN_SS_ID', ss.getId());
   props.setProperty('TEACHER_EMAIL', o.teacher || TEACHER);
+  if (o.buildHere) props.setProperty('LESSON_DRAFTS_BUILD', 'LEDGER');
   if (!o.noRubrics) {
     const cr = ss.insertSheet('CompetencyRubrics');
     cr.appendRow(['competency_id', 'course', 'task_number', 'duty_area', 'competency_text',
-      'demonstration_standard', 'demonstration_indicators', 'skill_questions']);
-    RUBRIC_IDS.forEach((id) => cr.appendRow([id, '8175', Number(id.split('-')[1]), 'Duty ' + id,
-      'Task text ' + id, 'Standard ' + id, JSON.stringify(['indicator ' + id]), JSON.stringify(['question ' + id + '?'])]));
+      'demonstration_standard', 'demonstration_indicators', 'skill_questions', 'definition']);
+    if (o.realRubrics) { // the repo's own records, as importCompetencyRubrics writes them
+      REPO_RUBRICS.forEach((r) => cr.appendRow([r.competency_id, r.course, r.task_number, r.duty_area, r.competency_text,
+        r.demonstration_standard, JSON.stringify(r.demonstration_indicators || []), JSON.stringify(r.skill_questions || []),
+        r.definition || '']));
+    } else {
+      RUBRIC_IDS.forEach((id) => cr.appendRow([id, '8175', Number(id.split('-')[1]), 'Duty ' + id,
+        'Task text ' + id, 'Standard ' + id, JSON.stringify(['indicator ' + id]), JSON.stringify(['question ' + id + '?']), '']));
+    }
   }
   return Object.assign(env, { ss });
 }
@@ -82,6 +92,7 @@ test('the editor starts from the generated lesson, tiers read back, with the VDO
   assert.deepEqual(ed.catalog[2].indicators, ['indicator 8175-56']);
   assert.deepEqual(ed.uncovered, ['8175-33'], 'the course tasks no lesson lists');
   assert.equal(ed.draft, null);
+  assert.equal(ed.buildsHere, false, 'drafts go through the repo import unless LESSON_DRAFTS_BUILD is LEDGER');
   assert.equal(env.exported.getLessonEditor('8175-L99').success, false);
 });
 
@@ -270,4 +281,99 @@ test('a PR link is shown only when it is an https://github.com/ address (Docket 
   assert.equal(exported._ldSafePrUrl_('https://evil.example/pull/12'), '');
   assert.equal(exported._ldSafePrUrl_('https://github.com/o" onmouseover="x'), '');
   assert.equal(exported._ldSafePrUrl_(''), '');
+});
+
+// ── Built in the Ledger (65b, LESSON_DRAFTS_BUILD=LEDGER) ─────────────────────
+
+const lessonsTab = (env) => env.ss.getSheetByName('Lessons');
+const plain = (v) => JSON.parse(JSON.stringify(v));
+
+test('built here, a lesson changed only in its warm-up is the repo builder\'s lesson with that anchor', () => {
+  const env = setUp({ buildHere: true, realRubrics: true });
+  const anchor = 'Which public figure rebuilt their brand, and how?';
+  const d = env.exported.saveLessonDraft({ lessonKey: '8175-L04', reason: 'Anchor',
+    fields: editedFields(env, { warmupAnchor: anchor }) }).draft;
+  const sub = env.exported.submitLessonDraft(d.draftId);
+  assert.equal(sub.success, true);
+  assert.equal(sub.draft.status, 'PROPOSED', 'no import step: the proposal is built at once');
+  assert.equal(env.exported.getLessonEditor('8175-L04').buildsHere, true, 'the panel says so');
+  assert.match(sub.draft.proposal.fields.promptText, /What your work needs to show:/);
+  assert.match(sub.draft.proposalNote, /The checker grades these milestones:\n1\. 8175-56 /);
+  assert.equal(lessonsTab(env), null, 'nothing is live until the teacher accepts');
+
+  const before = plain(env.exported.lessonGet_('8175-L04'));
+  const out = env.exported.reviewLessonProposal(d.draftId, true);
+  assert.equal(out.success, true);
+  assert.equal(out.draft.status, 'MERGED');
+  const expected = before;
+  expected.warmupAnchor = anchor;
+  expected.plan.days.forEach((day) => day.blocks.forEach((b) => { if (b.mode === 'warmup') b.detail = anchor; }));
+  assert.equal(JSON.stringify(plain(env.exported.lessonGet_('8175-L04'))), JSON.stringify(expected),
+    'every other field, the definition of done included, is what the repo builder made');
+  const rows = lessonsTab(env).getDataRange().getValues();
+  assert.equal(rows.length, 2);
+  assert.equal(rows[1][2], 'LIVE');
+  assert.equal(JSON.parse(rows[1][6]).iCan[0].id, '8175-56');
+  assert.ok(JSON.parse(rows[1][6]).iCan[0].text.length > 10, 'the card carries the student\'s own words');
+});
+
+test('built here from the CompetencyRubrics tab, every lesson without parts is byte-for-byte the repo builder\'s', () => {
+  const env = setUp({ realRubrics: true });
+  const rubrics = env.exported._loadAllRubrics_();
+  const all = env.exported.lessonAll_();
+  const keys = Object.keys(all).filter((k) => !env.exported.lessonParts_(k));
+  assert.ok(keys.length >= 28, 'the lessons this covers: ' + keys.length);
+  keys.forEach((k) => {
+    const built = env.exported.ldBuildLesson_({ kind: 'EDIT', lessonKey: k, fields: env.exported._ldLesson_(k).current }, rubrics);
+    assert.equal(built.issues, undefined, k);
+    // The definition column matters: 8 of these lessons have a competency whose indicators only restate it.
+    assert.equal(JSON.stringify(built.record), JSON.stringify(all[k]), k);
+  });
+});
+
+test('built here, a second accepted change replaces the lesson\'s LIVE row', () => {
+  const env = setUp({ buildHere: true, realRubrics: true });
+  ['First anchor?', 'Second anchor?'].forEach((anchor) => {
+    const d = env.exported.saveLessonDraft({ lessonKey: '8175-L04', reason: anchor,
+      fields: editedFields(env, { warmupAnchor: anchor }) }).draft;
+    env.exported.submitLessonDraft(d.draftId);
+    assert.equal(env.exported.reviewLessonProposal(d.draftId, true).draft.status, 'MERGED');
+  });
+  const rows = lessonsTab(env).getDataRange().getValues().slice(1);
+  assert.deepEqual(rows.map((r) => r[2]), ['REPLACED', 'LIVE']);
+  assert.equal(env.exported.lessonGet_('8175-L04').warmupAnchor, 'Second anchor?');
+});
+
+test('built here, a lesson with parts and a task left to a brief are refused, each saying why', () => {
+  const env = setUp({ buildHere: true, realRubrics: true });
+  const parts = env.exported.getLessonEditor('8175-L01').lesson.current;
+  const d = env.exported.saveLessonDraft({ lessonKey: '8175-L01', reason: 'Anchor',
+    fields: Object.assign({}, parts, { warmupAnchor: 'A new anchor?' }) }).draft;
+  const out = env.exported.submitLessonDraft(d.draftId);
+  assert.equal(out.success, false);
+  assert.match(out.issues.join('\n'), /has parts.*repo import/);
+  assert.equal(out.draft.status, 'DRAFT');
+
+  const brief = env.exported.saveLessonDraft({ kind: 'NEW', course: '8175',
+    fields: Object.assign({}, NEW_FIELDS, { promptText: '', brief: 'Pitch a sponsor.' }) }).draft;
+  const refused = env.exported.submitLessonDraft(brief.draftId);
+  assert.equal(refused.success, false);
+  assert.match(refused.issues.join('\n'), /left to a brief is drafted by the repo import/);
+});
+
+test('built here, a new lesson goes live at the end of its course, with its tiers\' checklist and milestones', () => {
+  const env = setUp({ buildHere: true, realRubrics: true });
+  const d = env.exported.saveLessonDraft({ kind: 'NEW', course: '8175', fields: NEW_FIELDS }).draft;
+  assert.equal(env.exported.submitLessonDraft(d.draftId).draft.status, 'PROPOSED');
+  assert.equal(env.exported.reviewLessonProposal(d.draftId, true).draft.status, 'MERGED');
+  const order = plain(env.exported.lessonOrder_('8175'));
+  assert.equal(order[order.length - 1], d.lessonKey);
+  const a = env.exported.lessonGet_(d.lessonKey);
+  assert.equal(a.unitName, NEW_FIELDS.title);
+  assert.equal(a.courseName, env.exported.lessonGet_('8175-L04').courseName, 'the course\'s own name and persona');
+  assert.match(a.promptText, /^Assignment: /);
+  assert.match(a.promptText, /What your work needs to show:\n\n- .* \(required\)/);
+  assert.equal(a.milestoneCompetencyIds[0], NEW_FIELDS.primary);
+  assert.match(a.definitionOfDone, /PRIMARY COMPETENCY \(Milestone 1; must be MET\)/);
+  assert.deepEqual(plain(a.plan.days[0].blocks.map((b) => b.mode)), ['warmup', 'discuss', 'devices']);
 });

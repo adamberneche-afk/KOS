@@ -4357,3 +4357,23 @@ before. The Student Dashboard takes only the cards (it has no lesson
 records), and its demo reads only the built-in lessons, since it opens no
 sheet. Nothing writes the tab yet: phase 3's builder will.
 
+
+## Drafts built in the Ledger (2026-12-19)
+
+Phase 3 of `meta/PLAN_COURSE_LIBRARY_2026-12.md`. The rules that turn a
+lesson's tiers into its milestones, its "What your work needs to show" list
+and its definition of done moved from the two Node builders into
+`55d_LessonRules.js`, which the builders now run (`tools/lib/gas-script.js`);
+every generated file is unchanged. With the Teacher Dashboard's Script
+Property `LESSON_DRAFTS_BUILD` set to `LEDGER`, `65b_LessonDraftBuild.js`
+builds a submitted draft at once and shows it as the proposal, with the
+milestones the checker will grade; accepting it writes a LIVE row to the
+Ledger's `Lessons` tab and marks the draft MERGED, and a later accepted
+change marks the earlier row REPLACED. A new lesson takes its course's
+subject, course name and checker persona, a one-period plan, and the end of
+the course's order. A task left to a brief and a lesson with parts are
+refused with the reason; they still go through the repo import, the default.
+The CompetencyRubrics tab gained a `definition` column (32): eight lessons
+use a task's definition as its criteria where the indicators only restate
+the task, and without it their definition of done would differ. With it,
+all 28 lessons without parts rebuild byte-for-byte, which the tests check.

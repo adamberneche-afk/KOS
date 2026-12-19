@@ -100,10 +100,16 @@ tab, where they can adapt it.
    once a run (cached 10 minutes); a LIVE row replaces or adds a lesson, with its
    parts and card; the Student Dashboard's cards follow it; a bad row is skipped
    and named by the data axioms' R7. Nothing writes the tab until phase 3.
-3. **The builder in Apps Script.** Move its rules into one shared file (the
-   Node tool loads it). The dashboard's drafts build into the teacher's own
-   `Lessons` tab: preview, accept, live. The repo import
-   (`LESSON_IMPORT_PROCEDURE.md`) stays for the operator's courses.
+3. **The builder in Apps Script.** **Built 2026-12-19 (this PR):** the tier,
+   milestone and definition-of-done rules are one file, `55d_LessonRules.js`,
+   which both Node builders run (every generator's `--check` unchanged). With
+   `LESSON_DRAFTS_BUILD=LEDGER` on the Teacher Dashboard (65b), a submitted
+   draft is built at once and PROPOSED; accepting it writes a LIVE `Lessons`
+   row and the draft is MERGED. All 28 lessons without parts rebuild
+   byte-for-byte from the CompetencyRubrics tab, which now keeps each task's
+   `definition` (re-run `importCompetencyRubrics` once). Not built here: a
+   task left to a brief, and a lesson with parts; both go through the repo
+   import (`LESSON_IMPORT_PROCEDURE.md`), which stays the default.
 4. **Start a course in the Ledger:** from the CTE export, plus the course's
    settings. Canvas: the weekly cartridges (79) include the install's lessons.
 5. **The designer kit,** both targets, and the lessons panel's paste-in.

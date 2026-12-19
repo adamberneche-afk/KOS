@@ -1719,7 +1719,7 @@ let _ld = null; // { data, fields }
 const LD_STATUS_TEXT = {
   DRAFT: "Draft: saved, not submitted.",
   SUBMITTED: "Submitted. It is imported this evening.",
-  PROPOSED: "The import has proposed the lesson below. Review it: accept it, or return it with a note.",
+  PROPOSED: "The lesson below is proposed. Review it: accept it, or return it with a note.",
   RETURNED: "Returned with your note. Edit and submit it again.",
   ACCEPTED: "Accepted. It goes live after the next update.",
   MERGED: "Merged.",
@@ -1843,8 +1843,8 @@ function _ldRender(message) {
   let h = '<button data-ld="back">← Back to the schedule</button>' +
     '<h3 style="font-size:16px;margin:12px 0 4px">' + esc(data.lesson.title) + '</h3>' +
     '<p style="font-size:12px;color:var(--text-secondary);margin:0 0 8px">' + esc(data.lesson.course) +
-    (data.lesson.source ? ' · ' + esc(data.lesson.source) : ' · a new lesson') + '. Changes here are a draft: nothing reaches students until the import’s ' +
-    'proposal is accepted, merged and pushed. Never name a student.</p>';
+    (data.lesson.source ? ' · ' + esc(data.lesson.source) : ' · a new lesson') + '. Changes here are a draft: nothing reaches students until ' +
+    (data.buildsHere ? 'you accept the proposal built from it.' : 'the import’s proposal is accepted, merged and pushed.') + ' Never name a student.</p>';
   if (message) h += '<div style="color:' + (message.ok ? '#184A34' : '#d93025') + ';font-size:13px;margin:6px 0">' + esc(message.text) + '</div>';
   if (draft) {
     h += '<div style="background:var(--neutral-100);border-radius:6px;padding:8px 12px;font-size:13px;margin:8px 0">' +

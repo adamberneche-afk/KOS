@@ -1200,11 +1200,7 @@ function createWarmUpTabs_() {
   // importCompetencyRubrics() (S30) — read-only after import.
   ensureTab_(ss, TABS.pacingGuide, PG_HEADERS.slice());
 
-  ensureTab_(ss, TABS.competencyRubrics, [
-    "competency_id","course","task_number","duty_area",
-    "competency_text","demonstration_standard",
-    "demonstration_indicators","skill_questions"
-  ]);
+  ensureTab_(ss, TABS.competencyRubrics, CR_HEADERS.slice());
 
   Logger.log("[S23] Warm-up tab creation complete.");
 }
