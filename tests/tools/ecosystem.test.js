@@ -54,11 +54,14 @@ test('every interface joins two products, names real files, and its proof still 
   }
 });
 
-test('the only data path from CAS to RTP is the counts-only signal', () => {
+// CAS reaches RTP by two docs: the counts-only attention signal and the
+// Family Mail Sentinel's redacted signal. Neither carries a name, and a
+// third path is a decision, not a drift.
+test('CAS reaches RTP only through its two named, name-free signals', () => {
   const casToKos = e.interfaces.filter((i) => i.from === 'cas' && i.to === 'rtp');
-  assert.equal(casToKos.length, 1);
-  assert.match(casToKos[0].carries, /counts/i);
-  assert.match(casToKos[0].never, /names/i);
+  assert.deepEqual(casToKos.map((i) => i.id).sort(), ['cas-attention-signal', 'cas-family-signal']);
+  for (const i of casToKos) assert.match(i.never, /names/i, i.id);
+  assert.match(casToKos.find((i) => i.id === 'cas-attention-signal').carries, /counts/i);
   assert.equal(e.interfaces.filter((i) => i.from === 'rtp').length, 0, 'RTP has no outgoing interface');
 });
 

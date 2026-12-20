@@ -2,7 +2,7 @@
 
 Split out of `leader-hub/README.md` on 2026-11-17; the README maps where everything is.
 
-The single ~22,000-line file is now generated from 14 fragments under
+The single file (about 19,000 lines) is now generated from 14 fragments under
 `src/` (`00-shell-head.html` through `13-markup-modals-tail.html`) via
 `tools/leaderhub-build/build.js` — see that tool's own README.md for the
 full design rationale (why a pure textual concatenation is safe here

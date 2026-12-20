@@ -77,7 +77,7 @@ into the app — see II1 below, which closes that gap.
 
 Verified with `node --check` on both `<script>` blocks, `node
 tools/gas-lint/check.js` (clean except the 2 pre-existing unrelated
-cas-ccps warnings), and a Node harness (`verify_gg1.js`, 26 checks) that
+cas-ccps warnings), and a Node harness (`verify_gg1.js`, 26 checks; like the other `verify_*.js` harnesses below, a one-off session harness not kept in the repo) that
 loads the real embedded `CAS_PACING_UNITS` data and helper functions into
 a sandboxed VM and checks: all 20 real units present with correct
 first/last ids and dates; `getPacingUnitsForCourse` scoping (20 for

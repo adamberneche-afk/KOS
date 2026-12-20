@@ -159,4 +159,4 @@ Every shortcut in its architecture — single HTML file, localStorage persistenc
 
 ---
 
-*See also: LEADERHUB_README.md, LEADERHUB_WIP.md, LH_01_NAMING_CONVENTIONS.md*
+*See also: README.md, LH_01_NAMING_CONVENTIONS.md (LEADERHUB_README.md and LEADERHUB_WIP.md are archived in archive/2025-26/leader-hub/)*

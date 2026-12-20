@@ -94,6 +94,26 @@
    ]
   },
   {
+   "id": "cas-family-signal",
+   "from": "cas",
+   "to": "rtp",
+   "kind": "One-way, redacted, no names",
+   "artifact": "A Google Doc (KOS_FAMILY_SIGNAL) in the teacher's Drive, rewritten by the Family Mail Sentinel each scan, read by the RTP through its Drive connector",
+   "carries": "Per message: course, period, source, category, a one-line ask that names nobody, hours waiting and a repeat-contact count; a sensitive category shows only \"sensitive\" and the wait",
+   "never": "Names, addresses, message text or any CAS sheet",
+   "change_rule": "Adding any field is the teacher's decision",
+   "files": [
+    "cas-ccps/scripts/60_FamilyMailSentinel.js",
+    "cas-ccps/docs/FAMILY_MAIL_SENTINEL.md"
+   ],
+   "proof": [
+    {
+     "file": "cas-ccps/docs/FAMILY_MAIL_SENTINEL.md",
+     "pattern": "rewrite KOS_FAMILY_SIGNAL"
+    }
+   ]
+  },
+  {
    "id": "cas-leaderhub-api",
    "from": "cas",
    "to": "leaderhub",
@@ -145,7 +165,7 @@
    "files": [
     "tests/kos-personal"
    ],
-   "note": "51 test files run by the repo's one test command"
+   "note": "The test files in tests/kos-personal, run by the repo's one test command"
   },
   {
    "product": "rtp",
@@ -164,7 +184,16 @@
    "files": [
     "cas-ccps/scripts/34b_CasAttentionSignal.js"
    ],
-   "note": "The only data path between the two; see the interface table"
+   "note": "The two data paths between them (the CAS and family signals); see the interface table"
+  },
+  {
+   "product": "rtp",
+   "tie": "Family mail signal",
+   "kind": "interface",
+   "files": [
+    "cas-ccps/scripts/60_FamilyMailSentinel.js"
+   ],
+   "note": "The second data path from CAS; see the interface table"
   }
  ],
  "naming_rules": [

@@ -198,7 +198,7 @@ background).
 Verified with `node --check` on `EmailBridge.gs` and both `<script>`
 blocks of the HTML file, `node tools/gas-lint/check.js` (clean except the
 2 pre-existing unrelated cas-ccps warnings), and a Node harness
-(`verify_ee2.js`) that loads the real `EmailBridge.gs` source into a
+(`verify_ee2.js`, a one-off session harness not kept in the repo; `tests/leaderhub/` holds the kept tests) that loads the real `EmailBridge.gs` source into a
 sandboxed VM context with an in-memory Spreadsheet/PropertiesService mock
 and exercises the actual shipped `pushOrgSync_`/`pullOrgSync_`/
 `listOrgSyncs_` functions — first push, list, pull, in-sync push, stale-

@@ -9,7 +9,7 @@ user-supplied API key — never obtainable, so every "AI"-branded feature
 model call anywhere (see the "Removed: Gemini AI infrastructure" comment
 in `student-leader-hub.html`).
 
-**Real AI drafting is now built for all five** — Brag Board's "✨
+**Real AI drafting is now built for all six** — Brag Board's "✨
 Generate" (`BRAG_EMAIL`), the Trip Archive's "✨ Generate Insights from
 Archive" narrative (`ARCHIVE_INSIGHTS`), the WBL Program Summary's "✨
 Generate AI Summary" (`WBL_INSIGHTS`), the Lesson Plan Helper's
@@ -54,7 +54,7 @@ result shown (or the existing deterministic fallback, on any failure).
   polling for up to ~90 seconds via a shared
   `pollAiJob_()` helper, and **always fall back to the existing
   deterministic result** on any failure, timeout, or when the server
-  can't be reached — all five are purely additive; each keeps working
+  can't be reached — all six are purely additive; each keeps working
   exactly as it always has if its Flow is never built. `lpRunAI()` and
   `aiComposeEmail()` additionally guard against a slower, stale request's
   result overwriting a newer request's (a monotonic request-id check
@@ -66,7 +66,7 @@ result shown (or the existing deterministic fallback, on any failure).
   (caught by `tools/gas-lint/check.js` before it could become a silent
   runtime authorization failure).
 - Six docs: `LEADERHUB_AI_FLOW_SETUP.md` (the full handshake spec — sheet
-  schema, one-Flow-per-job-type trigger/connector configuration, all five
+  schema, one-Flow-per-job-type trigger/connector configuration, all six
   payload shapes — same convention as
   `kos-personal/STUDIO_INTEGRATION_SPEC.md`), `BRAG_EMAIL_FLOW_PROMPT.md`,
   `ARCHIVE_INSIGHTS_FLOW_PROMPT.md`, `WBL_INSIGHTS_FLOW_PROMPT.md`,
@@ -103,16 +103,16 @@ result shown (or the existing deterministic fallback, on any failure).
 > parked here. `removeAiFlowFixtures()` clears them.
 
 **What this didn't include at the time** (since done: all six Flows went
-live 2026-09-05, see `DEPLOYMENT_GUIDE.md`): none of the five Workspace Flows were
+live 2026-09-05, see `DEPLOYMENT_GUIDE.md`): none of the six Workspace Flows were
 built — building a no-code Flow happens in the live Google Workspace UI,
 not a file this repo can contain, same limitation kos-personal/cas-ccps's
 own unbuilt Studio flows already live with. `LEADERHUB_AI_FLOW_SETUP.md`
-is the complete spec to build all five against. No "AI"-branded feature
+is the complete spec to build all six against. No "AI"-branded feature
 remains deterministic-only now.
 
 **Names by default, with an opt-in substitution path:** unlike
 kos-personal/cas-ccps (which anonymize before any AI call, per their
-FERPA-scoped design), all five features send free-text content to Gemini
+FERPA-scoped design), all six features send free-text content to Gemini
 as-is by default, which may include real student names (e.g. a DECA
 placement, a student named in a trip reflection, a student named in a WBL
 attention item, a student named in a typed Lesson Plan Helper question,
@@ -120,7 +120,7 @@ or a student named in an Email Composer instruction) — Brag Board's whole
 point is naming real achievements, and this is Adam's personal
 professional-communications tool, not a student-education-record system.
 Settings → "Student ID Lookup — AI Privacy" adds an optional layer on
-top: upload a roster CSV (Name + CCPS ID/login) and **all five** features
+top: upload a roster CSV (Name + CCPS ID/login) and **all six** features
 substitute each matched student's name for `{7-digit ID}@{your email
 domain}` before the request leaves the browser, then restore the real name
 once the result comes back — a client-side, two-way text substitution, not

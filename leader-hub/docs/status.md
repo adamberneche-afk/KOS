@@ -2,7 +2,8 @@
 
 Split out of `leader-hub/README.md` on 2026-11-17; the README maps where everything is.
 
-Actively developed (~20 sessions per its own `LEADERHUB_WIP.md`). The
+On hold: fixes only, until CAS and KOS are ready for a second user
+(`meta/PLAN_2026-11.md`; structure audit 4.12). The
 `drive-tools/` scripts are flagged in their own filenames' origin as
 **not yet run against real data** — treat them as drafts pending a
 deliberate execution decision, not as already-applied changes.

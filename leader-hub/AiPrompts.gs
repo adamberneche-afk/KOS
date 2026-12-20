@@ -11,7 +11,7 @@
  *                             in AI_FLOW_TYPES with no prompt here
  *
  * THE GAP THIS CLOSES: before this file, all six prompts lived only in
- * leader-hub/*_FLOW_PROMPT.md — markdown that is not part of the
+ * markdown files (now leader-hub/prompts/*_FLOW_PROMPT.md) that are not part of the
  * leader-hub:app Apps Script project (see tools/gas-lint/project-map.json:
  * only the .gs files are) and was referenced by no code anywhere. Every
  * prompt change meant opening a markdown file, copying the half below its
