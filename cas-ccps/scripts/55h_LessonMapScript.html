@@ -2,7 +2,9 @@
 // The 📅 Lessons panel's "Lesson map" (55h): one course's map below its
 // heading, opened and closed by the course's button. Runs in the page's main
 // script (07c's pageScriptJs_); renderLessonSchedule (07) puts the button and
-// the lm-<course> box in each course's heading, and _ldAction sends "lm" here.
+// the lm-<course> box in each course's heading, and _ldAction sends "lm" and
+// "lm-pair" here. A lesson the map can't pair with one Canvas assignment
+// gets a button per candidate.
 function lmToggle(course) {
   const box = document.getElementById("lm-" + course);
   if (!box) return;
@@ -22,6 +24,7 @@ function lmToggle(course) {
 function lmTableHtml(res) {
   const cell = 'style="padding:4px;vertical-align:top"';
   const next = res.headers.indexOf("Next step");
+  const canvas = res.headers.indexOf("Canvas");
   return '<div style="margin:4px 0 12px;padding:8px;border:1px solid var(--neutral-200);border-radius:6px">' +
     '<p style="font-size:12px;color:var(--text-secondary);margin:0 0 6px">Each lesson, draft and Canvas-only assignment of ' +
     esc(res.course) + ', with what it has and the next step for the first thing it lacks; then the competencies no lesson lists. ' +
@@ -31,8 +34,29 @@ function lmTableHtml(res) {
     '<tr style="text-align:left;color:var(--text-secondary)">' + res.headers.map(function(h) { return '<th ' + cell + '>' + esc(h) + '</th>'; }).join('') + '</tr>' +
     res.rows.map(function(r) {
       return '<tr style="border-top:1px solid var(--neutral-200)">' + r.map(function(v, i) {
-        return '<td ' + cell + '>' + (i === next && v ? '<strong>' + esc(v) + '</strong>' : esc(v)) + '</td>';
+        return '<td ' + cell + '>' + (i === next && v ? '<strong>' + esc(v) + '</strong>' : esc(v)) +
+          (i === canvas && (res.choices || {})[r[0]] ? lmChoicesHtml(res.course, r[0], res.choices[r[0]]) : '') + '</td>';
       }).join('') + '</tr>';
     }).join('') + '</table></div></div>';
+}
+
+function lmChoicesHtml(course, key, list) {
+  return '<div style="margin-top:4px">' + list.map(function(c) {
+    return '<button style="font-size:12px;margin:2px 2px 0 0" data-ld="lm-pair" data-course="' + esc(course) + '" data-key="' + esc(key) +
+      '" data-id="' + esc(c.id) + '" title="Canvas assignment ' + esc(c.id) + '">Pair with this: ' + esc(c.title) + '</button>';
+  }).join('') + '<span id="lm-pair-' + esc(key) + '" role="status" style="display:block"></span></div>';
+}
+
+function lmPair(el) {
+  const course = el.getAttribute("data-course"), key = el.getAttribute("data-key");
+  const msg = document.getElementById("lm-pair-" + key);
+  if (msg) msg.textContent = "Saving…";
+  google.script.run.withSuccessHandler(function(res) {
+    if (!res || !res.success) { if (msg) { msg.style.color = "#b3261e"; msg.textContent = (res && res.error) || "Not saved."; } return; }
+    const box = document.getElementById("lm-" + course);
+    if (box) box.innerHTML = "";
+    lmToggle(course);
+  }).withFailureHandler(function(e) { if (msg) { msg.style.color = "#b3261e"; msg.textContent = e && e.message ? e.message : "Not saved."; } })
+    .pairCanvasAssignment({ course: course, key: key, id: el.getAttribute("data-id") });
 }
 </script>

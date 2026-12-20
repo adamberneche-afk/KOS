@@ -69,6 +69,12 @@ just set is in it. The Canvas column is the exception: it comes from the
 nightly rollout, which reads your gradebook exports, and the map says when
 that last ran.
 
+When a lesson's title matches more than one assignment in your Canvas
+course, the Canvas column says "can't tell" and shows a **Pair with this**
+button for each, with its Canvas ID (two with one title happen when a
+cartridge is imported twice). Choose the right one: CAS keeps that pair by
+its Canvas ID from then on, even if you rename the assignment in Canvas.
+
 ## 3. Set up your designer
 
 The designer is a thinking partner in your own Claude or Gemini account. It
@@ -175,6 +181,3 @@ Dashboard, write an answer in its doc, submit it, and read the feedback.
 - **A started course's pacing guide and warm-up plan, and competencies
   rated outside lessons** (DECA, work-based learning) stay with the courses
   built into CAS ([`ADD_A_COURSE.md`](ADD_A_COURSE.md)).
-- **A lesson whose title matches two Canvas assignments.** The lesson map
-  says "can't tell" and which two; pairing it with the right one by its
-  Canvas ID is still a row of the Ledger's `CanvasAssignments` tab.

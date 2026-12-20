@@ -536,8 +536,8 @@ function _lrCheckExports_(cfg, now, log, plan, modes) {
         }
         if (p.status === "UNSURE") {
           log(mode, course, lesson, "PROBLEM", 0, "not on Canvas: can't tell: " + name + " (" + when + ") could be " +
-            p.titles.map(function (t) { return "\u201c" + t + "\u201d"; }).join(" or ") + " in Canvas; pair it by " +
-            "its Canvas ID in the " + CANVAS_PAIRING_TAB + " tab");
+            p.titles.map(function (t) { return "\u201c" + t + "\u201d"; }).join(" or ") + " in Canvas; pair it " +
+            "in 📅 Lessons, Lesson map (or by its Canvas ID in the " + CANVAS_PAIRING_TAB + " tab)");
           return;
         }
         log(mode, course, lesson, "PROBLEM", 0, "not on Canvas: " + name + " " + when + " and has no assignment in the " +

@@ -258,7 +258,7 @@ function weeklyCanvasCartridge_(opts) {
       const dueText = l.due ? "due " + l.due + " 11:59 PM" : "no due date (the course's last dated lesson)";
       lines.push("[S79] " + course + " " + l.key + " starts " + l.start + ", " + dueText + ": " +
         ({ IN: "in the cartridge", ON_CANVAS: "already on Canvas as \"" + l.canvasTitle + "\" (set its due date there by hand)",
-          UNSURE: "maybe already on Canvas as \"" + l.canvasTitle + "\"; left out (pair it in the " + CANVAS_PAIRING_TAB +
+          UNSURE: "maybe already on Canvas as \"" + l.canvasTitle + "\"; left out (pair it in 📅 Lessons, Lesson map, or the " + CANVAS_PAIRING_TAB +
             " tab, or post it by hand)",
           HELD: "held in LessonSchedule; left out", NO_DATA: "not a lesson this install has; left out" })[l.status]);
     });

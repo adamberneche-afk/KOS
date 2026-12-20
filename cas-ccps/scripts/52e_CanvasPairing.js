@@ -2,7 +2,8 @@
 // FILE: 52e_CanvasPairing.js
 // BOUND TO: Central Ledger (cas-ccps:central-ledger: 58's nightly "on
 //   Canvas" check records pairs; 79's weekly cartridge reads them) and the
-//   Teacher Dashboard (cas-ccps:teacher-dashboard: 65e's title pairing).
+//   Teacher Dashboard (cas-ccps:teacher-dashboard: 65e's title pairing; the
+//   lesson map's pairing, 55h).
 // PURPOSE: Which Canvas assignment is each lesson's: pairs kept by Canvas's assignment ID, title matching only to propose one.
 //
 // A Canvas gradebook export names each assignment column "<title> (<Canvas
@@ -19,7 +20,8 @@
 //   - ranked by both ways' shares (the title's words in the lesson's too);
 //   - no guess: when a second assignment (or a lesson that wants the same
 //     one) ranks within CANVAS_TITLE_CLOSE, the lesson is UNSURE, and the
-//     rollout log asks the teacher to pair it in the tab.
+//     rollout log asks the teacher to pair it: in the Teacher Dashboard's
+//     lesson map (55h), which writes the tab's row, or in the tab itself.
 //
 // THE TAB. LessonKey, Course, CanvasId, CanvasTitle (as last seen),
 // PairedBy (AUTO or TEACHER), PairedAt, Note. The nightly rollout (58) adds
@@ -32,6 +34,7 @@
 //   canvasCoursePairs_(course, assignments, recorded, keys)  one course's lessons
 //   canvasPairingRead_(ss)                              { lessonKey: row }
 //   canvasPairingRecord_(ss, course, pairs, now)        { added, changed }
+//   canvasPairingSet_(ss, course, key, id, title, now)  the teacher's choice
 //
 // FERPA: lesson keys and Canvas assignment IDs and titles; no student data.
 // =============================================================================
@@ -84,7 +87,8 @@ function _canvasTitleRank_(lessonName, title) {
 // lessons [{ key, name }], assignments [{ id, title }], recorded
 // { key: { id } }. Returns { key: result } for every lesson:
 //   { status: "PAIRED", how: "RECORDED" | "TITLE", id, title }
-//   { status: "UNSURE", titles: [the close candidates] }
+//   { status: "UNSURE", titles: [the close candidates' titles, each once],
+//     choices: [{ id, title }, one per candidate assignment] }
 //   { status: "NONE" }
 // and lost: <id> when the lesson's recorded assignment isn't in the export
 // (or another lesson's row already claims it).
@@ -137,7 +141,9 @@ function canvasPairLessons_(lessons, assignments, recorded) {
         const r = out[g.key];
         r.status = "UNSURE";
         r.titles = r.titles || [];
+        r.choices = r.choices || [];
         if (r.titles.indexOf(g.a.title) === -1) r.titles.push(g.a.title);
+        if (!r.choices.some(function (x) { return x.id === g.a.id; })) r.choices.push({ id: g.a.id, title: g.a.title });
       });
       group.forEach(function (g) { doneL[g.key] = true; if (g.key !== c.key) doneA[g.a.id] = true; });
       doneA[c.a.id] = rivals.some(function (o) { return o.key !== c.key; });
@@ -206,4 +212,14 @@ function canvasPairingRecord_(ss, course, pairs, now) {
       .setNumberFormat("@").setValues(adds);
   }
   return { added: adds.length, changed: changed };
+}
+
+// The teacher's pair for one lesson: its row's CanvasId and CanvasTitle, a
+// TEACHER row (kept as it is from then on), made when the lesson has none.
+function canvasPairingSet_(ss, course, key, id, title, now) {
+  const sheet = ensureTab_(ss, CANVAS_PAIRING_TAB, CANVAS_PAIRING_HEADERS);
+  const row = canvasPairingRead_(ss)[key];
+  const values = [key, course, String(id), title, "TEACHER", (now || new Date()).toISOString(), "chosen in the lesson map"];
+  const at = row ? row.row : sheet.getLastRow() + 1;
+  sheet.getRange(at, 1, 1, CANVAS_PAIRING_HEADERS.length).setNumberFormat("@").setValues([values]);
 }

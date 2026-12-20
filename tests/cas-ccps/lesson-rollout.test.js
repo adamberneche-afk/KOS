@@ -805,6 +805,8 @@ test('the pairing: a recorded Canvas ID wins over a renamed title; one assignmen
   const twice = pair([L('k', 'Sponsorship Pitch')], [A('8', 'Sponsorship Pitch'), A('9', 'Sponsorship Pitch')]);
   assert.equal(twice.k.status, 'UNSURE');
   assert.deepEqual(twice.k.titles, ['Sponsorship Pitch']);
+  assert.deepEqual(JSON.parse(JSON.stringify(twice.k.choices)), [{ id: '8', title: 'Sponsorship Pitch' }, { id: '9', title: 'Sponsorship Pitch' }],
+    'both are offered, told apart by ID');
 
   // A lesson whose best is clear isn't held up by a weaker lesson that also wants it.
   const clear = pair([L('x', 'Venue Market Research Survey Design'), L('y', 'Venue Market Research Plan')],
@@ -845,7 +847,7 @@ test('the nightly check records each pair by Canvas ID, keeps a teacher\'s pair,
   const unsure = env3.log().filter((r) => r[3] === 'CAS-8175-L07' && /on Canvas/.test(r[6]));
   assert.equal(unsure.length, 1);
   assert.equal(unsure[0][4], 'PROBLEM');
-  assert.match(unsure[0][6], /^not on Canvas: can't tell: .* could be \u201c.*\u201d in Canvas; pair it by its Canvas ID in the CanvasAssignments tab$/);
+  assert.match(unsure[0][6], /^not on Canvas: can't tell: .* could be \u201c.*\u201d in Canvas; pair it in 📅 Lessons, Lesson map \(or by its Canvas ID in the CanvasAssignments tab\)$/);
   assert.ok(!env3.ss.getSheetByName('CanvasAssignments').getDataRange().getValues().some((r) => r[0] === '8175-L07'));
 });
 
