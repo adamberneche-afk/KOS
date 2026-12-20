@@ -1,6 +1,6 @@
 # Technical Design: Talk to My Teacher About Feedback
 
-> **Status: built 2026-12-12** (item 6.1 in [`SPRINTS_2027-01.md`](../SPRINTS_2027-01.md)), in `cas-ccps/scripts/91_TalkRequests.js` (shared), `91b`/`91c` (Student Dashboard) and `91d`/`91e` (Teacher Dashboard). Not yet pushed or tried live.
+> **Status: built 2026-12-12** (item 6.1 in [`SPRINTS_2027-01.md`](../SPRINTS_2027-01.md)), in `cas-ccps/scripts/91_TalkRequests.js` (shared), `91b`/`91c` (Student Dashboard) and `91d`/`91e` (Teacher Dashboard). Pushed 12-12 (#734); the live check was done 12-19 (queue row `talk-request-check`).
 
 > **Filed 2026-12-09** as "Ask my teacher to review": a button and an optional typed note, a teacher's typed line back, statuses Sent / Seen / Done. **Reviewed 2026-12-12** against the code (four reviewers): adopt with changes, the largest being that a free-text note can disclose harm and never passes 7.3's tripwire.
 

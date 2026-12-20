@@ -23,7 +23,7 @@ plain words); a heading per class meeting with room for notes; and **Class
 status** per period (docs made, shared, not started, submitted, waiting for
 feedback, to revise, passed), then **Not shown yet**: each goal with how
 many checked student files haven't shown it, by their best check, most
-first (counts only; 2026-11-19, `meta/AUDIT_LESSON_DOC_2026-11-19.md`). It is made once: the nightly rollout (for
+first (counts only; 2026-11-19, `archive/2026-27-Q2/meta/AUDIT_LESSON_DOC_2026-11-19.md`). It is made once: the nightly rollout (for
 courses with it on) or **Make lesson doc** in 📅 Lessons; after that, both
 only refresh Class status, so the teacher's edits stay (a doc made before
 2026-11-19 gets Parts and What the feedback checks on its next refresh,

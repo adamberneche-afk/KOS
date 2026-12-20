@@ -21,14 +21,12 @@ Exit code is `1` if any error-level finding exists, `0` otherwise
 ## CI
 
 `.github/workflows/gas-lint.yml`'s `gas-lint` job runs this check first,
-then `tools/doc-currency/check.js`, `tools/release-check/check.js` (which runs the student-data scan's rules),
-`tools/clasp-sync/sync.js` (which also refuses to build a project with an
-unmerged addendum — see that tool's README), `npm test`,
-`tools/coverage-gaps/check.js`, `tools/html-lint/check.js` on the built
-LeaderHub page, and an `actionlint` self-check on the workflow files
-(GitHub Actions' schema has real rules a generic YAML parser can't catch,
-e.g. `secrets.*` isn't allowed inside an `if:` conditional; this caught
-exactly that bug once), on every pull request and every push to main. The same file's
+then the rest of CI's steps, on every pull request and every push to main.
+The steps and their order are `tools/check-all.js`'s list (`npm run check`
+runs the same ones), plus an `actionlint` self-check on the
+workflow files, which only CI runs (GitHub Actions' schema has real rules a generic YAML
+parser can't catch, e.g. `secrets.*` isn't allowed inside an `if:`
+conditional; this caught exactly that bug once). The same file's
 `docs-check` job (pull requests only) requires the matching README to be
 touched when a PR adds files. (`test-inference-service` tested
 the inference service until it was archived, 2026-11-17, to
@@ -400,7 +398,7 @@ it — that gap is closed now.
     elapsed time and log where it stopped (cas-ccps: per-function `MAX_*`
     settings; kos-personal: `CFG.DRIVE_LOOP_MAX_ITEMS` and
     `CFG.DRIVE_LOOP_MAX_MS`). It was a warning while the eleven loops
-    written before it were capped (`meta/PROCESS_HARDENING_SPRINT.md` 2b;
+    written before it were capped (`archive/2026-27-Q1/meta/PROCESS_HARDENING_SPRINT.md` 2b;
     the last four in the 11-22 dead-ends audit, 6.1).
 
     "References a cap" and "references pacing" are both read loosely on

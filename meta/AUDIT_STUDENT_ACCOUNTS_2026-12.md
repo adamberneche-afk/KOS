@@ -1,7 +1,7 @@
 # Discovery audit: how a student comes to exist in CAS (2026-12-13)
 
 Sprint item 7.7, X1 (`SPRINTS_2027-01.md`; the procedure is in
-[`design/RESILIENCE_DESIGN.md`](./design/RESILIENCE_DESIGN.md), "X1–X4 —
+[`design/RESILIENCE_DESIGN.md`](../archive/2026-27-Q2/meta/design/RESILIENCE_DESIGN.md), "X1–X4 —
 Discovery days"): student account creation end to end. How the roster gets
 into the Central Ledger, how a student is enrolled in lessons (late joiners
 included), how a student reaches the Student Dashboard, what is made for a

@@ -1,6 +1,8 @@
 # Test and Live-Verification Plan: Loud Checks
 
-> **Filed 2026-12-05** from the 11-24 drafts (written outside the repo). The items (A1–A3, B1–B2, C1–C3, D1) are scheduled in [`SPRINTS_2027-01.md`](../SPRINTS_2027-01.md); where the two disagree on dates, order or decisions, the sprint file wins, and where either disagrees with the code, the code wins. Each PR re-verifies its references first. Each new function, file and setting named here does not exist yet: it is what its item builds.
+> **Filed 2026-12-05** from the 11-24 drafts (written outside the repo). The items (A1–A3, B1–B2, C1–C3, D1) are scheduled in [`SPRINTS_2027-01.md`](../SPRINTS_2027-01.md); where the two disagree on dates, order or decisions, the sprint file wins, and where either disagrees with the code, the code wins. Each PR re-verifies its references first. Each PR re-verified its references first.
+
+> **Status (2026-12-20): built.** A1, A2, A3, B1, C1 and D1 on 12-05 (#644–#647, #652, #653); C2 on 12-05 (#654), switched off; C3 on 12-07 in report mode; B2 on 12-13 (`92`). Each row of the sprint file says what was built and where. Names that differ from this design: `shared/sheet-time/sheet-time.js` is `shared/sheet-timestamp/sheet-timestamp.js`, `sheetAgeMinutes_` is `sheetTimestampMs_`, and `kos-personal/29_ReasonCodes.gs` is `33_ReasonCodes.gs`. Some test files named below were built under other names; `tests/README.md` lists them.
 
 
 Companion to *Sprint Plan: Loud Checks* and *Technical Design: Loud Checks* (Nov 30 – Dec 11, 2026). Drafted 2026-11-24. This document says how each change is proven: what CI proves, what only the operator can prove live, and what to paste back. Nothing here assumes a live run happened; every live step below is the operator's. No student data appears here, and every pasted result is counts, tab names and row numbers only.

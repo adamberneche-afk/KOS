@@ -5,6 +5,9 @@
 whenever the two disagree. [`HANDOFF_2026-12-21.md`](./HANDOFF_2026-12-21.md)
 holds the operator's current queue. This file holds what comes after them.
 
+**Status marks brought up to date 2026-12-20** (the docs audit); a full
+review is the operator's at the next sprint boundary.
+
 **Reviewed 2026-11-01** (the first sprint-boundary review, due 10-30, with
 the dead-ends audit's backlog fixes):
 - Done items are struck, citing their PRs.
@@ -25,9 +28,10 @@ the dead-ends audit's backlog fixes):
   code.
 - **No student data.** Keep out names, emails, file IDs and ConfigIDs, the
   same rule as in the handoffs.
-- leader-hub keeps its own ranked backlog in
-  [`../leader-hub/LEADERHUB_WIP.md`](../archive/2025-26/leader-hub/LEADERHUB_WIP.md)
-  (BACKLOG section). Put only items that cross systems here.
+- leader-hub's own ranked backlog was in
+  [`LEADERHUB_WIP.md`](../archive/2025-26/leader-hub/LEADERHUB_WIP.md)
+  (archived; BACKLOG section). LeaderHub is on hold. Put only items that
+  cross systems here.
 
 ## cas-ccps
 
@@ -118,14 +122,17 @@ the dead-ends audit's backlog fixes):
   the operator's ask). Rollout status (#243), editing (#245) and new
   lessons (#246) built 2026-10-21, with the evening import Routine; see
   [`LESSON_AUTHORING_PLAN_2026-10.md`](../archive/2026-27-Q1/meta/LESSON_AUTHORING_PLAN_2026-10.md).
-  Open: phase 3 (a draft-it-for-me button on the dashboard), if drafting
-  turns out to be the slow part.
+  ~~Open: phase 3 (a draft-it-for-me button on the dashboard).~~ Superseded
+  by the lesson designer (#811, #817; `PLAN_COURSE_LIBRARY_2026-12.md`).
 
 - **New courses from the VDOE framework, requested by teachers** (2026-10-22,
   the operator's ask), built for teachers who adopt the platform later: a
   shared course library (VDOE's text) and each teacher's class (their
   adaptation) kept apart. A teacher submits a course code and its VDOE
   framework; an agent session imports it into the library through a PR.
+  **Superseded 2026-12** by [`PLAN_COURSE_LIBRARY_2026-12.md`](./PLAN_COURSE_LIBRARY_2026-12.md)
+  (a teacher starts a course from the dashboard; the library stays in the
+  repo until lesson rights are confirmed, C1).
   First, the library and a class list. The four hardcoded 8175/8177 rules
   are gone: packaging step 1 (#363) put the courses in configuration
   (`SCHOOL_COURSES`). See
@@ -169,6 +176,12 @@ the dead-ends audit's backlog fixes):
   and student experience. P1-02's checks block is `reportEvaluationHealth`
   (#357); the rest is parked (D16). [`PRD_CAS_RESEARCH_PIVOT.md`](./PRD_CAS_RESEARCH_PIVOT.md).
 
+- **Shorter competency goals in the lessons.** A goal's median is 28 words
+  (the longest 49). They are lesson data (`PARTS.json`,
+  `STUDENT_CRITERIA.json`), approved lesson by lesson, so a rewrite is a
+  curriculum decision. 2026-11-17, from the student-questions audit
+  (archived 2026-12-20; `node tools/archive/search.js AUDIT_STUDENT_QUESTIONS`).
+
 ### Waiting on another piece of work
 
 - **Parent reports (`36_WeeklyParentReport.js`) in use.** Since 2026-10-23
@@ -178,8 +191,8 @@ the dead-ends audit's backlog fixes):
   teacher dashboards are tightened (decided 2026-10-18; `PLAN_2026-10.md`,
   D1) and the code is pushed; then one report read in full before the
   first is sent. **2026-11-01:** both conditions are met (pushed through
-  #337 on 10-29); reading one report in full is in `PLAN_2026-11.md`'s
-  window for the week of Nov 2.
+  #337 on 10-29). **Kept off** (`PARENT_REPORT_PREP`, the operator, 11-19;
+  the 11-22 dead-ends audit, 4.4).
 
 - ~~**Family Mail Sentinel redaction rework.**~~ **Built 2026-11-01**: the
   teacher's `Nicknames` tab in place of automatic prefixes; names found in

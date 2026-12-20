@@ -1,7 +1,7 @@
 # Audit: discussed but not fully built (2026-11-22)
 
 **Status:** the third dead-ends audit, after
-[`AUDIT_DEAD_ENDS_2026-11-17.md`](./AUDIT_DEAD_ENDS_2026-11-17.md) (whose
+[`AUDIT_DEAD_ENDS_2026-11-17.md`](../archive/2026-27-Q2/meta/AUDIT_DEAD_ENDS_2026-11-17.md) (whose
 unfinished function-level sweep this one completes) and the 10-29 one.
 Asked by the operator: "an audit of functions and functionality that have
 been discussed but not built out entirely." Three read-only reviews (the

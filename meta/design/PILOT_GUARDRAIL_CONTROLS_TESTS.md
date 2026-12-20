@@ -1,6 +1,6 @@
 # Test and Live-Verification Plan: The Pilot's Guardrail Controls
 
-> **Status: planned.** Each new function, file and tool this document names as new does not exist yet; it is a proposal until its item is built, and the item's PR removes it from this note.
+> **Status (2026-12-20): built 12-13:** 9.1, 9.3, 10.2 and 13.3, as each section below says.
 
 > **Filed 2026-12-09** with [`PILOT_GUARDRAIL_CONTROLS_DESIGN.md`](./PILOT_GUARDRAIL_CONTROLS_DESIGN.md); scheduled in [`SPRINTS_2027-02.md`](../SPRINTS_2027-02.md) (9.1, 9.3, 10.2, 13.3).
 

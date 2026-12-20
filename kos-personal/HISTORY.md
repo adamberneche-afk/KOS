@@ -286,7 +286,7 @@ purpose (its v5.4-era change notes are in git history).
 
 ### Retired: the managed-service switch and the intake vector path (2026-11-22)
 
-From the 11-22 dead-ends audit (`meta/AUDIT_DEAD_ENDS_2026-11-22.md`, 2.5
+From the 11-22 dead-ends audit (`archive/2026-27-Q2/meta/AUDIT_DEAD_ENDS_2026-11-22.md`, 2.5
 and 2.6). `CFG.INFERENCE_MODE` and its `MANAGED_SERVICE` branch had nothing
 to call once the inference service was archived (11-17): the Turnstile's
 hand-off, `_submitManagedServiceJob_`, `_getManagedServiceStatus_`, the

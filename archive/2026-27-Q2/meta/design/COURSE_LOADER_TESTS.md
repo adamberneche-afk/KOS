@@ -2,7 +2,7 @@
 
 > **Status: planned.** Each new function, file and tool this document names as new does not exist yet; it is a proposal until its item is built, and the item's PR removes it from this note.
 
-> **Filed 2026-12-09** with [`COURSE_LOADER_DESIGN.md`](./COURSE_LOADER_DESIGN.md); scheduled in [`SPRINTS_2027-03.md`](../SPRINTS_2027-03.md) (Q6, Q10).
+> **Filed 2026-12-09** with [`COURSE_LOADER_DESIGN.md`](../../archive/2026-27-Q2/meta/design/COURSE_LOADER_DESIGN.md); scheduled in [`SPRINTS_2027-03.md`](../SPRINTS_2027-03.md) (Q6, Q10).
 
 ## How proof is split
 

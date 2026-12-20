@@ -74,7 +74,7 @@ kos-personal is "maintenance" in the plan; these need the operator's go.
 - **D20 and the 8110 package.** No longer parked: built 11-29 to 11-30
   (#603–#629). Phase A came first; 8110 was rebuilt from the operator's own
   course rather than taken from the package, which filled only its gaps
-  ([`D20_8110_SCOPE_2026-11.md`](./D20_8110_SCOPE_2026-11.md)).
+  ([`D20_8110_SCOPE_2026-11.md`](../archive/2026-27-Q2/meta/D20_8110_SCOPE_2026-11.md)).
 
 ## Not pursued, and why
 

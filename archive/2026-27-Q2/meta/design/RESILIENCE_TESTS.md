@@ -1,6 +1,8 @@
 # Test and Live-Verification Plan: Resilience, Polish and Discovery
 
-> **Filed 2026-12-05** from the 11-24 drafts (written outside the repo). The items (O1, R, S, P, H, U and X) are scheduled in [`SPRINTS_2027-01.md`](../SPRINTS_2027-01.md); where the two disagree on dates, order or decisions, the sprint file wins, and where either disagrees with the code, the code wins. Each PR re-verifies its references first. Each new function, file and setting named here does not exist yet: it is what its item builds.
+> **Filed 2026-12-05** from the 11-24 drafts (written outside the repo). The items (O1, R, S, P, H, U and X) are scheduled in [`SPRINTS_2027-01.md`](../SPRINTS_2027-01.md); where the two disagree on dates, order or decisions, the sprint file wins, and where either disagrees with the code, the code wins. Each PR re-verifies its references first. Each PR re-verified its references first.
+
+> **Status (2026-12-20): mostly built.** O1, R2, S2, S3, H1, H2, U4, P1 and part of P3 in early December (#643, #648, #649, #651, #655, #657–#661); U1, U2 and U5 (8.8); X1–X4 (7.7); S4 (8.9); R1 started (6.5). Left: R4, the live contract suite (6.6, the operator's run, queue row `contract-suite-run`; `tools/contract-suite/` is not built), R3, and U3 and P2, which the sprint file defers. Each row of the sprint file says what was built and where.
 
 
 Companion to *Sprint Plan: Resilience, Polish and Discovery* and *Technical Design: Resilience, Polish and Discovery* (Dec 14, 2026 – Jan 8, 2027). Drafted 2026-11-24. It says how each change is proven: what CI proves, what only the operator can prove live, and what to paste back. Nothing here assumes a live run happened; every live step is the operator's. Every pasted result is counts, tab names and row numbers only, never student data.

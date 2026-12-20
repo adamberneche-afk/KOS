@@ -1,6 +1,6 @@
 # LeaderHub's permissions (S4)
 
-Sprint 8.9 (`meta/design/RESILIENCE_DESIGN.md`, S4): each scope in
+Sprint 8.9 (`archive/2026-27-Q2/meta/design/RESILIENCE_DESIGN.md`, S4): each scope in
 [`appsscript.json`](../appsscript.json) beside the calls that need it, and
 whether it can be narrowed. Measured from the code on 2026-12-07. Decision
 D5 keeps LeaderHub owner-only; it runs as the deploying user

@@ -1,4 +1,4 @@
-<!-- written in the repo 2026-11-29 from the operator's Marketing Exploration course (D20; meta/D20_8110_SCOPE_2026-11.md); no Drive doc yet -->
+<!-- written in the repo 2026-11-29 from the operator's Marketing Exploration course (D20; archive/2026-27-Q2/meta/D20_8110_SCOPE_2026-11.md); no Drive doc yet -->
 <!-- title: Lesson Plan: The Seven Functions of Marketing -->
 
 # **Lesson Plan: The Seven Functions of Marketing**

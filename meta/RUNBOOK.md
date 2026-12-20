@@ -2,7 +2,7 @@
 
 For a second operator: a colleague with access to the operator's Drive and
 the Apps Script projects, who has never run KOS (sprint 6.5; Resilience R1,
-[design](./design/RESILIENCE_DESIGN.md)). It holds no credentials, IDs,
+[design](../archive/2026-27-Q2/meta/design/RESILIENCE_DESIGN.md)). It holds no credentials, IDs,
 student data or personal names: where a secret lives, it says so (Script
 Properties) and never what it is.
 

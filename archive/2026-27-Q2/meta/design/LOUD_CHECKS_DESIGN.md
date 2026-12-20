@@ -1,6 +1,8 @@
 # Technical Design: Loud Checks
 
-> **Filed 2026-12-05** from the 11-24 drafts (written outside the repo). The items (A1–A3, B1–B2, C1–C3, D1) are scheduled in [`SPRINTS_2027-01.md`](../SPRINTS_2027-01.md); where the two disagree on dates, order or decisions, the sprint file wins, and where either disagrees with the code, the code wins. Each PR re-verifies its references first. Each new function, file and setting named here does not exist yet: it is what its item builds.
+> **Filed 2026-12-05** from the 11-24 drafts (written outside the repo). The items (A1–A3, B1–B2, C1–C3, D1) are scheduled in [`SPRINTS_2027-01.md`](../SPRINTS_2027-01.md); where the two disagree on dates, order or decisions, the sprint file wins, and where either disagrees with the code, the code wins. Each PR re-verifies its references first. Each PR re-verified its references first.
+
+> **Status (2026-12-20): built.** A1, A2, A3, B1, C1 and D1 on 12-05 (#644–#647, #652, #653); C2 on 12-05 (#654), switched off; C3 on 12-07 in report mode; B2 on 12-13 (`92`). Each row of the sprint file says what was built and where. Names that differ from this design: `shared/sheet-time/sheet-time.js` is `shared/sheet-timestamp/sheet-timestamp.js`, `sheetAgeMinutes_` is `sheetTimestampMs_`, and `kos-personal/29_ReasonCodes.gs` is `33_ReasonCodes.gs`.
 
 
 Design for the nine work items in *Sprint Plan: Loud Checks* (Nov 30 – Dec 11, 2026). Drafted 2026-11-24. File and line references come from the audits of 2026-11-23 and 2026-11-24 and **must be re-verified when each PR starts**; the repo's rule is that a plan item is measured against the code before it is built. No student data appears here, and none of the checks below logs any.

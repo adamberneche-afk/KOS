@@ -401,6 +401,13 @@ const OPERATOR_QUEUE_ROWS = [
     "done": null
   },
   {
+    "id": "switches-confirm",
+    "title": "Say how three switches are set: CAS_WATCHDOG_DRY_RUN, AI_FLOWS_LIVE, M2_ENABLED",
+    "function": null,
+    "due": "2027-01-05",
+    "done": null
+  },
+  {
     "id": "bounce-reasons",
     "title": "Read the Registrar's bounce reasons (weekly)",
     "function": "reportBounceReasons",

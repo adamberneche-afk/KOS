@@ -85,8 +85,6 @@ const SOURCES = [
     'meta/BACKLOG.md',
     'archive/2026-27-Q1/meta/CAS_DESIGN_THREADS_2026-10-16.md',
     'archive/2026-27-Q1/meta/CAS_COGNITIVE_EXHAUST_2026-10-16.md',
-    'archive/2026-27-Q2/meta/COURSE_BUILDER_PLAN_2026-10.md',
-    'archive/2026-27-Q1/meta/LESSON_AUTHORING_PLAN_2026-10.md',
   ] },
 ];
 
@@ -101,7 +99,11 @@ function datedFiles(metaDir) {
   const names = fs.readdirSync(dir);
   const pick = (re) => names.filter((n) => re.test(n)).sort();
   const handoffs = pick(/^HANDOFF_\d{4}-\d{2}-\d{2}\.md$/);
-  const plans = pick(/^PLAN_\d{4}-\d{2}\.md$/);
+  // A plan is PLAN_<yyyy-MM>.md or a named one, PLAN_<NAME>_<yyyy-MM>.md;
+  // newest first by the month in the name.
+  const month = (n) => n.match(/(\d{4}-\d{2})\.md$/)[1];
+  const plans = pick(/^PLAN_(?:[A-Z][A-Z_]*_)?\d{4}-\d{2}\.md$/)
+    .sort((x, y) => month(x).localeCompare(month(y)) || y.localeCompare(x));
   const sprints = pick(/^SPRINTS_\d{4}-\d{2}\.md$/);
   if (!handoffs.length) throw new Error('notebook-context: no meta/HANDOFF_<yyyy-MM-dd>.md');
   if (!plans.length) throw new Error('notebook-context: no meta/PLAN_<yyyy-MM>.md');

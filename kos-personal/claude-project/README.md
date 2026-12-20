@@ -2,7 +2,7 @@
 
 The RTP thinking partner as a **Claude Project**, replacing the RTP Gem as
 the place where the operator plans, decides and builds
-(`meta/PLAN_2026-10.md`). The Gem and `RTP_CORE_ROUTER_V6_0.md` are frozen.
+(`archive/2026-27-Q1/meta/PLAN_2026-10.md`). The Gem and `RTP_CORE_ROUTER_V6_0.md` are frozen.
 
 **Status:** one of the RTP's harnesses (`kos-personal/rtp/README.md`: one
 RTP on any harness). Set up 2026-10-11 with the knowledge files and the

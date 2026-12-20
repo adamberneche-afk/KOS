@@ -4,7 +4,7 @@ The standard remedy for one specific class of duplication in this repo:
 **the same constant or algorithm, hand-duplicated across two or more GAS
 projects, with nothing watching for the copies drifting apart.** Written
 up here as a named, repeatable playbook (process-hardening sprint, Phase
-0c — see `meta/PROCESS_HARDENING_SPRINT.md`) after building the first real
+0c — see `archive/2026-27-Q1/meta/PROCESS_HARDENING_SPRINT.md`) after building the first real
 instance of it, so the *next* occurrence is a known move instead of a
 bespoke design exercise.
 

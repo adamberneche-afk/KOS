@@ -1,7 +1,7 @@
 # The RTP on any LLM: one core, generated harnesses
 
-Drafted 2026-12-05 with the operator. Status: **approved 2026-12-07 as written**
-(option A: the core and the `claude` target first, then `gemini`). It extends plan item G1 (the
+Drafted 2026-12-05 with the operator. Status: **approved 2026-12-07 as written, and built** (PRs 2–5, #707–#710;
+the live tests below not yet recorded) (option A: the core and the `claude` target first, then `gemini`). It extends plan item G1 (the
 Gemini harness; PR 1, `KOS_GEMINI_BRIEF`, built) and settles L21's trial
 (`meta/PLAN_2026-11.md`, "From the RTP session logs").
 
@@ -260,9 +260,9 @@ is answered by this table. No doc ID from the skills is recorded here.
 
 **What it means:** C1 and C2 together mean that, with Gmail switched on for
 Gemini (R2), a session could read family and student mail the Claude
-harness never opens. Until the `gemini` target (PR 3) replaces them, the
-running skills need C1 and C2 put back before Gmail is enabled, and C3
-taken out unless an SMP extends SMP-018 to this harness.
+harness never opens. The `gemini` target (PR 3, built 12-07) answers C1 to
+C7; the operator replaces the running skills with it before Gmail is
+enabled.
 
 ### What has been run
 
@@ -273,20 +273,21 @@ Nothing in this design has a recorded result yet:
 | Phase 0 (the probe, two weeks, the conditions above) | Built, not live | The kos-personal push; the `KOS PROBE` filter; `installAccessProbe()`; the probe skill uploaded |
 | The kit's setup tests 1–8 | Never recorded; the logs suggest test 1 fails in use | — (can run now; better after R1) |
 | The kit's scheduling tests S1–S7 | Not run | Setup tests 1, 2 and 3 pass first |
-| S9, C1 | Not run | The `gemini` target (PR 3) |
+| S9, C1 | Not run | The operator replacing the skills with the `gemini` target (built 12-07) |
 | M1–M3 | Not run | Gmail enabled for Gemini (R2) |
 | The lifespan lab (`35_LifespanLab.gs`, 12-06: how many turns a chat holds its start, graded against LIFESPAN_KEY) | Built, not run | The kos-personal push; then CANARY, RULES and RELAY runs in real sessions, two or three per mode and model |
 | The 1M add-on; nine reference files in one skill; a Workspace Studio flow for scheduling | Unknown | The admin's answers (the kit's checklist, 1–4 and 8); one try each |
-| `claude` byte for byte (PR 2); `generic` in another LLM (PR 5) | Not built | This design's approval |
+| `claude` byte for byte (PR 2) | Passing: `node tools/rtp-harness/build.js --check` in CI | — |
+| `generic` in another LLM (PR 5) | Not run | The operator trying it in one other LLM |
 
 **Order:** R1 first (no push needed), then the push and Phase 0 (it takes
-two weeks), the admin's answers with Gmail in them, this design's approval
-and PR 3, then the setup tests 1–8, and scheduling last (after setup tests 1, 2 and 3 pass).
+two weeks), the admin's answers with Gmail in them, the skills replaced
+with the `gemini` target, then the setup tests 1–8, and scheduling last (after setup tests 1, 2 and 3 pass).
 
 ## Open questions for the operator
 
-1. **The relay:** the operator isn't sure (12-05). Proposed above: a Last
-   session block in the brief instead.
+1. **The relay:** answered by the Last session block in the brief (built,
+   kos-personal 28).
 2. **Gemini's Gmail app:** available on the school account, spotty (12-05);
    Phase 0 measures it.
 3. **The 1M add-on** (AI Pro for Education): unknown (the operator, 12-05,

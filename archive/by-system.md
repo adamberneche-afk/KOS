@@ -71,9 +71,11 @@ entry with `node tools/archive/search.js --system <system>`.
 ## meta/
 
 - summer-2026 · 2026-08 · [`meta/CODEBASE_REVIEW.md`](summer-2026/meta/CODEBASE_REVIEW.md) — Codebase review, August 2026 (stale; still a notebook-context source)
+- 2026-27-Q1 · 2026-09-10 · [`meta/PROCESS_HARDENING_SPRINT.md`](2026-27-Q1/meta/PROCESS_HARDENING_SPRINT.md) — Process hardening sprint: phases 0-3 done, phase 4 dropped (D16)
 - 2026-27-Q1 · 2026-10-05 · [`meta/HANDOFF_2026-10-05.md`](2026-27-Q1/meta/HANDOFF_2026-10-05.md) — Session handoff, 10-05 (superseded; agent notes in meta/AGENT_NOTES.md)
 - 2026-27-Q1 · 2026-10-05 · [`meta/KOS_INGESTION_HARDENING_PLAN.md`](2026-27-Q1/meta/KOS_INGESTION_HARDENING_PLAN.md) — kos-personal ingestion hardening plan, B/D/E built
 - 2026-27-Q1 · 2026-10-06 · [`meta/HANDOFF_2026-10-06.md`](2026-27-Q1/meta/HANDOFF_2026-10-06.md) — Session handoff, 10-06 (superseded; agent notes in meta/AGENT_NOTES.md)
+- 2026-27-Q1 · 2026-10-06 · [`meta/PLAN_2026-10.md`](2026-27-Q1/meta/PLAN_2026-10.md) — October 2026 plan of record, replaced by PLAN_2026-11 (its working agreements carried there)
 - 2026-27-Q1 · 2026-10-07 · [`meta/HANDOFF_2026-10-07.md`](2026-27-Q1/meta/HANDOFF_2026-10-07.md) — Session handoff, 10-07 (superseded; agent notes in meta/AGENT_NOTES.md)
 - 2026-27-Q1 · 2026-10-08 · [`meta/HANDOFF_2026-10-08.md`](2026-27-Q1/meta/HANDOFF_2026-10-08.md) — Session handoff, 10-08 (superseded; agent notes in meta/AGENT_NOTES.md)
 - 2026-27-Q1 · 2026-10-10 · [`meta/HANDOFF_2026-10-10.md`](2026-27-Q1/meta/HANDOFF_2026-10-10.md) — Session handoff, 10-10 to 10-12 (superseded; agent notes in meta/AGENT_NOTES.md)
@@ -106,17 +108,30 @@ entry with `node tools/archive/search.js --system <system>`.
 - 2026-27-Q2 · 2026-10-31 · [`meta/HANDOFF_2026-10-31.md`](2026-27-Q2/meta/HANDOFF_2026-10-31.md) — Session handoff, 10-31: the two history rewrites (superseded; agent notes in meta/AGENT_NOTES.md)
 - 2026-27-Q2 · 2026-11-01 · [`meta/HANDOFF_2026-11-01.md`](2026-27-Q2/meta/HANDOFF_2026-11-01.md) — Session handoff, 11-01: #352-#373 (superseded; agent notes in meta/AGENT_NOTES.md)
 - 2026-27-Q2 · 2026-11-08 · [`meta/HANDOFF_2026-11-08.md`](2026-27-Q2/meta/HANDOFF_2026-11-08.md) — Session handoff, 11-02 to 11-09: #375-#417 (superseded; agent notes in meta/AGENT_NOTES.md)
+- 2026-27-Q2 · 2026-11-08 · [`meta/RELEASE_AUDIT_2026-11-08.md`](2026-27-Q2/meta/RELEASE_AUDIT_2026-11-08.md) — Release audit 11-08; the gate has been on since 11-20
 - 2026-27-Q2 · 2026-11-15 · [`meta/HANDOFF_2026-11-15.md`](2026-27-Q2/meta/HANDOFF_2026-11-15.md) — Repo-wide session handoff, replaced by a newer one
 - 2026-27-Q2 · 2026-11-17 · [`meta/HANDOFF_2026-11-17.md`](2026-27-Q2/meta/HANDOFF_2026-11-17.md) — Repo-wide session handoff, replaced by a newer one
+- 2026-27-Q2 · 2026-11-17 · [`meta/AUDIT_DEAD_ENDS_2026-11-17.md`](2026-27-Q2/meta/AUDIT_DEAD_ENDS_2026-11-17.md) — Dead-ends audit 11-17, superseded by the 11-22 sweep
+- 2026-27-Q2 · 2026-11-17 · [`meta/AUDIT_STUDENT_QUESTIONS_2026-11-17.md`](2026-27-Q2/meta/AUDIT_STUDENT_QUESTIONS_2026-11-17.md) — Student questions audit 11-17, done; long goals moved to BACKLOG
 - 2026-27-Q2 · 2026-11-18 · [`meta/HANDOFF_2026-11-18.md`](2026-27-Q2/meta/HANDOFF_2026-11-18.md) — Repo-wide session handoff, replaced by a newer one
 - 2026-27-Q2 · 2026-11-19 · [`meta/HANDOFF_2026-11-19.md`](2026-27-Q2/meta/HANDOFF_2026-11-19.md) — Repo handoff, 11-19 (11-18 to 11-20, #486–#510; point-in-time)
+- 2026-27-Q2 · 2026-11-19 · [`meta/AUDIT_LESSON_DOC_2026-11-19.md`](2026-27-Q2/meta/AUDIT_LESSON_DOC_2026-11-19.md) — Lesson doc audit 11-19, done
 - 2026-27-Q2 · 2026-11-22 · [`meta/HANDOFF_2026-11-22.md`](2026-27-Q2/meta/HANDOFF_2026-11-22.md) — Session handoff for 11-20 to 11-23 (#511-#567), replaced by HANDOFF_2026-11-28.
+- 2026-27-Q2 · 2026-11-22 · [`meta/AUDIT_DEAD_ENDS_2026-11-22.md`](2026-27-Q2/meta/AUDIT_DEAD_ENDS_2026-11-22.md) — Dead-ends audit 11-22; fixes built (#558-#567); switches 4.1-4.3 moved to queue row switches-confirm
+- 2026-27-Q2 · 2026-11-23 · [`meta/design/LOUD_CHECKS_DESIGN.md`](2026-27-Q2/meta/design/LOUD_CHECKS_DESIGN.md) — Loud Checks design (A1-A3, B1-B2, C1-C3, D1), all built by 2026-12-13
+- 2026-27-Q2 · 2026-11-24 · [`meta/design/LOUD_CHECKS_TESTS.md`](2026-27-Q2/meta/design/LOUD_CHECKS_TESTS.md) — Loud Checks test plan, built with its items
+- 2026-27-Q2 · 2026-11-24 · [`meta/design/RESILIENCE_DESIGN.md`](2026-27-Q2/meta/design/RESILIENCE_DESIGN.md) — Resilience design (O1, R, S, P, H, U, X), mostly built; R4 is queue row contract-suite-run
+- 2026-27-Q2 · 2026-11-24 · [`meta/design/RESILIENCE_TESTS.md`](2026-27-Q2/meta/design/RESILIENCE_TESTS.md) — Resilience test plan, mostly built; R4 is queue row contract-suite-run
 - 2026-27-Q2 · 2026-11-28 · [`meta/HANDOFF_2026-11-28.md`](2026-27-Q2/meta/HANDOFF_2026-11-28.md) — Handoff for 11-23 to 11-28 (#568-#574): failed reads report, D21 decided, warm-up connection sentence and reading level, the Cog Review.
 - 2026-27-Q2 · 2026-11-29 · [`meta/HANDOFF_2026-11-29.md`](2026-27-Q2/meta/HANDOFF_2026-11-29.md) — Handoff 11-28 to 11-29 (#575–#598): the Teacher Dashboard audit's wins, the December sprints' buildable items; replaced by HANDOFF_2026-11-30
+- 2026-27-Q2 · 2026-11-29 · [`meta/D20_INVENTORY_2026-11.md`](2026-27-Q2/meta/D20_INVENTORY_2026-11.md) — D20 inventory before Phase A; D20 decided and 8110 built 11-30 (#625-#629)
+- 2026-27-Q2 · 2026-11-29 · [`meta/D20_8110_SCOPE_2026-11.md`](2026-27-Q2/meta/D20_8110_SCOPE_2026-11.md) — D20 8110 scope, decided and built; the pacing guide is the record
 - 2026-27-Q2 · 2026-11-30 · [`meta/HANDOFF_2026-11-30.md`](2026-27-Q2/meta/HANDOFF_2026-11-30.md) — Session handoff 11-29 to 11-30: #599–#635 (the class map, D20 built end to end, the on-hold group cleared, packaging resumed). Replaced by HANDOFF_2026-12-04.
 - 2026-27-Q2 · 2026-12-04 · [`meta/HANDOFF_2026-12-04.md`](2026-27-Q2/meta/HANDOFF_2026-12-04.md) — Session handoff 11-30 to 12-04: #636–#640 (the morning check, the Teacher Dashboard's push fixed, Studio's returned keys matched clean, the 12-02 package). Replaced by HANDOFF_2026-12-05.
 - 2026-27-Q2 · 2026-12-05 · [`meta/HANDOFF_2026-12-05.md`](2026-27-Q2/meta/HANDOFF_2026-12-05.md) — Session handoff 12-05: #641-#663 (Sprint 5's code items 5.10-5.19, the over-the-break list B.1-B.10); replaced by HANDOFF_2026-12-06
 - 2026-27-Q2 · 2026-12-06 · [`meta/HANDOFF_2026-12-06.md`](2026-27-Q2/meta/HANDOFF_2026-12-06.md) — Handoff 12-06: #665–#689, the 12-06 push and runs, the queue rebuilt, decisions 12-05 to 12-07
+- 2026-27-Q2 · 2026-12-09 · [`meta/design/COURSE_LOADER_DESIGN.md`](2026-27-Q2/meta/design/COURSE_LOADER_DESIGN.md) — Course loader design (Q6/Q10), rejected 2026-12-12 for the add-a-course runbook
+- 2026-27-Q2 · 2026-12-09 · [`meta/design/COURSE_LOADER_TESTS.md`](2026-27-Q2/meta/design/COURSE_LOADER_TESTS.md) — Course loader test plan, rejected with its design 2026-12-12
 - 2026-27-Q2 · 2026-12-12 · [`meta/HANDOFF_2026-12-12.md`](2026-27-Q2/meta/HANDOFF_2026-12-12.md) — Session handoff, 12-12 to 12-20: what merged #690-#833 (one row per PR), what was live, the queue and the decisions through the 12-20 course library and installer work.
 
 ## tests/

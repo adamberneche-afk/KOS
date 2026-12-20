@@ -1,6 +1,8 @@
 # Technical Design: Resilience, Polish and Discovery
 
-> **Filed 2026-12-05** from the 11-24 drafts (written outside the repo). The items (O1, R, S, P, H, U and X) are scheduled in [`SPRINTS_2027-01.md`](../SPRINTS_2027-01.md); where the two disagree on dates, order or decisions, the sprint file wins, and where either disagrees with the code, the code wins. Each PR re-verifies its references first. Each new function, file and setting named here does not exist yet: it is what its item builds.
+> **Filed 2026-12-05** from the 11-24 drafts (written outside the repo). The items (O1, R, S, P, H, U and X) are scheduled in [`SPRINTS_2027-01.md`](../SPRINTS_2027-01.md); where the two disagree on dates, order or decisions, the sprint file wins, and where either disagrees with the code, the code wins. Each PR re-verifies its references first. Each PR re-verified its references first.
+
+> **Status (2026-12-20): mostly built.** O1, R2, S2, S3, H1, H2, U4, P1 and part of P3 in early December (#643, #648, #649, #651, #655, #657–#661); U1, U2 and U5 (8.8); X1–X4 (7.7); S4 (8.9); R1 started (6.5). Left: R4, the live contract suite (6.6, the operator's run, queue row `contract-suite-run`; `tools/contract-suite/` is not built), R3, and U3 and P2, which the sprint file defers. Each row of the sprint file says what was built and where.
 
 
 Design for the items in *Sprint Plan: Resilience, Polish and Discovery* (Dec 14, 2026 – Jan 8, 2027). Drafted 2026-11-24. File and line references come from the session's audits and from reading the code this afternoon; each PR re-verifies its own references first. Two points were corrected while drafting and are reflected here: the 11-11 dead-signal incident is already fixed (R2 is now a small residual item), and `clasp run` cannot be used in this repo (R4 runs from the Apps Script editor). No student data appears here, and no check below logs any.

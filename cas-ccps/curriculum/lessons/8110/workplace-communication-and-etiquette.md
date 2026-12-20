@@ -1,4 +1,4 @@
-<!-- from the 8110 curriculum package (v3), converted to the builder's slug format 2026-11-29, and kept in the rebuilt 8110 for a VDOE area the operator's course had no unit for (meta/D20_8110_SCOPE_2026-11.md); no Drive doc yet -->
+<!-- from the 8110 curriculum package (v3), converted to the builder's slug format 2026-11-29, and kept in the rebuilt 8110 for a VDOE area the operator's course had no unit for (archive/2026-27-Q2/meta/D20_8110_SCOPE_2026-11.md); no Drive doc yet -->
 <!-- title: Lesson Plan: Workplace Communication, Active Listening, Etiquette & Overcoming Barriers -->
 
 # **Lesson Plan: Workplace Communication, Active Listening, Etiquette & Overcoming Barriers**

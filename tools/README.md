@@ -6,7 +6,7 @@ tool is plain Node (no dependencies); run it from the repo root. Moved here
 from the root README on 2026-11-21 (meta/AUDIT_STRUCTURE_2026-11-20.md, 4.1).
 
 **Every check CI runs, at once:** `npm run check` (`tools/check-all.js`;
-about 80 seconds), or `npm run check:fast` (no test suite; about 20). It
+about 80 seconds), or `npm run check:fast` (no test suite; about half a minute). It
 runs CI's steps in CI's order, keeps going past a failure, and lists what
 passed and failed.
 
@@ -33,7 +33,7 @@ is to run the same command without it, then commit what changed.
 | [`leaderhub-build/`](./leaderhub-build/) | assembles `student-leader-hub.html` | by hand; tests check it | `node tools/leaderhub-build/build.js` (`--check`) |
 | [`cas-ccps/`](./cas-ccps/), [`kos-personal/`](./kos-personal/), [`leader-hub/`](./leader-hub/) | the lesson, rubric, prompt, cartridge and dashboard generators | by hand; tests check each output | the generator itself, e.g. `node tools/cas-ccps/build-lesson-assignments.js` (`--check`) |
 | [`notebook-codebase/`](./notebook-codebase/build.js) | the repo as Gemini notebook sources | by hand | `node tools/notebook-codebase/build.js` (`--out <dir>` writes or checks another folder) |
-| [`notebook-context/`](./notebook-context/build.js), [`notebook-publish/`](./notebook-publish/README.md) | the "KOS Context" notebook; the three notebooks (user guides, context, code) written into standing Google Docs | by hand; `notebook-publish` by `run.js` after a full push, when the registry's `notebooks.txt` names them | `node tools/notebook-context/build.js` (`--out <dir>` as above); `node run.js --notebooks` (`kos notebooks`) |
+| [`notebook-context/`](./notebook-context/build.js), [`notebook-publish/`](./notebook-publish/README.md) | the "KOS Context" notebook; the notebooks (user guides, context, code, and one per course) written into standing Google Docs | by hand; `notebook-publish` by `run.js` after a full push, when the registry's `notebooks.txt` names them | `node tools/notebook-context/build.js` (`--out <dir>` as above); `node run.js --notebooks` (`kos notebooks`) |
 | [`operator-queue/`](./operator-queue/), [`state-page/`](./state-page/build.js) | the operator's queue (`meta/OPERATOR_QUEUE.json`): rows checked, written into the newest handoff and into kos-personal's `38b` for the daily primer; `meta/STATE.md`, where the repo stands, from the queue, the pilot register and the size budgets | by hand; their tests check each | `node tools/operator-queue/build.js`, `node tools/state-page/build.js` (`--check`) |
 | [`lib/`](./lib/) | helpers the tools share: `zip.js`, `js-source.js`, `repo.js`, `prompt-constants.js`, `gas-script.js` | (library; `tests/tools/tools-lib.test.js`) | |
 | [`check-all.js`](./check-all.js), [`test-changed/`](./test-changed/run.js) | `npm run check`; `test:changed` runs only the test files a change can break, from a traced map of what each reads | by hand (CI runs the whole suite) | `npm run check` / `npm run check:fast`; `npm run test:changed` (`--list` the selection and why, `--record` rebuilds the map, `--uncovered` source files no test reads) |
@@ -69,7 +69,7 @@ Structure audit 3.9 (2026-11-21): the tools had re-solved the same jobs in their
 
 Built after a full codebase review kept turning up the same failure
 pattern: bugs that only exist because nothing checks for them
-automatically. Fourteen checks now, each written for a bug that had already
+automatically. Each check was written for a bug that had already
 shipped — duplicate top-level declarations across files that share an Apps
 Script project (a parse-time crash, or worse, a silent wrong-function-wins
 if the duplicates actually differ), undefined config keys,
@@ -81,7 +81,7 @@ and disagree, a flow missing one of the four checks it needs, a fixture no
 consumer ever reads, a test sandbox narrower than the scope its code runs
 in, three independent AI-plausibility-gate implementations silently
 drifting apart, a web app with no auth check, and (warning-level) an
-unbounded Drive-iterator loop. Five of the fourteen (Checks H–L) enforce
+unbounded Drive-iterator loop; its README numbers them all. Checks H–L enforce
 `meta/FLOW_DOCTRINE.md`,
 and each found a live defect on its first run. Run
 `node tools/gas-lint/check.js` before trusting any change to
@@ -209,7 +209,7 @@ and student-data-scan's kinds; a value is printed only as its length.
 failing finding fails the build. What it lets through (the Student
 Dashboard's web-app URL by hash, the curriculum CSVs and Canvas cartridges
 by path) is named with why in `tools/release-check/allow.json`; Drive IDs
-never. The first audit is [`meta/RELEASE_AUDIT_2026-11-08.md`](../meta/RELEASE_AUDIT_2026-11-08.md);
+never. The first audit is [`archive/2026-27-Q2/meta/RELEASE_AUDIT_2026-11-08.md`](../archive/2026-27-Q2/meta/RELEASE_AUDIT_2026-11-08.md);
 a pre-commit hook (`tools/release-check/pre-commit`, installed by hand)
 checks staged files. Tested in `tests/tools/release-check.test.js`. See [`tools/release-check/README.md`](./release-check/README.md).
 
@@ -324,11 +324,11 @@ dependencies, like the rest of `tools/`.
 ## [`tools/notebook-codebase/`](./notebook-codebase/build.js) — the repo as Gemini notebook sources
 
 Writes `meta/notebook-codebase/`: the whole repo (code, docs, tools, tests)
-as 14 Markdown sources plus an index, for a "KOS Codebase" notebook. Every
+as Markdown sources (28 today), for a "KOS Codebase" notebook. Every
 section heading names its source and file, and every source carries its
 `Notebook source:` line. Unlike the generators above, its output is not
 committed (it is gitignored): run it in the unzipped copy of `main`, which
-needs no git, and upload what it writes. `--check` reports which sources
+needs no git; `notebook-publish` writes them into Docs after a full push. `--check` reports which sources
 changed since the last build. See `meta/notebook-codebase/README.md`.
 
 ## [`tools/notebook-context/`](./notebook-context/build.js) — the "KOS Context" notebook

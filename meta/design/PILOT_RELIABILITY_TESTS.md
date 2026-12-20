@@ -1,6 +1,6 @@
 # Test and Live-Verification Plan: The Pilot's Reliability
 
-> **Status: planned.** Each new function, file and tool this document names as new does not exist yet; it is a proposal until its item is built, and the item's PR removes it from this note.
+> **Status (2026-12-20): 9.5 replaced, its cuts in progress** (#723, #799, #830); 10.6 deferred ([`PILOT_RELIABILITY_DESIGN.md`](./PILOT_RELIABILITY_DESIGN.md)). The tests for what was built are in each PR.
 
 > **Filed 2026-12-09** with [`PILOT_RELIABILITY_DESIGN.md`](./PILOT_RELIABILITY_DESIGN.md); scheduled in [`SPRINTS_2027-02.md`](../SPRINTS_2027-02.md) (9.5, 10.6).
 

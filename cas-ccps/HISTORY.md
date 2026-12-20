@@ -780,7 +780,7 @@ competencies.
 ## The students' questions in plain words, 2026-11-17
 
 The operator: the reflection questions read as confusing, from the wording,
-not the idea. The audit (`meta/AUDIT_STUDENT_QUESTIONS_2026-11-17.md`)
+not the idea. The audit (`archive/2026-27-Q2/meta/AUDIT_STUDENT_QUESTIONS_2026-11-17.md`)
 measured all 2,179 questions a student can be shown: a median of 44 words
 and up to 110, because each quoted the competency's whole "I can" goal, and
 some quoted two and asked three things.
@@ -1267,7 +1267,7 @@ layout. Decks made before, one a day, are left where they are.
 ## The lesson doc, audited, 2026-11-19
 
 The operator asked for an audit of the teacher's lesson doc (66) against
-what a teacher needs to support students. `meta/AUDIT_LESSON_DOC_2026-11-19.md`
+what a teacher needs to support students. `archive/2026-27-Q2/meta/AUDIT_LESSON_DOC_2026-11-19.md`
 has the twelve findings. Built: the due date and links to the Teacher
 Dashboard and the agenda deck; **Parts** for a lesson in parts (each part's
 task, work type, Submit's checks in words, what opens it, what else it
@@ -1944,7 +1944,7 @@ courses and catches itself up (#333). The history of earlier pushes is in
 
 ## Retired: five orphan functions and the empty scaffolding hook, 2026-11-22
 
-From the 11-22 dead-ends audit (`meta/AUDIT_DEAD_ENDS_2026-11-22.md`, items
+From the 11-22 dead-ends audit (`archive/2026-27-Q2/meta/AUDIT_DEAD_ENDS_2026-11-22.md`, items
 2.4, 3.1–3.4, 3.6), each with no caller in any trigger, menu, page, Ledger
 cycle job or doc: `markQueueRowComplete` (03), `markInstallerComplete` and
 the `INSTALLER_COMPLETE` it wrote (16; its caller, script 21, was archived
@@ -2462,7 +2462,7 @@ assignment, and the operator decides whether Part 1 stays as unrated work.
 ## 8110 rebuilt, Unit 1: Value and the Functions of Marketing, 2026-11-29
 
 The first unit of 8110 written from the operator's own Marketing
-Exploration course (`meta/D20_8110_SCOPE_2026-11.md`): Value Is Personal,
+Exploration course (`archive/2026-27-Q2/meta/D20_8110_SCOPE_2026-11.md`): Value Is Personal,
 Fix These Slides, Functions of Marketing and The Failure Presentation,
 with draft prompts, tiers and "I can" criteria. They replace the package's
 two lessons on the same ground (the evolution of marketing, the seven
@@ -4796,3 +4796,21 @@ LEADERHUB_* and LH_0* docs at the archive, say "on hold" where they said
 HISTORY.md runs oldest first again. The ecosystem map adds
 `KOS_FAMILY_SIGNAL` as CAS's second data path to the RTP. LeaderHub's two
 unrun checks sit on the plan's on-hold line, not the queue.
+
+### 2026-12-20 — Docs audit, part 7: design banners, the archive, the repo's own docs
+
+The design and test plans' status lines say what was built and where: Loud
+Checks and Resilience (with the names that differ from the design), the
+fast-feedback, notebook-pipeline and guardrail-controls test plans, talk
+sign-ups (pushed 12-12, checked live 12-19), the RTP harness (PRs 2–5
+built), the pilot's reliability (9.5's cuts in progress) and the division
+administrator's view (deferred; its handover kit is the installer package).
+Fifteen finished documents moved to the archive: the Loud Checks,
+Resilience and course-loader designs and test plans, the 11-17 and 11-22
+dead-ends audits, the D20 inventory and 8110 scope, the process-hardening
+sprint, the release audit, the lesson-doc and student-question audits, and
+PLAN_2026-10. Before they went, the three unrecorded switches became queue
+row `switches-confirm` and the long competency goals a BACKLOG line. The
+context notebook and the state page now find the course-library plan. The
+agent notes gain the 55c, 55d, Courses-tab and install-value traps;
+the root, tools and tests READMEs drop stale counts and a retired test.
