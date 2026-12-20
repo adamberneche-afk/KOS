@@ -615,14 +615,14 @@
     },
     {
       "id": "notebooks-first-write",
-      "title": "Write the three notebooks into Google Docs (once: name them, then add the Docs)",
+      "title": "Write the three notebooks into Google Docs (once: one command, then add the Docs)",
       "project": "Drive",
       "file": null,
       "function": null,
       "due": "2026-12-21",
       "after": null,
       "kind": "paste",
-      "note": "In the registry folder (beside install.json or clasp-registry), make notebooks.txt with three lines: guides, context, code. The push then writes them after it succeeds (or alone: node run.js --latest --notebooks). Paste its Notebooks lines. It lists each new Doc with its link: add each to its notebook once (Add source > Drive): the user-guide notebook (then remove its four uploaded .md sources), a KOS Context notebook and a KOS Codebase notebook.",
+      "note": "Run node run.js --latest --notebooks (it pushes nothing): it starts notebooks.txt in the registry folder with guides, context and code, then writes them; every full push keeps them current after that. Paste its Notebooks lines. It lists each new Doc with its link: add each to its notebook once (Add source > Drive): the user-guide notebook (then remove its four uploaded .md sources), a KOS Context notebook and a KOS Codebase notebook.",
       "done": null
     },
     {

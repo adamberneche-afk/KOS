@@ -16,22 +16,15 @@ run.js (a full push succeeds)  ->  publish.js  ->  one Google Doc per source  ->
 
 ## Setting it up (once)
 
-1. **Name the notebooks.** In the registry folder (beside `install.json`,
-   or the `clasp-registry` you push from), make `notebooks.txt`:
-
-   ```
-   # the notebooks run.js writes after a full push
-   guides
-   context
-   code
-   ```
-
-   No file, nothing is written: a teacher's install writes none.
-2. **Write them:** the next full push does it, or `node run.js --latest
-   --notebooks` (`kos notebooks` from the installer) now, pushing nothing.
-   Each notebook gets a folder in My Drive, `KOS user guides (notebook
-   sources)` and so on, and a Doc per source.
-3. **Add the Docs to each notebook once.** The run lists every new Doc with
+1. **Turn them on and write them:** `node run.js --latest --notebooks`
+   (`kos notebooks` from the installer), which pushes nothing. With no
+   `notebooks.txt` in the registry folder yet, it starts one naming all three
+   (`guides`, `context`, `code`, one a line; delete a line to drop one), then
+   writes them. Each notebook gets a folder in My Drive, `KOS user guides
+   (notebook sources)` and so on, and a Doc per source. A push never makes
+   the file, so a teacher's install writes no notebooks unless someone runs
+   this there.
+2. **Add the Docs to each notebook once.** The run lists every new Doc with
    its link. In NotebookLM: Add source, Drive, pick them. For the user-guide
    notebook, then remove its old uploaded `.md` sources.
 

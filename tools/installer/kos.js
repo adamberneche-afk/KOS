@@ -26,8 +26,9 @@ const HELP = `kos: a teacher's KOS install, from this package.
   kos push [run.js flags]   push every project; the dashboards' first push
                             makes their deployments (steps 3 and 5)
   kos verify                is each dashboard's live deployment on the last push?
-  kos notebooks             write the notebooks in the install's notebooks.txt
-                            into their Google Docs (a full push does this too)
+  kos notebooks             write the notebooks into their Google Docs (the first
+                            time, it turns all three on); every full push then
+                            keeps them current
   kos clasp <args>          run the package's clasp
   kos where                 where the install, the code and clasp are
 

@@ -4703,3 +4703,10 @@ Google Docs, one per source, found by their own appProperties, skipped when
 unchanged, read back before they count, and never deleted. The Apps Script
 publisher (`tools/notebook-docs/`) is retired; the refresh check it was to
 make first is now the first check after this one (`notebooks-refresh-check`).
+
+**2026-12-20: `--notebooks` turns the notebooks on (run.js).** The first
+write needed `notebooks.txt` made by hand in the registry folder. Now
+`run.js --notebooks` (`kos notebooks`) starts it, naming all three
+notebooks, when there is none, then writes them; asking for the notebooks
+is the opt-in. A push never makes the file, so an install where nobody runs
+it writes no notebooks.
