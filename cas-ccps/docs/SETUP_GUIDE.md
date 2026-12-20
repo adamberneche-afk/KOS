@@ -245,7 +245,8 @@ says each web app's live deployment is on the last push.
 
 **Gap (courses).** The course data, lessons and Canvas cartridges in this
 repo are the operator's courses. Adding another is
-[`ADD_A_COURSE.md`](ADD_A_COURSE.md); its lessons and competency data are
+[`ADD_A_COURSE.md`](ADD_A_COURSE.md) (a teacher builds their own with no repo step:
+[`BUILD_YOUR_COURSE.md`](BUILD_YOUR_COURSE.md)); its lessons and competency data are
 still written for it, not generated. `NoSchoolDays` is seeded from the operator's district calendar
 (`51_CourseYearBuilder.js`); edit it for another calendar.
 

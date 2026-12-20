@@ -67,7 +67,7 @@ function ldPasteAction(act) {
       a.href = URL.createObjectURL(new Blob([res.text], { type: "text/markdown" }));
       a.download = res.name;
       document.body.appendChild(a); a.click(); a.remove();
-      _ldPasteMsg(true, "Downloaded " + res.name + ". Add it to your designer's files.");
+      _ldPasteMsg(true, "Downloaded " + res.name + ". Add it to your Claude Project's files, or attach it in your Gemini chat.");
     }).withFailureHandler(function(e) { _ldPasteMsg(false, e && e.message ? e.message : "Not read."); })
       .getDesignerCompetencies(course);
   }
