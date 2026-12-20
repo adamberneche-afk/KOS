@@ -542,15 +542,9 @@ function flowInputHarvestHasWork_(ctx) {
   return rows.some(function (r) { return /^(EVALUATED|RELEASED)$/.test(String(r[FI.READY_STATUS - a]).trim()) && !_fiIsProbeRow_(new Array(a).concat(r)); });
 }
 
-// Hop 1: Ledger, matched on ConfigID + FileID together — same fix
-// archive/2026-27-Q2/cas-ccps/archived/studio-steps/ReadInstructorConfigStep.gs's own header
-// documents (a ConfigID-only match returns the FIRST student sharing
-// that rubric, not necessarily the right one, whenever more than one
-// student's evaluation is in flight for the same assignment — the
-// normal case, not an edge case). Distinct name from 04_Form2_TurnInGate.js's
-// own findLedgerRow_() (same project, different signature — that one
-// requires googleId as a match key, which this caller doesn't have yet;
-// it's exactly the value being looked up here).
+// Hop 1: Ledger, matched on ConfigID + FileID together: a ConfigID alone finds
+// the first student on that rubric, and several are usually in flight at once.
+// Not 04's findLedgerRow_(), which needs the googleId this looks up.
 function _fiFindLedgerRow_(cfg, configId, studentFileId) {
   const ss = SpreadsheetApp.openById(cfg.ledgerSsId);
   const sheet = ss.getSheetByName(cfg.tabs.ledger);
@@ -1055,13 +1049,11 @@ function _fiCheckPlausibility_(geminiFullOutput, fiRow) {
 // already-deployed backPropagateCompletions() (03_QueueBridge.js) closes
 // the rest of the loop on its own next cycle.
 //
-// EVALUATED -> HARVESTED (or ERROR_EMPTY_OUTPUT / ERROR_SUSPECT_FABRICATION /
-// ERROR_MALFORMED_OUTPUT / ERROR_HARVEST_FAILED). ERROR_SUSPECT_FABRICATION is
-// _fiCheckPlausibility_'s gate, checked before any write to the student's doc
-// — same "touch nothing on a suspect row" rule as the other error paths.
-// Then (2026-11-15) a copy of a later row's answer (_fiDuplicateWrites_) and
-// a result whose machine lines don't hold together (_fiCheckResultShape_)
-// are set aside undelivered: re-armed once, then ERROR_MALFORMED_OUTPUT.
+// EVALUATED -> HARVESTED, or ERROR_EMPTY_OUTPUT, ERROR_SUSPECT_FABRICATION
+// (_fiCheckPlausibility_, before any write to the doc), ERROR_MALFORMED_OUTPUT
+// (a copy of a later row's answer, or machine lines that don't hold together:
+// re-armed once first) or ERROR_HARVEST_FAILED. Returns { found, readMs,
+// outcome: done | lock | failed } for the Ledger cycle's timing (64).
 // ---------------------------------------------------------------------------
 function harvestFlowInputResults() {
   const lock = LockService.getDocumentLock();
@@ -1069,8 +1061,9 @@ function harvestFlowInputResults() {
     lock.waitLock(15000);
   } catch (e) {
     Logger.log("[FlowInputBuilder] Harvest — parallel run congestion — standing down.");
-    return;
+    return { found: 0, readMs: 0, outcome: "lock" };
   }
+  let found = 0, readMs = 0, outcome = "done";
 
   try {
     const cfg = getConfig_();
@@ -1089,7 +1082,9 @@ function harvestFlowInputResults() {
       ledgerSs.insertSheet(evidenceTabName);
     }
 
+    const tRead = Date.now();
     const fiData = fiSheet.getDataRange().getValues();
+    readMs = Date.now() - tRead;
     let harvested = 0;
     let evalLog = null; // EvaluationLog rows, read once if a re-armed row needs them
     let answered = false; // Studio answered a real row: clears 03's not-answering alert
@@ -1110,7 +1105,7 @@ function harvestFlowInputResults() {
       const ready = String(fiData[i][FI.READY_STATUS]).trim(); // RELEASED: a held result the teacher let go (39g)
       if (ready !== "EVALUATED" && ready !== "RELEASED") continue;
       if (_fiIsProbeRow_(fiData[i])) continue; // 39b and 39e read them
-
+      found++;
       const rowNum = i + 1;
       const geminiFullOutput = String(fiData[i][FI.GEMINI_FULL_OUTPUT] || "");
       const studentFileId = String(fiData[i][FI.STUDENT_FILE_ID]).trim();
@@ -1310,10 +1305,12 @@ function harvestFlowInputResults() {
     }
     if (answered) flow2NoteAnswered_();
   } catch (err) {
+    outcome = "failed";
     Logger.log("[FlowInputBuilder] Critical harvest failure: " + err.message);
   } finally {
     lock.releaseLock();
   }
+  return { found: found, readMs: readMs, outcome: outcome };
 }
 
 // The Doc ID in a FlowInput row's StudentDocURL, or "" (Phase 4b: a form

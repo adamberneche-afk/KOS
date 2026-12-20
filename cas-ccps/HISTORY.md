@@ -4677,3 +4677,15 @@ there, on every pull request that changes the installer. An
 publishes the zip as that tag's GitHub release once that passes; the repo
 is public, so a teacher downloads it with no account. It does not show what
 a district laptop's own policies allow; the pilot install does.
+
+**2026-12-20: The harvest's work, counted before it is cut (37, 64).**
+The 12-07 timing had `harvestFlowInputResults` at 258 runs and 705 s in a
+day, its check finding work 240 of 241 times. Every path through the
+harvest moves a row it finds off EVALUATED or RELEASED, so the code can't
+say whether those were real rows each minute, runs that stood down for the
+lock, or runs that failed before finishing. The harvest now returns the
+rows it found, the time its tab read took and how it ended; the Ledger
+cycle counts them per day beside the job's run time, and the timing block
+in `showSetupStatus()` and `reportEvaluationHealth()` shows them. The cut
+is chosen from the first school day's numbers after the push, with the
+watchdog's, which #799 changed.

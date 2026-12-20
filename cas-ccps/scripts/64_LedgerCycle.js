@@ -309,6 +309,7 @@ function runLedgerCycle() {
       last[fn] = t0;
       try {
         const ret = job();
+        lcNoteFound_(timing, fn, ret, started);
         result.ran.push(fn);
         if (chained) result.chained.push(fn);
         lcNoteResult_(errs, fn, true, started);
@@ -716,6 +717,7 @@ function lcTimingEntry_(timing, key, now) {
     t.day = day; t.runs = 0; t.total = 0; t.max = 0; t.deferred = 0;
     if (key === LC_TIMING_CYCLE) { t.deferredCycles = 0; t.busy = 0; }
     if (LC_GATES[key]) { t.checks = 0; t.checkTotal = 0; t.idle = 0; }
+    LC_FOUND_KEYS.forEach(function (k) { if (k in t) t[k] = 0; });
   }
   timing[key] = t;
   return t;
@@ -746,6 +748,31 @@ function lcNoteGate_(timing, fn, ms, idle, now) {
   t.checks = (Number(t.checks) || 0) + 1;
   t.checkTotal = (Number(t.checkTotal) || 0) + ms;
   if (idle) t.idle = (Number(t.idle) || 0) + 1;
+}
+
+// What a run of a job found, when it says (37's harvest: { found, readMs,
+// outcome }): today's rows found, the runs that found any, the runs that
+// stood down for the lock or failed before finishing, and its read's time.
+// So a check that finds work every minute can be told from a job that fails.
+const LC_FOUND_KEYS = ["found", "foundRuns", "lock", "failed"];
+function lcNoteFound_(timing, fn, ret, now) {
+  if (!ret || typeof ret !== "object" || !("found" in ret)) return;
+  const t = lcTimingEntry_(timing, fn, now);
+  LC_FOUND_KEYS.forEach(function (k) { t[k] = Number(t[k]) || 0; });
+  t.found += Number(ret.found) || 0;
+  if (Number(ret.found) > 0) t.foundRuns++;
+  if (ret.outcome === "lock" || ret.outcome === "failed") t[ret.outcome]++;
+  const ms = Math.max(0, Math.round(Number(ret.readMs) || 0));
+  if (ret.outcome !== "lock") t.readAvg = Number(t.readAvg) > 0 ? Math.round(t.readAvg + LC_TIMING_WEIGHT * (ms - t.readAvg)) : ms;
+}
+
+// The line's part for lcNoteFound_'s counts: "" when the job never said.
+function lcFoundLine_(t) {
+  if (!("found" in t)) return "";
+  return "; found " + t.found + " row(s) in " + t.foundRuns + " run(s)" +
+    (t.failed ? ", failed before finishing " + t.failed + " time(s)" : "") +
+    (t.lock ? ", stood down for the lock " + t.lock + " time(s)" : "") +
+    ("readAvg" in t ? ", reading its tab usually " + lcSeconds_(t.readAvg) : "");
 }
 
 // The cycle's own time and its parts, usually: "" before the first timed cycle.
@@ -812,7 +839,7 @@ function lcTimingReport_(props, now) {
     if (!t || !t.runs && !t.last) { jobs[j.fn] = "no run timed yet" + checks; return; }
     jobs[j.fn] = "last " + lcSeconds_(t.last) + ", usually " + lcSeconds_(t.avg) +
       (today ? "; today " + t.runs + " run(s), " + lcSeconds_(t.total) + " in all, slowest " + lcSeconds_(t.max) +
-        (t.deferred ? ", put off " + t.deferred + " time(s) by the budget" : "") : "; no run today") + checks;
+        (t.deferred ? ", put off " + t.deferred + " time(s) by the budget" : "") + lcFoundLine_(t) : "; no run today") + checks;
   });
   const c = timing[LC_TIMING_CYCLE];
   let cycle;

@@ -583,6 +583,26 @@ test('harvestFlowInputResults: only EVALUATED rows are touched — READY and HAR
   assert.equal(fiSheet.getRange(3, exported.FI.READY_STATUS + 1).getValue(), 'HARVESTED');
 });
 
+test('harvestFlowInputResults: returns the rows it found, its tab-read time and how it ended, for the Ledger cycle\'s timing', () => {
+  const { exported, sandbox } = load();
+  const ledgerSs = setUpCentralLedger(sandbox);
+  setUpConfig(sandbox, ledgerSs);
+  const fiSheet = ledgerSs.insertSheet('FlowInput');
+  fiSheet.appendRow(exported.FI_HEADERS);
+  fiSheet.appendRow(flowInputRow(exported, { geminiFullOutput: '', studentFileId: 'file-a' }));
+  fiSheet.appendRow(flowInputRow(exported, { geminiFullOutput: '', studentFileId: 'file-b' }));
+  fiSheet.appendRow(flowInputRow(exported, { readyStatus: 'READY', studentFileId: 'file-c' }));
+  fiSheet.appendRow(flowInputRow(exported, { stagingRowRef: 'PROBE', studentFileId: 'file-probe' }));
+
+  const ret = exported.harvestFlowInputResults();
+  assert.equal(ret.found, 2, 'the two EVALUATED rows; the READY row and the probe are not counted');
+  assert.equal(ret.outcome, 'done');
+  assert.ok(ret.readMs >= 0);
+
+  sandbox.LockService.getDocumentLock = () => ({ waitLock() { throw new Error('timeout'); }, releaseLock() {} });
+  assert.deepEqual({ ...exported.harvestFlowInputResults() }, { found: 0, readMs: 0, outcome: 'lock' });
+});
+
 // ── PromptText: the @trigger.PromptText chip ─────────────────────────────────
 
 test('buildFlowInputRows: writes the Flow 2 prompt pre-substituted, leaving only {{STUDENT_TEXT}}', () => {
