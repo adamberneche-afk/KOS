@@ -76,7 +76,7 @@ test("the stage line's names are 13's STAGE_ORDER", () => {
 
 test('the UX reference names the turn-in code in the student summary and the pipeline', () => {
   const ux = text(UX);
-  assert.match(ux, /takes a turn-in code for every lesson in both courses/);
+  assert.match(ux, /takes a turn-in code for every lesson \(setup turns codes on for every course/);
   assert.match(ux, /Flow 6/);
   assert.match(ux, /never that the work is good/);
 });

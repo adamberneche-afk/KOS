@@ -288,7 +288,9 @@ misses through this step. Every step is safe to repeat: after a fix, or a
 run that stopped, run it again. It runs, in order:
 
 1. the teacher's address and name, and the overnight email (step 4.3);
-2. the course data and `M2_ENABLED` (step 6.3);
+2. the course data and `M2_ENABLED` (step 6.3), and turn-in codes for every
+   course (`TURN_IN_CODE_COURSES` = `all` on `_CONFIG`, unless it already
+   has a value: `off` or a list stays);
 3. the intake jobs (`installIntakeTriggers()`), the feedback and warm-up
    jobs (`installFlowInputTriggers()`, `installWarmUpFlowTriggers()`,
    `installQueueWatchdogTrigger()`, `installRegistrationTrigger()`), then
@@ -372,7 +374,8 @@ canary, binding and liveness checks.
    - **The prompt box holds only the two variables** (PromptText and the
      extracted student text), no notes: anything there reaches the model on
      every run.
-5. Flow 6 (the turn-in check) only if turn-in codes will be on:
+5. Flow 6 (the turn-in check): Finish Setup turned turn-in codes on, so
+   build it unless you set them `off`:
    `cas-ccps/docs/TURN_IN_CHECK_FLOW.md`, `installTurnInCheckFlow()`.
    Flow 1 (rubric extraction) is optional: assignments now come from the
    repo (`seedAssignments()`), not from rubric uploads.

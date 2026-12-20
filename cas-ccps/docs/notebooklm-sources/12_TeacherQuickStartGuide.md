@@ -35,7 +35,7 @@ Need to change what a lesson says, or add one? Use **Edit** or **+ New lesson** 
 1. **Write in their document**: Under the grey “── YOUR RESPONSE BEGINS HERE ──” line. The page header has a “Your dashboard” link.
 2. **Press Submit for Feedback on the Student Dashboard**: At least 25 words. The check takes a few minutes.
 3. **Read the feedback comment**: Feedback is a comment on the document (Comments, top right), not text in it. You choose this per course in ⚙ Settings.
-4. **Turn in on Canvas**: They paste the document's link: Start Assignment → Website URL. Passing a check first is a good idea, not a rule. You grade in Canvas.
+4. **Turn in on Canvas**: They answer one question about their feedback on the dashboard and paste the turn-in code it gives into the Canvas assignment. You grade in Canvas. Setup turns codes on for every course; if they are off, the 🎟 Turn-in codes panel says so, and students paste their document's link instead.
 
 > 📄 Hand students the **Student Quick Start** (STUDENT_QUICK_START.html). It uses the same words as their dashboard.
 
