@@ -129,7 +129,7 @@ tab, where they can adapt it.
    lesson rebuilt from the tab equals 79b), so a course started in the
    Ledger gets its cartridges too.
 5. **The designer kit,** both targets, and the lessons panel's paste-in.
-   **The Claude half (this PR):** `cas-ccps/lesson-designer/`, its
+   **The Claude half (#811):** `cas-ccps/lesson-designer/`, its
    instructions generated from `core/DESIGNER.md` with the block format (65d)
    and the checker's rules (55d) filled from the code; the lesson editor's
    "Paste from your designer" fills the form from a block and downloads the
