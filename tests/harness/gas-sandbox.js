@@ -1753,9 +1753,11 @@ function loadGasFiles(absPaths, exposeNames, extraGlobals = {}) {
       },
       newBlob(bytes, contentType, name) {
         if (typeof bytes === 'string') return makeFakeBlob(bytes, contentType, name);
+        // setContentType: Blob.setContentType(type), first needed by cas-ccps 51c (an export unzipped as a zip).
         const buf = Buffer.from(Array.from(bytes, b => (b < 0 ? b + 256 : b)));
         return { getDataAsString: () => buf.toString('utf8'), getBytes: () => Array.from(buf, b => (b > 127 ? b - 256 : b)),
-          getContentType: () => contentType || null, getName: () => name || null };
+          getContentType: () => contentType || null, getName: () => name || null,
+          setContentType(t) { contentType = t; return this; } };
       },
       // Real Apps Script API — Utilities.unzip(blob): one blob per file in
       // the archive. First needed by cas-ccps 74_TurnInCanvasCheck.js (the

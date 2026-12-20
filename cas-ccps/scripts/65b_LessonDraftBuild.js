@@ -142,14 +142,14 @@ function _ldbNewRecord_(d) {
   const f = d.fields;
   const course = String(d.course);
   const sibling = lessonOrder_(course).map(lessonGet_).filter(Boolean)[0] || {};
-  const row = COURSE_TABLE.filter(function (c) { return c.code === course; })[0];
+  const row = courseInfo_(course);
   const courseName = sibling.courseName || course + (row ? " " + row.title : "");
   const title = String(f.title).trim();
   const task = String(f.promptText).trim();
   return {
     key: d.lessonKey, code: course, lessonId: d.lessonKey.slice(course.length + 1).toUpperCase(),
-    unitName: title, subject: sibling.subject || "CTE", courseName: courseName, tier: "Tier 1 Core",
-    persona: sibling.persona || "A " + courseName + " teacher: specific, encouraging, and strict about evidence.",
+    unitName: title, subject: sibling.subject || (row && row.subject) || "CTE", courseName: courseName, tier: "Tier 1 Core",
+    persona: sibling.persona || (row && row.persona) || "A " + courseName + " teacher: specific, encouraging, and strict about evidence.",
     objective: f.objective, warmupAnchor: f.warmupAnchor, vocabulary: f.vocabulary,
     competencyIds: (f.competencyIds || []).slice(), approved: true, source: LESSONS_TAB + " tab",
     promptText: /^(Assignment|Project|Discussion|Activity)\s*:/i.test(task) ? task : "Assignment: " + title + "\n\n" + task,

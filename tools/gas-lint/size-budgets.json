@@ -31,19 +31,19 @@
       "why": "The Student Dashboard's whole page (audit 4.5). Split by tab when next reworked."
     },
     "cas-ccps/scripts/15b_StudioFlowPrompts_Flow2_Revised.js#literal": {
-      "lines": 194,
+      "lines": 182,
       "why": "FLOW_2_SYSTEM_PROMPT: a prompt's length is its content, and 15b is its one source (structure audit 3.12)."
     },
     "cas-ccps/scripts/16_UnifiedManualSetup.js": {
-      "lines": 1693,
+      "lines": 1689,
       "why": "Over budget when the budget began (2026-11-21). It may not grow; split it when it is next reworked."
     },
     "cas-ccps/scripts/37_FlowInputBuilder.js": {
-      "lines": 2244,
+      "lines": 2243,
       "why": "Over budget when the budget began (2026-11-21). It may not grow; split it when it is next reworked."
     },
     "cas-ccps/scripts/41_WarmUpFlowBridge.js": {
-      "lines": 2469,
+      "lines": 2468,
       "why": "Over budget when the budget began (2026-11-21). It may not grow; split it when it is next reworked."
     },
     "cas-ccps/scripts/60_FamilyMailSentinel.js": {

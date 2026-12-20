@@ -394,13 +394,13 @@ const FLOW_PROMPT_HEADERS = [
 // and GAS's file concatenation order across a project is not something worth
 // depending on.
 // A warm-up prompt's {course_title}: the student's course, by the word in its
-// course name (schoolCourseOf_, 00), from the course table (COURSE_TABLE).
+// course name (schoolCourseOf_, 00), from its settings (courseInfo_, 55e).
 // A course name that resolves to none keeps the wording the prompts had
 // before the placeholder.
 const FLOW_COURSE_TITLE_FALLBACK = "Sports, Entertainment, and Event Management/Marketing";
 function flowCourseTitle_(courseName) {
   const code = courseName ? schoolCourseOf_(courseName) : "";
-  const row = COURSE_TABLE.filter(function (c) { return c.code === code; })[0];
+  const row = code ? courseInfo_(code) : null;
   return row ? row.docTitle : FLOW_COURSE_TITLE_FALLBACK;
 }
 

@@ -22,7 +22,7 @@ const S = (f) => path.join(ROOT, 'cas-ccps', 'scripts', f);
 const FILES = ['00_SharedConfig.js', '00c_CentralLedgerShared.js', '00d_TeacherDashboardShared.js', '00e_StudentDashboardShared.js', '22_LessonContextHandler.js', '22b_CompetencyRegistryImporter.js',
   '23_StudentProfileManager.js', '00g_HeaderMap.js', '24_WarmUpBridge.js', '26_CompetencyAlignmentLog.js',
   '27_LessonFrameGenerator.js', '31_PacingGuideManager.js', '32_CompetencyRubricImporter.js',
-  '51_CourseYearBuilder.js', '55b_LessonAssignmentData.js', '55c_Lessons.js', '55_LessonSchedule.js'].map(S);
+  '51_CourseYearBuilder.js', '55e_Courses.js', '55b_LessonAssignmentData.js', '55c_Lessons.js', '55_LessonSchedule.js'].map(S);
 const EXPOSE = ['checkCourseData', 'previewUpcomingLessons', 'buildUpcomingLessonPlan_', 'onLessonContextSubmit_',
   'resolveUnitForCourseDate_', 'getWarmUpAnchor_', '_loadPacingGuide_', '_clearPacingGuideCache_', 'installLessonPlanTrigger',
   'removeLessonPlanTrigger', 'CYB_NO_SCHOOL_2026_27', 'COURSE_DATA_EXPECTED', 'PG_HEADERS',
