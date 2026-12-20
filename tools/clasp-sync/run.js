@@ -485,7 +485,8 @@ function usage() {
     '                        The Manual and the dashboards are made new; the files',
     '                        the setup wizard made are given by their links',
     `  --notebooks           write the notebooks named in <registry>\\${NOTEBOOKS_FILE}`,
-    '                        into their Google Docs; pushes nothing. A full push',
+    '                        (started with all three if missing) into their',
+    '                        Google Docs; pushes nothing. A full push',
     '                        (no --only or --head-only) does this after it succeeds',
     '',
     'Projects: ' + MANIFEST.map((p) => p.name).join(', '),
@@ -1067,12 +1068,20 @@ function run(argv) {
 
 const NOTEBOOKS_FILE = 'notebooks.txt';
 const NOTEBOOK_PUBLISH_REL = path.join('tools', 'notebook-publish', 'publish.js');
+const NOTEBOOKS_TEMPLATE = '# The notebooks run.js writes into Google Docs after a full push\n# (tools/notebook-publish/README.md). Delete a line to drop one.\nguides\ncontext\ncode\n';
 
 function writeNotebooks(repoRoot, registry, alone) {
   const script = path.join(repoRoot, NOTEBOOK_PUBLISH_REL);
   if (!fs.existsSync(script)) {
     warn(`Notebooks: not written: this checkout has no ${NOTEBOOK_PUBLISH_REL}.`);
     return alone ? 1 : 0;
+  }
+  // --notebooks is the opt-in: with no notebooks.txt yet, it starts one
+  // naming all three. A push never makes the file.
+  const selection = path.join(registry, NOTEBOOKS_FILE);
+  if (alone && !fs.existsSync(selection)) {
+    writeUtf8NoBom(selection, NOTEBOOKS_TEMPLATE);
+    out(`Notebooks: started ${selection} with guides, context and code; every full push now keeps them current. Delete a line to drop that notebook.`);
   }
   const r = cp.spawnSync(process.execPath, [script, '--registry', registry, '--repo-root', repoRoot], { stdio: 'inherit' });
   if (r.status !== 0 && !alone) warn('Notebooks: not all written (above). The push itself is unaffected; the next push or run.js --notebooks tries again.');

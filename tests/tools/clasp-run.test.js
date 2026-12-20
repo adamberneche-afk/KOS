@@ -792,6 +792,23 @@ test('notebooks: --only and --head-only push without writing them, and say so; n
   assert.doesNotMatch(r.out, /Notebooks/);
 });
 
+test('--notebooks with no notebooks.txt starts one naming all three, then writes them; an existing one is left as it is', () => {
+  const w = notebookWorld(false);
+  const file = path.join(w.registry, 'notebooks.txt');
+  const r = w.run(['--notebooks'], w.nbEnv());
+  assert.equal(r.status, 0, r.out);
+  assert.match(r.out, /Notebooks: started .*notebooks\.txt with guides, context and code/);
+  assert.deepEqual(require('../../tools/notebook-publish/publish.js').readSelection(w.registry), ['guides', 'context', 'code']);
+  assert.equal(w.nbRuns().length, 1, 'and writes them');
+  fs.writeFileSync(file, 'guides\n');
+  const again = w.run(['--notebooks'], w.nbEnv());
+  assert.doesNotMatch(again.out, /Notebooks: started/);
+  assert.equal(fs.readFileSync(file, 'utf8'), 'guides\n');
+  const pushOnly = notebookWorld(false);
+  pushOnly.run([], pushOnly.nbEnv());
+  assert.equal(fs.existsSync(path.join(pushOnly.registry, 'notebooks.txt')), false, 'a push never makes the file');
+});
+
 test('--notebooks writes them and pushes nothing; it refuses pushing flags; --verify reports their last run', () => {
   const w = notebookWorld();
   const r = w.run(['--notebooks'], w.nbEnv());
