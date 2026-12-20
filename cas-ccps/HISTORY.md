@@ -4525,3 +4525,16 @@ Gemini skill has no per-teacher files, so the teacher attaches it to the
 chat. The builder writes the zip itself (deterministic, so `--check` holds
 it to the core), and the operator uploads that file rather than editing the
 skill inside Gemini.
+
+## The teacher guide: Build your course in CAS (2026-12-20)
+
+Phase 7 of the course-library plan. `docs/BUILD_YOUR_COURSE.md` takes a
+teacher with an installed CAS from a course's CTE export to lessons their
+students get, with no repo step: start the course (51c), build drafts in
+the Ledger (65b), read the LessonMap (55f), set up the designer (Claude
+Project or Gemini skill), start a lesson from the competencies, from
+material they have or from their Canvas course (65d, 65e), check and accept
+it, schedule it (56b), and roll it out with the weekly Canvas cartridge
+(79). It names what the guide can't do yet, sharing first, rather than
+leaving a teacher to find it. The competencies download's message names
+both designers, since a Gemini skill has no files of its own.
