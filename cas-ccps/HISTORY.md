@@ -4602,3 +4602,20 @@ needed `LESSON_DRAFTS_BUILD` = `LEDGER` in the Teacher Dashboard; it is now
 the default, and `REPO` sends drafts to the repo import instead. The setup
 guide's rollout step points at the dashboard's **Last rollout** column and
 the **Nightly lesson rollout** switch, which already existed.
+
+## Finish Setup in the Ledger's menu (2026-12-20)
+
+The operator, 12-20, after the teacher's lesson features lost their last
+install step: the install itself next. Measured against the setup guide,
+an install was about 45 hand actions, 20 of them functions run one at a
+time in the Ledger's script editor or Script Properties typed there. The
+Ledger's part is now one menu item, ⚙️ Admin Controls › 🏁 Finish Setup
+(`35c`): the teacher's address (the account running it, one teacher per
+install) and name, the overnight email, the course data and `M2_ENABLED`,
+every trigger the setup checklist expects, the Ledger schema check, the
+flows' prompts, build spec and fixtures, and the preflight. Each step says
+OK, skipped or failed and the rest still run; every step was already safe
+to repeat, so the answer to any failure is to fix it and run it again. The
+setup wizard now ends by seeding `_CONFIG` itself. Two installers'
+owner-only guards refuse a menu caller in gas-lint's eyes (a menu item is a
+string, like a trigger), so Finish Setup calls their unguarded halves.

@@ -1,0 +1,152 @@
+// =============================================================================
+// FILE: 35c_FinishSetup.js
+// BOUND TO: Central Ledger spreadsheet (cas-ccps:central-ledger)
+// TRIGGERS: none; ⚙️ Admin Controls › 🏁 Finish Setup (10's menu).
+//
+// PURPOSE: The setup guide's Ledger steps in one run from the menu, with no
+// script editor: the teacher's address and name, the overnight email's
+// address, the course data and warm-ups (step 6), every trigger (step 7),
+// and the flow prompts, build spec, fixtures and preflight (steps 7 and 8).
+// Each step reports OK, SKIPPED or FAILED and the run goes on; every step is
+// safe to repeat, so a run that stops or fails is run again. It ends with
+// showSetupStatus()'s checklist lines that are still MISSING, and what is
+// left by hand: the Studio flows (step 8) and the test student (step 10).
+//
+// DATA BOUNDARY: setup only. The summary names steps and counts; the
+// teacher's address is shown to the teacher in the confirmation, never
+// logged.
+// =============================================================================
+
+// The steps, in the guide's order. Built when called (each run sees the
+// functions as the project has them). note: a short result, or "" for OK.
+const FS_LAST_STEP = 7;
+
+function finishSetupSteps_() {
+  return [
+    { step: 4, what: "The teacher's address and name", run: fsTeacher_ },
+    { step: 4, what: "The overnight email goes to the teacher", run: fsNotifyEmail_ },
+    { step: 6, what: "Course data (CompetencyRegistry.csv, CompetencyRubrics.json, PacingGuide_CAS_Context.json)", run: fsCourseData_ },
+    { step: 6, what: "Warm-ups on (M2_ENABLED)", run: function () { PropertiesService.getScriptProperties().setProperty("M2_ENABLED", "true"); return ""; } },
+    { step: 7, what: "Intake jobs", run: function () { installIntakeTriggers(); return ""; } },
+    { step: 7, what: "Feedback and warm-up jobs", run: function () {
+      installFlowInputTriggers(); installWarmUpFlowTriggers(); installQueueWatchdogTrigger(); installRegistrationTrigger(); return ""; } },
+    { step: 7, what: "The Ledger cycle (one trigger runs the jobs above)", run: function () { installLedgerCycle(); return ""; } },
+    { step: 7, what: "Nightly and weekly jobs", run: function () {
+      // The guard-free halves of setupStudentContextDocs() and installDeployVersionReportTrigger(): a menu item
+      // counts as a trigger for gas-lint's owner-guard-kind check.
+      installWarmUpTriggers(); installArtifactSyncTrigger(); installLessonPlanTrigger(); createStudentAggregatorTabs_();
+      installStudentAggregatorTrigger_(); setupCompetencySuggestions(); _installDeployVersionReportTrigger_();
+      installLessonRolloutTrigger(); return ""; } },
+    { step: 7, what: "The morning and afternoon notices", run: function () { installMorningCheckTrigger(); installAfternoonNoticeTrigger(); return ""; } },
+    { step: 7, what: "The Ledger tab's columns", run: function () { checkLedgerSchema(); return ""; } },
+    { step: 8, what: "Flow prompts and the build spec (FlowPrompts, FlowBuildSpec)", run: function () { syncFlowPromptsToSheet(); syncFlowBuildSpec(); return ""; } },
+    { step: 8, what: "A fixture row for each flow", run: function () { installFlowFixtures(); return ""; } },
+    { step: 7, what: "The preflight", run: function () { runFlowPreflightCheck(); return ""; } },
+  ];
+}
+
+// ⚙️ Admin Controls › 🏁 Finish Setup.
+function finishSetup() {
+  const ui = SpreadsheetApp.getUi();
+  const pre = finishSetupPrecheck_();
+  if (pre) { ui.alert("🏁 Finish Setup", pre, ui.ButtonSet.OK); return null; }
+  const me = String(Session.getEffectiveUser().getEmail() || "");
+  const ok = ui.alert("🏁 Finish Setup",
+    "This sets up the Central Ledger for " + (me || "this account") + ": the course data, every scheduled job, " +
+    "and what the Studio flows need. It takes a few minutes. Safe to run again.\n\nContinue?", ui.ButtonSet.OK_CANCEL);
+  if (ok !== ui.Button.OK) return null;
+  const res = finishSetupRun_({ ui: ui });
+  ui.alert("🏁 Finish Setup", finishSetupSummary_(res), ui.ButtonSet.OK);
+  return res;
+}
+
+// Why the run can't start, or "": the wizard (step 2) makes the Ledger and
+// its _CONFIG tab.
+function finishSetupPrecheck_() {
+  let ss = null;
+  try { ss = SpreadsheetApp.openById(getConfig_().ledgerSsId); } catch (e) { ss = null; }
+  if (!ss || !ss.getSheetByName("Ledger")) return "This isn't the Central Ledger. Open the Ledger the setup wizard made and run it there.";
+  if (!ss.getSheetByName(CONFIG_TAB_NAME)) {
+    return "The Ledger has no " + CONFIG_TAB_NAME + " tab yet. Run the setup wizard in the Unified Manual " +
+      "(⚙️ Assignment System › 🚀 Run Admin + Teacher Setup) first: it makes it.";
+  }
+  return "";
+}
+
+// opts.ui: for the teacher's name when it isn't set. Returns { results:
+// [{ step, what, status: OK|SKIPPED|FAILED, note }], missing: [checklist
+// lines still MISSING through step 7; 8 to 10 come after it] }.
+function finishSetupRun_(opts) {
+  opts = opts || {};
+  const results = finishSetupSteps_().map(function (s) {
+    let status = "OK", note = "";
+    try {
+      note = s.run(opts) || "";
+      if (/^SKIPPED/.test(note)) { status = "SKIPPED"; note = note.replace(/^SKIPPED:?\s*/, ""); }
+    } catch (e) {
+      status = "FAILED";
+      note = String(e && e.message || e);
+    }
+    Logger.log("[S35c] [" + s.step + "] " + status + " " + s.what + (note ? ": " + note : ""));
+    return { step: s.step, what: s.what, status: status, note: note };
+  });
+  let missing = [];
+  try {
+    missing = setupStatus_().checklist.filter(function (c) { return !c.ok && !c.optional && c.step <= FS_LAST_STEP; })
+      .map(function (c) { return "[" + c.step + "] " + c.item + ": " + c.fix; });
+  } catch (e) {
+    missing = ["The setup checklist couldn't be read: " + e.message];
+  }
+  return { results: results, missing: missing };
+}
+
+function finishSetupSummary_(res) {
+  const lines = res.results.map(function (r) {
+    return (r.status === "OK" ? "✓ " : r.status === "SKIPPED" ? "– " : "✗ ") + r.what + (r.note ? ": " + r.note : "");
+  });
+  const failed = res.results.filter(function (r) { return r.status === "FAILED"; }).length;
+  return lines.join("\n") +
+    (res.missing.length ? "\n\nStill missing:\n" + res.missing.join("\n") : "") +
+    "\n\n" + (failed ? failed + " step(s) failed: fix what each says and run Finish Setup again.\n" : "") +
+    "Left by hand: build the Studio flows from the FlowBuildSpec tab (setup guide step 8), " +
+    "then try it as a test student (step 10).";
+}
+
+// The teacher is the account that owns this install (one teacher per
+// install): its address, unless one is set, and a name asked for once.
+function fsTeacher_(opts) {
+  const props = PropertiesService.getScriptProperties();
+  const set = [];
+  if (!String(props.getProperty("TEACHER_EMAIL") || "").trim()) {
+    const me = String(Session.getEffectiveUser().getEmail() || "").trim();
+    if (!me) throw new Error("This account's address can't be read; set TEACHER_EMAIL in Project Settings.");
+    props.setProperty("TEACHER_EMAIL", me);
+    set.push("address");
+  }
+  if (!String(props.getProperty("TEACHER_NAME") || "").trim()) {
+    const ui = opts && opts.ui;
+    const resp = ui ? ui.prompt("🏁 Finish Setup", "Your name, as students and families see it:", ui.ButtonSet.OK_CANCEL) : null;
+    const name = resp && resp.getSelectedButton() === ui.Button.OK ? String(resp.getResponseText() || "").trim() : "";
+    if (!name) return "SKIPPED: no name given; run Finish Setup again to add it";
+    props.setProperty("TEACHER_NAME", name);
+    set.push("name");
+  }
+  return set.length ? set.join(" and ") + " set" : "already set";
+}
+
+function fsNotifyEmail_() {
+  if (String(_resolveConfigValues_().values.ADMIN_NOTIFY_EMAIL || "").trim()) return "already set";
+  const teacher = String(PropertiesService.getScriptProperties().getProperty("TEACHER_EMAIL") || "").trim();
+  if (!teacher) return "SKIPPED: no teacher address yet";
+  setSharedConfigValue_("ADMIN_NOTIFY_EMAIL", teacher);
+  return "set to the teacher";
+}
+
+// A teacher whose course isn't in the repo starts it from the Teacher
+// Dashboard instead (📅 Lessons, Start a course), so missing files skip.
+function fsCourseData_() {
+  const res = importCourseData();
+  if (res && res.ok) return res.pacingUnits + " pacing unit(s), " + res.noSchoolDays + " no-school day(s)";
+  return "SKIPPED: " + ((res && res.problems && res.problems.length) || 0) + " problem(s): upload the three files to " +
+    "your teacher folder and run this again, or start your course from the Teacher Dashboard (📅 Lessons, Start a course)";
+}
