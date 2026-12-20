@@ -911,19 +911,19 @@
       "due": "2027-01-08",
       "after": null,
       "kind": "decide",
-      "note": "PLAN_COURSE_LIBRARY_2026-12.md, C1: a shared Drive folder (leaning), a private GitHub repo, or this public repo with no gate. Needed before phase 6.",
-      "done": null
+      "note": "Decided 12-20: the library stays in this repo until the operator confirms that any teacher has the rights to the lessons they create (C2). Until then the repo holds the operator's own courses; teachers' lessons stay in their own Ledger.",
+      "done": "2026-12-20"
     },
     {
       "id": "curriculum-license",
-      "title": "C2: who may share lessons, and under what license",
+      "title": "C2: confirm that a teacher has the rights to the lessons they create",
       "project": "Repo",
       "file": null,
       "function": null,
-      "due": "2027-01-08",
+      "due": null,
       "after": null,
-      "kind": "decide",
-      "note": "PLAN_COURSE_LIBRARY_2026-12.md, C2: who owns lessons a teacher writes, the license shared lessons carry, and whether sharing stays in the district for the pilot (leaning). Needed before phase 6.",
+      "kind": "manual",
+      "note": "PLAN_COURSE_LIBRARY_2026-12.md, C2: the operator gets confirmation (from the district) that a teacher owns, or may share, the lessons they write; then the license shared lessons carry and where the library moves are decided. Until then no teacher's lesson is shared: phase 6 waits on it.",
       "done": null
     },
     {
