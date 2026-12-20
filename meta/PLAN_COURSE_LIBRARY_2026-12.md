@@ -129,6 +129,11 @@ tab, where they can adapt it.
    lesson rebuilt from the tab equals 79b), so a course started in the
    Ledger gets its cartridges too.
 5. **The designer kit,** both targets, and the lessons panel's paste-in.
+   **The Claude half (this PR):** `cas-ccps/lesson-designer/`, its
+   instructions generated from `core/DESIGNER.md` with the block format (65d)
+   and the checker's rules (55d) filled from the code; the lesson editor's
+   "Paste from your designer" fills the form from a block and downloads the
+   course's competencies for the designer (65d). The Gemini skills follow C3.
 6. **The library:** share, review, access and import, once C1 and C2 are
    decided.
 7. **The teacher guide,** "Build your course in CAS": setup (the existing

@@ -205,7 +205,7 @@
   "cas-ccps:teacher-dashboard": {
     "_bound_to": "Standalone web app",
     "manifest": "cas-ccps/clasp/manifests/teacher-dashboard.appsscript.json",
-    "html": ["cas-ccps/scripts/07_TeacherDashboardPage.html", "cas-ccps/scripts/07_MyContextPage.html", "cas-ccps/scripts/07b_WaitStripPanel.html", "cas-ccps/scripts/07c_DashboardPackScript.html", "cas-ccps/scripts/80c_WarmUpPointsPanel.html", "cas-ccps/scripts/81_FragileConceptsCard.html", "cas-ccps/scripts/82_DoneForYouLine.html", "cas-ccps/scripts/36c_LastWeekReportCard.html", "cas-ccps/scripts/83b_FamilyContactPanel.html", "cas-ccps/scripts/90b_FeedbackHistoryPanel.html", "cas-ccps/scripts/91e_TalkListPanel.html", "cas-ccps/scripts/85b_HomeLanguagePanel.html", "cas-ccps/scripts/84b_ClassMapPanel.html", "cas-ccps/scripts/56b_LessonPacingControls.html", "cas-ccps/scripts/39j_HeldFeedbackPanel.html", "cas-ccps/scripts/74b_CanvasCheckPanel.html"],
+    "html": ["cas-ccps/scripts/07_TeacherDashboardPage.html", "cas-ccps/scripts/07_MyContextPage.html", "cas-ccps/scripts/07b_WaitStripPanel.html", "cas-ccps/scripts/07c_DashboardPackScript.html", "cas-ccps/scripts/80c_WarmUpPointsPanel.html", "cas-ccps/scripts/81_FragileConceptsCard.html", "cas-ccps/scripts/82_DoneForYouLine.html", "cas-ccps/scripts/36c_LastWeekReportCard.html", "cas-ccps/scripts/83b_FamilyContactPanel.html", "cas-ccps/scripts/90b_FeedbackHistoryPanel.html", "cas-ccps/scripts/91e_TalkListPanel.html", "cas-ccps/scripts/85b_HomeLanguagePanel.html", "cas-ccps/scripts/84b_ClassMapPanel.html", "cas-ccps/scripts/56b_LessonPacingControls.html", "cas-ccps/scripts/39j_HeldFeedbackPanel.html", "cas-ccps/scripts/74b_CanvasCheckPanel.html", "cas-ccps/scripts/65d_LessonPasteScript.html"],
     "files": [
       "cas-ccps/scripts/00_SharedConfig.js",
       "cas-ccps/scripts/00f_SystemTextScreen.js",
@@ -233,6 +233,7 @@
       "cas-ccps/scripts/55d_LessonRules.js",
       "cas-ccps/scripts/65_LessonDrafts.js",
       "cas-ccps/scripts/65b_LessonDraftBuild.js",
+      "cas-ccps/scripts/65d_LessonDesigner.js",
       "cas-ccps/scripts/55e_Courses.js",
       "cas-ccps/scripts/66_LessonDoc.js",
       "cas-ccps/scripts/00j_CasEmblemData.js",

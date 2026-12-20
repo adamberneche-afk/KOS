@@ -26,11 +26,12 @@ function getDashboardDataPacked(termFilter) {
   return { packed: packed };
 }
 
-// The reader's code without its <script> tags, for the page's main script
-// (07's buildDashboardHtml_), where loadData calls it.
-function dashPackClientJs_() {
-  const html = renderPageTemplate_("07c_DashboardPackScript", {}).trim();
+// A page script file's code without its <script> tags, for the page's main
+// script (07's buildDashboardHtml_): the roster's reader, where loadData calls
+// it, and the lesson editor's paste (65d).
+function pageScriptJs_(file) {
+  const html = renderPageTemplate_(file, {}).trim();
   const open = "<script>", close = "</script>";
-  if (!html.startsWith(open) || !html.endsWith(close)) throw new Error("07c_DashboardPackScript must be one <script> block");
+  if (!html.startsWith(open) || !html.endsWith(close)) throw new Error(file + " must be one <script> block");
   return "\n" + html.slice(open.length, html.length - close.length) + "\n";
 }
