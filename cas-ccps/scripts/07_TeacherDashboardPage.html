@@ -2003,7 +2003,7 @@ function _ldAction(el) {
   if (act === "edit") return openLessonEditor(el.getAttribute("data-key"));
   if (act === "doc") return _lsMakeDoc(el.getAttribute("data-key"));
   if (act === "agenda") return _lsMakeAgenda(el.getAttribute("data-course"));
-  if (act === "hold") return _lsToggleHold(el.getAttribute("data-key")); if (act === "paste" || act === "competencies") return ldPasteAction(act); // 65d
+  if (act === "hold") return _lsToggleHold(el.getAttribute("data-key")); if (/^(paste|competencies|canvas-preview|canvas-make)$/.test(act)) return ldPasteAction(act); // 65d, 65e
   if (act === "new") {
     document.getElementById("lesson-schedule-modal-body").innerHTML =
       '<p style="font-size:13px;color:var(--text-secondary)">Opening a new lesson…</p>';

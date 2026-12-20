@@ -1,7 +1,8 @@
 <script>
 // The lesson editor's "Paste from your designer" (65d): the block the lesson
 // designer wrote fills the form; the teacher checks it and saves the draft as
-// usual. Also the course's competencies as a file to give the designer. Runs
+// usual. Also the course's competencies as a file to give the designer, and,
+// in a new lesson, drafts from the teacher's Canvas course export (65e). Runs
 // in the page's main script (07c's pageScriptJs_), beside 07's lesson editor
 // (_ld, _ldReadForm, _ldRender).
 function ldPasteHtml(data) {
@@ -10,7 +11,43 @@ function ldPasteHtml(data) {
     '(from === CAS LESSON === to === END CAS LESSON ===). It fills the form below; nothing is saved until you save the draft.</p>' +
     '<textarea id="ld-paste" rows="6" style="width:100%;font-family:inherit;font-size:13px" aria-label="The lesson block"></textarea>' +
     '<button data-ld="paste">Fill the form</button> <button data-ld="competencies">Download ' + esc(data.lesson.course) +
-    '\u2019s competencies for your designer</button> <span id="ld-paste-msg" role="status"></span></details>';
+    '\u2019s competencies for your designer</button> <span id="ld-paste-msg" role="status"></span>' +
+    (data.isNew ? _ldCanvasHtml(data.lesson.course) : '') + '</details>';
+}
+
+// A new lesson's other start: the teacher's Canvas course export, one draft per assignment.
+function _ldCanvasHtml(course) {
+  return '<p style="font-size:12px;color:var(--text-secondary);margin:10px 0 4px">Or start from your Canvas course: in Canvas, ' +
+    'Settings, Export Course Content, Course, Select specific content, the assignments. Choose the .imscc file here for one ' +
+    esc(course) + ' draft per assignment, with its title and task; the designer fills the rest.</p>' +
+    '<input type="file" id="ld-canvas-file" accept=".imscc,.zip" aria-label="The Canvas course export"> ' +
+    '<button data-ld="canvas-preview">Preview the drafts</button> <button data-ld="canvas-make">Make the drafts</button>' +
+    '<div id="ld-canvas-msg" role="status" style="font-size:12px;margin-top:4px"></div>';
+}
+
+function _ldCanvasAction(act, course) {
+  const msg = document.getElementById("ld-canvas-msg");
+  const say = function(ok, html) { if (msg) { msg.style.color = ok ? "" : "#b3261e"; msg.innerHTML = html; } };
+  const input = document.getElementById("ld-canvas-file");
+  const file = input && input.files && input.files[0];
+  if (!file) return say(false, "Choose the Canvas course export first.");
+  say(true, "Reading it…");
+  const reader = new FileReader();
+  reader.onload = function() {
+    const b64 = String(reader.result || "").replace(/^data:[^,]*,/, "");
+    google.script.run.withSuccessHandler(function(res) {
+      if (!res || !res.success) return say(false, esc((res && res.error) || "Not read."));
+      const list = function(items, f) { return items.length ? '<ul style="margin:2px 0 6px 18px;padding:0">' + items.map(f).join('') + '</ul>' : ''; };
+      say(true, (act === "canvas-make" ? '<strong>Made ' + res.made + ' draft(s).</strong> They are in the Lesson drafts list; open each to finish it, or give it to your designer.'
+        : '<strong>' + res.drafts.length + ' draft(s) would be made:</strong>') +
+        list(res.drafts, function(d) { return '<li>' + esc(d.title) + ' (' + esc(d.key) + ')</li>'; }) +
+        (res.skipped.length ? '<strong>Left out:</strong>' + list(res.skipped, function(x) { return '<li>' + esc(x.title) + ': ' + esc(x.why) + '</li>'; }) : ''));
+      if (act === "canvas-make" && res.made) loadLessonDrafts();
+    }).withFailureHandler(function(e) { say(false, esc(e && e.message ? e.message : "Not read.")); })
+      .canvasCourseDrafts({ course: course, name: file.name, base64: b64, apply: act === "canvas-make" });
+  };
+  reader.onerror = function() { say(false, "Couldn't read that file."); };
+  reader.readAsDataURL(file);
 }
 
 function _ldPasteMsg(ok, text) {
@@ -21,6 +58,7 @@ function _ldPasteMsg(ok, text) {
 function ldPasteAction(act) {
   if (!_ld) return;
   const course = _ld.data.lesson.course;
+  if (act === "canvas-preview" || act === "canvas-make") return _ldCanvasAction(act, course);
   if (act === "competencies") {
     _ldPasteMsg(true, "Getting them…");
     return google.script.run.withSuccessHandler(function(res) {

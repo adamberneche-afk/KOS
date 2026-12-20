@@ -33,7 +33,10 @@ teach: paste its doc, slide text or Canvas description (the Ledger's
 LessonMap tab lists Canvas assignments CAS doesn't have yet). The designer
 fills what the material supports and leaves each other part as a question,
 written `Label: ? question`; CAS leaves that field blank and shows the
-question beside the form. When the designer gives you the lesson
+question beside the form. Lessons that are all in Canvas can come in at
+once: in a new lesson's **Paste from your designer**, choose your Canvas
+course export (assignments only) to make one draft per assignment, each
+with its title and task; then finish each with the designer. When the designer gives you the lesson
 block, copy it, open the lesson in the Teacher Dashboard, paste it into
 **Paste from your designer**, choose **Fill the form**, check each field and
 the tiers, and save the draft. Submitting it works as for any draft.

@@ -4493,3 +4493,22 @@ with `?` (65d's DESIGNER_ASK, filled into the kit by the builder). Pasted
 into the lesson editor, such a field stays blank and its question is shown
 beside the form ("Left blank for you: …"); a block with only a title and
 questions still pastes, so a draft can be started and finished in CAS.
+
+## Drafts from a teacher's Canvas course (2026-12-20)
+
+The last of the lesson-map PRs (meta/PLAN_COURSE_LIBRARY_2026-12.md, 5b). A
+teacher whose lessons already live in Canvas exports the course's
+assignments (.imscc) and drops the file in a new lesson's "Paste from your
+designer" box. A preview lists the drafts and what is left out; making them
+writes one NEW LessonDrafts row per assignment, as a draft saved in the
+editor is, with the assignment's title and its description as the student
+task, the key the editor would give, and everything else blank for the
+designer, which starts from what the teacher has (65e). Both export forms
+are read: Canvas's own (assignment_settings.xml beside the description's
+page) and Common Cartridge's assignment.xml, in the manifest's order. Left
+out and said: a quiz or discussion, an assignment with no description, one
+the course's lessons or open drafts already pair with by title (52e), one
+holding an email address. CAS's own 8177 cartridge reads back as 31
+assignments, every one already a lesson. 51b (its page reader) and 52e (the
+title pairing) are now also in the Teacher Dashboard. The Canvas file is
+sent from the browser, capped at 20 MB like the turn-in check's ZIP.
