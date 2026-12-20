@@ -140,3 +140,18 @@ test('the kit explains both ways to start, and its question mark is the one CAS 
   assert.match(text, /## Work from what the teacher has/);
   assert.ok(text.includes('Vocabulary: ' + kit.slots().ASK_MARK + ' Which terms'), 'the example uses the mark');
 });
+
+test('the Gemini skill (C3): one skill from the same core, the RTP skills\' header, and its zip holding exactly it', () => {
+  const { readZip } = require('../../tools/lib/zip.js');
+  const skill = fs.readFileSync(kit.TARGETS.gemini, 'utf8');
+  assert.match(skill, /^---\nname: design-cas-lesson\ndescription: [^\n]+\n---\n\n<!-- GENERATED/, 'name and description first');
+  const claude = fs.readFileSync(kit.TARGETS.claude, 'utf8');
+  const body = (t) => t.slice(t.indexOf('# CAS lesson designer'));
+  const differ = body(skill).split('\n').filter((l, i) => l !== body(claude).split('\n')[i]);
+  assert.equal(differ.length, 1, 'the two differ only in where the competencies file is');
+  assert.match(differ[0], /attaches `CAS competencies <course>\.md` to the chat/);
+  const zip = readZip(fs.readFileSync(kit.TARGETS.geminiZip));
+  assert.deepEqual(Object.keys(zip), ['design-cas-lesson/SKILL.md'], 'the folder itself, zipped');
+  assert.equal(zip['design-cas-lesson/SKILL.md'].toString('utf8'), skill);
+  assert.doesNotMatch(skill, /@[a-z0-9-]+\.(net|com|org)/i, 'no address in the skill');
+});

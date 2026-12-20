@@ -4512,3 +4512,16 @@ holding an email address. CAS's own 8177 cartridge reads back as 31
 assignments, every one already a lesson. 51b (its page reader) and 52e (the
 title pairing) are now also in the Teacher Dashboard. The Canvas file is
 sent from the browser, capped at 20 MB like the turn-in check's ZIP.
+
+## The lesson designer as a Gemini skill (2026-12-20)
+
+Decision C3, the operator's: gems are being phased out, so the designer's
+Gemini form is a skill, and a skill is a zip of a folder holding SKILL.md.
+One skill, `design-cas-lesson`, built by `tools/lesson-designer/build.js`
+from the same core as the Claude Project's instructions, with the RTP
+skills' front matter (name, description). The two differ in one line: a
+Claude Project keeps the course's competencies file among its files, a
+Gemini skill has no per-teacher files, so the teacher attaches it to the
+chat. The builder writes the zip itself (deterministic, so `--check` holds
+it to the core), and the operator uploads that file rather than editing the
+skill inside Gemini.

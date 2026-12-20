@@ -545,6 +545,6 @@ const OPERATOR_QUEUE_ROWS = [
     "title": "C3: show Claude Code how a Gemini skill is packaged",
     "function": null,
     "due": "2027-01-15",
-    "done": null
+    "done": "2026-12-20"
   }
 ];
