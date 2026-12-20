@@ -146,7 +146,7 @@ tab, where they can adapt it.
      blank and the next step for the first blank; then each competency no
      lesson lists. It writes only its own tab. Not yet: the map as a file
      for the designer.
-   - **Start from what you have.** **Built (this PR):** the designer's
+   - **Start from what you have.** **Built (#814):** the designer's
      second way to start: it takes a teacher's existing lesson (a doc, slide
      text, a Canvas description), fills the block from it, and leaves each
      part the material doesn't support as `Label: ? question`; pasted, that
