@@ -122,7 +122,7 @@ tab, where they can adapt it.
    LIVE row is the course's settings for the warm-up prompts, a new lesson
    and the course-data check (55e). Not covered: a started course's pacing
    guide and warm-up plan, and the competencies rated outside lessons (DECA,
-   WBL), which stay with the course table. **4b (this PR):** a LIVE
+   WBL), which stay with the course table. **4b (#810):** a LIVE
    `Lessons` row goes in the weekly Canvas cartridge (79), its assignment
    written in the Ledger by the rules the repo builder runs
    (`79c_CanvasAssignment.js`; the builder's `--check` unchanged, and every
