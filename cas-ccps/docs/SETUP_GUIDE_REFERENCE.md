@@ -127,7 +127,8 @@ Internal state keys (cursors, last-run stamps) are listed too, since the code re
 
 In every project that includes `00_SharedConfig.js` (`central-ledger`, `family-sentinel`, `master-student-template`, `rubric-response-sheet`, `student-dashboard`, `teacher-dashboard`, `teacher-matrix-sheet`, `unified-manual`),
 these are resolved in order: the project's own Script Property, then (for the Ledger ID) the attached
-sheet, then the Central Ledger's `_CONFIG` tab for the keys in `SHARED_CONFIG_KEYS`. `showConfigSources()`,
+sheet, then (in a dashboard of a teacher's install) the values `run.js` built in (`INSTALL_VALUES`),
+then the Central Ledger's `_CONFIG` tab for the keys in `SHARED_CONFIG_KEYS`. `showConfigSources()`,
 run in a project, says where each value came from. `CENTRAL_LEDGER_SS_ID` is the one key without which
 `getConfig_()` throws; `ADMIN_SS_ID` defaults to it.
 

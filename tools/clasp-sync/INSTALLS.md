@@ -60,10 +60,19 @@ pushed.
   publishes the library. Until both exist the library is left out of the
   build, which is what the setup wizard's first push (step 2) needs. No
   install edits the tracked manifest.
+- **The dashboards' config.** Each dashboard's build gets
+  `zz_InstallValues.js`: `CENTRAL_LEDGER_SS_ID` and `ADMIN_SS_ID` from the
+  Ledger's ID that `--bind` recorded (its `parentId`), and `TEACHER_EMAIL`
+  from `install.json`. `getConfig_()` reads them after the project's own
+  Script Properties (setup guide step 4.4). Before the Ledger is bound the
+  run says so and builds none.
+- **The first deployment.** A dashboard with no `deployments.txt` gets one:
+  push, a version, `clasp deploy`, and its ID written to `deployments.txt`.
+  The run ends by printing the `/exec` URLs to set (setup guide step 5).
 
 A registry without `install.json` (the operator's, older than this) runs as
-before: every project, no account check (`run.js` says so), and the tracked
-library pin when its ID is that registry's own Central Ledger.
+before: every project, no account check (`run.js` says so), no install
+values or first deployments, and the tracked library pin when its ID is that registry's own Central Ledger.
 
 ## Still open for packaging
 
@@ -74,5 +83,6 @@ library pin when its ID is that registry's own Central Ledger.
 - The Canvas cartridges (gap 4) closed 2026-12-13: `build-canvas-cartridge.js
   --student-url <url> --out <folder>` builds an install's own.
 
-Tests: `tests/tools/clasp-run.test.js` (`--init`, the account check, the
-project list, the library pin).
+Tests: `tests/tools/clasp-run.test.js` (`--init`, `--bind`, the account
+check, the project list, the library pin, the dashboards' config and first
+deployment).

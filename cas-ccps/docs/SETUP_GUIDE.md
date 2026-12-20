@@ -178,12 +178,13 @@ Ledger's `_CONFIG` tab for the keys a row may supply (reference §3.0).
    set is kept. `TEACHER_EMAIL` must be exactly the address the
    ClassSchedule carries. `CURRENT_TERM` from **⚙️ Admin Controls → 📅 Set
    Current Term**.
-4. The two dashboards are bound to nothing, so each needs
-   `CENTRAL_LEDGER_SS_ID` and `ADMIN_SS_ID` (both the Ledger's ID) as Script
-   Properties. Both need `TEACHER_EMAIL` as a Script Property too: it is the
-   Teacher Dashboard's access gate, and the Student Dashboard's demo page
-   (`?demo=1`) opens only for it. Neither reads it from `_CONFIG`, on
-   purpose.
+4. The two dashboards are bound to nothing, so each needs the Ledger's ID
+   (`CENTRAL_LEDGER_SS_ID`, `ADMIN_SS_ID`) and `TEACHER_EMAIL`, the Teacher
+   Dashboard's access gate. Neither reads `TEACHER_EMAIL` from `_CONFIG`, on
+   purpose. In an install, `run.js` builds all three in (`INSTALL_VALUES`):
+   the Ledger's ID that `--bind` recorded (step 3) and the account in
+   `install.json`. A Script Property set by hand still wins;
+   `showConfigSources()` says which one is used.
    A lesson the teacher writes and accepts is built in this install with
    nothing to set ([`BUILD_YOUR_COURSE.md`](BUILD_YOUR_COURSE.md));
    `LESSON_DRAFTS_BUILD` = `REPO` in the Teacher Dashboard sends drafts to
@@ -207,18 +208,17 @@ came from. `showSetupStatus()`: the `[4]` lines are OK.
 
 ## Step 5 — Deploy the two web apps
 
-`run.js` promotes web apps but never creates a deployment, so the first one
-is by hand, once per dashboard:
-
-1. In the editor, **Deploy → New deployment → Web app**, with the
-   manifest's settings: execute as **me** (the deploying account), access
-   **anyone in the domain** (reference §2). Students need no access to the
-   Ledger: the Student Dashboard runs as you and shows a student only their
-   own rows.
-2. Put the deployment ID in the registry's `deployments.txt` for that
-   project. From now on `node run.js` moves it to each new version and the
-   `/exec` URL never changes.
-3. Set `TEACHER_DASHBOARD_URL` (Central Ledger and Unified Manual Script
+1. `node run.js --registry <dir>` makes each dashboard's first deployment
+   the first time it pushes it, with the manifest's settings: execute as
+   **me** (the deploying account), access **anyone in the domain**
+   (reference §2). Students need no access to the Ledger: the Student
+   Dashboard runs as you and shows a student only their own rows.
+2. It writes the deployment ID to the project's `deployments.txt` in the
+   registry. From then on each run moves that deployment to the new
+   version, so the `/exec` URL never changes. (Outside an install, or if
+   the deploy fails: **Deploy → New deployment → Web app** in the editor,
+   and put its ID in `deployments.txt`.)
+3. The run ends by printing both `/exec` URLs. Set `TEACHER_DASHBOARD_URL` (Central Ledger and Unified Manual Script
    Properties) and `STUDENT_DASHBOARD_URL` (`_CONFIG`, and the master
    student template) to the `/exec` URLs.
 4. Optional: the leader-hub connection, `LEADER_HUB_OAUTH_CLIENT_ID`

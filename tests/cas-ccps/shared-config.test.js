@@ -335,6 +335,23 @@ test('showConfigSources: says where each value came from', () => {
   assert.match(r.MASTER_STUDENT_TEMPLATE_ID.source, /not set/);
 });
 
+test('getConfig_: a dashboard\'s build values (INSTALL_VALUES, from run.js) fill in after its Script Properties, before the tab', () => {
+  const { exported, sandbox } = load(RESOLUTION_EXPORTS);
+  const ledger = makeLedger(sandbox, [['ADMIN_NOTIFY_EMAIL', 'admin@ccpsnet.net']]);
+  const teacher = ['teacher.two', 'example.org'].join('@');
+  sandbox.INSTALL_VALUES = { CENTRAL_LEDGER_SS_ID: ledger.getId(), ADMIN_SS_ID: ledger.getId(), TEACHER_EMAIL: teacher };
+
+  const cfg = exported.getConfig_();
+  assert.equal(cfg.ledgerSsId, ledger.getId());
+  assert.equal(cfg.teacherEmail, teacher);
+  assert.equal(cfg.adminNotifyEmail, 'admin@ccpsnet.net', 'the Ledger tab is still read');
+  const r = exported.showConfigSources();
+  assert.match(r.CENTRAL_LEDGER_SS_ID.source, /this install's build \(run\.js\)/);
+
+  sandbox.PropertiesService.getScriptProperties().setProperty('TEACHER_EMAIL', 'set-by-hand@example.org');
+  assert.equal(exported.getConfig_().teacherEmail, 'set-by-hand@example.org', 'a Script Property wins');
+});
+
 // ── LEDGER column-index map (Finding 8 / header-index fix) ─────────────────
 // registerLedger_ (02_Form1_IntakeAndWorkspaceGenerator.js) is the single
 // place new Ledger rows are actually written — this pins LEDGER's indices

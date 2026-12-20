@@ -4634,3 +4634,20 @@ already bound, and prints the `MASTER_STUDENT_TEMPLATE_ID` for the wizard.
 The parent ID is kept for the next step, which fills the dashboards' config
 from it. This is the second of three installer changes, after **🏁 Finish
 Setup**.
+
+## The installer fills the dashboards' config and makes their deployments (2026-12-20)
+
+The two dashboards are bound to nothing, so a new install set three Script
+Properties in each by hand (the Ledger's ID twice and `TEACHER_EMAIL`,
+setup guide step 4.4) and made each one's first web app deployment in the
+editor, then copied its ID into the registry (step 5). In an install,
+`run.js` now knows all of it: `--bind` recorded the Ledger's ID, and
+`install.json` names the account. Each dashboard's build gets
+`zz_InstallValues.js` (`INSTALL_VALUES`), which `getConfig_()` reads after
+the project's own Script Properties, so a value set by hand still wins and
+`showConfigSources()` names the build as the source. A dashboard with no
+`deployments.txt` gets its first deployment from the manifest's settings
+(`clasp deploy`), recorded there, and the run prints the two `/exec` URLs
+to set. A registry without `install.json` (the operator's) is unchanged.
+00's header lost its two property lists, which the reference's §3.0 holds.
+This is the last of the three installer changes.
