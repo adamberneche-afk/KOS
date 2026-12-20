@@ -15,7 +15,7 @@ const FILES = PROJECT.files.map((f) => path.join(ROOT, f));
 const plain = (o) => JSON.parse(JSON.stringify(o));
 
 function load() {
-  const env = loadGasFiles(FILES, ['lessonMapCourse_', 'lessonMapWrite_', 'refreshLessonMap', 'LESSON_MAP_HEADERS',
+  const env = loadGasFiles(FILES, ['lessonMapCourse_', 'lessonMapWrite_', 'refreshLessonMap', 'LESSON_MAP_HEADERS', 'lessonMapCanvasFromTab_',
     'LESSON_MAP_NEXT', 'LESSON_ORDER', 'LESSON_ASSIGNMENTS']);
   const { sandbox } = env;
   const ss = sandbox.SpreadsheetApp.create('Central Ledger');
@@ -144,4 +144,34 @@ test('the tab: every course, rebuilt from the Ledger\'s own tabs and the Canvas 
   const again = ss.getSheetByName('LessonMap').getDataRange().getValues().filter((r) => r.join(''));
   assert.equal(again.length, rows.length - 1);
   assert.ok(!again.some((r) => r[3] === 'draft d9'));
+});
+
+test('the Canvas column read back from the tab (what the dashboard uses) rebuilds the same rows', () => {
+  const { exported: x, sandbox, ss } = load();
+  const L = x.LESSON_ASSIGNMENTS;
+  const [a] = x.LESSON_ORDER['8177'];
+  sandbox._lsRows_ = () => ({ '8177': [{ key: a, start: '2026-12-01' }], '8175': [], '8110': [] });
+  // a paired by title, the others not yet on Canvas, one assignment only on Canvas.
+  sandbox._criFindExports_ = () => [{ getName: () => '2026-12-19_Grades-8177.csv', getLastUpdated: () => new Date(),
+    getBlob: () => ({ getDataAsString: () => '"Student","ID","SIS User ID","SIS Login ID","Section","' + L[a].unitName +
+      ' (500)","Field Trip Permission (501)"\n' }) }];
+  x.lessonMapWrite_(ss, new Date('2026-12-20T12:00:00-05:00'));
+  const written = ss.getSheetByName('LessonMap').getDataRange().getValues().slice(1).filter((r) => r.join(''));
+  const fromTab = x.lessonMapCanvasFromTab_(ss);
+  assert.equal(fromTab['8175'], null, 'a course with no export');
+  assert.deepEqual(plain(fromTab['8177'].unpaired), [{ id: '501', title: 'Field Trip Permission' }]);
+  assert.equal(fromTab['8177'].pairs[a].status, 'PAIRED');
+  // Rebuilt with the tab's Canvas in place of the export: row for row the same.
+  sandbox._criFindExports_ = () => { throw new Error('the dashboard never reads the exports'); };
+  const rebuilt = [];
+  ['8110', '8175', '8177'].forEach((course) => {
+    const keys = x.LESSON_ORDER[course] || [];
+    x.lessonMapCourse_(course, {
+      lessons: keys.map((k) => ({ key: k, record: L[k] })), drafts: [],
+      schedule: course === '8177' ? [{ key: a, start: '2026-12-01' }] : [],
+      canvas: fromTab[course] || null, tasks: [], today: '2026-12-20',
+    }).forEach((r) => rebuilt.push(r));
+  });
+  const lessonRows = (rows) => rows.filter((r) => r[1] || /^Canvas only/.test(r[3])).map((r) => r.map(String));
+  assert.deepEqual(plain(lessonRows(rebuilt)), lessonRows(written));
 });

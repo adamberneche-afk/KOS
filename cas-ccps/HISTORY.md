@@ -4556,3 +4556,19 @@ accepted lesson reached the schedule only after `seedLessonSchedule()` ran
 in the editor. The two install-time switches the guide named
 (`LESSON_DRAFTS_BUILD`, the weekly cartridge's trigger) moved to the setup
 guide.
+
+## The lesson map in the dashboard (2026-12-20)
+
+The second half of "a teacher does everything from their dashboard". Each
+course in the 📅 Lessons panel has a "Lesson map" (55h), built when opened,
+so a draft saved or a date set a minute ago is in it. Its Canvas column
+can't be: it needs the course's gradebook exports, read by the rollout (58)
+and the roster importer (52), which stay in the Ledger rather than joining
+the dashboard. So the dashboard reads that column back from the LessonMap
+tab's last nightly write (`lessonMapCanvasFromTab_`) and says when that ran;
+a test rebuilds the tab's rows from what is read back. To share the map's
+code, 55f became its core in both projects and its tab writer moved to a new
+55g in the Ledger. The map's next steps now name the dashboard instead of
+the LessonSchedule tab. Pairing a lesson unsure between two Canvas
+assignments is still a `CanvasAssignments` row, listed in the guide's "Not
+covered yet".

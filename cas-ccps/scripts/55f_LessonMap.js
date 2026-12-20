@@ -1,8 +1,10 @@
 // =============================================================================
 // FILE: 55f_LessonMap.js
-// BOUND TO: Central Ledger (cas-ccps:central-ledger)
-// TRIGGERS: the nightly lesson rollout (58) rewrites the tab; refreshLessonMap()
-//   from the editor.
+// BOUND TO: Central Ledger (cas-ccps:central-ledger) and the Teacher
+//           Dashboard (cas-ccps:teacher-dashboard: 55h shows a course's map
+//           in the 📅 Lessons panel).
+// TRIGGERS: none here. 55g writes the tab (the nightly rollout, 58, and
+//   refreshLessonMap()); 55h builds a course's map when the teacher opens it.
 // PURPOSE: The LessonMap tab: every lesson of each course, from wherever it started, with the stages it has and the next step for the first it lacks.
 //
 // A lesson can start anywhere: a lesson CAS already has, a teacher's draft in
@@ -25,12 +27,15 @@
 //
 // The map only reads: the lessons (55c), the LessonDrafts tab (65's
 // columns, read by header name), LessonSchedule, the Canvas exports and
-// pairs, CompetencyRubrics. It writes nothing but its own tab, rewritten
-// whole each time, so a hand edit there doesn't last.
+// pairs, CompetencyRubrics. 55g writes nothing but its own tab, rewritten
+// whole each time, so a hand edit there doesn't last; 55h writes nothing.
 //
 //   lessonMapCourse_(course, input)   one course's rows, pure
-//   lessonMapWrite_(ss, now)          the tab; { rows, courses }
-//   refreshLessonMap()                from the editor
+//   lessonMapInput_(course, ctx)      lessonMapCourse_'s input, from what
+//                                     55g and 55h each read
+//   lessonMapCanvasFromTab_(ss)       the Canvas column as the tab last had
+//                                     it, for the dashboard (55h), which
+//                                     doesn't read the gradebook exports
 //
 // DATA BOUNDARY: lesson definitions, Canvas assignment titles and IDs,
 // competency IDs; no student data.
@@ -57,8 +62,8 @@ const LESSON_MAP_NEXT = {
   SUBMITTED: "Waiting for its proposal to be built",
   PROPOSED: "Accept or return the proposal in 📅 Lessons",
   ACCEPTED: "Waiting to go live",
-  schedule: "Schedule it: a start date in LessonSchedule",
-  held: "Held in LessonSchedule: clear the hold to open it",
+  schedule: "Schedule it: a start date in 📅 Lessons",
+  held: "Held: Release it in 📅 Lessons to open it",
   unsure: "Pair it by its Canvas ID in the CanvasAssignments tab",
   noExport: "Export the course's Canvas gradebook, so the map can see Canvas",
   cartridge: "Nothing: the weekly cartridge carries it to Canvas",
@@ -176,66 +181,54 @@ function _lmDrafts_(ss) {
   return out;
 }
 
-// Rewrites the tab from every course this install teaches. Canvas is read
-// once: the newest export per course and the recorded pairs.
-function lessonMapWrite_(ss, now) {
-  now = now || new Date();
-  const tz = Session.getScriptTimeZone();
-  const drafts = _lmDrafts_(ss);
-  const schedule = _lsRows_();
-  let exports = {}, recorded = {};
-  try {
-    exports = _lrExportsByCourse_(_criFindExports_(getConfig_()));
-    recorded = canvasPairingRead_(ss);
-  } catch (e) {
-    Logger.log("[S55f] Canvas exports not read (" + e.message + "): the map's Canvas column says no export.");
-  }
-  let rubrics = {};
-  try { rubrics = _loadAllRubrics_() || {}; } catch (e) {
-    Logger.log("[S55f] CompetencyRubrics not read (" + e.message + "): no uncovered competencies listed.");
-  }
-  const fromTab = {};
-  lessonsTabRows_().forEach(function (r) { fromTab[r.key] = true; });
-  const rows = [];
-  const courses = schoolCourseCodes_();
-  courses.forEach(function (course) {
-    const keys = lessonOrder_(course);
-    let canvas = null;
-    if (exports[course]) {
-      const pairs = canvasCoursePairs_(course, exports[course].assignments, recorded, keys);
-      // Unpaired: no lesson has its ID, and no lesson is unsure about its title.
-      const usedId = {}, unsureTitle = {};
-      Object.keys(pairs).forEach(function (k) {
-        const p = pairs[k];
-        if (p.status === "PAIRED") usedId[p.id] = true;
-        if (p.status === "UNSURE") p.titles.forEach(function (t) { unsureTitle[t] = true; });
-      });
-      canvas = { pairs: pairs, unpaired: exports[course].assignments.filter(function (x) {
-        return !usedId[x.id] && !unsureTitle[x.title];
-      }) };
-    }
-    const tasks = Object.keys(rubrics).filter(function (id) {
-      return String(rubrics[id].course) === course || id.indexOf(course + "-") === 0;
-    }).sort(function (a, b) { return (rubrics[a].task_number || 0) - (rubrics[b].task_number || 0); })
-      .map(function (id) { return { id: id, text: String(rubrics[id].competency_text || "") }; });
-    lessonMapCourse_(course, {
-      lessons: keys.map(function (k) { return { key: k, record: lessonGet_(k), fromTab: !!fromTab[k] }; }),
-      drafts: drafts[course] || [], schedule: schedule[course] || [], canvas: canvas, tasks: tasks,
-      today: ymd_(now, tz),
-    }).forEach(function (r) { rows.push(r); });
-  });
-  const sheet = ensureTab_(ss, LESSON_MAP_TAB, LESSON_MAP_HEADERS);
-  if (sheet.getLastRow() > 1) sheet.getRange(2, 1, sheet.getLastRow() - 1, LESSON_MAP_HEADERS.length).clearContent();
-  if (rows.length) {
-    sheet.getRange(2, 1, rows.length, LESSON_MAP_HEADERS.length).setNumberFormat("@")
-      .setValues(rows.map(function (r) { return r.map(function (v) { return String(v); }); }));
-  }
-  return { rows: rows.length, courses: courses.length };
+// One course's lessonMapCourse_ input. ctx: { drafts, schedule (by course),
+// canvas(course, keys) -> canvas or null, rubrics (32's map), fromTab
+// ({ key: true } for the Lessons tab's), today }.
+function lessonMapInput_(course, ctx) {
+  const keys = lessonOrder_(course);
+  const rubrics = ctx.rubrics || {};
+  const tasks = Object.keys(rubrics).filter(function (id) {
+    return String(rubrics[id].course) === course || id.indexOf(course + "-") === 0;
+  }).sort(function (a, b) { return (rubrics[a].task_number || 0) - (rubrics[b].task_number || 0); })
+    .map(function (id) { return { id: id, text: String(rubrics[id].competency_text || "") }; });
+  return {
+    lessons: keys.map(function (k) { return { key: k, record: lessonGet_(k), fromTab: !!(ctx.fromTab || {})[k] }; }),
+    drafts: (ctx.drafts || {})[course] || [], schedule: (ctx.schedule || {})[course] || [],
+    canvas: ctx.canvas(course, keys), tasks: tasks, today: ctx.today,
+  };
 }
 
-function refreshLessonMap() {
-  const ss = SpreadsheetApp.openById(getConfig_().ledgerSsId);
-  const r = lessonMapWrite_(ss, new Date());
-  Logger.log("[S55f] " + LESSON_MAP_TAB + ": " + r.rows + " row(s) for " + r.courses + " course(s).");
-  return r;
+// The lessons from the Lessons tab, { key: true }.
+function _lmFromTab_() {
+  const out = {};
+  lessonsTabRows_().forEach(function (r) { out[r.key] = true; });
+  return out;
+}
+
+// The Canvas column as the tab's last write had it, by course, in
+// lessonMapCourse_'s canvas shape: null for a course with no export (or not
+// in the tab yet). A lesson the tab doesn't list yet has no pair.
+function lessonMapCanvasFromTab_(ss) {
+  const out = {};
+  const sheet = ss.getSheetByName(LESSON_MAP_TAB);
+  if (!sheet || sheet.getLastRow() < 2) return out;
+  const H = LESSON_MAP_HEADERS;
+  const at = function (h) { return H.indexOf(h); };
+  sheet.getRange(2, 1, sheet.getLastRow() - 1, H.length).getValues().forEach(function (r) {
+    const course = String(r[at("Course")]).trim();
+    const key = String(r[at("Lesson")]).trim();
+    const source = String(r[at("Source")]);
+    const text = String(r[at("Canvas")]);
+    if (!course) return;
+    if (!(course in out)) out[course] = { pairs: {}, unpaired: [] };
+    const c = out[course];
+    if (c === null) return;
+    const only = /^Canvas only \(ID (.*)\)$/.exec(source);
+    if (only) { c.unpaired.push({ id: only[1], title: String(r[at("Title")]) }); return; }
+    if (!key || /^draft /.test(source)) return;
+    if (text === "no export") { out[course] = null; return; }
+    if (text.indexOf("on Canvas: ") === 0) c.pairs[key] = { status: "PAIRED", title: text.slice("on Canvas: ".length) };
+    else if (text.indexOf("can't tell: ") === 0) c.pairs[key] = { status: "UNSURE", titles: text.slice("can't tell: ".length).split(" or ") };
+  });
+  return out;
 }

@@ -1551,8 +1551,8 @@ function renderLessonSchedule(data) {
       ' <span style="font-weight:400;font-size:12px;color:var(--text-secondary)">rollout ' +
       (c.rolloutMode === "APPLY" ? 'on' : c.rolloutMode === "SHADOW" ? 'a trial run (changes nothing)' : 'not seen yet') +
       '</span> <button style="font-size:12px" data-ld="new" data-course="' + esc(c.code) + '">+ New lesson</button>' +
-      ' <button style="font-size:12px" data-ld="agenda" data-course="' + esc(c.code) + '">Today\'s agenda</button>' +
-      ' <span id="ag-' + esc(c.code) + '" style="font-size:12px;font-weight:400"></span></h3>' + _lpCourseHtml(c) +
+      ' <button style="font-size:12px" data-ld="agenda" data-course="' + esc(c.code) + '">Today\'s agenda</button> <button style="font-size:12px" data-ld="lm" data-course="' + esc(c.code) + '">Lesson map</button>' +
+      ' <span id="ag-' + esc(c.code) + '" style="font-size:12px;font-weight:400"></span></h3><div id="lm-' + esc(c.code) + '"></div>' + _lpCourseHtml(c) +
       '<table style="width:100%;border-collapse:collapse;font-size:13px">' +
       '<tr style="text-align:left;color:var(--text-secondary)"><th style="padding:4px">Lesson</th>' +
       '<th style="padding:4px">Status</th><th style="padding:4px">Starts</th><th style="padding:4px">Last rollout</th></tr>';
@@ -2003,7 +2003,7 @@ function _ldAction(el) {
   if (act === "edit") return openLessonEditor(el.getAttribute("data-key"));
   if (act === "doc") return _lsMakeDoc(el.getAttribute("data-key"));
   if (act === "agenda") return _lsMakeAgenda(el.getAttribute("data-course"));
-  if (act === "hold") return _lsToggleHold(el.getAttribute("data-key")); if (/^(paste|competencies|canvas-preview|canvas-make)$/.test(act)) return ldPasteAction(act); if (/^cs-/.test(act)) return csStartAction(act); // 65d, 65e, 51d
+  if (act === "hold") return _lsToggleHold(el.getAttribute("data-key")); if (/^(paste|competencies|canvas-preview|canvas-make)$/.test(act)) return ldPasteAction(act); if (/^cs-/.test(act)) return csStartAction(act); if (act === "lm") return lmToggle(el.getAttribute("data-course")); // 65d, 65e, 51d, 55h
   if (act === "new") {
     document.getElementById("lesson-schedule-modal-body").innerHTML =
       '<p style="font-size:13px;color:var(--text-secondary)">Opening a new lesson…</p>';

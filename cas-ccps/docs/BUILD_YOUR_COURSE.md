@@ -10,7 +10,7 @@ rollout and the weekly Canvas cartridge).
 The steps, in order:
 
 1. Start the course (once per course)
-2. See where your lessons are: the LessonMap tab
+2. See where your lessons are: the lesson map
 3. Set up your designer (once)
 4. Design a lesson, from wherever it starts
 5. Paste it in, check it, submit it, accept it
@@ -47,10 +47,10 @@ started before, from a newer export, replaces its competencies.
 
 ## 2. See where your lessons are
 
-The Ledger's `LessonMap` tab lists every lesson of each course, wherever it
-started: a lesson CAS already has, a draft you're writing, or an assignment
-already in your Canvas course. Each lesson goes through the same stages, and
-the map shows each one filled or blank:
+In the 📅 Lessons panel, each course's **Lesson map** lists every lesson of
+the course, wherever it started: a lesson CAS already has, a draft you're
+writing, or an assignment already in your Canvas course. Each lesson goes
+through the same stages, and the map shows each one filled or blank:
 
 | Stage | Filled when |
 |---|---|
@@ -60,12 +60,14 @@ the map shows each one filled or blank:
 | Scheduled | it has a start date, or is held |
 | Canvas | your course's newest gradebook export has its assignment |
 
-**Next step** says where to fill the first blank. Below each course's
-lessons are the Canvas assignments no lesson matches and the course's tasks
-no lesson lists yet.
+**Next step** says where to fill the first blank. Below the lessons are the
+Canvas assignments no lesson matches and the course's tasks no lesson lists
+yet.
 
-The nightly rollout rewrites the tab; to see it now, run `refreshLessonMap()`
-in the Ledger's script editor.
+The map is built when you open it, so a draft you just saved or a date you
+just set is in it. The Canvas column is the exception: it comes from the
+nightly rollout, which reads your gradebook exports, and the map says when
+that last ran.
 
 ## 3. Set up your designer
 
@@ -144,7 +146,8 @@ lesson runs until the next one starts.
 
 With the rollout on ([`SETUP_GUIDE.md`](SETUP_GUIDE.md), step 9), each
 lesson's student docs are made two days before it starts and shared the
-night before. The `RolloutLog` tab says what each night's run did.
+night before. The schedule's **Last rollout** column says what each night's
+run did for each lesson.
 
 For Canvas, every Friday afternoon CAS puts one cartridge per course in
 your teacher folder in Drive, holding the coming lessons' assignments with
@@ -172,3 +175,6 @@ Dashboard, write an answer in its doc, submit it, and read the feedback.
 - **A started course's pacing guide and warm-up plan, and competencies
   rated outside lessons** (DECA, work-based learning) stay with the courses
   built into CAS ([`ADD_A_COURSE.md`](ADD_A_COURSE.md)).
+- **A lesson whose title matches two Canvas assignments.** The lesson map
+  says "can't tell" and which two; pairing it with the right one by its
+  Canvas ID is still a row of the Ledger's `CanvasAssignments` tab.
