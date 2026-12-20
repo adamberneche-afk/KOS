@@ -36,7 +36,9 @@ notebook; add its line to `notebooks.txt`.
    `notebooks.txt` in the registry folder yet, it starts one naming every
    notebook (`guides`, `context`, `code` and a `course-<code>` for each course,
    one a line; delete a line to drop one), then
-   writes them. Each notebook gets a folder in My Drive, `KOS user guides
+   writes them. In a teacher's install (a registry with `install.json`) it
+   starts with `guides` only: the other notebooks are the operator's until
+   lesson rights are confirmed. Each notebook gets a folder in My Drive, `KOS user guides
    (notebook sources)` and so on, and a Doc per source. A push never makes
    the file, so a teacher's install writes no notebooks unless someone runs
    this there.
