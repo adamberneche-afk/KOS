@@ -10,20 +10,21 @@ Split out of `cas-ccps/DEPLOYMENT_HANDOFF.md` on 2026-11-17; the handoff maps wh
    central-ledger uses its own ID. A teacher's cloned Matrix or Rubric sheet
    uses the `CENTRAL_LEDGER_SS_ID` row the setup wizard wrote into its own
    `_CONFIG` tab.
-3. District-wide settings from the Central Ledger's `_CONFIG` tab:
-   `ADMIN_ROOT_FOLDER_ID`, `ADMIN_NOTIFY_EMAIL`, `STUDENT_DASHBOARD_URL`,
-   `STUDENT_EMAIL_DOMAIN`, `LEADER_HUB_OAUTH_CLIENT_ID`, the three
-   `MASTER_*` template IDs, `MARKING_PERIOD_ENDS`, and the per-course
-   switches `FEEDBACK_AS_COMMENT`, `WARMUP_TEXT_BOX`, `ROLLOUT_AUTO_APPLY`
-   and the research-pivot flag `PIVOT_ARCHETYPE_LOCK`
-   (`meta/PRD_CAS_RESEARCH_PIVOT.md`). Nothing else is read from that tab
-   (`SHARED_CONFIG_KEYS` in `00`). Each switch is off unless its row says
-   `all` or a course code (`8175` / `8177`); add the row by hand when a
-   feature is turned on. `PIVOT_ARCHETYPE_LOCK`: off, warm-up archetypes are recorded but
-   never locked and the lock digest email is not sent. Per-teacher
-   values and secrets stay in Script Properties: `TEACHER_EMAIL` is the
-   Teacher Dashboard's access gate, so a shared value would let that one
-   address into every dashboard that hadn't set its own.
+3. In a dashboard of a teacher's install: the Ledger ID and `TEACHER_EMAIL`
+   that `run.js` writes into the build (`INSTALL_VALUES`, `zz_InstallValues.js`;
+   `docs/SETUP_GUIDE.md` step 3). A Script Property set by hand still wins.
+4. District-wide settings from the Central Ledger's `_CONFIG` tab: the keys
+   in `SHARED_CONFIG_KEYS` (`00`). The full list, with who sets each one, is
+   generated: [`SETUP_GUIDE_REFERENCE.md`](../SETUP_GUIDE_REFERENCE.md) §3.0.
+   They include the admin folder and notify email, the Student Dashboard
+   URL, the school profile, the master template IDs, `MARKING_PERIOD_ENDS`,
+   and the per-course switches the Teacher Dashboard's ⚙ Settings writes
+   (`FEEDBACK_AS_COMMENT`, `WARMUP_TEXT_BOX`, `ROLLOUT_AUTO_APPLY`,
+   `CANVAS_WEEKLY_CARTRIDGE` and others). Each switch is off unless its row
+   says `all` or a course code. Per-teacher values and secrets stay in
+   Script Properties or the install values: `TEACHER_EMAIL` is the Teacher
+   Dashboard's access gate, so a shared value would let that one address
+   into every dashboard that hadn't set its own.
 
 **Setting it up, once:**
 - Run `seedLedgerConfigTab()` from the Unified Manual's Apps Script editor.
@@ -38,15 +39,16 @@ Split out of `cas-ccps/DEPLOYMENT_HANDOFF.md` on 2026-11-17; the handoff maps wh
   reach every project within 10 minutes. To use an edit in a project now,
   run `refreshSharedConfig()` there; it clears only that project's cache.
 - Keep the properties in three places: the Unified Manual, whose setup
-  wizard and installer read them directly; the master student template,
+  wizard reads them directly; the master student template,
   whose student-doc copies run as the student and can't open the Ledger;
   and `M2_ENABLED` wherever it's set, since several files read it directly.
 
 **Hard-required:** only the Central Ledger ID, found by step 1 or 2 above.
 Without it `getConfig_()` throws. `ADMIN_SS_ID` defaults to the same
 spreadsheet (every installer sets the two equal). `teacher-dashboard` and
-`student-dashboard` aren't attached to a spreadsheet, so they still need
-`CENTRAL_LEDGER_SS_ID` as a Script Property.
+`student-dashboard` aren't attached to a spreadsheet: in an install,
+`run.js` builds the Ledger's ID into them (step 3 above); otherwise each
+needs `CENTRAL_LEDGER_SS_ID` as a Script Property.
 
 **Set by hand when you need it:** `ROSTER_CONFIG_ID` (central-ledger), the
 LIVE assignment the Canvas roster import enrolls into (script 52).
@@ -73,9 +75,11 @@ LIVE assignment the Canvas roster import enrolls into (script 52).
   `"ALL"` per call site (degraded, not fatal, but set it). Set it from the
   Central Ledger's **⚙️ Admin Controls → 📅 Set Current Term** menu
   (`setCurrentTerm()`).
-- `ADMIN_ROOT_FOLDER_ID`, `ADMIN_NOTIFY_EMAIL` — admin-tier, no wizard sets these.
-  Set them once on the Ledger's `_CONFIG` tab (see above) rather than in
-  every project.
+- `ADMIN_ROOT_FOLDER_ID`, `ADMIN_NOTIFY_EMAIL` — admin-tier: the setup wizard
+  (`16`) writes both, and ⚙️ Admin Controls › 🏁 Finish Setup (`35c`) sets
+  `ADMIN_NOTIFY_EMAIL` to the teacher's address if it is still blank. Keep
+  them on the Ledger's `_CONFIG` tab (see above) rather than in every
+  project.
 
 **Optional, all default-safe:** the 6 retention properties
 (`SCR_RETENTION_YEARS`, `LEDGER_RETENTION_YEARS`,

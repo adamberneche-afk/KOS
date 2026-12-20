@@ -89,9 +89,9 @@ reconciliation quietly prevents, and kos-personal's Round 22
    `.clasp.json.template`'s shape: `{"scriptId": "...", "rootDir": "."}`)
    before the first `clasp push`.
 3. **Before trusting any `clasp push`, know the expected file count.**
-   For kos-personal's main project: 23 numbered `.gs`/`.html` files plus
-   `appsscript.json` = 24 (its `.claspignore` allowlist, as of 2026-10-23). Check `tools/gas-lint/project-map.json` for any
-   project's authoritative list rather than recounting by hand. If
+   Check `tools/gas-lint/project-map.json` for any project's
+   authoritative list (kos-personal's also matches its `.claspignore`
+   allowlist) rather than recounting by hand. If
    `clasp push`'s own output lists fewer files than expected, stop —
    don't assume it's fine, the missing ones are about to be deleted from
    the live project the moment you continue.
@@ -156,7 +156,7 @@ its own. The only console work any deployment doc here describes is
 configuring that project's OAuth consent screen and enabling an API inside
 it; neither of those makes a project *standard*, and nothing in this repo
 records one ever being created or linked through Project Settings for any of
-the 11 Apps Script projects. Worth stating plainly, because a deploy doc
+the Apps Script projects. Worth stating plainly, because a deploy doc
 saying "every future deploy uses the same GCP project" reads like
 reassurance and isn't (see `kos-personal/DEPLOYMENT_GUIDE.md`'s Phase 1,
 which now says so itself).
@@ -199,8 +199,9 @@ Everything above was written while this was still a proposal, and the
 heading here used to say "scaffolded, not yet connected to a live account."
 That stopped being true. **All 8 `cas-ccps` projects of that first push now
 exist in a real `ccpsnet.net` Workspace account and have been pushed with
-this tooling** (a 9th, `family-sentinel`, came later and is in `run.js`'s
-manifest; `studio-steps` pushed but is blocked) —
+this tooling** (`family-sentinel` came later and is in `run.js`'s
+manifest; `studio-steps` pushed but was blocked, and was archived on
+2026-11-17) —
 `cas-ccps/clasp/local/` holds their real script IDs and is gitignored, so a
 new session or machine recreates it from the templates rather than finding
 it in the repo. `cas-ccps/HISTORY.md`'s deployment section records what that
@@ -221,8 +222,8 @@ The layout each system needs, which hasn't changed:
   `.clasp.json` with a real `scriptId` once you've run `clasp login` +
   `clasp clone`/`create`) and a `.claspignore` that allowlists only the
   real script files, so the legacy/archived material and (for
-  kos-personal) the separate Node.js `inference-service/` never get swept
-  into a push. `archive/2026-27-Q1/kos-personal/archive/studio-steps/` (blocked on this account — its
+  kos-personal) archived material never gets swept into a push (its Node.js
+  `inference-service/` was archived on 2026-11-17). `archive/2026-27-Q1/kos-personal/archive/studio-steps/` (blocked on this account — its
   write-back moved to `12_StudioReturnHarvest.gs`) is a second, separate
   flat-folder project alongside the main one (a separate Apps Script
   project, not a shared global scope — note this is a PROJECT split, not
@@ -235,31 +236,28 @@ The layout each system needs, which hasn't changed:
   it started as, but it's still exactly one Apps Script project either
   way, so the flat-folder model still applies unchanged.
 - **`cas-ccps/scripts/`** doesn't fit the one-folder-one-project model —
-  it's actually 9 separate projects (8 bound or web-app projects plus the standalone `studio-steps`) sharing overlapping
-  files (`00_SharedConfig.js` alone is pasted into all 8 of them). See
+  it's actually several separate projects (bound or web-app; the list is
+  `tools/gas-lint/project-map.json`) sharing overlapping
+  files (`00_SharedConfig.js` alone is pasted into every one of them). See
   [`tools/clasp-sync/README.md`](../tools/clasp-sync/README.md) for how
   that's reconciled: a small script generates a throwaway per-project
   push folder for each, from the same `project-map.json` gas-lint already
   uses, so `cas-ccps/scripts/` itself never gets reorganized or
-  duplicated in git. `archive/2026-27-Q2/cas-ccps/archived/studio-steps/` — blocked on this account,
-  kept because enabling GCP would make it reachable again — was added
-  later for the Studio Steps adoption — standalone, sharing no files with
-  the other 8, but handled by the same tool and the same `cas-ccps:*`
-  scope.
-- Every one of the 11 real projects (kos-personal's 1 + cas-ccps's 9 +
-  leader-hub's 1; kos-personal's archived studio-steps project kept its
-  own) now has a committed `appsscript.json` —`cas-ccps` and
+  duplicated in git. `studio-steps` (custom Studio steps, blocked on this
+  account) was archived on 2026-11-17
+  (`archive/2026-27-Q2/cas-ccps/archived/studio-steps/`).
+- Every real project (kos-personal, the cas-ccps projects and
+  leader-hub, as `tools/gas-lint/project-map.json` lists them) now has a
+  committed `appsscript.json` —`cas-ccps` and
   `leader-hub` had none before this reconciliation; `oauthScopes` were
   derived from actual code usage against `tools/gas-lint/scope-map.json`,
-  and `gas-lint`'s existing OAuth-scope check now validates all 11 of
+  and `gas-lint`'s existing OAuth-scope check now validates all of
   them, not just `kos-personal`'s main project.
-- **Setting up a second account is entirely credentialed and can't be
-  done from a repo session** (for this account it is done): run `clasp login`
-  against the real Google account, then `clasp clone` (or `clasp create`,
-  for the two "cloned per teacher" projects — target the *master* template,
-  not any individual teacher's copy), and drop the resulting `scriptId`
-  into the matching template. SMP-004 is why an agent session can't do
-  this step for you: pushing to production happens at the operator's own
-  already-authenticated keyboard, never from here. Real script IDs are deliberately never
-  committed (`.gitignore`d) — same convention this repo already uses for
-  real Sheet/Doc IDs living in Script Properties, not source.
+- **Setting up a second account** is `cas-ccps/docs/SETUP_GUIDE.md`: the
+  installer (`kos start`) or `run.js --init`, then `run.js --bind`, which
+  makes each project bound to the file the setup wizard made and records
+  its script ID in that install's registry
+  (`tools/clasp-sync/INSTALLS.md`). It runs at the operator's (or the
+  teacher's) own signed-in keyboard, never from a repo session (SMP-004).
+  Real script IDs are never committed: they live in the registry, outside
+  the repo.

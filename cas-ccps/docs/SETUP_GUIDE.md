@@ -98,7 +98,7 @@ the Central Ledger" (`28_Module2Setup.js`). Step 3 adds your own library;
 nothing edits the tracked manifest.
 
 **Gap (which Ledger).** The operator's install was made the other way round
-(`tools/clasp-sync/DEPLOYMENT_RUNBOOK.md` §3.2b): every project made with
+(the hand-run runbook, archived: `archive/2026-27-Q2/tools/clasp-sync/DEPLOYMENT_RUNBOOK.md` §3.2b): every project made with
 `clasp create`, so the Ledger had no Module 1 tabs and a throwaway function
 made them; how the wizard then ran against that Ledger isn't recorded. This
 guide's order (wizard first, then bind the projects to the files it made)
@@ -138,11 +138,12 @@ the installer needed the Apps Script API through a Cloud project, and its
 file lists predated most of the code.
 
 Then push everything: `node run.js` from the folder holding your copy of
-`run.js` (`--only <names>` to limit it). `run.js` skips a web app until
-step 5 gives it a `deployments.txt` (it says so); push the two dashboards
-once by hand for now: `node tools/clasp-sync/sync.js teacher-dashboard`,
-then `clasp push` in `cas-ccps/.clasp-build/teacher-dashboard`, and the same
-for `student-dashboard`.
+`run.js` (`--only <names>` to limit it; `kos push` from the installer
+does the same). In an install, a dashboard with no `deployments.txt` yet
+gets its first deployment from this push: `run.js` pushes it, cuts a
+version, deploys it, records the deployment in `deployments.txt` and prints
+its `/exec` link (step 5 uses it). Every later push promotes that same
+deployment, so the link never changes.
 
 Then publish the library and point the Manual at it:
 
@@ -171,8 +172,7 @@ Ledger's `_CONFIG` tab for the keys a row may supply (reference §3.0).
    it `SYSTEM_ROLE = CENTRAL_LEDGER` and copying in the district-wide values
    it wrote (`seedLedgerConfigTab()`, which never overwrites a row; run it
    in the Unified Manual's editor if the wizard's log says it didn't).
-2. On `_CONFIG`, add what the wizard doesn't write: `ADMIN_NOTIFY_EMAIL`
-   (the overnight email), `MARKING_PERIOD_ENDS` (`2627_MP1=2026-10-30,...`),
+2. On `_CONFIG`, add what the wizard doesn't write: `MARKING_PERIOD_ENDS` (`2627_MP1=2026-10-30,...`),
    and, for a school other than the operator's, the school profile:
    `SCHOOL_COURSES`, `STUDENT_EMAIL_DOMAIN`, `STUDENT_ID_PATTERN`,
    `STUDENT_MAIL_DOMAIN`, `STAFF_MAIL_DOMAIN`, `EARLY_RELEASE_DAYS`,
@@ -180,9 +180,10 @@ Ledger's `_CONFIG` tab for the keys a row may supply (reference §3.0).
    reference §3.0 lists them).
 3. Central Ledger Script Properties `TEACHER_EMAIL` and `TEACHER_NAME`:
    **⚙️ Admin Controls → 🏁 Finish Setup** (step 7) sets them, the address
-   from the account running it and the name asked for once, and
-   `ADMIN_NOTIFY_EMAIL` on `_CONFIG` to the same address; a value already
-   set is kept. `TEACHER_EMAIL` must be exactly the address the
+   from the account running it and the name asked for once. The overnight
+   email's address, `ADMIN_NOTIFY_EMAIL`, comes from the wizard (step 2);
+   Finish Setup sets it on `_CONFIG` to the teacher's address only if it is
+   blank. A value already set is kept. `TEACHER_EMAIL` must be exactly the address the
    ClassSchedule carries. `CURRENT_TERM` from **⚙️ Admin Controls → 📅 Set
    Current Term**.
 4. The two dashboards are bound to nothing, so each needs the Ledger's ID
@@ -389,7 +390,7 @@ answered; Flows 3 and 4 have returns; Flow 6's if turn-in codes are on).
 ## Step 9 — Lessons, rosters and the student-doc rollout
 
 The courses run on the teacher's lessons and the `LessonSchedule` dates
-(`cas-ccps/README.md`, "The teacher's lessons and the LessonSchedule tab").
+([`docs/features/lesson-schedule.md`](features/lesson-schedule.md)).
 
 1. `seedLessonSchedule()`, then date the lessons: in the Teacher
    Dashboard's 📅 Lessons panel, **Use pacing** and **Course starts** date a
@@ -449,7 +450,15 @@ answered row; `showSetupStatus()`: the `[10]` lines are OK.
 
 - Every morning the CAS signal (`KOS_CAS_SIGNAL`) and its 5 a.m. email
   report last night's jobs and the setup checks (`34c_OvernightHealth.js`).
-- Each push: `node run.js --latest`, then the checks the handoff lists.
+- Each push: `node run.js --latest` (`kos push` in an install), then the
+  checks the handoff lists.
+- The NotebookLM notebooks: `node run.js --latest --notebooks` (`kos
+  notebooks`) writes them into Google Docs once and starts `notebooks.txt`
+  in the registry; every full push after that keeps them current
+  ([`tools/notebook-publish/README.md`](../../tools/notebook-publish/README.md)).
+  Add each Doc as a source in its notebook. A course's Covered So Far doc
+  (step 9's rollout keeps it current) goes in that course's notebook, and in
+  a students' notebook if you make one.
 - `showSetupStatus()` stays the one list of what is on.
 
 ## The gaps, for packaging step 3
@@ -468,8 +477,9 @@ answered row; `showSetupStatus()`: the `[10]` lines are OK.
    competency and lesson-unit dropdowns from the Ledger's CompetencyRegistry
    and PacingGuide tabs, which step 6 imports later, so in this order they
    get one placeholder choice each. "Re-Run Setup" resumes past the forms'
-   checkpoint and does not rebuild them. Open for step 4: whether that form
-   is still used; if it is, step 6 needs a way to refresh its dropdowns.
+   checkpoint and does not rebuild them. That form (`08`) is being retired
+   (the operator, 12-20): lessons are authored in the Teacher Dashboard's
+   📅 Lessons panel.
 3. ~~**Three intake jobs without an installer**~~ **Closed 2026-11-08:**
    `installIntakeTriggers()` (step 7).
 4. ~~**The Canvas cartridges**~~ **Closed 2026-12-13:** another install
@@ -480,3 +490,7 @@ answered row; `showSetupStatus()`: the `[10]` lines are OK.
 6. **A test student account** (step 10).
 7. **`21_AutoInstaller.js`** (archived 2026-11-17) described an install path
    that needed a Cloud project; `run.js` is the install path (step 3).
+8. **A district laptop.** The installer package bundles `node.exe` and
+   clasp, and CI runs them on a Windows runner; whether a district laptop
+   without the operator's setup lets them run is known only once the pilot
+   teacher installs (plan step 4).

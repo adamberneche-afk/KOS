@@ -24,6 +24,7 @@ entry with `node tools/archive/search.js --system <system>`.
 - 2026-27-Q2 · ~2026-11-21 · [`cas-ccps/docs/PLATFORM_DOCUMENTATION.html`](2026-27-Q2/cas-ccps/docs/PLATFORM_DOCUMENTATION.html) — The original platform plan (2026-10 note); its design principle is in SYSTEM_ARCHITECTURE.html
 - 2026-27-Q2 · ~2026-11-21 · [`cas-ccps/docs/CAS_Module4_Documentation_v1.1.docx`](2026-27-Q2/cas-ccps/docs/CAS_Module4_Documentation_v1.1.docx) — Module 4 documentation as of August 2026, untouched since
 - 2026-27-Q2 · ~2026-11-21 · [`cas-ccps/docs/CAS_Module5_Documentation_v1.1.docx`](2026-27-Q2/cas-ccps/docs/CAS_Module5_Documentation_v1.1.docx) — Module 5 documentation as of August 2026, untouched since
+- 2026-27-Q2 · 2026-11-17 · [`cas-ccps/docs/deployment/second-account.md`](2026-27-Q2/cas-ccps/docs/deployment/second-account.md) — Deploying a second account from scratch through the runbook's clasp create path (11-17 split). Replaced 12-20 by the one install path: SETUP_GUIDE with run.js --bind, INSTALL_VALUES and Finish Setup.
 
 ## drive-curation/
 
@@ -121,3 +122,7 @@ entry with `node tools/archive/search.js --system <system>`.
 ## tests/
 
 - 2026-27-Q2 · 2026-11-17 · [`tests/cas-ccps/archived/`](2026-27-Q2/tests/cas-ccps/archived/) — Tests of the archived Studio steps and work-file probe; no npm test glob reached them (structure audit 2.7)
+
+## tools/
+
+- 2026-27-Q2 · ~2026-12-20 · [`tools/clasp-sync/DEPLOYMENT_RUNBOOK.md`](2026-27-Q2/tools/clasp-sync/DEPLOYMENT_RUNBOOK.md) — The hand-run clasp runbook (Option 2, Parts 0-3: per-project clasp create, sync.js, sandbox CI sketch, promotion by hand, studio-steps). Replaced 12-20 by a short fallback page at the same path; run.js --latest (kos push in an install) is the push.

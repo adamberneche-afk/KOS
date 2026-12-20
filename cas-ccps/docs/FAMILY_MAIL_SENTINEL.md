@@ -165,8 +165,9 @@ operator chose email only (HISTORY.md).
    Sentinel*. Keep it private. Open Extensions → Apps Script.
 2. **Push the code.** With `run.js` (`tools/clasp-sync/run.js`, which
    replaced `run.ps1` on 2026-10-17; the first push was done with
-   `run.ps1`): bind the project once with `clasp clone <Script ID>` into
-   `clasp-registry\cas-ccps\family-sentinel\`, then
+   `run.ps1`): bind the project once with
+   `node run.js --registry <your registry> --bind family-sentinel=<the sheet's link>`
+   (`SETUP_GUIDE.md`, step 3), then
    `node run.js --latest --only family-sentinel`. By hand instead: `node
    tools/clasp-sync/sync.js family-sentinel`, copy
    `cas-ccps/clasp/templates/family-sentinel.clasp.json.template` to

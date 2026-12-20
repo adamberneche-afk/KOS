@@ -14,6 +14,7 @@ on:
       - 'tools/installer/**'
       - 'tools/lib/zip.js'
       - 'tools/clasp-sync/run.js'
+      - 'tools/notebook-publish/**'
       - '.github/workflows/installer.yml'
   workflow_dispatch:
     inputs:

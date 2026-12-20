@@ -3,21 +3,22 @@
 Moved from `cas-ccps/README.md` on 2026-11-21 (meta/AUDIT_STRUCTURE_2026-11-20.md,
 4.2); the README's "Features" table links every file in this folder.
 
-`getConfig_()` (`00_SharedConfig.js`) checks three places in order:
+`getConfig_()` (`00_SharedConfig.js`) checks four places in order:
 1. The project's own Script Properties.
 2. For the Central Ledger ID only, the spreadsheet the project is attached to.
-3. The Central Ledger's `_CONFIG` tab, for district-wide values: the admin
-   folder and email, the Student Dashboard URL, the email domain, the
-   leader-hub OAuth client ID, the master template IDs, and the switches
-   and calendar every project shares: `PIVOT_ARCHETYPE_LOCK`,
-   `MARKING_PERIOD_ENDS`, `FEEDBACK_AS_COMMENT`, `WARMUP_TEXT_BOX`,
-   `ROLLOUT_AUTO_APPLY`, `REFLECTION_ON_SUBMIT`, `TURN_IN_CODE_COURSES`,
-   `STUDIO_DAILY_RUN_LIMIT` and `FLOW2_PARALLEL_LANES`
-   (`SHARED_CONFIG_KEYS` in `00`).
+3. In a dashboard of a teacher's install, the Ledger ID and `TEACHER_EMAIL`
+   that `run.js` writes into the build (`INSTALL_VALUES`).
+4. The Central Ledger's `_CONFIG` tab, for district-wide values and the
+   switches and calendar every project shares (`SHARED_CONFIG_KEYS` in
+   `00`; the generated list is
+   [`SETUP_GUIDE_REFERENCE.md`](../SETUP_GUIDE_REFERENCE.md) §3.0). The
+   Teacher Dashboard's ⚙ Settings writes the per-course switches there.
 
 A project that is attached to the Ledger, or to a teacher's cloned sheet,
-therefore needs no properties for these at all. The dashboards need only
-`CENTRAL_LEDGER_SS_ID`. Per-teacher values and secrets are never read from
+therefore needs no properties for these at all. The dashboards need the
+Ledger's ID (`CENTRAL_LEDGER_SS_ID`, `ADMIN_SS_ID`) and the Teacher Dashboard
+also `TEACHER_EMAIL`, its access gate, never read from `_CONFIG`: in an
+install `run.js` builds them in; otherwise they are Script Properties. Per-teacher values and secrets are never read from
 the shared tab. `seedLedgerConfigTab()` builds the tab from existing
 properties; `showConfigSources()` shows where each value came from. See
 [`docs/deployment/script-properties.md`](../deployment/script-properties.md#script-properties-reference)

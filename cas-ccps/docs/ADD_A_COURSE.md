@@ -68,8 +68,8 @@ Two things shape the steps:
 
 ## Live (the operator)
 
-1. **Push** after the PR merges
-   ([`tools/clasp-sync/DEPLOYMENT_RUNBOOK.md`](../../tools/clasp-sync/DEPLOYMENT_RUNBOOK.md)).
+1. **Push** after the PR merges: `node run.js --latest`
+   ([`tools/clasp-sync/README.md`](../../tools/clasp-sync/README.md)).
    The course reaches the Central Ledger, the Teacher Dashboard and the
    Student Dashboard.
 2. **Upload the three data files to the teacher's Drive folder,** by
@@ -111,9 +111,9 @@ Two things shape the steps:
    - Then the rosters: `prepareRosterSections()` and `CanvasSectionMap`
      ([`SETUP_GUIDE.md`](SETUP_GUIDE.md), Step 9).
 9. **The rollout:** run `previewLessonRollout()` and read what it would do
-   for the course. `ROLLOUT_AUTO_APPLY` set to `all` takes the new course
-   in at once; set to a list of codes, it takes the course only once its
-   code is added
+   for the course. In the Teacher Dashboard's ⚙ Settings, **Nightly lesson
+   rollout** (`ROLLOUT_AUTO_APPLY`): `all` takes the new course in at once;
+   a list of codes takes it only once its code is turned on
    ([`features/lesson-rollout.md`](features/lesson-rollout.md)).
 
 When a course is added, the PR adds each live step as a row in the

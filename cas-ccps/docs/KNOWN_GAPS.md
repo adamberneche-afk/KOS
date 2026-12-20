@@ -56,25 +56,13 @@ Closed items 12–14 (duplicate declarations, the queue bridge's lock, the warm-
     `typeof ... !== "function"` guard (now checking `CentralLedger` itself)
     so a deployment that hasn't wired up the Library yet still gets the
     same graceful manual-fallback instructions instead of a bare
-    ReferenceError. **Done on this account:** the manifest's
-    `dependencies.libraries[0]` now holds the live Central Ledger's Library
-    ID and a published version (3 as of this writing), so the placeholders
-    are gone. The steps, kept for a second account and for each version
-    bump:
-    1. Open the live Central Ledger Apps Script project → Deploy → New
-       deployment → select type **Library** → Deploy.
-    2. Copy that deployment's Script ID and the version number it was
-       just published at.
-    3. Fill both into `unified-manual.appsscript.json`'s
-       `dependencies.libraries[0]` (`libraryId`, `version`), then push the
-       `unified-manual` project (or add the Library by hand via the
-       Script Editor's Resources → Libraries UI, entering the same Script
-       ID/version — either path produces the same result).
-    4. Re-publish a new Library version and bump `version` in the manifest
-       any time central-ledger's own code changes in a way that should
-       reach `unified-manual` — an Apps Script Library is pinned to a
-       specific version on purpose, so central-ledger changes never
-       silently reach consumers without an explicit version bump.
+    ReferenceError. **Closed 2026-11-30 for every install:** the library's ID
+    and version come from the install's registry, never the tracked
+    manifest: publish the Ledger as a library and put the version in
+    the registry's `cas-ccps\unified-manual\library-version.txt`, and `run.js` pins it in the
+    build (`docs/SETUP_GUIDE.md` step 3,
+    [`tools/clasp-sync/INSTALLS.md`](../../tools/clasp-sync/INSTALLS.md)). A new
+    library version later is the same edit.
 16. **Scaling fixes (external product review, Finding 6, "this quarter")**
     The review's count and the first two fixes (bounded Ledger reads, the CompetencyRegistry cache) are archived (`archive/2026-27-Q2/cas-ccps/README.md`, "Known gaps", item 16).
     - **Ledger retention, extending the `SCR_RETENTION_YEARS` pattern.**
@@ -83,7 +71,7 @@ Closed items 12–14 (duplicate declarations, the queue bridge's lock, the warm-
       explicitly unconfirmed against any real district retention
       schedule, same "correct the moment you know the real number"
       framing as `SCR_RETENTION_YEARS` itself) drives
-      `_archiveExpiredLedgerRows_()` (`10_AdminRecoveryPanel.js`), run on
-      the same daily/on-demand triggers as the SCRDecisionLog archival.
+      `_archiveExpiredLedgerRows_()` (`10_AdminRecoveryPanel.js`), run by
+      the overnight check (`34c`, `overnightArchiveDaily_`) and on demand.
 
 Closed items 17 (the Flow 2 escape hatch, external product review Finding 3) and 18 (the Studio Steps adoption) are archived (`archive/2026-27-Q2/cas-ccps/README.md`, "Known gaps").

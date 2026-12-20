@@ -3,9 +3,11 @@
 For a teacher whose CAS is installed: how to take a course from its
 competencies to lessons your students get, all from the Teacher Dashboard's
 📅 Lessons panel, with no step in this repo. Each step names the button that
-does it. The install itself is [`SETUP_GUIDE.md`](SETUP_GUIDE.md); it turns
-on what this guide relies on (building lessons in your install, the nightly
-rollout and the weekly Canvas cartridge).
+does it. The install itself is [`SETUP_GUIDE.md`](SETUP_GUIDE.md). Lessons
+are built in your install by default; the nightly rollout and the Friday
+Canvas cartridge are switches in ⚙ Settings (**Nightly lesson rollout**,
+**Canvas cartridge on Fridays**), each off until you turn it on for a
+course.
 
 The steps, in order:
 
