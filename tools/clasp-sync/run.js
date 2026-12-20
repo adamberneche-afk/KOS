@@ -162,8 +162,8 @@ const INIT_NOTES = {
   'rubric-response-sheet': "Step 3: run.js --bind rubric-response-sheet=<the wizard's MASTER Rubric Response sheet's link>.",
   'teacher-matrix-sheet': "Step 3: run.js --bind teacher-matrix-sheet=<the wizard's MASTER Teacher Matrix sheet's link>.",
   'master-student-template': 'Step 2: run.js --bind makes a new Doc for it and prints its MASTER_STUDENT_TEMPLATE_ID.',
-  'teacher-dashboard': 'Step 2: run.js --bind makes it. Step 5: its deployment ID in deployments.txt.',
-  'student-dashboard': 'Step 2: run.js --bind makes it. Step 5: its deployment ID in deployments.txt.',
+  'teacher-dashboard': 'Step 2: run.js --bind makes it. Its first push makes its deployment and writes deployments.txt.',
+  'student-dashboard': 'Step 2: run.js --bind makes it. Its first push makes its deployment and writes deployments.txt.',
   'family-sentinel': 'Optional: a private sheet the teacher owns (cas-ccps/docs/FAMILY_MAIL_SENTINEL.md);\n' +
     'add "family-sentinel" to install.json\'s projects to push it.',
 };
@@ -970,7 +970,7 @@ function run(argv) {
   // Before anything is read or pushed: the right Google account for this install.
   if (install) checkInstallAccount(install);
 
-  const ctx = { opts, repoRoot, registry, markers: {}, links: {}, lastDeploymentLines: [] };
+  const ctx = { opts, repoRoot, registry, install, markers: {}, links: {}, lastDeploymentLines: [], firstDeployed: {} };
   if (opts.verify) return verifyDeployments(ctx, targets);
   const results = {};
   for (const project of targets) {
@@ -1013,6 +1013,12 @@ function run(argv) {
     out("It should report the marker above. (clasp run can't do this -- it needs a GCP project.)");
     if (opts.headOnly) {
       out("--head-only: web apps' live deployments were not moved. Test at the /dev links; run again without --head-only to release.");
+    } else if (Object.keys(ctx.firstDeployed).length) {
+      out('New web app deployments (setup guide step 5.3). Set these once; later runs keep the URLs:');
+      const td = ctx.firstDeployed['teacher-dashboard'];
+      const sd = ctx.firstDeployed['student-dashboard'];
+      if (td) out(`  TEACHER_DASHBOARD_URL = ${td}   (Central Ledger and Unified Manual Script Properties)`);
+      if (sd) out(`  STUDENT_DASHBOARD_URL = ${sd}   (the Ledger's _CONFIG tab, and the master student template)`);
     } else {
       out('Deployment IDs are unchanged, so no URLs need re-pasting anywhere.');
     }
@@ -1339,6 +1345,7 @@ function invokePushOnly(ctx, workingDir) {
 // ---------------------------------------------------------------------------
 function invokePushAndPromote(ctx, workingDir, deploymentsFile, marker, projectName, codeUnchanged) {
   const keep = getKeepList(deploymentsFile);
+  if (keep === null && ctx.install) return firstDeployment(ctx, workingDir, deploymentsFile, marker, projectName);
   if (keep === null) {
     warn(`  no ${deploymentsFile} -- skipping. Put the deployment IDs to keep live in it, one per line. Currently live on this project:`);
     listDeploymentsEcho(ctx, workingDir);
@@ -1475,6 +1482,52 @@ function invokeRollback(ctx, workingDir, deploymentsFile, version, projectName) 
   return problems.length ? `FAILED: ${result}; ${problems.join('; ')}` : result;
 }
 
+// An install's web app with no deployments.txt yet: its first deployment
+// (setup guide step 5), made from the manifest's webapp settings and
+// recorded, so every later run promotes it and its /exec URL never changes.
+function firstDeployment(ctx, workingDir, deploymentsFile, marker, projectName) {
+  const push = claspPush(workingDir);
+  if (push.state === 'failed') {
+    warn(`  clasp push failed (exit ${push.status}) -- no deployment made.`);
+    return 'FAILED: push';
+  }
+  const ver = runClasp(['version', `${marker} ${isoLocal()}`], workingDir);
+  const m = /Created version (\d+)/.exec([...ver.stdout, ...ver.stderr].join('\n'));
+  if (!m) return 'FAILED: version (code IS pushed to HEAD; no deployment made)';
+  const n = m[1];
+  const dep = runClasp(['deploy', '--versionNumber', n, '--description', `${marker} v${n}`], workingDir);
+  echo(dep.stdout);
+  echo(dep.stderr);
+  const id = (/(AKfy[A-Za-z0-9_-]{20,})/.exec([...dep.stdout, ...dep.stderr].join('\n')) || [])[1];
+  if (dep.status !== 0 || !id) return `FAILED: deploy (v${n} is cut; make the deployment in the editor and put its ID in deployments.txt)`;
+  writeUtf8NoBom(deploymentsFile, id + '\n');
+  const url = `https://script.google.com/macros/s/${id}/exec`;
+  addLink(ctx, projectName, '/exec', url);
+  ctx.firstDeployed[projectName] = url;
+  return `v${n} -> its first deployment, recorded in deployments.txt`;
+}
+
+// The two dashboards are bound to nothing, so each needs the Ledger's ID and
+// the teacher's address (setup guide step 4.4). In an install, run.js knows
+// both: --bind recorded the Ledger's ID, install.json names the account. They
+// go into the build as INSTALL_VALUES, which 00's getConfig_() reads after
+// the project's own Script Properties. The build is never committed.
+const INSTALL_VALUE_PROJECTS = ['teacher-dashboard', 'student-dashboard'];
+const INSTALL_VALUES_FILE = 'zz_InstallValues.js';
+
+function writeInstallValues(install, registry, workingDir) {
+  let ledger = '';
+  try { ledger = String([].concat(readJson(path.join(registry, 'cas-ccps', 'central-ledger', '.clasp.json')).parentId || [])[0] || '').trim(); } catch { /* not bound yet */ }
+  if (!ledger) {
+    return 'install values: the Central Ledger is not bound yet (run.js --bind central-ledger=<link>), so set CENTRAL_LEDGER_SS_ID here by hand';
+  }
+  const values = { CENTRAL_LEDGER_SS_ID: ledger, ADMIN_SS_ID: ledger, TEACHER_EMAIL: install.account };
+  writeUtf8NoBom(path.join(workingDir, INSTALL_VALUES_FILE),
+    `// Written by tools/clasp-sync/run.js for install "${install.name}". Never committed.\n` +
+    `const INSTALL_VALUES = ${JSON.stringify(values, null, 2)};\n`);
+  return `install values: the Central Ledger's ID and TEACHER_EMAIL (${install.account}) built in`;
+}
+
 // ---------------------------------------------------------------------------
 // Project types. "flat" = one folder, .clasp.json at its root. "cas-ccps" =
 // shared-source project that tools/clasp-sync/sync.js builds into
@@ -1508,6 +1561,7 @@ function invokeProject(ctx, p) {
     }
     workingDir = path.join(repoRoot, 'cas-ccps', '.clasp-build', p.name);
     if (p.name === 'unified-manual') out('  ' + applyLibraryPin(registry, regDir, workingDir));
+    if (ctx.install && INSTALL_VALUE_PROJECTS.includes(p.name)) out('  ' + writeInstallValues(ctx.install, registry, workingDir));
   }
 
   try {

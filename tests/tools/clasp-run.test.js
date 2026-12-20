@@ -199,6 +199,15 @@ else if (a[0] === 'push') {
     else if (arg('--type') === 'docs') console.log('Created new Google Doc: https://drive.google.com/open?' + 'id=' + 'NEWDOCxxxxxxxxxxxxxxxxx' + s.made);
     fs.writeFileSync(require('path').join(process.cwd(), '.clasp.json'), JSON.stringify(cfg));
   }
+} else if (a[0] === 'deploy') {
+  // Like clasp: a new deployment of the version named, its ID printed.
+  if (s.deployMode === 'fail') { console.error('deploy exploded'); code = 1; }
+  else {
+    const v = a[a.indexOf('--versionNumber') + 1];
+    const id = 'AKfy' + 'cbFAKEDEPLOYMENTxxxxxx' + v;
+    s.deployments.push({ id: id, version: v, desc: a[a.indexOf('--description') + 1] });
+    console.log('Deployed ' + id + ' @' + v);
+  }
 } else if (a[0] === 'update-deployment') {
   const d = s.deployments.find((x) => x.id === a[1]);
   if (!d) { console.error('no such deployment'); code = 1; }
@@ -1048,3 +1057,53 @@ test('--bind: a failed clasp create records nothing for that project and fails t
   assert.equal(fs.existsSync(path.join(w.registry, 'cas-ccps', 'teacher-dashboard', '.clasp.json')), false);
 });
 
+test('an install\'s dashboard: the Ledger ID and TEACHER_EMAIL built in, its first deployment made and recorded', () => {
+  const w = installWorld(PILOT, {});
+  const reg = (p) => path.join(w.registry, 'cas-ccps', p);
+  const ledger = 'LEDGER' + 'x'.repeat(30);
+  fs.writeFileSync(path.join(reg('central-ledger'), '.clasp.json'), JSON.stringify({ scriptId: 'SCRIPT-PILOT-CL', parentId: ledger }));
+  fs.writeFileSync(path.join(reg('teacher-dashboard'), '.clasp.json'), JSON.stringify({ scriptId: 'SCRIPT-PILOT-TD' }));
+  const built = path.join(w.repo, 'cas-ccps', '.clasp-build', 'teacher-dashboard', 'zz_InstallValues.js');
+
+  let r = w.run(['--registry', w.registry, '--repo-root', w.repo, '--only', 'teacher-dashboard']);
+  assert.equal(r.status, 0, r.out);
+  const sandbox = {};
+  new Function('box', fs.readFileSync(built, 'utf8') + '\nbox.v = INSTALL_VALUES;')(sandbox);
+  assert.deepEqual(sandbox.v, { CENTRAL_LEDGER_SS_ID: ledger, ADMIN_SS_ID: ledger, TEACHER_EMAIL: PILOT });
+  assert.equal(w.calls('deploy').length, 1);
+  const id = 'AKfy' + 'cbFAKEDEPLOYMENTxxxxxx4';
+  assert.deepEqual(w.calls('deploy')[0].args.slice(0, 3), ['deploy', '--versionNumber', '4']);
+  assert.equal(fs.readFileSync(path.join(reg('teacher-dashboard'), 'deployments.txt'), 'utf8'), id + '\n');
+  assert.match(r.out, /v4 -> its first deployment, recorded in deployments\.txt/);
+  assert.ok(r.out.includes('TEACHER_DASHBOARD_URL = https://script.google.com/macros/s/' + id + '/exec'), r.out);
+
+  // The next run promotes that deployment: no second one.
+  r = w.run(['--registry', w.registry, '--repo-root', w.repo, '--only', 'teacher-dashboard']);
+  assert.equal(r.status, 0, r.out);
+  assert.equal(w.calls('deploy').length, 1);
+  assert.equal(w.calls('update-deployment').length, 1);
+  assert.doesNotMatch(r.out, /TEACHER_DASHBOARD_URL =/);
+});
+
+test('an install\'s dashboard before the Ledger is bound: no install values; a failed deploy records nothing', () => {
+  const w = installWorld(PILOT);
+  const reg = (p) => path.join(w.registry, 'cas-ccps', p);
+  fs.writeFileSync(path.join(reg('student-dashboard'), '.clasp.json'), JSON.stringify({ scriptId: 'SCRIPT-PILOT-SD' }));
+  const st = w.state(); st.deployMode = 'fail'; fs.writeFileSync(w.stateFile, JSON.stringify(st));
+  const r = w.run(['--registry', w.registry, '--repo-root', w.repo, '--only', 'student-dashboard']);
+  assert.equal(r.status, 1, r.out);
+  assert.match(r.out, /the Central Ledger is not bound yet .*set CENTRAL_LEDGER_SS_ID here by hand/);
+  assert.equal(fs.existsSync(path.join(w.repo, 'cas-ccps', '.clasp-build', 'student-dashboard', 'zz_InstallValues.js')), false);
+  assert.match(r.out, /FAILED: deploy \(v4 is cut/);
+  assert.equal(fs.existsSync(path.join(reg('student-dashboard'), 'deployments.txt')), false);
+});
+
+test('outside an install a web app with no deployments.txt is still skipped, with no install values', () => {
+  const w = world({ registerLeaderHub: false });
+  fs.mkdirSync(path.join(w.registry, 'cas-ccps', 'teacher-dashboard'), { recursive: true });
+  fs.writeFileSync(path.join(w.registry, 'cas-ccps', 'teacher-dashboard', '.clasp.json'), JSON.stringify({ scriptId: 'SCRIPT-TD' }));
+  const r = w.run(['--registry', w.registry, '--repo-root', w.repo, '--only', 'teacher-dashboard']);
+  assert.match(r.out, /SKIPPED: no deployments\.txt/);
+  assert.equal(w.calls('deploy').length, 0);
+  assert.equal(fs.existsSync(path.join(w.repo, 'cas-ccps', '.clasp-build', 'teacher-dashboard', 'zz_InstallValues.js')), false);
+});

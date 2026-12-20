@@ -19,27 +19,14 @@
 //      the setup wizard via 19_ClonedSheetConfig.js). ADMIN_SS_ID defaults
 //      to the Ledger ID: every installer and the setup wizard set the two
 //      to the same spreadsheet.
-//   3. District-wide settings (SHARED_CONFIG_KEYS, below) from the Central
+//   3. In a dashboard of a teacher's install, the Ledger ID and
+//      TEACHER_EMAIL that run.js wrote into the build (INSTALL_VALUES).
+//   4. District-wide settings (SHARED_CONFIG_KEYS, below) from the Central
 //      Ledger's own _CONFIG tab — one place instead of one property per
 //      project. seedLedgerConfigTab() creates it; showConfigSources() says
 //      where each value came from.
 //
-// ADMIN-ONLY PROPERTIES (set manually before distributing teacher manuals):
-//   ADMIN_ROOT_FOLDER_ID  — admin Assignments root folder
-//   CENTRAL_LEDGER_SS_ID  — Distribution Ledger + Queue spreadsheet
-//   ADMIN_SS_ID           — Admin Queue/Staging spreadsheet
-//   ADMIN_NOTIFY_EMAIL    — admin alert email address
-//   TEACHER_DASHBOARD_URL — deployed URL of Script 07 web app
-//   STUDENT_DASHBOARD_URL — deployed URL of Script 13 web app
-//   STUDENT_EMAIL_DOMAIN  — district student-account domain (Script 29's
-//                           ID validation); defaults to "ccpsnet.net" if unset
-//
-// TEACHER PROPERTIES (written automatically by Setup Script 16 — UnifiedManualSetup):
-//   TEACHER_NAME, TEACHER_EMAIL, TEACHER_SUBJECT
-//   TEACHER_MATRIX_SS_ID, TEACHER_FOLDER_ID
-//   RUBRIC_FORM_URL, CONFIRM_REVIEW_FORM_URL
-//   CONFIRM_REVIEW_FORM_ID, RUBRIC_QUEUE_TAB
-//   CONFIRM_ENTRY_DRAFT_ID ... CONFIRM_ENTRY_DOD
+// Every key, who sets it and where: SETUP_GUIDE_REFERENCE.md §3.0.
 
 // =============================================================================
 
@@ -927,6 +914,12 @@ function _resolveConfigValues_() {
       sources.CENTRAL_LEDGER_SS_ID = fromSheet.source;
     }
   }
+  // A dashboard's build in a teacher's install carries INSTALL_VALUES
+  // (run.js writes it; no other file declares it).
+  const inst = typeof INSTALL_VALUES === "object" && INSTALL_VALUES ? INSTALL_VALUES : {};
+  Object.keys(inst).forEach(function (k) {
+    if (!values[k] && inst[k]) { values[k] = String(inst[k]); sources[k] = "this install's build (run.js)"; }
+  });
   if (!values.CENTRAL_LEDGER_SS_ID) {
     throw new Error(
       "Script Properties not configured. Missing: CENTRAL_LEDGER_SS_ID\n" +

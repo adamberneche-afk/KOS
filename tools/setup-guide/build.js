@@ -758,7 +758,8 @@ function buildReference(opts) {
     L.push('');
     L.push('In every project that includes `00_SharedConfig.js` (' + withShared.map((k) => '`' + projects[k].short + '`').join(', ') + '),');
     L.push('these are resolved in order: the project\'s own Script Property, then (for the Ledger ID) the attached');
-    L.push('sheet, then the Central Ledger\'s `_CONFIG` tab for the keys in `SHARED_CONFIG_KEYS`. `showConfigSources()`,');
+    L.push('sheet, then (in a dashboard of a teacher\'s install) the values `run.js` built in (`INSTALL_VALUES`),');
+    L.push('then the Central Ledger\'s `_CONFIG` tab for the keys in `SHARED_CONFIG_KEYS`. `showConfigSources()`,');
     L.push('run in a project, says where each value came from. `CENTRAL_LEDGER_SS_ID` is the one key without which');
     L.push('`getConfig_()` throws; `ADMIN_SS_ID` defaults to it.');
     L.push('');
