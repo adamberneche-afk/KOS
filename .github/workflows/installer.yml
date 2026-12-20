@@ -59,6 +59,8 @@ jobs:
           findstr /c:"Not logged in" who.txt || exit /b 1
           call smoke\KOS\kos.cmd start "Smoke" && exit /b 1
           echo kos start refused with no one signed in, as it should
+          rem echo keeps the refusal's exit code; end the step on success.
+          exit /b 0
 
       - name: Publish the release
         if: startsWith(github.ref, 'refs/tags/installer-') || inputs.tag != ''
