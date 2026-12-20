@@ -611,7 +611,7 @@ function _ldocWriteChecks_(body, a, inParts) {
   }
   if (dod.notes) { _ldocH_(body, "Your grading notes", 3); _ldocListLines_(body, dod.notes); }
   if (dod.rule) {
-    body.appendParagraph("Passing: " + (/Milestone 1/.test(dod.rule)
+    body.appendParagraph("Passing: " + (/(Competency|Milestone) 1\b/.test(dod.rule)
       ? "the first goal listed must be fully shown, and every other required goal at least partly shown. " +
         "The goals it can also show never count against the student."
       : dod.rule));

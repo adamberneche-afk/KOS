@@ -50,8 +50,8 @@ const GUARDRAILS = [
     protects: "Students receiving feedback from an evaluator that is not grading consistently.",
     code: "39g_HeldFeedback.js",
     settings: [
-      { label: "Agreement below which feedback is held", kind: "property", name: "CONSISTENCY_MIN_AGREEMENT", unit: "of milestones agreeing", default: 0.8 },
-      { label: "Milestones compared before the hold can start", kind: "code", name: "CP_MIN_COMPARED", unit: "milestones", default: 20, file: "39e_ConsistencyProbe.js" },
+      { label: "Agreement below which feedback is held", kind: "property", name: "CONSISTENCY_MIN_AGREEMENT", unit: "of competencies and task requirements agreeing", default: 0.8 },
+      { label: "Competencies and task requirements compared before the hold can start", kind: "code", name: "CP_MIN_COMPARED", unit: "competencies and task requirements", default: 20, file: "39e_ConsistencyProbe.js" },
     ],
   },
   {

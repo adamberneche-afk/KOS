@@ -298,7 +298,7 @@ test('built here, a lesson changed only in its warm-up is the repo builder\'s le
   assert.equal(sub.draft.status, 'PROPOSED', 'no import step: the proposal is built at once');
   assert.equal(env.exported.getLessonEditor('8175-L04').buildsHere, true, 'the panel says so');
   assert.match(sub.draft.proposal.fields.promptText, /What your work needs to show:/);
-  assert.match(sub.draft.proposalNote, /The checker grades these milestones:\n1\. 8175-56 /);
+  assert.match(sub.draft.proposalNote, /The checker grades these competencies and task requirements:\nCompetency 1: 8175-56 /);
   assert.equal(lessonsTab(env), null, 'nothing is live until the teacher accepts');
 
   const before = plain(env.exported.lessonGet_('8175-L04'));
@@ -361,7 +361,7 @@ test('built here, a lesson with parts and a task left to a brief are refused, ea
   assert.match(refused.issues.join('\n'), /left to a brief is drafted by the repo import/);
 });
 
-test('built here, a new lesson goes live at the end of its course, with its tiers\' checklist and milestones', () => {
+test('built here, a new lesson goes live at the end of its course, with its tiers\' checklist, competencies and task requirements', () => {
   const env = setUp({ buildHere: true, realRubrics: true });
   const d = env.exported.saveLessonDraft({ kind: 'NEW', course: '8175', fields: NEW_FIELDS }).draft;
   assert.equal(env.exported.submitLessonDraft(d.draftId).draft.status, 'PROPOSED');
@@ -374,6 +374,6 @@ test('built here, a new lesson goes live at the end of its course, with its tier
   assert.match(a.promptText, /^Assignment: /);
   assert.match(a.promptText, /What your work needs to show:\n\n- .* \(required\)/);
   assert.equal(a.milestoneCompetencyIds[0], NEW_FIELDS.primary);
-  assert.match(a.definitionOfDone, /PRIMARY COMPETENCY \(Milestone 1; must be MET\)/);
+  assert.match(a.definitionOfDone, /PRIMARY COMPETENCY \(Competency 1; must be MET\)/);
   assert.deepEqual(plain(a.plan.days[0].blocks.map((b) => b.mode)), ['warmup', 'discuss', 'devices']);
 });

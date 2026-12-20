@@ -123,7 +123,7 @@ function seedAssignments_(opts) {
     " to the TeacherMatrix in " + matrix.ss.getName() + "; " + result.skipped.length + " skipped.";
   Logger.log("[S53] " + result.message);
   result.planned.forEach(p => Logger.log("[S53]   " + p.configId + "  " + p.unitName + " — " + p.courseName +
-    " (milestone competencies: " + p.competencies + ")"));
+    " (competencies: " + p.competencies + ")"));
   result.skipped.forEach(s => Logger.log("[S53]   skip " + s.configId + ": " + s.reason));
   return result;
 }
@@ -220,7 +220,7 @@ function refreshAssignments_(opts) {
       ids: r.slice(AS_REFRESH_COLS_.COMP_IDS, AS_REFRESH_COLS_.COMP_IDS + 4).map(competencyIdText_),
       objectives: String(r[AS_REFRESH_COLS_.OBJECTIVES] || "").trim(),
     };
-    if (want.milestones.some((m, j) => m.trim() !== have.milestones[j])) fields.push("milestones");
+    if (want.milestones.some((m, j) => m.trim() !== have.milestones[j])) fields.push("competencies and task requirements");
     if (want.dod.trim() !== have.dod) fields.push("definition of done");
     if (want.ids.some((m, j) => m !== have.ids[j])) fields.push("competency IDs");
     if (want.objectives !== have.objectives) fields.push("objectives");

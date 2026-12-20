@@ -24,8 +24,9 @@ const LESSON_EXAMPLES_RULE = 'Judge each competency only by what this assignment
   'a competency are examples of what evidence can look like, not a checklist: one specific, well-done example ' +
   'that fits the task is enough, and a part of a competency the task does not ask for is never required.';
 
-const LESSON_TIER_RULE = 'PASSING RULE: APPROVED when Milestone 1 (the primary competency) is MET and Milestones 2, 3 ' +
-  'and 4 are each MET or PARTIALLY MET. Tertiary competencies never affect the result.';
+const LESSON_TIER_RULE = 'PASSING RULE: APPROVED when Competency 1 (the primary competency) is MET and items 2, 3 ' +
+  'and 4 (each a competency or a task requirement) are each MET or PARTIALLY MET. Tertiary competencies never ' +
+  'affect the result.';
 
 /**
  * A competency's criteria lines. The state indicators, each once. When the
@@ -168,7 +169,7 @@ function lessonApplyTiers_(a, comps, t, grading, vocab, objectives, where) {
     'THE TASK (what the student was asked to do)',
     String(a.promptText || '').trim(),
     '',
-    'PRIMARY COMPETENCY (Milestone 1; must be MET)',
+    'PRIMARY COMPETENCY (Competency 1; must be MET)',
     ...block([t.primary]),
     '',
     'SECONDARY COMPETENCIES (must be at least PARTIALLY MET)',

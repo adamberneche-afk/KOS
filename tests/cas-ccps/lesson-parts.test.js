@@ -61,7 +61,7 @@ test('each part\'s task: the opening, its own paragraphs and vocabulary; Part 1 
   assert.doesNotMatch(p2.promptText, /Part 3:/);
   assert.match(p3.promptText, /What your work needs to show:\n\n- For each of the three questions, you say whether it collects quantitative or qualitative data/);
   assert.match(p3.definitionOfDone, /^ASSIGNMENT: Venue Market Research & Survey Design — Part 3: Why These Questions Work/);
-  assert.match(p3.definitionOfDone, /PRIMARY COMPETENCY \(Milestone 1; must be MET\)\n- 8177-83 Develop a market research project\./);
+  assert.match(p3.definitionOfDone, /PRIMARY COMPETENCY \(Competency 1; must be MET\)\n- 8177-83 Develop a market research project\./);
 });
 
 test('the builder refuses a part with no primary, a tier outside the lesson, or a competency no part covers', () => {

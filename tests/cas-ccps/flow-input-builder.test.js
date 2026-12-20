@@ -44,7 +44,7 @@ function load(extraGlobals) {
     [SHARED_CONFIG_PATH, ...SHARED_CONFIG_PATH_PARTS, path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', '32_CompetencyRubricImporter.js'), DOC_HEADER_PATH, QUEUE_BRIDGE_PATH, TURNIN_GATE_PATH, FLOW2_PROMPT_PATH, SERVICE_PATH, BUILDER_PATH, PARTS_PATH, PROMPTS_PATH,
       ASSIGNMENTS_PATH, path.join(path.dirname(HELD_PATH), '55c_Lessons.js'), CONSISTENCY_PATH, HELD_PATH, path.join(path.dirname(HELD_PATH), '39h_HeldFeedbackRows.js')],
     [
-      'buildFlowInputRows', 'harvestFlowInputResults', 'FI', 'FI_HEADERS', 'TABS',
+      'buildFlowInputRows', 'harvestFlowInputResults', 'FI', 'FI_HEADERS', 'TABS', '_fiTiersFromDod_',
       'STG_STATUS', 'STG_STUDENT_FILE_ID', 'STG_CONFIG_ID', 'STG_TEACHER_EMAIL',
       'LEDGER', '_fiCheckPlausibility_', '_fiDistinguishingWords_', 'recordStudentAssignment_',
       '_fiInsertEvaluation_', 'responseZoneBounds_', 'flow2HeldTwiceLine_',
@@ -600,7 +600,7 @@ test('buildFlowInputRows: writes the Flow 2 prompt pre-substituted, leaving only
   const matrixSs = setUpTeacherMatrix(sandbox, 'matrix-ss-1');
   matrixSs.getSheetByName('TeacherMatrix').appendRow(teacherMatrixRow({
     configId: 'VDOE-ABC-2026', unitName: 'Campaign Pitch', tier: 'Advanced',
-    persona: 'Strict Coach', m1: 'Milestone one text', dod: 'Definition text' }));
+    persona: 'Strict Coach', m1: 'Milestone one text', dod: 'Definition text', c1: '8175-20', c3: '8175-21' }));
 
   exported.buildFlowInputRows();
 
@@ -614,6 +614,14 @@ test('buildFlowInputRows: writes the Flow 2 prompt pre-substituted, leaving only
   assert.ok(prompt.indexOf('Strict Coach') !== -1);
   assert.ok(prompt.indexOf('Milestone one text') !== -1);
   assert.ok(prompt.indexOf('Definition text') !== -1);
+  // Each item is named for what it is: a competency when it has a competency ID, else a task requirement.
+  assert.ok(prompt.indexOf('Competency 1: Milestone one text') !== -1);
+  assert.ok(prompt.indexOf('Task requirement 2: M2') !== -1);
+  assert.ok(prompt.indexOf('Competency 3: M3') !== -1);
+  assert.ok(prompt.indexOf('  TASK REQUIREMENT 4 -- [MET / PARTIALLY MET / NOT MET]') !== -1);
+  assert.ok(prompt.indexOf('2. COMPETENCY BREAKDOWN') !== -1);
+  assert.equal(prompt.indexOf('MILESTONE BREAKDOWN'), -1);
+  assert.equal(prompt.indexOf('Milestone 1:'), -1);
   assert.equal(prompt.indexOf('{{UNIT_NAME}}'), -1, 'no unsubstituted rubric placeholders remain');
   assert.equal(prompt.indexOf('{{PERSONA}}'), -1);
   assert.equal(prompt.indexOf('{{DOD}}'), -1);
@@ -952,6 +960,17 @@ test('tiers: an APPROVED the outcomes do not support is set aside, not delivered
   assert.equal(r.lastResult, '', 'no result recorded');
   assert.deepEqual(r.evidence, []);
   assert.equal(r.docText, '[No feedback yet. Use the panel to run a check.]');
+});
+
+// The tier rule as 55d words it now; TIERED_DOD above is a row built before.
+test('tiers: the rule worded "Competency 1" is the same rule as a row built with "Milestone 1"', () => {
+  const dod = TIERED_DOD.replace('(Milestone 1; must be MET)', '(Competency 1; must be MET)')
+    .replace(/PASSING RULE: .*/, 'PASSING RULE: APPROVED when Competency 1 (the primary competency) is MET and items 2, 3 ' +
+      'and 4 (each a competency or a task requirement) are each MET or PARTIALLY MET. Tertiary competencies never affect the result.');
+  const { exported } = load();
+  assert.equal(JSON.stringify(exported._fiTiersFromDod_(dod)), JSON.stringify({ tertiary: ['8175-40', '8175-66'] }));
+  assert.equal(JSON.stringify(exported._fiTiersFromDod_(TIERED_DOD)), JSON.stringify({ tertiary: ['8175-40', '8175-66'] }));
+  assert.equal(exported._fiTiersFromDod_('PASSING STANDARD\nAll four.'), null);
 });
 
 // ── The stale-input re-arm (2026-11-14) ──────────────────────────────────

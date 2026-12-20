@@ -251,16 +251,17 @@ function _drMeasure_(row) {
 // machine lines it has.
 function _drShape_(output) {
   const text = String(output || "");
-  const heads = [["OVERALL ASSESSMENT", "OA"], ["MILESTONE BREAKDOWN", "MB"], ["REQUIRED REVISIONS", "RR"],
+  const heads = [["OVERALL ASSESSMENT", "OA"], ["(?:COMPETENCY|MILESTONE) BREAKDOWN", "MB"], ["REQUIRED REVISIONS", "RR"],
     ["YOUR PROCESS", "YP"], ["ALSO SHOWN", "AS"], ["COMPLIANCE STAMP", "CS"]];
   const parts = [];
   heads.forEach(function (h) {
     const m = new RegExp("^\\s*(\\d+[a-z]?\\.)?\\s*" + h[0] + "\\b", "mi").exec(text);
     if (m) parts.push((m[1] || "") + h[1]);
   });
-  const label = /MILESTONE 1[ \t]*--[ \t]*\[/i.test(text) ? "--[]" :
-    /MILESTONE 1[ \t]*--[ \t]*\w+([ \t]+\w+)?\./i.test(text) ? "--." :
-    /MILESTONE 1[ \t]*--/i.test(text) ? "--" : /MILESTONE 1[ \t]*:/i.test(text) ? ":" : "?";
+  const one = "(?:MILESTONE|COMPETENCY|TASK REQUIREMENT) 1[ \\t]*"; // the first item's label, either wording
+  const label = new RegExp(one + "--[ \\t]*\\[", "i").test(text) ? "--[]" :
+    new RegExp(one + "--[ \\t]*\\w+([ \\t]+\\w+)?\\.", "i").test(text) ? "--." :
+    new RegExp(one + "--", "i").test(text) ? "--" : new RegExp(one + ":", "i").test(text) ? ":" : "?";
   const lines = [["[SYSTEM:", "S"], ["[SUGGESTED_SCORE:", "SC"], ["[SCR_RATING:", "SR"], ["[ALSO_SHOWN:", "A"], ["[RUN_INFO:", "R"],
     ["[MILESTONE_OUTCOMES:", "O"]].filter(function (l) { return text.indexOf(l[0]) !== -1; })
     .map(function (l) { return l[1]; });

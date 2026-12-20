@@ -179,7 +179,7 @@ function writeCompetencyEvidenceFromFlow2_(studentEmail, configId, studentFileId
   }
 
   Logger.log("[S37b] CompetencyEvidence: wrote " + written + " row(s), skipped " + skipped +
-    " milestone(s) (missing competency ID or outcome).");
+    " item(s) (missing competency ID or outcome).");
   return { written: written, skipped: skipped };
 }
 

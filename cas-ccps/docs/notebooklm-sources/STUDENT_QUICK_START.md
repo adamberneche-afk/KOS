@@ -89,9 +89,9 @@ Open your document and click **Comments** (top right). Each comment starts with 
 >
 > A few sentences on what your work does well and what would make it stronger.
 >
-> **Milestone breakdown**
+> **Competency breakdown**
 >
-> Each milestone (a part of the task) marked MET, PARTIALLY MET or NOT MET, with a reason.
+> Each competency, and each task requirement (a part of the task, like “Completes every part of the task”), marked MET, PARTIALLY MET or NOT MET, with a reason.
 >
 > **What to do next**
 >

@@ -304,21 +304,20 @@ function onTeacherConfirmSubmit(e) {
   const draftId = r["Draft ID"]?.[0]?.trim() || "";
   const unitName = r["Assignment Name"]?.[0]?.trim() || "";
   const persona = r["AI Coach Persona"]?.[0]?.trim() || "";
-  const milestone1 = r["Milestone 1"]?.[0]?.trim() || "";
-  const milestone2 = r["Milestone 2"]?.[0]?.trim() || "";
-  const milestone3 = r["Milestone 3"]?.[0]?.trim() || "";
-  const milestone4 = r["Milestone 4"]?.[0]?.trim() || "";
+  const milestone1 = (r["Competency 1"] || r["Milestone 1"])?.[0]?.trim() || "";
+  const milestone2 = (r["Competency 2"] || r["Milestone 2"])?.[0]?.trim() || "";
+  const milestone3 = (r["Competency 3"] || r["Milestone 3"])?.[0]?.trim() || "";
+  const milestone4 = (r["Competency 4"] || r["Milestone 4"])?.[0]?.trim() || "";
   const dod = r["Passing Standard"]?.[0]?.trim() || "";
   const confirmEmail = r["Email Address"]?.[0]?.trim() || "";
 
-  // ── M5 ── the four new competency-tagging fields. Field names here
-  // must match exactly whatever labels are used when the four new
-  // Dropdown questions are added to the live Confirmation Form (Piece 2a
-  // — a manual Forms-UI edit, tracked separately from this script).
-  const milestone1CompetencyId = r["Competency — Milestone 1"]?.[0]?.trim() || "";
-  const milestone2CompetencyId = r["Competency — Milestone 2"]?.[0]?.trim() || "";
-  const milestone3CompetencyId = r["Competency — Milestone 3"]?.[0]?.trim() || "";
-  const milestone4CompetencyId = r["Competency — Milestone 4"]?.[0]?.trim() || "";
+  // ── M5 ── the four competency-tagging fields. Field names here must
+  // match the form's titles (16's addCompetencyDropdownItems_); a form made
+  // before the titles said "Competency" answers under its "Milestone" ones.
+  const milestone1CompetencyId = (r["Competency 1 — SCR task"] || r["Competency — Milestone 1"])?.[0]?.trim() || "";
+  const milestone2CompetencyId = (r["Competency 2 — SCR task"] || r["Competency — Milestone 2"])?.[0]?.trim() || "";
+  const milestone3CompetencyId = (r["Competency 3 — SCR task"] || r["Competency — Milestone 3"])?.[0]?.trim() || "";
+  const milestone4CompetencyId = (r["Competency 4 — SCR task"] || r["Competency — Milestone 4"])?.[0]?.trim() || "";
 
   // ── M6 ── the lesson-unit tagging field, added by
   // 16_UnifiedManualSetup.js (addLessonUnitDropdownItem_). Same storage shape as the four
@@ -339,17 +338,17 @@ function onTeacherConfirmSubmit(e) {
   // (e.g. Script 22's competency ID validation, Script 29's GoogleID
   // format check) rather than introducing a new throw-on-invalid path.
   const missingCompetencyFields = [
-    !milestone1CompetencyId && "Milestone 1",
-    !milestone2CompetencyId && "Milestone 2",
-    !milestone3CompetencyId && "Milestone 3",
-    !milestone4CompetencyId && "Milestone 4",
+    !milestone1CompetencyId && "Competency 1",
+    !milestone2CompetencyId && "Competency 2",
+    !milestone3CompetencyId && "Competency 3",
+    !milestone4CompetencyId && "Competency 4",
   ].filter(Boolean);
   if (missingCompetencyFields.length > 0) {
     Logger.log("[CONFIRM] WARNING — draft " + draftId +
       " confirmed with missing competency mapping for: " +
       missingCompetencyFields.join(", ") +
       ". Evidence from this assignment will not be attributable to a " +
-      "competency for the affected milestone(s) until corrected.");
+      "competency for those items until corrected.");
   }
   // ── M6 ── same soft-validation treatment for the lesson unit field.
   if (!lessonUnitId) {
@@ -512,15 +511,15 @@ function sendReviewEmail_(email, name, configId, config, reviewUrl) {
     "------------------------------------\n\n" +
     "Assignment Name: " + config.unitName + "\n\n" +
     "AI Coach Persona:\n" + config.persona + "\n\n" +
-    "Milestone 1:\n" + config.milestone1 + "\n\n" +
-    "Milestone 2:\n" + config.milestone2 + "\n\n" +
-    "Milestone 3:\n" + config.milestone3 + "\n\n" +
-    "Milestone 4:\n" + config.milestone4 + "\n\n" +
+    "Competency 1:\n" + config.milestone1 + "\n\n" +
+    "Competency 2:\n" + config.milestone2 + "\n\n" +
+    "Competency 3:\n" + config.milestone3 + "\n\n" +
+    "Competency 4:\n" + config.milestone4 + "\n\n" +
     "Passing Standard (hidden from students):\n" + config.definitionOfDone + "\n\n" +
     "------------------------------------\n\n" +
-    "NEW — for each milestone, you'll also select the Student Competency\n" +
-    "Record (SCR) competency it addresses. This is required for all four\n" +
-    "milestones — pick the closest match if a milestone covers more than one.\n" +
+    "For each competency, you'll also select the Student Competency\n" +
+    "Record (SCR) task it addresses. This is required for all four\n" +
+    "competencies — pick the closest match if one covers more than one task.\n" +
     "This selection is never guessed by the system; it's always your call.\n\n" +
     "You'll also pick which pacing-guide lesson unit this assignment belongs\n" +
     "to — also always your call, never guessed.\n\n" +

@@ -74,7 +74,7 @@ ASSIGNMENT PROMPT TEMPLATE (for context only — do not evaluate this):
 
 INSTRUCTIONS:
 - Read the rubric text below carefully.
-- Extract the four most important and distinct evaluation criteria as milestones.
+- Extract the four most important and distinct evaluation criteria as four numbered items (milestone1 to milestone4 below), each a competency or a task requirement.
 - If more than four criteria exist, synthesize and consolidate into the four most essential.
 - If any field cannot be confidently extracted, infer a reasonable value from the course context and tier.
 - The definitionOfDone must be comprehensive — it is hidden from students and used as the final evaluation gate.
@@ -89,7 +89,7 @@ REQUIRED JSON SCHEMA:
   "milestone2": "string — second major evaluation criterion.",
   "milestone3": "string — third major evaluation criterion.",
   "milestone4": "string — fourth major evaluation criterion. Should represent the highest-order thinking required.",
-  "definitionOfDone": "string — the complete hidden passing standard. Include ALL of: minimum quality thresholds for each milestone, any structural or formatting requirements, evidence standards, and the overall benchmark that distinguishes passing from failing work. This must be specific enough that a consistent pass/fail decision can be made from it alone."
+  "definitionOfDone": "string — the complete hidden passing standard. Include ALL of: minimum quality thresholds for each item, any structural or formatting requirements, evidence standards, and the overall benchmark that distinguishes passing from failing work. This must be specific enough that a consistent pass/fail decision can be made from it alone."
 }
 
 RUBRIC TEXT TO PARSE:

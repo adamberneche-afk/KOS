@@ -142,6 +142,7 @@ debt rules; this file doesn't repeat them.
 - **No full 8175/8177 cartridge re-import, ever** (it duplicates modules): the Friday weekly cartridge (79) carries a changed lesson not yet in Canvas, and a lesson already there changes by hand. A course's first import (8110's) is fine. (11-19, 11-30)
 - **8175's Canvas pages may not say "CAS document"** (`canvas-cartridge.test.js`); its pages already explain each part's doc. **A bracketed "Your" plus a capital word in any `.md`** fails the placeholder check. (11-30)
 - **Drive won't rename the teacher-plan docs** through the connector, though the Docs connector edits them (Drive reports `canEdit: false` either way); give the operator the new title. (11-30)
+- **People read "competency" and "task requirement", never "milestone".** A graded item with a competency ID is "Competency N", one without is "Task requirement N" (00's `criterionLabel_`), on every page, prompt, form and report, as the SCR scale is one scale (12-20). "Milestone" stays only in names people don't read: TeacherMatrix's `Milestone1`–`4` columns, `milestones`/`milestoneCompetencyIds` in lesson records, `milestone_text`, `[MILESTONE_OUTCOMES]`. Parsers accept both wordings, since old rows and feedback keep theirs. (12-20)
 
 ## kos-personal and the KOS Project
 

@@ -74,7 +74,7 @@ test('preview names the stale row and changes nothing; refresh rewrites only its
   const { exported, tab, old } = setup();
   const p = exported.previewAssignmentRefresh();
   assert.deepEqual(p.changed.map((c) => [c.configId, c.fields]),
-    [['CAS-8175-L07', 'milestones, definition of done, competency IDs, objectives']]);
+    [['CAS-8175-L07', 'competencies and task requirements, definition of done, competency IDs, objectives']]);
   assert.equal(p.notInRepo, 1);
   assert.equal(tab.getRange(2, 9).getValue(), old[8], 'a preview writes nothing');
 
@@ -117,8 +117,8 @@ test('a tiered assignment: primary, secondaries and tertiaries in the Definition
   assert.deepEqual(a.milestoneCompetencyIds.slice(1, 1 + tiers.secondary.length), tiers.secondary);
   assert.equal(a.milestones[3], 'Completes every part of the task the assignment asks for.');
   assert.deepEqual(a.tertiaryCompetencyIds, tiers.tertiary);
-  assert.match(a.definitionOfDone, /PRIMARY COMPETENCY \(Milestone 1; must be MET\)/);
-  assert.match(a.definitionOfDone, /PASSING RULE: APPROVED when Milestone 1/);
+  assert.match(a.definitionOfDone, /PRIMARY COMPETENCY \(Competency 1; must be MET\)/);
+  assert.match(a.definitionOfDone, /PASSING RULE: APPROVED when Competency 1/);
   tiers.tertiary.forEach((id) => assert.match(a.definitionOfDone, new RegExp('\\n- ' + id + ' ')));
   assert.match(a.promptText, /What your work needs to show:[\s\S]*\(required\)[\s\S]*You can also show:/);  // The checklist sits before a closing Submission: part, which the Canvas cartridge drops.
   const sub = a.promptText.search(/\n\nSubmission:/);

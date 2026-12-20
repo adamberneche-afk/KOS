@@ -90,14 +90,14 @@ function ldBuildLesson_(d, rubrics) {
   return { record: record, card: card };
 }
 
-/** What a PROPOSED draft shows: the built task and the checker's milestones. */
+/** What a PROPOSED draft shows: the built task, and the competencies and task requirements the checker grades. */
 function ldBuildProposal_(built) {
   const r = built.record;
   return {
     proposal: { builtIn: LDB_LEDGER, fields: { promptText: r.promptText } },
     note: "Built here, with the same rules as the repo builder. Accept it and it goes live in this deployment's " +
-      "Lessons tab at once. The checker grades these milestones:\n" +
-      r.milestones.map(function (m, i) { return (i + 1) + ". " + m; }).join("\n"),
+      "Lessons tab at once. The checker grades these competencies and task requirements:\n" +
+      r.milestones.map(function (m, i) { return criterionLabel_(r.milestoneCompetencyIds[i], i + 1) + ": " + m; }).join("\n"),
   };
 }
 

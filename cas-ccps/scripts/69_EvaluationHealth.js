@@ -436,8 +436,8 @@ function _rcLog_(title, s) {
   Logger.log("  Malformed, original: " + list(s.malformedBefore) + "; re-grade: " + list(s.malformedNow));
   Logger.log("  Stamp: same " + s.stampSame + " (" + pct(s.stampSame, s.pairs) + "), APPROVED → REVISION_REQUIRED " +
              s.passToRevise + ", REVISION_REQUIRED → APPROVED " + s.reviseToPass);
-  Logger.log("  Every milestone the same: " + s.allMilestonesSame + " of " + s.pairs + " (" + pct(s.allMilestonesSame, s.pairs) + ")");
-  Logger.log("  Milestones: " + s.milestones + " graded twice; agree " + s.agree + " (" + pct(s.agree, s.milestones) +
+  Logger.log("  Every competency and task requirement the same: " + s.allMilestonesSame + " of " + s.pairs + " (" + pct(s.allMilestonesSame, s.pairs) + ")");
+  Logger.log("  Competencies and task requirements: " + s.milestones + " graded twice; agree " + s.agree + " (" + pct(s.agree, s.milestones) +
              "), one level apart " + s.offByOne + ", MET ↔ NOT_MET " + s.offByTwo);
   Logger.log("  Original (rows) against re-grade (columns): MET / PARTIALLY_MET / NOT_MET");
   RC_LEVELS.forEach(function (x) {
@@ -615,9 +615,9 @@ function _gvLog_(res) {
     const all = s.levels.MET + s.levels.PARTIALLY_MET + s.levels.NOT_MET;
     const bad = Object.keys(s.malformed);
     return "  " + name + ": " + s.rows + " row(s), " + s.graded + " graded, approved " + s.approved +
-      " (" + pct(s.approved, s.graded) + "); milestones MET / PARTIALLY_MET / NOT_MET " +
+      " (" + pct(s.approved, s.graded) + "); competencies and task requirements MET / PARTIALLY_MET / NOT_MET " +
       [s.levels.MET, s.levels.PARTIALLY_MET, s.levels.NOT_MET].map(function (n) { return pct(n, all); }).join(" / ") +
-      "; milestone 1 MET " + pct(s.m1.MET, s.m1.MET + s.m1.PARTIALLY_MET + s.m1.NOT_MET) +
+      "; competency 1 MET " + pct(s.m1.MET, s.m1.MET + s.m1.PARTIALLY_MET + s.m1.NOT_MET) +
       (bad.length ? "; malformed: " + bad.map(function (r) { return r + " " + s.malformed[r]; }).join(", ") : "");
   };
   const section = function (title, bucket) {

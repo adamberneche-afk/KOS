@@ -1001,10 +1001,10 @@ function createTeacherAssets_(teacherName, teacherEmail, subject, props) {
       { title: "Draft ID",         para: false, help: "Auto-filled — do not edit." },
       { title: "Assignment Name",  para: false, help: "The name students will see." },
       { title: "AI Coach Persona", para: true,  help: "e.g. 'rigorous science writing coach'" },
-      { title: "Milestone 1",      para: true,  help: "First major evaluation criterion." },
-      { title: "Milestone 2",      para: true,  help: "" },
-      { title: "Milestone 3",      para: true,  help: "" },
-      { title: "Milestone 4",      para: true,  help: "" },
+      { title: "Competency 1",     para: true,  help: "First major evaluation criterion." },
+      { title: "Competency 2",     para: true,  help: "" },
+      { title: "Competency 3",     para: true,  help: "" },
+      { title: "Competency 4",     para: true,  help: "" },
       { title: "Passing Standard", para: true,  help: "Hidden from students. Used as the final gate." }
     ].forEach(f => {
       const item = (f.para ? confirmForm.addParagraphTextItem() : confirmForm.addTextItem())
@@ -1027,11 +1027,11 @@ function createTeacherAssets_(teacherName, teacherEmail, subject, props) {
     const confirmRespSheet = matrixSs.insertSheet("ConfirmationResponses");
     setHeaders_(confirmRespSheet, [
       "Timestamp","Email Address","Draft ID","Assignment Name",
-      "AI Coach Persona","Milestone 1","Milestone 2",
-      "Milestone 3","Milestone 4","Passing Standard",
+      "AI Coach Persona","Competency 1","Competency 2",
+      "Competency 3","Competency 4","Passing Standard",
       // -- M5/M6 -- five trailing headers matching the five new form items --
-      "Competency — Milestone 1","Competency — Milestone 2",
-      "Competency — Milestone 3","Competency — Milestone 4",
+      "Competency 1 — SCR task","Competency 2 — SCR task",
+      "Competency 3 — SCR task","Competency 4 — SCR task",
       "Lesson Unit"
     ]);
     confirmForm.setDestination(FormApp.DestinationType.SPREADSHEET, matrixSsId);
@@ -1165,16 +1165,12 @@ function extractFormEntryIds_(form) {
     "Draft ID":         "CONFIRM_ENTRY_DRAFT_ID",
     "Assignment Name":  "CONFIRM_ENTRY_UNIT_NAME",
     "AI Coach Persona": "CONFIRM_ENTRY_PERSONA",
-    "Milestone 1":      "CONFIRM_ENTRY_MILESTONE_1",
-    "Milestone 2":      "CONFIRM_ENTRY_MILESTONE_2",
-    "Milestone 3":      "CONFIRM_ENTRY_MILESTONE_3",
-    "Milestone 4":      "CONFIRM_ENTRY_MILESTONE_4",
+    "Competency 1": "CONFIRM_ENTRY_MILESTONE_1", "Competency 2": "CONFIRM_ENTRY_MILESTONE_2", "Competency 3": "CONFIRM_ENTRY_MILESTONE_3", "Competency 4": "CONFIRM_ENTRY_MILESTONE_4",
     "Passing Standard": "CONFIRM_ENTRY_DOD",
-    // -- M5 --
-    "Competency — Milestone 1": "CONFIRM_ENTRY_COMP_1",
-    "Competency — Milestone 2": "CONFIRM_ENTRY_COMP_2",
-    "Competency — Milestone 3": "CONFIRM_ENTRY_COMP_3",
-    "Competency — Milestone 4": "CONFIRM_ENTRY_COMP_4",
+    "Competency 1 — SCR task": "CONFIRM_ENTRY_COMP_1", "Competency 2 — SCR task": "CONFIRM_ENTRY_COMP_2", "Competency 3 — SCR task": "CONFIRM_ENTRY_COMP_3", "Competency 4 — SCR task": "CONFIRM_ENTRY_COMP_4",
+    // A form made before its items said "Competency" (the M5 dropdowns were "Competency — Milestone N"):
+    "Milestone 1": "CONFIRM_ENTRY_MILESTONE_1", "Milestone 2": "CONFIRM_ENTRY_MILESTONE_2", "Milestone 3": "CONFIRM_ENTRY_MILESTONE_3", "Milestone 4": "CONFIRM_ENTRY_MILESTONE_4",
+    "Competency — Milestone 1": "CONFIRM_ENTRY_COMP_1", "Competency — Milestone 2": "CONFIRM_ENTRY_COMP_2", "Competency — Milestone 3": "CONFIRM_ENTRY_COMP_3", "Competency — Milestone 4": "CONFIRM_ENTRY_COMP_4",
     // -- M6 --
     "Lesson Unit": "CONFIRM_ENTRY_LESSON_UNIT",
   };
@@ -1453,19 +1449,19 @@ function addCompetencyDropdownItems_(confirmForm, centralSsId) {
   }
 
   [
-    { title: "Competency — Milestone 1" },
-    { title: "Competency — Milestone 2" },
-    { title: "Competency — Milestone 3" },
-    { title: "Competency — Milestone 4" },
+    { title: "Competency 1 — SCR task" },
+    { title: "Competency 2 — SCR task" },
+    { title: "Competency 3 — SCR task" },
+    { title: "Competency 4 — SCR task" },
   ].forEach(f => {
     confirmForm.addListItem()
       .setTitle(f.title)
       .setChoiceValues(options.length > 0 ? options : placeholderOptions)
       .setRequired(true)
       .setHelpText(
-        "Select the Student Competency Record (SCR) competency this " +
-        "milestone evidences. Every milestone must map to exactly one " +
-        "competency -- pick the closest match if a milestone touches " +
+        "Select the Student Competency Record (SCR) task this " +
+        "competency evidences. Each must map to exactly one task " +
+        "-- pick the closest match if it touches " +
         "more than one."
       );
   });

@@ -215,10 +215,10 @@ test('one input row per PENDING_CHECK answer, the answer between its delimiters;
   assert.deepEqual(inputs.map((r) => [r.CheckID, r.Status, r.Try]), [[one, 'READY', 1], [two, 'READY', 1]]);
   const p = inputs[0].PromptText;
   assert.equal(env.exported.ticAnswerInPrompt_(p), GENUINE);
-  assert.match(p, /Milestone: Develop a market research project/);
-  assert.match(p, /The feedback says this milestone is not met yet\. The question asks what they will change\. An answer addresses it when it names a change the student will make/);
+  assert.match(p, /Competency: Develop a market research project/);
+  assert.match(p, /The feedback says this competency is not met yet\. The question asks what they will change\. An answer addresses it when it names a change the student will make/);
   assert.match(p, /Not yet: Develop a market research project\. What will you change to show this goal\?/);
-  assert.match(inputs[1].PromptText, /showed this milestone on the first try\. The question asks them to explain it to someone outside the class/,
+  assert.match(inputs[1].PromptText, /showed this competency on the first try\. The question asks them to explain it to someone outside the class/,
     'a first-try pass is judged as an explanation');
   assert.match(inputs[1].PromptText, /It does not need to point to a place in their work\./, 'one ask, not two (12-07)');
   assert.match(inputs[1].PromptText, /How would you explain this to someone outside this class\?/);

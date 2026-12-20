@@ -679,12 +679,12 @@ function _fiBuildPromptText_(matrixRow, processReflection, earlierParts, runKey)
     UNIT_NAME:   matrixRow.unitName,
     TIER:        matrixRow.tier,
     PERSONA:     matrixRow.persona,
-    MILESTONE_1: matrixRow.milestone1,
-    MILESTONE_2: matrixRow.milestone2,
-    MILESTONE_3: matrixRow.milestone3,
-    MILESTONE_4: matrixRow.milestone4,
-    DOD:         matrixRow.dod,
-    PROCESS_REFLECTION: processReflection || "(none)",
+    MILESTONE_1: matrixRow.milestone1, ITEM_1: criterionLabel_(matrixRow.milestone1CompetencyId, 1),
+    MILESTONE_2: matrixRow.milestone2, ITEM_2: criterionLabel_(matrixRow.milestone2CompetencyId, 2),
+    MILESTONE_3: matrixRow.milestone3, ITEM_3: criterionLabel_(matrixRow.milestone3CompetencyId, 3),
+    MILESTONE_4: matrixRow.milestone4, ITEM_4: criterionLabel_(matrixRow.milestone4CompetencyId, 4),
+    DOD:         matrixRow.dod, ITEM_1_CAPS: criterionLabel_(matrixRow.milestone1CompetencyId, 1).toUpperCase(), ITEM_2_CAPS: criterionLabel_(matrixRow.milestone2CompetencyId, 2).toUpperCase(),
+    PROCESS_REFLECTION: processReflection || "(none)", ITEM_3_CAPS: criterionLabel_(matrixRow.milestone3CompetencyId, 3).toUpperCase(), ITEM_4_CAPS: criterionLabel_(matrixRow.milestone4CompetencyId, 4).toUpperCase(),
     EARLIER_PARTS: earlierParts || "(none)",
     // The run line (2026-11-16): echoed back in the answer's RUN_INFO line.
     RUN_KEY: runKey || _fiNewRunKey_(),
@@ -1529,7 +1529,7 @@ function _fiStripMilestoneOutcomesLine_(fullText) {
 // section. Returns { tertiary: [ids] }, or null for an untiered one.
 function _fiTiersFromDod_(dod) {
   const text = String(dod || "");
-  if (text.indexOf("PASSING RULE: APPROVED when Milestone 1") === -1) return null;
+  if (!/PASSING RULE: APPROVED when (Competency|Milestone) 1\b/.test(text)) return null; // Milestone: rows built before the wording changed
   const at = text.indexOf("TERTIARY COMPETENCIES");
   const section = at === -1 ? "" : text.slice(at).split(/\n\s*\n/)[0];
   const tertiary = [];
@@ -1540,7 +1540,7 @@ function _fiTiersFromDod_(dod) {
   return { tertiary: tertiary };
 }
 
-// The tier pass rule: Milestone 1 (the primary) MET, the other three at
+// The tier pass rule: Competency 1 (the primary) MET, the other three at
 // least PARTIALLY_MET.
 function _fiTierRulePasses_(outcomes) {
   const o = outcomes || {};
@@ -1841,7 +1841,7 @@ function _fiFormatFeedbackComment_(studentFacingReport, complianceStatus) {
 // STAMP", "5b. ALSO-SHOWN LINE"…), and the numbers on the section headings,
 // which the model often gets wrong ("1. REQUIRED REVISIONS" after "2.").
 // Feedback written into the doc keeps them: 04 reads the rating line there.
-const FI_COMMENT_SECTIONS_RE = /^(\s*)\d+[a-z]?\.\s*(OVERALL ASSESSMENT|MILESTONE BREAKDOWN|REQUIRED REVISIONS|YOUR PROCESS|ALSO SHOWN)\b/i;
+const FI_COMMENT_SECTIONS_RE = /^(\s*)\d+[a-z]?\.\s*(OVERALL ASSESSMENT|COMPETENCY BREAKDOWN|MILESTONE BREAKDOWN|REQUIRED REVISIONS|YOUR PROCESS|ALSO SHOWN)\b/i;
 const FI_MACHINE_HEADING_RE = /^\s*(\d+[a-z]?\.\s*)?(COMPLIANCE STAMP|SCR RATING|SUGGESTED SCORE|ALSO-SHOWN LINE|RUN LINE|MACHINE-READABLE OUTCOME LINE)\s*:?\s*$/i;
 const FI_MACHINE_LINE_RE = /^\s*\[(SYSTEM|SCR_RATING|SUGGESTED_SCORE)\s*:[^\]]*\]\s*$/i;
 
