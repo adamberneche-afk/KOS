@@ -55,7 +55,11 @@ Never edit the generated files; rebuild them.
    with the school account. Don't add these to the RTP notebook: answers get
    vaguer as sources pile up, and the RTP Gem's sources should stay the 17
    briefing, persona and protocol docs.
-2. Build, then upload every `KOS_CODE_*.md` file in this folder.
+2. Put `code` in the registry's `notebooks.txt`: the next full push (or
+   `run.js --notebooks`) writes every source into a Google Doc
+   ([`tools/notebook-publish/`](../../tools/notebook-publish/README.md)) and lists
+   the new ones; add each to the notebook once. Without it, build and upload
+   every `KOS_CODE_*.md` file in this folder.
 3. Optionally paste these instructions into the notebook's settings:
 
    ```
@@ -78,7 +82,9 @@ a part's edge, that part and the ones after it change, and a new last part
 is a new source to add once. The build prints each output's size and stops
 above 45 sources (a notebook takes 50).
 
-To refresh after downloading a newer zip of `main`:
+With `code` in `notebooks.txt`, every full push rewrites the Docs whose
+source changed, and lists a new part to add once. Without it, to refresh
+after downloading a newer zip of `main`:
 1. Copy your last build's `KOS_CODE_*.md` files into the new folder, or
    compare fingerprints with the INDEX in the notebook.
 2. Run `--check` to see which sources changed, then build.

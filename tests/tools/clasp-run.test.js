@@ -742,6 +742,68 @@ test('--verify: all current exits 0; it refuses flags that push or move anything
 });
 
 
+// ── the notebooks: written after a full push, from the checkout's publisher ──
+
+// The stand-in for tools/notebook-publish/publish.js: records how run.js
+// called it, exits with NB_STUB_EXIT, and gives --verify its line.
+const NOTEBOOK_STUB = `
+const fs = require('fs');
+if (require.main === module) {
+  fs.appendFileSync(process.env.NB_STUB_LOG, JSON.stringify(process.argv.slice(2)) + '\\n');
+  console.log('stub notebooks written');
+  process.exit(Number(process.env.NB_STUB_EXIT || 0));
+}
+module.exports = { lastLine: (registry, commit) => 'Notebooks: stub line for ' + (commit || 'no commit') };
+`;
+
+function notebookWorld(selection = true) {
+  const w = world();
+  fs.mkdirSync(path.join(w.repo, 'tools', 'notebook-publish'), { recursive: true });
+  fs.writeFileSync(path.join(w.repo, 'tools', 'notebook-publish', 'publish.js'), NOTEBOOK_STUB);
+  if (selection) fs.writeFileSync(path.join(w.registry, 'notebooks.txt'), 'guides\n');
+  const log = path.join(w.work, 'nb.log');
+  w.nbRuns = () => (fs.existsSync(log) ? fs.readFileSync(log, 'utf8').trim().split('\n').map((l) => JSON.parse(l)) : []);
+  w.nbEnv = (extra = {}) => ({ NB_STUB_LOG: log, ...extra });
+  return w;
+}
+
+test('a full push with notebooks.txt writes the notebooks after the push, from the checkout; a failure there never fails the push', () => {
+  const w = notebookWorld();
+  const r = w.run([], w.nbEnv());
+  assert.equal(r.status, 0, r.out);
+  assert.equal(w.nbRuns().length, 1);
+  assert.equal(path.resolve(w.nbRuns()[0][1]), path.resolve(w.registry));
+  assert.equal(path.resolve(w.nbRuns()[0][3]), path.resolve(w.repo));
+  assert.ok(r.out.indexOf('Summary') < r.out.indexOf('stub notebooks written'), 'after the push');
+
+  const failed = w.run([], w.nbEnv({ NB_STUB_EXIT: '1' }));
+  assert.equal(failed.status, 0, 'the push stands');
+  assert.match(failed.out, /Notebooks: not all written \(above\)\. The push itself is unaffected/);
+});
+
+test('notebooks: --only and --head-only push without writing them, and say so; no notebooks.txt is silent', () => {
+  const w = notebookWorld();
+  assert.match(w.run(['--only', 'leader-hub'], w.nbEnv()).out, /Notebooks: not written \(--only\): they follow a full push\. Run: node run\.js --notebooks/);
+  assert.match(w.run(['--head-only', '--only', 'leader-hub'], w.nbEnv()).out, /Notebooks: not written \(--head-only\)/);
+  assert.equal(w.nbRuns().length, 0);
+  const quiet = notebookWorld(false);
+  const r = quiet.run([], quiet.nbEnv());
+  assert.equal(quiet.nbRuns().length, 0);
+  assert.doesNotMatch(r.out, /Notebooks/);
+});
+
+test('--notebooks writes them and pushes nothing; it refuses pushing flags; --verify reports their last run', () => {
+  const w = notebookWorld();
+  const r = w.run(['--notebooks'], w.nbEnv());
+  assert.equal(r.status, 0, r.out);
+  assert.equal(w.nbRuns().length, 1);
+  assert.equal(w.calls('push').length, 0);
+  assert.equal(w.run(['--notebooks'], w.nbEnv({ NB_STUB_EXIT: '1' })).status, 1, 'alone, a failure is the exit code');
+  assert.match(w.run(['--notebooks', '--only', 'leader-hub']).out, /--notebooks pushes nothing/);
+  assert.match(w.run(['--notebooks', '--head-only']).out, /--notebooks pushes nothing/);
+  assert.match(w.run(['--verify', '--only', 'leader-hub']).out, /Notebooks: stub line for no commit/);
+});
+
 // ── --hub: the Mothership hub as one more web app ───────────────────────────
 
 // The stand-in for Mothership's scripts/install-hub-triggers.mjs: records how

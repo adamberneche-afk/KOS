@@ -366,17 +366,17 @@ const OPERATOR_QUEUE_ROWS = [
     "done": null
   },
   {
-    "id": "publish-context-notebook",
-    "title": "Publish the context notebook (the first notebook-docs run)",
+    "id": "notebooks-first-write",
+    "title": "Write the three notebooks into Google Docs (once: name them, then add the Docs)",
     "function": null,
-    "due": null,
+    "due": "2026-12-21",
     "done": null
   },
   {
-    "id": "publish-code-notebook",
-    "title": "Publish the code notebook (its 28 sources, split to fit a Doc)",
+    "id": "notebooks-refresh-check",
+    "title": "NotebookLM shows a rewritten Doc's new text by itself",
     "function": null,
-    "due": null,
+    "due": "2026-12-23",
     "done": null
   },
   {

@@ -120,6 +120,7 @@ test('kos: each command is a run.js or clasp call on the install folder and the 
   assert.deepEqual(kos.plan(['PUSH', '--only', 'teacher-dashboard'], where).args,
     ['H/code/run.js', '--registry', 'R', '--repo-root', 'H/code', '--only', 'teacher-dashboard']);
   assert.deepEqual(kos.plan(['verify'], where).args.slice(-1), ['--verify']);
+  assert.deepEqual(kos.plan(['notebooks'], where).args.slice(-1), ['--notebooks']);
   assert.equal(kos.plan([], where).text, kos.HELP);
   assert.throws(() => kos.plan(['start', 'Pilot'], where, ''), /Sign in first: kos login/);
   assert.throws(() => kos.plan(['start'], where, who), /needs the install's name/);

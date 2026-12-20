@@ -12,6 +12,7 @@ const assert = require('node:assert/strict');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
+const { execFileSync } = require('child_process');
 const { build, datedFiles, filesOf, renderGuide, HANDOFF_TOKEN, SOURCES, GUIDE, GUIDE_NAME } = require('../../tools/notebook-context/build.js');
 
 const ROOT = path.join(__dirname, '..', '..');
@@ -99,4 +100,17 @@ test('the repo\'s dated files are all in the direction source, and the guide nam
   assert.ok(direction.includes('## KOS_CONTEXT_DIRECTION · ' + dated.handoff));
   assert.doesNotMatch(fs.readFileSync(path.join(ROOT, GUIDE), 'utf8'), /HANDOFF_\d{4}-\d{2}-\d{2}/,
     'write meta/HANDOFF_<date>.md; the builder fills in the newest');
+});
+
+test('the context builder writes and checks another folder with --out', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'nbout-'));
+  const run = (args) => execFileSync(process.execPath, args, { cwd: ROOT, encoding: 'utf8' });
+  run(['tools/notebook-context/build.js', '--out', dir]);
+  const names = fs.readdirSync(dir).filter((f) => /^KOS_CONTEXT_.*\.md$/.test(f));
+  assert.ok(names.length >= 6, 'wrote the context sources');
+  assert.match(run(['tools/notebook-context/build.js', '--out=' + dir, '--check']), /All sources current/);
+  fs.appendFileSync(path.join(dir, names[0]), 'drift\n');
+  assert.throws(() => run(['tools/notebook-context/build.js', '--out', dir, '--check']), (e) => /stale: .*\/?KOS_CONTEXT_/.test(String(e.stdout)));
+  assert.throws(() => run(['tools/notebook-context/build.js', '--out']), /--out needs a folder/);
+  fs.rmSync(dir, { recursive: true, force: true });
 });

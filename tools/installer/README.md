@@ -41,7 +41,8 @@ release page with no account.
 | `KOS/code/` | the repo |
 | `KOS/README.txt` | what to do, and the versions inside |
 
-`kos login`, `kos start "<name>"`, `kos bind`, `kos push`, `kos verify`:
+`kos login`, `kos start "<name>"`, `kos bind`, `kos push`, `kos verify`,
+`kos notebooks` ([the notebooks' Docs](../notebook-publish/README.md)):
 each one a call to `tools/clasp-sync/run.js` or the package's clasp
 ([`kos.js`](./kos.js); `kos help` lists them). The install's registry is
 `%USERPROFILE%\KOS-install`, outside the package, so a newer package uses

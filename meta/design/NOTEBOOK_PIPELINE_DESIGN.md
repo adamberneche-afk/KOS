@@ -1,8 +1,8 @@
 # Technical Design: The Notebook Pipeline
 
-> **Status: Q4 built 2026-12-12** (see "Q4 as built"); Q2 built 2026-12-13 (see "Q2 as built"); Q12 planned. Each new function, file and tool Q12 names as new does not exist yet (Q12's `installDailyPublish()`, `removeDailyPublish()` and `notebook-out.txt` included); it is a proposal until its item is built, and the item's PR removes it from this note.
+> **Status: Q4 built 2026-12-12** (see "Q4 as built"); Q2 built 2026-12-13 (see "Q2 as built"); Q12 built 2026-12-20, on another path than planned (see "Q12 as built").
 
-> **Filed 2026-12-09** for [`SPRINTS_2027-03.md`](../SPRINTS_2027-03.md) (items Q2 and Q4; Q12 added 2026-12-12). It builds on `tools/notebook-docs/` (the publisher that overwrites standing Google Docs) and on the two notebook builders. Re-verify file and line references at pickup.
+> **Filed 2026-12-09** for [`SPRINTS_2027-03.md`](../SPRINTS_2027-03.md) (items Q2 and Q4; Q12 added 2026-12-12). It built on `tools/notebook-docs/` (an Apps Script publisher that overwrote standing Google Docs, retired by Q12 as built) and on the two notebook builders. Re-verify file and line references at pickup.
 
 > **Reviewed 2026-12-12 against the code** (four reviewers, the operator's request). Verdicts: **Q2 adopt with changes, Q4 adopt with changes.**
 > - **Q2:** the proposed `MAX_CHARS = 900000` would split `KOS_CODE_META` (959,789 characters), against "the eight that fit keep their names". First exclude the generated data files, as `79b` already is (`55b_LessonAssignmentData.js` alone is about 3 MB), re-measure, then split at file boundaries only, with a cap at the Doc limit the publisher uses (1,000,000).
@@ -71,23 +71,30 @@ NotebookLM syncs Google Docs from Drive, so the notebooks' sources become standi
 
 ## Q12: The notebooks refresh with the push
 
-**Problem.** A refresh is three steps by hand: run the builders with `--out` to a Drive-synced folder, wait for Drive for desktop to upload, run `publishAll()` in the editor. About five minutes, after each handoff or plan change. Skipped, nothing breaks: the notebook keeps answering from the old Docs and doesn't say so.
+**Problem.** A refresh was three steps by hand: run the builders with `--out` to a Drive-synced folder, wait for Drive for desktop to upload, run `publishAll()` in the editor (the publisher since retired). About five minutes, after each handoff or plan change. Skipped, nothing breaks: the notebook keeps answering from the old Docs and doesn't say so.
 
-**Order, each step gated on the one before** (the operator, 12-12):
+**Q12 as built (2026-12-20).** The operator, 12-20: use the installer's idea (one command sets up the files, properties and projects) for a notebook that doesn't go stale; all three notebooks; `kos push` writes the Docs. The plan above (the push writes files to a Drive-synced folder, then `Publish.gs` on a daily trigger rewrites the Docs) was replaced, because the installer's sign-in made the middle unnecessary: clasp's own login carries the `drive.file` scope, which lets it make Docs and rewrite the ones it made, and nothing else in Drive.
 
-1. **The spike** (Sprint 5, the operator): the first manual run and the five checks in `tools/notebook-docs/README.md`, above all that NotebookLM shows an overwritten Doc's new text without a manual sync. If a check fails, Q12 waits; automating an unverified path is out.
-2. **Q12a, the push writes the sources.** The operator already runs `node run.js --latest`, which unpacks `main` into the local copy. After a run that pushed (not `--rollback-to`, `--verify` or `--instructions`), `run.js` runs `tools/notebook-context/build.js` and `tools/notebook-codebase/build.js` in that copy with `--out <folder>`, the folder named on the one line of `notebook-out.txt` in the registry (`#` comments allowed). No file: one line says the sources weren't written, and nothing else changes, so a pilot install, which has no notebooks, never builds them. A builder that fails is reported with its message and never fails the run: the push is already done. The one-way rule holds: nothing in Google pulls from GitHub; the files reach Drive from the operator's machine, as today.
-3. **Q12b, the publisher runs daily.** `installDailyPublish()` in `Publish.gs` installs one time trigger for `publishAll()` (early morning, before the school day), and never a second; `removeDailyPublish()` takes it off. Each run records `{ at, written, skipped, failed }` in the project's properties, and `status()` shows the last scheduled run. Apps Script's own trigger-failure email reports a failed run; no new scope.
+- **`tools/notebook-publish/publish.js`** (Node, run from the checkout) builds each notebook's sources in process (the guide copies in `cas-ccps/docs/notebooklm-sources/`, `notebook-context`'s and `notebook-codebase`'s `build()`) and writes each into a standing Google Doc in that notebook's own folder, through the Drive API with clasp's stored sign-in. The guides and context are imported as Markdown; the code as plain text, so Markdown never reflows it.
+- **Which notebooks:** `<registry>/notebooks.txt`, one key a line (`guides`, `context`, `code`). No file, nothing written, so a teacher's install writes none.
+- **When:** `run.js` runs it after a full push that succeeded (no `--only`, `--head-only` or `--rollback-to`); a run that skips it says why in one line. `run.js --notebooks` (`kos notebooks`) runs it alone. Its failure is reported and never changes the push's exit code. Freshness: as current as the last push, with no trigger, no daily quota and no Drive for desktop.
+- **Identity in Drive, not in the repo or the registry:** each folder and Doc carries `appProperties` (notebook, source name, the source's hash), so a new machine finds the same Docs and a rerun never makes a second. An unchanged hash is skipped. A written Doc is exported back and must show its `Notebook source:` line and its stamp before the hash is recorded, so a failed write is retried by the next run. Two Docs for one source stop that notebook.
+- **The stamp:** each Doc ends with the date it was written and the commit (`.kos-build-commit`); not part of the hash, so it never forces a rewrite. `<registry>/notebooks-last.json` records each run, and `run.js --verify` says when the notebooks were last written and whether that is behind the unpacked code.
+- **Nothing is deleted:** a Doc whose source is gone is named in the run's output; a new Doc is listed with its link to add to its notebook once (NotebookLM has no API for that).
+- **Retired:** `tools/notebook-docs/` (`Publish.gs`, its test and README), the `notebook-out.txt` idea and Q12b's trigger.
 
-**Cost after Q12.** The operator: nothing beyond the push, and adding a Doc to the notebook in the rare case a source is split or added. The publisher's account: a few seconds of trigger time a day when nothing changed (unchanged sources are skipped by hash). Freshness: as current as the last push.
+**What is still the operator's** (queue rows `notebooks-first-write`, `notebooks-refresh-check`): name the notebooks once in `notebooks.txt`; add each new Doc to its notebook once; check once that NotebookLM shows a rewritten Doc's new text without a manual sync (the old spike's check 2, which no test can show), that line breaks and tables survive the import, and that a 900,000-character source loads.
 
-**Acceptance.**
+**Acceptance (held by `tests/tools/notebook-publish.test.js` and `tests/tools/clasp-run.test.js`).**
 
-- Q12a: with `notebook-out.txt`, a pushing run calls both builders with `--out` and that folder, in the unpacked copy; without it, neither is called and one line says so; `--rollback-to`, `--verify` and `--instructions` never call them; a builder's failure is reported and the run's exit code is the push's.
-- Q12b: the installer run twice leaves one trigger; the removal leaves none; a scheduled run's record appears in `status()`; a run with every source unchanged writes nothing.
+- A first run makes the folder and a Doc per source and lists them to add; a rerun skips unchanged sources; a changed source is rewritten in its same Doc; a removed source keeps its Doc and is named.
+- A write that doesn't read back keeps no hash and fails the run; the next run writes it again, with no second Doc.
+- No `notebooks.txt`: nothing called, nothing written. The access token is never printed.
+- A full push with `notebooks.txt` runs the checkout's publisher after the push; `--only` and `--head-only` don't, and say so; its failure leaves the push's exit code alone; `--notebooks` pushes nothing; `--verify` reports the last run.
+- Every real source names itself and fits a Doc.
 
 ## Not in this design
 
 - Splitting the context sources (all six fit).
-- A trigger that builds the sources inside Google: Apps Script can't read the repo (the one-way rule), so the build stays on the operator's machine, at the push.
+- A trigger that builds the sources inside Google: Apps Script can't read the repo (the one-way rule), so the build stays on the operator's machine, at the push, and the Docs are written from there.
 - Changing what the notebooks contain.

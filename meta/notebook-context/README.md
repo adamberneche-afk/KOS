@@ -14,7 +14,9 @@ node tools/notebook-context/build.js            # write the sources here
 node tools/notebook-context/build.js --check    # list changed sources, change nothing
 ```
 
-Upload all six. If they go into the same notebook as the codebase sources,
+With `context` in the registry's `notebooks.txt`, a full push writes all six into standing Google Docs
+([`tools/notebook-publish/`](../../tools/notebook-publish/README.md)): add those Docs to the notebook
+once, and they follow every push. Otherwise upload all six. If they go into the same notebook as the codebase sources,
 answers may come back twice: the codebase notebook holds the same
 documents.
 
@@ -45,4 +47,5 @@ hand. A missing file stops the build.
   listed doc or audit is superseded, change `SOURCES` and the guide together.
   `tests/tools/notebook-context.test.js` fails if the guide doesn't name
   every source, or cites a file that doesn't exist.
-- **Rebuild and re-upload** after either, or when a listed doc changes.
+- **The push keeps the Docs current** when `notebooks.txt` names `context`;
+  otherwise rebuild and re-upload after either, or when a listed doc changes.

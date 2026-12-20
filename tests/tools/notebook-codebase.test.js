@@ -13,12 +13,14 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { execFileSync } = require('child_process');
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const { build, renderSource, generatedBy, sourceCountProblem, demote, fence, htmlToText, WORD_CAP, DOC_CAP, PART_CHARS, SOURCE_LIMIT } =
   require('../../tools/notebook-codebase/build.js');
 const { walkFiles } = require('../../tools/lib/repo.js');
 const { NEEDS_GIT } = require('../harness/git.js');
 
+const ROOT = path.join(__dirname, '..', '..');
 const result = build();
 
 test('every source names itself and stays under the per-source cap', () => {
@@ -159,4 +161,16 @@ test('split: one file larger than a part is cut at lines, each piece says so, an
     code.push(/```javascript\n([\s\S]*?)\n```/.exec(o.text)[1]);
   });
   assert.equal(code.join('\n'), big.text);
+});
+
+test('the codebase builder writes and checks another folder with --out, and its stale hint keeps --out', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'nbcode-'));
+  const run = (args) => execFileSync(process.execPath, args, { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+  run(['tools/notebook-codebase/build.js', '--out', dir]);
+  const names = fs.readdirSync(dir).filter((f) => /^KOS_CODE_.*\.md$/.test(f));
+  assert.ok(names.length >= 10, 'wrote the code sources');
+  fs.appendFileSync(path.join(dir, names[0]), 'drift\n');
+  assert.throws(() => run(['tools/notebook-codebase/build.js', '--out', dir, '--check']),
+    (e) => /stale: /.test(String(e.stdout)) && /--out/.test(String(e.stdout) + String(e.stderr)));
+  fs.rmSync(dir, { recursive: true, force: true });
 });

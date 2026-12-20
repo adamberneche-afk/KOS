@@ -18,7 +18,10 @@ guide, then run
 
     node tools/cas-ccps/build-guide-notebook-sources.js
 
-and re-upload the changed files to the notebook. `--check` exits 1 when a
+and, once merged, the next full push writes the changed copies into the
+notebook's Docs when the registry's `notebooks.txt` names `guides`
+([`tools/notebook-publish/`](../../../tools/notebook-publish/README.md));
+without it, re-upload them to the notebook. `--check` exits 1 when a
 copy is out of date, and `tests/tools/guide-notebook-sources.test.js` fails
 the build until the copies match. (They were hand conversions before, and
 went stale when the guides were rewritten from the code in #254.)

@@ -385,7 +385,7 @@ function bindProjects(install, registry, files) {
 // Arguments
 // ---------------------------------------------------------------------------
 const VALUE_FLAGS = new Set(['zip', 'rollbackto', 'reporoot', 'registry', 'only', 'hub', 'init', 'name', 'account']);
-const SWITCH_FLAGS = new Set(['latest', 'headonly', 'skipscriptcheck', 'instructions', 'verify', 'help', 'bind']);
+const SWITCH_FLAGS = new Set(['latest', 'headonly', 'skipscriptcheck', 'instructions', 'verify', 'help', 'bind', 'notebooks']);
 
 /**
  * Accepts --zip x, --zip=x, -Zip x, --head-only, -HeadOnly, any case.
@@ -396,7 +396,7 @@ function parseArgs(argv) {
     zip: '', latest: false, headOnly: false, rollbackTo: 0,
     repoRoot: 'KOS-main', registry: 'clasp-registry',
     skipScriptCheck: false, only: [], instructions: false, verify: false, help: false,
-    hub: '', init: '', name: '', account: '', bind: false, bindFiles: {},
+    hub: '', init: '', name: '', account: '', bind: false, bindFiles: {}, notebooks: false,
   };
   let lastFlag = '';
   for (let i = 0; i < argv.length; i++) {
@@ -425,6 +425,7 @@ function parseArgs(argv) {
       else if (name === 'instructions') opts.instructions = true;
       else if (name === 'verify') opts.verify = true;
       else if (name === 'bind') opts.bind = true;
+      else if (name === 'notebooks') opts.notebooks = true;
       else opts.help = true;
     } else if (VALUE_FLAGS.has(name)) {
       let value = m[2];
@@ -483,6 +484,9 @@ function usage() {
     '                        project and record it in the registry; pushes nothing.',
     '                        The Manual and the dashboards are made new; the files',
     '                        the setup wizard made are given by their links',
+    `  --notebooks           write the notebooks named in <registry>\\${NOTEBOOKS_FILE}`,
+    '                        into their Google Docs; pushes nothing. A full push',
+    '                        (no --only or --head-only) does this after it succeeds',
     '',
     'Projects: ' + MANIFEST.map((p) => p.name).join(', '),
     '',
@@ -863,6 +867,9 @@ function run(argv) {
     // a "test" push would be a production push.
     throw new Fatal('--hub only combines with a normal run (--zip, --latest, --only): the hub has no safe --head-only, --rollback-to, --instructions or --verify.');
   }
+  if (opts.notebooks && (opts.rollbackTo || opts.headOnly || opts.only.length || opts.instructions || opts.verify || opts.hub)) {
+    throw new Fatal('--notebooks pushes nothing, so it only combines with --latest or --zip.');
+  }
   if (opts.rollbackTo && opts.only.length !== 1) {
     throw new Fatal('--rollback-to needs exactly one project in --only: version numbers are per project.');
   }
@@ -970,8 +977,15 @@ function run(argv) {
   // Before anything is read or pushed: the right Google account for this install.
   if (install) checkInstallAccount(install);
 
+  if (opts.notebooks) return writeNotebooks(repoRoot, registry, true);
+
   const ctx = { opts, repoRoot, registry, install, markers: {}, links: {}, lastDeploymentLines: [], firstDeployed: {} };
-  if (opts.verify) return verifyDeployments(ctx, targets);
+  if (opts.verify) {
+    const code = verifyDeployments(ctx, targets);
+    const line = notebooksLine(repoRoot, registry);
+    if (line) { out(''); out(line); }
+    return code;
+  }
   const results = {};
   for (const project of targets) {
     // One project failing doesn't stop the rest; the summary says which.
@@ -1024,6 +1038,16 @@ function run(argv) {
     }
   }
 
+  if (!opts.rollbackTo && fs.existsSync(path.join(registry, NOTEBOOKS_FILE))) {
+    out('');
+    const failed = Object.values(results).some((r) => r.startsWith('FAILED'));
+    if (opts.only.length || opts.headOnly || failed) {
+      out(`Notebooks: not written (${failed ? 'a push failed' : opts.headOnly ? '--head-only' : '--only'}): they follow a full push. Run: node run.js --notebooks`);
+    } else {
+      writeNotebooks(repoRoot, registry, false);
+    }
+  }
+
   const stale = instructionsChanged(repoRoot, registry);
   if (stale) {
     out('');
@@ -1032,6 +1056,38 @@ function run(argv) {
   }
 
   return Object.values(results).some((r) => r.startsWith('FAILED')) ? 1 : 0;
+}
+
+// ---------------------------------------------------------------------------
+// The notebooks: tools/notebook-publish/publish.js, from the checkout, writes
+// the sources named in <registry>\notebooks.txt into their Google Docs. It
+// runs in its own node (it is async), after a full push; a failure is
+// reported and never changes the push's exit code. --notebooks runs it alone.
+// ---------------------------------------------------------------------------
+
+const NOTEBOOKS_FILE = 'notebooks.txt';
+const NOTEBOOK_PUBLISH_REL = path.join('tools', 'notebook-publish', 'publish.js');
+
+function writeNotebooks(repoRoot, registry, alone) {
+  const script = path.join(repoRoot, NOTEBOOK_PUBLISH_REL);
+  if (!fs.existsSync(script)) {
+    warn(`Notebooks: not written: this checkout has no ${NOTEBOOK_PUBLISH_REL}.`);
+    return alone ? 1 : 0;
+  }
+  const r = cp.spawnSync(process.execPath, [script, '--registry', registry, '--repo-root', repoRoot], { stdio: 'inherit' });
+  if (r.status !== 0 && !alone) warn('Notebooks: not all written (above). The push itself is unaffected; the next push or run.js --notebooks tries again.');
+  return r.status === 0 ? 0 : 1;
+}
+
+/** run.js --verify's line on the notebooks, or '' when there are none. */
+function notebooksLine(repoRoot, registry) {
+  const script = path.join(repoRoot, NOTEBOOK_PUBLISH_REL);
+  if (!fs.existsSync(script)) return '';
+  try {
+    return require(script).lastLine(registry, readBuildCommit(repoRoot));
+  } catch (e) {
+    return `Notebooks: couldn't read their last run: ${e.message}`;
+  }
 }
 
 // ---------------------------------------------------------------------------

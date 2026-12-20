@@ -26,6 +26,8 @@ const HELP = `kos: a teacher's KOS install, from this package.
   kos push [run.js flags]   push every project; the dashboards' first push
                             makes their deployments (steps 3 and 5)
   kos verify                is each dashboard's live deployment on the last push?
+  kos notebooks             write the notebooks in the install's notebooks.txt
+                            into their Google Docs (a full push does this too)
   kos clasp <args>          run the package's clasp
   kos where                 where the install, the code and clasp are
 
@@ -67,6 +69,7 @@ function plan(argv, where, account) {
     case 'bind': return runJs('--registry', where.registry, '--repo-root', where.code, '--bind', ...rest);
     case 'push': return runJs('--registry', where.registry, '--repo-root', where.code, ...rest);
     case 'verify': return runJs('--registry', where.registry, '--repo-root', where.code, '--verify');
+    case 'notebooks': return runJs('--registry', where.registry, '--repo-root', where.code, '--notebooks');
     case 'where': return { text: `install: ${where.registry}\ncode:    ${where.code}\nclasp:   ${where.claspJs}` };
     case '': case 'help': case '-h': case '--help': case '/?': return { text: HELP };
     default: throw new Error(`Not a kos command: ${cmd}\n\n${HELP}`);
