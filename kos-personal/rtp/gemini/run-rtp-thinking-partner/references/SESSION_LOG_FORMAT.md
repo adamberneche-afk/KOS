@@ -1,7 +1,9 @@
 # SESSION_LOG_FORMAT
 
-How a Claude session becomes a KOS session log. Upload this file to the
-Claude Project's knowledge; the Project instructions point to it.
+How an RTP session, in any harness, becomes a KOS session log. Every
+harness carries this file beside its instructions (the Claude Project's
+knowledge, the Gemini skills' references, the generic context file); the
+instructions point to it.
 
 ## How the pipeline reads it
 
@@ -73,7 +75,8 @@ Alignment:
 - **An SMP change is registered only through `SMP DECISION:`.** Write the
   line once the operator approved, in an exchange, a review `SMP_REVIEWS`
   shows as COMPLETE and not halted, naming the draft and its council.
-  Claude Code checks both before it writes the register.
+  Claude Code checks these and more (the council's latest draft and one
+  `COG_REGISTRY` verdict per cog) before it writes the register.
 - **Code review answers each Pushback or Needs-you item in Claude Code's
   reply once.** One round: anything still disputed goes to the operator,
   not to another round.

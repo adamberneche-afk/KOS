@@ -13,7 +13,7 @@
  * native "Get row" step. No Docs connector, no Drive access, at
  * flow-run time, at all.
  *
- * WHY THIS EXISTS — closing the exact gap Round 17 hit (CHANGELOG.md).
+ * WHY THIS EXISTS — closing the exact gap Round 17 hit (HISTORY.md).
  * Before this file, both the Curator flow (SESSION_LOG/EXTERNAL_DATA/
  * COG_STIMULUS/COG_EXHAUST) and the classification flow (VECTOR_CLASSIFY)
  * had a live "Google Docs — Get document" step inside Studio, reading

@@ -3,7 +3,7 @@
 Bug-fix narration and dated hardening rounds pulled out of `README.md`
 (external product review, Finding 10 / "structural" tier — the same split
 applied to `cas-ccps/README.md` and already present for
-`kos-personal/README.md` via `CHANGELOG.md`). `README.md` documents the
+`kos-personal/README.md` via `HISTORY.md`). `README.md` documents the
 system as it is today; come here when you need to know *why* something is
 the way it is — what was wrong, how it was confirmed, and what changed —
 for closed items.

@@ -731,7 +731,7 @@ push, test run and lint, and kept for reference.
   ("Install Scripts Automatically") and that project's `script.projects`
   and `script.deployments` scopes. Dropping scopes asks for no new consent.
   `docs/REGISTRY_SHEET_SETUP.md` is marked archived.
-- **C3** (kos-personal's inference service) is in `kos-personal/CHANGELOG.md`.
+- **C3** (kos-personal's inference service) is in `kos-personal/HISTORY.md`.
 
 ## A lesson's missing later parts: the catch-up, 2026-11-17
 

@@ -14,12 +14,14 @@ Where they disagree with a README or the code, the code wins.
 - Before a PR: `npm run check` (every check CI runs, in its order; `npm run check:fast`
   skips the test suite). A stale `--check` is fixed by running the same command without it.
 - A new file needs its folder's README touched (docs-check): a system's,
-  `tests/README.md`, `tools/README.md`, or the root's.
+  `meta/README.md`, `drive-curation/README.md`, `tests/README.md`,
+  `tools/README.md`, or the root's.
 - The traps earlier sessions hit: [`meta/AGENT_NOTES.md`](./meta/AGENT_NOTES.md).
 
 ## Reading the RTP's session logs (the build handoff)
 
-The operator's thinking partner (the RTP, a Claude Project) closes each
+The operator's thinking partner (the RTP: one RTP on any harness, a Claude
+Project, Gemini skills or another chat LLM; `kos-personal/rtp/`) closes each
 session with a log. Since 2026-11-02, build work reaches Claude Code
 through those logs rather than through a hand-kept queue (decided in the
 11-02 session; code-side, so no SMP).
@@ -128,7 +130,7 @@ arrived this week, say so in THE LOOP line.
 - **What is live** comes from the newest handoff's "What is live"
   section (the operator reports pushes there), not from older plan text.
 - **Items on hold are not questions.** A decision the plan marks paused or
-  with no date (packaging, D10, D11, L1's gate) goes on one "On hold:"
+  with no date goes on one "On hold:"
   line under NEEDS YOU, not as a question for the week.
 
 **The Sunday run has no one watching, so its limits are fixed** (and

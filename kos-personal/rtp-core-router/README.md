@@ -1,19 +1,21 @@
 # rtp-core-router/
 
-> **Status (2026-10-22):** the RTP Gem and `RTP_CORE_ROUTER_V6_0.md` are
-> frozen since 2026-10-06 (`meta/PLAN_2026-10.md`). The KOS Claude Project
-> (`kos-personal/claude-project/`) is the thinking surface now; it loads
-> the six persona docs as knowledge in their notebook editions
-> (`notebook-sources/PERSONA_*_V5_1.md`), plus `TURN_LOOP_REFERENCE.md` and
-> the protocols, and its own instructions win where they disagree. The
-> router rows and `@Startup` instructions below are the Gem's, kept as
+> **Status:** the RTP Gem and `RTP_CORE_ROUTER_V6_0.md` are frozen since
+> 2026-10-06 and the Gems are retired. The RTP is one thinking partner on
+> any harness (`kos-personal/rtp/`: the Claude Project, Gemini skills, a
+> generic chat LLM). Every harness loads the six canonical persona docs
+> here (`PERSONA_*_V5_1.md`), plus `notebook-sources/TURN_LOOP_REFERENCE.md`
+> and the protocols, and its own instructions win where they disagree. The
+> Cog Review's cogs read the notebook editions
+> (`notebook-sources/PERSONA_*_V5_1.md`, each opening with a core block).
+> The router rows and `@Startup` instructions below are the Gem's, kept as
 > history.
 
 The 6 persona "cog" docs plus the Core Router spec itself (7 files total —
 see the "V5.1" note below on why that's not "7 personas") — the
 prompt-level specifications each persona's own Gemini Gem was configured
 with for the real sequestered council review ("Seven Bridges," SMP-002).
-The Claude Project reads the same personas, in their notebook editions.
+The RTP's harnesses read the same personas, in these canonical editions.
 the Cog Review (`kos-personal/30_SmpReview.gs`), `compileCouncilVerdict_()`
 (`kos-personal/6_Governance.gs`) and `submitCogVerdict()`
 (`kos-personal/2_Ingestion_Sensors.gs`) are the actual, current execution
@@ -21,9 +23,10 @@ layer this feeds — `9_UI_Diagnostics.gs`'s `sevenBridgesReview()` is only
 the menu wrapper that compiles verdicts already submitted, not a stimulus
 generator itself. The older shared-context shortcut that asked one model to
 role-play every persona at once (`triggerCouncilSimulation()`) was **deleted**
-in Round 14 — see `kos-personal/CHANGELOG.md`. Note that sequestration is
-enforced by operator discipline, not by code: these persona prompts only
-work as a council if each one is run in its own conversation.
+in Round 14 — see `kos-personal/HISTORY.md`. Sequestration is enforced by
+the Cog Review: one `CogReviewInput` row per cog, each in its own Studio
+run ("KOS - Cog Review") with only its own persona, so no cog sees another's
+verdict. What it can't guarantee is what the model saw beyond its input row.
 Nothing in this directory is executable code — see
 [`kos-personal/docs/architecture.md`](../docs/architecture.md)
 ("Architecture in Two Paragraphs") for how the built pipeline
@@ -65,8 +68,8 @@ including every file named below, is preserved on the
 | `PERSONA_AUDITOR_V5_1.md` | Canonical — duplicated RID rubric table trimmed to a citation of Core Router V5.7 §3 (reissued from `archived/PERSONA_AUDITOR_V5_SUPERSEDED.md`) |
 | `PERSONA_ALIGNMENT_V5_1.md` | Canonical — `known_friction_points` salvaged into new prose §3.3 before the old duplicate JSON schema section was removed (reissued from `archived/PERSONA_ALIGNMENT_V5_SUPERSEDED.md`) |
 | `PERSONA_MUSE_V5_1.md` | Canonical — only version now current (reissued from `archived/PERSONA_MUSE_V5_SUPERSEDED.pdf`) |
-| `RTP_CORE_ROUTER_V5_8.md` | Superseded by V6.0 (below, the version in the RTP Gem; the router is frozen). Kept as V6.0's base. Was canonical after a three-revision chain from the prior canonical V5.5: **V5.6** consolidated a fragmented `@Startup` sequence into one section; **V5.7** flipped the Apex Lead default from always-live-fetch to cache-unless-stale (a persona issues a live fetch only if it hasn't responded within the last 10 turns); **V5.8** updated persona-doc citations to V5.1. Intermediate drafts kept for history: `archived/RTP_CORE_ROUTER_V5_6_SUPERSEDED.md`, `archived/RTP_CORE_ROUTER_V5_7_SUPERSEDED.md`, `archived/RTP_CORE_ROUTER_V5_5_SUPERSEDED.pdf`. |
-| `RTP_CORE_ROUTER_V6_0.md` | **Frozen 2026-10-06** (`meta/PLAN_2026-10.md`): the last Gem version; the thinking partner moves to a Claude Project. **Draft 2, in the RTP Gem's Instructions since 2026-10-05** (RTP notebook plan, Phase 3). Safety tests CT-05, CT-06 and CT-08 pass, and CT-01 passed on 2026-10-06. About 9,400 characters against V5.8's 17,600 (the test holds it under 10,000). The Morning Cache, live-fetch rules and BRAIN_TRUST_INDEX query are gone; `@Startup` reads `KOS_LATEST_PRIMER` first; the ALIGNMENT core moved in from its persona doc. Paste it whole, with no version notes (those are in `kos-personal/CHANGELOG.md`). Start each day with `@Startup Read the DAILY PRIMER and KOS_OPEN_DECISIONS sources first.` (capital S; naming the sources is what gets them retrieved; if anything comes back UNCONFIRMED, send it again in the same chat) plus the `@Google Calendar`, `@Workspace` and `@Google Tasks` chips in the same message (type `@` and pick each app; pasted text is not a chip). V5.8 was the documented fallback (paste it back to roll back) while the Gem was in use. |
+| `RTP_CORE_ROUTER_V5_8.md` | Superseded by V6.0 (below; the router is frozen). No longer in this directory (on the `pre-archive-cleanup` branch). Was canonical after a three-revision chain from the prior canonical V5.5: **V5.6** consolidated a fragmented `@Startup` sequence into one section; **V5.7** flipped the Apex Lead default from always-live-fetch to cache-unless-stale (a persona issues a live fetch only if it hasn't responded within the last 10 turns); **V5.8** updated persona-doc citations to V5.1. Intermediate drafts kept for history: `archived/RTP_CORE_ROUTER_V5_6_SUPERSEDED.md`, `archived/RTP_CORE_ROUTER_V5_7_SUPERSEDED.md`, `archived/RTP_CORE_ROUTER_V5_5_SUPERSEDED.pdf`. |
+| `RTP_CORE_ROUTER_V6_0.md` | **Frozen 2026-10-06** (`meta/PLAN_2026-10.md`): the last Gem version; the thinking partner moves to a Claude Project. **Draft 2, in the RTP Gem's Instructions since 2026-10-05** (RTP notebook plan, Phase 3). Safety tests CT-05, CT-06 and CT-08 pass, and CT-01 passed on 2026-10-06. About 9,400 characters against V5.8's 17,600 (the test holds it under 10,000). The Morning Cache, live-fetch rules and BRAIN_TRUST_INDEX query are gone; `@Startup` reads `KOS_LATEST_PRIMER` first; the ALIGNMENT core moved in from its persona doc. Paste it whole, with no version notes (those are in `kos-personal/HISTORY.md`). Start each day with `@Startup Read the DAILY PRIMER and KOS_OPEN_DECISIONS sources first.` (capital S; naming the sources is what gets them retrieved; if anything comes back UNCONFIRMED, send it again in the same chat) plus the `@Google Calendar`, `@Workspace` and `@Google Tasks` chips in the same message (type `@` and pick each app; pasted text is not a chip). V5.8 was the documented fallback (paste it back to roll back) while the Gem was in use. |
 | `PERSONA_CURATOR_V5_1.md` | **Canonical.** Its schema (`schema_version: "5.0"`, `dynamic_state.deferred_decisions`, `session_delta`, `build_state`) matches the live pipeline exactly — `3_Queue_Processor.gs` reads `pd.dynamic_state?.deferred_decisions` and `pd.session_delta?.smp_proposals_filed` verbatim, fields that only exist in this document's lineage. Stale `rtp_version` field ("5.3") updated to "5.8" to match the Core Router above. Reissued from `archived/PERSONA_CURATOR_V5_SUPERSEDED.md` (itself previously re-saved from a PDF — see that file's own history if needed). |
 | `archived/PERSONA_CURATOR_v5.3.pdf` | **Superseded — confirmed stale, despite the higher version number.** Extracted its text (via `pdfminer.six`) and compared schemas directly: it's a much shorter (2,395 vs. 17,293 chars), simplified draft with a different, smaller schema (`session_summary`/`vector_weights`/`dynamic_state.next_steps`/`dynamic_state.pivots_and_lessons`/`action_exhaust` — no `deferred_decisions`, no `session_delta`, no `build_state`). None of that matches what the live code actually reads. The naming (`v5.3` reading as newer than `V5`) is misleading here — don't infer canonicality from the version number alone; the schema-vs-code check is what actually settled it. |
 | `PERSONA_DEVELOPER_V5_1.md` | **Canonical** (see the note above the table — its version number is *lower* than what it replaces, on purpose). Duplicate "§4. THE CONFIDENCE INTERVAL ENGINE (CIE)" header removed; section numbering (which previously skipped §12 and stranded "Operating Principles Summary" as §15 after §16) corrected. Its Section 14 ("Session Artifact Protocol") still hands off `build_state`/`session_delta` to the Curator's schema — consistent with the confirmed-live `PERSONA_CURATOR_V5_1.md` above. Reissued from `archived/PERSONA_DEVELOPER_V5_3_SUPERSEDED.md`. |
@@ -86,14 +89,14 @@ per the note above the table; retrievable from the `pre-archive-cleanup`
 branch, historical reference only, never something to paste into a live
 Studio flow.
 
-## notebook-plan/
+## notebook-plan/ (archived)
 
-Planning docs for moving the RTP Gem's context into a Gemini notebook
+Archived to [`archive/2026-27-Q1/kos-personal/rtp-core-router/notebook-plan/`](../../archive/2026-27-Q1/kos-personal/rtp-core-router/notebook-plan/). Planning docs for moving the RTP Gem's context into a Gemini notebook
 fed by GAS-generated Google Docs (user stories, PRD, ADRs, migration and
 test plan). Phase 0 (the `VECTOR_MATRIX` repair) is built in
 `kos-personal/21_VectorMatrixRepair.gs`, Phase 1 (briefing docs) in
 `22_BriefingDocs.gs` and `6_Governance.gs`, and Phase 2 step 1 in
-`notebook-sources/`; Phase 3's V6.0 router is in the Gem and under test. Live status is in `04_MIGRATION_AND_TEST_PLAN.md`, test results in `05_TEST_LOG.md`. The school account hosts the
+`notebook-sources/`; Phase 3's V6.0 router went into the Gem, frozen since 2026-10-06. The plan's last status is in `04_MIGRATION_AND_TEST_PLAN.md`, test results in `05_TEST_LOG.md`. The school account hosts the
 notebook (U7, ADR-008); no student or district data is ever a source.
 
 ## notebook-sources/

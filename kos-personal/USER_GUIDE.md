@@ -213,7 +213,7 @@ Every morning at 06:00, RTP generates a session starter document, `DAILY_PRIMER_
 - The Data Quality block
 - Your shadow matrix calibration status
 
-To use it: the RTP Claude Project opens `KOS_LATEST_PRIMER` (below) by link when you say `start` (`claude-project/README.md`). For any other AI assistant, open the primer and paste its contents at the top of a new session. Either way your assistant gets context about who you are and what you're working on, without you having to re-explain it every session.
+To use it: say `start` to the RTP in any harness (`rtp/README.md`): the Claude Project opens `KOS_LATEST_PRIMER` (below) by link, the Gemini skills open `KOS_GEMINI_BRIEF` first, and a chat LLM with no tools (`rtp/generic/`) asks you to paste `KOS_GEMINI_BRIEF`. For any other AI assistant, open the primer and paste its contents at the top of a new session. Either way your assistant gets context about who you are and what you're working on, without you having to re-explain it every session.
 
 You can also generate a fresh primer on demand from the System tab: **Make today's briefing**.
 
@@ -239,7 +239,7 @@ The system ships six AI personas, called advisors in the app (`CFG.PERSONAS`). A
 
 The **Seven Bridges review** section of the System tab keeps the latest review: the draft it reviews and its status, its Review ID with a **Copy ID** button, **Open the review document**, **Record a verdict**, and each advisor with their role, whether they have answered and what they said. To check an earlier review, type its ID in **Look up a review by its ID**.
 
-**Picking a review back up: System → Seven Bridges review in the web app, or 📊 Diagnostics → Seven Bridges — Status & Verdict in the spreadsheet menu.** Enter the Review ID (Council ID) and you get the whole picture: which cogs have verdicted and what they said, **which ones you're still waiting on**, and — once everyone's in — the compiled verdict and whether the halt rule tripped. Nothing was ever lost between sittings; each verdict was written down as it arrived. This is just the view that reads it back.
+**Picking a review back up: System → Seven Bridges review in the web app** (the spreadsheet's 📊 Diagnostics menu never shows: the project is standalone, D16). Enter the Review ID (Council ID) and you get the whole picture: which cogs have verdicted and what they said, **which ones you're still waiting on**, and — once everyone's in — the compiled verdict and whether the halt rule tripped. Nothing was ever lost between sittings; each verdict was written down as it arrived. This is just the view that reads it back.
 
 It also flags two things that otherwise pass silently, both consequences of the Cog field being free text:
 

@@ -36,7 +36,7 @@ The Curator flow's first Studio build attempt surfaced real problems (a
 trigger condition not actually filtering on `Status`, and Gemini
 fabricating output after a "Workspace sources is turned off" warning
 instead of reading the real source document) and was deliberately paused
-rather than patched around — see `kos-personal/CHANGELOG.md`'s Round 17
+rather than patched around — see `kos-personal/HISTORY.md`'s Round 17
 for that incident. Everything through Round 20 was Apps-Script-side rework
 closing the gap it exposed: the live Docs-read step removed from both
 flows entirely (`13_StudioInputBuilder.gs` reads the source document
@@ -61,6 +61,6 @@ vector data of their own) and a shared-`File_ID` race
 which a *different* row sharing that same `File_ID` by design can
 silently overwrite between harvest and processing — now reads the row's
 own `STUDIO_RETURN` entry instead). Full account, with exact logs and
-diagnosis, in `kos-personal/CHANGELOG.md` Rounds 21-22. Its consent-screen
+diagnosis, in `kos-personal/HISTORY.md` Rounds 21-22. Its consent-screen
 phase configures the *default* project and does **not** create a standard
 one — that distinction is what cost 2,113 lines here.

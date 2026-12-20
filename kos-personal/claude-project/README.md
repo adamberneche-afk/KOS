@@ -4,30 +4,12 @@ The RTP thinking partner as a **Claude Project**, replacing the RTP Gem as
 the place where the operator plans, decides and builds
 (`meta/PLAN_2026-10.md`). The Gem and `RTP_CORE_ROUTER_V6_0.md` are frozen.
 
-**Status:** set up 2026-10-11 with the knowledge files; `start` passed.
-Gmail and Google Calendar connectors added 2026-10-11, with sending turned
-off; `start` now reads them, and student and parent mail through the
-`KOS_FAMILY_SIGNAL` doc (2026-10-12). Later on 2026-10-12 the operator
-edited the instructions by hand for directed writes (SMP-018, filed as
-SMP-005), the CAS attention signal and students-and-families first;
-`PROJECT_INSTRUCTIONS.md` matches them, and adds the SMP register link
-(`meta/SMP_PROCESS.md`). Later still (reported 2026-10-12): the
-family-signal link now opens the `KOS_FAMILY_SIGNAL` doc, the
-`KOS_CAS_SIGNAL` and `KOS_SMP_REGISTER` docs exist and the instructions
-were updated, and `KILL_SWITCH_PROTOCOL.md` was re-synced in knowledge.
-The commute trial chose Claude (2026-10-17), and the instructions were
-last re-pasted on 2026-10-21, after the moral debt counter and the family
-signal's two tiers (`archive/2026-27-Q1/meta/HANDOFF_2026-10-22.md`). No SMP goes into
-knowledge.
-
-**Changed 2026-11-15: re-paste the instructions and upload
-`FLOWS_BRIEFING.md`.** From the RTP harness notes in
-`meta/PLAN_2026-11.md`: directed writes name the Google Sheets connector
-(Drive is read-only) and a failed write is reported as its connector and
-error; SMP numbers are read from the register, never recalled; a claim
-about how code behaves is `[UNCONFIRMED — repo]` unless a doc states it;
-and `FLOWS_BRIEFING.md` is new knowledge. Until the operator re-pastes,
-the live Project runs the 2026-11-09 paste.
+**Status:** one of the RTP's harnesses (`kos-personal/rtp/README.md`: one
+RTP on any harness). Set up 2026-10-11 with the knowledge files and the
+Gmail and Google Calendar connectors (sending off). What the live Project
+was last pasted with, and every change since that waits for a re-paste, is
+at the head of `PROJECT_INSTRUCTIONS.md` (the operator queue's
+`claude-project-repaste` row tracks it). No SMP goes into knowledge.
 
 | File | What it is |
 |---|---|
@@ -65,7 +47,7 @@ the live Project runs the 2026-11-09 paste.
   lighter: personas speak when they sharpen the thinking, without a
   Pre-Flight and State Sync block on every turn.
 - **Sessions still feed the pipeline.** `log this` writes a session log in
-  the intake's format. The operator pastes it into a Google Doc in
+  the intake's format. The operator pastes the whole chat, ending with it, into a Google Doc in
   `03.5_INBOUND_SESSIONS`, and the existing intake, Curator and classify
   flows turn it into decisions, Vector State and the next primer.
 
@@ -92,7 +74,7 @@ the live Project runs the 2026-11-09 paste.
    place.
 3. Paste `PROJECT_INSTRUCTIONS.md` (everything below its line) into the
    Project's Instructions, with the links filled in. The easy way: put the
-   six links in `clasp-registry\kos-project-links.txt`, one
+   seven links in `clasp-registry\kos-project-links.txt`, one
    `NAME=https://...` per line (`KOS_CAS_SIGNAL=https://docs.google.com/...`),
    then run `node run.js --latest --instructions` where you run pushes
    (`tools/clasp-sync/README.md`). It fills the placeholders, keeps
@@ -101,8 +83,9 @@ the live Project runs the 2026-11-09 paste.
 4. Add to the Project's knowledge:
    - `SESSION_LOG_FORMAT.md`;
    - `FLOWS_BRIEFING.md`;
-   - the six `rtp-core-router/notebook-sources/PERSONA_*_V5_1.md` (the
-     notebook editions, each opening with a core block);
+   - the six canonical `rtp-core-router/PERSONA_*_V5_1.md` (every
+     harness loads these; `tools/rtp-harness/build.js` copies the same
+     files into the Gemini skill and the generic context);
    - `rtp-core-router/notebook-sources/TURN_LOOP_REFERENCE.md`;
    - `rtp-core-router/protocols/COLD_BOOT_PROTOCOL.md`,
      `KILL_SWITCH_PROTOCOL.md` and `RULE_CONFLICT_RESOLUTION_PROTOCOL.md`
@@ -131,8 +114,9 @@ the live Project runs the 2026-11-09 paste.
 
 - **Start:** `start`, by voice or typing.
 - **Work:** plan, decide, draft. Drafts stay drafts until you verify them.
-- **End:** `log this`. Copy the code block into a new Google Doc in
-  `03.5_INBOUND_SESSIONS`. The pipeline picks it up within 5 minutes, and
+- **End:** `log this`. Select the whole chat (it ends with the log) and
+  paste it into a new Google Doc in `03.5_INBOUND_SESSIONS`: the chat is
+  what the fidelity check compares the log against. The pipeline picks it up within 5 minutes, and
   the next morning's primer and decisions reflect it.
 
 ## Personal calendar (iPhone)

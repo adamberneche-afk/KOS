@@ -188,7 +188,7 @@ end (an ntfy push then; email only since 2026-12-19).
 ## kos-personal — Studio ingestion/inference Flow
 
 > **Update: built and verified 2026-09-08 on the native-step port**
-> (`kos-personal/CHANGELOG.md`, Rounds 21–22). The Curator flow's output went
+> (`kos-personal/HISTORY.md`, Rounds 21–22). The Curator flow's output went
 > wrong from Sept 10 and was fixed in Studio on Sept 29 (its Ask-a-Gem steps
 > became Ask Gemini steps). A second flow, VECTOR_CLASSIFY, reads
 > `VectorClassifyInput` and feeds `20_VectorClassifySessions.gs`, one row

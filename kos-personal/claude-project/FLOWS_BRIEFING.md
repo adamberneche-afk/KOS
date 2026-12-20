@@ -73,8 +73,10 @@ PROCEED in a log's CLOSEOUT Alignment block, once per new log
 primer (onboarding, moral debt, fidelity, echoes, vision, Vector State
 with Data Quality, Shadow Matrix), then `generateBriefingDocs_()` writes
 the open decisions, core facts and SMP register docs, each rewritten in
-place with a `Generated at:` stamp under its title.
-- *You read:* all four, by link.
+place with a `Generated at:` stamp under its title, and `KOS_GEMINI_BRIEF`,
+the lines `start` reports, copied word for word, with three check words.
+- *You read:* the four by link; the Gemini and generic harnesses read
+  `KOS_GEMINI_BRIEF` first, by name.
 - *Stuck:* a stamp that isn't today's. A failed run leaves the old doc
   and its old stamp, so stale means the morning run failed; it never
   means "nothing changed".
@@ -89,7 +91,8 @@ place with a `Generated at:` stamp under its title.
   from the draft. **Stage 2** (Curator flow) checks that schema against
   the draft and scores drift (`Dissonance_Delta_Score`) against the
   `VECTOR_*` docs. Then the draft is routed (to `06_CLASSROOM_ASSETS`,
-  with a briefing in a Calibration Silo folder) or held for review
+  with a briefing in its `REGISTRAR_LEDGER` row and one `CALIBRATION_SILO`
+  sheet row per persona block) or held for review
   (`AWAITING_CARBON`, with an anonymous triage) until the operator clears
   it.
 - *Stage 2's standard:* the `VECTOR_*` docs were setup templates until
@@ -120,7 +123,7 @@ draft, with no advisor conversations to run by hand.
 - *Starts:* a row you write to `SMP_DRAFTS` on the operator's word.
   `runSmpReview()` (every 10 minutes) starts its review: a stimulus doc,
   the `Council_ID` on the draft row, and one Studio run per cog, each with
-  only its own persona (the same notebook editions you load), the draft
+  only its own persona (its notebook edition, with a core block), the draft
   and the SMPs in force. No cog sees another's verdict.
 - *You read:* `SMP_REVIEWS` (one row per review: `COMPLETE` with the
   count and whether it halted, or `NEEDS_ATTENTION`) and `COG_REGISTRY`

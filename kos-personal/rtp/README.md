@@ -1,7 +1,7 @@
 # The RTP's source: one core, one adapter per harness
 
-The RTP (the thinking partner) runs in more than one harness: a Claude
-Project today, Gemini skills next (`meta/design/RTP_ANY_HARNESS_DESIGN.md`).
+The RTP (the thinking partner) is one RTP on any harness: the Claude
+Project, Gemini skills or any chat LLM (`meta/design/RTP_ANY_HARNESS_DESIGN.md`).
 What every harness must say is written once here; what differs is a slot.
 
 - **`core/`**: the instructions every harness carries. `RTP.md` is the

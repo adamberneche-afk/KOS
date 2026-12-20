@@ -463,7 +463,7 @@ test('harvest: does nothing when it cannot acquire the script lock', () => {
 
 // ── The groundedness gate ────────────────────────────────────────────────────
 //
-// Round 17's incident (CHANGELOG.md): Gemini proceeded without ever reading
+// Round 17's incident (HISTORY.md): Gemini proceeded without ever reading
 // the source document and returned well-formed, schema-valid JSON that had
 // nothing to do with the real content. Nothing before this gate could tell
 // that apart from success — a green "Run Completed" and even
@@ -528,7 +528,7 @@ test('groundedness gate: a self-reported non-access phrase is caught directly, e
   // NEW (redundancy review B1 / flow-harness proposal Phase 0): this gate
   // previously had no phrase check at all — the only one of the three
   // systems' plausibility/groundedness gates without one, despite this
-  // file's own CHANGELOG.md incident being the exact shape a phrase check
+  // file's own HISTORY.md incident being the exact shape a phrase check
   // catches directly ("Workspace sources is turned off"). Unlike the
   // vocabulary-overlap check below it, this fires even when there's no
   // source doc to compare against at all (skipStaging avoided here only

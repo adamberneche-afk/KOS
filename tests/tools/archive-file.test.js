@@ -110,7 +110,7 @@ const KOS = ['# KOS Changelog', '',
   '### Oldest (2026-10-12)', 'q1', ''].join('\n');
 
 test('rollover: entries before the date move to their quarter\'s part, in the log\'s own order; the pointer follows', () => {
-  const r = repo({ 'cas-ccps/HISTORY.md': CAS, 'kos-personal/CHANGELOG.md': KOS });
+  const r = repo({ 'cas-ccps/HISTORY.md': CAS, 'kos-personal/HISTORY.md': KOS });
   const res = quiet(() => file.main(['--rollover-logs', '--before', '2026-11-15'], r.root));
   assert.equal(res.code, 0, res.out.join('\n'));
   const live = r.read('cas-ccps/HISTORY.md');
@@ -121,24 +121,24 @@ test('rollover: entries before the date move to their quarter\'s part, in the lo
   assert.ok(q1.indexOf('## Round 1') !== -1 && q1.indexOf('## Round 1') < q1.indexOf('## Two'),
     'an undated entry at the top of an oldest-first log is older than all: it goes with the first dated one below');
   assert.match(r.read('archive/2026-27-Q2/cas-ccps/HISTORY.md'), /## Three, 2026-11-02/);
-  const kos = r.read('kos-personal/CHANGELOG.md');
+  const kos = r.read('kos-personal/HISTORY.md');
   assert.match(kos, /### Newest/);
   assert.doesNotMatch(kos, /### Older|### Oldest/);
-  assert.match(r.read('archive/2026-27-Q2/kos-personal/CHANGELOG.md'), /### Older \(2026-11-02\)/);
+  assert.match(r.read('archive/2026-27-Q2/kos-personal/HISTORY.md'), /### Older \(2026-11-02\)/);
   const ids = lib.loadCatalog(r.root).map((x) => x.id).sort();
-  assert.deepEqual(ids, ['2026-27-Q1/cas-ccps/HISTORY.md', '2026-27-Q1/kos-personal/CHANGELOG.md',
-    '2026-27-Q2/cas-ccps/HISTORY.md', '2026-27-Q2/kos-personal/CHANGELOG.md']);
+  assert.deepEqual(ids, ['2026-27-Q1/cas-ccps/HISTORY.md', '2026-27-Q1/kos-personal/HISTORY.md',
+    '2026-27-Q2/cas-ccps/HISTORY.md', '2026-27-Q2/kos-personal/HISTORY.md']);
   assert.equal(quiet(() => build.main(['--check'], r.root)).code, 0);
 
   // A later rollover adds to an existing part: after it for an oldest-first
   // log, before its first entry for a newest-first one.
   fs.writeFileSync(path.join(r.root, 'cas-ccps/HISTORY.md'), r.read('cas-ccps/HISTORY.md') + '\n## Five, 2026-11-21\nlater\n');
-  fs.writeFileSync(path.join(r.root, 'kos-personal/CHANGELOG.md'),
-    r.read('kos-personal/CHANGELOG.md').replace('### Newest', '### Newer still (2026-11-21)\nx\n\n### Newest'));
+  fs.writeFileSync(path.join(r.root, 'kos-personal/HISTORY.md'),
+    r.read('kos-personal/HISTORY.md').replace('### Newest', '### Newer still (2026-11-21)\nx\n\n### Newest'));
   assert.equal(quiet(() => file.main(['--rollover-logs', '--before', '2027-01-01'], r.root)).code, 0);
   const q2 = r.read('archive/2026-27-Q2/cas-ccps/HISTORY.md');
   assert.ok(q2.indexOf('## Three') < q2.indexOf('## Four') && q2.indexOf('## Four') < q2.indexOf('## Five'));
-  const k2 = r.read('archive/2026-27-Q2/kos-personal/CHANGELOG.md');
+  const k2 = r.read('archive/2026-27-Q2/kos-personal/HISTORY.md');
   assert.ok(k2.indexOf('### Newer still') < k2.indexOf('### Newest') && k2.indexOf('### Newest') < k2.indexOf('### Older'));
   assert.equal(lib.loadCatalog(r.root).length, 4, 'no second record for an existing part');
 });

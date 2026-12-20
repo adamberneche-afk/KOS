@@ -598,7 +598,7 @@ const KOS_TRIGGER_HANDLERS = [
  * Installs all background triggers for the v8.0 headless system.
  * Idempotent — removes existing KOS triggers before re-installing.
  *
- * Triggers installed (20 total — matches DEPLOYMENT_GUIDE.md's
+ * Triggers installed (19, one per KOS_TRIGGER_HANDLERS entry — matches DEPLOYMENT_GUIDE.md's
  * "Expected trigger list"):
  *   sensor1_scanInboundSessions   → every 5 min  (time-driven)
  *   runMatrixTurnstile            → every 5 min  (time-driven) — 10_Turnstile.gs

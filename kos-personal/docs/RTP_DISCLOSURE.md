@@ -1,6 +1,6 @@
 # Disclosure: the Recursive Thought Partner and CAS
 
-> **Status: draft, not reviewed by the operator (2026-12-09; corrected against the code 2026-12-12; pilot register item C2; sprint 5.1; decisions D-C and D24). Not to be sent until the operator has read it.** Written for the operator to edit and send **together with** [`CONFIRMATION_REQUEST.md`](../../cas-ccps/docs/compliance/CONFIRMATION_REQUEST.md). Lines marked **CONFIRM** are facts only the operator can supply. It exists because the vocabulary contract allows one sentence about this link ("the one link to another AI service is a counts-only attention summary that the teacher's own Claude Project reads") and the district has not been told it. Until it is, no notice to families should say it.
+> **Status: draft, not reviewed by the operator (2026-12-09; corrected against the code 2026-12-12 and 2026-12-20; pilot register item C2; sprint 5.1; decisions D-C and D24). Not to be sent until the operator has read it.** Written for the operator to edit and send **together with** [`CONFIRMATION_REQUEST.md`](../../cas-ccps/docs/compliance/CONFIRMATION_REQUEST.md). Lines marked **CONFIRM** are facts only the operator can supply. It exists because the vocabulary contract allows one sentence about this link ("the one link to another AI service is a counts-only attention summary that the teacher's own Claude Project reads") and the district has not been told it. Until it is, no notice to families should say it.
 
 **To:** the district's privacy or technology contact, as named at the division meeting (5.2)
 **From:** the teacher who built CAS
@@ -8,7 +8,7 @@
 
 ## What I am disclosing
 
-I use a Claude Project, on an AI account I pay for and administer myself, as a thinking partner for my own planning work (the Recursive Thought Partner, or RTP). The district has no agreement with that Claude account.
+I use a Claude Project, on an AI account I pay for and administer myself, as a thinking partner for my own planning work (the Recursive Thought Partner, or RTP). The district has no agreement with that Claude account. The same thinking partner also runs as Gemini skills in my district Google account, inside Workspace; this disclosure is about the Claude Project, the one outside Google.
 
 **The RTP runs under my district Google account.** Its Apps Script projects, its Google Sheets and Docs, and the Gemini flows that read my own AI session logs all run in my district Workspace. The Claude Project reaches my district account through Claude's Google Drive, Gmail, Google Calendar and Google Sheets connectors, which I authorized on that account (Gmail with sending turned off; Sheets for writing my own decision registers).
 
@@ -21,7 +21,7 @@ The Project reads two documents that CAS keeps in my Google Drive, through its G
 
 **The Project can also search my Gmail.** Its mail search excludes the Family label, student accounts and Canvas, and skips a student account's mail, so the Project does not open those messages. **Two gaps remain.** Mail from staff or others *about* a student is not excluded: the Project has to open such a message to see that it should leave it alone. And a message that arrives between two of the Sentinel's 15-minute scans is not yet labeled and could be reachable by a search in that window. CONFIRM: whether this is still true when you send, and whether you have closed it; if you have, say how.
 
-CAS's code is checked automatically for student data before it merges; the two Drive documents above are written by code that puts counts and redacted fields in them, and are not scanned. The one phone alert CAS sends, a safety alert, carries fixed wording and a count, never a student, sender, course or message detail.
+CAS's code is checked automatically for student data before it merges; the two Drive documents above are written by code that puts counts and redacted fields in them, and are not scanned. CAS's one safety alert is an email to my own district inbox (since 2026-12-19; it was a phone push through an outside service before), with fixed wording and a count, never a student, sender, course or message detail.
 
 ## What I am asking
 

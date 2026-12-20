@@ -341,7 +341,7 @@ Same rule as 10, at the level of the whole report rather than one canary.
 
 ## 14. Verify a compound trigger condition's more restrictive half in isolation, before adding the second.
 
-kos-personal's Curator flow build (`CHANGELOG.md` Round 17) hit a compound
+kos-personal's Curator flow build (`HISTORY.md` Round 17) hit a compound
 `Status = STUDIO_ACTIVE AND Payload_Type in (...)` trigger where a test run
 reported "Found 7 rows matching conditions" against a sheet with only one row
 that should have qualified — `Payload_Type` alone was doing all the
@@ -374,7 +374,7 @@ Rule 9's four checks can all pass on the single most dangerous case: the
 trigger matched, the columns are bound right, the Flow answered, and the
 answer is still wrong — because the model never actually engaged the
 content it was supposed to read. That is exactly what Round 17's incident
-was (kos-personal, `CHANGELOG.md`): Studio's own "Get document" step
+was (kos-personal, `HISTORY.md`): Studio's own "Get document" step
 silently failed, and Gemini returned confident, well-formed JSON anyway.
 Every structural check available at the time would have called that a
 success, because structurally it was one.

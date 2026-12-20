@@ -50,7 +50,7 @@ locally — no git repo on that machine at all, just a folder of files.
 
 **This is not a lesser workflow, but it has a real hazard git's own
 reconciliation quietly prevents, and kos-personal's Round 22
-(`kos-personal/CHANGELOG.md`) hit it for real:**
+(`kos-personal/HISTORY.md`) hit it for real:**
 
 - **A zip extraction only ever adds and overwrites — it never deletes.**
   Extracting a newer zip into a folder that already holds an older

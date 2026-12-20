@@ -9,12 +9,11 @@ different intake ([UNC], not a Studio paste-in), a different ledger
 auditing curriculum drafts for structural completeness and pedagogical
 dissonance, not distilling session logs.
 
-**What this plugs into that already existed.** The 7 "Calibration Silo"
-folders this pipeline deposits into (`04.1_ARCHITECT_SILO` …
-`04.7_RTP_SILO`) were already live — built by `_buildFolderTree()` and
-already wired into `6_Governance.gs`'s CE-tag router. What's new is the
-pipeline that actually produces per-persona JSON and deposits it there
-automatically, rather than relying on a file already being CE-tagged.
+**Where its output goes.** The briefing goes into the draft's
+`REGISTRAR_LEDGER` row (its translation cell), and each persona block
+(Architect, Muse, Developer, Aligner, RTP) becomes one row of the
+`CALIBRATION_SILO` sheet. The seven `04.x` Calibration Silo folders that
+`_buildFolderTree()` makes are not written by this pipeline.
 
 **The pipeline, in one line per stage:** `runRegistrarIntake` (nightly,
 scans `09_Unclassified_Curriculum_Drafts`) → `runRegistrarMicrobatch`
@@ -24,8 +23,8 @@ Schema → `runRegistrarProcessor` structurally validates it (JSON.parse +
 key presence — the "Quant Gate") → a second Studio flow (Stage 2,
 "Curator") verifies Stage 1's output against the source text and computes
 a `dissonance_delta_score` against `05_Vector_Repository` → GAS validates
-again, then builds a Markdown briefing, deposits each Cog's data block
-into its Calibration Silo, and routes the file. A malformed or judged-
+again, then writes a Markdown briefing into the ledger row, one
+`CALIBRATION_SILO` row per Cog's data block, and routes the file. A malformed or judged-
 invalid output at any point bounces back to an earlier stage (the
 "Bounce-Back Mechanism"); 3 consecutive bounces on the same file escalates
 to `CRITICAL_FAILURE` and fires a Chat alert (Fail Loud Protocol) instead

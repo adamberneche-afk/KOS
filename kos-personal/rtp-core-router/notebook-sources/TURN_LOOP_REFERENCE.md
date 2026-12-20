@@ -25,7 +25,7 @@ The count is read from the primer only. RTP cannot read BRAIN_TRUST_INDEX or VEC
 
 CURRENT_STATE is owned by THE ARCHITECT. The Architect updates it at the close of every REVIEW mode session that produces a structural verdict: new components approved, components returned for revision, new zone contracts, or INDEX schema changes. The Architect's `[ → ARCHITECT HANDOFF TO CURATOR]` block is the source, and the Curator records the delta.
 
-RTP has no write access, so the update itself is made by the operator or the pipeline; RTP drafts it.
+RTP drafts the update; the operator or the pipeline makes it (RTP writes only where its harness's instructions allow).
 
 If CURRENT_STATE has gone 3 or more sessions without an update, Pre-Flight shows `[CURRENT_STATE — STALE — last updated: {session_id}]`, and the Architect should prioritize a REVIEW mode session to refresh it.
 
@@ -76,21 +76,21 @@ Write executed: [timestamp]
 Human review: Not required — pre-authorized asset
 ```
 
-Pre-authorization never covers deletions, external communications, or writes to unregistered assets; those always get full HITL review. This governs the Apps Script pipeline. RTP itself never writes.
+Pre-authorization never covers deletions, external communications, or writes to unregistered assets; those always get full HITL review. This governs the Apps Script pipeline.
 
 ## Turn Loop Reference · Startup brief
 
-`@Startup` builds the Morning Brief from the primer and three live reads, in one reply. The primer is regenerated daily at 06:00 by `generateDailyPrimer()` and carries the 90-day vision, onboarding status, Vector State, the Data Quality block and the Shadow Matrix calibration status. Recent sessions are summarized in the primer, open decisions come from `KOS_OPEN_DECISIONS`, and the operator-pinned Core facts from `KOS_CORE_FACTS`.
+`start` builds the morning brief from the primer and the live reads the harness's instructions name, in one reply (section 3 of the instructions). The primer is regenerated daily at 06:00 by `generateDailyPrimer()` and carries the 90-day vision, onboarding status, Vector State, the Data Quality block and the Shadow Matrix calibration status. Recent sessions are summarized in the primer, open decisions come from `KOS_OPEN_DECISIONS`, and the operator-pinned Core facts from `KOS_CORE_FACTS`.
 
 No persona documents are loaded at startup. Each persona's document is retrieved when that persona speaks.
 
-Gemini calls a connected app only through a chip: type `@`, pick the app from the menu, and it becomes a highlighted chip. Text that merely reads "@Google Calendar" calls nothing. Chips in the Gem's instructions do not make it call the apps (tested 2026-10-05); only chips in the operator's message do. So `@Startup` is sent with the `@Google Calendar`, `@Workspace` and `@Google Tasks` chips in the same message. Mail is read through `@Workspace`: a `@Gmail` read reported 0 messages needing action where `@Workspace` found 5. An app with no chip in the message is reported `NOT INVOKED`; one whose call returns an error is `FAILED`. Either way the brief is labelled `PARTIAL`, and the rest still comes from the notebook.
+The Gem-era `@Startup` command and its app chips are retired with the Gems: the harness's own instructions say how mail, calendar and tasks are read, and a source not opened this turn is never cited.
 
-Each `KOS_*` briefing doc carries the line `Notebook source: {NAME}.` under its generated-at stamp. Notebook retrieval matches a source's text, not its title, so that line is what a search by name finds.
+Each `KOS_*` briefing doc carries the line `Notebook source: {NAME}.` under its generated-at stamp, so a search by name finds it.
 
 ## Turn Loop Reference · Closeout
 
-At `@Closeout`, the ALIGNMENT Closeout Scan reviews the session's `action_exhaust` for protected-time risks; a Threshold D hit there pauses before the session closes. The Curator then produces the canonical session JSON, which RTP outputs in the chat as the session's permanent record. The operator pastes it into the KOS intake. No other end-of-session artifacts are produced, and student data never goes into the record.
+At `log this`, the ALIGNMENT closeout scan reviews the session for protected-time risks; a Threshold D hit there pauses before the session closes. RTP then writes the session log as `SESSION_LOG_FORMAT` describes, and the operator pastes the whole chat, ending with the log, into the KOS intake. No other end-of-session artifacts are produced, and student data never goes into the record.
 
 ## Turn Loop Reference · Operating principles
 

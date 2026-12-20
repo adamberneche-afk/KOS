@@ -75,7 +75,7 @@ re-queue the session for classification from its CuratorInput text, and
 `dropUnrebuildableRowsWithoutSource()` also removes rows whose text is gone.
 
 **Notebook briefing docs (2026-10-03):** the RTP notebook's pipeline-written
-sources (`rtp-core-router/notebook-plan/`, Phase 1). `generateDailyPrimer()`
+sources (`archive/2026-27-Q1/kos-personal/rtp-core-router/notebook-plan/`, Phase 1). `generateDailyPrimer()`
 now stamps `KOS_LATEST_PRIMER` with a generated-at line and adds a Data
 Quality block, then `22_BriefingDocs.gs` writes
 `KOS_OPEN_DECISIONS` and `KOS_CORE_FACTS` (also on demand with
