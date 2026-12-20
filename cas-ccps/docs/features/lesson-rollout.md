@@ -64,10 +64,17 @@ a dry run from the editor. The steps below still work by hand.
 assignment was posted. Each nightly run (not a catch-up) looks for every
 lesson that is open or opens within `ROLLOUT_LEAD_DAYS` among the assignment
 columns of its course's newest gradebook export (the course from the file's
-name, else from its students' sections). A title holding at least 60% of the
-lesson name's words is the lesson's (`canvasAssignmentFor_`, 00), so a
-shortened or prefixed title still counts; a lesson in parts is one Canvas
-assignment, named by the lesson. A lesson with none is a PROBLEM row, `not
+name, else from its students' sections). A lesson's Canvas assignment is
+the one its row of the `CanvasAssignments` tab names by Canvas ID (52e), so
+a renamed assignment still counts. A lesson with no row is matched by title:
+at least 60% of the lesson name's words, so a shortened or prefixed title
+still counts; numbers that differ never match (Part 1 is not Part 2); each
+assignment is one lesson's at most; and a close call is a question, `not on
+Canvas: can't tell: … could be "…" or "…" in Canvas; pair it by its Canvas
+ID in the CanvasAssignments tab`. Each title match is recorded there (AUTO);
+a teacher fixes one by editing its CanvasId, and PairedBy TEACHER keeps it.
+A lesson in parts is one Canvas assignment, named by the lesson. The weekly
+cartridge (79) reads the same pairs. A lesson with none is a PROBLEM row, `not
 on Canvas: …`, and a line in the CAS signal and the overnight email: `Not on
 Canvas: The Bottom Line opens Thu Nov 20 and has no assignment in the 8177
 Canvas export from Nov 18; post it in Canvas (or import the week's

@@ -127,6 +127,7 @@
       "cas-ccps/scripts/67_AgendaDeck.js",
       "cas-ccps/scripts/52c_Unenrolled.js",
       "cas-ccps/scripts/52d_CanvasIdBridge.js",
+      "cas-ccps/scripts/52e_CanvasPairing.js",
       "cas-ccps/scripts/68_LessonParts.js",
       "cas-ccps/scripts/68b_WorkTemplates.js",
       "cas-ccps/scripts/69_EvaluationHealth.js",

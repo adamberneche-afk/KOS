@@ -224,3 +224,22 @@ test('a lesson made in the Ledger, in a course started there, goes in that cours
   assert.match(xml, /Sketch a store layout that leads a shopper past three displays\./);
   assert.match(xml, /<due_at>2026-11-21T04:59:00<\/due_at>/);
 });
+
+test('a lesson paired by its Canvas ID stays out after a rename; a title Canvas has twice is left out, not guessed', () => {
+  const probe = load();
+  const L = probe.exported.CANVAS_CARTRIDGE_LESSONS;
+  const [b, c] = probe.exported.LESSON_ORDER['8177'].filter((k) => L[k]).slice(1, 3);
+  const schedule = { '8177': [{ key: b, start: '2026-11-20' }, { key: c, start: '2026-11-23' }], '8175': [] };
+  // Export columns get IDs 100, 101, ...: b was renamed in Canvas (ID 100); c is there twice.
+  const env = load({ schedule, exports: [exportOf('8177', ['Week 12 Project', L[c].title, L[c].title])] });
+  const pairs = env.ss.insertSheet('CanvasAssignments');
+  pairs.appendRow(['LessonKey', 'Course', 'CanvasId', 'CanvasTitle', 'PairedBy', 'PairedAt', 'Note']);
+  pairs.appendRow([b, '8177', '100', L[b].title, 'AUTO', '', '']);
+  const res = plain(env.exported.weeklyCanvasCartridge_({ apply: true, now: new Date('2026-11-19T15:00:00-05:00') }));
+  const s77 = Object.fromEntries(res.courses['8177'].lessons.map((l) => [l.key, l]));
+  assert.equal(s77[b].status, 'ON_CANVAS');
+  assert.equal(s77[b].canvasTitle, 'Week 12 Project', 'by its ID, under its new title');
+  assert.equal(s77[c].status, 'UNSURE', 'two Canvas assignments with its title: no guess, and no third copy');
+  assert.ok(!env.folder.files.some((f) => /8177/.test(f.getName())), 'nothing left to put in a cartridge');
+  assert.equal(pairs.getLastRow(), 2, 'the weekly cartridge only reads the pairs; the nightly rollout records them');
+});

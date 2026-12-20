@@ -456,12 +456,14 @@ function lessonRollout_(opts) {
 // Step 4: the newest Canvas export's age, as a PROBLEM row when it is stale.
 // Then (2026-11-19, the operator: lessons opened before they were posted on
 // Canvas) each lesson that is open or opens within ROLLOUT_LEAD_DAYS is looked
-// for among its course's newest export's assignment columns: one without a
-// matching Canvas assignment is a PROBLEM row, "not on Canvas: ...", a
-// warning only (the lesson still opens). The export is the only view of
-// Canvas there is (no API), so the check is as fresh as the last export; a
-// lesson in parts is one Canvas assignment, named by the lesson. The same
-// exports refresh the Canvas ID bridge (52d) for the Canvas check (74).
+// for among its course's newest export's assignment columns, by its pair in
+// the CanvasAssignments tab or else by title (52e), and each new pair is
+// recorded there. One without a Canvas assignment, or one whose title match
+// is too close to call, is a PROBLEM row, "not on Canvas: ...", a warning
+// only (the lesson still opens). The export is the only view of Canvas there
+// is (no API), so the check is as fresh as the last export; a lesson in parts
+// is one Canvas assignment, named by the lesson. The same exports refresh the
+// Canvas ID bridge (52d) for the Canvas check (74).
 function _lrCheckExports_(cfg, now, log, plan, modes) {
   let files = [];
   try {
@@ -492,9 +494,21 @@ function _lrCheckExports_(cfg, now, log, plan, modes) {
       log("-", "-", "-", "PROBLEM", unread.length, unread.length + " Canvas export(s) couldn't be read, so their courses " +
         "count as having no export below: " + unread.join(", "));
     }
+    const ledger = SpreadsheetApp.openById(cfg.ledgerSsId);
+    const recorded = canvasPairingRead_(ledger);
     Object.keys(plan).forEach(function (course) {
       const ex = exports[course];
       const mode = (modes && modes[course]) || "SHADOW";
+      const pairs = ex ? canvasCoursePairs_(course, ex.assignments, recorded,
+        plan[course].lessons.map(function (l) { return l.key; })) : {};
+      if (ex) {
+        try {
+          const rec = canvasPairingRecord_(ledger, course, pairs, now);
+          if (rec.added || rec.changed) Logger.log("[58] CanvasAssignments " + course + ": " + rec.added + " paired, " + rec.changed + " updated.");
+        } catch (e) {
+          log("-", course, "-", "PROBLEM", 0, "the " + CANVAS_PAIRING_TAB + " tab wasn't updated: " + e.message);
+        }
+      }
       plan[course].lessons.forEach(function (l) {
         const lesson = lessonConfigId_(l.key);
         const a = lessonGet_(l.key);
@@ -506,14 +520,21 @@ function _lrCheckExports_(cfg, now, log, plan, modes) {
             " was found, so " + name + " (" + when + ") wasn't checked; export that course's gradebook");
           return;
         }
-        const found = canvasAssignmentFor_(ex.titles, name);
-        if (found) {
+        const p = pairs[l.key] || { status: "NONE" };
+        const lost = p.lost ? " (its paired Canvas assignment " + p.lost + " isn't in the export)" : "";
+        if (p.status === "PAIRED") {
           // Logged so a later run's find clears an earlier warning (rolloutDayStatus_).
-          log(mode, course, lesson, "CANVAS", 0, "on Canvas: " + found);
+          log(mode, course, lesson, "CANVAS", 0, "on Canvas: " + p.title + lost);
+          return;
+        }
+        if (p.status === "UNSURE") {
+          log(mode, course, lesson, "PROBLEM", 0, "not on Canvas: can't tell: " + name + " (" + when + ") could be " +
+            p.titles.map(function (t) { return "\u201c" + t + "\u201d"; }).join(" or ") + " in Canvas; pair it by " +
+            "its Canvas ID in the " + CANVAS_PAIRING_TAB + " tab");
           return;
         }
         log(mode, course, lesson, "PROBLEM", 0, "not on Canvas: " + name + " " + when + " and has no assignment in the " +
-          course + " Canvas export from " + Utilities.formatDate(ex.updated, Session.getScriptTimeZone(), "MMM d") +
+          course + " Canvas export from " + Utilities.formatDate(ex.updated, Session.getScriptTimeZone(), "MMM d") + lost +
           "; post it in Canvas (or import the week's cartridge), then export again");
       });
     });
@@ -522,9 +543,10 @@ function _lrCheckExports_(cfg, now, log, plan, modes) {
   }
 }
 
-// { course: { titles, updated } } from the newest export of each course: the
-// course from the file's name ("..._Grades-8177...") or, failing that, from
-// its students' sections ("[74-C8177H-P01]"), the most common one.
+// { course: { assignments: [{ title, id }], updated } } from the newest
+// export of each course: the course from the file's name ("..._Grades-8177...")
+// or, failing that, from its students' sections ("[74-C8177H-P01]"), the most
+// common one.
 function _lrExportsByCourse_(files, unread) {
   const out = {};
   files.forEach(function (f) {
@@ -545,7 +567,7 @@ function _lrExportsByCourse_(files, unread) {
       course = Object.keys(count).sort(function (a, b) { return count[b] - count[a]; })[0] || "";
     }
     if (!course || out[course]) return; // files come newest first
-    out[course] = { titles: canvasExportAssignmentTitles_(rows), updated: f.getLastUpdated() };
+    out[course] = { assignments: canvasExportAssignments_(rows), updated: f.getLastUpdated() };
   });
   return out;
 }

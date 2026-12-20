@@ -4447,3 +4447,22 @@ Markdown file for the designer. 07c's script reader became
 `pageScriptJs_(file)`, so the paste's client code is its own file and the
 page, at its size budget, gained only two same-line hooks. The Gemini skills
 wait on decision C3.
+
+## Canvas assignments paired by ID (2026-12-20)
+
+The nightly "not on Canvas" check (58) and the weekly cartridge (79) found a
+lesson's Canvas assignment by title alone, each time, so a renamed
+assignment read as missing, and nothing kept two lessons from claiming one
+assignment. Now a pair is kept by Canvas's assignment ID, which a gradebook
+export carries in each column's header, in the Ledger's CanvasAssignments
+tab (52e): the nightly rollout records each pair it finds (AUTO) and keeps
+the title current, and a teacher fixes one by editing its row (PairedBy
+TEACHER keeps it). Title matching only proposes a pair, and is stricter:
+numbers must agree (Part 1 is not Part 2, L05 is not L06), each assignment
+goes to one lesson at most, best pairs first, ranked by both titles' words,
+and a close call is a question in the rollout log rather than a guess. 00c's
+`canvasExportAssignments_` replaces the titles-only reader, and
+`canvasAssignmentFor_` is gone. Every built-in lesson still pairs with its
+own title, and with that title's first word dropped. The turn-in Canvas
+check's column pick (74, in the Teacher Dashboard) doesn't record a pair
+yet.
