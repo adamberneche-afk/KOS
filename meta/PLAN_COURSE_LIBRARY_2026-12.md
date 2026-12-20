@@ -140,7 +140,7 @@ tab, where they can adapt it.
    stages (text, competencies with tiers, in CAS, scheduled, on Canvas),
    whether it starts in the designer, in a teacher's own doc, in their Canvas
    course or in CAS. Three PRs, after Canvas pairs were kept by ID (#812):
-   - **The lesson map.** **Built (this PR):** the Ledger's `LessonMap` tab
+   - **The lesson map.** **Built (#813):** the Ledger's `LessonMap` tab
      (55f), rewritten by the nightly rollout and `refreshLessonMap()`: a row
      per lesson, open draft and Canvas-only assignment, each stage filled or
      blank and the next step for the first blank; then each competency no
