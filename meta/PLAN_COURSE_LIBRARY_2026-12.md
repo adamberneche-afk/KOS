@@ -112,7 +112,7 @@ tab, where they can adapt it.
    import (`LESSON_IMPORT_PROCEDURE.md`), which stays the default.
 4. **Start a course in the Ledger:** from the CTE export, plus the course's
    settings. Canvas: the weekly cartridges (79) include the install's lessons.
-   **Started 2026-12-20 in two PRs. 4a (this PR):** a row of the Ledger's
+   **Started 2026-12-20 in two PRs. 4a (#809):** a row of the Ledger's
    `Courses` tab names the course (code, word, title; optionally the title
    documents use, subject and persona) and its export in Drive;
    `previewStartCourses()` reads it and writes nothing, `startCourses()`
