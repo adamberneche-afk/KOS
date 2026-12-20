@@ -87,8 +87,8 @@ tab, where they can adapt it.
 
 | # | Decision | Options | Leaning |
 |---|---|---|---|
-| C1 | **Where the library lives, given the repo is public** (`library-home`) | (a) a shared Drive folder: access is folder membership, granted on a first accepted contribution, and the Ledger imports from it; (b) a private GitHub repo, hub-style: access is a GitHub invitation, and teachers need GitHub accounts; (c) this repo, open to all: no gating | (a): teachers already live in Drive, the lessons live in the Ledger, and the gate is one sharing setting the operator controls. The operator's own three courses stay public in this repo either way |
-| C2 | **Who may share what** (`curriculum-license`) | Who owns lessons a teacher writes for their district (often the district); the license shared lessons carry; whether sharing stays inside the district for now | Inside the district for the pilot; the license is chosen with the district before anyone outside joins |
+| C1 | **Where the library lives, given the repo is public** (`library-home`) | (a) a shared Drive folder; (b) a private GitHub repo; (c) this repo | **Decided 2026-12-20 (the operator): this repo, until the operator confirms that any teacher has the rights to the lessons they create (C2).** Until then the repo holds the operator's own courses, and each teacher's lessons stay in their own install's Ledger, unshared. Where the library moves once teachers' lessons can be shared is decided with C2 |
+| C2 | **Who may share what** (`curriculum-license`) | Who owns lessons a teacher writes for their district (often the district); the license shared lessons carry; whether sharing stays inside the district for now | **The gate (12-20):** the operator gets confirmation that a teacher has the rights to the lessons they create. Then the license and the library's home are decided; phase 6 waits on it |
 | C3 | **How a Gemini skill is packaged** (`designer-gemini-format`) | The operator's own RTP skills (L21) are the working example | Build the kit from the shape of the operator's working skills |
 
 ## Phases (one PR each, in order)
@@ -160,8 +160,9 @@ tab, where they can adapt it.
      Teacher Dashboard). A quiz or discussion, an assignment already a
      lesson or open draft, and one holding an email address are left out
      and said.
-6. **The library:** share, review, access and import, once C1 and C2 are
-   decided.
+6. **The library:** share, review, access and import. Waits on C2: the
+   library is this repo (C1, decided 12-20) until the operator confirms a
+   teacher has the rights to the lessons they create.
 7. **The teacher guide,** "Build your course in CAS": setup (the existing
    `SETUP_GUIDE.md`), start a course, design lessons with the designer, check
    them, roll them out, share. Then step 4: the pilot teacher installs and

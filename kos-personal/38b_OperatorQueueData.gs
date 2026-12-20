@@ -531,13 +531,13 @@ const OPERATOR_QUEUE_ROWS = [
     "title": "C1: where the course library lives (the repo is public)",
     "function": null,
     "due": "2027-01-08",
-    "done": null
+    "done": "2026-12-20"
   },
   {
     "id": "curriculum-license",
-    "title": "C2: who may share lessons, and under what license",
+    "title": "C2: confirm that a teacher has the rights to the lessons they create",
     "function": null,
-    "due": "2027-01-08",
+    "due": null,
     "done": null
   },
   {
