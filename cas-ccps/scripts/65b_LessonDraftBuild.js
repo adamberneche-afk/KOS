@@ -4,15 +4,14 @@
 // TRIGGERS: none; 65's submit and review call it.
 //
 // PURPOSE: a lesson draft built in the Ledger, with no repo step (phase 3 of
-// meta/PLAN_COURSE_LIBRARY_2026-12.md). With the Script Property
-// LESSON_DRAFTS_BUILD set to LEDGER, a submitted draft is built at once with
+// meta/PLAN_COURSE_LIBRARY_2026-12.md). A submitted draft is built at once with
 // the repo builder's own rules (55d) and comes back PROPOSED: the built task,
 // with its "What your work needs to show" list, and the milestones the
 // checker grades. Accepting it writes the lesson as a LIVE row of the
 // Ledger's Lessons tab (55c), which every project reads in place of the
 // built-in lesson, adds a new lesson to LessonSchedule (undated), and the
-// draft is MERGED. Unset, drafts go through the repo
-// import as before (tools/cas-ccps/import-lesson-drafts.js).
+// draft is MERGED. With the Script Property LESSON_DRAFTS_BUILD set to REPO,
+// drafts go through the repo import instead (tools/cas-ccps/import-lesson-drafts.js).
 //
 // What only the repo builder can make is refused here, in the teacher's words:
 // a task left to a brief (the import drafts it), and an edit to a lesson with
@@ -28,13 +27,14 @@
 // =============================================================================
 
 const LDB_PROPERTY = "LESSON_DRAFTS_BUILD";
-const LDB_LEDGER = "LEDGER";
+const LDB_LEDGER = "LEDGER"; // a proposal built here says so (builtIn)
+const LDB_REPO = "REPO";
 const LDB_CELL_MAX = 50000; // a Sheets cell's limit
 const LDB_SELF_PACED = "Self-paced: the assignment, on the Student Dashboard.";
 
-/** True when this deployment builds accepted drafts into its own Lessons tab. */
+/** True when this deployment builds accepted drafts into its own Lessons tab: unless LESSON_DRAFTS_BUILD is REPO. */
 function ldBuildsInLedger_() {
-  return String(PropertiesService.getScriptProperties().getProperty(LDB_PROPERTY) || "").trim().toUpperCase() === LDB_LEDGER;
+  return String(PropertiesService.getScriptProperties().getProperty(LDB_PROPERTY) || "").trim().toUpperCase() !== LDB_REPO;
 }
 
 /**

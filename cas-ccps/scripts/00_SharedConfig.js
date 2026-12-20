@@ -267,9 +267,9 @@ const SHARED_CONFIG_KEYS = [
   "ROLLOUT_AUTO_APPLY",
   // The process reflection on Submit (13); read through pivotFlagFor_().
   "REFLECTION_ON_SUBMIT",
-  // Friday's parent report rows prepared ahead (36); read through
-  // _pivotValueOn_, per course.
-  "PARENT_REPORT_PREP",
+  // Friday's parent report rows prepared ahead (36) and Canvas cartridge (79,
+  // from the nightly rollout); both read through _pivotValueOn_, per course.
+  "PARENT_REPORT_PREP", "CANVAS_WEEKLY_CARTRIDGE",
   // The courses and lessons with turn-in codes on (71, D17); off when blank
   // or "off". "all", or a list of course codes and lesson IDs, as the
   // cartridge builder's --turn-in takes them: "8175, CAS-8177-THE-HYPE-MACHINE".

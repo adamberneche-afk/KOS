@@ -150,12 +150,13 @@ lesson runs until the next one starts.
 
 ## 7. Roll it out
 
-With the rollout on ([`SETUP_GUIDE.md`](SETUP_GUIDE.md), step 9), each
-lesson's student docs are made two days before it starts and shared the
-night before. The schedule's **Last rollout** column says what each night's
-run did for each lesson.
+Turn on **Nightly lesson rollout** for the course in ⚙ Settings. Each
+lesson's student docs are then made two days before it starts and shared
+the night before. The schedule's **Last rollout** column says what each
+night's run did for each lesson.
 
-For Canvas, every Friday afternoon CAS puts one cartridge per course in
+For Canvas, turn on **Canvas cartridge on Fridays** for the course in
+⚙ Settings. Every Friday night CAS then puts one cartridge per course in
 your teacher folder in Drive, holding the coming lessons' assignments with
 due dates.
 Import it in Canvas: Settings, Import Course Content, Common Cartridge 1.x

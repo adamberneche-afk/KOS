@@ -13,8 +13,12 @@
 //                                   Drive), for the teacher to import in Canvas:
 //                                   Settings, Import Course Content, Common
 //                                   Cartridge 1.x Package
-//   installWeeklyCanvasCartridge()  builds one every Friday afternoon
-//   removeWeeklyCanvasCartridge()
+//   weeklyCanvasCartridgeFriday_()  the nightly rollout's Friday run (58): one
+//                                   cartridge per course that has "Canvas
+//                                   cartridge on Fridays" on in the Teacher
+//                                   Dashboard's ⚙ Settings
+//                                   (CANVAS_WEEKLY_CARTRIDGE, per course), so
+//                                   nothing is installed for it
 //
 // WHICH LESSONS. Each course's lessons starting from tomorrow through
 // CWC_DAYS_AHEAD days (LessonSchedule, 55), not held. A lesson already in its
@@ -57,7 +61,7 @@
 const CWC_DAYS_AHEAD = 7;
 const CWC_DUE_TIME = "23:59";
 const CWC_POINTS = 100;
-const CWC_TRIGGER_FN = "buildWeeklyCanvasCartridge";
+const CWC_SETTING = "CANVAS_WEEKLY_CARTRIDGE";
 
 function previewWeeklyCanvasCartridge() {
   return weeklyCanvasCartridge_({ apply: false });
@@ -67,23 +71,23 @@ function buildWeeklyCanvasCartridge() {
   return weeklyCanvasCartridge_({ apply: true });
 }
 
-function installWeeklyCanvasCartridge() {
-  if (ScriptApp.getProjectTriggers().some(function (t) { return t.getHandlerFunction() === CWC_TRIGGER_FN; })) {
-    Logger.log("[S79] The weekly Canvas cartridge is already installed.");
-    return false;
-  }
-  ScriptApp.newTrigger(CWC_TRIGGER_FN).timeBased().onWeekDay(ScriptApp.WeekDay.FRIDAY).atHour(14).create();
-  Logger.log("[S79] Installed: a Canvas cartridge for the next week's lessons every Friday afternoon, in the teacher folder.");
-  return true;
-}
-
-function removeWeeklyCanvasCartridge() {
-  let removed = 0;
+// Friday's run, from the nightly rollout (58). Off for every course when the
+// setting is blank or "off"; a course turned off is left out.
+function weeklyCanvasCartridgeFriday_(now) {
+  now = now || new Date();
+  if (Utilities.formatDate(now, Session.getScriptTimeZone(), "EEE") !== "Fri") return null;
+  // An install that ran the old installer keeps a Friday trigger of its own:
+  // removed here, so a course turned off gets no cartridge from it.
   ScriptApp.getProjectTriggers().forEach(function (t) {
-    if (t.getHandlerFunction() === CWC_TRIGGER_FN) { ScriptApp.deleteTrigger(t); removed++; }
+    if (t.getHandlerFunction() === "buildWeeklyCanvasCartridge") ScriptApp.deleteTrigger(t);
   });
-  Logger.log("[S79] Removed " + removed + " weekly Canvas cartridge trigger(s).");
-  return removed;
+  let flag = "";
+  try { flag = String(_resolveConfigValues_().values[CWC_SETTING] || "").trim(); } catch (e) { flag = ""; }
+  if (!flag || flag.toLowerCase() === "off") {
+    Logger.log("[S79] Canvas cartridge on Fridays is off in ⚙ Settings: no cartridge this week.");
+    return null;
+  }
+  return weeklyCanvasCartridge_({ apply: true, now: now, only: function (course) { return _pivotValueOn_(flag, course); } });
 }
 
 // "yyyy-MM-ddTHH:mm:ss" in UTC for a local day and time in tz (Canvas's
@@ -204,7 +208,7 @@ function cwcManifestXml_(course, lessons) {
   })).concat(["  </resources>", "</manifest>", ""]).join("\n");
 }
 
-// opts: { apply, now? }. Returns { apply, from, to, courses: { course: {
+// opts: { apply, now?, only? (course -> true to include it) }. Returns { apply, from, to, courses: { course: {
 // lessons: [{ key, title, start, due, status, canvasTitle? }], file? } },
 // message }. status: IN (in the cartridge), ON_CANVAS (already in the
 // export: its due date to set by hand), UNSURE (maybe in the export; left
@@ -234,6 +238,7 @@ function weeklyCanvasCartridge_(opts) {
       "the dashboard the cartridge data was built with. Set it as a _CONFIG row (setup guide step 5).");
   }
   Object.keys(all).forEach(function (course) {
+    if (opts.only && !opts.only(course)) return;
     const rows = all[course] || [];
     const picked = rows.filter(function (r) { return r.start >= from && r.start <= to; });
     if (!picked.length) return;

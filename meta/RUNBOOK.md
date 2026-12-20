@@ -154,20 +154,19 @@ say so to the operator.
 - **Restart:** `installLessonPlanTrigger()` (Central Ledger,
   `51_CourseYearBuilder`).
 
-### `runWeeklyParentReportPrep`, `runWeeklyStudentAggregation_`, `runWeeklySCRSuggestionUpdate_`, `buildWeeklyCanvasCartridge`
+### `runWeeklyParentReportPrep`, `runWeeklyStudentAggregation_`, `runWeeklySCRSuggestionUpdate_`
 
 - **Runs:** weekly (Central Ledger): Friday 5 a.m. the parent report drafts
   for the teacher to review and send; Student Context docs; competency
-  suggestions; Friday 2 p.m. the next week's Canvas import file (lesson text
-  and dates only).
+  suggestions. (The next week's Canvas import file is built by the nightly
+  rollout on Fridays, for the courses ⚙ Settings has it on for.)
 - **Ran?** The week's drafts, docs and suggestions appear; Executions shows
   each run.
 - **Breaks first:** that week's item is missing; nothing is sent to anyone
   without the teacher.
 - **Restart:** `installWeeklyParentReportTrigger()` (`36_WeeklyParentReport`),
   `setupStudentContextDocs()` (`29_StudentContextAggregator`),
-  `setupCompetencySuggestions()` (`30_SCRSuggestionEngine`),
-  `installWeeklyCanvasCartridge()` (`79_CanvasWeeklyCartridge`), Central
+  `setupCompetencySuggestions()` (`30_SCRSuggestionEngine`), Central
   Ledger.
 
 ### `runFlow2DriftProbe`, `runFlow2ConsistencyProbe`, `onLedgerChangeProbe`, `runLessonRolloutCatchUp`
@@ -340,7 +339,6 @@ WAITING ON YOU; unit drafts marked ABANDONED; SCR suggestions.
 | `buildUpcomingLessons` | daily, about 02:00 | `installLessonPlanTrigger()` (51_CourseYearBuilder.js) | yes |
 | `buildWarmUpFlowInputs` | every `mins` (computed) min | `restoreLedgerTriggers()` (64_LedgerCycle.js) | yes |
 | `buildWarmUpQueues` | daily, about 03:30 | `installWarmUpTriggers_()` (24_WarmUpBridge.js) | yes |
-| `buildWeeklyCanvasCartridge` | Fridays, about 14:00 | `installWeeklyCanvasCartridge()` (79_CanvasWeeklyCartridge.js) | yes |
 | `harvestFlowInputResults` | every `mins` (computed) min | `restoreLedgerTriggers()` (64_LedgerCycle.js) | yes |
 | `harvestWarmUpFlowReturns` | every `mins` (computed) min | `restoreLedgerTriggers()` (64_LedgerCycle.js) | yes |
 | `onLedgerChangeProbe` | on change, (spreadsheet) | `installLedgerChangeProbe()` (64_LedgerCycle.js) | yes |

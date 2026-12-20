@@ -1554,7 +1554,7 @@ const TD_SETTINGS = [
   { key: "PARENT_REPORT_PREP", label: "Parent reports ready on Fridays",
     on: "Each Friday at 5 a.m. the week's parent reports for this course's students are logged in ParentReportLog as ready, not yet copied. Nothing is sent.",
     off: "A report is built when you open ✉ Parent Reports, and only the ones you copy are logged." },
-  { key: "HOME_LANGUAGE", label: "Home language", on: "A student's page has a Home language field, and with one set, a machine-translated copy of this week's parent report on request, labeled as not checked by you. The English report is unchanged.", off: "No home language field and no translations. Languages already set are kept, unused." },
+  { key: "HOME_LANGUAGE", label: "Home language", on: "A student's page has a Home language field, and with one set, a machine-translated copy of this week's parent report on request, labeled as not checked by you. The English report is unchanged.", off: "No home language field and no translations. Languages already set are kept, unused." }, { key: "CANVAS_WEEKLY_CARTRIDGE", label: "Canvas cartridge on Fridays", on: "Each Friday night a Canvas cartridge with the coming week's assignments and due dates goes in your teacher folder, to import in Canvas.", off: "No weekly cartridge. Canvas assignments are posted by hand." },
 ];
 const TD_SETTINGS_LOG_TAB = "SettingsLog";
 const TD_SETTINGS_LOG_HEADERS = ["Timestamp", "ChangedBy", "Setting", "From", "To"];

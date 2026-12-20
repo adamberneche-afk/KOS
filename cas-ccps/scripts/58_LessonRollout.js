@@ -63,7 +63,8 @@
 // no student name, account, file ID or student ConfigID is ever written there
 // or logged here.
 //
-// installLessonRolloutTrigger() runs it nightly at about 9 p.m.
+// installLessonRolloutTrigger() runs it nightly at about 9 p.m.; on Fridays
+// the same run builds the week's Canvas cartridges (79).
 // previewLessonRollout() runs it once as a dry run from the editor.
 //
 // CATCHING UP (2026-10-29). A run makes about 20 docs before its time
@@ -110,6 +111,9 @@ const ROLLOUT_RUN_GAP_MS = 2 * 60 * 1000;
 
 // Nightly trigger handler; also the one to run from the editor to catch up.
 function runLessonRollout() {
+  // Fridays, first (it is short; the rollout catches up if the night runs
+  // long), the week's Canvas cartridges when ⚙ Settings has them on (79).
+  try { weeklyCanvasCartridgeFriday_(new Date()); } catch (e) { Logger.log("[S58] The Friday Canvas cartridge failed: " + e.message); }
   return _lrRunAndCatchUp_({});
 }
 
