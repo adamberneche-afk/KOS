@@ -12,12 +12,14 @@ on:
     branches: [main]
     paths:
       - 'tools/clasp-sync/**'
+      - 'tools/notebook-publish/**'
       - 'tests/tools/clasp-run.test.js'
       - 'tools/gas-lint/project-map.json'
       - '.github/workflows/run-js-windows.yml'
   pull_request:
     paths:
       - 'tools/clasp-sync/**'
+      - 'tools/notebook-publish/**'
       - 'tests/tools/clasp-run.test.js'
       - 'tools/gas-lint/project-map.json'
       - '.github/workflows/run-js-windows.yml'

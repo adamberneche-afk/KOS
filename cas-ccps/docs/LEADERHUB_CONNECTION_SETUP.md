@@ -114,8 +114,9 @@ teacher's dashboard already checks incoming requests against their own
 
 For each teacher's Teacher Dashboard project:
 
-1. **Script Properties** (Project Settings → Script Properties, same place
-   `TEACHER_EMAIL` already lives):
+1. **Script Properties** (Project Settings → Script Properties; in an
+   install `TEACHER_EMAIL` comes from the build's install values instead,
+   and a Script Property set here still wins):
    - `LEADER_HUB_OAUTH_CLIENT_ID` — the Client ID from the step above (same
      value for every teacher).
 2. **Deploy → New deployment → Web app**:

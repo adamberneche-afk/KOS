@@ -16,8 +16,8 @@
 >   A prompt that never appears or can't be approved points to the district's
 >   Admin console API controls.
 >
-> **All five cas-ccps flows are live and verified end to end.** All 9 cas-ccps
-> projects (the original eight plus the Family Mail Sentinel) are live in a
+> **All five cas-ccps flows are live and verified end to end.** Every cas-ccps
+> project (the list is `tools/gas-lint/project-map.json`) is live in a
 > real `ccpsnet.net` Workspace account, Module 1 and Module 2 (Phase A + B) are set up, and Flow 1 through Flow 5 have each been
 > built in Studio and confirmed with their own liveness check
 > (`checkFlow2Liveness()`, `checkWarmUpFlowLiveness()`) — not just a green
@@ -31,8 +31,8 @@
 > Sept 10 until a Sept 29 fix (`archive/2026-27-Q1/kos-personal/HANDOFF_2026-09-28.md`). **Nothing needs deploying
 > from scratch**; the repo-wide handoff lists what is still pending. The
 > rest of this document — the already-live section, the
-> [Script Properties reference](docs/deployment/script-properties.md), the [from-scratch order of operations](docs/deployment/second-account.md#order-of-operations) — is
-> kept as reference for standing up a *second* cas-ccps account, for
+> [Script Properties reference](docs/deployment/script-properties.md) — is
+> kept as reference for
 > extending any of the three systems, or for onboarding a session that
 > needs the full history rather than just the current state.
 >
@@ -70,17 +70,11 @@
 > ### Still-useful leftovers below
 >
 > The already-live-account section below is kept for its exact commands and
-> phase ordering — leader-hub's own guide follows the same shape, and a
-> *second* cas-ccps account would run this exact sequence from Phase 1. The
-> [Script Properties reference](docs/deployment/script-properties.md), the [runbook pointers](docs/deployment/second-account.md#the-one-document-that-actually-walks-through-this), and the
-> [order-of-operations](docs/deployment/second-account.md#order-of-operations) are for anyone deploying to a *second*
-> account. Three things in [`docs/deployment/second-account.md`](docs/deployment/second-account.md) are corrected inline where they
-> appear: the from-scratch gotchas (all three were hit and a fourth was
-> found), the "code-complete, not deployed" framing of Flows 2-5 (now stale —
-> see the status banner above), and the `clasp create` mechanics (this
-> account's projects already exist; `cas-ccps/clasp/local/` holds their real
-> script IDs and is gitignored, so a new machine recreates it from the
-> templates).
+> phase ordering. **A new install does not follow it:** it follows
+> [`docs/SETUP_GUIDE.md`](docs/SETUP_GUIDE.md) (the installer, `run.js --bind`,
+> `INSTALL_VALUES` and ⚙️ Admin Controls › 🏁 Finish Setup), which does in one
+> place what Phases 1–6 below do by hand. The older from-scratch guide is
+> archived ([`second-account.md`](../archive/2026-27-Q2/cas-ccps/docs/deployment/second-account.md)).
 
 **Originally for:** the session that takes this codebase from "code complete,
 verified in the Node sandbox" to "live in a real Google Workspace account."
@@ -102,11 +96,7 @@ pushes is in
 
 - **[Lessons learned closing out Flows 2-5](docs/deployment/flow-lessons.md)**: "These came out of actually building Flows 2-5 in Studio this session, not from reading the code." Also [What changed to get here](docs/deployment/flow-lessons.md#what-changed-to-get-here): "**Every flow is ported off the custom Studio steps.**"
 - **[Feature switches, the overnight check and the nightly lesson rollout](docs/deployment/feature-switches.md)**: "With `WARMUP_TEXT_BOX` on, a warm-up is answered on the Student Dashboard instead of in a doc". Also the assignment doc header, feedback as comments (`FEEDBACK_AS_COMMENT`) and the nightly lesson rollout (`ROLLOUT_AUTO_APPLY`).
-- **[Deploying a second account from scratch](docs/deployment/second-account.md)**
-  - [The one document that actually walks through this](docs/deployment/second-account.md#the-one-document-that-actually-walks-through-this): "**`tools/clasp-sync/DEPLOYMENT_RUNBOOK.md` is the real, step-by-step guide.**"
-  - [Order of operations](docs/deployment/second-account.md#order-of-operations): "**Module 1 must exist and be live first** — it's the prerequisite for everything else"
-  - [The real gap: Studio Flows 2-5](docs/deployment/second-account.md#the-real-gap-studio-flows-2-5--and-its-worse-than-not-deployed): "**CLOSED for this account as of 2026-09-04 — all five flows built and verified live.**"
-  - [Before going live, read](docs/deployment/second-account.md#before-going-live-read): "`cas-ccps/docs/FERPA_DATA_MAP.md` in full — the compliance reference paired with `cas-ccps/docs/SYSTEM_ARCHITECTURE.html`'s Security Model section."
+- **A new install:** [`docs/SETUP_GUIDE.md`](docs/SETUP_GUIDE.md), the one install path (the from-scratch guide that was here is archived: [`second-account.md`](../archive/2026-27-Q2/cas-ccps/docs/deployment/second-account.md)).
 - **[Script Properties reference](docs/deployment/script-properties.md)**: "**Where `getConfig_()` looks, in order** (`00_SharedConfig.js`): 1. The project's own Script Properties. These always win, so anything set today keeps working unchanged."
 - **[The other two systems](docs/deployment/other-systems.md)**: "A fresh deployment session covers three, and each carries its own guide with its own sequence and its own status banner — **read each system's own guide for its current state; the summaries below are pointers, not the live record.**"
 
@@ -119,8 +109,8 @@ pushes is in
   as checks were added, doc-currency 9 → 8). Read the findings, not the count:
   `npm test`, `node tools/gas-lint/check.js` (Checks A–L), `node
   tools/doc-currency/check.js` (5 checks), `node tools/clasp-sync/sync.js`
-  (all 9 cas-ccps projects build into `cas-ccps/.clasp-build/`).
-- **All 9 projects exist in a real Google account.** Their real script IDs
+  (every cas-ccps project in `tools/gas-lint/project-map.json` builds into `cas-ccps/.clasp-build/`).
+- **Every project exists in a real Google account.** Their real script IDs
   live in `cas-ccps/clasp/local/*.clasp.json`, which is gitignored — so it is
   present on the deploying machine and absent everywhere else. A fresh clone
   must recreate those files from
@@ -134,7 +124,7 @@ relevant ones; everything before them is pre-deployment reconciliation work.
 ## Bringing an already-live account up to current HEAD
 
 **This is the operation that actually applies now**, and it is not the
-from-scratch sequence in [`docs/deployment/second-account.md`](docs/deployment/second-account.md#order-of-operations). The 9 projects exist, Module 1 and Module 2
+from-scratch install in [`docs/SETUP_GUIDE.md`](docs/SETUP_GUIDE.md). The projects exist, Module 1 and Module 2
 (Phase A + B) are set up, and Flow 1 works against real data — but HEAD has
 moved a long way since that push. Scripts `35`, `37`, `39`–`42`, the Ledger
 schema guard (`38`), the student-data access repair (`50`), the course year
@@ -186,7 +176,7 @@ unreadable.
 
 | # | Function | Why, and what to expect |
 |---|---|---|
-| 9 | `syncFlowBuildSpec()` | Writes the `FlowBuildSpec` tab: every tab name, column number, header, trigger condition, prompt key and ownership rule for all five flows, **derived from the constants the code reads**. **Build each Flow from that tab.** The judgement half — connector names, temperature, token limits — is deliberately not generated and lives in the Module 2 Phase B wizard dialogs and `15_StudioFlowPrompts.js`. `checkFlowBuildSpec()` reports when a column has moved since the last sync. |
+| 9 | `syncFlowBuildSpec()` | Writes the `FlowBuildSpec` tab: every tab name, column number, header, trigger condition, prompt key and ownership rule for all five flows, **derived from the constants the code reads**. **Build each Flow from that tab.** The judgement half — connector names, temperature, token limits — is deliberately not generated and lives in the Module 2 Phase B wizard dialogs and `15b_StudioFlowPrompts_Flow2_Revised.js`. `checkFlowBuildSpec()` reports when a column has moved since the last sync. |
 | 10 | `checkFlowBinding()` | **Keep this open in a second tab while wiring each Flow's last step, not after.** It logs the exact binding to copy — column number, header, which columns the harvest owns — from the same constants the harvest reads, so it cannot drift the way a setup document does. Once rows arrive it diagnoses them: a one-column shift is reported *as a shift, with its offset*, not as "the Flow is blank". `checkFlow2Binding()` is the equivalent for Flow 2's write-into-the-row shape. |
 
 Each Flow's Studio side is: a Sheets trigger on the input tab → **one** Gemini
@@ -203,7 +193,10 @@ the Flow (`FLOW_DOCTRINE.md` rule 1).
 ### Phase 6 — course content and rosters (after Module 2 Phase A + B)
 
 In this order: each step needs the one before it. From Central Ledger unless
-noted.
+noted. This is how the live account was brought up by hand; **a new install
+runs ⚙️ Admin Controls › 🏁 Finish Setup instead** (`35c`), which sets
+`M2_ENABLED`, `TEACHER_EMAIL` and `TEACHER_NAME` and runs the installers of
+steps 14, 15 and 15a (`docs/SETUP_GUIDE.md`, step 7).
 
 | # | Function / action | Why, and what to expect |
 |---|---|---|
@@ -214,14 +207,14 @@ noted.
 | 16 | Set the Script Property `SEED_UNITS` (e.g. `S1-U1`), then `previewAssignmentSeed()`, then `seedAssignments()` (53) | Writes each unit's LIVE TeacherMatrix row for both courses from the repo's unit rubrics, with Config IDs `CAS-S1-U1-8175` / `CAS-S1-U1-8177`: what step 17 needs. Replaces the Rubric Upload Form → Studio Flow 1 → confirmation path, which never produced an assignment (2026-10-06). Delete `SEED_UNITS` afterwards: while set, it overrides the LessonSchedule (step 17a). |
 | 17 | Upload each Canvas course's gradebook export (Grades → Export → Export Entire Gradebook) to Drive; `prepareRosterSections()` and put each section's period in `CanvasSectionMap` (this can be done before step 16); then **once per course**: set the Script Property `ROSTER_CONFIG_ID` to that course's LIVE assignment Config ID; `previewRosterEnrollment()`; put each section's period in `CanvasSectionMap`; preview again; `applyRosterEnrollment()` | Enrolls the roster through `intakeStudent_()` (02), exactly as the intake form would. Only students whose period is in the assignment's course (its TeacherMatrix CourseName) are enrolled; the others are skipped as `OTHER_COURSE`. Needs a LIVE assignment and ClassSchedule. |
 | 16a | After a change to assignment criteria in the repo: push, then `previewAssignmentRefresh()` and `refreshAssignments()` (Central Ledger, `53_AssignmentSeeder.js`) | Rewrites the milestones, Definition of Done and milestone competency IDs of the LIVE rows the repo generated; FlowInput rows already written keep their text. First run 2026-10-19 (L07: no peer-reply grading, real criteria for 8175-6 and 8175-49) |
-| 17a | **Switch to the teacher's lessons. Done live 2026-10-07** (`HISTORY.md`). In order: `seedLessonSchedule()`, then type start dates in the `LessonSchedule` tab (a lesson runs until the next starts); set `SEED_UNITS` to the lesson keys (`8175-L06,8177-employee-handbook-operations`) or delete it, then `previewAssignmentSeed()` / `seedAssignments()` and delete `SEED_UNITS`; set `ARCHIVE_CONFIG_ID` to **one** retired assignment at a time (`CAS-S1-U1-8175`, then `CAS-S1-U1-8177`) and run `previewArchiveAssignment()` / `archiveAssignment()` for each; `previewRemoveDraftedLessons()` / `removeDraftedLessons()` (after the last class of the day: it trashes today's frame docs too) then `buildUpcomingLessons()`, twice if it stops early; then step 17 with the new Config IDs (`CAS-8175-L06`, …) | The lesson builder, warm-ups and assignments then follow LessonSchedule; see the cas-ccps README, "The teacher's lessons and the LessonSchedule tab". A `SEED_UNITS` left at `S1-U1` makes the seeder plan nothing new, and a comma-separated `ARCHIVE_CONFIG_ID` archives nothing (both seen live). |
+| 17a | **Switch to the teacher's lessons. Done live 2026-10-07** (`HISTORY.md`). In order: `seedLessonSchedule()`, then type start dates in the `LessonSchedule` tab (a lesson runs until the next starts); set `SEED_UNITS` to the lesson keys (`8175-L06,8177-employee-handbook-operations`) or delete it, then `previewAssignmentSeed()` / `seedAssignments()` and delete `SEED_UNITS`; set `ARCHIVE_CONFIG_ID` to **one** retired assignment at a time (`CAS-S1-U1-8175`, then `CAS-S1-U1-8177`) and run `previewArchiveAssignment()` / `archiveAssignment()` for each; `previewRemoveDraftedLessons()` / `removeDraftedLessons()` (after the last class of the day: it trashes today's frame docs too) then `buildUpcomingLessons()`, twice if it stops early; then step 17 with the new Config IDs (`CAS-8175-L06`, …) | The lesson builder, warm-ups and assignments then follow LessonSchedule; see `docs/features/lesson-schedule.md`. A `SEED_UNITS` left at `S1-U1` makes the seeder plan nothing new, and a comma-separated `ARCHIVE_CONFIG_ID` archives nothing (both seen live). |
 | 17b | **Roll out the next lesson** (every new lesson, both courses; done by hand while the nightly lesson rollout, "Nightly lesson rollout" in [`docs/deployment/feature-switches.md`](docs/deployment/feature-switches.md), is still in shadow for a course; `archive/2026-27-Q1/meta/CAS_DESIGN_THREADS_2026-10-16.md` Thread C). A date in `LessonSchedule` makes no student docs by itself. In order: the lesson's `start_date` as `YYYY-MM-DD` (run `seedLessonSchedule()` first if it has no row); the date within 7 days; delete `SEED_UNITS`; `previewAssignmentSeed()` then `seedAssignments()` (the LIVE TeacherMatrix row); set `ROSTER_CONFIG_ID` to the lesson's Config ID (e.g. `CAS-8175-L07`, one per run); `previewRosterEnrollment()` then `applyRosterEnrollment()` (creates and shares each student's doc and Ledger row; students already enrolled are skipped, so a re-run after a timeout is safe); repeat for the other course | Usual reasons a date does nothing: no LIVE assignment yet, the date more than 7 days out, `SEED_UNITS` still set, an 8177 lesson with no approved prompt file, or a stale Canvas export missing new students. `SECTION_NOT_MAPPED` in the preview means a section has no period in `CanvasSectionMap`. The 2 a.m. `buildUpcomingLessons()` makes class-level lesson frames, not student docs. |
 | 17c | **Split a period whose groups meet on alternate days** (added 2026-10-19: period 3's odd-day and even-day groups are separate, cross-listed Canvas sections). In `CanvasSectionMap`, give each section its own period (`3-Odd`, `3-Even`); in `ClassSchedule`, replace the period's rows with one row per new period and course (`3-Odd` `ODD`, `3-Even` `EVEN`); `previewPeriodRelabel()` then `applyPeriodRelabel()` (`52`: moves students already enrolled to their section's period, counts only); `previewOffDayWarmUps()` then `retireOffDayWarmUps()` (`24`: warm-ups already queued for a day the student's period doesn't meet become `NOT_MEETING`, never scored or shown) | Day type is the calendar date's parity (odd date, odd day); A/B is the bell schedule and doesn't matter here. A period label is text, so `3-Odd` works everywhere a period appears; new docs go in a `3-Odd` folder, older ones stay. The 2 a.m. `buildUpcomingLessons()` makes lesson rows for the new periods from then on. |
 | 17d | **A period that meets daily for half the time** (added 2026-10-19: period 1, same pace as the ODD/EVEN periods). Push first, then set its `ClassSchedule` rows' day_type to `DAILY_HALF` (code from before this change treats `DAILY_HALF` as not meeting). Give every lesson already taught a `start_date` in `LessonSchedule` (the warm-ups review from those, below). `WarmUpPlan` is optional: one row per pair of class days, on the day the pair starts, for a specific seed | A `WarmUpPlan` row covers its date and the next weekday: the ODD and EVEN classes get the same warm-up, and a `DAILY_HALF` period gets it on the first day only; on the second the Student Dashboard shows the first day's feedback and extra-credit reply box. A day no row covers takes a random seed (fixed for the pair) from the lessons with a `LessonSchedule` start_date on or before it (since 2026-10-19), and a `DAILY_HALF` period then starts a pair on odd dates. A lesson with no start date is never picked. `DAILY` is unchanged (a new warm-up every day). |
 | 17e | **One trigger for the Ledger's frequent jobs** (added 2026-10-19). After the push, in the Central Ledger: `previewLedgerCycle()`, then `installLedgerCycle()` (`64`): it deletes the frequent jobs' own triggers (`bridgeQueue`, `runStagingTurnstile`, `backPropagateCompletions`, `buildFlowInputRows`, `harvestFlowInputResults`, `buildWarmUpFlowInputs`, `harvestWarmUpFlowReturns`, `registerDeliveredWarmUps`, `runAlignmentLogBackfill_`, `runQueueWatchdog`, whichever exist) and installs `runLedgerCycle` every minute, which runs those same jobs in turn at their cadence. Rollback: `restoreLedgerTriggers()` | Why: ~45 Google-side failures in a week from ten triggers racing one spreadsheet. The 3 a.m. jobs and the nightly ones keep their own triggers. A job whose installer is re-run gets its own trigger back and the cycle leaves it alone (preflight flags the double); run `installLedgerCycle()` again to fold it in. Errors show in the cycle's log as `[LC] Errors: <job>: <message>`; since 2026-10-22 each job's failures are also counted (`LEDGER_CYCLE_ERRORS`), named in the CAS signal and the overnight email, and a job failing 10 cycles in a row makes the trigger fail so Google's failure email arrives. |
 | 17f | **Stop tagging the Canvas export by hand** (added 2026-10-20). After the push, in the Central Ledger, while the Ledger's periods are right: `previewPeriodOverrideSeed()` then `seedPeriodOverrides()` (`52`). They add a `PeriodOverride` row (`student_account`, `period`) for each student whose period isn't the one their section code gives: today, period 3's `3-Odd` and `3-Even`. Then a plain export is enough; `previewPeriodRelabel()` should report 0 to relabel | Enrollment, the nightly rollout and relabel read `PeriodOverride` before `CanvasSectionMap`. The seed never changes a row already there and logs counts per period only. A student who joins a split period later needs a row typed in by hand; until then the export can still be tagged as before. |
 | 17g | **Triggers the setup wizard put in the wrong project** (added 2026-10-20). After the push: in the **Unified Manual** project, `previewMisplacedTriggers()` then `removeMisplacedTriggers()` (`28`). In the **Central Ledger**, `installRegistrationTrigger()` (`64`; already in the cycle since 17e, so it should say so), and `installAlignmentBackfillTrigger()` if the backfill should run | The wizard (28) runs in the Unified Manual project but installed triggers for Central Ledger functions, each failing on every run. Removal touches only triggers whose function that project doesn't have. `installLedgerCycle()` now always includes `registerDeliveredWarmUps`. The backfill retries alignment logging for a lesson whose direct log failed (22); both installers add their job to the Ledger cycle, or give it its own trigger when the cycle isn't installed. |
-| 17h | **The Covered So Far docs for the course notebooks** (added 2026-11-08, plan L6). After the push, in the Central Ledger: `refreshCoveredSoFar()` once (`76`). It makes "Covered So Far — <course>" for each course in the teacher folder (`TEACHER_FOLDER_ID`) and logs what it wrote; the nightly rollout keeps them current after that. Then add each course's doc as a source in that course's notebook. | The lessons taught so far with their goals, competencies and key concepts, and the next one, from `LessonSchedule` and the lesson files; nothing about students. The rollout rewrites a doc in place (same file) only when it changed; check whether the notebook shows a sync prompt for a rewritten source, since a notebook may not re-read it by itself. |
+| 17h | **The Covered So Far docs for the course notebooks** (added 2026-11-08, plan L6). After the push, in the Central Ledger: `refreshCoveredSoFar()` once (`76`). It makes "Covered So Far — <course>" for each course in the teacher folder (`TEACHER_FOLDER_ID`) and logs what it wrote; the nightly rollout keeps them current after that. Then add each course's doc as a source in that course's notebook (the teacher's `course-<code>` notebook, and a students' notebook if you make one: `tools/notebook-publish/README.md`). | The lessons taught so far with their goals, competencies and key concepts, and the next one, from `LessonSchedule` and the lesson files; nothing about students. The rollout rewrites a doc in place (same file) only when it changed; check whether the notebook shows a sync prompt for a rewritten source, since a notebook may not re-read it by itself. |
 | 17i | **Installers for the last hand-added triggers** (added 2026-11-08). After the push, in the Central Ledger: `installIntakeTriggers()` (`64`); with the Ledger cycle installed it says `bridgeQueue`, `runStagingTurnstile` and `backPropagateCompletions` already run in the cycle (nothing changes). | Before 11-08 these four were added by hand in the Triggers panel (setup guide gap 3). The installer is safe to run again. |
 | 17j | **Share notices and CAS mail** (added 2026-11-08, plan L7). After the push, run any Central Ledger function once and approve if Google asks (the Drive advanced service's first use; no scope was added). After the next rollout, check the inbox: no "shared with you" notice per student doc. Add a Gmail filter on `subject:"[CAS]"`. | The teacher's commenter and editor shares go through the Drive API with the email off (`shareWithoutEmail_`, `02`), falling back to DriveApp (which emails) if that fails; the execution log says `[S02] Share without email failed (…)` then. Students' shares still email. Every CAS mail is sent as "CAS" with a `[CAS] ` subject prefix (`casMail_`, `00`). |
 | 17k | **Forms (Phase 4a/4b)** (added 2026-11-08). After the push, open the Student Dashboard's Apps Script project and run `reportDeployVersion` (`49`) once, then allow the Forms permission Google asks for (`75_FormReader.js`). The web app runs as its owner, so opening the dashboard itself never prompts. For a Form part: make one blank Google Form as its template and set `WORK_TEMPLATE_<PART KEY>` (`docs/features/lesson-parts.md`, "Work types: a part as a Google Form") before the part is marked `workType: "form"`. The first is 8177 Market Research, Part 2. | The rollout copies the template per student and shares it; at Submit the reader checks the form's structure against the part's `formChecks` (never its responses) and writes the snapshot doc Flow 2 reads. A Form part with no template set is a `NO_WORK_TEMPLATE` PROBLEM row. |
@@ -229,7 +222,7 @@ noted.
 | 17m | **Sheets (Phase 4d)** (added 2026-11-09). No new permission: the Student Dashboard already has the Sheets scope. For a Sheets part: make one blank Google Sheet (one empty tab, or the tab its checks name) as its template and set `WORK_TEMPLATE_<PART KEY>` (`docs/features/lesson-parts.md`, "Work types: a part as a Google Sheet") before the part is marked `workType: "sheet"` and before the rollout that makes it. Nothing is marked yet. | The rollout copies the sheet per student (the teacher a commenter); at Submit the reader checks the student's own copy against the part's `sheetChecks` and writes the snapshot doc Flow 2 reads. |
 | 17n | **Every minute on the way to feedback** (added 2026-11-14). Nothing to run: after the push the Ledger cycle runs `harvestFlowInputResults`, `backPropagateCompletions`, `unlockReadyParts` and `runTurnInCheckFlow` every minute (they were every 5, 2, 5 and 2). A job with its own trigger instead (no cycle) keeps its old interval until its trigger is deleted and its installer run again. A day later, `showSetupStatus()` shows each job's run time and the cycle's share of the daily trigger run time; `reportEvaluationHealth()` logs the same | If a job costs more than it saves, set the Script Property `LEDGER_CYCLE_EVERY` to e.g. `{"harvestFlowInputResults": 5}` to slow it without a push. The cycle's own 4-minute budget still puts off any job that would start late. |
 | 17o | **Checks before work, quiet hours and the backstop** (added 2026-11-15). Nothing to run for the checks: after the push each job on the way to feedback runs only when its check finds work, chains to the next step in the same run, and every 15 minutes the cycle runs everything without checks. If `LEDGER_CYCLE_EVERY` was set to slow jobs before the push, remove it (or keep it: a slowed job still runs at once when the step before it hands it work). Optional: `installLedgerChangeProbe()`, submit one test assignment, then `reportLedgerChangeProbe()` and `showSetupStatus()` | `showSetupStatus()` prints "At this rate: about N h a day (P% of the 6 h)" with WARN over half and ALERT over 80%. Script Properties: `LEDGER_CYCLE_QUIET` (`off`, or JSON `{"from":22,"to":6,"weekends":true,"daysOff":true}`), `LEDGER_CYCLE_BACKSTOP` (minutes, 1–60, default 15), `LEDGER_CYCLE_GATES` = `off` (every job on its cadence, as before). `removeLedgerChangeProbe()` removes the probe; its `_ChangeProbe` tab stays (times, change types, tab names and row counts only). |
-| 18 | Import `curriculum/canvas-cartridges/8175.imscc` / `8177.imscc` into each Canvas course (Settings → Import Course Content → Common Cartridge 1.x Package); a sandbox course first | Its assignments ask students to submit their CAS document's link, so do it once students have their docs (step 17). |
+| 18 | Import a course's cartridge from `curriculum/canvas-cartridges/` (`8110.imscc`, `8175.imscc`, `8177.imscc`) into its Canvas course (Settings → Import Course Content → Common Cartridge 1.x Package), **once**: a re-import duplicates its modules. A sandbox course first | Each assignment is Text Entry and takes the turn-in code (`docs/features/canvas-cartridges.md`); 8110's has a module per unit. 8175 and 8177 are already in this account's Canvas, so only 8110 is left here. New lessons reach Canvas through the Friday cartridge (⚙ Settings › Canvas cartridge on Fridays). |
 
 These two are the only things that can tell you a Flow is live. A Flow that
 matched zero rows also reports a green "Run Completed".
@@ -296,7 +289,7 @@ derived from the constants the code reads, and this file is prose.
 Read the newest meta/HANDOFF_*.md (the repo-wide handoff: every
 system's state and my queue, in order), then cas-ccps/DEPLOYMENT_HANDOFF.md's
 status banner. All three systems are on the same ccpsnet.net account.
-cas-ccps: 9 projects live, all five flows live, real students submitting
+cas-ccps: every project live, all five flows live, real students submitting
 and answering warm-ups; merged work waits on a `node run.js --latest`
 push. kos-personal and leader-hub: as the handoff says. Nothing needs
 deploying from scratch. I run every clasp/browser/Studio action myself
@@ -316,7 +309,7 @@ cd /home/user/KOS
 npm test                          # all passing (count grows; don't assert a number)
 node tools/gas-lint/check.js      # expect 0 errors (19 warnings on 2026-10-23)
 node tools/doc-currency/check.js  # expect 0 errors (8 warnings on 2026-10-23)
-node tools/clasp-sync/sync.js     # expect all 9 cas-ccps projects to build cleanly
+node tools/clasp-sync/sync.js     # expect every cas-ccps project to build cleanly
 ```
 
 **Zero errors is the gate; the warning counts are not.** Both tools warn about

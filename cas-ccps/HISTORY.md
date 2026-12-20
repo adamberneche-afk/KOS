@@ -4734,3 +4734,18 @@ questions made rows; D10 open (the pilot teaches 8110); the plan's window
 moved and its decision table brought to 12-20 (D29–D32); the queue wins on
 dates, the plan on the order of work. The documentation fixes for each
 system and the code changes the operator chose follow as their own PRs.
+
+**2026-12-20: The documentation audit, part 2: one install path (install
+and deploy docs).** The operator chose one route: install with
+`docs/SETUP_GUIDE.md` (the installer, `run.js --bind`, the install values,
+Finish Setup), push with `node run.js --latest` (`kos push` in an install).
+`docs/deployment/second-account.md` and the long hand-run
+`tools/clasp-sync/DEPLOYMENT_RUNBOOK.md` are archived; a short runbook at
+the same path keeps the clasp steps for the day `run.js` can't run. The
+setup guide no longer tells you to push the dashboards by hand (`run.js`
+makes their first deployment) or to add `ADMIN_NOTIFY_EMAIL` (the wizard
+writes it), names `--notebooks`, and gains gap 8 (a district laptop). The
+settings docs give `getConfig_()`'s four places, `INSTALL_VALUES` among
+them. Step 18 describes today's cartridges (8110's included; a re-import
+duplicates). Hand-kept project and file counts give way to
+`project-map.json`, and `studio-steps` is no longer listed as a project.

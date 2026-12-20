@@ -72,16 +72,17 @@ one evaluation goes into the doc instead and the log says why.
 
 **Nightly lesson rollout (added 2026-10-17).** Student docs follow the
 `LessonSchedule` dates without running the seeder and roster import by hand
-(`cas-ccps/README.md`, "Nightly lesson rollout (script 58)"):
+([`docs/features/lesson-rollout.md`](../features/lesson-rollout.md)):
 
-1. After pushing, run `installLessonRolloutTrigger()` in the Central Ledger
-   project (about 9 p.m. nightly). It starts in shadow and changes nothing.
+1. The trigger (about 9 p.m. nightly): ⚙️ Admin Controls › 🏁 Finish Setup
+   installs it (`installLessonRolloutTrigger()` by hand, in the Central
+   Ledger, does the same). It starts in shadow and changes nothing.
 2. Run `previewLessonRollout()` once and read the `RolloutLog` tab. Read it
    again after a few nights: each lesson's would-seed, would-enroll and
    would-release counts, and any PROBLEM rows (also in the CAS signal).
-3. Set `ROLLOUT_AUTO_APPLY` to one course first (`8175` or `8177`), then
-   `all`: a Central Ledger Script Property, or a row in the Ledger's
-   `_CONFIG` tab. `off` (or deleting it) stops it.
+3. Turn it on for one course first, then all: the Teacher Dashboard's
+   ⚙ Settings › Nightly lesson rollout writes `ROLLOUT_AUTO_APPLY` (a course
+   code, `all`, or `off`) to the Ledger's `_CONFIG` tab. `off` stops it.
 
 Docs for a lesson two days out are made with the Ledger status `SCHEDULED`:
 not shared, no Student Dashboard card, shown as SCHEDULED on the Teacher

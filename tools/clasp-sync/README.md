@@ -1,6 +1,6 @@
 # clasp-sync
 
-Bridges cas-ccps's 9 separate Apps Script projects to
+Bridges cas-ccps's separate Apps Script projects to
 [clasp](https://github.com/google/clasp), Google's own CLI for pushing
 local files to a live, bound Apps Script project. See
 [`meta/CLASP_AND_APPS_SCRIPT.md`](../../meta/CLASP_AND_APPS_SCRIPT.md) for
@@ -19,20 +19,20 @@ sitting on a personal Google account rather than the district domain; in
 practice it is deployed on the same ccpsnet.net account. The project split is
 real, the account split is not — see `tools/gas-lint/gcp-map.json`.)
 
-`cas-ccps/scripts/` doesn't fit that model. It's actually **8 separate
+`cas-ccps/scripts/` doesn't fit that model. It's actually **several
 bound/standalone Apps Script projects** sharing overlapping files —
-`00_SharedConfig.js` alone is pasted into all 8 of them,
+`00_SharedConfig.js` alone is pasted into every one of them,
 `19_ClonedSheetConfig.js` into 3 — and `tools/gas-lint/project-map.json`
 is the existing record of exactly which files belong to which project
 (gas-lint's duplicate-declaration check depends on this same mapping
 being accurate). There's no single folder to point `clasp push` at
 without either sending files to a project that doesn't want them, or
-missing files a project needs. A 9th project, `archive/2026-27-Q2/cas-ccps/archived/studio-steps/`,
-was archived 2026-11-17 (`archive/2026-27-Q2/cas-ccps/archived/studio-steps/`; custom Studio
+missing files a project needs. `studio-steps` was archived 2026-11-17
+(`archive/2026-27-Q2/cas-ccps/archived/studio-steps/`; custom Studio
 steps are blocked on this account) and is no longer a project here.
 
-`sync.js` reads that same `project-map.json` and, for each of the 9
-`cas-ccps:*` projects, generates a throwaway push folder under
+`sync.js` reads that same `project-map.json` and, for each
+`cas-ccps:*` project, generates a throwaway push folder under
 `cas-ccps/.clasp-build/<project-name>/` containing exactly that
 project's files (flattened to basenames — Apps Script projects are a
 flat namespace) plus its `appsscript.json` and `.clasp.json`.
@@ -41,20 +41,20 @@ under `.clasp-build/` is ever hand-edited or committed (it's
 `.gitignore`d, and regenerated fresh — `fs.rmSync` clears the old
 contents — every run).
 
-## The 9 projects
+## The projects
 
-| Project | Bound to | Files |
-|---|---|---|
-| `central-ledger` | Central Ledger spreadsheet | 46 |
-| `unified-manual` | Assignment System Manual Doc (setup wizard) | 9 |
-| `master-student-template` | Master Student Template Doc | 5 |
-| `rubric-response-sheet` | Rubric Response Sheet — **cloned per teacher** | 4 |
-| `teacher-matrix-sheet` | Teacher Matrix Sheet — **cloned per teacher** | 4 |
-| `family-sentinel` | Family Mail Sentinel spreadsheet (the teacher's private sheet) | 4 |
-| `teacher-dashboard` | Standalone web app | 13 |
-| `student-dashboard` | Standalone web app | 6 |
+| Project | Bound to |
+|---|---|
+| `central-ledger` | Central Ledger spreadsheet |
+| `unified-manual` | Assignment System Manual Doc (setup wizard) |
+| `master-student-template` | Master Student Template Doc |
+| `rubric-response-sheet` | Rubric Response Sheet — **cloned per teacher** |
+| `teacher-matrix-sheet` | Teacher Matrix Sheet — **cloned per teacher** |
+| `family-sentinel` | Family Mail Sentinel spreadsheet (the teacher's private sheet) |
+| `teacher-dashboard` | Standalone web app |
+| `student-dashboard` | Standalone web app |
 
-File counts (script files, not the manifest) as of 2026-10-23; `tools/gas-lint/project-map.json` is the authoritative list.
+Each project's files: `tools/gas-lint/project-map.json`, the authoritative list (`node run.js --help` lists the projects).
 
 **The two "cloned per teacher" projects don't have one live script ID —
 they have one per teacher's copy.** clasp can only meaningfully target
@@ -114,7 +114,7 @@ cd cas-ccps/.clasp-build/central-ledger && clasp push
 
 Running `sync.js` with no real script IDs configured yet is still
 useful — it's a way to inspect exactly which files and manifest would go
-to each of the 9 projects, with zero Google credentials involved.
+to each project, with zero Google credentials involved.
 The script prints `(no real scriptId yet — ready to inspect, not to
 push)` for any project still on the placeholder template.
 
@@ -178,18 +178,16 @@ of `.github/workflows/gas-lint.yml`'s CI job, alongside gas-lint itself.
 
 ## Actually pushing to a live project
 
-This file covers what `sync.js` builds and why. For the actual
-command-by-command sequence — `clasp login`, wiring `.clasp.json` files,
-building sandbox copies before touching real cas-ccps projects, the CI
-job that automates sandbox pushes, and the human-run production-promotion
-steps for all three systems in this repo — see
-[`DEPLOYMENT_RUNBOOK.md`](./DEPLOYMENT_RUNBOOK.md) (same folder).
+This file covers what `sync.js` builds and why, and `run.js`, the push.
+A new install is `cas-ccps/docs/SETUP_GUIDE.md` (`--init`, `--bind`;
+[`INSTALLS.md`](./INSTALLS.md)); the clasp steps by hand, for when `run.js`
+can't run, are [`DEPLOYMENT_RUNBOOK.md`](./DEPLOYMENT_RUNBOOK.md).
 
 ## run.js — the whole push from cmd.exe
 
 `run.js` drives the clasp side of a full push across every in-scope
-project (kos-personal, leader-hub and the cas-ccps projects; the two
-studio-steps projects are out while the GCP block holds). It runs on the
+project (kos-personal, leader-hub and the cas-ccps projects; `kos push`
+runs it in an install). It runs on the
 operator's machine, never in CI, from plain `cmd.exe`: it needs only Node
 (20 or later) and clasp on `PATH`, and uses Node's built-ins only. It
 replaced the PowerShell `run.ps1` on 2026-10-17; `run.ps1` was removed
@@ -260,7 +258,8 @@ anyway, for testing a local edit.
 
 **Flags:** `--zip`, `--latest`, `--head-only`, `--rollback-to`,
 `--repo-root`, `--registry`, `--skip-script-check`, `--only`,
-`--instructions`. The old PowerShell spellings (`-Zip`, `-Latest`,
+`--instructions`, `--verify`, `--hub`, and for an install `--init` and
+`--bind` ([`INSTALLS.md`](./INSTALLS.md)), and `--notebooks`, which writes the NotebookLM notebooks into Google Docs and starts `notebooks.txt` (a full push then keeps them current; `--only`, `--head-only` or a failed push skip them: [`notebook-publish`](../notebook-publish/README.md)). The old PowerShell spellings (`-Zip`, `-Latest`,
 `-HeadOnly`, `-RollbackTo`, `-RepoRoot`, `-Registry`, `-SkipScriptCheck`,
 `-Only`) work too, in any case, so a command copied from an older note
 still runs. `--only a,b`, `--only a --only b` and `--only a b` are the

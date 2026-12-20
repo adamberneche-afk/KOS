@@ -3,10 +3,9 @@
 **What this unlocks:** once this is wired up, pushing to `main` automatically
 pushes HEAD to *sandbox* copies of the cas-ccps/kos-personal Apps Script
 projects — no more running `clasp push` by hand for every test push. This is
-the CI half of `DEPLOYMENT_RUNBOOK.md`'s "practice field vs. real stadium"
-model; that file's §3.2 and §3.5 are the fuller reference this doc is
-distilled from, focused specifically on the two secrets `sandbox-deploy`
-(`.github/workflows/gas-lint.yml`) actually needs.
+the CI half of `DEPLOYMENT_RUNBOOK.md`'s Option 2 (CI pushes sandbox
+copies; only the operator pushes production), focused on the two secrets
+`sandbox-deploy` (`.github/workflows/gas-lint.yml`) actually needs.
 
 **What it will never do:** touch a real, district-owned production project.
 Every credential and Script ID this job ever sees is a sandbox one. Promoting
@@ -21,9 +20,9 @@ clasp writes to your machine's home directory.
 
 ## Step 1 — Build at least one sandbox copy
 
-Follow `DEPLOYMENT_RUNBOOK.md` §3.2, but you don't need all 8 cas-ccps projects the job
-knows (every cas-ccps project but `family-sentinel`, which the job doesn't
-push) before this is useful — start with just one. **`teacher-dashboard` is the
+You don't need all 7 cas-ccps projects the job knows (every cas-ccps
+project but `family-sentinel`, which the job doesn't push; `casNames` in
+`gas-lint.yml`) before this is useful — start with just one. **`teacher-dashboard` is the
 recommended first pick**, since it's what the new cas-ccps↔leader-hub OAuth
 work (`getRoster`/`getPacingGuide`/`getCompetencyRegistry`) actually needs
 tested.
@@ -43,17 +42,12 @@ tested.
 
 Repeat for any other project you want covered (`central-ledger`,
 `unified-manual`, `master-student-template`, `rubric-response-sheet`,
-`teacher-matrix-sheet`, `student-dashboard`, `studio-steps`) whenever
-you're ready — the CI job handles a partial set fine (see Step 3's note
-on this). `studio-steps` is standalone (not bound to a spreadsheet), so
-**File → Make a copy is not applicable here** — instead, `clasp create --type standalone` a fresh sandbox
-project the same way `DEPLOYMENT_RUNBOOK.md` §3.2b describes for a
-from-scratch build, using test-only data.
+`teacher-matrix-sheet`, `student-dashboard`) whenever you're ready — the
+CI job handles a partial set fine (see Step 3's note on this).
 
 `kos-personal` doesn't need a separate "sandbox" copy the same way —
 it only ever runs against your own account already, so its real Script ID
-is fine to use directly here (same as `DEPLOYMENT_RUNBOOK.md` §3.5 already
-treats it: "no live audience, safe to fold in").
+is fine to use directly here (no live audience, safe to fold in).
 
 ## Step 2 — Get your clasp login for the secret
 
@@ -64,8 +58,7 @@ clasp show-authorized-user
 (clasp 3.x; the 2.x `clasp login --status` no longer exists.) Confirms
 which account is currently logged in — this can be your regular
 personal account (the same one the sandbox copies from Step 1 live under),
-same as `DEPLOYMENT_RUNBOOK.md` §3.5 already does for its own illustrative
-job. A dedicated, fully separate "sandbox-only" Google account is a fine
+as the sandbox copies. A dedicated, fully separate "sandbox-only" Google account is a fine
 extra precaution if you want more isolation, but not required — what
 actually matters is that this is never your district/production login.
 
@@ -108,7 +101,6 @@ add more keys. Full key set, once every project has a sandbox copy:
   "teacher-matrix-sheet": "...",
   "teacher-dashboard": "...",
   "student-dashboard": "...",
-  "studio-steps": "...",
   "kos-personal": "..."
 }
 ```
@@ -153,7 +145,7 @@ script editor in a browser), the loop is proven for that project.
 
 ## See also
 
-- `DEPLOYMENT_RUNBOOK.md` — the fuller deployment picture (sandbox *and*
-  production, all three subsystems).
+- `DEPLOYMENT_RUNBOOK.md` — the push by hand, production included, for when
+  `run.js` can't run.
 - `.github/workflows/gas-lint.yml` — the actual `sandbox-deploy` job this
   doc is setting up; its own inline comments repeat the secret shapes above.
