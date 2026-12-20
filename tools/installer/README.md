@@ -18,6 +18,18 @@ refuses native code. It takes the repo's committed files, less `archive/`
 and `tests/`, so build from a clean checkout of what you mean to release.
 About 50 MB, 5,100 files.
 
+## Releases
+
+`.github/workflows/installer.yml` builds the package on Windows, unzips it
+and runs what a laptop runs (the bundled `node.exe`, `clasp.cmd`, `kos
+help`, `kos whoami`, and `kos start` refusing with no one signed in). A pull
+request that touches the installer stops there. To publish: push a tag
+`installer-<name>` (`git tag installer-2026-12-20 && git push origin
+installer-2026-12-20`), or **Actions → Installer package → Run workflow**
+with a tag name. The zip becomes that tag's GitHub release, only after the
+Windows run passed. The repo is public, so a teacher downloads it from the
+release page with no account.
+
 ## In the package
 
 | Path | What |

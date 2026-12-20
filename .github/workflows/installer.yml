@@ -1,0 +1,77 @@
+name: Installer package
+
+# Builds the teacher's installer package (tools/installer/build.js) on
+# Windows, then unzips it and runs what a teacher's laptop runs: the bundled
+# node.exe, clasp.cmd (what run.js calls) and kos.cmd. A pull request that
+# changes the installer stops there. A pushed installer-* tag, or a run from
+# the Actions tab with a tag name, also publishes the zip as that tag's
+# GitHub release, but only once the Windows run passed.
+on:
+  push:
+    tags: ['installer-*']
+  pull_request:
+    paths:
+      - 'tools/installer/**'
+      - 'tools/lib/zip.js'
+      - 'tools/clasp-sync/run.js'
+      - '.github/workflows/installer.yml'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag to create, e.g. installer-2026-12-20 (blank: build and test only)'
+        required: false
+        default: ''
+
+# Read-only by default; a job that needs more says so itself.
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: windows-latest
+    permissions:
+      contents: write   # the release, on a tag or a run with a tag name
+    steps:
+      # The package must hold the repo's files as committed (LF), as a Linux
+      # build would, not as Windows' Git would check them out.
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+
+      - name: Build the package
+        shell: bash
+        run: node tools/installer/build.js --out dist | tee build.log
+
+      - name: Run it as a teacher's laptop would
+        shell: cmd
+        run: |
+          for %%f in (dist\KOS-installer-*.zip) do powershell -NoProfile -Command "Expand-Archive -LiteralPath '%%f' -DestinationPath smoke" || exit /b 1
+          smoke\KOS\node\node.exe --version || exit /b 1
+          call smoke\KOS\clasp\clasp.cmd --version > clasp.txt || exit /b 1
+          type clasp.txt
+          findstr /r /x "[0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]*" clasp.txt || exit /b 1
+          call smoke\KOS\kos.cmd help || exit /b 1
+          call smoke\KOS\kos.cmd whoami > who.txt || exit /b 1
+          type who.txt
+          findstr /c:"Not logged in" who.txt || exit /b 1
+          call smoke\KOS\kos.cmd start "Smoke" && exit /b 1
+          echo kos start refused with no one signed in, as it should
+
+      - name: Publish the release
+        if: startsWith(github.ref, 'refs/tags/installer-') || inputs.tag != ''
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          if ! [[ "$TAG" =~ ^installer-[A-Za-z0-9._-]+$ ]]; then echo "Tag must look like installer-<name>: $TAG"; exit 1; fi
+          {
+            echo "The teacher's installer: unzip in your user folder, double-click Open KOS.cmd, then kos login."
+            echo "If Windows warns about the zip: right-click it, Properties, Unblock, then unzip."
+            echo "Setup guide: code\\cas-ccps\\docs\\SETUP_GUIDE.md in the package."
+            echo
+            tail -n 1 build.log
+          } > notes.txt
+          gh release create "$TAG" dist/KOS-installer-*.zip --target "$GITHUB_SHA" --title "KOS installer $TAG" --notes-file notes.txt
