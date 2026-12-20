@@ -1,0 +1,50 @@
+<script>
+// The lesson editor's "Paste from your designer" (65d): the block the lesson
+// designer wrote fills the form; the teacher checks it and saves the draft as
+// usual. Also the course's competencies as a file to give the designer. Runs
+// in the page's main script (07c's pageScriptJs_), beside 07's lesson editor
+// (_ld, _ldReadForm, _ldRender).
+function ldPasteHtml(data) {
+  return '<details style="margin:10px 0;font-size:13px"><summary><strong>Paste from your designer</strong></summary>' +
+    '<p style="font-size:12px;color:var(--text-secondary);margin:4px 0">Paste the whole lesson block your lesson designer wrote ' +
+    '(from === CAS LESSON === to === END CAS LESSON ===). It fills the form below; nothing is saved until you save the draft.</p>' +
+    '<textarea id="ld-paste" rows="6" style="width:100%;font-family:inherit;font-size:13px" aria-label="The lesson block"></textarea>' +
+    '<button data-ld="paste">Fill the form</button> <button data-ld="competencies">Download ' + esc(data.lesson.course) +
+    '\u2019s competencies for your designer</button> <span id="ld-paste-msg" role="status"></span></details>';
+}
+
+function _ldPasteMsg(ok, text) {
+  const el = document.getElementById("ld-paste-msg");
+  if (el) { el.style.color = ok ? "#184A34" : "#b3261e"; el.textContent = text; }
+}
+
+function ldPasteAction(act) {
+  if (!_ld) return;
+  const course = _ld.data.lesson.course;
+  if (act === "competencies") {
+    _ldPasteMsg(true, "Getting them…");
+    return google.script.run.withSuccessHandler(function(res) {
+      if (!res || !res.success) return _ldPasteMsg(false, (res && res.error) || "Not read.");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([res.text], { type: "text/markdown" }));
+      a.download = res.name;
+      document.body.appendChild(a); a.click(); a.remove();
+      _ldPasteMsg(true, "Downloaded " + res.name + ". Add it to your designer's files.");
+    }).withFailureHandler(function(e) { _ldPasteMsg(false, e && e.message ? e.message : "Not read."); })
+      .getDesignerCompetencies(course);
+  }
+  const box = document.getElementById("ld-paste");
+  const text = box ? box.value : "";
+  if (!text.trim()) return _ldPasteMsg(false, "Paste the lesson block first.");
+  _ldReadForm();
+  google.script.run.withSuccessHandler(function(res) {
+    if (!res || !res.success) return _ldPasteMsg(false, (res && res.error) || "Not read.");
+    const keys = _ld.data.isNew ? Object.keys(res.fields)
+      : ["promptText", "warmupAnchor", "objective", "vocabulary", "competencyIds", "primary", "secondary", "tertiary"];
+    keys.forEach(function(k) { _ld.fields[k] = res.fields[k]; });
+    _ldRender({ ok: true, text: "Filled from your designer. Check each field, then save the draft." +
+      (res.notes.length ? " " + res.notes.join(" ") : "") });
+  }).withFailureHandler(function(e) { _ldPasteMsg(false, e && e.message ? e.message : "Not read."); })
+    .readDesignerLesson(text, course);
+}
+</script>

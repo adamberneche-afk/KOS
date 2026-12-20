@@ -2494,7 +2494,7 @@ function buildDashboardHtml_(cfg) {
             : '<button id="demo-student-btn" type="button" role="menuitem" tabindex="-1" onclick="alert(\'The Student Dashboard URL is not set. Set STUDENT_DASHBOARD_URL (a _CONFIG row in the Central Ledger), then reload.\')"><span aria-hidden="true">👁</span> View as a student</button>',
     CLIENT_ESC_JS: CLIENT_ESC_JS,
     CAS_THEME_HTML: CAS_THEME_HTML,
-    dashPackJs: dashPackClientJs_(), // 07c: the packed roster's reader, in the page's script
+    dashPackJs: pageScriptJs_("07c_DashboardPackScript") + pageScriptJs_("65d_LessonPasteScript"), // 07c: the packed roster's reader; 65d: the lesson editor's paste
     CLIENT_SAFE_DOC_URL_JS: CLIENT_SAFE_DOC_URL_JS,
     CLIENT_WORDS_JS: CLIENT_WORDS_JS,
     warmUpPointsPanel: warmUpPointsPanelHtml_(),
