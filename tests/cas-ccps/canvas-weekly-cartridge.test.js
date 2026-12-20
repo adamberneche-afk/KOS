@@ -24,7 +24,8 @@ const plain = (o) => JSON.parse(JSON.stringify(o));
 function load(opts = {}) {
   const env = loadGasFiles(FILES, ['weeklyCanvasCartridge_', 'previewWeeklyCanvasCartridge', 'buildWeeklyCanvasCartridge',
     'installWeeklyCanvasCartridge', 'lessonDueDay_', 'cwcUtcStamp_', 'cwcAssignmentXml_', 'CANVAS_CARTRIDGE_LESSONS',
-    'LESSON_ORDER', 'CANVAS_CARTRIDGE_DASHBOARD_URL']);
+    'LESSON_ORDER', 'CANVAS_CARTRIDGE_DASHBOARD_URL', 'cwcLessonData_', 'cwcCourseIds_', 'CANVAS_CARTRIDGE_COURSES',
+    'LESSON_ASSIGNMENTS', 'LESSON_PARTS', 'LESSONS_TAB_HEADERS', 'COURSES_TAB_HEADERS']);
   const { sandbox } = env;
   const ss = sandbox.SpreadsheetApp.create('Central Ledger');
   sandbox.SpreadsheetApp._registry.set(ss.getId(), ss);
@@ -172,4 +173,54 @@ test('another install\'s cartridge links its own Student Dashboard (STUDENT_DASH
   const xml2 = unset.folder.files[0]._zipEntries.find((x) => /assignment\.xml$/.test(x.name)).text;
   assert.ok(holds(xml2, built), 'unset: the built link stays');
   assert.ok(said.some((l) => /STUDENT_DASHBOARD_URL isn't set/.test(l)), 'and the run says so');
+});
+
+// The Ledger's Lessons tab with a LIVE row per [key, course, record, parts].
+function lessonsTab(env, rows) {
+  const tab = env.ss.insertSheet('Lessons');
+  tab.appendRow(env.exported.LESSONS_TAB_HEADERS.slice());
+  const H = env.exported.LESSONS_TAB_HEADERS;
+  rows.forEach(([key, course, record, parts]) => {
+    const r = H.map(() => '');
+    r[H.indexOf('key')] = key; r[H.indexOf('course')] = course; r[H.indexOf('status')] = 'LIVE';
+    r[H.indexOf('record_json')] = JSON.stringify(record);
+    if (parts) r[H.indexOf('parts_json')] = JSON.stringify(parts);
+    tab.appendRow(r);
+  });
+}
+
+test('a lesson from the Lessons tab is written here exactly as the build writes it, with the same identifiers', () => {
+  const env = load();
+  const x = env.exported;
+  const keys = Object.keys(x.CANVAS_CARTRIDGE_LESSONS);
+  lessonsTab(env, keys.map((k) => [k, x.CANVAS_CARTRIDGE_LESSONS[k].course, x.LESSON_ASSIGNMENTS[k], x.LESSON_PARTS[k]]));
+  keys.forEach((k) => assert.equal(JSON.stringify(x.cwcLessonData_(k)), JSON.stringify(x.CANVAS_CARTRIDGE_LESSONS[k]), k));
+  Object.keys(x.CANVAS_CARTRIDGE_COURSES).forEach((c) => {
+    const built = Object.assign({}, x.CANVAS_CARTRIDGE_COURSES[c]);
+    delete x.CANVAS_CARTRIDGE_COURSES[c];
+    assert.equal(JSON.stringify(x.cwcCourseIds_(c)), JSON.stringify(built), c + ': the build\'s identifiers and title');
+    x.CANVAS_CARTRIDGE_COURSES[c] = built;
+  });
+});
+
+test('a lesson made in the Ledger, in a course started there, goes in that course\'s weekly cartridge', () => {
+  const record = { key: '8199-L01', code: '8199', lessonId: 'L01', unitName: 'Store Layouts', promptText:
+    'Assignment: Store Layouts\n\nSketch a store layout that leads a shopper past three displays.', milestones: [],
+    milestoneCompetencyIds: [] };
+  const env = load({ schedule: { '8199': [{ key: '8199-L01', start: '2026-11-20' }, { key: '8199-L02', start: '2026-11-23' }] } });
+  env.sandbox.lessonGet_ = (k) => (k === '8199-L01' ? record : undefined);
+  lessonsTab(env, [['8199-L01', '8199', record]]);
+  const courses = env.ss.insertSheet('Courses');
+  courses.appendRow(env.exported.COURSES_TAB_HEADERS.slice());
+  courses.appendRow(['8199', 'retail', 'Retail Marketing', '', '', '', 'x.imscc', 'LIVE', 3]);
+  const res = plain(env.exported.weeklyCanvasCartridge_({ apply: true, now: new Date('2026-11-19T15:00:00-05:00') }));
+  assert.equal(JSON.stringify(res.courses['8199'].lessons.map((l) => [l.key, l.status])),
+    JSON.stringify([['8199-L01', 'IN'], ['8199-L02', 'NO_DATA']]));
+  const file = env.folder.files.find((f) => f.getName() === 'Canvas 8199 week of 2026-11-20.imscc');
+  const entries = Object.fromEntries(file._zipEntries.map((e) => [e.name, e.text]));
+  assert.match(entries['imsmanifest.xml'], /<lomimscc:string>8199 Retail Marketing<\/lomimscc:string>/);
+  const xml = Object.keys(entries).filter((n) => /assignment\.xml$/.test(n)).map((n) => entries[n])[0];
+  assert.match(xml, /<title>Store Layouts<\/title>/);
+  assert.match(xml, /Sketch a store layout that leads a shopper past three displays\./);
+  assert.match(xml, /<due_at>2026-11-21T04:59:00<\/due_at>/);
 });
