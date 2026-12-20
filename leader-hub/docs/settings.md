@@ -101,8 +101,8 @@ coordinator, transportation and district DECA contacts are named by role.
 The 2026-27 DECA and CCPS calendar deadlines are unchanged.
 The sub-plan email function is now `emailSubPlanToAttendance()`. A saved copy
 in the store (`lh_trips`, `lh_events`, `lh_goals`, `lh_trip_archive`)
-is untouched: what the operator saved stays. `LH_04_EMAIL_AUDIT.md` lists
-senders by role. `tools/student-data-scan` now fails on a name-shaped
+is untouched: what the operator saved stays. `LH_04_EMAIL_AUDIT.md` (archived in
+`archive/2025-26/leader-hub/`) lists senders by role. `tools/student-data-scan` now fails on a name-shaped
 district staff address (see its README).
 
 Settings → Your Data has a "🧹 Clear Sample Data" button (behind the

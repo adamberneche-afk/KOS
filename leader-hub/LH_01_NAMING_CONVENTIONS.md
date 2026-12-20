@@ -4,7 +4,7 @@
 **Version:** 3.0 (2025–26 school year, Q4 active)
 **Teacher:** Adam Berneche · Clover Hill High School · CCPS
 **Courses:** 8177 (3rd Odd) · 8175 (2nd/3rd/4th Even) · 6115 (4th Odd)
-**Companion docs:** `LH_02_INTEGRATION_GUIDE.md` · `LH_03_CANVAS_INTEGRATION_IDEAS.md`
+**Companion docs:** `LH_02_INTEGRATION_GUIDE.md` · `LH_03_CANVAS_INTEGRATION_IDEAS.md` (both archived in `archive/2025-26/leader-hub/`)
 
 > **Purpose:** One naming system that works across all three platforms so you don't have to translate between them. Use these exact strings everywhere — Canvas assignment titles, Synergy grade categories, LeaderHub lesson IDs, and Google Calendar events all speak the same language.
 
@@ -292,7 +292,7 @@ VALID TYPE CODES
 
 For the complete listing of all 118 lessons across Q1–Q4 for all three courses, see **Version 2.0** of this document (archived) or the `LESSON_PLANS` array in `student-leader-hub.html`. The Q4 lessons active right now are listed in Section 5 above.
 
-DECA season events use a separate format — see the **DECA Season Events** section in Version 2.0 or `LH_02_INTEGRATION_GUIDE.md`.
+DECA season events use a separate format — see the **DECA Season Events** section in Version 2.0 or `LH_02_INTEGRATION_GUIDE.md` (archived in `archive/2025-26/leader-hub/`).
 
 ---
 

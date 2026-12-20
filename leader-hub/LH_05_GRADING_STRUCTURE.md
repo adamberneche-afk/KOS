@@ -1,10 +1,10 @@
 # Grading Structure & Pacing Alignment
 ## Formative / Summative Weighting — All Three Courses
 
-> **Current:** this is the version `LEADERHUB_HANDOFF.md`'s working-doc
-> table points to. `LH_04_GRADING_STRUCTURE.md` and
+> **Current:** this is the version the (archived) `LEADERHUB_HANDOFF.md`'s
+> working-doc table points to. `LH_04_GRADING_STRUCTURE.md` and
 > `LH_05_PACING_AND_GRADING.md` are earlier dated snapshots of the same
-> working document, kept for history — see `README.md` — not conflicting
+> working document, archived in `archive/2025-26/leader-hub/` — not conflicting
 > versions to reconcile.
 
 **Version:** 1.0 (Q4 2025–26)
@@ -325,4 +325,4 @@ Always: Category = Formative · Points = partial (10–20% of final product poin
 
 ---
 
-*Last updated: March 2026 · Companion docs: LH_01_NAMING_CONVENTIONS.md · LH_02_INTEGRATION_GUIDE.md*
+*Last updated: March 2026 · Companion docs: LH_01_NAMING_CONVENTIONS.md · LH_02_INTEGRATION_GUIDE.md (archived)*

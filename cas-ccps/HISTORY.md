@@ -4784,3 +4784,15 @@ teacher guides' are. In code, the More ▾ and ⚙ Settings terms list every
 item, the student "Marking period" term drops the year menu, and the
 re-rating note says "competencies". Turn-in codes as the norm, the two
 retired card states and Hold wait for their code changes.
+
+### 2026-12-20 — Docs audit, part 6: leader-hub, drive-curation and the ecosystem map
+
+drive-curation's `curriculum/` Unit files are named as the source 8110 was
+rebuilt from (the operator, 12-20) and cross-referenced from the lessons
+README; its contents table drops four archived files. leader-hub's README
+and docs drop the retired Gmail horizon scan, point the archived
+LEADERHUB_* and LH_0* docs at the archive, say "on hold" where they said
+"actively developed", name the CAS bridge and the six AI flows, and its
+HISTORY.md runs oldest first again. The ecosystem map adds
+`KOS_FAMILY_SIGNAL` as CAS's second data path to the RTP. LeaderHub's two
+unrun checks sit on the plan's on-hold line, not the queue.

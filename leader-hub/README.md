@@ -11,9 +11,9 @@ multi-role teaching workload: classroom instructor (courses 8175, 8177,
 and 6115), DECA advisor, school-store/WBL manager, E-Sports coach, and
 field-trip coordinator. Despite the name and its coverage of courses
 8175/8177, this is **not** a cas-ccps companion tool — it's teacher-facing
-only, covers a materially wider scope than cas-ccps's two-course pair
-(DECA, E-Sports, trips, a third course), and has no code-level integration
-with cas-ccps beyond referencing the same course numbers. It began as a
+only, covers a materially wider scope than cas-ccps's courses
+(DECA, E-Sports, trips, 6115), and its one link to cas-ccps is the
+`CAS_CCPS_BRIDGE` fetch of the roster and pacing guide (see below). It began as a
 100% client-side single file — local HTML, all state in `localStorage`, no
 server, no build step — and **none of that is true any more** (since
 2026-10-22 nothing is stored in the browser at all, and the file no longer
@@ -34,13 +34,13 @@ key at all).
 | Path | Contents |
 |---|---|
 | `LICENSE` | Polyform Noncommercial 1.0.0, the same as `cas-ccps/` (added 2026-11-20 with the release gate, L1). |
-| `student-leader-hub.html` | The live app (single file, over 20,000 lines and still growing — run `wc -l student-leader-hub.html` for the exact current count rather than trusting a number here, since a prior version of this table went stale mid-project). `clasp` pushes it and `Code.gs`'s `doGet()` serves it; opened from disk it only shows "LeaderHub now runs as a web app" (see "Where the data lives"). **Generated** (external product review, Finding 4 / "this quarter" maintainability fix) from `src/*.html` via `tools/leaderhub-build/build.js` — stays committed at this path so a push needs no build step, but **never hand-edit it directly**; edit the relevant fragment under `src/` and rebuild. See `tools/leaderhub-build/README.md`. |
+| `student-leader-hub.html` | The live app (single file, about 19,000 lines — run `wc -l student-leader-hub.html` for the exact current count rather than trusting a number here, since a prior version of this table went stale mid-project). `clasp` pushes it and `Code.gs`'s `doGet()` serves it; opened from disk it only shows "LeaderHub now runs as a web app" (see "Where the data lives"). **Generated** (external product review, Finding 4 / "this quarter" maintainability fix) from `src/*.html` via `tools/leaderhub-build/build.js` — stays committed at this path so a push needs no build step, but **never hand-edit it directly**; edit the relevant fragment under `src/` and rebuild. See `tools/leaderhub-build/README.md`. |
 | `src/` | The 14 fragments `student-leader-hub.html` is generated from, in file order — `00-shell-head.html` through `13-markup-modals-tail.html`. This is where you actually make edits. |
-| `EmailBridge.gs` | Apps Script bridge — sub-plan Docs, brag emails (sent via `MailApp`), horizon-item polling (through `google.script.run` only: the `?api=horizon` GET route, which ran before the owner check, was removed 2026-11-15), Organization Sync (owner plus `ORG_SYNC_CO_ADVISORS`), and the AI-drafting job queue (see below). Its Gmail-label horizon scan is currently **disabled**, along with every Gmail scope. They were removed while chasing the consent-dialog crash, which turned out to be unrelated (see the Fixed section below), so restoring them is now a separate decision. `LEADERHUB_AI_FLOW_SETUP.md` covers the queue; `LEADERHUB_EMAIL_SETUP.md` is superseded/historical. |
-| `LEADERHUB_*.md` | Project reference docs (principles, email setup, AI drafting Flow setup; the Gem prompt is in `prompts/`) |
+| `EmailBridge.gs` | Apps Script bridge — sub-plan Docs, brag emails (sent via `MailApp`), Organization Sync (owner plus `ORG_SYNC_CO_ADVISORS`), and the AI-drafting job queue (see below). The Gmail horizon source was retired on 2026-11-23 (#565; HISTORY.md): horizon items are the manual lists (`src/03`). `LEADERHUB_AI_FLOW_SETUP.md` covers the queue. |
+| `LEADERHUB_*.md` | Project reference docs: `LEADERHUB_PRINCIPLES.md` and `LEADERHUB_AI_FLOW_SETUP.md` (the Gem prompt is in `prompts/`; the email setup doc is archived in `archive/2026-27-Q1/leader-hub/`) |
 | `prompts/` (since 2026-11-21): `BRAG_EMAIL_FLOW_PROMPT.md`, `ARCHIVE_INSIGHTS_FLOW_PROMPT.md`, `WBL_INSIGHTS_FLOW_PROMPT.md`, `LP_ASSIST_FLOW_PROMPT.md`, `EMAIL_COMPOSE_FLOW_PROMPT.md`, `FIN_ANALYSIS_FLOW_PROMPT.md`, the Gem's `LEADERHUB_GEM_PROMPT.md` | Exact Gemini system prompts for each AI job type — see `LEADERHUB_AI_FLOW_SETUP.md` |
-| `LH_0*.md` | Numbered reference docs — naming conventions, integration guide, Canvas ideas, email audit, and 3 grading/pacing structure iterations (`LH_04_GRADING_STRUCTURE.md`, `LH_05_GRADING_STRUCTURE.md`, `LH_05_PACING_AND_GRADING.md` — successive dated drafts of the same working document, not conflicting versions to reconcile; kept as-is per this tool's own iterative working style) |
-| `drive-tools/` | Later, **not-yet-executed** Drive-cleanup tooling (`LH_DriveDocSplitter.gs`, `LH_8177_Rename.gs`, `LH_AppManifestUpdater.py`) for splitting/renaming 8177 lesson docs. On hold, kept (the operator, 2026-11-21): automated Drive maintenance will be needed; it waits for the second-user deployment prep (structure audit 4.12) |
+| `LH_0*.md` | Numbered reference docs: `LH_01_NAMING_CONVENTIONS.md` and `LH_05_GRADING_STRUCTURE.md`. LH_02 to LH_04 and `LH_05_PACING_AND_GRADING.md` are archived in `archive/2025-26/leader-hub/` |
+| `drive-tools/` | Later, **not-yet-executed** Drive-cleanup tooling (`LH_DriveDocSplitter.gs`, `LH_8177_Rename.gs`, `LH_AppManifestUpdater.py`, and their `LH_Drive_README.md`) for splitting/renaming 8177 lesson docs. On hold, kept (the operator, 2026-11-21): automated Drive maintenance will be needed; it waits for the second-user deployment prep (structure audit 4.12) |
 | `docs/` | One doc per feature, split out of this README on 2026-11-17 — see "Features" below and `docs/README.md` |
 
 `archived/` (external product review, Finding 3 / "this month" dead-code
@@ -152,7 +152,7 @@ the full workflow.
 
 Each feature's detail is in its own doc under `docs/` ([index](docs/README.md)).
 
-- **[Status](docs/status.md)**: "Actively developed (~20 sessions per its own `LEADERHUB_WIP.md`)." Dated: "the built-in school calendar is CCPS 2026-27", "last spring's sample deadlines are retired", the DECA season, and "the Settings school-calendar importer misread real calendars".
+- **[Status](docs/status.md)**: "On hold: fixes only, until CAS and KOS are ready for a second user." Dated: "the built-in school calendar is CCPS 2026-27", "last spring's sample deadlines are retired", the DECA season, and "the Settings school-calendar importer misread real calendars".
 - **[The OAuth-consent-dialog crash, and diagnosing without DevTools](docs/oauth-crash-and-diagnostics.md)**
   - [Fixed (2026-09-28)](docs/oauth-crash-and-diagnostics.md#fixed--the-oauth-consent-dialog-crash-2026-09-28): "**Read this before touching `tools/leaderhub-build/` or the way the page is served.**"
   - [Diagnosing without DevTools](docs/oauth-crash-and-diagnostics.md#diagnosing-a-broken-page-without-devtools): "DevTools is blocked on district devices, so `Diagnostics.gs` puts the information on the page itself and in the editor's **Executions** log."
