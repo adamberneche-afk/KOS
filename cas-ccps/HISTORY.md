@@ -4572,3 +4572,17 @@ code, 55f became its core in both projects and its tab writer moved to a new
 the LessonSchedule tab. Pairing a lesson unsure between two Canvas
 assignments is still a `CanvasAssignments` row, listed in the guide's "Not
 covered yet".
+
+## Pairing a lesson with its Canvas assignment from the lesson map (2026-12-20)
+
+The last step the teacher guide still sent to the Ledger: a lesson whose
+title matches more than one Canvas assignment, which CAS won't guess, was
+paired by typing its Canvas ID into the CanvasAssignments tab. The lesson
+map now offers a "Pair with this" button per candidate, and the choice is
+the same TEACHER row the tab always held, so the nightly run and the weekly
+cartridge needed no change. Building it showed that 52e listed an UNSURE
+lesson's candidates by title only, once each: two assignments with one
+title, the case seen when a cartridge is imported twice, came out as one,
+and there was nothing to choose between. The result now also lists every
+candidate by Canvas ID, and the map's tab writes them as `Title (ID n)` so
+the dashboard can read them back.

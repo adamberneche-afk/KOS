@@ -174,8 +174,8 @@ tab, where they can adapt it.
    **Everything from the dashboard** (the operator, 12-20): a teacher opens
    no Ledger tab or script editor. Starting a course is the Lessons panel's
    form (#819), and each course's lesson map is a button in the same panel
-   (#820). Still in the Ledger: pairing a lesson unsure between two
-   Canvas assignments (a `CanvasAssignments` row). Then step 4: the pilot teacher installs and
+   (#820), where a lesson unsure between Canvas assignments is paired with
+   a button (this PR). Then step 4: the pilot teacher installs and
    builds their first unit from the guides alone, with a test student
    account.
 

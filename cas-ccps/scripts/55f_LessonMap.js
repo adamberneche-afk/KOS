@@ -64,7 +64,7 @@ const LESSON_MAP_NEXT = {
   ACCEPTED: "Waiting to go live",
   schedule: "Schedule it: a start date in 📅 Lessons",
   held: "Held: Release it in 📅 Lessons to open it",
-  unsure: "Pair it by its Canvas ID in the CanvasAssignments tab",
+  unsure: "Pair it: choose its Canvas assignment in the Canvas column (📅 Lessons, Lesson map)",
   noExport: "Export the course's Canvas gradebook, so the map can see Canvas",
   cartridge: "Nothing: the weekly cartridge carries it to Canvas",
   notOnCanvas: "Post it in Canvas (it opened before the weekly cartridge could carry it), then export again",
@@ -118,7 +118,7 @@ function lessonMapCourse_(course, input) {
     const s = sched[l.key];
     const p = canvas ? (canvas.pairs[l.key] || { status: "NONE" }) : null;
     const canvasText = !canvas ? "no export" : p.status === "PAIRED" ? "on Canvas: " + p.title :
-      p.status === "UNSURE" ? "can't tell: " + p.titles.join(" or ") : "not yet";
+      p.status === "UNSURE" ? "can't tell: " + _lmUnsureText_(p) : "not yet";
     let next = LESSON_MAP_NEXT.done;
     if (missing.length) next = LESSON_MAP_NEXT.text + " (" + missing.join(", ") + ")";
     else if (!tiers.primary) next = LESSON_MAP_NEXT.competencies;
@@ -181,6 +181,29 @@ function _lmDrafts_(ss) {
   return out;
 }
 
+// An UNSURE pair's candidates, each with its Canvas ID: "A (ID 1) or B (ID 2)"
+// (two with one title, a cartridge imported twice, are told apart by ID).
+function _lmUnsureText_(p) {
+  if (!p.choices) return p.titles.join(" or ");
+  return p.choices.map(function (c) { return c.title + " (ID " + c.id + ")"; }).join(" or ");
+}
+
+// _lmUnsureText_ read back: { status: "UNSURE", titles, choices }. A title
+// may hold " or "; the IDs mark where each candidate ends.
+function _lmUnsureOf_(text) {
+  const choices = [];
+  const re = / \(ID ([^)]+)\)(?: or |$)/g;
+  let m, from = 0;
+  while ((m = re.exec(text))) {
+    choices.push({ id: m[1], title: text.slice(from, m.index) });
+    from = re.lastIndex;
+  }
+  if (!choices.length) return { status: "UNSURE", titles: text.split(" or ") };
+  const titles = [];
+  choices.forEach(function (c) { if (titles.indexOf(c.title) === -1) titles.push(c.title); });
+  return { status: "UNSURE", titles: titles, choices: choices };
+}
+
 // One course's lessonMapCourse_ input. ctx: { drafts, schedule (by course),
 // canvas(course, keys) -> canvas or null, rubrics (32's map), fromTab
 // ({ key: true } for the Lessons tab's), today }.
@@ -228,7 +251,7 @@ function lessonMapCanvasFromTab_(ss) {
     if (!key || /^draft /.test(source)) return;
     if (text === "no export") { out[course] = null; return; }
     if (text.indexOf("on Canvas: ") === 0) c.pairs[key] = { status: "PAIRED", title: text.slice("on Canvas: ".length) };
-    else if (text.indexOf("can't tell: ") === 0) c.pairs[key] = { status: "UNSURE", titles: text.slice("can't tell: ".length).split(" or ") };
+    else if (text.indexOf("can't tell: ") === 0) c.pairs[key] = _lmUnsureOf_(text.slice("can't tell: ".length));
   });
   return out;
 }

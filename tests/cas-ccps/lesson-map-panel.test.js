@@ -19,7 +19,7 @@ const plain = (o) => JSON.parse(JSON.stringify(o));
 
 function setUp(opts) {
   const o = opts || {};
-  const env = loadGasFiles(FILES, ['getLessonMap', 'lessonMapCanvasFromTab_', 'LESSON_MAP_HEADERS', 'LESSON_MAP_NEXT',
+  const env = loadGasFiles(FILES, ['getLessonMap', 'pairCanvasAssignment', 'lessonMapCanvasFromTab_', '_lmUnsureText_', '_lmUnsureOf_', 'LESSON_MAP_HEADERS', 'LESSON_MAP_NEXT',
     'LESSON_ORDER', 'LESSON_ASSIGNMENTS']);
   const ss = env.sandbox.SpreadsheetApp.create('Central Ledger');
   env.sandbox.SpreadsheetApp._registry.set(ss.getId(), ss);
@@ -85,9 +85,9 @@ test('the map is as of now for what the teacher changes, with Canvas from the la
     'nothing written');
 });
 
-test('the next steps point at the dashboard, not the Ledger\'s tabs, except pairing by Canvas ID', () => {
+test('the next steps point at the dashboard, not the Ledger\'s tabs', () => {
   const { exported: x } = setUp();
-  const steps = Object.entries(x.LESSON_MAP_NEXT).filter(([k]) => k !== 'unsure').map(([, v]) => v);
+  const steps = Object.values(x.LESSON_MAP_NEXT);
   assert.deepEqual(steps.filter((t) => /LessonSchedule|CanvasAssignments|tab\b/.test(t)), []);
 });
 
@@ -98,4 +98,47 @@ test('the panel: each course heading has a Lesson map button and box, and the sc
   assert.match(page, /if \(act === "lm"\) return lmToggle\(el\.getAttribute\("data-course"\)\);/);
   assert.match(fs.readFileSync(S('07_TeacherDashboard.js'), 'utf8'), /pageScriptJs_\("55h_LessonMapScript"\)/);
   assert.match(fs.readFileSync(S('55h_LessonMapScript.html'), 'utf8'), /\.getLessonMap\(course\);/);
+  assert.match(page, /if \(act === "lm-pair"\) return lmPair\(el\);/);
+  assert.match(fs.readFileSync(S('55h_LessonMapScript.html'), 'utf8'), /data-ld="lm-pair"[^]*\.pairCanvasAssignment\(\{ course: course, key: key, id: el\.getAttribute\("data-id"\) \}\);/);
+});
+
+test('a lesson the map can\'t pair: its candidates by Canvas ID, read back from the tab, even two with one title or a title with "or"', () => {
+  const { exported: x } = setUp();
+  const p = { status: 'UNSURE', titles: ['Pitch', 'Buy or Rent'],
+    choices: [{ id: '8', title: 'Pitch' }, { id: '9', title: 'Pitch' }, { id: '12', title: 'Buy or Rent' }] };
+  const text = x._lmUnsureText_(p);
+  assert.equal(text, 'Pitch (ID 8) or Pitch (ID 9) or Buy or Rent (ID 12)');
+  assert.deepEqual(plain(x._lmUnsureOf_(text)), p);
+  assert.deepEqual(plain(x._lmUnsureOf_('A or B')), { status: 'UNSURE', titles: ['A', 'B'] }, 'a tab written before the IDs');
+});
+
+test('choosing one: a TEACHER row kept by Canvas ID, the map paired at once; only a candidate, only the teacher', () => {
+  const env = setUp();
+  const { exported: x, ss } = env;
+  const H = x.LESSON_MAP_HEADERS;
+  const [a, b] = x.LESSON_ORDER['8177'];
+  const tab = ss.insertSheet('LessonMap');
+  tab.appendRow(H.slice());
+  tab.appendRow(['8177', a, 'x', 'built in', '', '', '', '', "can't tell: Pitch (ID 8) or Pitch (ID 9)", '']);
+  tab.appendRow(['8177', b, 'y', 'built in', '', '', '', '', 'not yet', '']);
+  const ca = ss.insertSheet('CanvasAssignments');
+  ca.appendRow(['LessonKey', 'Course', 'CanvasId', 'CanvasTitle', 'PairedBy', 'PairedAt', 'Note']);
+  ca.appendRow([b, '8177', '3', 'Other', 'AUTO', '', '']);
+
+  const before = x.getLessonMap('8177');
+  assert.deepEqual(plain(before.choices), { [a]: [{ id: '8', title: 'Pitch' }, { id: '9', title: 'Pitch' }] });
+  assert.equal(x.pairCanvasAssignment({ course: '8177', key: a, id: '7' }).success, false, 'not a candidate');
+  assert.equal(x.pairCanvasAssignment({ course: '8177', key: b, id: '8' }).success, false, 'not this lesson\'s candidate');
+  assert.deepEqual(plain(x.pairCanvasAssignment({ course: '8177', key: a, id: '9' })), { success: true, title: 'Pitch' });
+  const rows = ca.getDataRange().getValues().slice(1);
+  assert.equal(rows.length, 2, 'one new row; the other lesson\'s kept');
+  assert.deepEqual(rows[1].slice(0, 5), [a, '8177', '9', 'Pitch', 'TEACHER']);
+  const after = x.getLessonMap('8177');
+  assert.deepEqual(plain(after.choices), {}, 'no buttons once chosen');
+  assert.equal(after.rows.find((r) => r[0] === a)[H.indexOf('Canvas') - 1], 'on Canvas: Pitch');
+  // Choosing again re-points the same row.
+  x.pairCanvasAssignment({ course: '8177', key: a, id: '9' });
+  assert.equal(ca.getDataRange().getValues().length, 3);
+  assert.deepEqual(plain(setUp({ teacher: 'someone.else@example.com' }).exported.pairCanvasAssignment({ course: '8177', key: a, id: '9' })),
+    { success: false, error: 'Not authorized.' });
 });
