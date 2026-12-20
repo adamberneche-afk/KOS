@@ -377,3 +377,21 @@ test('built here, a new lesson goes live at the end of its course, with its tier
   assert.match(a.definitionOfDone, /PRIMARY COMPETENCY \(Competency 1; must be MET\)/);
   assert.deepEqual(plain(a.plan.days[0].blocks.map((b) => b.mode)), ['warmup', 'discuss', 'devices']);
 });
+
+test('built here, an accepted new lesson is added to the lesson schedule, undated; an accepted edit adds no second row', () => {
+  const env = setUp({ buildHere: true, realRubrics: true });
+  const ls = env.ss.insertSheet('LessonSchedule');
+  ls.appendRow(['course', 'lesson_key', 'lesson', 'start_date', 'config_id', 'notes', 'release']);
+  ls.appendRow(['8175', '8175-L04', 'Lesson 04', '2026-11-02', 'CAS-8175-L04', '', '']);
+  const d = env.exported.saveLessonDraft({ kind: 'NEW', course: '8175', fields: NEW_FIELDS }).draft;
+  env.exported.submitLessonDraft(d.draftId);
+  env.exported.reviewLessonProposal(d.draftId, true);
+  const e = env.exported.saveLessonDraft({ lessonKey: '8175-L04', reason: 'Anchor',
+    fields: editedFields(env, { warmupAnchor: 'A new anchor?' }) }).draft;
+  env.exported.submitLessonDraft(e.draftId);
+  assert.equal(env.exported.reviewLessonProposal(e.draftId, true).draft.status, 'MERGED');
+  assert.deepEqual(plain(ls.getDataRange().getValues().slice(1)), [
+    ['8175', '8175-L04', 'Lesson 04', '2026-11-02', 'CAS-8175-L04', '', ''],
+    ['8175', d.lessonKey, NEW_FIELDS.title, '', 'CAS-' + d.lessonKey.toUpperCase(), '', ''],
+  ]);
+});

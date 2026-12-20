@@ -170,7 +170,10 @@ tab, where they can adapt it.
    them, roll them out, share. **Written (#818):**
    `cas-ccps/docs/BUILD_YOUR_COURSE.md`, nine steps from starting the course
    to a test student, each naming its button or function; sharing is listed
-   as not covered yet (C2). Then step 4: the pilot teacher installs and
+   as not covered yet (C2).
+   **Everything from the dashboard** (the operator, 12-20): a teacher opens
+   no Ledger tab or script editor. Starting a course is the Lessons panel's
+   form (#819); the lesson map follows. Then step 4: the pilot teacher installs and
    builds their first unit from the guides alone, with a test student
    account.
 

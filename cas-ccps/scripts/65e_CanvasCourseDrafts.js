@@ -120,9 +120,7 @@ function canvasCourseDrafts(opts) {
   }
   let files = {};
   try {
-    Utilities.unzip(Utilities.newBlob(Utilities.base64Decode(b64), "application/zip", name)).forEach(function (b) {
-      if (/\.(xml|html?)$/i.test(b.getName())) files[b.getName()] = b.getDataAsString("UTF-8");
-    });
+    files = csZipTextFiles_(Utilities.newBlob(Utilities.base64Decode(b64), "application/zip", name)); // 51c
   } catch (e) {
     return { success: false, error: "Couldn't open that file as a Canvas export: " + e.message };
   }

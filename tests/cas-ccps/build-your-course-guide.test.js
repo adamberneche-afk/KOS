@@ -30,18 +30,18 @@ test('every button the guide names in bold is a label in the dashboard code', ()
 
 test('every function the guide says to run is defined, and every tab and property it names is in the code', () => {
   const fns = [...new Set([...guide.matchAll(/`(\w+)\(\)`/g)].map((m) => m[1]))];
-  assert.ok(fns.length >= 5, fns.join(', '));
   assert.deepEqual(fns.filter((f) => !new RegExp('function ' + f + '\\(').test(code)), []);
-  for (const name of ['LessonMap', 'RolloutLog', 'CompetencyRubrics', 'CompetencyRegistry', 'SCHOOL_COURSES', 'LESSON_DRAFTS_BUILD']) {
+  for (const name of ['LessonMap', 'RolloutLog']) {
     assert.ok(guide.includes('`' + name + '`'), 'the guide names ' + name);
     assert.ok(code.includes('"' + name + '"'), name + ' is in the code');
   }
 });
 
-test("the Courses row's columns are the tab's own", () => {
-  const headers = /COURSES_TAB_HEADERS = (\[[^\]]+\])/.exec(code);
-  const cols = JSON.parse(headers[1].replace(/\s+/g, ' '));
-  const named = [...guide.slice(guide.indexOf('## 1.'), guide.indexOf('## 2.')).matchAll(/`([a-z_]+)`/g)].map((m) => m[1]);
-  assert.ok(named.length >= 7);
-  assert.deepEqual(named.filter((c) => c !== 'export_file' ? !cols.includes(c) : !cols.includes('export_file')), []);
+test('starting a course is the Lessons panel\'s form: its fields in the guide are the form\'s labels, in order', () => {
+  const step = guide.slice(guide.indexOf('## 1.'), guide.indexOf('## 2.'));
+  const named = [...step.matchAll(/^\s+- \*\*([^*]+)\*\*/gm)].map((m) => m[1]);
+  const form = fs.readFileSync(path.join(scripts, '51d_CourseStartScript.html'), 'utf8');
+  const labels = [...form.matchAll(/field\("cs-\w+", "([^"]+)"/g)].map((m) => m[1]).concat(/>(Export) </.exec(form)[1]);
+  assert.deepEqual(named, labels);
+  assert.doesNotMatch(step, /`\w+\(\)`|Courses` tab|script editor/, 'no editor step');
 });
