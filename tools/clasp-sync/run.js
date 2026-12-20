@@ -485,7 +485,7 @@ function usage() {
     '                        The Manual and the dashboards are made new; the files',
     '                        the setup wizard made are given by their links',
     `  --notebooks           write the notebooks named in <registry>\\${NOTEBOOKS_FILE}`,
-    '                        (started with all three if missing) into their',
+    '                        (started with all of them if missing) into their',
     '                        Google Docs; pushes nothing. A full push',
     '                        (no --only or --head-only) does this after it succeeds',
     '',
@@ -1068,7 +1068,16 @@ function run(argv) {
 
 const NOTEBOOKS_FILE = 'notebooks.txt';
 const NOTEBOOK_PUBLISH_REL = path.join('tools', 'notebook-publish', 'publish.js');
-const NOTEBOOKS_TEMPLATE = '# The notebooks run.js writes into Google Docs after a full push\n# (tools/notebook-publish/README.md). Delete a line to drop one.\nguides\ncontext\ncode\n';
+const NOTEBOOKS_HEADER = '# The notebooks run.js writes into Google Docs after a full push\n# (tools/notebook-publish/README.md). Delete a line to drop one.\n';
+
+/** Every notebook the checkout's publisher knows (each course's included), else the first three. */
+function notebookKeys(script) {
+  try {
+    const keys = Object.keys(require(script).NOTEBOOKS || {});
+    if (keys.length) return keys;
+  } catch { /* an older publisher: the first three */ }
+  return ['guides', 'context', 'code'];
+}
 
 function writeNotebooks(repoRoot, registry, alone) {
   const script = path.join(repoRoot, NOTEBOOK_PUBLISH_REL);
@@ -1080,8 +1089,9 @@ function writeNotebooks(repoRoot, registry, alone) {
   // naming all three. A push never makes the file.
   const selection = path.join(registry, NOTEBOOKS_FILE);
   if (alone && !fs.existsSync(selection)) {
-    writeUtf8NoBom(selection, NOTEBOOKS_TEMPLATE);
-    out(`Notebooks: started ${selection} with guides, context and code; every full push now keeps them current. Delete a line to drop that notebook.`);
+    const keys = notebookKeys(script);
+    writeUtf8NoBom(selection, NOTEBOOKS_HEADER + keys.join('\n') + '\n');
+    out(`Notebooks: started ${selection} with ${keys.join(', ')}; every full push now keeps them current. Delete a line to drop that notebook.`);
   }
   const r = cp.spawnSync(process.execPath, [script, '--registry', registry, '--repo-root', repoRoot], { stdio: 'inherit' });
   if (r.status !== 0 && !alone) warn('Notebooks: not all written (above). The push itself is unaffected; the next push or run.js --notebooks tries again.');

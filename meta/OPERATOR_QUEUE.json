@@ -615,14 +615,14 @@
     },
     {
       "id": "notebooks-first-write",
-      "title": "Write the three notebooks into Google Docs (once: one command, then add the Docs)",
+      "title": "Write the notebooks into Google Docs (once: one command, then add the Docs)",
       "project": "Drive",
       "file": null,
       "function": null,
       "due": "2026-12-21",
       "after": null,
       "kind": "paste",
-      "note": "Run node run.js --latest --notebooks (it pushes nothing): it starts notebooks.txt in the registry folder with guides, context and code, then writes them; every full push keeps them current after that. Paste its Notebooks lines. It lists each new Doc with its link: add each to its notebook once (Add source > Drive): the user-guide notebook (then remove its four uploaded .md sources), a KOS Context notebook and a KOS Codebase notebook.",
+      "note": "Run node run.js --latest --notebooks (it pushes nothing): it starts notebooks.txt in the registry folder with guides, context, code and one teacher notebook per course (course-8110, course-8175, course-8177), then writes them; every full push keeps them current after that. Paste its Notebooks lines. It lists each new Doc with its link: add each to its notebook once (Add source > Drive): the user-guide notebook (then remove its four uploaded .md sources), a KOS Context notebook, a KOS Codebase notebook, and a notebook per course for you (never for students: theirs is the Ledger's Covered So Far doc).",
       "done": null
     },
     {

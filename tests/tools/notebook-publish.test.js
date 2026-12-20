@@ -207,3 +207,43 @@ test('the real notebooks: every source names itself (the read-back looks for it)
     }
   }
 });
+
+test('a course notebook: its lesson plans, its prompts and its plan, each file headed by its path, marked as the teacher\'s copy', () => {
+  const root = tmp('nb-course-');
+  const dir = path.join(root, 'cas-ccps', 'curriculum', 'lessons', '8175');
+  fs.mkdirSync(path.join(dir, 'prompts'), { recursive: true });
+  fs.mkdirSync(path.join(root, 'cas-ccps', 'curriculum', 'unit-rubrics'), { recursive: true });
+  fs.mkdirSync(path.join(root, 'cas-ccps', 'curriculum', 'lessons', '8177'));
+  fs.writeFileSync(path.join(dir, 'L10.md'), 'ten');
+  fs.writeFileSync(path.join(dir, 'L2.md'), 'two');
+  fs.writeFileSync(path.join(dir, 'PACING_GUIDE.md'), 'pacing');
+  fs.writeFileSync(path.join(dir, 'prompts', 'L2.md'), 'prompt two');
+  fs.writeFileSync(path.join(root, 'cas-ccps', 'curriculum', 'unit-rubrics', 'S0-U1_8175.md'), 'rubric 8175');
+  fs.writeFileSync(path.join(root, 'cas-ccps', 'curriculum', 'unit-rubrics', 'S0-U1_8177.md'), 'rubric 8177');
+  assert.deepEqual(nb.courseCodes(root), ['8175', '8177']);
+  const s = nb.courseSources(root, '8175');
+  assert.deepEqual(Object.keys(s), ['COURSE_8175_LESSONS', 'COURSE_8175_PROMPTS', 'COURSE_8175_PLAN']);
+  assert.ok(s.COURSE_8175_LESSONS.indexOf('lessons/8175/L2.md') < s.COURSE_8175_LESSONS.indexOf('lessons/8175/L10.md'), 'lessons in number order');
+  assert.doesNotMatch(s.COURSE_8175_LESSONS, /pacing/, 'the plan is its own source');
+  assert.match(s.COURSE_8175_PLAN, /# File: cas-ccps\/curriculum\/unit-rubrics\/S0-U1_8175\.md\n\nrubric 8175/);
+  assert.doesNotMatch(s.COURSE_8175_PLAN, /rubric 8177/, 'only this course\'s rubrics');
+  Object.entries(s).forEach(([n, t]) => {
+    assert.ok(t.includes('Notebook source: ' + n + '.'));
+    assert.match(t, /not a source for a students' notebook/);
+  });
+  assert.deepEqual(Object.keys(nb.courseSources(root, '8177')), ['COURSE_8177_PLAN'], 'a course with only a rubric has only its plan');
+});
+
+test('pack: a source that fits keeps its name; one over a part is cut into _P01, _P02… at file boundaries', () => {
+  const header = (n) => `# ${n}\n\nNotebook source: ${n}.\n\n`;
+  assert.deepEqual(Object.keys(nb.pack('X', header, ['a', 'b'])), ['X']);
+  const big = 'y'.repeat(nb.PART_CHARS / 2 - 100);
+  const parts = nb.pack('X', header, [big, big, big]);
+  assert.deepEqual(Object.keys(parts), ['X_P01', 'X_P02']);
+  Object.entries(parts).forEach(([n, t]) => { assert.ok(t.length <= nb.PART_CHARS); assert.ok(t.includes('Notebook source: ' + n + '.')); });
+  assert.equal(Object.values(parts).join('').split('y').length - 1, big.length * 3, 'every section, whole');
+});
+
+test('the repo\'s three courses each have a notebook', () => {
+  ['8110', '8175', '8177'].forEach((c) => assert.ok(nb.NOTEBOOKS['course-' + c], c));
+});

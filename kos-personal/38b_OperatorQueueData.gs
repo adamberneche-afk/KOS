@@ -367,7 +367,7 @@ const OPERATOR_QUEUE_ROWS = [
   },
   {
     "id": "notebooks-first-write",
-    "title": "Write the three notebooks into Google Docs (once: one command, then add the Docs)",
+    "title": "Write the notebooks into Google Docs (once: one command, then add the Docs)",
     "function": null,
     "due": "2026-12-21",
     "done": null

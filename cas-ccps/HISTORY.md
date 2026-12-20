@@ -4710,3 +4710,12 @@ write needed `notebooks.txt` made by hand in the registry folder. Now
 notebooks, when there is none, then writes them; asking for the notebooks
 is the opt-in. A push never makes the file, so an install where nobody runs
 it writes no notebooks.
+
+**2026-12-20: A notebook per course (tools/notebook-publish).** Each course
+folder in `curriculum/lessons/` (8110, 8175, 8177) is now a `course-<code>`
+notebook the push keeps current: the lesson plans, the student prompts, and
+the plan (pacing guide, competency tracker, the course's unit rubrics). It
+is the teacher's copy, every lesson ahead of the class, so a students'
+notebook never takes it: theirs is the Ledger's Covered So Far doc (76),
+which follows the lessons taught. Sharing it with other teachers waits on
+confirming that a teacher has the rights to the lessons they share.
