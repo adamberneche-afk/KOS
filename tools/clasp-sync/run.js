@@ -1086,10 +1086,13 @@ function writeNotebooks(repoRoot, registry, alone) {
     return alone ? 1 : 0;
   }
   // --notebooks is the opt-in: with no notebooks.txt yet, it starts one
-  // naming all three. A push never makes the file.
+  // naming every notebook the publisher knows, or, in a teacher's install
+  // (install.json), the user guides only: the context, code and course
+  // notebooks are the operator's (lesson rights, C1). A push never makes
+  // the file.
   const selection = path.join(registry, NOTEBOOKS_FILE);
   if (alone && !fs.existsSync(selection)) {
-    const keys = notebookKeys(script);
+    const keys = fs.existsSync(path.join(registry, INSTALL_FILE)) ? ['guides'] : notebookKeys(script);
     writeUtf8NoBom(selection, NOTEBOOKS_HEADER + keys.join('\n') + '\n');
     out(`Notebooks: started ${selection} with ${keys.join(', ')}; every full push now keeps them current. Delete a line to drop that notebook.`);
   }

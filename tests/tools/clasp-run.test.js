@@ -814,6 +814,17 @@ test('--notebooks with no notebooks.txt starts one naming every notebook its pub
   assert.equal(fs.existsSync(path.join(pushOnly.registry, 'notebooks.txt')), false, 'a push never makes the file');
 });
 
+test('--notebooks in an install (install.json) starts notebooks.txt with the user guides only', () => {
+  const w = installWorld(PILOT);
+  fs.mkdirSync(path.join(w.repo, 'tools', 'notebook-publish'), { recursive: true });
+  fs.writeFileSync(path.join(w.repo, 'tools', 'notebook-publish', 'publish.js'), NOTEBOOK_STUB +
+    "module.exports.NOTEBOOKS = { guides: {}, context: {}, code: {}, 'course-8110': {} };\n");
+  const r = w.run(['--notebooks'], { NB_STUB_LOG: path.join(w.work, 'nb.log') });
+  assert.equal(r.status, 0, r.out);
+  assert.match(r.out, /Notebooks: started .*notebooks\.txt with guides; every full push/, r.out);
+  assert.deepEqual(require('../../tools/notebook-publish/publish.js').readSelection(w.registry), ['guides']);
+});
+
 test('--notebooks writes them and pushes nothing; it refuses pushing flags; --verify reports their last run', () => {
   const w = notebookWorld();
   const r = w.run(['--notebooks'], w.nbEnv());

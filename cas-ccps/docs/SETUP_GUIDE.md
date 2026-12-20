@@ -454,7 +454,8 @@ answered row; `showSetupStatus()`: the `[10]` lines are OK.
   checks the handoff lists.
 - The NotebookLM notebooks: `node run.js --latest --notebooks` (`kos
   notebooks`) writes them into Google Docs once and starts `notebooks.txt`
-  in the registry; every full push after that keeps them current
+  in the registry, with the user guides only in an install; every full push
+  after that keeps them current
   ([`tools/notebook-publish/README.md`](../../tools/notebook-publish/README.md)).
   Add each Doc as a source in its notebook. A course's Covered So Far doc
   (step 9's rollout keeps it current) goes in that course's notebook, and in

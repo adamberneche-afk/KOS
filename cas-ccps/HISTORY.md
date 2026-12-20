@@ -4814,3 +4814,12 @@ row `switches-confirm` and the long competency goals a BACKLOG line. The
 context notebook and the state page now find the course-library plan. The
 agent notes gain the 55c, 55d, Courses-tab and install-value traps;
 the root, tools and tests READMEs drop stale counts and a retired test.
+
+### 2026-12-20 — An install's notebooks start with the user guides only
+
+`run.js --notebooks` (`kos notebooks`) starts `notebooks.txt` with every
+notebook the publisher knows, except in a teacher's install (a registry with
+`install.json`), where it starts with `guides` only. The context, code and
+course notebooks stay the operator's until lesson rights are confirmed (C1;
+the operator, 12-20, from the documentation audit). An existing
+`notebooks.txt` is never changed.
