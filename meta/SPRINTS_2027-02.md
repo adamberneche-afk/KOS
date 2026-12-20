@@ -140,7 +140,7 @@ sprint's items around it.
 |---|---|---|---|---|
 | 12.1 | **Fix what the screen-reader pass found** | Gap 9, 9A | In new CSS or theme files; each fix has a test. Done before 14.1 | 11.1 |
 | 12.2 | **The unaided task, first run** | Gap 11, 11B | Give the task once, to the sections it was designed for; score it; record counts only | 11.5 |
-| 12.3 | **The AI-interaction record, extended** | Gap 4, 4C | `EvaluationLog` already holds one row per Flow 2 result with code and prompt versions. First an inventory of what each flow records, then the same fields for the flows that record less, with the teacher's response joined by id from 6.1, 7.1 and 7.3. No student text. In the FERPA data map; under the retention rule | 10.1; D-B |
+| 12.3 | **The AI-interaction record, extended** | Gap 4, 4C | `EvaluationLog` already holds one row per Flow 2 result with code and prompt versions. First an inventory of what each flow records, then the same fields for the flows that record less, with the teacher's response joined by id from the talk sign-ups (6.1's redesign, `91`), 7.1 and 7.3. No student text. In the FERPA data map; under the retention rule | D-B (not 10.1: the design joins by id; the operator, 12-20) |
 | 12.4 | **Build the educators' module** | Gap 10, 10A | The module in 8.7: short slides, a five-question form, and a completion record in the Ledger. Written for a teacher who has not seen CAS | A division owner for 8.7 |
 | W | **Watch VDOE** | | As above | |
 

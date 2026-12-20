@@ -6,20 +6,21 @@ is in the daily primer and the weekly review, and what the running system does i
 
 ## Where to start
 
-- The newest handoff: [`HANDOFF_2026-12-12.md`](./HANDOFF_2026-12-12.md). Start there; where it and a README disagree, the code wins.
+- The newest handoff: [`HANDOFF_2026-12-21.md`](./HANDOFF_2026-12-21.md). Start there; where it and a README disagree, the code wins.
 - Plans, newest first: [`PLAN_2026-11.md`](./PLAN_2026-11.md), [`PLAN_2026-10.md`](./PLAN_2026-10.md).
 - Sprint plans: [`SPRINTS_2026-12.md`](./SPRINTS_2026-12.md), [`SPRINTS_2027-01.md`](./SPRINTS_2027-01.md), [`SPRINTS_2027-02.md`](./SPRINTS_2027-02.md), [`SPRINTS_2027-03.md`](./SPRINTS_2027-03.md).
 
 ## Waiting on the operator
 
-- 53 open steps (run 5, paste 8, manual 24, decide 16): 3 wait on a push, 18 on another step, 32 on nothing. Each step, with its due date, is in the handoff's queue table.
+- 71 open steps (run 9, paste 9, manual 33, decide 20): 3 wait on a push, 27 on another step, 41 on nothing. Each step, with its due date, is in the handoff's queue table.
 - The decisions waiting (the handoff's "Decisions waiting on the operator" is written from the same rows):
   - Say who the guardrails report is for (`guardrails-report-audience`)
   - Decide whether the hard data axioms stop the nightly rollout (`data-axioms-gate`)
   - Read the six compliance drafts and the RTP disclosure (`compliance-drafts`)
   - Decide the 80% hold threshold (`hold-threshold`)
   - REGISTRAR_EVIDENCE_MODE to enforce, if the counts hold (`registrar-evidence-enforce`)
-  - Read the four discovery audits and pick what to schedule (`discovery-audits-read`)
+  - May the test student account count in class numbers? (`test-account-counts`)
+  - Do students ever see the tracked competencies? (`students-see-competencies`)
   - Decide whether the screen should catch its four known gaps (`decide-screen-gaps`)
   - Who else gets a safety alert while the teacher is away (`safety-alert-backup`)
   - Who releases held feedback while the teacher is away (`held-feedback-release`)
@@ -29,8 +30,11 @@ is in the daily primer and the weekly review, and what the running system does i
   - What kos-personal/LICENSE covers (`kos-personal-license`)
   - P2 and B.7's pushback (`p2-b7-pushback`)
   - The competency graph's links (`competency-graph-links`)
+  - D8: split more lessons into parts now, or wait? (`d8-more-parts`)
+  - D18: what opens a lesson's next part? (`d18-part-unlock`)
+  - D10: the pilot's start date (`pilot-d10`)
   - Packaging step 4: a sandbox install from the guide alone (`packaging-step-4`)
-- On hold, with no date: D10: the pilot's teachers, courses and start (`pilot-d10`); The repo's history rewrite (`history-rewrite`).
+- On hold, with no date: The repo's history rewrite (`history-rewrite`).
 
 ## The pilot's documents
 

@@ -4,14 +4,18 @@ Proposed 2026-12-19, from the operator's answers that day. It is the plan for
 packaging steps 4 and 5 (`PLAN_2026-11.md`, "Packaging CAS for more
 teachers") and replaces the repo-only path in
 [`cas-ccps/docs/ADD_A_COURSE.md`](../cas-ccps/docs/ADD_A_COURSE.md) for any
-teacher but the operator. Each phase is its own PR; phases 1 and 2 are built.
+teacher but the operator. Each phase is its own PR. **Status (2026-12-20):**
+phases 1–5, 5b and 7 are built (#805–#822), C1 and C3 are decided, and the
+installer that step 4 uses is built (#823–#829); phase 6 waits on C2. The
+pilot teacher teaches 8110 (D10, the operator, 12-20).
 
 ## What the operator decided (2026-12-19)
 
 1. **Packaging is back on.**
 2. **Step 4's sandbox install is run by a pilot teacher**, the one whose course
    is not yet in CAS. They need tools to build their own curriculum, and a
-   guide for both.
+   guide for both. (12-20: the pilot teaches 8110, D10; the tools stay for
+   any teacher who builds their own.)
 3. **Teachers design their own lessons**, with a thinking partner that helps
    them gather the materials, documents and data a lesson needs and tie it
    into their CAS install.
@@ -23,7 +27,7 @@ teacher but the operator. Each phase is its own PR; phases 1 and 2 are built.
 6. **The thinking partner comes in two forms:** a Claude Project, and Gemini
    skills (Gems are being phased out).
 
-## Where it stands (measured 2026-12-19)
+## Where it stood (measured 2026-12-19, before phase 1)
 
 - **Lessons are code today.** The builder (`build-lesson-assignments.js`, 860
   lines of Node) turns the lesson files into `55b_LessonAssignmentData.js`
@@ -45,6 +49,7 @@ teacher but the operator. Each phase is its own PR; phases 1 and 2 are built.
   Assignment Review & Confirm form) is not how lessons are authored. The
   lessons panel and the thinking partner are. Retire it once phase 3 is
   live, after checking that the operator's own install no longer uses it.
+  (12-20: the operator chose to retire it; a code PR.)
 
 ## The design
 
@@ -109,7 +114,8 @@ tab, where they can adapt it.
    byte-for-byte from the CompetencyRubrics tab, which now keeps each task's
    `definition` (re-run `importCompetencyRubrics` once). Not built here: a
    task left to a brief, and a lesson with parts; both go through the repo
-   import (`LESSON_IMPORT_PROCEDURE.md`), which stays the default.
+   import (`LESSON_IMPORT_PROCEDURE.md`). Since #822 the Ledger build is the
+   default and `LESSON_DRAFTS_BUILD=REPO` opts out.
 4. **Start a course in the Ledger:** from the CTE export, plus the course's
    settings. Canvas: the weekly cartridges (79) include the install's lessons.
    **Started 2026-12-20 in two PRs. 4a (#809):** a row of the Ledger's

@@ -4719,3 +4719,18 @@ is the teacher's copy, every lesson ahead of the class, so a students'
 notebook never takes it: theirs is the Ledger's Covered So Far doc (76),
 which follows the lessons taught. Sharing it with other teachers waits on
 confirming that a teacher has the rights to the lessons they share.
+
+**2026-12-20: The documentation audit, part 1: the handoff, the queue and
+the plans (meta).** Six read-only reviews checked every system's docs
+against the code; the operator answered their 26 decisions the same day.
+This part: a fresh handoff (`HANDOFF_2026-12-21.md`; 12-12's archived) that
+says the 12-21 push carries #787–#833, not #787–#802; every step after the
+push a queue row of its own (the prompt sync and fixtures, the assignment
+refresh, the rubric re-import, the lesson map, `LESSON_DRAFTS_BUILD`, the
+Friday cartridge switch, the designer's re-paste, the installer release);
+one push instead of a second Sentinel push; overdue rows moved to January;
+the discovery audits' row closed (all 47 defects fixed) and its four open
+questions made rows; D10 open (the pilot teaches 8110); the plan's window
+moved and its decision table brought to 12-20 (D29–D32); the queue wins on
+dates, the plan on the order of work. The documentation fixes for each
+system and the code changes the operator chose follow as their own PRs.

@@ -116,6 +116,7 @@ entry with `node tools/archive/search.js --system <system>`.
 - 2026-27-Q2 · 2026-12-04 · [`meta/HANDOFF_2026-12-04.md`](2026-27-Q2/meta/HANDOFF_2026-12-04.md) — Session handoff 11-30 to 12-04: #636–#640 (the morning check, the Teacher Dashboard's push fixed, Studio's returned keys matched clean, the 12-02 package). Replaced by HANDOFF_2026-12-05.
 - 2026-27-Q2 · 2026-12-05 · [`meta/HANDOFF_2026-12-05.md`](2026-27-Q2/meta/HANDOFF_2026-12-05.md) — Session handoff 12-05: #641-#663 (Sprint 5's code items 5.10-5.19, the over-the-break list B.1-B.10); replaced by HANDOFF_2026-12-06
 - 2026-27-Q2 · 2026-12-06 · [`meta/HANDOFF_2026-12-06.md`](2026-27-Q2/meta/HANDOFF_2026-12-06.md) — Handoff 12-06: #665–#689, the 12-06 push and runs, the queue rebuilt, decisions 12-05 to 12-07
+- 2026-27-Q2 · 2026-12-12 · [`meta/HANDOFF_2026-12-12.md`](2026-27-Q2/meta/HANDOFF_2026-12-12.md) — Session handoff, 12-12 to 12-20: what merged #690-#833 (one row per PR), what was live, the queue and the decisions through the 12-20 course library and installer work.
 
 ## tests/
 

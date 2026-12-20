@@ -1,6 +1,6 @@
 # Sprints, December to March: the quality-of-life lane
 
-> **Status: planned.** Each new function, file and tool this document names as new does not exist yet; it is a proposal until its item is built, and the item's PR removes it from this note.
+> **Status (2026-12-20):** Q1–Q5, Q7, Q9, Q10 and Q12 are built; Q6 and Q8 are rejected; Q11 is the operator's run (`check-in-a-clone`). Each row says what was built and where.
 
 > **Reviewed against the code 2026-12-12** (the operator's request; each design carries its own note). **Kept, with changes:** Q1 (a table in the repo, no Ledger twin), Q2 (exclude generated data first; no 900k cap), Q3 (report-only before it gates), Q4 (keep or state the 10-26 plan), Q9 (a wrapper over `showSetupStatus()`, read-only), Q11. **Replaced:** Q7, by a line in the overnight email on the safety push's last send (the scheduled notices already moved to email). **Deferred:** Q5, until Q1. **Rejected:** Q6 and Q10 (they copy `importCourseData`/`checkCourseData` and `SOL_ALIGNMENT.md`; an "add a course" runbook instead) and Q8 (a heartbeat test would fail CI by the calendar).
 
@@ -55,7 +55,7 @@ Numbered Q1 to Q10 so that they cannot be mistaken for the main plan's items.
 | Q4 | **The context builder picks the newest handoff and sprints** (built 2026-12-12) | 4 | Editing the builder for every new handoff | Notebook pipeline |
 | Q5 | **A generated state page (date-free parts only)** (built 2026-12-13, #743, narrowed) | 5 | A handoff's "waiting" list that can contradict the plan | State page |
 | Q6 | **Rejected: a course readiness report (copies `checkCourseData`)** | 9 | Checking a loaded course by hand | Course loader |
-| Q7 | **Replaced: the safety push's last send in the overnight email** (built 2026-12-13, #742) | 7 | A safety push that can fail unseen (HTTP 429 on 12-07) | Operator loop |
+| Q7 | **Replaced: the safety alert's last send in the overnight email** (built 2026-12-13, #742; email only since #792) | 7 | A safety alert that can fail unseen (the push's HTTP 429 on 12-07, before the alert became email only) | Operator loop |
 | Q8 | **Rejected: the decision log, compacted** | 8 | 153 of 154 entries saying the same thing | Fast feedback |
 | Q9 | **`afterPush()`: one verdict after a push** (built 2026-12-13, #740) | 1 | Running the post-push checks in the right order | Operator loop |
 | Q12 | **The notebooks refresh with the push, no upkeep** (built 2026-12-20: the push writes the Docs; the operator's word, 12-20) | 12-12 | A refresh by hand (build, wait for the upload, `publishAll()`) that is skipped and leaves the notebook quietly stale | Notebook pipeline |
@@ -103,7 +103,7 @@ this table the lane has no item in it.
 | # | Item | Scope | Needs |
 |---|---|---|---|
 | Q2 | **Publish the code notebook: folded into `notebooks-first-write` (12-20)** | The push writes the split sources with the other two notebooks; the Docs are added to a notebook once | The operator, with Q12's first run |
-| Q7 | **The safety push's last send, reported** | The overnight email (34c) gains one line: the Family Mail Sentinel's last safety push sent, failed (with the reason), or none in the window. No new trigger and no daily message; the push itself gains a retry on 429 and an email alongside it under 7.3. **Built 12-13, early:** the Sentinel copies its last alert to the Ledger's `SafetyAlertRecord` tab (60d, 60e); a failed push or a Sentinel quiet for 3 hours is a problem line | None |
+| Q7 | **The safety push's last send, reported** | The overnight email (34c) gains one line: the Family Mail Sentinel's last safety push sent, failed (with the reason), or none in the window. No new trigger and no daily message; the push itself gains a retry on 429 and an email alongside it under 7.3. **Built 12-13, early:** the Sentinel copies its last alert to the Ledger's `SafetyAlertRecord` tab (60d, 60e); a failed alert or a Sentinel quiet for 3 hours is a problem line. **Since 12-19 (#792)** there is no push: the record is `LastAlertAt`, `Test`, `Email`, `ReportedAt` | None |
 
 ### Sprint 10 (Feb 22–Mar 5)
 
@@ -135,6 +135,5 @@ this table the lane has no item in it.
   and the handoff's queue table (and the primer) for what is due. The
   handoff's decisions list is written from the queue's `decide` rows, as the
   page's is.
-- Every alert channel is proved by a message that is acknowledged each day.
-- The next course loads with a report that says what is missing before
-  anything is written.
+- The safety alert's last send is a line in the overnight email (Q7, as replaced; email only since #792).
+- A new course is added by the runbook, `cas-ccps/docs/ADD_A_COURSE.md` (Q10; the loader, Q6, was rejected).
