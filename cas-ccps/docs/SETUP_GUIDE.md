@@ -34,27 +34,34 @@ You need:
 - A Google Workspace account in the school's domain that will own the
   install (it runs every nightly job and deploys both dashboards). Student
   data stays in this account's Drive.
-- Node 20 or later and clasp 3.x (`npm install -g @google/clasp`), then
-  `clasp login` as that account. clasp needs the Apps Script API turned on
-  in that account's Apps Script settings (Settings → Google Apps Script
-  API).
-- A checkout of this repo, and a **registry folder outside it** for the
-  install's real script IDs (`tools/clasp-sync/README.md`, "run.js"). IDs
-  never go in the repo. Start it with `node run.js --init <folder> --name
-  "<install>" --account <the install's account>`
-  ([`tools/clasp-sync/INSTALLS.md`](../../tools/clasp-sync/INSTALLS.md)): it
-  writes the install's `install.json` and a note in each project's folder,
-  and from then on `run.js --registry <folder>` refuses to push while clasp is
-  signed in as anyone else.
+- On a Windows laptop, the **installer package** (`KOS-installer-<commit>.zip`,
+  [`tools/installer/`](../../tools/installer/README.md)): Node, clasp and
+  the code in one folder, nothing to install, no admin rights. Unzip it in
+  your user folder, double-click **Open KOS.cmd**, then `kos login` as that
+  account and `kos start "<install>"`. With the package, `kos bind` and
+  `kos push` stand for the `run.js --bind` and `run.js --registry …` lines
+  below. Otherwise (the operator's way): Node 20 or later, clasp 3.x
+  (`npm install -g @google/clasp`) and a checkout of this repo, then
+  `clasp login` as that account.
+- clasp needs the Apps Script API turned on in that account's Apps Script
+  settings (Settings → Google Apps Script API).
+- A **registry folder outside the code** for the install's real script IDs
+  (`tools/clasp-sync/README.md`, "run.js"). IDs never go in the repo. `kos
+  start` makes it (`%USERPROFILE%\KOS-install`); from a checkout, `node
+  run.js --init <folder> --name "<install>" --account <the install's
+  account>` ([`tools/clasp-sync/INSTALLS.md`](../../tools/clasp-sync/INSTALLS.md)).
+  It writes the install's `install.json` and a note in each project's
+  folder, and from then on a push refuses to run while clasp is signed in
+  as anyone else.
 - Workspace Studio available to the account (step 8).
 
 Read first: `cas-ccps/docs/FERPA_DATA_MAP.md` (what student data goes
 where) and its "Disclosure to parents" section.
 
-**Check:** `npm test` passes and `node tools/clasp-sync/sync.js` builds
-every cas-ccps project into `cas-ccps/.clasp-build/` (each says "no real
-scriptId yet" until step 3). `clasp show-authorized-user` names the
-install's account.
+**Check:** `kos whoami` (or `clasp show-authorized-user`) names the
+install's account. From a checkout, also: `npm test` passes and `node
+tools/clasp-sync/sync.js` builds every cas-ccps project into
+`cas-ccps/.clasp-build/` (each says "no real scriptId yet" until step 3).
 
 ---
 

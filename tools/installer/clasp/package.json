@@ -1,0 +1,8 @@
+{
+  "name": "kos-installer-clasp",
+  "private": true,
+  "description": "The clasp the installer package ships (tools/installer/build.js runs npm ci here at build time; nothing is installed from it in the repo).",
+  "dependencies": {
+    "@google/clasp": "3.4.1"
+  }
+}

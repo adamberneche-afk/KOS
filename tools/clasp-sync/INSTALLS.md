@@ -7,6 +7,10 @@ hold the operator's install and a pilot teacher's, each in its own folder.
 
 ## Start an install
 
+On a teacher's Windows laptop, the installer package
+([`tools/installer/`](../installer/README.md)) runs these same steps with
+its own Node and clasp: `kos start`, `kos bind`, `kos push`.
+
 ```
 node run.js --init C:\installs\pilot-8110 --name "Pilot 8110" --account teacher@school.example
 ```
