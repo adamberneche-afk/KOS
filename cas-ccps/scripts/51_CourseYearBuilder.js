@@ -116,8 +116,11 @@ function checkCourseData() {
     return counts;
   };
 
-  [["CompetencyRegistry", cfg.tabs.competencyRegistry, COURSE_DATA_EXPECTED.registry],
-   ["CompetencyRubrics", cfg.tabs.competencyRubrics, COURSE_DATA_EXPECTED.rubrics]].forEach(([label, tab, want]) => {
+  // A course started in the Ledger (51c) is expected to keep what its start wrote.
+  const started = {};
+  coursesTabRows_().forEach(c => { if (c.competencies) started[c.code] = c.competencies; });
+  [["CompetencyRegistry", cfg.tabs.competencyRegistry, Object.assign({}, COURSE_DATA_EXPECTED.registry, started)],
+   ["CompetencyRubrics", cfg.tabs.competencyRubrics, Object.assign({}, COURSE_DATA_EXPECTED.rubrics, started)]].forEach(([label, tab, want]) => {
     const got = countByCourse(tab, 0);
     if (!got) { problems.push(label + ": tab missing or empty"); return; }
     Object.keys(want).forEach(course => {

@@ -33,7 +33,7 @@ const CC = path.join(__dirname, '..', '..', 'cas-ccps', 'scripts');
 const FILES = [
   path.join(CC, '00_SharedConfig.js'), path.join(CC, '00f_SystemTextScreen.js'), path.join(CC, '00c_CentralLedgerShared.js'), path.join(CC, '00d_TeacherDashboardShared.js'), path.join(CC, '00e_StudentDashboardShared.js'), path.join(CC, '80_WarmUpPoints.js'),
   path.join(CC, '25_WarmUpWriter.js'),
-  path.join(CC, '40_FlowPrompts.js'), path.join(CC, '41_WarmUpFlowBridge.js'), path.join(CC, '41c_WarmUpReadingLevel.js'), path.join(CC, '41g_WarmUpExpiry.js'), path.join(CC, '55c_Lessons.js'),
+  path.join(CC, '40_FlowPrompts.js'), path.join(CC, '55e_Courses.js'), path.join(CC, '41_WarmUpFlowBridge.js'), path.join(CC, '41c_WarmUpReadingLevel.js'), path.join(CC, '41g_WarmUpExpiry.js'), path.join(CC, '55c_Lessons.js'),
   // checkFlow2Binding reads FI, which lives in 37. Same GAS project, so it
   // is in scope in production (gas-lint Check K).
   path.join(CC, '32_CompetencyRubricImporter.js'), path.join(CC, '37_FlowInputBuilder.js'), path.join(CC, '68_LessonParts.js'), path.join(CC, '03_QueueBridge.js'),

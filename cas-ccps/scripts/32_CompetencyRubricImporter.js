@@ -127,17 +127,7 @@ function importCompetencyRubrics() {
   crSheet.setFrozenRows(1);
 
   // ── Build rows ────────────────────────────────────────────────────────────
-  const rows = rubrics.map(r => [
-    String(r.competency_id          || "").trim(),
-    String(r.course                  || "").trim(),
-    r.task_number !== undefined ? r.task_number : "",
-    String(r.duty_area               || "").trim(),
-    String(r.competency_text         || "").trim(),
-    String(r.demonstration_standard  || "").trim(),
-    JSON.stringify(r.demonstration_indicators || []),
-    JSON.stringify(r.skill_questions          || []),
-    String(r.definition              || "").trim()
-  ]);
+  const rows = rubrics.map(crRowOf_);
 
   // ── Batch write ────────────────────────────────────────────────────────────
   // IDs as text: see competencyIdText_ for what Sheets does to "8175-1".
@@ -151,6 +141,22 @@ function importCompetencyRubrics() {
   Logger.log("[S32] Cache invalidated.");
 
   validateRubricImport();
+}
+
+// One CompetencyRubrics row (CR_HEADERS' order) from a rubric in
+// CompetencyRubrics.json's schema: here, and a course started in the Ledger (51c).
+function crRowOf_(r) {
+  return [
+    String(r.competency_id          || "").trim(),
+    String(r.course                  || "").trim(),
+    r.task_number !== undefined ? r.task_number : "",
+    String(r.duty_area               || "").trim(),
+    String(r.competency_text         || "").trim(),
+    String(r.demonstration_standard  || "").trim(),
+    JSON.stringify(r.demonstration_indicators || []),
+    JSON.stringify(r.skill_questions          || []),
+    String(r.definition              || "").trim()
+  ];
 }
 
 // ---------------------------------------------------------------------------

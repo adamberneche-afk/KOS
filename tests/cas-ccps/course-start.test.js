@@ -1,0 +1,144 @@
+'use strict';
+// Starting a course in the Ledger (51c_CourseStart.js, phase 4 of
+// meta/PLAN_COURSE_LIBRARY_2026-12.md): a Courses row names the course and
+// its CTE Resource Center export in Drive; the preview reads the export (51b)
+// and writes nothing; the start replaces the course's CompetencyRubrics and
+// CompetencyRegistry rows, adds it to SCHOOL_COURSES and marks the row LIVE.
+// A LIVE row is the course's settings for every reader (55e's courseInfo_).
+//
+// All files below are in cas-ccps:central-ledger (tools/gas-lint/project-map.json).
+
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const path = require('path');
+const { loadGasFiles, zipBase64 } = require('../harness/gas-sandbox');
+
+const S = (f) => path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', f);
+const FILES = ['00_SharedConfig.js', '00b_ScriptOwnerGuard.js', '00c_CentralLedgerShared.js', '00h_SharedConfigWrite.js',
+  '32_CompetencyRubricImporter.js', '40_FlowPrompts.js', '51b_CourseExport.js', '51c_CourseStart.js', '55e_Courses.js'].map(S);
+const EXPOSE = ['previewStartCourses', 'startCourses', 'courseInfo_', 'coursesTabForget_', 'flowCourseTitle_',
+  'schoolCourseCodes_', 'COURSES_TAB_HEADERS', 'CR_HEADERS'];
+
+// A made-up export: two duty areas, three task pages, one optional.
+const page = (title, body) => '<html><head><title>' + title + '</title></head><body>' + body + '</body></html>';
+const EXPORT = [
+  { name: 'imsmanifest.xml', text: '<manifest><organizations><organization><item identifier="root">' +
+    '<item identifier="m1"><title>Learning about Retail</title>' +
+    '<item identifier="i1" identifierref="r1"><title>Define retailing.</title></item>' +
+    '<item identifier="i2" identifierref="r2"><title>(Optional) Identify retail trends.</title></item>' +
+    '</item><item identifier="m2"><title>Selling</title>' +
+    '<item identifier="i3" identifierref="r3"><title>Explain the selling process.</title></item>' +
+    '</item></item></organization></organizations><resources>' +
+    '<resource identifier="r1" href="wiki_content/define.html"/><resource identifier="r2" href="wiki_content/trends.html"/>' +
+    '<resource identifier="r3" href="wiki_content/selling.html"/></resources></manifest>' },
+  { name: 'wiki_content/define.html', text: page('Define retailing.', '<p>Definition should include</p><ul><li>selling to consumers</li></ul><p>Process/Skill Questions:</p><ul><li>Who is a retailer?</li></ul>') },
+  { name: 'wiki_content/trends.html', text: page('(Optional) Identify retail trends.', '<p>Identification should include online shopping.</p>') },
+  { name: 'wiki_content/selling.html', text: page('Explain the selling process.', '<p>Explanation should include the steps of a sale.</p>') },
+];
+const EXPORT_NAME = 'Retail Course.imscc';
+
+function setUp(opts) {
+  const o = opts || {};
+  const env = loadGasFiles(FILES, EXPOSE);
+  const sb = env.sandbox;
+  const ss = sb.SpreadsheetApp.create('Central Ledger');
+  sb.SpreadsheetApp._registry.set(ss.getId(), ss);
+  const props = sb.PropertiesService.getScriptProperties();
+  props.setProperty('CENTRAL_LEDGER_SS_ID', ss.getId());
+  props.setProperty('TEACHER_EMAIL', 'teacher@example.com');
+  const folder = sb.DriveApp.getRootFolder();
+  props.setProperty('TEACHER_FOLDER_ID', folder.getId());
+  if (!o.noExport) {
+    folder.createFile(sb.Utilities.newBlob(sb.Utilities.base64Decode(zipBase64(EXPORT)), 'application/octet-stream', EXPORT_NAME));
+  }
+  const cr = ss.insertSheet('CompetencyRubrics');
+  cr.appendRow(env.exported.CR_HEADERS.slice());
+  cr.appendRow(['8175-1', '8175', 1, 'Duty', 'Define retailing', 'Define retailing.', '[]', '["Why do stores exist?"]', '']);
+  cr.appendRow(['8199-1', '8199', 1, 'Old', 'An old row', 'An old row.', '[]', '[]', '']);
+  const reg = ss.insertSheet('CompetencyRegistry');
+  reg.appendRow(['competency_id', 'competency_text', 'subject', 'grade_band', 'strand', 'teacher_email', 'active']);
+  reg.appendRow(['8175-1', 'Define retailing.', 'Sports Entertainment and Event Marketing', '9-12', 'Duty', '', 'TRUE']);
+  reg.appendRow(['8199-1', 'An old row.', 'Retail', '9-12', 'Old', '', 'TRUE']);
+  const courses = ss.insertSheet('Courses');
+  courses.appendRow(env.exported.COURSES_TAB_HEADERS.slice());
+  (o.rows || [['8199', 'retail', 'Retail Marketing', '', 'CTE Marketing', '', EXPORT_NAME, 'NEW']]).forEach((r) => courses.appendRow(r));
+  return Object.assign(env, { ss });
+}
+
+const rows = (ss, tab) => ss.getSheetByName(tab).getDataRange().getValues();
+const col = (ss, tab, name) => rows(ss, tab)[0].indexOf(name);
+
+test('the preview reads the export and writes nothing', () => {
+  const env = setUp();
+  const before = ['CompetencyRubrics', 'CompetencyRegistry', 'Courses'].map((t) => JSON.stringify(rows(env.ss, t)));
+  const out = env.exported.previewStartCourses();
+  assert.equal(JSON.stringify(out.courses.map((c) => [c.code, c.competencies, c.optional, c.dutyAreas, c.problem])),
+    JSON.stringify([['8199', 3, [2], 2, '']]));
+  assert.deepEqual(['CompetencyRubrics', 'CompetencyRegistry', 'Courses'].map((t) => JSON.stringify(rows(env.ss, t))), before);
+  assert.equal(env.ss.getSheetByName('_CONFIG'), null, 'no setting written');
+});
+
+test('starting a course replaces its rubric and registry rows, keeps the others, adds it to SCHOOL_COURSES and marks it LIVE', () => {
+  const env = setUp();
+  env.exported.startCourses();
+  const cr = rows(env.ss, 'CompetencyRubrics').slice(1);
+  assert.equal(JSON.stringify(cr.map((r) => r[0])), JSON.stringify(['8175-1', '8199-1', '8199-2', '8199-3']), 'the old 8199 row is gone, 8175 kept');
+  const first = cr[1];
+  assert.equal(JSON.stringify(first.slice(0, 6)), JSON.stringify(['8199-1', '8199', 1, 'Learning about Retail', 'Define retailing', 'Define retailing.']));
+  assert.equal(first[6], JSON.stringify(['selling to consumers']));
+  assert.equal(first[7], JSON.stringify(['Who is a retailer?']));
+  assert.equal(cr[2][7], JSON.stringify([]), 'no other course has the task: no questions');
+  const reg = rows(env.ss, 'CompetencyRegistry').slice(1);
+  assert.equal(JSON.stringify(reg.map((r) => r[0])), JSON.stringify(['8175-1', '8199-1', '8199-2', '8199-3']));
+  assert.equal(JSON.stringify(reg[3]), JSON.stringify(['8199-3', 'Explain the selling process.', 'Retail Marketing', '9-12', 'Selling', '', 'TRUE']));
+  const course = rows(env.ss, 'Courses')[1];
+  const c = (h) => course[col(env.ss, 'Courses', h)];
+  assert.equal(c('status'), 'LIVE');
+  assert.equal(c('competencies'), 3);
+  assert.equal(String(c('optional')), '2');
+  const setting = rows(env.ss, '_CONFIG').filter((r) => r[0] === 'SCHOOL_COURSES')[0];
+  assert.equal(setting[1], '8110=exploration,8175=marketing,8177=management,8199=retail');
+});
+
+test('a task the export gives no questions takes the same VDOE task\'s from a course already in the tab', () => {
+  const env = setUp();
+  env.ss.getSheetByName('CompetencyRubrics').appendRow(['8175-9', '8175', 9, 'Duty', 'Explain the selling process', 'Explain the selling process.', '[]', '["What comes first?"]', '']);
+  env.exported.startCourses();
+  const r = rows(env.ss, 'CompetencyRubrics').filter((x) => x[0] === '8199-3')[0];
+  assert.equal(r[7], JSON.stringify(['What comes first?']));
+});
+
+test('a row that can\'t start is named and nothing is written for it', () => {
+  const env = setUp({ rows: [
+    ['8175', 'marketing', 'Built in', '', '', '', EXPORT_NAME, ''],
+    ['8199', 'retail', 'Retail Marketing', '', '', '', 'Missing.imscc', 'NEW'],
+    ['81x', 'retail', 'Bad code', '', '', '', EXPORT_NAME, ''],
+    ['8198', '', 'No word', '', '', '', EXPORT_NAME, ''],
+  ] });
+  const out = env.exported.startCourses();
+  assert.equal(JSON.stringify(out.courses.map((c) => c.problem)), JSON.stringify([
+    'the course is built in: run importCourseData() for it', 'no file named Missing.imscc in Drive',
+    "the code isn't four digits", 'the word (the word a class\'s course name uses for it) is missing or not letters']));
+  assert.equal(JSON.stringify(rows(env.ss, 'CompetencyRubrics').slice(1).map((r) => r[0])), JSON.stringify(['8175-1', '8199-1']));
+  assert.equal(env.ss.getSheetByName('_CONFIG'), null);
+});
+
+test('a LIVE Courses row is the course\'s settings; a built-in course keeps the table\'s', () => {
+  const env = setUp({ rows: [
+    ['8199', 'retail', 'Retail Marketing', 'Retail Marketing I', 'CTE Marketing', 'A retail teacher.', EXPORT_NAME, 'LIVE', 3],
+    ['8198', 'other', 'Not started', '', '', '', EXPORT_NAME, 'NEW'],
+  ] });
+  const x = env.exported;
+  assert.equal(JSON.stringify(x.courseInfo_('8199')), JSON.stringify({ code: '8199', word: 'retail', title: 'Retail Marketing',
+    docTitle: 'Retail Marketing I', subject: 'CTE Marketing', persona: 'A retail teacher.', competencies: 3 }));
+  assert.equal(x.courseInfo_('8198'), null, 'a row not yet started is not a course');
+  assert.equal(x.courseInfo_('8175').docTitle, 'Sports, Entertainment, and Event Marketing');
+  assert.equal(x.courseInfo_('9999'), null);
+});
+
+test('the warm-up prompts name a started course by its own title', () => {
+  const env = setUp({ rows: [['8199', 'retail', 'Retail Marketing', 'Retail Marketing I', '', '', EXPORT_NAME, 'NEW']] });
+  env.exported.startCourses();
+  env.exported.coursesTabForget_();
+  assert.equal(env.exported.flowCourseTitle_('Retail Sales - P3'), 'Retail Marketing I');
+});

@@ -442,7 +442,7 @@ function agendaAnnouncementRow_(r) {
   const text = String(r[3] || "").trim();
   const typed = function (v) { return String(v === undefined || v === null ? "" : v).trim() !== ""; };
   if (!text && !typed(r[0]) && !typed(r[1]) && !typed(r[2])) return null;
-  const known = COURSE_TABLE.map(function (c) { return String(c.code).toLowerCase(); });
+  const known = schoolCourseCodes_().map(function (c) { return String(c).toLowerCase(); });
   const day = function (v) { const d = _normalizeLessonDateCell_(v); return /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : ""; };
   const from = day(r[0]);
   const to = typed(r[1]) ? day(r[1]) : from;

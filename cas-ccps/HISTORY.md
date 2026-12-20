@@ -4395,3 +4395,23 @@ columns, lesson record fields, `milestone_text`, `[MILESTONE_OUTCOMES]`),
 and the parsers accept both wordings, so rows and feedback written before
 read as they did. The grader prompt's version changes with it: run the
 fixtures before the push goes live.
+
+## Start a course in the Ledger (2026-12-20)
+
+Phase 4a of the course-library plan: a teacher can start a course without a
+repo step. A row of the Ledger's new `Courses` tab names the course (code,
+the word its class names use, title; optionally the title documents use,
+subject and persona) and its CTE Resource Center export in Drive.
+`previewStartCourses()` reads the export and logs what starting would write;
+`startCourses()` replaces that course's CompetencyRubrics and
+CompetencyRegistry rows, adds it to SCHOOL_COURSES and marks the row LIVE
+(51c). The parsing rules moved out of the repo importer into
+`51b_CourseExport.js`, which the importer now runs, so the Ledger and the
+repo read an export one way (its tests pass unchanged). A LIVE row is the
+course's settings for the warm-up prompts' course title (40), a new
+lesson's subject and persona (65b) and the course-data check's expected
+counts (51), through `courseInfo_()` (55e); the agenda's announcement
+courses follow SCHOOL_COURSES (67). 00h, the shared-setting writer, is now
+in the Ledger too. A course built into the code is refused: its data still
+comes through `importCourseData()`. Not covered: a started course's pacing
+guide and warm-up plan, and the competencies rated outside lessons.

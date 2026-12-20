@@ -39,7 +39,7 @@ const FILES = [
   // throwing. The result was a fixture seeding an empty PromptText while the
   // tests looked green. Load the real scope, so the tests see what Studio
   // would.
-  S('15b_StudioFlowPrompts_Flow2_Revised.js'), S('40_FlowPrompts.js'),
+  S('15b_StudioFlowPrompts_Flow2_Revised.js'), S('40_FlowPrompts.js'), S('55e_Courses.js'),
   // The harvest's own collaborators: 37b parses the answer and writes the
   // evidence, 04 holds scanCompliance_/extractScrRating_ that 37b reads
   // with, and 03 holds the STG_* column map _fiMarkStagingComplete_ indexes

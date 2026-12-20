@@ -16,7 +16,7 @@ const { loadGasFiles } = require('../harness/gas-sandbox');
 
 const S = (f) => path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', f);
 const FILES = ['00_SharedConfig.js', '00c_CentralLedgerShared.js', '00d_TeacherDashboardShared.js', '00e_StudentDashboardShared.js', '07_TeacherDashboard.js', '32_CompetencyRubricImporter.js',
-  '55b_LessonAssignmentData.js', '55c_Lessons.js', '55d_LessonRules.js', '65_LessonDrafts.js', '65b_LessonDraftBuild.js'].map(S);
+  '55b_LessonAssignmentData.js', '55c_Lessons.js', '55d_LessonRules.js', '65_LessonDrafts.js', '65b_LessonDraftBuild.js', '55e_Courses.js'].map(S);
 const EXPOSE = ['getLessonEditor', 'getNewLessonEditor', 'listLessonDrafts', 'saveLessonDraft', 'submitLessonDraft',
   'reviewLessonProposal', 'withdrawLessonDraft', 'LD_HEADERS', 'LD', '_ldSafePrUrl_', 'lessonGet_', 'lessonOrder_',
   'lessonAll_', 'lessonParts_', '_ldLesson_', 'ldBuildLesson_', '_loadAllRubrics_'];

@@ -1,14 +1,15 @@
 // =============================================================================
 // FILE: 00h_SharedConfigWrite.js
-// BOUND TO: Teacher Dashboard (cas-ccps:teacher-dashboard) and the Family
-//           Mail Sentinel (cas-ccps:family-sentinel)
+// BOUND TO: Teacher Dashboard (cas-ccps:teacher-dashboard), the Family
+//           Mail Sentinel (cas-ccps:family-sentinel) and the Central Ledger
+//           (cas-ccps:central-ledger)
 // TRIGGERS: none.
 //
 // PURPOSE: Writes one shared setting to the Ledger's _CONFIG tab, and reads the tab fresh for a read-modify-write.
 //
-// Moved out of 00d on 2026-12-05 (one copy, two projects): ⚙ Settings (07)
-// writes the teacher's choices, and the agenda mail reader (60c) writes an
-// approved bell day into SCHEDULE_DAYS.
+// One copy, three projects: ⚙ Settings (07) writes the teacher's choices, the
+// agenda mail reader (60c) writes an approved bell day into SCHEDULE_DAYS,
+// and starting a course (51c) adds it to SCHOOL_COURSES.
 // =============================================================================
 
 // Sets one SHARED_CONFIG_KEYS value in the Ledger's _CONFIG tab, replacing

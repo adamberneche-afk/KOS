@@ -112,6 +112,17 @@ tab, where they can adapt it.
    import (`LESSON_IMPORT_PROCEDURE.md`), which stays the default.
 4. **Start a course in the Ledger:** from the CTE export, plus the course's
    settings. Canvas: the weekly cartridges (79) include the install's lessons.
+   **Started 2026-12-20 in two PRs. 4a (this PR):** a row of the Ledger's
+   `Courses` tab names the course (code, word, title; optionally the title
+   documents use, subject and persona) and its export in Drive;
+   `previewStartCourses()` reads it and writes nothing, `startCourses()`
+   writes its CompetencyRubrics and CompetencyRegistry rows, adds it to
+   SCHOOL_COURSES and marks the row LIVE (51c). The export's parsing rules
+   are one file, `51b_CourseExport.js`, which the repo importer runs too. A
+   LIVE row is the course's settings for the warm-up prompts, a new lesson
+   and the course-data check (55e). Not covered: a started course's pacing
+   guide and warm-up plan, and the competencies rated outside lessons (DECA,
+   WBL), which stay with the course table. **4b:** the weekly cartridges.
 5. **The designer kit,** both targets, and the lessons panel's paste-in.
 6. **The library:** share, review, access and import, once C1 and C2 are
    decided.
