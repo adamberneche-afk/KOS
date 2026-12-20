@@ -173,10 +173,10 @@ Ledger's `_CONFIG` tab for the keys a row may supply (reference §3.0).
    Teacher Dashboard's access gate, and the Student Dashboard's demo page
    (`?demo=1`) opens only for it. Neither reads it from `_CONFIG`, on
    purpose.
-   The Teacher Dashboard also needs `LESSON_DRAFTS_BUILD` = `LEDGER`, so a
-   lesson the teacher writes and accepts is built in this install
-   ([`BUILD_YOUR_COURSE.md`](BUILD_YOUR_COURSE.md)); unset, it waits for an
-   import in the repo.
+   A lesson the teacher writes and accepts is built in this install with
+   nothing to set ([`BUILD_YOUR_COURSE.md`](BUILD_YOUR_COURSE.md));
+   `LESSON_DRAFTS_BUILD` = `REPO` in the Teacher Dashboard sends drafts to
+   an import in the repo instead.
 5. The master student template's copies run as the student and can't open
    the Ledger, so it keeps its own: `STUDENT_DASHBOARD_URL` (after step 5),
    `STUDENT_EMAIL_DOMAIN`, and `AI_FLOWS_LIVE` = `true` once Flow 2 answers
@@ -274,10 +274,11 @@ the function that installs it):
 4. The nightly and weekly jobs: `installWarmUpTriggers()`,
    `installArtifactSyncTrigger()`, `installLessonPlanTrigger()`,
    `setupStudentContextDocs()`, `setupCompetencySuggestions()`,
-   `installDeployVersionReportTrigger()`. (The daily health email and the
-   retention archiving run in the overnight check, 34c, with the watchdog:
-   nothing to install.) Step 9
-   adds `installLessonRolloutTrigger()`.
+   `installDeployVersionReportTrigger()`, `installLessonRolloutTrigger()`
+   (the nightly lesson rollout, about 9 p.m.; on Fridays it also builds the
+   Canvas cartridges the teacher turns on in ⚙ Settings). (The daily health
+   email and the retention archiving run in the overnight check, 34c, with
+   the watchdog: nothing to install.)
 5. In each other project, `installDeployVersionReportTrigger()`; in the
    family sentinel, `installFamilySentinelTrigger()`.
 6. `checkLedgerSchema()`, then `runFlowPreflightCheck()`.
@@ -371,10 +372,11 @@ The courses run on the teacher's lessons and the `LessonSchedule` dates
 2. Upload each Canvas course's gradebook export to Drive;
    `prepareRosterSections()`, then put each section's period in
    `CanvasSectionMap`.
-3. `installLessonRolloutTrigger()` (about 9 p.m.). It starts in shadow:
-   `previewLessonRollout()` and read the `RolloutLog` tab, then set
-   `ROLLOUT_AUTO_APPLY` to one course, then `all`. Docs are made two days
-   ahead and shared the night before.
+3. The rollout (its trigger is from step 7) starts in shadow: the Teacher
+   Dashboard's 📅 Lessons, **Last rollout** column, says what each night's
+   run would do. Then turn on **Nightly lesson rollout** in ⚙ Settings for
+   one course, then the others. Docs are made two days ahead and shared the
+   night before.
 4. Or by hand, per lesson: `previewAssignmentSeed()` / `seedAssignments()`,
    then set `ROSTER_CONFIG_ID` (a Script Property or a `_CONFIG` row) to
    the lesson's Config ID and run
@@ -382,11 +384,7 @@ The courses run on the teacher's lessons and the `LessonSchedule` dates
    (`cas-ccps/DEPLOYMENT_HANDOFF.md`, Phase 6, step 17b).
 5. Import the Canvas cartridges once students have docs (step 18 there;
    see the gap in step 5).
-6. In the Ledger's editor, `installWeeklyCanvasCartridge()`: every Friday
-   afternoon, one cartridge per course in the teacher folder with the
-   coming lessons' Canvas assignments, for the teacher to import
-   ([`BUILD_YOUR_COURSE.md`](BUILD_YOUR_COURSE.md), "Roll it out").
-7. Later, one student at a time, from ⚙️ Admin Controls: **Enroll a
+6. Later, one student at a time, from ⚙️ Admin Controls: **Enroll a
    Student in an Earlier Lesson** for a late joiner, **Unenroll a Student
    from a Course** for one who leaves (`meta/RUNBOOK.md`, "Students joining
    and leaving").

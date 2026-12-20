@@ -9,7 +9,7 @@
 // an import (an agent session, by hand or on the evening Routine) turns a
 // SUBMITTED draft into repo files on a branch, writes a proposal back, and
 // the teacher who submitted it accepts it or returns it. Only an accepted
-// draft is merged and pushed. With LESSON_DRAFTS_BUILD=LEDGER (65b), a
+// draft is merged and pushed. Unless LESSON_DRAFTS_BUILD is REPO (65b), a
 // submitted draft is built here and PROPOSED at once, and accepting it puts
 // the lesson live in the Ledger's Lessons tab (MERGED, with no repo step).
 //

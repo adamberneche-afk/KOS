@@ -38,7 +38,8 @@ function setUp(opts) {
   props.setProperty('CENTRAL_LEDGER_SS_ID', ss.getId());
   props.setProperty('ADMIN_SS_ID', ss.getId());
   props.setProperty('TEACHER_EMAIL', o.teacher || TEACHER);
-  if (o.buildHere) props.setProperty('LESSON_DRAFTS_BUILD', 'LEDGER');
+  // Built here unless LESSON_DRAFTS_BUILD is REPO: the repo-import tests set it.
+  if (!o.buildHere) props.setProperty('LESSON_DRAFTS_BUILD', 'REPO');
   if (!o.noRubrics) {
     const cr = ss.insertSheet('CompetencyRubrics');
     cr.appendRow(['competency_id', 'course', 'task_number', 'duty_area', 'competency_text',
@@ -92,7 +93,7 @@ test('the editor starts from the generated lesson, tiers read back, with the VDO
   assert.deepEqual(ed.catalog[2].indicators, ['indicator 8175-56']);
   assert.deepEqual(ed.uncovered, ['8175-33'], 'the course tasks no lesson lists');
   assert.equal(ed.draft, null);
-  assert.equal(ed.buildsHere, false, 'drafts go through the repo import unless LESSON_DRAFTS_BUILD is LEDGER');
+  assert.equal(ed.buildsHere, false, 'drafts go through the repo import when LESSON_DRAFTS_BUILD is REPO');
   assert.equal(env.exported.getLessonEditor('8175-L99').success, false);
 });
 
@@ -283,9 +284,17 @@ test('a PR link is shown only when it is an https://github.com/ address (Docket 
   assert.equal(exported._ldSafePrUrl_(''), '');
 });
 
-// ── Built in the Ledger (65b, LESSON_DRAFTS_BUILD=LEDGER) ─────────────────────
+// ── Built in the Ledger (65b, LESSON_DRAFTS_BUILD unset) ───────────────────────
 
 const lessonsTab = (env) => env.ss.getSheetByName('Lessons');
+
+test('drafts are built here unless LESSON_DRAFTS_BUILD is REPO (nothing to set for a teacher)', () => {
+  assert.equal(setUp({ buildHere: true }).exported.getLessonEditor('8175-L04').buildsHere, true, 'unset');
+  const legacy = setUp({ buildHere: true });
+  legacy.sandbox.PropertiesService.getScriptProperties().setProperty('LESSON_DRAFTS_BUILD', 'LEDGER');
+  assert.equal(legacy.exported.getLessonEditor('8175-L04').buildsHere, true, 'LEDGER, as set before');
+  assert.equal(setUp().exported.getLessonEditor('8175-L04').buildsHere, false, 'REPO');
+});
 const plain = (v) => JSON.parse(JSON.stringify(v));
 
 test('built here, a lesson changed only in its warm-up is the repo builder\'s lesson with that anchor', () => {

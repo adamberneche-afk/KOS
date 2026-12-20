@@ -138,6 +138,7 @@ run in a project, says where each value came from. `CENTRAL_LEDGER_SS_ID` is the
 | `ADMIN_SS_ID` | getConfig_() | — | no |
 | `AI_FLOWS_LIVE` | getConfig_() | — | no |
 | `BELL_SCHEDULE` | resolved settings | — | yes |
+| `CANVAS_WEEKLY_CARTRIDGE` | resolved settings | — | yes |
 | `CENTRAL_LEDGER_SS_ID` | getConfig_(), resolved settings | — | no |
 | `CONFIRM_ENTRY_DOD` | getConfig_() | — | no |
 | `CONFIRM_ENTRY_DRAFT_ID` | getConfig_() | — | no |
@@ -413,7 +414,6 @@ project `SETUP_GUIDE.md` names, which for the nightly jobs is the Central Ledger
 | `buildUpcomingLessons` | `installLessonPlanTrigger()` | daily, about 02:00 | 51_CourseYearBuilder.js |
 | `buildWarmUpFlowInputs` | `restoreLedgerTriggers()` | every `mins` (computed) min | 64_LedgerCycle.js |
 | `buildWarmUpQueues` | `installWarmUpTriggers_()` (run via `installWarmUpTriggers()`) | daily, about 03:30 | 24_WarmUpBridge.js |
-| `buildWeeklyCanvasCartridge` | `installWeeklyCanvasCartridge()` | Fridays, about 14:00 | 79_CanvasWeeklyCartridge.js |
 | `harvestFlowInputResults` | `restoreLedgerTriggers()` | every `mins` (computed) min | 64_LedgerCycle.js |
 | `harvestWarmUpFlowReturns` | `restoreLedgerTriggers()` | every `mins` (computed) min | 64_LedgerCycle.js |
 | `onLedgerChangeProbe` | `installLedgerChangeProbe()` | on change, (spreadsheet) | 64_LedgerCycle.js |

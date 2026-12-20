@@ -175,7 +175,10 @@ tab, where they can adapt it.
    no Ledger tab or script editor. Starting a course is the Lessons panel's
    form (#819), and each course's lesson map is a button in the same panel
    (#820), where a lesson unsure between Canvas assignments is paired with
-   a button (#821). Then step 4: the pilot teacher installs and
+   a button (#821). The last install steps a teacher's features needed are
+   gone too (this PR): the Friday Canvas cartridge and the nightly rollout
+   are ⚙ Settings switches, and accepted lessons are built in the install
+   with nothing to set. Then step 4: the pilot teacher installs and
    builds their first unit from the guides alone, with a test student
    account.
 

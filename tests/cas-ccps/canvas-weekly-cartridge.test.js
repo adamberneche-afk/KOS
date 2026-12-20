@@ -23,7 +23,7 @@ const plain = (o) => JSON.parse(JSON.stringify(o));
 
 function load(opts = {}) {
   const env = loadGasFiles(FILES, ['weeklyCanvasCartridge_', 'previewWeeklyCanvasCartridge', 'buildWeeklyCanvasCartridge',
-    'installWeeklyCanvasCartridge', 'lessonDueDay_', 'cwcUtcStamp_', 'cwcAssignmentXml_', 'CANVAS_CARTRIDGE_LESSONS',
+    'weeklyCanvasCartridgeFriday_', 'runLessonRollout', 'lessonDueDay_', 'cwcUtcStamp_', 'cwcAssignmentXml_', 'CANVAS_CARTRIDGE_LESSONS',
     'LESSON_ORDER', 'CANVAS_CARTRIDGE_DASHBOARD_URL', 'cwcLessonData_', 'cwcCourseIds_', 'CANVAS_CARTRIDGE_COURSES',
     'LESSON_ASSIGNMENTS', 'LESSON_PARTS', 'LESSONS_TAB_HEADERS', 'COURSES_TAB_HEADERS']);
   const { sandbox } = env;
@@ -123,7 +123,7 @@ test('a run: upcoming lessons in their course\'s cartridge with Canvas\'s settin
   assert.doesNotMatch(e75, /<due_at>/);
 });
 
-test('a preview writes nothing; a week with no lesson says so; the Friday trigger installs once', () => {
+test('a preview writes nothing; a week with no lesson says so; the editor\'s build runs today', () => {
   const probe = load();
   const L = probe.exported.CANVAS_CARTRIDGE_LESSONS;
   const k = probe.exported.LESSON_ORDER['8177'].filter((x) => L[x])[0];
@@ -139,8 +139,51 @@ test('a preview writes nothing; a week with no lesson says so; the Friday trigge
   const friday = plain(none.exported.buildWeeklyCanvasCartridge());
   assert.equal(friday.apply, true);
   assert.match(friday.message, /^No lesson from /);
-  assert.equal(env.exported.installWeeklyCanvasCartridge(), true);
-  assert.equal(env.exported.installWeeklyCanvasCartridge(), false);
+});
+
+// ⚙ Settings' "Canvas cartridge on Fridays" (CANVAS_WEEKLY_CARTRIDGE, per
+// course): the nightly rollout builds it on Fridays, so nothing is installed
+// in the Ledger for it (the operator, 12-20: a teacher never opens the sheet).
+test('Fridays, the nightly rollout builds a cartridge for each course with the setting on; other days and off, none', () => {
+  const probe = load();
+  const L = probe.exported.CANVAS_CARTRIDGE_LESSONS;
+  const k77 = probe.exported.LESSON_ORDER['8177'].filter((x) => L[x])[0];
+  const k75 = probe.exported.LESSON_ORDER['8175'].filter((x) => L[x])[0];
+  const schedule = { '8177': [{ key: k77, start: '2026-11-23' }], '8175': [{ key: k75, start: '2026-11-23' }] };
+  const friday = new Date('2026-11-20T21:00:00-05:00');
+  const names = (env) => env.folder.files.map((f) => f.getName()).filter((n) => /\.imscc$/.test(n)).sort();
+
+  const off = load({ schedule });
+  off.sandbox.ScriptApp.newTrigger('buildWeeklyCanvasCartridge').timeBased().create();
+  assert.equal(off.exported.weeklyCanvasCartridgeFriday_(friday), null, 'unset: off');
+  assert.equal(off.sandbox.ScriptApp.getProjectTriggers().length, 0, 'the old installer\'s Friday trigger is removed');
+  off.props.setProperty('CANVAS_WEEKLY_CARTRIDGE', 'off');
+  assert.equal(off.exported.weeklyCanvasCartridgeFriday_(friday), null);
+  assert.deepEqual(names(off), []);
+
+  const one = load({ schedule });
+  one.props.setProperty('CANVAS_WEEKLY_CARTRIDGE', '8177');
+  assert.equal(one.exported.weeklyCanvasCartridgeFriday_(new Date('2026-11-19T21:00:00-05:00')), null, 'a Thursday: none');
+  assert.deepEqual(names(one), []);
+  const res = plain(one.exported.weeklyCanvasCartridgeFriday_(friday));
+  assert.deepEqual(Object.keys(res.courses), ['8177'], 'only the course it is on for');
+  assert.deepEqual(names(one), ['Canvas 8177 week of 2026-11-21.imscc']);
+
+  const all = load({ schedule });
+  all.props.setProperty('CANVAS_WEEKLY_CARTRIDGE', 'all');
+  all.exported.weeklyCanvasCartridgeFriday_(friday);
+  assert.deepEqual(names(all), ['Canvas 8175 week of 2026-11-21.imscc', 'Canvas 8177 week of 2026-11-21.imscc']);
+});
+
+test('the nightly rollout calls the Friday cartridge first, and a failure there doesn\'t stop the rollout', () => {
+  const env = load();
+  const calls = [];
+  env.sandbox.weeklyCanvasCartridgeFriday_ = () => { calls.push('cartridge'); throw new Error('Drive said no'); };
+  env.sandbox._lrRunAndCatchUp_ = () => { calls.push('rollout'); return { rows: [] }; };
+  assert.deepEqual(plain(env.exported.runLessonRollout()), { rows: [] });
+  assert.deepEqual(calls, ['cartridge', 'rollout']);
+  const src = fs.readFileSync(path.join(ROOT, 'cas-ccps/scripts/79_CanvasWeeklyCartridge.js'), 'utf8');
+  assert.doesNotMatch(src, /newTrigger/, 'nothing to install');
 });
 
 test('another install\'s cartridge links its own Student Dashboard (STUDENT_DASHBOARD_URL); unset, the built one, said', () => {

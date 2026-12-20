@@ -4586,3 +4586,19 @@ title, the case seen when a cartridge is imported twice, came out as one,
 and there was nothing to choose between. The result now also lists every
 candidate by Canvas ID, and the map's tab writes them as `Title (ID n)` so
 the dashboard can read them back.
+
+## No install step for the teacher's lesson features (2026-12-20)
+
+The operator, 12-20: the sheet should never need touching for a teacher to
+use this. Two steps still did. The weekly Canvas cartridge needed
+`installWeeklyCanvasCartridge()` run in the Ledger's editor; it is now a
+per-course switch in the Teacher Dashboard's ⚙ Settings, **Canvas
+cartridge on Fridays** (`CANVAS_WEEKLY_CARTRIDGE`, off until turned on),
+and the nightly rollout, whose trigger is installed with the others, builds
+it on Fridays before its own run. The install and remove functions are
+deleted, and the Friday run removes a trigger the old installer left. The cartridge comes Friday night
+instead of Friday afternoon. And building an accepted lesson in the install
+needed `LESSON_DRAFTS_BUILD` = `LEDGER` in the Teacher Dashboard; it is now
+the default, and `REPO` sends drafts to the repo import instead. The setup
+guide's rollout step points at the dashboard's **Last rollout** column and
+the **Nightly lesson rollout** switch, which already existed.
