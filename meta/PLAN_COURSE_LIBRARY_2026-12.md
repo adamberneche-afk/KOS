@@ -167,7 +167,7 @@ tab, where they can adapt it.
    teacher has the rights to the lessons they create.
 7. **The teacher guide,** "Build your course in CAS": setup (the existing
    `SETUP_GUIDE.md`), start a course, design lessons with the designer, check
-   them, roll them out, share. **Written (this PR):**
+   them, roll them out, share. **Written (#818):**
    `cas-ccps/docs/BUILD_YOUR_COURSE.md`, nine steps from starting the course
    to a test student, each naming its button or function; sharing is listed
    as not covered yet (C2). Then step 4: the pilot teacher installs and
