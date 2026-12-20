@@ -51,7 +51,8 @@ jobs:
           smoke\KOS\node\node.exe --version || exit /b 1
           call smoke\KOS\clasp\clasp.cmd --version > clasp.txt || exit /b 1
           type clasp.txt
-          findstr /r /x "[0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]*" clasp.txt || exit /b 1
+          rem findstr /x and $ need CRLF line ends; Node prints LF, so match the start only.
+          findstr /b /r "[0-9][0-9]*\.[0-9][0-9]*\.[0-9]" clasp.txt || exit /b 1
           call smoke\KOS\kos.cmd help || exit /b 1
           call smoke\KOS\kos.cmd whoami > who.txt || exit /b 1
           type who.txt
