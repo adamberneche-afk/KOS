@@ -4651,3 +4651,18 @@ the project's own Script Properties, so a value set by hand still wins and
 to set. A registry without `install.json` (the operator's) is unchanged.
 00's header lost its two property lists, which the reference's §3.0 holds.
 This is the last of the three installer changes.
+
+## The installer package: Node and clasp bundled, and `kos` (2026-12-20)
+
+An install needed Node and clasp on the laptop that runs it, installed from
+npm and nodejs.org. A teacher's district laptop can't be assumed to have
+either, or to allow installing them. `tools/installer/build.js` now builds
+one zip: the official Windows `node.exe` (pinned, checked against its
+published SHA-256), clasp from a lockfile with googleapis trimmed to the
+four APIs clasp calls (209 MB down to a few), the code, and `kos.cmd`. A
+teacher unzips it in their user folder and runs `kos login`, `kos start`,
+`kos bind` and `kos push`, each a call to `run.js` or the bundled clasp;
+nothing is installed or downloaded, and no admin rights are needed. The
+operator's laptop showed that a teacher account in the district can sign in
+with clasp and push; whether a laptop without the operator's setup runs a
+`node.exe` from a downloaded zip is what the pilot install will show.

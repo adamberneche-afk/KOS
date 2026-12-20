@@ -1,0 +1,46 @@
+# tools/installer: the teacher's installer package
+
+One zip a teacher unzips on a Windows laptop and runs with nothing else
+installed and no admin rights: the official Windows `node.exe`, clasp, the
+code, and the `kos` launcher. Nothing in it downloads anything when it runs.
+
+```
+node tools/installer/build.js            # dist/KOS-installer-<commit>.zip
+node tools/installer/build.js --node-zip <a downloaded node-v…-win-x64.zip>
+```
+
+The build downloads the pinned Node zip from nodejs.org (or uses
+`--node-zip`) and refuses it unless its SHA-256 is the one in `build.js`.
+It installs clasp from `clasp/package-lock.json` with `npm ci`, trims
+googleapis to the APIs clasp calls (`drive`, `logging`, `script`,
+`serviceusage`; all 335 are 209 MB), checks the trimmed clasp starts, and
+refuses native code. It takes the repo's committed files, less `archive/`
+and `tests/`, so build from a clean checkout of what you mean to release.
+About 50 MB, 5,100 files.
+
+## In the package
+
+| Path | What |
+|---|---|
+| `KOS/Open KOS.cmd` | a command window in the folder, where `kos` works |
+| `KOS/kos.cmd` | the launcher: `node\node.exe code\tools\installer\kos.js` |
+| `KOS/node/` | `node.exe` and its license |
+| `KOS/clasp/` | clasp's packages and `clasp.cmd`, which `run.js` calls (`KOS_RUN_CLASP`) |
+| `KOS/code/` | the repo |
+| `KOS/README.txt` | what to do, and the versions inside |
+
+`kos login`, `kos start "<name>"`, `kos bind`, `kos push`, `kos verify`:
+each one a call to `tools/clasp-sync/run.js` or the package's clasp
+([`kos.js`](./kos.js); `kos help` lists them). The install's registry is
+`%USERPROFILE%\KOS-install`, outside the package, so a newer package uses
+the same install; `KOS_REGISTRY` points elsewhere.
+
+## Updating the pins
+
+- **Node:** `NODE_VERSION` and `NODE_SHA256` in `build.js`, the hash from
+  `https://nodejs.org/dist/v<version>/SHASUMS256.txt` (the `win-x64.zip` line).
+- **clasp:** the version in `clasp/package.json`, then in `clasp/`
+  `npm install --package-lock-only --ignore-scripts`. If googleapis changed
+  its index files' form, the trim stops the build and says which line.
+
+Tests: `tests/tools/installer.test.js`.
