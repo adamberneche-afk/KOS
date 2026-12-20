@@ -104,7 +104,7 @@ node tools/archive/file.js --rollover-logs --before 2026-12-01 --dry-run
 node tools/archive/file.js --rollover-logs --before 2026-12-01
 ```
 
-Every entry of `cas-ccps/HISTORY.md`, `kos-personal/CHANGELOG.md` and
+Every entry of `cas-ccps/HISTORY.md`, `kos-personal/HISTORY.md` and
 `leader-hub/HISTORY.md` dated before the new plan's start moves word for
 word to `archive/<its quarter>/<log path>`, in the log's own order. An
 undated entry goes by the nearest dated entry above it; at the top of an

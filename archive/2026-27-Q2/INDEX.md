@@ -36,6 +36,11 @@ How files are filed and searched: the [archive index](../INDEX.md).
 ## Audits and reviews
 
 - ~2026-11-21 · [`cas-ccps/docs/ADMIN_DEPLOYMENT_WALKTHROUGH.html`](cas-ccps/docs/ADMIN_DEPLOYMENT_WALKTHROUGH.html) — Admin deployment walkthrough, retired 2026-10-22; SETUP_GUIDE.md is the install guide *(Filed by: Claude Code.)*
+- 2026-11-08 · [`meta/RELEASE_AUDIT_2026-11-08.md`](meta/RELEASE_AUDIT_2026-11-08.md) — Release audit 11-08; the gate has been on since 11-20
+- 2026-11-17 · [`meta/AUDIT_DEAD_ENDS_2026-11-17.md`](meta/AUDIT_DEAD_ENDS_2026-11-17.md) — Dead-ends audit 11-17, superseded by the 11-22 sweep
+- 2026-11-17 · [`meta/AUDIT_STUDENT_QUESTIONS_2026-11-17.md`](meta/AUDIT_STUDENT_QUESTIONS_2026-11-17.md) — Student questions audit 11-17, done; long goals moved to BACKLOG
+- 2026-11-19 · [`meta/AUDIT_LESSON_DOC_2026-11-19.md`](meta/AUDIT_LESSON_DOC_2026-11-19.md) — Lesson doc audit 11-19, done
+- 2026-11-22 · [`meta/AUDIT_DEAD_ENDS_2026-11-22.md`](meta/AUDIT_DEAD_ENDS_2026-11-22.md) — Dead-ends audit 11-22; fixes built (#558-#567); switches 4.1-4.3 moved to queue row switches-confirm
 
 ## Replaced versions and retired guides
 
@@ -52,6 +57,14 @@ How files are filed and searched: the [archive index](../INDEX.md).
 - ~2026-12-20 · [`tools/clasp-sync/DEPLOYMENT_RUNBOOK.md`](tools/clasp-sync/DEPLOYMENT_RUNBOOK.md) — The hand-run clasp runbook (Option 2, Parts 0-3: per-project clasp create, sync.js, sandbox CI sketch, promotion by hand, studio-steps). Replaced 12-20 by a short fallback page at the same path; run.js --latest (kos push in an install) is the push. *(Filed by: the date it was replaced.)*
 - 2026-11-17 · [`cas-ccps/docs/deployment/second-account.md`](cas-ccps/docs/deployment/second-account.md) — Deploying a second account from scratch through the runbook's clasp create path (11-17 split). Replaced 12-20 by the one install path: SETUP_GUIDE with run.js --bind, INSTALL_VALUES and Finish Setup.
 - 2026-11-17 · [`tests/cas-ccps/archived/`](tests/cas-ccps/archived) — Tests of the archived Studio steps and work-file probe; no npm test glob reached them (structure audit 2.7)
+- 2026-11-23 · [`meta/design/LOUD_CHECKS_DESIGN.md`](meta/design/LOUD_CHECKS_DESIGN.md) — Loud Checks design (A1-A3, B1-B2, C1-C3, D1), all built by 2026-12-13
+- 2026-11-24 · [`meta/design/LOUD_CHECKS_TESTS.md`](meta/design/LOUD_CHECKS_TESTS.md) — Loud Checks test plan, built with its items
+- 2026-11-24 · [`meta/design/RESILIENCE_DESIGN.md`](meta/design/RESILIENCE_DESIGN.md) — Resilience design (O1, R, S, P, H, U, X), mostly built; R4 is queue row contract-suite-run
+- 2026-11-24 · [`meta/design/RESILIENCE_TESTS.md`](meta/design/RESILIENCE_TESTS.md) — Resilience test plan, mostly built; R4 is queue row contract-suite-run
+- 2026-11-29 · [`meta/D20_8110_SCOPE_2026-11.md`](meta/D20_8110_SCOPE_2026-11.md) — D20 8110 scope, decided and built; the pacing guide is the record
+- 2026-11-29 · [`meta/D20_INVENTORY_2026-11.md`](meta/D20_INVENTORY_2026-11.md) — D20 inventory before Phase A; D20 decided and 8110 built 11-30 (#625-#629)
+- 2026-12-09 · [`meta/design/COURSE_LOADER_DESIGN.md`](meta/design/COURSE_LOADER_DESIGN.md) — Course loader design (Q6/Q10), rejected 2026-12-12 for the add-a-course runbook
+- 2026-12-09 · [`meta/design/COURSE_LOADER_TESTS.md`](meta/design/COURSE_LOADER_TESTS.md) — Course loader test plan, rejected with its design 2026-12-12
 
 ## History logs (older entries)
 

@@ -92,13 +92,14 @@ tested code that Studio will never load here. **The production
 path is now the port:** `37_FlowInputBuilder.js` materializes one flat
 `FlowInput` row, the Flow makes one model call with native steps, and
 `harvestFlowInputResults()` applies the result on a time trigger.
-`41_WarmUpFlowBridge.js` does the same for Flows 3/4/5, and
+`41_WarmUpFlowBridge.js` does the same for Flows 3/4 (Flow 5 is merged into 3), and
 `tools/gas-lint/gcp-map.json` carries the declaration.)
 
 **Status lifecycle:** `PENDING_INFERENCE` (queued, waiting for a free
 per-teacher lane) → `IN_PROCESS` (Flow 2 is expected to be actively
 evaluating it) → `COMPLETE` / `ERROR_TIMEOUT`. `06_StagingPipeline_
-Turnstile.js`'s 1-minute trigger both promotes queued rows into a lane and
+Turnstile.js` runs as a job of the Ledger's every-minute cycle
+(`runLedgerCycle`, 64); it both promotes queued rows into a lane and
 auto-times-out a row that's sat `IN_PROCESS` too long.
 
 **Where to check:** four questions, four checks — "nothing came back" is one

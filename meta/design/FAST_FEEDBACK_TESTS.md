@@ -1,6 +1,6 @@
 # Test and Live-Verification Plan: Fast Feedback
 
-> **Status: planned.** Each new function, file and tool this document names as new does not exist yet; it is a proposal until its item is built, and the item's PR removes it from this note.
+> **Status (2026-12-20):** Q3 is built (#741; "As built" below); Q8 was rejected 12-12 ([`SPRINTS_2027-03.md`](../SPRINTS_2027-03.md)).
 
 > **Filed 2026-12-09** with [`FAST_FEEDBACK_DESIGN.md`](./FAST_FEEDBACK_DESIGN.md); scheduled in [`SPRINTS_2027-03.md`](../SPRINTS_2027-03.md) (Q3, Q8).
 

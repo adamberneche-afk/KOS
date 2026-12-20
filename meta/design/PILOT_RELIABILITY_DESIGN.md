@@ -1,6 +1,6 @@
 # Technical Design: The Pilot's Reliability
 
-> **Status: planned.** Each new function, file and tool this document names as new does not exist yet; it is a proposal until its item is built, and the item's PR removes it from this note.
+> **Status (2026-12-20): 9.5 replaced, its cuts in progress** (#723: the cycle reads and writes its settings in one call; #799: the watchdog reads each tab once; #830: what `harvestFlowInputResults` finds, counted). **10.6 deferred; the 70% target adopted.** A function this document names as new and not in that list does not exist.
 
 > **Filed 2026-12-09** for [`SPRINTS_2027-02.md`](../SPRINTS_2027-02.md) (items 9.5, 10.6 and the condition at 15.4), from the VDOE pilot audit's finding that the Central Ledger's trigger time has little headroom. Re-verify numbers and references at pickup; the figures below are from the Dec 6 handoff.
 

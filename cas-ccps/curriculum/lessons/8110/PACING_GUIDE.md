@@ -1,4 +1,4 @@
-<!-- in the shape of 8177's guide (the builder orders lessons by its "Lesson:" lines). The order of meta/D20_8110_SCOPE_2026-11.md (every lesson written 2026-11-29); two package lessons kept for gaps -->
+<!-- in the shape of 8177's guide (the builder orders lessons by its "Lesson:" lines). The order of archive/2026-27-Q2/meta/D20_8110_SCOPE_2026-11.md (every lesson written 2026-11-29); two package lessons kept for gaps -->
 
 # **Master Pacing Guide: 8110 Marketing Exploration**
 

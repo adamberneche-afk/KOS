@@ -29,7 +29,7 @@ sessions, extracts structured knowledge (decisions, action items, vector
 weights, persona council verdicts), and routes it into a `BRAIN_TRUST_INDEX`
 spreadsheet. The thinking surface (the 6-persona council, alignment
 guardrails, planning) is a Claude Project since 2026-10-06
-([`meta/PLAN_2026-10.md`](./meta/PLAN_2026-10.md)). The external orchestration
+([`archive/2026-27-Q1/meta/PLAN_2026-10.md`](archive/2026-27-Q1/meta/PLAN_2026-10.md)). The external orchestration
 layer it replaced, the RTP Gem and `RTP_CORE_ROUTER` (RID-weighted routing,
 a human-in-the-loop firewall), is frozen at V6.0; Gems retire for education
 on 2027-06-01 (ADR-010).
@@ -55,8 +55,8 @@ moral debt counter (files `19_` to `23_`; see
 ## [`cas-ccps/`](./cas-ccps/) — Classroom Agency System (CCPS)
 
 A district-deployed (ccpsnet.net), FERPA-scoped, student-facing platform for
-a CCPS Sports/Entertainment/Event Marketing course pair (courses 8175 &
-8177). Students work inside a simulated student-run "conglomerate" business
+CCPS marketing courses (8110, 8175 and 8177, in `cas-ccps/data/courses/`), and for
+the courses a teacher starts from the dashboard. Students work inside a simulated student-run "conglomerate" business
 across a 10-stage, 20-unit curriculum; the software layer logs lesson intent,
 runs AI evaluation of student work, converts evidence into Student
 Competency Record (SCR) rating suggestions, and aggregates each student's
@@ -151,24 +151,11 @@ student-data scans still read them.
 
 ## [`tools/`](./tools/README.md) — checks, generators, the clasp bridge
 
-One line each; [`tools/README.md`](./tools/README.md) has the detail.
-
-- `tools/gas-lint/`: static checks for the GAS systems
-- `tools/flow-harness-sync/`: cross-project sync, from the one copy in [`shared/`](./shared/) (the plausibility phrases; the deploy-version report every Apps Script project sends; the parser for a timestamp a Studio flow wrote as text)
-- `tools/coverage-gaps/`: scheduled functions with zero test coverage
-- `tools/doc-currency/`: checks the docs against the code
-- `tools/clasp-sync/`: bridges cas-ccps to clasp
-- `tools/student-data-scan/`: finds student data, says where but not what
-- `tools/release-check/`: what must not ship: Drive IDs, exports, LICENSE, secrets
-- `tools/archive/`: the archive's catalog, indexes and search
-- `tools/setup-guide/`: the CAS setup guide's reference, from the code
-- `tools/watchdog/`: scheduled-job watchdog
-- `tools/deploy-drift/`: is what's live actually what git expects?
-- `tools/leaderhub-build/`: assembles `student-leader-hub.html`
-- `tools/cas-ccps/`, `tools/kos-personal/`, `tools/leader-hub/`: generators
-- `tools/notebook-codebase/`: the repo as Gemini notebook sources
-- `tools/notebook-context/`: the "KOS Context" notebook
-- `tools/html-lint/`: inline `<script>` syntax check
+Static checks (`gas-lint`, `doc-currency`, `release-check`, the student-data
+scan), the clasp bridge and installer (`clasp-sync`, `installer`), the
+generators, the notebooks and the operator's queue and state page.
+[`tools/README.md`](./tools/README.md)'s table lists every folder, with what
+runs it and its command.
 
 ## [`tests/`](./tests/README.md) — regression coverage
 

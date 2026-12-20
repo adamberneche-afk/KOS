@@ -7,7 +7,7 @@ why this repo exists at all.
 ## Contents
 
 Older handoffs and finished plans are in `archive/` (`node tools/archive/search.js`,
-or `archive/INDEX.md`); 4.4 of `AUDIT_STRUCTURE_2026-11-20.md` filed the last batch.
+or `archive/INDEX.md`); the 2026-12-20 documentation audit filed the last batch.
 
 - **`RUNBOOK.md`** — for a second operator (6.5): the first five minutes'
   checks, each priority job's schedule, proof it ran, what breaks first and
@@ -20,16 +20,6 @@ or `archive/INDEX.md`); 4.4 of `AUDIT_STRUCTURE_2026-11-20.md` filed the last ba
 - **`AUDIT_ACCESSIBILITY_2026-12.md`** — sprint 8.1 (2026-12-05): both
   dashboards against WCAG 2.1 AA with the CAS brand applied; the method, what
   failed, the brand package's wrong contrast claims, and what is left.
-- **`D20_INVENTORY_2026-11.md`** — D20's step 1 (2026-11-29): every place
-  CAS assumes two courses, what is already course-agnostic, what a third
-  course changes (the course list, the pacing guide's columns, per-course
-  constants, the lesson builder, the prompts), a Phase A in PRs, and what
-  the operator decides first, with the decisions since (hold lifted 11-29).
-- **`D20_8110_SCOPE_2026-11.md`** — 8110's scope against 8175/8177
-  (2026-11-29): 8110 rebuilt from the operator's own Marketing Exploration
-  course as the foundation, each topic's 8175/8177 extension, and the
-  the operator's decisions (all made 11-29). Built 11-29 to 11-30: 8110
-  approved (#625) and 8175's step-ups approved (#628).
 - **`SPRINTS_2026-12.md`** — December's work in four sprints, laid out
   2026-11-28 from outside proposals checked against the code: privacy and
   silent failures, small student and family items, the items that need
@@ -78,22 +68,12 @@ or `archive/INDEX.md`); 4.4 of `AUDIT_STRUCTURE_2026-11-20.md` filed the last ba
   (Forms, Slides, Sheets as work files), and packaging CAS for more
   teachers; the next 14 days in detail, the rest of November and December
   in outline, and the decisions.
-- **`PLAN_2026-10.md`** — October's plan of record, agreed on 2026-10-06; its order of work is replaced by `PLAN_2026-11.md`, its design still holds: which AI
-  does what (Gemini runs the Google-side flows; a Claude Project is the
-  thinking partner), CAS live by Oct 30 one feature a week, the kos-personal
-  pipeline kept and repaired, and the RTP Gem frozen.
 - **`HANDOFF_2026-12-21.md`** — the repo-wide session handoff: what is
   live (through #786; #787–#833 in the 12-21 push), what merged since 12-12
   in short, the operator's queue and its decisions (generated), what the
   operator decided on 12-20 (the course library, the installer, the
   notebooks, and the documentation audit's answers), what is open in the
   code, and notes for an agent.
-- **`RELEASE_AUDIT_2026-11-08.md`** — the first full-repo run of
-  `tools/release-check` (plan item L1), before its CI gate turns on: counts
-  per rule and per folder, the file list with every value redacted, git
-  history in counts only, what each bucket needs, and the decisions the
-  operator must make (deployment URLs, which folders are public, LICENSE,
-  a history rewrite, turning the gate on).
 - **`BACKLOG.md`** — ideas for future sprints, by system: offered small
   PRs, the CAS design threads, the second-user and KOS Lite concepts
   (deferred until after Oct 30), and repo chores. Nothing in it is
@@ -113,8 +93,8 @@ or `archive/INDEX.md`); 4.4 of `AUDIT_STRUCTURE_2026-11-20.md` filed the last ba
 - **`PRD_CAS_RESEARCH_PIVOT.md`** — the cas-ccps research-alignment PRD
   (revised 2026-10-10, checked against the code): a Phase 0 of live defects
   to fix before the warm-up week, then measurement, pedagogy and
-  student-experience requirements, each with its secondary effects. It runs
-  alongside `PLAN_2026-10.md`, which stays the plan of record.
+  student-experience requirements, each with its secondary effects. Parked
+  (D16).
 - **`CLASP_AND_APPS_SCRIPT.md`** — supporting technical background on
   `clasp`, referenced by the PSD.
 - **`Drive_Steward_Methodology_and_Prompt.md`** — cross-referenced here
@@ -145,16 +125,6 @@ or `archive/INDEX.md`); 4.4 of `AUDIT_STRUCTURE_2026-11-20.md` filed the last ba
   (the `SMP_REGISTER` tab and `01.3_SMP_PROPOSALS` in Drive, read by the
   KOS Project as `KOS_SMP_REGISTER`), how a new one is filed and numbered,
   and the 2026-10-12 renumbering table.
-- **`PROCESS_HARDENING_SPRINT.md`** — a sprint plan from a retrospective on
-  the `consolidation-review-fixes` fix pass: not what got fixed, but what
-  should change about how this repo is built so the same bug *shapes*
-  (live-vs-source drift, a convention established once but not enforced
-  everywhere, an untested code path, retryable-vs-deterministic failure
-  handling, cross-project constant duplication, checks that only run after
-  an entire process finishes) get caught by tooling next time instead of
-  needing another external review. Five phases, sequenced by dependency and
-  risk; tracked with the same 🔲/🟡/✅ status convention as `README.md`'s
-  own "Known gaps."
 - **`FLOW_DOCTRINE.md`** — the seventeen rules this repo's Flow deployments
   produced, each with the incident behind it, a pointer to where the
   reasoning already lives, and an explicit statement of whether anything
@@ -167,18 +137,17 @@ or `archive/INDEX.md`); 4.4 of `AUDIT_STRUCTURE_2026-11-20.md` filed the last ba
   Checks H through K, configured in `tools/gas-lint/flow-map.json`; rule 15
   is now partly enforced too, by Check L
   (`checkPlausibilityGateDrift`).
-- **`design/`** — designs and test plans behind sprint items: Loud Checks
-  (A–D) and Resilience, Polish and Discovery (O, R, S, P, H, U, X), drafted
-  2026-11-24 and filed 12-05; [`SPRINTS_2027-01.md`](./SPRINTS_2027-01.md)
-  schedules them and wins where they differ. Also the RTP on any LLM
-  (`RTP_ANY_HARNESS_DESIGN.md`, 12-05, approved 12-07): one core, generated
+- **`design/`** — designs and test plans behind sprint items, each with its
+  status at the top; the sprint file that schedules one wins where they
+  differ. The RTP on any LLM
+  (`RTP_ANY_HARNESS_DESIGN.md`, 12-05, approved and built 12-07): one core, generated
   Claude, Gemini and generic harnesses, sessions catalogued by harness. And
   the day-21 readout carried forward as the operator's working profile
-  (`RTP_WORKING_PROFILE_DESIGN.md`, L18 4B, 12-07, for review). Filed 12-09,
-  all planned: the pilot packages (`PILOT_AUDIT_TRAIL_`, `PILOT_GUARDRAIL_CONTROLS_`,
+  (`RTP_WORKING_PROFILE_DESIGN.md`, L18 4B, 12-07, for review). Filed 12-09:
+  the pilot packages (`PILOT_AUDIT_TRAIL_`, `PILOT_GUARDRAIL_CONTROLS_`,
   `PILOT_RELIABILITY_`, `PILOT_DIVISION_ADMIN_`; scheduled in `SPRINTS_2027-02.md`),
   the two student-facing designs from `SPRINTS_2027-01.md` (`REVIEW_REQUESTS_` for 6.1, built 12-12; `SAFETY_HOLD_` for 7.3), and the quality-of-life packages (`OPERATOR_LOOP_`, `NOTEBOOK_PIPELINE_`,
-  `FAST_FEEDBACK_`, `STATE_PAGE_`, `COURSE_LOADER_`; scheduled in
+  `FAST_FEEDBACK_`, `STATE_PAGE_`; scheduled in
   `SPRINTS_2027-03.md`), each as a `_DESIGN.md` and a `_TESTS.md`.
 - **`ecosystem/`** — the ecosystem map: `Ecosystem.json` (the source) and the
   generated `ECOSYSTEM.md`. KOS is the whole repo; RTP (`kos-personal/`), CAS and
@@ -188,8 +157,8 @@ or `archive/INDEX.md`); 4.4 of `AUDIT_STRUCTURE_2026-11-20.md` filed the last ba
   `tests/tools/ecosystem.test.js` keeps it true.
 
 - **`notebook-codebase/`** — the whole repo as Gemini notebook sources,
-  generated by `tools/notebook-codebase/build.js`: 14 Markdown sources plus
-  an index, for a separate "KOS Codebase" notebook. Only the README is
+  generated by `tools/notebook-codebase/build.js`: Markdown sources (28
+  today), for a separate "KOS Codebase" notebook. Only the README is
   committed; the sources are generated locally (gitignored). The README has
   the build and upload steps and suggested notebook instructions.
 - **`notebook-context/`** — the "KOS Context" notebook, generated by
@@ -198,29 +167,7 @@ or `archive/INDEX.md`); 4.4 of `AUDIT_STRUCTURE_2026-11-20.md` filed the last ba
   system and direction documents. The README lists the sources and when to
   rebuild.
 
-- **`AUDIT_LESSON_DOC_2026-11-19.md`** — the teacher's lesson doc (66)
-  against what a teacher needs to support students: twelve findings. Built:
-  the due date and links, Parts (each part's task, Submit's checks, what
-  opens it), What the feedback checks (with the teacher's grading notes),
-  and Class status's Not started, To revise and Not shown yet. Not built:
-  supports and extensions (curriculum to write).
 - **`AUDIT_STRUCTURE_2026-11-20.md`** — structural debt across the repo: what to fold together, what is redundant, how navigable it is; ranked proposals with effort and risk (findings only)
-- **`AUDIT_STUDENT_QUESTIONS_2026-11-17.md`** — every question a student
-  can be shown (the reflection on Submit, the turn-in question: 2,179 of
-  them) measured: a median of 44 words and up to 110, because each quoted a
-  whole goal. Reworded so the goal sits on its own line above a short
-  question (8 to 16 words); the goals themselves are still long.
-- **`AUDIT_DEAD_ENDS_2026-11-22.md`** — the third: what was discussed but
-  not fully built, one row per item (half-built, wired wrong, orphan
-  functions, switches off, docs out of step, warn-only checks, operator
-  steps, proposed, on hold), with a proposed order; completes the 11-17
-  function-level sweep.
-- **`AUDIT_DEAD_ENDS_2026-11-17.md`** — the second dead-ends audit, at the
-  sprint boundary: the 10-29 audit all closed; what's live is behind main
-  (a push clears it); one quadratic function makes three tools slow;
-  coverage-gaps can't see 12 trigger registrations; three editor functions
-  undocumented; whether doc-currency should check file paths. Partial (the
-  function-level sweep is in the 11-22 audit).
 - **`AGENT_NOTES.md`** — the traps and conventions from the archived
   handoffs' agent notes (10-05 to 11-08) that still hold, merged by topic,
   each citing its date(s). The handoffs keep the originals; the live

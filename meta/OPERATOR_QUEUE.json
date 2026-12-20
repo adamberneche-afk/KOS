@@ -674,6 +674,18 @@
       "done": null
     },
     {
+      "id": "switches-confirm",
+      "title": "Say how three switches are set: CAS_WATCHDOG_DRY_RUN, AI_FLOWS_LIVE, M2_ENABLED",
+      "project": "Central Ledger",
+      "file": null,
+      "function": null,
+      "due": "2027-01-05",
+      "after": "push-watchdog-fix",
+      "kind": "manual",
+      "note": "From the 11-22 dead-ends audit (4.1–4.3, archived 12-20): no doc records how these are set live. Read each in the Ledger's Script Properties and tell Claude Code the value, which goes into RUNBOOK.md. Values only; no IDs.",
+      "done": null
+    },
+    {
       "id": "bounce-reasons",
       "title": "Read the Registrar's bounce reasons (weekly)",
       "project": "kos-personal",

@@ -1,10 +1,10 @@
 # Technical Design: The Division Administrator's View
 
-> **Status: planned.** Each new function, file and tool this document names as new does not exist yet; it is a proposal until its item is built, and the item's PR removes it from this note.
+> **Status (2026-12-20): deferred until 5.2 names a person** (the review below). Each function this document names as new does not exist yet. The handover kit (19.2) is the installer package and the setup guide (`cas-ccps/docs/SETUP_GUIDE.md`), since packaging resumed 12-19 (the operator, 12-20).
 
 > **Filed 2026-12-09** for [`SPRINTS_2027-02.md`](../SPRINTS_2027-02.md) (items 11.4, 14.2 and 19.2), from the VDOE pilot audit's finding that CAS has one administrator and the statute asks for administrative oversight inside the division. It builds on 6.3 (the administrator's usage view), 6.5 (the runbook) and 6.4 (the configuration audit), all in [`SPRINTS_2027-01.md`](../SPRINTS_2027-01.md). Re-verify references at pickup.
 
-> **Reviewed 2026-12-12 against the code** (four reviewers, the operator's request). Verdict: **deferred until 5.2 names a person.** It builds on 6.3 (not built), and five of the report's seven sections depend on unbuilt items. The co-administrator "running the morning check" would not receive it: the notices mail the teacher only (`86b`). Then: build the report from sections whose sources exist, and add the notice recipient. The handover kit stays documents while packaging is paused.
+> **Reviewed 2026-12-12 against the code** (four reviewers, the operator's request). Verdict: **deferred until 5.2 names a person.** It builds on 6.3 (not built), and five of the report's seven sections depend on unbuilt items. The co-administrator "running the morning check" would not receive it: the notices mail the teacher only (`86b`). Then: build the report from sections whose sources exist, and add the notice recipient. The handover kit stays documents while packaging is paused (since changed: see the status above).
 
 "Division-managed" means more than a read-only Sheet. A named person in the division should be able to see how CAS is used, how it is guarded, what changed and what is waiting, without being able to see a student, and should be able to run the morning check if the operator is out.
 

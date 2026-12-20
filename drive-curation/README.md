@@ -21,7 +21,7 @@ system's code.
 The nine `Unit_*.md` files are the operator's own **"Principles of
 Business & Marketing" / "Marketing Exploration"** course, the source CAS's
 third course, 8110 Marketing Explorations, was rebuilt from (D20,
-`meta/D20_8110_SCOPE_2026-11.md`). CAS's lessons are in
+`archive/2026-27-Q2/meta/D20_8110_SCOPE_2026-11.md`). CAS's lessons are in
 `cas-ccps/curriculum/lessons/8110/`; these files are the outlines behind
 them, kept as written. They are not the 8175/8177 courses.
 

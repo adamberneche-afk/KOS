@@ -17,7 +17,7 @@ This PRD says how to change `cas-ccps/` so it implements the research it cites, 
 
 **Audience.** Claude Code working in the KOS monorepo. The teacher-maintainer reviews each PR, and the operator runs everything live.
 
-**Order of work.** `meta/PLAN_2026-10.md` stays the plan of record: CAS live by Oct 30, one feature at a time. This PRD runs **alongside** that plan, not instead of it (Q7). Phase 0 fixes defects that would break the plan's own launch weeks, so it comes first. Phases 1 and later begin only after the first real week of Flow 2.
+**Order of work.** `archive/2026-27-Q1/meta/PLAN_2026-10.md` stays the plan of record: CAS live by Oct 30, one feature at a time. This PRD runs **alongside** that plan, not instead of it (Q7). Phase 0 fixes defects that would break the plan's own launch weeks, so it comes first. Phases 1 and later begin only after the first real week of Flow 2.
 
 **How to use it.** Work one requirement per `claude/*` branch and PR, in ID order inside each phase. Each PR cites its requirement ID, updates tests, and passes the four checks below before review.
 

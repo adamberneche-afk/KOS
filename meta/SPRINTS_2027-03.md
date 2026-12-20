@@ -40,7 +40,7 @@ re-verified at pickup, as the older designs say.
 | The notebook pipeline | Q2, Q4, Q12 | [`NOTEBOOK_PIPELINE_DESIGN.md`](./design/NOTEBOOK_PIPELINE_DESIGN.md) | [`NOTEBOOK_PIPELINE_TESTS.md`](./design/NOTEBOOK_PIPELINE_TESTS.md) |
 | Fast feedback | Q3, Q8 | [`FAST_FEEDBACK_DESIGN.md`](./design/FAST_FEEDBACK_DESIGN.md) | [`FAST_FEEDBACK_TESTS.md`](./design/FAST_FEEDBACK_TESTS.md) |
 | The state page | Q5 | [`STATE_PAGE_DESIGN.md`](./design/STATE_PAGE_DESIGN.md) | [`STATE_PAGE_TESTS.md`](./design/STATE_PAGE_TESTS.md) |
-| The course loader | Q6 (the readiness report), Q10 | [`COURSE_LOADER_DESIGN.md`](./design/COURSE_LOADER_DESIGN.md) | [`COURSE_LOADER_TESTS.md`](./design/COURSE_LOADER_TESTS.md) |
+| The course loader | Q6 (the readiness report), Q10 | [`COURSE_LOADER_DESIGN.md`](../archive/2026-27-Q2/meta/design/COURSE_LOADER_DESIGN.md) | [`COURSE_LOADER_TESTS.md`](../archive/2026-27-Q2/meta/design/COURSE_LOADER_TESTS.md) |
 
 ## The items
 

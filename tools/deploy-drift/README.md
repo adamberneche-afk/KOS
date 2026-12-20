@@ -2,7 +2,7 @@
 
 Catches the gap between "what git says this GAS project's code should be"
 and "what's actually live" — the failure behind Phase 3 of
-[`meta/PROCESS_HARDENING_SPRINT.md`](../../meta/PROCESS_HARDENING_SPRINT.md):
+[`archive/2026-27-Q1/meta/PROCESS_HARDENING_SPRINT.md`](../../archive/2026-27-Q1/meta/PROCESS_HARDENING_SPRINT.md):
 a live Apps Script project silently missing a function its own committed
 source already had, and separately, genuine uncertainty over whether a
 redeploy had actually taken effect.

@@ -1,6 +1,6 @@
 # Test and Live-Verification Plan: The Notebook Pipeline
 
-> **Status: planned.** Each new function, file and tool this document names as new does not exist yet; it is a proposal until its item is built, and the item's PR removes it from this note.
+> **Status (2026-12-20): built:** Q2 (#738), Q4 (#731) and Q12 (#831).
 
 > **Filed 2026-12-09** with [`NOTEBOOK_PIPELINE_DESIGN.md`](./NOTEBOOK_PIPELINE_DESIGN.md); scheduled in [`SPRINTS_2027-03.md`](../SPRINTS_2027-03.md) (Q2, Q4).
 

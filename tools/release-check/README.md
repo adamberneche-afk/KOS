@@ -8,7 +8,7 @@ LICENSE in every public unit. This check reports all five over the
 printed only as its length, `docs.google.com/document/d/…(44)`.
 
 The first run is the full-repo audit,
-[`meta/RELEASE_AUDIT_2026-11-08.md`](../../meta/RELEASE_AUDIT_2026-11-08.md).
+[`archive/2026-27-Q2/meta/RELEASE_AUDIT_2026-11-08.md`](../../archive/2026-27-Q2/meta/RELEASE_AUDIT_2026-11-08.md).
 **The gate is on** (the operator, 2026-11-20): CI fails on any finding in a
 failing bucket. It went on once the tree was clean: LeaderHub's lesson-plan
 doc IDs moved to its data spreadsheet, the two drive-curation workbooks

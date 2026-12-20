@@ -1,7 +1,7 @@
 # data-axioms
 
 Static checks over the CAS defaults and curriculum data (SPRINTS_2027-01
-B.1; [the design](../../meta/design/LOUD_CHECKS_DESIGN.md), B1). The data is
+B.1; [the design](../../archive/2026-27-Q2/meta/design/LOUD_CHECKS_DESIGN.md), B1). The data is
 read from the Central Ledger project's own files through the test sandbox
 (`tests/harness/gas-sandbox.js`), so the check sees what Apps Script sees.
 

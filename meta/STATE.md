@@ -7,12 +7,12 @@ is in the daily primer and the weekly review, and what the running system does i
 ## Where to start
 
 - The newest handoff: [`HANDOFF_2026-12-21.md`](./HANDOFF_2026-12-21.md). Start there; where it and a README disagree, the code wins.
-- Plans, newest first: [`PLAN_2026-11.md`](./PLAN_2026-11.md), [`PLAN_2026-10.md`](./PLAN_2026-10.md).
+- Plans, newest first: [`PLAN_COURSE_LIBRARY_2026-12.md`](./PLAN_COURSE_LIBRARY_2026-12.md), [`PLAN_2026-11.md`](./PLAN_2026-11.md).
 - Sprint plans: [`SPRINTS_2026-12.md`](./SPRINTS_2026-12.md), [`SPRINTS_2027-01.md`](./SPRINTS_2027-01.md), [`SPRINTS_2027-02.md`](./SPRINTS_2027-02.md), [`SPRINTS_2027-03.md`](./SPRINTS_2027-03.md).
 
 ## Waiting on the operator
 
-- 71 open steps (run 9, paste 9, manual 33, decide 20): 3 wait on a push, 27 on another step, 41 on nothing. Each step, with its due date, is in the handoff's queue table.
+- 72 open steps (run 9, paste 9, manual 34, decide 20): 3 wait on a push, 28 on another step, 41 on nothing. Each step, with its due date, is in the handoff's queue table.
 - The decisions waiting (the handoff's "Decisions waiting on the operator" is written from the same rows):
   - Say who the guardrails report is for (`guardrails-report-audience`)
   - Decide whether the hard data axioms stop the nightly rollout (`data-axioms-gate`)
@@ -40,8 +40,8 @@ is in the daily primer and the weekly review, and what the running system does i
 
 - 42 documents in [`PILOT_DOCUMENT_REGISTER.md`](./PILOT_DOCUMENT_REGISTER.md):
   - in the repo, 3: A2, A3, A9
-  - generated, 1: A1
-  - draft, 7: A4, A5, B1, B2, C1, C2, D2
+  - generated, 2: A1, A5
+  - draft, 6: A4, B1, B2, C1, C2, D2
   - to write, 25: A6, A7, B3, B4, B5, B6, B7, C6, D1, D3, D4, D5, D6, D7, D8, D9, E1, E2, E3, E6, E7, E8, E9, E10, E11
   - the division's, 4: C4, C5, E4, E5
   - a state not among the register's status words, 2: A8, C3
@@ -49,4 +49,4 @@ is in the daily primer and the weekly review, and what the running system does i
 ## Near their limits
 
 - Held at their size and not allowed to grow ([`size-budgets.json`](../tools/gas-lint/size-budgets.json)): 21 files, 3 string literals, 4 READMEs.
-- Within 5% of a budget (1500 lines a file, 100 a literal, 250 a README), not yet held: `meta/README.md`.
+- Within 5% of a budget (1500 lines a file, 100 a literal, 250 a README), not yet held: none.

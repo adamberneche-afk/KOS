@@ -74,12 +74,12 @@ function metaWith(names) {
   return dir;
 }
 
-test('the newest handoff is chosen, every plan newest first, every sprint plan oldest first', () => {
+test('the newest handoff is chosen, every plan (named ones too) newest first, every sprint plan oldest first', () => {
   const dir = metaWith(['HANDOFF_2026-11-22.md', 'HANDOFF_2026-12-12.md', 'HANDOFF_NOTES.md',
-    'PLAN_2026-10.md', 'PLAN_2026-11.md', 'SPRINTS_2027-01.md', 'SPRINTS_2026-12.md', 'SPRINTS_X.md', 'BACKLOG.md']);
+    'PLAN_2026-10.md', 'PLAN_2026-11.md', 'PLAN_COURSE_LIBRARY_2026-12.md', 'PLAN_notes.md', 'SPRINTS_2027-01.md', 'SPRINTS_2026-12.md', 'SPRINTS_X.md', 'BACKLOG.md']);
   const d = datedFiles(dir);
   assert.equal(d.handoff, 'meta/HANDOFF_2026-12-12.md');
-  assert.deepEqual(d.plans, ['meta/PLAN_2026-11.md', 'meta/PLAN_2026-10.md']);
+  assert.deepEqual(d.plans, ['meta/PLAN_COURSE_LIBRARY_2026-12.md', 'meta/PLAN_2026-11.md', 'meta/PLAN_2026-10.md']);
   assert.deepEqual(d.sprints, ['meta/SPRINTS_2026-12.md', 'meta/SPRINTS_2027-01.md']);
   fs.rmSync(dir, { recursive: true, force: true });
 });

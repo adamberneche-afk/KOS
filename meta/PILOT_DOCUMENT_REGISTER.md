@@ -30,7 +30,7 @@ tool writes it from the data; edit the data, not the file.
 | A2 | **The FERPA data map** | What student data is stored where, for what, and for how long | In repo | The operator | Each build | `cas-ccps/docs/FERPA_DATA_MAP.md` |
 | A3 | **The student data access policy** | Role-based access, in code and in writing | In repo | The operator | | `cas-ccps/docs/STUDENT_DATA_ACCESS_POLICY.md` |
 | A4 | **The processor register** | Who receives CAS data, what, under which terms | Draft in the repo; the terms column waits on the district | The operator, with district IT | 9.2 | `cas-ccps/docs/compliance/PROCESSOR_REGISTER.md` |
-| A5 | **The guardrails card** | What the AI is stopped from doing and who can change it | Draft, generated (`tools/cas-ccps/build-guardrails-card.js`); not reviewed; not yet linked from the dashboards | The operator | 10.2 | `cas-ccps/docs/compliance/GUARDRAILS_CARD.md`, then linked from the dashboards |
+| A5 | **The guardrails card** | What the AI is stopped from doing and who can change it | Generated (`tools/cas-ccps/build-guardrails-card.js`); read by the operator 12-19, who kept it a technical page: an admin view was built instead (#801, #802), and a shareable report comes later (queue row `guardrails-report-audience`) | The operator | 10.2 | `cas-ccps/docs/compliance/GUARDRAILS_CARD.md` |
 | A6 | **The audit trail description** | What is logged (settings, access, AI responses, family contacts), where, for how long, who can read it | To write | The operator | 10.1, 12.3 | `cas-ccps/docs/` |
 | A7 | **The administrator guide** | What a division's administrator sees and can change | To write | The operator | 14.2 | The handover kit |
 | A8 | **The second operator's runbook** | Oversight that does not depend on one person | Written: `meta/RUNBOOK.md`, with its generated trigger table and "A two-week absence"; the tabletop run is left (6.5) | The operator | 6.5 | `meta/` |
@@ -46,7 +46,7 @@ tool writes it from the data; edit the data, not the file.
 | B4 | **The family-facing one-page summary** | What CAS is, what it stores, who sees it, whom to ask | To write | The operator | 9.6 | The division's channel |
 | B5 | **The fairness report** | Consistency across dialect, second-language writing and length, with the teacher's sample counts | To write | Tool and the teacher | 15.3 | `meta/` |
 | B6 | **The teacher sampling checklist** | A human reviews the AI's feedback on a schedule | To write | The operator | 10.5 | `cas-ccps/docs/` |
-| B7 | **The incident procedure and log description** | What happens when something goes wrong, and the safety hold's path | To write; builds on 6.1 and 7.3 | The operator | 7.3, 10.2 | `cas-ccps/docs/` |
+| B7 | **The incident procedure and log description** | What happens when something goes wrong, and the safety hold's path | To write; builds on 6.1 (now talk sign-ups, `91`) and 7.3 | The operator | 7.3, 10.2 | `cas-ccps/docs/` |
 
 ## C. Privacy and records
 

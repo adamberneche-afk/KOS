@@ -1,6 +1,6 @@
 # Test and Live-Verification Plan: Talk to My Teacher About Feedback
 
-> **Status: CI built 2026-12-12** with item 6.1 ([`REVIEW_REQUESTS_DESIGN.md`](./REVIEW_REQUESTS_DESIGN.md), [`SPRINTS_2027-01.md`](../SPRINTS_2027-01.md)); the live run waits on the push. Made-up students, names and text only.
+> **Status: CI built 2026-12-12** with item 6.1 ([`REVIEW_REQUESTS_DESIGN.md`](./REVIEW_REQUESTS_DESIGN.md), [`SPRINTS_2027-01.md`](../SPRINTS_2027-01.md)); pushed 12-12 and checked live 12-19 (queue row `talk-request-check`). Made-up students, names and text only.
 
 ## How proof is split
 

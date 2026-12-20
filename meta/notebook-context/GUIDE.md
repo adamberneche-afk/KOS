@@ -142,7 +142,7 @@ backed by data in the repo.
   rebuild on 11-15), recorded in `meta/FLOW2_VERSIONS_2026-11.md`. The
   handoff's queue says what is left for the operator
   (`meta/HANDOFF_<date>.md`). October's plan, CAS live by 2026-10-30
-  one feature at a time (`meta/PLAN_2026-10.md`), was met. November's plan
+  one feature at a time (`archive/2026-27-Q1/meta/PLAN_2026-10.md`), was met. November's plan
   (`meta/PLAN_2026-11.md`) is to measure Flow 2 and the warm-ups, build
   work files in Forms, Slides and Sheets, and start packaging CAS so a
   second teacher can run their own install.
@@ -171,7 +171,7 @@ backed by data in the repo.
 | `meta/PRD_CAS_RESEARCH_PIVOT.md` (Oct 10) | The plan to make CAS implement the research it cites. Phase 0 is done; later phases wait on the first real weeks of use |
 | `archive/2026-27-Q1/meta/PRODUCT_EXPERIENCE_GAP_AUDIT.md`, `archive/2026-27-Q1/meta/UX_AUDIT_2026-10-22.md` | Where the experience falls short of the promise, by stakeholder. The UX audit's Status section says what was fixed (nearly all of it, by 2026-10-23) |
 | `meta/PLAN_2026-11.md`, `meta/HANDOFF_<date>.md` | Current: the order of work and where each system stands |
-| `meta/PLAN_2026-10.md` | October's plan: its order of work is replaced; its design (which AI does what) and decision record still hold |
+| `archive/2026-27-Q1/meta/PLAN_2026-10.md` | October's plan: its order of work is replaced; its design (which AI does what) and decision record still hold |
 | The sprint plans (`SPRINTS_<month>.md` in `meta/`), oldest first | What is scheduled sprint by sprint, December to March: planned work, not built work, unless a row says it was built |
 | `meta/BACKLOG.md`, the design threads, the course builder and lesson authoring plans | Direction: ideas and plans, not built work, unless they say so |
 

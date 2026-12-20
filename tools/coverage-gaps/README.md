@@ -2,7 +2,7 @@
 
 Finds a scheduled/triggered GAS function that no test in this repo ever
 actually *calls* — process-hardening sprint Phase 0a (see
-`meta/PROCESS_HARDENING_SPRINT.md`). Not a `gas-lint` check: every one of
+`archive/2026-27-Q1/meta/PROCESS_HARDENING_SPRINT.md`). Not a `gas-lint` check: every one of
 `gas-lint`'s fifteen checks is pure static source analysis, deliberately
 never executing anything. This one has to actually run the real test suite
 under Node's built-in V8 coverage instrumentation to answer "was this
@@ -100,7 +100,7 @@ run. Introducing this tool immediately found 18 pre-existing scheduled
 handlers with zero coverage; none of that day's 18 was fixed as part of
 building the tool itself (that would have meant writing 18 new test cases
 sight-unseen, a much bigger undertaking than "add a lint check," and is
-tracked as its own follow-up in `meta/PROCESS_HARDENING_SPRINT.md` instead).
+tracked as its own follow-up in `archive/2026-27-Q1/meta/PROCESS_HARDENING_SPRINT.md` instead).
 Each entry:
 
 ```json
