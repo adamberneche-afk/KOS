@@ -146,10 +146,11 @@ tab, where they can adapt it.
      blank and the next step for the first blank; then each competency no
      lesson lists. It writes only its own tab. Not yet: the map as a file
      for the designer.
-   - **Start from what you have.** The designer takes a teacher's existing
-     lesson (a doc, slide text, a Canvas description), fills the block from
-     it, and leaves blank what the material doesn't support, with the
-     question to ask.
+   - **Start from what you have.** **Built (this PR):** the designer's
+     second way to start: it takes a teacher's existing lesson (a doc, slide
+     text, a Canvas description), fills the block from it, and leaves each
+     part the material doesn't support as `Label: ? question`; pasted, that
+     field stays blank and its question shows beside the form (65d).
    - **Start from a Canvas course export.** One new-lesson draft per
      assignment of the teacher's `.imscc`, its competencies left for the
      designer (the CTE export's unzip and parsing, #809).

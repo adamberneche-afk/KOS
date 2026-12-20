@@ -105,3 +105,36 @@ test('the lesson editor offers the paste: the page script carries it, and the ed
   assert.match(client, /\.readDesignerLesson\(text, course\)/);
   assert.match(client, /\.getDesignerCompetencies\(course\)/);
 });
+
+test('a block from what the teacher has: a part left as a question pastes blank, its question beside the form', () => {
+  const x = load();
+  const partial = ['=== CAS LESSON ===', 'Course: 8175', 'Title: Mall Walk', 'Objective: ? What should students be able to do after it?',
+    'Activity: Walk the mall map in pairs.', 'Warm-up anchor: ?', 'Vocabulary: ? Which terms should students use?',
+    'Primary competency: ? Which task is this lesson for?', 'Secondary competencies: ?', 'Tertiary competencies: none',
+    'Student task:', 'Visit three stores and note each layout.', '=== END CAS LESSON ==='].join('\n');
+  const r = x.designerLessonParse_(partial);
+  assert.equal(JSON.stringify(r.problems), '[]', 'every line is there, so nothing is "missing"');
+  assert.equal(r.fields.objective, '');
+  assert.equal(r.fields.vocabulary, '');
+  assert.equal(r.fields.primary, '');
+  assert.equal(JSON.stringify(r.fields.competencyIds), '[]');
+  assert.equal(r.fields.promptText, 'Visit three stores and note each layout.');
+  const res = JSON.parse(JSON.stringify(x.readDesignerLesson(partial, '8175')));
+  assert.equal(res.success, true);
+  assert.deepEqual(res.notes, [
+    'Left blank for you: Objective (What should students be able to do after it?).',
+    'Left blank for you: Warm-up anchor.',
+    'Left blank for you: Vocabulary (Which terms should students use?).',
+    'Left blank for you: Primary competency (Which task is this lesson for?).',
+    'Left blank for you: Secondary competencies.',
+  ]);
+  // Only a title and questions: still a start the teacher can save.
+  const thin = x.readDesignerLesson('=== CAS LESSON ===\nTitle: Pop-up Shops\nStudent task: ? What do students make?\n=== END CAS LESSON ===', '8175');
+  assert.equal(thin.success, true);
+});
+
+test('the kit explains both ways to start, and its question mark is the one CAS reads', () => {
+  const text = fs.readFileSync(kit.TARGETS.claude, 'utf8');
+  assert.match(text, /## Work from what the teacher has/);
+  assert.ok(text.includes('Vocabulary: ' + kit.slots().ASK_MARK + ' Which terms'), 'the example uses the mark');
+});

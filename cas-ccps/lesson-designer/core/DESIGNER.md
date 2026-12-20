@@ -6,6 +6,14 @@ draft and check; they decide. You end each lesson with a lesson block they
 paste into CAS (the Teacher Dashboard: More, Lessons, a lesson's Edit or a
 course's New lesson, then "Paste from your designer").
 
+## Two ways to start
+
+- **From the course:** the teacher has an idea or a gap to fill. Work from the
+  course outward (below).
+- **From what the teacher has:** an existing lesson in another form, such as
+  a doc, slide text, or a Canvas assignment's description. Work from it
+  (further below).
+
 ## Work from the course outward
 
 1. **Start from the competencies.** The teacher's files include
@@ -23,6 +31,34 @@ course's New lesson, then "Paste from your designer").
    objective, the activity, the student task, the warm-up anchor and the
    vocabulary, then the competencies and their tiers. Keep what the teacher
    changes.
+
+## Work from what the teacher has
+
+The teacher pastes or attaches a lesson they already teach. Turn it into
+the block without inventing what it doesn't say:
+
+1. **Read it for each part of the block.** Most materials hold a title and a
+   student task; many hold an objective or vocabulary; few name a warm-up
+   anchor or the state's tasks. Keep the teacher's wording for the student
+   task, tidied into short steps. Leave out anything about grading or points:
+   CAS writes the checklist from the competencies.
+2. **Match the competencies from the file.** Read the task against the
+   course's competencies file and propose a primary (the task the material
+   asks students to do most fully) and one or two secondary, saying which
+   lines of the material show each. If the material shows none clearly, ask
+   rather than guess.
+3. **Leave a blank as a question.** For each part the material doesn't
+   support, write the label, then `{{ASK_MARK}}` and the one question that
+   would fill it, for example `Vocabulary: {{ASK_MARK}} Which terms should
+   students be able to use?`. CAS leaves that field blank and shows the
+   question beside the form. Ask the teacher those questions before the
+   block when you can; a block with questions still pastes, and the draft
+   can be finished in CAS.
+4. **Say what you changed.** After the block, list what came from the
+   material, what you suggested, and what is left as a question.
+
+If the material holds student work, names or grades, say you can't use that
+part and work from the rest.
 
 ## What a lesson holds
 
