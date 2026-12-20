@@ -792,18 +792,23 @@ test('notebooks: --only and --head-only push without writing them, and say so; n
   assert.doesNotMatch(r.out, /Notebooks/);
 });
 
-test('--notebooks with no notebooks.txt starts one naming all three, then writes them; an existing one is left as it is', () => {
+test('--notebooks with no notebooks.txt starts one naming every notebook its publisher knows, then writes them; an existing one is left as it is', () => {
   const w = notebookWorld(false);
   const file = path.join(w.registry, 'notebooks.txt');
   const r = w.run(['--notebooks'], w.nbEnv());
   assert.equal(r.status, 0, r.out);
-  assert.match(r.out, /Notebooks: started .*notebooks\.txt with guides, context and code/);
+  assert.match(r.out, /Notebooks: started .*notebooks\.txt with guides, context, code; every full push/, 'a publisher without its list: the first three');
   assert.deepEqual(require('../../tools/notebook-publish/publish.js').readSelection(w.registry), ['guides', 'context', 'code']);
   assert.equal(w.nbRuns().length, 1, 'and writes them');
   fs.writeFileSync(file, 'guides\n');
   const again = w.run(['--notebooks'], w.nbEnv());
   assert.doesNotMatch(again.out, /Notebooks: started/);
   assert.equal(fs.readFileSync(file, 'utf8'), 'guides\n');
+  const listed = notebookWorld(false);
+  fs.appendFileSync(path.join(listed.repo, 'tools', 'notebook-publish', 'publish.js'),
+    "module.exports.NOTEBOOKS = { guides: {}, context: {}, code: {}, 'course-8175': {} };\n");
+  assert.match(listed.run(['--notebooks'], listed.nbEnv()).out, /started .* with guides, context, code, course-8175;/);
+  assert.match(fs.readFileSync(path.join(listed.registry, 'notebooks.txt'), 'utf8'), /\ncode\ncourse-8175\n$/);
   const pushOnly = notebookWorld(false);
   pushOnly.run([], pushOnly.nbEnv());
   assert.equal(fs.existsSync(path.join(pushOnly.registry, 'notebooks.txt')), false, 'a push never makes the file');

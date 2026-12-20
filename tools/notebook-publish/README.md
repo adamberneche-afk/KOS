@@ -13,13 +13,28 @@ run.js (a full push succeeds)  ->  publish.js  ->  one Google Doc per source  ->
 | The user guides (shared with teachers) | `guides` | the four Markdown copies in `cas-ccps/docs/notebooklm-sources/` |
 | KOS Context | `context` | `tools/notebook-context/build.js` (six) |
 | KOS Codebase | `code` | `tools/notebook-codebase/build.js` (28, each under a Doc's size) |
+| A course, for its teacher (one per course: 8110, 8175, 8177) | `course-<code>` | `cas-ccps/curriculum/lessons/<code>/`: `COURSE_<code>_LESSONS` (the lesson plans), `_PROMPTS` (what each assignment shows the student), `_PLAN` (pacing guide, competency tracker, the course's unit rubrics) |
+
+A new course folder in `cas-ccps/curriculum/lessons/` is a new `course-<code>`
+notebook; add its line to `notebooks.txt`.
+
+**Who each course notebook is for.**
+- **The teacher:** the whole course, every lesson ahead of where the class is.
+- **Students: never these Docs.** A students' notebook goes only as deep as what
+  has been taught; its source is the Ledger's "Covered So Far — <course>" doc
+  (`76_CoveredSoFar.js`), which the nightly rollout rewrites in place. Add that
+  Doc to the students' notebook once; it follows the lessons by itself.
+- **Other teachers:** share the teacher notebook only once it is confirmed that a
+  teacher has the rights to the lessons they share; until then the lessons stay
+  with you.
 
 ## Setting it up (once)
 
 1. **Turn them on and write them:** `node run.js --latest --notebooks`
    (`kos notebooks` from the installer), which pushes nothing. With no
-   `notebooks.txt` in the registry folder yet, it starts one naming all three
-   (`guides`, `context`, `code`, one a line; delete a line to drop one), then
+   `notebooks.txt` in the registry folder yet, it starts one naming every
+   notebook (`guides`, `context`, `code` and a `course-<code>` for each course,
+   one a line; delete a line to drop one), then
    writes them. Each notebook gets a folder in My Drive, `KOS user guides
    (notebook sources)` and so on, and a Doc per source. A push never makes
    the file, so a teacher's install writes no notebooks unless someone runs

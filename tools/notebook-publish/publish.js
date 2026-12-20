@@ -8,7 +8,7 @@
 //   node tools/notebook-publish/publish.js --registry <dir> [--repo-root <dir>]
 //
 // Which notebooks: <registry>/notebooks.txt, one key a line (guides, context,
-// code; # comments). No file, nothing written. The sign-in is clasp's own
+// code, course-<code> for each course; # comments). No file, nothing written. The sign-in is clasp's own
 // (~/.clasprc.json, or clasp_config_auth): its drive.file scope lets it make
 // Docs and rewrite the ones it made, and nothing else in Drive. The Docs hold
 // the repo's code and documents, which hold no student data.
@@ -49,6 +49,65 @@ const NOTEBOOKS = {
   context: { title: 'KOS context', mime: 'text/markdown', sources: (root) => built(root, 'notebook-context') },
   code: { title: 'KOS codebase', mime: 'text/plain', sources: (root) => built(root, 'notebook-codebase') },
 };
+
+// One notebook per course in cas-ccps/curriculum/lessons/<code>/: the
+// teacher's copy of the whole course (every lesson plan, ahead of what has
+// been taught), so never a students' source; theirs is the Ledger's
+// "Covered So Far" doc (76). Keys are course-<code>.
+const COURSE_DIR = path.join('cas-ccps', 'curriculum', 'lessons');
+const PART_CHARS = 900000;
+
+function courseCodes(root) {
+  const dir = path.join(root, COURSE_DIR);
+  return fs.existsSync(dir) ? fs.readdirSync(dir).filter((d) => /^\d{4}$/.test(d) && fs.statSync(path.join(dir, d)).isDirectory()).sort() : [];
+}
+
+const naturally = (a, b) => a.localeCompare(b, 'en', { numeric: true });
+
+/** A course's sources: its lesson plans, its prompts (the student side), and its plan (pacing, competencies, unit rubrics). */
+function courseSources(root, code) {
+  const dir = path.join(root, COURSE_DIR, code);
+  const rel = (f) => path.relative(root, f).split(path.sep).join('/');
+  const md = (d) => (fs.existsSync(d) ? fs.readdirSync(d).filter((f) => f.endsWith('.md')).sort(naturally).map((f) => path.join(d, f)) : []);
+  const planNames = ['PACING_GUIDE.md', 'COMPETENCY_TRACKER.md'];
+  const rubrics = path.join(root, 'cas-ccps', 'curriculum', 'unit-rubrics');
+  const groups = [
+    ['LESSONS', 'lesson plans', md(dir).filter((f) => !planNames.includes(path.basename(f)))],
+    ['PROMPTS', 'student prompts (what each assignment shows the student)', md(path.join(dir, 'prompts'))],
+    ['PLAN', 'pacing guide, competency tracker and unit rubrics',
+      [...planNames.map((n) => path.join(dir, n)).filter((f) => fs.existsSync(f)),
+        ...md(rubrics).filter((f) => path.basename(f).endsWith('_' + code + '.md'))]],
+  ];
+  const out = {};
+  for (const [kind, what, files] of groups) {
+    if (!files.length) continue;
+    const name = `COURSE_${code}_${kind}`;
+    const sections = files.map((f) => `# File: ${rel(f)}\n\n${fs.readFileSync(f, 'utf8').trim()}\n`);
+    Object.assign(out, pack(name, (n) => `# ${n}: course ${code}, ${what}\n\nNotebook source: ${n}.\n\n` +
+      `The teacher's copy, from the KOS repo, of ${files.length} file(s), each headed "File:" and its path. ` +
+      `It holds the whole course, ahead of what has been taught: not a source for a students' notebook.\n\n`, sections));
+  }
+  return out;
+}
+
+/** Sections packed whole into one source, or parts _P01, _P02… of at most PART_CHARS. */
+function pack(name, header, sections) {
+  const whole = header(name) + sections.join('\n');
+  if (whole.length <= PART_CHARS) return { [name]: whole };
+  const out = {};
+  let n = 0, cur = [];
+  const flush = () => { if (!cur.length) return; const pn = `${name}_P${String(++n).padStart(2, '0')}`; out[pn] = header(pn) + cur.join('\n'); cur = []; };
+  for (const sec of sections) {
+    if (cur.length && header(name).length + 8 + [...cur, sec].join('\n').length > PART_CHARS) flush();
+    cur.push(sec);
+  }
+  flush();
+  return out;
+}
+
+courseCodes(path.resolve(__dirname, '..', '..')).forEach((code) => {
+  NOTEBOOKS['course-' + code] = { title: `KOS course ${code} (teacher)`, mime: 'text/markdown', sources: (root) => courseSources(root, code) };
+});
 
 function built(root, tool) {
   const { outputs } = require(path.resolve(root, 'tools', tool, 'build.js')).build();
@@ -274,7 +333,7 @@ function parseArgs(argv) {
   return { registry: path.resolve(o.registry), repoRoot: path.resolve(o.repoRoot) };
 }
 
-module.exports = { NOTEBOOKS, SELECTION_FILE, LAST_FILE, DOC_CAP, readSelection, hashOf, stampLine, planNotebook,
+module.exports = { NOTEBOOKS, courseCodes, courseSources, pack, PART_CHARS, SELECTION_FILE, LAST_FILE, DOC_CAP, readSelection, hashOf, stampLine, planNotebook,
   claspCredentials, driveClient, readsBack, publishNotebook, publish, lastLine, parseArgs };
 
 if (require.main === module) {
