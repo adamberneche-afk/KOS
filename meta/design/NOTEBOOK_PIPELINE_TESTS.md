@@ -33,7 +33,7 @@
 - A fixture with more than 45 sources fails.
 - The `--out` and `--check` options still work (the existing test).
 
-**Live.** Build to the synced folder, run `publishAll()`, and paste the log. Confirm all parts are `written`, none `too-large`. Add the new Docs to the code notebook once. Change one file near a part's edge, rebuild, publish, and confirm two parts rewrote and no new Doc appeared. Ask the notebook a question whose answer is in a late part, and confirm it answers from it.
+**Live.** `run.js --notebooks` with `code` in `notebooks.txt`, and paste its Notebooks lines. Confirm every part is written, none too large. Add the new Docs to the code notebook once. Change one file near a part's edge, rebuild, publish, and confirm two parts rewrote and no new Doc appeared. Ask the notebook a question whose answer is in a late part, and confirm it answers from it.
 
 ## Q4
 
@@ -48,14 +48,14 @@
 
 ## Q12
 
-**Gate.** The spike's five checks, pasted back and recorded in the operator queue (`publish-context-notebook` done). Without check 2 (NotebookLM shows an overwritten Doc's text unaided), Q12 is not built.
+**Gate, as changed 12-20.** The spike's checks gated Q12 as planned (an Apps Script publisher on a trigger). The operator asked on 12-20 for the push itself to write the Docs, so the build went ahead and check 2 (NotebookLM shows an overwritten Doc's text unaided) became the first live check after it, queue row `notebooks-refresh-check`.
 
 **CI.**
 
-- Q12a, in `tests/tools/clasp-run.test.js` with a fake clasp and fake builders: a pushing run with `notebook-out.txt` calls both builders with `--out <that folder>` in the unpacked copy; no file, neither is called and one line says so; `--rollback-to`, `--verify` and `--instructions` call neither; a builder that exits 1 is reported and the run's exit code is unchanged.
-- Q12b, in `tests/tools/notebook-docs.test.js`: `installDailyPublish()` twice leaves one trigger for `publishAll`; `removeDailyPublish()` leaves none; a run's record reaches `status()`; a run with every source unchanged writes no Doc.
+- In `tests/tools/notebook-publish.test.js`, against an in-memory Drive behind `fetch`: a first run makes one folder and a Doc per source and lists them to add; a rerun skips every unchanged source; a changed source is rewritten in its same Doc; a removed source keeps its Doc and is named; a write that doesn't read back keeps no hash, fails the run and is written by the next run with no second Doc; no `notebooks.txt` calls nothing; the access token is never printed; every real source names itself and fits a Doc.
+- In `tests/tools/clasp-run.test.js` with a fake clasp and a stand-in publisher in the checkout: a full push with `notebooks.txt` runs it after the push; `--only` and `--head-only` don't, and say so; no file, nothing and no line; its failure leaves the push's exit code alone; `--notebooks` pushes nothing and refuses pushing flags; `--verify` prints its last run.
 
-**Live.** Q12a: the next push writes the sources (their modified times change in the synced folder). Q12b: the morning after installing, `status()` shows the scheduled run, and a Doc whose source changed in that push shows the new text in NotebookLM.
+**Live.** `notebooks-first-write`: the first run's Notebooks lines and the Docs added once. `notebooks-refresh-check`: after a push that changes a guide, the notebook answers from the new text with nothing synced by hand.
 
 ## What to paste back
 

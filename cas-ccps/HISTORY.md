@@ -4689,3 +4689,17 @@ cycle counts them per day beside the job's run time, and the timing block
 in `showSetupStatus()` and `reportEvaluationHealth()` shows them. The cut
 is chosen from the first school day's numbers after the push, with the
 watchdog's, which #799 changed.
+
+**2026-12-20: The notebooks are written by the push (Q12; tools/notebook-publish).**
+The notebooks went stale because refreshing them was a step by hand: build,
+wait for Drive for desktop, run the Apps Script publisher (or re-upload the
+guide copies, a queue row after every guide change). The plan was a daily
+trigger on that publisher, gated on a first manual run that never happened.
+The installer's work showed a shorter path: clasp's own sign-in carries
+Drive's `drive.file` scope, so the machine that pushes can write the Docs
+itself. After a full push, `run.js` writes the notebooks named in the
+registry's `notebooks.txt` (the user guides, context, code) into standing
+Google Docs, one per source, found by their own appProperties, skipped when
+unchanged, read back before they count, and never deleted. The Apps Script
+publisher (`tools/notebook-docs/`) is retired; the refresh check it was to
+make first is now the first check after this one (`notebooks-refresh-check`).

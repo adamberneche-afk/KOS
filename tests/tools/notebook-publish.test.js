@@ -1,0 +1,209 @@
+'use strict';
+// tools/notebook-publish/publish.js writes the notebooks' sources into
+// standing Google Docs after a push. Pins: notebooks.txt chooses them; a
+// Doc is found by its own appProperties, so a rerun never makes a second;
+// an unchanged source is skipped; a write that doesn't read back keeps no
+// hash, so the next run retries it; a source with no Doc yet is listed to
+// add to the notebook once; nothing is deleted; the access token is never
+// printed. Drive is an in-memory stand-in behind fetch.
+
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+const nb = require('../../tools/notebook-publish/publish.js');
+
+const ROOT = path.join(__dirname, '..', '..');
+const tmp = (p) => fs.mkdtempSync(path.join(os.tmpdir(), p));
+
+/** A fake Drive behind fetch: folders and Docs with appProperties, multipart uploads, a text export. */
+function fakeDrive() {
+  const files = {};
+  let n = 0;
+  const calls = [];
+  const res = (body, status = 200) => ({ ok: status < 300, status,
+    json: async () => body, text: async () => (typeof body === 'string' ? body : JSON.stringify(body)) });
+  const parts = (init) => {
+    const b = /boundary=(\S+)/.exec(init.headers['Content-Type'])[1];
+    const [meta, media] = init.body.split('--' + b).slice(1, 3).map((p) => p.split('\r\n\r\n').slice(1).join('\r\n\r\n').replace(/\r\n$/, ''));
+    return { meta: JSON.parse(meta), text: media };
+  };
+  const drive = {
+    files, calls, corruptNext: false,
+    async fetch(url, init = {}) {
+      const method = init.method || 'GET';
+      calls.push({ method, url, auth: (init.headers || {}).Authorization || '' });
+      if (url.startsWith('https://oauth2.googleapis.com/token')) return res({ access_token: 'TOKEN-SECRET-123' });
+      assert.equal(init.headers.Authorization, 'Bearer TOKEN-SECRET-123');
+      const u = new URL(url);
+      const id = (/\/files\/([^/?]+)/.exec(u.pathname) || [])[1];
+      if (method === 'GET' && !id) {
+        const q = u.searchParams.get('q');
+        const prop = /key='(\w+)' and value='([^']*)'/.exec(q);
+        const parent = /^'([^']+)' in parents/.exec(q);
+        const list = Object.values(files).filter((f) => !f.trashed && (f.appProperties || {})[prop[1]] === prop[2] &&
+          (!parent || f.parents.includes(parent[1])) && (!/mimeType=/.test(q) || f.mimeType === 'application/vnd.google-apps.folder'));
+        return res({ files: list.map((f) => ({ id: f.id, name: f.name, appProperties: f.appProperties, webViewLink: 'https://docs.example/' + f.id })) });
+      }
+      if (method === 'GET' && u.pathname.endsWith('/export')) {
+        const text = files[id].text;
+        if (drive.corruptNext) { drive.corruptNext = false; return res(text.slice(0, 20)); }
+        return res(text.replace(/^#+ /gm, '')); // an import keeps the text, not the Markdown
+      }
+      if (method === 'POST' && u.pathname.startsWith('/upload/')) {
+        const { meta, text } = parts(init);
+        const f = { id: 'D' + (++n), ...meta, text };
+        files[f.id] = f;
+        return res({ id: f.id, webViewLink: 'https://docs.example/' + f.id });
+      }
+      if (method === 'POST') {
+        const f = { id: 'F' + (++n), parents: [], ...JSON.parse(init.body) };
+        files[f.id] = f;
+        return res({ id: f.id });
+      }
+      if (method === 'PATCH' && u.pathname.startsWith('/upload/')) {
+        const { meta, text } = parts(init);
+        Object.assign(files[id].appProperties, meta.appProperties);
+        files[id].text = text;
+        return res({ id });
+      }
+      if (method === 'PATCH') {
+        Object.assign(files[id].appProperties, JSON.parse(init.body).appProperties);
+        return res({ id });
+      }
+      return res({ error: 'unexpected' }, 400);
+    },
+    docs: () => Object.values(files).filter((f) => f.mimeType === 'application/vnd.google-apps.document'),
+  };
+  return drive;
+}
+
+/** A registry with clasp's sign-in and notebooks.txt; a checkout with two guide sources. */
+function world(selection = 'guides\n') {
+  const registry = tmp('nb-reg-');
+  const repo = tmp('nb-repo-');
+  const home = tmp('nb-home-');
+  if (selection !== null) fs.writeFileSync(path.join(registry, 'notebooks.txt'), selection);
+  fs.writeFileSync(path.join(home, '.clasprc.json'), JSON.stringify({ tokens: { default: {
+    client_id: 'cid', client_secret: 'cs', refresh_token: 'rt', type: 'authorized_user' } } }));
+  const dir = path.join(repo, 'cas-ccps', 'docs', 'notebooklm-sources');
+  fs.mkdirSync(dir, { recursive: true });
+  const put = (name, body) => fs.writeFileSync(path.join(dir, name + '.md'), `# ${name}\n\nNotebook source: ${name}.\n\n${body}\n`);
+  put('GUIDE_A', 'First guide.');
+  put('GUIDE_B', 'Second guide.');
+  fs.writeFileSync(path.join(dir, 'README.md'), 'not a source');
+  fs.writeFileSync(path.join(repo, '.kos-build-commit'), 'abcdef1234567890abcdef1234567890abcdef12\n');
+  const drive = fakeDrive();
+  const lines = [];
+  const go = (now = new Date('2026-12-21T12:00:00Z')) => nb.publish({ registry, repoRoot: repo,
+    env: { clasp_config_auth: home }, fetchFn: drive.fetch, now, log: (l) => lines.push(l) });
+  return { registry, repo, drive, lines, go, put };
+}
+
+test('readSelection: no file is null; comments and repeats are ignored; an unknown notebook is refused', () => {
+  const dir = tmp('nb-sel-');
+  assert.equal(nb.readSelection(dir), null);
+  fs.writeFileSync(path.join(dir, 'notebooks.txt'), '\uFEFF# which\nguides\ncode  # the repo\nguides\n\n');
+  assert.deepEqual(nb.readSelection(dir), ['guides', 'code']);
+  fs.writeFileSync(path.join(dir, 'notebooks.txt'), 'guides\nrecipes\n');
+  assert.throws(() => nb.readSelection(dir), /not a notebook: recipes/);
+});
+
+test('planNotebook: new, changed and unchanged sources; too large; a Doc with no source; two Docs for one source', () => {
+  const sources = { A: 'a', B: 'b2', C: 'c', BIG: 'x'.repeat(nb.DOC_CAP + 1) };
+  const docs = [{ id: '1', source: 'B', hash: nb.hashOf('b1') }, { id: '2', source: 'C', hash: nb.hashOf('c') },
+    { id: '3', source: 'OLD', hash: 'h' }];
+  const p = nb.planNotebook(sources, docs);
+  assert.deepEqual(p.create.map((c) => c.name), ['A']);
+  assert.deepEqual(p.update.map((u) => [u.name, u.id]), [['B', '1']]);
+  assert.deepEqual(p.skip, ['C']);
+  assert.deepEqual(p.tooLarge, ['BIG']);
+  assert.deepEqual(p.gone, ['OLD']);
+  assert.throws(() => nb.planNotebook({ A: 'a' }, [{ id: '1', source: 'A' }, { id: '2', source: 'A' }]), /two Docs for A/);
+});
+
+test('the first run makes the folder and a Doc per source, lists them to add, and records the run', async () => {
+  const w = world();
+  assert.equal(await w.go(), 0, w.lines.join('\n'));
+  const docs = w.drive.docs();
+  assert.deepEqual(docs.map((d) => d.name).sort(), ['GUIDE_A', 'GUIDE_B']);
+  const folder = Object.values(w.drive.files).find((f) => f.mimeType === 'application/vnd.google-apps.folder');
+  assert.equal(folder.name, 'KOS user guides (notebook sources)');
+  docs.forEach((d) => {
+    assert.deepEqual(d.parents, [folder.id]);
+    assert.equal(d.appProperties.kosHash, nb.hashOf(fs.readFileSync(path.join(w.repo, 'cas-ccps', 'docs', 'notebooklm-sources', d.name + '.md'), 'utf8')));
+    assert.match(d.text, /Written to this Doc on 2026-12-21 12:00 UTC, from the KOS code at commit abcdef1\.\n$/);
+  });
+  const out = w.lines.join('\n');
+  assert.match(out, /guides\s+2 written, 0 unchanged/);
+  assert.match(out, /New Docs: add each to the "KOS user guides" notebook once/);
+  assert.match(out, /GUIDE_A\s+https:\/\/docs\.example\//);
+  assert.doesNotMatch(out, /TOKEN-SECRET/, 'the access token is never printed');
+  const last = JSON.parse(fs.readFileSync(path.join(w.registry, 'notebooks-last.json'), 'utf8'));
+  assert.equal(last.commit, 'abcdef1234567890abcdef1234567890abcdef12');
+  assert.deepEqual(last.notebooks.guides, { written: 2, skipped: 0, added: ['GUIDE_A', 'GUIDE_B'], failed: 0, tooLarge: [], gone: [] });
+});
+
+test('a rerun skips unchanged sources and rewrites a changed one in its same Doc; a removed source keeps its Doc', async () => {
+  const w = world();
+  await w.go();
+  const before = w.drive.docs().map((d) => d.id).sort();
+  w.lines.length = 0;
+  assert.equal(await w.go(new Date('2026-12-22T12:00:00Z')), 0);
+  assert.match(w.lines.join('\n'), /guides\s+0 written, 2 unchanged/);
+
+  w.put('GUIDE_B', 'Second guide, revised.');
+  fs.unlinkSync(path.join(w.repo, 'cas-ccps', 'docs', 'notebooklm-sources', 'GUIDE_A.md'));
+  w.lines.length = 0;
+  assert.equal(await w.go(new Date('2026-12-23T12:00:00Z')), 0);
+  const out = w.lines.join('\n');
+  assert.match(out, /guides\s+1 written, 0 unchanged/);
+  assert.match(out, /no longer built: GUIDE_A \(its Doc is left as it was; remove it from the notebook\)/);
+  assert.doesNotMatch(out, /New Docs/);
+  assert.deepEqual(w.drive.docs().map((d) => d.id).sort(), before, 'same Docs, none new, none deleted');
+  const b = w.drive.docs().find((d) => d.name === 'GUIDE_B');
+  assert.match(b.text, /Second guide, revised\./);
+  assert.match(b.text, /on 2026-12-23 12:00 UTC/);
+});
+
+test('a write that does not read back keeps no hash and fails the run; the next run writes it again', async () => {
+  const w = world();
+  w.drive.corruptNext = true;
+  assert.equal(await w.go(), 1);
+  assert.match(w.lines.join('\n'), /1 FAILED[\s\S]*failed: GUIDE_A: the Doc did not read back as written \(the next run tries again\)/);
+  assert.equal(w.drive.docs().find((d) => d.name === 'GUIDE_A').appProperties.kosHash, '');
+  w.lines.length = 0;
+  assert.equal(await w.go(), 0);
+  assert.match(w.lines.join('\n'), /guides\s+1 written, 1 unchanged/);
+  assert.equal(w.drive.docs().length, 2, 'no second Doc');
+});
+
+test('no notebooks.txt writes nothing and calls nothing; a missing sign-in is a plain error', async () => {
+  const w = world(null);
+  assert.equal(await w.go(), 0);
+  assert.match(w.lines.join('\n'), /Notebooks: none set up/);
+  assert.equal(w.drive.calls.length, 0);
+  assert.throws(() => nb.claspCredentials({ clasp_config_auth: path.join(tmp('nb-none-'), 'missing.json') }), /no clasp sign-in.*kos login/);
+});
+
+test('lastLine: never written, written from the unpacked commit, or behind it; nothing without notebooks.txt', async () => {
+  const w = world();
+  const sha = 'abcdef1234567890abcdef1234567890abcdef12';
+  assert.match(nb.lastLine(w.registry, sha), /never written/);
+  await w.go();
+  assert.equal(nb.lastLine(w.registry, sha), 'Notebooks: last written 2026-12-21 12:00 UTC from abcdef1.');
+  assert.match(nb.lastLine(w.registry, '1234567' + sha.slice(7)), /BEHIND the code unpacked here \(1234567\)/);
+  assert.equal(nb.lastLine(tmp('nb-empty-'), sha), '');
+});
+
+test('the real notebooks: every source names itself (the read-back looks for it) and fits a Doc', () => {
+  for (const key of Object.keys(nb.NOTEBOOKS)) {
+    const sources = nb.NOTEBOOKS[key].sources(ROOT);
+    assert.ok(Object.keys(sources).length > 0, key);
+    for (const [name, text] of Object.entries(sources)) {
+      assert.ok(text.includes('Notebook source: ' + name), `${key}/${name} has its source line`);
+      assert.ok(text.length <= nb.DOC_CAP, `${key}/${name} fits a Doc`);
+    }
+  }
+});

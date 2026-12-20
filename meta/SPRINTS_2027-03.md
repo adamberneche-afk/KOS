@@ -58,7 +58,7 @@ Numbered Q1 to Q10 so that they cannot be mistaken for the main plan's items.
 | Q7 | **Replaced: the safety push's last send in the overnight email** (built 2026-12-13, #742) | 7 | A safety push that can fail unseen (HTTP 429 on 12-07) | Operator loop |
 | Q8 | **Rejected: the decision log, compacted** | 8 | 153 of 154 entries saying the same thing | Fast feedback |
 | Q9 | **`afterPush()`: one verdict after a push** (built 2026-12-13, #740) | 1 | Running the post-push checks in the right order | Operator loop |
-| Q12 | **The notebooks refresh with the push, no upkeep** (planned 2026-12-12, the operator's word: after the spike) | 12-12 | A refresh by hand (build, wait for the upload, `publishAll()`) that is skipped and leaves the notebook quietly stale | Notebook pipeline |
+| Q12 | **The notebooks refresh with the push, no upkeep** (built 2026-12-20: the push writes the Docs; the operator's word, 12-20) | 12-12 | A refresh by hand (build, wait for the upload, `publishAll()`) that is skipped and leaves the notebook quietly stale | Notebook pipeline |
 | Q10 | **Rejected: a course loader (copies `importCourseData`); an "add a course" runbook instead** (written 2026-12-13, #739) | 9 | Loading a course by hand | Course loader |
 | Q11 | **The two skipped checks, run in a clone** | 6 | Two checks that never run on the zip | None; an operator step |
 
@@ -73,14 +73,14 @@ this table the lane has no item in it.
 |---|---|---|---|
 | Q4 | **Newest handoff, automatically: built 2026-12-12** | `tools/notebook-context/build.js` picks the newest `HANDOFF_*.md`, `PLAN_*.md` and `SPRINTS_*.md` by name instead of a fixed list; a test fails if none exists. The README's stale mention of the Nov 19 handoff goes | Approved 12-12 |
 | Q11 | **Run the skipped checks in a clone** | In a git clone, `npm run check`; record that all 10 steps pass on the same commit | The operator, 10 minutes |
-| Spike | **Publish the context notebook** | The first run of `tools/notebook-docs/`; the five checks in its README | The operator, about 1 hour |
+| Spike | **Replaced by Q12 as built (12-20)** | The publisher it tried is retired; its check that NotebookLM refreshes a rewritten Doc is queue row `notebooks-refresh-check` | — |
 
 ### Sprint 6 (Jan 4–8)
 
 | # | Item | Scope | Needs |
 |---|---|---|---|
-| Q12a | **The push writes the notebook sources** (only once the spike's five checks pass) | After a push, `run.js` runs both notebook builders in the unpacked copy with `--out` to the folder named in the registry's `notebook-out.txt`; no file, no build, said in one line; a builder failure is reported and never fails the push | The spike passed; the operator writes `notebook-out.txt` once |
-| Q12b | **The publisher runs daily** (after Q12a) | `installDailyPublish()` in `Publish.gs`: one daily trigger for `publishAll()`, never two; `status()` shows the last scheduled run and what it wrote, skipped or failed | Q12a; the operator runs the installer once |
+| Q12a | **Built 2026-12-20, ahead of this sprint: the push writes the notebook Docs** | `tools/notebook-publish/publish.js`: after a full push, the sources of the notebooks in the registry's `notebooks.txt` go straight into standing Google Docs with clasp's sign-in; unchanged ones skipped; a failure never fails the push. See the design's "Q12 as built" | The operator writes `notebooks.txt` once and adds the Docs once (`notebooks-first-write`) |
+| Q12b | **Dropped 12-20** | The push writes the Docs itself, so there is no publisher to run daily | — |
 | Q8 | **Rejected** | An outside reviewer appends the log by commit, so a compaction PR conflicts with it, and a heartbeat test would fail `npm test` by the calendar. At most a one-off report | — |
 | Q3 | **Changed-files test runner, part one** | The mapper and `--list` mode: what it would run, without running it. **Built 12-13 with part two:** a map traced from a full run, `npm run test:changed -- --list` | None |
 
@@ -102,7 +102,7 @@ this table the lane has no item in it.
 
 | # | Item | Scope | Needs |
 |---|---|---|---|
-| Q2 | **Publish the code notebook** | The first run of the publisher on the split sources; the sources added to a notebook once | The operator, about 1 hour |
+| Q2 | **Publish the code notebook: folded into `notebooks-first-write` (12-20)** | The push writes the split sources with the other two notebooks; the Docs are added to a notebook once | The operator, with Q12's first run |
 | Q7 | **The safety push's last send, reported** | The overnight email (34c) gains one line: the Family Mail Sentinel's last safety push sent, failed (with the reason), or none in the window. No new trigger and no daily message; the push itself gains a retry on 429 and an email alongside it under 7.3. **Built 12-13, early:** the Sentinel copies its last alert to the Ledger's `SafetyAlertRecord` tab (60d, 60e); a failed push or a Sentinel quiet for 3 hours is a problem line | None |
 
 ### Sprint 10 (Feb 22–Mar 5)

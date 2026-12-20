@@ -36,7 +36,7 @@
 // generator. No student data is in the repo by design
 // (cas-ccps/docs/FERPA_DATA_MAP.md); rosters stay in Drive.
 //
-// SIZE. The publisher (tools/notebook-docs) writes each source into a Google
+// SIZE. The publisher (tools/notebook-publish) writes each source into a Google
 // Doc, which holds about 1.02 million characters; it refuses a source over
 // DOC_CAP. A source that fits keeps its name. One over the cap is packed, in
 // its file order, into parts of at most PART_CHARS (headroom, so ordinary
@@ -54,7 +54,7 @@ const ROOT = path.join(__dirname, '..', '..');
 const OUT_DIR = path.join(ROOT, 'meta', 'notebook-codebase');
 const WORD_CAP = 500000;       // Gemini notebook per-source cap
 const WORD_TARGET = 200000;    // above this, warn: split the source
-const DOC_CAP = 1000000;       // the publisher's cap (tools/notebook-docs/Publish.gs, DOC_CAP)
+const DOC_CAP = 1000000;       // the publisher's cap (tools/notebook-publish/publish.js, DOC_CAP)
 const PART_CHARS = 900000;     // a split source's parts, with headroom under DOC_CAP
 const SOURCE_LIMIT = 45;       // NotebookLM allows 50 sources a notebook; keep room
 
@@ -357,7 +357,7 @@ function indexDoc(summary, unassigned, generated) {
 }
 
 // --out <dir> (or --out=<dir>) writes to, and checks, another folder: for
-// example a Drive for desktop folder that tools/notebook-docs publishes from.
+// example a folder to look at the sources in before they are published.
 // With no --out, the default is meta/notebook-codebase/.
 function resolveOutDir(defaultDir, argv) {
   const args = argv || process.argv;

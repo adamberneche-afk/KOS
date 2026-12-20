@@ -314,7 +314,7 @@ its description (a promote writes `<marker> v<n>`), and says **OK** when
 that marker is the commit last pushed (the registry's `last-build.json`)
 or **BEHIND** when it isn't. A push-only project has no deployment, so it
 shows the last push only. The exit code is 1 when any deployment is behind
-or missing. Combine it with `--only`; it refuses the flags that push.
+or missing. Combine it with `--only`; it refuses the flags that push. It also says when the [notebooks](../notebook-publish/README.md) were last written.
 
 ### --hub — the Mothership hub, released in the same run
 

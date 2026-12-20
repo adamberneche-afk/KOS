@@ -238,7 +238,7 @@
       "due": "2026-12-22",
       "after": "push-watchdog-fix",
       "kind": "manual",
-      "note": "After the push, open a card whose last check also showed a tertiary competency (or the demo): the turn-in box names the lesson's goal, never \"Also shown (tertiary competency)\"; a Revise asks \"What will you change to show this goal?\". Re-upload the student quick start to NotebookLM (its Revise line changed).",
+      "note": "After the push, open a card whose last check also showed a tertiary competency (or the demo): the turn-in box names the lesson's goal, never \"Also shown (tertiary competency)\"; a Revise asks \"What will you change to show this goal?\". The student quick start's notebook Doc follows with the push once notebooks.txt names guides (notebooks-first-write); until then, re-upload it to NotebookLM (its Revise line changed).",
       "done": null
     },
     {
@@ -614,27 +614,27 @@
       "done": null
     },
     {
-      "id": "publish-context-notebook",
-      "title": "Publish the context notebook (the first notebook-docs run)",
+      "id": "notebooks-first-write",
+      "title": "Write the three notebooks into Google Docs (once: name them, then add the Docs)",
       "project": "Drive",
       "file": null,
       "function": null,
-      "due": null,
+      "due": "2026-12-21",
       "after": null,
-      "kind": "manual",
-      "note": "tools/notebook-docs/README.md, one-time setup, then its five checks; paste each as passed or failed. They gate Q12 (the notebooks refreshing with the push, no upkeep).",
+      "kind": "paste",
+      "note": "In the registry folder (beside install.json or clasp-registry), make notebooks.txt with three lines: guides, context, code. The push then writes them after it succeeds (or alone: node run.js --latest --notebooks). Paste its Notebooks lines. It lists each new Doc with its link: add each to its notebook once (Add source > Drive): the user-guide notebook (then remove its four uploaded .md sources), a KOS Context notebook and a KOS Codebase notebook.",
       "done": null
     },
     {
-      "id": "publish-code-notebook",
-      "title": "Publish the code notebook (its 28 sources, split to fit a Doc)",
+      "id": "notebooks-refresh-check",
+      "title": "NotebookLM shows a rewritten Doc's new text by itself",
       "project": "Drive",
       "file": null,
       "function": null,
-      "due": null,
-      "after": "publish-context-notebook",
+      "due": "2026-12-23",
+      "after": "notebooks-first-write",
       "kind": "manual",
-      "note": "Build with --out <the synced folder>, run publishAll(), and paste its log: every source written, none too-large. Add the Docs to a KOS Codebase notebook once.",
+      "note": "After a push that changes a guide (the Notebooks line says 1 written or more), ask the user-guide notebook about the change without syncing anything. Say whether it answered from the new text, whether line breaks and tables came through, and whether the largest code sources (about 900,000 characters) loaded. If the notebook still answers from the old text, the Docs need a manual sync and the design changes.",
       "done": null
     },
     {
