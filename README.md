@@ -184,6 +184,9 @@ pull request; `npm run check` runs the same steps locally (`npm run check:fast`
 without the tests). The checks copied from the Mothership hub's CI floor
 (doc-link-check, doc-placeholder-check, secrets-doctor) and how the hub reads
 this repo: [`meta/CI_FLOOR.md`](./meta/CI_FLOOR.md).
+`installer.yml` builds the teacher's installer package on Windows, runs it,
+and publishes it as a release on an `installer-*` tag
+([`tools/installer/`](./tools/installer/README.md)).
 
 ## Why this repo is public
 

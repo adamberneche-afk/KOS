@@ -4666,3 +4666,14 @@ nothing is installed or downloaded, and no admin rights are needed. The
 operator's laptop showed that a teacher account in the district can sign in
 with clasp and push; whether a laptop without the operator's setup runs a
 `node.exe` from a downloaded zip is what the pilot install will show.
+
+## The installer package, built and released by CI (2026-12-20)
+
+The package had to be built on the operator's machine, and nothing had run
+it on Windows. `.github/workflows/installer.yml` builds it on a Windows
+runner, unzips it and runs the bundled `node.exe`, `clasp.cmd` and `kos`
+there, on every pull request that changes the installer. An
+`installer-<name>` tag, or a run from the Actions tab with a tag name,
+publishes the zip as that tag's GitHub release once that passes; the repo
+is public, so a teacher downloads it with no account. It does not show what
+a district laptop's own policies allow; the pilot install does.
