@@ -154,15 +154,16 @@ const LIBRARY_SYMBOL = 'CentralLedger';
 const CAS_INSTALL_PROJECTS = ['central-ledger', 'unified-manual', 'master-student-template', 'rubric-response-sheet',
   'teacher-matrix-sheet', 'teacher-dashboard', 'student-dashboard'];
 // What goes in each new install's registry folder (setup guide steps 2, 3 and 5).
+// run.js --bind fills most of them (setup guide steps 2 and 3).
 const INIT_NOTES = {
-  'unified-manual': 'Step 2: the Unified Manual Doc\'s project (clasp create --type docs). After step 3, put the\n' +
+  'unified-manual': 'Step 2: run.js --bind makes the Unified Manual Doc and its project. After step 3, put the\n' +
     "Central Ledger library's version number alone in library-version.txt.",
-  'central-ledger': "Step 3: the Ledger spreadsheet the setup wizard made (Extensions > Apps Script > Script ID).",
-  'rubric-response-sheet': "Step 3: the wizard's MASTER Rubric Response sheet.",
-  'teacher-matrix-sheet': "Step 3: the wizard's MASTER Teacher Matrix sheet.",
-  'master-student-template': 'Step 3: a new Doc, as the wizard\'s summary ("Master Student Template") says.',
-  'teacher-dashboard': 'Step 3: clasp create --type standalone. Step 5: its deployment ID in deployments.txt.',
-  'student-dashboard': 'Step 3: clasp create --type standalone. Step 5: its deployment ID in deployments.txt.',
+  'central-ledger': "Step 3: run.js --bind central-ledger=<the Ledger's link from the wizard's summary>.",
+  'rubric-response-sheet': "Step 3: run.js --bind rubric-response-sheet=<the wizard's MASTER Rubric Response sheet's link>.",
+  'teacher-matrix-sheet': "Step 3: run.js --bind teacher-matrix-sheet=<the wizard's MASTER Teacher Matrix sheet's link>.",
+  'master-student-template': 'Step 2: run.js --bind makes a new Doc for it and prints its MASTER_STUDENT_TEMPLATE_ID.',
+  'teacher-dashboard': 'Step 2: run.js --bind makes it. Step 5: its deployment ID in deployments.txt.',
+  'student-dashboard': 'Step 2: run.js --bind makes it. Step 5: its deployment ID in deployments.txt.',
   'family-sentinel': 'Optional: a private sheet the teacher owns (cas-ccps/docs/FAMILY_MAIL_SENTINEL.md);\n' +
     'add "family-sentinel" to install.json\'s projects to push it.',
 };
@@ -266,7 +267,7 @@ function initInstall(opts) {
     const d = path.join(dir, 'cas-ccps', p);
     fs.mkdirSync(d, { recursive: true });
     writeUtf8NoBom(path.join(d, 'README.txt'), [
-      `${p}: put this project's .clasp.json here, as from: clasp clone <scriptId>`,
+      `${p}: this project's .clasp.json goes here (run.js --bind writes it; or as from: clasp clone <scriptId>)`,
       INIT_NOTES[p],
       'Script IDs and deployment IDs stay in this folder, never in the repo.',
       '',
@@ -281,10 +282,110 @@ function initInstall(opts) {
 }
 
 // ---------------------------------------------------------------------------
+// --bind: each install project's Apps Script project, made with clasp create
+// and recorded in the registry, in place of setup guide step 2.1's and step
+// 3's copying of script IDs. NEW projects are made with a new file (the
+// Manual's Doc, the master student template's Doc) or none (the dashboards);
+// a WIZARD project is bound to the file the setup wizard made, given by its
+// link. A project already in the registry is left alone.
+// ---------------------------------------------------------------------------
+const BIND = {
+  'unified-manual': { title: 'CAS - Unified Manual', type: 'docs' },
+  'teacher-dashboard': { title: 'CAS - Teacher Dashboard', type: 'standalone' },
+  'student-dashboard': { title: 'CAS - Student Dashboard', type: 'standalone' },
+  'master-student-template': { title: 'CAS - Master Student Template', type: 'docs', templateKey: 'MASTER_STUDENT_TEMPLATE_ID' },
+  'central-ledger': { title: 'CAS - Central Ledger', wizard: 'the Central Ledger' },
+  'rubric-response-sheet': { title: 'CAS - Rubric Response Sheet', wizard: 'the MASTER Rubric Response sheet' },
+  'teacher-matrix-sheet': { title: 'CAS - Teacher Matrix Sheet', wizard: 'the MASTER Teacher Matrix sheet' },
+  'family-sentinel': { title: 'CAS - Family Mail Sentinel', wizard: 'your Family Mail Sentinel sheet (FAMILY_MAIL_SENTINEL.md)' },
+};
+
+/** A Drive file ID from a link (…/d/<id>/…, ?id=<id>) or a bare ID; '' when it is neither. */
+function fileIdOf(text) {
+  const t = String(text || '').trim();
+  const m = /\/d\/([A-Za-z0-9_-]{20,})/.exec(t) || /[?&]id=([A-Za-z0-9_-]{20,})/.exec(t);
+  if (m) return m[1];
+  return /^[A-Za-z0-9_-]{20,}$/.test(t) ? t : '';
+}
+
+/** A real scriptId already recorded for a project, or ''. */
+function boundScriptId(regDir) {
+  const f = path.join(regDir, '.clasp.json');
+  if (!fs.existsSync(f)) return '';
+  const id = String(readJson(f).scriptId || '');
+  return id && id !== 'REPLACE_WITH_REAL_SCRIPT_ID' ? id : '';
+}
+
+/** clasp create in a scratch folder; { scriptId, parentId } or { error }. */
+function claspCreate(args) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'kos-bind-'));
+  try {
+    const r = runClasp(['create', ...args, '--rootDir', '.'], dir);
+    echo(r.stdout);
+    echo(r.stderr);
+    const cfgFile = path.join(dir, '.clasp.json');
+    if (r.status !== 0 || !fs.existsSync(cfgFile)) return { error: `clasp create failed (exit ${r.status})` };
+    const cfg = readJson(cfgFile);
+    const said = [...r.stdout, ...r.stderr].join('\n');
+    const parent = [].concat(cfg.parentId || [])[0] || (/drive\.google\.com\/open\?id=([A-Za-z0-9_-]{20,})/.exec(said) || [])[1] || '';
+    return cfg.scriptId ? { scriptId: String(cfg.scriptId), parentId: String(parent) } : { error: 'clasp create wrote no scriptId' };
+  } finally {
+    removeTree(dir);
+  }
+}
+
+function bindProjects(install, registry, files) {
+  const unknown = Object.keys(files).filter((p) => !install.projects.includes(p) || !BIND[p]);
+  if (unknown.length) throw new Fatal(`--bind: not a project of install "${install.name}": ${unknown.join(', ')}`);
+  const results = {};
+  const toSet = [];
+  for (const p of install.projects.filter((x) => BIND[x])) {
+    const b = BIND[p];
+    const regDir = path.join(registry, 'cas-ccps', p);
+    out('');
+    out(`== ${p} ==`);
+    if (boundScriptId(regDir)) {
+      results[p] = files[p] ? 'FAILED: already bound; a file link given for it was not used' : 'already bound';
+      continue;
+    }
+    let args;
+    if (files[p]) {
+      const id = fileIdOf(files[p]);
+      if (!id) { results[p] = `FAILED: not a file link or ID: ${files[p]}`; continue; }
+      args = ['--parentId', id, '--title', b.title];
+    } else if (b.wizard) {
+      results[p] = `SKIPPED: give ${b.wizard}: ${p}=<its link>` + (p === 'family-sentinel' ? '' : " (the wizard's summary in the Manual lists it)");
+      continue;
+    } else {
+      args = ['--type', b.type, '--title', b.title];
+    }
+    const made = claspCreate(args);
+    if (made.error) { results[p] = `FAILED: ${made.error}`; continue; }
+    fs.mkdirSync(regDir, { recursive: true });
+    const cfg = { scriptId: made.scriptId };
+    if (made.parentId) cfg.parentId = made.parentId;
+    writeUtf8NoBom(path.join(regDir, '.clasp.json'), JSON.stringify(cfg, null, 2) + '\n');
+    results[p] = files[p] ? 'bound to the file given' : (b.type === 'standalone' ? 'made (standalone)' : 'made, with a new Doc');
+    if (b.templateKey && made.parentId) toSet.push(`${b.templateKey} = ${made.parentId}`);
+  }
+  out('');
+  out('================ Bind ===================');
+  for (const p of Object.keys(results)) out(`  ${p.padEnd(24)} ${results[p]}`);
+  if (toSet.length) {
+    out('');
+    out("Add to the Central Ledger's _CONFIG tab (a Key and a Value row), once it exists:");
+    toSet.forEach((l) => out('  ' + l));
+  }
+  out('');
+  out('Script IDs are in the registry, never in the repo. Next: node run.js --registry "' + registry + '" pushes them.');
+  return Object.values(results).some((r) => r.startsWith('FAILED')) ? 1 : 0;
+}
+
+// ---------------------------------------------------------------------------
 // Arguments
 // ---------------------------------------------------------------------------
 const VALUE_FLAGS = new Set(['zip', 'rollbackto', 'reporoot', 'registry', 'only', 'hub', 'init', 'name', 'account']);
-const SWITCH_FLAGS = new Set(['latest', 'headonly', 'skipscriptcheck', 'instructions', 'verify', 'help']);
+const SWITCH_FLAGS = new Set(['latest', 'headonly', 'skipscriptcheck', 'instructions', 'verify', 'help', 'bind']);
 
 /**
  * Accepts --zip x, --zip=x, -Zip x, --head-only, -HeadOnly, any case.
@@ -295,7 +396,7 @@ function parseArgs(argv) {
     zip: '', latest: false, headOnly: false, rollbackTo: 0,
     repoRoot: 'KOS-main', registry: 'clasp-registry',
     skipScriptCheck: false, only: [], instructions: false, verify: false, help: false,
-    hub: '', init: '', name: '', account: '',
+    hub: '', init: '', name: '', account: '', bind: false, bindFiles: {},
   };
   let lastFlag = '';
   for (let i = 0; i < argv.length; i++) {
@@ -305,6 +406,13 @@ function parseArgs(argv) {
     if (!m) {
       // A bare word after --only continues the list (cmd users type `-Only a b`).
       if (lastFlag === 'only') { opts.only.push(...splitList(arg)); continue; }
+      // After --bind: project=<file link or ID>, one per file the setup wizard made.
+      if (lastFlag === 'bind') {
+        const b = /^([a-z][a-z-]*)=(\S+)$/.exec(arg);
+        if (!b) throw new Fatal(`--bind takes project=<file link or ID>, got: ${arg}`);
+        opts.bindFiles[b[1]] = b[2];
+        continue;
+      }
       throw new Fatal(`Unexpected argument: ${arg}  (try --help)`);
     }
     const name = m[1].toLowerCase().replace(/[-_]/g, '');
@@ -316,6 +424,7 @@ function parseArgs(argv) {
       else if (name === 'skipscriptcheck') opts.skipScriptCheck = true;
       else if (name === 'instructions') opts.instructions = true;
       else if (name === 'verify') opts.verify = true;
+      else if (name === 'bind') opts.bind = true;
       else opts.help = true;
     } else if (VALUE_FLAGS.has(name)) {
       let value = m[2];
@@ -369,6 +478,11 @@ function usage() {
     '  --init <dir> --name <install> --account <email>',
     '                        start a new install\'s registry folder (CAS projects,',
     `                        ${INSTALL_FILE}, a note in each folder); pushes nothing`,
+    '  --bind [project=<file link or ID> ...]',
+    '                        an install only: make each project\'s Apps Script',
+    '                        project and record it in the registry; pushes nothing.',
+    '                        The Manual and the dashboards are made new; the files',
+    '                        the setup wizard made are given by their links',
     '',
     'Projects: ' + MANIFEST.map((p) => p.name).join(', '),
     '',
@@ -729,6 +843,10 @@ function run(argv) {
     return initInstall(opts);
   }
   if (opts.name || opts.account) throw new Fatal('--name and --account go with --init.');
+  if (opts.bind && (opts.zip || opts.latest || opts.rollbackTo || opts.headOnly || opts.only.length || opts.instructions ||
+      opts.verify || opts.hub)) {
+    throw new Fatal('--bind only makes and records projects; it combines with --registry and nothing else.');
+  }
 
   if (opts.latest && opts.zip) throw new Fatal('Pass --zip or --latest, not both.');
   if (opts.rollbackTo && (opts.headOnly || opts.zip || opts.latest)) {
@@ -791,6 +909,16 @@ function run(argv) {
     out(`No ${INSTALL_FILE} in the registry: the clasp account isn't checked against an install (run.js --init starts one).`);
   }
   const inInstall = (p) => !install || install.projects.includes(p.name);
+
+  if (opts.bind) {
+    if (!install) throw new Fatal(`--bind is for an install's registry (${INSTALL_FILE}; run.js --init starts one).`);
+    if (runClasp(['--version'], process.cwd()).status !== 0) {
+      throw new Fatal('clasp did not run. Install it with: npm install -g @google/clasp   (then: clasp login)');
+    }
+    checkInstallAccount(install);
+    return bindProjects(install, registry, opts.bindFiles);
+  }
+  if (Object.keys(opts.bindFiles).length) throw new Fatal('project=<link> goes after --bind.');
 
   let targets;
   if (opts.only.length) {

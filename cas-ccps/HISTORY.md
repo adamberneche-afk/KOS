@@ -4619,3 +4619,18 @@ to repeat, so the answer to any failure is to fix it and run it again. The
 setup wizard now ends by seeding `_CONFIG` itself. Two installers'
 owner-only guards refuse a menu caller in gas-lint's eyes (a menu item is a
 string, like a trigger), so Finish Setup calls their unguarded halves.
+
+## The installer makes and binds the projects: `run.js --bind` (2026-12-20)
+
+An install's projects were made by hand: a new Apps Script project for the
+Manual, the student template and each dashboard, then, after the wizard, one
+bound to the Ledger and to each MASTER sheet, and every script ID copied into
+the registry's `.clasp.json` (step 3 of the setup guide, about a dozen
+actions). `node run.js --registry <dir> --bind` now does it with `clasp
+create`: the standalone projects first; after the wizard, the bound ones from
+the sheet links its summary prints (`central-ledger=<link>` and so on). It
+writes each project's `.clasp.json` with its parent's ID, skips a project
+already bound, and prints the `MASTER_STUDENT_TEMPLATE_ID` for the wizard.
+The parent ID is kept for the next step, which fills the dashboards' config
+from it. This is the second of three installer changes, after **🏁 Finish
+Setup**.

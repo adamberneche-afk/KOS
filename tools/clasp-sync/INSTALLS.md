@@ -25,6 +25,25 @@ Nothing is pushed and clasp isn't called. Then follow the setup guide,
 signed in to clasp as that account, with `--registry C:\installs\pilot-8110`
 on every run.
 
+## Make the projects: `--bind`
+
+```
+node run.js --registry C:\installs\pilot-8110 --bind
+node run.js --registry C:\installs\pilot-8110 --bind central-ledger=<link> rubric-response-sheet=<link> teacher-matrix-sheet=<link>
+```
+
+The first, before the setup wizard (setup guide step 2), makes the Unified
+Manual (a new Doc and its project), the master student template (the same,
+and prints its `MASTER_STUDENT_TEMPLATE_ID` for `_CONFIG`) and the two
+dashboards (standalone). The second, after the wizard (step 3), binds a
+project to each file the wizard made, given by the link its summary lists
+(or the bare file ID). Each project is made with `clasp create` in a
+scratch folder, as the install's account (the same check as a push), and
+its script ID, with the file's ID when it has one, goes in the project's
+`.clasp.json` in the registry. A project already there is never made or
+bound again; a link given for one is reported, not used. Nothing is
+pushed.
+
 ## What an install changes in a run
 
 - **The account.** Before anything is read or pushed, `run.js` asks
