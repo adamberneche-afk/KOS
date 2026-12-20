@@ -173,7 +173,7 @@ tab, where they can adapt it.
    as not covered yet (C2).
    **Everything from the dashboard** (the operator, 12-20): a teacher opens
    no Ledger tab or script editor. Starting a course is the Lessons panel's
-   form (this PR); the lesson map follows. Then step 4: the pilot teacher installs and
+   form (#819); the lesson map follows. Then step 4: the pilot teacher installs and
    builds their first unit from the guides alone, with a test student
    account.
 
