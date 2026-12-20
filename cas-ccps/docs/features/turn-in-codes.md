@@ -22,9 +22,9 @@ card's feedback has arrived (Revise or Passed), it asks one question built
 from the student's own feedback in `CompetencyEvidence`: the competency not
 met yet (the card's "Not yet:" line), or the primary competency shown. Since
 2026-11-16 (the operator) a Revise asks "What will you change to show this
-goal?"; a pass asks how what was shown connects to another goal: the
-next part's one-line task when the assignment is a part (`turnInNextPartGoal_`,
-from 13c or 55b), else another competency the same check measured. Once the
+goal?"; a first-try pass asks "How would you explain this to someone
+outside this class?", and a pass after revising "What did you change that
+made it work?" (`turnInQuestion_`, 71). Once the
 code shows, the card says it turns in this round, not a pass: on a Revise,
 the next part opens when this part meets its goal, and the student can
 submit for feedback as many times as they need; on a pass of a part, that

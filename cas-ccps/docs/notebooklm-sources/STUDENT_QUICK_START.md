@@ -81,7 +81,7 @@ Open your document and click **Comments** (top right). Each comment starts with 
 
 > **Example comment: passed**
 >
-> Feedback, Oct 22, 10:41 AM
+> CAS feedback (AI), Oct 22, 10:41 AM
 >
 > Result: ✅ Passed. Your work meets the standard. Formative feedback: your teacher can review this.
 >
@@ -93,9 +93,13 @@ Open your document and click **Comments** (top right). Each comment starts with 
 >
 > Each competency, and each task requirement (a part of the task, like “Completes every part of the task”), marked MET, PARTIALLY MET or NOT MET, with a reason.
 >
+> **To make it stronger (optional)**
+>
+> What you could add or sharpen. On a pass, nothing here is required.
+>
 > **What to do next**
 >
-> 1. Get your turn-in code: on your dashboard, answer the one question on this assignment's card. 2. Copy the code and paste it into the Canvas assignment. Want to make it stronger? (optional) Revise it, then press Submit for Feedback again. Your turn-in code stays the same. (If a Canvas assignment asks for your document's link instead, the comment says so: follow the Canvas instructions.)
+> 1. Get your turn-in code: on your dashboard, answer the one question on this assignment's card. 2. Copy the code and paste it into the Canvas assignment. Want to make it stronger? (optional) Revise it, then press Submit for Feedback again. Your turn-in code stays the same. (If a Canvas assignment asks for your document's link instead, the comment says so: follow the Canvas instructions.) Resolving this comment only hides it. You can find it again with the Comments button.
 
 If your work needs more, the result line is different, and there's a list of what to fix:
 
@@ -144,7 +148,7 @@ You turn in on Canvas. That's where your teacher grades it. For most assignments
 
 - **Revise is fine**: You can earn the code on a **Revise** card: the question asks what you will change. The code turns in this round; it isn't a pass. Revise and submit for feedback as many times as you need. In a lesson in parts, the next part opens when this part meets its goal.
 
-- **Passed**: On a **Passed** card, the question asks how what you showed connects to another goal, like the next part's.
+- **Passed**: On a **Passed** card, the question asks how you would explain it to someone outside this class (a pass on the first try), or what you changed that made it work (a pass after revising).
 
 - **Yours alone**: The code belongs to you and this one assignment. Someone else's code won't work for you, and yours won't work for them, so don't share it. It stays the same if you submit again, and you can copy it again any time.
 
@@ -180,6 +184,18 @@ Your dashboard is called **📚 My Assignments**. Open it from the **Your dashbo
 
 Keep your dashboard open: the card shows where your work is (Submitted, In line, Being checked) and the page checks for news by itself. If it's taking a while, press **Check again** on the card, or ↻ Refresh. When it's ready, open your document and click **Comments** (top right). If the card says “Couldn't be checked ⚠”, tell your teacher.
 
+### I revised and it still says Revise. Can I talk to my teacher?
+
+Yes. Once you have revised and the feedback still says Revise, the card offers **Talk with my teacher about this**. Pick why you want to talk, then press **Put me on the list**, and bring the work to class. You can be on the list for one assignment at a time, and you have 3 requests each marking period.
+
+### It says something is paused.
+
+Your teacher can pause one of the checks. “AI feedback is paused; your teacher will look at your work.” means your work is saved and your teacher will read it. “Turn-in checks are paused; your teacher can give you a code.” means ask your teacher for your code. “Warm-up scoring is paused; your answer is saved.” means your warm-up answer is saved.
+
+### How do I get a tour of my dashboard?
+
+Open **More ▾** and press **🧭 Show me around**. The same menu shows which account you are **signed in as**.
+
 ### It says “Write a little more first.”
 
 You need at least 25 words under the grey line. The message says about how many words it found. If it says you have not written anything under “Your response” yet, check that you wrote under the “── YOUR RESPONSE BEGINS HERE ──” line and above the last line of the page.
@@ -214,7 +230,7 @@ Nothing to turn in again. Your code stays the same, and your teacher reads your 
 
 ### My assignment isn't on my dashboard.
 
-Check that you're signed into your school Google account. A lesson's document shows up the night before the lesson. Check the year menu says “Whole school year”. If it's still missing, tell your teacher.
+Check that you're signed into your school Google account. A lesson's document shows up the night before the lesson. Work from an earlier marking period leaves the page. If it's still missing, tell your teacher.
 
 ### I don’t see a “📊 Feedback” menu in my document.
 
@@ -232,6 +248,7 @@ Open **More ▾**, then **ℹ️ My Info**, and press **✉ Request a correction
 
 The same list as **❓ What do these mean?** on your dashboard.
 
+- **AI feedback helper**: The AI in this class. It reads your work and leaves feedback on your document. Your teacher decides your scores and ratings.
 - **Competencies done**: Competencies in your course that your teacher has rated you able to do with limited supervision or better (1 to 3 on the state's 5-point scale), out of every competency in the course.
 - **Competency rating**: Your teacher's rating of a competency on Virginia's 1 to 5 scale, where 1 is the highest: 1 Can teach others, 2 Without supervision, 3 Limited supervision, 4 With supervision, 5 Cannot perform. “Not rated yet” until your teacher decides.
 - **Evidence**: What a checked piece of your work showed for a competency: Shown, Partly shown or Not shown yet. Each assignment counts once, at its best result, so an early draft doesn't count against you.
@@ -239,7 +256,7 @@ The same list as **❓ What do these mean?** on your dashboard.
 - **Submit for Feedback**: Sends what you wrote under “Your response” to be checked. Press it when you’re ready; you can submit again after you revise.
 - **Do next**: The list at the top of your assignments: the ones waiting on you. Click one to jump to it.
 - **Not started**: You haven’t submitted this one yet. Open your document, write under “Your response”, then press Submit for Feedback.
-- **Waiting for feedback**: Your work is in line to be checked. Nothing to do yet; check back in a few minutes.
+- **Waiting for feedback**: Your work is in line to be checked. Nothing to do yet: the card shows where it is, and this page shows your feedback when it's ready.
 - **Being checked**: Your work is being read right now.
 - **Passed ✓**: Your work meets the standard for this assignment. You can still improve it and submit again. This is formative feedback: your teacher can review it.
 - **Revise**: Read the feedback, change your work, then press Submit for Feedback again. This is formative feedback: your teacher can review it.
@@ -253,7 +270,7 @@ The same list as **❓ What do these mean?** on your dashboard.
 - **Last checked**: When your work was last checked and given feedback.
 - **Warm-up**: A short question at the start of class. Type your answer here and save it before the end of the day. Missed one? You can answer it late until the end of your next class day, for points but no feedback or extra credit.
 - **Extra credit**: After a warm-up is checked, reply to its feedback in at least 10 words by the date shown (the end of your next class day) for an extra point.
-- **Marking period**: Part of the school year. Use the menu at the top to see one marking period or the whole year.
+- **Marking period**: Part of the school year. Your dashboard shows this marking period’s work.
 - **Block and period**: When your class meets. 3-Odd and 3-Even are the two halves of period 3 that meet on alternate days.
 - **My Info**: What the system has on file for you: your name, class, period and teacher. Tell your teacher if something is wrong.
 

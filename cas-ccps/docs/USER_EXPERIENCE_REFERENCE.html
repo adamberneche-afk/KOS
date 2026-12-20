@@ -449,18 +449,18 @@
     <div class="journey-step"><h4>Page header</h4><p>Who and what, the &ldquo;Your dashboard&rdquo; link, and a &ldquo;Feedback:&rdquo; status line.</p></div>
     <div class="journey-step"><h4>Title and assignment</h4><p>The lesson&rsquo;s title, then the assignment in small text, then a page break.</p></div>
     <div class="journey-step"><h4>Your response</h4><p>A &ldquo;Your response&rdquo; heading at the top of the next page, the grey response line, and the writing space below it.</p></div>
-    <div class="journey-step"><h4>CONFIG_ID line</h4><p>Ties the document to its lesson. Feedback arrives as comments, so the document has no feedback zone.</p></div>
+    <div class="journey-step"><h4>Last line and footer</h4><p>“↑ Write your response above. Nothing below this is checked.” ends the writing space; the page footer carries the assignment code that ties the document to its lesson. Feedback arrives as comments, so the document has no feedback zone.</p></div>
   </div>
 </div>
 
 <div class="section" id="pipeline">
   <div class="section-eyebrow">Reference</div>
   <h2>Full Pipeline</h2>
-  <p class="section-intro">As the code runs it on 2026-10-23. The Central Ledger&rsquo;s frequent jobs run from one every-minute trigger, <code>runLedgerCycle()</code>, each at its own cadence.</p>
+  <p class="section-intro">As the code runs it. The Central Ledger&rsquo;s frequent jobs run from one every-minute trigger, <code>runLedgerCycle()</code>, each at its own cadence.</p>
   <p style="font-weight:700; font-size:13px; text-transform:uppercase; letter-spacing:0.5px; color:var(--muted); margin: 0 0 10px;">Lessons and Assignments</p>
   <div class="pipeline">
     <div class="pipe-node highlight"><div class="pipe-icon">📅</div><div class="pipe-label">Teacher</div><div class="pipe-sub">Sets start dates in 📅 Lessons; edits or writes lessons as drafts</div></div>
-    <div class="pipe-node system"><div class="pipe-icon">📥</div><div class="pipe-label">Script 65</div><div class="pipe-sub">Saves the draft to LessonDrafts; an evening import makes it a reviewed change</div></div>
+    <div class="pipe-node system"><div class="pipe-icon">📥</div><div class="pipe-label">Script 65</div><div class="pipe-sub">Saves the draft to LessonDrafts and builds it at once (65b); Accept puts it live in the Lessons tab</div></div>
     <div class="pipe-node system"><div class="pipe-icon">🗂️</div><div class="pipe-label">Script 55</div><div class="pipe-sub">LessonSchedule tab: each lesson&rsquo;s start date</div></div>
     <div class="pipe-node system"><div class="pipe-icon">🌙</div><div class="pipe-label">Script 58</div><div class="pipe-sub">Nightly rollout seeds each lesson in the TeacherMatrix as LIVE</div></div>
   </div>
@@ -485,11 +485,11 @@
   <p style="font-weight:700; font-size:13px; text-transform:uppercase; letter-spacing:0.5px; color:var(--muted); margin: 24px 0 10px;">Warm-ups</p>
   <div class="pipeline">
     <div class="pipe-node system"><div class="pipe-icon">🌙</div><div class="pipe-label">Script 24</div><div class="pipe-sub">3:30 a.m.: builds the WarmUpQueue</div></div>
-    <div class="pipe-node studio-node"><div class="pipe-icon">⚡</div><div class="pipe-label">Flow 3</div><div class="pipe-sub">Warm-up text, with a returning student&rsquo;s lead-in, through Flow3Input (Script 41; Flow 5 merged into it 2026-11-01)</div></div>
+    <div class="pipe-node studio-node"><div class="pipe-icon">⚡</div><div class="pipe-label">Flow 3</div><div class="pipe-sub">Warm-up text, with a returning student&rsquo;s lead-in, through Flow3Input (Script 41)</div></div>
     <div class="pipe-node highlight"><div class="pipe-icon">✍️</div><div class="pipe-label">Student</div><div class="pipe-sub">Answers in the dashboard&rsquo;s text box</div></div>
     <div class="pipe-node studio-node"><div class="pipe-icon">⚡</div><div class="pipe-label">Flow 4</div><div class="pipe-sub">Scores it overnight, through Flow4Input (Script 41)</div></div>
   </div>
-  <p style="font-weight:700; font-size:13px; text-transform:uppercase; letter-spacing:0.5px; color:var(--muted); margin: 24px 0 10px;">Turning In (the turn-in code, live 2026-11-09)</p>
+  <p style="font-weight:700; font-size:13px; text-transform:uppercase; letter-spacing:0.5px; color:var(--muted); margin: 24px 0 10px;">Turning In (the turn-in code)</p>
   <div class="pipeline">
     <div class="pipe-node highlight"><div class="pipe-icon">💬</div><div class="pipe-label">Student</div><div class="pipe-sub">Answers the one question built from their feedback, on the dashboard card (a Revise card too)</div></div>
     <div class="pipe-node system"><div class="pipe-icon">🧹</div><div class="pipe-label">Script 71</div><div class="pipe-sub">Screens it at once: too short, or mostly the feedback pasted back, comes straight back</div></div>

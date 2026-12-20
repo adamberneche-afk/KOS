@@ -235,7 +235,13 @@ footer{background:var(--slate);color:rgba(255,255,255,0.72);text-align:center;pa
     <li><strong>🎓 Competencies done</strong> for each of your courses they take: the competencies you've rated 1 to 3, out of every competency in the course (for example “8175: 12 of 113 competencies done”). See <a href="#turnin">Grading and Competency Ratings</a>.</li>
     <li><strong>This week's parent report</strong>, with Copy subject and Copy report, the same as in ✉ Parent Reports. Under it, <strong>Past reports</strong>: each earlier week's report exactly as you copied it, with <strong>‹ Older</strong> and <strong>Newer ›</strong>. A report is kept once you press Copy report (from 2026-10-28 on); a week you never copied isn't there.</li>
     <li><strong>Student Context</strong>, one week at a time: <strong>‹ Older</strong> and <strong>Newer ›</strong> move between weeks, and <strong>Open this week ↗</strong> opens the doc at that week. (A week from before 2026-10-28 shows <strong>Open the doc ↗</strong> until your admin adds its link.)</li>
+    <li><strong>Re-ratings</strong>: see <a href="#turnin">Grading and Competency Ratings</a>.</li>
+    <li><strong>Show feedback history</strong>: every feedback the student has had, read live from their documents.</li>
+    <li><strong>Family contacts</strong>, with <strong>Log this contact</strong>; and, with ⚙ Settings › Home language on, the student's <strong>Home language</strong>.</li>
+    <li><strong>DECA and work-based learning</strong> ratings, and <strong>Last week's report</strong>.</li>
   </ul>
+
+  <p style="color:var(--mid);margin-bottom:20px"><strong>Also on the dashboard.</strong> <strong>Where the class is shakiest</strong>: the three competencies each course has met least. <strong>✓ Done for you this week</strong>: what the system did for you this week. An <strong>Unenrolled</strong> tag on a row: the student left the course; their work stays, and they get no new lessons or warm-ups. Two emails reach you each school day: the <strong>CAS morning notice</strong> at 6:15 and the <strong>CAS afternoon notice</strong> at 3:45, each with what needs you, or that all is clear. Each course also has a <strong>Covered So Far — &lt;course&gt;</strong> doc, rewritten each night, listing what has been taught: a source for your course notebook and the students' notebook. A check that timed out restarts by itself, up to twice, 12 minutes apart.</p>
 
   <p style="color:var(--mid);margin-bottom:20px"><strong>Showing (the lesson picker).</strong> It opens on the <strong>current lesson</strong> for each course: the lesson whose start date in 📅 Lessons is the latest on or before today. Pick another lesson, or <strong>All assignments</strong> at the bottom.</p>
 
@@ -271,7 +277,9 @@ footer{background:var(--slate);color:rgba(255,255,255,0.72);text-align:center;pa
     <tbody>
       <tr><td class="td-label">✉ Parent Reports</td><td>This week's report for each student, to copy into an email you send yourself. Course and Student pickers show one course or one student. See <a href="#parent-reports">Parent Reports</a></td></tr>
       <tr><td class="td-label">🎓 Competency ratings</td><td>Confirm or set each student's SCR rating. See <a href="#turnin">Grading and Competency Ratings</a></td></tr>
-      <tr><td class="td-label">📅 Lessons</td><td>Start dates, rollout status, and lesson edits. See <a href="#create">Lessons and Start Dates</a></td></tr>
+      <tr><td class="td-label">📅 Lessons</td><td>Start dates, rollout status, and lesson edits. See <a href="#create">Lessons and Start Dates</a>. The tools for building a course (Lesson map, Use pacing, Course starts, Start a course, Paste from your designer, Canvas-course drafts) are in <code>cas-ccps/docs/BUILD_YOUR_COURSE.md</code></td></tr>
+      <tr><td class="td-label">✏ Warm-up points</td><td>Each student's warm-up points for a marking period and course, against the term's goal. Set the goal for the term here (<strong>Save goal</strong>); until you do, it is 100. Students see their points out of this goal</td></tr>
+      <tr><td class="td-label">🗺 Class map</td><td>Per course, each student against each competency with evidence this school year: Shown, Partly shown or Not shown yet, with the counts. A blank cell means no evidence yet, not a gap</td></tr>
       <tr><td class="td-label">⚙ Settings</td><td>Each feature on or off per course, the marking period dates, and activity and delay days. See <a href="#settings">Settings</a></td></tr>
       <tr><td class="td-label">👁 View as a student</td><td>Opens the Student Dashboard in a new tab as a made-up student, “Demo Student”, on your own lessons, in every card state. Press its buttons to see what a student sees; nothing is saved and no document opens. Bookmark that tab to come back to it. Only you can open it: anyone else gets their own page</td></tr>
       <tr><td class="td-label">❓ Terms</td><td>What each word and number on the dashboard means. Escape closes it</td></tr>
@@ -348,7 +356,7 @@ footer{background:var(--slate);color:rgba(255,255,255,0.72);text-align:center;pa
         <strong>Open 📅 Lessons</strong>
         <p>One table per course: Lesson, Status (Current, Upcoming, Taught or No date), Starts, and Last rollout. Next to each course name: whether the rollout is on, or “a trial run (changes nothing)”.</p>
         <p><strong>Make lesson doc</strong> makes your teacher doc for that lesson, in a <em>Lesson Plans</em> folder: the plan (with the due date and links to this dashboard and the agenda), an <strong>itinerary</strong> (what happens when, with minutes for your blocks on Schedule A and B, drafted from the lesson; change any minutes or words there), look-fors, for a lesson in parts a <strong>Parts</strong> section (each part's task, whether it is a doc, a form or slides, what Submit checks before feedback, and what opens it), <strong>What the feedback checks</strong> (what the automatic feedback grades against, your grading notes, and what it takes to pass), a section for each day it runs with room for notes, and <strong>Class status</strong> per period (documents made, shared, not started, submitted, waiting for feedback, to revise, passed), then <strong>Not shown yet</strong>: each goal with how many students' checked work hasn't shown it, most first, so you know what to reteach. The dashboard says who. Once made, it shows <strong>Lesson doc ↗</strong>, and the button reads <strong>Refresh status</strong>: it updates Class status only, so your edits stay. With the nightly rollout on, the doc is made for you before the lesson starts.</p>
-        <p><strong>Today's agenda</strong> (next to each course name) adds the day's slide to your agenda deck and opens it there. There is one deck for the school year, in an <em>Agendas</em> folder, with a slide for each day, newest first, so the deck becomes your record of what each day took. Both courses are on the same slide when both meet that day: a column each with its lesson, its plan (each part with each period's minutes) and its learning targets, the bell schedule with each course's periods marked, and what is due and your announcements. On a day only one course meets, the slide is that course's: the lesson and the day, the schedule, today's plan with its modes, the bell schedule, what is due and your announcements, and up to three learning targets. Either course's button makes the same day's slide. To add an announcement, add a row to the Central Ledger's <em>AgendaAnnouncements</em> tab: the first date, the last date (blank for one day), the course or <em>all</em>, and the text. The slide's speaker notes hold each part's script and a <strong>YOUR NOTES</strong> section for how the day went; it is kept when the slide is remade. The plan reads your lesson doc's itinerary, so change the minutes there and press it again to remake the day's slide. On a day with no class it makes the next class day's. With the nightly rollout on, tomorrow's slide is made for you each night.</p>
+        <p><strong>Today's agenda</strong> (next to each course name) adds the day's slide to your agenda deck and opens it there. There is one deck for the school year, in an <em>Agendas</em> folder, with a slide for each day, newest first, so the deck becomes your record of what each day took. Every course that meets that day is on the same slide: a column each with its lesson, its plan (each part's title with its minutes under it) and its learning targets, the bell schedule with the periods meeting in each block marked (“· P1”), and what is due and your announcements. On a day only one course meets, the slide is that course's: the lesson and the day, the schedule, today's plan with its modes, the bell schedule, what is due and your announcements, and up to three learning targets. Any course's button makes the same day's slide. To add an announcement, add a row to the Central Ledger's <em>AgendaAnnouncements</em> tab: the first date, the last date (blank for one day), the course or <em>all</em>, and the text. The slide's speaker notes hold each part's script and a <strong>YOUR NOTES</strong> section for how the day went; it is kept when the slide is remade. The plan reads your lesson doc's itinerary, so change the minutes there and press it again to remake the day's slide. On a day with no class it makes the next class day's. With the nightly rollout on, tomorrow's slide is made for you each night.</p>
       </div>
     </div>
     <div class="step">
@@ -362,21 +370,21 @@ footer{background:var(--slate);color:rgba(255,255,255,0.72);text-align:center;pa
       <div class="step-n">3</div>
       <div class="step-body">
         <strong>Edit a lesson, or add one</strong>
-        <p><strong>Edit</strong> opens the lesson's fields as a draft. <strong>+ New lesson</strong> (next to the course name) starts an empty one: title, objective, activity, the student task or a brief for it, a warm-up anchor, vocabulary, and competencies with a tier each.</p>
+        <p><strong>Edit</strong> opens the lesson's fields as a draft. <strong>+ New lesson</strong> (next to the course name) starts an empty one: title, objective, activity, the student task, a warm-up anchor, vocabulary, and competencies with a tier each.</p>
       </div>
     </div>
     <div class="step">
       <div class="step-n">4</div>
       <div class="step-body">
         <strong>Save draft, then Submit for import</strong>
-        <p>Submit only works once every required field is filled. The draft is imported that evening and comes back as a proposal.</p>
+        <p>Submit only works once every required field is filled. The lesson is built at once, with the same rules as the built-in lessons, and comes back as a proposal: the student task with its “What your work needs to show” list.</p>
       </div>
     </div>
     <div class="step">
       <div class="step-n">5</div>
       <div class="step-body">
         <strong>Review the proposal</strong>
-        <p>Open it under Lesson drafts. Choose <strong>Accept the proposal</strong>, or <strong>Return with my note</strong> to send it back. An accepted lesson goes live once the change is reviewed and published (the screen calls this a PR: a reviewed change to the system's files).</p>
+        <p>Open it under Lesson drafts. Choose <strong>Accept the proposal</strong>, or <strong>Return with my note</strong> to send it back. An accepted lesson is live at once; a new one is added to 📅 Lessons without a start date. A task left as a brief, or an edit to a lesson in parts, can't be built here; the screen says so.</p>
       </div>
     </div>
   </div>
@@ -446,13 +454,15 @@ footer{background:var(--slate);color:rgba(255,255,255,0.72);text-align:center;pa
       <tr><td class="td-label">Reflection on Submit</td><td>Submit for Feedback asks one or two short questions about how the student worked; the answers go with the work</td><td>Submit sends the work straight away</td></tr>
       <tr><td class="td-label">Warm-up style lock (research)</td><td>Keeps the warm-up style the system is confident works for a student; its email goes out only when every course is on</td><td>The style is chosen fresh each time</td></tr>
       <tr><td class="td-label">Parent reports ready on Fridays</td><td>Each Friday at 5 a.m. the week's reports for that course's students are logged in ParentReportLog as ready, not yet copied; nothing is sent</td><td>A report is built when you open ✉ Parent Reports; only the ones you copy are logged</td></tr>
+      <tr><td class="td-label">Home language</td><td>A student's page has a Home language field, and with one set, a machine-translated copy of this week's parent report on request, labeled as not checked by you. The English report is unchanged</td><td>No home language field and no translations</td></tr>
+      <tr><td class="td-label">Canvas cartridge on Fridays</td><td>Each Friday night a Canvas cartridge with the coming week's assignments and due dates goes in your teacher folder, to import in Canvas</td><td>No weekly cartridge; Canvas assignments are posted by hand</td></tr>
     </tbody>
   </table>
 
   <p style="color:var(--mid);margin-bottom:20px"><strong>Marking periods.</strong> The last day of each marking period, as dates. The term on both dashboards and in the reports changes the day after. Until you change one, they're the district calendar's. They save with <strong>Save changes</strong>.</p>
   <p style="color:var(--mid);margin-bottom:20px"><strong>Activity and delay days.</strong> A day that runs a different bell schedule from usual: an activity day, a 2-hour delay, an early release that isn't on the district calendar, or an A or B day swapped. Press <strong>+ Add a day</strong>, pick the date and the schedule, and save. The lesson doc and the daily agenda then use that day's minutes. An agenda already made for the day changes when you press <strong>Today's agenda</strong> in 📅 Lessons again. The district calendar's early release days are already known, so you don't need to add them.</p>
 
-  <p style="color:var(--mid);margin-bottom:20px"><strong>What a feedback comment says.</strong> “Feedback, &lt;date and time&gt;”, then “Result: ✅ Passed. Your work meets the standard.” or “Result: ✏️ Revise, then submit again.”, then the report (overall assessment, each competency and task requirement MET / PARTIALLY MET / NOT MET, required revisions) and what to do next.</p>
+  <p style="color:var(--mid);margin-bottom:20px"><strong>What a feedback comment says.</strong> “CAS feedback (AI), &lt;date and time&gt;”, then “Result: ✅ Passed. Your work meets the standard.” or “Result: ✏️ Revise, then submit again.”, then the report (overall assessment, each competency and task requirement MET / PARTIALLY MET / NOT MET, and required revisions, which on a pass are “TO MAKE IT STRONGER (optional)”) and what to do next. It ends by saying that resolving the comment only hides it.</p>
 </div>
 
 <!-- MODULE 2 -->
@@ -580,7 +590,7 @@ footer{background:var(--slate);color:rgba(255,255,255,0.72);text-align:center;pa
       <tr>
         <td class="td-label">“I deleted part of my document”</td>
         <td>They changed the assignment, the grey line or the bottom line</td>
-        <td>File → Version history → See version history to restore. If the grey line or the CONFIG_ID line is gone for good, contact your admin</td>
+        <td>File → Version history → See version history to restore. If the grey line or the last line (“↑ Write your response above…”) is gone for good, contact your admin</td>
       </tr>
       <tr>
         <td class="td-label">“My Info is wrong”</td>
@@ -640,10 +650,10 @@ footer{background:var(--slate);color:rgba(255,255,255,0.72);text-align:center;pa
 
   <div class="callout callout-rose">
     <span class="callout-icon" aria-hidden="true">⚠️</span>
-    <div class="callout-body"><strong>One scale, 1 is the highest.</strong> Competency ratings and the AI's rating of a passing check both use the SCR scale, shown as “SCR 3 — Limited supervision”. Changing a suggested rating from 2 to 4 lowers it. Changing a suggested rating from 2 to 4 lowers it.</div>
+    <div class="callout-body"><strong>One scale, 1 is the highest.</strong> Competency ratings and the AI's rating of a passing check both use the SCR scale, shown as “SCR 3 — Limited supervision”. Changing a suggested rating from 2 to 4 lowers it.</div>
   </div>
 
-  <p style="color:var(--mid);margin-bottom:20px"><strong>Competencies done.</strong> For each course, a student's competencies you have rated 1 to 3 (limited supervision or better), out of every competency in the course: 113 for 8175, 108 for 8177. Only your confirmed ratings count, not the AI's suggestions, and a later rating replaces an earlier one. It shows on the student's page and in Student Context; students see their own on their dashboard, counting every teacher's ratings.</p>
+  <p style="color:var(--mid);margin-bottom:20px"><strong>Competencies done.</strong> For each course, a student's competencies you have rated 1 to 3 (limited supervision or better), out of every competency in the course: 113 for 8175, 108 for 8177, 101 for 8110. Only your confirmed ratings count, not the AI's suggestions, and a later rating replaces an earlier one. It shows on the student's page and in Student Context; students see their own on their dashboard, counting every teacher's ratings.</p>
 
   <p style="color:var(--mid);margin-bottom:20px"><strong>How the AI suggests a rating</strong> (updated weekly). Every check records evidence for the competencies it grades. One assignment counts once, at its best result, so drafts don't count against a student. With 3 or more assignments, it averages the 3 best (Met = 2, Partially met = 3, Not met = 4) and rounds. With fewer than 3, there's no suggestion yet. It only ever suggests 2, 3 or 4: 1 and 5 are yours alone.</p>
 </div>
@@ -681,16 +691,17 @@ footer{background:var(--slate);color:rgba(255,255,255,0.72);text-align:center;pa
     <thead><tr><th style="width:30%">Item</th><th>Can you change it?</th><th>How</th></tr></thead>
     <tbody>
       <tr><td class="td-label">Lesson start dates</td><td class="td-action">✅ Yes</td><td>📅 Lessons → Starts. Saves when you press Enter or leave the box</td></tr>
-      <tr><td class="td-label">A lesson's text, task and competencies</td><td class="td-action">✅ Through a draft</td><td>📅 Lessons → Edit. The draft is reviewed before students see it</td></tr>
+      <tr><td class="td-label">A lesson's text, task and competencies</td><td class="td-action">✅ Through a draft</td><td>📅 Lessons → Edit. Submit it, then accept the proposal it builds; it is live at once</td></tr>
       <tr><td class="td-label">A new lesson</td><td class="td-action">✅ Through a draft</td><td>📅 Lessons → + New lesson</td></tr>
-      <tr><td class="td-label">Features (feedback as a comment, warm-ups, the rollout, the reflection)</td><td class="td-action">✅ Yes</td><td>⚙ Settings, per course</td></tr>
+      <tr><td class="td-label">Features (feedback as a comment, warm-ups, the rollout, the reflection, the warm-up style lock, parent reports, home language, the Canvas cartridge)</td><td class="td-action">✅ Yes</td><td>⚙ Settings, per course</td></tr>
+      <tr><td class="td-label">The warm-up points goal</td><td class="td-action">✅ Yes</td><td>✏ Warm-up points → Goal for the term</td></tr>
       <tr><td class="td-label">Marking period dates</td><td class="td-action">✅ Yes</td><td>⚙ Settings → Marking periods</td></tr>
       <tr><td class="td-label">Activity and delay days</td><td class="td-action">✅ Yes</td><td>⚙ Settings → Activity and delay days</td></tr>
       <tr><td class="td-label">Student details (name, class, period)</td><td class="td-action">❌ Ask your admin</td><td>They come from the Canvas roster</td></tr>
       <tr><td class="td-label">A student's document</td><td class="td-action">💬 Comment only</td><td>The student edits; you can comment</td></tr>
       <tr><td class="td-label">Grades</td><td class="td-action">✅ In Canvas</td><td>The suggested rating is a reference; the grade is yours</td></tr>
       <tr><td class="td-label">Competency ratings</td><td class="td-action">✅ Yes</td><td>🎓 Competency ratings: confirm, or enter 1–5</td></tr>
-      <tr><td class="td-label">The system's spreadsheets</td><td class="td-action">❌ Don't edit</td><td>Except a step a timeout email asks for</td></tr>
+      <tr><td class="td-label">The system's spreadsheets</td><td class="td-action">❌ Don't edit</td><td>Except a step a timeout email asks for, a held feedback's wording, and your agenda announcements (the Central Ledger's <em>AgendaAnnouncements</em> tab)</td></tr>
     </tbody>
   </table>
 </div>
@@ -723,11 +734,11 @@ footer{background:var(--slate);color:rgba(255,255,255,0.72);text-align:center;pa
     <div><dt>Warm-up readiness</dt><dd>How much the system knows about each student, from checks and warm-up answers. Click a number to see those students.</dd></div>
     <div><dt>Personalized learning profile</dt><dd>The system’s growing guess of what kind of warm-up works for a student; “ready for fully personalized feedback” means it’s confident.</dd></div>
     <div><dt>Student Context</dt><dd>One document per student that gathers their lessons, checks and warm-ups, updated weekly.</dd></div>
-    <div><dt>More ▾</dt><dd>The header’s menu of the tools used less often: ✉ Parent Reports, 🎓 Competency ratings, 📅 Lessons, ⚙ Settings, 👁 View as a student and ❓ Terms. Student Context, 🎟 Turn-in codes, ↻ Refresh and the year menu stay in the header.</dd></div>
+    <div><dt>More ▾</dt><dd>The header’s menu of the tools used less often: ✉ Parent Reports, 🎓 Competency ratings, 📅 Lessons, ✏ Warm-up points, 🗺 Class map, ⚙ Settings, 👁 View as a student and ❓ Terms. Student Context, 🎟 Turn-in codes, ↻ Refresh and the year menu stay in the header.</dd></div>
     <div><dt>Current lesson</dt><dd>The lesson whose start date in 📅 Lessons is the latest on or before today, per course.</dd></div>
     <div><dt>Rollout</dt><dd>The nightly job that makes and shares each lesson’s student documents from its start date (2 days ahead). As a trial run (its ⚙ Settings switch off) it only reports what it would do and changes nothing.</dd></div>
     <div><dt>Feedback as a comment</dt><dd>Where a student’s feedback goes: a comment on the document, or written into it. Set per course in ⚙ Settings.</dd></div>
-    <div><dt>⚙ Settings</dt><dd>Turns each feature on or off per course (feedback as a comment, warm-ups on the Student Dashboard, the nightly lesson rollout, the reflection on Submit, the warm-up style lock, parent reports ready on Fridays) and sets the marking period end dates. Changes wait for Save changes, closing with unsaved changes asks first, and each saved change is kept in the SettingsLog tab.</dd></div>
+    <div><dt>⚙ Settings</dt><dd>Turns each feature on or off per course (feedback as a comment, warm-ups on the Student Dashboard, the nightly lesson rollout, the reflection on Submit, the warm-up style lock, parent reports ready on Fridays, home language, the Canvas cartridge on Fridays) and sets the marking period end dates. Changes wait for Save changes, closing with unsaved changes asks first, and each saved change is kept in the SettingsLog tab.</dd></div>
     <div><dt>3-Odd / 3-Even</dt><dd>The two halves of period 3, which meet on alternate (odd or even) calendar dates.</dd></div>
     <div><dt>Marking period</dt><dd>A term code like 2627_MP1 is marking period 1 of 2026–27.</dd></div>
     <div><dt>Turn-in code</dt><dd>The code a student pastes into the Canvas assignment for completion credit. The Student Dashboard gives it once they answer one question about their feedback and the check says the answer addresses it. In 🎟 Turn-in codes you can give one yourself (with a reason), open an assignment after its marking period, and check the codes in a Canvas submissions download.</dd></div>

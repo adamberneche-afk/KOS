@@ -110,13 +110,13 @@ The lesson’s title, then the assignment in small text, then a page break.
 
 A “Your response” heading at the top of the next page, the grey response line, and the writing space below it.
 
-#### CONFIG_ID line
+#### Last line and footer
 
-Ties the document to its lesson. Feedback arrives as comments, so the document has no feedback zone.
+“↑ Write your response above. Nothing below this is checked.” ends the writing space; the page footer carries the assignment code that ties the document to its lesson. Feedback arrives as comments, so the document has no feedback zone.
 
 ## Full Pipeline
 
-As the code runs it on 2026-10-23. The Central Ledger’s frequent jobs run from one every-minute trigger, `runLedgerCycle()`, each at its own cadence.
+As the code runs it. The Central Ledger’s frequent jobs run from one every-minute trigger, `runLedgerCycle()`, each at its own cadence.
 
 Lessons and Assignments
 
@@ -130,7 +130,7 @@ Sets start dates in 📅 Lessons; edits or writes lessons as drafts
 
 **Script 65**
 
-Saves the draft to LessonDrafts; an evening import makes it a reviewed change
+Saves the draft to LessonDrafts and builds it at once (65b); Accept puts it live in the Lessons tab
 
 🗂️
 
@@ -232,7 +232,7 @@ Warm-ups
 
 **Flow 3**
 
-Warm-up text, with a returning student’s lead-in, through Flow3Input (Script 41; Flow 5 merged into it 2026-11-01)
+Warm-up text, with a returning student’s lead-in, through Flow3Input (Script 41)
 
 ✍️
 
@@ -246,7 +246,7 @@ Answers in the dashboard’s text box
 
 Scores it overnight, through Flow4Input (Script 41)
 
-Turning In (the turn-in code, live 2026-11-09)
+Turning In (the turn-in code)
 
 💬
 
