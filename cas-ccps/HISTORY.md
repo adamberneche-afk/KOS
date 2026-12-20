@@ -4765,3 +4765,22 @@ Friday cartridge and nightly LessonMap rewrite, and the "can't tell"
 message. The FERPA map gains Courses, LessonMap, CanvasAssignments and
 SafetyAlertRecord. The compliance drafts say "suggested rating" and
 "competency".
+
+### 2026-12-20 — Docs audit, part 5: the user guides
+
+The four user guides checked against the code. A lesson draft is built and
+proposed at once, and goes live on Accept (no evening import). The teacher
+guides gain ✏ Warm-up points (the term's goal, 100 until set), 🗺 Class
+map, the Home language and Canvas cartridge switches, the student page's
+feedback history, family contacts and other sections, the shakiest-three
+card, the done-for-you line, the Unenrolled tag, the morning and afternoon
+notices, Covered So Far and the automatic restart of a timed-out check; the
+agenda covers every course that meets. The feedback comment starts "CAS
+feedback (AI)", and a pass's revisions are optional. The student guide's
+"Passed" turn-in question, the year menu that is gone, Talk with my
+teacher, the pause messages and Show me around are corrected or added, and
+its glossary is held equal to the dashboard's list by a test, as the
+teacher guides' are. In code, the More ▾ and ⚙ Settings terms list every
+item, the student "Marking period" term drops the year menu, and the
+re-rating note says "competencies". Turn-in codes as the norm, the two
+retired card states and Hold wait for their code changes.

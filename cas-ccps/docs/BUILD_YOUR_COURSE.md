@@ -43,8 +43,8 @@ They come from the course's export in the CTE Resource Center.
 4. **Start the course** writes them into CAS, and the course is listed in
    the panel with **+ New lesson**.
 
-A course already built into CAS (8175, 8177 and the operator's other
-courses) is refused: its data comes with the code. Starting a course you
+A course already built into CAS (8110, 8175 and 8177, in
+`cas-ccps/data/courses/courses.json`) is refused: its data comes with the code. Starting a course you
 started before, from a newer export, replaces its competencies.
 
 ## 2. See where your lessons are

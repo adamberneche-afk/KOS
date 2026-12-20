@@ -422,3 +422,15 @@ test('both teacher guides list the same words and meanings as the Terms panel', 
   }
 });
 
+// The student guide's glossary says it is the dashboard's ❓ What do these
+// mean? list; it had drifted (a term missing, a meaning out of date).
+test('the student guide lists the same words and meanings as What do these mean?', () => {
+  const { exported } = pages();
+  const asHtml = (x) => x.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const html = require('fs').readFileSync(path.join(__dirname, '..', '..', 'cas-ccps', 'docs', 'STUDENT_QUICK_START.html'), 'utf8');
+  const start = html.indexOf('<dl class="terms">');
+  const dl = html.slice(start, html.indexOf('</dl>', start));
+  const listed = [...dl.matchAll(/<dt>([\s\S]*?)<\/dt><dd>([\s\S]*?)<\/dd>/g)].map((m) => [m[1], m[2]]);
+  assert.deepEqual(listed, exported.CAS_STUDENT_TERMS.map((t) => [asHtml(t[0]), asHtml(t[1])]));
+});
+
