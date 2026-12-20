@@ -61,7 +61,7 @@
  * path below returns without writing the doc or the staging row.
  *
  * THE GROUNDEDNESS GATE (added after the Round 17 incident — see
- * CHANGELOG.md). A Curator-type return is checked for shared vocabulary
+ * HISTORY.md). A Curator-type return is checked for shared vocabulary
  * with its own source document BEFORE the doc is ever overwritten. Round
  * 17's first real Studio build had Gemini proceed without reading the
  * source doc at all ("Workspace sources is turned off") and return
@@ -790,7 +790,7 @@ function _srPruneResolvedSuspectFabrication_(sheet, staging) {
 // GROUNDEDNESS GATE
 // ================================================================
 //
-// WHY THIS EXISTS. Round 17's first real Curator build (CHANGELOG.md) hit a
+// WHY THIS EXISTS. Round 17's first real Curator build (HISTORY.md) hit a
 // run where Gemini's log said outright it proceeded without ever reading
 // the source document ("Workspace sources is turned off... Request was
 // sent without file references from variables") and still returned

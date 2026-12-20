@@ -1,7 +1,7 @@
 'use strict';
 // Regression tests for kos-personal/13_StudioInputBuilder.gs — closes the
 // live in-Studio Docs-read both Studio flows used to have (the exact
-// surface CHANGELOG.md's Round 17 incident hit: Gemini proceeding without
+// surface HISTORY.md's Round 17 incident hit: Gemini proceeding without
 // reading the document because Studio's own "Get document" step silently
 // failed, and returning well-formed output anyway). Apps Script now reads
 // the doc once, before Studio ever runs, and writes the text into a flat

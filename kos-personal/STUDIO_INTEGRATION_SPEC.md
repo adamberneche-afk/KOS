@@ -8,7 +8,7 @@
 > file is closed). Their last step is a native add-row into `STUDIO_RETURN`;
 > `harvestStudioReturns()` (`12_StudioReturnHarvest.gs`) does the write-back.
 > Three history paragraphs that stood here (the 2026-09-08 status, why the
-> Docs-read step went, Round 17's open questions) are in `CHANGELOG.md`, "The
+> Docs-read step went, Round 17's open questions) are in `HISTORY.md`, "The
 > guides' history banners moved here (2026-11-21)", word for word.
 >
 > **The Registrar's two flows (D14, 2026-11-01)** follow the same shape on

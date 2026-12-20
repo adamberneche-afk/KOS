@@ -14,7 +14,7 @@
 // 11_Registrar_CogRelay.gs's design had each flow read the curriculum draft
 // from Drive itself and write Cog_N_JSON_Output and Current_State straight
 // onto REGISTRAR_LEDGER. Neither flow was ever built, and that shape is the
-// one rule 1 and CHANGELOG.md's Round 17 incident rule out: a live Drive
+// one rule 1 and HISTORY.md's Round 17 incident rule out: a live Drive
 // read in Studio can fail silently while Gemini still returns well-formed
 // JSON, and a flow that writes state can't be checked by anything. So:
 //

@@ -7,7 +7,7 @@
 // used an incompatible schema (Status/Payload columns, PENDING_INFERENCE/
 // IN_PROCESS values, ID_BRAIN_TRUST_INDEX property key) that did not
 // match the real STAGING_PIPELINE sheet the other 9 files write to. The
-// superseded version is no longer in the working tree; CHANGELOG.md
+// superseded version is no longer in the working tree; HISTORY.md
 // (the Turnstile rebuild) describes it.
 //
 // PURPOSE

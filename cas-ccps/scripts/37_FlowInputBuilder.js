@@ -915,7 +915,7 @@ function _fiPostReflectionComment_(fileId, reflection) {
 
 // ---------------------------------------------------------------------------
 // _fiCheckPlausibility_ — a FERPA-safe backstop against kos-personal's
-// Round 17 incident (CHANGELOG.md there, 12_StudioReturnHarvest.gs's
+// Round 17 incident (HISTORY.md there, 12_StudioReturnHarvest.gs's
 // _srCheckGroundedness_ here means kos-personal): Gemini proceeding without
 // reading its source material and returning well-formed, schema-passing
 // output anyway. A green run and a real answer look identical from every

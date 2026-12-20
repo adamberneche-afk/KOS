@@ -145,7 +145,7 @@ function coveringRecord(file, catalog) {
 // the order their entries run in.
 const LIVE_LOGS = [
   { path: 'cas-ccps/HISTORY.md', order: 'oldest-first' },
-  { path: 'kos-personal/CHANGELOG.md', order: 'newest-first' },
+  { path: 'kos-personal/HISTORY.md', order: 'newest-first' },
   { path: 'leader-hub/HISTORY.md', order: 'oldest-first' },
 ];
 

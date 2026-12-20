@@ -1,7 +1,7 @@
 # RTP: Recursive Thought Partner v8.0
 ### The Headless Studio Edition
 
-RTP (the Recursive Thought Partner) is a personal intelligence infrastructure built on Google Apps Script: a thinking partner (a Claude Project) and the state machine behind it. KOS is the name of the whole repo this folder lives in. Names scripts read keep KOS (the `KOS_*` docs, the `KOS SESSION LOG` header, the `KOS/Family` label, the Studio flows' names, the code's file headers); everywhere else this system is RTP. It captures your AI working sessions, extracts structured knowledge from them, and routes that knowledge to the right places in a system you own. Everything — your data, your processing logic, your folder hierarchy — lives in your Google account. **By default**, nothing is on a vendor server — see `CFG.INFERENCE_MODE` in the Key Configuration table below for the one explicit, opt-in exception.
+RTP (the Recursive Thought Partner) is a personal intelligence infrastructure built on Google Apps Script: a thinking partner (the RTP: one set of instructions on any harness, a Claude Project, Gemini skills or another chat LLM; `rtp/`) and the state machine behind it. KOS is the name of the whole repo this folder lives in. Names scripts read keep KOS (the `KOS_*` docs, the `KOS SESSION LOG` header, the `KOS/Family` label, the Studio flows' names, the code's file headers); everywhere else this system is RTP. It captures your AI working sessions, extracts structured knowledge from them, and routes that knowledge to the right places in a system you own. Everything — your data, your processing logic, your folder hierarchy — lives in your Google account. Nothing runs on a vendor server: the pipeline is Apps Script and Workspace Studio in your account, and the thinking partner runs in whichever harness you open (`rtp/`).
 
 The core problem it solves: you spend hours in AI sessions making decisions, building expertise, and generating insight. At the end of each session, almost all of that value disappears. You might copy a few action items. RTP routes everything — vector weights, state updates, action items, pivots, cog verdicts — automatically, so your system gets smarter with every session rather than resetting to zero.
 
@@ -9,31 +9,15 @@ The core problem it solves: you spend hours in AI sessions making decisions, bui
 
 ## Status quo, and how it got here
 
-This README documents the system as it is today. The full history of what was found and fixed — the original reconciliation pass, the Round 3 reupload batch, and nine rounds of dedicated UI/UX hardening — is in [`CHANGELOG.md`](./CHANGELOG.md), split out from here so this file stays a current-state reference instead of a changelog with documentation mixed in.
+This README documents the system as it is today. The full history of what was found and fixed — the original reconciliation pass, the Round 3 reupload batch, and nine rounds of dedicated UI/UX hardening — is in [`HISTORY.md`](./HISTORY.md), split out from here so this file stays a current-state reference instead of a changelog with documentation mixed in.
 
-> **Status (2026-10-22).** The place to plan and decide is the RTP Claude
-> Project ([`claude-project/`](./claude-project/README.md),
-> `meta/PLAN_2026-10.md`); the RTP Gem and `RTP_CORE_ROUTER_V6_0.md` are
-> frozen. Both Studio Flows (Curator and VECTOR_CLASSIFY) are built by hand
-> in Studio: their Ask Gemini steps read the `FlowPrompts` tab, and their
-> last step is a native add-row into `STUDIO_RETURN`, which
-> `harvestStudioReturns()` writes back. The 2026-10-22 web app changes
-> (plain words and a ❓ Terms panel, the "Needs you" strip, failed items
-> with Retry, the Seven Bridges review, an archive that keeps failed rows,
-> nothing stored in the browser) are merged and live. Ingestion D and E
-> (#336: Sensor 2's duplicate guard, at most 20 rows a queue run,
-> `logQueueMetrics()`) were pushed 10-29; `archive/2026-27-Q1/meta/HANDOFF_2026-10-29.md`
-> is the current handoff. Still the operator's: the data
-> repairs in [`HANDOFF_2026-09-28.md`](../archive/2026-27-Q1/kos-personal/HANDOFF_2026-09-28.md) (requeue
-> the terminal backlog with `19_StagingRequeue.gs` or Queue → Failed items
-> → Retry, and the `VECTOR_MATRIX` repair in `21_VectorMatrixRepair.gs`);
-> the primer's Data Quality block shows what is left.
->
-> History: on 2026-09-29 the Curator Flow's Ask-a-Gem steps became Ask
-> Gemini steps reading `FlowPrompts`, which fixed its persona-shaped output
-> (the 2026-09-20 export's 114 harvest failures), so the rebind
-> [`STUDIO_REBIND_HANDOFF.md`](../archive/2026-27-Q1/kos-personal/STUDIO_REBIND_HANDOFF.md) describes was
-> never needed (that file is closed).
+> **Status:** what is live and what waits on the operator is in the newest
+> handoff, `meta/HANDOFF_<date>.md` (its "What is live" section and the
+> operator queue). The RTP is one thinking partner on any harness (`rtp/`);
+> the RTP Gem and `RTP_CORE_ROUTER_V6_0.md` are frozen and the Gems retired.
+> Both Studio flows (Curator and VECTOR_CLASSIFY) are built by hand in
+> Studio from the `FlowBuildSpec` and `FlowPrompts` tabs; their last step
+> adds a row to `STUDIO_RETURN`, which `harvestStudioReturns()` writes back.
 
 ---
 
@@ -47,14 +31,14 @@ has it in history.
 
 ```
 appsscript.json            OAuth scopes, web app config                    ✅ in repo — scopes verified against actual code usage, clean
-1_Config_And_Deploy.gs     CFG constants, deploy, triggers                 ✅ in repo — all documented CFG keys present, 17-trigger install
+1_Config_And_Deploy.gs     CFG constants, deploy, triggers                 ✅ in repo — all documented CFG keys present, 19-trigger install
 2_Ingestion_Sensors.gs     Sensor 1 (Drive), Sensor 2 (webhook), Sensor 3   ✅ in repo
 3_Queue_Processor.gs       Queue processor, processIntakePayload           ✅ in repo — getQueueMetrics() + shadow matrix hook added
 4_Vector_Router.gs         Vector routing, incubator, decay, promotion     ✅ in repo
 5_Error_And_Utilities.gs   Error log, daily digest, utilities              ✅ in repo — shadow matrix, completeOnboarding(), onboarding close-out, staging archive
 6_Governance.gs            Mutations, sweepers, Seven Bridges council      ✅ in repo — daily primer, council status, getCouncilReviewForWebApp()
 7_WebApp.gs                doGet, doPost, server functions                 ✅ in repo — doGet() template-evaluates mode; getInboundFolderUrl() added
-8_WebApp_UI.html           Mobile web app (Add / Queue / System tabs)      ✅ in repo — plain words + ❓ Terms panel (GLOSSARY), "Needs you" strip and tab badges, failed items with Retry, Seven Bridges review; nothing stored in the browser (drafts in page memory); managed_service panel gated behind CFG.INFERENCE_MODE
+8_WebApp_UI.html           Mobile web app (Add / Queue / System tabs)      ✅ in repo — plain words + ❓ Terms panel (GLOSSARY), "Needs you" strip and tab badges, failed items with Retry, Seven Bridges review; nothing stored in the browser (drafts in page memory)
 9_UI_Diagnostics.gs        HITL functions, Socratic onboarding, menu       ✅ in repo
 10_Turnstile.gs            Matrix turnstile state machine                 ✅ in repo — rebuilt against the real schema (original was in archived/, removed — see the dead-code cleanup note below)
 11_Registrar_CogRelay.gs   Curriculum-drafts auditing pipeline (Registrar) ✅ in repo — see "Registrar / Cog Relay" below
@@ -86,14 +70,14 @@ appsscript.json            OAuth scopes, web app config                    ✅ i
 37_SessionHarness.gs       Which harness wrote each session log (its Harness: line, or an older Source: line), SESSION_LOG's Harness column, and the primer's week count by harness
 38_OperatorQueue.gs        The primer's operator-queue line: overdue, due today and this week, from the rows in 38b; newestDriveFileNamed_, which 26 uses too
 38b_OperatorQueueData.gs   GENERATED by tools/operator-queue/build.js from meta/OPERATOR_QUEUE.json: the queue's rows, pushed with kos-personal
-archive/inference-service/ Optional Node.js managed-inference backend — ARCHIVED 2026-11-17 (dormant since D16; needs Google Cloud, off for the district)
-rtp-core-router/protocols/ governance/protocol docs                       ✅ filed in — see CHANGELOG.md. SMPs aren't kept here: `SMP_REGISTER` + `01.3_SMP_PROPOSALS` (meta/SMP_PROCESS.md)
+../archive/2026-27-Q2/kos-personal/archive/inference-service/ Optional Node.js managed-inference backend — ARCHIVED 2026-11-17 (dormant since D16; needs Google Cloud, off for the district)
+rtp-core-router/protocols/ governance/protocol docs                       ✅ filed in — see HISTORY.md. SMPs aren't kept here: `SMP_REGISTER` + `01.3_SMP_PROPOSALS` (meta/SMP_PROCESS.md)
 prompts/                   every Studio flow prompt, the .md the source    ✅ in repo — prompts/README.md lists each one's constant (2026-11-21)
 claude-project/            Claude Project instructions, session-log format, flows briefing ✅ in repo — replaces the RTP Gem (meta/PLAN_2026-10.md); FLOWS_BRIEFING.md (2026-11-15) tells the RTP what each pipeline behind its signals is for
 rtp/core/, rtp/adapters/   The RTP's instructions from one core: the core every harness carries and each harness's slots (claude writes claude-project/PROJECT_INSTRUCTIONS.md; gemini writes rtp/gemini/, three skills to upload; generic writes rtp/generic/, a prompt and a context file for any chat LLM); tools/rtp-harness/build.js ✅ in repo
 rtp/probe/                 The check-kos-connections skill the access probe's runs use (upload to Gemini; any harness can read it) ✅ in repo
 docs/                      One doc per feature, split out of this README on 2026-11-17 — see "Features" below and docs/README.md; `docs/RTP_DISCLOSURE.md` is the draft disclosure to the district (unreviewed, unsent) `docs/VOCABULARY.md` is generated from `data/Vocabulary.json` by `tools/kos-personal/build-vocabulary.js` (what KOS calls things, the claims it may make, the retired ones).
-archive/studio-steps/      Archived custom Studio steps — SEPARATE Apps Script project, unpublishable without GCP; see its own README
+../archive/2026-27-Q1/kos-personal/archive/studio-steps/ Archived custom Studio steps — SEPARATE Apps Script project, unpublishable without GCP; see its own README
 ```
 
 All 6 persona cog docs, plus the Core Router doc itself (7 files total —
@@ -181,7 +165,7 @@ still-open design questions it carries forward.
 - **Licensing:** See `LICENSE` (Polyform Noncommercial 1.0.0 + Fidelity Clause)
 - **Positioning / "why this exists":** See `KOS_WHITE_PAPER.md`
 - **External ideas parked for later (two now landed, see its own status
-  note):** See `EXTERNAL_REFERENCE_Digital_Homesteading_TAIS.md`
+  note):** See `archive/2026-27-Q2/kos-personal/EXTERNAL_REFERENCE_Digital_Homesteading_TAIS.md` (archived)
 - **Curriculum-drafts auditing pipeline:** See
   `11_Registrar_CogRelay.gs` and its two Studio prompt files
   (`REGISTRAR_STAGE1_AUDITOR_PROMPT.md`, `REGISTRAR_STAGE2_CURATOR_PROMPT.md`)
@@ -205,8 +189,8 @@ Each feature's detail is in its own doc under `docs/` ([index](docs/README.md)).
 - **[Architecture in Two Paragraphs](docs/architecture.md)**: "Sessions flow through a five-stage pipeline." "The shadow matrix is the system's calibration model." Then "**What sequestration does and does not guarantee.**"
 - **[Status lifecycle, configuration, triggers and editor-only functions](docs/runtime-reference.md)**
   - [Status Lifecycle](docs/runtime-reference.md#status-lifecycle): every `STAGING_PIPELINE` status, from "Sensor creates chunk `PENDING_FLOW`" to the terminal `STUDIO_TIMEOUT`, `AUDIT_REJECTED` and `FAILED_PARSE`.
-  - [Key Configuration](docs/runtime-reference.md#key-configuration-cfg-in-1_config_and_deploygs): the `CFG` constants with their defaults, `INFERENCE_MODE` among them.
-  - [Installed Triggers](docs/runtime-reference.md#installed-triggers): "All 17 are installed by `setupAllTriggers()` (`KOS_TRIGGER_HANDLERS` in `1_Config_And_Deploy.gs`)."
+  - [Key Configuration](docs/runtime-reference.md#key-configuration-cfg-in-1_config_and_deploygs): the `CFG` constants with their defaults.
+  - [Installed Triggers](docs/runtime-reference.md#installed-triggers): "All 19 are installed by `setupAllTriggers()` (`KOS_TRIGGER_HANDLERS` in `1_Config_And_Deploy.gs`)."
   - [Editor-only functions](docs/runtime-reference.md#editor-only-functions): "The `onOpen()` menu (`9_UI_Diagnostics.gs`) never shows: this deployment is a standalone project, not bound to BRAIN_TRUST_INDEX (D16, 2026-11-01)."
 - **[Vector weight calculation — a second Studio flow, GAS does the math](docs/vector-weight-calculation.md)**: "Operator decision (CE-SMP Vector Weight Calculation Engine v1.0): the Inference Flow is a qualitative classifier only, never trusted to compute a session-level vector weight itself." Also in it: Session pairing, A session with no row, One session per row (the `VECTOR_MATRIX` repair), Notebook briefing docs (`DECISION_REGISTER`), Decision echoes, Notebook persona editions, RTP Core Router V6.0 (history), Migrating an existing live sheet.
 - **[Registrar / Cog Relay — curriculum-drafts auditing pipeline](docs/registrar-cog-relay.md)**: "A second, independent pipeline (`11_Registrar_CogRelay.gs`), built from 4 uploaded design docs, unrelated to the session-log pipeline above." Also in it: the Apollo Kill-Switch, the two Studio flows (D14) with the `VECTOR_*` docs and the Vector Item Labeler, the web app's "Curriculum checks" panel, and the Aligner vs. Alignment naming note.

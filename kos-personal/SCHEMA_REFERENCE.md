@@ -60,7 +60,7 @@ production as a row stuck at `AUDITING _LOG`, a status no code in this
 repo, current or archived, ever writes. `10_Turnstile.gs` alerts once per
 row via `_sendChatAlert()`, and `getQueueMetrics()`
 count it as `unknown` rather than silently excluding it — see
-`CHANGELOG.md` for the fix.
+`HISTORY.md` for the fix.
 
 **Finished vs. failed.** The 7 terminal-failure statuses are
 `TERMINAL_FAILED_STATUSES` (`FAILED_PARSE`, `PHASE_2_ERROR`,
@@ -107,7 +107,7 @@ looks for.
 | `HARVESTED` | Applied: doc overwritten, STAGING_PIPELINE row set `FLOW_COMPLETE`. Pruned after `SR_PRUNE_AFTER_DAYS` |
 | `FAILED` | Gave up after `SR_MAX_ATTEMPTS` (malformed JSON, usually) — the RETURN row only; STAGING_PIPELINE is deliberately left alone for the staleness guard. Never pruned |
 | `NEEDS_ATTENTION` | The doc was already overwritten but the STAGING_PIPELINE mark failed — the one state that can't be blindly retried, since the original source text is gone. Never pruned |
-| `SUSPECT_FABRICATION` | The groundedness gate (`_srCheckGroundedness_`) found no overlap between the model's own output and its source document's distinguishing vocabulary — the exact shape of the CHANGELOG.md Round 17 incident (Gemini proceeding without reading the document). The doc is left untouched and STAGING_PIPELINE stays `STUDIO_ACTIVE`, so this composes with the existing staleness/timeout mechanism above rather than needing one of its own: a Flow that keeps failing this gate every cycle still escalates to `STUDIO_TIMEOUT` after `CFG.TURNSTILE_STUCK_THRESHOLD` resets, identically to a Flow that never runs at all. Unlike `FAILED`/`NEEDS_ATTENTION`, this one is pruned — but only once its STAGING_PIPELINE row is no longer `STUDIO_ACTIVE` (a later attempt reached `FLOW_COMPLETE`, or it escalated to the already-alerted `STUDIO_TIMEOUT`) or the staging row is gone entirely — see `_srPruneResolvedSuspectFabrication_`. A row still `STUDIO_ACTIVE` keeps its flagged history, since that may be the only evidence of why the payload keeps failing. Only engages for `SR_CURATOR_TYPES` above `SR_GROUNDEDNESS_MIN_CHARS` (500 chars), so it never fires on a fixture/canary doc |
+| `SUSPECT_FABRICATION` | The groundedness gate (`_srCheckGroundedness_`) found no overlap between the model's own output and its source document's distinguishing vocabulary — the exact shape of the HISTORY.md Round 17 incident (Gemini proceeding without reading the document). The doc is left untouched and STAGING_PIPELINE stays `STUDIO_ACTIVE`, so this composes with the existing staleness/timeout mechanism above rather than needing one of its own: a Flow that keeps failing this gate every cycle still escalates to `STUDIO_TIMEOUT` after `CFG.TURNSTILE_STUCK_THRESHOLD` resets, identically to a Flow that never runs at all. Unlike `FAILED`/`NEEDS_ATTENTION`, this one is pruned — but only once its STAGING_PIPELINE row is no longer `STUDIO_ACTIVE` (a later attempt reached `FLOW_COMPLETE`, or it escalated to the already-alerted `STUDIO_TIMEOUT`) or the staging row is gone entirely — see `_srPruneResolvedSuspectFabrication_`. A row still `STUDIO_ACTIVE` keeps its flagged history, since that may be the only evidence of why the payload keeps failing. Only engages for `SR_CURATOR_TYPES` above `SR_GROUNDEDNESS_MIN_CHARS` (500 chars), so it never fires on a fixture/canary doc |
 
 ---
 
@@ -115,7 +115,7 @@ looks for.
 
 Materialized inputs for the two Studio flows — added by
 `13_StudioInputBuilder.gs` to close the live in-Studio Docs-read both
-flows used to have (the exact surface the CHANGELOG.md Round 17 incident
+flows used to have (the exact surface the HISTORY.md Round 17 incident
 hit: Gemini proceeding without reading the document because that live
 read silently failed, and returning well-formed output anyway). Same
 shape for both tabs; `CuratorInput` carries `SR_CURATOR_TYPES`
@@ -721,9 +721,9 @@ All keys stored via `PropertiesService.getScriptProperties()`.
 | `KOS_INCUBATOR_LAST_DECAY_MS` | When the incubator's half-life decay last ran (`4_Vector_Router.gs`) |
 | `MORAL_DEBT_VALUE`, `MORAL_DEBT_AS_OF` | The moral debt counter (SMP-019, `23_MoralDebt.gs`) and when it was last written; the primer's `Moral debt:` line decays it from there |
 | `RELATIONAL_STREAK`, `RELATIONAL_LAST`, `RELATIONAL_AS_OF` | ALIGNMENT Threshold B's streak (`23_MoralDebt.gs`): sessions in a row whose closeout said no relational check-in; the last answer (`yes`, `no` or `unknown`, never who) and when. The primer's `Relational streak:` line |
-| `SEVEN_BRIDGES_LAST_RUN` | **Legacy — no longer read or written by any code.** The manual review start's guard, retired 2026-11-29 (CHANGELOG). Safe to delete. |
+| `SEVEN_BRIDGES_LAST_RUN` | **Legacy — no longer read or written by any code.** The manual review start's guard, retired 2026-11-29 (HISTORY.md). Safe to delete. |
 | `KOS_COUNCIL_REVIEWS` | JSON list of the last 10 advisor panel reviews started by the Cog Review (`30_SmpReview.gs`), newest first: `{councilId, docUrl, createdAt}`. Read by `getCouncilReviewForWebApp()` for the System tab's review panel and the Needs you strip. Kept by `resetProperties()`. See `6_Governance.gs`. |
-| `COUNCIL_LAST_RUN` | **Legacy — no longer read or written by any code.** Was the guard for the shared-context council generator deleted in Round 14 (see `CHANGELOG.md`). An existing stored value is a harmless orphan; there is no migration. |
+| `COUNCIL_LAST_RUN` | **Legacy — no longer read or written by any code.** Was the guard for the shared-context council generator deleted in Round 14 (see `HISTORY.md`). An existing stored value is a harmless orphan; there is no migration. |
 | `COUNCIL_ACTIVE_ID` | **Aspirational — never read or written by any code.** Council-in-progress state is not tracked in PropertiesService; a review's identity is the `SB_<ms>` Council ID carried in its stimulus document and stamped on each `COG_REGISTRY` row. |
 | `COUNCIL_EXPECTED_VERDICTS` | **Aspirational — never read or written by any code.** No expected-count is stored; `compileCouncilVerdict_()` groups whatever verdicts have arrived for a Council ID and tests them against `CFG.COG_HALT_THRESHOLD`. |
 | `COUNCIL_VERDICTS_RECEIVED` | **Aspirational — never read or written by any code.** Counted live from `COG_REGISTRY` at compile time, not tracked incrementally. |

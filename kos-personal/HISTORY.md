@@ -1,10 +1,27 @@
-# KOS Changelog
+# KOS history
 
 <!-- archive:pointer (tools/archive/file.js writes this) -->
 **Entries before 2026-10-29** are archived word for word by school quarter: [2026-27, 1st quarter](../archive/2026-27-Q1/kos-personal/CHANGELOG.md).
 This file holds the current plan of record's era; `node tools/archive/search.js --entries`
 searches the archived ones entry by entry.
 <!-- /archive:pointer -->
+
+### Docs audit: one RTP on any harness, and this file's name (2026-12-20)
+
+The documentation audit's kos-personal pass, with the operator's answers
+of 12-20. The docs, the vocabulary and CLAUDE.md describe one RTP on any
+harness (the Claude Project, Gemini skills or another chat LLM). Every
+harness loads the canonical persona docs, as `tools/rtp-harness/build.js`
+already copied them; the Cog Review's cogs keep the notebook editions. The
+Gem's `@Startup` and app-chip rules are gone from `TURN_LOOP_REFERENCE`,
+and the Gemini and generic overrides say so. This file was `CHANGELOG.md`
+and is now `HISTORY.md`, like the other systems'. Docs follow the code:
+the retired `INFERENCE_MODE`; 19 triggers; the whole file list; the Cog
+Review's sequestration; the Registrar's `CALIBRATION_SILO` rows; the
+disclosure's email-only safety alert; paste the whole chat at `log this`.
+The Claude Project's knowledge needs the canonical persona files,
+`TURN_LOOP_REFERENCE.md` and `FLOWS_BRIEFING.md` re-uploaded, and the
+Gemini skills replaced.
 
 ### The operator's queue in the daily primer (2026-12-12)
 
@@ -28,6 +45,26 @@ bounce (`E_EVIDENCE_MISSING`, `E_EVIDENCE_UNVERIFIED`) for the week in
 `enforce` bounces, `off` checks nothing. `REGISTRAR_EVIDENCE_MIN` (2; a
 draft under 80 characters needs 1). Reasons name quote positions, never
 their text.
+
+### The RTP from one core: Claude, Gemini skills, any chat LLM (2026-12-07)
+
+The RTP on any LLM, PRs 2, 3 and 5 (#707, #708, #710;
+`meta/design/RTP_ANY_HARNESS_DESIGN.md`). The RTP's instructions were cut
+into one core (`rtp/core/`) with an adapter per harness (`rtp/adapters/`),
+and `tools/rtp-harness/build.js` writes each target: the Claude Project's
+`PROJECT_INSTRUCTIONS.md`, byte for byte as it was (PR 2); three Gemini
+skills, with the knowledge files copied into the main skill's references
+(PR 3); and a system prompt and joined context file for any chat LLM (PR 5).
+`--check` fails CI when a written file differs from its sources.
+
+### The access probe (2026-12-06)
+
+The RTP on any LLM, Phase 0 (#706). `34_AccessProbe.gs` writes each day's known
+answers (a self-addressed probe email's words and the day's
+`KOS_GEMINI_BRIEF` check words) to `PROBE_KEY` in BRAIN_TRUST_INDEX; the
+`check-kos-connections` skill (`rtp/probe/`) asks a harness for each, and
+the operator records its reply in `PROBE_RESULTS`, so what a harness can
+reach is measured rather than assumed.
 
 ### Which harness wrote each session, and the end line (2026-12-07)
 

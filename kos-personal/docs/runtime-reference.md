@@ -57,8 +57,11 @@ Council cog verdict        COG_VERDICT  (submitCogVerdict(), skips PENDING_FLOW/
 | `harvestStudioReturns` | Every 5 min | Harvests STUDIO_RETURN rows into the payload docs and sets FLOW_COMPLETE |
 | `reportDeployVersion` | Every 6 hours | Reports the deploy marker (no-op without `DEPLOY_DRIFT_GITHUB_TOKEN`) |
 | `archiveFinishedStagingRows` | Daily 02:00 | Moves finished STAGING_PIPELINE rows to STAGING_ARCHIVE; failed rows stay |
+| `runVectorItemLabeler` | Hourly | Labels vector items (`25_VectorDocs.gs`) |
+| `sendWeeklyReview` | Mondays 06:00 | Mails `KOS_WEEKLY_REVIEW`, or that it is missing (`26_WeeklyReview.gs`) |
+| `runSmpReview` | Every 10 min | Starts the Cog Review for a new `SMP_DRAFTS` row (`30_SmpReview.gs`) |
 
-All 17 are installed by `setupAllTriggers()` (`KOS_TRIGGER_HANDLERS` in `1_Config_And_Deploy.gs`).
+All 19 are installed by `setupAllTriggers()` (`KOS_TRIGGER_HANDLERS` in `1_Config_And_Deploy.gs`).
 
 ## Editor-only functions
 

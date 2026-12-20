@@ -27,7 +27,7 @@
 > distinction in its own badges and metrics, and has no deployment entered yet.
 >
 > **kos-personal's two Studio flows were built and verified on 2026-09-08**
-> (`kos-personal/CHANGELOG.md` Rounds 21-22), but failed in use from
+> (`kos-personal/HISTORY.md` Rounds 21-22), but failed in use from
 > Sept 10 until a Sept 29 fix (`archive/2026-27-Q1/kos-personal/HANDOFF_2026-09-28.md`). **Nothing needs deploying
 > from scratch**; the repo-wide handoff lists what is still pending. The
 > rest of this document — the already-live section, the
