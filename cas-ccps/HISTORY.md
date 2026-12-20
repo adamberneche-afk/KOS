@@ -4466,3 +4466,17 @@ and a close call is a question in the rollout log rather than a guess. 00c's
 own title, and with that title's first word dropped. The turn-in Canvas
 check's column pick (74, in the Teacher Dashboard) doesn't record a pair
 yet.
+
+## The lesson map (2026-12-20)
+
+The operator asked that a lesson can start anywhere (a lesson CAS has, a
+teacher's draft, an assignment already in Canvas) and be mapped out, with
+each blank saying where its data comes from. The Ledger's LessonMap tab
+(55f) has a row per lesson, open draft and Canvas assignment no lesson is
+paired with, showing each stage (text, competencies with tiers, in CAS,
+scheduled, on Canvas) filled or blank and the next step for the first
+blank, then each of the course's competencies no lesson lists. The nightly
+rollout rewrites it after its Canvas check (58), from the same exports and
+the pairs that check records (52e); `refreshLessonMap()` runs it from the
+editor. It reads the LessonDrafts tab by header name and writes only its own
+tab. The first PR of three (meta/PLAN_COURSE_LIBRARY_2026-12.md, 5b).

@@ -123,5 +123,5 @@ test('the editor run logs tab, row and reason only; the nightly line never throw
 
 test('the nightly rollout calls the summary, outside catch-ups', () => {
   const src = require('fs').readFileSync(path.join(ROOT, 'cas-ccps/scripts/58_LessonRollout.js'), 'utf8');
-  assert.match(src, /if \(!opts\.catchUp\) \{ _lrCheckExports_\([^)]*\); logDataAxiomsSummary_\(ss\); \}/);
+  assert.match(src, /if \(!opts\.catchUp\) \{\s*_lrCheckExports_\([^)]*\);\s*logDataAxiomsSummary_\(ss\);/);
 });
