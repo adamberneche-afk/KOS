@@ -4823,3 +4823,14 @@ notebook the publisher knows, except in a teacher's install (a registry with
 course notebooks stay the operator's until lesson rights are confirmed (C1;
 the operator, 12-20, from the documentation audit). An existing
 `notebooks.txt` is never changed.
+
+### 2026-12-20 — Turn-in codes are an install's default
+
+🏁 Finish Setup (35c) turns turn-in codes on for every course: it writes
+`TURN_IN_CODE_COURSES` = `all` on the Ledger's `_CONFIG`, where the dashboards
+and the weekly cartridge read it, unless the switch already has a value
+(`off` or a list is the teacher's and stays). It changes nothing until
+Finish Setup is run, and then only where the switch is blank. The 🎟 panel's "off" note
+says setup turns codes on; the Quick Start, the reference guide and the UX
+reference teach the code as the norm, with the link only where codes are off
+(the operator, 12-20, from the documentation audit, G1).

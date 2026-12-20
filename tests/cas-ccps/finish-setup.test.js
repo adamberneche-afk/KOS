@@ -2,7 +2,8 @@
 // ⚙️ Admin Controls › 🏁 Finish Setup (35c; the operator, 12-20: no script
 // editor in an install). Pins: it refuses a spreadsheet that isn't the Ledger
 // or has no _CONFIG tab (the wizard makes it); one run sets the teacher's
-// address and name, the overnight email, M2_ENABLED and every trigger the
+// address and name, the overnight email, M2_ENABLED, turn-in codes for every
+// course (unless the switch has a value) and every trigger the
 // setup checklist expects, and the flows' tabs; missing course files are a
 // SKIPPED step, not a failure; a failing step is reported and the rest run;
 // a second run changes nothing; the wizard seeds _CONFIG itself.
@@ -52,6 +53,8 @@ test('one run: the teacher, the overnight email, warm-ups on, every expected tri
   assert.equal(env.props.getProperty('M2_ENABLED'), 'true');
   const config = Object.fromEntries(env.ss.getSheetByName('_CONFIG').getDataRange().getValues());
   assert.equal(config.ADMIN_NOTIFY_EMAIL, 'teacher@example.com');
+  assert.equal(config.TURN_IN_CODE_COURSES, 'all', 'turn-in codes on for every course');
+  assert.equal(by['Turn-in codes for every course (TURN_IN_CODE_COURSES)'].note, 'on for every course');
   assert.equal(by[res.results[2].what].status, 'SKIPPED', 'no course files uploaded: skipped, with what to do');
   assert.match(res.results[2].note, /Start a course/);
   // Every trigger showSetupStatus() expects, and the Ledger cycle in place of the frequent jobs' own.
@@ -69,6 +72,16 @@ test('one run: the teacher, the overnight email, warm-ups on, every expected tri
   assert.deepEqual(handlers(env), expected, 'a second run adds no trigger');
   assert.equal(again.results[0].note, 'already set');
   assert.equal(env.props.getProperty('TEACHER_NAME'), 'Ms. Teacher', 'never overwritten');
+  assert.equal(again.results.find((r) => /^Turn-in codes/.test(r.what)).note, 'already set (all)');
+});
+
+test('turn-in codes: a value already set, "off" included, is the teacher\'s and stays', () => {
+  const env = load();
+  env.ss.getSheetByName('_CONFIG').appendRow(['TURN_IN_CODE_COURSES', 'off']);
+  const res = JSON.parse(JSON.stringify(env.exported.finishSetupRun_({ ui: ui('Ms. Teacher') })));
+  assert.equal(res.results.find((r) => /^Turn-in codes/.test(r.what)).note, 'already set (off)');
+  const rows = env.ss.getSheetByName('_CONFIG').getDataRange().getValues().filter((r) => r[0] === 'TURN_IN_CODE_COURSES');
+  assert.deepEqual(rows, [['TURN_IN_CODE_COURSES', 'off']]);
 });
 
 test('no name given: that step is skipped and says so; a failing step is reported and the rest run', () => {

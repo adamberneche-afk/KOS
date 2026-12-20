@@ -53,7 +53,7 @@ test('key vocabulary\'s placeholder is a marketing example', () => {
 test('the turn-in notices name no setting key (teacher-visible strings only)', () => {
   const strings = page.match(/'[^'\n]*'/g) || [];
   assert.ok(!strings.some((s) => s.includes('TURN_IN_CODE_COURSES')));
-  assert.match(page, /Turning them on is a one-time setup step, not a dashboard setting\./);
+  assert.match(page, /Setup turns them on \(🏁 Finish Setup\), and changing that is a setup step, not a dashboard setting\./);
 });
 
 test('"Today\'s lesson" comes from LessonSchedule, per course', () => {

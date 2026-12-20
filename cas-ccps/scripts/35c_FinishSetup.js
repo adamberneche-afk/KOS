@@ -5,7 +5,8 @@
 //
 // PURPOSE: The setup guide's Ledger steps in one run from the menu, with no
 // script editor: the teacher's address and name, the overnight email's
-// address, the course data and warm-ups (step 6), every trigger (step 7),
+// address, the course data, warm-ups and turn-in codes (step 6), every
+// trigger (step 7),
 // and the flow prompts, build spec, fixtures and preflight (steps 7 and 8).
 // Each step reports OK, SKIPPED or FAILED and the run goes on; every step is
 // safe to repeat, so a run that stops or fails is run again. It ends with
@@ -27,6 +28,7 @@ function finishSetupSteps_() {
     { step: 4, what: "The overnight email goes to the teacher", run: fsNotifyEmail_ },
     { step: 6, what: "Course data (CompetencyRegistry.csv, CompetencyRubrics.json, PacingGuide_CAS_Context.json)", run: fsCourseData_ },
     { step: 6, what: "Warm-ups on (M2_ENABLED)", run: function () { PropertiesService.getScriptProperties().setProperty("M2_ENABLED", "true"); return ""; } },
+    { step: 6, what: "Turn-in codes for every course (TURN_IN_CODE_COURSES)", run: fsTurnInCodes_ },
     { step: 7, what: "Intake jobs", run: function () { installIntakeTriggers(); return ""; } },
     { step: 7, what: "Feedback and warm-up jobs", run: function () {
       installFlowInputTriggers(); installWarmUpFlowTriggers(); installQueueWatchdogTrigger(); installRegistrationTrigger(); return ""; } },
@@ -140,6 +142,16 @@ function fsNotifyEmail_() {
   if (!teacher) return "SKIPPED: no teacher address yet";
   setSharedConfigValue_("ADMIN_NOTIFY_EMAIL", teacher);
   return "set to the teacher";
+}
+
+// An install turns work in with codes (the operator, 12-20): "all" on
+// _CONFIG, where the dashboards read it, unless the switch already has a
+// value, "off" included, which is the teacher's choice and stays.
+function fsTurnInCodes_() {
+  const v = String(_resolveConfigValues_().values.TURN_IN_CODE_COURSES || "").trim();
+  if (v) return "already set (" + v + ")";
+  setSharedConfigValue_("TURN_IN_CODE_COURSES", "all");
+  return "on for every course";
 }
 
 // A teacher whose course isn't in the repo starts it from the Teacher

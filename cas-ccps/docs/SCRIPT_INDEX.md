@@ -67,7 +67,7 @@ shares each project's global scope.
 | `34c_OvernightHealth.js` | central-ledger |  | The morning check on the night's runs (2026-10-18). |
 | `35_FlowPreflightAndCanary.js` | central-ledger |  | Two flow diagnostics: a structural preflight check, and canaries that seed, verify and clean up a test row. |
 | `35b_AfterPush.js` | central-ledger |  | One verdict after a push, PASS or ATTENTION, from the read-only checks that follow a push. |
-| `35c_FinishSetup.js` | central-ledger |  | The setup guide's Ledger steps in one run from the menu, with no script editor: the teacher's address and name, the overnight email's address, the course data and warm-ups (step 6), every trigger … |
+| `35c_FinishSetup.js` | central-ledger |  | The setup guide's Ledger steps in one run from the menu, with no script editor: the teacher's address and name, the overnight email's address, the course data, warm-ups and turn-in codes (step 6) … |
 | `36_WeeklyParentReport.js` | central-ledger, teacher-dashboard |  | Assembles a weekly, per-student progress report the teacher copies and emails to a family from their own account, and records when each was copied. |
 | `36b_LastWeekParentReport.js` | teacher-dashboard |  | Last week's parent report on a student's page, for a week whose report wasn't copied in time. |
 | `37_FlowInputBuilder.js` | central-ledger |  | Flow 2's Apps Script half: builds each flat input row for Studio and harvests the result. |

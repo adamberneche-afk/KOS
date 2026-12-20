@@ -207,7 +207,7 @@ Copying a report records the time and your account, so the panel shows “Copied
 
 ## Turn-in Codes
 
-A turn-in code is what a student pastes into the Canvas assignment for completion credit. The Student Dashboard gives it once they answer one question about their feedback and the check says the answer addresses it. Codes follow the marking periods in ⚙ Settings. Press **🎟 Turn-in codes** for the four parts below; they work even before students see codes.
+A turn-in code is what a student pastes into the Canvas assignment for completion credit. The Student Dashboard gives it once they answer one question about their feedback and the check says the answer addresses it. Codes follow the marking periods in ⚙ Settings. Setup (🏁 Finish Setup) turns codes on for every course; if they are off, the panel says so. Press **🎟 Turn-in codes** for the four parts below; they work even before students see codes.
 
 | Tab | What it does |
 | --- | --- |

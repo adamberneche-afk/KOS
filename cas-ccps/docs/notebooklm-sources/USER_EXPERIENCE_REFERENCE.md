@@ -68,7 +68,7 @@ Revises and submits again. After a second Revise on the same work, the card offe
 
 #### Turn it in Canvas
 
-The Canvas assignment takes a turn-in code for every lesson in both courses. Once feedback is ready, the card asks one question built from that feedback, the answer is checked, and the card shows a code to copy and paste into the Canvas assignment’s text entry (the Canvas instructions say whether to paste a code or the document’s link).
+The Canvas assignment takes a turn-in code for every lesson (setup turns codes on for every course; a course with them off takes the document’s link). Once feedback is ready, the card asks one question built from that feedback, the answer is checked, and the card shows a code to copy and paste into the Canvas assignment’s text entry (the Canvas instructions say whether to paste a code or the document’s link).
 
 #### Warm-ups and the record Each day
 
