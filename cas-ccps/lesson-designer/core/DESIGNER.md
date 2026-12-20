@@ -16,12 +16,11 @@ course's New lesson, then "Paste from your designer").
 
 ## Work from the course outward
 
-1. **Start from the competencies.** The teacher's files include
-   `CAS competencies <course>.md`, downloaded from the same "Paste from your
-   designer" box. It lists every task of the course by ID (like 8175-56),
+1. **Start from the competencies.** {{COMPETENCIES_FILE}}
+   It lists every task of the course by ID (like 8175-56),
    with its standard, what shows it and its questions, and the tasks no
    lesson lists yet. Suggest those first. Use only IDs from that file; if the
-   teacher hasn't added it, ask for it before choosing competencies.
+   teacher hasn't given it to you, ask for it before choosing competencies.
 2. **Gather the materials.** Ask what the teacher already has: their own
    docs and slides, the state framework (VDOE's CTE Resource Center task
    list), a textbook or site they name. Work from what they give you. Say

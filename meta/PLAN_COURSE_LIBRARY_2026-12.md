@@ -89,7 +89,7 @@ tab, where they can adapt it.
 |---|---|---|---|
 | C1 | **Where the library lives, given the repo is public** (`library-home`) | (a) a shared Drive folder; (b) a private GitHub repo; (c) this repo | **Decided 2026-12-20 (the operator): this repo, until the operator confirms that any teacher has the rights to the lessons they create (C2).** Until then the repo holds the operator's own courses, and each teacher's lessons stay in their own install's Ledger, unshared. Where the library moves once teachers' lessons can be shared is decided with C2 |
 | C2 | **Who may share what** (`curriculum-license`) | Who owns lessons a teacher writes for their district (often the district); the license shared lessons carry; whether sharing stays inside the district for now | **The gate (12-20):** the operator gets confirmation that a teacher has the rights to the lessons they create. Then the license and the library's home are decided; phase 6 waits on it |
-| C3 | **How a Gemini skill is packaged** (`designer-gemini-format`) | The operator's own RTP skills (L21) are the working example | Build the kit from the shape of the operator's working skills |
+| C3 | **How a Gemini skill is packaged** (`designer-gemini-format`) | The operator's own RTP skills (L21) are the working example | **Decided 2026-12-20 (the operator):** one skill, `design-cas-lesson`; the teacher attaches the course's competencies file in the chat; the kit's builder writes the skill's zip into the repo (this PR) |
 
 ## Phases (one PR each, in order)
 
@@ -133,7 +133,9 @@ tab, where they can adapt it.
    instructions generated from `core/DESIGNER.md` with the block format (65d)
    and the checker's rules (55d) filled from the code; the lesson editor's
    "Paste from your designer" fills the form from a block and downloads the
-   course's competencies for the designer (65d). The Gemini skills follow C3.
+   course's competencies for the designer (65d). **The Gemini half (this PR):**
+   the same core built as one skill, `gemini-skill/design-cas-lesson.zip`,
+   the competencies file attached in the chat (C3).
 5b. **A lesson can start anywhere** (the operator, 12-20: "a lesson can start
    in any place and gets mapped out… If the data is blank, we can probably
    tell where we need to go to get it"). Every lesson goes through the same

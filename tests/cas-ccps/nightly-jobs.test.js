@@ -257,9 +257,11 @@ test('buildUpcomingLessons, the trigger\'s entry point, writes the planned lesso
   const drafted = preview.planned.filter((s) => !(s.date === ymd(TOMORROW) && s.period === '2')).length;
   assert.equal(r.written, drafted, JSON.stringify(r.failed));
   assert.equal(rows(ss, 'LessonContext').length, before + r.written);
-  // Only on a weekday: run on a Friday or Saturday, tomorrow is a weekend
-  // and the plan has no day to skip (failed on Friday 2026-11-20).
-  if (TOMORROW.getDay() !== 0 && TOMORROW.getDay() !== 6) {
+  // Only on a school day: run on a Friday or Saturday, tomorrow is a weekend
+  // (failed on Friday 2026-11-20), and in a break it is a NO_SCHOOL day
+  // (failed on Sunday 2026-12-20); either way the plan has no lesson to skip.
+  const tomorrowOff = preview.skipped.some((s) => s.date === ymd(TOMORROW) && s.reason === 'NO_SCHOOL');
+  if (TOMORROW.getDay() !== 0 && TOMORROW.getDay() !== 6 && !tomorrowOff) {
     assert.ok(r.skipped.some((s) => s.date === ymd(TOMORROW) && s.period === '2' && s.reason === 'LESSON_EXISTS'),
       'tomorrow\'s period 2 already has the teacher\'s lesson');
   }
