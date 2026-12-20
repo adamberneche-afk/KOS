@@ -265,6 +265,35 @@ test('each job\'s run time and the cycle\'s are recorded, and shown with the sha
   assert.equal(report.jobs.runQueueWatchdog, 'no run timed yet');
 });
 
+test('the harvest\'s rows found, lock stand-downs, failures and tab-read time are counted per day and shown', () => {
+  const env = setup(['harvestFlowInputResults']);
+  env.exported.installLedgerCycle();
+  const realNow = env.sandbox.Date.now;
+  let t = realNow();
+  env.sandbox.Date.now = () => t;
+  const rets = [{ found: 3, readMs: 900, outcome: 'done' }, { found: 0, readMs: 0, outcome: 'lock' },
+    { found: 0, readMs: 400, outcome: 'done' }, { found: 1, readMs: 900, outcome: 'failed' }];
+  rets.forEach((r) => {
+    env.sandbox.harvestFlowInputResults = () => { t += 1000; return r; };
+    env.exported.runLedgerCycle();
+    t += 61 * 1000;
+  });
+  const h = JSON.parse(env.props.getProperty('LEDGER_CYCLE_TIMING')).harvestFlowInputResults;
+  assert.equal(h.found, 4);
+  assert.equal(h.foundRuns, 2);
+  assert.equal(h.lock, 1);
+  assert.equal(h.failed, 1);
+  assert.equal(h.readAvg, 900 + Math.round(0.2 * (400 - 900)) + Math.round(0.2 * (900 - 800)), 'a lock run\'s 0 is left out of the average');
+  assert.match(env.exported.lcTimingReport_(env.props).jobs.harvestFlowInputResults,
+    /; found 4 row\(s\) in 2 run\(s\), failed before finishing 1 time\(s\), stood down for the lock 1 time\(s\), reading its tab usually 0\.8 s$/);
+  env.sandbox.harvestFlowInputResults = () => { t += 1000; };
+  t += 24 * 3600 * 1000;
+  env.exported.runLedgerCycle();
+  const next = JSON.parse(env.props.getProperty('LEDGER_CYCLE_TIMING')).harvestFlowInputResults;
+  assert.deepEqual([next.found, next.foundRuns, next.lock, next.failed], [0, 0, 0, 0], 'a new day starts the counts over');
+  env.sandbox.Date.now = realNow;
+});
+
 test('a job the budget puts off is counted, and so is a minute skipped while a cycle runs', () => {
   const env = setup(['bridgeQueue', 'runStagingTurnstile']);
   env.exported.installLedgerCycle();

@@ -214,7 +214,7 @@
       "due": "2026-12-22",
       "after": "warmup-sender-every-5",
       "kind": "paste",
-      "note": "Its projected share of the 6-hour daily trigger quota, with the sender back at 5 minutes. Over 100%: set it to 10 and say so.",
+      "note": "Its projected share of the 6-hour daily trigger quota, with the sender back at 5 minutes. Over 100%: set it to 10 and say so. Paste the whole timing block: it now also shows the rows harvestFlowInputResults found, its lock stand-downs and failures, and the watchdog's time, which choose the Ledger's next cuts.",
       "done": null
     },
     {
