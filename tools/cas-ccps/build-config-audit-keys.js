@@ -20,6 +20,8 @@ const OUT = path.join(ROOT, 'cas-ccps', 'scripts', '88b_ConfigAuditKeysData.js')
 
 // The projects that publish their own settings' fingerprints to the Ledger.
 const PUBLISHERS = ['teacher-dashboard', 'student-dashboard', 'unified-manual'];
+// Files that write a person's setting on their behalf, once, at setup.
+const SETUP_WRITERS = ['35c_FinishSetup.js'];
 
 // Every key the Ledger's code reads or writes, for 88d's property review.
 function ledgerKeysInCode() {
@@ -38,7 +40,9 @@ function personSetKeys(name) {
     .filter((f) => /\.(js|gs)$/.test(f) && !f.endsWith('88b_ConfigAuditKeysData.js'));
   const project = loadProject(files, (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8'));
   const scan = scanProperties(project);
-  return [...scan.keys.keys()].filter((k) => !scan.writes.has(k)).sort();
+  // A key only setup writes (🏁 Finish Setup, 35c, sets it once for the person) is still the person's.
+  const byCode = (k) => scan.writes.has(k) && [...scan.writes.get(k)].some((f) => !SETUP_WRITERS.includes(f));
+  return [...scan.keys.keys()].filter((k) => !byCode(k)).sort();
 }
 
 function listLines(keys, indent) {

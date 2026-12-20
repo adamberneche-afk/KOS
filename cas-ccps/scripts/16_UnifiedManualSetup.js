@@ -90,11 +90,10 @@ function detectRole_() {
 // runSetupWizard — entry point for both roles
 // ---------------------------------------------------------------------------
 function runSetupWizard() {
-  const role = detectRole_();
-  if (role === "ADMIN") {
-    runAdminSetup_();
-  } else {
-    runTeacherSetup_();
+  if (detectRole_() === "ADMIN") runAdminSetup_(); else runTeacherSetup_();
+  // Step 4: the Ledger's _CONFIG tab from what the wizard wrote (adds rows, never overwrites), so 🏁 Finish Setup comes next.
+  if (PropertiesService.getScriptProperties().getProperty("CENTRAL_LEDGER_SS_ID")) {
+    try { _seedLedgerConfigTab_(); } catch (e) { Logger.log("[SETUP] _CONFIG not seeded (" + e.message + "): run seedLedgerConfigTab()."); }
   }
 }
 

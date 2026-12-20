@@ -8,6 +8,7 @@
 function onOpen() {
   SpreadsheetApp.getUi()
     .createMenu("⚙️ Admin Controls")
+    .addItem("🏁 Finish Setup",                      "finishSetup")
     .addItem("🗒 Routine Checks",                    "showRoutineChecks")
     .addItem("🛡 Guardrails",                        "showGuardrails")
     .addSeparator()

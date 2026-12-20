@@ -84,6 +84,7 @@
       "cas-ccps/scripts/34c_OvernightHealth.js",
       "cas-ccps/scripts/35_FlowPreflightAndCanary.js",
       "cas-ccps/scripts/35b_AfterPush.js",
+      "cas-ccps/scripts/35c_FinishSetup.js",
       "cas-ccps/scripts/36_WeeklyParentReport.js",
       "cas-ccps/scripts/37_FlowInputBuilder.js",
       "cas-ccps/scripts/38_LedgerSchemaGuard.js",

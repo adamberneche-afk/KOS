@@ -1054,17 +1054,17 @@ function _readSharedConfig_(ledgerId) {
   return values;
 }
 
-// Run once from the Apps Script editor of a project whose Script
-// Properties hold the district-wide values (the Unified Manual's, where
-// the setup wizard writes them, or central-ledger's). Creates the Central
-// Ledger's _CONFIG tab if needed, marks it SYSTEM_ROLE = CENTRAL_LEDGER,
-// and copies in each SHARED_CONFIG_KEYS value this project has that the
-// tab doesn't. It never overwrites or deletes a row: a value that differs
-// from the tab is logged as a conflict for you to settle by hand. Safe to
-// run from several projects to fill different gaps.
+// Run in a project whose Script Properties hold the district-wide values
+// (the Unified Manual's, whose setup wizard runs it, or central-ledger's).
+// Makes the Ledger's _CONFIG tab if needed, marks it SYSTEM_ROLE =
+// CENTRAL_LEDGER, and copies in each SHARED_CONFIG_KEYS value this project
+// has that the tab doesn't. Never overwrites or deletes a row: a different
+// value is logged as a conflict to settle by hand. Safe to run again.
 function seedLedgerConfigTab() {
-  // 00b is only in the projects that serve a web app beyond the owner.
-  if (typeof requireScriptOwnerInteractive_ === "function") requireScriptOwnerInteractive_();
+  if (typeof requireScriptOwnerInteractive_ === "function") requireScriptOwnerInteractive_(); // 00b: the web app projects
+  return _seedLedgerConfigTab_();
+}
+function _seedLedgerConfigTab_() {
   const resolved = _resolveConfigValues_();
   const ledgerId = resolved.values.CENTRAL_LEDGER_SS_ID;
   const props    = PropertiesService.getScriptProperties().getProperties();

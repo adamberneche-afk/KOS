@@ -152,10 +152,10 @@ Settings resolve in each project in this order: its own Script Property,
 then (for the Ledger ID) the sheet it is bound to, then the Central
 Ledger's `_CONFIG` tab for the keys a row may supply (reference §3.0).
 
-1. In the Unified Manual's editor run `seedLedgerConfigTab()`. It makes the
-   Ledger's `_CONFIG` tab, marks it `SYSTEM_ROLE = CENTRAL_LEDGER`, and
-   copies in the district-wide values the wizard wrote. It never overwrites
-   a row.
+1. The wizard (step 2) ends by making the Ledger's `_CONFIG` tab, marking
+   it `SYSTEM_ROLE = CENTRAL_LEDGER` and copying in the district-wide values
+   it wrote (`seedLedgerConfigTab()`, which never overwrites a row; run it
+   in the Unified Manual's editor if the wizard's log says it didn't).
 2. On `_CONFIG`, add what the wizard doesn't write: `ADMIN_NOTIFY_EMAIL`
    (the overnight email), `MARKING_PERIOD_ENDS` (`2627_MP1=2026-10-30,...`),
    and, for a school other than the operator's, the school profile:
@@ -163,10 +163,13 @@ Ledger's `_CONFIG` tab for the keys a row may supply (reference §3.0).
    `STUDENT_MAIL_DOMAIN`, `STAFF_MAIL_DOMAIN`, `EARLY_RELEASE_DAYS`,
    `SCHOOL_YEAR_DAYS` (each new school year), `SCHOOL_DAYS_OFF`, `BELL_SCHEDULE` (their defaults are one school's;
    reference §3.0 lists them).
-3. Central Ledger Script Properties: `TEACHER_EMAIL` (exactly the address
-   the ClassSchedule will carry) and `TEACHER_NAME`. The wizard writes these
-   only in the Unified Manual; the nightly warm-ups match no period without
-   them. `CURRENT_TERM` from **⚙️ Admin Controls → 📅 Set Current Term**.
+3. Central Ledger Script Properties `TEACHER_EMAIL` and `TEACHER_NAME`:
+   **⚙️ Admin Controls → 🏁 Finish Setup** (step 7) sets them, the address
+   from the account running it and the name asked for once, and
+   `ADMIN_NOTIFY_EMAIL` on `_CONFIG` to the same address; a value already
+   set is kept. `TEACHER_EMAIL` must be exactly the address the
+   ClassSchedule carries. `CURRENT_TERM` from **⚙️ Admin Controls → 📅 Set
+   Current Term**.
 4. The two dashboards are bound to nothing, so each needs
    `CENTRAL_LEDGER_SS_ID` and `ADMIN_SS_ID` (both the Ledger's ID) as Script
    Properties. Both need `TEACHER_EMAIL` as a Script Property too: it is the
@@ -240,12 +243,13 @@ says each web app's live deployment is on the last push.
    (Phase B: profiles, warm-up tabs, the block schedule into
    `ClassSchedule`). Read each completion alert: it lists the steps left.
    Since 2026-10-20 the wizard installs no trigger; step 7 does.
-3. In the Central Ledger: `importCourseData()`, which runs the three
-   importers and `checkCourseData()`, and makes the `NoSchoolDays` tab.
-4. Set `M2_ENABLED` = `true` in the **Central Ledger's** Script Properties
-   (the wizard sets it only in the Unified Manual; seven Ledger files read
-   it directly).
-5. Redeploy the Teacher Dashboard (`node run.js --only teacher-dashboard`).
+3. In the Central Ledger, **🏁 Finish Setup** (step 7) runs
+   `importCourseData()` (the three importers, `checkCourseData()` and the
+   `NoSchoolDays` tab) and sets `M2_ENABLED` = `true` there (the wizard sets
+   it only in the Unified Manual). Without the three files it skips the
+   import and says so: a teacher whose course isn't in the repo starts it
+   from the Teacher Dashboard instead (📅 Lessons, Start a course).
+4. Redeploy the Teacher Dashboard (`node run.js --only teacher-dashboard`).
 
 **Gap (courses).** The course data, lessons and Canvas cartridges in this
 repo are the operator's courses. Adding another is
@@ -259,29 +263,35 @@ counts and readable dates. `showSetupStatus()`: the `[6]` lines are OK.
 
 ---
 
-## Step 7 — Install the triggers, then the preflight
+## Step 7 — 🏁 Finish Setup: the triggers, then the preflight
 
-All in the Central Ledger's editor (reference §4 lists every trigger and
-the function that installs it):
+In the Central Ledger, **⚙️ Admin Controls → 🏁 Finish Setup** (`35c`).
+One run does the Ledger's part of steps 4, 6, 7 and 8, each step reported
+OK, skipped (with why) or failed, then lists what the setup checklist still
+misses through this step. Every step is safe to repeat: after a fix, or a
+run that stopped, run it again. It runs, in order:
 
-1. `installIntakeTriggers()`: the three intake jobs (`bridgeQueue`,
-   `runStagingTurnstile`, `backPropagateCompletions`). Safe to run again.
-2. `installFlowInputTriggers()`, `installWarmUpFlowTriggers()`,
-   `installQueueWatchdogTrigger()`, `installRegistrationTrigger()`.
-3. `previewLedgerCycle()`, then `installLedgerCycle()`: one
-   `runLedgerCycle` trigger every minute takes over the jobs above (only
-   those that have a trigger when it runs, so do 1 and 2 first).
-4. The nightly and weekly jobs: `installWarmUpTriggers()`,
-   `installArtifactSyncTrigger()`, `installLessonPlanTrigger()`,
-   `setupStudentContextDocs()`, `setupCompetencySuggestions()`,
-   `installDeployVersionReportTrigger()`, `installLessonRolloutTrigger()`
-   (the nightly lesson rollout, about 9 p.m.; on Fridays it also builds the
-   Canvas cartridges the teacher turns on in ⚙ Settings). (The daily health
-   email and the retention archiving run in the overnight check, 34c, with
-   the watchdog: nothing to install.)
-5. In each other project, `installDeployVersionReportTrigger()`; in the
-   family sentinel, `installFamilySentinelTrigger()`.
-6. `checkLedgerSchema()`, then `runFlowPreflightCheck()`.
+1. the teacher's address and name, and the overnight email (step 4.3);
+2. the course data and `M2_ENABLED` (step 6.3);
+3. the intake jobs (`installIntakeTriggers()`), the feedback and warm-up
+   jobs (`installFlowInputTriggers()`, `installWarmUpFlowTriggers()`,
+   `installQueueWatchdogTrigger()`, `installRegistrationTrigger()`), then
+   `installLedgerCycle()`: one `runLedgerCycle` trigger every minute takes
+   over those jobs;
+4. the nightly and weekly jobs (`installWarmUpTriggers()`,
+   `installArtifactSyncTrigger()`, `installLessonPlanTrigger()`, the Student
+   Context docs, `setupCompetencySuggestions()`, the deploy version report,
+   `installLessonRolloutTrigger()`: the nightly lesson rollout, about 9
+   p.m., which on Fridays also builds the Canvas cartridges the teacher
+   turns on in ⚙ Settings) and the morning and afternoon notices (the daily
+   health email and the retention archiving run in the overnight check,
+   34c, with the watchdog: nothing to install);
+5. `checkLedgerSchema()`, the flows' tabs (step 8.1, 8.2:
+   `syncFlowPromptsToSheet()`, `syncFlowBuildSpec()`,
+   `installFlowFixtures()`), and last `runFlowPreflightCheck()`.
+
+In each other project, `installDeployVersionReportTrigger()`; in the family
+sentinel, `installFamilySentinelTrigger()`.
 
 The queue watchdog starts in dry run (`CAS_WATCHDOG_DRY_RUN`, reference
 §3.1); set it to `false` when you want it to time out stuck RubricQueue
@@ -311,11 +321,12 @@ input tab, one Gemini call, a native step writing back
 (`meta/FLOW_DOCTRINE.md`). Reference §5 lists every flow with its fixture,
 canary, binding and liveness checks.
 
-1. `syncFlowPromptsToSheet()` (the `FlowPrompts` tab: each Flow reads its
-   prompt from there) and `syncFlowBuildSpec()` (the `FlowBuildSpec` tab:
-   every tab, column, header and trigger condition, from the code).
-2. `installFlowFixtures()`: a fixture row at each flow's trigger condition,
-   so a Flow has something to match.
+1. The `FlowPrompts` tab (each Flow reads its prompt from there) and the
+   `FlowBuildSpec` tab (every tab, column, header and trigger condition,
+   from the code): 🏁 Finish Setup made them (`syncFlowPromptsToSheet()`,
+   `syncFlowBuildSpec()` rewrite them).
+2. A fixture row at each flow's trigger condition, so a Flow has something
+   to match: Finish Setup made them too (`installFlowFixtures()`).
 3. `runFlow2Canary()` and `runWarmUpFlowCanary()`: the Apps Script half
    works with Studio stubbed.
 4. Build Flow 2, then Flows 3 and 4 (Flow 5 is merged into Flow 3), from

@@ -1,0 +1,93 @@
+'use strict';
+// ⚙️ Admin Controls › 🏁 Finish Setup (35c; the operator, 12-20: no script
+// editor in an install). Pins: it refuses a spreadsheet that isn't the Ledger
+// or has no _CONFIG tab (the wizard makes it); one run sets the teacher's
+// address and name, the overnight email, M2_ENABLED and every trigger the
+// setup checklist expects, and the flows' tabs; missing course files are a
+// SKIPPED step, not a failure; a failing step is reported and the rest run;
+// a second run changes nothing; the wizard seeds _CONFIG itself.
+
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('fs');
+const path = require('path');
+const { loadGasFiles } = require('../harness/gas-sandbox');
+
+const ROOT = path.join(__dirname, '..', '..');
+const PROJECT = require('../../tools/gas-lint/project-map.json')['cas-ccps:central-ledger'];
+const FILES = PROJECT.files.map((f) => path.join(ROOT, f));
+
+function load(opts = {}) {
+  const env = loadGasFiles(FILES, ['finishSetupRun_', 'finishSetupSummary_', 'finishSetupPrecheck_', 'finishSetupSteps_',
+    'SETUP_STATUS_TRIGGERS', 'LC_JOBS']);
+  const { sandbox } = env;
+  const ss = sandbox.SpreadsheetApp.create('Central Ledger');
+  sandbox.SpreadsheetApp._registry.set(ss.getId(), ss);
+  const props = sandbox.PropertiesService.getScriptProperties();
+  props.setProperty('CENTRAL_LEDGER_SS_ID', ss.getId());
+  props.setProperty('ADMIN_SS_ID', ss.getId());
+  if (!opts.noLedger) ss.insertSheet('Ledger');
+  if (!opts.noConfig) ss.insertSheet('_CONFIG').appendRow(['Key', 'Value']);
+  return Object.assign(env, { ss, props });
+}
+
+const ui = (name) => ({ ButtonSet: { OK_CANCEL: 1 }, Button: { OK: 'OK' },
+  prompt: () => ({ getSelectedButton: () => (name ? 'OK' : 'CANCEL'), getResponseText: () => name || '' }) });
+const handlers = (env) => env.sandbox.ScriptApp.getProjectTriggers().map((t) => t.getHandlerFunction()).sort();
+
+test('it runs only in the Ledger, once the wizard has made _CONFIG', () => {
+  assert.match(load({ noLedger: true }).exported.finishSetupPrecheck_(), /isn't the Central Ledger/);
+  assert.match(load({ noConfig: true }).exported.finishSetupPrecheck_(), /Run the setup wizard in the Unified Manual/);
+  assert.equal(load().exported.finishSetupPrecheck_(), '');
+});
+
+test('one run: the teacher, the overnight email, warm-ups on, every expected trigger, the flows\' tabs', () => {
+  const env = load();
+  const res = JSON.parse(JSON.stringify(env.exported.finishSetupRun_({ ui: ui('Ms. Teacher') })));
+  const by = Object.fromEntries(res.results.map((r) => [r.what, r]));
+  assert.deepEqual(res.results.filter((r) => r.status === 'FAILED'), [], 'nothing failed');
+  assert.equal(by['The teacher\'s address and name'].note, 'address and name set');
+  assert.equal(env.props.getProperty('TEACHER_EMAIL'), 'teacher@example.com', 'the account that owns the install');
+  assert.equal(env.props.getProperty('TEACHER_NAME'), 'Ms. Teacher');
+  assert.equal(env.props.getProperty('M2_ENABLED'), 'true');
+  const config = Object.fromEntries(env.ss.getSheetByName('_CONFIG').getDataRange().getValues());
+  assert.equal(config.ADMIN_NOTIFY_EMAIL, 'teacher@example.com');
+  assert.equal(by[res.results[2].what].status, 'SKIPPED', 'no course files uploaded: skipped, with what to do');
+  assert.match(res.results[2].note, /Start a course/);
+  // Every trigger showSetupStatus() expects, and the Ledger cycle in place of the frequent jobs' own.
+  const expected = env.exported.SETUP_STATUS_TRIGGERS.map((t) => t.fn).concat(['runLedgerCycle']).sort();
+  assert.deepEqual(handlers(env), expected);
+  ['FlowPrompts', 'FlowBuildSpec', 'Preflight'].forEach((t) => assert.ok(env.ss.getSheetByName(t), t));
+  assert.ok(res.missing.every((m) => /^\[[2-7]\]/.test(m)), 'only steps up to 7: the flows and the test student come after');
+  const summary = env.exported.finishSetupSummary_(res);
+  assert.match(summary, /^✓ The teacher's address and name: address and name set$/m);
+  assert.match(summary, /^– Course data/m);
+  assert.match(summary, /Left by hand: build the Studio flows/);
+  assert.doesNotMatch(summary, /teacher@example\.com/, 'no address in the summary');
+
+  const again = JSON.parse(JSON.stringify(env.exported.finishSetupRun_({ ui: ui('Someone else') })));
+  assert.deepEqual(handlers(env), expected, 'a second run adds no trigger');
+  assert.equal(again.results[0].note, 'already set');
+  assert.equal(env.props.getProperty('TEACHER_NAME'), 'Ms. Teacher', 'never overwritten');
+});
+
+test('no name given: that step is skipped and says so; a failing step is reported and the rest run', () => {
+  const env = load();
+  env.sandbox.installLessonPlanTrigger = () => { throw new Error('quota'); };
+  const res = JSON.parse(JSON.stringify(env.exported.finishSetupRun_({ ui: ui('') })));
+  assert.equal(res.results[0].status, 'SKIPPED');
+  assert.match(res.results[0].note, /no name given/);
+  const nightly = res.results.find((r) => r.what === 'Nightly and weekly jobs');
+  assert.deepEqual([nightly.status, nightly.note], ['FAILED', 'quota']);
+  assert.equal(res.results[res.results.length - 1].status, 'OK', 'the steps after it ran');
+  assert.match(env.exported.finishSetupSummary_(res), /1 step\(s\) failed: fix what each says and run Finish Setup again/);
+});
+
+test('the menu has it, and the setup wizard seeds _CONFIG so Finish Setup comes next', () => {
+  const src = (f) => fs.readFileSync(path.join(ROOT, 'cas-ccps/scripts', f), 'utf8');
+  assert.match(src('10_AdminRecoveryPanel.js'), /\.addItem\("🏁 Finish Setup",\s*"finishSetup"\)/);
+  const wizard = src('16_UnifiedManualSetup.js');
+  const body = wizard.slice(wizard.indexOf('function runSetupWizard()'), wizard.indexOf('\n}\n', wizard.indexOf('function runSetupWizard()')));
+  assert.match(body, /_seedLedgerConfigTab_\(\)/);
+  assert.match(src('00_SharedConfig.js'), /function seedLedgerConfigTab\(\) \{\n.*requireScriptOwnerInteractive_\(\).*\n {2}return _seedLedgerConfigTab_\(\);/);
+});

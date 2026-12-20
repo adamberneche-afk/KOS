@@ -1098,7 +1098,7 @@ const SETUP_CHECKLIST_TABS = [
   { step: 2, tab: "STAGING_PIPELINE",   fix: "run the Unified Manual's setup wizard" },
   { step: 2, tab: "RubricQueue",        fix: "run the Unified Manual's setup wizard" },
   { step: 2, tab: "MatrixRegistry",     fix: "run the Unified Manual's setup wizard" },
-  { step: 4, tab: "_CONFIG",            fix: "run seedLedgerConfigTab() in the Unified Manual's editor" },
+  { step: 4, tab: "_CONFIG",            fix: "run the Unified Manual's setup wizard (it seeds _CONFIG), or seedLedgerConfigTab() there" },
   { step: 6, tab: "LessonContext",      fix: "run runModule2Setup() in the Unified Manual's editor" },
   { step: 6, tab: "CompetencyRegistry", fix: "run importCourseData() here", rows: true },
   { step: 6, tab: "AlignmentLog",       fix: "run runModule2Setup() in the Unified Manual's editor" },
