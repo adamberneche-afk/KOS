@@ -30,6 +30,7 @@ function setUp(opts) {
   props.setProperty('CENTRAL_LEDGER_SS_ID', ss.getId());
   props.setProperty('ADMIN_SS_ID', ss.getId());
   props.setProperty('TEACHER_EMAIL', o.teacher || TEACHER);
+  props.setProperty('SCHOOL_COURSES', o.courses || '8175=marketing,8177=management'); // the fixture's two courses
   const ls = ss.insertSheet('LessonSchedule');
   ls.appendRow(HEADERS);
   (o.rows || []).forEach((r) => ls.appendRow(r));
@@ -483,4 +484,10 @@ test('📅 Lessons: a lesson\'s length that would move other lessons is confirme
   page.win.confirmAnswer = true;
   page.calls[0].ok({ success: false, confirm: 'Make Lesson 05 3 school days? …' });
   assert.deepEqual(page.calls[1].args, ['8175-L05', '3', true]);
+});
+
+test('a configured course with no lesson on the schedule yet is listed, empty, so the teacher can start its first', () => {
+  const env = setUp({ rows: rows(), courses: '8175=marketing,8177=management,8199=retail' });
+  const out = env.exported.getLessonSchedule();
+  assert.deepEqual(out.courses.map((c) => [c.code, c.lessons.length]), [['8175', 5], ['8177', 2], ['8199', 0]]);
 });

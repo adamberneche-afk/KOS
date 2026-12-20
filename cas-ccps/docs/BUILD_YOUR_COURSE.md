@@ -1,22 +1,22 @@
 # Build your course in CAS
 
 For a teacher whose CAS is installed: how to take a course from its
-competencies to lessons your students get, with no step in this repo. Each
-step names the button or function that does it. The install itself is
-[`SETUP_GUIDE.md`](SETUP_GUIDE.md), steps 1–8; come back here before its
-step 9.
+competencies to lessons your students get, all from the Teacher Dashboard's
+📅 Lessons panel, with no step in this repo. Each step names the button that
+does it. The install itself is [`SETUP_GUIDE.md`](SETUP_GUIDE.md); it turns
+on what this guide relies on (building lessons in your install, the nightly
+rollout and the weekly Canvas cartridge).
 
 The steps, in order:
 
 1. Start the course (once per course)
-2. Let your lessons be built in your Ledger (once)
-3. See where your lessons are: the LessonMap tab
-4. Set up your designer (once)
-5. Design a lesson, from wherever it starts
-6. Paste it in, check it, submit it, accept it
-7. Schedule it
-8. Roll it out: student docs and Canvas
-9. Try it as a student
+2. See where your lessons are: the LessonMap tab
+3. Set up your designer (once)
+4. Design a lesson, from wherever it starts
+5. Paste it in, check it, submit it, accept it
+6. Schedule it
+7. Roll it out: student docs and Canvas
+8. Try it as a student
 
 What isn't covered yet is at the end.
 
@@ -27,35 +27,25 @@ What isn't covered yet is at the end.
 CAS needs your course's VDOE tasks (its competencies) before anything else.
 They come from the course's export in the CTE Resource Center.
 
-1. Download the course's export (a `.imscc` file) and put it in your Drive.
-2. In the Central Ledger, the `Courses` tab, fill in one row:
-   - `code`: the course number, like `8120`.
-   - `word`: the word that names the course in your class names (Canvas
-     sections and Classroom classes), like `Finance`.
-   - `title`: the course's name.
-   - `export_file`: the export's file name in Drive.
-   - Optional: `doc_title` (the title student documents use), `subject`
-     and `persona` (the feedback voice).
-3. In the Ledger's script editor, run `previewStartCourses()`. It writes
-   nothing; its log says what starting would write, or what's wrong with
-   the row or the export.
-4. Run `startCourses()`. It writes the course's rows in `CompetencyRubrics`
-   and `CompetencyRegistry`, adds the course to `SCHOOL_COURSES`, and marks
-   the row `LIVE`.
+1. Download the course's export (a `.imscc` file).
+2. In the 📅 Lessons panel, below the schedule, open **Start a course** and
+   fill in:
+   - **Course code**: the course number, like `8120`.
+   - **Word**: the word your class names (Canvas sections and Classroom
+     classes) use for the course, like `Finance`.
+   - **Title**: the course's name.
+   - **Export**: the `.imscc` file.
+3. **Preview** reads the export and says how many competencies it found, in
+   how many duty areas, which are optional, and which have no skill
+   questions. It writes nothing.
+4. **Start the course** writes them into CAS, and the course is listed in
+   the panel with **+ New lesson**.
 
 A course already built into CAS (8175, 8177 and the operator's other
-courses) is refused here: its data comes with the code.
+courses) is refused: its data comes with the code. Starting a course you
+started before, from a newer export, replaces its competencies.
 
-**Check:** the row says `LIVE`, with how many competencies it wrote.
-
-## 2. Let your lessons be built in your Ledger
-
-In the Teacher Dashboard project's Script Properties, set
-`LESSON_DRAFTS_BUILD` to `LEDGER`. Then a lesson you submit is built at once
-and comes back to you to accept (step 6). Without it, a submitted lesson
-waits for an import in this repo, which only the operator runs.
-
-## 3. See where your lessons are
+## 2. See where your lessons are
 
 The Ledger's `LessonMap` tab lists every lesson of each course, wherever it
 started: a lesson CAS already has, a draft you're writing, or an assignment
@@ -77,7 +67,7 @@ no lesson lists yet.
 The nightly rollout rewrites the tab; to see it now, run `refreshLessonMap()`
 in the Ledger's script editor.
 
-## 4. Set up your designer
+## 3. Set up your designer
 
 The designer is a thinking partner in your own Claude or Gemini account. It
 designs one lesson with you and ends with a lesson block to paste into CAS.
@@ -91,7 +81,7 @@ designer**. Add the file to your Claude Project's files, or attach it in
 your Gemini chat each time. Download it again after the course's
 competencies change.
 
-## 5. Design a lesson, from wherever it starts
+## 4. Design a lesson, from wherever it starts
 
 A lesson can start in three places:
 
@@ -114,7 +104,7 @@ A lesson can start in three places:
 The designer never sees your students: give it lesson material only, never
 a student's name or work.
 
-## 6. Paste it in, check it, submit it, accept it
+## 5. Paste it in, check it, submit it, accept it
 
 1. In the Lessons panel, open the draft (**Open**) or start one
    (**+ New lesson**), open **Paste from your designer**, paste the whole
@@ -131,13 +121,14 @@ a student's name or work.
    its built-in lessons, and the draft comes back PROPOSED: the student
    task as students will see it, with its "What your work needs to show"
    list, and what the checker will grade.
-5. **Accept the proposal**, and the lesson is live in your install.
-   Or **Return with my note** to change it and submit it again.
+5. **Accept the proposal**, and the lesson is live in your install, and
+   listed in the schedule with no date yet. Or **Return with my note** to
+   change it and submit it again.
 
 To change a lesson you already have, choose **Edit** on it in the schedule
 and go through the same steps.
 
-## 7. Schedule it
+## 6. Schedule it
 
 In the Lessons panel's **Lesson schedule**, each lesson has a start date; a
 lesson runs until the next one starts.
@@ -149,20 +140,20 @@ lesson runs until the next one starts.
   course from its first day.
 - **Hold** keeps a lesson out of the rollout: no student docs.
 
-## 8. Roll it out
+## 7. Roll it out
 
-Once the rollout is on ([`SETUP_GUIDE.md`](SETUP_GUIDE.md), step 9), each
+With the rollout on ([`SETUP_GUIDE.md`](SETUP_GUIDE.md), step 9), each
 lesson's student docs are made two days before it starts and shared the
 night before. The `RolloutLog` tab says what each night's run did.
 
-For Canvas, `buildWeeklyCanvasCartridge()` (every Friday afternoon, once
-`installWeeklyCanvasCartridge()` is run) puts one cartridge per course in
-your teacher folder, holding the coming lessons' assignments with due dates.
+For Canvas, every Friday afternoon CAS puts one cartridge per course in
+your teacher folder in Drive, holding the coming lessons' assignments with
+due dates.
 Import it in Canvas: Settings, Import Course Content, Common Cartridge 1.x
 Package. A lesson already in Canvas is left out, so nothing is doubled; its
 due date is listed for you to set by hand.
 
-## 9. Try it as a student
+## 8. Try it as a student
 
 Before the first class, use a test student account
 ([`SETUP_GUIDE.md`](SETUP_GUIDE.md), step 10): open the lesson on the Student

@@ -4538,3 +4538,21 @@ it, schedule it (56b), and roll it out with the weekly Canvas cartridge
 (79). It names what the guide can't do yet, sharing first, rather than
 leaving a teacher to find it. The competencies download's message names
 both designers, since a Gemini skill has no files of its own.
+
+## Start a course from the dashboard (2026-12-20)
+
+The operator, reading the new teacher guide: a teacher shouldn't need to
+open the Ledger; everything should be in their dashboard. The guide sent
+them to the Ledger for five things. Starting a course was the one a
+teacher does each course, so it moved first: the 📅 Lessons panel's "Start
+a course" form (51d) runs 51c's own steps (`csStartCourse_`, factored out
+of `startCourses()`, so the editor and the dashboard start a course the
+same way) and records a LIVE Courses row. 51c is now in the Teacher
+Dashboard too; its `previewStartCourses()` gained the owner check its
+partner had, since a dashboard function is callable from the page.
+Building this showed two more gaps, closed here: the schedule listed only
+courses with lessons, so a started course had no "+ New lesson"; and an
+accepted lesson reached the schedule only after `seedLessonSchedule()` ran
+in the editor. The two install-time switches the guide named
+(`LESSON_DRAFTS_BUILD`, the weekly cartridge's trigger) moved to the setup
+guide.

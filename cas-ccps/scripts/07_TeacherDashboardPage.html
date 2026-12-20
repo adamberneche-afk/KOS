@@ -1576,9 +1576,9 @@ function renderLessonSchedule(data) {
         '</td>' +
         '<td style="padding:6px 4px">' + _lsRolloutText(l) + '</td></tr>';
     });
-    html += '</table>';
+    html += '</table>' + (c.lessons.length ? '' : '<p style="font-size:12.5px;color:var(--text-secondary)">No lessons yet. + New lesson writes the first, from your designer or your Canvas course.</p>');
   });
-  body.innerHTML = '<div id="ld-drafts"></div>' + html;
+  body.innerHTML = '<div id="ld-drafts"></div>' + html + csStartHtml(); // 51d
   loadLessonDrafts();
 }
 
@@ -2003,7 +2003,7 @@ function _ldAction(el) {
   if (act === "edit") return openLessonEditor(el.getAttribute("data-key"));
   if (act === "doc") return _lsMakeDoc(el.getAttribute("data-key"));
   if (act === "agenda") return _lsMakeAgenda(el.getAttribute("data-course"));
-  if (act === "hold") return _lsToggleHold(el.getAttribute("data-key")); if (/^(paste|competencies|canvas-preview|canvas-make)$/.test(act)) return ldPasteAction(act); // 65d, 65e
+  if (act === "hold") return _lsToggleHold(el.getAttribute("data-key")); if (/^(paste|competencies|canvas-preview|canvas-make)$/.test(act)) return ldPasteAction(act); if (/^cs-/.test(act)) return csStartAction(act); // 65d, 65e, 51d
   if (act === "new") {
     document.getElementById("lesson-schedule-modal-body").innerHTML =
       '<p style="font-size:13px;color:var(--text-secondary)">Opening a new lesson…</p>';

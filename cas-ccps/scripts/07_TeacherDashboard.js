@@ -2007,7 +2007,7 @@ function _tdLessonSchedule_(cfg, now) {
       rollout: (rollout.byLesson[key.toUpperCase()] || rollout.byLesson[configId.toUpperCase()] || null),
     });
   });
-  const courses = order.sort().map(function (code) {
+  const courses = order.concat(schoolCourseCodes_().filter(function (c) { return !byCourse[c] && (byCourse[c] = []); })).sort().map(function (code) { // a course with no lesson yet is listed too
     const lessons = byCourse[code];
     let current = null; // the latest start on or before today (55's rule)
     lessons.forEach(function (l) {
@@ -2494,7 +2494,7 @@ function buildDashboardHtml_(cfg) {
             : '<button id="demo-student-btn" type="button" role="menuitem" tabindex="-1" onclick="alert(\'The Student Dashboard URL is not set. Set STUDENT_DASHBOARD_URL (a _CONFIG row in the Central Ledger), then reload.\')"><span aria-hidden="true">👁</span> View as a student</button>',
     CLIENT_ESC_JS: CLIENT_ESC_JS,
     CAS_THEME_HTML: CAS_THEME_HTML,
-    dashPackJs: pageScriptJs_("07c_DashboardPackScript") + pageScriptJs_("65d_LessonPasteScript"), // 07c: the packed roster's reader; 65d: the lesson editor's paste
+    dashPackJs: pageScriptJs_("07c_DashboardPackScript") + pageScriptJs_("65d_LessonPasteScript") + pageScriptJs_("51d_CourseStartScript"), // 07c: the packed roster's reader; 65d: the lesson editor's paste; 51d: start a course
     CLIENT_SAFE_DOC_URL_JS: CLIENT_SAFE_DOC_URL_JS,
     CLIENT_WORDS_JS: CLIENT_WORDS_JS,
     warmUpPointsPanel: warmUpPointsPanelHtml_(),

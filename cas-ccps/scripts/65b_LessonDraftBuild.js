@@ -10,7 +10,8 @@
 // with its "What your work needs to show" list, and the milestones the
 // checker grades. Accepting it writes the lesson as a LIVE row of the
 // Ledger's Lessons tab (55c), which every project reads in place of the
-// built-in lesson, and the draft is MERGED. Unset, drafts go through the repo
+// built-in lesson, adds a new lesson to LessonSchedule (undated), and the
+// draft is MERGED. Unset, drafts go through the repo
 // import as before (tools/cas-ccps/import-lesson-drafts.js).
 //
 // What only the repo builder can make is refused here, in the teacher's words:
@@ -132,9 +133,22 @@ function ldMakeLive_(cfg, d) {
     updated_at: new Date(), updated_by: String(Session.getActiveUser().getEmail() || ""), note: "Draft " + d.draftId,
   };
   sheet.appendRow(head.map(function (h) { return row[h] !== undefined ? row[h] : ""; }));
+  _ldbScheduleRow_(ss, d.course, d.lessonKey, built.record.unitName);
   SpreadsheetApp.flush();
   lessonsTabForget_();
   return { success: true };
+}
+
+// A lesson not yet in LessonSchedule gets its row (undated), so it is listed
+// in the 📅 Lessons panel to date, as seedLessonSchedule (55) would add it.
+function _ldbScheduleRow_(ss, course, key, title) {
+  const sheet = ss.getSheetByName(TABS.lessonSchedule);
+  if (!sheet) return;
+  const last = sheet.getLastRow();
+  const keys = last > 1 ? sheet.getRange(2, 2, last - 1, 1).getValues().map(function (r) { return String(r[0]).trim(); }) : [];
+  if (keys.indexOf(key) !== -1) return;
+  sheet.getRange(last + 1, 1, 1, 7).setNumberFormat("@")
+    .setValues([[String(course), key, String(title || key), "", casConfigId_(key), "", ""]]);
 }
 
 // A new lesson's record, before its tiers are applied.
