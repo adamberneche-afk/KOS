@@ -17,9 +17,9 @@ const code = fs.readdirSync(scripts).filter((f) => /\.(js|html)$/.test(f))
 const flat = code.replace(/\\'/g, "'").replace(/\\u2019|’/g, "'");
 
 test('every button the guide names in bold is a label in the dashboard code', () => {
-  const labels = [...guide.matchAll(/\*\*([^*]+)\*\*/g)].map((m) => m[1].replace(/\s+/g, ' ').replace(/[.:]$/, ''))
+  const labels = [...guide.slice(0, guide.indexOf('## Not covered yet')).matchAll(/\*\*([^*]+)\*\*/g)].map((m) => m[1].replace(/\s+/g, ' ').replace(/[.:]$/, ''))
     // Headings of the guide's own lists, not buttons.
-    .filter((l) => !/^(Next step|From |Check|Sharing|A lesson in parts|A started course)/.test(l));
+    .filter((l) => !/^(Next step|From )/.test(l));
   assert.ok(labels.length >= 15, 'the guide names its buttons: ' + labels.length);
   const missing = labels.filter((l) => {
     const parts = l.split('<course>');
@@ -28,12 +28,14 @@ test('every button the guide names in bold is a label in the dashboard code', ()
   assert.deepEqual(missing, []);
 });
 
-test('every function the guide says to run is defined, and every tab and property it names is in the code', () => {
-  const fns = [...new Set([...guide.matchAll(/`(\w+)\(\)`/g)].map((m) => m[1]))];
-  assert.deepEqual(fns.filter((f) => !new RegExp('function ' + f + '\\(').test(code)), []);
-  for (const name of ['LessonMap', 'RolloutLog']) {
-    assert.ok(guide.includes('`' + name + '`'), 'the guide names ' + name);
-    assert.ok(code.includes('"' + name + '"'), name + ' is in the code');
+test('the guide sends a teacher to no script editor and no Ledger tab, except what it lists as not covered yet', () => {
+  const steps = guide.slice(0, guide.indexOf('## Not covered yet'));
+  assert.deepEqual([...steps.matchAll(/`(\w+)\(\)`/g)].map((m) => m[1]), [], 'no function to run');
+  assert.deepEqual([...steps.matchAll(/`([A-Z]\w+)` tab/g)].map((m) => m[1]), [], 'no Ledger tab');
+  assert.doesNotMatch(steps, /script editor|Script Properties/);
+  const later = guide.slice(guide.indexOf('## Not covered yet'));
+  for (const tab of [...later.matchAll(/`([A-Z]\w+)` tab/g)].map((m) => m[1])) {
+    assert.ok(new RegExp('"' + tab + '"').test(code), tab + ' is a tab in the code');
   }
 });
 

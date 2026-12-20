@@ -1,0 +1,38 @@
+<script>
+// The 📅 Lessons panel's "Lesson map" (55h): one course's map below its
+// heading, opened and closed by the course's button. Runs in the page's main
+// script (07c's pageScriptJs_); renderLessonSchedule (07) puts the button and
+// the lm-<course> box in each course's heading, and _ldAction sends "lm" here.
+function lmToggle(course) {
+  const box = document.getElementById("lm-" + course);
+  if (!box) return;
+  if (box.innerHTML) { box.innerHTML = ""; return; }
+  box.innerHTML = '<p style="font-size:12px;color:var(--text-secondary)">Building the map…</p>';
+  google.script.run.withSuccessHandler(function(res) {
+    if (!res || !res.success) {
+      box.innerHTML = '<p style="font-size:12px;color:#b3261e">' + esc((res && res.error) || "Not read.") + '</p>';
+      return;
+    }
+    box.innerHTML = lmTableHtml(res);
+  }).withFailureHandler(function(e) {
+    box.innerHTML = '<p style="font-size:12px;color:#b3261e">' + esc(e && e.message ? e.message : "Not read.") + '</p>';
+  }).getLessonMap(course);
+}
+
+function lmTableHtml(res) {
+  const cell = 'style="padding:4px;vertical-align:top"';
+  const next = res.headers.indexOf("Next step");
+  return '<div style="margin:4px 0 12px;padding:8px;border:1px solid var(--neutral-200);border-radius:6px">' +
+    '<p style="font-size:12px;color:var(--text-secondary);margin:0 0 6px">Each lesson, draft and Canvas-only assignment of ' +
+    esc(res.course) + ', with what it has and the next step for the first thing it lacks; then the competencies no lesson lists. ' +
+    'The Canvas column is from ' + (res.canvasAsOf ? 'the rollout of ' + esc(res.canvasAsOf) : 'the nightly rollout, which hasn\u2019t run yet') +
+    '; the rest is as of now.</p>' +
+    '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:12px">' +
+    '<tr style="text-align:left;color:var(--text-secondary)">' + res.headers.map(function(h) { return '<th ' + cell + '>' + esc(h) + '</th>'; }).join('') + '</tr>' +
+    res.rows.map(function(r) {
+      return '<tr style="border-top:1px solid var(--neutral-200)">' + r.map(function(v, i) {
+        return '<td ' + cell + '>' + (i === next && v ? '<strong>' + esc(v) + '</strong>' : esc(v)) + '</td>';
+      }).join('') + '</tr>';
+    }).join('') + '</table></div></div>';
+}
+</script>
