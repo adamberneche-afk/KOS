@@ -692,13 +692,13 @@ function runFlow2Canary() {
       return String(r[5]).trim() === configId; // config_id is column 6 (index 5)
     });
     if (canaryEvidence.length !== 4) {
-      return fail('Four CompetencyEvidence rows written (one per milestone)',
-        'Found ' + canaryEvidence.length + '. All four milestones had both a competency ID ' +
+      return fail('Four CompetencyEvidence rows written (one per competency)',
+        'Found ' + canaryEvidence.length + '. All four competencies had both a competency ID ' +
         'and a valid outcome, so all four should have been written.');
     }
     const outcomes = canaryEvidence.map(function (r) { return String(r[4]).trim(); }).sort();
     if (outcomes.join(',') !== 'MET,MET,MET,MET') {
-      return fail('Milestone outcomes parsed correctly onto the evidence rows',
+      return fail('Competency outcomes parsed correctly onto the evidence rows',
         'Got: ' + outcomes.join(','));
     }
     record('CompetencyEvidence: 4 rows with correctly parsed outcomes', true);

@@ -2158,7 +2158,7 @@ function _ticItem(q) {
     '<h3 class="tic-item-h" id="' + id + '-h">' + esc(q.name) + (_ticWhere(q) ? ' <span class="tic-muted">· ' + esc(_ticWhere(q)) + '</span>' : '') + '</h3>' +
     '<div class="tic-meta">' + esc(q.assignmentName) + ' (' + esc(q.assignmentId) + ')' + (q.submittedAt ? ' · answered ' + esc(q.submittedAt) : '') + '</div>' +
     '<div class="tic-why ' + (failed ? 'tic-failed' : 'tic-notyet') + '"><b>' + (failed ? 'The check couldn’t run.' : 'The check said not yet.') + '</b> ' + esc(q.reason || "") + '</div>' +
-    (q.milestone ? '<div class="tic-field"><span class="tic-label">Milestone</span>' + esc(q.milestone) + '</div>' : '') +
+    (q.milestone ? '<div class="tic-field"><span class="tic-label">Competency</span>' + esc(q.milestone) + '</div>' : '') +
     '<div class="tic-field"><span class="tic-label">Question</span>' + esc(q.question) + '</div>' +
     '<div class="tic-field"><span class="tic-label">Their answer</span><blockquote class="tic-answer">' + esc(q.answer) + '</blockquote></div>';
   if (_ticDone[q.checkId]) {

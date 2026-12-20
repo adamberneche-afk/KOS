@@ -19,8 +19,8 @@ that is neither is logged and ignored. `turnInSwitchCovers_()` in `71` is
 the one reading of it, for the card, the student functions, Flow 6's
 materializer and the panel's banner). Once a
 card's feedback has arrived (Revise or Passed), it asks one question built
-from the student's own feedback in `CompetencyEvidence`: the milestone not
-met yet (the card's "Not yet:" line), or the primary milestone shown. Since
+from the student's own feedback in `CompetencyEvidence`: the competency not
+met yet (the card's "Not yet:" line), or the primary competency shown. Since
 2026-11-16 (the operator) a Revise asks what will change, where, and how
 that shows it; a pass asks how what was shown connects to another goal: the
 next part's one-line task when the assignment is a part (`turnInNextPartGoal_`,
@@ -31,7 +31,7 @@ submit for feedback as many times as they need; on a pass of a part, that
 the next part is open. The code card names its Canvas assignment. The
 answer is screened at once, with no AI: at least `REFLECTION_MIN_WORDS`
 words, no system text, and less than half of its 4-word runs found in the
-question or the milestone (`TURN_IN_PASTE_MAX_SHARE`). One that passes is
+question or the competency (`TURN_IN_PASTE_MAX_SHARE`). One that passes is
 kept in the `TurnInChecks` tab as `PENDING_CHECK`; the screen never issues a
 code. `applyTurnInVerdict_()` applies the check's verdict: `ADDRESSES`
 issues the student's code for the assignment while it is in the current
@@ -68,7 +68,7 @@ retries and materializes in one pass, and does nothing while
 `TURN_IN_CODE_COURSES` is blank. Each `PENDING_CHECK` answer becomes one
 `TurnInCheckInput` row whose `PromptText` is `FLOW_6_PROMPT` (generated from
 [`docs/TURN_IN_CHECK_FLOW.md`](../TURN_IN_CHECK_FLOW.md)) with the
-milestone, what the feedback said, the question and the answer between
+competency, what the feedback said, the question and the answer between
 `<<<STUDENT_ANSWER>>>` delimiters (neutralized, no braces, no `<<<`/`>>>`).
 The flow makes one Gemini call and adds `VERDICT:` and `REASON:` lines to
 `TurnInCheckReturn`. The harvest sets aside an unknown or garbled return,
@@ -94,7 +94,7 @@ courses and lessons students see codes on, and names any entry the setting
 ignored):
 - **Review answers**: each student's latest answer whose check failed
   (`CHECK_FAILED`) and, on request, those it called `NOT_YET`, with no code
-  yet: the student, the assignment, the milestone, the answer and the
+  yet: the student, the assignment, the competency, the answer and the
   check's reason. **Issue code** grants it with a required reason (`How =
   GRANT`); that is the teacher's overrule. **Leave it** changes nothing. No
   bulk issue.
@@ -153,6 +153,6 @@ lesson doc's Class status counts each part on its own row.
 Flow 2 reads a later part with the student's earlier parts beside it
 (2026-10-28): 37 puts the student's own work on the parts before it, read
 from their docs, in the prompt's EARLIER PARTS block, to read for context
-only (every milestone is judged on the part itself). It leaves the
+only (every competency and task requirement is judged on the part itself). It leaves the
 FlowInput row once the check is done. After pushing, run
 `syncFlowPromptsToSheet()`: Flow 2's prompt changed.

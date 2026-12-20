@@ -2053,6 +2053,7 @@ const TM_HEADERS = [
   "StudentObjectives",
 ];
 const TM_BASE_WIDTH = 15;
+function criterionLabel_(competencyId, n) { return (String(competencyId || "").trim() ? "Competency " : "Task requirement ") + n; } // a graded item's name, the same at every level: a competency, or a task requirement (TeacherMatrix's Milestone columns)
 
 // RubricQueue: 05's onTeacherRubricSubmit appends the row in this order.
 // (05's own RQ05 once ended at STATUS: 8, a column short; 34 kept its own

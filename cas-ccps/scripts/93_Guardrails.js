@@ -152,7 +152,7 @@ function guardrailCountsNow_(summary) {
   const n = summary.now;
   if (!n) return [];
   const agreed = n.agreedPct === "" ? "no case re-graded yet"
-    : n.agreedPct + "% of " + n.compared + " milestones agreed";
+    : n.agreedPct + "% of " + n.compared + " competencies and task requirements agreed";
   return [
     "Flow 2 results held for the teacher: " + (n.heldWaiting === "" ? "unknown" : n.heldWaiting),
     "Held results never delivered because the student submitted again, to date: " + (n.superseded === "" ? "unknown" : n.superseded),

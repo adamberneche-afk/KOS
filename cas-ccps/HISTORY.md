@@ -4377,3 +4377,21 @@ The CompetencyRubrics tab gained a `definition` column (32): eight lessons
 use a task's definition as its criteria where the indicators only restate
 the task, and without it their definition of done would differ. With it,
 all 28 lessons without parts rebuild byte-for-byte, which the tests check.
+
+## "Competency", not "milestone" (2026-12-20)
+
+The operator asked for one word for the graded items at every level, as the
+SCR scale is one scale. Each lesson's four graded items were "milestones";
+115 of the 372 are not competencies (such as "Completes every part of the
+task"), so an item with a competency ID is now "Competency N" and one
+without is "Task requirement N" (00's `criterionLabel_`), the operator's
+choice. The grader's prompt names each item that way and its feedback says
+"COMPETENCY BREAKDOWN"; the definition of done's tier rule and headings
+(55d, regenerated into 55b) say "Competency 1"; the turn-in check, the
+teacher confirmation form (new titles; a form made earlier is still read
+under its old ones), the lesson draft proposal, the admin and guardrail
+lines and the guides follow. Internal names keep "milestone" (TeacherMatrix
+columns, lesson record fields, `milestone_text`, `[MILESTONE_OUTCOMES]`),
+and the parsers accept both wordings, so rows and feedback written before
+read as they did. The grader prompt's version changes with it: run the
+fixtures before the push goes live.

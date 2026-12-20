@@ -221,5 +221,5 @@ test('What they did: sums over the last 7 and 30 days and the term, days on and 
   assert.deepEqual(row('Days with a count'), ['2 of 7', '3 of 30', '3']);
   assert.match(html, /held for the teacher: 2/);
   assert.match(html, /to date: 1/);
-  assert.match(html, /85% of 40 milestones agreed; the hold is off/);
+  assert.match(html, /85% of 40 competencies and task requirements agreed; the hold is off/);
 });

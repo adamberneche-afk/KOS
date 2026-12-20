@@ -229,7 +229,7 @@ graded twice (a Studio Test run re-graded every row that day), pass the ID
 of a copy of the Ledger from before the re-grade (Version history → Make a
 copy). It pairs each row with its earlier self and logs, for pairs whose two
 gradings are both well formed: the stamp (same, or which way it changed),
-each milestone's original against its re-grade (the 3×3 table, one level
+each competency's and task requirement's original against its re-grade (the 3×3 table, one level
 apart, `MET` ↔ `NOT_MET`), and per unit the pairs and stamp changes; a
 malformed grading is counted by reason, not compared. An original that is a newer submission's answer (the same text in two rows of a doc) is counted apart, not compared.
 
@@ -272,7 +272,7 @@ leader-hub's flows are other projects.
 (`meta/TURN_IN_CODE_PLAN_2026-11.md`): `buildLessonReport()` rewrites the
 `LessonReport` tab, one row per lesson with students this school year, counts
 only. Per lesson: students assigned and who submitted; files checked, their
-first goal (the first milestone's competency, the one that opens the next
+first goal (Competency 1, the one that opens the next
 part; each part on its own) met on the first check and ever; reflections
 and their median length in words; turn-in codes (only for a lesson whose
 checks ran after the first code, else "codes off"); first and last check

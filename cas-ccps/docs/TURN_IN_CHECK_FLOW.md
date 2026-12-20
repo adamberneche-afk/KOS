@@ -86,7 +86,7 @@ You check one high school student's answer to one question about the feedback on
 
 THE FEEDBACK:
 {{FEEDBACK_KIND}}
-Milestone: {{MILESTONE}}
+Competency: {{MILESTONE}}
 
 THE QUESTION THE STUDENT WAS ASKED:
 {{QUESTION}}
@@ -111,6 +111,6 @@ THE REASON:
 
 Reply with exactly two lines and nothing else. No markdown, no other text:
 VERDICT: ADDRESSES
-REASON: You name the fan survey you will add to section two, which is the research the milestone asks for.
+REASON: You name the fan survey you will add to section two, which is the research the competency asks for.
 
 The first line is either "VERDICT: ADDRESSES" or "VERDICT: NOT_YET".

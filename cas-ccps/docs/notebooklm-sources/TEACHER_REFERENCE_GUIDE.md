@@ -161,7 +161,7 @@ Nothing to do. You don't register students one at a time. The nightly rollout (a
 
 **Activity and delay days.** A day that runs a different bell schedule from usual: an activity day, a 2-hour delay, an early release that isn't on the district calendar, or an A or B day swapped. Press **+ Add a day**, pick the date and the schedule, and save. The lesson doc and the daily agenda then use that day's minutes. An agenda already made for the day changes when you press **Today's agenda** in 📅 Lessons again. The district calendar's early release days are already known, so you don't need to add them.
 
-**What a feedback comment says.** “Feedback, <date and time>”, then “Result: ✅ Passed. Your work meets the standard.” or “Result: ✏️ Revise, then submit again.”, then the report (overall assessment, each milestone MET / PARTIALLY MET / NOT MET, required revisions) and what to do next.
+**What a feedback comment says.** “Feedback, <date and time>”, then “Result: ✅ Passed. Your work meets the standard.” or “Result: ✏️ Revise, then submit again.”, then the report (overall assessment, each competency and task requirement MET / PARTIALLY MET / NOT MET, required revisions) and what to do next.
 
 🧭
 
@@ -201,7 +201,7 @@ A turn-in code is what a student pastes into the Canvas assignment for completio
 
 | Tab | What it does |
 | --- | --- |
-| Review answers | Answers the check couldn't run on, and, if you tick the box, answers it said don't address the feedback yet. You see the student, the assignment, the milestone, the question, their answer and the check's reason. **Issue code** gives the code with your reason (that is how you overrule the check). **Leave it** changes nothing; the student can answer again |
+| Review answers | Answers the check couldn't run on, and, if you tick the box, answers it said don't address the feedback yet. You see the student, the assignment, the competency, the question, their answer and the check's reason. **Issue code** gives the code with your reason (that is how you overrule the check). **Leave it** changes nothing; the student can answer again |
 | Give a code | One student, one assignment, with your reason: for an exception or an outage. If they already have a code, you see that one. Copy it if you need to |
 | Open an assignment | After its marking period, an assignment gives no codes. Open one for every student on it, with a reason and an optional end date, and close it when you're done. Students still answer the question; opening gives no code by itself |
 | Check Canvas | Reads the codes students pasted in Canvas, checks each against the codes CAS gave out, and makes a report; with a gradebook export, also a file that gives completion for each valid one (below) |
@@ -261,7 +261,7 @@ Students are matched by the ID in each file's name, never by the name in it. Can
 
 **Competencies done.** For each course, a student's competencies you have rated 1 to 3 (limited supervision or better), out of every competency in the course: 113 for 8175, 108 for 8177. Only your confirmed ratings count, not the AI's suggestions, and a later rating replaces an earlier one. It shows on the student's page and in Student Context; students see their own on their dashboard, counting every teacher's ratings.
 
-**How the AI suggests a rating** (updated weekly). Every check records evidence for the competencies its milestones cover. One assignment counts once, at its best result, so drafts don't count against a student. With 3 or more assignments, it averages the 3 best (Met = 2, Partially met = 3, Not met = 4) and rounds. With fewer than 3, there's no suggestion yet. It only ever suggests 2, 3 or 4: 1 and 5 are yours alone.
+**How the AI suggests a rating** (updated weekly). Every check records evidence for the competencies it grades. One assignment counts once, at its best result, so drafts don't count against a student. With 3 or more assignments, it averages the 3 best (Met = 2, Partially met = 3, Not met = 4) and rounds. With fewer than 3, there's no suggestion yet. It only ever suggests 2, 3 or 4: 1 and 5 are yours alone.
 
 📅
 

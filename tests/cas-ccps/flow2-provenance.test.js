@@ -151,4 +151,7 @@ test('shape: numbering and milestone label styles are told apart', () => {
   const t = load();
   assert.match(t.x._drShape_('OVERALL ASSESSMENT\nMILESTONE 1 -- [MET]\n'), /^OA \| --\[\] \| $/);
   assert.match(t.x._drShape_('1. OVERALL ASSESSMENT\nMILESTONE 1 -- MET. Good\n'), /^1\.OA \| --\. \| $/);
+  // The same shapes in the current wording, so a shape compares across it.
+  assert.match(t.x._drShape_('1. OVERALL ASSESSMENT\n2. COMPETENCY BREAKDOWN\nCOMPETENCY 1 -- [MET]\n'), /^1\.OA 2\.MB \| --\[\] \| $/);
+  assert.match(t.x._drShape_('OVERALL ASSESSMENT\nTASK REQUIREMENT 1 -- MET. Good\n'), /^OA \| --\. \| $/);
 });

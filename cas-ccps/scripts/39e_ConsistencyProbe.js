@@ -199,7 +199,7 @@ function consistencyLines_(reports) {
   if (!reports.length) return ["Flow 2 consistency: no case answered yet."];
   return reports.map(function (r) {
     const parts = ["Flow 2 consistency (" + r.version + "): " + (r.compared ?
-      "re-grades agreed on " + r.agreed + " of " + r.compared + " milestones (" + Math.round(100 * r.agreed / r.compared) + "%)" :
+      "re-grades agreed on " + r.agreed + " of " + r.compared + " competencies and task requirements (" + Math.round(100 * r.agreed / r.compared) + "%)" :
       "no case graded twice yet")];
     Object.keys(r.byVariant).sort().forEach(function (v) {
       const b = r.byVariant[v];
@@ -230,7 +230,7 @@ function flow2ConsistencyLine_(ss) {
   const r = consistencyBelow_(ss);
   if (!r) return "";
   return "Flow 2 grades the same work differently: re-grades agreed on " + Math.round(100 * r.agreed / r.compared) +
-    "% of milestones (" + r.version + "), under the " + Math.round(100 * consistencyThreshold_()) + "% threshold. " +
+    "% of competencies and task requirements (" + r.version + "), under the " + Math.round(100 * consistencyThreshold_()) + "% threshold. " +
     "reportFlow2Consistency() has the detail";
 }
 
