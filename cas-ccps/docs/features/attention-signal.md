@@ -47,9 +47,9 @@ the first watchdog run after 5 a.m., with the deployment's version marker
 and teacher account in the body; `CAS_OVERNIGHT_MAILED` holds the last date
 sent. Counts only.
 
-Each of the 9 projects has a real, committed `appsscript.json` and is
-pushed with clasp — see [Version control (clasp)](#version-control-clasp)
-below.
+Each project in `tools/gas-lint/project-map.json` has a real, committed
+`appsscript.json` and is pushed with clasp — see
+[Version control (clasp)](../../README.md#version-control-clasp).
 
 **Pipeline in one paragraph:** A student's doc is created from the Master
 Student Template (Script 02) with four zones and invisible system-ID

@@ -4749,3 +4749,19 @@ settings docs give `getConfig_()`'s four places, `INSTALL_VALUES` among
 them. Step 18 describes today's cartridges (8110's included; a re-import
 duplicates). Hand-kept project and file counts give way to
 `project-map.json`, and `studio-steps` is no longer listed as a project.
+
+### 2026-12-20 — Docs audit, part 3: feature docs and the email-only safety alert
+
+The documentation audit's third pass. The safety alert's docs (the
+Sentinel doc, the FERPA map, the runbook, the flow inventory, the safety
+hold design and tests, the operator-loop design and Q7's row) say email
+only, as it has been since #792; the safety hold's alert is an email to the
+teacher. Feature docs follow the code: Covered So Far serves the teacher's
+and the students' notebooks; the agenda slide's columns and bell marks; the
+Revise question's words; a lesson draft is built in the Ledger by default,
+the repo import only for what that refuses or under `LESSON_DRAFTS_BUILD`
+`REPO`; assignments come from the repo, Flow 1 optional; the rollout's
+Friday cartridge and nightly LessonMap rewrite, and the "can't tell"
+message. The FERPA map gains Courses, LessonMap, CanvasAssignments and
+SafetyAlertRecord. The compliance drafts say "suggested rating" and
+"competency".

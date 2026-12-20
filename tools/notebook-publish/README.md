@@ -19,7 +19,8 @@ A new course folder in `cas-ccps/curriculum/lessons/` is a new `course-<code>`
 notebook; add its line to `notebooks.txt`.
 
 **Who each course notebook is for.**
-- **The teacher:** the whole course, every lesson ahead of where the class is.
+- **The teacher:** the whole course, every lesson ahead of where the class is,
+  plus the "Covered So Far — <course>" doc so it knows where the class is.
 - **Students: never these Docs.** A students' notebook goes only as deep as what
   has been taught; its source is the Ledger's "Covered So Far — <course>" doc
   (`76_CoveredSoFar.js`), which the nightly rollout rewrites in place. Add that

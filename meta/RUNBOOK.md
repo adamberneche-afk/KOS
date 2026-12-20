@@ -104,10 +104,10 @@ say so to the operator.
 - **Ran?** `KOS_FAMILY_SIGNAL`'s "Generated at"; the Script Property
   `FAMILY_SENTINEL_LAST_SCAN_AT`.
 - **Breaks first:** **the safety alert.** A message showing a student may
-  be unsafe would not reach the phone. This is the job to restore first.
+  be unsafe would not reach the teacher's inbox. This is the job to restore first.
 - **Restart:** `installFamilySentinelTrigger()` (Family Mail Sentinel,
   `60_FamilyMailSentinel`); then `runFamilySafetyAlertFixture()` there to
-  prove the alert reaches the phone.
+  prove the alert email arrives.
 
 ### `reportDeployVersion`
 
@@ -275,14 +275,14 @@ is something that waits on the teacher.
   it automatically, even after agreement recovers.
 - Confirm the unit drafts waiting on you (`08`): a draft over 7 days old is
   abandoned at the next Monday run.
-- Name who sees a family safety message: the push (`60`) goes to the
-  owner's phone only.
+- Name who sees a family safety message: the alert email (`60d`) goes to
+  the owner's inbox only.
 
 **Day 1.** A day with no LessonContext has no warm-up. With the hold on,
 every new Flow 2 result is held and the student reads "Your teacher may be
 reviewing this feedback". Work a teacher must confirm shows "Turned in".
-A family safety message is pushed once to the owner's phone, and only
-within 24 hours of arriving.
+A family safety message is emailed once to the owner, and only within 24
+hours of arriving.
 
 **Day 3.** Turn-in checks Studio didn't answer after three tries are
 CHECK_FAILED (the student can send the answer again; codes otherwise come

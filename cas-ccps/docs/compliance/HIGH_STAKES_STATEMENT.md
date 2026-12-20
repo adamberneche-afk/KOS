@@ -30,7 +30,7 @@ CAS gives students feedback and gives the teacher information. **No summative gr
 
 | Not claimed | Why | Waits on |
 |---|---|---|
-| That a student can never see the suggested score | `37_FlowInputBuilder.js` strips it from the comment a student reads, but keeps it in the Doc when feedback is written into the Doc; one live submission has not been checked | 5.5 |
+| That a student can never see the suggested rating (the SCR rating) | `37_FlowInputBuilder.js` strips it from the comment a student reads, but keeps it in the Doc when feedback is written into the Doc; one live submission has not been checked | 5.5 |
 | That a student can ask for a human review in the product | The button is not built | 6.1 (proposed) |
 | That CAS responds to a student in danger | It does not. A concern is handled by people and the school's own procedure; an automated hold is only proposed | 7.3 (proposed), and the division's procedure |
 | That overrides and rating changes are tracked | They will be, with the pseudonymous export | 7.1 |

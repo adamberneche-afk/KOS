@@ -21,8 +21,8 @@ materializer and the panel's banner). Once a
 card's feedback has arrived (Revise or Passed), it asks one question built
 from the student's own feedback in `CompetencyEvidence`: the competency not
 met yet (the card's "Not yet:" line), or the primary competency shown. Since
-2026-11-16 (the operator) a Revise asks what will change, where, and how
-that shows it; a pass asks how what was shown connects to another goal: the
+2026-11-16 (the operator) a Revise asks "What will you change to show this
+goal?"; a pass asks how what was shown connects to another goal: the
 next part's one-line task when the assignment is a part (`turnInNextPartGoal_`,
 from 13c or 55b), else another competency the same check measured. Once the
 code shows, the card says it turns in this round, not a pass: on a Revise,

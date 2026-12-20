@@ -103,7 +103,7 @@ this table the lane has no item in it.
 | # | Item | Scope | Needs |
 |---|---|---|---|
 | Q2 | **Publish the code notebook: folded into `notebooks-first-write` (12-20)** | The push writes the split sources with the other two notebooks; the Docs are added to a notebook once | The operator, with Q12's first run |
-| Q7 | **The safety push's last send, reported** | The overnight email (34c) gains one line: the Family Mail Sentinel's last safety push sent, failed (with the reason), or none in the window. No new trigger and no daily message; the push itself gains a retry on 429 and an email alongside it under 7.3. **Built 12-13, early:** the Sentinel copies its last alert to the Ledger's `SafetyAlertRecord` tab (60d, 60e); a failed alert or a Sentinel quiet for 3 hours is a problem line. **Since 12-19 (#792)** there is no push: the record is `LastAlertAt`, `Test`, `Email`, `ReportedAt` | None |
+| Q7 | **The safety alert's last send, reported** | The overnight email (34c) gains one line: the Family Mail Sentinel's last safety alert sent, failed (with the reason), or none in the window. No new trigger and no daily message. **Built 12-13, early:** the Sentinel copies its last alert to the Ledger's `SafetyAlertRecord` tab (60d, 60e); a failed alert or a Sentinel quiet for 3 hours is a problem line. **Since 12-19 (#792)** there is no push: the record is `LastAlertAt`, `Test`, `Email`, `ReportedAt` | None |
 
 ### Sprint 10 (Feb 22–Mar 5)
 

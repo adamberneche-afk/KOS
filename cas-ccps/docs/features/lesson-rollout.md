@@ -5,7 +5,10 @@ Moved from `cas-ccps/README.md` on 2026-11-21 (meta/AUDIT_STRUCTURE_2026-11-20.m
 
 `58_LessonRollout.js` (Central Ledger) ties student docs to the
 `LessonSchedule` dates, so a typed start date is enough. Each night at about
-9 p.m. (`installLessonRolloutTrigger()`), per course:
+9 p.m. (`installLessonRolloutTrigger()`), first, on Fridays, the week's
+Canvas cartridges when ⚙ Settings › Canvas cartridge on Fridays is on
+(`CANVAS_WEEKLY_CARTRIDGE`, script 79; it is short, and the rollout catches
+up if the night runs long), then per course:
 
 1. **Release.** Docs made ahead for the current lesson or one starting
    tomorrow (Ledger status `SCHEDULED`) are shared with their students and
@@ -32,6 +35,10 @@ Moved from `cas-ccps/README.md` on 2026-11-21 (meta/AUDIT_STRUCTURE_2026-11-20.m
    (script 67, below).
 6. **Covered So Far.** Each course's Covered So Far doc (script 76, below),
    rewritten when it changed; every run but a preview, in shadow too.
+
+The nightly run (not a catch-up) also checks the Canvas exports' age, then
+rewrites the `LessonMap` tab (55g) from the same exports and the pairs the
+check just recorded; a failure is a `PROBLEM` row.
 
 It runs in **shadow** until `ROLLOUT_AUTO_APPLY` is set (Script Property or
 the Ledger's `_CONFIG` tab: `8175`, `8177` or `all`; `off` stops it again):
@@ -70,8 +77,8 @@ a renamed assignment still counts. A lesson with no row is matched by title:
 at least 60% of the lesson name's words, so a shortened or prefixed title
 still counts; numbers that differ never match (Part 1 is not Part 2); each
 assignment is one lesson's at most; and a close call is a question, `not on
-Canvas: can't tell: … could be "…" or "…" in Canvas; pair it by its Canvas
-ID in the CanvasAssignments tab`. Each title match is recorded there (AUTO);
+Canvas: can't tell: … could be "…" or "…" in Canvas; pair it in 📅 Lessons,
+Lesson map (or by its Canvas ID in the CanvasAssignments tab)`. Each title match is recorded there (AUTO);
 a teacher fixes one by editing its CanvasId, and PairedBy TEACHER keeps it.
 A lesson in parts is one Canvas assignment, named by the lesson. The weekly
 cartridge (79) reads the same pairs. A lesson with none is a PROBLEM row, `not

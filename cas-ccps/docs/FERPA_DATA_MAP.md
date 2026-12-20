@@ -575,7 +575,7 @@ retention decision matters more for this tab than for any other.
 | | |
 |---|---|
 | **Where** | The teacher's private *Family Mail Sentinel* spreadsheet, not the Central Ledger (`cas-ccps:family-sentinel`, `60_FamilyMailSentinel.js`) |
-| **Fields** | `FamilyMailLog` also records `Alerted_At`, when a safety push went out for that message. `FamilyMailInput`: the Gemini prompt with one student or parent email, names, addresses, phone numbers and long numbers redacted. `FamilyMailReturn`: Gemini's JSON answer. `FamilyMailLog`: Gmail message and thread IDs, received time, source (student/parent/staff/canvas/external), a hashed family key, course, period, status, category, urgency, safety and sensitive flags, a one-line ask checked to name nobody, a due date, whether it needs a reply (`Needs_Reply`, 2026-10-20). `FamilyContacts`: parent address → student email, entered by the teacher. | `Nicknames` (since 2026-11-01): a student's account and the names they go by that the roster doesn't hold, typed by the teacher, so the redactor can hide them; never sent anywhere.
+| **Fields** | `FamilyMailLog` also records `Alerted_At`, when the safety alert email went out for that message. `FamilyMailInput`: the Gemini prompt with one student or parent email, names, addresses, phone numbers and long numbers redacted. `FamilyMailReturn`: Gemini's JSON answer. `FamilyMailLog`: Gmail message and thread IDs, received time, source (student/parent/staff/canvas/external), a hashed family key, course, period, status, category, urgency, safety and sensitive flags, a one-line ask checked to name nobody, a due date, whether it needs a reply (`Needs_Reply`, 2026-10-20). `FamilyContacts`: parent address → student email, entered by the teacher. | `Nicknames` (since 2026-11-01): a student's account and the names they go by that the roster doesn't hold, typed by the teacher, so the redactor can hide them; never sent anywhere.
 | **Why collected** | So the KOS Claude Project can say how urgent student and parent mail is without reading it: the log feeds the name-free `KOS_FAMILY_SIGNAL` doc. |
 | **Read by** | `60_FamilyMailSentinel.js` and the Workspace Flow (which reads `FamilyMailInput` and writes `FamilyMailReturn`). The roster comes from the Central Ledger's `Ledger` tab and parent addresses from `ParentReportLog`, both read-only. |
 | **Visible to** | The teacher who owns the sheet. |
@@ -640,6 +640,28 @@ who changed it and when), read by the Ledger and both dashboards in place of
 or beside the built-in lessons. 65b writes it when a teacher accepts a draft
 built in the Ledger, after the lesson editor's checks, which refuse a field
 holding an email address; `updated_by` is the teacher's account.
+
+### Courses (55e)
+Course settings only, no student data: each LIVE row is a course the install
+started itself (title, the title documents use, subject, checker persona;
+51c writes it from the course's CTE export), read in place of the built-in
+course table. Out of the retention schedule, like the other teacher-level
+tabs.
+
+### LessonMap (55g) and CanvasAssignments (52e)
+Lesson definitions, competency IDs, and Canvas assignment titles and IDs; no
+student data. `LessonMap` is rewritten each night from the lessons and the
+newest Canvas gradebook export, read for its assignment columns only.
+`CanvasAssignments` keeps one row per lesson: its key, course, Canvas ID and
+title, who paired it (AUTO or TEACHER) and when. Out of the retention
+schedule.
+
+### SafetyAlertRecord (60e)
+One row, written by the Family Mail Sentinel: the last safety alert's time,
+whether it was a test, the email result and when the Sentinel last reported.
+No student, sender, thread or message detail exists in the record; a web
+address in an error is taken out before it is written. The row is
+overwritten in place, so nothing accumulates.
 
 ### RubricQueue
 Teacher-authored rubric text only — no student PII. Included for completeness
@@ -775,7 +797,7 @@ their CAS document), under Canvas's own controls, outside cas-ccps.
 
 ## Trust surfaces and access boundaries
 
-- **One model route** (since 2026-12-13, SPRINTS_2027-02 9.1): student text reaches a model only through the Studio flows, inside the district's Workspace. No CAS file calls a model API: the direct-Gemini path was removed, and gas-lint's `outbound-host` check fails any `UrlFetchApp` call to a host not listed in `tools/gas-lint/outbound-hosts-allow.json` with why it carries no student text (today: the deploy report to GitHub, Google's token check, the operator's Chat alerts, the safety push to ntfy, and Apps Script web apps of the school's own).
+- **One model route** (since 2026-12-13, SPRINTS_2027-02 9.1): student text reaches a model only through the Studio flows, inside the district's Workspace. No CAS file calls a model API: the direct-Gemini path was removed, and gas-lint's `outbound-host` check fails any `UrlFetchApp` call to a host not listed in `tools/gas-lint/outbound-hosts-allow.json` with why it carries no student text (today: the deploy report to GitHub, Google's token check, the operator's Chat alerts, and Apps Script web apps of the school's own; the safety alert is email, through Gmail, since 2026-12-19).
 - **Teacher Dashboard** — gated by `_isAuthorizedTeacher_(cfg)`; a teacher only ever sees their own students' rows (Ledger's `TeacherEmail` column, StudentProfiles' `SP_TEACHER_EMAIL`).
 - **Every public function of a shared web app** (since 2026-10-31) — both dashboards run as the teacher with domain access and serve students a page, so a student can call any public function of the project through `google.script.run`, including ones shared in from other files. Until 2026-10-31, 36's `recordParentReportCopied` let a student overwrite a classmate's `ParentReportLog` row this way (KOS Audit Docket IV, High). Each such function now calls `_isAuthorizedTeacher_()`, or `requireScriptOwner_()` (`00b`: only the script's own account or a trigger), or acts only on the caller's own identity and is listed with the reason in `tools/gas-lint/webapp-public-allow.json`; gas-lint's `web-app-public-function` check fails anything else.
 - **Student Dashboard** — a student only ever sees their own row. Its record tabs (2026-10-27: Competencies, Warm-ups, My Context) read the student's own CompetencyEvidence, SCRDecisionLog final ratings, WarmUpQueue and WarmUpTextBox rows and Student Context doc, by the session's identity, never a parameter. SCRSuggestions (the AI's suggested ratings) stay teacher-only. Since 2026-11-01 the Competencies tab also says, for a rating of 3 or 4, what more work would unlock a re-rating, computed from the student's own evidence and the assignments' milestones; it never shows the rating a re-rating would give (an unreviewed value), and nothing new is stored.

@@ -10,8 +10,10 @@ day, newest first: no new file a day, and the deck becomes the record of
 what each day took, for later pacing guides. Every course that meets that
 day is on the same slide (the operator, 2026-11-19): with two, the date and
 schedule run across the top, each course gets a column (its lesson and
-day, its plan with each period's minutes, its first two learning targets),
-and the bell schedule marks each course's periods ("8175 P1 · 8177 P4").
+day, its plan with each block's title across the column and its minutes
+under it ("35 min P1 · 85 min P2, P3-Even"), its first two learning targets),
+and the bell schedule marks each block with the periods meeting in it
+("· P1"), not the course.
 With one course meeting, the slide is that course's alone, laid out as
 follows. Each slide holds everything for the day on one screen: the lesson and the day
 ("Day 2 of 3", "last day"), the schedule, **Today's plan** (each

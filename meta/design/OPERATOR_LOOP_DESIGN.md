@@ -7,7 +7,7 @@
 > **Reviewed 2026-12-12 against the code** (four reviewers, the operator's request). Verdicts: **Q1 adopt with changes, Q9 adopt with changes, Q7 replaced.**
 > - **Q1:** keep the queue as a table in the repo (one row per step, with a due column), rendered into the handoff and the daily primer. No Ledger twin: a copy in the Central Ledger would need a CAS push for every queue edit, and the queue's steps span kos-personal, the Family Mail Sentinel, Gemini and the phone. Done marks belong with the table, not in Script Properties.
 > - **Q9 is not read-only as written:** `runFlowPreflightCheck` rewrites the Preflight tab (`35_FlowPreflightAndCanary.js`) and `runFlow1Canary` writes a RubricQueue row. Make it a thin wrapper over `showSetupStatus()` (triggers, the cycle's time, missing installs) plus the config fingerprints (88c); the deploy check is `tools/deploy-drift`'s.
-> - **Q7's premise is stale:** the scheduled notices moved to email on 2026-12-07 and `sendCasAlertTest()` was deleted; both notices already mail every school day, all clear included. The real gap is the safety push (60), which failed with HTTP 429 on 12-07 and has no retry. **Replacement:** the overnight email reports the safety channel's last send (sent, failed, or none) — no new trigger, no daily message.
+> - **Q7's premise is stale:** the scheduled notices moved to email on 2026-12-07 and `sendCasAlertTest()` was deleted; both notices already mail every school day, all clear included. The real gap was the safety push (60), which failed with HTTP 429 on 12-07 and had no retry (since 12-19 the alert is email only). **Replacement:** the overnight email reports the safety channel's last send (sent, failed, or none) — no new trigger, no daily message.
 > - `86_MorningCheck.js` is not budget-listed (only `00` is, `tools/gas-lint/size-budgets.json`).
 
 The operator's loop is: push, run some functions in the editor, check some results, wait for a dated step, and remember the next one. The Dec 6 handoff holds that loop as 12 prose steps, several with dates ("about 12-12", "Monday after 7:15"). This design turns what must be recalled into what is told.
@@ -69,7 +69,7 @@ The operator's loop is: push, run some functions in the editor, check some resul
 
 ## Q7: A daily acknowledged alert
 
-**Problem.** `sendCasAlertTest()` failed on Dec 6, and the family-safety fixture depends on a phone alert that was set up through ntfy with Focus exceptions. A channel that fails quietly is the worst failure for a safety path. The alerts are planned to move off ntfy to Google.
+**Problem (as filed; the alert is email only since 2026-12-19).** `sendCasAlertTest()` failed on Dec 6, and the family-safety fixture then depended on a phone alert set up through ntfy with Focus exceptions. A channel that fails quietly is the worst failure for a safety path. The alerts are planned to move off ntfy to Google.
 
 **Design.**
 
@@ -86,15 +86,14 @@ The operator's loop is: push, run some functions in the editor, check some resul
 - A failed send is recorded as a failure with its error text, never as sent.
 - The morning check line is present whether the heartbeat is on, off, acknowledged or overdue.
 
-**Q7 as built (2026-12-13), as the review replaced it.** The overnight email (34c) says the safety push's last send. The Central Ledger can't read the Family Mail Sentinel's Script Properties, so the Sentinel copies its last alert (`FAMILY_ALERT_LAST`) to one row of the Ledger's `SafetyAlertRecord` tab every run, when it changed or hourly (`publishSafetyAlertRecord_`, 60d), as the dashboards publish their fingerprints (88c). The tab's shape and the Ledger's reader, `safetyAlertLine_`, are in `60e`, which both projects include.
+**Q7 as built (2026-12-13), as the review replaced it; email only since 2026-12-19 (#792).** The overnight email (34c) says the safety alert's last send. The Central Ledger can't read the Family Mail Sentinel's Script Properties, so the Sentinel copies its last alert (`FAMILY_ALERT_LAST`) to one row of the Ledger's `SafetyAlertRecord` tab every run, when it changed or hourly (`publishSafetyAlertRecord_`, 60d), as the dashboards publish their fingerprints (88c). The tab's shape and the Ledger's reader, `safetyAlertLine_`, are in `60e`, which both projects include.
 
-- The line: the last send with its push and email results within 24 hours, "none in the last 24 hours" with the last one, "none sent yet", or "nothing recorded yet" before the Sentinel runs this code.
-- A problem line, counted in the subject: a push that failed in the last 24 hours (with ntfy's reason), or a Sentinel that has reported before and not for 3 hours (its trigger is off, or `FAMILY_SENTINEL_ENABLED` is false). The second is what the first design was after, a safety channel that stops without telling anyone, and it needs no daily message.
-- The record holds times, the test flag and the two results; a web address in an error and the ntfy topic are taken out before it is written.
-- The 429 retry and the email alongside the push were already built (60d, 7.3).
+- The line: the last send and its email result within 24 hours, "none in the last 24 hours" with the last one, "none sent yet", or "nothing recorded yet" before the Sentinel runs this code.
+- A problem line, counted in the subject: an alert email that failed in the last 24 hours (with the reason; it is tried again every run), or a Sentinel that has reported before and not for 3 hours (its trigger is off, or `FAMILY_SENTINEL_ENABLED` is false). The second is what the first design was after, a safety channel that stops without telling anyone, and it needs no daily message.
+- The record holds `LastAlertAt`, `Test`, `Email` and `ReportedAt`; a web address in an error is taken out before it is written.
 
 ## Not in this design
 
 - Calling Apps Script functions from Node (see Principles).
 - Anything that changes what a student sees or what is stored about a student.
-- The move off ntfy itself, which is planned separately; Q7 follows it.
+- The move off ntfy itself: done on 2026-12-19 (#792), the safety alert is email only.
