@@ -4,9 +4,10 @@ Moved from `cas-ccps/README.md` on 2026-11-21 (meta/AUDIT_STRUCTURE_2026-11-20.m
 4.2); the README's "Features" table links every file in this folder.
 
 `76_CoveredSoFar.js` (Central Ledger, 2026-11-08, plan L6) keeps one Google
-Doc per course, "Covered So Far — <course>", as a source for the teacher's
-course notebooks (Gemini, NotebookLM), so a notebook goes only as deep as
-what has been taught. It lists each lesson taught so far, oldest first (a
+Doc per course, "Covered So Far — <course>", as a source for both the
+teacher's course notebook and the students' notebook (Gemini, NotebookLM),
+so the students' notebook goes only as deep as what has been taught and the
+teacher's knows where the class is. It lists each lesson taught so far, oldest first (a
 `LessonSchedule` start date on or before today; a held lesson is still
 taught): its date, number in teaching order and title, objective, "I can"
 goals, the competencies it assesses and those it also touches, key concepts

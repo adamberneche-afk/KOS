@@ -180,8 +180,8 @@ doc the KOS Claude Project reads.
 no family mail yet; never completed → `FamilyMailLog` has no CLASSIFIED,
 NOT_FAMILY or fixture row; healthy → it has one. The other three rule 9
 checks are in `docs/FAMILY_MAIL_SENTINEL.md`. Live 2026-10-12: the Flow
-answered the fixture on the first run, and the safety push was tested end to
-end.
+answered the fixture on the first run, and the safety alert was tested end to
+end (an ntfy push then; email only since 2026-12-19).
 
 ---
 

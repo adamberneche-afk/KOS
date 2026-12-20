@@ -85,16 +85,20 @@ and skill questions (the CompetencyRubrics tab), and the course's tasks that
 no lesson lists. A change is a draft in the Central Ledger's `LessonDrafts`
 tab, never the lesson itself. **Submit for import** works only with every
 required field filled (the student task, warm-up anchor, objective, a reason,
-a change) and tiers that pass the builder's rules. An import (an agent
-session) writes the repo files on a branch and a proposal back; the teacher
-who submitted the draft accepts it or returns it with a note, and only an
-accepted draft is merged and pushed. A **+ New lesson** button by each
-course's heading opens the same editor empty (title, objective, activity,
-the student task or a brief for it, warm-up anchor, vocabulary,
-competencies and tiers); the import makes the lesson files, and after the
-push `seedLessonSchedule()` adds its schedule row. The import's steps are in
-`docs/LESSON_IMPORT_PROCEDURE.md`; its mechanical half is
-`tools/cas-ccps/import-lesson-drafts.js`.
+a change) and tiers that pass the builder's rules. By default the draft is
+built in the Ledger at once (`65b`, with the repo builder's rules) and comes
+back PROPOSED; the teacher who submitted it accepts it or returns it with a
+note, and accepting puts the lesson live in the Ledger's `Lessons` tab, with
+no repo step. A **+ New lesson** button by each course's heading opens the
+same editor empty (title, objective, activity, the student task or a brief
+for it, warm-up anchor, vocabulary, competencies and tiers); accepting it
+also adds its `LessonSchedule` row, undated. What only the repo builder can
+make (a task left to a brief, an edit to a lesson with parts) is refused in
+the editor and goes through the repo import, as does every draft when the
+Script Property `LESSON_DRAFTS_BUILD` is `REPO`: an agent session, run when
+the operator says "import the lesson drafts" (the evening scheduled task was
+retired on 2026-12-20). Its steps are in `docs/LESSON_IMPORT_PROCEDURE.md`;
+its mechanical half is `tools/cas-ccps/import-lesson-drafts.js`.
 
 | Function | What it does |
 |---|---|

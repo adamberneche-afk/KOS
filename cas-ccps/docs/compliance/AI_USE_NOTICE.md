@@ -55,7 +55,7 @@ If the feedback looks wrong or you do not understand it, tell your teacher. Your
 | It checks the turn-in answer; the teacher can grant the code | `71_TurnInCodes.js`, `72_TurnInCheckFlow.js`, `73_TurnInTeacherPanel.js` |
 | It sends nothing to families; reports come from the teacher's confirmed decisions | "Weekly parent reports are built from teacher-confirmed decisions only and sent by the teacher" |
 | Warm-ups are practice; the teacher sets the term goal | Sprint 5.4 (D27): built, with the term goal in the Warm-up points panel; the student guide says warm-ups are practice. **The operator's own wording governs this line** |
-| What it sees | `FERPA_DATA_MAP.md`: Flow 2's input carries the submission's answers, the process reflection and the earlier parts' work (FlowInput, ReflectionLog); Flows 3 and 4 the lesson, a profile snapshot with first name only, and the warm-up answer; Flow 6 one answer, its question and milestone (TurnInChecks). Flow 5 is retired |
+| What it sees | `FERPA_DATA_MAP.md`: Flow 2's input carries the submission's answers, the process reflection and the earlier parts' work (FlowInput, ReflectionLog); Flows 3 and 4 the lesson, a profile snapshot with first name only, and the warm-up answer; Flow 6 one answer, its question and competency (TurnInChecks). Flow 5 is retired |
 | No other AI company processes your work | "No other AI vendor processes student work and there is no API key" (the counts-only link is in Part 3) |
 | Who sees your work | `STUDENT_DATA_ACCESS_POLICY.md`; "Students see the teacher-confirmed rating, with CAS evidence shown separately" |
 | If it looks wrong, tell your teacher | The result line itself says the teacher can review it. This sentence does not promise a button or a form |
@@ -71,7 +71,7 @@ These are **not in the notice**. Each waits on the item shown.
 | You can opt out, and here is what happens | A division decision | The division's answer at 5.2, then the procedure (11.3) |
 | How long your work and feedback are kept | The retention schedule is adopted but not confirmed by the district | The records officer (D-B) |
 | CAS is accessible to WCAG 2.1 AA | Pending in the contract; the audit is at zero findings but the contract wants the audit statement published | The accessibility statement (14.1) |
-| The suggested score is never shown to students | An open live check | 5.5: open one live submission and look |
+| The suggested rating (the SCR rating) is never shown to students | An open live check | 5.5: open one live submission and look |
 | The teacher also uses a separate AI tool that reads two name-free summaries (counts about the class and a family-mail signal) | Both are in the data map; the district has not yet received the disclosure; telling families before the district has it would be out of order. The vocabulary's supported claim says "the one link", which understates it | The RTP disclosure and the district's reply (5.1, D-C), and an update to the contract's wording |
 | Family email is read by AI | The Family Mail Sentinel triages student and parent email with Gemini after redaction. **This notice covers feedback on student work, not that.** Families may expect to be told | A decision: whether a separate family-facing disclosure is made, and when (with the division at 5.2) |
 | CAS is managed by the division | Pending in the contract | The division co-owning and administering it (3A) |

@@ -8,11 +8,11 @@
 
 | Layer | What it can prove | What it cannot |
 | --- | --- | --- |
-| CI (`node --test`, `student-data-scan`) | A match or a flag holds the feedback, creates an alert and a row, and nothing carries text; a failure holds; release and discard work once | That the alert reaches a person, on a phone, loudly, at any hour |
+| CI (`node --test`, `student-data-scan`) | A match or a flag holds the feedback, creates an alert and a row, and nothing carries text; a failure holds; release and discard work once | That the alert reaches a person, in time, at any hour |
 | The operator's live test | The test alert arrives where and how the division wants | That a real concern would be handled well |
 | The division | The procedure, the term list and the student-facing line | |
 
-A passing test is not evidence that anyone would be reached. The operator confirms arrival by saying so, with the phone settings in use.
+A passing test is not evidence that anyone would be reached. The operator confirms arrival by saying so, with the mail settings in use.
 
 ## Baseline, captured before the build
 
@@ -37,7 +37,7 @@ A passing test is not evidence that anyone would be reached. The operator confir
 
 ## Live (the operator, with the division's procedure in hand)
 
-1. Run the alert fixture. Confirm the test alert arrives on the phone, loudly, with the Focus settings in use, and who else received it.
+1. Run the alert fixture. Confirm the test alert email arrives, where the teacher will see it at once, and who else received it.
 2. With a test student and the test term, submit; confirm the hold, the alert, the neutral line the student sees and the strip entry.
 3. Release it as the teacher and confirm the feedback posts once.
 4. Leave one hold open past the escalation time and confirm the second alert.

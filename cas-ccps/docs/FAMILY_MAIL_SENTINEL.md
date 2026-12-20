@@ -10,7 +10,8 @@ kind Claude must not read. The sentinel lets the KOS Claude Project's
   generated into `61_FamilyMailPrompt.js`.
 - **Tests:** `tests/cas-ccps/family-mail-sentinel.test.js`.
 - **Status:** live since 2026-10-12. The Flow answered its fixture on the
-  first run and the safety push was tested end to end.
+  first run and the safety alert was tested end to end (an ntfy push
+  then; email only since 2026-12-19).
 
 ## How it works
 
@@ -231,4 +232,4 @@ tab gains its `Needs_Reply` column by itself on the first run.
 | Does the script half work? | `runFamilyMailCanary()` (Flow and Gmail stubbed) |
 | Are the columns bound right? | `checkFamilyMailFlowBinding()` |
 | Has the Flow ever answered? | `checkFamilyMailFlowLiveness()` |
-| Does a flagged message reach the phone? | `runFamilySafetyAlertFixture()` (a real push, marked TEST) |
+| Does a flagged message reach the inbox? | `runFamilySafetyAlertFixture()` (a real email, marked TEST) |
