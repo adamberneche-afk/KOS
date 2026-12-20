@@ -69,7 +69,10 @@ each lesson starting in the next 7 days (LessonSchedule, not held). Import
 it as above. Each assignment is the full cartridge's, generated into
 `79b_CanvasCartridgeData.js` by the same builder (`--check` covers it), as
 a text entry when `TURN_IN_CODE_COURSES` covers the lesson, else Website
-URL, plus Canvas's own settings block inside it (`<extensions><assignment>`,
+URL. A lesson that is a LIVE row of the Ledger's `Lessons` tab, made or
+changed in the Ledger or in a course started there, is written by the
+Ledger itself, by the same rules (`79c_CanvasAssignment.js`, which the
+builder runs too) and with the same identifiers. Each also gets Canvas's own settings block inside it (`<extensions><assignment>`,
 which Canvas's Common Cartridge importer reads; from Canvas's source,
 2026-11-19): **published**, 100 points, the submission type and the **due
 date**, 11:59 p.m. on the school day before the course's next lesson starts

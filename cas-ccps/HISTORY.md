@@ -4415,3 +4415,16 @@ courses follow SCHOOL_COURSES (67). 00h, the shared-setting writer, is now
 in the Ledger too. A course built into the code is refused: its data still
 comes through `importCourseData()`. Not covered: a started course's pacing
 guide and warm-up plan, and the competencies rated outside lessons.
+
+## Canvas cartridges for lessons made in the Ledger (2026-12-20)
+
+Phase 4b of the course-library plan. The weekly Canvas cartridge (79) took
+each lesson's assignment from 79b, which the repo's builder generates, so a
+lesson made in the Ledger (65b) or in a course started there (51c) had none
+and was left out. The assignment rules moved out of
+`build-canvas-cartridge.js` into `79c_CanvasAssignment.js`, which the
+builder now runs (its `--check` unchanged), and 79 writes a LIVE
+`Lessons`-tab lesson's assignment itself, with the builder's identifiers
+(an MD5 in Apps Script) and, for a course 79b doesn't have, its manifest
+identifiers and title (55e). Every lesson put in the tab as it is built
+rebuilds equal to 79b, which the tests check.
