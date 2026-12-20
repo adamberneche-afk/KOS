@@ -188,6 +188,17 @@ else if (a[0] === 'push') {
   s.deployments.forEach((d) => console.log('- ' + d.id + ' @' + d.version + (d.desc ? ' - ' + d.desc : '')));
 } else if (a[0] === 'version') {
   console.log('Created version ' + s.next + '.'); s.next++;
+} else if (a[0] === 'create') {
+  // Like clasp: a .clasp.json in the folder it runs in; a new Doc's link printed; a bound one's parent recorded.
+  s.made = (s.made || 0) + 1;
+  const arg = (k) => (a.indexOf(k) === -1 ? '' : a[a.indexOf(k) + 1]);
+  const cfg = { scriptId: 'SCRIPT-MADE-' + s.made, rootDir: '.' };
+  if (s.createMode === 'fail') { console.error('create exploded'); code = 1; }
+  else {
+    if (arg('--parentId')) cfg.parentId = [arg('--parentId')];
+    else if (arg('--type') === 'docs') console.log('Created new Google Doc: https://drive.google.com/open?' + 'id=' + 'NEWDOCxxxxxxxxxxxxxxxxx' + s.made);
+    fs.writeFileSync(require('path').join(process.cwd(), '.clasp.json'), JSON.stringify(cfg));
+  }
 } else if (a[0] === 'update-deployment') {
   const d = s.deployments.find((x) => x.id === a[1]);
   if (!d) { console.error('no such deployment'); code = 1; }
@@ -969,5 +980,71 @@ test('readInstall: no file is null; a bad account or an unknown project is refus
   assert.throws(() => run.readInstall(dir), /not in the manifest: mystery/);
   fs.writeFileSync(path.join(dir, 'install.json'), JSON.stringify({ name: 'X', account: PILOT }));
   assert.deepEqual(run.readInstall(dir).projects, run.MANIFEST.map((p) => p.name), 'no list: every project');
+});
+
+// ── --bind: the install's projects made and recorded, nothing pushed ─────────
+
+const LEDGER_FILE = 'LEDGERFILExxxxxxxxxxxxxx1';
+const sheetLink = (id) => 'https://docs.google.com/spreadsheets/' + 'd/' + id + '/edit#gid=0';
+
+test('--bind makes the Manual, the dashboards and the template, binds the wizard\'s files from their links, pushes nothing', () => {
+  const w = world({ registerLeaderHub: false, state: { account: PILOT } });
+  fs.rmSync(w.registry, { recursive: true, force: true });
+  assert.equal(w.run(['--init', w.registry, '--name', 'Pilot 8110', '--account', PILOT]).status, 0);
+  const cfg = (p) => JSON.parse(fs.readFileSync(path.join(w.registry, 'cas-ccps', p, '.clasp.json'), 'utf8'));
+
+  // Before the wizard: the Manual (with its Doc), the dashboards and the template; the wizard's files wait.
+  const first = w.run(['--registry', w.registry, '--bind']);
+  assert.equal(first.status, 0, first.out);
+  const creates = w.calls('create').map((c) => c.args);
+  assert.deepEqual(creates.map((a) => a.slice(0, 4)), [
+    ['create', '--type', 'docs', '--title'], ['create', '--type', 'docs', '--title'],
+    ['create', '--type', 'standalone', '--title'], ['create', '--type', 'standalone', '--title']]);
+  assert.ok(creates.every((a) => a.slice(-2).join(' ') === '--rootDir .'));
+  assert.ok(w.calls('create').every((c) => !c.cwd.startsWith(w.registry)), 'made in a scratch folder, not the registry');
+  assert.equal(cfg('unified-manual').scriptId, 'SCRIPT-MADE-1');
+  assert.match(cfg('unified-manual').parentId, /^NEWDOC/, 'the new Doc, read from what clasp said');
+  assert.deepEqual(Object.keys(cfg('teacher-dashboard')), ['scriptId'], 'standalone: no parent');
+  assert.match(first.out, /central-ledger\s+SKIPPED: give the Central Ledger: central-ledger=<its link> \(the wizard's summary/);
+  assert.match(first.out, /MASTER_STUDENT_TEMPLATE_ID = NEWDOC/, 'the template Doc\'s ID, for _CONFIG');
+  assert.equal(w.calls('push').length, 0, 'nothing pushed');
+
+  // After the wizard: its files by link; what is bound already is left alone.
+  const second = w.run(['--registry', w.registry, '--bind', 'central-ledger=' + sheetLink(LEDGER_FILE),
+    'rubric-response-sheet=RUBRICFILExxxxxxxxxxxxx2', 'teacher-matrix-sheet=' + sheetLink('MATRIXFILExxxxxxxxxxxxx3')]);
+  assert.equal(second.status, 0, second.out);
+  const bound = w.calls('create').slice(4).map((c) => c.args);
+  assert.deepEqual(bound.map((a) => a[2]), [LEDGER_FILE, 'RUBRICFILExxxxxxxxxxxxx2', 'MATRIXFILExxxxxxxxxxxxx3']);
+  assert.ok(bound.every((a) => a[1] === '--parentId'));
+  assert.equal(cfg('central-ledger').parentId, LEDGER_FILE, 'the Ledger\'s spreadsheet, kept for the dashboards');
+  assert.match(second.out, /unified-manual\s+already bound/);
+  assert.equal(w.calls('create').length, 7, 'nothing made twice');
+});
+
+test('--bind refuses without an install, with other flags, a project not in the install, or a bad link; a bound one is not rebound', () => {
+  const plain = world();
+  assert.match(plain.run(['--registry', plain.registry, '--bind']).out, /--bind is for an install's registry/);
+  const w = installWorld(PILOT);
+  assert.match(w.run(['--registry', w.registry, '--bind', '--latest']).out, /combines with --registry and nothing else/);
+  assert.match(w.run(['--registry', w.registry, '--bind', 'leader-hub=' + LEDGER_FILE]).out, /not a project of install "Pilot 8110": leader-hub/);
+  assert.match(w.run(['--registry', w.registry, '--bind', 'teacher-matrix-sheet=not a link']).out, /--bind takes project=<file link or ID>/);
+  const bad = w.run(['--registry', w.registry, '--bind', 'teacher-matrix-sheet=short']);
+  assert.match(bad.out, /teacher-matrix-sheet\s+FAILED: not a file link or ID: short/);
+  const again = w.run(['--registry', w.registry, '--bind', 'central-ledger=' + LEDGER_FILE]);
+  assert.equal(again.status, 1);
+  assert.match(again.out, /central-ledger\s+FAILED: already bound; a file link given for it was not used/);
+  assert.match(w.run(['--registry', w.registry, 'central-ledger=x']).out, /Unexpected argument/);
+  const other = installWorld(PILOT, { claspAs: ['someone', 'example.org'].join('@') });
+  assert.match(other.run(['--registry', other.registry, '--bind']).out, /Nothing was pushed/);
+  assert.equal(other.calls('create').length, 0);
+});
+
+test('--bind: a failed clasp create records nothing for that project and fails the run', () => {
+  const w = installWorld(PILOT);
+  const st = w.state(); st.createMode = 'fail'; fs.writeFileSync(w.stateFile, JSON.stringify(st));
+  const r = w.run(['--registry', w.registry, '--bind']);
+  assert.equal(r.status, 1);
+  assert.match(r.out, /teacher-dashboard\s+FAILED: clasp create failed/);
+  assert.equal(fs.existsSync(path.join(w.registry, 'cas-ccps', 'teacher-dashboard', '.clasp.json')), false);
 });
 

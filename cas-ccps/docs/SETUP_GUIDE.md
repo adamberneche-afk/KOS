@@ -69,10 +69,14 @@ Module 1 tabs (`Ledger`, `ReviewQueue`, `STAGING_PIPELINE`, `RubricQueue`,
 teacher's forms, and writes the Manual's Script Properties; then it runs
 teacher setup for the same account.
 
-1. Create the Doc and its project: in a scratch folder outside the repo,
-   `clasp create --type docs --title "CAS - Unified Manual" --rootDir .`.
-   Put the **script** ID (the longer one) in the registry as
-   `cas-ccps\unified-manual\.clasp.json`.
+1. Make the projects that need no file from the wizard:
+   `node run.js --registry <your registry> --bind`. It makes the Unified
+   Manual's Doc and project, the master student template's Doc and project
+   (and prints its `MASTER_STUDENT_TEMPLATE_ID`, for `_CONFIG` once it
+   exists), and the two dashboards' standalone projects, and records each
+   script ID in the registry ([`INSTALLS.md`](../../tools/clasp-sync/INSTALLS.md)).
+   It pushes nothing, and it lists the wizard's files it is still waiting
+   for.
 2. Push it: `node run.js --only unified-manual` (or `sync.js unified-manual`
    then `clasp push` in `cas-ccps/.clasp-build/unified-manual`).
 3. Open the Doc. From **⚙️ Assignment System → 🚀 Run Admin + Teacher
@@ -103,18 +107,22 @@ the Ledger shows `OK [2]` for the five Module 1 tabs.
 
 ## Step 3 — Bind and push the other projects
 
-Each remaining project is bound to a file (reference §1). Open the file,
-**Extensions → Apps Script**, then **Project Settings → Script ID**, and put
-that ID in the registry (`cas-ccps\<project>\.clasp.json`, as from
-`clasp clone <scriptId>`):
+Bind the three files the wizard made, by the links its summary in the
+Manual lists:
 
-| Project | File |
-|---|---|
-| `central-ledger` | the Ledger spreadsheet the wizard made |
-| `rubric-response-sheet`, `teacher-matrix-sheet` | the wizard's two MASTER sheets (teachers' copies clone the code with them) |
-| `master-student-template` | a new Doc: the wizard's summary, "Master Student Template", says how, and to set `MASTER_STUDENT_TEMPLATE_ID` in the Manual |
-| `teacher-dashboard`, `student-dashboard` | none: `clasp create --type standalone` |
-| `family-sentinel` (optional) | a new private sheet the teacher owns; `cas-ccps/docs/FAMILY_MAIL_SENTINEL.md` |
+```
+node run.js --registry <your registry> --bind central-ledger=<the Ledger's link> rubric-response-sheet=<the MASTER Rubric Response sheet's link> teacher-matrix-sheet=<the MASTER Teacher Matrix sheet's link>
+```
+
+Each becomes a project bound to its file (`clasp create --parentId`), and
+the Ledger's spreadsheet ID is kept in the registry with its script ID. A
+project already in the registry is never rebound. The optional
+`family-sentinel` is bound the same way, to a new private sheet the teacher
+owns (`cas-ccps/docs/FAMILY_MAIL_SENTINEL.md`), once it is in
+`install.json`'s projects. By hand instead: open the file, **Extensions →
+Apps Script**, **Project Settings → Script ID**, and put that ID in the
+registry (`cas-ccps\<project>\.clasp.json`, as from `clasp clone
+<scriptId>`); reference §1 lists each project's file.
 
 The custom Studio steps and `21_AutoInstaller.js` were archived on
 2026-11-17 (`archive/2026-27-Q2/cas-ccps/archived/`): custom steps need a Cloud project, which
