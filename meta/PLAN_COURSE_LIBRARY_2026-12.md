@@ -151,7 +151,7 @@ tab, where they can adapt it.
      text, a Canvas description), fills the block from it, and leaves each
      part the material doesn't support as `Label: ? question`; pasted, that
      field stays blank and its question shows beside the form (65d).
-   - **Start from a Canvas course export.** **Built (this PR):** in a new
+   - **Start from a Canvas course export.** **Built (#815):** in a new
      lesson's "Paste from your designer" box, the teacher drops their Canvas
      course export (assignments only); a preview lists the drafts, then one
      NEW draft per assignment is written with its title and its description
