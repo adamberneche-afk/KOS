@@ -18,9 +18,10 @@
 //
 // WHICH LESSONS. Each course's lessons starting from tomorrow through
 // CWC_DAYS_AHEAD days (LessonSchedule, 55), not held. A lesson already in its
-// course's newest Canvas gradebook export (58's _lrExportsByCourse_, 00's
-// canvasAssignmentFor_) is left out and listed with its due date to set by
-// hand: a re-import duplicates what an earlier import made (seen 2026-10-12),
+// course's newest Canvas gradebook export (58's _lrExportsByCourse_; paired by
+// its CanvasAssignments row or by title, 52e) is left out and listed with its
+// due date to set by hand, and so is one whose title match is too close to
+// call: a re-import duplicates what an earlier import made (seen 2026-10-12),
 // and a hand-made assignment would be doubled too. One assignment per lesson; a
 // lesson in parts is one assignment, as in the full cartridges.
 //
@@ -206,7 +207,8 @@ function cwcManifestXml_(course, lessons) {
 // opts: { apply, now? }. Returns { apply, from, to, courses: { course: {
 // lessons: [{ key, title, start, due, status, canvasTitle? }], file? } },
 // message }. status: IN (in the cartridge), ON_CANVAS (already in the
-// export: its due date to set by hand), HELD, NO_DATA (not in 79b).
+// export: its due date to set by hand), UNSURE (maybe in the export; left
+// out), HELD, NO_DATA (not in 79b).
 function weeklyCanvasCartridge_(opts) {
   opts = opts || {};
   const cfg = getConfig_();
@@ -217,8 +219,11 @@ function weeklyCanvasCartridge_(opts) {
   const to = ymd(new Date(now.getTime() + CWC_DAYS_AHEAD * 86400000));
   const out = { apply: opts.apply === true, from: from, to: to, courses: {}, message: "" };
   const all = _lsRows_();
-  let exports = {};
-  try { exports = _lrExportsByCourse_(_criFindExports_(cfg)); } catch (e) {
+  let exports = {}, recorded = {};
+  try {
+    exports = _lrExportsByCourse_(_criFindExports_(cfg));
+    recorded = canvasPairingRead_(SpreadsheetApp.openById(cfg.ledgerSsId));
+  } catch (e) {
     Logger.log("[S79] Canvas exports not read (" + e.message + "): every lesson goes in the cartridge.");
   }
   const raw = _turnInSwitchRaw_();
@@ -234,6 +239,8 @@ function weeklyCanvasCartridge_(opts) {
     if (!picked.length) return;
     const c = out.courses[course] = { lessons: [] };
     const inCartridge = [];
+    const pairs = exports[course] ? canvasCoursePairs_(course, exports[course].assignments, recorded,
+      picked.map(function (r) { return r.key; })) : {};
     picked.forEach(function (r) {
       const data = cwcLessonData_(r.key);
       const due = lessonDueDay_(rows, r);
@@ -241,8 +248,9 @@ function weeklyCanvasCartridge_(opts) {
       c.lessons.push(l);
       if (r.hold) { l.status = "HELD"; return; }
       if (!data) { l.status = "NO_DATA"; return; }
-      const found = exports[course] ? canvasAssignmentFor_(exports[course].titles, data.title) : "";
-      if (found) { l.status = "ON_CANVAS"; l.canvasTitle = found; return; }
+      const p = pairs[r.key] || {};
+      if (p.status === "PAIRED") { l.status = "ON_CANVAS"; l.canvasTitle = p.title; return; }
+      if (p.status === "UNSURE") { l.status = "UNSURE"; l.canvasTitle = p.titles.join("\" or \""); return; }
       l.turnIn = turnInSwitchCovers_(course, lessonConfigId_(r.key), raw);
       inCartridge.push({ lesson: l, data: data });
     });
@@ -250,6 +258,8 @@ function weeklyCanvasCartridge_(opts) {
       const dueText = l.due ? "due " + l.due + " 11:59 PM" : "no due date (the course's last dated lesson)";
       lines.push("[S79] " + course + " " + l.key + " starts " + l.start + ", " + dueText + ": " +
         ({ IN: "in the cartridge", ON_CANVAS: "already on Canvas as \"" + l.canvasTitle + "\" (set its due date there by hand)",
+          UNSURE: "maybe already on Canvas as \"" + l.canvasTitle + "\"; left out (pair it in the " + CANVAS_PAIRING_TAB +
+            " tab, or post it by hand)",
           HELD: "held in LessonSchedule; left out", NO_DATA: "not a lesson this install has; left out" })[l.status]);
     });
     if (!out.apply || !inCartridge.length) return;

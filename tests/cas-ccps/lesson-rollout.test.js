@@ -27,12 +27,12 @@ const S = (f) => path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', f);
 const FILES = ['00_SharedConfig.js', '00c_CentralLedgerShared.js', '00d_TeacherDashboardShared.js', '00e_StudentDashboardShared.js', '00g_HeaderMap.js', '00b_ScriptOwnerGuard.js', '22_LessonContextHandler.js', '23_StudentProfileManager.js',
   '29_StudentContextAggregator.js', '31_PacingGuideManager.js', '02_Form1_IntakeAndWorkspaceGenerator.js',
   '51_CourseYearBuilder.js', '52_CanvasRosterImport.js', '53b_UnitAssignmentData.js', '53_AssignmentSeeder.js',
-  '54_StudentAssignments.js', '55b_LessonAssignmentData.js', '55c_Lessons.js', '55_LessonSchedule.js', '58_LessonRollout.js', '32_CompetencyRubricImporter.js', '66_LessonDoc.js', '00j_CasEmblemData.js', '67_AgendaDeck.js', '52c_Unenrolled.js', '52d_CanvasIdBridge.js', '68_LessonParts.js', '63_DocHeader.js', '76_CoveredSoFar.js', '87_ConfigTabReport.js', '92_DataAxioms.js'].map(S);
+  '54_StudentAssignments.js', '55b_LessonAssignmentData.js', '55c_Lessons.js', '55_LessonSchedule.js', '58_LessonRollout.js', '32_CompetencyRubricImporter.js', '66_LessonDoc.js', '00j_CasEmblemData.js', '67_AgendaDeck.js', '52c_Unenrolled.js', '52d_CanvasIdBridge.js', '52e_CanvasPairing.js', '68_LessonParts.js', '63_DocHeader.js', '76_CoveredSoFar.js', '87_ConfigTabReport.js', '92_DataAxioms.js'].map(S);
 const EXPOSE = ['lessonRollout_', '_lrPlan_', 'previewLessonRollout', 'runLessonRollout', 'runLessonRolloutCatchUp',
   '_lrEnrollOrder_', 'ROLLOUT_CATCHUP_MAX', 'ROLLOUT_TIME_BUDGET_MS', 'ROLLOUT_DOCS_RESERVE_MS',
   'rolloutDayStatus_', 'rolloutSignalLines_', 'rolloutFinishedLine_',
   'previewLessonPartsCatchUp', 'applyLessonPartsCatchUp', 'lessonPartsCatchUp_', 'LESSON_ASSIGNMENTS',
-  'canvasAssignmentFor_', 'canvasExportAssignmentTitles_', '_lrExportsByCourse_', 'INTAKE_NOT_SHARED_NOTE'];
+  'canvasPairLessons_', 'canvasTitleShare_', 'canvasExportAssignments_', '_lrExportsByCourse_', 'INTAKE_NOT_SHARED_NOTE'];
 
 const FRI = new Date(2026, 9, 16, 21, 0); // Friday 2026-10-16, 9 p.m.
 // 8175: L06 started Oct 14 (current), L07 starts tomorrow, L08 on Sunday
@@ -729,7 +729,7 @@ test('not on Canvas: a later run that finds it clears the warning; no export for
     getName: () => '2026-10-17T0800_Grades-' + code + '.csv',
     getLastUpdated: () => new Date(FRI.getTime() + 3600000),
     getBlob: () => ({ getDataAsString: () => '"Student","ID","SIS User ID","SIS Login ID","Section",' +
-      (code === '8175' ? ['8175-L06', '8175-L07', '8175-L08'].map((k) => '"' + name(env, k).replace(/"/g, '""') + ' (1)"').join(',')
+      (code === '8175' ? ['8175-L06', '8175-L07', '8175-L08'].map((k, i) => '"' + name(env, k).replace(/"/g, '""') + ' (' + (1 + i) + ')"').join(',')
         : '"8177-handbook (2)"') + '\n' }),
   }));
   const later = new Date(FRI.getTime() + 2 * 3600 * 1000);
@@ -752,22 +752,101 @@ test('not on Canvas: a later run that finds it clears the warning; no export for
   assert.match(cant[0][6], /no Canvas export for course 8175 was found/);
 });
 
-test('the matcher: a shortened or prefixed title matches; an unrelated or different lesson does not', () => {
+test('the title share: a shortened or prefixed title holds enough words; numbers that differ never match', () => {
   const { exported } = setup();
-  const m = (titles, name) => exported.canvasAssignmentFor_(titles, name);
+  const share = (name, title) => exported.canvasTitleShare_(name, title);
+  const ok = (name, title) => share(name, title) >= 0.6;
   const lesson = 'Venue Market Research & Survey Design';
-  assert.equal(m(['L08 Venue Market Research Survey Design'], lesson), 'L08 Venue Market Research Survey Design');
-  assert.equal(m(['Market Research & Survey Design (Venue)'], lesson), 'Market Research & Survey Design (Venue)');
-  assert.equal(m(['Venue Market Research'], lesson), 'Venue Market Research', '3 of its 5 words: enough');
-  assert.equal(m(['Venue Survey'], lesson), '', '2 of 5 is not');
-  assert.equal(m(['The Business of the Game (Franchise Analysis)', 'Weekly Quiz'], lesson), '');
-  assert.equal(m([], lesson), '');
-  assert.equal(m(['Anything'], ''), '');
-  assert.equal(m(['L01 Evolution of Marketing (From Trade to TikTok)'], 'L01 EVOLUTION OF MARKETING (FROM TRADE TO TIKTOK)'),
-    'L01 Evolution of Marketing (From Trade to TikTok)', 'case doesn\'t matter');
-  assert.deepEqual(JSON.parse(JSON.stringify(exported.canvasExportAssignmentTitles_([
+  assert.ok(ok(lesson, 'L08 Venue Market Research Survey Design'));
+  assert.ok(ok(lesson, 'Market Research & Survey Design (Venue)'));
+  assert.ok(ok(lesson, 'Venue Market Research'), '3 of its 5 words: enough');
+  assert.ok(!ok(lesson, 'Venue Survey'), '2 of 5 is not');
+  assert.ok(!ok(lesson, 'The Business of the Game (Franchise Analysis)'));
+  assert.equal(share('', 'Anything'), 0);
+  assert.ok(ok('L01 EVOLUTION OF MARKETING (FROM TRADE TO TIKTOK)', 'L01 Evolution of Marketing (From Trade to TikTok)'),
+    'case doesn\'t matter');
+  assert.equal(share('Sponsorship Pitch Part 1', 'Sponsorship Pitch (Part 2)'), 0, 'Part 1 is not Part 2');
+  assert.equal(share('L05 Sponsorship Pitch', 'L06 Sponsorship Pitch'), 0, 'L05 is not L06');
+  assert.equal(share('L05 Sponsorship Pitch Part 1', 'Sponsorship Pitch (Part 1)'), 1, 'numbers one side holds agree');
+  assert.equal(share('Sponsorship Pitch', 'Sponsorship Pitch (Part 2)'), 1, 'no numbers on one side: words decide');
+  assert.deepEqual(JSON.parse(JSON.stringify(exported.canvasExportAssignments_([
     ['Student', 'ID', 'SIS User ID', 'SIS Login ID', 'Section', 'Pitch (Part 6) (12345)', 'Current Score', 'Unposted Final Grade']]))),
-    ['Pitch (Part 6)'], 'only "<title> (<id>)" columns are assignments');
+    [{ title: 'Pitch (Part 6)', id: '12345' }], 'only "<title> (<id>)" columns are assignments, with their IDs');
+});
+
+test('the pairing: a recorded Canvas ID wins over a renamed title; one assignment per lesson; close calls are UNSURE', () => {
+  const { exported } = setup();
+  const pair = (lessons, assignments, recorded) =>
+    JSON.parse(JSON.stringify(exported.canvasPairLessons_(lessons, assignments, recorded)));
+  const L = (key, name) => ({ key: key, name: name });
+  const A = (id, title) => ({ id: id, title: title });
+
+  // Renamed in Canvas: the title no longer matches, the ID still does.
+  const renamed = pair([L('k1', 'Venue Market Research & Survey Design')], [A('77', 'Week 9 Homework')], { k1: { id: '77' } });
+  assert.deepEqual(renamed.k1, { status: 'PAIRED', how: 'RECORDED', id: '77', title: 'Week 9 Homework' });
+
+  // A recorded ID gone from the export: said, and the title decides.
+  const lost = pair([L('k1', 'Sponsorship Pitch')], [A('80', 'Sponsorship Pitch')], { k1: { id: '77' } });
+  assert.deepEqual(lost.k1, { status: 'PAIRED', how: 'TITLE', id: '80', title: 'Sponsorship Pitch', lost: '77' });
+
+  // Parts: each to its own number, whatever the order.
+  const parts = pair([L('p1', 'Sponsorship Pitch Part 1'), L('p2', 'Sponsorship Pitch Part 2')],
+    [A('2', 'Sponsorship Pitch (Part 2)'), A('1', 'Sponsorship Pitch (Part 1)')]);
+  assert.equal(parts.p1.id, '1');
+  assert.equal(parts.p2.id, '2');
+
+  // One to one: the better pair goes first, and the other lesson doesn't take its assignment too.
+  const one = pair([L('a', 'Brand Identity Workshop'), L('b', 'Brand Identity Workshop Review Session')],
+    [A('5', 'Brand Identity Workshop Review Session')]);
+  assert.equal(one.b.id, '5');
+  assert.equal(one.a.status, 'NONE', 'the assignment is b\'s, so a has none');
+
+  // Two Canvas assignments with the same title (a cartridge imported twice): no guess.
+  const twice = pair([L('k', 'Sponsorship Pitch')], [A('8', 'Sponsorship Pitch'), A('9', 'Sponsorship Pitch')]);
+  assert.equal(twice.k.status, 'UNSURE');
+  assert.deepEqual(twice.k.titles, ['Sponsorship Pitch']);
+
+  // A lesson whose best is clear isn't held up by a weaker lesson that also wants it.
+  const clear = pair([L('x', 'Venue Market Research Survey Design'), L('y', 'Venue Market Research Plan')],
+    [A('1', 'Venue Market Research Survey Design'), A('2', 'Venue Market Research Plan')]);
+  assert.equal(clear.x.id, '1');
+  assert.equal(clear.y.id, '2');
+
+  assert.deepEqual(pair([L('z', 'Sponsorship Pitch')], []).z, { status: 'NONE' });
+});
+
+test('the nightly check records each pair by Canvas ID, keeps a teacher\'s pair, and asks when it can\'t tell', () => {
+  const names = setup().exported.LESSON_ASSIGNMENTS;
+  const name = (k) => names[k].unitName;
+  const env = setup();
+  env.exported.lessonRollout_({ today: FRI });
+  const tab = () => env.ss.getSheetByName('CanvasAssignments').getDataRange().getValues();
+  const first = tab();
+  assert.deepEqual(first[0], ['LessonKey', 'Course', 'CanvasId', 'CanvasTitle', 'PairedBy', 'PairedAt', 'Note']);
+  const l07 = first.find((r) => r[0] === '8175-L07');
+  assert.deepEqual(l07.slice(0, 5), ['8175-L07', '8175', '901', name('8175-L07'), 'AUTO']);
+
+  // The teacher renames L07 in Canvas: still on Canvas, by its ID; the title kept current.
+  const env2 = setup({ canvasTitles: { '8175': [name('8175-L06'), 'Week 7 Project', name('8175-L08'), name('8175-L09')] } });
+  const pairs = env2.ss.insertSheet('CanvasAssignments');
+  pairs.appendRow(['LessonKey', 'Course', 'CanvasId', 'CanvasTitle', 'PairedBy', 'PairedAt', 'Note']);
+  pairs.appendRow(['8175-L07', '8175', '901', name('8175-L07'), 'TEACHER', '', '']);
+  env2.exported.lessonRollout_({ today: FRI });
+  const rows = env2.log();
+  assert.ok(!rows.some((r) => r[3] === 'CAS-8175-L07' && r[4] === 'PROBLEM'), 'not "not on Canvas"');
+  assert.ok(rows.some((r) => r[3] === 'CAS-8175-L07' && r[4] === 'CANVAS' && r[6] === 'on Canvas: Week 7 Project'));
+  const kept = env2.ss.getSheetByName('CanvasAssignments').getDataRange().getValues().find((r) => r[0] === '8175-L07');
+  assert.deepEqual(kept.slice(2, 5), ['901', 'Week 7 Project', 'TEACHER']);
+  assert.equal(kept[6], 'title changed in Canvas');
+
+  // The same assignment twice in Canvas: a question, not a guess, and nothing recorded for it.
+  const env3 = setup({ canvasTitles: { '8175': [name('8175-L06'), name('8175-L07'), name('8175-L07'), name('8175-L08')] } });
+  env3.exported.lessonRollout_({ today: FRI });
+  const unsure = env3.log().filter((r) => r[3] === 'CAS-8175-L07' && /on Canvas/.test(r[6]));
+  assert.equal(unsure.length, 1);
+  assert.equal(unsure[0][4], 'PROBLEM');
+  assert.match(unsure[0][6], /^not on Canvas: can't tell: .* could be \u201c.*\u201d in Canvas; pair it by its Canvas ID in the CanvasAssignments tab$/);
+  assert.ok(!env3.ss.getSheetByName('CanvasAssignments').getDataRange().getValues().some((r) => r[0] === '8175-L07'));
 });
 
 test('an export\'s course comes from its file name, else from its sections', () => {
@@ -778,8 +857,8 @@ test('an export\'s course comes from its file name, else from its sections', () 
     file('2026-11-18_Grades-8177_Sports.csv', '"Student","Section","Old (2)"\n'),
     file('2026-11-19_Grades-Marketing.csv', '"Student","Section","B (3)"\n"Amy","SPORTS MARKETING [74-C8175H-P01]",""\n'),
   ])));
-  assert.deepEqual(byName['8177'].titles, ['A'], 'the newest file per course');
-  assert.deepEqual(byName['8175'].titles, ['B'], 'the course from the section when the name has none');
+  assert.deepEqual(byName['8177'].assignments, [{ title: 'A', id: '1' }], 'the newest file per course');
+  assert.deepEqual(byName['8175'].assignments, [{ title: 'B', id: '3' }], 'the course from the section when the name has none');
 });
 
 // The silent-catch review (2026-11-23): an export that can't be read used to
