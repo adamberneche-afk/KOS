@@ -28,6 +28,10 @@ const DESIGNER_FIELDS = [
   ["Primary competency", "primary"], ["Secondary competencies", "secondary"],
   ["Tertiary competencies", "tertiary"], ["Student task", "promptText"],
 ];
+// A value starting with this is a question, not a value: the designer had
+// no material for that part. The field stays blank and the question is shown
+// beside the form, so the teacher sees where to get it.
+const DESIGNER_ASK = "?";
 // What each line holds, for the designer's instructions.
 const DESIGNER_FIELD_HELP = {
   course: "the course code, four digits",
@@ -54,7 +58,8 @@ function designerBlockTemplate_() {
  * (65's): the text fields, and competencyIds (primary, then secondary, then
  * tertiary) with the tiers. Text outside the markers is ignored; with no
  * markers, the whole paste is read. A line that isn't a label continues the
- * value before it.
+ * value before it. A value starting with DESIGNER_ASK is left blank, its
+ * question in asks: [{ label, question }].
  */
 function designerLessonParse_(text) {
   let body = String(text || "").replace(/\r\n?/g, "\n");
@@ -75,6 +80,13 @@ function designerLessonParse_(text) {
     } else if (current) {
       raw[current].push(line);
     }
+  });
+  const asks = [];
+  DESIGNER_FIELDS.forEach(function (f) {
+    const v = (raw[f[1]] || []).join("\n").trim();
+    if (v.indexOf(DESIGNER_ASK) !== 0) return;
+    asks.push({ label: f[0], question: v.slice(DESIGNER_ASK.length).trim() });
+    raw[f[1]] = [""];
   });
   const value = function (k) { return (raw[k] || []).join("\n").trim(); };
   const ids = function (k) {
@@ -98,7 +110,7 @@ function designerLessonParse_(text) {
     });
     if (ids("primary").length > 1) problems.push("The block names more than one primary competency; the first is used.");
   }
-  return { course: value("course"), fields: fields, problems: problems };
+  return { course: value("course"), fields: fields, problems: problems, asks: asks };
 }
 
 /**
@@ -110,10 +122,16 @@ function readDesignerLesson(text, course) {
   if (!_isAuthorizedTeacher_(cfg)) return { success: false, error: "Not authorized." };
   if (String(text || "").length > LD_MAX_TEXT * 4) return { success: false, error: "That paste is too long to be one lesson." };
   const read = designerLessonParse_(text);
-  if (!read.fields.promptText && !read.fields.objective) return { success: false, error: read.problems[0] || "No lesson found in that paste." };
+  const f = read.fields;
+  if (!f.promptText && !f.objective && !f.title && !read.asks.length) {
+    return { success: false, error: read.problems[0] || "No lesson found in that paste." };
+  }
   const email = _ldEmailIn_(read.fields, "");
   if (email) return { success: false, error: email };
   const notes = read.problems.slice();
+  read.asks.forEach(function (a) {
+    notes.push("Left blank for you: " + a.label + (a.question ? " (" + a.question + ")" : "") + ".");
+  });
   if (read.course && String(read.course) !== String(course)) {
     notes.push("The block is for course " + read.course + "; it was put in this " + course + " lesson.");
   }

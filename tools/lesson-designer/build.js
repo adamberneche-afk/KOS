@@ -11,6 +11,7 @@
  *   {{TIER_RULE}}       the checker's passing rule (55d's LESSON_TIER_RULE)
  *   {{EXAMPLES_RULE}}   how the checker reads evidence (55d's LESSON_EXAMPLES_RULE)
  *   {{MAX_TEXT}}        a field's longest text (65's LD_MAX_TEXT)
+ *   {{ASK_MARK}}        how a blank part is left as a question (65d's DESIGNER_ASK)
  *
  * Targets: claude, cas-ccps/lesson-designer/claude-project/PROJECT_INSTRUCTIONS.md
  * (a Claude Project's instructions). Gemini skills follow once their
@@ -39,10 +40,10 @@ function maxText() {
 }
 
 function slots() {
-  const d = runGasScript('65d_LessonDesigner.js', ['designerBlockTemplate_']);
+  const d = runGasScript('65d_LessonDesigner.js', ['designerBlockTemplate_', 'DESIGNER_ASK']);
   const r = runGasScript('55d_LessonRules.js', ['LESSON_TIER_RULE', 'LESSON_EXAMPLES_RULE']);
   return { BLOCK_TEMPLATE: d.designerBlockTemplate_(), TIER_RULE: r.LESSON_TIER_RULE,
-    EXAMPLES_RULE: r.LESSON_EXAMPLES_RULE, MAX_TEXT: maxText() };
+    EXAMPLES_RULE: r.LESSON_EXAMPLES_RULE, MAX_TEXT: maxText(), ASK_MARK: d.DESIGNER_ASK };
 }
 
 /** The kit's files: { path: text }. Every slot the core names must be filled, and every slot used. */

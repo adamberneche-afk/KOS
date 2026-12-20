@@ -4480,3 +4480,16 @@ rollout rewrites it after its Canvas check (58), from the same exports and
 the pairs that check records (52e); `refreshLessonMap()` runs it from the
 editor. It reads the LessonDrafts tab by header name and writes only its own
 tab. The first PR of three (meta/PLAN_COURSE_LIBRARY_2026-12.md, 5b).
+
+## The designer starts from what the teacher has (2026-12-20)
+
+The second of the lesson-map PRs (meta/PLAN_COURSE_LIBRARY_2026-12.md, 5b).
+The designer kit's core gains a second way to start: from a lesson the
+teacher already teaches, pasted as a doc, slide text or a Canvas
+assignment's description. It fills the block from what the material
+supports, proposes tiers from the course's competencies file with the lines
+that show each, and leaves every other part as a question: a value starting
+with `?` (65d's DESIGNER_ASK, filled into the kit by the builder). Pasted
+into the lesson editor, such a field stays blank and its question is shown
+beside the form ("Left blank for you: …"); a block with only a title and
+questions still pastes, so a draft can be started and finished in CAS.

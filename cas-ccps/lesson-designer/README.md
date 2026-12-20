@@ -28,7 +28,12 @@ Gemini skills come from the same core once their packaging is decided
 ## Using it
 
 Start a chat in the Project and say what the lesson is about, or ask which
-competencies no lesson covers yet. When the designer gives you the lesson
+competencies no lesson covers yet. Or start from a lesson you already
+teach: paste its doc, slide text or Canvas description (the Ledger's
+LessonMap tab lists Canvas assignments CAS doesn't have yet). The designer
+fills what the material supports and leaves each other part as a question,
+written `Label: ? question`; CAS leaves that field blank and shows the
+question beside the form. When the designer gives you the lesson
 block, copy it, open the lesson in the Teacher Dashboard, paste it into
 **Paste from your designer**, choose **Fill the form**, check each field and
 the tiers, and save the draft. Submitting it works as for any draft.
