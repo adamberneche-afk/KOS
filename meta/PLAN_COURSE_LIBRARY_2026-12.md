@@ -151,9 +151,15 @@ tab, where they can adapt it.
      text, a Canvas description), fills the block from it, and leaves each
      part the material doesn't support as `Label: ? question`; pasted, that
      field stays blank and its question shows beside the form (65d).
-   - **Start from a Canvas course export.** One new-lesson draft per
-     assignment of the teacher's `.imscc`, its competencies left for the
-     designer (the CTE export's unzip and parsing, #809).
+   - **Start from a Canvas course export.** **Built (this PR):** in a new
+     lesson's "Paste from your designer" box, the teacher drops their Canvas
+     course export (assignments only); a preview lists the drafts, then one
+     NEW draft per assignment is written with its title and its description
+     as the student task, the rest left for the designer (65e, reading pages
+     with 51b's reader and pairing titles with 52e, both now also in the
+     Teacher Dashboard). A quiz or discussion, an assignment already a
+     lesson or open draft, and one holding an email address are left out
+     and said.
 6. **The library:** share, review, access and import, once C1 and C2 are
    decided.
 7. **The teacher guide,** "Build your course in CAS": setup (the existing

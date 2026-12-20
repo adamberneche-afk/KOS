@@ -1,6 +1,8 @@
 // =============================================================================
 // FILE: 51b_CourseExport.js
-// BOUND TO: Central Ledger (cas-ccps:central-ledger). Also run by
+// BOUND TO: Central Ledger (cas-ccps:central-ledger) and the Teacher
+//           Dashboard (cas-ccps:teacher-dashboard: 65e reads a Canvas course
+//           export's pages with its page reader). Also run by
 //           tools/cas-ccps/import-cartridge-rubrics.js (tools/lib/gas-script.js),
 //           so the Ledger and the repo read an export by one set of rules.
 // TRIGGERS: none.

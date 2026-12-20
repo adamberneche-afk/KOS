@@ -101,9 +101,11 @@ test('the lesson editor offers the paste: the page script carries it, and the ed
   const client = fs.readFileSync(S('65d_LessonPasteScript.html'), 'utf8');
   assert.match(server, /pageScriptJs_\("65d_LessonPasteScript"\)/, 'in the page\'s main script');
   assert.match(page, /\+ ldPasteHtml\(data\); \/\/ 65d/, 'shown under the editor\'s buttons');
-  assert.match(page, /if \(act === "paste" \|\| act === "competencies"\) return ldPasteAction\(act\);/, 'its buttons handled');
+  assert.match(page, /if \(\/\^\(paste\|competencies\|canvas-preview\|canvas-make\)\$\/\.test\(act\)\) return ldPasteAction\(act\);/,
+    'its buttons handled, the Canvas export\'s too (65e)');
   assert.match(client, /\.readDesignerLesson\(text, course\)/);
   assert.match(client, /\.getDesignerCompetencies\(course\)/);
+  assert.match(client, /\.canvasCourseDrafts\(\{ course: course, name: file\.name, base64: b64, apply: act === "canvas-make" \}\)/);
 });
 
 test('a block from what the teacher has: a part left as a question pastes blank, its question beside the form', () => {

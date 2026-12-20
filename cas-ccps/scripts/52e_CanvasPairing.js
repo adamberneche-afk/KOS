@@ -1,7 +1,8 @@
 // =============================================================================
 // FILE: 52e_CanvasPairing.js
 // BOUND TO: Central Ledger (cas-ccps:central-ledger: 58's nightly "on
-//   Canvas" check records pairs; 79's weekly cartridge reads them).
+//   Canvas" check records pairs; 79's weekly cartridge reads them) and the
+//   Teacher Dashboard (cas-ccps:teacher-dashboard: 65e's title pairing).
 // PURPOSE: Which Canvas assignment is each lesson's: pairs kept by Canvas's assignment ID, title matching only to propose one.
 //
 // A Canvas gradebook export names each assignment column "<title> (<Canvas
