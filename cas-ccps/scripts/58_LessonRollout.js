@@ -433,8 +433,15 @@ function lessonRollout_(opts) {
 
   // 4. A stale Canvas export misses late joiners and section changes.
   // Checked by the nightly run only, not each catch-up: once a day is enough
-  // to say it (plan L3).
-  if (!opts.catchUp) { _lrCheckExports_(cfg, now, log, plan, modes); logDataAxiomsSummary_(ss); } // 92: report only
+  // to say it (plan L3). The lesson map (55f) is rewritten after it, from
+  // the same exports and the pairs the check just recorded.
+  if (!opts.catchUp) {
+    _lrCheckExports_(cfg, now, log, plan, modes);
+    logDataAxiomsSummary_(ss); // 92: report only
+    try { lessonMapWrite_(ss, now); } catch (e) {
+      log("-", "-", "-", "PROBLEM", 0, "the LessonMap tab wasn't rewritten: " + e.message);
+    }
+  }
 
   if (!rows.length) log("-", "-", "-", "IDLE", 0, "no lesson starts within " + ROLLOUT_LEAD_DAYS + " days and none is current");
 

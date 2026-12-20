@@ -134,6 +134,25 @@ tab, where they can adapt it.
    and the checker's rules (55d) filled from the code; the lesson editor's
    "Paste from your designer" fills the form from a block and downloads the
    course's competencies for the designer (65d). The Gemini skills follow C3.
+5b. **A lesson can start anywhere** (the operator, 12-20: "a lesson can start
+   in any place and gets mapped out… If the data is blank, we can probably
+   tell where we need to go to get it"). Every lesson goes through the same
+   stages (text, competencies with tiers, in CAS, scheduled, on Canvas),
+   whether it starts in the designer, in a teacher's own doc, in their Canvas
+   course or in CAS. Three PRs, after Canvas pairs were kept by ID (#812):
+   - **The lesson map.** **Built (this PR):** the Ledger's `LessonMap` tab
+     (55f), rewritten by the nightly rollout and `refreshLessonMap()`: a row
+     per lesson, open draft and Canvas-only assignment, each stage filled or
+     blank and the next step for the first blank; then each competency no
+     lesson lists. It writes only its own tab. Not yet: the map as a file
+     for the designer.
+   - **Start from what you have.** The designer takes a teacher's existing
+     lesson (a doc, slide text, a Canvas description), fills the block from
+     it, and leaves blank what the material doesn't support, with the
+     question to ask.
+   - **Start from a Canvas course export.** One new-lesson draft per
+     assignment of the teacher's `.imscc`, its competencies left for the
+     designer (the CTE export's unzip and parsing, #809).
 6. **The library:** share, review, access and import, once C1 and C2 are
    decided.
 7. **The teacher guide,** "Build your course in CAS": setup (the existing
