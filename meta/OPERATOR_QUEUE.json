@@ -55,10 +55,10 @@
       "project": "Teacher Dashboard",
       "file": null,
       "function": null,
-      "due": "2026-12-16",
+      "due": "2027-01-05",
       "after": "canvas-id-bridge-refresh",
       "kind": "manual",
-      "note": "🎟 Turn-in codes › Check Canvas: drop a text-entry assignment's ZIP, pick the CAS assignment, Run. Say the counts and how many are Not matched to a student; drop that course's gradebook export once if any are.",
+      "note": "🎟 Turn-in codes › Check Canvas: drop a text-entry assignment's ZIP, pick the CAS assignment, Run. Say the counts and how many are Not matched to a student; drop that course's gradebook export once if any are. Also say whether the ZIP's file names carry SIS or Canvas IDs (AUDIT_SUBMISSION_CHECK, Needs the operator).",
       "done": null
     },
     {
@@ -106,8 +106,8 @@
       "due": "2026-12-15",
       "after": null,
       "kind": "manual",
-      "note": "12-14's screenshot shows the turned-on flow writing Flow = 5 to WarmUpFlowReturn; Flow 5 is retired (11-01) and Flow 3 writes the warm-ups. Say which flow it is, and that Flow 3's flow is on.",
-      "done": null
+      "note": "12-14's screenshot shows the turned-on flow writing Flow = 5 to WarmUpFlowReturn; Flow 5 is retired (11-01) and Flow 3 writes the warm-ups. Say which flow it is, and that Flow 3's flow is on. 12-20: answered by the 12-17 backlog clearing (Flow 3's flow is on); the timing re-check stays.",
+      "done": "2026-12-20"
     },
     {
       "id": "flow2-studio-confirm",
@@ -115,7 +115,7 @@
       "project": "Central Ledger",
       "file": "39b_Flow2Provenance",
       "function": "confirmStudioConfig",
-      "due": "2026-12-16",
+      "due": "2027-01-05",
       "after": null,
       "kind": "run",
       "note": "afterPush() 12-14 warned: Flow 2's daily probe changed shape with no change of ours (model reported: Gemini). Check Studio's Ask Gemini step for Flow 2; if nothing changed, confirmStudioConfig(); if it did, recordStudioChange({...}).",
@@ -127,7 +127,7 @@
       "project": "Central Ledger",
       "file": "41f_WarmUpTiming",
       "function": "reportWarmUpTiming",
-      "due": "2026-12-16",
+      "due": "2027-01-05",
       "after": "studio-flow-check",
       "kind": "paste",
       "note": "12-14: 301 sent, 0 answered, and 0 Studio Flow 3 rows in 14 days, though the tab showed Flow 3 rows harvested that morning: paste the report, and the Timestamp, Flow and QueueID of the newest Flow 3 row, so Claude Code can tell a report bug from Studio. 12-19: the 12-17 backlog cleared.",
@@ -135,14 +135,110 @@
     },
     {
       "id": "push-watchdog-fix",
-      "title": "Push the Central Ledger, both dashboards and the Family Mail Sentinel (#787–#802)",
+      "title": "Push every project (#787–#833)",
       "project": "Repo",
       "file": null,
       "function": null,
       "due": "2026-12-21",
       "after": null,
       "kind": "manual",
-      "note": "node run.js --latest. Covers #787–#802: the watchdog keeping to its queues' owners, never changing a warm-up (#799); a warm-up not delivered on its day never sent (#800); the warm-up sender fixes (#788–#790); the email-only safety alert, in the Family Mail Sentinel (#792); the turn-in goal (#793; both dashboards carry 71); Canvas turn-in codes and modules (#794, #795); one SCR scale for a check's mark (#796); the agenda plan (#797); dashboard load speed (#798); and the guardrails' daily counts and view (#801, #802; 00f is in the Ledger and both dashboards). The Ledger and the Teacher Dashboard go together: the Ledger writes the LastScrRating column the dashboard reads. Until the Ledger is pushed, the watchdog can mark warm-ups waiting on Flow 3 or Flow 4 INCOMPLETE; setting CAS_WATCHDOG_DRY_RUN to true in the Ledger's Script Properties stops that in the meantime (it also stops the watchdog's other timeouts).",
+      "note": "node run.js --latest. Nothing has been pushed since #786, so this carries #787–#833: the watchdog keeping to its queues' owners, never changing a warm-up (#799); a warm-up not delivered on its day never sent (#800); the warm-up sender fixes (#788–#790); the email-only safety alert (#792); the turn-in goal (#793); Canvas turn-in codes and modules (#794, #795); one SCR scale (#796); the agenda plan (#797); dashboard load speed (#798); the guardrails' daily counts and view (#801, #802); the course library: lessons read through 55c, the Lessons and Courses tabs, drafts built in the Ledger, the lesson map, Canvas pairing, starting a course from the dashboard (#805–#822); Finish Setup (#823); the harvest counts (#830). 18 new CAS script files; no new scope. kos-personal carries only the queue for the primer. With notebooks.txt in your registry, the push then writes the notebooks (notebooks-first-write). The Ledger and the Teacher Dashboard go together: the Ledger writes the LastScrRating column the dashboard reads. Until the Ledger is pushed, setting CAS_WATCHDOG_DRY_RUN to true in its Script Properties stops the watchdog marking warm-ups INCOMPLETE. The steps after the push follow in this queue.",
+      "done": null
+    },
+    {
+      "id": "flow-prompts-sync",
+      "title": "Sync the flow prompts, then re-check the fixtures (#808)",
+      "project": "Central Ledger",
+      "file": "40_FlowPrompts",
+      "function": "syncFlowPromptsToSheet",
+      "due": "2026-12-21",
+      "after": "push-watchdog-fix",
+      "kind": "run",
+      "note": "The grader prompt now says \"Competency N\" / \"Task requirement N\" (#808), so the prompt version changes: syncFlowPromptsToSheet(), then installFlowFixtures() and checkFlowFixtures() (39) should log PASS.",
+      "done": null
+    },
+    {
+      "id": "assignment-refresh",
+      "title": "Refresh the assignments so TeacherMatrix carries the new wording (#808)",
+      "project": "Central Ledger",
+      "file": "53_AssignmentSeeder",
+      "function": "previewAssignmentRefresh",
+      "due": "2026-12-21",
+      "after": "flow-prompts-sync",
+      "kind": "run",
+      "note": "previewAssignmentRefresh(), then refreshAssignments(): TeacherMatrix rows get the definition-of-done wording with \"Competency N\".",
+      "done": null
+    },
+    {
+      "id": "rubric-reimport",
+      "title": "Re-import the competency rubrics once (#807)",
+      "project": "Central Ledger",
+      "file": "32_CompetencyRubricImporter",
+      "function": "importCompetencyRubrics",
+      "due": "2026-12-21",
+      "after": "push-watchdog-fix",
+      "kind": "run",
+      "note": "The tab gains a definition column, which drafts built in the Ledger (now the default, #822) read.",
+      "done": null
+    },
+    {
+      "id": "lesson-map-refresh",
+      "title": "Build the lesson map once (#813)",
+      "project": "Central Ledger",
+      "file": "55g_LessonMapWrite",
+      "function": "refreshLessonMap",
+      "due": "2026-12-21",
+      "after": "rubric-reimport",
+      "kind": "run",
+      "note": "refreshLessonMap() writes the LessonMap tab now rather than at the night's rollout; then each course's Lesson map button in 📅 Lessons shows it.",
+      "done": null
+    },
+    {
+      "id": "lesson-drafts-property",
+      "title": "Delete LESSON_DRAFTS_BUILD (#822)",
+      "project": "Teacher Dashboard",
+      "file": null,
+      "function": null,
+      "due": "2026-12-21",
+      "after": "push-watchdog-fix",
+      "kind": "manual",
+      "note": "Accepted lessons are now built in the install by default (65b); the property is needed only as REPO, to opt out. Delete it from the Teacher Dashboard's Script Properties if it is set.",
+      "done": null
+    },
+    {
+      "id": "friday-cartridge-switch",
+      "title": "Check the Friday Canvas cartridge switch (#822)",
+      "project": "Teacher Dashboard",
+      "file": null,
+      "function": null,
+      "due": "2026-12-21",
+      "after": "push-watchdog-fix",
+      "kind": "manual",
+      "note": "After the push, the Friday run deletes the trigger the old installWeeklyCanvasCartridge() made, and builds a cartridge only for the courses turned on in ⚙ Settings › Canvas cartridge on Fridays (off by default). If you want the Friday cartridge, turn it on per course; otherwise nothing to do.",
+      "done": null
+    },
+    {
+      "id": "designer-repaste",
+      "title": "Re-paste the lesson designer and add its Gemini skill (#814, #817)",
+      "project": "Claude Project",
+      "file": null,
+      "function": null,
+      "due": "2026-12-21",
+      "after": null,
+      "kind": "manual",
+      "note": "Re-paste cas-ccps/lesson-designer/claude-project/PROJECT_INSTRUCTIONS.md into the designer's Claude Project (not the RTP's). In Gemini, add the skill from cas-ccps/lesson-designer/gemini-skill/design-cas-lesson.zip (More → Replace skill when it changes).",
+      "done": null
+    },
+    {
+      "id": "installer-release",
+      "title": "Publish the installer release (#829)",
+      "project": "Repo",
+      "file": null,
+      "function": null,
+      "due": null,
+      "after": null,
+      "kind": "manual",
+      "note": "When you want the package downloadable: push a tag installer-<name>, or Actions › installer › Run workflow with a tag name. CI publishes the zip after its Windows run passes; the release page is public. No tag exists yet.",
       "done": null
     },
     {
@@ -219,14 +315,14 @@
     },
     {
       "id": "push-sentinel-email-only",
-      "title": "Push the Family Mail Sentinel (the email-only safety alert), then delete the ntfy properties",
+      "title": "Delete the two ntfy properties from the Family Mail Sentinel",
       "project": "Family Mail Sentinel",
       "file": null,
       "function": null,
       "due": "2026-12-21",
-      "after": null,
+      "after": "push-watchdog-fix",
       "kind": "manual",
-      "note": "node run.js --latest --only family-sentinel, the same day as the Central Ledger's push (both carry 60e; until both are pushed, the overnight line may misread the record). Then in the Sentinel's Script Properties delete FAMILY_ALERT_NTFY_TOPIC and FAMILY_ALERT_NTFY_TOKEN; the ntfy app can go too. For a phone notification, let the Gmail app notify for the subject \"KOS: a family message needs you now\".",
+      "note": "The push (push-watchdog-fix) carries the Sentinel's email-only safety alert (#792); no second push. Then in the Sentinel's Script Properties delete FAMILY_ALERT_NTFY_TOPIC and FAMILY_ALERT_NTFY_TOKEN; the ntfy app can go too. For a phone notification, let the Gmail app notify for the subject \"KOS: a family message needs you now\".",
       "done": null
     },
     {
@@ -262,7 +358,7 @@
       "due": "2026-12-21",
       "after": "push-sentinel-email-only",
       "kind": "run",
-      "note": "Once the Family Mail Sentinel is pushed: runFamilySafetyAlertFixture() logs PASS and the inbox gets \"TEST: KOS: a family message needs you now\". familyAlertStatus() says the email was sent. Before 12-19 the email arrived every time and the ntfy push did not; the push is removed (email only, 12-19).",
+      "note": "After the push: runFamilySafetyAlertFixture() logs PASS and the inbox gets \"TEST: KOS: a family message needs you now\". familyAlertStatus() says the email was sent. Before 12-19 the email arrived every time and the ntfy push did not; the push is removed (email only, 12-19).",
       "done": null
     },
     {
@@ -358,7 +454,7 @@
       "due": null,
       "after": null,
       "kind": "manual",
-      "note": "Settings, Import Course Content, once (a first import is safe). Then prepareRosterSections() and CanvasSectionMap (SETUP_GUIDE Step 9). 8110.imscc takes the turn-in code (Text Entry) and has a module per unit, each lesson an overview page then its assignment (12-19). Import it once that PR is merged; a re-import duplicates modules.",
+      "note": "Settings, Import Course Content, once (a first import is safe). Then prepareRosterSections() and CanvasSectionMap (SETUP_GUIDE Step 9). 8110.imscc takes the turn-in code (Text Entry) and has a module per unit, each lesson an overview page then its assignment (12-19). It is in the repo since #795; a re-import duplicates modules.",
       "done": null
     },
     {
@@ -415,7 +511,7 @@
       "project": "Teacher Dashboard",
       "file": null,
       "function": null,
-      "due": "2026-12-15",
+      "due": "2027-01-05",
       "after": "push",
       "kind": "manual",
       "note": "A student with feedback: their page, Show feedback history. Say whether it matches the comments on their doc and how long it took.",
@@ -487,7 +583,7 @@
       "project": "Repo",
       "file": null,
       "function": null,
-      "due": "2026-12-18",
+      "due": "2027-01-05",
       "after": null,
       "kind": "decide",
       "note": "cas-ccps/docs/compliance/ and kos-personal/docs/RTP_DISCLOSURE.md, before anything is sent.",
@@ -499,10 +595,82 @@
       "project": "Gemini",
       "file": null,
       "function": null,
-      "due": "2026-12-18",
+      "due": "2027-01-05",
       "after": null,
       "kind": "manual",
       "note": "In order: the admin's answers to ADMIN_CHECKLIST.md questions 1–4 and 8; replace the three skills from kos-personal/rtp/gemini/; attach the eight KOS docs; the kit's tests 1–8, then S9 and C1; M1–M3 once Gmail is on; the probe skill daily into PROBE_RESULTS.",
+      "done": null
+    },
+    {
+      "id": "district-letters",
+      "title": "Send the two district letters (5.1)",
+      "project": "Repo",
+      "file": null,
+      "function": null,
+      "due": "2027-01-05",
+      "after": "compliance-drafts",
+      "kind": "manual",
+      "note": "SPRINTS_2027-01.md 5.1: the confirmation request and the RTP disclosure, together. File the replies as the row says.",
+      "done": null
+    },
+    {
+      "id": "meet-division",
+      "title": "Meet the division (5.2)",
+      "project": "Repo",
+      "file": null,
+      "function": null,
+      "due": "2027-01-05",
+      "after": null,
+      "kind": "manual",
+      "note": "SPRINTS_2027-01.md 5.2: the six questions (a sponsor, who administers CAS, the board's AI policy, editions, evaluation data, privacy review). The pilot sprint waits on it.",
+      "done": null
+    },
+    {
+      "id": "baseline-capture",
+      "title": "Capture the baseline (5.3)",
+      "project": "Repo",
+      "file": null,
+      "function": null,
+      "due": "2027-01-05",
+      "after": "meet-division",
+      "kind": "manual",
+      "note": "SPRINTS_2027-01.md 5.3: before the spring term, within 5.2's rules.",
+      "done": null
+    },
+    {
+      "id": "calendar-vs-primer",
+      "title": "The calendar against the primer (5.10)",
+      "project": "Central Ledger",
+      "file": "51_CourseYearBuilder",
+      "function": "checkCourseData",
+      "due": "2027-01-05",
+      "after": null,
+      "kind": "paste",
+      "note": "SPRINTS_2027-01.md 5.10: checkCourseData() reports 28 no-school days from the live tab; _CONFIG has no conflicting SCHOOL_DAYS_OFF or EARLY_RELEASE_DAYS row; SCHEDULE_DAYS against the primer.",
+      "done": null
+    },
+    {
+      "id": "deploy-drift-token",
+      "title": "Confirm the deploy-drift token is fine-grained (5.19)",
+      "project": "Repo",
+      "file": null,
+      "function": null,
+      "due": "2027-01-05",
+      "after": null,
+      "kind": "manual",
+      "note": "SPRINTS_2027-01.md 5.19: the code side is done (#651).",
+      "done": null
+    },
+    {
+      "id": "contract-suite-run",
+      "title": "R4: the live contract suite (6.6)",
+      "project": "Repo",
+      "file": null,
+      "function": null,
+      "due": "2027-01-05",
+      "after": null,
+      "kind": "manual",
+      "note": "SPRINTS_2027-01.md 6.6: about ten probes in a scratch Apps Script project (never the Ledger), run from the editor; Claude Code builds the probes when you say go.",
       "done": null
     },
     {
@@ -643,10 +811,10 @@
       "project": "Repo",
       "file": null,
       "function": null,
-      "due": null,
+      "due": "2027-02-01",
       "after": null,
       "kind": "manual",
-      "note": null,
+      "note": "The one step left before the DOJ date (April 26, 2027): a screen reader and text spacing over both dashboards (AUDIT_ACCESSIBILITY_2026-12.md). Dated February to leave time to fix what it finds.",
       "done": null
     },
     {
@@ -742,7 +910,43 @@
       "due": "2027-01-04",
       "after": null,
       "kind": "decide",
-      "note": "meta/AUDIT_STUDENT_ACCOUNTS_, AUDIT_SUBMISSION_CHECK_, AUDIT_CURRICULUM_PLANNING_ and AUDIT_DASHBOARD_UX_2026-12.md (7.7). Each ends in Needs the operator and a suggested order. The highs: a student who left keeps getting lessons while an older export lists them; a lesson's length edit re-dates the course without asking; held feedback can't be released from the Teacher Dashboard.",
+      "note": "All 47 defects in the four 12-13 audits are fixed or closed. Their open questions are rows now: calendar-2027-28, test-account-counts, students-see-competencies, and check-canvas-zip's file-name question.",
+      "done": "2026-12-20"
+    },
+    {
+      "id": "calendar-2027-28",
+      "title": "Enter the 2027-28 school calendar",
+      "project": "Central Ledger",
+      "file": null,
+      "function": null,
+      "due": "2027-07-30",
+      "after": null,
+      "kind": "manual",
+      "note": "Before August 2027: the next year's school days, early releases, marking-period ends (SCHOOL_YEAR_DAYS, EARLY_RELEASE_DAYS, MARKING_PERIOD_ENDS) and the NoSchoolDays tab (AUDIT_CURRICULUM_PLANNING_2026-12.md, Needs the operator).",
+      "done": null
+    },
+    {
+      "id": "test-account-counts",
+      "title": "May the test student account count in class numbers?",
+      "project": "Repo",
+      "file": null,
+      "function": null,
+      "due": null,
+      "after": null,
+      "kind": "decide",
+      "note": "AUDIT_STUDENT_ACCOUNTS_2026-12.md, Needs the operator.",
+      "done": null
+    },
+    {
+      "id": "students-see-competencies",
+      "title": "Do students ever see the tracked competencies?",
+      "project": "Repo",
+      "file": null,
+      "function": null,
+      "due": null,
+      "after": null,
+      "kind": "decide",
+      "note": "Whether a student's page shows the competencies their course tracks (AUDIT_DASHBOARD_UX_2026-12.md, Needs the operator).",
       "done": null
     },
     {
@@ -878,17 +1082,40 @@
       "done": null
     },
     {
-      "id": "pilot-d10",
-      "title": "D10: the pilot's teachers, courses and start",
+      "id": "d8-more-parts",
+      "title": "D8: split more lessons into parts now, or wait?",
       "project": "Repo",
       "file": null,
       "function": null,
       "due": null,
       "after": null,
       "kind": "decide",
-      "note": "PLAN_2026-11.md, D10.",
-      "done": null,
-      "hold": true
+      "note": "PLAN_2026-11.md, D8: needed since Nov 4; the bar was Flow 2 failing fewer than 1 in 20 checks.",
+      "done": null
+    },
+    {
+      "id": "d18-part-unlock",
+      "title": "D18: what opens a lesson's next part?",
+      "project": "Repo",
+      "file": null,
+      "function": null,
+      "due": null,
+      "after": null,
+      "kind": "decide",
+      "note": "PLAN_2026-11.md, D18: keep mastery, open on ever MET, or open on a turn-in code; waits on explainLockedParts()'s log (68).",
+      "done": null
+    },
+    {
+      "id": "pilot-d10",
+      "title": "D10: the pilot's start date",
+      "project": "Repo",
+      "file": null,
+      "function": null,
+      "due": null,
+      "after": null,
+      "kind": "decide",
+      "note": "Open again 12-20: the pilot teacher teaches 8110 and runs packaging step 4. Left to set: when they start (PLAN_2026-11.md, D10).",
+      "done": null
     },
     {
       "id": "packaging-step-4",
@@ -899,7 +1126,7 @@
       "due": null,
       "after": null,
       "kind": "decide",
-      "note": "On again 12-19: a pilot teacher runs it and builds their own course from the guides (PLAN_COURSE_LIBRARY_2026-12.md, phase 7). Still needs a test student account from district IT.",
+      "note": "On again 12-19: the pilot teacher (D10, 8110) runs it from the guides (PLAN_COURSE_LIBRARY_2026-12.md, phase 7). Still needs a test student account from district IT.",
       "done": null
     },
     {

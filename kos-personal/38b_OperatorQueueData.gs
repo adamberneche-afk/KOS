@@ -40,7 +40,7 @@ const OPERATOR_QUEUE_ROWS = [
     "id": "check-canvas-zip",
     "title": "Check Canvas with the submissions ZIP alone",
     "function": null,
-    "due": "2026-12-16",
+    "due": "2027-01-05",
     "done": null
   },
   {
@@ -69,27 +69,83 @@ const OPERATOR_QUEUE_ROWS = [
     "title": "Which Studio flow was turned back on",
     "function": null,
     "due": "2026-12-15",
-    "done": null
+    "done": "2026-12-20"
   },
   {
     "id": "flow2-studio-confirm",
     "title": "Flow 2’s probe changed: check Studio, then confirm",
     "function": "confirmStudioConfig",
-    "due": "2026-12-16",
+    "due": "2027-01-05",
     "done": null
   },
   {
     "id": "warmup-timing-recheck",
     "title": "Flow 3’s timing after a school day with its flow back on",
     "function": "reportWarmUpTiming",
-    "due": "2026-12-16",
+    "due": "2027-01-05",
     "done": null
   },
   {
     "id": "push-watchdog-fix",
-    "title": "Push the Central Ledger, both dashboards and the Family Mail Sentinel (#787–#802)",
+    "title": "Push every project (#787–#833)",
     "function": null,
     "due": "2026-12-21",
+    "done": null
+  },
+  {
+    "id": "flow-prompts-sync",
+    "title": "Sync the flow prompts, then re-check the fixtures (#808)",
+    "function": "syncFlowPromptsToSheet",
+    "due": "2026-12-21",
+    "done": null
+  },
+  {
+    "id": "assignment-refresh",
+    "title": "Refresh the assignments so TeacherMatrix carries the new wording (#808)",
+    "function": "previewAssignmentRefresh",
+    "due": "2026-12-21",
+    "done": null
+  },
+  {
+    "id": "rubric-reimport",
+    "title": "Re-import the competency rubrics once (#807)",
+    "function": "importCompetencyRubrics",
+    "due": "2026-12-21",
+    "done": null
+  },
+  {
+    "id": "lesson-map-refresh",
+    "title": "Build the lesson map once (#813)",
+    "function": "refreshLessonMap",
+    "due": "2026-12-21",
+    "done": null
+  },
+  {
+    "id": "lesson-drafts-property",
+    "title": "Delete LESSON_DRAFTS_BUILD (#822)",
+    "function": null,
+    "due": "2026-12-21",
+    "done": null
+  },
+  {
+    "id": "friday-cartridge-switch",
+    "title": "Check the Friday Canvas cartridge switch (#822)",
+    "function": null,
+    "due": "2026-12-21",
+    "done": null
+  },
+  {
+    "id": "designer-repaste",
+    "title": "Re-paste the lesson designer and add its Gemini skill (#814, #817)",
+    "function": null,
+    "due": "2026-12-21",
+    "done": null
+  },
+  {
+    "id": "installer-release",
+    "title": "Publish the installer release (#829)",
+    "function": null,
+    "due": null,
     "done": null
   },
   {
@@ -136,7 +192,7 @@ const OPERATOR_QUEUE_ROWS = [
   },
   {
     "id": "push-sentinel-email-only",
-    "title": "Push the Family Mail Sentinel (the email-only safety alert), then delete the ntfy properties",
+    "title": "Delete the two ntfy properties from the Family Mail Sentinel",
     "function": null,
     "due": "2026-12-21",
     "done": null
@@ -250,7 +306,7 @@ const OPERATOR_QUEUE_ROWS = [
     "id": "feedback-history-check",
     "title": "Open a student's feedback history on the Teacher Dashboard",
     "function": null,
-    "due": "2026-12-15",
+    "due": "2027-01-05",
     "done": null
   },
   {
@@ -292,14 +348,56 @@ const OPERATOR_QUEUE_ROWS = [
     "id": "compliance-drafts",
     "title": "Read the six compliance drafts and the RTP disclosure",
     "function": null,
-    "due": "2026-12-18",
+    "due": "2027-01-05",
     "done": null
   },
   {
     "id": "gemini-setup",
     "title": "The Gemini setup",
     "function": null,
-    "due": "2026-12-18",
+    "due": "2027-01-05",
+    "done": null
+  },
+  {
+    "id": "district-letters",
+    "title": "Send the two district letters (5.1)",
+    "function": null,
+    "due": "2027-01-05",
+    "done": null
+  },
+  {
+    "id": "meet-division",
+    "title": "Meet the division (5.2)",
+    "function": null,
+    "due": "2027-01-05",
+    "done": null
+  },
+  {
+    "id": "baseline-capture",
+    "title": "Capture the baseline (5.3)",
+    "function": null,
+    "due": "2027-01-05",
+    "done": null
+  },
+  {
+    "id": "calendar-vs-primer",
+    "title": "The calendar against the primer (5.10)",
+    "function": "checkCourseData",
+    "due": "2027-01-05",
+    "done": null
+  },
+  {
+    "id": "deploy-drift-token",
+    "title": "Confirm the deploy-drift token is fine-grained (5.19)",
+    "function": null,
+    "due": "2027-01-05",
+    "done": null
+  },
+  {
+    "id": "contract-suite-run",
+    "title": "R4: the live contract suite (6.6)",
+    "function": null,
+    "due": "2027-01-05",
     "done": null
   },
   {
@@ -383,7 +481,7 @@ const OPERATOR_QUEUE_ROWS = [
     "id": "screen-reader-pass",
     "title": "A screen-reader pass on both dashboards",
     "function": null,
-    "due": null,
+    "due": "2027-02-01",
     "done": null
   },
   {
@@ -440,6 +538,27 @@ const OPERATOR_QUEUE_ROWS = [
     "title": "Read the four discovery audits and pick what to schedule",
     "function": null,
     "due": "2027-01-04",
+    "done": "2026-12-20"
+  },
+  {
+    "id": "calendar-2027-28",
+    "title": "Enter the 2027-28 school calendar",
+    "function": null,
+    "due": "2027-07-30",
+    "done": null
+  },
+  {
+    "id": "test-account-counts",
+    "title": "May the test student account count in class numbers?",
+    "function": null,
+    "due": null,
+    "done": null
+  },
+  {
+    "id": "students-see-competencies",
+    "title": "Do students ever see the tracked competencies?",
+    "function": null,
+    "due": null,
     "done": null
   },
   {
@@ -515,6 +634,27 @@ const OPERATOR_QUEUE_ROWS = [
   {
     "id": "competency-graph-links",
     "title": "The competency graph's links",
+    "function": null,
+    "due": null,
+    "done": null
+  },
+  {
+    "id": "d8-more-parts",
+    "title": "D8: split more lessons into parts now, or wait?",
+    "function": null,
+    "due": null,
+    "done": null
+  },
+  {
+    "id": "d18-part-unlock",
+    "title": "D18: what opens a lesson's next part?",
+    "function": null,
+    "due": null,
+    "done": null
+  },
+  {
+    "id": "pilot-d10",
+    "title": "D10: the pilot's start date",
     "function": null,
     "due": null,
     "done": null

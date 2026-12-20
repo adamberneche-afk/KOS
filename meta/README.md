@@ -58,8 +58,8 @@ or `archive/INDEX.md`); 4.4 of `AUDIT_STRUCTURE_2026-11-20.md` filed the last ba
 - **`PILOT_EVALUATION_PLAN.md`** — the draft evaluation plan for the pilot
   (7.4): what is measured, the baseline, the unaided task, the workload
   sample and the equity check, each with its source and what it waits on.
-- **`PLAN_COURSE_LIBRARY_2026-12.md`** — packaging steps 4 and 5 (proposed
-  2026-12-19): lessons in each install's Central Ledger, the builder in Apps
+- **`PLAN_COURSE_LIBRARY_2026-12.md`** — packaging steps 4 and 5 (from
+  2026-12-19; phases 1–5, 5b and 7 built by 12-20): lessons in each install's Central Ledger, the builder in Apps
   Script, a course started in the Ledger, a designer kit (Claude Project and
   Gemini skills), and a course library that teachers who share can use.
 - **`OPERATOR_QUEUE.json`** — the operator's queue, one row per step with
@@ -68,27 +68,26 @@ or `archive/INDEX.md`); 4.4 of `AUDIT_STRUCTURE_2026-11-20.md` filed the last ba
 - **`SPRINTS_2027-03.md`** — a quality-of-life lane beside the other two
   plans (Dec to Mar): the operator's queue as data, one verdict after a push,
   a changed-files test runner, the notebook sources as standing Google Docs,
-  a generated state page, and a course readiness report and loader; five
-  design packages in `design/`.
+  a generated state page and an add-a-course runbook (the loader rejected);
+  five design packages in `design/`.
 - **`CI_FLOOR.md`** — the CI checks copied from the Mothership hub's floor
   (doc-link-check, doc-placeholder-check, secrets-doctor) and how the hub
   reads this repo; moved out of the root README 2026-11-21.
-- **`PLAN_2026-11.md`** — the plan of record from 2026-10-29 (proposed
-  until confirmed the week of Nov 2): measure Flow 2 and warm-ups, Phase 4
+- **`PLAN_2026-11.md`** — the plan of record from 2026-10-29: the order of
+  work and the decision table (D4–D32); the queue wins on dates: measure Flow 2 and warm-ups, Phase 4
   (Forms, Slides, Sheets as work files), and packaging CAS for more
   teachers; the next 14 days in detail, the rest of November and December
-  in outline, and the decisions D8 to D12.
+  in outline, and the decisions.
 - **`PLAN_2026-10.md`** — October's plan of record, agreed on 2026-10-06; its order of work is replaced by `PLAN_2026-11.md`, its design still holds: which AI
   does what (Gemini runs the Google-side flows; a Claude Project is the
   thinking partner), CAS live by Oct 30 one feature a week, the kos-personal
   pipeline kept and repaired, and the RTP Gem frozen.
-- **`HANDOFF_2026-12-12.md`** — the repo-wide session handoff: what merged
-  12-06 to 12-12 (#690–#724: the scheduled notices and the runbook, the 12-07
-  decisions built, the RTP on any LLM, 7.6 and the small builds, the Ledger's
-  Script Properties under 50, the 12-09 bundle reviewed and filed, the
-  cycle's settings cost and the safety alert), what the 12-07 runs showed,
-  what is live, the operator's queue, the decisions waiting, and notes for
-  an agent.
+- **`HANDOFF_2026-12-21.md`** — the repo-wide session handoff: what is
+  live (through #786; #787–#833 in the 12-21 push), what merged since 12-12
+  in short, the operator's queue and its decisions (generated), what the
+  operator decided on 12-20 (the course library, the installer, the
+  notebooks, and the documentation audit's answers), what is open in the
+  code, and notes for an agent.
 - **`RELEASE_AUDIT_2026-11-08.md`** — the first full-repo run of
   `tools/release-check` (plan item L1), before its CI gate turns on: counts
   per rule and per folder, the file list with every value redacted, git
