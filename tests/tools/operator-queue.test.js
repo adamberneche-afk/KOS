@@ -30,6 +30,16 @@ test('a good row passes', () => {
   assert.deepEqual(errorsFor([row()]), []);
 });
 
+test('a record row runs a recorded function; an open paste row for one is a record row', () => {
+  const recorded = { file: '87_ConfigTabReport', function: 'checkConfigTab' };
+  assert.deepEqual(errorsFor([row({ ...recorded, kind: 'record' })]), []);
+  assert.match(errorsFor([row({ kind: 'record' })]).join('\n'), /kind record, but showSetupStatus\(\) does not reach the run results Doc/);
+  assert.match(errorsFor([row({ kind: 'record', file: null, function: null })]).join('\n'), /kind record needs a function/);
+  assert.match(errorsFor([row({ ...recorded, kind: 'paste' })]).join('\n'), /checkConfigTab\(\) reaches the run results Doc: make the row record/);
+  assert.deepEqual(errorsFor([row({ ...recorded, kind: 'paste', done: '2026-12-10' })]), [], 'a done paste row stays as it was');
+  assert.match(q.render({ rows: [row({ ...recorded, kind: 'record' })] }), /\(the output goes to the run results Doc\)/);
+});
+
 test('each defect fails with the row named', () => {
   const cases = [
     [row({ due: '2026-02-30' }), /a-step: due is not a yyyy-MM-dd date/],

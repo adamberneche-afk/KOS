@@ -39,7 +39,7 @@ a stale handoff or a stale 38b.
 | `function` | the function to run in the editor, or `null`; it must be declared in that file (or that project) and must not end in `_` |
 | `due` | `yyyy-MM-dd`, or `null` for undated |
 | `after` | another row's `id` this step follows, or `null` |
-| `kind` | `run` (run it), `paste` (run it and paste the output to Claude Code), `decide`, or `manual` |
+| `kind` | `run` (run it), `record` (run it: its output goes to the month's "KOS run results" Doc, which Claude Code reads, so nothing is pasted; the function must be recorded, `tools/run-record`), `paste` (run it and paste the output to Claude Code; an open `paste` row whose function is recorded fails: it is `record`), `decide`, or `manual` |
 | `note` | what the title leaves out, or `null` |
 | `done` | the date the operator reported it done, or `null` |
 | `hold` | optional: `true` on a `decide` row that is paused with no date (no `due`). It is left out of the queue table and the primer, and goes on the handoff's On hold line |

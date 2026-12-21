@@ -39,7 +39,7 @@ function makeFakes(roster) {
       const id = 'doc' + nextId++;
       const paras = [para('')];
       const doc = { title, id, paras, getId: () => id,
-        getBody: () => ({ getParagraphs: () => paras, appendParagraph: (t) => { const p = para(t); paras.push(p); return p; } }) };
+        getBody: () => ({ getChild: (i) => ({ asParagraph: () => paras[i] }), appendParagraph: (t) => { const p = para(t); paras.push(p); return p; } }) };
       docs.set(id, doc);
       return doc;
     },

@@ -155,7 +155,7 @@ function runRecordDoc_(month) {
   } else {
     doc = DocumentApp.create(title);
     DriveApp.getFileById(doc.getId()).moveTo(folder);
-    doc.getBody().getParagraphs()[0].setText(title).setHeading(DocumentApp.ParagraphHeading.TITLE);
+    doc.getBody().getChild(0).asParagraph().setText(title).setHeading(DocumentApp.ParagraphHeading.TITLE);
     doc.getBody().appendParagraph("What KOS's checks, reports and previews logged this month, oldest first: " +
       "the time, the function, how long it ran and what it said. A line that may name a person or carries an " +
       "ID is left out and counted. Written by the run record (shared/run-record); a new Doc starts each month.");

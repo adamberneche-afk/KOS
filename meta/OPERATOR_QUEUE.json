@@ -129,8 +129,8 @@
       "function": "reportWarmUpTiming",
       "due": "2027-01-05",
       "after": "studio-flow-check",
-      "kind": "paste",
-      "note": "12-14: 301 sent, 0 answered, and 0 Studio Flow 3 rows in 14 days, though the tab showed Flow 3 rows harvested that morning: paste the report, and the Timestamp, Flow and QueueID of the newest Flow 3 row, so Claude Code can tell a report bug from Studio. 12-19: the 12-17 backlog cleared.",
+      "kind": "record",
+      "note": "12-14: 301 sent, 0 answered, and 0 Studio Flow 3 rows in 14 days, though the tab showed Flow 3 rows harvested that morning: the report goes to the run results Doc; paste the Timestamp, Flow and QueueID of the newest Flow 3 row, so Claude Code can tell a report bug from Studio. 12-19: the 12-17 backlog cleared.",
       "done": null
     },
     {
@@ -261,8 +261,8 @@
       "function": "previewWatchdogIncompleteRepair",
       "due": "2026-12-21",
       "after": "push-watchdog-fix",
-      "kind": "paste",
-      "note": "Paste the preview's line (answered; never delivered, across how many students and the most for one; still PENDING past their day), then run repairWatchdogIncompletes(): each answered one goes back to PENDING_EVAL and Flow 4 scores it as answered on time. Never delivered: the operator reports those warm-ups were sent later, once the watchdog was off and the pipeline unstuck, so expect 0 or only stale rows; nothing to build. A count above 0 is worth a look.",
+      "kind": "record",
+      "note": "The preview's line (answered; never delivered, across how many students and the most for one; still PENDING past their day) goes to the run results Doc; then run repairWatchdogIncompletes(): each answered one goes back to PENDING_EVAL and Flow 4 scores it as answered on time. Never delivered: the operator reports those warm-ups were sent later, once the watchdog was off and the pipeline unstuck, so expect 0 or only stale rows; nothing to build. A count above 0 is worth a look.",
       "done": null
     },
     {
@@ -321,8 +321,8 @@
       "function": "reportEvaluationHealth",
       "due": "2026-12-22",
       "after": "warmup-sender-every-5",
-      "kind": "paste",
-      "note": "Its projected share of the 6-hour daily trigger quota, with the sender back at 5 minutes. Over 100%: set it to 10 and say so. Paste the whole timing block: it now also shows the rows harvestFlowInputResults found, its lock stand-downs and failures, and the watchdog's time, which choose the Ledger's next cuts.",
+      "kind": "record",
+      "note": "Its projected share of the 6-hour daily trigger quota, with the sender back at 5 minutes. Over 100%: set it to 10 and say so. The whole timing block goes to the run results Doc: it also shows the rows harvestFlowInputResults found, its lock stand-downs and failures, and the watchdog's time, which choose the Ledger's next cuts.",
       "done": null
     },
     {
@@ -477,8 +477,8 @@
       "function": "previewLessonRollout",
       "due": null,
       "after": "8110-canvas",
-      "kind": "paste",
-      "note": "Paste its 8110 lines: the docs it would make, and any PROBLEM row.",
+      "kind": "record",
+      "note": "Its 8110 lines, the docs it would make and any PROBLEM row, go to the run results Doc.",
       "done": null
     },
     {
@@ -657,7 +657,7 @@
       "function": "checkCourseData",
       "due": "2027-01-05",
       "after": null,
-      "kind": "paste",
+      "kind": "record",
       "note": "SPRINTS_2027-01.md 5.10: checkCourseData() reports 28 no-school days from the live tab; _CONFIG has no conflicting SCHOOL_DAYS_OFF or EARLY_RELEASE_DAYS row; SCHEDULE_DAYS against the primer.",
       "done": null
     },
@@ -717,7 +717,7 @@
       "function": "reportTurnInAnswers",
       "due": "2026-12-21",
       "after": "push",
-      "kind": "paste",
+      "kind": "record",
       "note": "Give it the push's date as yyyy-MM-dd.",
       "done": null
     },
@@ -789,7 +789,7 @@
       "function": "reportLifespan",
       "due": null,
       "after": null,
-      "kind": "paste",
+      "kind": "record",
       "note": null,
       "done": null
     },

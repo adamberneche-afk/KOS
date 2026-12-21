@@ -5,6 +5,8 @@
 //           on every watchdog run (every 10 minutes) for the signal doc's
 //           LAST NIGHT section, then overnightMaybeMail_(), which emails the
 //           same lines once a day, on the first run at or after 5 a.m.
+//           On the 1st of a month it also links that month's run results
+//           Doc (00r's runRecordMonthLine_).
 //
 // PURPOSE: the morning check on the night's runs (2026-10-18). The commute
 // briefing reads LAST NIGHT first; the email reaches the admin the same
@@ -711,7 +713,7 @@ function overnightMaybeMail_(health, now, tz) {
     "Counts only. The same lines are in KOS_CAS_SIGNAL under LAST NIGHT.",
     "",
     measures,
-  ].concat(safety.line ? [safety.line] : []).concat([""])
+  ].concat(safety.line ? [safety.line] : []).concat(runRecordMonthLine_(now, tz) || []).concat([""])
     .concat(n ? problems.map(function (p) { return "- " + p; }) : [health.allClear || "No problems found."])
     .join("\n");
   MailApp.sendEmail(casMail_(to, subject, body));
