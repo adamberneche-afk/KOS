@@ -1092,7 +1092,8 @@ const S28_LEDGER_TRIGGER_FNS = [
   "registerDeliveredWarmUps"
 ];
 
-function previewMisplacedTriggers() {
+function previewMisplacedTriggers() { return runRecorded_("previewMisplacedTriggers", previewMisplacedTriggersRecorded_, this, arguments); }
+function previewMisplacedTriggersRecorded_() {
   return _s28MisplacedTriggers_(false);
 }
 

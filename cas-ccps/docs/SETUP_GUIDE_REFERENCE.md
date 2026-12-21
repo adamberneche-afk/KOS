@@ -27,7 +27,7 @@ what the project is bound to (`tools/clasp-sync/DEPLOYMENT_RUNBOOK.md` §3.2b).
 | `rubric-response-sheet` | Rubric Response Sheet (cloned per teacher) | sheets | 4 | push (HEAD is what runs) | yes |
 | `student-dashboard` | Standalone web app | standalone | 25 | promote (web app: push, version, move each listed deployment) | yes |
 | `teacher-dashboard` | Standalone web app | standalone | 60 | promote (web app: push, version, move each listed deployment) | yes |
-| `unified-manual` | Assignment System Manual Google Doc (container-bound) — the setup wizard's own project | docs | 8 | push (HEAD is what runs) | yes |
+| `unified-manual` | Assignment System Manual Google Doc (container-bound) — the setup wizard's own project | docs | 9 | push (HEAD is what runs) | yes |
 
 Files per project (a file listed under more than one project is pasted into each):
 
@@ -37,7 +37,7 @@ Files per project (a file listed under more than one project is pasted into each
 - `rubric-response-sheet`: `00_SharedConfig.js`, `05_TeacherIntakePipeline.js`, `19_ClonedSheetConfig.js`, `46_DeployVersionMarker_RubricResponseSheet.js`
 - `student-dashboard`: `00_SharedConfig.js`, `00f_SystemTextScreen.js`, `00k_FlowPause.js`, `00b_ScriptOwnerGuard.js`, `00e_StudentDashboardShared.js`, `00i_CasTheme.js`, `13_StudentDashboard.js`, `13b_StudentDashboardDemoLessons.js`, `13c_StudentDashboardLessons.js`, `55c_Lessons.js`, `13d_StudentDashboardReview.js`, `13e_StudentDashboardWarmUpCue.js`, `13g_StudentDashboardCards.js`, `49_DeployVersionMarker_StudentDashboard.js`, `88b_ConfigAuditKeysData.js`, `88c_ConfigFingerprints.js`, `63_DocHeader.js`, `71_TurnInCodes.js`, `71b_TurnInStudent.js`, `75_FormReader.js`, `77_SlidesReader.js`, `78_SheetReader.js`, `80_WarmUpPoints.js`, `91_TalkRequests.js`, `91b_TalkRequestStudent.js`
 - `teacher-dashboard`: `00_SharedConfig.js`, `00f_SystemTextScreen.js`, `00k_FlowPause.js`, `00r_RunRecord.js`, `00g_HeaderMap.js`, `00b_ScriptOwnerGuard.js`, `00d_TeacherDashboardShared.js`, `00h_SharedConfigWrite.js`, `00i_CasTheme.js`, `07_TeacherDashboard.js`, `07c_DashboardPack.js`, `22_LessonContextHandler.js`, `23_StudentProfileManager.js`, `26_CompetencyAlignmentLog.js`, `27_LessonFrameGenerator.js`, `29_StudentContextAggregator.js`, `31_PacingGuideManager.js`, `32_CompetencyRubricImporter.js`, `36_WeeklyParentReport.js`, `48_DeployVersionMarker_TeacherDashboard.js`, `88b_ConfigAuditKeysData.js`, `88c_ConfigFingerprints.js`, `55b_LessonAssignmentData.js`, `55c_Lessons.js`, `55d_LessonRules.js`, `65_LessonDrafts.js`, `65b_LessonDraftBuild.js`, `65d_LessonDesigner.js`, `65e_CanvasCourseDrafts.js`, `51b_CourseExport.js`, `51c_CourseStart.js`, `51d_CourseStartDashboard.js`, `55f_LessonMap.js`, `55h_LessonMapPanel.js`, `52e_CanvasPairing.js`, `55e_Courses.js`, `66_LessonDoc.js`, `00j_CasEmblemData.js`, `67_AgendaDeck.js`, `52c_Unenrolled.js`, `52d_CanvasIdBridge.js`, `68_LessonParts.js`, `71_TurnInCodes.js`, `73_TurnInTeacherPanel.js`, `74_TurnInCanvasCheck.js`, `80_WarmUpPoints.js`, `80b_WarmUpPointsPanel.js`, `81_FragileConcepts.js`, `82_DoneForYou.js`, `36b_LastWeekParentReport.js`, `83_FamilyContactLog.js`, `90_FeedbackHistory.js`, `91_TalkRequests.js`, `91d_TalkRequestTeacher.js`, `63_DocHeader.js`, `85_HomeLanguage.js`, `84_ClassMap.js`, `56_LessonPacing.js`, `39h_HeldFeedbackRows.js`, `39i_HeldFeedbackTeacher.js`
-- `unified-manual`: `00_SharedConfig.js`, `16_UnifiedManualSetup.js`, `19_ClonedSheetConfig.js`, `20_SetupCheckpoint.js`, `28_Module2Setup.js`, `44_DeployVersionMarker_UnifiedManual.js`, `88b_ConfigAuditKeysData.js`, `88c_ConfigFingerprints.js`
+- `unified-manual`: `00_SharedConfig.js`, `00r_RunRecord.js`, `16_UnifiedManualSetup.js`, `19_ClonedSheetConfig.js`, `20_SetupCheckpoint.js`, `28_Module2Setup.js`, `44_DeployVersionMarker_UnifiedManual.js`, `88b_ConfigAuditKeysData.js`, `88c_ConfigFingerprints.js`
 
 ## 2. Manifests
 
@@ -359,6 +359,7 @@ Not resolved (the key is built at run time or passed in; read the code):
 | `MASTER_RUBRIC_RESPONSE_SS_ID` | direct | — | 16_UnifiedManualSetup.js | 16_UnifiedManualSetup.js |
 | `MASTER_TEACHER_MATRIX_SS_ID` | direct | — | 16_UnifiedManualSetup.js | 16_UnifiedManualSetup.js |
 | `RUBRIC_FORM_URL` | direct | — | 16_UnifiedManualSetup.js | 16_UnifiedManualSetup.js |
+| `RUN_RECORD_DOC` | via the constant RUN_RECORD_DOC_PROP | — | 00r_RunRecord.js | 00r_RunRecord.js |
 | `SETUP_COMPLETE` | direct | — | 16_UnifiedManualSetup.js | 16_UnifiedManualSetup.js, 28_Module2Setup.js |
 | `SHARED_CONFIG_LAST_GOOD` | via the constant SHARED_CONFIG_LAST_GOOD_PROP | "null" | 00_SharedConfig.js | 00_SharedConfig.js |
 | `TEACHER_DASHBOARD_URL` | direct | "[Dashboard URL not set]" | 16_UnifiedManualSetup.js | 16_UnifiedManualSetup.js, 28_Module2Setup.js |

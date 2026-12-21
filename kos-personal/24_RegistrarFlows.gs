@@ -513,7 +513,8 @@ function registrarEvidenceLine_() {
  * the wrong column; an Output_JSON that doesn't start with "{" means the
  * output chip is. Logs the binding to copy.
  */
-function checkRegistrarFlowBinding() {
+function checkRegistrarFlowBinding() { return runRecorded_("checkRegistrarFlowBinding", checkRegistrarFlowBindingRecorded_, this, arguments); }
+function checkRegistrarFlowBindingRecorded_() {
   const ss = _getSystemAsset(CFG.INDEX_NAME, 'INDEX_ID', false);
   const report = { ok: true, header: null, rows: 0, badReleaseId: 0, unmatchedReleaseId: 0, notJson: 0, notes: [] };
   const returns = ss.getSheetByName(RG_RETURN_TAB);
@@ -556,7 +557,8 @@ function checkRegistrarFlowBinding() {
  * longer than RG_LIVENESS_WAIT_MINS? Per stage: input rows, returns, the
  * last return, and input rows of rows still *_ACTIVE with no return.
  */
-function checkRegistrarFlowLiveness() {
+function checkRegistrarFlowLiveness() { return runRecorded_("checkRegistrarFlowLiveness", checkRegistrarFlowLivenessRecorded_, this, arguments); }
+function checkRegistrarFlowLivenessRecorded_() {
   const ss = _getSystemAsset(CFG.INDEX_NAME, 'INDEX_ID', false);
   const now = Date.now();
   const report = { stages: {}, everAnswered: false };

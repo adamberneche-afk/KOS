@@ -13,7 +13,7 @@ const path = require('path');
 const { loadGasFiles } = require('../harness/gas-sandbox');
 
 const KP = path.join(__dirname, '..', '..', 'kos-personal');
-const FILES = ['1_Config_And_Deploy.gs', '5_Error_And_Utilities.gs', '6_Governance.gs', '27_FidelitySample.gs'].map((f) => path.join(KP, f));
+const FILES = ['1_Config_And_Deploy.gs', '5_Error_And_Utilities.gs', '39_RunRecord.gs', '39b_RunRecordWordsData.gs', '6_Governance.gs', '27_FidelitySample.gs'].map((f) => path.join(KP, f));
 const LOG = 'KOS SESSION LOG — 2026-11-03 — Morning start\nSource: Claude Project\n\n[🧠 RTP — EXCHANGE 1]\n…\n\n[🧠 RTP — EXCHANGE 2]\n…';
 // What the operator pastes: the chat (which may quote an earlier draft of
 // the log), then the final log.

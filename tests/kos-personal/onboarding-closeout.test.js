@@ -14,6 +14,7 @@ const KP = path.join(__dirname, '..', '..', 'kos-personal');
 const FILES = [
   path.join(KP, '1_Config_And_Deploy.gs'),
   path.join(KP, '5_Error_And_Utilities.gs'),
+  path.join(KP, '39_RunRecord.gs'), path.join(KP, '39b_RunRecordWordsData.gs'),
   path.join(KP, '36_OnboardingCloseOut.gs'),
 ];
 

@@ -552,7 +552,8 @@ function consolidateInferenceChunks() {
 // DIAGNOSTICS — READ-ONLY STATUS FUNCTIONS
 // ================================================================
 
-function checkOnboardingProgress() {
+function checkOnboardingProgress() { return runRecorded_("checkOnboardingProgress", checkOnboardingProgressRecorded_, this, arguments); }
+function checkOnboardingProgressRecorded_() {
   const ui    = _getUi();
   const props = PropertiesService.getScriptProperties();
   const day   = parseInt(props.getProperty(CFG.PROP.ONBOARDING_DAY)  || '0');
@@ -624,7 +625,8 @@ function auditCalibrationHealth() {
 }
 
 
-function checkLicenseCompliance() {
+function checkLicenseCompliance() { return runRecorded_("checkLicenseCompliance", checkLicenseComplianceRecorded_, this, arguments); }
+function checkLicenseComplianceRecorded_() {
   const ui    = _getUi();
   const props = PropertiesService.getScriptProperties();
   ui.alert('KOS License Information',

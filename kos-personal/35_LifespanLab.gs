@@ -174,7 +174,8 @@ const LS_BUILD = {
  * Grades every LIFESPAN_RESULTS row not yet scored, then writes each run's
  * card. Logs one line per run.
  */
-function reportLifespan() {
+function reportLifespan() { return runRecorded_("reportLifespan", reportLifespanRecorded_, this, arguments); }
+function reportLifespanRecorded_() {
   return lifespanReport_(new Date());
 }
 

@@ -393,7 +393,8 @@ function _lhDiagScriptTable_(html, all) {
 //      _verifyLeaderHubToken_ (07) makes.
 //   4. If lh_cas_ccps_api_url is set, sends CAS one read-only
 //      getPacingGuide with it and reports the answer (counts only).
-function checkCasServerSignIn() {
+function checkCasServerSignIn() { return runRecorded_("checkCasServerSignIn", checkCasServerSignInRecorded_, this, arguments); }
+function checkCasServerSignInRecorded_() {
   _lhRequireOwner_();
   const out = { token: false, claims: null, verified: null, cas: null };
   const say = function (line) { console.log('[CasSignIn] ' + line); };

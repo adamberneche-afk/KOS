@@ -52,7 +52,8 @@ const VMR_SUPERSEDED = 'SUPERSEDED';
 // DUPLICATE SESSIONS
 // ================================================================
 
-function previewDuplicateSessions() {
+function previewDuplicateSessions() { return runRecorded_("previewDuplicateSessions", previewDuplicateSessionsRecorded_, this, arguments); }
+function previewDuplicateSessionsRecorded_() {
   return findDuplicateSessions({ apply: false });
 }
 
@@ -196,7 +197,8 @@ function findDuplicateSessions(opts) {
 // REDERIVED ROWS
 // ================================================================
 
-function previewVectorMatrixRederive() {
+function previewVectorMatrixRederive() { return runRecorded_("previewVectorMatrixRederive", previewVectorMatrixRederiveRecorded_, this, arguments); }
+function previewVectorMatrixRederiveRecorded_() {
   return rederiveVectorMatrix({ apply: false });
 }
 
@@ -337,7 +339,8 @@ function rederiveVectorMatrix(opts) {
 // UNREBUILDABLE ROWS
 // ================================================================
 
-function previewUnrebuildableReset() {
+function previewUnrebuildableReset() { return runRecorded_("previewUnrebuildableReset", previewUnrebuildableResetRecorded_, this, arguments); }
+function previewUnrebuildableResetRecorded_() {
   return resetUnrebuildableRows({ apply: false });
 }
 

@@ -1,6 +1,18 @@
 {
-  "_comment": "Which projects record their runs (00r_RunRecord.js) and the functions there that don't. gas-lint's run-record check and tools/run-record/wrap.js both read it. A recorded project's every public check*/report*/preview* function hands its body to runRecorded_().",
-  "projects": ["cas-ccps:central-ledger"],
+  "_comment": "Which projects record their runs, each with the file that holds its recorder (shared/run-record, synced by tools/flow-harness-sync/sync-run-record.js), and the functions that don't record. gas-lint's run-record check and tools/run-record/wrap.js both read it. A recorded project's every public check*/report*/preview* function hands its body to runRecorded_().",
+  "projects": {
+    "cas-ccps:central-ledger": "cas-ccps/scripts/00r_RunRecord.js",
+    "cas-ccps:teacher-dashboard": "cas-ccps/scripts/00r_RunRecord.js",
+    "cas-ccps:unified-manual": "cas-ccps/scripts/00r_RunRecord.js",
+    "kos-personal": "kos-personal/39_RunRecord.gs",
+    "leader-hub:app": "leader-hub/RunRecord.gs"
+  },
+  "not_recorded": {
+    "cas-ccps:master-student-template": "Its one check, \"Where is my work?\", is a student's menu item in their own doc: a recording would be made in the student's Drive.",
+    "cas-ccps:student-dashboard": "No Drive permission, which finding the month's Doc needs; its one check is an editor tool (the operator, 12-21).",
+    "cas-ccps:family-sentinel": "No Drive permission, and its logs are about family mail (the operator, 12-21).",
+    "cas-ccps:rubric-response-sheet": "No check, report or preview but reportDeployVersion."
+  },
   "except": {
     "reportDeployVersion": "A 6-hourly trigger in every project: recording it would fill the Doc with the same line."
   }

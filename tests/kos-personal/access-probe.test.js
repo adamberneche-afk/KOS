@@ -10,7 +10,7 @@ const path = require('path');
 const { loadGasFiles } = require('../harness/gas-sandbox');
 
 const KP = path.join(__dirname, '..', '..', 'kos-personal');
-const FILES = ['1_Config_And_Deploy.gs', '5_Error_And_Utilities.gs', '28_GeminiBrief.gs', '34_AccessProbe.gs']
+const FILES = ['1_Config_And_Deploy.gs', '5_Error_And_Utilities.gs', '39_RunRecord.gs', '39b_RunRecordWordsData.gs', '28_GeminiBrief.gs', '34_AccessProbe.gs']
   .map((f) => path.join(KP, f));
 const EXPOSE = ['runAccessProbe', 'accessProbeRun_', 'accessProbeScore_', 'reportAccessProbe', 'installAccessProbe',
   'removeAccessProbe', 'AP_RESULTS_HEADERS', 'AP_RES', 'GB_WORDS_PROP', 'CFG'];

@@ -341,7 +341,8 @@ function _vcsSessionsWithoutRow_(ss, inMatrix, dropped) {
  * holding its session back silently. 19_StagingRequeue.gs requeues it:
  * STUDIO_TIMEOUT by default, any other status by passing opts.statuses.
  */
-function checkVectorClassifySessions() {
+function checkVectorClassifySessions() { return runRecorded_("checkVectorClassifySessions", checkVectorClassifySessionsRecorded_, this, arguments); }
+function checkVectorClassifySessionsRecorded_() {
   const ss = _getSystemAsset(CFG.INDEX_NAME, 'INDEX_ID', false);
   const partsSheet = _vcsPartsSheet_(ss);
   const staging = _getOrCreateSheet(ss, CFG.STAGING_SHEET);
@@ -390,7 +391,8 @@ function checkVectorClassifySessions() {
 // BACKFILL — sessions ingested before this file existed
 // ================================================================
 
-function previewVectorClassifyBackfill() {
+function previewVectorClassifyBackfill() { return runRecorded_("previewVectorClassifyBackfill", previewVectorClassifyBackfillRecorded_, this, arguments); }
+function previewVectorClassifyBackfillRecorded_() {
   return queueVectorClassifyBackfill({ apply: false });
 }
 

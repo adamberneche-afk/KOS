@@ -137,6 +137,17 @@ harvested STUDIO_RETURN row with a text date was never pruned.
   parser outside the block) and `tests/kos-personal/sheet-timestamp.test.js`
   (the text form, pruning).
 
+Fourth: the run record (2026-12-21). Every system that records what its
+checks, reports and previews logged holds the same recorder.
+
+- Canonical source: `shared/run-record/run-record.js`.
+- Generator: `sync-run-record.js` replaces the block between its BEGIN and
+  END lines in cas-ccps `00r_RunRecord.js`, kos-personal `39_RunRecord.gs`
+  and leader-hub `RunRecord.gs`. Each keeps its own name screen,
+  `runRecordNames_()`, outside the block: CAS the Ledger's roster, the other
+  two the capitalized words their own code uses (`tools/run-record/build-words.js`).
+- Tests: `tests/tools/run-record-sync.test.js` and `tests/cas-ccps/run-record.test.js`.
+
 ## Adding a new managed constant to an existing sync script
 
 Add the value to the canonical JSON, add a render call for it in the

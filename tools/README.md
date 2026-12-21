@@ -17,7 +17,7 @@ is to run the same command without it, then commit what changed.
 
 | Tool | What it is | Runs | The command (and its fix) |
 |---|---|---|---|
-| [`gas-lint/`](./gas-lint/) | static checks for the GAS systems | CI | `node tools/gas-lint/check.js`; `--stale-refs` lists comments naming files no longer in the repo; exceptions with why in `second-copy-allow.json`, `raw-sheet-date-allow.json`, `outbound-hosts-allow.json` (every outbound call's host and why it carries no student text), `size-budgets.json` (the size ratchet); its `run-record` check's fix is [`run-record/`](./run-record/wrap.js): `node tools/run-record/wrap.js` puts a recorded project's check, report and preview functions through the run record (`00r_RunRecord.js`; the projects and exceptions in `run-record.json`; `--check` lists, `--unwrap` undoes) |
+| [`gas-lint/`](./gas-lint/) | static checks for the GAS systems | CI | `node tools/gas-lint/check.js`; `--stale-refs` lists comments naming files no longer in the repo; exceptions with why in `second-copy-allow.json`, `raw-sheet-date-allow.json`, `outbound-hosts-allow.json` (every outbound call's host and why it carries no student text), `size-budgets.json` (the size ratchet); its `run-record` check's fix is [`run-record/`](./run-record/wrap.js): `node tools/run-record/wrap.js` puts a recorded project's check, report and preview functions through the run record (the projects, each with its recorder file, and the exceptions in `run-record.json`; `--check` lists, `--unwrap` undoes); `node tools/run-record/build-words.js` (`--check`) writes kos-personal's and LeaderHub's name screen, the capitalized words their code uses |
 | [`doc-currency/`](./doc-currency/) | checks the docs against the code | CI | `node tools/doc-currency/check.js` |
 | [`setup-guide/`](./setup-guide/) | the CAS setup guide's reference, from the code; [`runbook/`](./runbook/build.js) uses its trigger scanner for `meta/RUNBOOK.md`'s table, every project (its test runs `--check`) | CI (`--check`) | `node tools/setup-guide/build.js`, `node tools/runbook/build.js`; the RTP's harnesses from one core, [`rtp-harness/`](./rtp-harness/build.js) (its test runs `--check`): `node tools/rtp-harness/build.js`; the CAS lesson designer's kit from its core and CAS's own rules, [`lesson-designer/`](./lesson-designer/build.js) (its test runs `--check`): `node tools/lesson-designer/build.js` |
 | [`archive/`](./archive/) | the archive's catalog, indexes and search | CI (`build.js --check`) | `node tools/archive/build.js`; file a doc with `file.js`, find one with `search.js` |
@@ -29,7 +29,7 @@ is to run the same command without it, then commit what changed.
 | [`html-lint/`](./html-lint/check.js) | inline `<script>` syntax check | CI | `node tools/html-lint/check.js leader-hub/student-leader-hub.html` |
 | [`deploy-drift/`](./deploy-drift/) | is what's live actually what git expects? | its own workflow | `node tools/deploy-drift/check.js` |
 | [`watchdog/`](./watchdog/check.js) | scheduled-job watchdog | its own workflow | `node tools/watchdog/check.js` |
-| [`flow-harness-sync/`](./flow-harness-sync/) | cross-project sync of what must be identical | by hand; tests check it | `node tools/flow-harness-sync/sync-plausibility-phrases.js`, `sync-deploy-report.js`, `sync-sheet-timestamp.js` (`--check`) |
+| [`flow-harness-sync/`](./flow-harness-sync/) | cross-project sync of what must be identical | by hand; tests check it | `node tools/flow-harness-sync/sync-plausibility-phrases.js`, `sync-deploy-report.js`, `sync-sheet-timestamp.js`, `sync-run-record.js` (`--check`) |
 | [`leaderhub-build/`](./leaderhub-build/) | assembles `student-leader-hub.html` | by hand; tests check it | `node tools/leaderhub-build/build.js` (`--check`) |
 | [`cas-ccps/`](./cas-ccps/), [`kos-personal/`](./kos-personal/), [`leader-hub/`](./leader-hub/) | the lesson, rubric, prompt, cartridge and dashboard generators | by hand; tests check each output | the generator itself, e.g. `node tools/cas-ccps/build-lesson-assignments.js` (`--check`) |
 | [`notebook-codebase/`](./notebook-codebase/build.js) | the repo as Gemini notebook sources | by hand | `node tools/notebook-codebase/build.js` (`--out <dir>` writes or checks another folder) |
@@ -107,7 +107,7 @@ similar per system, not genuinely identical, stays separate. Second
 instance (2026-11-21, structure audit 3.8): `sync-deploy-report.js` copies
 `shared/deploy-report/deploy-version-report.js`, the deploy-version report
 and its permission check, into cas-ccps's 00, kos-personal's 17 and
-leader-hub's `DeployVersionReport.gs`. Third (Sprint 1.2): `sync-sheet-timestamp.js`, the Studio-aware timestamp parser, into cas-ccps's 00 and kos-personal's 31.
+leader-hub's `DeployVersionReport.gs`. Third (Sprint 1.2): `sync-sheet-timestamp.js`, the Studio-aware timestamp parser, into cas-ccps's 00 and kos-personal's 31. Fourth: `sync-run-record.js`, the run record, into cas-ccps's 00r, kos-personal's 39 and leader-hub's `RunRecord.gs`.
 
 ## [`tools/coverage-gaps/`](./coverage-gaps/) — scheduled functions with zero test coverage
 

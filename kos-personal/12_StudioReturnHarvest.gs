@@ -864,14 +864,11 @@ const SR_NON_ACCESS_PHRASES = [
 // cheap proxy for "distinguishing" without any real NLP.
 //
 // Code identifiers (camelCase, snake_case) come last. A session that pastes
-// code is full of them, and they are also the longest tokens it has, so
-// they used to fill all 40 places: on 2026-10-03 LOG-adfeae91_CH02 was
-// flagged SUSPECT_FABRICATION because its candidates were all function
-// names (integratePendingGovernance, backgroundCapacityCheck, ...) while
-// the Curator's summary, which the Auditor verified against verbatim
-// transcript quotes, used the session's prose words. A summary rarely
-// repeats a function name; a model that never read the document doesn't
-// share its prose words either, so prose words first keeps the gate.
+// code is full of them, and as the longest tokens they would fill all 40
+// places with function names, while a faithful summary uses the session's
+// prose words. A summary rarely repeats a function name; a model that never
+// read the document doesn't share its prose words either, so prose words
+// first keeps the gate.
 // Identifiers still fill any places the prose leaves, so a source that is
 // almost all code is still checked.
 function _srDistinguishingWords_(text) {
@@ -973,7 +970,8 @@ function _srCheckGroundedness_(fileId, outputText) {
 // ================================================================
 
 /** Read-only. Safe to run against a live deployment at any time. */
-function checkStudioReturns() {
+function checkStudioReturns() { return runRecorded_("checkStudioReturns", checkStudioReturnsRecorded_, this, arguments); }
+function checkStudioReturnsRecorded_() {
   const ss = _getSystemAsset(CFG.INDEX_NAME, 'INDEX_ID', false);
   const sheet = _getOrCreateSheet(ss, SR_SHEET);
   const report = { total: 0, unharvested: 0, harvested: 0, needsAttention: 0, failed: 0,
@@ -1165,7 +1163,8 @@ function removeStudioFlowFixtures() {
  * `checkStudioReturns()` describes the returns that arrived;
  * this one is about the ones that did not.
  */
-function checkStudioFlowLiveness() {
+function checkStudioFlowLiveness() { return runRecorded_("checkStudioFlowLiveness", checkStudioFlowLivenessRecorded_, this, arguments); }
+function checkStudioFlowLivenessRecorded_() {
   const ss = _getSystemAsset(CFG.INDEX_NAME, 'INDEX_ID', false);
   const staging = _getOrCreateSheet(ss, CFG.STAGING_SHEET);
   const returns = _getOrCreateSheet(ss, SR_SHEET);
@@ -1277,7 +1276,8 @@ const SR_KNOWN_TYPES = SR_CURATOR_TYPES.concat(['VECTOR_CLASSIFY']);
  * Read-only. Also logs the binding to copy, generated from the header
  * constants the harvest reads rather than transcribed.
  */
-function checkStudioFlowBinding() {
+function checkStudioFlowBinding() { return runRecorded_("checkStudioFlowBinding", checkStudioFlowBindingRecorded_, this, arguments); }
+function checkStudioFlowBindingRecorded_() {
   const ss = _getSystemAsset(CFG.INDEX_NAME, 'INDEX_ID', false);
   const returns = _getOrCreateSheet(ss, SR_SHEET);
   const staging = _getOrCreateSheet(ss, CFG.STAGING_SHEET);

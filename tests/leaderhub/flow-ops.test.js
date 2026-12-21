@@ -38,7 +38,7 @@ const LH = path.join(__dirname, '..', '..', 'leader-hub');
 const JOB_TYPES = ['EMAIL_COMPOSE', 'ARCHIVE_INSIGHTS', 'WBL_INSIGHTS',
                    'LP_ASSIST', 'FIN_ANALYSIS', 'BRAG_EMAIL'];
 const FILES = [
-  path.join(LH, 'Code.gs'), // _lhRequireOwner_(): the mutating functions are owner-only
+  path.join(LH, 'Code.gs'), path.join(LH, 'RunRecord.gs'), path.join(LH, 'RunRecordWordsData.gs'), // _lhRequireOwner_(): the mutating functions are owner-only
   path.join(LH, 'EmailBridge.gs'),
   path.join(LH, 'Data.gs'), // _lhOpenOwnSheet_
   path.join(LH, 'AiPrompts.gs'),

@@ -494,9 +494,7 @@ function _generateLogUUID(text) {
  * found at all) is itself bigger than CFG.MAX_CHUNK_SIZE, in which case
  * _splitOversizedBlock_ divides it further (by paragraph, then by raw
  * length as a last resort) so every returned chunk actually honors the
- * limit. FIXED: this guarantee used to be aspirational, not enforced —
- * an oversized block was previously returned whole as its own
- * over-limit chunk.
+ * limit.
  *
  * `maxSize` defaults to CFG.MAX_CHUNK_SIZE. 20_VectorClassifySessions.gs
  * passes a smaller one: the classifier's per-sentence JSON runs about
@@ -1887,7 +1885,8 @@ function archiveStagingPipeline() {
  *
  * @returns {{success: boolean, finished: number, failedKept: number, message?: string}}
  */
-function previewStagingArchive() {
+function previewStagingArchive() { return runRecorded_("previewStagingArchive", previewStagingArchiveRecorded_, this, arguments); }
+function previewStagingArchiveRecorded_() {
   try {
     const ss      = _getSystemAsset(CFG.INDEX_NAME, 'INDEX_ID', false);
     const staging = _getOrCreateSheet(ss, CFG.STAGING_SHEET);

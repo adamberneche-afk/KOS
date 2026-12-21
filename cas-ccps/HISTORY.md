@@ -4895,3 +4895,17 @@ every six hours). kos-personal, LeaderHub and the other CAS projects come
 next, with the recorder moved to `shared/`. (The operator, 12-21: every
 check, report and preview; NotebookLM and Claude Code both read it; one
 Doc a month.)
+### 2026-12-21 — The run record reaches the other systems
+
+The recorder moved to `shared/run-record/run-record.js`, copied into 00r,
+kos-personal and LeaderHub by `tools/flow-harness-sync/sync-run-record.js`;
+00r keeps the Ledger roster screen as its own `runRecordNames_()`. It now also
+keeps what `console.*` prints, tapping it and `Logger.log` while the outermost
+run lasts (where `Logger.log` can't be tapped, `getLog()` still is read).
+The Unified Manual's `previewMisplacedTriggers` is recorded too. Not
+recorded, each with why in `tools/run-record/run-record.json`: the Master
+Student Template (its check is a student's menu item), the Student Dashboard
+and the Family Sentinel (no Drive permission; the Sentinel's logs are about
+family mail), and the Rubric Response Sheet (nothing to record). gas-lint's
+run-record check fails on a project that is neither. (The operator, 12-21:
+"Skip all three".)

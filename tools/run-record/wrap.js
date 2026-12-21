@@ -29,7 +29,7 @@ function wrapperLine(name, args) {
 /** The files of the recorded projects, once each. */
 function recordedFiles(config = CONFIG) {
   const files = new Set();
-  for (const p of config.projects) (PROJECT_MAP[p].files || []).forEach((f) => { if (/\.(js|gs)$/.test(f)) files.add(f); });
+  for (const p of Object.keys(config.projects)) (PROJECT_MAP[p].files || []).forEach((f) => { if (/\.(js|gs)$/.test(f)) files.add(f); });
   return [...files].sort();
 }
 

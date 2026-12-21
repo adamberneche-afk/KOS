@@ -1,11 +1,12 @@
 'use strict';
-// Tests for 00r_RunRecord.js (the run record: what each check, report and
-// preview logged, kept in the month's "KOS run results" Doc) and for
+// Tests for the run record (shared/run-record/run-record.js, as CAS's
+// 00r_RunRecord.js carries it with its roster screen: what each check, report
+// and preview logged, kept in the month's "KOS run results" Doc) and for
 // tools/run-record/wrap.js, which puts a function through it.
 //
-// The recorder reads the execution's log through Logger.getLog(), which the
-// shared sandbox's Logger doesn't have (so every other test runs unrecorded).
-// Here Logger, DriveApp, DocumentApp and the roster sheet are small fakes.
+// Recording needs Logger.getLog(), which the shared sandbox's Logger doesn't
+// have (so every other test runs unrecorded). Here Logger, console, DriveApp,
+// DocumentApp and the roster sheet are small fakes.
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -59,7 +60,9 @@ function makeFakes(roster) {
     getRange: (r, c, n) => ({ getValues: () => roster.slice(0, n).map((name) => [name]) }),
   };
   const SpreadsheetApp = { openById: () => ({ getSheetByName: () => sheet }) };
-  return { log, docs, folders, globals: { Logger, DocumentApp, DriveApp, SpreadsheetApp } };
+  const printed = [];
+  const console = { log: (m) => printed.push(m), info: (m) => printed.push(m), warn: (m) => printed.push(m), error: (m) => printed.push(m) };
+  return { log, docs, folders, printed, globals: { Logger, DocumentApp, DriveApp, SpreadsheetApp, console } };
 }
 
 function loadWith(f) {
@@ -96,7 +99,7 @@ test('the screen leaves out a line naming a student or carrying an ID, and count
     'student 1234567 skipped',
     'doc 1aB2cD3eF4gH5iJ6kL7mN8oP9qR0sT is gone',
     'dates 2026-12-21 and 12/21/2026 are fine',
-  ], names);
+  ], { roster: names });
   assert.deepEqual(r.kept, ['checked 42 rows; 3 problems', 'dates 2026-12-21 and 12/21/2026 are fine']);
   assert.equal(r.left, 5);
 });
@@ -117,7 +120,44 @@ test('a recorded run writes one entry: the heading, what it logged, and what was
   const [e] = entries(docs);
   assert.match(e.heading, /^\d{4}-\d{2}-\d{2} \d{2}:\d{2} · previewThing\(\) · \d+ s$/);
   assert.equal(e.text, '[X] previewThing: 5 rows would change', 'the log prefix is stripped');
-  assert.equal(e.note, '1 line left out: student data (the editor\'s log has them).');
+  assert.equal(e.note, '1 line left out: they may name a person or carry an ID (the editor\'s log has them).');
+});
+
+test('without a roster, a capitalized word the code never uses is taken for a name', () => {
+  const { rr } = load();
+  const known = new Set(['Turnstile', 'Row', 'Studio', 'PENDING', 'FLOW']);
+  const r = rr.runRecordScreen_([
+    '[Turnstile] Row 4 released to Studio',
+    '[Turnstile] Row 5 PENDING FLOW',
+    '[Turnstile] Row 6: Jordan asked about grades',
+    'all lower case words pass',
+  ], { known });
+  assert.deepEqual(r.kept, ['[Turnstile] Row 4 released to Studio', '[Turnstile] Row 5 PENDING FLOW', 'all lower case words pass']);
+  assert.equal(r.left, 1);
+  assert.throws(() => rr.runRecordScreen_(['x'], {}), /no name screen/);
+});
+
+test('what console prints is recorded with what Logger logs, and console is put back', () => {
+  const f = makeFakes([]);
+  const { rr, L } = loadWith(f);
+  const con = f.globals.console;
+  const before = con.log;
+  rr.runRecorded_('checkMixed', function () {
+    L.log('from Logger');
+    con.log('[Studio] 3 rows', { n: 3 });
+    con.warn('a warning');
+  }, null, []);
+  assert.equal(con.log, before, 'console.log restored');
+  assert.deepEqual(f.printed.slice(0, 2), ['[Studio] 3 rows', 'a warning'], 'console still prints');
+  assert.equal(entries(f.docs)[0].text, 'from Logger\n[Studio] 3 rows {"n":3}\na warning');
+});
+
+test('where Logger.log can\'t be tapped, its lines are read back from Logger.getLog()', () => {
+  const f = makeFakes([]);
+  Object.freeze(f.globals.Logger);
+  const { rr, L } = loadWith(f);
+  rr.runRecorded_('checkFrozen', function () { L.log('read back'); f.globals.console.log('printed'); }, null, []);
+  assert.equal(entries(f.docs)[0].text, 'read back\nprinted', 'the editor log\'s prefix is stripped');
 });
 
 test('only the outermost recorded run writes', () => {

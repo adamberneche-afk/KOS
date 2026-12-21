@@ -27,7 +27,7 @@ shares each project's global scope.
 | `00i_CasTheme.js` | teacher-dashboard, student-dashboard |  | The CAS brand (approved 2026-12-05: the logo, the fonts and the colors), layered over both dashboards. |
 | `00j_CasEmblemData.js` | central-ledger, teacher-dashboard | `build-emblem-png.js` | The CAS emblem as a PNG, for the agenda deck (Slides takes no SVG). |
 | `00k_FlowPause.js` | central-ledger, teacher-dashboard, student-dashboard |  | The pause switch per flow: whether a flow is paused, the paused flows in words, and the line a student sees while feedback is paused. |
-| `00r_RunRecord.js` | central-ledger, teacher-dashboard |  | Keeps what each check, report and preview logged in the month's "KOS run results" Google Doc, so a run's numbers are kept without being copied out of the editor's log. |
+| `00r_RunRecord.js` | central-ledger, unified-manual, teacher-dashboard |  | Keeps what each check, report and preview logged in the month's "KOS run results" Google Doc, so a run's numbers are kept without being copied out of the editor's log. |
 | `01_StudentDoc_ContainerScript.js` | master-student-template |  | The student doc's own menu, kept for the teacher; students submit from the Student Dashboard (13). |
 | `02_Form1_IntakeAndWorkspaceGenerator.js` | central-ledger |  | Intake: makes each student's work file from the master template, stamps its IDs, shares it and adds its Ledger row. |
 | `03_QueueBridge.js` | central-ledger |  | Moves PENDING ReviewQueue rows into the staging pipeline, and closes out finished evaluations on the queue and the Ledger. |

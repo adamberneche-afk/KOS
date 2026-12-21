@@ -179,7 +179,8 @@ function fidelityLine_(now) {
 }
 
 /** Editor entry point: marks arrived transcripts and logs the primer line. */
-function checkFidelitySamples() {
+function checkFidelitySamples() { return runRecorded_("checkFidelitySamples", checkFidelitySamplesRecorded_, this, arguments); }
+function checkFidelitySamplesRecorded_() {
   const line = fidelityLine_(new Date());
   console.log('[Fidelity] ' + line);
   return line;

@@ -614,7 +614,8 @@ function syncAiPromptsToSheet() {
 // type without adding its prompt here is reported rather than discovered when
 // that Flow produces nothing.
 // ---------------------------------------------------------------------------
-function checkAiPrompts() {
+function checkAiPrompts() { return runRecorded_("checkAiPrompts", checkAiPromptsRecorded_, this, arguments); }
+function checkAiPromptsRecorded_() {
   // Public, so reachable through google.script.run from any page this web
   // app serves; it reads the deployment's own setup, so it is owner-only.
   _lhRequireOwner_();

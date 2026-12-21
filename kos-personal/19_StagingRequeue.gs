@@ -77,7 +77,8 @@ function _rqIsTestUid_(uid) {
 }
 
 /** Dry run of the next batch. Changes nothing. */
-function previewStagingRequeue() {
+function previewStagingRequeue() { return runRecorded_("previewStagingRequeue", previewStagingRequeueRecorded_, this, arguments); }
+function previewStagingRequeueRecorded_() {
   return requeueStagingRows({ apply: false });
 }
 
@@ -283,7 +284,8 @@ function getFailedQueueRows() {
 }
 
 /** Dry run of a retry for one failed row. Changes nothing. */
-function previewRetryFailedRow(uid) {
+function previewRetryFailedRow(uid) { return runRecorded_("previewRetryFailedRow", previewRetryFailedRowRecorded_, this, arguments); }
+function previewRetryFailedRowRecorded_(uid) {
   return _rqRetryOne_(uid, false);
 }
 
