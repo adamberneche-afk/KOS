@@ -12,6 +12,10 @@
  *           unchanged from the files the Claude Project carries
  *   generic kos-personal/rtp/generic/: one system prompt for any chat LLM
  *           and one context file joining the same knowledge files (PR 5)
+ *   notebook kos-personal/rtp/notebook/: the instructions as a notebook
+ *           source and the short chat settings that point to it;
+ *           notebookSources() is the notebook's sources, which
+ *           tools/notebook-publish writes into Google Docs after a push
  *
  *   {{> FILE.md}}   another core file, verbatim, in its place
  *   {{SLOT}}        the adapter's slots.json value for SLOT
@@ -45,6 +49,12 @@ const KNOWLEDGE = [
   ['FLOWS_BRIEFING.md', path.join(KP, 'claude-project', 'FLOWS_BRIEFING.md')],
 ];
 const GENERIC = path.join(KP, 'rtp', 'generic');
+const NOTEBOOK = path.join(KP, 'rtp', 'notebook');
+// The notebook retrieves passages, not whole docs, so it takes the persona
+// docs' notebook editions (each heading names its persona); the rest is the
+// same knowledge every harness carries.
+const NOTEBOOK_KNOWLEDGE = KNOWLEDGE.map(([name, from]) => (name.startsWith('PERSONA_')
+  ? [name, path.join(ROUTER, 'notebook-sources', name)] : [name, from]));
 
 // Each target: the files it writes from the core (header + entry) and the
 // files it copies unchanged.
@@ -67,6 +77,10 @@ const TARGETS = {
     files: [{ out: path.join(GENERIC, 'RTP_SYSTEM_PROMPT.md'), header: 'SYSTEM_HEADER.md', entry: 'RTP.md' }],
     copies: [],
     joins: [{ out: path.join(GENERIC, 'RTP_CONTEXT.md'), header: 'CONTEXT_HEADER.md', parts: KNOWLEDGE }],
+  },
+  notebook: {
+    files: [{ out: path.join(NOTEBOOK, 'RTP_INSTRUCTIONS.md'), header: 'HEADER.md', entry: 'RTP.md' }],
+    copies: [{ out: path.join(NOTEBOOK, 'CHAT_SETTINGS.md'), from: path.join(KP, 'rtp', 'adapters', 'notebook', 'CHAT_SETTINGS.md') }],
   },
 };
 
@@ -110,6 +124,21 @@ function render(target) {
   return outs.concat(t.copies.map((c) => ({ out: c.out, text: read(c.from) })), joins);
 }
 
+/**
+ * The RTP notebook's sources, { name: text }: its instructions, then each
+ * knowledge file under a header naming it, so a passage read back says
+ * where it came from (and publish.js finds its "Notebook source:" line).
+ */
+function notebookSources() {
+  const out = { RTP_INSTRUCTIONS: render('notebook').find((o) => o.out.endsWith('RTP_INSTRUCTIONS.md')).text };
+  for (const [file, from] of NOTEBOOK_KNOWLEDGE) {
+    const name = file.replace(/\.md$/, '');
+    out[name] = `# ${name}\n\nNotebook source: ${name}. From the KOS repo, \`${from.split(path.sep).join('/')}\`, ` +
+      `rewritten into this Doc after every full push.\n\n---\n\n` + fs.readFileSync(path.join(ROOT, from), 'utf8');
+  }
+  return out;
+}
+
 function main(argv) {
   const check = argv.includes('--check');
   let stale = 0;
@@ -134,4 +163,4 @@ function main(argv) {
 
 if (require.main === module) process.exit(main(process.argv.slice(2)));
 
-module.exports = { render, expandCore, TARGETS };
+module.exports = { render, expandCore, notebookSources, TARGETS };

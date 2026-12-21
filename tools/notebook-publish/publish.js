@@ -8,7 +8,7 @@
 //   node tools/notebook-publish/publish.js --registry <dir> [--repo-root <dir>]
 //
 // Which notebooks: <registry>/notebooks.txt, one key a line (guides, context,
-// code, course-<code> for each course; # comments). No file, nothing written. The sign-in is clasp's own
+// code, rtp, course-<code> for each course; # comments). No file, nothing written. The sign-in is clasp's own
 // (~/.clasprc.json, or clasp_config_auth): its drive.file scope lets it make
 // Docs and rewrite the ones it made, and nothing else in Drive. The Docs hold
 // the repo's code and documents, which hold no student data.
@@ -48,6 +48,8 @@ const NOTEBOOKS = {
   },
   context: { title: 'KOS context', mime: 'text/markdown', sources: (root) => built(root, 'notebook-context') },
   code: { title: 'KOS codebase', mime: 'text/plain', sources: (root) => built(root, 'notebook-codebase') },
+  // The RTP (the thinking partner): its instructions and knowledge, from tools/rtp-harness.
+  rtp: { title: 'KOS RTP', mime: 'text/markdown', sources: (root) => require(path.resolve(root, 'tools', 'rtp-harness', 'build.js')).notebookSources() },
 };
 
 // One notebook per course in cas-ccps/curriculum/lessons/<code>/: the
