@@ -28,5 +28,10 @@ the six Docs Apps Script already rewrites: `KOS_GEMINI_BRIEF`,
    exchange, then `log this`. Paste the chat into `03.5_INBOUND_SESSIONS`
    as usual; the log carries `Harness: NotebookLM`.
 
+**In a teacher's install** `run.js --init` names `rtp` in `notebooks.txt`,
+so the 13 Docs are written from the first full push. The six live Docs are
+kos-personal's, which an install doesn't have: until it does, the RTP
+reports them `[UNCONFIRMED]`.
+
 It has no tools: no mail, calendar or writes. It shows a row for the
 operator to paste, and mail reaches it only when pasted.
