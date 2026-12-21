@@ -26,3 +26,5 @@
 !DeployVersionReport.gs
 !DeployVersionMarker.gs
 !Diagnostics.gs
+!RunRecord.gs
+!RunRecordWordsData.gs

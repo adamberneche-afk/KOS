@@ -187,7 +187,8 @@ function accessProbeScore_(reply, keyRow) {
  * mail counting a CORRECT body word (the subject alone is the search) and
  * brief all three words.
  */
-function reportAccessProbe() {
+function reportAccessProbe() { return runRecorded_("reportAccessProbe", reportAccessProbeRecorded_, this, arguments); }
+function reportAccessProbeRecorded_() {
   const rows = _apRows_(_apSheet_(AP_RESULTS_TAB, AP_RESULTS_HEADERS), AP_RESULTS_HEADERS.length)
     .filter((r) => String(r[AP_RES.SCORED]).trim() && r[AP_RES.SCORE] !== 'NO_KEY');
   const out = {};

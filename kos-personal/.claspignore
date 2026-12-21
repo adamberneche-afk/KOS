@@ -53,4 +53,6 @@
 !37_SessionHarness.gs
 !38_OperatorQueue.gs
 !38b_OperatorQueueData.gs
+!39_RunRecord.gs
+!39b_RunRecordWordsData.gs
 !32b_DataQualityBanner.html

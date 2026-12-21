@@ -339,7 +339,8 @@ function getSmpReviewStatus() {
  * matches no input row means its chip is on the wrong column; an
  * Output_JSON that isn't a verdict means the output chip is.
  */
-function checkSmpReviewBinding() {
+function checkSmpReviewBinding() { return runRecorded_("checkSmpReviewBinding", checkSmpReviewBindingRecorded_, this, arguments); }
+function checkSmpReviewBindingRecorded_() {
   const ss = _getSystemAsset(CFG.INDEX_NAME, 'INDEX_ID', false);
   const report = { ok: true, rows: 0, unmatchedReviewId: 0, notVerdict: 0, notes: [] };
   const ret = ss.getSheetByName(SMR_RETURN_TAB);
@@ -367,7 +368,8 @@ function checkSmpReviewBinding() {
 }
 
 /** Read-only. Has the flow ever answered, and is a cog waiting longer than SMR_WAIT_MINS? */
-function checkSmpReviewLiveness() {
+function checkSmpReviewLiveness() { return runRecorded_("checkSmpReviewLiveness", checkSmpReviewLivenessRecorded_, this, arguments); }
+function checkSmpReviewLivenessRecorded_() {
   const ss = _getSystemAsset(CFG.INDEX_NAME, 'INDEX_ID', false);
   const report = { inputs: 0, answered: 0, waiting: 0, lastReturn: '', everAnswered: false };
   const answered = {};

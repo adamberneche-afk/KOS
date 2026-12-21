@@ -125,7 +125,10 @@ this file keeps only what a maintainer needs to know about its fix.
 
 The Apps Script project (now `EmailBridge.gs` + `Code.gs` + `Config.gs` +
 `Data.gs` + `SCR.gs` + `AiPrompts.gs` + `FlowOps.gs` + `DeployVersionReport.gs`
-+ `DeployVersionMarker.gs` + `Diagnostics.gs` — see "Server-deployed
++ `DeployVersionMarker.gs` + `Diagnostics.gs` + `RunRecord.gs` (what each
+check logged, in the month's "KOS run results" Doc; shared/run-record) +
+`RunRecordWordsData.gs` (generated: the code's capitalized words, the
+record's name screen) — see "Server-deployed
 web app" below; this is the one place this list is spelled out in prose, and
 `tools/gas-lint/project-map.json` is what the tooling actually reads) is laid out
 exactly the way [clasp](https://github.com/google/clasp) wants — a flat

@@ -49,7 +49,8 @@ function _onboardingAnnounced_(props, dateStr) {
  * re-run: a second call reports the existing close date and writes
  * nothing. Re-arming the engine (either onboarding path) clears it.
  */
-function previewOnboardingCloseOut() {
+function previewOnboardingCloseOut() { return runRecorded_("previewOnboardingCloseOut", previewOnboardingCloseOutRecorded_, this, arguments); }
+function previewOnboardingCloseOutRecorded_() {
   return _onboardingCloseOut_(false);
 }
 

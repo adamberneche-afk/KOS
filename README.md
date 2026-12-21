@@ -153,7 +153,10 @@ student-data scans still read them.
 
 Static checks (`gas-lint`, `doc-currency`, `release-check`, the student-data
 scan), the clasp bridge and installer (`clasp-sync`, `installer`), the
-generators, the notebooks and the operator's queue and state page.
+generators, the notebooks and the operator's queue and state page. Code
+every system must hold identically lives once in `shared/` (the deploy
+report, the sheet timestamp parser, the run record) and is copied in by
+`tools/flow-harness-sync/`.
 [`tools/README.md`](./tools/README.md)'s table lists every folder, with what
 runs it and its command.
 

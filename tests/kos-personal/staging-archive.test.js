@@ -22,6 +22,7 @@ const KP = path.join(__dirname, '..', '..', 'kos-personal');
 const FILES = [
   path.join(KP, '1_Config_And_Deploy.gs'),
   path.join(KP, '5_Error_And_Utilities.gs'),
+  path.join(KP, '39_RunRecord.gs'), path.join(KP, '39b_RunRecordWordsData.gs'),
 ];
 const EXPOSE = ['archiveFinishedStagingRows', 'archiveStagingPipeline', 'previewStagingArchive', 'setupAllTriggers',
   'KOS_TRIGGER_HANDLERS', 'CFG'];

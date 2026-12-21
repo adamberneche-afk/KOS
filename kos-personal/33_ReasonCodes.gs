@@ -64,7 +64,8 @@ function registrarBounceWeek_(ledger) {
 }
 
 // The editor's entry point: the week's bounces by code, with what each means.
-function reportBounceReasons() {
+function reportBounceReasons() { return runRecorded_("reportBounceReasons", reportBounceReasonsRecorded_, this, arguments); }
+function reportBounceReasonsRecorded_() {
   const ss = _getSystemAsset(CFG.INDEX_NAME, 'INDEX_ID', false);
   const tally = registrarBounceWeek_(_getOrCreateSheet(ss, CFG.REGISTRAR_LEDGER_SHEET));
   const codes = Object.keys(tally).sort(function (a, b) { return tally[b] - tally[a]; });

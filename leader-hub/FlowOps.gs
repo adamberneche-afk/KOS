@@ -187,7 +187,8 @@ const AI_FIXTURE_PAYLOADS = {
  * Compares the AI_Queue and AI_Prompts header rows against the constants the
  * code indexes by position. Read-only — it never writes.
  */
-function checkAiQueueSchema() {
+function checkAiQueueSchema() { return runRecorded_("checkAiQueueSchema", checkAiQueueSchemaRecorded_, this, arguments); }
+function checkAiQueueSchemaRecorded_() {
   // Public, so reachable through google.script.run from any page this web
   // app serves; it reads the deployment's own setup, so it is owner-only.
   _lhRequireOwner_();
@@ -420,7 +421,8 @@ function installAiFlowFixtures() {
  * Reads back every fixture's current Status. This is the actual test: PENDING
  * means no Flow has touched that type yet, anything else means one has.
  */
-function checkAiFlowFixtures() {
+function checkAiFlowFixtures() { return runRecorded_("checkAiFlowFixtures", checkAiFlowFixturesRecorded_, this, arguments); }
+function checkAiFlowFixturesRecorded_() {
   // Public, so reachable through google.script.run from any page this web
   // app serves; it reads the deployment's own setup, so it is owner-only.
   _lhRequireOwner_();
@@ -506,7 +508,8 @@ const AI_TERMINAL_STATUSES = ['COMPLETE', 'ERROR'];
  * Read-only. Also logs the binding to copy, generated from AI_QUEUE_HEADERS
  * rather than transcribed, so it cannot drift from what the code reads.
  */
-function checkAiFlowBinding() {
+function checkAiFlowBinding() { return runRecorded_("checkAiFlowBinding", checkAiFlowBindingRecorded_, this, arguments); }
+function checkAiFlowBindingRecorded_() {
   // Public, so reachable through google.script.run from any page this web
   // app serves; it reads the deployment's own setup, so it is owner-only.
   _lhRequireOwner_();

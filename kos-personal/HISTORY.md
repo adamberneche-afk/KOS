@@ -717,3 +717,17 @@ From `archive/2026-27-Q1/meta/KOS_INGESTION_HARDENING_PLAN.md` (#336, live 2026-
   PENDING_FLOW row's age. `getQueueMetrics()` returns to the web app and
   logs nothing. Its first run (10-29): queue empty, 23 rows in no count,
   most likely DUPLICATE rows, which it doesn't count yet (BACKLOG).
+
+## The run record, 2026-12-21
+
+What each of kos-personal's 31 checks, reports and previews prints now also
+goes to the month's "KOS run results" Doc in My Drive, the one CAS writes
+to, for NotebookLM and Claude Code (`39_RunRecord.gs`; the recorder is
+`shared/run-record`, copied in by `tools/flow-harness-sync/sync-run-record.js`).
+Each public function is a one-line wrapper around its unchanged body
+(`tools/run-record/wrap.js`). kos-personal logs through `console`, so the
+recorder copies what `console.*` and `Logger.log` print while the run lasts.
+With no roster to screen against, a line with a capitalized word the code
+never uses (`39b_RunRecordWordsData.gs`, generated) is taken to name a person
+and left out, counted; so is one with an email, a file ID or an ID number.
+(The operator, 12-21: "Regex + capitalized-name guard".)

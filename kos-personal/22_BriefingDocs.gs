@@ -331,7 +331,8 @@ function resolveDecision(decisionId, note, status) {
 // DECISION_REGISTER — ONE-TIME BACKFILL FROM CURRENT_STATE
 // ================================================================
 
-function previewDecisionRegisterBackfill() {
+function previewDecisionRegisterBackfill() { return runRecorded_("previewDecisionRegisterBackfill", previewDecisionRegisterBackfillRecorded_, this, arguments); }
+function previewDecisionRegisterBackfillRecorded_() {
   return backfillDecisionRegister({ apply: false });
 }
 

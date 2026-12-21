@@ -99,7 +99,8 @@ function moralDebtLine_(props, now) {
 }
 
 /** Run from the editor: logs the current value. Changes nothing. */
-function previewMoralDebt() {
+function previewMoralDebt() { return runRecorded_("previewMoralDebt", previewMoralDebtRecorded_, this, arguments); }
+function previewMoralDebtRecorded_() {
   const line = moralDebtLine_(PropertiesService.getScriptProperties(), new Date());
   console.log('[MoralDebt] ' + line);
   return line;
@@ -151,7 +152,8 @@ function relationalStreakLine_(props) {
 }
 
 /** Run from the editor: logs the current streak. Changes nothing. */
-function previewRelationalStreak() {
+function previewRelationalStreak() { return runRecorded_("previewRelationalStreak", previewRelationalStreakRecorded_, this, arguments); }
+function previewRelationalStreakRecorded_() {
   const line = relationalStreakLine_(PropertiesService.getScriptProperties());
   console.log('[Relational] ' + line);
   return line;

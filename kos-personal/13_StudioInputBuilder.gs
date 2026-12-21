@@ -257,7 +257,8 @@ function _ciBuiltForRelease_(prior, releasedAt) {
  *
  * Read-only. Safe to run against a live deployment at any time.
  */
-function checkStudioInputBuilder() {
+function checkStudioInputBuilder() { return runRecorded_("checkStudioInputBuilder", checkStudioInputBuilderRecorded_, this, arguments); }
+function checkStudioInputBuilderRecorded_() {
   const ss = _getSystemAsset(CFG.INDEX_NAME, 'INDEX_ID', false);
   const staging = _getOrCreateSheet(ss, CFG.STAGING_SHEET);
   const curatorSheet  = _getOrCreateSheet(ss, CI_CURATOR_TAB);

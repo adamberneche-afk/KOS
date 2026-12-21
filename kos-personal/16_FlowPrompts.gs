@@ -1100,7 +1100,8 @@ function syncFlowPrompts() {
  * Read-only. Reports whether FlowPrompts exists and matches what the code
  * would generate right now — same shape as checkStudioFlowBuildSpec().
  */
-function checkFlowPrompts() {
+function checkFlowPrompts() { return runRecorded_("checkFlowPrompts", checkFlowPromptsRecorded_, this, arguments); }
+function checkFlowPromptsRecorded_() {
   const ss = _getSystemAsset(CFG.INDEX_NAME, 'INDEX_ID', false);
   const sheet = ss.getSheetByName(FP_TAB);
   if (!sheet) {

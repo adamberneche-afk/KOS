@@ -2054,14 +2054,14 @@ function checkOutboundHosts() {
 // -----------------------------------------------------------------------
 // run-record — every check/report/preview is recorded (an error).
 //
-// In a project tools/run-record/run-record.json lists, each top-level
+// In a project tools/run-record/run-record.json records, each top-level
 // public check*, report* or preview* function is the one-line wrapper
 // tools/run-record/wrap.js writes, so its log lands in the month's run
-// results Doc (00r_RunRecord.js). `except` names the ones left out, with why.
+// results Doc (shared/run-record). `except` names the functions left out, and
+// `not_recorded` every project left out, each with why.
 // The fix for a finding is `node tools/run-record/wrap.js`.
 // -----------------------------------------------------------------------
 const RUN_RECORD_PATH = 'tools/run-record/run-record.json';
-const RUN_RECORD_FILE = 'cas-ccps/scripts/00r_RunRecord.js';
 
 // files: [{ path, src }]. Returns { unrecorded: [{ file, line, name }], staleExcept: [name] }.
 function evaluateRunRecord(files, except) {
@@ -2093,13 +2093,23 @@ function checkRunRecord() {
     if (!String(why || '').trim()) err('run-record', `${RUN_RECORD_PATH}: "${name}" is excepted with no reason.`, RUN_RECORD_PATH);
   }
   const paths = new Set();
-  for (const p of config.projects || []) {
+  const notRecorded = config.not_recorded || {};
+  for (const [p, recorder] of Object.entries(config.projects || {})) {
     const def = PROJECT_MAP[p];
     if (!def) { err('run-record', `${RUN_RECORD_PATH} lists project "${p}", which project-map.json doesn't have.`, RUN_RECORD_PATH); continue; }
-    if ((def.files || []).indexOf(RUN_RECORD_FILE) === -1) {
-      err('run-record', `Project "${p}" is recorded but doesn't include ${RUN_RECORD_FILE}: add it to its files in project-map.json.`, RUN_RECORD_PATH);
+    if ((def.files || []).indexOf(recorder) === -1) {
+      err('run-record', `Project "${p}" is recorded but doesn't include ${recorder}: add it to its files in project-map.json.`, RUN_RECORD_PATH);
     }
     (def.files || []).filter((f) => /\.(js|gs)$/.test(f) && exists(f)).forEach((f) => paths.add(f));
+  }
+  for (const p of Object.keys(PROJECT_MAP)) {
+    if (p.startsWith('_') || config.projects[p]) continue;
+    if (!String(notRecorded[p] || '').trim()) {
+      err('run-record', `Project "${p}" neither records its runs nor is named, with why, under "not_recorded" in ${RUN_RECORD_PATH}.`, RUN_RECORD_PATH);
+    }
+  }
+  for (const p of Object.keys(notRecorded)) {
+    if (!PROJECT_MAP[p] || config.projects[p]) err('run-record', `${RUN_RECORD_PATH}: "${p}" under "not_recorded" is ${PROJECT_MAP[p] ? 'recorded' : 'no project'}: remove it.`, RUN_RECORD_PATH);
   }
   const files = [...paths].sort().map((f) => ({ path: f, src: readFile(f) }));
   const { unrecorded, staleExcept } = evaluateRunRecord(files, except);

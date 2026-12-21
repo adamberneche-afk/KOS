@@ -31,7 +31,7 @@ const SCRIPTS = path.join(__dirname, '..', '..', 'cas-ccps', 'scripts');
 
 function loadCentralLedger() {
   return loadGasFiles([
-    path.join(SCRIPTS, '00_SharedConfig.js'), path.join(SCRIPTS, '00c_CentralLedgerShared.js'), path.join(SCRIPTS, '00d_TeacherDashboardShared.js'), path.join(SCRIPTS, '00e_StudentDashboardShared.js'), path.join(SCRIPTS, '80_WarmUpPoints.js'),
+    path.join(SCRIPTS, '00_SharedConfig.js'), path.join(SCRIPTS, '00r_RunRecord.js'), path.join(SCRIPTS, '00c_CentralLedgerShared.js'), path.join(SCRIPTS, '00d_TeacherDashboardShared.js'), path.join(SCRIPTS, '00e_StudentDashboardShared.js'), path.join(SCRIPTS, '80_WarmUpPoints.js'),
     path.join(SCRIPTS, '04_Form2_TurnInGate.js'),
     path.join(SCRIPTS, '02_Form1_IntakeAndWorkspaceGenerator.js'), // shareWithoutEmail_
     path.join(SCRIPTS, '22_LessonContextHandler.js'),
@@ -232,7 +232,7 @@ test('syncArtifactCompetencies uses TEACHER_MATRIX_SS_ID when MatrixRegistry has
 
 function loadModule2Setup() {
   return loadGasFiles([
-    path.join(SCRIPTS, '28_Module2Setup.js'),
+    path.join(SCRIPTS, '00_SharedConfig.js'), path.join(SCRIPTS, '00r_RunRecord.js'), path.join(SCRIPTS, '28_Module2Setup.js'),
   ], ['previewMisplacedTriggers', 'removeMisplacedTriggers']);
 }
 

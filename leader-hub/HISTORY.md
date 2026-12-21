@@ -176,3 +176,13 @@ only on files the app made, so `drive.file` should do, but whether
 `DriveApp` and the Org Sync relay (which forwards the user's token) accept
 it can't be checked from the repo, so the manifest is unchanged until the
 operator's test on a copy.
+
+## The run record, 2026-12-21
+
+LeaderHub's five checks (`checkAiPrompts`, `checkAiQueueSchema`,
+`checkAiFlowFixtures`, `checkAiFlowBinding`, `checkCasServerSignIn`) now also
+write what they logged to the month's "KOS run results" Doc in My Drive
+(`RunRecord.gs`, from `shared/run-record`). The hub keeps its students inside
+JSON data tabs rather than a roster column, so its screen is kos-personal's:
+a line with a capitalized word the code never uses (`RunRecordWordsData.gs`,
+generated) is left out and counted.

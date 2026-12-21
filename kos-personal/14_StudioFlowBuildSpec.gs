@@ -249,7 +249,8 @@ const SFBS_RETURN_HEADER_NAMES = {
  * Read-only. Reports whether FlowBuildSpec exists and matches what the
  * code would generate right now.
  */
-function checkStudioFlowBuildSpec() {
+function checkStudioFlowBuildSpec() { return runRecorded_("checkStudioFlowBuildSpec", checkStudioFlowBuildSpecRecorded_, this, arguments); }
+function checkStudioFlowBuildSpecRecorded_() {
   const ss = _getSystemAsset(CFG.INDEX_NAME, 'INDEX_ID', false);
   const sheet = ss.getSheetByName(SFBS_TAB);
   if (!sheet) {

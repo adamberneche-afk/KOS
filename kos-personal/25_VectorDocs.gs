@@ -452,7 +452,8 @@ function runVectorItemLabeler() {
  * matches no input row means its chip is on the wrong column; an
  * Output_JSON that isn't {"labels": [...]} means the output chip is.
  */
-function checkVectorItemBinding() {
+function checkVectorItemBinding() { return runRecorded_("checkVectorItemBinding", checkVectorItemBindingRecorded_, this, arguments); }
+function checkVectorItemBindingRecorded_() {
   const ss = _getSystemAsset(CFG.INDEX_NAME, 'INDEX_ID', false);
   const report = { ok: true, header: null, rows: 0, unmatchedBatchId: 0, notJson: 0, notes: [] };
   const ret = ss.getSheetByName(VI_RETURN_TAB);
@@ -484,7 +485,8 @@ function checkVectorItemBinding() {
 }
 
 /** Read-only. Has the flow ever answered, and is a batch waiting longer than VI_WAIT_MINS? */
-function checkVectorItemLiveness() {
+function checkVectorItemLiveness() { return runRecorded_("checkVectorItemLiveness", checkVectorItemLivenessRecorded_, this, arguments); }
+function checkVectorItemLivenessRecorded_() {
   const ss = _getSystemAsset(CFG.INDEX_NAME, 'INDEX_ID', false);
   const report = { inputs: 0, answered: 0, waiting: 0, lastReturn: '', everAnswered: false };
   const answered = {};
@@ -844,7 +846,8 @@ function compileVectorDocs() {
  * labeler last ran; how many items await a label or were given up on;
  * which pinned core facts are empty.
  */
-function checkVectorDocs() {
+function checkVectorDocs() { return runRecorded_("checkVectorDocs", checkVectorDocsRecorded_, this, arguments); }
+function checkVectorDocsRecorded_() {
   const props = PropertiesService.getScriptProperties();
   const report = { lastCompile: null, lastLabelerRun: null, docs: [], notes: [] };
   try { report.lastCompile = JSON.parse(props.getProperty(VD_LAST_RUN_PROP) || 'null'); } catch (e) { /* unreadable */ }

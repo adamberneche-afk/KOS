@@ -12,7 +12,7 @@ const path = require('path');
 const { loadGasFiles } = require('../harness/gas-sandbox');
 
 const LH = path.join(__dirname, '..', '..', 'leader-hub');
-const FILES = ['Code.gs', 'EmailBridge.gs', 'Diagnostics.gs', 'DeployVersionMarker.gs', 'Data.gs', 'Config.gs', 'SCR.gs']
+const FILES = ['Code.gs', 'RunRecord.gs', 'RunRecordWordsData.gs', 'EmailBridge.gs', 'Diagnostics.gs', 'DeployVersionMarker.gs', 'Data.gs', 'Config.gs', 'SCR.gs']
   .map((f) => path.join(LH, f));
 const OWNER = 'owner@ccpsnet.net';
 const AUD = '1234567890-abc.apps.googleusercontent.com';

@@ -18,6 +18,7 @@ const KP = path.join(__dirname, '..', '..', 'kos-personal');
 const FILES = [
   path.join(KP, '1_Config_And_Deploy.gs'),
   path.join(KP, '5_Error_And_Utilities.gs'),
+  path.join(KP, '39_RunRecord.gs'), path.join(KP, '39b_RunRecordWordsData.gs'),
   path.join(KP, '12_StudioReturnHarvest.gs'), // SR_CURATOR_TYPES lives here
   path.join(KP, '10_Turnstile.gs'), // _readReleaseMap: an input row is built once per release
   path.join(KP, '13_StudioInputBuilder.gs'),
