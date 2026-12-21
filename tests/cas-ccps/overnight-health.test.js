@@ -182,6 +182,18 @@ test('the email goes once a day, not before 5 a.m., with the deployment and the 
   assert.match(sent()[1].body, /All clear: ok\./);
 });
 
+test('on the 1st of a month the email links the new month\'s run results Doc, made if no run made it', () => {
+  const env = load();
+  const sent = () => env.sandbox.MailApp.getSentMessages();
+  env.exported.overnightMaybeMail_({ problems: [], allClear: 'All clear: ok.' }, new Date('2026-11-01T11:00:00Z'));
+  assert.match(sent()[0].body, /\nThis month's run results \(what each check, report and preview logged\): https:\/\/docs\.google\.com\/document\/d\/\S+\n/);
+  const folders = env.sandbox.DriveApp.getFoldersByName('KOS run results');
+  assert.ok(folders.hasNext(), 'the folder is made');
+  assert.ok(folders.next().getFilesByName('KOS run results — 2026-11').hasNext(), 'the month\'s Doc is in it');
+  env.exported.overnightMaybeMail_({ problems: [], allClear: 'All clear: ok.' }, new Date('2026-11-02T11:00:00Z'));
+  assert.doesNotMatch(sent()[1].body, /run results/, 'only on the 1st');
+});
+
 // Q7: the safety alert's last send (60e). The Family Mail Sentinel writes
 // one row to the Ledger's SafetyAlertRecord tab; the email says it.
 function safetyRow(env, row) {

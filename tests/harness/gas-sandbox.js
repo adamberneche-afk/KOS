@@ -774,6 +774,14 @@ function makeDriveAppMock() {
     Access: { PRIVATE: 'PRIVATE', ANYONE: 'ANYONE', ANYONE_WITH_LINK: 'ANYONE_WITH_LINK', DOMAIN: 'DOMAIN' },
     Permission: { NONE: 'NONE', VIEW: 'VIEW', EDIT: 'EDIT', COMMENT: 'COMMENT' },
     getRootFolder() { return root; },
+    // Real Apps Script API — DriveApp.createFolder(name): a new folder in My
+    // Drive, found again by getFoldersByName and getFolderById. First needed
+    // by the run record's monthly Doc (shared/run-record).
+    createFolder(name) {
+      const f = root.createFolder(name);
+      folders.set(f.id, f);
+      return f;
+    },
     getFolderById(id) {
       if (!folders.has(id)) throw new Error('Folder not found: ' + id);
       return folders.get(id);

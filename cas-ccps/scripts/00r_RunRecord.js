@@ -44,6 +44,18 @@ function runRecordNames_() {
   return { roster: new Set(list) };
 }
 
+// The overnight email's line on the 1st of a month (34c): the new month's
+// run results Doc, made now if no run has made it yet. "" on other days.
+function runRecordMonthLine_(now, tz) {
+  if (Utilities.formatDate(now, tz, "dd") !== "01") return "";
+  try {
+    return "This month's run results (what each check, report and preview logged): " +
+      runRecordDoc_(Utilities.formatDate(now, tz, "yyyy-MM")).getUrl();
+  } catch (e) {
+    return "This month's run results: unavailable (" + e.message + ")";
+  }
+}
+
 // ===== BEGIN run record: generated from shared/run-record/run-record.js by tools/flow-harness-sync/sync-run-record.js. Edit there, then run it. =====
 // The run record, shared by every system that records its checks, reports and
 // previews. Each system's file adds runRecordNames_(), the name screen:
@@ -202,7 +214,7 @@ function runRecordDoc_(month) {
   } else {
     doc = DocumentApp.create(title);
     DriveApp.getFileById(doc.getId()).moveTo(folder);
-    doc.getBody().getParagraphs()[0].setText(title).setHeading(DocumentApp.ParagraphHeading.TITLE);
+    doc.getBody().getChild(0).asParagraph().setText(title).setHeading(DocumentApp.ParagraphHeading.TITLE);
     doc.getBody().appendParagraph("What KOS's checks, reports and previews logged this month, oldest first: " +
       "the time, the function, how long it ran and what it said. A line that may name a person or carries an " +
       "ID is left out and counted. Written by the run record (shared/run-record); a new Doc starts each month.");

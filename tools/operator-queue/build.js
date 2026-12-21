@@ -33,7 +33,9 @@ const DEC_END = '<!-- operator-queue-decisions END -->';
 
 const FIELDS = ['id', 'title', 'project', 'file', 'function', 'due', 'after', 'kind', 'note', 'done'];
 const OPTIONAL = ['hold'];   // true: a paused decision with no date
-const KINDS = ['run', 'paste', 'decide', 'manual'];
+const KINDS = ['run', 'record', 'paste', 'decide', 'manual'];
+// A function whose output reaches the run results Doc (tools/run-record).
+const { WRAPPED: RECORDED_LINE } = require('../run-record/wrap.js');
 // A project with code maps to its gas-lint project; the rest are places
 // where a step happens with no function to check.
 const CODE_PROJECTS = {
@@ -103,6 +105,11 @@ function validate(queue, opts) {
       const where = row.file ? files.filter((f) => path.basename(f).replace(/\.(js|gs|html)$/, '') === row.file) : files;
       if (!where.some((f) => decl.test(sourceOf(f)))) err('function ' + row.function + '() is not defined in ' + (row.file || row.project));
       if (/_$/.test(row.function)) err('function ' + row.function + '() ends in _, so the editor cannot run it');
+      const recorded = where.some((f) => sourceOf(f).split('\n').some((l) => { const m = RECORDED_LINE.exec(l); return m && m[1] === row.function; }));
+      if (row.kind === 'record' && !recorded) err('kind record, but ' + row.function + '() does not reach the run results Doc: make it paste');
+      if (row.kind === 'paste' && recorded && !row.done) err(row.function + '() reaches the run results Doc: make the row record, not paste');
+    } else if (row.kind === 'record') {
+      err('kind record needs a function');
     }
   });
   queue.rows.forEach((row) => {
@@ -146,7 +153,7 @@ function render(queue) {
   lines.push('| Due | Step | Run | Where | After |');
   lines.push('|---|---|---|---|---|');
   open.forEach((r) => {
-    const step = '**' + cell(r.title) + '**' + (r.kind === 'paste' ? ' (paste the output)' : r.kind === 'decide' ? ' (a decision)' : '') +
+    const step = '**' + cell(r.title) + '**' + (r.kind === 'paste' ? ' (paste the output)' : r.kind === 'record' ? ' (the output goes to the run results Doc)' : r.kind === 'decide' ? ' (a decision)' : '') +
       (r.note ? ' ' + cell(r.note) : '') + ' `' + r.id + '`';
     const run = r.function ? '`' + r.function + '()`' : '—';
     const where = r.project + (r.file ? ', `' + r.file + '`' : '');

@@ -4909,3 +4909,13 @@ and the Family Sentinel (no Drive permission; the Sentinel's logs are about
 family mail), and the Rubric Response Sheet (nothing to record). gas-lint's
 run-record check fails on a project that is neither. (The operator, 12-21:
 "Skip all three".)
+### 2026-12-21 — The run record closes the loop
+
+The operator's queue has a fourth kind of step, `record`: run it, and its
+output goes to the month's run results Doc, so nothing is pasted. The queue
+check fails on a `record` row whose function isn't recorded, and on an open
+`paste` row whose function is; the seven open paste rows that ran a recorded
+function became `record`. On the 1st of a month the overnight email (34c)
+links the new month's Doc, making it if no run has yet. CLAUDE.md is
+unchanged (the operator, 12-21: "Leave CLAUDE.md alone"); sessions find the
+Doc through the queue rows and the READMEs.
