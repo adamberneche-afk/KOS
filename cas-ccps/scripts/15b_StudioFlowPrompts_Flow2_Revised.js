@@ -32,14 +32,12 @@
 //        being read for TeacherEmail — one more field off a lookup
 //        that's already happening, not a new lookup)
 //      - the four MILESTONE_N_COMPETENCY_ID columns from TeacherMatrix
-//        (these exist only once Script 08's Module 5 addition has run
-//        for a given assignment — see DEPENDENCY note below)
+//        (53 writes them when it seeds the assignment — see
+//        DEPENDENCY note below)
 //
-// DEPENDENCY: this flow assumes TeacherMatrix rows have already been
-// confirmed through the updated 08_TeacherConfirmationStep.js (Module 5
-// addition), meaning MILESTONE_1_COMPETENCY_ID..4 are populated. If an
-// assignment was confirmed BEFORE Module 5 shipped, those four columns
-// will be blank for it. Step 2's widened lookup will return empty
+// DEPENDENCY: this flow assumes the assignment's TeacherMatrix row
+// carries MILESTONE_1_COMPETENCY_ID..4 (53 seeds them from the lesson).
+// A row without them has those four columns blank. Step 2's widened lookup will return empty
 // strings for competency_id, and the new write step should skip writing
 // a CompetencyEvidence row for any milestone where competency_id is
 // blank, rather than writing a row with a missing key. This is the
@@ -471,9 +469,8 @@ machine-readable outcome line, and nothing after it.
 // competency_id     String    Flow 2    Format: COURSECODE-N. Sourced
 //                                       from TeacherMatrix's
 //                                       Milestone_N_Competency_Id column,
-//                                       set by a teacher at confirmation
-//                                       time (Script 08, Module 5
-//                                       addition) -- never AI-inferred.
+//                                       seeded from the lesson (53)
+//                                       -- never AI-inferred.
 // milestone_text    Text      Flow 2    The actual milestone criterion
 //                                       text, copied verbatim from
 //                                       TeacherMatrix. Denormalized for

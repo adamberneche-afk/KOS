@@ -1086,6 +1086,22 @@ test('readInstall: no file is null; a bad account or an unknown project is refus
   assert.deepEqual(run.readInstall(dir).projects, run.MANIFEST.map((p) => p.name), 'no list: every project');
 });
 
+test('readInstall: a retired project an older install.json still names is skipped with a note, not refused', () => {
+  const dir = tmp('inst-');
+  fs.writeFileSync(path.join(dir, 'install.json'),
+    JSON.stringify({ name: 'X', account: PILOT, projects: ['central-ledger', 'teacher-matrix-sheet'] }));
+  const said = [];
+  const log = console.log;
+  console.log = (s) => said.push(String(s));
+  try {
+    assert.deepEqual(run.readInstall(dir).projects, ['central-ledger']);
+  } finally {
+    console.log = log;
+  }
+  assert.match(said.join('\n'), /names teacher-matrix-sheet, which is retired .*; it is skipped/);
+  assert.ok(!run.MANIFEST.some((p) => p.name === 'teacher-matrix-sheet'));
+});
+
 // ── --bind: the install's projects made and recorded, nothing pushed ─────────
 
 const LEDGER_FILE = 'LEDGERFILExxxxxxxxxxxxxx1';
@@ -1115,14 +1131,14 @@ test('--bind makes the Manual, the dashboards and the template, binds the wizard
 
   // After the wizard: its files by link; what is bound already is left alone.
   const second = w.run(['--registry', w.registry, '--bind', 'central-ledger=' + sheetLink(LEDGER_FILE),
-    'rubric-response-sheet=RUBRICFILExxxxxxxxxxxxx2', 'teacher-matrix-sheet=' + sheetLink('MATRIXFILExxxxxxxxxxxxx3')]);
+    'rubric-response-sheet=' + sheetLink('RUBRICFILExxxxxxxxxxxxx2')]);
   assert.equal(second.status, 0, second.out);
   const bound = w.calls('create').slice(4).map((c) => c.args);
-  assert.deepEqual(bound.map((a) => a[2]), [LEDGER_FILE, 'RUBRICFILExxxxxxxxxxxxx2', 'MATRIXFILExxxxxxxxxxxxx3']);
+  assert.deepEqual(bound.map((a) => a[2]), [LEDGER_FILE, 'RUBRICFILExxxxxxxxxxxxx2']);
   assert.ok(bound.every((a) => a[1] === '--parentId'));
   assert.equal(cfg('central-ledger').parentId, LEDGER_FILE, 'the Ledger\'s spreadsheet, kept for the dashboards');
   assert.match(second.out, /unified-manual\s+already bound/);
-  assert.equal(w.calls('create').length, 7, 'nothing made twice');
+  assert.equal(w.calls('create').length, 6, 'nothing made twice');
 });
 
 test('--bind refuses without an install, with other flags, a project not in the install, or a bad link; a bound one is not rebound', () => {
@@ -1131,9 +1147,9 @@ test('--bind refuses without an install, with other flags, a project not in the 
   const w = installWorld(PILOT);
   assert.match(w.run(['--registry', w.registry, '--bind', '--latest']).out, /combines with --registry and nothing else/);
   assert.match(w.run(['--registry', w.registry, '--bind', 'leader-hub=' + LEDGER_FILE]).out, /not a project of install "Pilot 8110": leader-hub/);
-  assert.match(w.run(['--registry', w.registry, '--bind', 'teacher-matrix-sheet=not a link']).out, /--bind takes project=<file link or ID>/);
-  const bad = w.run(['--registry', w.registry, '--bind', 'teacher-matrix-sheet=short']);
-  assert.match(bad.out, /teacher-matrix-sheet\s+FAILED: not a file link or ID: short/);
+  assert.match(w.run(['--registry', w.registry, '--bind', 'rubric-response-sheet=not a link']).out, /--bind takes project=<file link or ID>/);
+  const bad = w.run(['--registry', w.registry, '--bind', 'rubric-response-sheet=short']);
+  assert.match(bad.out, /rubric-response-sheet\s+FAILED: not a file link or ID: short/);
   const again = w.run(['--registry', w.registry, '--bind', 'central-ledger=' + LEDGER_FILE]);
   assert.equal(again.status, 1);
   assert.match(again.out, /central-ledger\s+FAILED: already bound; a file link given for it was not used/);

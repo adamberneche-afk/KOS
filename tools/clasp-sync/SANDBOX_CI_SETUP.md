@@ -42,7 +42,7 @@ tested.
 
 Repeat for any other project you want covered (`central-ledger`,
 `unified-manual`, `master-student-template`, `rubric-response-sheet`,
-`teacher-matrix-sheet`, `student-dashboard`) whenever you're ready — the
+`student-dashboard`) whenever you're ready — the
 CI job handles a partial set fine (see Step 3's note on this).
 
 `kos-personal` doesn't need a separate "sandbox" copy the same way —
@@ -98,7 +98,6 @@ add more keys. Full key set, once every project has a sandbox copy:
   "unified-manual": "...",
   "master-student-template": "...",
   "rubric-response-sheet": "...",
-  "teacher-matrix-sheet": "...",
   "teacher-dashboard": "...",
   "student-dashboard": "...",
   "kos-personal": "..."

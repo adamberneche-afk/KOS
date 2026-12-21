@@ -89,7 +89,6 @@ const DEPLOY_PROJECT_SCOPES = {
   'cas-ccps:unified-manual': ['drive', 'spreadsheets', 'documents', 'forms', 'userinfo.email', 'script.external_request', 'script.scriptapp', 'script.container.ui'],
   'cas-ccps:master-student-template': ['spreadsheets', 'documents', 'userinfo.email', 'script.external_request', 'script.scriptapp', 'drive.readonly'],
   'cas-ccps:rubric-response-sheet': ['spreadsheets', 'drive', 'documents', 'script.send_mail', 'script.external_request', 'script.scriptapp'],
-  'cas-ccps:teacher-matrix-sheet': ['spreadsheets', 'script.send_mail', 'script.scriptapp', 'script.external_request'],
   'cas-ccps:teacher-dashboard': ['spreadsheets', 'drive', 'documents', 'presentations', 'script.scriptapp', 'userinfo.email', 'script.external_request'],
   'cas-ccps:student-dashboard': ['spreadsheets', 'documents', 'forms', 'presentations', 'userinfo.email', 'script.external_request', 'script.scriptapp'],
   'cas-ccps:family-sentinel': ['gmail.modify', 'spreadsheets', 'documents', 'userinfo.email', 'script.scriptapp', 'script.external_request'],

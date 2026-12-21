@@ -76,9 +76,8 @@
 //     race if anything else appends to RubricQueue in the same moment
 //     (plausible: this is the same tab Flow 1's own trigger and real
 //     teacher rubric submissions use). Switched to appendRow() wrapped
-//     in a document lock, the same pattern 03_QueueBridge.js,
-//     06_StagingPipeline_Turnstile.js, and 08_TeacherConfirmationStep.js
-//     already use for exactly this class of concurrent-write hazard.
+//     in a document lock, the same pattern 03_QueueBridge.js and
+//     06_StagingPipeline_Turnstile.js already use for exactly this class of concurrent-write hazard.
 //   - cleanUpFlow1Canary()'s deleteRow(rowNum) used to shift every row
 //     below it up by one. That's fine in isolation, but this project
 //     now also lands 34_QueueWatchdog.js (Step 5 of this adoption),

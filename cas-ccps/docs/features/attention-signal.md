@@ -89,8 +89,7 @@ oldest first, up to `FLOW2_PARALLEL_LANES` at once (default 3, at most 10;
 1 is the old one at a time; 2026-11-14) — per-teacher lanes, not the single
 global lane used elsewhere in this codebase — and times out each row stuck
 `IN_PROCESS` for &gt;12 minutes. Script 37 resolves the teacher's milestones (seeded from the
-repo by `53`, or set up via Script 05 → Flow 1 → Script 08's confirmation
-step) into one `FlowInput` row; Studio's Flow 2 reads the doc and makes the
+repo by `53`) into one `FlowInput` row; Studio's Flow 2 reads the doc and makes the
 Gemini call; 37's harvest (every minute since 2026-11-14; every 5 before) checks the output, writes the
 feedback (a comment on the doc with `FEEDBACK_AS_COMMENT` on, otherwise the
 doc's feedback zone; since 2026-11-17 the doc header's "the comment on this doc" links to the comment with Docs' `?disco=` link, and the dashboard's View feedback follows that link, `getMyFeedbackLink`, so the doc opens with the comment open instead of behind the Comments button), records the result on the Ledger row and in

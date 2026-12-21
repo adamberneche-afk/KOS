@@ -128,6 +128,13 @@ const OPERATOR_QUEUE_ROWS = [
     "done": null
   },
   {
+    "id": "matrix-sheet-triggers",
+    "title": "Delete the Teacher Matrix sheet's triggers (08 retired)",
+    "function": null,
+    "due": "2026-12-21",
+    "done": null
+  },
+  {
     "id": "friday-cartridge-switch",
     "title": "Check the Friday Canvas cartridge switch (#822)",
     "function": null,

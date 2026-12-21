@@ -10,12 +10,6 @@
       "why": "STAGING_PIPELINE Timestamp: the queue bridge (03) and the turnstile stamp it with new Date()"
     }
   },
-  "cas-ccps/scripts/08_TeacherConfirmationStep.js": {
-    "data[i][DU08.CREATED]": {
-      "count": 1,
-      "why": "the drafts tab's Created column: 08 appends it; a script writes it with new Date(), so it is a Date"
-    }
-  },
   "cas-ccps/scripts/10_AdminRecoveryPanel.js": {
     "data[i][tsIdx]": {
       "count": 2,

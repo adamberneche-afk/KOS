@@ -206,6 +206,18 @@
       "done": null
     },
     {
+      "id": "matrix-sheet-triggers",
+      "title": "Delete the Teacher Matrix sheet's triggers (08 retired)",
+      "project": "Drive",
+      "file": null,
+      "function": null,
+      "due": "2026-12-21",
+      "after": "push-watchdog-fix",
+      "kind": "manual",
+      "note": "The confirm form (08) and the Teacher Matrix sheet's Apps Script project are retired, so run.js no longer pushes it, but the code already there still runs on its triggers. In each Teacher Matrix sheet, the MASTER included: Extensions › Apps Script › Triggers, delete pollForNewDrafts, abandonStaleDrafts and reportDeployVersion. Then the teacher-matrix-sheet folder in your registry can go.",
+      "done": null
+    },
+    {
       "id": "friday-cartridge-switch",
       "title": "Check the Friday Canvas cartridge switch (#822)",
       "project": "Teacher Dashboard",

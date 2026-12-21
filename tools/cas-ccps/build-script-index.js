@@ -103,7 +103,7 @@ function render(rows) {
     'named before that rule keep their names.',
     '',
     'Projects: `central-ledger`, `teacher-dashboard`, `student-dashboard`, `unified-manual`,',
-    '`master-student-template`, `rubric-response-sheet`, `teacher-matrix-sheet`,',
+    '`master-student-template`, `rubric-response-sheet`,',
     '`family-sentinel` (the `cas-ccps:` entries in the project map). A file in more than one',
     'shares each project\'s global scope.',
     '',

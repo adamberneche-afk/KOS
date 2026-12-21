@@ -34,10 +34,6 @@
       "lines": 182,
       "why": "FLOW_2_SYSTEM_PROMPT: a prompt's length is its content, and 15b is its one source (structure audit 3.12)."
     },
-    "cas-ccps/scripts/16_UnifiedManualSetup.js": {
-      "lines": 1688,
-      "why": "Over budget when the budget began (2026-11-21). It may not grow; split it when it is next reworked."
-    },
     "cas-ccps/scripts/37_FlowInputBuilder.js": {
       "lines": 2240,
       "why": "Over budget when the budget began (2026-11-21). It may not grow; split it when it is next reworked."

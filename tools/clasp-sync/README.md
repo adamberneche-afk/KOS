@@ -49,15 +49,14 @@ contents — every run).
 | `unified-manual` | Assignment System Manual Doc (setup wizard) |
 | `master-student-template` | Master Student Template Doc |
 | `rubric-response-sheet` | Rubric Response Sheet — **cloned per teacher** |
-| `teacher-matrix-sheet` | Teacher Matrix Sheet — **cloned per teacher** |
 | `family-sentinel` | Family Mail Sentinel spreadsheet (the teacher's private sheet) |
 | `teacher-dashboard` | Standalone web app |
 | `student-dashboard` | Standalone web app |
 
 Each project's files: `tools/gas-lint/project-map.json`, the authoritative list (`node run.js --help` lists the projects).
 
-**The two "cloned per teacher" projects don't have one live script ID —
-they have one per teacher's copy.** clasp can only meaningfully target
+**The "cloned per teacher" project doesn't have one live script ID —
+it has one per teacher's copy.** clasp can only meaningfully target
 the *master template* those get cloned from; pushing a fix there keeps
 future clones current, but doesn't retroactively update a teacher's
 already-existing copy (that's a distribution problem this repo already
@@ -143,7 +142,7 @@ script IDs — those two steps are inherently manual/credentialed and
 outside what CI can reach into. [`run.js`](#runjs--the-whole-push-from-cmdexe)
 (below) drives them from the operator's own machine instead. It also doesn't solve
 propagating an update to a teacher's already-cloned
-`rubric-response-sheet`/`teacher-matrix-sheet` copy — see the table note
+`rubric-response-sheet` copy — see the table note
 above.
 
 ## Refuses to build an unmerged project

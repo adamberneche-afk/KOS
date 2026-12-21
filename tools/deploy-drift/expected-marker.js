@@ -57,7 +57,6 @@ const MARKER_FILES = {
   'cas-ccps:unified-manual': { file: 'cas-ccps/scripts/44_DeployVersionMarker_UnifiedManual.js', constant: 'DEPLOY_VERSION_SHA' },
   'cas-ccps:master-student-template': { file: 'cas-ccps/scripts/45_DeployVersionMarker_MasterStudentTemplate.js', constant: 'DEPLOY_VERSION_SHA' },
   'cas-ccps:rubric-response-sheet': { file: 'cas-ccps/scripts/46_DeployVersionMarker_RubricResponseSheet.js', constant: 'DEPLOY_VERSION_SHA' },
-  'cas-ccps:teacher-matrix-sheet': { file: 'cas-ccps/scripts/47_DeployVersionMarker_TeacherMatrixSheet.js', constant: 'DEPLOY_VERSION_SHA' },
   'cas-ccps:teacher-dashboard': { file: 'cas-ccps/scripts/48_DeployVersionMarker_TeacherDashboard.js', constant: 'DEPLOY_VERSION_SHA' },
   'cas-ccps:student-dashboard': { file: 'cas-ccps/scripts/49_DeployVersionMarker_StudentDashboard.js', constant: 'DEPLOY_VERSION_SHA' },
   'cas-ccps:family-sentinel': { file: 'cas-ccps/scripts/62_DeployVersionMarker_FamilySentinel.js', constant: 'DEPLOY_VERSION_SHA' },

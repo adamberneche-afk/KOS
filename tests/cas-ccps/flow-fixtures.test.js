@@ -702,16 +702,13 @@ test('StagingRowRef is non-numeric, so the harvest cannot complete a real row', 
 // ── The Flow 1 fixture, checked against its consumers ────────────────────────
 //
 // Flow 1 is the one flow verified live end to end, which makes its fixture the
-// one most likely to be trusted without checking. Four things read what it
+// one most likely to be trusted without checking. Three things read what it
 // seeds: Flow 1 itself (the RubricQueue row plus the prompt-template doc),
-// 08_TeacherConfirmationStep.js (the DRAFT rows Flow 1 writes into the
-// TeacherMatrix), 37_FlowInputBuilder.js (that same matrix, for Flow 2), and
+// 37_FlowInputBuilder.js (the TeacherMatrix Flow 1 writes, for Flow 2), and
 // 10_AdminRecoveryPanel.js's stuck-row watchdog.
 //
 // The scratch TeacherMatrix is the load-bearing part. It is indexed BY
-// POSITION by two separate readers with two separate constants — TM08 in
-// 08_TeacherConfirmationStep.js (which that step's own header calls the
-// authoritative source) and FI_TM_COLUMNS_ in 37_FlowInputBuilder.js (both 00's TM since 2026-11-21) — so a
+// POSITION (00's TM, which 37_FlowInputBuilder.js reads) — so a
 // header order that merely looks right silently feeds Flow 2 the wrong
 // fields.
 
@@ -801,9 +798,8 @@ test('the seeded matrix row is LIVE, so it is usable rather than pending review'
   const result = exported.installFlow1Fixture();
   const values = sandbox.SpreadsheetApp.openById(result.matrixSsId)
     .getSheetByName('TeacherMatrix').getDataRange().getValues();
-  // 08_TeacherConfirmationStep.js scans for DRAFT rows to send for review and
-  // flips them to REVIEW_SENT. A fixture row at DRAFT would get swept into
-  // that flow and mail a fixture teacher; LIVE keeps it inert and readable.
+  // LIVE is the status a seeded assignment has, so Flow 2 reads the row as
+  // it reads a real one.
   assert.equal(String(values[1][TEACHER_MATRIX_ORDER.indexOf('Status')]).trim(), 'LIVE');
 });
 

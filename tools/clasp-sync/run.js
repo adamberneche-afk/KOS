@@ -106,7 +106,6 @@ const MANIFEST = [
   // makeCopy templates: new copies get this code, existing copies don't.
   { name: 'master-student-template', type: 'cas-ccps', mode: 'push' },
   { name: 'rubric-response-sheet', type: 'cas-ccps', mode: 'push' },
-  { name: 'teacher-matrix-sheet', type: 'cas-ccps', mode: 'push' },
   // Container-bound to the private Family Mail Sentinel sheet; no web app.
   { name: 'family-sentinel', type: 'cas-ccps', mode: 'push' },
 
@@ -152,7 +151,10 @@ const LIBRARY_SYMBOL = 'CentralLedger';
 // operator's own systems). family-sentinel is optional, so --init adds it
 // to the folders but not to the list; add it to install.json to use it.
 const CAS_INSTALL_PROJECTS = ['central-ledger', 'unified-manual', 'master-student-template', 'rubric-response-sheet',
-  'teacher-matrix-sheet', 'teacher-dashboard', 'student-dashboard'];
+  'teacher-dashboard', 'student-dashboard'];
+// Projects retired from the manifest: an install.json made before still
+// names them, so they are dropped with a note rather than refused.
+const RETIRED_PROJECTS = { 'teacher-matrix-sheet': '2026-12-21: its only code, the confirm form (08), was retired' };
 // What goes in each new install's registry folder (setup guide steps 2, 3 and 5).
 // run.js --bind fills most of them (setup guide steps 2 and 3).
 const INIT_NOTES = {
@@ -160,7 +162,6 @@ const INIT_NOTES = {
     "Central Ledger library's version number alone in library-version.txt.",
   'central-ledger': "Step 3: run.js --bind central-ledger=<the Ledger's link from the wizard's summary>.",
   'rubric-response-sheet': "Step 3: run.js --bind rubric-response-sheet=<the wizard's MASTER Rubric Response sheet's link>.",
-  'teacher-matrix-sheet': "Step 3: run.js --bind teacher-matrix-sheet=<the wizard's MASTER Teacher Matrix sheet's link>.",
   'master-student-template': 'Step 2: run.js --bind makes a new Doc for it and prints its MASTER_STUDENT_TEMPLATE_ID.',
   'teacher-dashboard': 'Step 2: run.js --bind makes it. Its first push makes its deployment and writes deployments.txt.',
   'student-dashboard': 'Step 2: run.js --bind makes it. Its first push makes its deployment and writes deployments.txt.',
@@ -180,7 +181,10 @@ function readInstall(registry) {
   if (!name) throw new Fatal(`${file} needs a "name".`);
   if (!EMAIL_RE.test(account) || account.match(EMAIL_RE)[0] !== account) throw new Fatal(`${file} needs the "account" that owns the install (an email address).`);
   const known = MANIFEST.map((p) => p.name);
-  const projects = Array.isArray(j.projects) ? j.projects.map(String) : known;
+  const listed = Array.isArray(j.projects) ? j.projects.map(String) : known;
+  listed.filter((p) => RETIRED_PROJECTS[p]).forEach((p) =>
+    out(`Note: ${file} names ${p}, which is retired (${RETIRED_PROJECTS[p]}); it is skipped. Remove it from "projects".`));
+  const projects = listed.filter((p) => !RETIRED_PROJECTS[p]);
   const unknown = projects.filter((p) => !known.includes(p));
   if (unknown.length) throw new Fatal(`${file} names projects not in the manifest: ${unknown.join(', ')}`);
   return { name, account, projects };
@@ -296,7 +300,6 @@ const BIND = {
   'master-student-template': { title: 'CAS - Master Student Template', type: 'docs', templateKey: 'MASTER_STUDENT_TEMPLATE_ID' },
   'central-ledger': { title: 'CAS - Central Ledger', wizard: 'the Central Ledger' },
   'rubric-response-sheet': { title: 'CAS - Rubric Response Sheet', wizard: 'the MASTER Rubric Response sheet' },
-  'teacher-matrix-sheet': { title: 'CAS - Teacher Matrix Sheet', wizard: 'the MASTER Teacher Matrix sheet' },
   'family-sentinel': { title: 'CAS - Family Mail Sentinel', wizard: 'your Family Mail Sentinel sheet (FAMILY_MAIL_SENTINEL.md)' },
 };
 
