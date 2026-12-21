@@ -98,7 +98,8 @@ function importCourseData() {
  * Read-only apart from seeding NoSchoolDays when it is missing. Logs one
  * line per check and returns { ok, problems[] }.
  */
-function checkCourseData() {
+function checkCourseData() { return runRecorded_("checkCourseData", checkCourseDataRecorded_, this, arguments); }
+function checkCourseDataRecorded_() {
   const cfg = getConfig_();
   const ss = SpreadsheetApp.openById(cfg.ledgerSsId);
   const problems = [];
@@ -180,7 +181,8 @@ function _cybCourseCode_(courseName) {
 // LESSONS
 // ================================================================
 
-function previewUpcomingLessons() {
+function previewUpcomingLessons() { return runRecorded_("previewUpcomingLessons", previewUpcomingLessonsRecorded_, this, arguments); }
+function previewUpcomingLessonsRecorded_() {
   return buildUpcomingLessonPlan_({ apply: false });
 }
 
@@ -305,7 +307,8 @@ function buildUpcomingLessonPlan_(opts) {
 // ================================================================
 
 /** Dry run of removeDraftedLessons(). Changes nothing. */
-function previewRemoveDraftedLessons() {
+function previewRemoveDraftedLessons() { return runRecorded_("previewRemoveDraftedLessons", previewRemoveDraftedLessonsRecorded_, this, arguments); }
+function previewRemoveDraftedLessonsRecorded_() {
   return removeDraftedLessons_({ apply: false });
 }
 

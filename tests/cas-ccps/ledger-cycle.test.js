@@ -30,7 +30,7 @@ const JOBS = ['bridgeQueue', 'runStagingTurnstile', 'buildFlowInputRows', 'harve
 const WED_10AM = Date.UTC(2026, 10, 18, 15, 0, 0);
 
 function setup(installed) {
-  const env = loadGasFiles([S('00_SharedConfig.js'), S('00c_CentralLedgerShared.js'), S('00d_TeacherDashboardShared.js'), S('00e_StudentDashboardShared.js'), S('64_LedgerCycle.js')],
+  const env = loadGasFiles([S('00_SharedConfig.js'), S('00r_RunRecord.js'), S('00c_CentralLedgerShared.js'), S('00d_TeacherDashboardShared.js'), S('00e_StudentDashboardShared.js'), S('64_LedgerCycle.js')],
     ['runLedgerCycle', 'installLedgerCycle', 'previewLedgerCycle', 'restoreLedgerTriggers', 'lcRecordedJobs_',
       'installRegistrationTrigger', 'installAlignmentBackfillTrigger', 'installPartUnlocks', 'lcFailingJobs_',
       'installIntakeTriggers', 'LC_JOBS', 'lcTimingReport_', 'lcJobEvery_']);
@@ -120,7 +120,7 @@ test('restore puts each job\'s own trigger back at an accepted cadence and remov
 });
 
 test('preflight: a job run by the cycle passes; one with its own trigger as well is flagged', () => {
-  const env = loadGasFiles([S('00_SharedConfig.js'), S('00c_CentralLedgerShared.js'), S('00d_TeacherDashboardShared.js'), S('00e_StudentDashboardShared.js'), S('35_FlowPreflightAndCanary.js'), S('64_LedgerCycle.js')],
+  const env = loadGasFiles([S('00_SharedConfig.js'), S('00r_RunRecord.js'), S('00c_CentralLedgerShared.js'), S('00d_TeacherDashboardShared.js'), S('00e_StudentDashboardShared.js'), S('35_FlowPreflightAndCanary.js'), S('64_LedgerCycle.js')],
     ['_pfCheckTrigger_', 'installLedgerCycle']);
   env.sandbox.ScriptApp.newTrigger('buildWarmUpFlowInputs').timeBased().everyMinutes(5).create();
   env.exported.installLedgerCycle();

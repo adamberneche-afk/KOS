@@ -90,7 +90,8 @@ var LSG_FIELD_SHAPES_ = [
 // ---------------------------------------------------------------------------
 // checkLedgerSchema — read-only. Safe to run any time, on any deployment.
 // ---------------------------------------------------------------------------
-function checkLedgerSchema() {
+function checkLedgerSchema() { return runRecorded_("checkLedgerSchema", checkLedgerSchemaRecorded_, this, arguments); }
+function checkLedgerSchemaRecorded_() {
   const cfg = getConfig_();
   const ss = SpreadsheetApp.openById(cfg.ledgerSsId);
   const sheet = ss.getSheetByName(cfg.tabs.ledger);
@@ -410,7 +411,8 @@ function _lsgLogReport_(result) {
 // "9"), whether its FileID opens in Drive, and whether any ReviewQueue or
 // staging row points at it.
 // ---------------------------------------------------------------------------
-function previewOddLedgerRows() {
+function previewOddLedgerRows() { return runRecorded_("previewOddLedgerRows", previewOddLedgerRowsRecorded_, this, arguments); }
+function previewOddLedgerRowsRecorded_() {
   const cfg = getConfig_();
   const ss = SpreadsheetApp.openById(cfg.ledgerSsId);
   const sheet = ss.getSheetByName(cfg.tabs.ledger);

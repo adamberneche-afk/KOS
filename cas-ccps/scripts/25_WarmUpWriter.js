@@ -507,7 +507,8 @@ function _countBy_(items, key) {
 // score, counted by reason and lesson date. No names, no text. Run it after
 // a push, or after a night the run didn't happen, before the next run.
 // ---------------------------------------------------------------------------
-function previewMissedWarmUpScoring() {
+function previewMissedWarmUpScoring() { return runRecorded_("previewMissedWarmUpScoring", previewMissedWarmUpScoringRecorded_, this, arguments); }
+function previewMissedWarmUpScoringRecorded_() {
   const cfg = getConfig_();
   const ss = SpreadsheetApp.openById(cfg.ledgerSsId);
   const wqSheet = ss.getSheetByName(cfg.tabs.warmUpQueue);

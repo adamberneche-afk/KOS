@@ -102,7 +102,8 @@ function makeOrRefreshLessonDoc_(key, opts) {
 
 // Editor: which lessons this week would get a doc (the current lesson and
 // any starting within the rollout's lead days), changing nothing.
-function previewLessonDocs() {
+function previewLessonDocs() { return runRecorded_("previewLessonDocs", previewLessonDocsRecorded_, this, arguments); }
+function previewLessonDocsRecorded_() {
   requireScriptOwnerInteractive_();
   return _ldocThisWeek_(false);
 }

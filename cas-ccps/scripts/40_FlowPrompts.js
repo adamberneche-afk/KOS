@@ -539,7 +539,8 @@ function syncFlowPromptsToSheet() {
 // which is the question that matters after someone edits a prompt: did the
 // clasp push actually reach the tab the flows read?
 // ---------------------------------------------------------------------------
-function checkFlowPrompts() {
+function checkFlowPrompts() { return runRecorded_("checkFlowPrompts", checkFlowPromptsRecorded_, this, arguments); }
+function checkFlowPromptsRecorded_() {
   const cfg = getConfig_();
   const ss = SpreadsheetApp.openById(cfg.ledgerSsId);
   const sheet = ss.getSheetByName(FLOW_PROMPT_TAB);

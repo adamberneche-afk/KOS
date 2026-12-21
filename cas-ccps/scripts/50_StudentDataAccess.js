@@ -64,7 +64,8 @@ const SDA_MAX_EXPORTS = 200;
 // Apps Script stops a run at 6 minutes; the walks stop at 5.5 from the start.
 const SDA_HARD_STOP_MS = 5.5 * 60 * 1000;
 
-function previewStudentDataAccessRepair() {
+function previewStudentDataAccessRepair() { return runRecorded_("previewStudentDataAccessRepair", previewStudentDataAccessRepairRecorded_, this, arguments); }
+function previewStudentDataAccessRepairRecorded_() {
   return runStudentDataAccessRepair_({ apply: false });
 }
 
@@ -370,7 +371,8 @@ function _sdaLedgerStudentAccess_(cfg) {
 // loses nothing. The rows themselves stay: the bridge tracks them by status.
 const SDA_RQ_TEXT_COL = RVQ.STUDENT_TEXT + 1; // 1-based; 00's RVQ
 
-function previewReviewQueueTextScrub() {
+function previewReviewQueueTextScrub() { return runRecorded_("previewReviewQueueTextScrub", previewReviewQueueTextScrubRecorded_, this, arguments); }
+function previewReviewQueueTextScrubRecorded_() {
   return scrubReviewQueueText_({ apply: false });
 }
 

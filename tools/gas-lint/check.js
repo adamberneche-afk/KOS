@@ -1744,6 +1744,10 @@ function checkWebAppAuthChecks() {
 // -----------------------------------------------------------------------
 const OWNER_GATE_RE = /\b(?:_isAuthorizedTeacher_|requireScriptOwner_|requireScriptOwnerInteractive_|_lhRequireOwner_|_isAuthorizedOwner_)\s*\(/;
 const PRIVATE_CALL_RE = /\b([A-Za-z_$][\w$]*_)\s*\(/g;
+// A run-record wrapper (00r) hands its body, <name>Recorded_, to runRecorded_()
+// uncalled, so the gate is read through that reference too.
+const RECORDED_REF_RE = /\b([A-Za-z_$][\w$]*Recorded_)\b(?!\s*\()/g;
+const calledNames = (b) => [...b.matchAll(PRIVATE_CALL_RE), ...b.matchAll(RECORDED_REF_RE)].map((m) => m[1]);
 const WEBAPP_PUBLIC_ALLOW = require('./webapp-public-allow.json');
 
 // Pure decision logic over stripped sources, for tests. `files` is
@@ -1764,10 +1768,10 @@ function evaluatePublicFunctionGates(files, allowed) {
       seen.add(n);
       const b = bodies.get(n).body;
       if (OWNER_GATE_RE.test(b)) return true;
-      return depth < 3 && walk([...b.matchAll(PRIVATE_CALL_RE)].map((m) => m[1]), depth + 1);
+      return depth < 3 && walk(calledNames(b), depth + 1);
     });
     const own = bodies.get(name).body;
-    return OWNER_GATE_RE.test(own) || walk([...own.matchAll(PRIVATE_CALL_RE)].map((m) => m[1]), 1);
+    return OWNER_GATE_RE.test(own) || walk(calledNames(own), 1);
   };
   const ungated = [];
   for (const [name, x] of bodies) {
@@ -2045,6 +2049,68 @@ function checkOutboundHosts() {
   }
   for (const n of noReason) err('outbound-host', `${OUTBOUND_HOSTS_ALLOW_PATH}: ${n.file} "${n.key}" has no reason.`, OUTBOUND_HOSTS_ALLOW_PATH);
   for (const s of stale) err('outbound-host', `${OUTBOUND_HOSTS_ALLOW_PATH} lists "${s.key}" for ${s.file}, which no longer calls it: remove the entry.`, OUTBOUND_HOSTS_ALLOW_PATH);
+}
+
+// -----------------------------------------------------------------------
+// run-record — every check/report/preview is recorded (an error).
+//
+// In a project tools/run-record/run-record.json lists, each top-level
+// public check*, report* or preview* function is the one-line wrapper
+// tools/run-record/wrap.js writes, so its log lands in the month's run
+// results Doc (00r_RunRecord.js). `except` names the ones left out, with why.
+// The fix for a finding is `node tools/run-record/wrap.js`.
+// -----------------------------------------------------------------------
+const RUN_RECORD_PATH = 'tools/run-record/run-record.json';
+const RUN_RECORD_FILE = 'cas-ccps/scripts/00r_RunRecord.js';
+
+// files: [{ path, src }]. Returns { unrecorded: [{ file, line, name }], staleExcept: [name] }.
+function evaluateRunRecord(files, except) {
+  const { HEADER, WRAPPED } = require('../run-record/wrap.js');
+  const unrecorded = [];
+  const seen = new Set();
+  for (const f of files) {
+    f.src.split('\n').forEach((text, i) => {
+      const w = WRAPPED.exec(text);
+      if (w) { seen.add(w[1]); return; }
+      const m = HEADER.exec(text);
+      if (!m) return;
+      seen.add(m[1]);
+      if (!Object.prototype.hasOwnProperty.call(except, m[1])) unrecorded.push({ file: f.path, line: i + 1, name: m[1] });
+    });
+  }
+  const staleExcept = Object.keys(except).filter((n) => !n.startsWith('_') && !seen.has(n));
+  return { unrecorded, staleExcept };
+}
+
+function checkRunRecord() {
+  let config;
+  try { config = JSON.parse(readFile(RUN_RECORD_PATH)); } catch (e) {
+    err('run-record', `${RUN_RECORD_PATH} can't be read: ${e.message}`, RUN_RECORD_PATH);
+    return;
+  }
+  const except = config.except || {};
+  for (const [name, why] of Object.entries(except)) {
+    if (!String(why || '').trim()) err('run-record', `${RUN_RECORD_PATH}: "${name}" is excepted with no reason.`, RUN_RECORD_PATH);
+  }
+  const paths = new Set();
+  for (const p of config.projects || []) {
+    const def = PROJECT_MAP[p];
+    if (!def) { err('run-record', `${RUN_RECORD_PATH} lists project "${p}", which project-map.json doesn't have.`, RUN_RECORD_PATH); continue; }
+    if ((def.files || []).indexOf(RUN_RECORD_FILE) === -1) {
+      err('run-record', `Project "${p}" is recorded but doesn't include ${RUN_RECORD_FILE}: add it to its files in project-map.json.`, RUN_RECORD_PATH);
+    }
+    (def.files || []).filter((f) => /\.(js|gs)$/.test(f) && exists(f)).forEach((f) => paths.add(f));
+  }
+  const files = [...paths].sort().map((f) => ({ path: f, src: readFile(f) }));
+  const { unrecorded, staleExcept } = evaluateRunRecord(files, except);
+  for (const u of unrecorded) {
+    err('run-record', `${u.file}:${u.line} — ${u.name}() is a check, report or preview in a recorded project, ` +
+      `but its log doesn't reach the run results Doc. Run \`node tools/run-record/wrap.js\`, or list it under ` +
+      `"except" in ${RUN_RECORD_PATH} with why.`, u.file);
+  }
+  for (const n of staleExcept) {
+    err('run-record', `${RUN_RECORD_PATH} excepts ${n}(), which no recorded project declares: remove the entry.`, RUN_RECORD_PATH);
+  }
 }
 
 // -----------------------------------------------------------------------
@@ -2549,6 +2615,7 @@ function checkStaleFileRefs() {
 }
 
 module.exports = {
+  evaluateRunRecord,
   findSyntaxErrors,
   sizeBudgetFiles,
   SIZE_BUDGETS_PATH,
@@ -2630,6 +2697,7 @@ checkWebAppPublicFunctions();
 checkOwnerGuardKinds();
 checkRawSheetDates();
 checkOutboundHosts();
+checkRunRecord();
 checkBoundedLoopConvention();
 checkSameProjectTypeofGuards();
 checkStaleFileRefs();

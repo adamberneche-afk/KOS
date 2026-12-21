@@ -952,7 +952,8 @@ function lcRecordedJobs_(props) {
 }
 
 /** What installLedgerCycle() would do. Changes nothing. */
-function previewLedgerCycle() {
+function previewLedgerCycle() { return runRecorded_("previewLedgerCycle", previewLedgerCycleRecorded_, this, arguments); }
+function previewLedgerCycleRecorded_() {
   return lcInstall_({ apply: false });
 }
 
@@ -1196,7 +1197,8 @@ function lcProbeMoved_(ss) {
 }
 
 /** Prints the probe's log (newest last) and its counts. Read-only. */
-function reportLedgerChangeProbe() {
+function reportLedgerChangeProbe() { return runRecorded_("reportLedgerChangeProbe", reportLedgerChangeProbeRecorded_, this, arguments); }
+function reportLedgerChangeProbeRecorded_() {
   const installed = ScriptApp.getProjectTriggers().some(function (t) { return t.getHandlerFunction() === LC_PROBE_FN; });
   const ss = SpreadsheetApp.openById(getConfig_().ledgerSsId);
   const sheet = ss.getSheetByName(LC_PROBE_TAB);

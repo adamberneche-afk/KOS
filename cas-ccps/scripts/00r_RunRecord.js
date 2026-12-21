@@ -1,0 +1,163 @@
+// =============================================================================
+// FILE: 00r_RunRecord.js
+// INCLUDE IN: cas-ccps:central-ledger, cas-ccps:teacher-dashboard
+// PURPOSE: Keeps what each check, report and preview logged in the month's
+//   "KOS run results" Google Doc, so a run's numbers are kept without being
+//   copied out of the editor's log. The Doc is a NotebookLM source and Claude
+//   Code reads it through Drive.
+// HOW: a public check*/report*/preview* function is one line that hands its
+//   body to runRecorded_():
+//     function previewX(a) { return runRecorded_("previewX", previewXRecorded_, this, arguments); }
+//     function previewXRecorded_(a) { …the body… }
+//   gas-lint's run-record check holds every such function in a recorded
+//   project to that form. Only the outermost recorded run of an execution
+//   writes, after it returns or throws; the same output from the same
+//   function within RUN_RECORD_REPEAT_S is written once. A recording problem
+//   is logged and never stops the run.
+// DATA BOUNDARY: counts and words only. A line with an email address, a Drive
+//   file ID, a student ConfigID, a 7-digit number or a word that is a name
+//   on the Ledger's roster is left out, and the entry says how many lines
+//   were. The editor's log keeps every line. When the roster can't be read,
+//   nothing is written.
+// =============================================================================
+
+const RUN_RECORD_FOLDER = "KOS run results";
+const RUN_RECORD_TITLE = "KOS run results — "; // + yyyy-MM
+const RUN_RECORD_DOC_PROP = "RUN_RECORD_DOC";  // "yyyy-MM|<the month's Doc ID>"
+const RUN_RECORD_REPEAT_S = 6 * 60 * 60;
+const RUN_RECORD_MAX_LINES = 200;
+const RUN_RECORD_NAMES_KEY = "rr:roster-names";
+// A line matching any of these is left out (see DATA BOUNDARY above).
+const RUN_RECORD_SENSITIVE = [
+  /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/,           // an email address
+  /\bVDOE-[A-Z0-9]{4,}/,                                     // a student ConfigID
+  /(?:^|[^\d])\d{7}(?!\d)/,                                  // a 7-digit student number
+];
+// A Drive file ID: a run of 25 or more ID characters with a letter and a digit.
+function runRecordHasFileId_(line) {
+  return (line.match(/[A-Za-z0-9_-]{25,}/g) || []).some(function (t) { return /\d/.test(t) && /[A-Za-z]/.test(t); });
+}
+// The editor log's line prefix, "[26-12-21 10:05:01:123 EST] ".
+const RUN_RECORD_LOG_PREFIX = /^\[\d{2}-\d{2}-\d{2} \d{1,2}:\d{2}:\d{2}:\d{3} [A-Z]{2,5}\] ?/;
+
+let RUN_RECORD_DEPTH_ = 0;
+
+// Runs fn with args, then records what it logged (the outermost run only).
+function runRecorded_(name, fn, self, args) {
+  const rr = runRecordStart_(name);
+  try {
+    return fn.apply(self, args);
+  } catch (e) {
+    rr.error = e && e.message ? e.message : String(e);
+    throw e;
+  } finally {
+    runRecordEnd_(rr);
+  }
+}
+
+function runRecordStart_(name) {
+  let from = -1;
+  try { if (typeof Logger.getLog === "function") from = String(Logger.getLog() || "").length; } catch (e) { from = -1; }
+  return { name: name, from: from, outer: RUN_RECORD_DEPTH_++ === 0, at: new Date(), error: "" };
+}
+
+function runRecordEnd_(rr) {
+  RUN_RECORD_DEPTH_ = Math.max(0, RUN_RECORD_DEPTH_ - 1);
+  if (!rr.outer || rr.from < 0) return;
+  try {
+    const lines = String(Logger.getLog() || "").slice(rr.from).split("\n")
+      .map(function (l) { return l.replace(RUN_RECORD_LOG_PREFIX, "").replace(/\s+$/, ""); })
+      .filter(function (l) { return l; });
+    if (rr.error) lines.push("Stopped with an error: " + rr.error);
+    runRecordWrite_(rr, runRecordScreen_(lines, runRecordRosterNames_()));
+  } catch (e) {
+    Logger.log("[RUN RECORD] " + rr.name + " was not recorded: " + e.message);
+  }
+}
+
+// { kept, left } : the lines that may be kept, and how many were left out.
+function runRecordScreen_(lines, names) {
+  const kept = [];
+  let left = 0;
+  lines.forEach(function (l) {
+    const words = l.match(/[A-Za-z][A-Za-z'’-]+/g) || [];
+    const sensitive = RUN_RECORD_SENSITIVE.some(function (re) { return re.test(l); }) || runRecordHasFileId_(l) ||
+      words.some(function (w) { return names.has(w); });
+    if (sensitive) left++; else kept.push(l);
+  });
+  return { kept: kept, left: left };
+}
+
+// Every word of three letters or more in the Ledger's student names, as
+// written ("Avery", "Lee-Smith"), cached for an hour.
+function runRecordRosterNames_() {
+  const cache = CacheService.getScriptCache();
+  const hit = cache.get(RUN_RECORD_NAMES_KEY);
+  if (hit) return new Set(JSON.parse(hit));
+  const words = {};
+  const sheet = SpreadsheetApp.openById(getConfig_().ledgerSsId).getSheetByName(TABS.ledger);
+  if (sheet && sheet.getLastRow() > 1) {
+    sheet.getRange(2, LEDGER.STUDENT_NAME + 1, sheet.getLastRow() - 1, 1).getValues().forEach(function (r) {
+      (String(r[0] || "").match(/[A-Za-z][A-Za-z'’-]+/g) || []).forEach(function (w) { if (w.length >= 3) words[w] = 1; });
+    });
+  }
+  const list = Object.keys(words);
+  try { cache.put(RUN_RECORD_NAMES_KEY, JSON.stringify(list), 3600); } catch (e) { /* too large to cache: read again next time */ }
+  return new Set(list);
+}
+
+// Appends one entry to the month's Doc, unless this function's last entry,
+// within RUN_RECORD_REPEAT_S, said the same.
+function runRecordWrite_(rr, screened) {
+  const shown = screened.kept.slice(0, RUN_RECORD_MAX_LINES);
+  const more = screened.kept.length - shown.length;
+  const sig = Utilities.base64Encode(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5,
+    rr.name + "\n" + screened.kept.join("\n") + "\n" + screened.left));
+  const cache = CacheService.getScriptCache();
+  if (cache.get("rr:" + rr.name) === sig) return;
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(15000)) throw new Error("the run record's lock was busy");
+  try {
+    const tz = Session.getScriptTimeZone();
+    const body = runRecordDoc_(Utilities.formatDate(rr.at, tz, "yyyy-MM")).getBody();
+    const secs = Math.round((Date.now() - rr.at.getTime()) / 1000);
+    body.appendParagraph(Utilities.formatDate(rr.at, tz, "yyyy-MM-dd HH:mm") + " · " + rr.name + "() · " +
+      secs + " s" + (rr.error ? " · stopped with an error" : "")).setHeading(DocumentApp.ParagraphHeading.HEADING3);
+    body.appendParagraph(shown.length ? shown.join("\n") : "(it logged nothing)");
+    const notes = [];
+    if (more > 0) notes.push(more + " more line" + (more === 1 ? "" : "s") + " in the editor's log");
+    if (screened.left > 0) notes.push(screened.left + " line" + (screened.left === 1 ? "" : "s") +
+      " left out: student data (the editor's log has them)");
+    if (notes.length) body.appendParagraph(notes.join("; ") + ".").setItalic(true);
+    cache.put("rr:" + rr.name, sig, RUN_RECORD_REPEAT_S);
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+// The month's Doc, in the "KOS run results" folder in My Drive: found by its
+// title (any CAS project finds the same one), made when the month has none.
+function runRecordDoc_(month) {
+  const props = PropertiesService.getScriptProperties();
+  const saved = String(props.getProperty(RUN_RECORD_DOC_PROP) || "").split("|");
+  if (saved[0] === month && saved[1]) {
+    try { return DocumentApp.openById(saved[1]); } catch (e) { /* gone: find or make it again */ }
+  }
+  const folders = DriveApp.getFoldersByName(RUN_RECORD_FOLDER);
+  const folder = folders.hasNext() ? folders.next() : DriveApp.createFolder(RUN_RECORD_FOLDER);
+  const title = RUN_RECORD_TITLE + month;
+  const files = folder.getFilesByName(title);
+  let doc;
+  if (files.hasNext()) {
+    doc = DocumentApp.openById(files.next().getId());
+  } else {
+    doc = DocumentApp.create(title);
+    DriveApp.getFileById(doc.getId()).moveTo(folder);
+    doc.getBody().getParagraphs()[0].setText(title).setHeading(DocumentApp.ParagraphHeading.TITLE);
+    doc.getBody().appendParagraph("What KOS's checks, reports and previews logged this month, oldest first: " +
+      "the time, the function, how long it ran and what it said. Counts only: a line naming a student is left out " +
+      "and counted. Written by 00r_RunRecord.js; a new Doc starts each month.");
+  }
+  props.setProperty(RUN_RECORD_DOC_PROP, month + "|" + doc.getId());
+  return doc;
+}

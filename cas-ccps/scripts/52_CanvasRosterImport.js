@@ -253,7 +253,8 @@ function rosterLeftAccounts_(course) {
   return out;
 }
 
-function previewRosterEnrollment(assignmentConfigId) {
+function previewRosterEnrollment(assignmentConfigId) { return runRecorded_("previewRosterEnrollment", previewRosterEnrollmentRecorded_, this, arguments); }
+function previewRosterEnrollmentRecorded_(assignmentConfigId) {
   return enrollCanvasRoster_({ apply: false, assignmentConfigId: assignmentConfigId });
 }
 
@@ -729,7 +730,8 @@ function _criSectionCourse_(section, period, courseByPeriod) {
 // RELABEL — a changed period for students already enrolled
 // ================================================================
 
-function previewPeriodRelabel() {
+function previewPeriodRelabel() { return runRecorded_("previewPeriodRelabel", previewPeriodRelabelRecorded_, this, arguments); }
+function previewPeriodRelabelRecorded_() {
   return relabelRosterPeriods_({ apply: false });
 }
 
@@ -842,7 +844,8 @@ function _criPeriodOverrides_(ss) {
   return out;
 }
 
-function previewPeriodOverrideSeed() {
+function previewPeriodOverrideSeed() { return runRecorded_("previewPeriodOverrideSeed", previewPeriodOverrideSeedRecorded_, this, arguments); }
+function previewPeriodOverrideSeedRecorded_() {
   return seedPeriodOverrides_({ apply: false });
 }
 
@@ -927,7 +930,8 @@ function seedPeriodOverrides_(opts) {
 // REPAIR — duplicate workspaces from re-runs before StudentAssignments
 // ================================================================
 
-function previewRosterRepair() {
+function previewRosterRepair() { return runRecorded_("previewRosterRepair", previewRosterRepairRecorded_, this, arguments); }
+function previewRosterRepairRecorded_() {
   return repairRosterDuplicates_({ apply: false });
 }
 

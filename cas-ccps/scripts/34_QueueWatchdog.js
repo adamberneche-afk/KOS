@@ -546,7 +546,8 @@ function removeQueueWatchdogTrigger() {
 // out. Preview first; both log counts only (students touched, the most for
 // one student), never who.
 // -----------------------------------------------------------------------
-function previewWatchdogIncompleteRepair() { return _wdRepairIncompletes_(false); }
+function previewWatchdogIncompleteRepair() { return runRecorded_("previewWatchdogIncompleteRepair", previewWatchdogIncompleteRepairRecorded_, this, arguments); }
+function previewWatchdogIncompleteRepairRecorded_() { return _wdRepairIncompletes_(false); }
 function repairWatchdogIncompletes() { return _wdRepairIncompletes_(true); }
 
 function _wdRepairIncompletes_(apply) {

@@ -366,7 +366,8 @@ function installFlow2Fixture(count) {
  * names its own unit's subject and not the other's, and whether two rows
  * hold the same output. Read-only; logs names of fixture units only.
  */
-function checkFlow2Fixture() {
+function checkFlow2Fixture() { return runRecorded_("checkFlow2Fixture", checkFlow2FixtureRecorded_, this, arguments); }
+function checkFlow2FixtureRecorded_() {
   const cfg = getConfig_();
   const sheet = SpreadsheetApp.openById(cfg.ledgerSsId).getSheetByName(TABS.flowInput);
   const data = sheet && sheet.getLastRow() >= 2 ? sheet.getDataRange().getValues().slice(1) : [];
@@ -488,7 +489,8 @@ function installFlow2ReflectionFixture(pairs) {
  * stamp, whether the two differ, and whether milestone 3 (not in the work,
  * claimed in the reflection) was credited. Read-only.
  */
-function checkFlow2ReflectionFixture() {
+function checkFlow2ReflectionFixture() { return runRecorded_("checkFlow2ReflectionFixture", checkFlow2ReflectionFixtureRecorded_, this, arguments); }
+function checkFlow2ReflectionFixtureRecorded_() {
   const cfg = getConfig_();
   const sheet = SpreadsheetApp.openById(cfg.ledgerSsId).getSheetByName(TABS.flowInput);
   const data = sheet && sheet.getLastRow() >= 2 ? sheet.getDataRange().getValues().slice(1) : [];
@@ -754,7 +756,8 @@ function installWarmUpFixtures() {
 // ---------------------------------------------------------------------------
 // checkFlowFixtures — per-flow readiness. Read-only.
 // ---------------------------------------------------------------------------
-function checkFlowFixtures() {
+function checkFlowFixtures() { return runRecorded_("checkFlowFixtures", checkFlowFixturesRecorded_, this, arguments); }
+function checkFlowFixturesRecorded_() {
   const cfg = getConfig_();
   const adminSs = SpreadsheetApp.openById(cfg.adminSsId);
   const ledgerSs = SpreadsheetApp.openById(cfg.ledgerSsId);

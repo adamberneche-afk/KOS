@@ -1125,7 +1125,8 @@ function setupCompetencySuggestions() {
   return { triggerInstalled: installed };
 }
 
-function previewCompetencySuggestions() {
+function previewCompetencySuggestions() { return runRecorded_("previewCompetencySuggestions", previewCompetencySuggestionsRecorded_, this, arguments); }
+function previewCompetencySuggestionsRecorded_() {
   return _s30Run_({ dryRun: true });
 }
 

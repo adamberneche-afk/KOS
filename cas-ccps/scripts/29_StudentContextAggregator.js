@@ -845,7 +845,8 @@ function setupStudentContextDocs() {
   return { triggerInstalled: installed };
 }
 
-function previewStudentContextDocs() {
+function previewStudentContextDocs() { return runRecorded_("previewStudentContextDocs", previewStudentContextDocsRecorded_, this, arguments); }
+function previewStudentContextDocsRecorded_() {
   requireScriptOwnerInteractive_();
   return _s29Run_({ dryRun: true });
 }

@@ -14,7 +14,7 @@ const path = require('path');
 const { loadGasFiles, zipBase64 } = require('../harness/gas-sandbox');
 
 const S = (f) => path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', f);
-const FILES = ['00_SharedConfig.js', '00b_ScriptOwnerGuard.js', '00c_CentralLedgerShared.js', '00h_SharedConfigWrite.js',
+const FILES = ['00_SharedConfig.js', '00r_RunRecord.js', '00b_ScriptOwnerGuard.js', '00c_CentralLedgerShared.js', '00h_SharedConfigWrite.js',
   '32_CompetencyRubricImporter.js', '40_FlowPrompts.js', '51b_CourseExport.js', '51c_CourseStart.js', '55e_Courses.js'].map(S);
 const EXPOSE = ['previewStartCourses', 'startCourses', 'courseInfo_', 'coursesTabForget_', 'flowCourseTitle_',
   'schoolCourseCodes_', 'COURSES_TAB_HEADERS', 'CR_HEADERS'];

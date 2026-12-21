@@ -68,7 +68,8 @@ function configTabReport_(ss) {
 
 // The editor's entry point: each ignored row by number and key, with the
 // key it most likely meant.
-function checkConfigTab() {
+function checkConfigTab() { return runRecorded_("checkConfigTab", checkConfigTabRecorded_, this, arguments); }
+function checkConfigTabRecorded_() {
   requireScriptOwner_();
   const report = configTabReport_(SpreadsheetApp.openById(getConfig_().ledgerSsId));
   if (!report.found) {
