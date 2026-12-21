@@ -164,6 +164,18 @@ test('a held next lesson still sets the due day, as the dashboard says, and the 
   assert.doesNotMatch(slide.text(), /on hold/, 'the hold is for the teacher\'s notes, not the projected slide');
 });
 
+test('a held lesson has no agenda: its days are skipped, and none is counted missing', () => {
+  const { exported, ss, sandbox } = load();
+  const ls = ss.getSheetByName('LessonSchedule');
+  ls.getRange(1, 7).setValue('release');
+  ls.getRange(3, 7).setValue('HOLD'); // 8175-L07, from Thu Oct 29
+  const res = exported.makeAgendaDeck_('8175', '2026-10-29');
+  assert.equal(res.success, false);
+  assert.match(res.error, /8175-L07 is on hold in LessonSchedule: it has no agenda until you release it in 📅 Lessons/);
+  assert.notEqual(exported.nextAgendaDay_('8175', '2026-10-28'), '2026-10-29', 'the next agenda day skips the held lesson');
+  assert.equal(exported.agendaMissingDay_(ss, exported.getConfig_(), '2026-10-29', 1), '', 'the morning check does not make one');
+});
+
 test('a new day goes on top of the same deck; remaking a day replaces its slide and keeps the teacher\'s notes', () => {
   const { exported, sandbox, ss, decks } = load();
   const doc = exported.makeOrRefreshLessonDoc_('8175-L06', { today: new sandbox.Date('2026-10-26T12:00:00Z') });

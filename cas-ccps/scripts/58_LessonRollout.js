@@ -41,9 +41,9 @@
 //      and never stops the run.
 //
 // HOLD. A lesson whose LessonSchedule release cell says HOLD (55) is left
-// out of steps 1 to 3: no student doc is made or shared for it, current or
-// upcoming, until the teacher clears the hold. Its teacher lesson doc (3b)
-// and the agenda (3c) still come, and each run logs it as a HOLD row.
+// out of steps 1 to 3c: no student doc is made or shared for it, current or
+// upcoming, and no teacher lesson doc or agenda is made for it, until the
+// teacher clears the hold. Each run logs it as a HOLD row.
 //
 // SHADOW FIRST. ROLLOUT_AUTO_APPLY (Script Property or the Ledger's _CONFIG
 // tab; blank/"off", one course code, or "all", like the pivot flags) decides
@@ -271,7 +271,7 @@ function lessonRollout_(opts) {
   });
   Object.keys(plan).forEach(function (course) {
     plan[course].held.forEach(function (l) {
-      log(modes[course], course, lessonConfigId_(l.key), "HOLD", 0, "held in LessonSchedule: no student docs made or shared");
+      log(modes[course], course, lessonConfigId_(l.key), "HOLD", 0, "held in LessonSchedule: no student docs, lesson doc or agenda");
     });
   });
   // A lesson in parts (68): its parts, unless students already have it whole.
@@ -378,10 +378,11 @@ function lessonRollout_(opts) {
   });
 
   // 3b. The teacher's lesson doc (66), once per lesson; a later night only
-  // refreshes its Class status. For courses the rollout acts for.
+  // refreshes its Class status. For courses the rollout acts for; a held
+  // lesson gets none.
   Object.keys(plan).forEach(function (course) {
     if (modes[course] !== "APPLY") return;
-    plan[course].lessons.concat(plan[course].held).forEach(function (l) {
+    plan[course].lessons.forEach(function (l) {
       const lesson = lessonConfigId_(l.key);
       if (Date.now() > deadline) {
         log("APPLY", course, lesson, ROLLOUT_CONTINUES, 0, "lesson doc not reached: time budget used; the next run continues");
@@ -419,7 +420,7 @@ function lessonRollout_(opts) {
       const day = nextAgendaDay_(course, localYmd_(now));
       if (!day) {
         log("APPLY", course, "-", "AGENDA", 0, "no agenda made: no class day for this course in the next 14 days " +
-          "(LessonSchedule, ClassSchedule and NoSchoolDays)");
+          "(LessonSchedule, ClassSchedule and NoSchoolDays) whose lesson isn't on hold");
         return;
       }
       if (agendaDone[day]) {

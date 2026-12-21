@@ -4848,3 +4848,15 @@ their places as data nothing writes. "Done ✓" (`COMPLIANT`) stays, because
 the admin panel's `manuallyMarkCompliant` still writes it; the student guide
 now says "Your teacher marked this assignment done." (the operator, 12-20,
 from the documentation audit: "drop both", narrowed to what nothing writes).
+
+### 2026-12-21 — A held lesson gets no lesson doc or agenda
+
+Hold in 📅 Lessons (LessonSchedule's `release` = `HOLD`) used to stop only
+the student docs; the nightly rollout still made the lesson's teacher doc
+and its agenda slides. Now the rollout makes no lesson doc for a held
+lesson (58), and the agenda leaves out a course whose lesson that day is
+held (67): the day's slide carries the other courses, the next agenda day
+skips it, and the morning check doesn't count it missing. A held next
+lesson still sets the current lesson's due day and is named in its notes.
+The guides say so (the operator, 12-20, from the documentation audit, G20:
+"change Hold").

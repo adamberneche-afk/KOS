@@ -59,10 +59,12 @@ const AGENDA_NOTES_PROMPT = "How did today go? What took longer or shorter than 
 const AG_W = 720, AG_H = 405;
 const AG_CANOPY = "#1A2621", AG_INK = "#1A2621", AG_MUTED = "#64706A", AG_TINT = "#ECE8DD", AG_ROW = "#F6F4EE";
 
-// A course's part of a day's slide, or { error } when it doesn't meet then.
+// A course's part of a day's slide, or { error } when it doesn't meet then
+// or its lesson that day is on hold (55: a held lesson has no agenda).
 function _agCourseDay_(ss, cfg, code, ymd) {
   const lesson = _agLessonOn_(ss, code, ymd);
   if (!lesson) return { error: "No " + code + " lesson is dated on or before " + ymd + " in LessonSchedule." };
+  if (lesson.hold) return { error: lesson.key + " is on hold in LessonSchedule: it has no agenda until you release it in 📅 Lessons." };
   const a = lessonGet_(lesson.key);
   if (!a) return { error: "No lesson " + lesson.key + "." };
   const meetings = _ldocMeetings_(ss, cfg, code, lesson.start, lesson.end);
@@ -186,7 +188,7 @@ function nextAgendaDay_(code, ymd) {
     day.setUTCDate(day.getUTCDate() + 1);
     const d = day.toISOString().slice(0, 10);
     const lesson = _agLessonOn_(ss, code, d);
-    if (!lesson) continue;
+    if (!lesson || lesson.hold) continue;
     const meetings = _ldocMeetings_(ss, cfg, code, lesson.start, lesson.end);
     if (meetings.some(function (m) { return m.date === d; })) return d;
   }
@@ -194,12 +196,12 @@ function nextAgendaDay_(code, ymd) {
 }
 
 // Whether any course meets on the date (its lesson's meetings, a period of it
-// that day), for agendaMissingDay_. Lighter than _agCourseDay_, which reads
+// that day, the lesson not on hold), for agendaMissingDay_. Lighter than _agCourseDay_, which reads
 // the lesson doc.
 function agendaClassDay_(ss, cfg, ymd) {
   return _agCourses_(ss).some(function (code) {
     const lesson = _agLessonOn_(ss, code, ymd);
-    if (!lesson) return false;
+    if (!lesson || lesson.hold) return false;
     const named = _ldocCoursePeriods_(ss, cfg, code).length > 0;
     return _ldocMeetings_(ss, cfg, code, lesson.start, lesson.end).some(function (m) {
       return m.date === ymd && (m.periods.length > 0 || !named);
@@ -223,13 +225,14 @@ function agendaMissingDay_(ss, cfg, fromYmd, days) {
 
 // ── Reads ────────────────────────────────────────────────────────────────────
 
-// The course's lesson on a date: the latest start on or before it.
+// The course's lesson on a date: the latest start on or before it, with its
+// LessonSchedule hold.
 function _agLessonOn_(ss, code, ymd) {
   const rows = lessonScheduleRows_(ss, Session.getScriptTimeZone())[code] || [];
   let at = -1;
   rows.forEach(function (r, i) { if (r.start <= ymd) at = i; });
   if (at === -1) return null;
-  return { key: rows[at].key, start: rows[at].start, end: rows[at + 1] ? rows[at + 1].start : "" };
+  return { key: rows[at].key, start: rows[at].start, end: rows[at + 1] ? rows[at + 1].start : "", hold: !!rows[at].hold };
 }
 
 // The day's blocks: [{ title, mode, detail, cols: { "1st A": 5, ... }, fixed }].
