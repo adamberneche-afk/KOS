@@ -172,7 +172,7 @@ test('jsAttr() round-trips hostile names through a real onclick handler', () => 
 
 test('the dashboard\'s onclick buttons use jsAttr() for names and ids', () => {
   const src = require('fs').readFileSync(path.join(SCRIPTS, '07_TeacherDashboardPage.html'), 'utf8'); // the page since audit 4.5
-  ['wrIdSafe', 'wrNameSafe', 'rvConfigSafe', 'rvNameSafe'].forEach((v) => {
+  ['wrIdSafe', 'wrNameSafe'].forEach((v) => {
     assert.match(src, new RegExp('const ' + v + '\\s*=\\s*jsAttr\\('), v);
   });
 });
@@ -350,13 +350,6 @@ test('a roster row shows when the work was submitted', () => {
   ]);
   assert.match(main, /No checks yet · submitted Oct 21, 2026 9:05 AM/);
   assert.equal((main.match(/· submitted /g) || []).length, 1, 'no "submitted —" for work never submitted');
-});
-
-test('a pending-review row names the suggested rating as the review does: "SCR 3 — Limited supervision", not "3/5" (dashboard audit #6)', () => {
-  const { main } = renderedRoster([rosterStudent({ statusClass: 'pending-review', status: 'Waiting for your review',
-    configId: 'W-1', suggestedRating: 3, evalState: 'NOT_PASSING', checkCount: 1 })]);
-  assert.match(main, /AI-suggested rating: SCR 3 — Limited supervision\./);
-  assert.doesNotMatch(main, /\/5/);
 });
 
 test('who hasn\'t submitted: a count under the cards that filters the roster, and clears again', () => {
@@ -721,12 +714,12 @@ test('✉ Parent Reports and Student Context narrow by course and student', () =
 test('rows that need the teacher come first in each lesson section', () => {
   const { main } = renderedRoster([
     rosterStudent({ name: 'A Early', googleId: 'a@example.invalid', period: '1' }),
-    rosterStudent({ name: 'Z Review', googleId: 'z@example.invalid', period: '4', statusClass: 'pending-review', status: 'PENDING_TEACHER_REVIEW' }),
+    rosterStudent({ name: 'Z Flagged', googleId: 'z@example.invalid', period: '4', statusClass: 'flagged', status: 'ERROR_TIMEOUT' }),
     rosterStudent({ name: 'B Middle', googleId: 'b@example.invalid', period: '2' }),
     rosterStudent({ name: 'Y Flagged', googleId: 'y@example.invalid', period: '3', statusClass: 'flagged', status: 'ERROR_TIMEOUT' }),
   ]);
   const order = [...main.matchAll(/<div class="student-name">(?:<button[^>]*>)?([^<]+)</g)].map((m) => m[1]);
-  assert.deepEqual(order, ['Y Flagged', 'Z Review', 'A Early', 'B Middle']);
+  assert.deepEqual(order, ['Y Flagged', 'Z Flagged', 'A Early', 'B Middle']);
 });
 
 function scrContext() {

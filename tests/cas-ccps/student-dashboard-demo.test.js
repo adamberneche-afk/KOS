@@ -71,7 +71,7 @@ test('the teacher gets the fixture: both courses, every card state, the real les
   assert.equal(d.error, undefined);
   assert.equal(d.dashboard.googleId, 'demo', 'the header shows "demo", no address');
   assert.deepEqual(d.student, { name: 'Demo Student', id: '0000000', account: 'demo' });
-  for (const pill of ['Not started', 'Being checked', 'Revise', 'Couldn’t be checked ⚠', 'Passed ✓', 'Turned in']) {
+  for (const pill of ['Not started', 'Being checked', 'Revise', 'Couldn’t be checked ⚠', 'Passed ✓']) {
     assert.ok(pillsOf(d).includes(pill), 'a card that is ' + pill);
   }
   const lessons = exported.DASH_DEMO_LESSONS;
@@ -197,7 +197,7 @@ test('the demo page calls only getDemoDashboardData, whatever is pressed', () =>
   const main = els.main.innerHTML;
   assert.match(main, /Do next/);
   assert.match(main, /<b>Not yet:<\/b>/);
-  for (const pill of ['Not started', 'Being checked', 'Revise', 'Couldn’t be checked ⚠', 'Passed ✓', 'Turned in']) {
+  for (const pill of ['Not started', 'Being checked', 'Revise', 'Couldn’t be checked ⚠', 'Passed ✓']) {
     assert.ok(main.includes('>' + pill + '<'), 'the page shows ' + pill);
   }
   assert.doesNotMatch(main, /href="https:/, 'no card links anywhere real');

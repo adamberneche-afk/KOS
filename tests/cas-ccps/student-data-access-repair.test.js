@@ -67,7 +67,7 @@ test('applying brings this year\'s docs in line and revokes last year\'s', () =>
   const working = fx.doc('working', { editors: [ALICE, OTHER], viewers: [BOB] });
   fx.row(working, ALICE, 'ACTIVE', '2026-27 S1');
   const submitted = fx.doc('submitted', { editors: [BOB] });
-  fx.row(submitted, BOB, 'PENDING_TEACHER_REVIEW', '2026-27 S1');
+  fx.row(submitted, BOB, 'COMPLIANT', '2026-27 S1');
   const lastYear = fx.doc('last year', { editors: [ALICE], viewers: [TEACHER] });
   fx.row(lastYear, ALICE, 'COMPLIANT', '2025-26 S2');
   const exportFile = fx.doc('SCR Export — 2026-09-01', {});

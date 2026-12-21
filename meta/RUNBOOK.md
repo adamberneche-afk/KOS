@@ -280,8 +280,7 @@ is something that waits on the teacher.
 
 **Day 1.** A day with no LessonContext has no warm-up. With the hold on,
 every new Flow 2 result is held and the student reads "Your teacher may be
-reviewing this feedback". Work a teacher must confirm shows "Turned in".
-A family safety message is emailed once to the owner, and only within 24
+reviewing this feedback". A family safety message is emailed once to the owner, and only within 24
 hours of arriving.
 
 **Day 3.** Turn-in checks Studio didn't answer after three tries are
@@ -300,7 +299,7 @@ the last dated lesson see nothing new. Family threads are still listed
 be sent. A break inside the absence pauses the school-day jobs.
 
 **Coming back, in order:** the overnight email and `showSetupStatus()`;
-held feedback; CHECK_FAILED turn-ins and "Turned in" work; family mail on
+held feedback; CHECK_FAILED turn-ins; family mail on
 WAITING ON YOU; unit drafts marked ABANDONED; SCR suggestions.
 
 ## Students joining and leaving

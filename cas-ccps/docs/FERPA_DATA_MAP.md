@@ -836,12 +836,10 @@ enforced in code:
 2. **Only teacher-decided values leave.** A confirmed score prints a number;
    anything still awaiting review prints no number and is counted instead.
    The report reads Ledger `TURN_IN_FINAL_SCORE` and `SCRDecisionLog`, and
-   never `TURN_IN_SUGGESTED_SCORE` or `SCRSuggestions`. This follows the
-   decision the system already made for students in
-   `01_StudentDoc_ContainerScript.js`'s `PENDING_TEACHER_REVIEW` state, which
-   shows no score because "nothing is final until the teacher confirms or
-   overrides it" — a parent is further from the work than the student, so the
-   rule applies with more force, not less.
+   never `TURN_IN_SUGGESTED_SCORE` or `SCRSuggestions`. Nothing an AI
+   suggests is final until the teacher confirms or overrides it, and a parent
+   is further from the work than the student, so the rule applies with more
+   force, not less.
 3. **One student at a time.** There is no "copy all" action. Each report is
    one child's record, and a bulk control would make the most consequential
    action the easiest one to take by accident.

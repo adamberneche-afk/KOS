@@ -76,12 +76,10 @@ const CAS_THEME_HTML = [
   '.course-tab .tab-badge,.course-tab.active .tab-badge{background:var(--color-deep-canopy)}',
   '.dash-tabs button[aria-selected="true"]{border-bottom-color:var(--color-deep-canopy);color:var(--color-deep-canopy)}',
   // Status: a human checkpoint in the Ochre wash, done in the Jade wash.
-  '.badge-pending-review,.pill-NEEDS_ACTION{background:var(--color-ochre-wash);color:var(--color-ochre-text)}',
+  '.pill-NEEDS_ACTION{background:var(--color-ochre-wash);color:var(--color-ochre-text)}',
   '.badge-compliant,.badge-passed-before,.pill-DONE,.rec-chip.done,.pill-submit{background:var(--color-jade-wash);color:var(--color-jade-text)}',
-  // The human checkpoint (a submission waiting for the teacher, work to revise): Heliotrope Ochre.
-  '.card-pending-review .count{color:var(--color-ochre-text)}',
-  '.student-row.pending-review,.card.NEEDS_ACTION{border-left-color:var(--color-heliotrope-ochre)}',
-  'button[onclick^="openScoreReview"]{background:var(--color-heliotrope-ochre)!important;color:var(--color-deep-canopy)!important}',
+  // The human checkpoint (work to revise): Heliotrope Ochre.
+  '.card.NEEDS_ACTION{border-left-color:var(--color-heliotrope-ochre)}',
   '.do-next{border-color:var(--color-sunlit-parchment);border-left-color:var(--color-deep-canopy)}',
   // Links: Jade text, underlined, in the page (the masthead's keep their own look).
   'a:not([role="menuitem"]):not(.skip-link):not(header a){color:var(--color-jade-text)}',

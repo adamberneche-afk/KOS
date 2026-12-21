@@ -39,13 +39,13 @@ test('lessonScheduleRows_: dated rows by course, by start; a Date cell read as i
   });
 });
 
-test('a card\'s due date: due, due today, was due; none once done or turned in, or for a lesson not in the schedule', () => {
+test('a card\'s due date: due, due today, was due; none once done, or for a lesson not in the schedule', () => {
   const { exported } = load();
   const schedule = { '8177': [{ key: '8177-a', start: '2026-11-16' }, { key: '8177-b', start: '2026-11-19' },
     { key: '8177-c', start: '2026-11-23' }, { key: '8177-d', start: '2026-11-25' }] };
   const card = (lessonKey, over) => Object.assign({ lessonKey, statusClass: 'NEEDS_ACTION', statusPill: 'Revise' }, over || {});
   const cards = [card('8177-a'), card('8177-b'), card('8177-c'), card('8177-d'), card('8177-b', { statusClass: 'DONE', statusPill: 'Passed ✓' }),
-    card('8177-b', { statusClass: 'IN_PROGRESS', statusPill: 'Turned in' }), card('8177-zzz'), card('')];
+    card('8177-zzz'), card('')];
   const weekdays = (ymd) => { const d = new Date(ymd + 'T12:00:00Z').getUTCDay(); return d !== 0 && d !== 6; };
   exported._dashAddDueDates_(cards, schedule, new Date('2026-11-20T15:00:00-05:00'), weekdays);
   const said = plain(cards).map((a) => [a.dueOn, a.dueText]);
@@ -54,7 +54,6 @@ test('a card\'s due date: due, due today, was due; none once done or turned in, 
     ['2026-11-20', 'Due today'],
     ['2026-11-24', 'Due Tue, Nov 24'],
     ['', ''],
-    ['2026-11-20', ''],
     ['2026-11-20', ''],
     ['', ''],
     ['', ''],

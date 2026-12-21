@@ -78,7 +78,7 @@ function getDemoDashboardData() {
 // so the two courses together show every card state.
 const DASH_DEMO_PLAN = {
   "8175": ["PASSED", "PASSED", "REVISE", "BEING_CHECKED", "NOT_STARTED"],
-  "8177": ["TURNED_IN", "PASSED", "COULDNT_CHECK", "REVISE", "NOT_STARTED"]
+  "8177": ["BEING_CHECKED", "PASSED", "COULDNT_CHECK", "REVISE", "NOT_STARTED"]
 };
 // A state as the Ledger and the staging pipeline would hold it. Days ago:
 // when it was last submitted and last checked.
@@ -87,8 +87,7 @@ const DASH_DEMO_STATES = {
   BEING_CHECKED: { status: "ACTIVE", pipeline: "IN_PROCESS", submitted: 0 },
   REVISE:        { status: "COMPLETE", lastResult: "NEEDS_REVISION", submitted: 2, checked: 2 },
   COULDNT_CHECK: { status: "ERROR_EVALUATION", submitted: 3 },
-  PASSED:        { status: "COMPLETE", lastResult: "PASSED", submitted: 8, checked: 8 },
-  TURNED_IN:     { status: "PENDING_TEACHER_REVIEW", lastResult: "PASSED", submitted: 6, checked: 6 }
+  PASSED:        { status: "COMPLETE", lastResult: "PASSED", submitted: 8, checked: 8 }
 };
 
 function _dashDemoDaysAgo_(now, n) {
@@ -688,7 +687,7 @@ function _dashAddDueDates_(assignments, schedule, now, isDay) {
     const due = lesson ? lessonDueDay_(rows, lesson, isDay) : "";
     if (!due) return;
     a.dueOn = due;
-    if (a.statusClass === "DONE" || a.statusPill === "Turned in") return;
+    if (a.statusClass === "DONE") return;
     const p = due.split("-").map(Number);
     const label = Utilities.formatDate(new Date(Date.UTC(p[0], p[1] - 1, p[2], 17)), tz, "EEE, MMM d");
     a.dueText = due === today ? "Due today" : due > today ? "Due " + label : "Was due " + label;
@@ -1696,7 +1695,7 @@ function dashQueuedFileIds_(cfg) {
 
 const DASH_NO_SUBMIT_STATUSES = {
   PENDING: "ALREADY_QUEUED", STAGED: "ALREADY_QUEUED",
-  PENDING_TEACHER_REVIEW: "ALREADY_TURNED_IN", COMPLIANT: "ALREADY_TURNED_IN",
+  COMPLIANT: "ALREADY_TURNED_IN",
   ARCHIVED: "NOT_REGISTERED", SCHEDULED: "NOT_OPEN_YET"
 };
 
@@ -2100,8 +2099,6 @@ function resolveStudentStatus_(status, pipeline, feedbackInComments, lastResult)
       if (lastResult === "NEEDS_REVISION") return "Feedback ready — revise, then submit again: " + where;
       return "Feedback is ready: " + where;
     }
-    // Where every passing turn-in lands until the teacher confirms its score.
-    case "PENDING_TEACHER_REVIEW": return "Turned in — waiting for your teacher";
     case "COMPLIANT":           return "Done ✓ — your teacher confirmed it";
     // 03 emails the teacher for both (2026-10-22, UX audit fix-first 4), so
     // the student isn't told to report what the teacher already knows, and
@@ -2147,7 +2144,6 @@ function resolveStudentClass_(status, pipeline, lastResult) {
     case "ACTIVE":              return "NOT_STARTED";
     case "PENDING": case "STAGED": return "IN_PROGRESS";
     case "COMPLETE":            return lastResult === "PASSED" ? "DONE" : "NEEDS_ACTION";
-    case "PENDING_TEACHER_REVIEW": return "IN_PROGRESS";
     case "COMPLIANT":           return "DONE";
     default:                    return "ISSUE";
   }

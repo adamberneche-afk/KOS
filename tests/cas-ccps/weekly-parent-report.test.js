@@ -5,10 +5,9 @@
 // code path in cas-ccps that sends student data outside the school's
 // Workspace domain, and the rule that makes that acceptable is narrow: only
 // values a teacher actually decided may leave. The system already settled
-// the narrower version of that question in
-// 01_StudentDoc_ContainerScript.js's PENDING_TEACHER_REVIEW branch, which
-// shows the *student* no number at all because "nothing is final until the
-// teacher confirms or overrides it." These tests pin the same rule for the
+// the narrower version of that question in the turn-in review (retired
+// 2026-12), which showed the *student* no number at all because "nothing is
+// final until the teacher confirms or overrides it." These tests pin the same rule for the
 // parent-facing path the way student-context-aggregator.test.js pins its
 // own FERPA redaction fix — permanently, and by behaviour rather than by
 // comment.

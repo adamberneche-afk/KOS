@@ -45,11 +45,8 @@
 //   2. Only teacher-decided values appear. See the next section.
 //
 // ── NO UNREVIEWED AI VALUE REACHES A PARENT ─────────────────────────────────
-// This system already answered the narrower version of this question and
-// answered it no: 01_StudentDoc_ContainerScript.js's PENDING_TEACHER_REVIEW
-// state shows the *student* "Submitted — Awaiting Teacher Review" and no
-// number, because "nothing is final until the teacher confirms or overrides
-// it." 30_SCRSuggestionEngine.js puts it harder still: "a suggestion that
+// No AI value is final until a teacher confirms or overrides it.
+// 30_SCRSuggestionEngine.js puts it harder still: "a suggestion that
 // was never acted on by a teacher has no place in the official record, by
 // design." A parent is further from the work than the student is, so the
 // same rule applies with more force, not less.
@@ -162,7 +159,7 @@ function _parentReportRetentionYears_() {
 // ---------------------------------------------------------------------------
 // _getParentReportLogSheet_
 // Get-or-create, header-seeding. Same self-healing convention as
-// createSCRTabs_() and _ensureTurnInReviewColumns_().
+// createSCRTabs_().
 // ---------------------------------------------------------------------------
 function _getParentReportLogSheet_(cfg) {
   const ss = SpreadsheetApp.openById(cfg.ledgerSsId);

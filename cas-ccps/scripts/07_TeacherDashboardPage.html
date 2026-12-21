@@ -83,7 +83,6 @@ header button:not([role="menuitem"]):focus-visible,header select:focus-visible{o
 .card-compliant .count{color:#184A34}.card-pending .count{color:#7A460E}
 .card-flagged .count{color:#b3261e}.card-total .count{color:#1A2621}
 /* Pending Review is purple: a quick, deliberate step, not trouble (amber, red). */
-.card-pending-review .count{color:#7A460E}
 .card-passed .count{color:#184A34}.card-passed-before .count{color:#184A34}
 .card-not-passing .count{color:#64706A}.card-not-checked .count{color:var(--neutral-700)}
 .card-filter{cursor:pointer;transition:box-shadow .15s}
@@ -136,8 +135,6 @@ button[data-pr-copy="subject"]{background:#fff;color:#1A2621;border:1px solid #1
 .student-row.es-PASSED_BEFORE:not(.flagged){border-left-color:#2E7D5B}
 .student-row.es-NOT_PASSING:not(.flagged){border-left-color:#64706A}
 .student-row.es-NOT_CHECKED:not(.flagged){border-left-color:var(--neutral-300)}
-.card-pending-review{cursor:pointer;transition:box-shadow .15s}
-.card-pending-review:hover{box-shadow:0 3px 10px rgba(0,0,0,.15)}
 .unit-section{margin-bottom:28px}
 .unit-header{font-size:13px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--neutral-200)}
 .student-row{background:white;border-radius:8px;padding:14px 16px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:flex-start;box-shadow:0 1px 2px rgba(0,0,0,.08);border-left:4px solid var(--neutral-300);transition:box-shadow .15s,transform .1s}
@@ -147,7 +144,6 @@ button[data-pr-copy="subject"]{background:#fff;color:#1A2621;border:1px solid #1
 .student-row.queued{border-left-color:#64706A}
 .student-row.evaluated{border-left-color:#64706A}
 .student-row.not-started{border-left-color:var(--neutral-300)}
-.student-row.pending-review{border-left-color:#E08E36}
 .student-row.flagged{border-left-color:#b3261e;background:#fef7f7}
 .student-name{font-weight:500;font-size:14px;margin-bottom:3px}
 .student-meta{font-size:12px;color:var(--text-secondary)}
@@ -162,7 +158,6 @@ button[data-pr-copy="subject"]{background:#fff;color:#1A2621;border:1px solid #1
 .badge-not-started{background:var(--neutral-100);color:var(--neutral-700)}
 .badge-flagged{background:#fce8e6;color:#b3261e}
 .badge-unknown{background:var(--neutral-100);color:var(--neutral-700)}
-.badge-pending-review{background:#FDF3E7;color:#7A460E}
 footer{text-align:center;padding:16px;font-size:12px;color:var(--text-secondary)}
 
 /* ── M2: MODAL ── */
@@ -481,25 +476,6 @@ footer{text-align:center;padding:16px;font-size:12px;color:var(--text-secondary)
   </div>
 </div>
 
-<!-- Pending Review modal — NEW (Say/Do Ledger cas-ccps finding #1). Where a
-     teacher confirms or overrides a genuine-complete submission's AI-suggested
-     score — the step that finally makes the turn-in gate's decision terminal,
-     instead of the silent auto-approval this finding was about. Same
-     modal-backdrop/modal/modal-header/modal-body convention as the two
-     modals above, but with real controls (not read-only like the profile
-     modal, and not a long form like the lesson modal). -->
-<div class="modal-backdrop" id="score-review-modal-backdrop" onclick="if(event.target===this)closeScoreReviewModal()">
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="score-review-modal-title" style="max-width:440px">
-    <div class="modal-header">
-      <h2 id="score-review-modal-title">Review submission</h2>
-      <button class="modal-close" onclick="closeScoreReviewModal()" aria-label="Close">×</button>
-    </div>
-    <div class="modal-body" id="score-review-modal-body">
-      <p style="font-size:13px;color:var(--text-secondary)">Loading…</p>
-    </div>
-  </div>
-</div>
-
 <!-- Weekly Parent Reports modal — 36_WeeklyParentReport.js.
      Same modal-backdrop/modal/modal-header/modal-body convention as the
      three modals above. Wider than the review modal because each row shows
@@ -655,7 +631,6 @@ function clearWrFilter() {
 // filter toggle — a simple boolean rather than a bucket key, since there's
 // only ever one thing to filter to (mirrors applyWrFilter()/clearWrFilter()'s
 // re-render-from-cache shape, just simpler since there's no bucket to pick).
-let _activePendingReviewFilter = false;
 // Lesson picker and the summary-card filters (render()). null = default:
 // the current lesson(s), no filter.
 let _lessonView = null;
@@ -1007,11 +982,6 @@ function toggleEvalFilter(key) {
   if (_lastDashData) render(_lastDashData);
 }
 
-function togglePendingReviewFilter() {
-  _activePendingReviewFilter = !_activePendingReviewFilter;
-  if (_lastDashData) render(_lastDashData);
-}
-
 // esc() prints 0 as blank (it treats every falsy value as empty), so the
 // SCR queue read "2 met,  not met". Counts go through escNum() (2026-10-22,
 // UX audit).
@@ -1120,108 +1090,6 @@ function renderStudentProfileModal(profile, fallbackName) {
 
 function closeStudentProfileModal() {
   _closePanel("profile-modal-backdrop");
-}
-
-// ── Pending Review modal ─────────────────────────────────────────────────────
-// NEW (Say/Do Ledger cas-ccps finding #1). Opened from a PENDING_TEACHER_REVIEW
-// roster row's "Review Submission" button (see render() below). Unlike the
-// read-only profile modal above, this one has real controls — accept the
-// AI-suggested SCR rating as-is, or enter another — either action round-trips to
-// teacherConfirmTurnInScore()/teacherOverrideTurnInScore() and, on success,
-// closes the modal and refreshes the roster.
-function openScoreReview(configId, name, suggestedScore) {
-  const backdrop = document.getElementById("score-review-modal-backdrop");
-  const body     = document.getElementById("score-review-modal-body");
-  const title    = document.getElementById("score-review-modal-title");
-  if (!backdrop || !body || !title) return;
-
-  title.textContent = name ? "Review — " + name : "Review submission";
-  renderScoreReviewModal(configId, suggestedScore);
-
-  _openPanel("score-review-modal-backdrop", closeScoreReviewModal);
-}
-
-function renderScoreReviewModal(configId, suggestedScore) {
-  const body = document.getElementById("score-review-modal-body");
-  if (!body) return;
-  // Two independent escape passes, same order and same reason as the
-  // "locked" bucket's View Profile button above: HTML-attribute-escape "
-  // first (this onclick attribute is double-quoted), then JS-string-escape '
-  // (the browser decodes &quot; back to " before the JS parser ever sees this
-  // attribute's text, so the ' escape has to survive that decode). ConfigIDs
-  // are actually always [A-Z0-9-]+ (see extractFileId_/scanCompliance_'s
-  // regex in 04_Form2_TurnInGate.js), so neither pass is reachable in
-  // practice — done anyway so this function is safe on its own terms, not
-  // dependent on staying in sync with a regex defined in a different file.
-  const safeConfigId = String(configId).replace(/"/g,"&quot;").replace(/'/g,"\\'");
-
-  let html = '<div id="score-review-error" class="form-error" role="alert" aria-live="assertive"></div>';
-
-  if (suggestedScore) {
-    html += '<p style="font-size:13px;color:var(--text-secondary);margin-bottom:14px">' +
-      'This submission passed all automated checks. The AI-suggested rating is <strong>' +
-      esc('SCR ' + scrLabel(suggestedScore)) + '</strong> (1 is the highest; it suggests 2 to 4).</p>' +
-      '<button id="score-review-accept-btn" onclick="submitTurnInConfirm(\'' + safeConfigId + '\')" ' +
-      'style="width:100%;background:#1A2621;color:white;border:none;padding:10px;border-radius:6px;' +
-      'font-size:14px;font-weight:500;cursor:pointer;margin-bottom:14px">Accept ' +
-      esc('SCR ' + scrLabel(suggestedScore)) + ' as the final rating</button>';
-  } else {
-    html += '<p style="font-size:13px;color:var(--text-secondary);margin-bottom:14px">' +
-      'This submission passed all automated checks, but was evaluated before AI scoring was ' +
-      'added to the feedback checker — enter an SCR rating directly below.</p>';
-  }
-
-  html += '<div class="field" style="margin-bottom:10px">' +
-    '<label for="score-review-override">Or enter a different SCR rating (1–5, 1 is the highest)</label>' +
-    '<input type="number" id="score-review-override" min="1" max="5" step="1" placeholder="1–5" style="width:100px">' +
-    '<div class="hint">The AI suggests only 2 to 4; 1 and 5 are yours to give.</div>' +
-    '</div>' +
-    '<button id="score-review-override-btn" onclick="submitTurnInOverride(\'' + safeConfigId + '\')" ' +
-    'style="width:100%;background:none;border:1px solid #1A2621;color:#1A2621;padding:9px;border-radius:6px;' +
-    'font-size:14px;font-weight:500;cursor:pointer">Submit this rating instead</button>';
-
-  body.innerHTML = html;
-}
-
-function closeScoreReviewModal() {
-  _closePanel("score-review-modal-backdrop");
-}
-
-function _scoreReviewError(msg) {
-  const el = document.getElementById("score-review-error");
-  if (!el) return;
-  el.textContent = msg;
-  el.style.display = "block";
-}
-
-function submitTurnInConfirm(configId) {
-  google.script.run
-    .withSuccessHandler(_handleTurnInDecisionResult)
-    .withFailureHandler(function(e) { _scoreReviewError(e && e.message ? e.message : "Could not save — try again."); })
-    .teacherConfirmTurnInScore(configId);
-}
-
-function submitTurnInOverride(configId) {
-  const input = document.getElementById("score-review-override");
-  const val   = input ? parseInt(input.value, 10) : NaN;
-  if (!Number.isInteger(val) || val < 1 || val > 5) {
-    _scoreReviewError("Enter a whole number from 1 to 5.");
-    return;
-  }
-  google.script.run
-    .withSuccessHandler(_handleTurnInDecisionResult)
-    .withFailureHandler(function(e) { _scoreReviewError(e && e.message ? e.message : "Could not save — try again."); })
-    .teacherOverrideTurnInScore(configId, val);
-}
-
-function _handleTurnInDecisionResult(res) {
-  if (!res || !res.success) {
-    _scoreReviewError((res && res.error) || "Could not save — try again.");
-    return;
-  }
-  closeScoreReviewModal();
-  showToast("✅ Rating recorded — SCR " + scrLabel(res.finalRating));
-  loadData();
 }
 
 // ── Weekly parent reports ───────────────────────────────────────────────────
@@ -2649,8 +2517,7 @@ function setPrStudent(v) { _prStudent = v || ""; if (_prData) renderParentReport
 // ── SCR Review modal (Open Items #4) ────────────────────────────────────────
 // List-based like the Weekly Parent Reports modal just above — an SCR queue
 // entry is keyed on student+competency, not a single roster row, so this
-// reuses that per-row-status pattern rather than the single-item Pending
-// Review modal's pattern (openScoreReview() etc. above).
+// reuses that per-row-status pattern.
 let _scrQueue = [];
 let _scrShowAll = false; // false: only rows with a suggestion (2026-10-22)
 let _scrRetries = []; // re-ratings ready to confirm (the SCR retry, D15)
@@ -2988,7 +2855,6 @@ If you expect to see students here:
   // the list below; clicking it again clears the filter.
   const count = st => inView.filter(s => s.evalState === st).length;
   const flagged = inView.filter(s => s.statusClass === "flagged").length;
-  const pendingReview = inView.filter(s => s.statusClass === "pending-review").length;
   const card = (key, cls, n, label) =>
     `<div class="summary-card ${cls} card-filter${_evalFilter === key ? " card-active" : ""}" onclick="toggleEvalFilter('${key}')" role="button" tabindex="0" aria-pressed="${_evalFilter === key}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleEvalFilter('${key}');}"><div class="count">${n}</div><div class="label">${label}</div></div>`;
   // In "All assignments" a student has one row per assignment, so the first
@@ -3004,7 +2870,6 @@ If you expect to see students here:
     ${card("PASSED_BEFORE", "card-passed-before", count("PASSED_BEFORE"), "↩️ Passed before, now revising")}
     ${card("NOT_PASSING", "card-not-passing", count("NOT_PASSING"), "✏️ Checked, not passing yet")}
     ${card("NOT_CHECKED", "card-not-checked", count("NOT_CHECKED"), "⚪ Not checked yet")}
-    ${pendingReview ? `<div class="summary-card card-pending-review" onclick="togglePendingReviewFilter()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();togglePendingReviewFilter();}"><div class="count">${pendingReview}</div><div class="label">Pending Review</div></div>` : ""}
     ${card("FLAGGED", "card-flagged", flagged, "Needs attention")}
   </div>`;
   // Not one of the cards above, which add up to the total: work not yet
@@ -3026,17 +2891,6 @@ If you expect to see students here:
     html += `<div style="background:#ECE8DD;border-radius:8px;padding:10px 16px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
       <span style="font-size:13px;color:#1A2621">Showing ${studentsToShow.length} ${esc(WR_FILTER_LABEL[_activeWrFilter]||"")}</span>
       <button onclick="clearWrFilter()" style="background:none;border:1px solid #1A2621;color:#1A2621;border-radius:4px;padding:4px 10px;font-size:12px;cursor:pointer">Clear filter</button>
-    </div>`;
-  }
-  // NEW (finding #1): a second, independent filter toggle — the Pending
-  // Review card above. Combines with the warm-up-readiness filter above if
-  // both happen to be active (each just narrows studentsToShow further),
-  // though in practice a teacher would only ever use one at a time.
-  if (_activePendingReviewFilter) {
-    studentsToShow = studentsToShow.filter(s => s.statusClass === "pending-review");
-    html += `<div style="background:#FDF3E7;border-radius:8px;padding:10px 16px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
-      <span style="font-size:13px;color:#7A460E">Showing ${studentsToShow.length} awaiting your review</span>
-      <button onclick="togglePendingReviewFilter()" style="background:none;border:1px solid #E08E36;color:#7A460E;border-radius:4px;padding:4px 10px;font-size:12px;cursor:pointer">Clear filter</button>
     </div>`;
   }
 
@@ -3061,18 +2915,18 @@ If you expect to see students here:
     if (!units[key]) { units[key] = []; unitNames[key] = s.assignmentName; }
     units[key].push(s);
   });
-  const needsYou = s => (s.statusClass === "flagged" || s.statusClass === "pending-review" || s.statusClass === "held") ? 0 : 1;
+  const needsYou = s => (s.statusClass === "flagged" || s.statusClass === "held") ? 0 : 1;
   Object.keys(units).forEach(k => units[k].sort((a, b) => needsYou(a) - needsYou(b) ||
     String(a.period).localeCompare(String(b.period), undefined, { numeric: true }) || a.name.localeCompare(b.name)));
 
   const badgeMap = {
     compliant:"badge-compliant", active:"badge-active", queued:"badge-queued",
     evaluated:"badge-evaluated", "not-started":"badge-not-started",
-    "pending-review":"badge-pending-review", "held":"badge-held",
+    "held":"badge-held",
     flagged:"badge-flagged", unknown:"badge-unknown"
   };
 
-  if ((_activeWrFilter || _activePendingReviewFilter || _evalFilter) && studentsToShow.length === 0) {
+  if ((_activeWrFilter || _evalFilter) && studentsToShow.length === 0) {
     html += `<div style="text-align:center;padding:40px 24px;color:var(--text-secondary)">No students match this filter right now.</div>`;
   }
 
@@ -3117,26 +2971,10 @@ If you expect to see students here:
         const wrNameSafe = jsAttr(s.name);
         wrNextStep = '<button onclick="openStudentProfile(\'' + wrIdSafe + '\', \'' + wrNameSafe + '\')" style="margin-top:6px;background:none;border:1px solid #1A2621;color:#1A2621;border-radius:4px;padding:3px 9px;font-size:12px;cursor:pointer">View Profile →</button>';
       }
-      // NEW (Say/Do Ledger cas-ccps finding #1): shown on every
-      // PENDING_TEACHER_REVIEW row regardless of which (if any) warm-up
-      // readiness filter is active — a separate variable from wrNextStep
-      // above since these are independent concerns, not mutually exclusive
-      // bucket states. Same double-escape pattern as the "locked" bucket's
-      // View Profile button just above, for the same reason (onclick
-      // attribute — see that comment) — including the same esc()-then-&#39;
-      // fix for rvNameSafe.
+      // A row whose feedback is held for the teacher (39j) gets its next step.
       let reviewNextStep = "";
-      if (s.statusClass === "pending-review") {
-        const rvConfigSafe = jsAttr(s.configId);
-        const rvNameSafe   = jsAttr(s.name);
-        const rvScoreArg   = s.suggestedRating == null ? "null" : String(s.suggestedRating);
-        const rvScoreNote  = s.suggestedRating == null
-          ? "No AI-suggested rating — enter one directly."
-          : "AI-suggested rating: SCR " + scrLabel(s.suggestedRating) + ".";
-        reviewNextStep = '<div style="font-size:12px;color:#7A460E;margin-top:4px">' + rvScoreNote + '</div>' +
-          '<button onclick="openScoreReview(\'' + rvConfigSafe + '\', \'' + rvNameSafe + '\', ' + rvScoreArg + ')" style="margin-top:6px;background:#E08E36;color:#1A2621;border:none;border-radius:4px;padding:4px 10px;font-size:12px;font-weight:600;cursor:pointer">Review Submission →</button>';
-      } else if (s.statusClass === "held") reviewNextStep = heldRowStep(s); // 39j
-      const pipelineBadge = ["active", "queued", "flagged", "pending-review", "held"].includes(s.statusClass)
+      if (s.statusClass === "held") reviewNextStep = heldRowStep(s); // 39j
+      const pipelineBadge = ["active", "queued", "flagged", "held"].includes(s.statusClass)
         ? `<div class="status-badge ${badgeMap[s.statusClass] || 'badge-unknown'}">${esc(BADGE_WORDS[s.statusClass] || s.status)}</div>` : "";
       html += `<div class="student-row ${s.statusClass} es-${s.evalState}">
         <div>
@@ -3206,7 +3044,7 @@ function _populateTermDropdown(data) {
 // The roster's status badges: the server's codes stay (resolveClass_), the
 // words a teacher reads are these (2026-10-22).
 const BADGE_WORDS = { queued: "Waiting to be checked", active: "Being checked now",
-  flagged: "Couldn't be checked ⚠", "pending-review": "Waiting for your review", held: "Feedback held for you" };
+  flagged: "Couldn't be checked ⚠", held: "Feedback held for you" };
 
 // ── M4: STUDENT CONTEXT TAB ───────────────────────────────────────────────
 // FIXED (finding #9): this page is only ever built for the authorized

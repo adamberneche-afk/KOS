@@ -423,7 +423,7 @@ Where this page describes the doc menu, feedback at the top or end of the doc, S
 
   <p>Students turn in on Canvas by submitting their document's link, and the teacher grades there. CAS has no turn-in step: its job is feedback and keeping the SCR current. The Turn-In Form (Form 2) and its gate in Script 04 were retired on 2026-10-10 (P0-04, <code>meta/PRD_CAS_RESEARCH_PIVOT.md</code>). <code>dispatchFormSubmit</code> (Script 18) calls only the intake handler, so a submission to an old Turn-In Form is ignored. The setup wizard no longer creates the form.</p>
 
-  <p>Script 04 keeps only helpers that other files call: <code>findLedgerRow_</code>, <code>scanCompliance_</code>, <code>extractScrRating_</code>, <code>_ensureTurnInReviewColumns_</code>, <code>_lockDocAfterSubmission_</code> and <code>extractFileId_</code>.</p>
+  <p>Script 04 keeps only helpers that other files call: <code>scanCompliance_</code>, <code>extractScrRating_</code> and <code>_lockDocAfterSubmission_</code>.</p>
 </div>
 
 <!-- SCRIPT PROJECTS -->

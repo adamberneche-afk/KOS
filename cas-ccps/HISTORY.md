@@ -4834,3 +4834,17 @@ Finish Setup is run, and then only where the switch is blank. The 🎟 panel's "
 says setup turns codes on; the Quick Start, the reference guide and the UX
 reference teach the code as the norm, with the link only where codes are off
 (the operator, 12-20, from the documentation audit, G1).
+
+### 2026-12-21 — The turn-in review and "Turned in" are retired
+
+Nothing has written `PENDING_TEACHER_REVIEW` since the turn-in gate went
+(2026-10-10), so its review path is gone: the Teacher Dashboard's Pending
+Review card, filter, badge and score-review modal, `teacherConfirmTurnInScore`
+and `teacherOverrideTurnInScore` (07), the admin panel's pending count (10),
+the student's "Turned in" pill, wording and demo card (00, 00e, 01, 13), its
+theme rules (00i) and its test. A row still carrying the status reads
+"Status unavailable — check with your teacher". Ledger columns 19–22 keep
+their places as data nothing writes. "Done ✓" (`COMPLIANT`) stays, because
+the admin panel's `manuallyMarkCompliant` still writes it; the student guide
+now says "Your teacher marked this assignment done." (the operator, 12-20,
+from the documentation audit: "drop both", narrowed to what nothing writes).

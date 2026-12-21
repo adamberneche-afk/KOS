@@ -45,7 +45,7 @@
 //   applyReviewQueueTextScrub()      — empties that column (see below).
 // =============================================================================
 
-const SDA_SUBMITTED_STATUSES = ["PENDING_TEACHER_REVIEW", "COMPLIANT"];
+const SDA_SUBMITTED_STATUSES = ["COMPLIANT"];
 const SDA_TIME_BUDGET_MS = 4.5 * 60 * 1000;
 const SDA_CURSOR_PROP = "STUDENT_DATA_ACCESS_REPAIR_CURSOR";
 const SDA_CLASS_FOLDERS_NAME = "_Student Shared Folders";
