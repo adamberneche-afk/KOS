@@ -6,6 +6,20 @@ This file holds the current plan of record's era; `node tools/archive/search.js 
 searches the archived ones entry by entry.
 <!-- /archive:pointer -->
 
+### The RTP as a notebook, its sources kept current by every push (2026-12-21)
+
+The operator moved the RTP from Gemini to a NotebookLM notebook, because
+the Gemini skills weren't reading their context files. A `notebook` target
+in `tools/rtp-harness/build.js` writes the instructions as a notebook
+source (about 16,000 characters, over NotebookLM's 10,000 for chat
+settings) and short chat settings that point to it. `tools/notebook-publish`
+gains an `rtp` notebook: after every full push it writes the instructions,
+the persona docs' notebook editions (a notebook retrieves passages, and
+each edition's headings name its persona), `TURN_LOOP_REFERENCE`, the
+protocols, `SESSION_LOG_FORMAT` and `FLOWS_BRIEFING` into Google Docs.
+The live state is the six Docs Apps Script already rewrites, added once.
+Setup: `kos-personal/rtp/notebook/README.md`.
+
 ### Docs audit: one RTP on any harness, and this file's name (2026-12-20)
 
 The documentation audit's kos-personal pass, with the operator's answers

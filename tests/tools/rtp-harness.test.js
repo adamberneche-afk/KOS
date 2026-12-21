@@ -122,3 +122,37 @@ test('generic: the context file holds every knowledge file once, unchanged, unde
   }
 });
 
+
+// The notebook target: the instructions as a notebook source, the chat
+// settings that point to it, and the sources notebook-publish writes.
+const NB = path.join(ROOT, 'kos-personal', 'rtp', 'notebook');
+
+test('notebook: the chat settings fit NotebookLM\'s 10,000 characters and point to RTP_INSTRUCTIONS', () => {
+  const s = fs.readFileSync(path.join(NB, 'CHAT_SETTINGS.md'), 'utf8');
+  assert.ok(s.length < 10000, s.length + ' characters');
+  assert.match(s, /Your instructions are the source RTP_INSTRUCTIONS/);
+  for (const doc of ['KOS_GEMINI_BRIEF', 'KOS_LATEST_PRIMER', 'KOS_OPEN_DECISIONS', 'KOS_CORE_FACTS', 'KOS_FAMILY_SIGNAL', 'KOS_SMP_REGISTER']) {
+    assert.match(s, new RegExp(doc), doc);
+  }
+});
+
+test('notebook: the instructions read the brief source first, write nothing and log their harness', () => {
+  const p = fs.readFileSync(path.join(NB, 'RTP_INSTRUCTIONS.md'), 'utf8');
+  assert.doesNotMatch(p, /\{\{[A-Z_>]/, 'nothing unfilled');
+  assert.match(p, /^# RTP_INSTRUCTIONS[\s\S]{0,300}Notebook source: RTP_INSTRUCTIONS\./);
+  assert.match(p, /read the source `KOS_GEMINI_BRIEF` first[\s\S]{0,200}three check words \(start, middle and end\)/);
+  assert.match(p, /you never write one yourself: show the exact row/);
+  assert.match(p, /`Harness: NotebookLM`/);
+  assert.doesNotMatch(p, /context file|RTP_CONTEXT|docs\.google\.com/);
+});
+
+test('notebook: one source per knowledge file, the personas as their notebook editions, each naming itself', () => {
+  const { notebookSources } = require(BUILD);
+  const s = notebookSources();
+  assert.equal(Object.keys(s).length, 13);
+  assert.equal(s.RTP_INSTRUCTIONS, fs.readFileSync(path.join(NB, 'RTP_INSTRUCTIONS.md'), 'utf8'));
+  for (const [name, text] of Object.entries(s)) assert.ok(text.includes('Notebook source: ' + name), name);
+  const edition = fs.readFileSync(path.join(ROOT, 'kos-personal', 'rtp-core-router', 'notebook-sources', 'PERSONA_MUSE_V5_1.md'), 'utf8');
+  assert.ok(s.PERSONA_MUSE_V5_1.endsWith(edition), 'the notebook edition, unchanged');
+  assert.ok(s.SESSION_LOG_FORMAT.endsWith(fs.readFileSync(path.join(ROOT, 'kos-personal', 'claude-project', 'SESSION_LOG_FORMAT.md'), 'utf8')));
+});
