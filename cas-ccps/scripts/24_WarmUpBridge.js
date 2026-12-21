@@ -816,7 +816,8 @@ function validateQueueBuild() {
 // (52) and fix ClassSchedule first. Logs counts only.
 const WQ_NOT_MEETING = "NOT_MEETING";
 
-function previewOffDayWarmUps() {
+function previewOffDayWarmUps() { return runRecorded_("previewOffDayWarmUps", previewOffDayWarmUpsRecorded_, this, arguments); }
+function previewOffDayWarmUpsRecorded_() {
   return retireOffDayWarmUps_({ apply: false });
 }
 

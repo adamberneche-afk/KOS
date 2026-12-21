@@ -69,7 +69,8 @@ function commentHistoryFindings_(steps) {
 }
 
 /** Editor: runs the comment history check on a scratch Doc and trashes it. */
-function checkCommentHistory() {
+function checkCommentHistory() { return runRecorded_("checkCommentHistory", checkCommentHistoryRecorded_, this, arguments); }
+function checkCommentHistoryRecorded_() {
   requireScriptOwner_();
   const doc = DocumentApp.create("CAS comment history check (made-up text, safe to delete)");
   doc.getBody().setText("Made-up work for a comment history check.");

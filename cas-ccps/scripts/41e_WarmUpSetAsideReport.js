@@ -24,7 +24,8 @@ const WSA_DAYS = 14;
 const WSA_TOP = 12;
 
 // Editor: logs and returns the tally.
-function reportWarmUpSetAsides() {
+function reportWarmUpSetAsides() { return runRecorded_("reportWarmUpSetAsides", reportWarmUpSetAsidesRecorded_, this, arguments); }
+function reportWarmUpSetAsidesRecorded_() {
   requireScriptOwner_();
   const r = warmUpSetAsides_(SpreadsheetApp.openById(getConfig_().ledgerSsId), new Date(), WSA_DAYS);
   r.lines.forEach(function (l) { Logger.log("[WSA] " + l); });

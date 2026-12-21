@@ -153,7 +153,8 @@ function configChangeLine_(result) {
 }
 
 // Editor: check now and log what changed.
-function reportConfigChanges() {
+function reportConfigChanges() { return runRecorded_("reportConfigChanges", reportConfigChangesRecorded_, this, arguments); }
+function reportConfigChangesRecorded_() {
   requireScriptOwner_();
   const r = configChangeCheck_(SpreadsheetApp.openById(getConfig_().ledgerSsId), PropertiesService.getScriptProperties(), new Date());
   Logger.log("[S88] " + (r.first ? "First check: the configuration is recorded; changes from now on go to " + CCL_LOG_TAB + "."

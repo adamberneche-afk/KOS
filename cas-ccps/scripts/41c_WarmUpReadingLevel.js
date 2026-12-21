@@ -195,7 +195,8 @@ function rlReportFromRows_(rows, now) {
 }
 
 /** Run from the editor: the last two weeks of warm-up reading grades, per course. */
-function reportWarmUpReadingLevel() {
+function reportWarmUpReadingLevel() { return runRecorded_("reportWarmUpReadingLevel", reportWarmUpReadingLevelRecorded_, this, arguments); }
+function reportWarmUpReadingLevelRecorded_() {
   const sheet = SpreadsheetApp.openById(getConfig_().ledgerSsId).getSheetByName(RL_TAB);
   const rows = sheet && sheet.getLastRow() > 1
     ? sheet.getRange(2, 1, sheet.getLastRow() - 1, RL_HEADERS.length).getValues() : [];

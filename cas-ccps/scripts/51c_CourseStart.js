@@ -31,7 +31,8 @@
 
 const CS_TEXT_EXTENSIONS = /\.(xml|html?)$/i;
 
-function previewStartCourses() {
+function previewStartCourses() { return runRecorded_("previewStartCourses", previewStartCoursesRecorded_, this, arguments); }
+function previewStartCoursesRecorded_() {
   requireScriptOwnerInteractive_();
   return _csRun_(false);
 }

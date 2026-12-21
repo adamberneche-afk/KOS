@@ -59,7 +59,8 @@ const EH_D8_FAILURE_BAR = 0.05;
 
 // Editor entry point: logs the weeks by course and by flow, Studio's runs
 // per day, and rewrites the Measures, FlowMeasures and TalkMeasures tabs.
-function reportEvaluationHealth() {
+function reportEvaluationHealth() { return runRecorded_("reportEvaluationHealth", reportEvaluationHealthRecorded_, this, arguments); }
+function reportEvaluationHealthRecorded_() {
   const out = evaluationHealth_({ write: true });
   out.rows.forEach(function (r) {
     Logger.log("[S69] " + EH_HEADERS.slice(0, -1).map(function (h, i) { return h + "=" + r[i]; }).join(" "));
@@ -309,7 +310,8 @@ function _ehRound_(x, places) {
 // =============================================================================
 const RC_LEVELS = ["MET", "PARTIALLY_MET", "NOT_MET"];
 
-function reportRegradeConsistency(opts) {
+function reportRegradeConsistency(opts) { return runRecorded_("reportRegradeConsistency", reportRegradeConsistencyRecorded_, this, arguments); }
+function reportRegradeConsistencyRecorded_(opts) {
   opts = opts || {};
   if (!opts.beforeSsId) {
     throw new Error("reportRegradeConsistency: pass { beforeSsId: <ID of a copy of the Ledger from before the re-grade> }.");
@@ -480,7 +482,8 @@ const FLOW2_FIRST_EPOCH_LABEL = "earlier model, Studio before the rebuild";
 const GV_REGRADE_FROM = "2026-11-15T14:30:00-05:00";
 const GV_REGRADE_TO = "2026-11-15T14:50:00-05:00";
 
-function reportGradingByVersion(opts) {
+function reportGradingByVersion(opts) { return runRecorded_("reportGradingByVersion", reportGradingByVersionRecorded_, this, arguments); }
+function reportGradingByVersionRecorded_(opts) {
   opts = opts || {};
   if (!opts.beforeSsId) {
     throw new Error("reportGradingByVersion: pass { beforeSsId: <ID of a copy of the Ledger from before the 11-15 re-grade> }.");

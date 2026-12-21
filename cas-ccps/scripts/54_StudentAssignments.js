@@ -65,7 +65,8 @@ function readStudentAssignments_(ss) {
 // when the teacher replaced the pacing-guide units with his own lessons
 // (2026-10-07). Logs counts only.
 // ---------------------------------------------------------------------------
-function previewArchiveAssignment() {
+function previewArchiveAssignment() { return runRecorded_("previewArchiveAssignment", previewArchiveAssignmentRecorded_, this, arguments); }
+function previewArchiveAssignmentRecorded_() {
   return archiveAssignment_({ apply: false });
 }
 

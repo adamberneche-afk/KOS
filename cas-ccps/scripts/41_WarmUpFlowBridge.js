@@ -1372,12 +1372,10 @@ function wfbApplyFlow3_(wqSheet, found, queueId, raw, forcedFallback) {
 
 // ── Shape gate (Flow 3) ── GUARDRAIL: warmup-shape-gate (93b) ───────────────
 //
-// 2026-10-19: 18 of the first 126 delivered warm-ups were not warm-ups: the
-// Flow 3 prompt echoed back, a third-person description of it, or a list of
-// its fields. Each passed _wfbCheckPlausible_, which only asks that the
-// output share words with the input, and a copy of the input shares all of
-// them. A warm-up is a few sentences to the student, so anything carrying
-// the prompt's own headings or vocabulary, a list, or a page of text is
+// A warm-up is a few sentences to the student. Studio can return the Flow 3
+// prompt echoed back, a description of it or a list of its fields, which pass
+// _wfbCheckPlausible_ (a copy of the input shares all its words), so anything
+// carrying the prompt's headings or vocabulary, a list, or a page of text is
 // refused here.
 const WFB_WARMUP_MAX_CHARS = 900;
 const WFB_WARMUP_PROMPT_MARKERS = [
@@ -1386,26 +1384,23 @@ const WFB_WARMUP_PROMPT_MARKERS = [
   "warm-up prompt", "warmup prompt", "competency gap",
 ];
 const WFB_ANCHOR_FALLBACK = "ANCHOR_FALLBACK";
-// 2026-11-20: 17 of 56 set-asides in two weeks were Gemini summarizing its
-// baseline instructions ("The provided document outlines a baseline warm-up
-// exercise for a student named …"), caught only because they had no "?".
+// Gemini summarizing its baseline instructions ("The provided document
+// outlines a baseline warm-up exercise for a student named …").
 const WFB_WARMUP_SUMMARY_MARKERS = [
   "the document", "the provided", "the guidelines", "the specifications",
   "the instructions", "student named",
 ];
-// The other 39 were good warm-ups ending in a direction rather than a
-// question ("Think about a time … and describe what helped you …"). A last
+// A good warm-up can end in a direction rather than a question ("Think
+// about a time … and describe what helped you …"). A last
 // sentence that starts with one of these verbs and asks for an answer with
 // one of the second list counts as the question.
 const WFB_WARMUP_DIRECTION_START = /^(?:now,?\s+)?(?:think|describe|share|tell|explain|picture|imagine|consider|reflect|recall|remember|name|write)\b/i;
 const WFB_WARMUP_DIRECTION_ASK = /\b(?:describe|share|tell|explain|name|write|say|give)\b/i;
 
-// 2026-10-21: 8 of a night's 17 shape failures were Flow 3's whole prompt
-// (3,400 characters, the Mode A text with its fields filled), so Studio
-// returned its input; they read "longer than 900 characters" until this.
-// Most of the rest had no question mark: a sentence about the anchor (that
-// it already fits), not the anchor. The question rule applies only with an
-// anchor to compare, since 5 of the 67 lesson anchors have no "?".
+// Studio can return Flow 3's whole prompt (the Mode A text with its fields
+// filled), or a sentence about the anchor (that it already fits) instead of
+// the anchor. The question rule applies only with an anchor to compare,
+// since some lesson anchors have no "?".
 const WFB_WARMUP_PROMPT_ECHO = ["you are personalizing a warm-up", "you are generating a warm-up",
   "you are writing a baseline warm-up", "your role:"];
 
@@ -1485,11 +1480,11 @@ function repairWarmUpTextBox() {
   return result;
 }
 
-// Flow 3 jobs that ended at ERROR because Studio's output failed the
-// plausibility check (before 2026-10-20 that failed the row; it now gets the
-// anchor): delivers the teacher's anchor for each one whose day hasn't
-// passed, and notes ANCHOR_FALLBACK on its return row for 34c. Counts only.
-function previewFailedWarmUpRepair() { return wfbRepairFailedWarmUps_(true); }
+// Flow 3 jobs left at ERROR by a failed plausibility check: delivers the
+// teacher's anchor for each one whose day hasn't passed, and notes
+// ANCHOR_FALLBACK on its return row for 34c. Counts only.
+function previewFailedWarmUpRepair() { return runRecorded_("previewFailedWarmUpRepair", previewFailedWarmUpRepairRecorded_, this, arguments); }
+function previewFailedWarmUpRepairRecorded_() { return wfbRepairFailedWarmUps_(true); }
 function repairFailedWarmUps() { return wfbRepairFailedWarmUps_(false); }
 
 function wfbRepairFailedWarmUps_(dryRun) {
@@ -1524,11 +1519,11 @@ function wfbRepairFailedWarmUps_(dryRun) {
   return result;
 }
 
-// Flow 4 jobs that ended at EVAL_ERROR because the feedback failed the
-// plausibility check (before 2026-10-20's looser Flow 4 check): applies the
+// Flow 4 jobs left at EVAL_ERROR by a failed plausibility check: applies the
 // saved model output again under the current check, and scores each one that
 // now passes. Counts only.
-function previewFailedWarmUpScoring() { return wfbRepairFailedScoring_(true); }
+function previewFailedWarmUpScoring() { return runRecorded_("previewFailedWarmUpScoring", previewFailedWarmUpScoringRecorded_, this, arguments); }
+function previewFailedWarmUpScoringRecorded_() { return wfbRepairFailedScoring_(true); }
 function repairFailedWarmUpScoring() { return wfbRepairFailedScoring_(false); }
 
 // The same jobs, when the teacher has read each one's feedback (RawOutput in
@@ -1537,7 +1532,8 @@ function repairFailedWarmUpScoring() { return wfbRepairFailedScoring_(false); }
 // "market value" and "industry standards" for an answer about negotiating
 // pay). Parse and score-range checks still apply. Read every row the
 // preview counts before running it.
-function previewAcceptFailedWarmUpFeedback() { return wfbRepairFailedScoring_(true, true); }
+function previewAcceptFailedWarmUpFeedback() { return runRecorded_("previewAcceptFailedWarmUpFeedback", previewAcceptFailedWarmUpFeedbackRecorded_, this, arguments); }
+function previewAcceptFailedWarmUpFeedbackRecorded_() { return wfbRepairFailedScoring_(true, true); }
 function acceptFailedWarmUpFeedback() { return wfbRepairFailedScoring_(false, true); }
 
 function wfbRepairFailedScoring_(dryRun, accept) {
@@ -1596,7 +1592,8 @@ function wfbCountScored_(result, row) {
 // so the new job is retried and counted like any other. At most
 // WFB_INPUTS_PER_RUN per run (Studio drops runs when many rows land at
 // once); run again for the rest. Counts and lesson dates only.
-function previewEvalErrorRescore() { return wfbRescoreEvalErrors_(true); }
+function previewEvalErrorRescore() { return runRecorded_("previewEvalErrorRescore", previewEvalErrorRescoreRecorded_, this, arguments); }
+function previewEvalErrorRescoreRecorded_() { return wfbRescoreEvalErrors_(true); }
 function rescoreEvalErrorWarmUps() { return wfbRescoreEvalErrors_(false); }
 
 function wfbRescoreEvalErrors_(dryRun) {
@@ -1937,7 +1934,8 @@ function retryWarmUpFolderPathFailures() {
  * Studio UI cannot answer — a Flow whose trigger matched zero rows reports a
  * green "Run Completed", which is indistinguishable from working.
  */
-function checkWarmUpFlowLiveness() {
+function checkWarmUpFlowLiveness() { return runRecorded_("checkWarmUpFlowLiveness", checkWarmUpFlowLivenessRecorded_, this, arguments); }
+function checkWarmUpFlowLivenessRecorded_() {
   const ctx = wfbLedger_();
   const returns = wfbTab_(ctx.ss, TABS.warmUpFlowReturn, WFB_RETURN_HEADERS);
   const everReturned = { 3: 0, 4: 0 };
@@ -2007,7 +2005,8 @@ function checkWarmUpFlowLiveness() {
  * the harvest reads, so it cannot drift from the code the way a hand-written
  * setup document does.
  */
-function checkFlowBinding() {
+function checkFlowBinding() { return runRecorded_("checkFlowBinding", checkFlowBindingRecorded_, this, arguments); }
+function checkFlowBindingRecorded_() {
   const ctx = wfbLedger_();
   const report = { returnRows: 0, ok: 0, problems: [], expected: [] };
 
@@ -2232,7 +2231,8 @@ function _wfbDiagnoseReturnRow_(row, knownIds) {
  * READY is flagged as `stuckAtReady`: harvestFlowInputResults() processes
  * only EVALUATED rows, so it would sit unharvested.
  */
-function checkFlow2Binding() {
+function checkFlow2Binding() { return runRecorded_("checkFlow2Binding", checkFlow2BindingRecorded_, this, arguments); }
+function checkFlow2BindingRecorded_() {
   const ctx = wfbLedger_();
   const tabName = (ctx.cfg.tabs && ctx.cfg.tabs.flowInput) || 'FlowInput';
   const sheet = ctx.ss.getSheetByName(tabName);

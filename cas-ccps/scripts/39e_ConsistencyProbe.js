@@ -235,7 +235,8 @@ function flow2ConsistencyLine_(ss) {
 }
 
 // Editor: the report, every version.
-function reportFlow2Consistency() {
+function reportFlow2Consistency() { return runRecorded_("reportFlow2Consistency", reportFlow2ConsistencyRecorded_, this, arguments); }
+function reportFlow2ConsistencyRecorded_() {
   requireScriptOwner_();
   const lines = consistencyLines_(consistencyReport_(_cpRows_(SpreadsheetApp.openById(getConfig_().ledgerSsId))));
   lines.forEach(function (l) { Logger.log("[Consistency] " + l); });

@@ -63,7 +63,8 @@ const CWC_DUE_TIME = "23:59";
 const CWC_POINTS = 100;
 const CWC_SETTING = "CANVAS_WEEKLY_CARTRIDGE";
 
-function previewWeeklyCanvasCartridge() {
+function previewWeeklyCanvasCartridge() { return runRecorded_("previewWeeklyCanvasCartridge", previewWeeklyCanvasCartridgeRecorded_, this, arguments); }
+function previewWeeklyCanvasCartridgeRecorded_() {
   return weeklyCanvasCartridge_({ apply: false });
 }
 

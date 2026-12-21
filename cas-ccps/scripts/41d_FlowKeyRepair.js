@@ -19,7 +19,8 @@
 
 const FKR_NO_ROW = "No WarmUpQueue row for Queue_ID";
 
-function previewFlowKeyRepair() { return flowKeyRepair_(true); }
+function previewFlowKeyRepair() { return runRecorded_("previewFlowKeyRepair", previewFlowKeyRepairRecorded_, this, arguments); }
+function previewFlowKeyRepairRecorded_() { return flowKeyRepair_(true); }
 function repairFlowKeyReturns() { return flowKeyRepair_(false); }
 
 function flowKeyRepair_(dryRun) {

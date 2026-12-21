@@ -215,7 +215,8 @@ function logDataAxiomsSummary_(ss) {
 }
 
 /** Editor: each axiom's result, and every violation and warning by tab and row. Changes nothing. */
-function checkDataAxioms() {
+function checkDataAxioms() { return runRecorded_("checkDataAxioms", checkDataAxiomsRecorded_, this, arguments); }
+function checkDataAxiomsRecorded_() {
   requireScriptOwner_();
   const report = dataAxiomsReport_(SpreadsheetApp.openById(getConfig_().ledgerSsId));
   Logger.log("[S92] " + dataAxiomsLine_(report));

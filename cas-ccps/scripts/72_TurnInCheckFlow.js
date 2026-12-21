@@ -594,7 +594,8 @@ function turnInAnswerLines_(rep, sinceYmd) {
 }
 
 /** Editor function: how the turn-in question lands, counts only. sinceYmd optional, "YYYY-MM-DD". */
-function reportTurnInAnswers(sinceYmd) {
+function reportTurnInAnswers(sinceYmd) { return runRecorded_("reportTurnInAnswers", reportTurnInAnswersRecorded_, this, arguments); }
+function reportTurnInAnswersRecorded_(sinceYmd) {
   const s = typeof sinceYmd === "string" ? sinceYmd : "";
   const lines = turnInAnswerLines_(turnInAnswerReport_(SpreadsheetApp.openById(getConfig_().ledgerSsId), s), s);
   Logger.log(lines.join("\n"));
@@ -749,7 +750,8 @@ function _ticDiagnoseReturnRow_(row, knownIds) {
  * and diagnoses every return row against it. Read-only. Counts and column
  * numbers only.
  */
-function checkTurnInCheckFlowBinding() {
+function checkTurnInCheckFlowBinding() { return runRecorded_("checkTurnInCheckFlowBinding", checkTurnInCheckFlowBindingRecorded_, this, arguments); }
+function checkTurnInCheckFlowBindingRecorded_() {
   const ss = _ticLedger_();
   const report = { returnRows: 0, ok: 0, problems: [] };
   Logger.log("[TIC] Flow 6's last step adds a row to " + TIC_RETURN_TAB + ":");
@@ -780,7 +782,8 @@ function checkTurnInCheckFlowBinding() {
 }
 
 /** How many inputs wait, and has Flow 6 ever answered? Read-only. */
-function checkTurnInCheckFlowLiveness() {
+function checkTurnInCheckFlowLiveness() { return runRecorded_("checkTurnInCheckFlowLiveness", checkTurnInCheckFlowLivenessRecorded_, this, arguments); }
+function checkTurnInCheckFlowLivenessRecorded_() {
   const ss = _ticLedger_();
   const report = { ready: 0, consumed: 0, failed: 0, returns: 0, everReturned: false };
   _ticValues_(ss.getSheetByName(TIC_INPUT_TAB), TIC_INPUT_HEADERS.length).forEach(function (r) {

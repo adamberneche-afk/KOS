@@ -254,7 +254,8 @@ function retentionMissingDateColumns_(cfg, now) {
 
 // Read-only. Logs the schedule and, per record, how many rows are past
 // their period and how many of those are archived. Changes nothing.
-function checkRetentionSchedule() {
+function checkRetentionSchedule() { return runRecorded_("checkRetentionSchedule", checkRetentionScheduleRecorded_, this, arguments); }
+function checkRetentionScheduleRecorded_() {
   const cfg = getConfig_();
   const now = new Date();
   const tz = Session.getScriptTimeZone();
@@ -309,7 +310,8 @@ function _retentionPendingSheet_(cfg, create) {
   return sheet;
 }
 
-function previewRetentionDisposition() {
+function previewRetentionDisposition() { return runRecorded_("previewRetentionDisposition", previewRetentionDispositionRecorded_, this, arguments); }
+function previewRetentionDispositionRecorded_() {
   const cfg = getConfig_();
   const now = new Date();
   const tz = Session.getScriptTimeZone();

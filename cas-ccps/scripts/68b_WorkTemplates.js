@@ -76,7 +76,8 @@ function _wtStatus_(part, live) {
  * the file opens as the part's type. Changes nothing.
  * @returns {{ parts: number, ok: number, unset: number, problems: number, rows: Object[] }}
  */
-function previewWorkTemplates() {
+function previewWorkTemplates() { return runRecorded_("previewWorkTemplates", previewWorkTemplatesRecorded_, this, arguments); }
+function previewWorkTemplatesRecorded_() {
   const live = _wtConfigNow_();
   const rows = workTemplateParts_().map(function (p) {
     const s = _wtStatus_(p, live);

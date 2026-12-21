@@ -34,7 +34,8 @@
 // The tab's header row is 00_SharedConfig.js's TM_HEADERS (StudentObjectives,
 // last, is what the Student Dashboard's reflection questions quote).
 
-function previewAssignmentSeed() {
+function previewAssignmentSeed() { return runRecorded_("previewAssignmentSeed", previewAssignmentSeedRecorded_, this, arguments); }
+function previewAssignmentSeedRecorded_() {
   return seedAssignments_({ apply: false });
 }
 
@@ -163,7 +164,8 @@ function _asObjectivesJson_(a) {
   return JSON.stringify(out);
 }
 
-function previewAssignmentRefresh() {
+function previewAssignmentRefresh() { return runRecorded_("previewAssignmentRefresh", previewAssignmentRefreshRecorded_, this, arguments); }
+function previewAssignmentRefreshRecorded_() {
   return refreshAssignments_({ apply: false });
 }
 
@@ -349,7 +351,8 @@ function _asParentFolder_(fileId) {
 // writing is never touched. A doc that already has the link is left alone,
 // so running it again is safe. Logs counts per lesson, never names or IDs.
 // ---------------------------------------------------------------------------
-function previewVideoLinkRefresh() {
+function previewVideoLinkRefresh() { return runRecorded_("previewVideoLinkRefresh", previewVideoLinkRefreshRecorded_, this, arguments); }
+function previewVideoLinkRefreshRecorded_() {
   return videoLinkRefresh_({ apply: false });
 }
 

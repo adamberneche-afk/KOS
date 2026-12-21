@@ -140,7 +140,8 @@ function installZeroShotFixture(count) {
  * lesson, replaced if it is there) and logs the tally so far. Rows still
  * waiting are counted. Read-only on FlowInput.
  */
-function checkZeroShotFixture() {
+function checkZeroShotFixture() { return runRecorded_("checkZeroShotFixture", checkZeroShotFixtureRecorded_, this, arguments); }
+function checkZeroShotFixtureRecorded_() {
   const cfg = getConfig_();
   const ss = SpreadsheetApp.openById(cfg.ledgerSsId);
   const keys = zeroShotKeys_();

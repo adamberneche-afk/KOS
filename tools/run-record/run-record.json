@@ -1,0 +1,7 @@
+{
+  "_comment": "Which projects record their runs (00r_RunRecord.js) and the functions there that don't. gas-lint's run-record check and tools/run-record/wrap.js both read it. A recorded project's every public check*/report*/preview* function hands its body to runRecorded_().",
+  "projects": ["cas-ccps:central-ledger"],
+  "except": {
+    "reportDeployVersion": "A 6-hourly trigger in every project: recording it would fill the Doc with the same line."
+  }
+}

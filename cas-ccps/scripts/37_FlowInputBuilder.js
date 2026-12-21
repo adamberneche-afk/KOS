@@ -14,9 +14,7 @@
 //
 // PURPOSE: Flow 2's Apps Script half: builds each flat input row for Studio and harvests the result.
 //          Flow 2 (Student Evaluation) redesign, landed after a live
-// Studio build session hit three walls documented in this session's
-// own record (see cas-ccps/README.md and cas-ccps/docs/deployment/
-// second-account.md, "The real gap", for the fuller writeup):
+// Studio build session hit three walls (cas-ccps/README.md has more):
 //   1. Google Workspace Studio's custom-step add-on path (the 8 steps in
 //      cas-ccps/studio-steps/) requires a standard GCP project, and this
 //      district's Google Workspace account has GCP access disabled
@@ -1965,7 +1963,8 @@ function _fiPostEvaluationComment_(fileId, text) {
 // with nothing ever written, which is the state that means "no Flow is
 // listening" rather than "the Flow is slow".
 // -----------------------------------------------------------------------
-function checkFlow2Liveness() {
+function checkFlow2Liveness() { return runRecorded_("checkFlow2Liveness", checkFlow2LivenessRecorded_, this, arguments); }
+function checkFlow2LivenessRecorded_() {
   const cfg = getConfig_();
   const ss = SpreadsheetApp.openById(cfg.ledgerSsId);
   const sheet = ss.getSheetByName(TABS.flowInput);

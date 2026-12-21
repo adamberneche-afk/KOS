@@ -440,7 +440,8 @@ function _lpCodedStudentIds_(ss) {
   return out;
 }
 
-function previewPartUnlocks() {
+function previewPartUnlocks() { return runRecorded_("previewPartUnlocks", previewPartUnlocksRecorded_, this, arguments); }
+function previewPartUnlocksRecorded_() {
   requireScriptOwnerInteractive_();
   const cfg = getConfig_();
   const r = _lpReady_(SpreadsheetApp.openById(cfg.ledgerSsId), cfg);

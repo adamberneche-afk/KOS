@@ -355,7 +355,8 @@ function _fbsAppendFlow6_(rows) {
  * the last sync. The point is that it is *visible*, which is the whole
  * difference between this and a hand-written setup document.
  */
-function checkFlowBuildSpec() {
+function checkFlowBuildSpec() { return runRecorded_("checkFlowBuildSpec", checkFlowBuildSpecRecorded_, this, arguments); }
+function checkFlowBuildSpecRecorded_() {
   const cfg = getConfig_();
   const ss = SpreadsheetApp.openById(cfg.ledgerSsId);
   const sheet = ss.getSheetByName(FBS_TAB);

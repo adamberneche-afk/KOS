@@ -28,7 +28,8 @@
 const WT_DAYS = 14;
 
 // Editor: logs and returns the tally.
-function reportWarmUpTiming() {
+function reportWarmUpTiming() { return runRecorded_("reportWarmUpTiming", reportWarmUpTimingRecorded_, this, arguments); }
+function reportWarmUpTimingRecorded_() {
   requireScriptOwner_();
   const r = warmUpTiming_(SpreadsheetApp.openById(getConfig_().ledgerSsId), new Date(), WT_DAYS);
   r.lines.forEach(function (l) { Logger.log("[WT] " + l); });

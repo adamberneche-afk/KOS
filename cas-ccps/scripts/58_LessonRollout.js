@@ -133,7 +133,8 @@ function runLessonRollout() {
 //   applyLessonPartsCatchUp('8177-product-pitch-financial-analysis')
 // Logs counts and reason codes only (quiet enrollment): no account or name.
 // ---------------------------------------------------------------------------
-function previewLessonPartsCatchUp(lessonKey) {
+function previewLessonPartsCatchUp(lessonKey) { return runRecorded_("previewLessonPartsCatchUp", previewLessonPartsCatchUpRecorded_, this, arguments); }
+function previewLessonPartsCatchUpRecorded_(lessonKey) {
   return lessonPartsCatchUp_({ lessonKey: lessonKey, apply: false });
 }
 
@@ -241,7 +242,8 @@ function _lrScheduleCatchUp_(props, now) {
 }
 
 // Editor: what tonight's run would do, acting on nothing.
-function previewLessonRollout() {
+function previewLessonRollout() { return runRecorded_("previewLessonRollout", previewLessonRolloutRecorded_, this, arguments); }
+function previewLessonRolloutRecorded_() {
   return lessonRollout_({ forceShadow: true });
 }
 

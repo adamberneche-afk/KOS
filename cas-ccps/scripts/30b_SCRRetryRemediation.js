@@ -115,7 +115,8 @@ function checkRetryEligibility_(studentEmail, competencyId, cache) {
 // eligible but not better, and not yet. Counts only: no names, no IDs.
 // Changes nothing.
 // ---------------------------------------------------------------------------
-function previewScrRetryThresholds() {
+function previewScrRetryThresholds() { return runRecorded_("previewScrRetryThresholds", previewScrRetryThresholdsRecorded_, this, arguments); }
+function previewScrRetryThresholdsRecorded_() {
   const cfg = getConfig_();
   const ss = SpreadsheetApp.openById(cfg.ledgerSsId);
   const suggestionsSheet = ss.getSheetByName(TABS.scrSuggestions);

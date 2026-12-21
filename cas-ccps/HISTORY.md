@@ -4875,3 +4875,23 @@ the scopes; an `install.json` that still lists it gets a note. The sheet
 itself stays: the Ledger reads it. Its live triggers are deleted by hand
 (queue `matrix-sheet-triggers`). (The operator, 12-20, from the
 documentation audit: "Retire 08"; 12-21: retire the project with it.)
+### 2026-12-21 — The run record: what each check, report and preview logged, kept in a Doc
+
+A check's numbers lived only in the editor's log, so each one was copied
+out by hand or lost. `00r_RunRecord.js` (Central Ledger, and the Teacher
+Dashboard, which shares four of the files) now appends what each run of a
+`check*`, `report*` or `preview*` function logged to the month's
+"KOS run results" Google Doc in My Drive: a heading with the time, the
+function and how long it ran, then its lines. The Doc is a NotebookLM
+source, and Claude Code reads it through Drive. A line with an email
+address, a Drive file ID, a ConfigID, a 7-digit number or a word from the
+Ledger's student names is left out and counted ("Drop the line, count
+it"), and nothing is written when the roster can't be read. Each public
+function is a one-line wrapper around its unchanged body,
+`<name>Recorded_`; `tools/run-record/wrap.js` writes it and `--unwrap`
+shows the 61 bodies unchanged; gas-lint's `run-record` check holds every
+one in a listed project to it (`reportDeployVersion` excepted: it runs
+every six hours). kos-personal, LeaderHub and the other CAS projects come
+next, with the recorder moved to `shared/`. (The operator, 12-21: every
+check, report and preview; NotebookLM and Claude Code both read it; one
+Doc a month.)
