@@ -33,7 +33,7 @@ on every run.
 
 ```
 node run.js --registry C:\installs\pilot-8110 --bind
-node run.js --registry C:\installs\pilot-8110 --bind central-ledger=<link> rubric-response-sheet=<link> teacher-matrix-sheet=<link>
+node run.js --registry C:\installs\pilot-8110 --bind central-ledger=<link> rubric-response-sheet=<link>
 ```
 
 The first, before the setup wizard (setup guide step 2), makes the Unified

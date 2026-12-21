@@ -14,13 +14,12 @@ from reading the code. Full detail, with the exact logs and diagnosis, is in
    `checkFlowBinding()`/`checkWarmUpFlowLiveness()`). Run them after every
    build, not just when something looks wrong.
 2. **`everyMinutes(n)` only accepts 1, 5, 10, 15, or 30.** Two install
-   functions (`installFlowInputTriggers()` in `37_FlowInputBuilder.js`,
-   `registerTriggersIfNeeded_()` in `08_TeacherConfirmationStep.js`) called
+   functions (`installFlowInputTriggers()` in `37_FlowInputBuilder.js`, and
+   one in the confirm form's script, since retired) called
    `everyMinutes(2)`, which throws immediately — confirmed directly against
-   a real account, not assumed. The second one runs from `onOpen()`, whose
-   exceptions are swallowed rather than surfaced, so it had likely been
-   failing silently on every Teacher Matrix sheet open since deployment.
-   Both fixed to `everyMinutes(5)`. If you ever see this exact error message
+   a real account, not assumed. The second one ran from `onOpen()`, whose
+   exceptions are swallowed rather than surfaced, so it failed silently.
+   Both were fixed to `everyMinutes(5)`. If you ever see this exact error message
    installing a trigger anywhere in this repo, this is the whole story —
    don't re-diagnose it from scratch.
 3. **A Flow's own write-back step is not automatically the one thing

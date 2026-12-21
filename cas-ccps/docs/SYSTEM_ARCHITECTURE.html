@@ -283,24 +283,6 @@ Where this page describes the doc menu, feedback at the top or end of the doc, S
 
     <div class="project-card">
       <div>
-        <div class="project-name">Master Matrix Sheet</div>
-        <div class="project-bound">Container-bound · clones per teacher</div>
-        <div class="project-scripts" style="margin-top:8px">
-          <span class="script-tag">00</span><span class="script-tag">08</span><span class="script-tag">19</span>
-        </div>
-      </div>
-      <div>
-        <p style="font-size:13px;margin-bottom:8px">Stores teacher assignment configurations. Polls for DRAFT rows and sends confirmation emails.</p>
-        <p style="font-size:12px;color:var(--text-dim)">BOUND_SS_ID stored in Script Properties during onOpen() for time-driven trigger fallback. Config via _CONFIG tab.</p>
-      </div>
-      <div class="project-triggers">
-        <strong>Self-registers</strong>
-        pollForNewDrafts (2 min)<br>abandonStaleDrafts (weekly)
-      </div>
-    </div>
-
-    <div class="project-card">
-      <div>
         <div class="project-name">Master Student Template</div>
         <div class="project-bound">Container-bound · clones per student</div>
         <div class="project-scripts" style="margin-top:8px">
@@ -405,12 +387,7 @@ Where this page describes the doc menu, feedback at the top or end of the doc, S
     <div class="flow-row"><div class="flow-node gas">Script 05 — validates rubric (MIME type, accessibility, length) → writes row to central RubricQueue (PENDING_EXTRACTION) + personal audit tab</div></div>
     <div class="flow-row"><div class="flow-arrow">↓</div><div class="flow-label">Studio Flow 1 trigger fires on PENDING_EXTRACTION condition</div></div>
     <div class="flow-row"><div class="flow-node studio">Flow 1 — reads prompt template → Gemini extracts JSON config → writes DRAFT row to Teacher Matrix → marks COMPLETE</div></div>
-    <div class="flow-row"><div class="flow-arrow">↓</div><div class="flow-label">Script 08 pollForNewDrafts fires every 2 minutes</div></div>
-    <div class="flow-row"><div class="flow-node gas">Script 08 — detects DRAFT row → builds pre-filled confirmation form URL → emails teacher</div></div>
-    <div class="flow-row"><div class="flow-arrow">↓</div><div class="flow-label">Teacher clicks link, reviews, submits Confirmation Form</div></div>
-    <div class="flow-row"><div class="flow-node gas">Script 08 onTeacherConfirmSubmit — promotes DRAFT → LIVE</div></div>
-    <div class="flow-row"><div class="flow-arrow">↓</div></div>
-    <div class="flow-row"><div class="flow-node trigger">👩‍🏫 Teacher receives LIVE confirmation email — assignment ready for student registration</div></div>
+    <div class="flow-row"><div class="flow-arrow">↓</div><div class="flow-label">Nothing promotes a DRAFT row: the review form that did (08) is retired. Lessons go LIVE from the course library (53 seeds them).</div></div>
   </div>
 </div>
 
@@ -445,14 +422,13 @@ Where this page describes the doc menu, feedback at the top or end of the doc, S
       <div class="col-row"><span class="col-idx">05</span><span class="col-name">TeacherIntake</span><span class="col-type">Rubric Sheet</span><span class="col-desc">onTeacherRubricSubmit() — rubric validation, RubricQueue write, self-register trigger</span></div>
       <div class="col-row"><span class="col-idx">06</span><span class="col-name">Turnstile</span><span class="col-type">Central Ledger</span><span class="col-desc">runStagingTurnstile() — releases one IN_PROCESS row per cycle</span></div>
       <div class="col-row"><span class="col-idx">07</span><span class="col-name">TeacherDashboard</span><span class="col-type">Standalone</span><span class="col-desc">doGet(), getDashboardData(term) — teacher web app, Execute as: Me</span></div>
-      <div class="col-row"><span class="col-idx">08</span><span class="col-name">ConfirmationStep</span><span class="col-type">Matrix Sheet</span><span class="col-desc">pollForNewDrafts(), onTeacherConfirmSubmit() — draft detection, confirmation email</span></div>
       <div class="col-row"><span class="col-idx">09</span><span class="col-name">RevisionGuidance</span><span class="col-type">Student Template</span><span class="col-desc">Reference copy — operative code in Script 03</span></div>
       <div class="col-row"><span class="col-idx">10</span><span class="col-name">AdminPanel</span><span class="col-type">Central Ledger</span><span class="col-desc">Admin Controls menu — recovery, term management, health check (the daily report is the overnight check, 34c)</span></div>
       <div class="col-row"><span class="col-idx">13</span><span class="col-name">StudentDashboard</span><span class="col-type">Standalone</span><span class="col-desc">doGet(), getStudentDashboardData(term) — student web app, Execute as: Me, access: domain</span></div>
       <div class="col-row"><span class="col-idx">15</span><span class="col-name">StudioPrompts</span><span class="col-type">Reference</span><span class="col-desc">Prompts and Studio Flow config reference — not deployed</span></div>
       <div class="col-row"><span class="col-idx">16</span><span class="col-name">UnifiedManualSetup</span><span class="col-type">Admin Manual</span><span class="col-desc">Admin + teacher setup wizard, role detection, menu management</span></div>
       <div class="col-row"><span class="col-idx">17</span><span class="col-name">MasterStudentTemplate</span><span class="col-type">Student Template</span><span class="col-desc">Architecture documentation stub — no operational functions</span></div>
-      <div class="col-row"><span class="col-idx">19</span><span class="col-name">ClonedSheetConfig</span><span class="col-type">Both master sheets</span><span class="col-desc">getSheetConfig_(), writeConfigTab_() — _CONFIG tab system for cloned projects</span></div>
+      <div class="col-row"><span class="col-idx">19</span><span class="col-name">ClonedSheetConfig</span><span class="col-type">Rubric sheet, Manual</span><span class="col-desc">getSheetConfig_(), writeConfigTab_() — _CONFIG tab system for cloned projects</span></div>
       <div class="col-row"><span class="col-idx">20</span><span class="col-name">SetupCheckpoint</span><span class="col-type">Admin Manual</span><span class="col-desc">resumeOrCreate_(), checkpoint_() — transaction-safe setup state</span></div>
       <div class="col-row"><span class="col-idx">21</span><span class="col-name">AutoInstaller</span><span class="col-type">Admin Manual</span><span class="col-desc">runAutoInstaller() — Apps Script API installer, registry sheet reader, web app deployer</span></div>
     </div>

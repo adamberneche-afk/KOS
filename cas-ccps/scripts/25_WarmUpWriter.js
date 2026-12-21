@@ -129,8 +129,7 @@ const WARMUP_CATCHUP_DAYS = 6;
 function registerDeliveredWarmUps() {
   // FIXED: this 5-minute safety-net trigger had no lock at all, unlike
   // every comparable job in this codebase (03_QueueBridge.js,
-  // 06_StagingPipeline_Turnstile.js, 26_CompetencyAlignmentLog.js,
-  // 08_TeacherConfirmationStep.js) — two overlapping runs (a real risk if
+  // 06_StagingPipeline_Turnstile.js, 26_CompetencyAlignmentLog.js) — two overlapping runs (a real risk if
   // doc-processing ever takes longer than 5 minutes) could both read the
   // same pre-write WarmUpRegistry snapshot, see the same DELIVERED rows as
   // unregistered, and double-register them, double-firing the

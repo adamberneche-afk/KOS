@@ -1160,9 +1160,8 @@ function buildCompetencySuggestionsNow() {
 // assignment also addresses it), that evidence accumulates in
 // CompetencyEvidence but has no path back into a fresh suggestion cycle.
 // A real future version likely needs an explicit "reopen" action — a
-// teacher-initiated decision to un-freeze a pair, similar in spirit to
-// Script 08's abandonStaleDrafts but inverted (here a human would choose
-// to reopen, rather than the system automatically expiring something).
+// teacher-initiated decision to un-freeze a pair (a human choosing to
+// reopen, rather than the system automatically expiring something).
 // Not built now because it wasn't asked for and guessing at the right
 // reopening trigger (time-based? evidence-count-based? always manual?)
 // would be exactly the kind of unrequested scope expansion this session

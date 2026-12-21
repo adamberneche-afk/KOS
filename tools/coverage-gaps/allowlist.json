@@ -33,15 +33,5 @@
     "file": "cas-ccps/scripts/30_SCRSuggestionEngine.js",
     "function": "runWeeklySCRSuggestionUpdate_",
     "reason": "Pre-existing gap surfaced when this check was introduced — genuinely untested today. Flagged for follow-up."
-  },
-  {
-    "file": "cas-ccps/scripts/08_TeacherConfirmationStep.js",
-    "function": "pollForNewDrafts",
-    "reason": "Pre-existing gap surfaced when this check was introduced — genuinely untested today. Flagged for follow-up."
-  },
-  {
-    "file": "cas-ccps/scripts/08_TeacherConfirmationStep.js",
-    "function": "abandonStaleDrafts",
-    "reason": "Pre-existing gap surfaced when this check was introduced — genuinely untested today. Flagged for follow-up."
   }
 ]

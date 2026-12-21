@@ -2,7 +2,6 @@
 // FILE: 19_ClonedSheetConfig.js
 // INCLUDED IN:
 //   - Master Rubric Response Sheet (with Scripts 00 + 05)
-//   - Master Teacher Matrix Sheet  (with Scripts 00 + 08)
 //   - Unified Manual / Admin Manual project (with Scripts 00 + 16 + 20)
 //     — required by 16_UnifiedManualSetup.js's createTeacherAssets_(),
 //     which calls writeConfigTab_() below. tools/gas-lint/project-map.json
@@ -13,16 +12,16 @@
 //
 // PROBLEM:
 //   Script Properties are per-project and do NOT clone with makeCopy().
-//   Scripts 05 and 08 run in cloned sheet projects that have no Script
+//   Script 05 runs in a cloned sheet project that has no Script
 //   Properties set. getConfig_() returns empty strings for everything,
 //   causing silent failures on every execution.
 //
 // SOLUTION:
 //   Script 16's setup wizard writes a _CONFIG tab into each cloned sheet
-//   immediately after makeCopy(). Scripts 05 and 08 call getSheetConfig_()
-//   instead of getConfig_() — it reads from _CONFIG on their own sheet
+//   immediately after makeCopy(). Script 05 calls getSheetConfig_()
+//   instead of getConfig_() — it reads from _CONFIG on its own sheet
 //   via SpreadsheetApp.getActiveSpreadsheet(), which is always available
-//   to spreadsheet-bound scripts without needing any ID.
+//   to a spreadsheet-bound script without needing any ID.
 //
 // CONFIG TAB SCHEMA (_CONFIG tab, two columns: Key | Value):
 //   ADMIN_SS_ID
@@ -31,8 +30,6 @@
 //   TEACHER_EMAIL
 //   TEACHER_MATRIX_SS_ID      (Rubric Response Sheet only)
 //   RUBRIC_QUEUE_TAB          (Rubric Response Sheet only)
-//   CONFIRM_REVIEW_FORM_ID    (Teacher Matrix Sheet only)
-//   CONFIRM_ENTRY_*           (Teacher Matrix Sheet only)
 // =============================================================================
 
 // ---------------------------------------------------------------------------
@@ -59,7 +56,7 @@ function getSheetConfig_() {
     }
 
     // Return structured config object matching getConfig_() shape
-    // for the fields Scripts 05 and 08 actually need
+    // for the fields Script 05 needs
     return {
       adminSsId:           map["ADMIN_SS_ID"]            || "",
       ledgerSsId:          map["CENTRAL_LEDGER_SS_ID"]   || "",
@@ -67,29 +64,7 @@ function getSheetConfig_() {
       teacherEmail:        map["TEACHER_EMAIL"]           || "",
       teacherMatrixSsId:   map["TEACHER_MATRIX_SS_ID"]   || "",
       rubricQueueTab:      map["RUBRIC_QUEUE_TAB"]        || "",
-      confirmFormId:       map["CONFIRM_REVIEW_FORM_ID"]  || "",
       adminNotifyEmail:    map["ADMIN_NOTIFY_EMAIL"]      || "",
-
-      // Confirmation form entry IDs
-      confirmEntryDraftId:  map["CONFIRM_ENTRY_DRAFT_ID"]    || "",
-      confirmEntryUnitName: map["CONFIRM_ENTRY_UNIT_NAME"]   || "",
-      confirmEntryPersona:  map["CONFIRM_ENTRY_PERSONA"]     || "",
-      confirmEntryM1:       map["CONFIRM_ENTRY_MILESTONE_1"] || "",
-      confirmEntryM2:       map["CONFIRM_ENTRY_MILESTONE_2"] || "",
-      confirmEntryM3:       map["CONFIRM_ENTRY_MILESTONE_3"] || "",
-      confirmEntryM4:       map["CONFIRM_ENTRY_MILESTONE_4"] || "",
-      confirmEntryDod:      map["CONFIRM_ENTRY_DOD"]         || "",
-
-      // -- M5 -- four competency dropdown entry IDs (merged from
-      // 19_ClonedSheetConfig_M5_ADDENDUM.js, see archived/ for the original).
-      confirmEntryComp1:    map["CONFIRM_ENTRY_COMP_1"]      || "",
-      confirmEntryComp2:    map["CONFIRM_ENTRY_COMP_2"]      || "",
-      confirmEntryComp3:    map["CONFIRM_ENTRY_COMP_3"]      || "",
-      confirmEntryComp4:    map["CONFIRM_ENTRY_COMP_4"]      || "",
-
-      // -- M6 -- lesson-unit dropdown entry ID (merged from
-      // 19_ClonedSheetConfig_M6_ADDENDUM.js, see archived/ for the original).
-      confirmEntryLessonUnit: map["CONFIRM_ENTRY_LESSON_UNIT"] || "",
 
       // Tab names — consistent across all projects
       tabs: {

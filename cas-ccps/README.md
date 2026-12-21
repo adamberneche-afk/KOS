@@ -163,7 +163,7 @@ git. `cas-ccps/clasp/manifests/` holds each project's real
 `appsscript.json`, and `cas-ccps/clasp/templates/` holds `.clasp.json`
 placeholders; the deploying machine keeps the real script IDs in the
 gitignored `cas-ccps/clasp/local/` (or `clasp-registry`, for `run.js`). For
-`rubric-response-sheet`/`teacher-matrix-sheet` (cloned per teacher),
+`rubric-response-sheet` (cloned per teacher),
 target the *master template* — there's no single live script ID once
 teachers have their own copies.
 

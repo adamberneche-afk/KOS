@@ -166,18 +166,6 @@ function getConfig_() {
 
     // ── Teacher forms ──
     rubricFormUrl:        p.RUBRIC_FORM_URL           || "",
-    confirmFormId:        p.CONFIRM_REVIEW_FORM_ID   || "",
-    confirmFormUrl:       p.CONFIRM_REVIEW_FORM_URL  || "",
-
-    // ── Confirmation form entry IDs (for pre-fill URLs) ──
-    confirmEntryDraftId:  p.CONFIRM_ENTRY_DRAFT_ID   || "",
-    confirmEntryUnitName: p.CONFIRM_ENTRY_UNIT_NAME  || "",
-    confirmEntryPersona:  p.CONFIRM_ENTRY_PERSONA    || "",
-    confirmEntryM1:       p.CONFIRM_ENTRY_MILESTONE_1|| "",
-    confirmEntryM2:       p.CONFIRM_ENTRY_MILESTONE_2|| "",
-    confirmEntryM3:       p.CONFIRM_ENTRY_MILESTONE_3|| "",
-    confirmEntryM4:       p.CONFIRM_ENTRY_MILESTONE_4|| "",
-    confirmEntryDod:      p.CONFIRM_ENTRY_DOD        || "",
 
     // ── Master template IDs ──
     masterStudentTemplateId: p.MASTER_STUDENT_TEMPLATE_ID || "",
@@ -2011,14 +1999,14 @@ const LCTX_HEADERS = [
 // TeacherMatrix (each teacher's matrix spreadsheet), RubricQueue (Flow 1's
 // trigger) and ReviewQueue (a submission's first stop, on the Admin
 // spreadsheet): their columns (0-based) and header rows, declared once
-// (structure audit 3.1, 2026-11-21). 08, 33, 37, 53, 05, 34, 03, 10, 13 and
+// (structure audit 3.1, 2026-11-21). 33, 37, 53, 05, 34, 03, 10, 13 and
 // 50 each kept a copy until then. tests/cas-ccps/tab-columns.test.js holds
 // each map and its header row in step.
 //
 // MatrixRegistry (16's setup writes it): one row per teacher's TeacherMatrix spreadsheet.
 const MR = { TEACHER_NAME: 0, TEACHER_EMAIL: 1, MATRIX_SS_ID: 2, CREATED: 3 };
-// TeacherMatrix: Flow 1 writes it (16's setup writes the first TM_BASE_WIDTH headers); 08 confirms
-// its drafts, 37 reads it for Flow 2, 53 seeds and refreshes it. Columns after 14 were appended.
+// TeacherMatrix: Flow 1 writes it (16's setup writes the first TM_BASE_WIDTH headers);
+// 37 reads it for Flow 2, 53 seeds and refreshes it. Columns after 14 were appended.
 const TM = {
   CONFIG_ID: 0, UNIT_NAME: 1, TIER: 2, PERSONA: 3,
   MILESTONE_1: 4, MILESTONE_2: 5, MILESTONE_3: 6, MILESTONE_4: 7,
@@ -2488,7 +2476,6 @@ const DEPLOY_PROJECT_SCOPES = {
   'cas-ccps:unified-manual': ['drive', 'spreadsheets', 'documents', 'forms', 'userinfo.email', 'script.external_request', 'script.scriptapp', 'script.container.ui'],
   'cas-ccps:master-student-template': ['spreadsheets', 'documents', 'userinfo.email', 'script.external_request', 'script.scriptapp', 'drive.readonly'],
   'cas-ccps:rubric-response-sheet': ['spreadsheets', 'drive', 'documents', 'script.send_mail', 'script.external_request', 'script.scriptapp'],
-  'cas-ccps:teacher-matrix-sheet': ['spreadsheets', 'script.send_mail', 'script.scriptapp', 'script.external_request'],
   'cas-ccps:teacher-dashboard': ['spreadsheets', 'drive', 'documents', 'presentations', 'script.scriptapp', 'userinfo.email', 'script.external_request'],
   'cas-ccps:student-dashboard': ['spreadsheets', 'documents', 'forms', 'presentations', 'userinfo.email', 'script.external_request', 'script.scriptapp'],
   'cas-ccps:family-sentinel': ['gmail.modify', 'spreadsheets', 'documents', 'userinfo.email', 'script.scriptapp', 'script.external_request'],

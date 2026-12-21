@@ -97,7 +97,7 @@ function _fbsAppendFlow1_(rows) {
   rows.push(["Flow 1", "write", "TeacherMatrix (per teacher)", "", "",
     "the Flow",
     "Write a DRAFT row. Column order is TM_HEADERS in 00_SharedConfig.js, the one " +
-    "declaration every reader uses (08, 37, 53). See the TeacherMatrix rows below."]);
+    "declaration every reader uses (37, 53). See the TeacherMatrix rows below."]);
   _fbsAppendTeacherMatrix_(rows);
   rows.push(["Flow 1", "prompt", FLOW_PROMPT_TAB, "", "FLOW_1", "40_FlowPrompts.js",
     "Bind the Gemini step's system prompt to a Sheets lookup on " + FLOW_PROMPT_TAB +
@@ -122,8 +122,7 @@ function _fbsAppendTeacherMatrix_(rows) {
       readByBuilder[i]
         ? "Read back by 37_FlowInputBuilder.js as TM." + readByBuilder[i] +
           " — a shift here silently feeds Flow 2 the wrong field."
-        : "Not read by the Flow 2 builder; Status must be DRAFT for " +
-          "08_TeacherConfirmationStep.js to pick it up for review."]);
+        : "Not read by the Flow 2 builder."]);
   });
 }
 

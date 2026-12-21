@@ -21,7 +21,7 @@ const HELP = `kos: a teacher's KOS install, from this package.
   kos whoami                the account clasp is signed in as
   kos start "<name>"        start the install, for the account signed in
   kos bind                  make the projects (setup guide step 2)
-  kos bind central-ledger=<link> rubric-response-sheet=<link> teacher-matrix-sheet=<link>
+  kos bind central-ledger=<link> rubric-response-sheet=<link>
                             bind the wizard's files (step 3)
   kos push [run.js flags]   push every project; the dashboards' first push
                             makes their deployments (steps 3 and 5)

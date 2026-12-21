@@ -12,7 +12,7 @@ is in the daily primer and the weekly review, and what the running system does i
 
 ## Waiting on the operator
 
-- 72 open steps (run 9, paste 9, manual 34, decide 20): 3 wait on a push, 28 on another step, 41 on nothing. Each step, with its due date, is in the handoff's queue table.
+- 73 open steps (run 9, paste 9, manual 35, decide 20): 3 wait on a push, 29 on another step, 41 on nothing. Each step, with its due date, is in the handoff's queue table.
 - The decisions waiting (the handoff's "Decisions waiting on the operator" is written from the same rows):
   - Say who the guardrails report is for (`guardrails-report-audience`)
   - Decide whether the hard data axioms stop the nightly rollout (`data-axioms-gate`)
@@ -48,5 +48,5 @@ is in the daily primer and the weekly review, and what the running system does i
 
 ## Near their limits
 
-- Held at their size and not allowed to grow ([`size-budgets.json`](../tools/gas-lint/size-budgets.json)): 21 files, 3 string literals, 4 READMEs.
+- Held at their size and not allowed to grow ([`size-budgets.json`](../tools/gas-lint/size-budgets.json)): 20 files, 3 string literals, 4 READMEs.
 - Within 5% of a budget (1500 lines a file, 100 a literal, 250 a README), not yet held: none.

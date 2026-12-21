@@ -27,7 +27,6 @@ what the project is bound to (`tools/clasp-sync/DEPLOYMENT_RUNBOOK.md` §3.2b).
 | `rubric-response-sheet` | Rubric Response Sheet (cloned per teacher) | sheets | 4 | push (HEAD is what runs) | yes |
 | `student-dashboard` | Standalone web app | standalone | 25 | promote (web app: push, version, move each listed deployment) | yes |
 | `teacher-dashboard` | Standalone web app | standalone | 59 | promote (web app: push, version, move each listed deployment) | yes |
-| `teacher-matrix-sheet` | Teacher Matrix Sheet (cloned per teacher) | sheets | 4 | push (HEAD is what runs) | yes |
 | `unified-manual` | Assignment System Manual Google Doc (container-bound) — the setup wizard's own project | docs | 8 | push (HEAD is what runs) | yes |
 
 Files per project (a file listed under more than one project is pasted into each):
@@ -38,7 +37,6 @@ Files per project (a file listed under more than one project is pasted into each
 - `rubric-response-sheet`: `00_SharedConfig.js`, `05_TeacherIntakePipeline.js`, `19_ClonedSheetConfig.js`, `46_DeployVersionMarker_RubricResponseSheet.js`
 - `student-dashboard`: `00_SharedConfig.js`, `00f_SystemTextScreen.js`, `00k_FlowPause.js`, `00b_ScriptOwnerGuard.js`, `00e_StudentDashboardShared.js`, `00i_CasTheme.js`, `13_StudentDashboard.js`, `13b_StudentDashboardDemoLessons.js`, `13c_StudentDashboardLessons.js`, `55c_Lessons.js`, `13d_StudentDashboardReview.js`, `13e_StudentDashboardWarmUpCue.js`, `13g_StudentDashboardCards.js`, `49_DeployVersionMarker_StudentDashboard.js`, `88b_ConfigAuditKeysData.js`, `88c_ConfigFingerprints.js`, `63_DocHeader.js`, `71_TurnInCodes.js`, `71b_TurnInStudent.js`, `75_FormReader.js`, `77_SlidesReader.js`, `78_SheetReader.js`, `80_WarmUpPoints.js`, `91_TalkRequests.js`, `91b_TalkRequestStudent.js`
 - `teacher-dashboard`: `00_SharedConfig.js`, `00f_SystemTextScreen.js`, `00k_FlowPause.js`, `00g_HeaderMap.js`, `00b_ScriptOwnerGuard.js`, `00d_TeacherDashboardShared.js`, `00h_SharedConfigWrite.js`, `00i_CasTheme.js`, `07_TeacherDashboard.js`, `07c_DashboardPack.js`, `22_LessonContextHandler.js`, `23_StudentProfileManager.js`, `26_CompetencyAlignmentLog.js`, `27_LessonFrameGenerator.js`, `29_StudentContextAggregator.js`, `31_PacingGuideManager.js`, `32_CompetencyRubricImporter.js`, `36_WeeklyParentReport.js`, `48_DeployVersionMarker_TeacherDashboard.js`, `88b_ConfigAuditKeysData.js`, `88c_ConfigFingerprints.js`, `55b_LessonAssignmentData.js`, `55c_Lessons.js`, `55d_LessonRules.js`, `65_LessonDrafts.js`, `65b_LessonDraftBuild.js`, `65d_LessonDesigner.js`, `65e_CanvasCourseDrafts.js`, `51b_CourseExport.js`, `51c_CourseStart.js`, `51d_CourseStartDashboard.js`, `55f_LessonMap.js`, `55h_LessonMapPanel.js`, `52e_CanvasPairing.js`, `55e_Courses.js`, `66_LessonDoc.js`, `00j_CasEmblemData.js`, `67_AgendaDeck.js`, `52c_Unenrolled.js`, `52d_CanvasIdBridge.js`, `68_LessonParts.js`, `71_TurnInCodes.js`, `73_TurnInTeacherPanel.js`, `74_TurnInCanvasCheck.js`, `80_WarmUpPoints.js`, `80b_WarmUpPointsPanel.js`, `81_FragileConcepts.js`, `82_DoneForYou.js`, `36b_LastWeekParentReport.js`, `83_FamilyContactLog.js`, `90_FeedbackHistory.js`, `91_TalkRequests.js`, `91d_TalkRequestTeacher.js`, `63_DocHeader.js`, `85_HomeLanguage.js`, `84_ClassMap.js`, `56_LessonPacing.js`, `39h_HeldFeedbackRows.js`, `39i_HeldFeedbackTeacher.js`
-- `teacher-matrix-sheet`: `00_SharedConfig.js`, `08_TeacherConfirmationStep.js`, `19_ClonedSheetConfig.js`, `47_DeployVersionMarker_TeacherMatrixSheet.js`
 - `unified-manual`: `00_SharedConfig.js`, `16_UnifiedManualSetup.js`, `19_ClonedSheetConfig.js`, `20_SetupCheckpoint.js`, `28_Module2Setup.js`, `44_DeployVersionMarker_UnifiedManual.js`, `88b_ConfigAuditKeysData.js`, `88c_ConfigFingerprints.js`
 
 ## 2. Manifests
@@ -94,14 +92,6 @@ push folder. A new scope means every user of that project approves again after t
 - Libraries: none
 - Web app: executes as `USER_DEPLOYING`, access `DOMAIN`
 
-### `teacher-matrix-sheet`
-
-- Time zone: America/New_York; runtime: V8
-- OAuth scopes: `spreadsheets`, `script.send_mail`, `script.scriptapp`, `script.external_request`
-- Advanced services: none
-- Libraries: none
-- Web app: no
-
 ### `unified-manual`
 
 - Time zone: America/New_York; runtime: V8
@@ -125,7 +115,7 @@ Internal state keys (cursors, last-run stamps) are listed too, since the code re
 
 ### 3.0 Settings read through `00_SharedConfig.js`
 
-In every project that includes `00_SharedConfig.js` (`central-ledger`, `family-sentinel`, `master-student-template`, `rubric-response-sheet`, `student-dashboard`, `teacher-dashboard`, `teacher-matrix-sheet`, `unified-manual`),
+In every project that includes `00_SharedConfig.js` (`central-ledger`, `family-sentinel`, `master-student-template`, `rubric-response-sheet`, `student-dashboard`, `teacher-dashboard`, `unified-manual`),
 these are resolved in order: the project's own Script Property, then (for the Ledger ID) the attached
 sheet, then (in a dashboard of a teacher's install) the values `run.js` built in (`INSTALL_VALUES`),
 then the Central Ledger's `_CONFIG` tab for the keys in `SHARED_CONFIG_KEYS`. `showConfigSources()`,
@@ -141,16 +131,6 @@ run in a project, says where each value came from. `CENTRAL_LEDGER_SS_ID` is the
 | `BELL_SCHEDULE` | resolved settings | — | yes |
 | `CANVAS_WEEKLY_CARTRIDGE` | resolved settings | — | yes |
 | `CENTRAL_LEDGER_SS_ID` | getConfig_(), resolved settings | — | no |
-| `CONFIRM_ENTRY_DOD` | getConfig_() | — | no |
-| `CONFIRM_ENTRY_DRAFT_ID` | getConfig_() | — | no |
-| `CONFIRM_ENTRY_MILESTONE_1` | getConfig_() | — | no |
-| `CONFIRM_ENTRY_MILESTONE_2` | getConfig_() | — | no |
-| `CONFIRM_ENTRY_MILESTONE_3` | getConfig_() | — | no |
-| `CONFIRM_ENTRY_MILESTONE_4` | getConfig_() | — | no |
-| `CONFIRM_ENTRY_PERSONA` | getConfig_() | — | no |
-| `CONFIRM_ENTRY_UNIT_NAME` | getConfig_() | — | no |
-| `CONFIRM_REVIEW_FORM_ID` | getConfig_() | — | no |
-| `CONFIRM_REVIEW_FORM_URL` | getConfig_() | — | no |
 | `EARLY_RELEASE_DAYS` | schoolProfile_() | SCHOOL_DEFAULTS: "2026-10-30,2026-11-13,2027-01-22,2027-02-05,202…" | yes |
 | `FEEDBACK_AS_COMMENT` | resolved settings | — | yes |
 | `FLOW2_PARALLEL_LANES` | resolved settings | — | yes |
@@ -356,16 +336,7 @@ Not resolved (the key is built at run time or passed in; read the code):
 | `PARENT_REPORT_RETENTION_YEARS` | direct | — | no | 36_WeeklyParentReport.js |
 | `SHARED_CONFIG_LAST_GOOD` | via the constant SHARED_CONFIG_LAST_GOOD_PROP | "null" | 00_SharedConfig.js | 00_SharedConfig.js |
 
-### 3.7 `teacher-matrix-sheet`
-
-| Key | Read | Default at the read | Written by code | Read in |
-|---|---|---|---|---|
-| `CURRENT_TERM` | direct | — | no | 00_SharedConfig.js |
-| `DEPLOY_DRIFT_GITHUB_TOKEN` | direct | — | no | 00_SharedConfig.js |
-| `MARKING_PERIOD_ENDS` | direct | — | no | 00_SharedConfig.js |
-| `SHARED_CONFIG_LAST_GOOD` | via the constant SHARED_CONFIG_LAST_GOOD_PROP | "null" | 00_SharedConfig.js | 00_SharedConfig.js |
-
-### 3.8 `unified-manual`
+### 3.7 `unified-manual`
 
 | Key | Read | Default at the read | Written by code | Read in |
 |---|---|---|---|---|
@@ -503,14 +474,6 @@ cycle checks only every `LEDGER_CYCLE_QUIET_EVERY` minutes (default 5; the minut
 | `reportDeployVersion` | `_installDeployVersionReportTrigger_()` (run via `installDeployVersionReportTrigger()`) | every 6 h | 00_SharedConfig.js |
 | `runWeeklyParentReportPrep` | `installWeeklyParentReportTrigger()` | Fridays, about 05:00 | 36_WeeklyParentReport.js |
 | `runWeeklyStudentAggregation_` | `installStudentAggregatorTrigger_()` (run via `setupStudentContextDocs()`) | every 7 days, about 03:00 | 29_StudentContextAggregator.js |
-
-### `teacher-matrix-sheet`
-
-| Handler | Installed by | Schedule | File |
-|---|---|---|---|
-| `abandonStaleDrafts` | `registerTriggersIfNeeded_()` (run via `onOpen()`) | Mondays, about 07:00 | 08_TeacherConfirmationStep.js |
-| `pollForNewDrafts` | `registerTriggersIfNeeded_()` (run via `onOpen()`) | every 5 min | 08_TeacherConfirmationStep.js |
-| `reportDeployVersion` | `_installDeployVersionReportTrigger_()` (run via `installDeployVersionReportTrigger()`) | every 6 h | 00_SharedConfig.js |
 
 ### `unified-manual`
 

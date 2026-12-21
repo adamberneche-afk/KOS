@@ -114,11 +114,12 @@ the Ledger shows `OK [2]` for the five Module 1 tabs.
 
 ## Step 3 — Bind and push the other projects
 
-Bind the three files the wizard made, by the links its summary in the
-Manual lists:
+Bind the two files the wizard made that carry code, by the links its
+summary in the Manual lists (the MASTER Teacher Matrix sheet holds data
+only, so it has no project):
 
 ```
-node run.js --registry <your registry> --bind central-ledger=<the Ledger's link> rubric-response-sheet=<the MASTER Rubric Response sheet's link> teacher-matrix-sheet=<the MASTER Teacher Matrix sheet's link>
+node run.js --registry <your registry> --bind central-ledger=<the Ledger's link> rubric-response-sheet=<the MASTER Rubric Response sheet's link>
 ```
 
 Each becomes a project bound to its file (`clasp create --parentId`), and
@@ -477,13 +478,9 @@ answered row; `showSetupStatus()`: the `[10]` lines are OK.
    live; Drive, Sheets formatting and Forms stood in for): the wizard's
    admin half makes the folders, the Central Ledger with the five Module 1
    tabs, the two MASTER sheets and the Manual's Script Properties, as step 2
-   says. Its teacher half builds the Assignment Review & Confirm form's
-   competency and lesson-unit dropdowns from the Ledger's CompetencyRegistry
-   and PacingGuide tabs, which step 6 imports later, so in this order they
-   get one placeholder choice each. "Re-Run Setup" resumes past the forms'
-   checkpoint and does not rebuild them. That form (`08`) is being retired
-   (the operator, 12-20): lessons are authored in the Teacher Dashboard's
-   📅 Lessons panel.
+   says. Its teacher half makes the Rubric Upload form; lessons are
+   authored in the Teacher Dashboard's 📅 Lessons panel, not by a review
+   form.
 3. ~~**Three intake jobs without an installer**~~ **Closed 2026-11-08:**
    `installIntakeTriggers()` (step 7).
 4. ~~**The Canvas cartridges**~~ **Closed 2026-12-13:** another install

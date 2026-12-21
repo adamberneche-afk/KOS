@@ -192,14 +192,6 @@ say so to the operator.
 - **Restart:** `installAgendaMailTrigger()` (Family Mail Sentinel,
   `60c_AgendaMail`).
 
-### `pollForNewDrafts`, `abandonStaleDrafts`
-
-- **Runs:** in each teacher's Teacher Matrix sheet: every 5 minutes, the
-  review email for each new rubric draft; Mondays 7 a.m., drafts unconfirmed
-  for 7 days marked ABANDONED.
-- **Ran?** A draft's status moves from DRAFT to REVIEW_SENT.
-- **Breaks first:** the teacher gets no review email for a new draft.
-- **Restart:** open the sheet: its `onOpen()` installs both when missing.
 
 ### `runMatrixTurnstile`, `buildStudioInputRows`, `harvestStudioReturns`, `processInferenceQueue`, `archiveFinishedStagingRows`
 
@@ -289,9 +281,7 @@ only from the teacher's grant). SCR suggestions stay unconfirmed. A row the
 watchdog reset three times is terminal and the student sees "Check
 stopped". The overnight email and the two notices keep counting all this.
 
-**Day 7.** Unit drafts from before the absence are abandoned at the Monday
-run (`abandonStaleDrafts`). If the Sunday review wasn't written, Monday's
-mail says so.
+**Day 7.** If the Sunday review wasn't written, Monday's mail says so.
 
 **Day 14.** Turn-in check rows older than 14 days are pruned. Students past
 the last dated lesson see nothing new. Family threads are still listed
@@ -300,7 +290,7 @@ be sent. A break inside the absence pauses the school-day jobs.
 
 **Coming back, in order:** the overnight email and `showSetupStatus()`;
 held feedback; CHECK_FAILED turn-ins; family mail on
-WAITING ON YOU; unit drafts marked ABANDONED; SCR suggestions.
+WAITING ON YOU; SCR suggestions.
 
 ## Students joining and leaving
 
@@ -395,14 +385,6 @@ WAITING ON YOU; unit drafts marked ABANDONED; SCR suggestions.
 | `reportDeployVersion` | every 6 h | `_installDeployVersionReportTrigger_()` (00_SharedConfig.js) | yes |
 | `runWeeklyParentReportPrep` | Fridays, about 05:00 | `installWeeklyParentReportTrigger()` (36_WeeklyParentReport.js) | yes |
 | `runWeeklyStudentAggregation_` | every 7 days, about 03:00 | `installStudentAggregatorTrigger_()` (29_StudentContextAggregator.js) | yes |
-
-**cas-ccps:teacher-matrix-sheet**
-
-| Handler | Schedule | Installed by | Notes |
-|---|---|---|---|
-| `abandonStaleDrafts` | Mondays, about 07:00 | `registerTriggersIfNeeded_()` (08_TeacherConfirmationStep.js) | yes |
-| `pollForNewDrafts` | every 5 min | `registerTriggersIfNeeded_()` (08_TeacherConfirmationStep.js) | yes |
-| `reportDeployVersion` | every 6 h | `_installDeployVersionReportTrigger_()` (00_SharedConfig.js) | yes |
 
 **cas-ccps:unified-manual**
 

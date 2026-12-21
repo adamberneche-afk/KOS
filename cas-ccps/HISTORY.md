@@ -4860,3 +4860,18 @@ skips it, and the morning check doesn't count it missing. A held next
 lesson still sets the current lesson's due day and is named in its notes.
 The guides say so (the operator, 12-20, from the documentation audit, G20:
 "change Hold").
+### 2026-12-21 — The confirm form (08) and the Teacher Matrix sheet's project are retired
+
+`08_TeacherConfirmationStep.js` emailed a teacher a pre-filled Assignment
+Review & Confirm form for each DRAFT row Flow 1 wrote, and promoted it to
+LIVE on submit; lessons are authored in 📅 Lessons and seeded LIVE (53)
+instead, so it is gone with its two triggers (`pollForNewDrafts`,
+`abandonStaleDrafts`) and its test. The setup wizard (16) no longer makes
+the form, its ConfirmationResponses tab or the `CONFIRM_*` keys (00, 19 and
+the config audit stop reading them). That left the Teacher Matrix sheet's
+Apps Script project with no code of its own, so `teacher-matrix-sheet`
+leaves the manifest, `--bind`, the installer, the deploy marker (`47`) and
+the scopes; an `install.json` that still lists it gets a note. The sheet
+itself stays: the Ledger reads it. Its live triggers are deleted by hand
+(queue `matrix-sheet-triggers`). (The operator, 12-20, from the
+documentation audit: "Retire 08"; 12-21: retire the project with it.)
