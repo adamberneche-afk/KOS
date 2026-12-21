@@ -148,7 +148,8 @@ lesson runs until the next one starts.
   moving one date moves the undated lessons after it.
 - **Course starts** with **Re-date the course from this** dates the whole
   course from its first day.
-- **Hold** keeps a lesson out of the rollout: no student docs.
+- **Hold** keeps a lesson out of the rollout: no student docs, lesson doc
+  or agenda slide.
 
 ## 7. Roll it out
 

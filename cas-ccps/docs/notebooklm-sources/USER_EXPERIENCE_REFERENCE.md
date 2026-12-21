@@ -20,7 +20,7 @@ Works from the Teacher Dashboard. Sets lesson dates, reads what needs a person, 
 
 #### Set lesson start dates 📅 Lessons
 
-A lesson runs from its start date until the next one starts. **Hold** keeps the nightly rollout from making or sharing a lesson’s documents (“Held: no student docs”) until the teacher presses Release. Lesson drafts are written in the same panel; features are switched on or off per course in ⚙ Settings.
+A lesson runs from its start date until the next one starts. **Hold** keeps the nightly rollout from making or sharing a lesson’s documents (“Held: no student docs”), its lesson doc and its agenda slides until the teacher presses Release. Lesson drafts are written in the same panel; features are switched on or off per course in ⚙ Settings.
 
 #### Students and documents, overnight Automatic
 

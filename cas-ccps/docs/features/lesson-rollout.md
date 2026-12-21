@@ -102,9 +102,10 @@ email carries the same rollout lines as the signal.
 
 **Hold a lesson.** `LessonSchedule`'s `release` column (2026-10-28): `HOLD`
 keeps the rollout from seeding, enrolling or releasing that lesson, current
-or upcoming, whatever its date; blank (or `AUTO`) is normal. The lesson is
-still the one taught on its dates, and still gets its lesson doc and
-agenda. Each run logs a `HOLD` row for it. The 📅 Lessons panel's
+or upcoming, whatever its date; blank (or `AUTO`) is normal. It gets no
+lesson doc and no agenda either: a course whose lesson that day is held is
+left off the day's slide, the next agenda day skips it, and the morning
+check doesn't count its days as missing (67). Each run logs a `HOLD` row for it. The 📅 Lessons panel's
 **Hold**/**Release** button sets it (`setLessonHold`, script 07);
 `seedLessonSchedule()` adds the header to an older tab. Docs already shared
 stay shared.

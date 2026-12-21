@@ -514,7 +514,7 @@ const HELD = {
   '8177': [{ key: '8177-handbook', start: '2026-10-08', hold: true }],
 };
 
-test('a held lesson is planned as held: not seeded, enrolled or released, and logged HOLD', () => {
+test('a held lesson is planned as held: not seeded, enrolled or released, no lesson doc, and logged HOLD', () => {
   const { exported, seedCalls, enrollCalls, shared, ledger, log } = setup({
     autoApply: 'all', schedule: HELD,
     students: [['VDOE-A', '1234567@ccpsnet.net', 'SCHEDULED', 'CAS-8175-L07']],
@@ -531,6 +531,8 @@ test('a held lesson is planned as held: not seeded, enrolled or released, and lo
   assert.equal(ledger.getRange(2, 13).getValue(), 'SCHEDULED');
   const holds = log().filter((r) => r[4] === 'HOLD').map((r) => [r[1], r[2], r[3]]);
   assert.deepEqual(holds, [['APPLY', '8175', 'CAS-8175-L07'], ['APPLY', '8177', 'CAS-8177-HANDBOOK']]);
+  const docRows = log().filter((r) => r[4] !== 'HOLD' && /lesson doc/.test(r[6])).map((r) => r[3]);
+  assert.ok(!docRows.includes('CAS-8175-L07') && !docRows.includes('CAS-8177-HANDBOOK'), 'a held lesson gets no lesson doc');
 });
 
 // ── Catching up (2026-10-29) ─────────────────────────────────────────────────
