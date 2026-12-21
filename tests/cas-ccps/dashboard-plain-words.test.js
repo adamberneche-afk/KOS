@@ -49,11 +49,9 @@ test('the Teacher Dashboard has one scale: every rating, a check\'s included, is
   const { teacher, exported } = pages();
   const script = teacher.slice(teacher.indexOf('<script>'));
   const scr = (script.match(/[^\n]*scrLabel\([^\n]*/g) || []).filter((l) => !/function scrLabel/.test(l));
-  assert.ok(scr.length >= 12);
+  assert.ok(scr.length >= 10);
   scr.forEach((line) => assert.match(line, /SCR ['"] \+ scrLabel\(/, line.trim()));
   assert.doesNotMatch(teacher, /scoreLabel|FLOW2_SCORE_LABELS|Adequate|Exceptional|turn-in score|Higher is better|5 is the highest|out of 5|\/5\b/);
-  assert.match(teacher, /The AI-suggested rating is <strong>/);
-  assert.match(teacher, /Or enter a different SCR rating \(1–5, 1 is the highest\)/);
   assert.match(teacher, /AI's suggested rating, last check: <b>\$\{esc\('SCR ' \+ scrLabel\(s\.lastScrRating\)\)\}/);
   const term = exported.CAS_TEACHER_TERMS.find((t) => t[0] === 'AI’s suggested rating');
   assert.ok(term, 'the Terms panel explains the check\'s rating');
@@ -103,10 +101,10 @@ test('the doc menu\'s status pop-up uses the dashboard\'s words, never a raw sta
   assert.match(say('ACTIVE'), /Not submitted yet[\s\S]*Feedback → Submit for Feedback/);
   assert.match(say('COMPLETE', { lastResult: 'PASSED' }), /Passed\. Your feedback is ready/);
   assert.match(say('COMPLETE', { lastResult: 'NEEDS_REVISION' }), /Revise, then submit again/);
-  assert.match(say('PENDING_TEACHER_REVIEW'), /waiting for your teacher/);
   assert.match(say('COMPLIANT'), /your teacher confirmed it/);
+  assert.match(say('PENDING_TEACHER_REVIEW'), /Status unavailable/, 'a retired status: no promise of a review');
   assert.match(say('ERROR_TIMEOUT'), /Couldn't be checked/);
-  for (const status of ['ACTIVE', 'COMPLETE', 'PENDING_TEACHER_REVIEW', 'COMPLIANT', 'ERROR_TIMEOUT', 'WEIRD']) {
+  for (const status of ['ACTIVE', 'COMPLETE', 'COMPLIANT', 'ERROR_TIMEOUT', 'WEIRD']) {
     const text = say(status);
     assert.doesNotMatch(text, /AI Evaluation Panel|Run Assignment Check|Status: |2627_MP1|evaluat/i, status);
   }
@@ -183,7 +181,6 @@ test('a result held for the teacher: "Waiting for feedback", and "Your teacher m
   assert.equal(x.resolveStudentClass_('COMPLETE', 'HELD', 'PASSED'), 'IN_PROGRESS');
   assert.equal(x.resolveDisplay_('STAGED', 'HELD'), 'HELD FOR YOUR REVIEW');
   assert.equal(x.resolveClass_('HELD FOR YOUR REVIEW'), 'held'); // 39j: its own row, not the score review
-  assert.equal(x.resolveClass_('PENDING REVIEW'), 'pending-review');
 });
 
 // UX audit fix-first 11 (2026-10-22): the doc's task drops the Canvas text's
@@ -283,7 +280,7 @@ test('Student Dashboard: a short pill, with the rest of the status on its own li
   assert.match(by.A3.displayStatus, /^Feedback ready — revise/, 'displayStatus is unchanged for the doc menu');
   const { exported } = studentData();
   const words = exported.buildStudentDashboardHtml_();
-  for (const pill of ['Not started', 'Being checked', 'Revise', 'Turned in', 'Done ✓', 'Check stopped', 'Not yet', 'Do next']) {
+  for (const pill of ['Not started', 'Being checked', 'Revise', 'Done ✓', 'Check stopped', 'Not yet', 'Do next']) {
     assert.ok(words.includes('<dt>' + pill + '</dt>'), 'the Terms panel explains ' + pill);
   }
   assert.doesNotMatch(words, /max-width:55%/, 'no right-aligned pill squeezing the title');

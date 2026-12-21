@@ -644,7 +644,6 @@ function resolveStudentPill_(status, pipeline, lastResult) {
       if (lastResult === "PASSED") return "Passed ✓";
       if (lastResult === "NEEDS_REVISION") return "Revise";
       return "Feedback ready";
-    case "PENDING_TEACHER_REVIEW": return "Turned in";
     case "COMPLIANT":           return "Done ✓";
     case "ERROR_TIMEOUT":       return "Check stopped ⚠";
     default:
@@ -1811,13 +1810,10 @@ function casTermsPanelHtml_(title, intro, entries) {
 // Read the Ledger by these names, never by literal column numbers; a
 // column inserted on the live tab is caught by 38's checkLedgerSchema().
 //
-// TURN_IN_SUGGESTED_SCORE (column 19) is NOT written by registerLedger_
-// above — 07_TeacherDashboard.js's _ensureTurnInReviewColumns_() adds it
-// self-healing, on first use, to an already-deployed Ledger that predates
-// it (same pattern as 30_SCRSuggestionEngine.js's
-// _ensureScrDecisionLogArchiveColumn_). Reading it is still safe via this
-// same LEDGER constant even before that column exists — row[19] on a
-// shorter row is simply undefined, same as today.
+// TURN_IN_SUGGESTED_SCORE to TURN_IN_SCORE_DECIDED_AT (columns 19 to 22)
+// belonged to a turn-in review nothing writes any more; they keep their
+// places so the columns after them don't move. registerLedger_ doesn't
+// write them, and row[N] on a shorter row is simply undefined.
 // =============================================================================
 const LEDGER = {
   TIMESTAMP:              0,
@@ -1852,10 +1848,8 @@ const LEDGER = {
   ADMIN_FILE_URL:         16,
   STUDENT_FILE_URL:       17,
   ACADEMIC_YEAR:          18,
-  // Added self-healing by 07_TeacherDashboard.js's
-  // _ensureTurnInReviewColumns_() (sheet.getRange(1, 20, 1, 4)) — absent on
-  // a Ledger created before that feature existed, in which case row[N] for
-  // any of these four is simply undefined, same as today.
+  // The retired turn-in review's four columns (see above): nothing writes
+  // them; absent on an older Ledger, where row[N] is undefined.
   TURN_IN_SUGGESTED_SCORE:  19,
   TURN_IN_FINAL_SCORE:      20,
   TURN_IN_SCORE_DECIDED_BY: 21,
@@ -2338,8 +2332,8 @@ function normalizeSheetChecks_(raw) {
 }
 
 // Headers for the columns after AcademicYear, which a Ledger only gets on
-// first use: the turn-in review's four (07/04's _ensureTurnInReviewColumns_)
-// and the evaluation result's four. Fills blank header cells only, and the
+// first use: the retired turn-in review's four, and the evaluation result's
+// four. Fills blank header cells only, and the
 // turn-in ones too, so 38_LedgerSchemaGuard.js never sees a gap in the middle.
 const LEDGER_LATER_HEADERS = LEDGER_HEADERS.slice(LEDGER_BASE_WIDTH);
 

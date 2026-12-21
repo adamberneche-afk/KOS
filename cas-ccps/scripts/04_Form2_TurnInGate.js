@@ -17,8 +17,7 @@
 // 39, 39d), extractScrRating_ (37b, 35, 37) and _lockDocAfterSubmission_
 // (25). findLedgerRow_, _ensureTurnInReviewColumns_ and extractFileId_ were
 // deleted 2026-11-20 (meta/AUDIT_STRUCTURE_2026-11-20.md, 2.1): nothing in
-// this project called them (07 and 05 keep their own copies, in other
-// projects).
+// this project called them.
 // =============================================================================
 
 // ---------------------------------------------------------------------------

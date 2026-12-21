@@ -459,18 +459,6 @@ function buildStatusMessage_(info, configId) {
         "Passed? Turn it in on Canvas when you're ready.\n" +
         "Need to revise? Fix your work, then submit for feedback again.";
 
-    // NEW (Say/Do Ledger cas-ccps finding #1): a genuine-complete submission
-    // no longer jumps straight to COMPLIANT — it waits here for the teacher's
-    // own review first. Deliberately doesn't mention a score at all (matching
-    // the Warm-Up pipeline's "never mention points/scores" convention), since
-    // nothing is final until the teacher confirms or overrides it.
-    case "PENDING_TEACHER_REVIEW":
-      return header + "\n\n" +
-        "✅  Turned in — waiting for your teacher\n\n" +
-        "Turned in: " + (info.submittedAt || "—") + "\n\n" +
-        "Your work is in, and your teacher will look at it next. " +
-        "You'll hear back once they've reviewed it.";
-
     case "COMPLIANT":
       return header + "\n\n" +
         "✅  Done — your teacher confirmed it\n\n" +

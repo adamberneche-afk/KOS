@@ -167,10 +167,10 @@ test('every modal backdrop opens and closes with the "open" class the CSS uses',
   const html = exported.buildDashboardHtml_();
   assert.match(html, /\.modal-backdrop\.open\{display:flex/);
   const uses = [...html.matchAll(/(?:-backdrop"\)|backdrop)\.classList\.(add|remove)\("(\w+)"\)/g)].map((m) => m[2]);
-  assert.ok(uses.length >= 6);
+  assert.ok(uses.length >= 5);
   assert.deepEqual([...new Set(uses)], ['open']);
-  // 2026-10-22: the six panels open and close through one helper.
-  for (const id of ['profile', 'score-review', 'settings', 'lesson-schedule', 'parent-report', 'scr-review']) {
+  // 2026-10-22: the five panels open and close through one helper.
+  for (const id of ['profile', 'settings', 'lesson-schedule', 'parent-report', 'scr-review']) {
     assert.match(html, new RegExp('_openPanel\\("' + id + '-modal-backdrop"'), id);
     assert.match(html, new RegExp('_closePanel\\("' + id + '-modal-backdrop"\\)'), id);
   }

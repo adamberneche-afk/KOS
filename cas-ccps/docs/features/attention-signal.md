@@ -115,5 +115,5 @@ Students turn in on Canvas, where the teacher grades. The Turn-In Form and
 its handler (Script 04's 3-point match, stamp check and forensic
 Drive-revision check) were retired on 2026-10-10 (HISTORY.md, P0-04): no
 student was given the form, and the stamp it trusted could be typed. The
-Teacher Dashboard's Pending Review queue (`PENDING_TEACHER_REVIEW` →
-`COMPLIANT`) was fed only by that handler, so it stays empty.
+status that handler wrote, `PENDING_TEACHER_REVIEW`, and the Teacher
+Dashboard's review queue for it are gone too (HISTORY.md, 2026-12-20).

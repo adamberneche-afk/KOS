@@ -46,12 +46,12 @@ test('markLedgerEvaluated_: a not-yet-evaluated row becomes COMPLETE', () => {
   }
 });
 
-test('markLedgerEvaluated_: turned-in and archived rows keep their status; other rows are untouched', () => {
+test('markLedgerEvaluated_: scheduled, done and archived rows keep their status; other rows are untouched', () => {
   const { exported, sandbox } = load();
-  const sheet = ledgerWith(sandbox, ['PENDING_TEACHER_REVIEW', 'COMPLIANT', 'ARCHIVED', 'ACTIVE']);
+  const sheet = ledgerWith(sandbox, ['SCHEDULED', 'COMPLIANT', 'ARCHIVED', 'ACTIVE']);
   ['file-0', 'file-1', 'file-2'].forEach((f, i) => exported.markLedgerEvaluated_(sheet, f, 'VDOE-' + i));
   assert.deepEqual([2, 3, 4, 5].map(r => sheet.getRange(r, 13).getValue()),
-    ['PENDING_TEACHER_REVIEW', 'COMPLIANT', 'ARCHIVED', 'ACTIVE']);
+    ['SCHEDULED', 'COMPLIANT', 'ARCHIVED', 'ACTIVE']);
 });
 
 test('buildNextStepsText_: with turn-in codes off, passing suggests the doc link in Canvas and another check', () => {

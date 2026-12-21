@@ -50,11 +50,10 @@ function setUp() {
   return { exported, props, status };
 }
 
-test('a held row is its own kind on the dashboard, not the turn-in score review', () => {
+test('a held row is its own kind on the dashboard', () => {
   const { exported } = setUp();
   assert.equal(exported.resolveDisplay_('STAGED', 'HELD'), 'HELD FOR YOUR REVIEW');
   assert.equal(exported.resolveClass_('HELD FOR YOUR REVIEW'), 'held');
-  assert.equal(exported.resolveClass_('PENDING REVIEW'), 'pending-review');
 });
 
 test('the teacher reads a held result, releases it, and only that row turns RELEASED', () => {
@@ -112,7 +111,6 @@ test('the panel shows the result escaped, names the row to edit, and says when a
   const step = p.heldRowStep({ configId: "cfg'A", name: 'Made Up' });
   assert.match(step, /openHeldFeedback\(/);
   assert.match(step, /Read and release/);
-  assert.doesNotMatch(step, /openScoreReview/);
 });
 
 test('the dashboard places the panel, and its buttons call the two server functions', () => {

@@ -36,7 +36,7 @@ const TARGET_MIN = 44;
 function fixtureStudents() {
   const states = [
     ['compliant', 'PASSED'], ['queued', 'NOT_CHECKED'], ['active', 'NOT_CHECKED'], ['flagged', 'NOT_CHECKED'],
-    ['pending-review', 'PASSED'], ['not-started', 'NOT_CHECKED'], ['compliant', 'PASSED_BEFORE'], ['evaluated', 'NOT_PASSING'],
+    ['evaluated', 'PASSED'], ['not-started', 'NOT_CHECKED'], ['compliant', 'PASSED_BEFORE'], ['evaluated', 'NOT_PASSING'],
   ];
   const out = [];
   for (let i = 0; i < 16; i++) {
@@ -51,7 +51,7 @@ function fixtureStudents() {
       configId: 'CFG-' + i, status: statusClass.toUpperCase(), statusClass, ledgerStatus: '', submittedAtMs: 0,
       lastEval: i % 3 ? 'Nov 21' : 'Never', submittedAt: i % 2 ? 'Nov 21' : '—',
       flagReason: statusClass === 'flagged' ? 'The check timed out. Try again from the student page.' : '',
-      suggestedScore: statusClass === 'pending-review' ? 3 : null, docUrl: 'https://docs.google.com/document/d/FIXTURE' + i + '/edit',
+      docUrl: 'https://docs.google.com/document/d/FIXTURE' + i + '/edit',
       workType: 'doc',
     });
   }

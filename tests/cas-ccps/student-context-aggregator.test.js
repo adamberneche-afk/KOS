@@ -383,7 +383,7 @@ test('appendWeeklySection_: student words, days without times, parts nested unde
       lastEval: t(11), studentFileURL: 'https://docs.google.com/document/d/a/edit' },
     { courseName: 'The Venue Buyer\u2019s Product Pitch — Part 2: The Why', configId: 'B2', status: 'COMPLETE',
       lastResult: 'NEEDS_REVISION', lastEval: t(17), studentFileURL: 'https://docs.google.com/document/d/b2/edit' },
-    { courseName: 'Some Essay', configId: 'C', status: 'PENDING_TEACHER_REVIEW', lastResult: 'PASSED', lastEval: t(13) },
+    { courseName: 'Some Essay', configId: 'C', status: 'COMPLIANT', lastResult: 'PASSED', lastEval: t(13) },
     { courseName: 'The Venue Buyer\u2019s Product Pitch — Part 1: The Product', configId: 'B1', status: 'COMPLETE',
       lastResult: 'PASSED', lastEval: t(12) },
     { courseName: 'New Lesson', configId: 'D', status: 'ACTIVE', lastResult: '', lastEval: null },
@@ -397,12 +397,12 @@ test('appendWeeklySection_: student words, days without times, parts nested unde
     'The Venue Buyer\u2019s Product Pitch',
     'Part 1: The Product — Passed ✓ · checked Nov 12',
     'Part 2: The Why — Revise · checked Nov 17',
-    'Some Essay — Turned in · checked Nov 13',
+    'Some Essay — Done ✓ · checked Nov 13',
     'New Lesson — Not started',
   ]);
   const at = (text) => kids.find((p) => p.text === text);
   assert.equal(at('The Venue Buyer\u2019s Product Pitch').getType(), 'LIST_ITEM');
   assert.equal(at('Part 2: The Why — Revise · checked Nov 17').getNestingLevel(), 1, 'a part sits under its lesson');
-  assert.equal(at('Some Essay — Turned in · checked Nov 13').getNestingLevel(), 0);
-  assert.doesNotMatch(texts.join('\n'), /COMPLETE|PENDING_TEACHER_REVIEW|ACTIVE|\d:\d\d|PM|AM/, 'no system words, no times');
+  assert.equal(at('Some Essay — Done ✓ · checked Nov 13').getNestingLevel(), 0);
+  assert.doesNotMatch(texts.join('\n'), /COMPLETE|COMPLIANT|ACTIVE|\d:\d\d|PM|AM/, 'no system words, no times');
 });

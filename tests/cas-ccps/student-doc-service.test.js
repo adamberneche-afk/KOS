@@ -365,9 +365,9 @@ test('submitMyWork: a second click while the first is still queued is refused', 
   assert.equal(queue.getLastRow(), 2);
 });
 
-test('submitMyWork: queued, turned-in and archived work cannot be submitted', () => {
+test('submitMyWork: queued, done and archived work cannot be submitted', () => {
   for (const [status, error] of [['PENDING', 'ALREADY_QUEUED'], ['STAGED', 'ALREADY_QUEUED'],
-    ['PENDING_TEACHER_REVIEW', 'ALREADY_TURNED_IN'], ['COMPLIANT', 'ALREADY_TURNED_IN'],
+    ['COMPLIANT', 'ALREADY_TURNED_IN'],
     ['ARCHIVED', 'NOT_REGISTERED'], ['SCHEDULED', 'NOT_OPEN_YET']]) {
     const { exported, fileId } = loadSubmit('ben@ccpsnet.net', docWith(ENOUGH), status);
     assert.equal(exported.submitMyWork(fileId, 'CFG-B').error, error, status);

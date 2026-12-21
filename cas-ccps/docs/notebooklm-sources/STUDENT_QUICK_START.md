@@ -61,9 +61,7 @@ Cards that need you are listed first, under **Do next**, at the top of the page.
 
 - **Revise**: Read the feedback, change your work, then press Submit for Feedback again. A **Not yet:** line names the part of the assignment your last check didn't find yet: start there. The card also asks one question about that feedback. You can answer it and get your turn-in code now, before you pass (section 06).
 
-- **Turned in**: Your teacher is reviewing your work. Nothing to do yet.
-
-- **Done ✓**: Your teacher confirmed this assignment.
+- **Done ✓**: Your teacher marked this assignment done.
 
 - **Check stopped ⚠**: The check took more than 12 minutes and was stopped. Your work is saved and your teacher has been told. Press **Try again** on the card to put the same work back in line; you don't need to submit again. You can press it once every 10 minutes: if you press it sooner, the card says how many minutes to wait. If the feedback arrives late, the card changes to show it.
 
@@ -261,8 +259,7 @@ The same list as **❓ What do these mean?** on your dashboard.
 - **Passed ✓**: Your work meets the standard for this assignment. You can still improve it and submit again. This is formative feedback: your teacher can review it.
 - **Revise**: Read the feedback, change your work, then press Submit for Feedback again. This is formative feedback: your teacher can review it.
 - **Not yet**: The part of the assignment your last check didn’t find in your work yet. Start your revision there.
-- **Turned in**: Your teacher is reviewing your work. Nothing to do yet.
-- **Done ✓**: Your teacher confirmed this assignment.
+- **Done ✓**: Your teacher marked this assignment done.
 - **Check stopped**: The check took too long and was stopped. Your work is saved. Press Try again on the card to put it back in line.
 - **Couldn’t be checked**: Something went wrong on our side, not with your work. Tell your teacher.
 - **Comments**: Your feedback appears as a comment on your document. Open the document and click the Comments button (top right). Resolving a comment doesn’t delete it.

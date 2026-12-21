@@ -514,11 +514,6 @@ function getDashboardData(termFilter) {
     const displayStatus = resolveDisplay_(ledgerStatus, pipelineStatus[fileId]);
     const statusClass  = resolveClass_(displayStatus);
 
-    // A turn-in awaiting review's suggested mark (LEDGER.TURN_IN_SUGGESTED_SCORE,
-    // possibly absent on an older Ledger), stored on the old 5-highest scale
-    // and shown as an SCR rating.
-    const suggestedRating = legacyScoreToScr_(row[LEDGER.TURN_IN_SUGGESTED_SCORE]);
-
     const studentConfigId = String(row[LEDGER.CONFIG_ID]).trim();
     // A part of a lesson (68) counts under its lesson: it is in LessonSchedule
     // as the whole lesson, and its rows fold into one per student below.
@@ -561,7 +556,6 @@ function getDashboardData(termFilter) {
       lastEval:    row[LEDGER.LAST_EVAL] ? formatDate_(row[LEDGER.LAST_EVAL]) : "Never",
       submittedAt: row[LEDGER.SUBMISSION_TS] ? formatDate_(row[LEDGER.SUBMISSION_TS]) : "—",
       flagReason:  statusClass === "flagged" ? _tdFlagReason_(ledgerStatus) : "",
-      suggestedRating: suggestedRating,
       // A form, Slides or Sheets part's copy (Phase 4a/4c/4d) links to the file: its Ledger URL says so (00).
       docUrl:      workFileUrl_(fileId, workFileTypeOfUrl_(row[LEDGER.ADMIN_FILE_URL])),
       workType:    workFileTypeOfUrl_(row[LEDGER.ADMIN_FILE_URL])
@@ -811,100 +805,6 @@ function _tdHealthLight_(f, t) {
     duplicates: f.duplicates || 0 };
 }
 
-// ── TURN-IN REVIEW (Say/Do Ledger cas-ccps finding #1) ──────────────────────
-// The teacher's own confirm/override decision on a PENDING_TEACHER_REVIEW
-// submission — this is what finally makes the auto-approval terminal,
-// closing the North Star violation the finding was about ("the turn-in gate
-// auto-approves silently, and the only override lives outside the teacher's
-// own dashboard"). Mirrors the SCR confirm/override below (_recordScrDecision_)
-// exactly, per the decision's own instruction to reuse that pattern — freeze the row on decision, reject
-// re-deciding an already-decided row, restrict overrides to a valid 1-5
-// integer. This writes into the same Ledger tab as SCRSuggestions/
-// SCRDecisionLog live alongside, but is a separate, Ledger-row-keyed
-// decision (turn-in scores), not a write into Module 5's own
-// competency-SCR bookkeeping.
-//
-// CROSS-PROJECT NOTE: this logic lives here, not in 04_Form2_TurnInGate.js
-// (which writes the PENDING_TEACHER_REVIEW half of the lifecycle) — that
-// file is bound to cas-ccps:central-ledger, a DIFFERENT Apps Script project
-// from this standalone web app (cas-ccps:teacher-dashboard), with no shared
-// runtime (see tools/gas-lint/project-map.json). Both projects independently
-// call _ensureTurnInReviewColumns_ so either one can self-heal a Ledger
-// created before this feature existed, regardless of which project touches
-// it first.
-function _ensureTurnInReviewColumns_(sheet) {
-  const headerRange = sheet.getRange(1, LEDGER.TURN_IN_SUGGESTED_SCORE + 1, 1, 4);
-  const existing     = headerRange.getValues()[0];
-  const want = LEDGER_HEADERS.slice(LEDGER.TURN_IN_SUGGESTED_SCORE, LEDGER.TURN_IN_SCORE_DECIDED_AT + 1);
-  if (existing[0] !== want[0]) headerRange.setValues([want]);
-}
-
-function _recordTurnInDecision_(cfg, configId, teacherEmail, overrideScore, decisionType) {
-  const ss    = SpreadsheetApp.openById(cfg.ledgerSsId);
-  const sheet = ss.getSheetByName(cfg.tabs.ledger);
-  _ensureTurnInReviewColumns_(sheet);
-  const data  = sheet.getDataRange().getValues();
-
-  for (let i = 1; i < data.length; i++) {
-    if (String(data[i][LEDGER.CONFIG_ID]).trim() !== configId) continue;
-
-    // The Ledger is shared across every teacher, so a ConfigID alone could
-    // finalize another teacher's student's score. Same ownership rule as
-    // _recordScrDecision_(); fails closed on a blank teacherEmail.
-    const rowTeacher = String(data[i][LEDGER.TEACHER_EMAIL] || "").trim().toLowerCase();
-    if (!teacherEmail || rowTeacher !== String(teacherEmail).trim().toLowerCase()) {
-      return { success: false, error: "This submission is not in your classes." };
-    }
-
-    const currentStatus = String(data[i][LEDGER.STATUS]).trim();
-    if (currentStatus !== "PENDING_TEACHER_REVIEW") {
-      return { success: false, error: "This submission is not awaiting review (current status: " + currentStatus + ")." };
-    }
-
-    // SuggestedScore and FinalScore keep the old 5-highest scale (00's
-    // legacyScoreToScr_ turns either way); the teacher decides an SCR rating.
-    const suggestedRating = legacyScoreToScr_(data[i][LEDGER.TURN_IN_SUGGESTED_SCORE]);
-    if (decisionType === "CONFIRMED" && suggestedRating === null) {
-      return { success: false, error: "No suggested rating to confirm — enter an SCR rating directly." };
-    }
-
-    const finalRating = decisionType === "CONFIRMED" ? suggestedRating : Number(overrideScore);
-    if (!Number.isInteger(finalRating) || finalRating < 1 || finalRating > 5) {
-      return { success: false, error: "The SCR rating must be a whole number from 1 to 5." };
-    }
-
-    const rowIndex = i + 1;
-    sheet.getRange(rowIndex, LEDGER.STATUS + 1).setValue("COMPLIANT"); // terminal — same status every other health check/report already expects
-    sheet.getRange(rowIndex, LEDGER.NOTES + 1).setValue(
-      "Reviewed by teacher — SCR rating " + finalRating + " (" + decisionType.toLowerCase() + ")."
-    );
-    sheet.getRange(rowIndex, LEDGER.TURN_IN_FINAL_SCORE + 1).setValue(legacyScoreToScr_(finalRating));
-    sheet.getRange(rowIndex, LEDGER.TURN_IN_SCORE_DECIDED_BY + 1).setValue(teacherEmail);
-    sheet.getRange(rowIndex, LEDGER.TURN_IN_SCORE_DECIDED_AT + 1).setValue(new Date());
-    SpreadsheetApp.flush();
-
-    return { success: true, finalRating: finalRating };
-  }
-
-  return { success: false, error: "No ledger row found with ConfigID: " + configId };
-}
-
-// Exposed entry points, called via google.script.run from the Pending
-// Review modal's client JS below. Both gate on _isAuthorizedTeacher_ before
-// touching anything, matching every other exported function in this file
-// (see the ACCESS MODEL note at the top of this file).
-function teacherConfirmTurnInScore(configId) {
-  const cfg = getConfig_();
-  if (!_isAuthorizedTeacher_(cfg)) return { success: false, error: "Not authorized." };
-  return _recordTurnInDecision_(cfg, configId, cfg.teacherEmail, null, "CONFIRMED");
-}
-
-function teacherOverrideTurnInScore(configId, score) {
-  const cfg = getConfig_();
-  if (!_isAuthorizedTeacher_(cfg)) return { success: false, error: "Not authorized." };
-  return _recordTurnInDecision_(cfg, configId, cfg.teacherEmail, score, "OVERRIDDEN");
-}
-
 // ── SCR REVIEW (Open Items #4 — Module 5 competency SCR confirm/override) ──
 // The teacher's own confirm/override decision on an AI-suggested Module 5
 // competency rating (SCRSuggestions, computed weekly by
@@ -917,9 +817,7 @@ function teacherOverrideTurnInScore(configId, score) {
 // reimplements the same confirm/override/query logic natively in THIS
 // project, following that file's locked rules exactly (freeze on decision,
 // reject re-deciding, ratings 1 and 5 reserved for a teacher's own
-// judgment, never auto-suggested) — the same relationship
-// teacherConfirmTurnInScore/teacherOverrideTurnInScore above already have
-// to 04_Form2_TurnInGate.js's turn-in gate logic, one project over.
+// judgment, never auto-suggested).
 //
 // DASHBOARD_SCRS below is a deliberate, minimal duplicate of
 // 30_SCRSuggestionEngine.js's own SCRS column map. That file's header
@@ -2426,9 +2324,6 @@ function resolveDisplay_(ledger, pipeline) {
     case "SCHEDULED": return "SCHEDULED";
     case "STAGED":    return "QUEUED";
     case "COMPLETE":  return "EVALUATED";
-    // A genuine-complete submission stops here for the teacher's own
-    // confirm or override before COMPLIANT (Say/Do Ledger finding #1).
-    case "PENDING_TEACHER_REVIEW": return "PENDING REVIEW";
     case "COMPLIANT": return "COMPLIANT ✓";
     default:          return ledger.startsWith("ERROR") ? "FLAGGED ⚠" : (ledger || "UNKNOWN");
   }
@@ -2461,7 +2356,7 @@ function resolveClass_(display) {
   if (display === "QUEUED")         return "queued";
   if (display === "EVALUATED")      return "evaluated";
   if (display === "NOT STARTED")    return "not-started";
-  if (display === "PENDING REVIEW") return "pending-review"; if (display === "HELD FOR YOUR REVIEW") return "held"; // 39j
+  if (display === "HELD FOR YOUR REVIEW") return "held"; // 39j
   if (display.includes("FLAGGED"))  return "flagged";
   return "unknown";
 }
