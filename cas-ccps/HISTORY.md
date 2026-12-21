@@ -4815,6 +4815,15 @@ context notebook and the state page now find the course-library plan. The
 agent notes gain the 55c, 55d, Courses-tab and install-value traps;
 the root, tools and tests READMEs drop stale counts and a retired test.
 
+### 2026-12-21 — An install's notebooks: the user guides and the RTP, from `--init`
+
+`run.js --init` writes the new install's `notebooks.txt`, naming `guides`
+and `rtp`, so its full pushes write both notebooks from the start (the
+operator, 12-21). `--notebooks` in an install made before starts the file
+with those two, or those its publisher knows. The context, code and course
+notebooks stay the operator's until lesson rights are confirmed. The RTP's
+live-state Docs are kos-personal's, which an install doesn't have.
+
 ### 2026-12-20 — An install's notebooks start with the user guides only
 
 `run.js --notebooks` (`kos notebooks`) starts `notebooks.txt` with every

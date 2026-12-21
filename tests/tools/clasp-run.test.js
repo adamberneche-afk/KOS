@@ -814,15 +814,22 @@ test('--notebooks with no notebooks.txt starts one naming every notebook its pub
   assert.equal(fs.existsSync(path.join(pushOnly.registry, 'notebooks.txt')), false, 'a push never makes the file');
 });
 
-test('--notebooks in an install (install.json) starts notebooks.txt with the user guides only', () => {
+test('--init starts notebooks.txt with the user guides and the RTP; --notebooks in an older install starts it with those its publisher knows', () => {
   const w = installWorld(PILOT);
+  const file = path.join(w.registry, 'notebooks.txt');
+  assert.match(fs.readFileSync(file, 'utf8'), /^# The notebooks[\s\S]*\nguides\nrtp\n$/);
+  fs.rmSync(file);
   fs.mkdirSync(path.join(w.repo, 'tools', 'notebook-publish'), { recursive: true });
   fs.writeFileSync(path.join(w.repo, 'tools', 'notebook-publish', 'publish.js'), NOTEBOOK_STUB +
-    "module.exports.NOTEBOOKS = { guides: {}, context: {}, code: {}, 'course-8110': {} };\n");
+    "module.exports.NOTEBOOKS = { guides: {}, context: {}, code: {}, rtp: {}, 'course-8110': {} };\n");
   const r = w.run(['--notebooks'], { NB_STUB_LOG: path.join(w.work, 'nb.log') });
   assert.equal(r.status, 0, r.out);
-  assert.match(r.out, /Notebooks: started .*notebooks\.txt with guides; every full push/, r.out);
-  assert.deepEqual(require('../../tools/notebook-publish/publish.js').readSelection(w.registry), ['guides']);
+  assert.match(r.out, /Notebooks: started .*notebooks\.txt with guides, rtp; every full push/, r.out);
+  assert.deepEqual(require('../../tools/notebook-publish/publish.js').readSelection(w.registry), ['guides', 'rtp']);
+  fs.rmSync(file);
+  fs.writeFileSync(path.join(w.repo, 'tools', 'notebook-publish', 'publish.js'), NOTEBOOK_STUB +
+    "module.exports.NOTEBOOKS = { guides: {}, context: {}, code: {} };\n");
+  assert.match(w.run(['--notebooks'], { NB_STUB_LOG: path.join(w.work, 'nb.log') }).out, /started .*notebooks\.txt with guides;/, 'an older publisher: guides only');
 });
 
 test('--notebooks writes them and pushes nothing; it refuses pushing flags; --verify reports their last run', () => {

@@ -22,10 +22,17 @@ empty) with:
   its projects: the seven CAS projects. kos-personal and leader-hub are the
   operator's own systems and are left out; `family-sentinel` is optional
   (add it to `projects` to push it).
+- `notebooks.txt`: the notebooks every full push writes into Google Docs,
+  `guides` (the user guides) and `rtp` (the RTP's instructions and
+  knowledge; [`kos-personal/rtp/notebook/`](../../kos-personal/rtp/notebook/README.md)).
+  The context, code and course notebooks are the operator's until lesson
+  rights are confirmed.
 - `cas-ccps\<project>\README.txt` in each project's folder, saying what goes
   there and at which step of `cas-ccps/docs/SETUP_GUIDE.md`.
 
-Nothing is pushed and clasp isn't called. Then follow the setup guide,
+Nothing is pushed and clasp isn't called. The notebooks need the push's
+clasp sign-in; until it exists, a push reports them not written and pushes
+all the same. Then follow the setup guide,
 signed in to clasp as that account, with `--registry C:\installs\pilot-8110`
 on every run.
 

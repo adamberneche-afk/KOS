@@ -278,7 +278,9 @@ function initInstall(opts) {
     ].join('\n'));
   }
   out(`Started install "${name}" for ${account} in ${dir}`);
+  writeUtf8NoBom(path.join(dir, NOTEBOOKS_FILE), NOTEBOOKS_HEADER + INSTALL_NOTEBOOKS.join('\n') + '\n');
   out(`  ${INSTALL_FILE}: ${CAS_INSTALL_PROJECTS.length} CAS projects (family-sentinel optional; add it there to use it)`);
+  out(`  ${NOTEBOOKS_FILE}: ${INSTALL_NOTEBOOKS.join(', ')}; every full push writes them into Google Docs`);
   out('  Each project folder has a README.txt saying what goes in it.');
   out('Next: follow cas-ccps/docs/SETUP_GUIDE.md from step 1, signed in to clasp as ' + account + ',');
   out(`  and run run.js with --registry "${dir}". It refuses to push while clasp is signed in as anyone else.`);
@@ -1072,6 +1074,10 @@ function run(argv) {
 const NOTEBOOKS_FILE = 'notebooks.txt';
 const NOTEBOOK_PUBLISH_REL = path.join('tools', 'notebook-publish', 'publish.js');
 const NOTEBOOKS_HEADER = '# The notebooks run.js writes into Google Docs after a full push\n# (tools/notebook-publish/README.md). Delete a line to drop one.\n';
+// An install's notebooks: the user guides and the RTP (its instructions and
+// knowledge). The context, code and course notebooks are the operator's
+// until lesson rights are confirmed (C1).
+const INSTALL_NOTEBOOKS = ['guides', 'rtp'];
 
 /** Every notebook the checkout's publisher knows (each course's included), else the first three. */
 function notebookKeys(script) {
@@ -1088,14 +1094,15 @@ function writeNotebooks(repoRoot, registry, alone) {
     warn(`Notebooks: not written: this checkout has no ${NOTEBOOK_PUBLISH_REL}.`);
     return alone ? 1 : 0;
   }
-  // --notebooks is the opt-in: with no notebooks.txt yet, it starts one
-  // naming every notebook the publisher knows, or, in a teacher's install
-  // (install.json), the user guides only: the context, code and course
-  // notebooks are the operator's (lesson rights, C1). A push never makes
-  // the file.
+  // --init starts an install's notebooks.txt. Otherwise --notebooks is the
+  // opt-in: with no notebooks.txt yet, it starts one naming every notebook
+  // the publisher knows, or, in a teacher's install (install.json), the
+  // install's own (INSTALL_NOTEBOOKS, those this publisher knows). A push
+  // never makes the file.
   const selection = path.join(registry, NOTEBOOKS_FILE);
   if (alone && !fs.existsSync(selection)) {
-    const keys = fs.existsSync(path.join(registry, INSTALL_FILE)) ? ['guides'] : notebookKeys(script);
+    const known = notebookKeys(script);
+    const keys = fs.existsSync(path.join(registry, INSTALL_FILE)) ? INSTALL_NOTEBOOKS.filter((k) => known.includes(k)) : known;
     writeUtf8NoBom(selection, NOTEBOOKS_HEADER + keys.join('\n') + '\n');
     out(`Notebooks: started ${selection} with ${keys.join(', ')}; every full push now keeps them current. Delete a line to drop that notebook.`);
   }
