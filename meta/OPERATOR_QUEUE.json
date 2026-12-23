@@ -146,6 +146,18 @@
       "done": null
     },
     {
+      "id": "text-cells-check",
+      "title": "Check that typed text is stored as text",
+      "project": "Central Ledger",
+      "file": "92_DataAxioms",
+      "function": "checkTextCells",
+      "due": "2026-12-23",
+      "after": "push-watchdog-fix",
+      "kind": "record",
+      "note": "Read-only: tab names, counts and row numbers. The Ledger's code writes no formulas, so \"No tab holds a formula\" is the good result. If one you didn't write turns up, clear that cell and look at the row.",
+      "done": null
+    },
+    {
       "id": "flow-prompts-sync",
       "title": "Sync the flow prompts, then re-check the fixtures (#808)",
       "project": "Central Ledger",

@@ -351,7 +351,7 @@ function _lsgBackupTab_(ss, sheet) {
   const lastCol = sheet.getLastColumn();
   if (lastRow > 0 && lastCol > 0) {
     const values = sheet.getRange(1, 1, lastRow, lastCol).getValues();
-    backup.getRange(1, 1, lastRow, lastCol).setValues(values);
+    backup.getRange(1, 1, lastRow, lastCol).setValues(values.map(sheetSafeRow_));
   }
   return name;
 }

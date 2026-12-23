@@ -175,7 +175,7 @@ function writeCompetencyEvidenceFromFlow2_(studentEmail, configId, studentFileId
     const startRow = evidenceSheet.getLastRow() + 1;
     // Column C as text first: Sheets reads "8177-7" as a date (2026-11-17).
     evidenceSheet.getRange(startRow, 3, rows.length, 1).setNumberFormat("@");
-    evidenceSheet.getRange(startRow, 1, rows.length, 9).setValues(rows);
+    evidenceSheet.getRange(startRow, 1, rows.length, 9).setValues(rows.map(sheetSafeRow_));
   }
 
   Logger.log("[S37b] CompetencyEvidence: wrote " + written + " row(s), skipped " + skipped +

@@ -235,7 +235,7 @@ function updateAllStudentProfiles() {
       if (existingProfiles[email]) {
         // Update existing row in place — targeted range write
         const rowNum = existingProfiles[email];
-        spSheet.getRange(rowNum, 1, 1, SP_COL_COUNT).setValues([profileRow]);
+        spSheet.getRange(rowNum, 1, 1, SP_COL_COUNT).setValues([sheetSafeRow_(profileRow)]);
         updated++;
       } else {
         // Collect for batch append
@@ -251,7 +251,7 @@ function updateAllStudentProfiles() {
   // ── Batch append new student rows ─────────────────────────────────────────
   if (newRows.length > 0) {
     const startRow = spSheet.getLastRow() + 1;
-    spSheet.getRange(startRow, 1, newRows.length, SP_COL_COUNT).setValues(newRows);
+    spSheet.getRange(startRow, 1, newRows.length, SP_COL_COUNT).setValues(newRows.map(sheetSafeRow_));
   }
 
   Logger.log("[S23] Profile update complete." +

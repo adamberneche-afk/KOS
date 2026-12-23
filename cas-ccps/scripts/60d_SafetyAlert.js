@@ -91,7 +91,7 @@ function sendFamilySafetyAlerts(now) {
 function _fmsMarkAlerted_(logSheet, rows, due, now) {
   due.forEach(function (i) {
     rows[i][FMS_LOG.ALERTED_AT] = now;
-    logSheet.getRange(i + 2, 1, 1, FMS_LOG_HEADERS.length).setValues([rows[i]]);
+    logSheet.getRange(i + 2, 1, 1, FMS_LOG_HEADERS.length).setValues([sheetSafeRow_(rows[i])]);
   });
 }
 

@@ -334,7 +334,7 @@ function buildFlowInputRows() {
       const reflection = _fiSubmissionReflection_(ledgerSs, cfg, configId, studentFileId,
         sheetTimestampMs_(stagingData[i][STG_TIMESTAMP]));
 
-      fiSheet.appendRow([
+      fiSheet.appendRow(sheetSafeRow_([
         new Date(),                // Timestamp
         i + 1,                     // StagingRowRef
         studentFileId,
@@ -368,7 +368,7 @@ function buildFlowInputRows() {
         // {{STUDENT_TEXT}} — see _fiBuildPromptText_ below.
         _fiBuildPromptText_(matrixRow, _fiReflectionPromptText_(reflection),
           _fiEarlierPartsText_(ledgerSs, cfg, ledgerRow.googleId, assignments, assignments[configId])),
-      ]);
+      ]));
       newRows.push(fiSheet.getLastRow());
       if (reflection.length) _fiPostReflectionComment_(readDocId, reflection);
       existingKeys.add(key);

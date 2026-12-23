@@ -369,7 +369,7 @@ function scanFamilyMail(opts) {
       if (!_fmsUnlistedCrisis_(msg, familyThreads[msg.threadId], operator)) return; // 60b
       Gmail.Users.Threads.modify({ addLabelIds: [labels[FMS_LABEL], labels[FMS_LABEL_NOW]] }, "me", msg.threadId);
       familyThreads[msg.threadId] = _fmsUnlistedRow_(msg);
-      logSheet.appendRow(familyThreads[msg.threadId]);
+      logSheet.appendRow(sheetSafeRow_(familyThreads[msg.threadId]));
       seen[msg.id] = true;
       out.safety++;
       return;
@@ -394,7 +394,7 @@ function scanFamilyMail(opts) {
     row[FMS_LOG.SAFETY] = tripwire;
     row[FMS_LOG.SENSITIVE] = tripwire;
     row[FMS_LOG.NOTE] = tripwire ? _fmsTripwireNote_(msg) : "";
-    logSheet.appendRow(row);
+    logSheet.appendRow(sheetSafeRow_(row));
     seen[msg.id] = true;
     familyThreads[msg.threadId] = row;
     out.queued++;
@@ -657,7 +657,7 @@ function reclassifySystemSenderThreads(dryRun) {
     system.forEach(function (i) {
       rows[i][FMS_LOG.STATUS] = FMS_STATUS.NOT_FAMILY;
       rows[i][FMS_LOG.NOTE] = _fmsJoinNote_(rows[i][FMS_LOG.NOTE], "system sender (backfill)");
-      logSheet.getRange(i + 2, 1, 1, FMS_LOG_HEADERS.length).setValues([rows[i].slice(0, FMS_LOG_HEADERS.length)]);
+      logSheet.getRange(i + 2, 1, 1, FMS_LOG_HEADERS.length).setValues([sheetSafeRow_(rows[i].slice(0, FMS_LOG_HEADERS.length))]);
     });
     if (!other) {
       labels = labels || _fmsEnsureLabels_();
@@ -787,7 +787,7 @@ function harvestFamilyMailReturns() {
         row[FMS_LOG.STATUS] = FMS_STATUS.FIXTURE;
         row[FMS_LOG.NOTE] = applied.note ? "fixture answered; " + applied.note : row[FMS_LOG.NOTE];
       }
-      logSheet.appendRow(row);
+      logSheet.appendRow(sheetSafeRow_(row));
       out.fixtures++;
       doneItems[itemId] = true;
       doneReturnRows.push(ri);
@@ -840,7 +840,7 @@ function harvestFamilyMailReturns() {
       if (applied.note) row[FMS_LOG.NOTE] = _fmsJoinNote_(row[FMS_LOG.NOTE], applied.note);
       out.classified++;
     }
-    logSheet.getRange(li + 2, 1, 1, FMS_LOG_HEADERS.length).setValues([row]);
+    logSheet.getRange(li + 2, 1, 1, FMS_LOG_HEADERS.length).setValues([sheetSafeRow_(row)]);
     doneItems[itemId] = true;
     doneReturnRows.push(ri);
   });
@@ -860,7 +860,7 @@ function harvestFamilyMailReturns() {
     if (li !== -1 && String(logRows[li][FMS_LOG.STATUS]) === FMS_STATUS.QUEUED) {
       logRows[li][FMS_LOG.STATUS] = FMS_STATUS.UNCLASSIFIED;
       logRows[li][FMS_LOG.NOTE] = _fmsJoinNote_(logRows[li][FMS_LOG.NOTE], "no Flow answer in " + FMS_INPUT_MAX_AGE_HOURS + " h");
-      logSheet.getRange(li + 2, 1, 1, FMS_LOG_HEADERS.length).setValues([logRows[li]]);
+      logSheet.getRange(li + 2, 1, 1, FMS_LOG_HEADERS.length).setValues([sheetSafeRow_(logRows[li])]);
     }
   });
 
@@ -902,7 +902,7 @@ function _fmsRetryStaleInputs_(now) {
     const copy = r.slice(0, FMS_INPUT_HEADERS.length);
     copy[FMS_IN.QUEUED_AT] = now;
     sheet.getRange(i + 2, FMS_IN.STATUS + 1).setValue(FMS_STATUS.RETRIED);
-    sheet.appendRow(copy);
+    sheet.appendRow(sheetSafeRow_(copy));
     tries[id] = (tries[id] || 0) + 1;
     retried++;
   }

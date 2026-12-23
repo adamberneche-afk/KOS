@@ -576,7 +576,7 @@ function wfbRetryStaleInputs_(ss, tabs, budget, now) {
       const copy = r.slice();
       copy[0] = now;
       sheet.getRange(i + 2, 3).setValue("RETRIED");
-      sheet.appendRow(copy);
+      sheet.appendRow(sheetSafeRow_(copy));
       tries[id] = (tries[id] || 0) + 1;
       retried++;
     }
@@ -763,7 +763,7 @@ function wfbBuildFlow3Row_(sheet, row, queueId, baselineN) {
     : wfbBuildFlow3Fields_(lesson, profile,
       { lockEnabled: lockEnabled, competencyTexts: wfbCompetencyTexts_(),
         writingGrade: rlPromptGradeFor_(lesson.course_name, row[WQ.STUDENT_EMAIL]) });
-  sheet.appendRow([
+  sheet.appendRow(sheetSafeRow_([
     new Date(), queueId, "READY",
     f.mode, f.archetype, f.firstName, f.warmupAnchor,
     f.pacingUnitName, f.pacingStage, f.courseObjective, f.pacingPriorConnection,
@@ -775,7 +775,7 @@ function wfbBuildFlow3Row_(sheet, row, queueId, baselineN) {
     String(row[WQ.GOOGLE_ID] || ""), String(row[WQ.STUDENT_NAME] || ""),
     row[WQ.LESSON_DATE],
     wfbPromptFor_(3, f),
-  ]);
+  ]));
   return f.archetypeCell || f.archetype; // recorded on the WarmUpQueue row (column 19), read back by the shadow matrix
 }
 
@@ -807,13 +807,13 @@ function wfbBuildFlow4Row_(sheet, row, queueId, tb) {
 
   const wordCountScore = Number(row[WQ.WORD_COUNT_SCORE] || 0);
 
-  sheet.appendRow([
+  sheet.appendRow(sheetSafeRow_([
     new Date(), queueId, "READY",
     originalPrompt, responseText,
     wordCountScore, Number(row[WQ.EXTRA_CREDIT] || 0), docId,
     wfbPromptFor_(4, { originalPrompt: originalPrompt, responseText: responseText, wordCountScore: String(wordCountScore),
       courseTitle: flowCourseTitle_(wfbSnapCourseName_(row)) }),
-  ]);
+  ]));
   return true;
 }
 
@@ -1276,7 +1276,7 @@ function wfbApplyFlow3_(wqSheet, found, queueId, raw, forcedFallback) {
         Logger.log("[WFB] " + queueId + ": lead-in dropped (" + leadCheck + "); the warm-up goes out without it.");
       } else {
         bridge = parts.leadIn;
-        wqSheet.getRange(found.sheetRow, WQ.BRIDGE_OUTPUT + 1).setValue(bridge);
+        wqSheet.getRange(found.sheetRow, WQ.BRIDGE_OUTPUT + 1).setValue(sheetSafeText_(bridge));
       }
     }
   }

@@ -3,6 +3,7 @@
 // BOUND TO: Central Ledger spreadsheet (cas-ccps:central-ledger)
 // TRIGGERS: none of its own. Run checkDataAxioms() from the editor; the
 //           nightly lesson rollout (58) logs its one-line summary.
+//           Run checkTextCells() from the editor too (last section).
 //
 // PURPOSE: Reads the live calendar and schedule data and names each row that
 // can't be true (a lesson starting on a day without school, two lessons of a
@@ -31,6 +32,8 @@
 //
 // DATA: tab names, row numbers, setting names and reasons only. No student
 // data is read: none of these tabs holds any, and a value is never logged.
+// checkTextCells() asks every Ledger tab for its formulas only, and logs
+// counts and row numbers.
 // =============================================================================
 
 const DA_AXIOMS = [
@@ -227,4 +230,31 @@ function checkDataAxiomsRecorded_() {
     a.warnings.forEach(function (w) { Logger.log("[S92]   warning, " + w.where + ": " + w.why); });
   });
   return report;
+}
+
+/** Editor: how many cells of each Ledger tab hold a formula. The code writes none, so each is one to look at. Changes nothing. */
+function checkTextCells() { return runRecorded_("checkTextCells", checkTextCellsRecorded_, this, arguments); }
+function checkTextCellsRecorded_() {
+  requireScriptOwner_();
+  const found = textCellsReport_(SpreadsheetApp.openById(getConfig_().ledgerSsId));
+  found.forEach(function (t) {
+    Logger.log("[S92] " + t.tab + ": " + t.cells + " formula cell(s), row(s) " + t.rows.slice(0, 20).join(", ") + (t.rows.length > 20 ? "…" : ""));
+  });
+  Logger.log("[S92] " + (found.length ? found.length + " tab(s) hold a formula. If you didn't write it, clear the cell and check that row." :
+    "No tab holds a formula: every cell is plain text or a number."));
+  return found;
+}
+
+// [{ tab, cells, rows }] for the tabs with a formula. Row numbers only: a
+// cell's text is never read or logged.
+function textCellsReport_(ss) {
+  return ss.getSheets().map(function (sheet) {
+    const t = { tab: sheet.getName(), cells: 0, rows: [] };
+    if (sheet.getLastRow() < 1) return t;
+    sheet.getDataRange().getFormulas().forEach(function (r, i) {
+      const n = r.filter(String).length;
+      if (n) { t.cells += n; t.rows.push(i + 1); }
+    });
+    return t;
+  }).filter(function (t) { return t.cells; });
 }

@@ -361,7 +361,7 @@ function buildWarmUpQueuesFor_(tomorrow, opts) {
     // ── Batch write all rows for this period ──────────────────────────────
     const startRow = wqSheet.getLastRow() + 1;
     wqSheet.getRange(startRow, 1, rowsToWrite.length, WQ_BASE_WIDTH)
-      .setValues(rowsToWrite);
+      .setValues(rowsToWrite.map(sheetSafeRow_));
 
     totalQueued += rowsToWrite.length;
     Logger.log("[S24] Written " + rowsToWrite.length + " queue rows for period " + period);

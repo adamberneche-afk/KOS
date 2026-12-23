@@ -772,7 +772,7 @@ function registerLedger_(cfg, googleId, studentName, configId, fileId,
   // Allows per-term dashboard filtering and end-of-term archiving
   const currentTerm = currentTerm_();
 
-  sheet.appendRow([
+  sheet.appendRow(sheetSafeRow_([
     new Date(),    // 0  Timestamp
     googleId,      // 1  GoogleID
     configId,      // 2  ConfigID
@@ -792,7 +792,7 @@ function registerLedger_(cfg, googleId, studentName, configId, fileId,
     docUrl,        // 16 AdminFileURL
     "",            // 17 StudentFileURL
     currentTerm    // 18 AcademicYear
-  ]);
+  ]));
 }
 
 // ---------------------------------------------------------------------------

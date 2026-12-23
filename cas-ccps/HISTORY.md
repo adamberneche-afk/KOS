@@ -4963,3 +4963,17 @@ fixed:
 With repeats alerting, one long exchange could have used up the 10 emails a
 day, so past 10 only a thread not yet alerted goes, up to 30, and a held
 alert shows in the overnight email as a problem.
+### 2026-12-23 — Typed text stays text when its row is written again
+
+`sheetSafeText_` (00) guards a cell when typed text is first saved. The guard
+isn't stored with the cell, so a row that was read back, changed and written
+again went in unguarded, and an answer starting with `-` or `=` could show as
+an error or as something other than what was typed. `sheetSafeRow_` (00) now
+guards every whole-row write that can carry typed, emailed or model-written
+text: warm-ups and their flow inputs (24, 25, 41), intake (02, 05, 22),
+profiles and registries (23, 29), weekly reports (36), Flow 2's input and
+evidence (37, 37b), family and agenda mail (60, 60c, 60d), and the Ledger's
+backup tab (38). `typed-text-stays-text.test.js` follows an answer from the
+save to the next day on sheets that store as Google's do, and fails on a new
+bare row write in those files. `checkTextCells()` (92) counts any cell that
+already holds a formula, by tab and row.

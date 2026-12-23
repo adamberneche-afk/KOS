@@ -280,7 +280,7 @@ function _amAppend_(ss, name, headers, row) {
   } else if (sheet.getLastColumn() < headers.length) {
     sheet.getRange(1, 1, 1, headers.length).setValues([headers]);
   }
-  sheet.appendRow(row);
+  sheet.appendRow(sheetSafeRow_(row));
 }
 
 // A Gmail label's ID, made if missing.

@@ -93,6 +93,13 @@ const OPERATOR_QUEUE_ROWS = [
     "done": null
   },
   {
+    "id": "text-cells-check",
+    "title": "Check that typed text is stored as text",
+    "function": "checkTextCells",
+    "due": "2026-12-23",
+    "done": null
+  },
+  {
     "id": "flow-prompts-sync",
     "title": "Sync the flow prompts, then re-check the fixtures (#808)",
     "function": "syncFlowPromptsToSheet",
