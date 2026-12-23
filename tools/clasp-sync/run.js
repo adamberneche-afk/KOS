@@ -278,9 +278,10 @@ function initInstall(opts) {
     ].join('\n'));
   }
   out(`Started install "${name}" for ${account} in ${dir}`);
-  writeUtf8NoBom(path.join(dir, NOTEBOOKS_FILE), NOTEBOOKS_HEADER + INSTALL_NOTEBOOKS.join('\n') + '\n');
+  const notebooks = notebookKeys(path.join(resolveFull(opts.repoRoot), NOTEBOOK_PUBLISH_REL), true);
+  writeUtf8NoBom(path.join(dir, NOTEBOOKS_FILE), notebooksText(notebooks, notebooks));
   out(`  ${INSTALL_FILE}: ${CAS_INSTALL_PROJECTS.length} CAS projects (family-sentinel optional; add it there to use it)`);
-  out(`  ${NOTEBOOKS_FILE}: ${INSTALL_NOTEBOOKS.join(', ')}; every full push writes them into Google Docs`);
+  out(`  ${NOTEBOOKS_FILE}: ${notebooks.join(', ')}; every full push writes them into Google Docs`);
   out('  Each project folder has a README.txt saying what goes in it.');
   out('Next: follow cas-ccps/docs/SETUP_GUIDE.md from step 1, signed in to clasp as ' + account + ',');
   out(`  and run run.js with --registry "${dir}". It refuses to push while clasp is signed in as anyone else.`);
@@ -1074,18 +1075,52 @@ function run(argv) {
 const NOTEBOOKS_FILE = 'notebooks.txt';
 const NOTEBOOK_PUBLISH_REL = path.join('tools', 'notebook-publish', 'publish.js');
 const NOTEBOOKS_HEADER = '# The notebooks run.js writes into Google Docs after a full push\n# (tools/notebook-publish/README.md). Delete a line to drop one.\n';
-// An install's notebooks: the user guides and the RTP (its instructions and
-// knowledge). The context, code and course notebooks are the operator's
-// until lesson rights are confirmed (C1).
-const INSTALL_NOTEBOOKS = ['guides', 'rtp'];
+// The notebooks a registry has been offered, so a new one is added once and
+// a deleted line stays deleted. A file from before this line counts the
+// notebooks that existed then as offered.
+const OFFERED_PREFIX = '# Offered (run.js adds a new notebook once): ';
+const FIRST_NOTEBOOKS = ['guides', 'context', 'code'];
 
-/** Every notebook the checkout's publisher knows (each course's included), else the first three. */
-function notebookKeys(script) {
+/**
+ * The notebooks the checkout's publisher has for this registry: a teacher's
+ * install (install.json) or the operator's (forRegistry, by each notebook's
+ * audience). An older publisher: every notebook it knows, or the first
+ * three; an install, the user guides.
+ */
+function notebookKeys(script, install) {
   try {
-    const keys = Object.keys(require(script).NOTEBOOKS || {});
-    if (keys.length) return keys;
-  } catch { /* an older publisher: the first three */ }
-  return ['guides', 'context', 'code'];
+    const pub = require(script);
+    if (typeof pub.forRegistry === 'function') return pub.forRegistry(install);
+    const keys = Object.keys(pub.NOTEBOOKS || {});
+    if (keys.length) return install ? keys.filter((k) => k === 'guides') : keys;
+  } catch { /* an older publisher */ }
+  return install ? ['guides'] : FIRST_NOTEBOOKS;
+}
+
+function notebooksText(keys, offered) {
+  return NOTEBOOKS_HEADER + OFFERED_PREFIX + offered.join(', ') + '\n' + keys.join('\n') + '\n';
+}
+
+/**
+ * An existing notebooks.txt with each notebook it was never offered added
+ * once; the names added ([] when none). The file is rewritten only then.
+ */
+function extendNotebooks(selection, available) {
+  const text = fs.readFileSync(selection, 'utf8').replace(/^\uFEFF/, '');
+  const lines = text.split(/\r?\n/);
+  const listed = lines.map((l) => l.replace(/#.*/, '').trim()).filter(Boolean);
+  const at = lines.findIndex((l) => l.startsWith(OFFERED_PREFIX));
+  const offered = at >= 0 ? lines[at].slice(OFFERED_PREFIX.length).split(',').map((k) => k.trim()).filter(Boolean)
+    : listed.concat(available.filter((k) => FIRST_NOTEBOOKS.includes(k) || /^course-/.test(k)));
+  const added = available.filter((k) => !offered.includes(k) && !listed.includes(k));
+  if (!added.length) return [];
+  const allOffered = [...new Set(offered.concat(listed, added))];
+  const kept = lines.filter((l) => !l.startsWith(OFFERED_PREFIX));
+  while (kept.length && kept[kept.length - 1].trim() === '') kept.pop();
+  const head = kept.findIndex((l) => !l.startsWith('#'));
+  kept.splice(head < 0 ? kept.length : head, 0, OFFERED_PREFIX + allOffered.join(', '));
+  writeUtf8NoBom(selection, kept.concat(added).join('\n') + '\n');
+  return added;
 }
 
 function writeNotebooks(repoRoot, registry, alone) {
@@ -1095,16 +1130,17 @@ function writeNotebooks(repoRoot, registry, alone) {
     return alone ? 1 : 0;
   }
   // --init starts an install's notebooks.txt. Otherwise --notebooks is the
-  // opt-in: with no notebooks.txt yet, it starts one naming every notebook
-  // the publisher knows, or, in a teacher's install (install.json), the
-  // install's own (INSTALL_NOTEBOOKS, those this publisher knows). A push
-  // never makes the file.
+  // opt-in: with no notebooks.txt yet, it starts one naming this registry's
+  // notebooks (notebookKeys). A push never makes the file. An existing file
+  // gains, once, each of this registry's notebooks it was never offered.
   const selection = path.join(registry, NOTEBOOKS_FILE);
+  const keys = notebookKeys(script, fs.existsSync(path.join(registry, INSTALL_FILE)));
   if (alone && !fs.existsSync(selection)) {
-    const known = notebookKeys(script);
-    const keys = fs.existsSync(path.join(registry, INSTALL_FILE)) ? INSTALL_NOTEBOOKS.filter((k) => known.includes(k)) : known;
-    writeUtf8NoBom(selection, NOTEBOOKS_HEADER + keys.join('\n') + '\n');
+    writeUtf8NoBom(selection, notebooksText(keys, keys));
     out(`Notebooks: started ${selection} with ${keys.join(', ')}; every full push now keeps them current. Delete a line to drop that notebook.`);
+  } else if (fs.existsSync(selection)) {
+    const added = extendNotebooks(selection, keys);
+    if (added.length) out(`Notebooks: added ${added.join(', ')} to ${selection} (new since it was started; delete a line to drop it, and it stays dropped).`);
   }
   const r = cp.spawnSync(process.execPath, [script, '--registry', registry, '--repo-root', repoRoot], { stdio: 'inherit' });
   if (r.status !== 0 && !alone) warn('Notebooks: not all written (above). The push itself is unaffected; the next push or run.js --notebooks tries again.');

@@ -23,8 +23,9 @@ empty) with:
   operator's own systems and are left out; `family-sentinel` is optional
   (add it to `projects` to push it).
 - `notebooks.txt`: the notebooks every full push writes into Google Docs,
-  `guides` (the user guides) and `rtp` (the RTP's instructions and
-  knowledge; [`kos-personal/rtp/notebook/`](../../kos-personal/rtp/notebook/README.md)).
+  `guides` (the user guides) and `rtp-teacher` (the teacher's own thinking
+  partner; [`cas-ccps/teacher-rtp/`](../../cas-ccps/teacher-rtp/README.md)),
+  each notebook the publisher marks for a teacher.
   The context, code and course notebooks are the operator's until lesson
   rights are confirmed.
 - `cas-ccps\<project>\README.txt` in each project's folder, saying what goes
