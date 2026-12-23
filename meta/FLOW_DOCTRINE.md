@@ -385,11 +385,13 @@ pattern that generalized across every flow surface in this repo: extract a
 handful of "distinguishing words" from the real source content (long enough
 and rare enough that they would not appear by chance — ≥6 characters,
 stopword-filtered, longest first), and confirm at least one of them shows up
-in the model's output; separately, scan the output itself for a small static
-list of "I could not access…"-shaped phrases a model uses to self-report
-this exact failure. Either miss is a fabrication signal, and neither is a
-structural one — a flow can fail this check while passing every check rule 9
-names.
+in the model's output; separately, scan the output itself for the model
+saying it couldn't read its input ("I cannot access the document"). Match who
+is speaking and about what, not the words alone: "fans cannot access the app",
+"a source was not provided" and a quoted sentence are good output, and a bare
+phrase list threw them away until 2026-12-23. Either miss is a fabrication
+signal, and neither is a structural one — a flow can fail this check while
+passing every check rule 9 names.
 
 Discovered once and then independently required by every flow surface in
 this repo, each adapted to its own FERPA/architecture constraints rather
@@ -405,7 +407,7 @@ than copied verbatim:
 - `cas-ccps/scripts/41_WarmUpFlowBridge.js`'s `_wfbCheckPlausible_` — Flows
   3/4/5's response text is already a documented, retained field with no such
   boundary, so this checks directly against it; reuses Flow 2's own
-  word-extraction helper and non-access phrase list directly rather than
+  word-extraction helper and non-access check directly rather than
   redeclaring them, since both files share one GAS project (rule 8's
   reasoning, applied to a helper function instead of a string constant).
 - `leader-hub/EmailBridge.gs`'s `_checkAiResultPlausible_` — no boundary at

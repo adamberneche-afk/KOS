@@ -4999,3 +4999,29 @@ answers didn't bring it back. Now:
 An unrecorded model change now counts against the old model's first grades:
 if the new one grades differently, agreement falls and the hold starts, the
 safe direction. Recording the change starts a clean comparison.
+### 2026-12-23 — Good feedback is no longer thrown away over an ordinary phrase
+
+The plausibility check (37, and 41 and 72 through it) sets an AI result aside
+when the AI says it couldn't read its input. It looked for 21 phrases
+anywhere in the text, so "a source was not provided", "fans don't have access
+to the app", a persona's "I don't have enough information to approve this" and
+a quoted student sentence all failed good feedback, and Flow 2's prompt asks
+for both a persona and quotes. The student's check then failed.
+
+A match now needs who is speaking and about what: the AI, about a document,
+slides or a submission; or one of the phrases near words for input that never
+arrived ("came through empty"). The patterns are in
+`shared/flow-harness/plausibility-phrases.json`, copied into all three systems
+as before.
+
+Measured on made-up sentences, most by writers who hadn't seen the patterns:
+- Ordinary output set aside: 0 of 250, where the phrase list set aside 223.
+- Real reports using those phrases: 47 of 60 on a set scored before any tuning
+  on it. Its misses were nouns one pattern knew and another didn't, so all now
+  share one list, and 59 of the 60 match.
+- Neither version knows wordings such as "the file didn't load for me" or
+  "please paste the text". More patterns would bring false alarms back; a line
+  in the prompt where the AI states whether it received the work would settle
+  it, and is a separate decision.
+
+The sentences are kept in `tests/tools/non-access-sentences.json`.

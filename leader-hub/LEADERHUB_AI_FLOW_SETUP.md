@@ -69,8 +69,8 @@ replacement for anything that already worked.
 > and kos-personal's `_srCheckGroundedness_` each added after a real
 > incident of a model returning well-formed text without engaging with
 > what it was actually given: `checkAiJob_`'s `_checkAiResultPlausible_`
-> checks a COMPLETE row's `Result` for a self-reported non-access phrase
-> ("I don't have enough context," and similar), and for whether it shares
+> checks a COMPLETE row's `Result` for the model saying it couldn't read or
+> wasn't given what it needed ("I don't have enough context to answer"), and for whether it shares
 > any of the job's own `Payload` content — the full payload, not a
 > narrowed subset, since (unlike cas-ccps's Flow 2 and its FERPA-protected
 > student text) this file already wrote that column itself, so reading it

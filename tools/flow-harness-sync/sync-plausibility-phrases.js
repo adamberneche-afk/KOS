@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 'use strict';
-// Regenerates the plausibility/groundedness gate's phrase lists, stopword
+// Regenerates the plausibility/groundedness gate's non-access patterns, stopword
 // sets, and match-count threshold in all three consuming files FROM
 // shared/flow-harness/plausibility-phrases.json — the canonical source the
 // flow-harness proposal's Phase 0 and the redundancy review's B1/#2 finding
@@ -36,31 +36,23 @@ const SPEC_PATH = path.join(REPO_ROOT, 'shared', 'flow-harness', 'plausibility-p
 const TARGETS = [
   {
     file: path.join(REPO_ROOT, 'cas-ccps', 'scripts', '37_FlowInputBuilder.js'),
-    phraseConst: 'FI_NON_ACCESS_PHRASES',
+    patternConst: 'FI_NON_ACCESS_PATTERNS',
     stopwordConst: 'FI_PLAUSIBILITY_STOPWORDS',
     maxCandidatesConst: 'FI_PLAUSIBILITY_MAX_CANDIDATES',
   },
   {
     file: path.join(REPO_ROOT, 'leader-hub', 'EmailBridge.gs'),
-    phraseConst: 'AI_NON_ENGAGEMENT_PHRASES',
+    patternConst: 'AI_NON_ACCESS_PATTERNS',
     stopwordConst: 'AI_PLAUSIBILITY_STOPWORDS',
     maxCandidatesConst: 'AI_PLAUSIBILITY_MAX_CANDIDATES',
   },
   {
     file: path.join(REPO_ROOT, 'kos-personal', '12_StudioReturnHarvest.gs'),
-    phraseConst: 'SR_NON_ACCESS_PHRASES',
+    patternConst: 'SR_NON_ACCESS_PATTERNS',
     stopwordConst: 'SR_GROUNDEDNESS_STOPWORDS',
     maxCandidatesConst: 'SR_GROUNDEDNESS_MAX_CANDIDATES',
   },
 ];
-
-// Single quotes by default (this repo's own convention in these files);
-// double quotes only for a phrase that itself contains an apostrophe —
-// none of the canonical phrases contain a double quote, so no escaping
-// case has ever been needed.
-function quoteJs(s) {
-  return s.indexOf("'") !== -1 ? '"' + s + '"' : "'" + s + "'";
-}
 
 // Fixed items-per-line wrapping — simple and deterministic beats trying to
 // preserve whatever ad hoc wrapping a file happened to have before this
@@ -73,9 +65,22 @@ function wrapLines(items, perLine, indent) {
   return lines.join('\n');
 }
 
-function renderPhraseArray(constName, phrases) {
-  const body = wrapLines(phrases.map(quoteJs), 4, '  ');
-  return 'const ' + constName + ' = [\n' + body + '\n];';
+// The canonical file writes a pattern with {FRAGMENT} names and plain spaces;
+// each becomes one whole regex: fragments filled in, a space any whitespace,
+// an optional space (" *", " ?") only within a line, so blank lines cost nothing.
+function expandPattern(pattern, fragments) {
+  const src = pattern.replace(/\{([A-Z_]+)\}/g, function (m, name) {
+    if (!fragments[name]) throw new Error('no fragment called ' + name);
+    return expandPattern(fragments[name], fragments);
+  });
+  return src.replace(/ ([*?])/g, '[^\\S\\n]$1').replace(/ /g, '\\s+');
+}
+
+function renderPatternArray(constName, spec) {
+  const body = spec.nonAccessPatterns.map(function (p) {
+    return '  /' + new RegExp(expandPattern(p, spec.nonAccessFragments)).source + '/im,\n';
+  }).join('');
+  return 'const ' + constName + ' = [\n' + body + '];';
 }
 
 function renderStopwordObject(constName, stopwords) {
@@ -106,7 +111,7 @@ function computeUpdates() {
   return TARGETS.map(function (target) {
     const before = fs.readFileSync(target.file, 'utf8');
     let after = before;
-    after = replaceConstant(after, target.phraseConst, renderPhraseArray(target.phraseConst, spec.nonAccessPhrases));
+    after = replaceConstant(after, target.patternConst, renderPatternArray(target.patternConst, spec));
     after = replaceConstant(after, target.stopwordConst, renderStopwordObject(target.stopwordConst, spec.stopwords));
     after = replaceConstant(after, target.maxCandidatesConst, renderMaxCandidates(target.maxCandidatesConst, spec.maxCandidates));
     return { file: target.file, before: before, after: after, changed: before !== after };
@@ -145,7 +150,7 @@ function main() {
 
 module.exports = {
   computeUpdates, TARGETS, SPEC_PATH,
-  quoteJs, wrapLines, renderPhraseArray, renderStopwordObject, renderMaxCandidates, replaceConstant,
+  wrapLines, expandPattern, renderPatternArray, renderStopwordObject, renderMaxCandidates, replaceConstant,
 };
 
 if (require.main === module) {

@@ -1570,7 +1570,7 @@ function checkPlausibilityGateDrift() {
   }
   updates.filter(u => u.changed).forEach(u => {
     err('harness-drift',
-      `${path.relative(REPO_ROOT, u.file)}'s plausibility-gate phrase list, stopword set, or ` +
+      `${path.relative(REPO_ROOT, u.file)}'s plausibility-gate patterns, stopword set, or ` +
       `match-count threshold no longer matches shared/flow-harness/plausibility-phrases.json ` +
       `— the canonical source the other two systems' gates also read from. Run ` +
       `\`node tools/flow-harness-sync/sync-plausibility-phrases.js\` to bring it back in step, ` +

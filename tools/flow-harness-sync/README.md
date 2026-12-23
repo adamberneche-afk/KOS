@@ -78,14 +78,14 @@ not merely shaped the same.
 ## Worked example: the plausibility-gate phrase lists
 
 - Canonical source: `shared/flow-harness/plausibility-phrases.json`
-  (`nonAccessPhrases`, `stopwords`, `distinguishingWordRegex`,
+  (`nonAccessFragments`, `nonAccessPatterns`, `stopwords`, `distinguishingWordRegex`,
   `maxCandidates`).
 - Generator: `sync-plausibility-phrases.js`, managing three named constants
-  per consumer (`FI_NON_ACCESS_PHRASES`/`FI_PLAUSIBILITY_STOPWORDS`/
+  per consumer (`FI_NON_ACCESS_PATTERNS`/`FI_PLAUSIBILITY_STOPWORDS`/
   `FI_PLAUSIBILITY_MAX_CANDIDATES` in `cas-ccps`,
-  `AI_NON_ENGAGEMENT_PHRASES`/`AI_PLAUSIBILITY_STOPWORDS`/
+  `AI_NON_ACCESS_PATTERNS`/`AI_PLAUSIBILITY_STOPWORDS`/
   `AI_PLAUSIBILITY_MAX_CANDIDATES` in `leader-hub`,
-  `SR_NON_ACCESS_PHRASES`/`SR_GROUNDEDNESS_STOPWORDS`/
+  `SR_NON_ACCESS_PATTERNS`/`SR_GROUNDEDNESS_STOPWORDS`/
   `SR_GROUNDEDNESS_MAX_CANDIDATES` in `kos-personal` — three different
   naming conventions, because each system named its own constants
   independently before this existed; the generator's `TARGETS` array is
@@ -151,7 +151,7 @@ checks, reports and previews logged holds the same recorder.
 ## Adding a new managed constant to an existing sync script
 
 Add the value to the canonical JSON, add a render call for it in the
-generator (reusing `renderPhraseArray`/`renderStopwordObject`/
+generator (reusing `renderPatternArray`/`renderStopwordObject`/
 `renderMaxCandidates`-style helpers where the shape already matches, or a
 new one if it doesn't), and add the constant's name to each consumer's
 entry in `TARGETS`. Run the generator once, confirm the diff looks right,

@@ -78,7 +78,7 @@ from reading the code. Full detail, with the exact logs and diagnosis, is in
    `_fiCheckPlausibility_` (`37_FlowInputBuilder.js`), which — because this
    system must never let Apps Script read the student's own text (see
    `docs/FERPA_DATA_MAP.md`'s `FlowInput` section) — checks the output for
-   a self-reported non-access phrase and for engagement with the row's own
+   the model saying it couldn't read its input and for engagement with the row's own
    rubric content instead of comparing against the student's Doc directly.
    A hit sets `ReadyStatus` to a new terminal `ERROR_SUSPECT_FABRICATION`
    before anything is written. Full writeup in `HISTORY.md`.

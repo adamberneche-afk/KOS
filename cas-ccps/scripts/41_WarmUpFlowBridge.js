@@ -931,8 +931,8 @@ function wfbDropBlankLines_(template, resolved) {
 // Same defense _fiCheckPlausibility_ (37_FlowInputBuilder.js) added for
 // Flow 2: a model can return well-formed output without engaging with what
 // it was actually given. Reuses that file's own word-extraction and
-// non-access-phrase list directly (_fiDistinguishingWords_,
-// FI_NON_ACCESS_PHRASES) rather than a second copy — both files already
+// non-access check directly (_fiDistinguishingWords_,
+// fiNonAccessHits_) rather than a second copy — both files already
 // share this GAS project (tools/gas-lint/project-map.json's
 // cas-ccps:central-ledger), unlike kos-personal and leader-hub, which each
 // had to duplicate the same logic because GAS has no cross-project
@@ -963,7 +963,7 @@ function _wfbCollectText_(value, into) {
 function _wfbCheckPlausible_(sourceObj, outputText) {
   const lower = String(outputText || "").toLowerCase();
 
-  const nonAccessHit = FI_NON_ACCESS_PHRASES.find(function (p) { return lower.indexOf(p) !== -1; });
+  const nonAccessHit = fiNonAccessHits_(outputText)[0];
   if (nonAccessHit) {
     return { ok: false, reason: "the model's own output contains a self-reported non-access phrase (\"" +
       nonAccessHit + "\")" };
@@ -999,8 +999,8 @@ const WFB_FLOW4_ANSWER_PHRASES = [
 
 function wfbFlow4Plausible_(responseText, promptText, feedback) {
   const lower = String(feedback || "").toLowerCase();
-  const nonAccessHit = FI_NON_ACCESS_PHRASES.find(function (p) {
-    return WFB_FLOW4_ANSWER_PHRASES.indexOf(p) === -1 && lower.indexOf(p) !== -1;
+  const nonAccessHit = fiNonAccessHits_(feedback).find(function (p) {
+    return WFB_FLOW4_ANSWER_PHRASES.indexOf(p.toLowerCase()) === -1;
   });
   if (nonAccessHit) {
     return { ok: false, reason: "the model's own output contains a self-reported non-access phrase (\"" +
@@ -1033,7 +1033,7 @@ const WFB_FLOW3_SOURCE_FIELDS = [
 
 function wfbFlow3Plausible_(lesson, warmUp) {
   const lower = String(warmUp || "").toLowerCase();
-  const nonAccessHit = FI_NON_ACCESS_PHRASES.find(function (p) { return lower.indexOf(p) !== -1; });
+  const nonAccessHit = fiNonAccessHits_(warmUp)[0];
   if (nonAccessHit) {
     return { ok: false, reason: "the model's own output contains a self-reported non-access phrase (\"" +
       nonAccessHit + "\")" };

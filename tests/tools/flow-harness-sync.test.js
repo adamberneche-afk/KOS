@@ -16,7 +16,7 @@ const path = require('path');
 const os = require('os');
 const {
   computeUpdates, TARGETS, SPEC_PATH,
-  quoteJs, wrapLines, renderPhraseArray, renderStopwordObject, renderMaxCandidates, replaceConstant,
+  wrapLines, expandPattern, renderPatternArray, renderStopwordObject, renderMaxCandidates, replaceConstant,
 } = require('../../tools/flow-harness-sync/sync-plausibility-phrases.js');
 
 // ── The drift guard — mirrors tests/cas-ccps/flow-prompts.test.js's role ────
@@ -37,30 +37,29 @@ test('computeUpdates() covers exactly the three known consumers', () => {
   );
 });
 
-test('the canonical source has no duplicate phrases or stopwords', () => {
+test('the canonical source has no duplicate patterns or stopwords, and every pattern captures one phrase', () => {
   const spec = JSON.parse(fs.readFileSync(SPEC_PATH, 'utf8'));
-  assert.equal(new Set(spec.nonAccessPhrases).size, spec.nonAccessPhrases.length);
+  assert.equal(new Set(spec.nonAccessPatterns).size, spec.nonAccessPatterns.length);
   assert.equal(new Set(spec.stopwords).size, spec.stopwords.length);
-});
-
-test('no canonical phrase is a strict substring of another (redundant entries were pruned)', () => {
-  // A shorter listed phrase already catches every occurrence of a longer
-  // phrase that contains it — keeping both is pure redundancy, which the
-  // consolidation deliberately pruned (e.g. cas-ccps's old "no access to
-  // the document" dropped once leader-hub's shorter "no access to" was
-  // unioned in). This guards against that redundancy creeping back in.
-  const spec = JSON.parse(fs.readFileSync(SPEC_PATH, 'utf8'));
-  spec.nonAccessPhrases.forEach((p) => {
-    const subsumedBy = spec.nonAccessPhrases.filter((q) => q !== p && q.length < p.length && p.indexOf(q) !== -1);
-    assert.deepEqual(subsumedBy, [], `"${p}" is redundant — already caught by ${JSON.stringify(subsumedBy)}`);
+  spec.nonAccessPatterns.forEach((p) => {
+    // An empty alternative always matches, so the result's length counts the groups.
+    const groups = new RegExp(expandPattern(p, spec.nonAccessFragments) + '|').exec('').length - 1;
+    assert.equal(groups, 1, 'a reason shows the captured phrase and nothing else: ' + p);
   });
 });
 
 // ── Rendering primitives ─────────────────────────────────────────────────────
 
-test('quoteJs: single-quotes by default, double-quotes only when the string itself contains an apostrophe', () => {
-  assert.equal(quoteJs('cannot access'), "'cannot access'");
-  assert.equal(quoteJs("don't have access"), '"don\'t have access"');
+test('expandPattern: fragments filled in, a space matches any whitespace, an unknown name throws', () => {
+  assert.equal(expandPattern('a {X} b', { X: '(?:c {Y})', Y: 'd *e' }), 'a\\s+(?:c\\s+d[^\\S\\n]*e)\\s+b');
+  assert.throws(() => expandPattern('{NOPE}', {}), /no fragment called NOPE/);
+});
+
+test('renderPatternArray: the rendered literal is the same regex, slashes and brackets included', () => {
+  const src = renderPatternArray('X', { nonAccessFragments: { D: '(?:doc/file|[.\\]])' }, nonAccessPatterns: ['(no {D}) here'] });
+  const X = new Function(src + ' return X;')();
+  assert.equal(X.length, 1);
+  assert.equal(X[0].exec('There is NO doc/file\nhere')[1], 'NO doc/file');
 });
 
 test('wrapLines: wraps at the given items-per-line, trailing comma on every line', () => {
@@ -92,10 +91,10 @@ function withTempFile(content, fn) {
 
 test('replaceConstant: replaces an array literal in place, leaving the rest of the file untouched', () => {
   const src = 'const BEFORE = 1;\nconst TARGET = [\n  \'old\',\n];\nconst AFTER = 2;\n';
-  const updated = replaceConstant(src, 'TARGET', renderPhraseArray('TARGET', ['new phrase']));
+  const updated = replaceConstant(src, 'TARGET', renderPatternArray('TARGET', { nonAccessPatterns: ['new phrase'] }));
   assert.match(updated, /const BEFORE = 1;/);
   assert.match(updated, /const AFTER = 2;/);
-  assert.match(updated, /'new phrase'/);
+  assert.match(updated, /\/new\\s\+phrase\/im/);
   assert.doesNotMatch(updated, /'old'/);
 });
 
@@ -121,15 +120,15 @@ test('replaceConstant: throws a clear error when the named constant does not exi
 
 test('a synthetic drift is detected and correctly repaired, without touching an unrelated file', () => {
   const drifted = "const KEEP_ME = 'unrelated';\n" +
-    "const FI_NON_ACCESS_PHRASES = [\n  'deliberately-stale-entry',\n];\n" +
+    "const FI_NON_ACCESS_PATTERNS = [\n  'deliberately-stale-entry',\n];\n" +
     "const FI_PLAUSIBILITY_STOPWORDS = {\n  stale: 1,\n};\n" +
     "const FI_PLAUSIBILITY_MAX_CANDIDATES = 999;\n";
 
   withTempFile(drifted, (file) => {
     const spec = JSON.parse(fs.readFileSync(SPEC_PATH, 'utf8'));
     let after = drifted;
-    after = replaceConstant(after, 'FI_NON_ACCESS_PHRASES',
-      renderPhraseArray('FI_NON_ACCESS_PHRASES', spec.nonAccessPhrases));
+    after = replaceConstant(after, 'FI_NON_ACCESS_PATTERNS',
+      renderPatternArray('FI_NON_ACCESS_PATTERNS', spec));
     after = replaceConstant(after, 'FI_PLAUSIBILITY_STOPWORDS',
       renderStopwordObject('FI_PLAUSIBILITY_STOPWORDS', spec.stopwords));
     after = replaceConstant(after, 'FI_PLAUSIBILITY_MAX_CANDIDATES',
@@ -139,6 +138,6 @@ test('a synthetic drift is detected and correctly repaired, without touching an 
     assert.doesNotMatch(after, /deliberately-stale-entry/);
     assert.doesNotMatch(after, /stale: 1/);
     assert.doesNotMatch(after, /999/);
-    spec.nonAccessPhrases.forEach((p) => assert.ok(after.indexOf(p) !== -1, `missing phrase: ${p}`));
+    assert.match(after, /workspace\\s\+sources/);
   });
 });
