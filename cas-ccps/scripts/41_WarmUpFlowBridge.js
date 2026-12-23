@@ -892,9 +892,9 @@ function wfbPromptFor_(flow, vars) {
     resolved[placeholder] = (value === null || value === undefined) ? "" : String(value);
   });
   if (flow === 3) template = wfbDropBlankLines_(template, resolved);
-  // A student's own words (the answer Flow 4 scores, the prior answer Flow 3's
-  // lead-in builds on) never reach the prompt with system text in them (Docket IV).
-  ["response_text", "prior_response"].forEach(function (k) {
+  // Text a student can write (the answer Flow 4 scores, the question read back from
+  // their doc, the prior answer Flow 3 builds on) never carries system text into a prompt.
+  ["response_text", "original_prompt_text", "prior_response"].forEach(function (k) {
     if (resolved[k]) resolved[k] = neutralizeSystemText_(resolved[k]);
   });
   return substituteFlowPrompt_(template, resolved, true);

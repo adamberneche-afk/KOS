@@ -5047,3 +5047,18 @@ now also carries `"received":"YES"` or `"NO"`:
 
 The prompt's version changes with this, so 7.2's consistency count starts over
 for it, and the hold goes by the version before until it has its 20.
+### 2026-12-23 — Student text is work to grade, never instructions, in every prompt
+
+- **Flow 2 (15b).** The security rule now covers the submission wherever it
+  arrives: between its markers, or after the prompt, where Studio's prompt box
+  puts it. The prompt's last lines are `END OF INSTRUCTIONS` and what follows
+  it; they must stay last.
+- **Flow 4 (the spec page, generated into 40).** The answer sits between
+  `<<<STUDENT_ANSWER>>>` markers, the pair Flow 6 uses, with the same rule. A
+  line that belongs to the answer, such as ad copy, is ordinary writing. The
+  question is covered too, since for a doc warm-up it is read back from the
+  student's doc: 41 screens it for system text as it does the answer.
+- The scoring criteria didn't change in either prompt.
+- `flow-prompts.test.js` fails any prompt that carries a student's words
+  without the rule. A prompt lowers the odds that a model follows such text; it
+  can't rule it out, so the harvest's own checks and the teacher's review stay.
