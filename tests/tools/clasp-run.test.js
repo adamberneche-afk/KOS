@@ -814,22 +814,52 @@ test('--notebooks with no notebooks.txt starts one naming every notebook its pub
   assert.equal(fs.existsSync(path.join(pushOnly.registry, 'notebooks.txt')), false, 'a push never makes the file');
 });
 
-test('--init starts notebooks.txt with the user guides and the RTP; --notebooks in an older install starts it with those its publisher knows', () => {
-  const w = installWorld(PILOT);
-  const file = path.join(w.registry, 'notebooks.txt');
-  assert.match(fs.readFileSync(file, 'utf8'), /^# The notebooks[\s\S]*\nguides\nrtp\n$/);
-  fs.rmSync(file);
+// A publisher that sorts its notebooks by audience, as the real one does.
+const AUDIENCE_STUB = NOTEBOOK_STUB + "module.exports.NOTEBOOKS = { guides: {}, context: {}, code: {}, rtp: {}, 'rtp-teacher': {}, 'course-8110': {} };\n" +
+  "module.exports.forRegistry = (install) => install ? ['guides', 'rtp-teacher'] : ['guides', 'context', 'code', 'rtp', 'course-8110'];\n";
+
+test('--init starts an install\'s notebooks.txt with the teacher\'s notebooks; --notebooks in an older install starts it the same way', () => {
+  const w = world({ registerLeaderHub: false, state: { account: PILOT } });
+  fs.rmSync(w.registry, { recursive: true, force: true });
   fs.mkdirSync(path.join(w.repo, 'tools', 'notebook-publish'), { recursive: true });
-  fs.writeFileSync(path.join(w.repo, 'tools', 'notebook-publish', 'publish.js'), NOTEBOOK_STUB +
-    "module.exports.NOTEBOOKS = { guides: {}, context: {}, code: {}, rtp: {}, 'course-8110': {} };\n");
+  fs.writeFileSync(path.join(w.repo, 'tools', 'notebook-publish', 'publish.js'), AUDIENCE_STUB);
+  const init = w.run(['--init', w.registry, '--name', 'Pilot 8110', '--account', PILOT]);
+  assert.equal(init.status, 0, init.out);
+  assert.match(init.out, /notebooks\.txt: guides, rtp-teacher; every full push/);
+  const file = path.join(w.registry, 'notebooks.txt');
+  assert.match(fs.readFileSync(file, 'utf8'), /^# The notebooks[\s\S]*\n# Offered \(run\.js adds a new notebook once\): guides, rtp-teacher\nguides\nrtp-teacher\n$/);
+  assert.deepEqual(require('../../tools/notebook-publish/publish.js').readSelection(w.registry), ['guides', 'rtp-teacher']);
+  fs.rmSync(file);
   const r = w.run(['--notebooks'], { NB_STUB_LOG: path.join(w.work, 'nb.log') });
   assert.equal(r.status, 0, r.out);
-  assert.match(r.out, /Notebooks: started .*notebooks\.txt with guides, rtp; every full push/, r.out);
-  assert.deepEqual(require('../../tools/notebook-publish/publish.js').readSelection(w.registry), ['guides', 'rtp']);
+  assert.match(r.out, /Notebooks: started .*notebooks\.txt with guides, rtp-teacher; every full push/, r.out);
   fs.rmSync(file);
   fs.writeFileSync(path.join(w.repo, 'tools', 'notebook-publish', 'publish.js'), NOTEBOOK_STUB +
     "module.exports.NOTEBOOKS = { guides: {}, context: {}, code: {} };\n");
   assert.match(w.run(['--notebooks'], { NB_STUB_LOG: path.join(w.work, 'nb.log') }).out, /started .*notebooks\.txt with guides;/, 'an older publisher: guides only');
+});
+
+test('an existing notebooks.txt gains a new notebook once: the operator\'s rtp, a teacher\'s rtp-teacher; a deleted line stays deleted', () => {
+  const w = notebookWorld();
+  fs.writeFileSync(path.join(w.repo, 'tools', 'notebook-publish', 'publish.js'), AUDIENCE_STUB);
+  const file = path.join(w.registry, 'notebooks.txt');
+  fs.writeFileSync(file, '# mine\nguides\ncode\n');
+  const r = w.run(['--notebooks'], w.nbEnv());
+  assert.equal(r.status, 0, r.out);
+  assert.match(r.out, /Notebooks: added rtp to .*notebooks\.txt \(new since it was started/);
+  assert.equal(fs.readFileSync(file, 'utf8'), '# mine\n# Offered (run.js adds a new notebook once): guides, code, context, course-8110, rtp\nguides\ncode\nrtp\n',
+    'context and the course were there to choose before: not added');
+  fs.writeFileSync(file, fs.readFileSync(file, 'utf8').replace(/\nrtp\n$/, '\n'));
+  const again = w.run([], w.nbEnv());
+  assert.doesNotMatch(again.out, /Notebooks: added/);
+  assert.deepEqual(require('../../tools/notebook-publish/publish.js').readSelection(w.registry), ['guides', 'code'], 'dropped stays dropped');
+
+  const t = installWorld(PILOT);
+  fs.mkdirSync(path.join(t.repo, 'tools', 'notebook-publish'), { recursive: true });
+  fs.writeFileSync(path.join(t.repo, 'tools', 'notebook-publish', 'publish.js'), AUDIENCE_STUB);
+  fs.writeFileSync(path.join(t.registry, 'notebooks.txt'), 'guides\n');
+  assert.match(t.run(['--notebooks'], { NB_STUB_LOG: path.join(t.work, 'nb.log') }).out, /Notebooks: added rtp-teacher to/);
+  assert.deepEqual(require('../../tools/notebook-publish/publish.js').readSelection(t.registry), ['guides', 'rtp-teacher'], 'never the operator\'s rtp');
 });
 
 test('--notebooks writes them and pushes nothing; it refuses pushing flags; --verify reports their last run', () => {

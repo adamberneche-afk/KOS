@@ -19,19 +19,16 @@ the six Docs Apps Script already rewrites: `KOS_GEMINI_BRIEF`,
 
 ## Setting it up (once)
 
-1. Add the line `rtp` to the registry's `notebooks.txt` (a new one made by
-   `node run.js --latest --notebooks` already has it), then run that
-   command. It lists the 13 new Docs with their links.
+1. Run `node run.js --latest --notebooks`. An existing `notebooks.txt`
+   gains the line `rtp` once, by itself; a new one starts with it. It lists the 13 new Docs with their links.
 2. Make a notebook. Add source, Drive: the 13 Docs, then the six live Docs.
 3. Paste `CHAT_SETTINGS.md` into its chat settings.
 4. Try it: `start` (it repeats the brief's three check words), a short
    exchange, then `log this`. Paste the chat into `03.5_INBOUND_SESSIONS`
    as usual; the log carries `Harness: NotebookLM`.
 
-**In a teacher's install** `run.js --init` names `rtp` in `notebooks.txt`,
-so the 13 Docs are written from the first full push. The six live Docs are
-kos-personal's, which an install doesn't have: until it does, the RTP
-reports them `[UNCONFIRMED]`.
+**A teacher's install never gets this notebook.** It gets its own RTP,
+`rtp-teacher` (`cas-ccps/teacher-rtp/`), which reads only the teacher's state.
 
 It has no tools: no mail, calendar or writes. It shows a row for the
 operator to paste, and mail reaches it only when pasted.

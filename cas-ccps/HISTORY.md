@@ -4815,6 +4815,22 @@ context notebook and the state page now find the course-library plan. The
 agent notes gain the 55c, 55d, Courses-tab and install-value traps;
 the root, tools and tests READMEs drop stale counts and a retired test.
 
+### 2026-12-23 — A teacher's own RTP, and each notebook's audience
+
+The operator's RTP is written for the operator: their calendar, their
+briefing docs, their session-log pipeline. A teacher gets their own
+(`cas-ccps/teacher-rtp/`, the operator, 12-21): a thinking partner for their
+classes and CAS that reads their Ledger's `KOS_CAS_SIGNAL` and `Covered So
+Far` Docs and logs in the operator's format, minus its Claude Code, SMP and
+code-review lines, into the teacher's own Drive. It is the `rtp-teacher`
+notebook. Each notebook now has an audience (operator, teacher or both):
+`run.js --init` writes an install's `notebooks.txt` with the teacher's
+(`guides`, `rtp-teacher`), and the operator's starts with theirs. A notebook
+new since a file was started is added to it once (its `# Offered` line), so
+the operator's file gains `rtp` and a deleted line stays deleted. An install
+started on the code of 12-21 to 12-23 lists the operator's `rtp`: delete
+that line; `rtp-teacher` is added by the next push.
+
 ### 2026-12-21 — An install's notebooks: the user guides and the RTP, from `--init`
 
 `run.js --init` writes the new install's `notebooks.txt`, naming `guides`

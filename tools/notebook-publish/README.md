@@ -13,7 +13,8 @@ run.js (a full push succeeds)  ->  publish.js  ->  one Google Doc per source  ->
 | The user guides (shared with teachers) | `guides` | the four Markdown copies in `cas-ccps/docs/notebooklm-sources/` |
 | KOS Context | `context` | `tools/notebook-context/build.js` (six) |
 | KOS Codebase | `code` | `tools/notebook-codebase/build.js` (28, each under a Doc's size) |
-| KOS RTP (the thinking partner) | `rtp` | `notebookSources()` in `tools/rtp-harness/build.js` (13: its instructions and knowledge; setup in `kos-personal/rtp/notebook/README.md`) |
+| KOS RTP (the operator's thinking partner) | `rtp` | `notebookSources()` in `tools/rtp-harness/build.js` (13: its instructions and knowledge; setup in `kos-personal/rtp/notebook/README.md`) |
+| CAS teacher RTP (a teacher's own) | `rtp-teacher` | `teacherRtpSources()` in `publish.js` (4: `cas-ccps/teacher-rtp/RTP_INSTRUCTIONS.md`, the log format, the two teacher guides; setup in `cas-ccps/teacher-rtp/README.md`) |
 | A course, for its teacher (one per course: 8110, 8175, 8177) | `course-<code>` | `cas-ccps/curriculum/lessons/<code>/`: `COURSE_<code>_LESSONS` (the lesson plans), `_PROMPTS` (what each assignment shows the student), `_PLAN` (pacing guide, competency tracker, the course's unit rubrics) |
 
 A new course folder in `cas-ccps/curriculum/lessons/` is a new `course-<code>`
@@ -34,17 +35,20 @@ notebook; add its line to `notebooks.txt`.
 
 1. **Turn them on and write them:** `node run.js --latest --notebooks`
    (`kos notebooks` from the installer), which pushes nothing. With no
-   `notebooks.txt` in the registry folder yet, it starts one naming every
-   notebook (`guides`, `context`, `code`, `rtp` and a `course-<code>` for each course,
-   one a line; delete a line to drop one), then
-   writes them. A teacher's install (a registry with `install.json`) gets
-   its `notebooks.txt` from `run.js --init`, naming `guides` and `rtp`, so
-   its full pushes write those two from the start; an install made before
-   that starts with them here. The other notebooks are the operator's until
-   lesson rights are confirmed. Each notebook gets a folder in My Drive, `KOS user guides
-   (notebook sources)` and so on, and a Doc per source. A push never makes
-   the file, so a teacher's install writes no notebooks unless someone runs
-   this there.
+   `notebooks.txt` in the registry folder yet, it starts one naming each of
+   the operator's notebooks (`guides`, `context`, `code`, `rtp` and a
+   `course-<code>` for each course, one a line; delete a line to drop one),
+   then writes them. A teacher's install (a registry with `install.json`)
+   gets its `notebooks.txt` from `run.js --init`, naming the teacher's
+   (`guides` and `rtp-teacher`), so its full pushes write them from the
+   start. Each notebook's `audience` (operator, teacher or both) decides
+   which list it is on; the context, code and course notebooks are the
+   operator's until lesson rights are confirmed. **A new notebook reaches an
+   existing file once:** run.js adds it with a note and records it on the
+   file's `# Offered` line, so a line you delete stays deleted. Each
+   notebook gets a folder in My Drive, `KOS user guides (notebook sources)`
+   and so on, and a Doc per source. A push never makes the file: an install
+   made before `--init` wrote it has no notebooks until someone runs this there.
 2. **Add the Docs to each notebook once.** The run lists every new Doc with
    its link. In NotebookLM: Add source, Drive, pick them. For the user-guide
    notebook, then remove its old uploaded `.md` sources.

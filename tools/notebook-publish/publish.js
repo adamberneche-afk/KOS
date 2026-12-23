@@ -8,7 +8,7 @@
 //   node tools/notebook-publish/publish.js --registry <dir> [--repo-root <dir>]
 //
 // Which notebooks: <registry>/notebooks.txt, one key a line (guides, context,
-// code, rtp, course-<code> for each course; # comments). No file, nothing written. The sign-in is clasp's own
+// code, rtp, rtp-teacher, course-<code> for each course; # comments). No file, nothing written. The sign-in is clasp's own
 // (~/.clasprc.json, or clasp_config_auth): its drive.file scope lets it make
 // Docs and rewrite the ones it made, and nothing else in Drive. The Docs hold
 // the repo's code and documents, which hold no student data.
@@ -33,11 +33,13 @@ const API = 'https://www.googleapis.com/drive/v3/files';
 const UPLOAD = 'https://www.googleapis.com/upload/drive/v3/files';
 
 // Each notebook: its Drive folder's title, how its text is imported (the code
-// is imported as plain text so Markdown never reflows it), and its sources as
-// { name: text } from a checkout.
+// is imported as plain text so Markdown never reflows it), its sources as
+// { name: text } from a checkout, and its audience: the operator's registry,
+// a teacher's install (install.json), or both. run.js starts and extends a
+// registry's notebooks.txt from it (forRegistry).
 const NOTEBOOKS = {
   guides: {
-    title: 'KOS user guides', mime: 'text/markdown',
+    title: 'KOS user guides', mime: 'text/markdown', audience: 'both',
     sources(root) {
       const dir = path.join(root, 'cas-ccps', 'docs', 'notebooklm-sources');
       const out = {};
@@ -46,11 +48,35 @@ const NOTEBOOKS = {
       return out;
     },
   },
-  context: { title: 'KOS context', mime: 'text/markdown', sources: (root) => built(root, 'notebook-context') },
-  code: { title: 'KOS codebase', mime: 'text/plain', sources: (root) => built(root, 'notebook-codebase') },
-  // The RTP (the thinking partner): its instructions and knowledge, from tools/rtp-harness.
-  rtp: { title: 'KOS RTP', mime: 'text/markdown', sources: (root) => require(path.resolve(root, 'tools', 'rtp-harness', 'build.js')).notebookSources() },
+  context: { title: 'KOS context', mime: 'text/markdown', audience: 'operator', sources: (root) => built(root, 'notebook-context') },
+  code: { title: 'KOS codebase', mime: 'text/plain', audience: 'operator', sources: (root) => built(root, 'notebook-codebase') },
+  // The operator's RTP (the thinking partner): its instructions and knowledge, from tools/rtp-harness.
+  rtp: { title: 'KOS RTP', mime: 'text/markdown', audience: 'operator',
+    sources: (root) => require(path.resolve(root, 'tools', 'rtp-harness', 'build.js')).notebookSources() },
+  // A teacher's own RTP (cas-ccps/teacher-rtp/): their classes and CAS, never the operator's state.
+  'rtp-teacher': { title: 'CAS teacher RTP', mime: 'text/markdown', audience: 'teacher', sources: (root) => teacherRtpSources(root) },
 };
+
+/** The teacher RTP's sources: its instructions, the log format it adapts, and the two teacher guides. */
+function teacherRtpSources(root) {
+  const read = (rel) => fs.readFileSync(path.join(root, rel), 'utf8');
+  const guides = path.join('cas-ccps', 'docs', 'notebooklm-sources');
+  const logFormat = path.join('kos-personal', 'claude-project', 'SESSION_LOG_FORMAT.md');
+  return {
+    RTP_INSTRUCTIONS: read(path.join('cas-ccps', 'teacher-rtp', 'RTP_INSTRUCTIONS.md')),
+    SESSION_LOG_FORMAT: '# SESSION_LOG_FORMAT\n\nNotebook source: SESSION_LOG_FORMAT. From the KOS repo, `' +
+      logFormat.split(path.sep).join('/') + '`, rewritten into this Doc after every full push. Written for the ' +
+      'operator\'s pipeline; RTP_INSTRUCTIONS, section 7, says what a teacher\'s log leaves out.\n\n---\n\n' + read(logFormat),
+    TEACHER_REFERENCE_GUIDE: read(path.join(guides, 'TEACHER_REFERENCE_GUIDE.md')),
+    '12_TeacherQuickStartGuide': read(path.join(guides, '12_TeacherQuickStartGuide.md')),
+  };
+}
+
+/** The notebooks for a registry: a teacher's install (install.json) or the operator's. */
+function forRegistry(install) {
+  return Object.keys(NOTEBOOKS).filter((k) => (NOTEBOOKS[k].audience || 'operator') === 'both' ||
+    (NOTEBOOKS[k].audience || 'operator') === (install ? 'teacher' : 'operator'));
+}
 
 // One notebook per course in cas-ccps/curriculum/lessons/<code>/: the
 // teacher's copy of the whole course (every lesson plan, ahead of what has
@@ -108,7 +134,7 @@ function pack(name, header, sections) {
 }
 
 courseCodes(path.resolve(__dirname, '..', '..')).forEach((code) => {
-  NOTEBOOKS['course-' + code] = { title: `KOS course ${code} (teacher)`, mime: 'text/markdown', sources: (root) => courseSources(root, code) };
+  NOTEBOOKS['course-' + code] = { title: `KOS course ${code} (teacher)`, mime: 'text/markdown', audience: 'operator', sources: (root) => courseSources(root, code) };
 });
 
 function built(root, tool) {
@@ -335,7 +361,7 @@ function parseArgs(argv) {
   return { registry: path.resolve(o.registry), repoRoot: path.resolve(o.repoRoot) };
 }
 
-module.exports = { NOTEBOOKS, courseCodes, courseSources, pack, PART_CHARS, SELECTION_FILE, LAST_FILE, DOC_CAP, readSelection, hashOf, stampLine, planNotebook,
+module.exports = { NOTEBOOKS, forRegistry, teacherRtpSources, courseCodes, courseSources, pack, PART_CHARS, SELECTION_FILE, LAST_FILE, DOC_CAP, readSelection, hashOf, stampLine, planNotebook,
   claspCredentials, driveClient, readsBack, publishNotebook, publish, lastLine, parseArgs };
 
 if (require.main === module) {

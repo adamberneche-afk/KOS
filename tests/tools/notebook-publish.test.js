@@ -247,3 +247,24 @@ test('pack: a source that fits keeps its name; one over a part is cut into _P01,
 test('the repo\'s three courses each have a notebook', () => {
   ['8110', '8175', '8177'].forEach((c) => assert.ok(nb.NOTEBOOKS['course-' + c], c));
 });
+
+test('audiences: the operator gets their RTP and the operator-only notebooks; an install gets the guides and the teacher RTP', () => {
+  assert.deepEqual(nb.forRegistry(true), ['guides', 'rtp-teacher']);
+  const mine = nb.forRegistry(false);
+  for (const k of ['guides', 'context', 'code', 'rtp']) assert.ok(mine.includes(k), k);
+  assert.ok(!mine.includes('rtp-teacher'));
+  for (const k of Object.keys(nb.NOTEBOOKS)) assert.match(nb.NOTEBOOKS[k].audience, /^(operator|teacher|both)$/, k);
+});
+
+test('the teacher RTP: its own instructions, chat settings under 10,000 characters, and none of the operator\'s data or state', () => {
+  const s = nb.teacherRtpSources(ROOT);
+  assert.deepEqual(Object.keys(s), ['RTP_INSTRUCTIONS', 'SESSION_LOG_FORMAT', 'TEACHER_REFERENCE_GUIDE', '12_TeacherQuickStartGuide']);
+  const settings = fs.readFileSync(path.join(ROOT, 'cas-ccps', 'teacher-rtp', 'CHAT_SETTINGS.md'), 'utf8');
+  assert.ok(settings.length < 10000);
+  for (const text of [s.RTP_INSTRUCTIONS, settings]) {
+    assert.doesNotMatch(text, /@ccpsnet\.net|KOS_GEMINI_BRIEF|KOS_LATEST_PRIMER|KOS_OPEN_DECISIONS|KOS_CORE_FACTS|KOS_FAMILY_SIGNAL|KOS_SMP_REGISTER|KOS_CODE_REPLY|03\.5_INBOUND_SESSIONS|Moral debt/);
+    assert.match(text, /KOS_CAS_SIGNAL/);
+  }
+  assert.match(s.RTP_INSTRUCTIONS, /leave out the `DECISION \(Claude Code\):`, `Proposed \(Claude Code\):` and\s+`SMP DECISION:` lines/);
+  assert.match(s.RTP_INSTRUCTIONS, /in their own Drive/);
+});
