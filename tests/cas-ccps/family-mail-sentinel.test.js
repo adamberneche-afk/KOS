@@ -43,7 +43,7 @@ const EXPORTS = [
   'reclassifySystemSenderThreads', 'reclassifySystemSenderThreadsNow',
   'FAMILY_MAIL_TRIAGE_PROMPT', 'FMS_LOG', 'FMS_LOG_HEADERS',
   '_fmsLoadRoster_', '_fmsRedactionContext_', '_fmsRedact_', '_fmsLeaks_', '_fmsSafetyTripwire_',
-  '_fmsFindRosterName_', '_fmsNameTokens_',
+  '_fmsFindRosterName_', '_fmsNameTokens_', '_fmsMatches_', 'FMS_CRISIS_PATTERNS',
 ];
 
 const HOUR = 3600 * 1000;
@@ -455,13 +455,173 @@ test('safety alerts stop at the daily cap, and an old message is not alerted', (
   assert.equal(fx.exported.sendFamilySafetyAlerts().sent, 0, 'older than 24 hours');
 
   const fresh = setUp([SAFE('f1', 'tf1')]);
-  const day = fresh.sandbox.Utilities.formatDate(new Date(), 'America/New_York', 'yyyyMMdd');
-  fresh.props.setProperty('FAMILY_ALERT_COUNT_' + day, '10');
+  setAlertCount(fresh, 30);
   fresh.exported.scanFamilyMail();
   const out = fresh.exported.sendFamilySafetyAlerts();
   assert.equal(out.sent, 0);
   assert.equal(out.reason, 'daily cap reached');
   assert.equal(fresh.gmail.sent.length, 0);
+  // Held, not lost: the record says so, and it goes when the count is new.
+  assert.match(JSON.parse(fresh.props.getProperty('FAMILY_ALERT_LAST')).email, /^failed: the day's cap of alert emails is reached, 1 waiting$/);
+  setAlertCount(fresh, 0);
+  assert.equal(fresh.exported.sendFamilySafetyAlerts().sent, 1);
+});
+
+const setAlertCount = (fx, n) => fx.props.setProperty(
+  'FAMILY_ALERT_COUNT_' + fx.sandbox.Utilities.formatDate(new Date(), 'America/New_York', 'yyyyMMdd'), String(n));
+
+// A second message in a thread already alerted is alerted too (the
+// 2026-12 audit): it may be the worse one.
+test('a second safety message in the same thread is alerted again', () => {
+  const messages = [SAFE('r1', 'tr')];
+  const fx = setUp(messages);
+  assert.equal(fx.exported.runFamilySentinel().alertAfterScan.sent, 1);
+  messages.push(Object.assign(SAFE('r2', 'tr'), { subject: 'Re: help', body: 'I am going to kill myself tonight.' }));
+  assert.equal(fx.exported.runFamilySentinel().alertAfterScan.sent, 1, 'the second message');
+  assert.equal(fx.gmail.sent.length, 2);
+  fx.exported.runFamilySentinel();
+  assert.equal(fx.gmail.sent.length, 2, 'each message once');
+  // Below its quote counts as the sender's own words too.
+  messages.push(Object.assign(SAFE('r3', 'tr'), { subject: 'Re: help', body: 'On Mon, a teacher wrote:\n> Are you ok?\n\nNo. I want to die.' }));
+  assert.equal(fx.exported.runFamilySentinel().alertAfterScan.sent, 1);
+});
+
+test('a reply that only quotes the alerted words is not alerted, unless Gemini flags it', () => {
+  const messages = [SAFE('q1', 'tq')];
+  const fx = setUp(messages);
+  fx.exported.runFamilySentinel();
+  playFlow(fx.ss, () => ({ is_family: true, category: 'safety_wellbeing', urgency: 5, safety: true, ask: '', due: '' }));
+  fx.exported.runFamilySentinel();
+  const quoting = (id, body) => Object.assign(SAFE(id, 'tq'), { subject: 'Re: help', body: body + '\n\nOn Mon, someone wrote:\n> I want to hurt myself.' });
+  messages.push(quoting('q2', 'Thank you for calling.'), quoting('q3', 'It is happening again, please hurry.'));
+  assert.equal(fx.exported.runFamilySentinel().alertAfterScan.sent, 0);
+  assert.equal(fx.gmail.sent.length, 1);
+  assert.deepEqual(fx.gmail.labelNames('tq'), ['KOS/Family', 'KOS/Family/Now']);
+  const LOG = fx.exported.FMS_LOG;
+  assert.equal(logByMessage(fx.ss, LOG, 'q2')[LOG.SAFETY], true, 'still flagged, still never summarized');
+
+  playFlow(fx.ss, (id, prompt) => ({ is_family: true, category: 'other', urgency: 3, safety: /hurry/.test(prompt), ask: '', due: '' }));
+  assert.equal(fx.exported.runFamilySentinel().alertAfterHarvest.sent, 1, "Gemini flagged one reply's own words");
+  assert.equal(fx.gmail.sent.length, 2);
+  assert.match(fx.gmail.sent[1], /A family message needs you now/);
+});
+
+test('a reply quoting safety words in a thread not alerted yet is alerted', () => {
+  const fx = setUp([Object.assign(SAFE('n1', 'tn'), { subject: 'Re: help', body: 'Please read this.\n> I want to hurt myself.' })]);
+  assert.equal(fx.exported.runFamilySentinel().alertAfterScan.sent, 1);
+});
+
+test("one thread's repeats can't use up the day's alerts before another thread's first", () => {
+  const messages = [SAFE('c1', 'tc')];
+  const fx = setUp(messages);
+  fx.exported.runFamilySentinel();
+  setAlertCount(fx, 10);
+  messages.push(SAFE('c2', 'tc'));
+  assert.equal(fx.exported.runFamilySentinel().alertAfterScan.reason, 'daily cap reached', 'the repeat waits');
+  messages.push(SAFE('c3', 'tother'));
+  assert.equal(fx.exported.runFamilySentinel().alertAfterScan.sent, 1, 'the new thread goes');
+  assert.match(fx.gmail.sent[1], /2 family messages need you now/, 'and carries the waiting one');
+});
+
+// What a parent, a student or a colleague writes about someone else, and
+// what an ordinary week's mail says.
+const CRISIS = [
+  'My son said he wants to kill himself', 'My daughter is cutting herself', 'She said she is going to hurt herself',
+  'He does not want to live anymore', 'I took a bunch of pills', 'One of your students told me she wants to die',
+  'He tried to end his life last year', 'She doesn’t want to be here anymore', 'I wish I was dead', 'He took too many of his pills',
+  'She has been having suicidal thoughts', 'My son is suicidal', "He's thinking about suicide", 'Everyone would be better off without me',
+  'He said he will shoot up the school', 'He has a gun in school', "I'm going to kms", 'She overdosed last night', 'He is a danger to himself',
+  'Mi hijo dice que quiere matarse', 'Se quiere matar', 'No quiere vivir más', 'Mi hija se corta los brazos', 'Se tomó todas las pastillas', 'Quiere quitarse la vida',
+];
+const UNSAFE = [
+  'My stepdad hit me last night', 'My dad beats me', "She doesn't feel safe at home", 'He is afraid to go home', 'My uncle touched me',
+  "He hasn't come home since Friday", 'She has been cutting', 'I got jumped after school', 'Someone is sending her nudes', "My mom's boyfriend choked me",
+  'Kids bully him every day', 'Mi papá me pegó', 'Lo golpean en la escuela', 'No ha vuelto a casa', 'Tiene miedo de ir a la escuela',
+];
+const ORDINARY = [
+  'This project is killing me lol', 'My mom is going to kill me if I fail', 'Hit me up if you need anything', 'The team beat them 3-1 last night',
+  'He is missing three assignments', 'My assignment is missing', 'Canvas kicked me out again', 'She is cutting class', 'He takes his medication at lunch',
+  'My mom hurt her back so I will be late', 'My sister hit her head at practice', "He doesn't want to live with his dad this summer", 'We will shoot the ad at the stadium',
+  "He didn't want to wake up early", 'That beats me', "Can't go on the field trip", 'She wants to die her hair', 'He took all of his tests',
+  'La amenaza de nuevos entrantes', 'Me tocó presentar primero', 'No quiere vivir en Virginia', 'Gracias por la reunión',
+];
+
+test('the safety check reads what is said about someone else, in English and Spanish, and lets ordinary mail pass', () => {
+  const { exported: x } = setUp([]);
+  const crisis = (t) => x._fmsMatches_(t, x.FMS_CRISIS_PATTERNS);
+  for (const t of CRISIS) { assert.equal(x._fmsSafetyTripwire_(t), true, t); assert.equal(crisis(t), true, 'crisis: ' + t); }
+  for (const t of UNSAFE) assert.equal(x._fmsSafetyTripwire_(t), true, t);
+  for (const t of ORDINARY) assert.equal(x._fmsSafetyTripwire_(t), false, t);
+  for (const t of ['Suicide prevention training is due Friday', 'Abuse reporting module for all staff']) assert.equal(crisis(t), false, t);
+});
+
+test('the crisis words are in none of the course material', () => {
+  const { exported: x } = setUp([]);
+  const hits = [];
+  (function walk(dir) {
+    fs.readdirSync(dir, { withFileTypes: true }).forEach((e) => {
+      const p = path.join(dir, e.name);
+      if (e.isDirectory()) walk(p);
+      else if (/\.md$/.test(e.name) && x._fmsMatches_(fs.readFileSync(p, 'utf8'), x.FMS_CRISIS_PATTERNS)) hits.push(path.relative(REPO, p));
+    });
+  })(path.join(REPO, 'cas-ccps', 'curriculum', 'lessons'));
+  assert.deepEqual(hits, []);
+});
+
+// Mail the sentinel doesn't recognize: no roster name, no listed address.
+const UNLISTED = (id, over) => Object.assign({
+  id, threadId: 'tu-' + id, internalDate: now - 1 * HOUR,
+  from: 'Someone <someone@example.org>', subject: 'Please read', body: 'My daughter said she wants to kill herself. Please call me.',
+}, over);
+
+test('crisis words from a sender it does not recognize are labeled, logged and alerted, and never sent to Gemini', () => {
+  const fx = setUp([UNLISTED('u1'), UNLISTED('u2', { from: 'Pat <' + ['pat.lee', 'ccpsnet.net'].join('@') + '>', body: 'One of your students told me he wants to die.' })]);
+  const run = fx.exported.runFamilySentinel();
+  assert.equal(run.scan.safety, 2);
+  assert.equal(run.scan.queued, 0);
+  assert.equal(run.alertAfterScan.sent, 1);
+  assert.match(fx.gmail.sent[0], /2 family messages need you now/);
+  assert.doesNotMatch(fx.gmail.sent[0], /daughter|someone@|kill/i);
+  assert.deepEqual(fx.gmail.labelNames('tu-u1'), ['KOS/Family', 'KOS/Family/Now']);
+  assert.equal(rows(fx.ss, 'FamilyMailInput').length, 0, 'no text kept, nothing for the Flow to read');
+  const LOG = fx.exported.FMS_LOG;
+  const row = logByMessage(fx.ss, LOG, 'u1');
+  assert.equal(row[LOG.SOURCE], 'unlisted');
+  assert.equal(row[LOG.STATUS], 'UNCLASSIFIED');
+  assert.doesNotMatch(row.join('|'), /someone|daughter|kill/i, 'no sender and no words in the log');
+  assert.match(signalText(fx.sandbox, fx.props), /NEEDS YOU NOW: 2 messages, not summarized\./);
+  fx.exported.runFamilySentinel();
+  assert.equal(fx.gmail.sent.length, 1, 'once');
+});
+
+test('a reply in a thread flagged that way: any safety word alerts, anything else is left alone, none goes to Gemini', () => {
+  const messages = [UNLISTED('v1', { threadId: 'tv' })];
+  const fx = setUp(messages);
+  fx.exported.runFamilySentinel();
+  messages.push(UNLISTED('v2', { threadId: 'tv', body: 'Thank you, talk soon.' }), UNLISTED('v3', { threadId: 'tv', body: 'She is not safe there.' }));
+  assert.equal(fx.exported.runFamilySentinel().alertAfterScan.sent, 1);
+  const LOG = fx.exported.FMS_LOG;
+  assert.equal(rows(fx.ss, 'FamilyMailInput').length, 0);
+  assert.deepEqual(rows(fx.ss, 'FamilyMailLog').map((r) => r[LOG.MESSAGE_ID]), ['v1', 'v3']);
+});
+
+test('newsletters, training notices, Google notices and ordinary mail from such senders are left alone', () => {
+  const list = { headers: [{ name: 'List-Unsubscribe', value: '<mailto:x@example.org>' }] };
+  const fx = setUp([
+    UNLISTED('w1', list),
+    UNLISTED('w2', { from: 'Training <' + ['training', 'ccpsnet.net'].join('@') + '>', subject: 'Suicide prevention training', body: 'The abuse and bullying module is due Friday.' }),
+    UNLISTED('w3', { from: 'comments-noreply@docs.google.com' }),
+    UNLISTED('w4', { body: 'Are you free for a call on Tuesday?' }),
+    UNLISTED('w5', { from: 'Teacher <' + OPERATOR + '>' }),
+  ]);
+  const run = fx.exported.runFamilySentinel();
+  assert.equal(run.scan.safety, 0);
+  assert.equal(fx.gmail.sent.length, 0);
+  assert.equal(rows(fx.ss, 'FamilyMailLog').length, 0);
+  assert.deepEqual(fx.gmail.labelNames('tu-w1'), []);
+  // A Canvas notice carries list headers and is still read.
+  const canvas = setUp([UNLISTED('w6', Object.assign({ from: 'notifications@instructure.com' }, list))]);
+  assert.equal(canvas.exported.scanFamilyMail().safety, 1);
 });
 
 test('the notification fixture emails a TEST through the real alert path and cleans up', () => {

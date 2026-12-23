@@ -120,7 +120,7 @@ shares each project's global scope.
 | `57_RetentionSchedule.js` | central-ledger |  | The one statement of how long each kind of student record is kept, and a read-only check that says, per record, how many rows are past it. |
 | `58_LessonRollout.js` | central-ledger |  | The nightly lesson rollout: releases, seeds and enrolls each lesson's student docs on schedule. |
 | `60_FamilyMailSentinel.js` | family-sentinel |  | Finds family mail in the inbox, labels it so Claude doesn't read it, and reports only how urgent it is. |
-| `60b_FamilyMailFold.js` | family-sentinel |  | The sentinel's helpers: accent folding, its Spanish safety terms, who counts as a student sender, and the contacts the teacher logged. |
+| `60b_FamilyMailFold.js` | family-sentinel |  | The sentinel's helpers: accent folding, the safety words in English and Spanish, who counts as a student sender, and the contacts the teacher logged. |
 | `60c_AgendaMail.js` | family-sentinel |  | Puts the announcements and altered bell days that arrive by email on the agenda slide. |
 | `60d_SafetyAlert.js` | family-sentinel |  | The one urgent alert: a student or family message that may mean a student is in danger reaches the teacher's inbox, and a failure is never silent. |
 | `60e_SafetyAlertRecord.js` | central-ledger, family-sentinel |  | The safety alert's last send, in the overnight email, so an alert that fails or a Sentinel that stops running is seen the next morning. |

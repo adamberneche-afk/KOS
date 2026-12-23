@@ -272,7 +272,7 @@ is something that waits on the teacher.
 
 **Day 1.** A day with no LessonContext has no warm-up. With the hold on,
 every new Flow 2 result is held and the student reads "Your teacher may be
-reviewing this feedback". A family safety message is emailed once to the owner, and only within 24
+reviewing this feedback". Each family safety message is emailed once to the owner, and only within 24
 hours of arriving.
 
 **Day 3.** Turn-in checks Studio didn't answer after three tries are

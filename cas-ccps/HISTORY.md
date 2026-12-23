@@ -4944,3 +4944,22 @@ function became `record`. On the 1st of a month the overnight email (34c)
 links the new month's Doc, making it if no run has yet. CLAUDE.md is
 unchanged (the operator, 12-21: "Leave CLAUDE.md alone"); sessions find the
 Doc through the queue rows and the READMEs.
+### 2026-12-23 — The family safety alert: later messages, other wordings, unrecognized senders
+
+The 12-23 audit ran made-up mail through the sentinel. Three gaps, each
+fixed:
+- **A thread was alerted once, ever.** A second, worse message days later
+  sent nothing. Now each message is alerted once. A reply that only quotes
+  the alerted words is not, unless Gemini flags what it adds.
+- **The words were mostly "I".** "My son said he wants to kill himself" did
+  not match. `60b` now holds all the safety words, with patterns for any
+  person and tense in English and Spanish. None of the crisis patterns
+  match the course material (a test).
+- **Mail from an address it didn't know, naming no student, was never
+  checked.** It is now, for crisis words only, and a match never goes to
+  Gemini. Google's Docs comment notices stay out: screening student work
+  waits on the division's procedure (7.3).
+
+With repeats alerting, one long exchange could have used up the 10 emails a
+day, so past 10 only a thread not yet alerted goes, up to 30, and a held
+alert shows in the overnight email as a problem.
