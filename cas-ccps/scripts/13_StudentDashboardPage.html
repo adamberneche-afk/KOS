@@ -1998,7 +1998,7 @@ function submitDone(fileId, configId, res) {
       : res.feedbackInComments
         ? "✅ Submitted. In a few minutes your feedback will be a comment on your document: open it and click Comments (top right)."
         : "✅ Submitted. In a few minutes your feedback will appear in your document, just above “Your response”. Refresh the document to see it.") +
-      (res.reflected ? " Your answers about how you worked will be a comment on your document too." : "") });
+      (res.reflected ? " Your answers about how you worked will be a comment on your document too." : res.reflectionLost ? " Your answers about how you worked couldn't be saved. Your work went in, so there's nothing to redo." : "") });
     return;
   }
   const code = res && res.error;
