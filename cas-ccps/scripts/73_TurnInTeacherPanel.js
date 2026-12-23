@@ -108,9 +108,10 @@ function _tipData_(cfg, now) {
   const cache = {};
   const assignmentOf = function (configId) { return turnInAssignmentId_(ss, configId, cache); };
 
-  const codes = {};
+  const codes = {}; // the first row wins, as the student sees it (71's _turnInCodeFor_)
   _turnInRows_(ss, TURN_IN_CODES_TAB, TURN_IN_CODE_HEADERS.length, cache).forEach(function (r) {
-    codes[String(r[TCODE.GOOGLE_ID]).trim().toLowerCase() + "|" + String(r[TCODE.ASSIGNMENT_ID]).trim()] = r;
+    const key = String(r[TCODE.GOOGLE_ID]).trim().toLowerCase() + "|" + String(r[TCODE.ASSIGNMENT_ID]).trim();
+    if (!codes[key]) codes[key] = r;
   });
 
   // The students, each with their assignments and any code.

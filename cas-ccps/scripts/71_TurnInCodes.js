@@ -550,16 +550,13 @@ function _turnInOpenAssignment_(assignmentKey, reason, until) {
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
-    const sheet = ensureTab_(ss, TURN_IN_OVERRIDES_TAB, TURN_IN_OVERRIDE_HEADERS);
     const out = new Array(TURN_IN_OVERRIDE_HEADERS.length).fill("");
     out[TOVR.KEY] = key;
     out[TOVR.OPENED_BY] = String(Session.getEffectiveUser().getEmail() || "").trim().toLowerCase();
     out[TOVR.OPENED_AT] = new Date().toISOString();
     out[TOVR.REASON] = sheetSafeText_(why);
     out[TOVR.UNTIL] = ymd;
-    const at = sheet.getLastRow() + 1;
-    sheet.getRange(at, 1, 1, TURN_IN_OVERRIDE_HEADERS.length).setNumberFormat("@");
-    sheet.getRange(at, 1, 1, TURN_IN_OVERRIDE_HEADERS.length).setValues([out]);
+    _turnInAddRow_(ss, TURN_IN_OVERRIDES_TAB, TURN_IN_OVERRIDE_HEADERS, out);
   } finally {
     lock.releaseLock();
   }
@@ -696,6 +693,18 @@ function _turnInRows_(ss, name, width, cache) {
   });
 }
 
+// Adds one row, every cell as text. The caller holds the script lock. The
+// flush is part of it: Sheets holds writes back, so without one the next run
+// to get the lock could still read the old last row and write over this one.
+// For a tab one project writes; TurnInCodes has two (_turnInIssueCode_).
+function _turnInAddRow_(ss, name, headers, out) {
+  const sheet = ensureTab_(ss, name, headers);
+  const at = sheet.getLastRow() + 1;
+  sheet.getRange(at, 1, 1, headers.length).setNumberFormat("@");
+  sheet.getRange(at, 1, 1, headers.length).setValues([out]);
+  SpreadsheetApp.flush();
+}
+
 // One read of a tab per dashboard load: turnInAttach_ passes a cache object
 // for all its cards; every other caller passes none and reads fresh.
 function _turnInRead_(cache, key, read) {
@@ -704,7 +713,8 @@ function _turnInRead_(cache, key, read) {
   return cache[key];
 }
 
-// The student's code row for an assignment, or null.
+// The student's code row for an assignment, or null: the first one, if a
+// check and a grant made one each at the same moment.
 function _turnInCodeFor_(ss, googleId, assignmentId, cache) {
   const who = String(googleId || "").trim().toLowerCase();
   return _turnInRows_(ss, TURN_IN_CODES_TAB, TURN_IN_CODE_HEADERS.length, cache).filter(function (r) {
@@ -733,9 +743,12 @@ function turnInAssignmentId_(ss, studentConfigId, cache) {
   return out;
 }
 
-// Issues (or returns) the one code for this student and assignment. Under
-// the script lock, so two calls can't both make one. how: "CHECK" or
-// "GRANT". Returns the code.
+// Issues (or returns) the code for this student and assignment. The script
+// lock keeps two calls in one project apart, but the Ledger issues checked
+// codes and the Teacher Dashboard grants them, and two projects never share a
+// lock. So the row goes in with appendRow, which finds the last row and
+// writes in one step, and the code returned is the one everyone reads: the
+// first row. how: "CHECK" or "GRANT".
 function _turnInIssueCode_(ss, row, how, grantReason) {
   const googleId = String(row[LEDGER.GOOGLE_ID] || "").trim().toLowerCase();
   const studentConfigId = String(row[LEDGER.CONFIG_ID] || "").trim();
@@ -759,8 +772,6 @@ function _turnInIssueCode_(ss, row, how, grantReason) {
     }
     if (!code || taken[code]) throw new Error("Couldn't make a unique turn-in code.");
     const sheet = ensureTab_(ss, TURN_IN_CODES_TAB, TURN_IN_CODE_HEADERS);
-    const at = sheet.getLastRow() + 1;
-    sheet.getRange(at, 1, 1, TURN_IN_CODE_HEADERS.length).setNumberFormat("@");
     const out = new Array(TURN_IN_CODE_HEADERS.length).fill("");
     out[TCODE.CODE] = code;
     out[TCODE.GOOGLE_ID] = googleId;
@@ -768,11 +779,12 @@ function _turnInIssueCode_(ss, row, how, grantReason) {
     out[TCODE.STUDENT_CONFIG_ID] = studentConfigId;
     out[TCODE.COURSE] = course;
     out[TCODE.LESSON] = "L" + lesson;
-    out[TCODE.ISSUED_AT] = new Date().toISOString();
+    out[TCODE.ISSUED_AT] = new Date();
     out[TCODE.HOW] = how;
     out[TCODE.GRANT_REASON] = how === "GRANT" ? sheetSafeText_(String(grantReason || "").trim()) : "";
-    sheet.getRange(at, 1, 1, TURN_IN_CODE_HEADERS.length).setValues([out]);
-    return code;
+    sheet.appendRow(out);
+    SpreadsheetApp.flush();
+    return String(_turnInCodeFor_(ss, googleId, assignmentId)[TCODE.CODE]);
   } finally {
     lock.releaseLock();
   }
