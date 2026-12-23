@@ -156,7 +156,7 @@ function guardrailCountsNow_(summary) {
   return [
     "Flow 2 results held for the teacher: " + (n.heldWaiting === "" ? "unknown" : n.heldWaiting),
     "Held results never delivered because the student submitted again, to date: " + (n.superseded === "" ? "unknown" : n.superseded),
-    "Re-grade agreement, newest Flow 2 version: " + agreed + "; the hold is " + (n.holdOn === "yes" ? "on" : n.holdOn === "no" ? "off" : "unknown"),
+    "Re-grade agreement, the Flow 2 version the hold goes by: " + agreed + "; the hold is " + (n.holdOn === "yes" ? "on" : n.holdOn === "no" ? "off" : "unknown"),
   ];
 }
 

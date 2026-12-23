@@ -158,6 +158,18 @@
       "done": null
     },
     {
+      "id": "hold-state-check",
+      "title": "See whether feedback is being held, by the corrected rule",
+      "project": "Central Ledger",
+      "file": "39e_ConsistencyProbe",
+      "function": "reportFlow2Consistency",
+      "due": "2026-12-23",
+      "after": "push-watchdog-fix",
+      "kind": "record",
+      "note": "The last line says whether the hold is on and which prompt version it goes by. Run it right after the push: answers once split by the name the AI gave itself are now counted together, so the hold can be on where it was off. If it is on, new feedback waits for you on the Teacher Dashboard.",
+      "done": null
+    },
+    {
       "id": "flow-prompts-sync",
       "title": "Sync the flow prompts, then re-check the fixtures (#808)",
       "project": "Central Ledger",

@@ -14,7 +14,7 @@ const FILES = ['00_SharedConfig.js', '00c_CentralLedgerShared.js', '00d_TeacherD
   '39g_HeldFeedback.js', '39h_HeldFeedbackRows.js', '41_WarmUpFlowBridge.js', '86_MorningCheck.js', '93c_GuardrailCounts.js']
   .map((f) => path.join(CC, f));
 const EXPOSE = ['recordGuardrailCountsDaily_', 'findSystemText_', 'neutralizeSystemText_', 'GC_HEADERS', 'FI',
-  'WFB_RETURN_HEADERS', 'WFB_NO_RETURN_REASON', 'MC_NO_RETURN_REASON'];
+  'WFB_RETURN_HEADERS', 'WFB_NO_RETURN_REASON', 'MC_NO_RETURN_REASON', 'CP_HEADERS'];
 const TZ = 'America/New_York';
 const DAY = 24 * 60 * 60 * 1000;
 
@@ -118,4 +118,27 @@ test('a number that can\'t be read is left blank; the rest are written', () => {
   assert.equal(at('HeldWaiting'), '');
   assert.equal(at('ScreenFound'), 0);
   assert.equal(at('WarmUpsRefused'), 0);
+});
+
+test('the agreement shown is the version the hold goes by, not one still being tested', () => {
+  const fx = setup();
+  const now = new Date();
+  now.setHours(12, 0, 0, 0);
+  const cp = fx.ss.insertSheet('Flow2Consistency');
+  cp.appendRow(fx.exported.CP_HEADERS);
+  const add = (n, prompt, model, outcomes) => { for (let i = 0; i < n; i++) cp.appendRow([now, now, 'L/as-written', 'L', 'as-written', 'ANSWERED', '', outcomes, model, prompt, 'c1']); };
+  const shown = (day) => {
+    fx.exported.recordGuardrailCountsDaily_(new Date(now.getTime() + day * DAY), TZ);
+    const row = rowsOf(fx.ss.getSheetByName('GuardrailCounts')).pop();
+    return ['AgreedPct', 'Compared', 'HoldOn'].map((h) => row[fx.exported.GC_HEADERS.indexOf(h)]);
+  };
+  add(1, 'p1', 'a', 'MET,MET,MET,MET');
+  add(2, 'p1', 'a', 'MET,MET,NOT_MET,NOT_MET');
+  assert.deepEqual(shown(0), [50, 8, 'no'], 'none has enough: the newest, and no hold');
+  add(3, 'p1', 'unknown', 'MET,MET,NOT_MET,NOT_MET');
+  assert.deepEqual(shown(1), [50, 20, 'yes']);
+  add(3, 'p2', 'a', 'MET,MET,MET,MET');
+  assert.deepEqual(shown(2), [50, 20, 'yes'], 'p2 agrees with itself, on 8 so far');
+  add(3, 'p2', 'a', 'MET,MET,MET,MET');
+  assert.deepEqual(shown(3), [100, 20, 'no']);
 });

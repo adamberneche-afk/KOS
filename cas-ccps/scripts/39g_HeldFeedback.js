@@ -7,12 +7,12 @@
 //
 // THE RULE (decided 2026-12-07): when 39e's consistencyBelow_ says re-grades
 // agree on fewer milestones than the threshold (80% unless
-// CONSISTENCY_MIN_AGREEMENT says otherwise), with enough compared, 37's
-// harvest holds each new result: its FlowInput row and staging row become
-// HELD (the lane is freed, so the turnstile never times it out), and the
-// doc's header and the student's card say "your teacher may be reviewing
-// this feedback". Nothing reaches the student's doc, the Ledger or the
-// evidence. A held result is never released by the system, even once
+// CONSISTENCY_MIN_AGREEMENT says otherwise), going by the newest version of
+// Flow 2 with enough compared, 37's harvest holds each new result: its
+// FlowInput row and staging row become HELD (the lane is freed, so the
+// turnstile never times it out), and the doc's header and the student's card
+// say "your teacher may be reviewing this feedback". Nothing reaches the
+// student's doc, the Ledger or the evidence. A held result is never released by the system, even once
 // agreement recovers: only the teacher releases it (releaseHeldFeedback),
 // after reading it in FlowInput's GeminiFullOutput cell and, if they choose,
 // editing it there, or from the Teacher Dashboard's held row (39i). A held

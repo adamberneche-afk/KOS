@@ -100,6 +100,13 @@ const OPERATOR_QUEUE_ROWS = [
     "done": null
   },
   {
+    "id": "hold-state-check",
+    "title": "See whether feedback is being held, by the corrected rule",
+    "function": "reportFlow2Consistency",
+    "due": "2026-12-23",
+    "done": null
+  },
+  {
     "id": "flow-prompts-sync",
     "title": "Sync the flow prompts, then re-check the fixtures (#808)",
     "function": "syncFlowPromptsToSheet",

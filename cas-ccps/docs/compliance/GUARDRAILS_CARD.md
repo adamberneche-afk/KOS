@@ -33,7 +33,7 @@ When re-grading the same work gives different results too often, holds each new 
 **Protects against:** Students receiving feedback from an evaluator that is not grading consistently.
 
 - Agreement below which feedback is held: 0.8 of competencies and task requirements agreeing by default. Changed by the operator, in the Central Ledger's Script Properties (`CONSISTENCY_MIN_AGREEMENT`).
-- Competencies and task requirements compared before the hold can start: 20 competencies and task requirements by default. Changed by a code change to `39e_ConsistencyProbe.js`, pushed by the operator.
+- Competencies and task requirements compared before a version of the AI can start or lift the hold: 20 competencies and task requirements by default. Changed by a code change to `39e_ConsistencyProbe.js`, pushed by the operator.
 
 ### The pause switch per flow
 
