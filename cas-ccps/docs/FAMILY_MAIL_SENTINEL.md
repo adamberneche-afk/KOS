@@ -132,10 +132,25 @@ that gap for student accounts.
 ## Safety
 
 A message with any sign that a student may be unsafe is never summarized.
-Two checks set it independently: a keyword tripwire that runs before Gemini
-(`FMS_SAFETY_TERMS`; a Flow that is down can't hide one), and Gemini's own
-safety flag. Either one adds `KOS/Family/Now` and puts the thread first in
-the signal doc as "needs you now".
+Two checks set it independently: a word check that runs before Gemini
+(`60b`; a Flow that is down can't hide one), and Gemini's own safety flag.
+Either one adds `KOS/Family/Now` and puts the thread first in the signal doc
+as "needs you now".
+
+**The word check** reads English and Spanish, and what is said about someone
+else ("she is cutting herself", "se quiere matar") as well as "I". It is
+broad on purpose: a false alarm costs one look. The lists are
+`FMS_SAFETY_TERMS`, `FMS_SAFETY_TERMS_ES`, `FMS_CRISIS_PATTERNS` and
+`FMS_SAFETY_PATTERNS`; the tests hold sentences that must match and ordinary
+ones that must not. Add a phrase there when a message is missed.
+
+**Mail that isn't recognized as family mail** (an address that isn't listed
+and no student named, or a colleague's "one of your students") is checked
+for the crisis words only: someone hurting or killing themselves or others,
+or an overdose. A match is labeled, logged as `unlisted` (IDs and a time, no
+sender and no words) and alerted, and is never sent to Gemini. Newsletters
+and lists are skipped, and so are Google's own notices: a student's comment
+on a Doc is not checked here.
 
 **An email to your own address** (`60d_SafetyAlert.js`).
 `sendFamilySafetyAlerts()` runs right after the scan (so the tripwire alone
@@ -148,10 +163,14 @@ A family message needs you now. Open Gmail, label KOS/Family/Now.
 ```
 
 or "2 family messages need you now", and a line saying it carries no
-student or message detail. One email per run however many threads; each
-thread once; at any hour, since only safety messages alert; nothing older
-than 24 hours; at most 10 a day. A thread is marked alerted only when its
-email goes, so a failed send is tried again every run. The sentinel skips
+student or message detail. One email per run however many messages; each
+message once, a later one in the same thread included; at any hour, since
+only safety messages alert; nothing older than 24 hours. A reply that only
+quotes the words already alerted doesn't alert again unless Gemini flags
+what it adds. After 10 emails in a day a thread already alerted waits, and
+after 30 every thread does; what waits goes out when the next day starts,
+and the overnight email says the cap was reached. A message is marked
+alerted only when its email goes, so a failed send is tried again every run. The sentinel skips
 mail from your own address, so it never triages its own alert.
 `familyAlertStatus()` says how the last alert went. Each run also copies
 that result to the Central Ledger's `SafetyAlertRecord` tab (no address),

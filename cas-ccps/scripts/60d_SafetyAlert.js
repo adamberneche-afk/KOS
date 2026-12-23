@@ -5,9 +5,13 @@
 //
 // PURPOSE: The one urgent alert: a student or family message that may mean a student is in danger reaches the teacher's inbox, and a failure is never silent.
 //
-// One email per thread to the teacher's own address, through the Gmail
-// scope the project already holds. A thread is marked alerted only when its
-// email goes, so a failed send is tried again every run. The sentinel skips
+// Each message is alerted once, a later one in a thread already alerted
+// included: the second may be the worse one. One that only quotes the words
+// already alerted is not (60b's _fmsTripwireNote_), unless Gemini flags it.
+// One email a run, however many messages, to the teacher's own address
+// through the Gmail scope the project already holds. A message is marked
+// alerted only when its email goes, so a failed send, or one held by the
+// day's cap, is tried again every run. The sentinel skips
 // mail from the teacher's own address, so it never triages its own alert.
 // The last result is kept (FAMILY_ALERT_LAST) and familyAlertStatus() says it;
 // 60's runFamilySentinel copies it to the Central Ledger every run
@@ -17,69 +21,73 @@
 // or message detail. No ID is logged.
 // =============================================================================
 
-const FMS_ALERT_EMAILED_KEY = "FAMILY_ALERT_EMAILED";   // { threadId: time } for the last 48 hours
+const FMS_ALERT_EMAILED_KEY = "FAMILY_ALERT_EMAILED";   // { messageId: time } for the last 48 hours
 const FMS_ALERT_LAST_KEY = "FAMILY_ALERT_LAST";
 const FMS_ALERT_EMAIL_SUBJECT = "KOS: a family message needs you now";
 const FMS_ALERT_RECORD_KEY = "SAFETY_ALERT_RECORD_PUBLISHED";   // what was last copied to the Ledger, and when
 const FMS_ALERT_RECORD_EVERY_MS = 60 * 60 * 1000;
 
-// Alerts once for every thread that turned "needs you now" in the last
-// FMS_ALERT_LOOKBACK_HOURS: one email with a count, naming each new thread
-// once, until it goes.
+// Alerts every message that turned "needs you now" in the last
+// FMS_ALERT_LOOKBACK_HOURS: one email with a count of their threads.
 function sendFamilySafetyAlerts(now) {
   now = now ? new Date(now) : new Date();
   const props = PropertiesService.getScriptProperties();
-
   const logSheet = ensureTab_(_fmsSpreadsheet_(), FMS_LOG_TAB, FMS_LOG_HEADERS);
   const rows = _fmsRows_(logSheet);
   const since = now.getTime() - FMS_ALERT_LOOKBACK_HOURS * 3600 * 1000;
   const alertedThreads = {};
   rows.forEach(function (r) { if (r[FMS_LOG.ALERTED_AT]) alertedThreads[String(r[FMS_LOG.THREAD_ID])] = true; });
+  // A message already emailed (its row not yet marked) is not emailed again.
+  const emailed = _fmsAlertEmailed_(props, now);
 
   const due = [];
+  const fresh = [];
   const threads = {};
+  let firstAlert = false; // a thread that has had no alert yet
   rows.forEach(function (r, i) {
     const thread = String(r[FMS_LOG.THREAD_ID] || "");
     const st = String(r[FMS_LOG.STATUS]);
     if (!thread || !_fmsTrue_(r[FMS_LOG.SAFETY]) || r[FMS_LOG.ALERTED_AT]) return;
     if (st === FMS_STATUS.NOT_FAMILY || st === FMS_STATUS.FIXTURE) return;
     if (new Date(r[FMS_LOG.RECEIVED_AT]).getTime() < since) return;
+    if (alertedThreads[thread] && String(r[FMS_LOG.NOTE]).indexOf(FMS_QUOTED_NOTE) !== -1) return;
     due.push(i);
-    if (!alertedThreads[thread]) threads[thread] = st === FMS_STATUS.SAFETY_FIXTURE ? "fixture" : "real";
+    const id = String(r[FMS_LOG.MESSAGE_ID]);
+    if (emailed[id]) return;
+    fresh.push(id);
+    if (!alertedThreads[thread]) firstAlert = true;
+    if (threads[thread] !== "real") threads[thread] = st === FMS_STATUS.SAFETY_FIXTURE ? "fixture" : "real";
   });
-  if (!due.length) return { sent: 0 };
+  if (!fresh.length) { _fmsMarkAlerted_(logSheet, rows, due, now); return { sent: 0 }; }
 
   const ids = Object.keys(threads);
   const n = ids.length;
   // Only fixture rows due: it says it's a test. Any real row: a real alert.
-  const onlyFixture = n > 0 && ids.every(function (t) { return threads[t] === "fixture"; });
-  if (!n) { _fmsMarkAlerted_(logSheet, rows, due, now); return { sent: 0 }; }
+  const onlyFixture = ids.every(function (t) { return threads[t] === "fixture"; });
+  const last = function (email) {
+    props.setProperty(FMS_ALERT_LAST_KEY, JSON.stringify({ at: now.toISOString(), test: onlyFixture, threads: n, email: email }));
+  };
 
-  // A thread already emailed (its rows not yet marked) is not emailed again.
-  const emailed = _fmsAlertEmailed_(props, now);
-  const fresh = ids.filter(function (t) { return !emailed[t]; });
-  if (!fresh.length) { _fmsMarkAlerted_(logSheet, rows, due, now); return { sent: 0, threads: n }; }
-
-  const day = Utilities.formatDate(now, Session.getScriptTimeZone(), "yyyyMMdd");
-  const dayKey = "FAMILY_ALERT_COUNT_" + day;
+  // Past the cap, a thread already alerted waits, so one long exchange
+  // can't use up the day's emails before another family's first message.
+  const dayKey = "FAMILY_ALERT_COUNT_" + Utilities.formatDate(now, Session.getScriptTimeZone(), "yyyyMMdd");
   const today = Number(props.getProperty(dayKey)) || 0;
-  if (today >= FMS_ALERT_DAILY_CAP) return { sent: 0, reason: "daily cap reached", waiting: n };
+  if (today >= (firstAlert ? FMS_ALERT_DAILY_MAX : FMS_ALERT_DAILY_CAP)) {
+    last("failed: the day's cap of alert emails is reached, " + n + " waiting"); // the overnight email says so
+    return { sent: 0, reason: "daily cap reached", waiting: n };
+  }
 
-  const text = (onlyFixture ? "Test: " : "") + _fmsAlertText_(n);
-  const email = _fmsAlertEmail_(text, onlyFixture);
-  props.setProperty(FMS_ALERT_LAST_KEY, JSON.stringify({ at: now.toISOString(), test: onlyFixture, threads: n,
-    email: email.ok ? "sent" : "failed: " + email.error }));
+  const email = _fmsAlertEmail_((onlyFixture ? "Test: " : "") + _fmsAlertText_(n), onlyFixture);
+  last(email.ok ? "sent" : "failed: " + email.error);
   if (!email.ok) return { sent: 0, error: email.error, waiting: n, test: onlyFixture };
 
-  fresh.forEach(function (t) { emailed[t] = now.getTime(); });
+  fresh.forEach(function (id) { emailed[id] = now.getTime(); });
   props.setProperty(FMS_ALERT_EMAILED_KEY, JSON.stringify(emailed));
   props.setProperty(dayKey, String(today + 1));
   _fmsMarkAlerted_(logSheet, rows, due, now);
   return { sent: 1, threads: n, test: onlyFixture };
 }
 
-// Every due row is marked, including a second message in a thread already
-// alerted: one alert per thread, not per message.
 function _fmsMarkAlerted_(logSheet, rows, due, now) {
   due.forEach(function (i) {
     rows[i][FMS_LOG.ALERTED_AT] = now;
@@ -91,7 +99,7 @@ function _fmsAlertText_(n) {
   return FMS_ALERT_TEXT.replace("{n}", n === 1 ? "A family message needs you" : n + " family messages need you");
 }
 
-// The threads already emailed in the last 48 hours.
+// The messages already emailed in the last 48 hours.
 function _fmsAlertEmailed_(props, now) {
   let kept = {};
   try { kept = JSON.parse(props.getProperty(FMS_ALERT_EMAILED_KEY) || "{}") || {}; } catch (e) { kept = {}; }

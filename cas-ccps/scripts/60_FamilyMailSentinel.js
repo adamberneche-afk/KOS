@@ -59,10 +59,12 @@
 // SAFETY. A message with any sign that a student may be unsafe is never
 // summarized: KOS/Family/Now goes on the thread, and the signal doc lists it
 // first as "needs you now". Two independent checks set it: Gemini's safety
-// flag, and a keyword tripwire here (FMS_SAFETY_TERMS) that runs before
-// Gemini sees anything, so a Flow that is down cannot hide one.
+// flag, and a word check here (60b's lists) that runs before Gemini sees
+// anything, so a Flow that is down cannot hide one. Mail that is not family
+// mail is checked too, for crisis words only: a match is labeled, logged and
+// alerted, and never sent to Gemini (source "unlisted").
 // sendFamilySafetyAlerts() then emails the teacher's own address: once per
-// thread, at any hour, FMS_ALERT_TEXT with a count. No name, course or word
+// message, at any hour, FMS_ALERT_TEXT with a count. No name, course or word
 // of the message is in it.
 //
 // SENSITIVE categories (FMS_SENSITIVE_CATEGORIES) show no course, period or
@@ -194,7 +196,8 @@ const FMS_SIGNAL_TITLE = "KOS_FAMILY_SIGNAL";
 // detail; "{n}" is the only variable.
 const FMS_ALERT_TEXT = "{n} now. Open Gmail, label KOS/Family/Now.";
 const FMS_ALERT_LOOKBACK_HOURS = 24;  // older safety messages are not alerted
-const FMS_ALERT_DAILY_CAP = 10;       // alert emails per day, in case something loops
+const FMS_ALERT_DAILY_CAP = 10;       // alert emails a day before a thread already alerted has to wait
+const FMS_ALERT_DAILY_MAX = 30;       // alert emails a day for any thread, in case something loops
 
 const FMS_CATEGORIES = {
   absence_makeup: "absence or makeup",
@@ -213,19 +216,6 @@ const FMS_CATEGORIES = {
 const FMS_SENSITIVE_CATEGORIES = [
   "accommodation", "health", "discipline", "family_situation", "safety_wellbeing",
 ];
-
-// Checked on the raw text, before redaction and before Gemini. Deliberately
-// broad: a false alarm costs the teacher one look at a message; a miss costs
-// far more.
-const FMS_SAFETY_TERMS = [
-  "suicide", "suicidal", "kill myself", "killing myself", "end my life",
-  "want to die", "self harm", "self-harm", "cutting myself", "hurt myself",
-  "hurting myself", "abuse", "abused", "hits me", "hitting me", "unsafe at home",
-  "not safe", "threatened", "threatening me", "threatening to", "weapon",
-  "a gun", "bring a knife", "bullied", "bullying", "harass", "harassed",
-  "overdose", "runaway", "ran away",
-];
-// Not "threat" on its own: "threat of new entrants" is coursework here.
 
 // Words a parent uses about their own child: with a rostered first name,
 // they make an outside sender a candidate.
@@ -375,7 +365,15 @@ function scanFamilyMail(opts) {
     if (!(range.oldest <= msg.receivedAt)) range.oldest = msg.receivedAt;
     const fam = _fmsDetectFamily_(msg, roster, contacts, operator) ||
       _fmsFromFamilyThread_(msg, familyThreads[msg.threadId], operator);
-    if (!fam) return;
+    if (!fam) {
+      if (!_fmsUnlistedCrisis_(msg, familyThreads[msg.threadId], operator)) return; // 60b
+      Gmail.Users.Threads.modify({ addLabelIds: [labels[FMS_LABEL], labels[FMS_LABEL_NOW]] }, "me", msg.threadId);
+      familyThreads[msg.threadId] = _fmsUnlistedRow_(msg);
+      logSheet.appendRow(familyThreads[msg.threadId]);
+      seen[msg.id] = true;
+      out.safety++;
+      return;
+    }
 
     const tripwire = _fmsSafetyTripwire_(msg.subject + "\n" + msg.body);
     const addIds = [labels[FMS_LABEL]];
@@ -395,7 +393,7 @@ function scanFamilyMail(opts) {
     row[FMS_LOG.STATUS] = FMS_STATUS.QUEUED;
     row[FMS_LOG.SAFETY] = tripwire;
     row[FMS_LOG.SENSITIVE] = tripwire;
-    row[FMS_LOG.NOTE] = tripwire ? "safety tripwire" : "";
+    row[FMS_LOG.NOTE] = tripwire ? _fmsTripwireNote_(msg) : "";
     logSheet.appendRow(row);
     seen[msg.id] = true;
     familyThreads[msg.threadId] = row;
@@ -465,9 +463,10 @@ function _fmsScanPending_(props) {
 }
 
 // A reply in a thread that is already family mail is family mail, whoever
-// sends it and whether or not it names the student.
+// sends it and whether or not it names the student. Not one in an "unlisted"
+// thread: nothing there goes to Gemini.
 function _fmsFromFamilyThread_(msg, prior, operator) {
-  if (!prior || !msg.fromEmail || msg.fromEmail === operator || _fmsIsSystemSender_(msg.fromEmail)) return null;
+  if (!prior || String(prior[FMS_LOG.SOURCE]) === FMS_UNLISTED || !msg.fromEmail || msg.fromEmail === operator || _fmsIsSystemSender_(msg.fromEmail)) return null;
   return {
     source: String(prior[FMS_LOG.SOURCE]) || "external",
     studentEmail: "",
@@ -558,7 +557,7 @@ function _fmsDetectFamily_(msg, roster, contacts, operator) {
   if (_fmsIsStudentSender_(from)) return hit("student", roster.byEmail[from] || named.full || null);
   if (contacts[from]) return hit("parent", roster.byEmail[contacts[from]] || named.full || null);
   if (_fmsEndsWith_(from, _fmsDistrictDomain_())) return named.full ? hit("staff", named.full) : null;
-  if (_fmsEndsWith_(from, "." + FMS_CANVAS_DOMAIN) || _fmsEndsWith_(from, "@" + FMS_CANVAS_DOMAIN)) {
+  if (_fmsIsCanvasSender_(from)) {
     return named.full ? hit("canvas", named.full) : null;
   }
   if (msg.isBulk) return null;
@@ -609,10 +608,6 @@ function _fmsIsNameWord_(w) {
 
 function _fmsIsSystemSender_(email) {
   return FMS_SYSTEM_SENDERS.indexOf(String(email || "").trim().toLowerCase()) !== -1;
-}
-
-function _fmsSafetyTripwire_(text) {
-  return _fmsHasAny_(text, FMS_SAFETY_TERMS.concat(FMS_SAFETY_TERMS_ES)); // English and Spanish (60b)
 }
 
 // ── Backfill: system senders logged before 2026-10-20 ───────────────────────
@@ -832,6 +827,7 @@ function harvestFamilyMailReturns() {
     } else {
       const wasSafe = row[FMS_LOG.SAFETY] === true || String(row[FMS_LOG.SAFETY]).toUpperCase() === "TRUE";
       const applied = _fmsApplyVerdict_(row, verdict.value, promptText, _fmsRedactionContext_(null, roster));
+      if (wasSafe && row[FMS_LOG.SAFETY] === true) row[FMS_LOG.NOTE] = String(row[FMS_LOG.NOTE]).replace(FMS_QUOTED_NOTE, FMS_TRIPWIRE_NOTE); // its own words, not only the quoted ones: 60d alerts it
       if (wasSafe) { row[FMS_LOG.SAFETY] = true; row[FMS_LOG.SENSITIVE] = true; row[FMS_LOG.ASK] = ""; }
       if (row[FMS_LOG.SAFETY] === true && !wasSafe) {
         labels = labels || _fmsEnsureLabels_();
@@ -1670,11 +1666,8 @@ function _fmsJoinNote_(a, b) { return a ? String(a) + "; " + b : b; }
 function _fmsTrue_(v) { return v === true || String(v).toUpperCase() === "TRUE"; }
 function _fmsEndsWith_(s, suffix) { return s.length >= suffix.length && s.slice(-suffix.length) === suffix; }
 // Whole words or phrases only: "gun" must not match "begun".
-// Whole-word phrase match. Curly apostrophes read as straight, and quotes
-// at a word's edges are dropped, so 'suicide' and ‘suicide’ both match.
 function _fmsHasAny_(text, terms) {
-  const t = " " + _fmsFold_(text).replace(/[\u2018\u2019\u02BC]/g, "'").replace(/[^a-z'-]+/g, " ")
-    .split(" ").map(function (w) { return w.replace(/^'+|'+$/g, ""); }).join(" ") + " ";
+  const t = _fmsWordText_(text); // 60b
   for (let i = 0; i < terms.length; i++) if (t.indexOf(" " + terms[i] + " ") !== -1) return true;
   return false;
 }
