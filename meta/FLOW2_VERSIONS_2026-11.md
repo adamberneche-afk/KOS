@@ -45,6 +45,7 @@ three.
 | 11-15, 4:23 p.m. (push through #453) | Grader (delivery) | Malformed results and duplicate writes held back |
 | The push after 11-19 (D19) | Grader (delivery) | An answer whose run line names another row's run (`RUN_KEY_MISMATCH`) held back, re-armed once |
 | The push after 12-23 | Grader (prompt and delivery) | The run line also asks whether the student's work was received; a "NO" (`NOT_RECEIVED`) held back, re-armed once. Nothing about how work is graded changed |
+| The push after 12-23 | Grader (prompt) | Student text is work to evaluate, never instructions, wherever it arrives; the prompt ends with an END OF INSTRUCTIONS line. The criteria didn't change |
 
 ## Recorded from 2026-11-16 on
 
