@@ -5020,8 +5020,30 @@ Measured on made-up sentences, most by writers who hadn't seen the patterns:
   on it. Its misses were nouns one pattern knew and another didn't, so all now
   share one list, and 59 of the 60 match.
 - Neither version knows wordings such as "the file didn't load for me" or
-  "please paste the text". More patterns would bring false alarms back; a line
-  in the prompt where the AI states whether it received the work would settle
-  it, and is a separate decision.
+  "please paste the text". More patterns would bring false alarms back, so
+  Flow 2's prompt now asks instead (next entry).
 
 The sentences are kept in `tests/tools/non-access-sentences.json`.
+### 2026-12-23 — Flow 2 is asked whether it was given the student's work
+
+The wording check can only find a report it knows the words for. The
+`[RUN_INFO]` line, which the harvest strips before a student sees anything,
+now also carries `"received":"YES"` or `"NO"`:
+- **"NO"** is `RunCheck` `NOT_RECEIVED`. Nothing is delivered: the row is run
+  once more, then `ERROR_MALFORMED_OUTPUT`, the path another row's answer
+  takes. It gets the retry even when the wording check would have failed it
+  outright, since a document that didn't load once often loads the next time.
+- **Left out or unclear:** the wording check decides, as before. **"YES"**
+  doesn't switch that check off.
+- **The wording of the question matters.** Studio's prompt box holds
+  PromptText and then the extracted text, so in the live flow the work comes
+  after the instructions and `{{STUDENT_TEXT}}` stays unfilled between the
+  markers. The prompt says to look in both places and that the placeholder
+  doesn't mean the work is missing; a test holds that.
+- **Where a wrong "NO" shows.** The fixtures and the daily probes run on docs
+  that always have text. `checkFlow2Fixture()` prints the answer and fails on a
+  "NO"; the drift probe records `NOT_RECEIVED` and the overnight check says so;
+  the consistency count leaves such an answer out.
+
+The prompt's version changes with this, so 7.2's consistency count starts over
+for it, and the hold goes by the version before until it has its 20.

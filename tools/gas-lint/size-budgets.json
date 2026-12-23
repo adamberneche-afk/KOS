@@ -31,7 +31,7 @@
       "why": "The Student Dashboard's whole page (audit 4.5). Split by tab when next reworked."
     },
     "cas-ccps/scripts/15b_StudioFlowPrompts_Flow2_Revised.js#literal": {
-      "lines": 182,
+      "lines": 187,
       "why": "FLOW_2_SYSTEM_PROMPT: a prompt's length is its content, and 15b is its one source (structure audit 3.12)."
     },
     "cas-ccps/scripts/37_FlowInputBuilder.js": {

@@ -391,7 +391,10 @@ is speaking and about what, not the words alone: "fans cannot access the app",
 "a source was not provided" and a quoted sentence are good output, and a bare
 phrase list threw them away until 2026-12-23. Either miss is a fabrication
 signal, and neither is a structural one — a flow can fail this check while
-passing every check rule 9 names.
+passing every check rule 9 names. Better than reading the wording is asking:
+Flow 2's machine line has the model say whether it was given the work, and the
+wording check stays for an answer that leaves it out or is wrong. Word the
+question for where the input really lands in the live prompt.
 
 Discovered once and then independently required by every flow surface in
 this repo, each adapted to its own FERPA/architecture constraints rather

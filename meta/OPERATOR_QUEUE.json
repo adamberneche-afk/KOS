@@ -182,6 +182,18 @@
       "done": null
     },
     {
+      "id": "flow2-received-check",
+      "title": "Check that the grader says it was given the student's work",
+      "project": "Central Ledger",
+      "file": "39_FlowFixtures",
+      "function": "checkFlow2Fixture",
+      "due": "2026-12-23",
+      "after": "push-watchdog-fix",
+      "kind": "record",
+      "note": "After the push that carries it, before students submit again. First removeFlow2Fixture(), then installFlow2Fixture(), and wait 2 to 5 minutes. checkFlow2Fixture() should say PASS and \"given the student's work: YES\". \"NO\" means real submissions would be set aside too: tell Claude Code, and check Flow 2's Extract step. \"not answered\" is safe. Then removeFlow2Fixture() again. If you already ran syncFlowPromptsToSheet() (40), run it once more: the prompt changed.",
+      "done": null
+    },
+    {
       "id": "assignment-refresh",
       "title": "Refresh the assignments so TeacherMatrix carries the new wording (#808)",
       "project": "Central Ledger",

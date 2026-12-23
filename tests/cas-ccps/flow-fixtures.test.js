@@ -221,6 +221,27 @@ test('checkFlow2Fixture: its own feedback passes; mixed, copied or missing feedb
   assert.equal(exported.checkFlow2Fixture().ok, false, 'mentions the other assignment');
 });
 
+test('checkFlow2Fixture: says whether the AI was given the work, and a "NO" fails it', () => {
+  const { exported, sandbox } = load();
+  const ss = setUp(sandbox);
+  exported.installFlow2Fixture(1);
+  const FI = exported.FI;
+  const sheet = ss.getSheetByName('FlowInput');
+  const i = sheet.getDataRange().getValues().findIndex((r) => r[FI.STAGING_ROW_REF] === 'FIXTURE');
+  const sent = /"run":"([^"]*)","prompt":"([^"]*)"/.exec(sheet.getDataRange().getValues()[i][FI.PROMPT_TEXT]);
+  const logs = [];
+  sandbox.Logger.log = (m) => logs.push(String(m));
+  const check = (received) => {
+    logs.length = 0;
+    sheet.getRange(i + 1, FI.GEMINI_FULL_OUTPUT + 1).setValue('The campaign targets the right demographic.\n[RUN_INFO: ' +
+      JSON.stringify({ run: sent[1], prompt: sent[2], model: 'm', received }) + ']');
+    return [exported.checkFlow2Fixture().ok, /given the student's work: (NO|YES|not answered)/.exec(logs.join('\n'))[1]];
+  };
+  assert.deepEqual(check('YES'), [true, 'YES']);
+  assert.deepEqual(check('NO'), [false, 'NO']);
+  assert.deepEqual(check(undefined), [true, 'not answered']);
+});
+
 test('removeFlow2Fixture clears both fixture rows and trashes both docs', () => {
   const { exported, sandbox } = load();
   const ss = setUp(sandbox);

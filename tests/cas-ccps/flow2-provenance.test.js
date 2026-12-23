@@ -77,13 +77,13 @@ test('StudioConfig: the history once, changes appended, the model in effect, the
   assert.equal(t.x.studioConfigLine_(t.ss, new t.sb.Date()), '');
 });
 
-function answerProbe(t, model, extra) {
+function answerProbe(t, model, extra, received) {
   const v = t.fi.getDataRange().getValues();
   const i = v.findIndex((r) => String(r[t.x.FI.STAGING_ROW_REF]) === 'PROBE');
   const sent = /"run":"([^"]*)","prompt":"([^"]*)"/.exec(v[i][t.x.FI.PROMPT_TEXT]);
   const out = '1. OVERALL ASSESSMENT\nGood.\n2. MILESTONE BREAKDOWN\nMILESTONE 1 -- MET\nYes.\n' +
     (extra || '') + '[SYSTEM: APPROVED]\n[SUGGESTED_SCORE: 3]\n' +
-    '[RUN_INFO: ' + JSON.stringify({ run: sent[1], prompt: sent[2], model }) + ']\n' +
+    '[RUN_INFO: ' + JSON.stringify({ run: sent[1], prompt: sent[2], model, received }) + ']\n' +
     '[MILESTONE_OUTCOMES: {"1":"MET","2":"MET","3":"MET","4":"MET"}]';
   t.fi.getRange(i + 1, t.x.FI.GEMINI_FULL_OUTPUT + 1).setValue(out);
   t.fi.getRange(i + 1, t.x.FI.READY_STATUS + 1).setValue('EVALUATED');
@@ -135,6 +135,22 @@ test('the probe: seeded READY daily, left alone by the harvest, recorded, compar
   assert.equal(drift(t)[3][2], 'NO_ANSWER');
   assert.match(t.x.flow2DriftLine_(t.ss, new t.sb.Date()), /no answer on its last run/);
   assert.ok(t.logs.every((l) => !/fixture-probe@|FIXTURE RESPONSE/.test(l)), 'no addresses or text in the log');
+});
+
+test('a probe the AI says it was never given: NOT_RECEIVED, no outcomes kept, said at once', () => {
+  const t = load();
+  t.x.installFlow2DriftProbe();
+  answerProbe(t, 'model-a', '', 'NO');
+  t.clock.ms += DAY;
+  t.x.runFlow2DriftProbe();
+  const [, , status, stamp, outcomes, , , runCheck] = drift(t)[1];
+  assert.deepEqual([status, stamp, outcomes, runCheck], ['NOT_RECEIVED', '', '', 'NOT_RECEIVED']);
+  assert.match(t.x.flow2DriftLine_(t.ss, new t.sb.Date()), /wasn't given the work.*Extract step/);
+  answerProbe(t, 'model-a', '', 'YES');
+  t.clock.ms += DAY;
+  t.x.runFlow2DriftProbe();
+  assert.equal(drift(t)[2][2], 'ANSWERED');
+  assert.equal(t.x.flow2DriftLine_(t.ss, new t.sb.Date()), '');
 });
 
 test('the fixture tools leave the probe; removeFlow2DriftProbe clears it and its trigger', () => {

@@ -74,6 +74,10 @@
 //                         an answer that lands in the wrong row shows
 //   {{PROMPT_VERSION}} -> "f2-" + the first 8 hex of this template's SHA-256
 //                         (37's _fiPromptVersion_); echoed back the same way
+//   The RUN_INFO line also asks whether the student's work arrived. Studio's
+//   prompt box holds PromptText and then the extracted text (42), so live,
+//   the work comes after these instructions and {{STUDENT_TEXT}} stays
+//   unfilled between the markers: the question has to allow for both.
 //   {{EARLIER_PARTS}}  -> a later part of a lesson in parts (68): the
 //                         student's own work on the parts before it, from
 //                         their docs, filled in by 37 (2026-10-28);
@@ -199,12 +203,17 @@ Definition of Done lists no tertiary competencies.
 On its own line after the compliance stamp (and the SCR_RATING and
 ALSO_SHOWN lines, if present), output exactly one line in this format:
 
-[RUN_INFO: {"run":"{{RUN_KEY}}","prompt":"{{PROMPT_VERSION}}","model":"<model>"}]
+[RUN_INFO: {"run":"{{RUN_KEY}}","prompt":"{{PROMPT_VERSION}}","model":"<model>","received":"<received>"}]
 
 Copy the run and prompt values exactly as written here. In place of <model>,
 write the name and version of the AI model writing this response, as best
-you know it, or "unknown" if you are not sure. This line must be valid,
-parseable JSON inside the brackets.
+you know it, or "unknown" if you are not sure. In place of <received>, write
+"YES" if you were given the student's own work to evaluate, or "NO" if you
+were not. The work may be between the submission markers or after the end of
+these instructions, so look in both places; a placeholder left between the
+markers does not mean it is missing. Short, weak, unfinished or off-topic
+work is still "YES". Reflection answers and earlier parts are not the work.
+This line must be valid, parseable JSON inside the brackets.
 
 6. MACHINE-READABLE OUTCOME LINE -- REQUIRED, MUST BE THE VERY LAST LINE
 Immediately after the RUN_INFO line, on its own new line, output exactly one

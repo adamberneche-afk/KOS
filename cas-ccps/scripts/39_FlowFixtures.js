@@ -363,8 +363,10 @@ function installFlow2Fixture(count) {
 /**
  * After installFlow2Fixture(2) (or 1): did each fixture row get its own
  * feedback? Per row: its status, whether it has output, whether the output
- * names its own unit's subject and not the other's, and whether two rows
- * hold the same output. Read-only; logs names of fixture units only.
+ * names its own unit's subject and not the other's, whether two rows hold
+ * the same output, and whether the AI said it was given the work (each
+ * fixture doc has some, so a "NO" is wrong). Read-only; logs names of fixture
+ * units only.
  */
 function checkFlow2Fixture() { return runRecorded_("checkFlow2Fixture", checkFlow2FixtureRecorded_, this, arguments); }
 function checkFlow2FixtureRecorded_() {
@@ -393,12 +395,16 @@ function checkFlow2FixtureRecorded_() {
       if (!(own && !other)) ok = false;
       if (outs[out]) { verdict += "; SAME OUTPUT as " + outs[out]; ok = false; }
       outs[out] = id;
+      const received = _fiProvenance_(r, out).received;
+      verdict += "; given the student's work: " + (received || "not answered");
+      if (received === "NO") ok = false;
     }
     Logger.log("[Fixtures] " + id + " (StagingRowRef " + String(r[FI.STAGING_ROW_REF]).trim() + "): " + status + " — " + verdict);
   });
   Logger.log("[Fixtures] checkFlow2Fixture: " + (ok ? "PASS — each row got its own feedback." :
     "NOT YET — see above. If a row is still READY, wait and run this again; if outputs are mixed or the same, " +
-    "check Flow 2's Repeat for each (every chip should be Step 2's each item) and Update rows (match on StagingRowRef)."));
+    "check Flow 2's Repeat for each (every chip should be Step 2's each item) and Update rows (match on StagingRowRef). " +
+    "If the AI says it wasn't given the work, check the Extract step and that Ask Gemini's prompt box has its chip."));
   Logger.log("[Fixtures] When done: removeFlow2Fixture().");
   return { rows: rows.length, ok: ok };
 }
