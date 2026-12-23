@@ -423,8 +423,8 @@ function makeCacheServiceMock() {
 // execution), so this exists purely so a file that calls
 // LockService.getScriptLock().waitLock()/.releaseLock() (e.g. SCR.gs,
 // guarding its read-modify-write of the scores sheet against two
-// overlapping flushes) can load and run at all — not to test locking
-// behavior itself, which no test in this repo needs.
+// overlapping flushes) can load and run at all. A test of two runs at the
+// same moment uses two-at-once.js.
 function makeLockServiceMock() {
   // hasLock() tracks the real state: true only between an acquire and a
   // release. It used to always return true, which hid a nested-lock bug in

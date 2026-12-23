@@ -11,6 +11,7 @@ const assert = require('node:assert/strict');
 const path = require('path');
 const vm = require('vm');
 const { loadGasFiles } = require('../harness/gas-sandbox');
+const { atEveryMoment } = require('../harness/two-at-once');
 const { extractInlineScripts } = require('../../tools/html-lint/check.js');
 const projectMap = require('../../tools/gas-lint/project-map.json');
 
@@ -511,6 +512,61 @@ test('a new code is unique in TurnInCodes: a collision draws again', () => {
   assert.equal(env.exported.turnInCodeValid_(code), code);
   const all = env.tab('TurnInCodes').slice(1).map((r) => r[0]);
   assert.equal(new Set(all).size, all.length);
+});
+
+// ── Two at the same moment ─────────────────────────────────────────────────
+
+const as = (env, who, fn) => () => { const was = env.state.who; env.state.who = who; try { return plain(fn()); } finally { env.state.who = was; } };
+
+test('two answers sent at the same moment, whichever moment: both are kept', () => {
+  const moments = atEveryMoment(() => {
+    const env = load({ switch: '8177' });
+    return Object.assign(env, { sameProject: true,
+      first: as(env, AMY, () => env.exported.submitTurnInAnswer('VDOE-AMY-1', GENUINE)),
+      second: as(env, BEN, () => env.exported.submitTurnInAnswer('VDOE-BEN-1', GENUINE_2)) });
+  }, (env, moment) => {
+    assert.deepEqual([env.firstResult.ok, env.secondResult.ok], [true, true]);
+    assert.deepEqual(env.tab('TurnInChecks').slice(1).map((r) => [r[2], r[10]]).sort(), [[AMY, GENUINE], [BEN, GENUINE_2]],
+      'started at moment ' + moment);
+  });
+  assert.ok(moments >= 10, 'every step was tried: ' + moments);
+});
+
+// The Ledger issues a checked code and the Teacher Dashboard grants one: two
+// projects, so neither lock holds the other off.
+const codesAtOnce = (student, configId, check) => atEveryMoment(() => {
+  const env = load({ switch: '8177' });
+  env.ss.insertSheet('TurnInCodes').appendRow(env.exported.TURN_IN_CODE_HEADERS);
+  env.exported.submitTurnInAnswer('VDOE-AMY-1', GENUINE);
+  const id = checkIds(env)[0];
+  return Object.assign(env, { sameProject: false,
+    first: as(env, OWNER, () => env.exported.applyTurnInVerdict_(id, 'ADDRESSES', 'ok')),
+    second: as(env, OWNER, () => env.exported.grantTurnInCode(student, configId, 'talked it through')) });
+}, check);
+
+test('a code issued while a teacher grants another student\'s, whichever moment: both are kept', () => {
+  const moments = codesAtOnce(BEN, 'VDOE-BEN-1', (env, moment) => {
+    assert.deepEqual(env.tab('TurnInCodes').slice(1).map((r) => [r[0], r[1]]).sort(),
+      [[env.firstResult.code, AMY], [env.secondResult, BEN]].sort(), 'started at moment ' + moment);
+  });
+  assert.ok(moments >= 10, 'every step was tried: ' + moments);
+});
+
+test('a code issued while a teacher grants the same student\'s: both sides give the code the student sees', () => {
+  codesAtOnce(AMY, 'VDOE-AMY-1', (env, moment) => {
+    const shown = as(env, AMY, () => env.exported.getMyTurnInState('VDOE-AMY-1'))().turnIn.code;
+    assert.deepEqual([env.firstResult.code, env.secondResult], [shown, shown], 'started at moment ' + moment);
+  });
+});
+
+test('two assignments opened at the same moment, whichever moment: both are kept', () => {
+  atEveryMoment(() => {
+    const env = load({ switch: '8177' });
+    const open = (key) => as(env, OWNER, () => env.exported.openTurnInForAssignment(key, 'Ran across the boundary', ''));
+    return Object.assign(env, { sameProject: true, first: open('CAS-8177-L07'), second: open('CAS-8177-L08') });
+  }, (env, moment) => {
+    assert.deepEqual(env.tab('TurnInOverrides').slice(1).map((r) => r[0]).sort(), ['CAS-8177-L07', 'CAS-8177-L08'], 'started at moment ' + moment);
+  });
 });
 
 // ── Only the student's own ─────────────────────────────────────────────────

@@ -11,6 +11,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('path');
 const { loadGasFiles } = require('../harness/gas-sandbox');
+const { atEveryMoment } = require('../harness/two-at-once');
 
 const S = (f) => path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', f);
 const plain = (x) => JSON.parse(JSON.stringify(x));
@@ -224,49 +225,17 @@ test('reflection on: good answers go to ReflectionLog as text with the submissio
   assert.equal(next[0].competencyId, '8177-2');
 });
 
-// Two Submits at once. Each run sees what is committed plus its own writes,
-// and its writes are committed by flush() or when it ends, as Google's are.
-// The second starts the moment the first has read the last row, or, if the
-// first holds the lock then, the moment the lock is released.
-function twoAtOnce(appendRows) {
-  const committed = [['header']];
-  let held = false, waiting = null, current = null;
-  const run = (rows, meanwhile) => {
-    const mine = { pending: [] };
-    const outer = current;
-    const flush = () => { mine.pending.forEach((w) => w.rows.forEach((r, i) => { committed[w.at - 1 + i] = r; })); mine.pending = []; };
-    mine.flush = flush;
-    current = mine;
-    const start = () => { const go = meanwhile; meanwhile = null; if (go) { if (held) waiting = go; else go(); current = mine; } };
-    const sheet = {
-      getLastRow() {
-        const n = Math.max(committed.length, ...mine.pending.map((w) => w.at - 1 + w.rows.length));
-        start();
-        return n;
-      },
-      getRange: (at) => ({ setNumberFormat() {}, setValues(v) { mine.pending.push({ at, rows: v }); } }),
-    };
-    appendRows({ getSheetByName: () => sheet }, rows);
-    flush(); // the run ends
-    current = outer;
-  };
-  return {
-    committed, run,
-    SpreadsheetApp: { flush() { current.flush(); } },
-    LockService: { getScriptLock: () => ({
-      waitLock() { assert.equal(held, false, 'the lock was free'); held = true; },
-      releaseLock() { held = false; const next = waiting; waiting = null; if (next) next(); },
-    }) },
-  };
-}
-
-test('two Submits at the same moment: both students\' answers are kept', () => {
-  const { sandbox, exported } = loadGasFiles([S('00_SharedConfig.js'), S('00e_StudentDashboardShared.js')], ['appendReflections_']);
-  const w = twoAtOnce((ss, rows) => exported.appendReflections_(ss, {}, rows));
-  sandbox.SpreadsheetApp.flush = w.SpreadsheetApp.flush;
-  sandbox.LockService.getScriptLock = w.LockService.getScriptLock;
-  w.run([['ana', 1], ['ana', 2]], () => w.run([['ben', 1], ['ben', 2]]));
-  assert.deepEqual(w.committed.map((r) => r.join(' ')), ['header', 'ana 1', 'ana 2', 'ben 1', 'ben 2']);
+test('two Submits at the same moment, whichever moment: both students\' answers are kept', () => {
+  const moments = atEveryMoment(() => {
+    const { sandbox, exported } = loadGasFiles([S('00_SharedConfig.js'), S('00e_StudentDashboardShared.js')], ['appendReflections_']);
+    const ss = sandbox.SpreadsheetApp.create('Central Ledger');
+    const two = (who) => () => exported.appendReflections_(ss, {}, [1, 2].map((n) => [n, who, '', '', '', '', '', '', who + ' ' + n]));
+    return { sandbox, ss, sameProject: true, first: two('ana'), second: two('ben') };
+  }, (env, moment) => {
+    const kept = env.ss.getSheetByName('ReflectionLog').getDataRange().getValues().slice(1).map((r) => r[8]);
+    assert.deepEqual(kept.sort(), ['ana 1', 'ana 2', 'ben 1', 'ben 2'], 'started at moment ' + moment);
+  });
+  assert.ok(moments >= 5, 'every step of the save was tried: ' + moments);
 });
 
 test('answers that can\'t be saved: the work still goes in, the student is told, and it is counted', () => {

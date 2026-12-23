@@ -549,6 +549,13 @@ test('the review queue: failed checks of the teacher\'s students without a code,
   assert.deepEqual(d.assignments.map((a) => a.id), [L05, 'CAS-8177-L05-P2', 'CAS-8177-L07']);
 });
 
+test('two code rows for one student and assignment: the panel shows the first, the one the student sees', () => {
+  const env = load();
+  env.ss.getSheetByName('TurnInCodes').appendRow([env.codes.lia, acct('jane'), L05, 'W-JANE-5', '8177', 'L05', new Date(), 'GRANT', 'made at the same moment']);
+  const jane = plain(env.exported.getTurnInPanelData()).students.find((s) => s.items.some((i) => i.code === env.codes.jane || i.code === env.codes.lia));
+  assert.equal(jane.items.find((i) => i.assignmentId === L05).code, env.codes.jane);
+});
+
 test('issuing a code from the queue needs a reason, records How = GRANT and the reason, and empties the item', () => {
   const env = load();
   for (const reason of ['', '  ', 'ok']) {

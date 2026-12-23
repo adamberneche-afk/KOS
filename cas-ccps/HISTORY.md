@@ -5076,3 +5076,22 @@ Submits at once and fails without either.
 When the answers can't be saved, the work still goes in, as before, but the
 student is no longer told to expect them as a comment: the card says they
 couldn't be saved and that there's nothing to redo.
+### 2026-12-23 — Turn-in answers, codes and openings saved at once are all kept
+
+The turn-in saves (71, 71b) took the script lock but let go before the write
+was committed, so the next save could still read the old last row and write
+over it: a student's answer, a code, or an assignment opened for codes.
+
+- **Answers and openings** go through one function, `_turnInAddRow_` (71),
+  which flushes before the lock is released.
+- **Codes** needed more. The Ledger issues checked codes and the Teacher
+  Dashboard grants them, and two projects never share a lock, so the flush
+  alone still lost one. The row now goes in with `appendRow`, which finds the
+  last row and writes in one step. `IssuedAt` is a date in new rows and stays
+  text in old ones; its readers take both.
+- If a check and a grant make a code each for the same student at the same
+  moment, the first row is the code everywhere: the student's card, the
+  teacher's panel (73) and what both calls return.
+- `tests/harness/two-at-once.js` starts the second run before every sheet call
+  the first makes. The four new tests fail on the code before this, and the two
+  for codes fail with only the flush added.
