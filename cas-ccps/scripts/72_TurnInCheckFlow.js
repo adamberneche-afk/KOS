@@ -35,7 +35,7 @@
 // THE VERDICT (ticParseReturn_): exactly two lines, "VERDICT: ADDRESSES" or
 // "VERDICT: NOT_YET", then "REASON: <one sentence>", at most
 // TURN_IN_REASON_MAX characters, with no self-reported failure to read
-// (37's FI_NON_ACCESS_PHRASES, FLOW_DOCTRINE rule 15), no system text and no
+// (37's fiNonAccessHits_, FLOW_DOCTRINE rule 15), no system text and no
 // grade words. Anything else is garbled.
 //
 // THE HARVEST, per TurnInCheckReturn row the Flow added:
@@ -190,8 +190,7 @@ function ticParseReturn_(raw) {
   const reason = r ? r[1].trim() : "";
   if (!reason) return { ok: false, error: "NO_REASON" };
   if (reason.length > TURN_IN_REASON_MAX) return { ok: false, error: "REASON_TOO_LONG" };
-  const lower = reason.toLowerCase();
-  if (FI_NON_ACCESS_PHRASES.some(function (p) { return lower.indexOf(p) !== -1; })) {
+  if (fiNonAccessHits_(reason).length) {
     return { ok: false, error: "SUSPECT: the reason says it couldn't read the answer" };
   }
   if (findSystemText_(reason)) return { ok: false, error: "SYSTEM_TEXT" };

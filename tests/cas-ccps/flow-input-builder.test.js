@@ -791,6 +791,25 @@ test('harvestFlowInputResults: a self-reported non-access phrase in the output i
   assert.equal(staging.getRange(2, exported.STG_STATUS + 1).getValue(), 'ERROR_EVALUATION');
 });
 
+test('harvestFlowInputResults: feedback that quotes the student, speaks as the persona or names a gap is delivered', () => {
+  const { exported, sandbox } = load();
+  const { ledgerSs, staging, doc } = setUpFlow2Scenario(sandbox, exported);
+  const feedback = 'As the Skeptical Investor, I don\'t have enough information to fund this Campaign Pitch Deck yet. ' +
+    'You wrote "I do not have access to a car, like most of my customers," which is a strong start. ' +
+    'A source for the second figure was not provided.\n' +
+    '[SYSTEM: REVISION_REQUIRED]\n' +
+    '[MILESTONE_OUTCOMES: {"1":"MET","2":"MET","3":"NOT_MET","4":"MET"}]';
+  const fiSheet = ledgerSs.getSheetByName('FlowInput');
+  fiSheet.getRange(2, exported.FI.GEMINI_FULL_OUTPUT + 1).setValue(feedback);
+  fiSheet.getRange(2, exported.FI.READY_STATUS + 1).setValue('EVALUATED');
+
+  exported.harvestFlowInputResults();
+
+  assert.equal(fiSheet.getRange(2, exported.FI.READY_STATUS + 1).getValue(), 'HARVESTED');
+  assert.match(doc.getBody().getText(), /which is a strong start/);
+  assert.equal(staging.getRange(2, exported.STG_STATUS + 1).getValue(), 'COMPLETE');
+});
+
 test('harvestFlowInputResults: a grounded evaluation referencing real rubric content is still applied normally', () => {
   const { exported, sandbox } = load();
   const { ledgerSs, staging, doc } = setUpFlow2Scenario(sandbox, exported);

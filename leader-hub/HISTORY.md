@@ -186,3 +186,10 @@ write what they logged to the month's "KOS run results" Doc in My Drive
 JSON data tabs rather than a roster column, so its screen is kos-personal's:
 a line with a capitalized word the code never uses (`RunRecordWordsData.gs`,
 generated) is left out and counted.
+
+## Drafts that mention an access problem, 2026-12-23
+
+The draft check (`EmailBridge.gs`) refused an email for a phrase such as "I do
+not have a signed permission slip" or "couldn't open the form". It now refuses
+only the model saying it couldn't read or wasn't given what it needed. The
+patterns are shared with cas-ccps; its HISTORY.md has the measurements.

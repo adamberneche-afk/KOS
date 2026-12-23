@@ -823,13 +823,9 @@ const SR_GROUNDEDNESS_MAX_CANDIDATES = 40;
 
 // GENERATED from shared/flow-harness/plausibility-phrases.json — do not
 // hand-edit; run `node tools/flow-harness-sync/sync-plausibility-phrases.js`.
-// Canonical across all three systems' plausibility/groundedness gates
-// (redundancy review B1 / flow-harness proposal Phase 0) — this file's own
-// runtime code stays separate from cas-ccps/leader-hub's (GAS has no
-// cross-project function calls), only this DATA is unified. Long-but-common
-// English words that would pass the length filter below but say nothing
-// about whether a specific document was actually read — leaving them in
-// would let almost any generic prose "match" almost any document.
+// One source for all three systems' gates. Long-but-common English words
+// that say nothing about whether a document was read: left in, almost any
+// generic prose would "match" almost any document.
 const SR_GROUNDEDNESS_STOPWORDS = {
   actually: 1, additional: 1, although: 1, another: 1, basically: 1, because: 1,
   between: 1, content: 1, context: 1, covered: 1, covering: 1, definition: 1,
@@ -842,22 +838,28 @@ const SR_GROUNDEDNESS_STOPWORDS = {
 };
 
 // GENERATED from shared/flow-harness/plausibility-phrases.json — see
-// SR_GROUNDEDNESS_STOPWORDS above. NEW (incident/redundancy review): this
-// system's groundedness gate previously had NO self-reported-non-access
-// phrase check at all — the only one of the three without it, despite
-// this file's own header quoting the exact real incident phrase
-// ("Workspace sources is turned off") a phrase check would have caught
-// immediately, cheaply, and unambiguously, rather than relying solely on
-// vocabulary overlap. See _srCheckGroundedness_ below for where this is
-// now used.
-const SR_NON_ACCESS_PHRASES = [
-  "can't access", 'cannot access', 'could not open', "couldn't open",
-  'do not have access', "don't have access", 'i do not have', "i don't have",
-  'insufficient context', 'insufficient information', 'no access to', 'not enough context',
-  'not enough information', 'unable to access', 'unable to generate', 'unable to open',
-  'unable to view', 'was not given', 'was not provided', 'without reading',
-  'workspace sources',
+// SR_GROUNDEDNESS_STOPWORDS above. The model saying it couldn't read its own
+// input; notes that only report someone else's access problem don't match.
+const SR_NON_ACCESS_PATTERNS = [
+  /(?:\b(?:i|we|(?:gemini|(?:the|this)\s+(?:ai(?:\s+assistant)?|model|evaluator|grader|reviewer|assistant|summary)))(?:['’](?:m|ve|re))?(?:,[^,.\n]{0,40},)?(?:\s+(?:am|was|were|are|have|had|been|currently|still|also|simply|unfortunately|therefore|actually|just))*\s+|(?:^|[.!?:;"“({\[*]|--|—|\\n)[^\S\n]*(?:(?:sorry|unfortunately|note)[,:][^\S\n]*)?|\b(?:with|given)\s+)(cannot\s+access|can['’]t\s+access|could\s+not\s+open|couldn['’]t\s+open|unable\s+to\s+(?:access|open|view)|(?:do\s+not|don['’]t)\s+have\s+access|no\s+access\s+to)(?:(?:\s+(?!my\b|for\b|on\b|in\b|at\b|with\b|about\b|because\b|so\b|and\b|but\b|when\b|if\b|from\b)[\w'’-]+){0,6}?\s+\.?(?:documents?|docs?|(?:google\s+)?drive|folder|files?|(?:pdf|pptx|docx)s?|report|sample|logo|curriculum|attachments?|links?|submissions?|responses?|answers?|text|work|writing|essay|draft|paper|reflection|transcripts?|slides?|slide[^\S\n]?deck|deck|slideshow|presentation|poster|flyer|video|recording|images?|photo|screenshot|spreadsheet|plan|pitch|contents?|lesson|reading|rubric|log|notes|(?:source\s+|session\s+|reference\s+|referenced\s+|provided\s+)?materials?|what\s+(?:you|the\s+student)\s+(?:wrote|submitted))\b|(?:\s+to)?[^\S\n]?(?:it|them|this|that)?(?=[.,;!?)"”]|$|\s+so\b|\s+but\b|\s+and\b))/im,
+  /(?:^|[.:;][^\S\n]*)(?:the\s+)?(?:file|document|doc|attachment|link|pdf)s?\s+(could\s+not\s+open)(?=[.,;]|$)/im,
+  /\bi\s+(do\s+not\s+have|don['’]t\s+have)\s+(?:the\s+(?:ability|capability)\s+to\s+(?:access|open|view|read|see)|(?:enough\s+of\s+)?(?:the|your|this|that|any|its|(?:today|yesterday)['’]s)(?:\s+student(?:['’]s)?)?(?:\s+(?:actual|original|full|source|session|work|rest\s+of\s+the|submitted|attached|referenced|requested|written|marketing|uploaded))?\s+(?:documents?|docs?|(?:google\s+)?drive|folder|files?|(?:pdf|pptx|docx)s?|report|sample|logo|curriculum|attachments?|links?|submissions?|responses?|answers?|text|work|writing|essay|draft|paper|reflection|transcripts?|slides?|slide[^\S\n]?deck|deck|slideshow|presentation|poster|flyer|video|recording|images?|photo|screenshot|spreadsheet|plan|pitch|contents?|lesson|reading|rubric|log|notes|(?:source\s+|session\s+|reference\s+|referenced\s+|provided\s+)?materials?|what\s+(?:you|the\s+student)\s+(?:wrote|submitted))\b)/im,
+  /\b(?:i|we|(?:gemini|(?:the|this)\s+(?:ai(?:\s+assistant)?|model|evaluator|grader|reviewer|assistant|summary)))(?:['’](?:m|ve|re))?(?:,[^,.\n]{0,40},)?(?:\s+(?:am|was|were|are|have|had|been|currently|still|also|simply|unfortunately|therefore|actually|just))*\s+(insufficient\s+context|not\s+enough\s+context|(?:do\s+not|don['’]t)\s+have\s+(?:enough|sufficient)\s+context)\s+to\s+(?:(?:properly|accurately|fully|meaningfully)\s+)?(?:evaluate|assess|grade|score|review|answer|respond|generate|write|draft|summarize)/im,
+  /(insufficient\s+(?:context|information)|not\s+enough\s+(?:context|information))\s+(?:about\s+what\s+(?:you|the\s+student)\s+(?:actually\s+)?(?:submitted|wrote)|for\s+(?:me|us)\s+to\s+(?:evaluate|assess|grade|score|judge|summarize|review|write|answer|generate)\b|(?:for\s+(?:me|us|an?\s+\w+)\s+)?to\s+(?:(?:properly|accurately|fully|fairly)\s+)?(?:evaluate|assess|grade|score|judge|summarize|review)\s+(?:the\s+(?:student|work|submission|response|document|session)\b|it\b|this(?=\s+(?:session|submission|response|work|document|fairly|properly|accurately|fully)\b|[.,;:])))/im,
+  /(?:\b(?:i|we|(?:gemini|(?:the|this)\s+(?:ai(?:\s+assistant)?|model|evaluator|grader|reviewer|assistant|summary)))(?:['’](?:m|ve|re))?(?:,[^,.\n]{0,40},)?(?:\s+(?:am|was|were|are|have|had|been|currently|still|also|simply|unfortunately|therefore|actually|just))*\s+|(?:^|[.!?:;"“({\[*]|--|—|\\n)[^\S\n]*(?:(?:sorry|unfortunately|note)[,:][^\S\n]*)?)(insufficient\s+information|not\s+enough\s+information|(?:do\s+not|don['’]t)\s+have\s+(?:enough|sufficient)\s+information)\s+to\s+(?:generate|draft|summarize|respond)\b/im,
+  /(?<!\b(?:when|if|where|unless|whether)\s+)(?:the|your|this|that|any|its|(?:today|yesterday)['’]s)(?:\s+student(?:['’]s)?)?(?:\s+(?:actual|original|full|source|session|work|rest\s+of\s+the|submitted|attached|referenced|requested|written|marketing|uploaded))?\s+(?:document|doc|file|submission|text|transcript|materials?|attachment|writing|work|response|draft|essay|analysis|log|lesson|slides?|pdf|recording|(?<=student['’]s\s+)answer|(?<=work\s+)sample)(?:\s+(?:text|content|itself))?\s+(was\s+not\s+(?:given|provided))/im,
+  /\b(?:i|we|(?:gemini|(?:the|this)\s+(?:ai(?:\s+assistant)?|model|evaluator|grader|reviewer|assistant|summary)))\s+(was\s+not\s+(?:given|provided))(?:\s+with)?\s+(?:the|your|this|that|any|its|(?:today|yesterday)['’]s)(?:\s+student(?:['’]s)?)?(?:\s+(?:actual|original|full|source|session|work|rest\s+of\s+the|submitted|attached|referenced|requested|written|marketing|uploaded))?(?:\s+(?!for\b|on\b|in\b|at\b|to\b|about\b|because\b)[\w'’-]+){0,2}?\s+(?:documents?|docs?|(?:google\s+)?drive|folder|files?|(?:pdf|pptx|docx)s?|report|sample|logo|curriculum|attachments?|links?|submissions?|responses?|answers?|text|work|writing|essay|draft|paper|reflection|transcripts?|slides?|slide[^\S\n]?deck|deck|slideshow|presentation|poster|flyer|video|recording|images?|photo|screenshot|spreadsheet|plan|pitch|contents?|lesson|reading|rubric|log|notes|(?:source\s+|session\s+|reference\s+|referenced\s+|provided\s+)?materials?|what\s+(?:you|the\s+student)\s+(?:wrote|submitted))\b/im,
+  /(?:\b(?:i|we|(?:gemini|(?:the|this)\s+(?:ai(?:\s+assistant)?|model|evaluator|grader|reviewer|assistant|summary)))(?:['’](?:m|ve|re))?(?:,[^,.\n]{0,40},)?(?:\s+(?:am|was|were|are|have|had|been|currently|still|also|simply|unfortunately|therefore|actually|just))*\s+|(?:^|[.!?:;"“({\[*]|--|—|\\n)[^\S\n]*(?:(?:sorry|unfortunately|note)[,:][^\S\n]*)?)(unable\s+to\s+generate)(?:\s+[\w'’-]+){0,4}?\s+(?:responses?|evaluation|feedback|summary|assessment|output|draft|answer|question|email|letter|warm-?up|analysis|review|this|it)\b/im,
+  /(?:\b(?:i|we|evaluation|feedback|assessment|summary|analysis|review|score|rating)\b[^.!?\n]{0,80}|(?:^|[.!?:;"“({\[*]|--|—|\\n)[^\S\n]*(?:(?:sorry|unfortunately|note)[,:][^\S\n]*)?)(without\s+reading)\s+(?:the|your|this|that|any|its|(?:today|yesterday)['’]s)(?:\s+student(?:['’]s)?)?(?:\s+(?:actual|original|full|source|session|work|rest\s+of\s+the|submitted|attached|referenced|requested|written|marketing|uploaded))?\s+(?:documents?|docs?|files?|submission|response|transcript|work|draft|essay|pitch|plan)\b/im,
+  /(workspace\s+sources)(?:\s+(?:is|are|was|were)\s+(?:turned\s+|switched\s+)?(?:off|disabled|unavailable|not)\b|(?<=\b(?:the|your)(?:\s+\w+)?\s+workspace\s+sources))/im,
+  /((?:can['’]t\s+access|cannot\s+access|could\s+not\s+open|couldn['’]t\s+open|do\s+not\s+have|don['’]t\s+have|insufficient\s+(?:context|information)|no\s+access\s+to|not\s+enough\s+(?:context|information)|unable\s+to\s+(?:access|generate|open|view)|was\s+not\s+(?:given|provided)|without\s+reading))[^\n]{0,200}?\b(?:what\s+(?:i|we)\s+(?:received|got|was\s+given|were\s+given)|(?:came|come)\s+through|(?:did\s+not|didn['’]t|failed\s+to|would\s+not|wouldn['’]t)\s+(?:load|come\s+through|render|attach)|missing\s+from\s+(?:the|this|your)\s+(?:prompt|request|message|input)|passed\s+in\b|on\s+my\s+end|in\s+front\s+of\s+me|broken\s+(?:icon|link|file)|(?:log-?in|sign-?in|permissions?)\s+(?:page|screen|prompt|error)|(?:file|document|attachment|submission|response|field|text|prompt|upload|pdf|transcript|log|link)\s+(?:was|is|appears|appeared|looks|came\s+back)(?:\s+to\s+be)?\s+(?:empty|blank|truncated|unreadable|cut\s+off)|(?:an?\s+)?(?:empty|blank|unreadable)\s+(?:file|document|attachment|page|submission)|appears?\s+to\s+be\s+(?:empty|blank|truncated|cut\s+off)|(?:is|was|as)\s+an?\s+(?:estimate|default|placeholder)|provisional|(?:general|generic)\s+(?:advice|feedback|terms|comments|guidance)|(?:only|just)\s+(?:speak|comment)\s+(?:broadly|generally|in\s+general))/im,
+  /\b(?:what\s+(?:i|we)\s+(?:received|got|was\s+given|were\s+given)|(?:came|come)\s+through|(?:did\s+not|didn['’]t|failed\s+to|would\s+not|wouldn['’]t)\s+(?:load|come\s+through|render|attach)|missing\s+from\s+(?:the|this|your)\s+(?:prompt|request|message|input)|passed\s+in\b|on\s+my\s+end|in\s+front\s+of\s+me|broken\s+(?:icon|link|file)|(?:log-?in|sign-?in|permissions?)\s+(?:page|screen|prompt|error)|(?:file|document|attachment|submission|response|field|text|prompt|upload|pdf|transcript|log|link)\s+(?:was|is|appears|appeared|looks|came\s+back)(?:\s+to\s+be)?\s+(?:empty|blank|truncated|unreadable|cut\s+off)|(?:an?\s+)?(?:empty|blank|unreadable)\s+(?:file|document|attachment|page|submission)|appears?\s+to\s+be\s+(?:empty|blank|truncated|cut\s+off)|(?:is|was|as)\s+an?\s+(?:estimate|default|placeholder)|provisional|(?:general|generic)\s+(?:advice|feedback|terms|comments|guidance)|(?:only|just)\s+(?:speak|comment)\s+(?:broadly|generally|in\s+general))[^\n]{0,200}?\b((?:can['’]t\s+access|cannot\s+access|could\s+not\s+open|couldn['’]t\s+open|do\s+not\s+have|don['’]t\s+have|insufficient\s+(?:context|information)|no\s+access\s+to|not\s+enough\s+(?:context|information)|unable\s+to\s+(?:access|generate|open|view)|was\s+not\s+(?:given|provided)|without\s+reading))/im,
 ];
+
+// The phrase with which `text` says so, or undefined (24 asks too).
+function srNonAccessHit_(text) {
+  return SR_NON_ACCESS_PATTERNS.map(function (re) { return (re.exec(String(text)) || [])[1]; }).filter(Boolean)[0];
+}
 
 // Longest-unique-word-first: rare, specific terms (proper nouns, IDs, domain
 // vocabulary) tend to run longer than common English filler, so this is a
@@ -900,8 +902,7 @@ function _srDistinguishingWords_(text) {
  * The groundedness gate. NOT a fact-checker — two cheap checks, neither a
  * real NLP model:
  *
- *   1. A phrase check (SR_NON_ACCESS_PHRASES, new — see that constant's own
- *      header) against the model's own output: did it say, in its own
+ *   1. A phrase check (srNonAccessHit_) against the model's own output: did it say, in its own
  *      words, that it couldn't access something? This is the exact shape
  *      of Round 17's incident log ("Workspace sources is turned off...
  *      sent without file references") — cheaper and more direct than the
@@ -925,8 +926,7 @@ function _srDistinguishingWords_(text) {
  * @returns {ok object} { grounded: true } or { grounded: false, reason }.
  */
 function _srCheckGroundedness_(fileId, outputText) {
-  const lower = String(outputText).toLowerCase();
-  const nonAccessHit = SR_NON_ACCESS_PHRASES.find(function (p) { return lower.indexOf(p) !== -1; });
+  const nonAccessHit = srNonAccessHit_(outputText);
   if (nonAccessHit) {
     return {
       grounded: false,

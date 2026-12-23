@@ -919,23 +919,16 @@ function _fiPostReflectionComment_(fileId, reflection) {
 // output anyway. A green run and a real answer look identical from every
 // check that inspects only shape, never content.
 //
-// WHY THIS IS NOT A LITERAL PORT OF kos-personal's CHECK. That one opens the
-// source document itself and looks for shared vocabulary. Doing the
-// equivalent here — opening the student's Doc to compare against
-// geminiFullOutput — is exactly the read _fiBuildPromptText_'s comment
-// above says this file must never do, even transiently for a comparison
-// that stores nothing: "the same FERPA regression docs/FERPA_DATA_MAP.md's
-// pointer-based design exists to avoid." That design goes out of its way to
-// keep the student's own words out of this project's reach at all, not just
-// out of what gets persisted. So this checks two things that need NONE of
-// the student's own words:
+// kos-personal's check opens the source document and looks for shared
+// vocabulary. Opening the student's Doc here is the read
+// _fiBuildPromptText_'s comment above says this file must never do, even for
+// a comparison that stores nothing (docs/FERPA_DATA_MAP.md). So this checks
+// two things that need none of the student's own words:
 //
-//   1. Does geminiFullOutput contain a self-reported non-access phrase — the
-//      model saying, in its own returned text, that it couldn't reach
-//      something? This is the exact shape of kos-personal's incident log
-//      ("Workspace sources is turned off... sent without file
-//      references"), just checked against the output itself rather than a
-//      run log an operator has to remember to read.
+//   1. Does geminiFullOutput say the model itself couldn't read its input
+//      ("I cannot access the document")? The same words about fans, a
+//      missing source or a quoted sentence are ordinary feedback and pass:
+//      a pattern needs the model as the speaker and its input as the thing.
 //   2. Does geminiFullOutput engage with ANY of the rubric content this row
 //      actually carries — persona, unit name, tier, or milestone text? All
 //      teacher-authored curriculum content already legitimately sitting in
@@ -944,30 +937,36 @@ function _fiPostReflectionComment_(fileId, reflection) {
 //      it didn't even use the one thing Apps Script hands Gemini directly.
 //
 // WHAT THIS DOES NOT PROVE, UNLIKE kos-personal's CHECK: that the model
-// read the STUDENT'S text specifically. It cannot prove that without doing
-// the read this design forbids. This is a narrower, honest backstop — it
-// catches a model that announces non-access, or one that ignored the
-// rubric entirely, not one that read the rubric but fabricated a response
-// to the student's actual submission. Say so in the failure reason rather
-// than implying more (Flow Doctrine rule 10/13: a check states what it
-// cannot know).
+// read the STUDENT'S text specifically, only that it didn't announce
+// non-access or ignore the rubric entirely. The failure reason says so
+// (Flow Doctrine rules 10 and 13: a check states what it cannot know).
 // ---------------------------------------------------------------------------
 // GENERATED from shared/flow-harness/plausibility-phrases.json — do not
 // hand-edit; run `node tools/flow-harness-sync/sync-plausibility-phrases.js`.
-// Canonical across all three systems' plausibility/groundedness gates
-// (redundancy review B1 / flow-harness proposal Phase 0) — this file's own
-// runtime code stays separate from cas-ccps/leader-hub's (GAS has no
-// cross-project function calls), only this DATA is unified so the three
-// gates can't silently disagree on what counts as "the model said it
-// couldn't access something."
-const FI_NON_ACCESS_PHRASES = [
-  "can't access", 'cannot access', 'could not open', "couldn't open",
-  'do not have access', "don't have access", 'i do not have', "i don't have",
-  'insufficient context', 'insufficient information', 'no access to', 'not enough context',
-  'not enough information', 'unable to access', 'unable to generate', 'unable to open',
-  'unable to view', 'was not given', 'was not provided', 'without reading',
-  'workspace sources',
+// One source for all three systems' gates (GAS has no cross-project calls),
+// so they can't disagree on what counts as "the model said it couldn't read
+// its input."
+const FI_NON_ACCESS_PATTERNS = [
+  /(?:\b(?:i|we|(?:gemini|(?:the|this)\s+(?:ai(?:\s+assistant)?|model|evaluator|grader|reviewer|assistant|summary)))(?:['’](?:m|ve|re))?(?:,[^,.\n]{0,40},)?(?:\s+(?:am|was|were|are|have|had|been|currently|still|also|simply|unfortunately|therefore|actually|just))*\s+|(?:^|[.!?:;"“({\[*]|--|—|\\n)[^\S\n]*(?:(?:sorry|unfortunately|note)[,:][^\S\n]*)?|\b(?:with|given)\s+)(cannot\s+access|can['’]t\s+access|could\s+not\s+open|couldn['’]t\s+open|unable\s+to\s+(?:access|open|view)|(?:do\s+not|don['’]t)\s+have\s+access|no\s+access\s+to)(?:(?:\s+(?!my\b|for\b|on\b|in\b|at\b|with\b|about\b|because\b|so\b|and\b|but\b|when\b|if\b|from\b)[\w'’-]+){0,6}?\s+\.?(?:documents?|docs?|(?:google\s+)?drive|folder|files?|(?:pdf|pptx|docx)s?|report|sample|logo|curriculum|attachments?|links?|submissions?|responses?|answers?|text|work|writing|essay|draft|paper|reflection|transcripts?|slides?|slide[^\S\n]?deck|deck|slideshow|presentation|poster|flyer|video|recording|images?|photo|screenshot|spreadsheet|plan|pitch|contents?|lesson|reading|rubric|log|notes|(?:source\s+|session\s+|reference\s+|referenced\s+|provided\s+)?materials?|what\s+(?:you|the\s+student)\s+(?:wrote|submitted))\b|(?:\s+to)?[^\S\n]?(?:it|them|this|that)?(?=[.,;!?)"”]|$|\s+so\b|\s+but\b|\s+and\b))/im,
+  /(?:^|[.:;][^\S\n]*)(?:the\s+)?(?:file|document|doc|attachment|link|pdf)s?\s+(could\s+not\s+open)(?=[.,;]|$)/im,
+  /\bi\s+(do\s+not\s+have|don['’]t\s+have)\s+(?:the\s+(?:ability|capability)\s+to\s+(?:access|open|view|read|see)|(?:enough\s+of\s+)?(?:the|your|this|that|any|its|(?:today|yesterday)['’]s)(?:\s+student(?:['’]s)?)?(?:\s+(?:actual|original|full|source|session|work|rest\s+of\s+the|submitted|attached|referenced|requested|written|marketing|uploaded))?\s+(?:documents?|docs?|(?:google\s+)?drive|folder|files?|(?:pdf|pptx|docx)s?|report|sample|logo|curriculum|attachments?|links?|submissions?|responses?|answers?|text|work|writing|essay|draft|paper|reflection|transcripts?|slides?|slide[^\S\n]?deck|deck|slideshow|presentation|poster|flyer|video|recording|images?|photo|screenshot|spreadsheet|plan|pitch|contents?|lesson|reading|rubric|log|notes|(?:source\s+|session\s+|reference\s+|referenced\s+|provided\s+)?materials?|what\s+(?:you|the\s+student)\s+(?:wrote|submitted))\b)/im,
+  /\b(?:i|we|(?:gemini|(?:the|this)\s+(?:ai(?:\s+assistant)?|model|evaluator|grader|reviewer|assistant|summary)))(?:['’](?:m|ve|re))?(?:,[^,.\n]{0,40},)?(?:\s+(?:am|was|were|are|have|had|been|currently|still|also|simply|unfortunately|therefore|actually|just))*\s+(insufficient\s+context|not\s+enough\s+context|(?:do\s+not|don['’]t)\s+have\s+(?:enough|sufficient)\s+context)\s+to\s+(?:(?:properly|accurately|fully|meaningfully)\s+)?(?:evaluate|assess|grade|score|review|answer|respond|generate|write|draft|summarize)/im,
+  /(insufficient\s+(?:context|information)|not\s+enough\s+(?:context|information))\s+(?:about\s+what\s+(?:you|the\s+student)\s+(?:actually\s+)?(?:submitted|wrote)|for\s+(?:me|us)\s+to\s+(?:evaluate|assess|grade|score|judge|summarize|review|write|answer|generate)\b|(?:for\s+(?:me|us|an?\s+\w+)\s+)?to\s+(?:(?:properly|accurately|fully|fairly)\s+)?(?:evaluate|assess|grade|score|judge|summarize|review)\s+(?:the\s+(?:student|work|submission|response|document|session)\b|it\b|this(?=\s+(?:session|submission|response|work|document|fairly|properly|accurately|fully)\b|[.,;:])))/im,
+  /(?:\b(?:i|we|(?:gemini|(?:the|this)\s+(?:ai(?:\s+assistant)?|model|evaluator|grader|reviewer|assistant|summary)))(?:['’](?:m|ve|re))?(?:,[^,.\n]{0,40},)?(?:\s+(?:am|was|were|are|have|had|been|currently|still|also|simply|unfortunately|therefore|actually|just))*\s+|(?:^|[.!?:;"“({\[*]|--|—|\\n)[^\S\n]*(?:(?:sorry|unfortunately|note)[,:][^\S\n]*)?)(insufficient\s+information|not\s+enough\s+information|(?:do\s+not|don['’]t)\s+have\s+(?:enough|sufficient)\s+information)\s+to\s+(?:generate|draft|summarize|respond)\b/im,
+  /(?<!\b(?:when|if|where|unless|whether)\s+)(?:the|your|this|that|any|its|(?:today|yesterday)['’]s)(?:\s+student(?:['’]s)?)?(?:\s+(?:actual|original|full|source|session|work|rest\s+of\s+the|submitted|attached|referenced|requested|written|marketing|uploaded))?\s+(?:document|doc|file|submission|text|transcript|materials?|attachment|writing|work|response|draft|essay|analysis|log|lesson|slides?|pdf|recording|(?<=student['’]s\s+)answer|(?<=work\s+)sample)(?:\s+(?:text|content|itself))?\s+(was\s+not\s+(?:given|provided))/im,
+  /\b(?:i|we|(?:gemini|(?:the|this)\s+(?:ai(?:\s+assistant)?|model|evaluator|grader|reviewer|assistant|summary)))\s+(was\s+not\s+(?:given|provided))(?:\s+with)?\s+(?:the|your|this|that|any|its|(?:today|yesterday)['’]s)(?:\s+student(?:['’]s)?)?(?:\s+(?:actual|original|full|source|session|work|rest\s+of\s+the|submitted|attached|referenced|requested|written|marketing|uploaded))?(?:\s+(?!for\b|on\b|in\b|at\b|to\b|about\b|because\b)[\w'’-]+){0,2}?\s+(?:documents?|docs?|(?:google\s+)?drive|folder|files?|(?:pdf|pptx|docx)s?|report|sample|logo|curriculum|attachments?|links?|submissions?|responses?|answers?|text|work|writing|essay|draft|paper|reflection|transcripts?|slides?|slide[^\S\n]?deck|deck|slideshow|presentation|poster|flyer|video|recording|images?|photo|screenshot|spreadsheet|plan|pitch|contents?|lesson|reading|rubric|log|notes|(?:source\s+|session\s+|reference\s+|referenced\s+|provided\s+)?materials?|what\s+(?:you|the\s+student)\s+(?:wrote|submitted))\b/im,
+  /(?:\b(?:i|we|(?:gemini|(?:the|this)\s+(?:ai(?:\s+assistant)?|model|evaluator|grader|reviewer|assistant|summary)))(?:['’](?:m|ve|re))?(?:,[^,.\n]{0,40},)?(?:\s+(?:am|was|were|are|have|had|been|currently|still|also|simply|unfortunately|therefore|actually|just))*\s+|(?:^|[.!?:;"“({\[*]|--|—|\\n)[^\S\n]*(?:(?:sorry|unfortunately|note)[,:][^\S\n]*)?)(unable\s+to\s+generate)(?:\s+[\w'’-]+){0,4}?\s+(?:responses?|evaluation|feedback|summary|assessment|output|draft|answer|question|email|letter|warm-?up|analysis|review|this|it)\b/im,
+  /(?:\b(?:i|we|evaluation|feedback|assessment|summary|analysis|review|score|rating)\b[^.!?\n]{0,80}|(?:^|[.!?:;"“({\[*]|--|—|\\n)[^\S\n]*(?:(?:sorry|unfortunately|note)[,:][^\S\n]*)?)(without\s+reading)\s+(?:the|your|this|that|any|its|(?:today|yesterday)['’]s)(?:\s+student(?:['’]s)?)?(?:\s+(?:actual|original|full|source|session|work|rest\s+of\s+the|submitted|attached|referenced|requested|written|marketing|uploaded))?\s+(?:documents?|docs?|files?|submission|response|transcript|work|draft|essay|pitch|plan)\b/im,
+  /(workspace\s+sources)(?:\s+(?:is|are|was|were)\s+(?:turned\s+|switched\s+)?(?:off|disabled|unavailable|not)\b|(?<=\b(?:the|your)(?:\s+\w+)?\s+workspace\s+sources))/im,
+  /((?:can['’]t\s+access|cannot\s+access|could\s+not\s+open|couldn['’]t\s+open|do\s+not\s+have|don['’]t\s+have|insufficient\s+(?:context|information)|no\s+access\s+to|not\s+enough\s+(?:context|information)|unable\s+to\s+(?:access|generate|open|view)|was\s+not\s+(?:given|provided)|without\s+reading))[^\n]{0,200}?\b(?:what\s+(?:i|we)\s+(?:received|got|was\s+given|were\s+given)|(?:came|come)\s+through|(?:did\s+not|didn['’]t|failed\s+to|would\s+not|wouldn['’]t)\s+(?:load|come\s+through|render|attach)|missing\s+from\s+(?:the|this|your)\s+(?:prompt|request|message|input)|passed\s+in\b|on\s+my\s+end|in\s+front\s+of\s+me|broken\s+(?:icon|link|file)|(?:log-?in|sign-?in|permissions?)\s+(?:page|screen|prompt|error)|(?:file|document|attachment|submission|response|field|text|prompt|upload|pdf|transcript|log|link)\s+(?:was|is|appears|appeared|looks|came\s+back)(?:\s+to\s+be)?\s+(?:empty|blank|truncated|unreadable|cut\s+off)|(?:an?\s+)?(?:empty|blank|unreadable)\s+(?:file|document|attachment|page|submission)|appears?\s+to\s+be\s+(?:empty|blank|truncated|cut\s+off)|(?:is|was|as)\s+an?\s+(?:estimate|default|placeholder)|provisional|(?:general|generic)\s+(?:advice|feedback|terms|comments|guidance)|(?:only|just)\s+(?:speak|comment)\s+(?:broadly|generally|in\s+general))/im,
+  /\b(?:what\s+(?:i|we)\s+(?:received|got|was\s+given|were\s+given)|(?:came|come)\s+through|(?:did\s+not|didn['’]t|failed\s+to|would\s+not|wouldn['’]t)\s+(?:load|come\s+through|render|attach)|missing\s+from\s+(?:the|this|your)\s+(?:prompt|request|message|input)|passed\s+in\b|on\s+my\s+end|in\s+front\s+of\s+me|broken\s+(?:icon|link|file)|(?:log-?in|sign-?in|permissions?)\s+(?:page|screen|prompt|error)|(?:file|document|attachment|submission|response|field|text|prompt|upload|pdf|transcript|log|link)\s+(?:was|is|appears|appeared|looks|came\s+back)(?:\s+to\s+be)?\s+(?:empty|blank|truncated|unreadable|cut\s+off)|(?:an?\s+)?(?:empty|blank|unreadable)\s+(?:file|document|attachment|page|submission)|appears?\s+to\s+be\s+(?:empty|blank|truncated|cut\s+off)|(?:is|was|as)\s+an?\s+(?:estimate|default|placeholder)|provisional|(?:general|generic)\s+(?:advice|feedback|terms|comments|guidance)|(?:only|just)\s+(?:speak|comment)\s+(?:broadly|generally|in\s+general))[^\n]{0,200}?\b((?:can['’]t\s+access|cannot\s+access|could\s+not\s+open|couldn['’]t\s+open|do\s+not\s+have|don['’]t\s+have|insufficient\s+(?:context|information)|no\s+access\s+to|not\s+enough\s+(?:context|information)|unable\s+to\s+(?:access|generate|open|view)|was\s+not\s+(?:given|provided)|without\s+reading))/im,
 ];
+
+// The phrases with which `text` says its own writer couldn't read its input;
+// [] for text that only uses the same words (41 and 72 ask too).
+function fiNonAccessHits_(text) {
+  return FI_NON_ACCESS_PATTERNS.map(function (re) { return (re.exec(text) || [])[1]; }).filter(Boolean);
+}
 
 // Longest-unique-word-first, same proxy kos-personal's _srDistinguishingWords_
 // uses for "distinguishing": rare/specific terms (a persona name, a unit
@@ -977,7 +976,7 @@ const FI_NON_ACCESS_PHRASES = [
 // one from kos-personal.
 //
 // GENERATED from shared/flow-harness/plausibility-phrases.json — see
-// FI_NON_ACCESS_PHRASES above.
+// FI_NON_ACCESS_PATTERNS above.
 const FI_PLAUSIBILITY_STOPWORDS = {
   actually: 1, additional: 1, although: 1, another: 1, basically: 1, because: 1,
   between: 1, content: 1, context: 1, covered: 1, covering: 1, definition: 1,
@@ -1009,7 +1008,7 @@ function _fiCheckPlausibility_(geminiFullOutput, fiRow) {
   const text = String(geminiFullOutput || '');
   const lower = text.toLowerCase();
 
-  const nonAccessHit = FI_NON_ACCESS_PHRASES.find(function (p) { return lower.indexOf(p) !== -1; });
+  const nonAccessHit = fiNonAccessHits_(text)[0];
   if (nonAccessHit) {
     return {
       ok: false,

@@ -408,7 +408,7 @@ function _rgInputSourceText_(ss, tab, releaseId) {
  */
 function _rgCheckGrounded_(sourceText, outputText) {
   const lower = String(outputText).toLowerCase();
-  const phrase = SR_NON_ACCESS_PHRASES.find(function (p) { return lower.indexOf(p) !== -1; });
+  const phrase = srNonAccessHit_(outputText);
   if (phrase) return { grounded: false, reason: 'the output says it could not read its source ("' + phrase + '").' };
   if (sourceText === null) return { grounded: true }; // input row gone: nothing to compare with
   if (sourceText.length < SR_GROUNDEDNESS_MIN_CHARS) return { grounded: true };

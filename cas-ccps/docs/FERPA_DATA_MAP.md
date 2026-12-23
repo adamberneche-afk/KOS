@@ -490,8 +490,8 @@ schedule above), reported by `checkRetentionSchedule()`.
 against a model returning well-formed output without ever reading the
 student's document — see `HISTORY.md`'s entry) respects this same
 boundary: it checks `GeminiFullOutput` against the row's own rubric
-fields (persona, unit name, tier, milestone text) and against a fixed
-list of self-reported non-access phrases, never against the student's
+fields (persona, unit name, tier, milestone text) and for the model saying
+it couldn't read its input, never against the student's
 Doc. It does not, and structurally cannot, open that Doc — doing so, even
 transiently for a comparison that persists nothing, would be the exact
 regression this tab's own design (`{{STUDENT_TEXT}}` left unsubstituted,

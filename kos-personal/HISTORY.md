@@ -745,3 +745,10 @@ With no roster to screen against, a line with a capitalized word the code
 never uses (`39b_RunRecordWordsData.gs`, generated) is taken to name a person
 and left out, counted; so is one with an email, a file ID or an ID number.
 (The operator, 12-21: "Regex + capitalized-name guard".)
+
+## Summaries that mention an access problem, 2026-12-23
+
+The groundedness gate (12, and 24 through it) failed a summary for saying a
+script "had no access to" a folder, or that something "was not provided". It
+now fails only the model saying it couldn't read its own input. The patterns
+are shared with cas-ccps; its HISTORY.md has the measurements.

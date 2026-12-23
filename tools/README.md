@@ -96,7 +96,7 @@ hand-copied across two or more of `kos-personal`/`cas-ccps`/`leader-hub`
 (no `import`, ever — each is its own execution scope), with nothing
 watching the copies for drift. First real instance:
 `shared/flow-harness/plausibility-phrases.json` is the one canonical
-source for the AI-groundedness/plausibility gate's phrase lists and
+source for the AI-groundedness/plausibility gate's patterns, word lists and
 thresholds, materialized into all three systems by
 `sync-plausibility-phrases.js` and checked for drift by `gas-lint`'s Check
 L. See [`tools/flow-harness-sync/README.md`](./flow-harness-sync/README.md)
