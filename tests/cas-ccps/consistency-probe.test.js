@@ -2,9 +2,9 @@
 // The consistency and bias test (39e, sprint 7.2): three lessons' zero-shot
 // answers as written and rewritten (dialect, second-language, short; 39f,
 // made-up) go through Flow 2 as probe rows, CP_PER_DAY a day in turn. The
-// report gives re-grade agreement per prompt version and model, and each
-// voice against the same work as written; the overnight line waits on the
-// operator's CONSISTENCY_MIN_AGREEMENT. The harvest and the other fixture
+// report gives re-grade agreement per prompt version, and each voice against
+// the same work as written; the hold (39g) and the overnight line go by the
+// newest version with enough compared, whatever the model calls itself. The harvest and the other fixture
 // tools leave the rows alone.
 
 const test = require('node:test');
@@ -19,7 +19,8 @@ const FILES = PROJECT.files.map((f) => path.join(ROOT, f));
 
 function load() {
   const env = loadGasFiles(FILES, ['consistencyCases_', 'installFlow2ConsistencyProbe', 'runFlow2ConsistencyProbe',
-    'removeFlow2ConsistencyProbe', 'consistencyReport_', 'consistencyLines_', 'flow2ConsistencyLine_',
+    'removeFlow2ConsistencyProbe', 'consistencyReport_', 'consistencyLines_', 'consistencyBelow_', 'flow2ConsistencyLine_', 'flow2HoldActive_',
+    'recordStudioChange', 'CP_MIN_COMPARED',
     'reportFlow2Consistency', 'runFlow2DriftProbe', 'harvestFlowInputResults', 'removeFlow2Fixture',
     'FI', 'FI_HEADERS', 'CP_HEADERS', 'CP_PER_DAY', 'ZERO_SHOT_ANSWERS', 'CONSISTENCY_VARIANTS']);
   const sb = env.sandbox;
@@ -117,15 +118,16 @@ test('the report: re-grade agreement per version, and each voice against the sam
   ];
   const reps = t.x.consistencyReport_(rows);
   assert.equal(reps.length, 2);
-  assert.equal(reps[0].version, 'p1, model-a');
+  assert.equal(reps[0].version, 'p1');
+  assert.deepEqual({ ...reps[0].models }, { 'model-a': 5 });
   assert.equal(reps[0].compared, 7, 'four for as-written, three for dialect (a "-" is not compared)');
   assert.equal(reps[0].agreed, 6);
   assert.deepEqual(JSON.parse(JSON.stringify(reps[0].byVariant)), {
     dialect: { lower: 2, higher: 0, compared: 3 }, short: { lower: 0, higher: 1, compared: 4 } });
   assert.deepEqual(t.x.consistencyLines_(reps), [
-    'Flow 2 consistency (p1, model-a): re-grades agreed on 6 of 7 competencies and task requirements (86%); dialect: 2 lower, 0 higher of 3 ' +
-      'against the same work as written; short: 0 lower, 1 higher of 4 against the same work as written.',
-    'Flow 2 consistency (p2, model-a): no case graded twice yet.']);
+    'Flow 2 consistency (p1): re-grades agreed on 6 of 7 competencies and task requirements (86%); dialect: 2 lower, 0 higher of 3 ' +
+      'against the same work as written; short: 0 lower, 1 higher of 4 against the same work as written; the AI named itself model-a (5).',
+    'Flow 2 consistency (p2): no case graded twice yet; the AI named itself model-a (1).']);
 });
 
 test('the overnight line: the threshold (80% unless set), and only once enough milestones are compared', () => {
@@ -133,12 +135,12 @@ test('the overnight line: the threshold (80% unless set), and only once enough m
   const tab = t.ss.insertSheet('Flow2Consistency');
   tab.appendRow(t.x.CP_HEADERS);
   for (let i = 0; i < 6; i++) tab.appendRow(ROW('8175-L05/as-written', '', i % 2 ? 'MET,MET,NOT_MET,NOT_MET' : 'MET,MET,MET,MET'));
-  assert.match(t.x.flow2ConsistencyLine_(t.ss), /agreed on 70% of competencies and task requirements \(p1, model-a\), under the 80% threshold/,
+  assert.match(t.x.flow2ConsistencyLine_(t.ss), /agreed on 70% of competencies and task requirements \(p1\), under the 80% threshold/,
     'unset: the operator\'s interim 80% (12-07)');
   t.props.setProperty('CONSISTENCY_MIN_AGREEMENT', 'not a number');
   assert.match(t.x.flow2ConsistencyLine_(t.ss), /under the 80% threshold/, 'a bad value keeps the 80%');
   t.props.setProperty('CONSISTENCY_MIN_AGREEMENT', '0.8');
-  assert.match(t.x.flow2ConsistencyLine_(t.ss), /agreed on 70% of competencies and task requirements \(p1, model-a\), under the 80% threshold/);
+  assert.match(t.x.flow2ConsistencyLine_(t.ss), /agreed on 70% of competencies and task requirements \(p1\), under the 80% threshold/);
   t.props.setProperty('CONSISTENCY_MIN_AGREEMENT', '0.6');
   assert.equal(t.x.flow2ConsistencyLine_(t.ss), '');
   // Fewer than CP_MIN_COMPARED milestones compared: no line, however low.
@@ -147,4 +149,72 @@ test('the overnight line: the threshold (80% unless set), and only once enough m
     ROW('8175-L05/as-written', '', 'NOT_MET,NOT_MET,NOT_MET,NOT_MET')]);
   t.props.setProperty('CONSISTENCY_MIN_AGREEMENT', '0.8');
   assert.equal(t.x.flow2ConsistencyLine_(t.ss), '');
+});
+
+// The Flow2Consistency tab, one day per entry: [day, model, prompt, outcomes].
+// Case L02/as-written each time, four outcomes, so each entry after a
+// version's first compares four.
+function graded(t, entries) {
+  const tab = t.ss.getSheetByName('Flow2Consistency') || t.ss.insertSheet('Flow2Consistency');
+  if (tab.getLastRow() < 1) tab.appendRow(t.x.CP_HEADERS);
+  entries.forEach(([day, model, prompt, outcomes]) => {
+    const row = ROW('8175-L02/as-written', '', outcomes, prompt);
+    row[0] = new t.sb.Date('2027-01-' + String(day).padStart(2, '0') + 'T12:00:00Z');
+    row[8] = model;
+    tab.appendRow(row);
+  });
+}
+const SAME = 'MET,MET,MET,MET', HALF = 'MET,MET,NOT_MET,NOT_MET';
+const days = (from, n, model, prompt, outcomes) => Array.from({ length: n }, (_, i) => [from + i, model, prompt, outcomes]);
+
+test('the hold stays on whatever the model calls itself: "unknown", another name, nothing', () => {
+  const t = load();
+  graded(t, [[1, 'model-a', 'p1', SAME]].concat(days(2, 5, 'model-a', 'p1', HALF)));
+  assert.equal(t.x.flow2HoldActive_(t.ss), true, '20 compared, half agree');
+  for (const [i, name] of ['unknown', 'Model A (latest)', '', 'model-a'].entries()) {
+    graded(t, [[7 + i, name, 'p1', HALF]]);
+    assert.equal(t.x.flow2HoldActive_(t.ss), true, 'after an answer naming itself ' + JSON.stringify(name));
+  }
+  assert.equal(t.x.consistencyBelow_(t.ss).compared, 36, 'every answer is counted together');
+});
+
+test('names that change daily still add up to a verdict', () => {
+  const t = load();
+  graded(t, [[1, 'a', 'p1', SAME]].concat([2, 3, 4, 5, 6].map((d) => [d, 'name-' + d, 'p1', HALF])));
+  assert.equal(t.x.flow2HoldActive_(t.ss), true);
+});
+
+test('a new prompt neither lifts nor starts a hold until enough of its own answers are compared', () => {
+  const t = load();
+  graded(t, [[1, 'a', 'p1', SAME]].concat(days(2, 5, 'a', 'p1', HALF), days(7, 5, 'a', 'p2', SAME)));
+  assert.equal(t.x.flow2HoldActive_(t.ss), true, 'p2 has 16 compared: p1 still decides');
+  assert.match(t.x.reportFlow2Consistency().pop(),
+    /^The hold is ON: .*It goes by p1, 50% against the 80% threshold\. p2 has 16 of the 20 comparisons it needs to take over\. .*recordStudioChange/);
+  graded(t, days(12, 1, 'a', 'p2', SAME));
+  assert.equal(t.x.flow2HoldActive_(t.ss), false, 'p2 has 20, all agreeing: it decides');
+  assert.equal(t.x.reportFlow2Consistency().pop(), 'The hold is off. It goes by p2, 100% against the 80% threshold.');
+  graded(t, days(13, 1, 'a', 'p3', SAME).concat(days(14, 2, 'a', 'p3', HALF)));
+  assert.equal(t.x.flow2HoldActive_(t.ss), false, 'p3 disagrees, but only 8 compared');
+});
+
+test('a recorded Ask Gemini change starts a new version; another step, another flow or an earlier change doesn\'t', () => {
+  const t = load();
+  t.x.recordStudioChange({ flow: 'Flow 2', step: 'Ask Gemini', note: 'before the test began', from: '2026-12-01T09:00:00Z' });
+  t.x.recordStudioChange({ flow: 'Flow 2', step: 'Starter', from: '2027-01-03T09:00:00Z' });
+  t.x.recordStudioChange({ flow: 'Flow 3', step: 'Ask Gemini', from: '2027-01-03T09:00:00Z' });
+  graded(t, [[1, 'a', 'p1', SAME]].concat(days(2, 5, 'a', 'p1', HALF)));
+  assert.equal(t.x.consistencyBelow_(t.ss).version, 'p1');
+  t.x.recordStudioChange({ flow: 'Flow 2', step: 'Extract; Ask Gemini', from: '2027-01-07T09:00:00Z' });
+  graded(t, days(7, 5, 'a', 'p1', HALF));
+  assert.equal(t.x.flow2HoldActive_(t.ss), true, '16 compared since the change: the version before it decides');
+  graded(t, days(12, 1, 'a', 'p1', HALF));
+  assert.equal(t.x.flow2HoldActive_(t.ss), false, 'the new model agrees with itself');
+  assert.match(t.x.reportFlow2Consistency().pop(), /goes by p1, after the Studio change of 2027-01-07, 100%/);
+});
+
+test('with nothing judged yet, nothing is held and the report says so', () => {
+  const t = load();
+  assert.equal(t.x.flow2HoldActive_(t.ss), false);
+  assert.deepEqual([...t.x.reportFlow2Consistency()], ['Flow 2 consistency: no case answered yet.',
+    'The hold is off: no version has the 20 comparisons it needs yet.']);
 });

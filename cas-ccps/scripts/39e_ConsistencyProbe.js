@@ -15,7 +15,10 @@
 // left alone by the harvest like 39b's drift probe); the next run reads the
 // answers into the Flow2Consistency tab and seeds the next cases.
 //
-// What it reports, per prompt version and model (a new version starts over):
+// What it reports, per prompt version (a new version starts over, and so does
+// an Ask Gemini change recorded in StudioConfig, 39b). The model's own name for
+// itself is listed but never groups: it is a guess (37), and the prompt lets it
+// answer "unknown".
 //   agreement  a case graded again: the share of milestones whose outcome
 //              matches its first grade under that version
 //   by voice   each variant against the same work as written: milestones
@@ -23,9 +26,10 @@
 // The threshold (the operator, 12-07): 80% until two weeks of results are in
 // (CP_DEFAULT_MIN_AGREEMENT), then set again from them;
 // CONSISTENCY_MIN_AGREEMENT (a Script Property, e.g. 0.75) replaces it.
-// Under it, once at least CP_MIN_COMPARED milestones have been compared,
-// the overnight check says so, and new AI feedback is to wait for the
-// teacher's review rather than post (the decision; the hold is built next).
+// The hold (39g) and the overnight check go by the newest version with at
+// least CP_MIN_COMPARED milestones compared, so a version still being tested
+// neither starts nor lifts a hold: under the threshold, new AI feedback waits
+// for the teacher's review rather than post.
 //
 // DATA BOUNDARY: made-up text only; the tab holds case keys, outcomes,
 // stamps, versions and model names.
@@ -39,7 +43,7 @@ const CP_CURSOR_KEY = "CP_NEXT_CASE";
 const CP_TAB = "Flow2Consistency";
 const CP_HEADERS = ["SeededAt", "CheckedAt", "Case", "Lesson", "Variant", "Status", "Stamp", "Outcomes",
   "ModelReported", "PromptVersion", "CodeVersion"];
-const CP = { CASE: 2, LESSON: 3, VARIANT: 4, STATUS: 5, OUTCOMES: 7, MODEL: 8, PROMPT: 9, CODE: 10 };
+const CP = { SEEDED: 0, CASE: 2, LESSON: 3, VARIANT: 4, STATUS: 5, OUTCOMES: 7, MODEL: 8, PROMPT: 9, CODE: 10 };
 const CP_AS_WRITTEN = "as-written";
 const CP_MIN_COMPARED = 20;
 const CP_DEFAULT_MIN_AGREEMENT = 0.8;
@@ -150,21 +154,30 @@ function _cpRows_(ss) {
   return sheet.getRange(2, 1, sheet.getLastRow() - 1, CP_HEADERS.length).getValues();
 }
 
-// Per prompt version and model: { version, agreed, compared, byVariant: { v: { lower, higher, compared } } },
-// newest version last. Only ANSWERED rows count.
-function consistencyReport_(rows) {
+// Per version: { version, models: { name: answers }, agreed, compared, byVariant: { v: { lower, higher, compared } } },
+// the one answered last at the end. Only ANSWERED rows count. changes: Flow 2's
+// recorded Ask Gemini changes (_cpStudioChanges_); one after the first case
+// starts a version of its own.
+function consistencyReport_(rows, changes) {
+  const answered = rows.filter(function (r) { return String(r[CP.STATUS]) === "ANSWERED"; });
+  const firstMs = answered.length ? sheetTimestampMs_(answered[0][CP.SEEDED]) : NaN;
+  const since = (changes || []).filter(function (c) { return c.fromMs > firstMs; });
   const groups = {};
-  const order = [];
-  rows.forEach(function (r) {
-    if (String(r[CP.STATUS]) !== "ANSWERED") return;
-    const v = (String(r[CP.PROMPT]) || "prompt ?") + ", " + (String(r[CP.MODEL]) || "model not reported");
-    if (!groups[v]) { groups[v] = []; order.push(v); }
-    groups[v].push(r);
+  const lastAt = {};
+  answered.forEach(function (r, i) {
+    const atMs = sheetTimestampMs_(r[CP.SEEDED]);
+    const change = since.filter(function (c) { return c.fromMs <= atMs; }).pop();
+    const v = (String(r[CP.PROMPT]) || "prompt ?") +
+      (change ? ", after the Studio change of " + localYmd_(new Date(change.fromMs)) : "");
+    (groups[v] = groups[v] || []).push(r);
+    lastAt[v] = i;
   });
-  return order.map(function (v) {
-    const rep = { version: v, agreed: 0, compared: 0, byVariant: {} };
+  return Object.keys(groups).sort(function (a, b) { return lastAt[a] - lastAt[b]; }).map(function (v) {
+    const rep = { version: v, models: {}, agreed: 0, compared: 0, byVariant: {} };
     const first = {}, latest = {};
     groups[v].forEach(function (r) {
+      const model = String(r[CP.MODEL]).trim() || "not reported";
+      rep.models[model] = (rep.models[model] || 0) + 1;
       const key = String(r[CP.CASE]);
       const o = String(r[CP.OUTCOMES]).split(",");
       if (first[key]) {
@@ -195,6 +208,21 @@ function consistencyReport_(rows) {
   });
 }
 
+// Flow 2's Ask Gemini changes the operator recorded (39b), oldest first.
+function _cpStudioChanges_(ss) {
+  return studioConfigRows_(ss).filter(function (r) { return /^flow\s*2$/i.test(r.flow) && /ask gemini/i.test(r.step); });
+}
+
+function _cpReports_(ss) {
+  return consistencyReport_(_cpRows_(ss), _cpStudioChanges_(ss));
+}
+
+// The report the hold goes by: the newest version with enough compared, or
+// null when none has.
+function consistencyJudged_(reports) {
+  return reports.filter(function (r) { return r.compared >= CP_MIN_COMPARED; }).pop() || null;
+}
+
 function consistencyLines_(reports) {
   if (!reports.length) return ["Flow 2 consistency: no case answered yet."];
   return reports.map(function (r) {
@@ -205,6 +233,7 @@ function consistencyLines_(reports) {
       const b = r.byVariant[v];
       parts.push(v + ": " + b.lower + " lower, " + b.higher + " higher of " + b.compared + " against the same work as written");
     });
+    parts.push("the AI named itself " + Object.keys(r.models).map(function (m) { return m + " (" + r.models[m] + ")"; }).join(", "));
     return parts.join("; ") + ".";
   });
 }
@@ -216,13 +245,23 @@ function consistencyThreshold_() {
   return v >= 0 && v <= 1 ? v : CP_DEFAULT_MIN_AGREEMENT;
 }
 
-// The newest version's report when its agreement, over enough milestones,
-// is under the threshold; null otherwise (too few compared counts as fine).
+// The judged version's report when its agreement is under the threshold; null
+// otherwise (no version with enough compared counts as fine).
 function consistencyBelow_(ss) {
-  const reports = consistencyReport_(_cpRows_(ss));
-  const r = reports[reports.length - 1];
-  if (!r || r.compared < CP_MIN_COMPARED || r.agreed / r.compared >= consistencyThreshold_()) return null;
-  return r;
+  const r = consistencyJudged_(_cpReports_(ss));
+  return r && r.agreed / r.compared < consistencyThreshold_() ? r : null;
+}
+
+// Whether the hold is on, and why, in one line for the report.
+function consistencyHoldLine_(reports) {
+  const r = consistencyJudged_(reports);
+  if (!r) return "The hold is off: no version has the " + CP_MIN_COMPARED + " comparisons it needs yet.";
+  const on = r.agreed / r.compared < consistencyThreshold_();
+  const newest = reports[reports.length - 1];
+  return "The hold is " + (on ? "ON: new feedback waits for your review" : "off") + ". It goes by " + r.version + ", " +
+    Math.round(100 * r.agreed / r.compared) + "% against the " + Math.round(100 * consistencyThreshold_()) + "% threshold." +
+    (newest === r ? "" : " " + newest.version + " has " + newest.compared + " of the " + CP_MIN_COMPARED + " comparisons it needs to take over.") +
+    (on ? " If the model behind Flow 2 changed, recordStudioChange({ flow: \"Flow 2\", step: \"Ask Gemini\", note: \"…\" }) starts a new comparison." : "");
 }
 
 // One line for the overnight check: "" unless agreement is under the threshold.
@@ -234,11 +273,12 @@ function flow2ConsistencyLine_(ss) {
     "reportFlow2Consistency() has the detail";
 }
 
-// Editor: the report, every version.
+// Editor: the report, every version, and whether the hold is on.
 function reportFlow2Consistency() { return runRecorded_("reportFlow2Consistency", reportFlow2ConsistencyRecorded_, this, arguments); }
 function reportFlow2ConsistencyRecorded_() {
   requireScriptOwner_();
-  const lines = consistencyLines_(consistencyReport_(_cpRows_(SpreadsheetApp.openById(getConfig_().ledgerSsId))));
+  const reports = _cpReports_(SpreadsheetApp.openById(getConfig_().ledgerSsId));
+  const lines = consistencyLines_(reports).concat(consistencyHoldLine_(reports));
   lines.forEach(function (l) { Logger.log("[Consistency] " + l); });
   return lines;
 }

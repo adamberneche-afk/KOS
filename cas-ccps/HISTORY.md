@@ -4977,3 +4977,25 @@ backup tab (38). `typed-text-stays-text.test.js` follows an answer from the
 save to the next day on sheets that store as Google's do, and fails on a new
 bare row write in those files. `checkTextCells()` (92) counts any cell that
 already holds a formula, by tab and row.
+### 2026-12-23 — The hold no longer turns on the name the AI gives itself
+
+7.2's hold (39g) asks 39e whether Flow 2 agrees with itself. 39e kept a
+separate count for each prompt version and model name, and judged only the
+newest count. The model name is what the AI writes about itself, and the
+prompt allows "unknown", so one odd name started an empty count and the hold
+went off. In the 12-23 audit's simulation, 32 comparisons at 50% held
+feedback, one answer naming itself "unknown" lifted the hold, and six normal
+answers didn't bring it back. Now:
+- **A version is the prompt**, plus any Ask Gemini change the operator
+  records with `recordStudioChange()` (39b). Names are listed in the report
+  and decide nothing.
+- **The hold goes by the newest version with 20 comparisons.** A new prompt
+  used to lift a hold the day it arrived. Now the version before it decides
+  until the new one has its 20, about a week at three cases a day.
+- `reportFlow2Consistency()` ends with whether the hold is on, the version it
+  goes by, and how far a newer one has to go. GuardrailCounts (93c) shows the
+  same version's numbers.
+
+An unrecorded model change now counts against the old model's first grades:
+if the new one grades differently, agreement falls and the hold starts, the
+safe direction. Recording the change starts a clean comparison.

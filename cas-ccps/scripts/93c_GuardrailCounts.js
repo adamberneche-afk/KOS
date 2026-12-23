@@ -22,8 +22,9 @@
 //                   released, when the row is written.
 //   Superseded      held results never delivered because the student
 //                   submitted again (39h), all to date.
-//   AgreedPct,      the newest Flow 2 version's re-grade agreement (39e), in
-//   Compared        percent, over the milestones compared; blank until any.
+//   AgreedPct,      the re-grade agreement (39e) of the Flow 2 version the
+//   Compared        hold goes by, in percent, over the milestones compared;
+//                   the newest version's until one has enough, blank until any.
 //   HoldOn          yes when that agreement, over enough milestones, is under
 //                   the threshold, so new feedback is held.
 //   FlowsPaused     the flows paused (00k) when the row is written: "2 3".
@@ -72,8 +73,8 @@ function guardrailCountsFor_(ss, day, now, tz) {
   };
   const p = day.split("-").map(Number);
   const agreement = read(function () {
-    const reports = consistencyReport_(_cpRows_(ss));
-    return reports[reports.length - 1] || null;
+    const reports = _cpReports_(ss);
+    return consistencyJudged_(reports) || reports[reports.length - 1] || null;
   });
   const fiStatuses = read(function () { return _gcColumn_(ss.getSheetByName(TABS.flowInput), FI.READY_STATUS); });
   return [
