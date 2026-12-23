@@ -699,12 +699,12 @@ function _fiBuildPromptText_(matrixRow, processReflection, earlierParts, runKey)
 //   - RunCheck: the answer's [RUN_INFO: {...}] line against what the row
 //     sent: OK, NO_RUN_INFO, RUN_INFO_NOT_JSON, RUN_KEY_MISMATCH (an answer
 //     in the wrong row: the duplicate write, another lesson's answer),
-//     PROMPT_MISMATCH (Studio sent another prompt), or OLDER_PROMPT (built
-//     before the run line). Recorded with every result; since 2026-11-19
-//     (the operator, D19) a RUN_KEY_MISMATCH is also held back: the answer
-//     names another row's run, so it isn't this submission's. It is set
-//     aside like a malformed result (re-armed once, then
-//     ERROR_MALFORMED_OUTPUT). The others are recorded and delivered.
+//     NOT_RECEIVED (the AI answered "NO" to whether it was given the
+//     student's work), PROMPT_MISMATCH (Studio sent another prompt), or
+//     OLDER_PROMPT (built before the run line). A RUN_KEY_MISMATCH and a
+//     NOT_RECEIVED are set aside like a malformed result (re-armed once, then
+//     ERROR_MALFORMED_OUTPUT). The others are recorded and delivered; an
+//     answer that leaves "received" out still gets _fiCheckPlausibility_.
 //   - ModelConfigured: the model StudioConfig (39b, the operator's record)
 //     says Flow 2's Ask Gemini step ran at harvest time.
 //   - ModelReported: the model the answer says wrote it. A model knows its
@@ -752,6 +752,7 @@ function _fiIsProbeRow_(row) {
 }
 
 const FI_RUN_KEY_MISMATCH = "RUN_KEY_MISMATCH";
+const FI_NOT_RECEIVED = "NOT_RECEIVED";
 const FI_RUN_INFO_RE = /\[RUN_INFO:\s*(\{[^\n]*?\})\]/;
 const FI_SENT_RUN_RE = /"run":"([^"]*)","prompt":"([^"]*)"/;
 
@@ -767,10 +768,9 @@ function _fiCodeVersion_() {
   return String(DEPLOY_VERSION_SHA).slice(0, 7); // 43, same project
 }
 
-// { codeVersion, promptVersion, promptHash, runCheck, model } for one row
-// and its answer. Never throws.
+// The provenance of one row's answer, `out` below filled in. Never throws.
 function _fiProvenance_(fiRow, output) {
-  const out = { codeVersion: "", promptVersion: "", promptHash: "", runCheck: "", model: "" };
+  const out = { codeVersion: "", promptVersion: "", promptHash: "", runCheck: "", model: "", received: "" };
   try {
     out.codeVersion = _fiCodeVersion_();
     const prompt = String(fiRow[FI.PROMPT_TEXT] || "");
@@ -785,7 +785,9 @@ function _fiProvenance_(fiRow, output) {
     try { info = JSON.parse(FI_RUN_INFO_RE.exec(all[all.length - 1])[1]); } catch (e) { info = null; }
     if (!info || typeof info !== "object") { out.runCheck = "RUN_INFO_NOT_JSON"; return out; }
     out.model = String(info.model === undefined ? "" : info.model).replace(/\s+/g, " ").trim().slice(0, 80);
+    out.received = /^\s*(no|false)\b/i.test(info.received) ? "NO" : /^\s*(yes|true)\b/i.test(info.received) ? "YES" : "";
     if (String(info.run) !== sent[1]) out.runCheck = FI_RUN_KEY_MISMATCH;
+    else if (out.received === "NO") out.runCheck = FI_NOT_RECEIVED;
     else if (String(info.prompt) !== sent[2]) out.runCheck = "PROMPT_MISMATCH";
     else out.runCheck = "OK";
   } catch (e) {
@@ -1114,28 +1116,25 @@ function harvestFlowInputResults() {
       // key for the Ledger, the evidence and the logs.
       const feedbackDocId = _fiDocIdFromUrl_(fiData[i][FI.STUDENT_DOC_URL]) || studentFileId;
       if (geminiFullOutput.trim() && !FLOW2_ALERT_SYNTHETIC_RE.test(configId)) answered = true;
-      // What made this answer (2026-11-16): recorded with every log row below,
-      // with the model StudioConfig (39b) says Ask Gemini ran.
+      // What made this answer, recorded with every log row below.
       const prov = _fiProvenance_(fiData[i], geminiFullOutput);
       if (studioRows === null) {
         try { studioRows = studioConfigRows_(ledgerSs); } catch (e) { studioRows = []; }
       }
       prov.modelConfigured = studioModelAt_(studioRows, now.getTime());
+      const notReceived = prov.runCheck === FI_NOT_RECEIVED;
       if (prov.runCheck && prov.runCheck !== "OK" && prov.runCheck !== "OLDER_PROMPT") {
         Logger.log("[FlowInputBuilder] Row " + rowNum + ": run check " + prov.runCheck +
-          (prov.runCheck === FI_RUN_KEY_MISMATCH ? " (another row's answer: held back)." : " (recorded; not held back)."));
+          (prov.runCheck === FI_RUN_KEY_MISMATCH ? " (another row's answer: held back)." :
+            notReceived ? " (the AI says it wasn't given the student's work: held back)." : " (recorded; not held back)."));
       }
 
-      // One submission, one delivery (2026-11-17, proposed after the 11-15
-      // re-grade, the operator's yes): a row whose submission already had a
-      // result applied is never delivered again, whatever answered it
-      // again: a re-armed row's second answer (the first run was only
-      // slow), or a Studio test run that set rows already HARVESTED back to
-      // EVALUATED (the 11-15 re-grade did, and every student got a second
-      // comment). The answer is left out untouched and the row goes back
-      // to HARVESTED; nothing reaches the student, the Ledger or the
-      // evidence. Applied = an EvaluationLog PASSED or NEEDS_REVISION row
-      // for the same file and ConfigID at or after the row was built.
+      // One submission, one delivery: a row whose submission already had a
+      // result applied is never delivered again, whether a re-armed row's
+      // second answer or a Studio test run that set HARVESTED rows back to
+      // EVALUATED. The row goes back to HARVESTED, and nothing reaches the
+      // student, the Ledger or the evidence. Applied = an EvaluationLog PASSED
+      // or NEEDS_REVISION row for the same file and ConfigID, no older than it.
       if (evalLog === null) evalLog = _fiEvaluationLogRows_(ledgerSs, cfg);
       if (_fiAlreadyHarvested_(evalLog, fiData[i])) {
         const restarted = String(fiData[i][FI.ARMED_AT] || "").trim() !== "";
@@ -1157,7 +1156,8 @@ function harvestFlowInputResults() {
         continue;
       }
 
-      const plausibility = _fiCheckPlausibility_(geminiFullOutput, fiData[i]);
+      // A plain "NO" is set aside below instead, where it gets its one retry.
+      const plausibility = notReceived ? { ok: true } : _fiCheckPlausibility_(geminiFullOutput, fiData[i]);
       if (!plausibility.ok) {
         Logger.log("[FlowInputBuilder] Row " + rowNum + " ERROR_SUSPECT_FABRICATION: " +
                    plausibility.reason);
@@ -1169,14 +1169,15 @@ function harvestFlowInputResults() {
       }
 
       // Never delivered: a copy of a later submission's answer, an answer
-      // whose run line names another row's run (2026-11-19, D19), or a
-      // result whose machine lines don't hold together (2026-11-15). Each is
-      // run again once (the re-arm), then ERROR_MALFORMED_OUTPUT.
+      // whose run line names another row's run or says the work never came, or
+      // a result whose machine lines don't hold together. Each is run again
+      // once (the re-arm), then ERROR_MALFORMED_OUTPUT.
       const shape = dupes.copies[rowNum]
         ? { ok: false, reason: "a later submission's answer, copied into this row" }
         : prov.runCheck === FI_RUN_KEY_MISMATCH
           ? { ok: false, reason: "another row's answer (its run key isn't this row's)" }
-          : _fiCheckResultShape_(geminiFullOutput, fiData[i]);
+          : notReceived ? { ok: false, reason: "the AI wasn't given the student's work" }
+            : _fiCheckResultShape_(geminiFullOutput, fiData[i]);
       if (!shape.ok) {
         const outcome = _fiSetAsideMalformed_(fiSheet, rowNum, fiData[i], now);
         setAside.reasons[shape.reason] = (setAside.reasons[shape.reason] || 0) + 1;

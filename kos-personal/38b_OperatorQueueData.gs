@@ -114,6 +114,13 @@ const OPERATOR_QUEUE_ROWS = [
     "done": null
   },
   {
+    "id": "flow2-received-check",
+    "title": "Check that the grader says it was given the student's work",
+    "function": "checkFlow2Fixture",
+    "due": "2026-12-23",
+    "done": null
+  },
+  {
     "id": "assignment-refresh",
     "title": "Refresh the assignments so TeacherMatrix carries the new wording (#808)",
     "function": "previewAssignmentRefresh",

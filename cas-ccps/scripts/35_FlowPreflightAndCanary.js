@@ -630,7 +630,7 @@ function runFlow2Canary() {
     // Studio's answer does: since 2026-11-19 (D19) the harvest holds back an
     // answer whose run key isn't its row's.
     const sentRun = FI_SENT_RUN_RE.exec(String(fiRow[FI.PROMPT_TEXT] || ''));
-    const runInfo = JSON.stringify({ run: sentRun ? sentRun[1] : 'canary', prompt: sentRun ? sentRun[2] : 'canary', model: 'canary' });
+    const runInfo = JSON.stringify({ run: sentRun ? sentRun[1] : 'canary', prompt: sentRun ? sentRun[2] : 'canary', model: 'canary', received: 'YES' });
     const cannedOutput =
       'CANARY EVALUATION. This text stands in for a real Gemini response.\n' +
       '[SYSTEM: APPROVED]\n' +

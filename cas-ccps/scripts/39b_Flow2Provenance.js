@@ -235,6 +235,7 @@ function _drMeasure_(row) {
   const m = { status: "", stamp: "", outcomes: "", shape: "", length: "", runCheck: prov.runCheck,
     model: prov.model, codeVersion: prov.codeVersion, promptVersion: prov.promptVersion };
   if (!output.trim()) { m.status = "NO_ANSWER"; return m; }
+  if (prov.runCheck === FI_NOT_RECEIVED) { m.status = FI_NOT_RECEIVED; return m; } // graded nothing: not compared
   const shape = _fiCheckResultShape_(output, row);
   m.shape = _drShape_(output);
   m.length = Math.round(output.length / 250) * 250;
@@ -322,6 +323,10 @@ function flow2DriftLine_(ss, now) {
   if (String(last[2]) === "NO_ANSWER") {
     out.push("Flow 2's daily probe got no answer on its last run: check Studio (a release can pause flows until " +
       "settings are chosen and permissions granted).");
+  }
+  if (String(last[2]) === FI_NOT_RECEIVED) {
+    out.push("Flow 2's daily probe says the AI wasn't given the work, and its doc always has some: check Studio's " +
+      "Extract step and the student-text chip in Ask Gemini's prompt box.");
   }
   const recent = v.filter(function (r) {
     return /PLATFORM/.test(String(r[11])) && nowMs - sheetTimestampMs_(r[1]) <= DRIFT_WINDOW_DAYS * 86400000;

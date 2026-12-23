@@ -81,7 +81,12 @@ from reading the code. Full detail, with the exact logs and diagnosis, is in
    the model saying it couldn't read its input and for engagement with the row's own
    rubric content instead of comparing against the student's Doc directly.
    A hit sets `ReadyStatus` to a new terminal `ERROR_SUSPECT_FABRICATION`
-   before anything is written. Full writeup in `HISTORY.md`.
+   before anything is written. Full writeup in `HISTORY.md`. The prompt also
+   asks outright: the answer's run line says whether the AI was given the
+   student's work, and a "NO" is set aside and run once more. In the live
+   flow the work comes *after* the prompt, with `{{STUDENT_TEXT}}` left
+   unfilled between the markers, so the question must not treat an unfilled
+   marker as missing work.
    **Follow-up:** Flows 3/4/5 (`41_WarmUpFlowBridge.js`) had the identical
    gap and now reuse this same check directly (`_wfbCheckPlausible_`,
    same GAS project — no FERPA workaround needed there, since

@@ -9,7 +9,9 @@
 // recorded and logged; a RUN_KEY_MISMATCH (another row's answer) is held
 // back since 2026-11-19 (D19), the others delivered; the RUN_INFO line never
 // reaches the student; an older EvaluationLog tab gets the new headers;
-// a student's "[RUN_INFO:" is refused at Submit. Made-up fixtures only.
+// a student's "[RUN_INFO:" is refused at Submit. The line also says whether
+// the AI was given the student's work: a "NO" is set aside like a mismatch,
+// and an answer that leaves it out gets the wording check. Made-up fixtures only.
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -47,7 +49,7 @@ function load() {
   const logs = [];
   const env = loadGasFiles(FILES, ['buildFlowInputRows', 'harvestFlowInputResults', 'backPropagateCompletions',
     'checkFlow2Binding', 'cleanUpFlow2Canary', 'installFlow2Fixture', 'removeFlow2Fixture', 'flow2DuplicateWriteLine_',
-    '_fiCheckResultShape_', '_fiBuildPromptText_', '_fiPromptVersion_', '_fiStripMilestoneOutcomesLine_', '_fiCleanCommentReport_', 'findSystemText_', 'EVAL_LOG_HEADERS', 'DEPLOY_VERSION_SHA', 'FI', 'FI_HEADERS', 'LEDGER', 'STG_STATUS'],
+    '_fiCheckResultShape_', '_fiBuildPromptText_', '_fiProvenance_', '_fiPromptVersion_', '_fiStripMilestoneOutcomesLine_', '_fiCleanCommentReport_', 'findSystemText_', 'EVAL_LOG_HEADERS', 'DEPLOY_VERSION_SHA', 'FI', 'FI_HEADERS', 'LEDGER', 'STG_STATUS'],
   { Logger: { log: (m) => logs.push(String(m)) } });
   const sb = env.sandbox;
   const clock = pinClock(sb, NOW);
@@ -210,6 +212,93 @@ test('RUN_KEY_MISMATCH twice: ERROR_MALFORMED_OUTPUT, logged with its run check,
   assert.equal(r.RunCheck, 'RUN_KEY_MISMATCH');
   assert.equal(sub.doc.getBody().getText(), before);
   assert.equal(env.comments.length, 0);
+});
+
+// "Was the student's work received?" (audit finding 42's other half).
+const withReceived = (run, prompt, received, report = REPORT) => report + '[SYSTEM: APPROVED]\n' +
+  '[RUN_INFO: ' + JSON.stringify({ run, prompt, model: 'm', received }) + ']\n' + TAIL;
+// Says the work didn't load in words the shared patterns don't know, or in words they do.
+const UNKNOWN_WORDS = 'Your Campaign Pitch for the Marketing Director is clear, though the file didn\'t load for me.\n';
+const KNOWN_WORDS = 'I cannot access the document, but your Campaign Pitch for the Marketing Director is clear.\n';
+
+test('the prompt asks, and allows for work that comes after the instructions, where Studio puts it', () => {
+  const env = load();
+  submission(env);
+  const prompt = cell(env, 2, 'PROMPT_TEXT');
+  assert.match(prompt, /"model":"<model>","received":"<received>"\}\]/);
+  const ask = prompt.slice(prompt.indexOf('In place of <received>'), prompt.indexOf('6. MACHINE-READABLE')).replace(/\s+/g, ' ');
+  assert.match(ask, /after the end of these instructions/);
+  assert.match(ask, /placeholder left between the markers does not mean it is missing/);
+  assert.match(ask, /Short, weak, unfinished or off-topic work is still "YES"/);
+  assert.match(ask, /Reflection answers and earlier parts are not the work/);
+  assert.match(prompt, /<<<STUDENT_SUBMISSION>>>\n\{\{STUDENT_TEXT\}\}\n/, 'the placeholder it means');
+});
+
+for (const [name, report] of [['words no pattern knows', UNKNOWN_WORDS], ['words the patterns know', KNOWN_WORDS]]) {
+  test('"NO" with ' + name + ': set aside and re-armed once; a "YES" the second time is delivered', () => {
+    const env = load();
+    const sub = submission(env);
+    const before = sub.doc.getBody().getText();
+    const [, run, prompt] = sent(env, 2);
+    answer(env, 2, withReceived(run, prompt, 'NO', report));
+    env.x.harvestFlowInputResults();
+    assert.equal(cell(env, 2, 'READY_STATUS'), '', 're-armed: back for Studio');
+    assert.equal(sub.doc.getBody().getText(), before, 'nothing delivered');
+    assert.equal(env.comments.length, 0);
+    assert.ok(env.logs.some((l) => /run check NOT_RECEIVED \(the AI says it wasn't given the student's work: held back\)/.test(l)), env.logs.join('\n'));
+    answer(env, 2, withReceived(run, prompt, 'YES'));
+    env.x.harvestFlowInputResults();
+    const rows = logRows(env);
+    assert.deepEqual(rows.map((r) => [r.Result, r.RunCheck]), [['PASSED', 'OK']]);
+    const seen = sub.doc.getBody().getText() + env.comments.map((c) => c.resource.content).join('\n');
+    assert.match(seen, /Campaign Pitch/);
+    assert.doesNotMatch(seen, /received/i);
+  });
+}
+
+test('"NO" twice: ERROR_MALFORMED_OUTPUT with its run check, the staging row closed, nothing delivered', () => {
+  const env = load();
+  const sub = submission(env);
+  const before = sub.doc.getBody().getText();
+  const [, run, prompt] = sent(env, 2);
+  for (let i = 0; i < 2; i++) {
+    answer(env, 2, withReceived(run, prompt, 'NO'));
+    env.x.harvestFlowInputResults();
+  }
+  assert.equal(cell(env, 2, 'READY_STATUS'), 'ERROR_MALFORMED_OUTPUT');
+  assert.deepEqual(logRows(env).map((r) => [r.Result, r.RunCheck]), [['ERROR_MALFORMED_OUTPUT', 'NOT_RECEIVED']]);
+  assert.equal(env.staging.getRange(2, 6).getValue(), 'ERROR_EVALUATION');
+  assert.equal(sub.doc.getBody().getText(), before);
+  assert.equal(env.comments.length, 0);
+});
+
+test('left out, unsure or echoed: the wording check decides; "YES" does not switch it off', () => {
+  const run = (received, report) => {
+    const env = load();
+    submission(env);
+    const [, key, prompt] = sent(env, 2);
+    answer(env, 2, withReceived(key, prompt, received, report));
+    env.x.harvestFlowInputResults();
+    return logRows(env).map((r) => r.Result + ' ' + r.RunCheck).join();
+  };
+  for (const v of [undefined, '', 'unknown', '<received>', 'Not sure', null]) assert.equal(run(v), 'PASSED OK', String(v));
+  assert.equal(run(undefined, KNOWN_WORDS), 'ERROR_SUSPECT_FABRICATION OK');
+  assert.equal(run('YES', KNOWN_WORDS), 'ERROR_SUSPECT_FABRICATION OK');
+});
+
+test('how "received" is read, and that another row\'s answer comes first', () => {
+  const env = load();
+  submission(env);
+  const [, key, prompt] = sent(env, 2);
+  const row = fi(env).getDataRange().getValues()[1];
+  const read = (received, k = key, p = prompt) => {
+    const r = env.x._fiProvenance_(row, withReceived(k, p, received));
+    return r.received + '/' + r.runCheck;
+  };
+  for (const v of ['NO', 'no', ' No.', false, 'NO - only instructions']) assert.equal(read(v), 'NO/NOT_RECEIVED', String(v));
+  for (const v of ['YES', 'yes', true]) assert.equal(read(v), 'YES/OK', String(v));
+  assert.equal(read('NO', 'r-00000000'), 'NO/RUN_KEY_MISMATCH');
+  assert.equal(read('NO', key, 'f2-00000000'), 'NO/NOT_RECEIVED');
 });
 
 test('a row built before the run line is OLDER_PROMPT; an older log tab gets the new headers', () => {
