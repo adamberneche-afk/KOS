@@ -635,12 +635,12 @@ function recordParentReportCopied(studentEmail, now, copied) {
   if (existingRow > 0) {
     sheet.getRange(existingRow, PRL.COPIED_AT + 1, 1, 4)
       .setValues([[stamp, teacherEmail, report.confirmedCount, report.pendingCount]]);
-    sheet.getRange(existingRow, PRL.REPORT_SUBJECT + 1, 1, 2).setValues([[subject, text]]);
+    sheet.getRange(existingRow, PRL.REPORT_SUBJECT + 1, 1, 2).setValues([sheetSafeRow_([subject, text])]);
   } else {
-    sheet.appendRow([
+    sheet.appendRow(sheetSafeRow_([
       Utilities.getUuid(), report.studentEmail, report.studentName, report.weekStart, report.weekEnd,
       "", stamp, stamp, teacherEmail, report.confirmedCount, report.pendingCount, "", subject, text,
-    ]);
+    ]));
   }
   Logger.log("[S36] A weekly report was copied to send (ParentReportLog).");
   return { success: true, copiedAt: Utilities.formatDate(stamp, Session.getScriptTimeZone(), "MMM d, h:mm a") };
@@ -792,7 +792,7 @@ function runWeeklyParentReportPrep(now) {
   let prepared = 0;
   generated.reports.forEach(function (report) {
     if (_findParentReportRow_(sheet, report.studentEmail, report.weekStart) > 0) return;
-    sheet.appendRow([
+    sheet.appendRow(sheetSafeRow_([
       Utilities.getUuid(),
       report.studentEmail,
       report.studentName,
@@ -805,7 +805,7 @@ function runWeeklyParentReportPrep(now) {
       report.confirmedCount,
       report.pendingCount,
       "",
-    ]);
+    ]));
     prepared++;
   });
 

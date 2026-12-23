@@ -119,7 +119,7 @@ function onTeacherRubricSubmit(e) {
     );
   }
 
-  const queueRow = [
+  const queueRow = sheetSafeRow_([
     new Date(),              // Timestamp
     instructorEmail,         // TeacherEmail
     instructorName,          // TeacherName
@@ -130,7 +130,7 @@ function onTeacherRubricSubmit(e) {
     promptTemplateId,        // PromptTemplateID — pointer to prompt doc
     cfg.teacherMatrixSsId,   // TeacherMatrixSsId — Studio writes DRAFT row here
     "PENDING_EXTRACTION"     // Status
-  ];
+  ]);
 
   centralQueue.appendRow(queueRow);
 

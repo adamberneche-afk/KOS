@@ -560,7 +560,7 @@ function getOrCreateStudentDoc_(registrySheet, email, name, cfg) {
     newRow[SDR_CREATED_AT] = now;
     newRow[SDR_LAST_UPDATED_AT] = "";
     newRow[SDR_LAST_RUN_HAD_CONTENT] = "";
-    registrySheet.appendRow(newRow);
+    registrySheet.appendRow(sheetSafeRow_(newRow));
 
     Logger.log("[S29] Created new student doc " + docId + " (StudentDocRegistry row " +
       registrySheet.getLastRow() + ")");

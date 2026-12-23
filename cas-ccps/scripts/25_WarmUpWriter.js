@@ -243,7 +243,7 @@ function _registerDeliveredWarmUps_() {
   if (newRegistrations.length > 0) {
     const startRow = wrSheet.getLastRow() + 1;
     wrSheet.getRange(startRow, 1, newRegistrations.length, WR_COL_COUNT)
-      .setValues(newRegistrations);
+      .setValues(newRegistrations.map(sheetSafeRow_));
     Logger.log("[S25-J1] Registered " + newRegistrations.length + " new warm-up doc(s).");
   }
 
@@ -924,7 +924,7 @@ function writeIncomplete_(wqSheet, queueRowNum, wrSheet, wrRowNum) {
   wqUpdates[WQ.ENGAGEMENT_SCORE] = 0;
   wqUpdates[WQ.EXTRA_CREDIT]     = 0;
   wqUpdates[WQ.TOTAL_SCORE]      = 0;
-  wqSheet.getRange(queueRowNum, 1, 1, WQ_BASE_WIDTH).setValues([wqUpdates]);
+  wqSheet.getRange(queueRowNum, 1, 1, WQ_BASE_WIDTH).setValues([sheetSafeRow_(wqUpdates)]);
 
   // Update WarmUpRegistry
   wrSheet.getRange(wrRowNum, WR_TOTAL_SCORE + 1).setValue(0);
@@ -945,7 +945,7 @@ function writePreEvalScores_(wqSheet, queueRowNum,
   row[WQ.WORD_COUNT_SCORE] = wordCountScore;
   row[WQ.EXTRA_CREDIT]     = extraCredit;
   row[WQ.RESPONSE_TEXT]    = responseText.substring(0, 5000); // cap at 5000 chars
-  wqSheet.getRange(queueRowNum, 1, 1, WQ_BASE_WIDTH).setValues([row]);
+  wqSheet.getRange(queueRowNum, 1, 1, WQ_BASE_WIDTH).setValues([sheetSafeRow_(row)]);
 }
 
 // ---------------------------------------------------------------------------
@@ -961,7 +961,7 @@ function writeFinalScores_(wqSheet, queueRowNum,
   row[WQ.ENGAGEMENT_SCORE] = engagement;
   row[WQ.TOTAL_SCORE]      = total;
   row[WQ.FLOW4_FEEDBACK]   = _capFeedback_(feedback);
-  wqSheet.getRange(queueRowNum, 1, 1, WQ_BASE_WIDTH).setValues([row]);
+  wqSheet.getRange(queueRowNum, 1, 1, WQ_BASE_WIDTH).setValues([sheetSafeRow_(row)]);
 }
 
 function _capFeedback_(feedback) {

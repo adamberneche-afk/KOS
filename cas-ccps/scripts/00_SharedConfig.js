@@ -839,12 +839,12 @@ const WQ_HEADERS = [
 ];
 const WQ_BASE_WIDTH = 21;
 
-// Text a student or a model wrote, made safe to setValue: a leading = + - @
-// would otherwise be read as a formula. The apostrophe isn't stored.
+// Text a student or a model wrote, made safe to write: a leading = + - @ would be read as a formula. The
+// apostrophe isn't stored, so a row read back and written again, or copied, goes through sheetSafeRow_.
 function sheetSafeText_(s) {
-  const t = String(s === undefined || s === null ? "" : s);
-  return /^[=+\-@]/.test(t) ? "'" + t : t;
+  return String(s === undefined || s === null ? "" : s).replace(/^(?=[=+\-@])/, "'");
 }
+function sheetSafeRow_(row) { return row.map(function (v) { return typeof v === "string" ? sheetSafeText_(v) : v; }); }
 
 // ===== BEGIN sheet timestamp: generated from shared/sheet-timestamp/sheet-timestamp.js by tools/flow-harness-sync/sync-sheet-timestamp.js. Edit there, then run it. =====
 // A timestamp cell as milliseconds, or NaN. Apps Script writes a Date; a Studio flow writes

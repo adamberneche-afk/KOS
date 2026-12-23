@@ -157,7 +157,7 @@ function onLessonContextSubmit_(payload) {
 
   // ── Write to LessonContext tab ────────────────────────────────────────────
   try {
-    lcSheet.appendRow(row);
+    lcSheet.appendRow(sheetSafeRow_(row));
     Logger.log("[S22] LessonContext row written — LessonID: " + lessonId +
                " | Teacher: " + payload.teacherEmail +
                " | Date: " + payload.lessonDate);
