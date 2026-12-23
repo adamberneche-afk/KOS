@@ -141,7 +141,7 @@ function loadDashboard(flag, docBody, objectives) {
   tm[5] = '8177-2 Demonstrate critical thinking and problem-solving.'; tm[16] = '8177-2';
   if (objectives) tm[20] = JSON.stringify(objectives);
   matrix.getSheetByName('TeacherMatrix').appendRow(tm);
-  return { exported, ss, fileId: doc.getId() };
+  return { exported, ss, fileId: doc.getId(), sandbox };
 }
 
 const answer = (qs, text) => plain(qs).map((q) => ({ frameId: q.frameId, competencyId: q.competencyId, answer: text }));
@@ -204,6 +204,7 @@ test('reflection on: good answers go to ReflectionLog as text with the submissio
   const res = plain(exported.submitMyWork(fileId, 'VDOE-BEN-2026', answer(qs, '=' + TEN)));
   assert.equal(res.ok, true);
   assert.equal(res.reflected, true);
+  assert.equal(res.reflectionLost, false);
   const log = ss.getSheetByName('ReflectionLog').getDataRange().getValues();
   assert.deepEqual(log[0].slice(0, 9), ['SubmittedAt', 'GoogleID', 'ConfigID', 'StudentFileID', 'Kind',
     'FrameID', 'CompetencyID', 'Question', 'Answer']);
@@ -221,6 +222,65 @@ test('reflection on: good answers go to ReflectionLog as text with the submissio
   const next = plain(exported.getSubmitReflection(fileId, 'VDOE-BEN-2026').questions);
   assert.equal(next.length, 1);
   assert.equal(next[0].competencyId, '8177-2');
+});
+
+// Two Submits at once. Each run sees what is committed plus its own writes,
+// and its writes are committed by flush() or when it ends, as Google's are.
+// The second starts the moment the first has read the last row, or, if the
+// first holds the lock then, the moment the lock is released.
+function twoAtOnce(appendRows) {
+  const committed = [['header']];
+  let held = false, waiting = null, current = null;
+  const run = (rows, meanwhile) => {
+    const mine = { pending: [] };
+    const outer = current;
+    const flush = () => { mine.pending.forEach((w) => w.rows.forEach((r, i) => { committed[w.at - 1 + i] = r; })); mine.pending = []; };
+    mine.flush = flush;
+    current = mine;
+    const start = () => { const go = meanwhile; meanwhile = null; if (go) { if (held) waiting = go; else go(); current = mine; } };
+    const sheet = {
+      getLastRow() {
+        const n = Math.max(committed.length, ...mine.pending.map((w) => w.at - 1 + w.rows.length));
+        start();
+        return n;
+      },
+      getRange: (at) => ({ setNumberFormat() {}, setValues(v) { mine.pending.push({ at, rows: v }); } }),
+    };
+    appendRows({ getSheetByName: () => sheet }, rows);
+    flush(); // the run ends
+    current = outer;
+  };
+  return {
+    committed, run,
+    SpreadsheetApp: { flush() { current.flush(); } },
+    LockService: { getScriptLock: () => ({
+      waitLock() { assert.equal(held, false, 'the lock was free'); held = true; },
+      releaseLock() { held = false; const next = waiting; waiting = null; if (next) next(); },
+    }) },
+  };
+}
+
+test('two Submits at the same moment: both students\' answers are kept', () => {
+  const { sandbox, exported } = loadGasFiles([S('00_SharedConfig.js'), S('00e_StudentDashboardShared.js')], ['appendReflections_']);
+  const w = twoAtOnce((ss, rows) => exported.appendReflections_(ss, {}, rows));
+  sandbox.SpreadsheetApp.flush = w.SpreadsheetApp.flush;
+  sandbox.LockService.getScriptLock = w.LockService.getScriptLock;
+  w.run([['ana', 1], ['ana', 2]], () => w.run([['ben', 1], ['ben', 2]]));
+  assert.deepEqual(w.committed.map((r) => r.join(' ')), ['header', 'ana 1', 'ana 2', 'ben 1', 'ben 2']);
+});
+
+test('answers that can\'t be saved: the work still goes in, the student is told, and it is counted', () => {
+  const { exported, ss, fileId, sandbox } = loadDashboard('all');
+  const qs = exported.getSubmitReflection(fileId, 'VDOE-BEN-2026').questions;
+  let released = 0;
+  sandbox.LockService.getScriptLock = () => ({ waitLock() { throw new Error('Lock timeout'); }, tryLock: () => false, releaseLock() { released++; } });
+  const res = plain(exported.submitMyWork(fileId, 'VDOE-BEN-2026', answer(qs, TEN)));
+  assert.deepEqual([res.ok, res.reflected, res.reflectionLost], [true, false, true]);
+  assert.equal(ss.getSheetByName('ReviewQueue').getLastRow(), 2, 'queued');
+  assert.deepEqual(ss.getSheetByName('SubmitFailures').getDataRange().getValues().slice(1).map((r) => r[1]), ['REFLECTION_NOT_SAVED']);
+  assert.equal(released, 0, 'a lock it never got is not released');
+  const page = require('fs').readFileSync(S('13_StudentDashboardPage.html'), 'utf8');
+  assert.match(page, /res\.reflectionLost \? " Your answers about how you worked couldn't be saved\./);
 });
 
 test('reflection on: an answer with a system marker is refused', () => {

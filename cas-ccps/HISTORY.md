@@ -5062,3 +5062,17 @@ for it, and the hold goes by the version before until it has its 20.
 - `flow-prompts.test.js` fails any prompt that carries a student's words
   without the rule. A prompt lowers the odds that a model follows such text; it
   can't rule it out, so the harvest's own checks and the teacher's review stay.
+### 2026-12-23 — Two reflections sent at once are both kept
+
+`appendReflections_` (00e) found the ReflectionLog's last row and then wrote
+below it, with nothing between two Submits: sent at the same moment, they
+could take the same row, and one student's answers replaced the other's while
+both were told they were saved. The write now holds the project's script lock,
+up to 20 seconds' wait, and flushes before letting go. Both are needed: Sheets
+holds a run's writes back, so a lock released before the flush still lets the
+next run read the old last row. `process-reflection.test.js` plays out two
+Submits at once and fails without either.
+
+When the answers can't be saved, the work still goes in, as before, but the
+student is no longer told to expect them as a comment: the card says they
+couldn't be saved and that there's nothing to redo.

@@ -245,17 +245,27 @@ function reflectionMatrixRow_(cfg, studentConfigId, teacherEmail) {
 }
 
 // Appends one Submit's answers. Written as plain text, so an answer that
-// starts with "=" stays words and never becomes a formula.
+// starts with "=" stays words and never becomes a formula. One Submit at a
+// time: two that read the same last row would write over each other. The
+// flush is part of it: Sheets holds writes back, so without one the next
+// Submit would still see the old last row. Throws when the lock stays busy.
 function appendReflections_(ss, cfg, rows) {
   if (!rows.length) return;
   const name = TABS.reflectionLog;
-  let sheet = ss.getSheetByName(name);
-  if (!sheet) {
-    sheet = ss.insertSheet(name);
-    sheet.getRange(1, 1, 1, REFLECTION_LOG_HEADERS.length).setValues([REFLECTION_LOG_HEADERS]);
-    sheet.setFrozenRows(1);
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    let sheet = ss.getSheetByName(name);
+    if (!sheet) {
+      sheet = ss.insertSheet(name);
+      sheet.getRange(1, 1, 1, REFLECTION_LOG_HEADERS.length).setValues([REFLECTION_LOG_HEADERS]);
+      sheet.setFrozenRows(1);
+    }
+    const at = sheet.getLastRow() + 1;
+    sheet.getRange(at, 2, rows.length, REFLECTION_LOG_HEADERS.length - 1).setNumberFormat("@");
+    sheet.getRange(at, 1, rows.length, REFLECTION_LOG_HEADERS.length).setValues(rows);
+    SpreadsheetApp.flush();
+  } finally {
+    lock.releaseLock();
   }
-  const at = sheet.getLastRow() + 1;
-  sheet.getRange(at, 2, rows.length, REFLECTION_LOG_HEADERS.length - 1).setNumberFormat("@");
-  sheet.getRange(at, 1, rows.length, REFLECTION_LOG_HEADERS.length).setValues(rows);
 }

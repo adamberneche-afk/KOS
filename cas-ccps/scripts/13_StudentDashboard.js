@@ -1713,12 +1713,11 @@ function submitMyWork(fileId, configId, answers) {
   }
 }
 
-// The process reflection (00, REFLECTION_ON_SUBMIT): the dashboard asks
-// for the questions first (getSubmitReflection), shows them on the card, and
-// sends the answers with the submit. The server chooses the questions again
-// and checks the answers against them, so a page can't pick its own. The
-// answers go to ReflectionLog before the work is queued; if that write
-// fails the work still goes in (the failure is counted in SubmitFailures).
+// The process reflection (00, REFLECTION_ON_SUBMIT): the dashboard asks for the
+// questions (getSubmitReflection) and sends the answers with the submit. The
+// server chooses the questions again, so a page can't pick its own. The answers
+// go to ReflectionLog before the work is queued; if they can't be saved,
+// SubmitFailures counts it, the student is told, and the work still goes in.
 function getSubmitReflection(fileId, configId) {
   try {
     const checked = _dashSubmitChecks_(fileId, configId);
@@ -1766,7 +1765,7 @@ function _dashSubmit_(fileId, configId, answers) {
   configId = checked.configId;
 
   const questions = _dashReflectionQuestions_(checked);
-  let reflectionRows = [];
+  let reflectionRows = [], reflectionLost = false;
   if (questions.length) {
     const given = Array.isArray(answers) ? answers : [];
     const matches = given.length === questions.length && questions.every(function (q, i) {
@@ -1809,6 +1808,7 @@ function _dashSubmit_(fileId, configId, answers) {
       reflectionRows.forEach(function (r) { r[0] = now; });
       appendReflections_(SpreadsheetApp.openById(cfg.ledgerSsId), cfg, reflectionRows);
     } catch (e) {
+      reflectionLost = true;
       Logger.log("submitMyWork: reflection not saved for ConfigID " + configId + ": " + e.message);
       dashRecordFailure_(cfg, "REFLECTION_NOT_SAVED");
     }
@@ -1817,9 +1817,9 @@ function _dashSubmit_(fileId, configId, answers) {
   const res = queueSubmission_(cfg, googleId, fileId, configId, work ? work.snapshotDocId : "");
   if (!res.ok) return res;
   Logger.log("Dashboard submission — ConfigID: " + configId + (work ? " | " + work.type : "") +
-             (reflectionRows.length ? " | reflection: " + reflectionRows.length + " answer(s)" : ""));
+             (reflectionRows.length ? " | reflection: " + reflectionRows.length + " answer(s)" + (reflectionLost ? " NOT SAVED" : "") : ""));
   return { ok: true, aiFlowsLive: !!cfg.aiFlowsLive, feedbackInComments: feedbackAsCommentFor_(configId),
-           reflected: reflectionRows.length > 0, workType: work ? work.type : "doc" };
+           reflected: reflectionRows.length > 0 && !reflectionLost, reflectionLost: reflectionLost, workType: work ? work.type : "doc" };
 }
 
 // Everything Submit checks before anything is asked or written: the
