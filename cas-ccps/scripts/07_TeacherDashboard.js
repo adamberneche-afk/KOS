@@ -1008,7 +1008,7 @@ function _tdParentReportView_(r, copied) {
     confirmedCount: r.confirmedCount,
     pendingCount: r.pendingCount,
     itemCount: r.thisWeek.length,
-    openCount: r.thisWeek.filter(function (i) { return i.open; }).length,
+    openCount: r.open.length, // every week's, not only this one's
     progressCount: r.progress.length,
     // The exact text the teacher copies, so they review what the
     // family will read rather than a summary of it.

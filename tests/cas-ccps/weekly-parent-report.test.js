@@ -28,6 +28,8 @@ const PATHS = [
   path.join(SCRIPTS, '00b_ScriptOwnerGuard.js'),
   path.join(SCRIPTS, '29_StudentContextAggregator.js'),
   path.join(SCRIPTS, '36_WeeklyParentReport.js'),
+  // Who left a course, and what the teacher opened past its marking period.
+  path.join(SCRIPTS, '52c_Unenrolled.js'), path.join(SCRIPTS, '71_TurnInCodes.js'),
   // Lesson titles and competency text (55b is in both of 36's projects).
   path.join(SCRIPTS, '55b_LessonAssignmentData.js'), path.join(SCRIPTS, '55c_Lessons.js'),
 ];
@@ -206,7 +208,7 @@ test('work assigned this week but never submitted still appears', () => {
   assert.equal(report.pendingCount, 1);
   const body = exported.renderWeeklyParentReportText_(report);
   assert.match(body, /Marketing \([^)]*\): Not turned in yet/);
-  assert.match(body, /WHAT TO DO THIS WEEK\n  Ask Alice to finish: Marketing\./);
+  assert.match(body, /WHAT TO DO THIS WEEK\n  Ask Alice to finish:\n  • Marketing: Not turned in yet\n/);
 });
 
 // ── The competency section ───────────────────────────────────────────────
@@ -574,7 +576,7 @@ test('every rostered student gets a report, with nothing due this week said plai
   const bob = exported.renderWeeklyParentReportText_(out.reports[1]);
   assert.match(bob, /Weekly progress for Bob\n/);
   assert.match(bob, /Nothing was due or turned in this week\./);
-  assert.match(bob, /Nothing is outstanding/);
+  assert.match(bob, /Nothing assigned so far this marking period is left to finish\. Ask Bob/, 'his work is turned in');
 });
 
 test('items carry the lesson title and their real status; competencies their text', () => {
@@ -598,7 +600,7 @@ test('items carry the lesson title and their real status; competencies their tex
   const body = exported.renderWeeklyParentReportText_(report);
   assert.match(body, /The Seven Eras of Marketing \(Timeline Analysis\) \([^)]*\): Revising: feedback given, not passing yet/);
   assert.match(body, /: Passed: met the standard/);
-  assert.match(body, /Ask Alice to finish: The Seven Eras of Marketing/);
+  assert.match(body, /Ask Alice to finish:\n  • The Seven Eras of Marketing/);
   assert.match(body, /Explain marketing as it relates to the sports, entertainment, and event industries \[8175-39\]: 2 \(without supervision\)/);
   assert.match(body, /1 to 5 competency scale, where 1 is the highest/);
 });
@@ -686,11 +688,11 @@ test('an item is named by its lesson, not the Ledger\'s course name; a legacy ro
 
   // The same rule in the pure builder: a title for the workspace's assignment
   // wins; with none, the column; with neither, "Coursework".
-  const built = exported.buildWeeklyParentReport_('s@ccpsnet.net', 'S', [
+  const built = exported.buildWeeklyParentReport_('s@ccpsnet.net', 'S', { week: [
     { configId: 'W1', courseName: COURSE },
     { configId: 'W2', courseName: 'Legacy unit' },
     { configId: 'W3', courseName: '' },
-  ], [], { start: new D(), end: new D() }, { titles: { 'CAS-8175-L05': 'Sponsorship Revenue' }, assignmentOf: { W1: 'CAS-8175-L05' } });
+  ] }, [], { start: new D(), end: new D() }, { titles: { 'CAS-8175-L05': 'Sponsorship Revenue' }, assignmentOf: { W1: 'CAS-8175-L05' } });
   assert.deepEqual(built.thisWeek.map((i) => i.label), ['Sponsorship Revenue', 'Legacy unit', 'Coursework']);
 });
 
@@ -706,7 +708,7 @@ test("last week's report: built for the week before this one, and its copy is lo
   const fx = setUpFixture(sandbox, exported, {
     teacherEmail: TEACHER,
     ledgerRows: [
-      (sb) => ledgerRow(sb, { timestamp: lastWeekTs, googleId: '1234567@ccpsnet.net', name: 'Alice Smith', teacherEmail: TEACHER, configId: 'CFG-LAST' }),
+      (sb) => ledgerRow(sb, { timestamp: lastWeekTs, googleId: '1234567@ccpsnet.net', name: 'Alice Smith', teacherEmail: TEACHER, configId: 'CFG-LAST', submissionTs: '' }),
       (sb) => ledgerRow(sb, { timestamp: thisWeekTs, googleId: '1234567@ccpsnet.net', name: 'Alice Smith', teacherEmail: TEACHER, configId: 'CFG-NOW' }),
     ],
   });
@@ -714,8 +716,16 @@ test("last week's report: built for the week before this one, and its copy is lo
   const thisWeek = exported._weekWindow_(new D());
   assert.equal(thisWeek.start.getTime() - lastWeek.start.getTime() > 6 * 86400000, true, 'the week before this one');
 
+  // Last week's window, but what is open and past due as of today.
+  let asked = null;
+  const generate = sandbox.generateWeeklyParentReports;
+  sandbox.generateWeeklyParentReports = (...args) => { asked = args; return generate(...args); };
   const res = exported.getLastWeekParentReport('1234567@ccpsnet.net');
+  sandbox.generateWeeklyParentReports = generate;
   assert.equal(res.success, true);
+  assert.equal(Math.round((asked[2] - asked[0]) / 86400000), 7);
+  assert.ok(Math.abs(Date.now() - asked[2]) < 60000);
+  assert.equal(res.report.openCount, 1, 'the review card counts the open work');
   assert.equal(res.report.itemCount, 1, "only last week's assignment");
   assert.match(res.report.subject, /Alice/);
   assert.equal(res.report.copiedAt, '', 'not copied yet');
@@ -739,4 +749,130 @@ test("last week's report: another signed-in user gets nothing", () => {
   setUpFixture(sandbox, {}, { teacherEmail: 'teacher@example.com' });
   assert.equal(exported.getLastWeekParentReport('1234567@ccpsnet.net').success, false);
   assert.equal(exported.teacherCopiedLastWeekParentReport('1234567@ccpsnet.net', 's', 't').success, false);
+});
+
+// ── What is still to finish, from any week (audit finding 30) ─────────────
+// The report counted only the week's own rows, so a student with work open
+// from earlier weeks was told "Nothing is outstanding". Made-up students;
+// the lessons are 8175's first four, on dates of their own.
+
+const ALICE = '1234567@ccpsnet.net';
+const LESSONS = [['8175-L01', '2026-11-09'], ['8175-L02', '2026-11-16'], ['8175-L03', '2026-12-03'], ['8175-L04', '2026-12-11'], ['8175-L05', '2026-12-17']];
+const TITLE = { L01: 'The Seven Eras of Marketing (Timeline Analysis)' };
+
+// rows: [lesson ("L01", "L02-P1"), assigned, { status, submitted, checked, result, term, passed }].
+function setUpOpen(rows, opts) {
+  const o = opts || {};
+  const env = loadGasFiles(PATHS, EXPORTS), D = env.sandbox.Date;
+  const at = (ymd, h) => (ymd ? new D(ymd + 'T' + (h || '09') + ':00:00') : '');
+  const fx = setUpFixture(env.sandbox, env.exported, {});
+  const ledger = fx.ss.getSheetByName('Ledger'), sa = fx.ss.insertSheet('StudentAssignments');
+  sa.appendRow(['StudentConfigID', 'GoogleID', 'AssignmentConfigID', 'RecordedAt']);
+  rows.forEach(([lesson, assigned, r], i) => {
+    const id = 'W' + i, row = ledgerRow(env.sandbox, { timestamp: at(assigned), googleId: ALICE, name: 'Alice Smith', configId: id,
+      courseName: '8175 Sports Marketing', status: r.status || (r.checked ? 'COMPLETE' : 'ACTIVE'), submissionTs: at(r.submitted) }).concat(['', '', '', '', '']);
+    row[15] = at(r.checked, '10');
+    row[18] = r.term === undefined ? '2627_MP2' : r.term;
+    row[24] = r.result || '';
+    row[25] = at(r.passed);
+    ledger.appendRow(row);
+    sa.appendRow([id, ALICE, 'CAS-8175-' + lesson, at(assigned)]);
+  });
+  const sched = fx.ss.insertSheet('LessonSchedule');
+  sched.appendRow(['course', 'lesson_key', 'lesson', 'start_date', 'days', 'note', 'release']);
+  (o.schedule || LESSONS).forEach(([k, d]) => sched.appendRow(['8175', k, k, d, '', '', '']));
+  const extra = (name, list) => { const s = fx.ss.insertSheet(name); list.forEach((r) => s.appendRow(r)); };
+  if (o.unenrolled) extra('Unenrolled', [['StudentAccount', 'Course', 'UnenrolledAt', 'By'], [ALICE, '8175', '', '']]);
+  if (o.opened) extra('TurnInOverrides', [['AssignmentKey', 'OpenedBy', 'OpenedAt', 'Reason', 'Until', 'ClosedAt', 'ClosedReason'], ['CAS-8175-' + o.opened, 't', '', '', '', '', '']]);
+  const report = env.exported.generateWeeklyParentReports(at(o.now || '2026-12-09', '12'), '', o.today ? at(o.today, '12') : undefined).reports[0];
+  const text = env.exported.renderWeeklyParentReportText_(report);
+  const part = (from, to) => text.split(from + '\n')[1].split('\n\n' + to)[0];
+  return { env, report, text, week: part('THIS WEEK', 'WHAT TO DO'), todo: part('WHAT TO DO THIS WEEK', 'PROGRESS') };
+}
+
+test('work still open from earlier weeks is listed, the earliest due first, with its due date', () => {
+  const r = setUpOpen([
+    ['L03', '2026-12-01', {}],                                                                                  // due this Thursday
+    ['L02', '2026-11-05', {}],                                                                                  // never turned in; made first, due second
+    ['L01', '2026-11-07', { submitted: '2026-11-12', checked: '2026-11-12', result: 'NEEDS_REVISION' }],        // to revise
+  ]);
+  const lines = r.todo.split('\n');
+  assert.equal(lines[0], '  Ask Alice to finish:');
+  assert.equal(lines[1], '  • ' + TITLE.L01 + ' (was due November 13, 2026): Revising: feedback given, not passing yet');
+  assert.match(lines[2], /^  • .+ \(was due December 2, 2026\): Not turned in yet$/);
+  assert.match(lines[3], /^  • .+ \(due December 10, 2026\): Not turned in yet$/);
+  assert.match(lines[4], /^  Feedback is a comment/);
+  assert.equal(lines.length, 5);
+  assert.doesNotMatch(r.text, /left to finish|outstanding/);
+  // The one due this week is under THIS WEEK too, though it was assigned last week.
+  assert.match(r.week, /^  • .+ \(due December 10, 2026\): Not turned in yet$/);
+  // What the teacher's review card counts.
+  assert.deepEqual([r.report.open.length, r.report.thisWeek.length], [3, 1]);
+});
+
+test('nothing left to finish is said only when every assignment is passed, done or waiting on a check', () => {
+  const r = setUpOpen([
+    ['L01', '2026-11-07', { submitted: '2026-11-12', checked: '2026-11-12', result: 'PASSED', passed: '2026-11-12' }],
+    ['L02', '2026-11-14', { submitted: '2026-11-20' }],                                                             // waiting for its check
+    ['L03', '2026-12-01', { submitted: '2026-12-08', checked: '2026-12-04', result: 'NEEDS_REVISION' }],            // turned in again since
+    ['L04', '2026-12-08', { status: 'COMPLIANT' }],                                                                 // the teacher marked it done
+  ]);
+  assert.equal(r.todo, '  Nothing assigned so far this marking period is left to finish. Ask Alice what they worked on this week.');
+  assert.match(r.week, /: Turned in again; waiting for feedback/);
+  assert.match(r.week, /: Done: confirmed by the teacher/);
+  // Passed before, revising to improve: not something to finish.
+  const better = setUpOpen([['L01', '2026-11-07', { submitted: '2026-12-08', checked: '2026-12-08', result: 'NEEDS_REVISION', passed: '2026-11-12' }]]);
+  assert.match(better.todo, /^  Nothing assigned/);
+  assert.match(better.week, /Passed before; now improving it/);
+});
+
+test('a family is never told to finish work the student can\'t open: a later lesson, a locked part, an archived doc, a course they left', () => {
+  const rows = [
+    ['L04', '2026-12-09', { status: 'SCHEDULED' }],
+    ['L02-P2', '2026-12-08', { status: 'SCHEDULED' }],
+    ['L03', '2026-12-08', { status: 'ARCHIVED' }],
+  ];
+  const r = setUpOpen(rows);
+  assert.equal(r.week, '  Nothing was due or turned in this week.');
+  assert.match(r.todo, /^  Nothing assigned/);
+  assert.equal(r.report.pendingCount, 0);
+  const left = setUpOpen([['L03', '2026-12-08', {}], ['L02', '2026-11-14', { submitted: '2026-12-08' }]], { unenrolled: true });
+  assert.match(left.todo, /^  Nothing assigned/);
+  assert.match(left.week, /^  • [^\n]+: Turned in; waiting for feedback$/, 'what they turned in this week still shows');
+});
+
+test('a part is due with its lesson; a lesson with no due day has none printed', () => {
+  const r = setUpOpen([['L02-P1', '2026-11-14', {}], ['L05', '2026-12-08', {}]]);
+  assert.match(r.todo, /^  • .+ \(was due December 2, 2026\): Not turned in yet$/m);
+  assert.match(r.todo, /^  • Sources of Support \(Developing Grit\): Not turned in yet$/m);
+});
+
+test('another marking period\'s work: closed work isn\'t asked for, work the teacher opened is', () => {
+  const old = ['L01', '2026-10-20', { term: '2627_MP1' }], now = ['L03', '2026-12-01', { submitted: '2026-12-08' }];
+  assert.match(setUpOpen([old, now]).todo, /^  Nothing assigned so far this marking period/);
+  assert.match(setUpOpen([old, now], { opened: 'L01' }).todo, /^  Ask Alice to finish:\n  • The Seven Eras/);
+  // A row with no marking period stays, as on the student's page.
+  assert.match(setUpOpen([['L01', '2026-10-20', { term: '' }], now]).todo, /The Seven Eras/);
+  // So does one with no assigned date.
+  assert.match(setUpOpen([['L01', '', {}], now]).todo, /The Seven Eras/);
+});
+
+test('the week a marking period ends: work left unfinished is named, not called done or still possible', () => {
+  const rows = [['L01', '2026-10-24', { term: '2627_MP1' }]];
+  const ended = '  Marking period 1, 2026–27 has ended with this work not finished: ' + TITLE.L01 + '. Reply to this email to ask about it.';
+  // Friday, its last day: it can still be turned in.
+  assert.match(setUpOpen(rows, { now: '2026-10-30' }).todo, /^  Ask Alice to finish:/);
+  // The Sunday after, and last week's report built on the Monday.
+  assert.equal(setUpOpen(rows, { now: '2026-11-01' }).todo, ended);
+  assert.equal(setUpOpen(rows, { now: '2026-10-26', today: '2026-11-02' }).todo, ended);
+  // A week later the report is about the new marking period.
+  assert.match(setUpOpen(rows, { now: '2026-11-04' }).todo, /^  Nothing assigned/);
+});
+
+test('last week\'s report: open as of today, without what was assigned since', () => {
+  const rows = [['L02', '2026-11-14', {}], ['L03', '2026-12-08', {}]];
+  const r = setUpOpen(rows, { now: '2026-12-02', today: '2026-12-09' });
+  assert.equal(r.report.open.length, 1);
+  assert.match(r.todo, /\(was due December 2, 2026\)/, 'past due today, though not on the day the week is named by');
+  assert.match(r.week, /\(due December 2, 2026\): Not turned in yet/);
 });

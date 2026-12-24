@@ -65,7 +65,7 @@ test('00\'s editor functions still run in a project without 00b (no web app ther
 test('Docket IV: a student can no longer write a parent-report record or read the roster\'s reports', () => {
   const { exported } = loadGasFiles(
     [S('00_SharedConfig.js'), S('00c_CentralLedgerShared.js'), S('00d_TeacherDashboardShared.js'), S('00e_StudentDashboardShared.js'), S('00b_ScriptOwnerGuard.js'), S('29_StudentContextAggregator.js'), S('36_WeeklyParentReport.js'),
-      S('55b_LessonAssignmentData.js'), S('55c_Lessons.js')],
+      S('52c_Unenrolled.js'), S('71_TurnInCodes.js'), S('55b_LessonAssignmentData.js'), S('55c_Lessons.js')],
     ['recordParentReportCopied', 'generateWeeklyParentReports'], { Session: session(STUDENT, TEACHER) });
   assert.throws(() => exported.recordParentReportCopied(STUDENT, new Date(), { subject: 'x', text: 'y' }), /Not authorized/);
   assert.throws(() => exported.generateWeeklyParentReports(), /Not authorized/);
