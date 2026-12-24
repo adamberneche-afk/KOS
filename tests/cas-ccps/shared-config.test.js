@@ -447,7 +447,7 @@ test('getCompetencyTextMap_: a cache hit returns the cached map without re-readi
 
   // Cross-check via the raw sandbox cache too, confirming the put() actually
   // happened under the documented key.
-  const cached = sandbox.CacheService.getScriptCache().get('competency_registry_text_map_v1');
+  const cached = sandbox.CacheService.getScriptCache().get('competency_registry_text_map_v2');
   assert.ok(cached, 'expected a cache entry under the documented key');
 });
 
@@ -457,10 +457,16 @@ test('getCompetencyTextMap_: removing the cache entry (simulating a re-import) f
 
   exported.getCompetencyTextMap_(sheet); // populate the cache
   sheet.rows[1][1] = 'Updated after re-import';
-  sandbox.CacheService.getScriptCache().remove('competency_registry_text_map_v1'); // what importCompetencyRegistry() does
+  sandbox.CacheService.getScriptCache().remove('competency_registry_text_map_v2'); // what importCompetencyRegistry() does
 
   const afterInvalidation = exported.getCompetencyTextMap_(sheet);
   assert.equal(afterInvalidation['COMP-1'], 'Updated after re-import');
+});
+
+test('getCompetencyTextMap_: an ID Sheets stored as a date still finds its text', () => {
+  const { exported, sandbox } = load(['getCompetencyTextMap_']);
+  const sheet = makeRegistrySheet([[new sandbox.Date(8175, 4, 1), 'Demonstrate a strong work ethic.', '', '', '', '', 'TRUE']]);
+  assert.deepEqual(exported.getCompetencyTextMap_(sheet), { '8175-5': 'Demonstrate a strong work ethic.' });
 });
 
 test('getCompetencyTextMap_: a missing registry sheet returns an empty map, never throws', () => {

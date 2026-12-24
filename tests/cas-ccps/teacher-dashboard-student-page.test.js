@@ -53,7 +53,7 @@ function setUp() {
   reg.appendRow([AMY, 'Amy', doc.getId(), 'https://docs.google.com/document/d/' + doc.getId() + '/edit',
     new Date(), new Date(), 'TRUE']);
   reg.appendRow([BO, 'Bo', 'other-doc', 'https://docs.google.com/document/d/other-doc/edit', new Date(), new Date(), 'TRUE']);
-  return { exported };
+  return { exported, ss, sandbox };
 }
 
 test('getStudentDetail: this week\'s report and the context doc by week, newest first', () => {
@@ -74,6 +74,21 @@ test('getStudentDetail: this week\'s report and the context doc by week, newest 
   ]);
   assert.equal(d.context.weeks[1].items.length, 2, 'blank lines and the title are left out');
   assert.deepEqual(d.context.weeks.map(w => w.bookmark), ['id.1', ''], 'the week\'s bookmark, for a link to it');
+});
+
+test('getStudentDetail: the report card names a rated competency that has no wording', () => {
+  const { exported, ss, sandbox } = setUp();
+  const log = ss.insertSheet('SCRDecisionLog');
+  log.appendRow(new Array(10).fill('h'));
+  ['8175-5', '9999-1'].forEach((id) => log.appendRow(['d-' + id, AMY, id, '', 2, 'CONFIRMED', new sandbox.Date(), TEACHER, '', '']));
+  const registry = ss.insertSheet('CompetencyRegistry');
+  registry.appendRow(['competency_id', 'competency_text']);
+  registry.appendRow(['8175-5', 'Demonstrate work ethic.']);
+  const r = exported.getStudentDetail(AMY).report;
+  assert.equal(r.progressCount, 2);
+  assert.deepEqual([...r.unnamed], ['9999-1']);
+  assert.match(r.preview, /Demonstrate work ethic \[8175-5\]: 2 \(without supervision\)\n  • 1 more competency was rated/);
+  assert.doesNotMatch(r.preview, /9999/);
 });
 
 test('getStudentDetail: another teacher\'s student gets neither report nor doc', () => {

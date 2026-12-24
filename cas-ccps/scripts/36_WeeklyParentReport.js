@@ -92,7 +92,8 @@
 //     lesson, a locked part), a course they left, or a marking period that
 //     has closed; work left unfinished when one closed is named as that.
 //   - Progress covers the current marking period only, with each
-//     competency's text and the 1-5 scale in words (1 is the highest).
+//     competency's text and the 1-5 scale in words (1 is the highest). One
+//     with no text anywhere is counted, not named: never a bare code.
 //   - The student's first name, never their account; the teacher's name and
 //     address at the end.
 //
@@ -259,10 +260,16 @@ function _prLessonTitles_() {
   return out;
 }
 
-// { competencyId: text }, from the lessons' milestones ("8175-39 Explain
-// ..."), which quote each competency's VDOE wording.
-function _prCompetencyText_() {
+// { competencyId: text }: the CompetencyRegistry tab's VDOE wording, which the
+// teacher rates against (95). The lessons' milestones ("8175-39 Explain ...")
+// quote only the competencies a lesson lists; they fill in for one the tab lacks.
+function _prCompetencyText_(ss) {
   const out = {};
+  const registry = getCompetencyTextMap_(ss.getSheetByName(TABS.competencyRegistry));
+  Object.keys(registry).forEach(function (id) {
+    const text = String(registry[id] || "").replace(/\s+/g, " ").trim().replace(/\.$/, "");
+    if (id && text) out[id] = text;
+  });
   const lessons = lessonAll_();
   Object.keys(lessons).forEach(function (key) {
     (lessons[key].milestones || []).forEach(function (m) {
@@ -546,10 +553,14 @@ function renderWeeklyParentReportText_(report) {
   if (report.progress.length === 0) {
     lines.push("  No competency ratings confirmed yet.");
   } else {
-    report.progress.forEach(function (p) {
+    const named = report.progress.filter(function (p) { return p.text; }), more = report.progress.length - named.length;
+    named.forEach(function (p) {
       const words = SCR_RATING_LABELS[p.rating] ? p.rating + " (" + SCR_RATING_LABELS[p.rating].toLowerCase() + ")" : String(p.rating);
-      lines.push("  • " + (p.text ? p.text + " [" + p.competencyId + "]" : p.competencyId) + ": " + words);
+      lines.push("  • " + p.text + " [" + p.competencyId + "]: " + words);
     });
+    // Never a bare code: a family can't look one up. The teacher's card names it (07).
+    if (more) lines.push("  • " + more + (named.length ? " more" : "") + (more === 1 ? " competency was" : " competencies were") +
+      " rated. Reply to this email to ask about " + (more === 1 ? "it." : "them."));
   }
 
   lines.push("");
@@ -618,7 +629,7 @@ function generateWeeklyParentReports(now, onlyEmail, today) {
   const decisionsByStudent = _readConfirmedCompetencyDecisions_(cfg, teacher);
   const ctx = {
     titles: _prLessonTitles_(),
-    competencyText: _prCompetencyText_(),
+    competencyText: _prCompetencyText_(ss),
     assignmentOf: _prAssignmentOfWorkspace_(ss),
     term: _prCurrentTermWindow_(asOf),
     endedTerm: weekTerm,
