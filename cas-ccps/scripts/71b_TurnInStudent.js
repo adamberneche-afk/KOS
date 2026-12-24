@@ -260,7 +260,7 @@ function turnInCardHtml(a) {
     h += '<p class="ti-p">This marking period has ended, so this page can\\u2019t give a code for it. Ask your teacher.</p>';
   } else {
     if (t.state === "NOT_YET") {
-      h += '<p class="ti-notyet"><b>Not yet:</b> ' + esc(t.reason || "Your answer doesn\\u2019t answer the question yet.") + ' Rewrite it and send it again.</p>';
+      h += '<p class="ti-notyet"><b>Not yet:</b> ' + esc(t.reason || "Your answer doesn\\u2019t answer the question yet.") + ' Rewrite it and send it again.</p><p class="ti-p">AI checked this answer. If you think the check is wrong, ask your teacher, who can give you the code.</p>';
     } else if (t.state === "CHECK_FAILED") {
       h += '<p class="ti-notyet">We couldn\\u2019t check your answer. Your teacher can see it. You can also send it again.</p>';
     }

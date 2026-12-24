@@ -25,7 +25,7 @@ In this class, an AI feedback helper reads your work and leaves feedback on your
 ### Two things it does score
 
 - **Warm-ups.** The AI scores each warm-up answer, and those points count toward one practice grade, up to the goal your teacher sets for the term. Your teacher can change any score, and you can see your progress toward the goal.
-- **The turn-in code.** After feedback, you answer one question about it. The AI checks whether your answer addresses the feedback; if it does, you get the code that marks the assignment complete. If it says "Not yet", you can answer again, and your teacher can also give you the code.
+- **The turn-in code.** After feedback, you answer one question about it. The AI checks whether your answer addresses the feedback; if it does, you get the code that marks the assignment complete. If it says "Not yet", the card tells you AI checked it. You can answer again, and your teacher can also give you the code.
 
 ### What it can see
 
@@ -47,13 +47,13 @@ If the feedback looks wrong or you do not understand it, tell your teacher. Your
 | Notice sentence | Claim or file that supports it |
 |---|---|
 | The AI is Gemini, running inside the school's Google account | "CAS runs inside the district's Google Workspace"; "Google's services (Gemini through Workspace Studio, and Google Translate for home-language reports) process the AI parts" |
-| Its feedback on a document is labeled as AI feedback | `37_FlowInputBuilder.js`: the feedback begins "CAS feedback (AI)", as a comment (this deployment's setting, `FEEDBACK_AS_COMMENT` on `_CONFIG`) or written into the Doc; `25_WarmUpWriter.js` for a warm-up Doc; `13_StudentDashboardPage.html` for the dashboard. Feedback written into a Doc before that label was live has none. A turn-in "Not yet" has no label, so the notice doesn't say it does |
+| Its feedback on a document is labeled as AI feedback | `37_FlowInputBuilder.js`: the feedback begins "CAS feedback (AI)", as a comment (this deployment's setting, `FEEDBACK_AS_COMMENT` on `_CONFIG`) or written into the Doc; `25_WarmUpWriter.js` for a warm-up Doc; `13_StudentDashboardPage.html` for the dashboard. Feedback written into a Doc before that label was live has none |
 | It helps write the warm-up questions | `41_WarmUpFlowBridge.js`: Flow 3 writes the question, and one from the lesson goes out when the AI's fails its checks |
 | Result is Passed or Revise; formative; the teacher can change it | `FI_RESULT_PASSED` and `FI_RESULT_REVISE` in `37_FlowInputBuilder.js`; the glossary in `00e`; `94b_ResultCorrectionTeacher.js` |
 | Feedback usually arrives before the teacher reads it; sometimes held | Flow 2's harvest posts without review; the consistency hold (`39g_HeldFeedback.js`) holds new feedback below the agreement threshold |
 | It does not decide ratings or summative grades | "Every competency rating and every summative grade is decided by the teacher; the AI's own results (Passed or Revise, a warm-up's score, the turn-in check) are formative, and the teacher can overrule them" |
 | It scores warm-ups, which count toward a practice grade; the teacher can change a score | `41_WarmUpFlowBridge.js` (`writeFinalScores_`); `80_WarmUpPoints.js` (the term goal, D27); `80d_WarmUpScores.js` (the change) |
-| It checks the turn-in answer; the teacher can grant the code | `71_TurnInCodes.js`, `72_TurnInCheckFlow.js`, `73_TurnInTeacherPanel.js` |
+| It checks the turn-in answer; the card says so on a "Not yet"; the teacher can grant the code | `71_TurnInCodes.js`, `71b_TurnInStudent.js`, `72_TurnInCheckFlow.js`, `73_TurnInTeacherPanel.js` |
 | It sends nothing to families; what a report's numbers and stage words rest on | "The teacher sends each weekly parent report. Its scores and ratings are the teacher's; where each piece of work stands comes from the AI's check, which the teacher can change" (`36_WeeklyParentReport.js`) |
 | Warm-ups are practice; the teacher sets the term goal | Sprint 5.4 (D27): built, with the term goal in the Warm-up points panel; the student guide says warm-ups are practice. **The operator's own wording governs this line** |
 | What it sees | `FERPA_DATA_MAP.md`: Flow 2's input carries the submission's answers, the process reflection and the earlier parts' work (FlowInput, ReflectionLog); Flow 3 the lesson, a progress summary with no name, email or student number ("Flow 3 and the student's name"), the writing grade level (`41c_WarmUpReadingLevel.js`) and the last warm-up answer; Flow 4 the question and the new answer; Flow 6 one answer, its question and competency (TurnInChecks). Flow 5 is retired |

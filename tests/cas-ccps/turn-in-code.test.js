@@ -672,6 +672,11 @@ test('the card renders each state from its data alone, with no server call', () 
   const notYet = as({ state: 'NOT_YET', reason: 'Say which section.', question: 'Q?' });
   assert.match(notYet, /<b>Not yet:<\/b> Say which section\. Rewrite it and send it again\./);
   assert.match(notYet, /<textarea/);
+  const label = require('../../cas-ccps/data/Vocabulary.json').labels.find((l) => /turn-in Not yet/.test(l.surface)).wording;
+  assert.ok(notYet.includes('send it again.</p><p class="ti-p">' + label + '</p>'), 'a Not yet says AI decided it, and who can overrule it');
+  for (const state of ['ANSWER', 'CHECK_FAILED', 'PENDING_CHECK', 'TERM_CLOSED', 'READY']) {
+    assert.ok(!as({ state, question: 'Q?', code: 'C-1' }).includes('AI checked'), state + ': the AI turned nothing down');
+  }
   assert.match(as({ state: 'TERM_CLOSED' }), /Ask your teacher/);
   assert.equal(ctx.turnInCardHtml({ configId: 'X1' }), '', 'no turnIn: nothing');
   assert.match(as({ state: 'ANSWER', question: '<b>x</b>' }), /&lt;b&gt;x&lt;\/b&gt;/, 'the question is escaped');

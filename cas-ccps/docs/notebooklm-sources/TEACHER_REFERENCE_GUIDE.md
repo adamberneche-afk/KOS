@@ -219,7 +219,7 @@ A turn-in code is what a student pastes into the Canvas assignment for completio
 
 | Tab | What it does |
 | --- | --- |
-| Review answers | Answers the check couldn't run on, and, if you tick the box, answers it said don't address the feedback yet. You see the student, the assignment, the competency, the question, their answer and the check's reason. **Issue code** gives the code with your reason (that is how you overrule the check). **Leave it** changes nothing; the student can answer again |
+| Review answers | Answers the check couldn't run on, and, if you tick the box, answers it said don't address the feedback yet. You see the student, the assignment, the competency, the question, their answer and the check's reason. **Issue code** gives the code with your reason (that is how you overrule the check). **Leave it** changes nothing; the student can answer again. A student's “Not yet” says AI checked the answer and to ask you if they think the check is wrong, so tick the box when one asks |
 | Give a code | One student, one assignment, with your reason: for an exception or an outage. If they already have a code, you see that one. Copy it if you need to |
 | Open an assignment | After its marking period, an assignment gives no codes. Open one for every student on it, with a reason and an optional end date, and close it when you're done. Students still answer the question; opening gives no code by itself |
 | Check Canvas | Reads the codes students pasted in Canvas, checks each against the codes CAS gave out, and makes a report; with a gradebook export, also a file that gives completion for each valid one (below) |

@@ -140,6 +140,11 @@
    "status": "proposed"
   },
   {
+   "surface": "Student Dashboard, a turn-in Not yet",
+   "wording": "AI checked this answer. If you think the check is wrong, ask your teacher, who can give you the code.",
+   "status": "proposed"
+  },
+  {
    "surface": "Weekly parent report",
    "wording": "A line saying which parts are suggestions and that the teacher sent it",
    "status": "proposed"
