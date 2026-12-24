@@ -133,7 +133,7 @@ that gap for student accounts.
 
 A message with any sign that a student may be unsafe is never summarized.
 Two checks set it independently: a word check that runs before Gemini
-(`60b`; a Flow that is down can't hide one), and Gemini's own safety flag.
+(`00s`; a Flow that is down can't hide one), and Gemini's own safety flag.
 Either one adds `KOS/Family/Now` and puts the thread first in the signal doc
 as "needs you now".
 
@@ -141,8 +141,10 @@ as "needs you now".
 else ("she is cutting herself", "se quiere matar") as well as "I". It is
 broad on purpose: a false alarm costs one look. The lists are
 `FMS_SAFETY_TERMS`, `FMS_SAFETY_TERMS_ES`, `FMS_CRISIS_PATTERNS` and
-`FMS_SAFETY_PATTERNS`; the tests hold sentences that must match and ordinary
-ones that must not. Add a phrase there when a message is missed.
+`FMS_SAFETY_PATTERNS`, in `00s_SafetyWords.js`; the tests hold sentences that
+must match and ordinary ones that must not. Add a phrase there when a message
+is missed. The check on student writing (`96`, switched off) reads the same
+lists, so a change there changes both.
 
 **Mail that isn't recognized as family mail** (an address that isn't listed
 and no student named, or a colleague's "one of your students") is checked

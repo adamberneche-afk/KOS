@@ -35,7 +35,7 @@ function wqRow({ googleId = ME, date, status, docId = '', extraCredit = '',
 // rows: [{ wq, tb? }] where tb is { warmup, response, submittedAt, reply }.
 function load(rows, viewer = ME) {
   const { exported, sandbox } = loadGasFiles(
-    [S('00_SharedConfig.js'), S('00f_SystemTextScreen.js'), S('00c_CentralLedgerShared.js'), S('00d_TeacherDashboardShared.js'), S('00i_CasTheme.js'), S('00e_StudentDashboardShared.js'), S('00k_FlowPause.js'), S('13_StudentDashboard.js'), S('80_WarmUpPoints.js'), S('91_TalkRequests.js'), S('91b_TalkRequestStudent.js'), S('13e_StudentDashboardWarmUpCue.js'), S('71_TurnInCodes.js'), S('71b_TurnInStudent.js')],
+    [S('00_SharedConfig.js'), S('00f_SystemTextScreen.js'), S('00c_CentralLedgerShared.js'), S('00d_TeacherDashboardShared.js'), S('00i_CasTheme.js'), S('00e_StudentDashboardShared.js'), S('00k_FlowPause.js'), S('13_StudentDashboard.js'), S('80_WarmUpPoints.js'), S('91_TalkRequests.js'), S('91b_TalkRequestStudent.js'), S('13e_StudentDashboardWarmUpCue.js'), S('71_TurnInCodes.js'), S('71b_TurnInStudent.js'), S('00s_SafetyWords.js'), S('96_WritingAlerts.js'), S('96b_WritingCheck.js')],
     ['getStudentWarmUps_', 'resolveWarmUpStatus_', 'buildStudentDashboardHtml_', 'submitWarmUpAnswer', 'submitWarmUpReply'],
     { Session: { getActiveUser: () => ({ getEmail: () => viewer }), getScriptTimeZone: () => 'America/New_York' } });
   const ss = sandbox.SpreadsheetApp.create('Central Ledger');

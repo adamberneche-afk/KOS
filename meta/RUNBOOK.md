@@ -49,7 +49,7 @@ say so to the operator.
 - **Restart:** `installLedgerCycle()` (Central Ledger, `64_LedgerCycle`).
   It replaces any job's own trigger with the one cycle.
 
-### `bridgeQueue`, `runStagingTurnstile`, `buildFlowInputRows`, `harvestFlowInputResults`, `backPropagateCompletions`, `buildWarmUpFlowInputs`, `harvestWarmUpFlowReturns`, `registerDeliveredWarmUps`, `runAlignmentLogBackfill_`, `runQueueWatchdog`, `unlockReadyParts`, `runTurnInCheckFlow`
+### `bridgeQueue`, `runStagingTurnstile`, `buildFlowInputRows`, `harvestFlowInputResults`, `backPropagateCompletions`, `buildWarmUpFlowInputs`, `harvestWarmUpFlowReturns`, `registerDeliveredWarmUps`, `runAlignmentLogBackfill_`, `runQueueWatchdog`, `unlockReadyParts`, `runTurnInCheckFlow`, `runWritingAlerts`
 
 - **Runs:** inside `runLedgerCycle` (above), not on triggers of their own.
   The table lists them because `restoreLedgerTriggers()` can give each its
@@ -57,6 +57,7 @@ say so to the operator.
 - **Ran?** Each has a line in `showSetupStatus()`'s TRIGGERS section.
 - **Restart:** `installLedgerCycle()`, not their own triggers.
 - **Pause one flow** (13.3): a `_CONFIG` row `FLOW_<n>_PAUSED` = `all` (2 feedback, 3 warm-ups, 4 warm-up scoring, 6 turn-in check); clear it to resume. Nothing new goes to that flow, what was sent comes back, and nothing waiting is lost: warm-ups fall back to the teacher's own at 6:15, and you can give turn-in codes by hand. The morning notice and the Teacher Dashboard say what is paused. Use this, not removing a trigger, to stop one flow.
+- **The student-writing alert** (`runWritingAlerts`, 96c) is switched off: `STUDENT_WRITING_CHECK` in `_CONFIG`, and only `all` turns it on. More ▾ › Send a test alert on the Teacher Dashboard shows that it reaches you, on or off. The 6:15 email says when an alert is still open, an alert email failed, or the check stopped.
 
 ### `updateAllStudentProfiles`, `syncArtifactCompetencies`, `runWarmUpEvaluation`, `buildWarmUpQueues`
 
@@ -348,6 +349,7 @@ WAITING ON YOU; SCR suggestions.
 | `runWeeklyParentReportPrep` | Fridays, about 05:00 | `installWeeklyParentReportTrigger()` (36_WeeklyParentReport.js) | yes |
 | `runWeeklySCRSuggestionUpdate_` | every 7 days, about 04:00 | `installSCRTrigger_()` (30_SCRSuggestionEngine.js) | yes |
 | `runWeeklyStudentAggregation_` | every 7 days, about 03:00 | `installStudentAggregatorTrigger_()` (29_StudentContextAggregator.js) | yes |
+| `runWritingAlerts` | every `mins` (computed) min | `restoreLedgerTriggers()` (64_LedgerCycle.js) | yes |
 | `syncArtifactCompetencies` | daily, about 03:05 | `installArtifactSyncTrigger_()` (33_ArtifactCompetencyBridge.js) | yes |
 | `unlockReadyParts` | every `mins` (computed) min | `restoreLedgerTriggers()` (64_LedgerCycle.js) | yes |
 | `updateAllStudentProfiles` | daily, about 03:00 | `installWarmUpTriggers_()` (24_WarmUpBridge.js) | yes |

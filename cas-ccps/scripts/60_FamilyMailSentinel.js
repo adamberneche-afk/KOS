@@ -59,7 +59,7 @@
 // SAFETY. A message with any sign that a student may be unsafe is never
 // summarized: KOS/Family/Now goes on the thread, and the signal doc lists it
 // first as "needs you now". Two independent checks set it: Gemini's safety
-// flag, and a word check here (60b's lists) that runs before Gemini sees
+// flag, and a word check here (00s's lists) that runs before Gemini sees
 // anything, so a Flow that is down cannot hide one. Mail that is not family
 // mail is checked too, for crisis words only: a match is labeled, logged and
 // alerted, and never sent to Gemini (source "unlisted").
@@ -595,7 +595,7 @@ function _fmsFindRosterName_(text, roster) {
 // a word's edges and a possessive dropped. "Ana’s" → "ana", "'Bo'" → "bo",
 // "Smith-Jones" → "smith", "jones"; "O'Brien" stays "o'brien".
 function _fmsNameTokens_(text) {
-  return _fmsFold_(text).replace(/[‘’ʼ]/g, "'").split(/[^a-z']+/) // 60b: "José" → "jose"
+  return _fmsFold_(text).replace(/[‘’ʼ]/g, "'").split(/[^a-z']+/) // 00s: "José" → "jose"
     .map(function (w) { return w.replace(/^'+/, "").replace(/'s$/, "").replace(/'+$/, ""); })
     .filter(Boolean);
 }
@@ -1340,7 +1340,7 @@ function _fmsApplyNicknames_(roster) {
 // the redactor and the leak check.
 function _fmsNameParts_(name) {
   const clean = function (t) {
-    return _fmsFold_(t).replace(/[^a-z' -]+/g, " ").split(/\s+/).filter(Boolean); // 60b
+    return _fmsFold_(t).replace(/[^a-z' -]+/g, " ").split(/\s+/).filter(Boolean); // 00s
   };
   const n = String(name).trim();
   const comma = n.indexOf(",");
@@ -1665,9 +1665,3 @@ function _fmsFamilyKey_(identity) {
 function _fmsJoinNote_(a, b) { return a ? String(a) + "; " + b : b; }
 function _fmsTrue_(v) { return v === true || String(v).toUpperCase() === "TRUE"; }
 function _fmsEndsWith_(s, suffix) { return s.length >= suffix.length && s.slice(-suffix.length) === suffix; }
-// Whole words or phrases only: "gun" must not match "begun".
-function _fmsHasAny_(text, terms) {
-  const t = _fmsWordText_(text); // 60b
-  for (let i = 0; i < terms.length; i++) if (t.indexOf(" " + terms[i] + " ") !== -1) return true;
-  return false;
-}

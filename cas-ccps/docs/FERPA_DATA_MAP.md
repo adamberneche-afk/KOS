@@ -48,7 +48,8 @@ earlier is past; a 1-year record from 2024-25 or earlier is past.
 | | 1 year | `StudentProfiles`, `WarmUpRegistry`, `WarmUpTextBox`, `WarmUpResponses`, `SCRSuggestions`, `FlowInput`, `Flow3Input`, `Flow4Input`, `Flow5Input`, `ReviewQueue`, `STAGING_PIPELINE`, `TalkRequests` (until D-B decides its tier) | `WORKING_DATA_RETENTION_YEARS` |
 | Student Docs | with their row | A student's workspace Doc follows its `Ledger` row; a warm-up Doc follows its `WarmUpQueue` row. Feedback posted as comments (`FEEDBACK_AS_COMMENT`) is part of the Doc and goes with it; the Teacher Dashboard's feedback history (`90_FeedbackHistory.js`) reads those comments live for the student's own teacher and keeps no copy | — |
 
-Kept on their own rules, outside the schedule: `StudioConfig` and `Flow2Drift`
+Kept on their own rules, outside the schedule: `WritingAlerts` (96: kept until
+the division names a period; nothing deletes a row), `StudioConfig` and `Flow2Drift`
 (39b, 2026-11-16: what Studio runs and the daily probe's results on fixed
 fixture text; no student data, kept as the system's own record), `WarmUpGoals` (80: each teacher's warm-up
 goal per term, one row per change; no student data, kept as the record of
@@ -572,6 +573,16 @@ ones, and one with a decision only when SCRDecisionLog holds that decision.
 | **Visible to** | The student, their own requests only (by session identity); the authorized teacher, via `_isAuthorizedTeacher_()`, only requests for their own students |
 | **Retention** | Working data in 57's schedule, by `RequestedAt`, until D-B decides its tier |
 
+### WritingAlerts
+| | |
+|---|---|
+| **Status** | Built and **switched off** (`STUDENT_WRITING_CHECK`, blank by default). While it is off nothing is checked and no student row is written; the tab exists only once a test alert is sent, and that row has no student in it. |
+| **Fields** | Alert ID, found-at, student email, kind of writing (assignment, reflection, turn-in answer, warm-up), the work's ConfigID or the warm-up's queue ID, file ID, a copy of the answer, a one-way code of the sentences that matched, teacher email, status (OPEN or CLOSED), first and second email times, opened-at, closed-at, outcome (one of three fixed choices: handed to a counselor or administrator, acted on it, not a concern). The words that matched are not recorded. The answer is copied only when it was typed into CAS, because one that was refused or replaced is kept nowhere else; writing in a file has a link and no copy. No typed text from the teacher. |
+| **Why collected** | **So a teacher sees at once when a student's own writing may mean someone is in danger** (`96_WritingAlerts.js`, 96b, 96c, 96d). A word list (`00s`) reads what the student submits; no AI is involved and nothing leaves Google. A match emails the teacher a count and the dashboard's link, never a name or a word of the writing. A person decides what it means and what to do. |
+| **Read by** | 96b: the student's earlier alerts, so the same words aren't alerted twice. 96c: which emails are due, and a count for the 6:15 email. 96d: the teacher's list. No other file may read it (a test holds this): never a parent report, an AI prompt, the class list or a count by student. |
+| **Visible to** | The authorized teacher, via `_isAuthorizedTeacher_()`, only for alerts addressed to them; and anyone who can open the Central Ledger. Never the student. The backup person, if one is named, gets an email without a name and can't open the teacher's dashboard. |
+| **Retention** | Until the division names a period. Nothing is deleted before then. How an alert is handled in a records request is the division's decision. |
+
 ### ResultCorrections
 | | |
 |---|---|
@@ -637,7 +648,7 @@ retention decision matters more for this tab than for any other.
 | **Where** | The teacher's private *Family Mail Sentinel* spreadsheet, not the Central Ledger (`cas-ccps:family-sentinel`, `60_FamilyMailSentinel.js`) |
 | **Fields** | `FamilyMailLog` also records `Alerted_At`, when the safety alert email went out for that message. `FamilyMailInput`: the Gemini prompt with one student or parent email, names, addresses, phone numbers and long numbers redacted. `FamilyMailReturn`: Gemini's JSON answer. `FamilyMailLog`: Gmail message and thread IDs, received time, source (student/parent/staff/canvas/external/unlisted), a hashed family key, course, period, status, category, urgency, safety and sensitive flags, a one-line ask checked to name nobody, a due date, whether it needs a reply (`Needs_Reply`, 2026-10-20). `FamilyContacts`: parent address → student email, entered by the teacher. | `Nicknames` (since 2026-11-01): a student's account and the names they go by that the roster doesn't hold, typed by the teacher, so the redactor can hide them; never sent anywhere.
 | **Why collected** | So the KOS Claude Project can say how urgent student and parent mail is without reading it: the log feeds the name-free `KOS_FAMILY_SIGNAL` doc. |
-| **Mail not recognized as family mail** | Read in memory for crisis words (`60b`). A match gets a `FamilyMailLog` row with source `unlisted`: IDs, a time and a hash of the sender's address. No text is kept and none goes to Gemini |
+| **Mail not recognized as family mail** | Read in memory for crisis words (`00s`, `60b`). A match gets a `FamilyMailLog` row with source `unlisted`: IDs, a time and a hash of the sender's address. No text is kept and none goes to Gemini |
 | **Read by** | `60_FamilyMailSentinel.js` and the Workspace Flow (which reads `FamilyMailInput` and writes `FamilyMailReturn`). The roster comes from the Central Ledger's `Ledger` tab and parent addresses from `ParentReportLog`, both read-only. |
 | **Visible to** | The teacher who owns the sheet. |
 | **Retention** | `FamilyMailInput` and `FamilyMailReturn` rows are deleted once harvested, and any input row after 48 hours unanswered. `FamilyMailLog` rows after 30 days (fixture rows kept). The mail itself stays in Gmail as before. |

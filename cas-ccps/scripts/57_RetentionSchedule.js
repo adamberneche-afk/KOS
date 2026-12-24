@@ -50,7 +50,9 @@
 //      run: run it again until it says done, which clears the approval and
 //      the list. Each run is a DispositionLog row, counts only.
 //
-// Not in the schedule: WarmUpFlowReturn (41 deletes harvested rows after
+// Not in the schedule: WritingAlerts (96: alerts about student writing, and
+// the copied answers with them, are kept until the division names a period;
+// nothing deletes them), WarmUpFlowReturn (41 deletes harvested rows after
 // 14 days), TurnInCheckInput and TurnInCheckReturn (72 removes the answer
 // from an input row once its check is done, and deletes finished rows of
 // both after 14 days), the Family Mail Sentinel tabs (60's own rules, FERPA_DATA_MAP),

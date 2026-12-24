@@ -4,6 +4,8 @@
 
 > **Filed 2026-12-09** for item 7.3 in [`SPRINTS_2027-01.md`](../SPRINTS_2027-01.md) (readiness review, build 6). **It touches student safety and what a student sees. It is a proposal until the division has given its procedure and the operator says "build".** Tested with made-up text only. Re-verify references at pickup.
 
+> **2026-12-24: the alert is built on its own, switched off** (`96_WritingAlerts.js`, 96b to 96e): the word check, the two emails, the teacher's list and a test alert. The hold itself, and the model's flag, are still only proposed. The alert's tab is `WritingAlerts`.
+
 > **Reviewed 2026-12-12 against the code** (four reviewers, the operator's request). Verdict: **adopt with changes; do not build until the alert channel is proven and the division's procedure is in hand.**
 > - **Build on 39g, not beside it:** `39g_HeldFeedback.js` already has the HELD state, `reviewHeldFeedback`/`releaseHeldFeedback`, supersede on resubmit, the teacher's "HELD FOR YOUR REVIEW" label and the student line. Add a hold reason; no `SafetyHolds` tab or second release path.
 > - **The student line** is the decided one, "Your teacher may be reviewing this feedback" (12-07); a different line would reveal which holds are safety holds.

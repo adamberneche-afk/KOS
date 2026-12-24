@@ -1860,7 +1860,7 @@ function submitWork(btn) {
   scriptRun()
     .withSuccessHandler(function(res) {
       if (res && res.ok && res.questions && res.questions.length) {
-        _reflect[fileId] = { configId: configId, questions: res.questions, answers: [], msg: "" };
+        _reflect[fileId] = { configId: configId, questions: res.questions, answers: [], msg: "", sendShort: res.sendShort };
         if (_lastDashData) render(_lastDashData);
         return;
       }
@@ -1924,7 +1924,7 @@ function sendReflection(btn) {
   const r = _reflect[fileId];
   if (!r) return;
   const short = r.questions.some(function(q, i) { return countWords(r.answers[i]) < REFLECT_MIN_WORDS; });
-  if (short) {
+  if (short && !(r.sendShort && r.answers.join("").trim())) { // sendShort: the server reads it, then says it's short
     r.msg = "Answer each question in at least " + REFLECT_MIN_WORDS + " words.";
     if (_lastDashData) render(_lastDashData);
     return;

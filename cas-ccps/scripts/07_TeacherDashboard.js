@@ -2144,9 +2144,9 @@ function buildDashboardHtml_(cfg) {
   let demoUrl = "";
   try { demoUrl = studentDemoUrl_(cfg || getConfig_()); } catch (e) { demoUrl = ""; }
   return renderPageTemplate_("07_TeacherDashboardPage", {
-    demoMenuItem: demoUrl
+    demoMenuItem: writingTestMenuItemHtml_() + (demoUrl
             ? '<a id="demo-student-btn" role="menuitem" tabindex="-1" href="' + demoUrl + '" target="_blank" rel="noopener" title="The Student Dashboard with a made-up student, on your lessons. Nothing is saved."><span aria-hidden="true">👁</span> View as a student</a>'
-            : '<button id="demo-student-btn" type="button" role="menuitem" tabindex="-1" onclick="alert(\'The Student Dashboard URL is not set. Set STUDENT_DASHBOARD_URL (a _CONFIG row in the Central Ledger), then reload.\')"><span aria-hidden="true">👁</span> View as a student</button>',
+            : '<button id="demo-student-btn" type="button" role="menuitem" tabindex="-1" onclick="alert(\'The Student Dashboard URL is not set. Set STUDENT_DASHBOARD_URL (a _CONFIG row in the Central Ledger), then reload.\')"><span aria-hidden="true">👁</span> View as a student</button>'),
     CLIENT_ESC_JS: CLIENT_ESC_JS,
     CAS_THEME_HTML: CAS_THEME_HTML,
     dashPackJs: pageScriptJs_("07c_DashboardPackScript") + pageScriptJs_("65d_LessonPasteScript") + pageScriptJs_("51d_CourseStartScript") + pageScriptJs_("55h_LessonMapScript"), // 07c: the packed roster's reader; 65d: the lesson editor's paste; 51d: start a course; 55h: the lesson map
@@ -2154,7 +2154,7 @@ function buildDashboardHtml_(cfg) {
     CLIENT_WORDS_JS: CLIENT_WORDS_JS,
     warmUpPointsPanel: warmUpPointsPanelHtml_(),
     fragileCard: fragileCardHtml_(),
-    doneForYouLine: doneForYouLineHtml_() + talkListPanelHtml_() + heldFeedbackPanelHtml_() + resultCorrectionPanelHtml_() + competencyRatingsPanelHtml_() + renderPageTemplate_("07b_WaitStripPanel", {}) + canvasCheckPanelHtml_(), // 82, 91e, 39j, 94c, 95b, 07b, 74b
+    doneForYouLine: writingAlertPanelHtml_(cfg) + doneForYouLineHtml_() + talkListPanelHtml_() + heldFeedbackPanelHtml_() + resultCorrectionPanelHtml_() + competencyRatingsPanelHtml_() + renderPageTemplate_("07b_WaitStripPanel", {}) + canvasCheckPanelHtml_(), // 96e, 82, 91e, 39j, 94c, 95b, 07b, 74b
     lastWeekReportCard: lastWeekReportCardHtml_(),
     familyContactPanel: feedbackHistoryPanelHtml_() + familyContactPanelHtml_() + homeLanguagePanelHtml_(), // 90b, 83b, 85b
     classMapPanel: classMapPanelHtml_(),

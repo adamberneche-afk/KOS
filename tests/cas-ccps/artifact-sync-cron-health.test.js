@@ -36,7 +36,7 @@ function loadCentralLedger() {
     path.join(SCRIPTS, '02_Form1_IntakeAndWorkspaceGenerator.js'), // shareWithoutEmail_
     path.join(SCRIPTS, '22_LessonContextHandler.js'),
     path.join(SCRIPTS, '23_StudentProfileManager.js'),
-    path.join(SCRIPTS, '25_WarmUpWriter.js'),
+    path.join(SCRIPTS, '25_WarmUpWriter.js'), path.join(SCRIPTS, '00s_SafetyWords.js'), path.join(SCRIPTS, '96_WritingAlerts.js'), path.join(SCRIPTS, '96b_WritingCheck.js'),
     path.join(SCRIPTS, '33_ArtifactCompetencyBridge.js'),
     path.join(SCRIPTS, '53_AssignmentSeeder.js'),
     path.join(SCRIPTS, '54_StudentAssignments.js'),

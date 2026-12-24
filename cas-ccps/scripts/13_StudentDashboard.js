@@ -1495,6 +1495,9 @@ function _dashWarmUpSave_(queueId, text, kind) {
   const max = kind === "answer" ? DASH_ANSWER_MAX : DASH_REPLY_MAX;
   const t = String(text || "").trim();
   if (!t) return { ok: false, error: kind === "answer" ? "Write your answer first." : "Write your reply first." };
+  const cfg = getConfig_();
+  // Every save, before it can be turned away or replace an earlier one (96b).
+  writingCheck_(cfg, { kind: kind === "answer" ? "WARM_UP" : "WARM_UP_REPLY", ref: queueId, student: googleId, typed: true, text: t });
   if (t.length > max) return { ok: false, error: "That's too long: keep it under " + max + " characters." };
   // The same check as Submit (P0-03): text the system writes would reach
   // Flow 4's prompt as its own. Only the matched token goes back.
@@ -1505,7 +1508,6 @@ function _dashWarmUpSave_(queueId, text, kind) {
   // whole WarmUpQueue and WarmUpTextBox reads took the lock with them, so a
   // class saving at once queued behind each other (walk-through finding 20,
   // 2026-10-28). The lock covers only the one row's check and write.
-  const cfg = getConfig_();
   const ss  = SpreadsheetApp.openById(cfg.ledgerSsId);
   const now = new Date();
   const pair = _dashWarmUpPair_(ss, cfg, googleId, now);
@@ -1722,7 +1724,7 @@ function getSubmitReflection(fileId, configId) {
   try {
     const checked = _dashSubmitChecks_(fileId, configId);
     if (!checked.ok) return checked;
-    return { ok: true, questions: _dashReflectionQuestions_(checked) };
+    return Object.assign({ ok: true, questions: _dashReflectionQuestions_(checked) }, writingCheckOn_(checked.cfg) ? { sendShort: true } : {});
   } catch (e) {
     Logger.log("getSubmitReflection: unexpected error for ConfigID " + String(configId || "").trim() + ": " + e.message);
     return { ok: false, error: "SERVER_ERROR" };
@@ -1768,6 +1770,9 @@ function _dashSubmit_(fileId, configId, answers) {
   let reflectionRows = [], reflectionLost = false;
   if (questions.length) {
     const given = Array.isArray(answers) ? answers : [];
+    given.forEach(function (g) { // before a length rule can turn one away (96b)
+      writingCheck_(cfg, { kind: "REFLECTION", ref: configId, student: googleId, fileId: fileId, typed: true, text: g && g.answer });
+    });
     const matches = given.length === questions.length && questions.every(function (q, i) {
       return given[i] && String(given[i].frameId) === q.frameId &&
              String(given[i].competencyId || "") === q.competencyId;
@@ -1857,7 +1862,7 @@ function _dashSubmitChecks_(fileId, configId) {
   // checked (75, 77).
   const workType = workFileTypeOfUrl_(row[LEDGER.ADMIN_FILE_URL]);
   if (workFileHasSnapshot_(workType)) {
-    const work = _dashWorkChecks_(cfg, fileId, configId, workType);
+    const work = _dashWorkChecks_(cfg, fileId, configId, workType, googleId);
     if (!work.ok) return work;
     return { ok: true, cfg: cfg, googleId: googleId, row: row, fileId: fileId, configId: configId, work: work };
   }
@@ -1873,8 +1878,10 @@ function _dashSubmitChecks_(fileId, configId) {
     dashRecordFailure_(cfg, "DOC_UNREADABLE");
     return { ok: false, error: "DOC_UNREADABLE" };
   }
-  if (fullText.indexOf(DASH_RESPONSE_MARKER) === -1) return { ok: false, error: "NO_RESPONSE_SECTION" };
+  const hasSection = fullText.indexOf(DASH_RESPONSE_MARKER) !== -1;
   const text  = dashExtractResponse_(fullText);
+  writingCheck_(cfg, { kind: "WORK", ref: configId, student: googleId, fileId: fileId, text: hasSection ? text : fullText }); // 96b
+  if (!hasSection) return { ok: false, error: "NO_RESPONSE_SECTION" };
   const words = text ? text.split(/\s+/).filter(w => w.length > 0).length : 0;
   if (text.length < DASH_MIN_RESPONSE_CHARS || words < DASH_MIN_RESPONSE_WORDS) {
     return { ok: false, error: "TOO_SHORT", words: words };
@@ -1916,7 +1923,7 @@ function _dashWorkReader_(type) {
 // type's ("FORM_NOT_YET", "SLIDES_UNREADABLE"). The exact checks' failure
 // is the student's to fix ("Not yet", with reasons) and is not a system
 // failure; the others are counted as one.
-function _dashWorkChecks_(cfg, fileId, configId, type) {
+function _dashWorkChecks_(cfg, fileId, configId, type, googleId) {
   const reader = _dashWorkReader_(type);
   let snap;
   try {
@@ -1940,6 +1947,7 @@ function _dashWorkChecks_(cfg, fileId, configId, type) {
     dashRecordFailure_(cfg, reader.code + "_UNREADABLE");
     return { ok: false, error: reader.code + "_UNREADABLE" };
   }
+  writingCheck_(cfg, { kind: "WORK", ref: configId, student: googleId, fileId: fileId, text: function () { return reader.text(structure); } }); // 96b
   const reasons = reader.reasons(structure, snap.checksRaw);
   if (reasons.length) return { ok: false, error: reader.code + "_NOT_YET", reasons: reasons };
   const found = reader.systemText(structure);
@@ -1956,24 +1964,6 @@ function _dashStampSnapshot_(cfg, rowNumber, when) {
     if (sheet && rowNumber >= 2) sheet.getRange(rowNumber, FS.LAST_WRITTEN_AT + 1).setValue(when);
   } catch (e) {
     Logger.log("[S13] FormSnapshots LastWrittenAt not written: " + e.message);
-  }
-}
-
-// One row per system-side failure (a doc the admin account can't open, a
-// missing ReviewQueue tab): timestamp and error code, nothing about the
-// student or the doc. The CAS attention signal (34b) counts these so a
-// failure that hits every student shows up in the teacher's start brief, not
-// only in this project's Executions log. A failure here is swallowed: it must
-// never change what the student is told.
-function dashRecordFailure_(cfg, code) {
-  try {
-    const ss = SpreadsheetApp.openById(cfg.ledgerSsId);
-    const name = TABS.submitFailures;
-    const sheet = ss.getSheetByName(name) || ss.insertSheet(name);
-    if (sheet.getLastRow() === 0) sheet.appendRow(["Timestamp", "Code"]);
-    sheet.appendRow([new Date(), code]);
-  } catch (e) {
-    Logger.log("submitMyWork: couldn't record failure " + code + ": " + e.message);
   }
 }
 

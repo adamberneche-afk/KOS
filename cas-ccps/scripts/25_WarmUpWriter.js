@@ -841,6 +841,14 @@ function evaluateWarmUpDoc_(fileId, queueId) {
 
   // ── Extract response text (below RESPONSE_ZONE_MARKER) ───────────────────
   const responseIdx = text.indexOf(RESPONSE_ZONE_MARKER);
+  const feedbackEndIdx = text.indexOf(FEEDBACK_END_MARKER);
+  // The student's own words in the doc, with any reply after the feedback (96b).
+  writingCheck_(null, { kind: "WARM_UP_DOC", ref: queueId, fileId: fileId, text: function () {
+    if (responseIdx === -1) return text;
+    const answerEnd = text.indexOf(FEEDBACK_START_MARKER);
+    return text.substring(responseIdx, answerEnd === -1 ? text.length : answerEnd) + "\n" +
+      (feedbackEndIdx === -1 ? "" : text.substring(feedbackEndIdx));
+  } });
   if (responseIdx === -1) {
     return { error: "RESPONSE_ZONE_MARKER not found in doc " + fileId };
   }
@@ -869,7 +877,6 @@ function evaluateWarmUpDoc_(fileId, queueId) {
   // sit here claiming "detected on the subsequent night's run" when no
   // subsequent-run mechanism existed at all.
   let extraCredit = 0;
-  const feedbackEndIdx = text.indexOf(FEEDBACK_END_MARKER);
   if (feedbackEndIdx !== -1) {
     const afterFeedback = text
       .substring(feedbackEndIdx + FEEDBACK_END_MARKER.length)

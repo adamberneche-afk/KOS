@@ -58,6 +58,14 @@ Open it, read the summary cards, act on Needs attention. Press **↻ Refresh** t
 
 **Also on the dashboard.** **Where the class is shakiest**: the three competencies each course has met least. **✓ Done for you this week**: what the system did for you this week. An **Unenrolled** tag on a row: the student left the course; their work stays, and they get no new lessons or warm-ups. Two emails reach you each school day: the **CAS morning notice** at 6:15 and the **CAS afternoon notice** at 3:45, each with what needs you, or that all is clear. Each course also has a **Covered So Far — <course>** doc, rewritten each night, listing what has been taught: a source for your course notebook and the students' notebook. A check that timed out restarts by itself, up to twice, 12 minutes apart.
 
+**Student writing that may mean someone is in danger.** *This is switched off until your school has approved it.* When it is on, a word list reads what students submit and type, and a match puts a red-edged box at the very top of the page and emails you. The box shows only a count, because your screen may be on a projector.
+
+- Press **Read now** to see the student, the assignment and what they wrote. If someone may be in danger, follow your school's procedure first.
+- Then pick what you did (**Handed to a counselor or administrator**, **I acted on it myself** or **Not a concern**) and press **Close this alert**. It stays until you do.
+- If you haven't opened it an hour after the email, on a school day, a second email goes to you and the backup person your school named. Outside school hours the second email waits for the next school day to start.
+- It matches words, so some alerts will be nothing, and it can miss things. No alert doesn't mean everyone is fine. It never replies to the student or contacts a family.
+- **More ▾ › 🔔 Send a test alert** sends you a made-up one, marked TEST, at any time.
+
 **Showing (the lesson picker).** It opens on the **current lesson** for each course: the lesson whose start date in 📅 Lessons is the latest on or before today. Pick another lesson, or **All assignments** at the bottom.
 
 **Summary cards.** Students, ✅ Passed, ↩️ Passed before, now revising, ✏️ Checked, not passing yet, ⚪ Not checked yet, and Needs attention. Click a card to show only those students; **Clear filter** shows everyone again. In All assignments the first card counts assignments, since a student has one row per assignment. Under the cards, **📭 n haven't submitted yet** shows only the students with no Submit on record for the work in view (they're among the ⚪ Not checked yet); click it again to show everyone.
@@ -103,6 +111,7 @@ The header keeps what you use every day. The other tools are under **More ▾**.
 | ✏ Warm-up points | Each student's warm-up points for a marking period and course, against the term's goal. Set the goal for the term here (**Save goal**); until you do, it is 100. Students see their points out of this goal. Choose a student to see each warm-up with its question, answer and score, and press **Change score** to give it your own: pick 0 to 10 and why, then **Save score**. It counts right away, the AI never writes over it, and you can put the AI’s score back |
 | 🗺 Class map | Per course, each student against each competency with evidence this school year: Shown, Partly shown or Not shown yet, with the counts. A blank cell means no evidence yet, not a gap |
 | ⚙ Settings | Each feature on or off per course, the marking period dates, and activity and delay days. See Settings |
+| 🔔 Send a test alert | Sends a made-up student-writing alert, marked TEST, to this page and your email, to see that alerts reach you. Works while the alert itself is switched off. Press **Read now**, then **Close this test** |
 | 👁 View as a student | Opens the Student Dashboard in a new tab as a made-up student, “Demo Student”, on your own lessons, in every card state. Press its buttons to see what a student sees; nothing is saved and no document opens. Bookmark that tab to come back to it. Only you can open it: anyone else gets their own page |
 | ❓ Terms | What each word and number on the dashboard means. Escape closes it |
 

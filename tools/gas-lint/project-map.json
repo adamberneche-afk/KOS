@@ -162,6 +162,10 @@
       "cas-ccps/scripts/88d_ScriptPropertyReview.js",
       "cas-ccps/scripts/89_CommentHistoryCheck.js",
       "cas-ccps/scripts/91_TalkRequests.js",
+      "cas-ccps/scripts/00s_SafetyWords.js",
+      "cas-ccps/scripts/96_WritingAlerts.js",
+      "cas-ccps/scripts/96b_WritingCheck.js",
+      "cas-ccps/scripts/96c_WritingAlertSender.js",
       "cas-ccps/scripts/91f_TalkMeasures.js"
     ],
     "html": [
@@ -218,6 +222,7 @@
       "cas-ccps/scripts/83b_FamilyContactPanel.html",
       "cas-ccps/scripts/90b_FeedbackHistoryPanel.html",
       "cas-ccps/scripts/91e_TalkListPanel.html",
+      "cas-ccps/scripts/96e_WritingAlertPanel.html",
       "cas-ccps/scripts/85b_HomeLanguagePanel.html",
       "cas-ccps/scripts/84b_ClassMapPanel.html",
       "cas-ccps/scripts/56b_LessonPacingControls.html",
@@ -285,6 +290,8 @@
       "cas-ccps/scripts/90_FeedbackHistory.js",
       "cas-ccps/scripts/91_TalkRequests.js",
       "cas-ccps/scripts/91d_TalkRequestTeacher.js",
+      "cas-ccps/scripts/96_WritingAlerts.js",
+      "cas-ccps/scripts/96d_WritingAlertTeacher.js",
       "cas-ccps/scripts/94_ResultCorrections.js",
       "cas-ccps/scripts/30c_CompetencyRows.js",
       "cas-ccps/scripts/94b_ResultCorrectionTeacher.js",
@@ -330,6 +337,9 @@
       "cas-ccps/scripts/80_WarmUpPoints.js",
       "cas-ccps/scripts/91_TalkRequests.js",
       "cas-ccps/scripts/91b_TalkRequestStudent.js",
+      "cas-ccps/scripts/00s_SafetyWords.js",
+      "cas-ccps/scripts/96_WritingAlerts.js",
+      "cas-ccps/scripts/96b_WritingCheck.js",
       "cas-ccps/scripts/94_ResultCorrections.js"
     ]
   },
@@ -341,6 +351,7 @@
       "cas-ccps/scripts/00h_SharedConfigWrite.js",
       "cas-ccps/scripts/60_FamilyMailSentinel.js",
       "cas-ccps/scripts/60b_FamilyMailFold.js",
+      "cas-ccps/scripts/00s_SafetyWords.js",
       "cas-ccps/scripts/60c_AgendaMail.js",
       "cas-ccps/scripts/60d_SafetyAlert.js",
       "cas-ccps/scripts/60e_SafetyAlertRecord.js",

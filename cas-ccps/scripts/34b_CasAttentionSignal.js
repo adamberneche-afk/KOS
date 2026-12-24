@@ -324,6 +324,7 @@ function _casSignalSubmitFailures_(now) {
     const when = new Date(data[i][0]).getTime();
     if (!isNaN(when) && when < since) continue;
     const raw = String(data[i][1] || "").trim();
+    if (raw === WRITING_CHECK_FAILED) continue; // no submission failed; the 6:15 email counts these (96c)
     const code = /^[A-Z_]{1,32}$/.test(raw) ? raw : "UNKNOWN";
     out.byCode[code] = (out.byCode[code] || 0) + 1;
     out.total++;

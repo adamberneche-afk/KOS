@@ -19,7 +19,7 @@ const FILES = [
   '34_QueueWatchdog.js', '34b_CasAttentionSignal.js', '34c_OvernightHealth.js', '93c_GuardrailCounts.js', '00f_SystemTextScreen.js', '86_MorningCheck.js', '60e_SafetyAlertRecord.js', '58_LessonRollout.js', '00g_HeaderMap.js', '66_LessonDoc.js', '67_AgendaDeck.js', '87_ConfigTabReport.js', '88_ConfigChangeLog.js', '39e_ConsistencyProbe.js', '39g_HeldFeedback.js', '39h_HeldFeedbackRows.js', '88b_ConfigAuditKeysData.js', '88c_ConfigFingerprints.js', '36_WeeklyParentReport.js', '43_DeployVersionMarker_CentralLedger.js',
   '50_StudentDataAccess.js', '64_LedgerCycle.js',
   // What 34c's setup checks reach (38, 40, 41, 57 and their collaborators).
-  '03_QueueBridge.js', '15b_StudioFlowPrompts_Flow2_Revised.js', '25_WarmUpWriter.js', '29_StudentContextAggregator.js',
+  '03_QueueBridge.js', '15b_StudioFlowPrompts_Flow2_Revised.js', '25_WarmUpWriter.js', '00s_SafetyWords.js', '96_WritingAlerts.js', '96b_WritingCheck.js', '29_StudentContextAggregator.js',
   '32_CompetencyRubricImporter.js', '37_FlowInputBuilder.js', '39b_Flow2Provenance.js', '55b_LessonAssignmentData.js', '55c_Lessons.js', '52c_Unenrolled.js', '68_LessonParts.js', '38_LedgerSchemaGuard.js', '40_FlowPrompts.js', '41_WarmUpFlowBridge.js',
   '54_StudentAssignments.js', '57_RetentionSchedule.js', '91_TalkRequests.js', '69_EvaluationHealth.js', '69b_FlowMeasures.js', '69c_DraftsPerStudent.js', '91f_TalkMeasures.js', '71_TurnInCodes.js', '71b_TurnInStudent.js', '72_TurnInCheckFlow.js',
 ].map(S);
