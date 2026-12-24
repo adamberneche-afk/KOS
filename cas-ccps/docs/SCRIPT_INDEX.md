@@ -46,7 +46,7 @@ shares each project's global scope.
 | `13e_StudentDashboardWarmUpCue.js` | student-dashboard |  | The line under today's warm-up saying what it was built from, so a student can see it was written for them, and the page's words for what the AI did (a warm-up's question and score, a check's result). |
 | `13g_StudentDashboardCards.js` | student-dashboard |  | The student page's data: who is asking, their cards for this marking period, and what goes around them. |
 | `15b_StudioFlowPrompts_Flow2_Revised.js` | central-ledger |  | Flow 2's (Student Evaluation) system prompt, FLOW_2_SYSTEM_PROMPT, and its build spec. |
-| `16_UnifiedManualSetup.js` | unified-manual |  | The setup wizard, for the admin and for each teacher: one document and script, the role decided when it runs. |
+| `16_UnifiedManualSetup.js` | unified-manual |  | The setup wizard: step 2 of cas-ccps/docs/SETUP_GUIDE.md. |
 | `19_ClonedSheetConfig.js` | unified-manual, rubric-response-sheet |  | Config persistence for cloned sheet projects, and the _CONFIG-tab writer used by the Unified Manual setup wizard. |
 | `20_SetupCheckpoint.js` | unified-manual |  | Transaction-safe checkpoint system for the setup wizard. |
 | `22_LessonContextHandler.js` | central-ledger, teacher-dashboard |  | Handles Lesson Context submissions routed from Script 07's submitLessonContext() server function. |

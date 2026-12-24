@@ -87,8 +87,9 @@ teacher setup for the same account.
 2. Push it: `node run.js --only unified-manual` (or `sync.js unified-manual`
    then `clasp push` in `cas-ccps/.clasp-build/unified-manual`).
 3. Open the Doc. From **⚙️ Assignment System → 🚀 Run Admin + Teacher
-   Setup** (`runSetupWizard()`), answer the prompts. Read the summary it
-   writes into the Doc: it lists what it made and the manual steps left.
+   Setup** (`runSetupWizard()`), answer the prompts. The Doc's last page,
+   "What to do next", has the line step 3 asks for with your links filled
+   in; the page before it lists what the wizard made.
 
 **The library (gap closed 2026-11-30).** `unified-manual` depends on the
 library `CentralLedger`. With an `install.json` registry, `run.js` leaves the
@@ -105,7 +106,7 @@ guide's order (wizard first, then bind the projects to the files it made)
 follows the wizard's own design and avoids that, but has not been run end
 to end.
 
-**Check:** the wizard's completion summary in the Doc; in the Manual's
+**Check:** the Doc's last page says "What to do next"; in the Manual's
 editor, `showConfigSources()` shows `CENTRAL_LEDGER_SS_ID` and
 `ADMIN_SS_ID` from Script Properties. After step 3, `showSetupStatus()` in
 the Ledger shows `OK [2]` for the five Module 1 tabs.
@@ -114,9 +115,9 @@ the Ledger shows `OK [2]` for the five Module 1 tabs.
 
 ## Step 3 — Bind and push the other projects
 
-Bind the two files the wizard made that carry code, by the links its
-summary in the Manual lists (the MASTER Teacher Matrix sheet holds data
-only, so it has no project):
+Bind the two files the wizard made that carry code (the MASTER Teacher
+Matrix sheet holds data only, so it has no project). The Manual's last page
+has this line with both links filled in, starting `kos bind`:
 
 ```
 node run.js --registry <your registry> --bind central-ledger=<the Ledger's link> rubric-response-sheet=<the MASTER Rubric Response sheet's link>
@@ -173,7 +174,9 @@ Ledger's `_CONFIG` tab for the keys a row may supply (reference §3.0).
    it `SYSTEM_ROLE = CENTRAL_LEDGER` and copying in the district-wide values
    it wrote (`seedLedgerConfigTab()`, which never overwrites a row; run it
    in the Unified Manual's editor if the wizard's log says it didn't).
-2. On `_CONFIG`, add what the wizard doesn't write: `MARKING_PERIOD_ENDS` (`2627_MP1=2026-10-30,...`),
+2. On `_CONFIG`, add what the wizard doesn't write: `MASTER_STUDENT_TEMPLATE_ID`
+   (step 2's `--bind` printed it; without it no student doc is made),
+   `MARKING_PERIOD_ENDS` (`2627_MP1=2026-10-30,...`),
    and, for a school other than the operator's, the school profile:
    `SCHOOL_COURSES`, `STUDENT_EMAIL_DOMAIN`, `STUDENT_ID_PATTERN`,
    `STUDENT_MAIL_DOMAIN`, `STAFF_MAIL_DOMAIN`, `EARLY_RELEASE_DAYS`,
@@ -379,7 +382,8 @@ canary, binding and liveness checks.
    build it unless you set them `off`:
    `cas-ccps/docs/TURN_IN_CHECK_FLOW.md`, `installTurnInCheckFlow()`.
    Flow 1 (rubric extraction) is optional: assignments now come from the
-   repo (`seedAssignments()`), not from rubric uploads.
+   repo (`seedAssignments()`), not from rubric uploads. The wizard's Rubric
+   Upload form does nothing without it (`cas-ccps/docs/RUBRIC_EXTRACTION_FLOW.md`).
 6. `checkFlow2Liveness()` and `checkWarmUpFlowLiveness()`: a green "Run
    Completed" in Studio proves nothing; these say whether a Flow has ever
    written back. Then `removeFlowFixtures()` (or `removeFlow2Fixture()`

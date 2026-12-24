@@ -59,7 +59,7 @@ LIVE assignment the Canvas roster import enrolls into (script 52).
   an unchanged doc isn't rewritten). Delete the doc ID to start a course's doc
   over.
 - Script 16 (teacher setup wizard) writes `TEACHER_*`, `ORG_NAME` (its summary page's school name), `*_RESPONSE_SS_ID`,
-  `*_FORM_URL`, `MASTER_*` — all default to `""` (degraded,
+  `*_FORM_URL`, `MASTER_RUBRIC_RESPONSE_SS_ID`, `MASTER_TEACHER_MATRIX_SS_ID` — all default to `""` (degraded,
   not broken) if somehow missed.
 - `28_Module2Setup.js` writes `M2_ENABLED`, `M2_COURSES`,
   `M2_SETUP_PHASE_A_COMPLETE`, `M2_REGISTRY_IMPORTED`,
@@ -75,6 +75,9 @@ LIVE assignment the Canvas roster import enrolls into (script 52).
   `"ALL"` per call site (degraded, not fatal, but set it). Set it from the
   Central Ledger's **⚙️ Admin Controls → 📅 Set Current Term** menu
   (`setCurrentTerm()`).
+- `MASTER_STUDENT_TEMPLATE_ID` — on the Ledger's `_CONFIG` tab, after the
+  setup wizard makes it. `run.js --bind` makes the template and prints the ID.
+  Unset, no student doc can be made.
 - `ADMIN_ROOT_FOLDER_ID`, `ADMIN_NOTIFY_EMAIL` — admin-tier: the setup wizard
   (`16`) writes both, and ⚙️ Admin Controls › 🏁 Finish Setup (`35c`) sets
   `ADMIN_NOTIFY_EMAIL` to the teacher's address if it is still blank. Keep

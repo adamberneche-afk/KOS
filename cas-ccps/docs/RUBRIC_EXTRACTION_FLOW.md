@@ -16,6 +16,20 @@ Studio variable mappings (from the RubricQueue row):
 - `{{TIER}}`: RubricQueue's Tier column
 - `{{PROMPT_TEMPLATE_TEXT}}`: the prompt template doc's content (step 1)
 
+## The upload form
+
+The setup wizard makes a Rubric Upload form and a Rubric Responses sheet.
+Setup doesn't need either: lessons are written in the Teacher Dashboard's
+📅 Lessons. To use them with this flow (not yet tried in an install that
+followed the setup guide):
+
+1. The Rubric Responses sheet needs the `rubric-response-sheet` project's
+   code. The wizard copies that sheet from the MASTER one in the guide's step
+   2, before step 3 gives the MASTER its code, so the copy has none: in the
+   copy, **Extensions → Apps Script**, and add the MASTER project's files.
+2. In that editor, **Triggers → Add Trigger**: `onTeacherRubricSubmit`,
+   deployment Head, from spreadsheet, on form submit.
+
 ## The flow's steps
 
 Step 3 was later given a custom step that is blocked on this account; build

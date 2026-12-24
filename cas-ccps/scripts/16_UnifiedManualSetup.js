@@ -3,25 +3,20 @@
 // BOUND TO: Assignment System Manual Google Doc (container-bound)
 // REPLACES: 14_TeacherManualSetup.js
 //
-// PURPOSE: The setup wizard, for the admin and for each teacher: one document and script, the role decided when it runs.
-//          Single document, single script, role determined at runtime.
+// PURPOSE: The setup wizard: step 2 of cas-ccps/docs/SETUP_GUIDE.md. It makes
+//          an install's files and settings; the guide's other steps put the
+//          code, triggers, dashboards and course in place. One install per
+//          teacher, so this document is never copied for another one.
 //
-//   ADMIN MODE — triggered when ADMIN_SS_ID is missing or unreachable.
-//     The first manual to run setup becomes the admin. It creates all
-//     central shared assets, writes admin Script Properties, then
-//     automatically chains into teacher setup so the admin's own
-//     workspace is fully configured in one pass.
+//   ADMIN MODE: ADMIN_SS_ID is missing or unreachable. Makes the shared files
+//     (folders, the Central Ledger, the two MASTER sheets), writes the admin
+//     Script Properties, then runs teacher setup for the same person.
 //
-//   TEACHER MODE — triggered when ADMIN_SS_ID exists and is reachable.
-//     Clones master template sheets, creates personal forms, registers
-//     in MatrixRegistry, sets time-driven triggers, writes one-step
-//     trigger authorization instructions into the manual.
+//   TEACHER MODE: ADMIN_SS_ID is reachable. Copies the MASTER sheets, makes
+//     the Rubric Upload form and registers the teacher in MatrixRegistry.
 //
-// DISTRIBUTION:
-//   Admin runs setup on their copy first (no pre-configuration needed).
-//   Admin then makes one copy per teacher and shares it.
-//   Teacher copies inherit Script Properties including ADMIN_SS_ID,
-//   so they detect teacher mode automatically on first open.
+//   The last page it writes (writeTeacherSummaryPage_) says what comes next:
+//   the guide's step 3, with the line to paste. It repeats no other step.
 // =============================================================================
 
 // ---------------------------------------------------------------------------
@@ -65,7 +60,7 @@ function onOpen() {
       // reset stays possible without being what a normal re-run does.
       .addItem("⚠ Force Rebuild Workspace (Advanced)",  "forceRebuildTeacherWorkspace")
       .addSeparator()
-      .addItem("📝 Create New Assignment",              "openRubricForm")
+      .addItem("📝 Rubric Upload Form (optional)",      "openRubricForm")
       .addItem("📊 Open My Dashboard",                  "openTeacherDashboard")
       .addToUi();
   }
@@ -346,7 +341,7 @@ function createAdminAssets_(adminEmail, orgName) {
   // now — the same vaporware-constant story as the teacher-side keys this
   // same finding fixes in createTeacherAssets_().
   const templatesResult = resumeOrCreate_("ADMIN_TEMPLATES", () => {
-    // Master Rubric Response Sheet — Scripts 00 + 05 bound manually (instructions below)
+    // Master Rubric Response Sheet: its script is bound in the guide's step 3
     const rubricMasterSs = SpreadsheetApp.create("MASTER — Rubric Response Sheet");
     DriveApp.getFileById(rubricMasterSs.getId()).moveTo(templatesFolder);
 
@@ -356,26 +351,6 @@ function createAdminAssets_(adminEmail, orgName) {
       "Course Name","Academic Tier","Paste Evaluation Rubric",
       "Assignment Prompt Template Link"
     ]);
-
-    // Instruction tab so the admin knows what to do with this sheet
-    const rubricInstSheet = rubricMasterSs.insertSheet("SETUP INSTRUCTIONS");
-    rubricInstSheet.getRange("A1").setValue(
-      "ADMIN ACTION REQUIRED:\n\n" +
-      "1. Open Extensions → Apps Script in THIS spreadsheet\n" +
-      "2. Create two script files:\n" +
-      "   File 1: name it '00_SharedConfig' — paste contents of 00_SharedConfig.js\n" +
-      "   File 2: name it '05_TeacherIntakePipeline' — paste contents of 05_TeacherIntakePipeline.js\n" +
-      "3. Save the project\n" +
-      "4. Do NOT set up a trigger on THIS master sheet — each teacher's cloned\n" +
-      "   copy needs its own trigger added manually after registration; the\n" +
-      "   generated teacher setup summary walks them through it (see\n" +
-      "   'Activate Your Rubric Trigger').\n\n" +
-      "This sheet will be cloned for each teacher by the setup wizard.\n" +
-      "The bound scripts clone with it automatically."
-    );
-    rubricInstSheet.getRange("A1").setWrap(true);
-    rubricInstSheet.setColumnWidth(1, 600);
-    rubricInstSheet.setRowHeight(1, 200);
 
     // Master Teacher Matrix Sheet: data the Central Ledger reads; no bound script.
     const matrixMasterSs = SpreadsheetApp.create("MASTER — Teacher Matrix Sheet");
@@ -406,39 +381,8 @@ function createAdminAssets_(adminEmail, orgName) {
   // An existing install's form and CENTRAL_TURNIN_FORM_* properties are
   // left alone; submissions to it are ignored.
 
-  // ── 6. MASTER STUDENT TEMPLATE DOC PLACEHOLDER ───────────────────────────
-  // The master student template is a Google Doc with Scripts 00 and 01 bound.
-  // It cannot be created programmatically (Apps Script can't create Docs with
-  // bound scripts). The admin must create it manually then set its ID.
-  // Instructions are included in the admin summary page below; nothing is set here.
-
-  // ── 7. CENTRAL SCRIPTS PROJECT PLACEHOLDER ────────────────────────────────
-  // Scripts 00 + 02 + 03 + 04 + 06 + 10 + 18 need to be bound to the ledger
-  // spreadsheet. Create an instruction sheet on the ledger to guide the admin.
-  // Guarded the same way as the ledger's other tabs above — this was also
-  // an unconditional insertSheet() before this fix.
-  if (!ledgerSs.getSheetByName("SETUP INSTRUCTIONS")) {
-    const scriptInstSheet = ledgerSs.insertSheet("SETUP INSTRUCTIONS");
-    scriptInstSheet.getRange("A1").setValue(
-      "ADMIN ACTION REQUIRED — set up the scripts bound to THIS spreadsheet\n" +
-      "(cas-ccps/docs/SETUP_GUIDE.md has every step):\n\n" +
-      "1. Push the central-ledger project's files to this spreadsheet with run.js\n" +
-      "   (tools/gas-lint/project-map.json lists them).\n\n" +
-      "2. In Project Settings → Script Properties, add TEACHER_EMAIL and TEACHER_NAME.\n" +
-      "   The dashboards need CENTRAL_LEDGER_SS_ID and ADMIN_SS_ID = " + ledgerSs.getId() + "\n\n" +
-      "3. In this spreadsheet's editor run installIntakeTriggers(), then\n" +
-      "   previewLedgerCycle() and installLedgerCycle(): one cycle runs the\n" +
-      "   frequent jobs, each at its own pace.\n\n" +
-      "NOTE: The Ledger tab includes an AcademicYear column (column S, index 18).\n" +
-      "Script 02 populates this automatically from the CURRENT_TERM property.\n" +
-      "Set CURRENT_TERM in Script Properties (school year and marking period, e.g. '2627_MP1') before registering students.\n\n" +
-      "4. Enable Drive Advanced Service in the Services panel\n\n" +
-      "See the admin summary page in your manual for all IDs."
-    );
-    scriptInstSheet.getRange("A1").setWrap(true);
-    scriptInstSheet.setColumnWidth(1, 700);
-    scriptInstSheet.setRowHeight(1, 300);
-  }
+  // The master student template and every project's code come from run.js
+  // (the guide's steps 2 and 3); nothing here makes or binds them.
 
   return {
     // Folders
@@ -479,7 +423,7 @@ function _verifyAdminAssets_(result) {
 
   try {
     const ledgerSs = SpreadsheetApp.openById(result.ledgerSsId);
-    ["Ledger", "ReviewQueue", "STAGING_PIPELINE", "RubricQueue", "MatrixRegistry", "SETUP INSTRUCTIONS"]
+    ["Ledger", "ReviewQueue", "STAGING_PIPELINE", "RubricQueue", "MatrixRegistry"]
       .forEach(t => { if (!ledgerSs.getSheetByName(t)) missing.push("Central Ledger tab \"" + t + "\""); });
   } catch (e) { missing.push("Central Ledger Spreadsheet (" + result.ledgerSsUrl + ")"); }
 
@@ -488,9 +432,7 @@ function _verifyAdminAssets_(result) {
 
   try {
     const rubricSs = SpreadsheetApp.openById(result.masterRubricSsId);
-    ["Form Responses 1", "SETUP INSTRUCTIONS"].forEach(t => {
-      if (!rubricSs.getSheetByName(t)) missing.push("Master Rubric Response Sheet tab \"" + t + "\"");
-    });
+    if (!rubricSs.getSheetByName("Form Responses 1")) missing.push("Master Rubric Response Sheet tab \"Form Responses 1\"");
   } catch (e) { missing.push("Master Rubric Response Sheet (" + result.masterRubricSsUrl + ")"); }
 
   try {
@@ -505,7 +447,6 @@ function _verifyAdminAssets_(result) {
 
 // ---------------------------------------------------------------------------
 // persistAdminProperties_ — writes all admin IDs to Script Properties
-// These are inherited by every teacher copy of this manual
 // ---------------------------------------------------------------------------
 function persistAdminProperties_(result, adminEmail, orgName) {
   PropertiesService.getScriptProperties().setProperties({
@@ -513,7 +454,7 @@ function persistAdminProperties_(result, adminEmail, orgName) {
     ADMIN_NOTIFY_EMAIL:           adminEmail,
     ORG_NAME:                     orgName,
 
-    // Central infrastructure — inherited by all teacher copies
+    // Central infrastructure
     ADMIN_ROOT_FOLDER_ID:         result.assignmentsFolderId,
     CENTRAL_LEDGER_SS_ID:         result.ledgerSsId,
     CENTRAL_LEDGER_SS_URL:        centralLedgerUrl_(result.ledgerSsId),
@@ -523,10 +464,10 @@ function persistAdminProperties_(result, adminEmail, orgName) {
     MASTER_RUBRIC_RESPONSE_SS_ID: result.masterRubricSsId,
     MASTER_TEACHER_MATRIX_SS_ID:  result.masterMatrixSsId,
 
-    // Master student template — admin fills in after manual creation (see summary)
+    // Blank here: run.js --bind makes the template and prints its ID, which goes on _CONFIG (guide step 4)
     MASTER_STUDENT_TEMPLATE_ID:   "",
 
-    // Web app URLs — admin fills these in after deploying Scripts 07 + 13
+    // Blank until the dashboards' first push (guide step 5)
     TEACHER_DASHBOARD_URL:        "",
     STUDENT_DASHBOARD_URL:        ""
   });
@@ -535,8 +476,8 @@ function persistAdminProperties_(result, adminEmail, orgName) {
 }
 
 // ---------------------------------------------------------------------------
-// writeAdminSummaryPage_ — appends admin setup summary to the manual
-// Includes all IDs, folder links, and the two manual script-binding steps
+// writeAdminSummaryPage_ — appends what admin setup made: links and IDs. What
+// comes next is on the page teacher setup writes after it.
 // ---------------------------------------------------------------------------
 function writeAdminSummaryPage_(result, adminEmail, orgName) {
   const doc  = DocumentApp.getActiveDocument();
@@ -569,93 +510,18 @@ function writeAdminSummaryPage_(result, adminEmail, orgName) {
     "Ledger, ReviewQueue, STAGING_PIPELINE, RubricQueue, MatrixRegistry tabs.");
   appendLink_(body, "📁  System Templates Folder",
     result.templatesFolderUrl,
-    "Master Rubric Response Sheet and Master Teacher Matrix Sheet.");
+    "The two MASTER sheets below.");
+  appendLink_(body, "📄  MASTER — Rubric Response Sheet",
+    result.masterRubricSsUrl,
+    "The setup guide's step 3 needs this link.");
+  appendLink_(body, "📄  MASTER — Teacher Matrix Sheet",
+    result.masterMatrixSsUrl,
+    "Data the Central Ledger reads. Nothing to do here.");
 
-  body.appendParagraph("").appendHorizontalRule();
-
-  // Required manual steps
-  body.appendParagraph("⚠️  Required Manual Steps")
-    .setHeading(DocumentApp.ParagraphHeading.HEADING2);
   body.appendParagraph(
-    "Two template sheets need scripts bound manually. " +
-    "Each sheet has a SETUP INSTRUCTIONS tab with exact steps."
+    "What to do next is on the last page of this document, under “What to do next”. " +
+    "If there is no such page, the wizard stopped early: run it again from the ⚙️ Assignment System menu."
   ).setItalic(true);
-
-  body.appendParagraph("");
-
-  body.appendParagraph("Step 1 — Bind scripts to the Master Rubric Response Sheet")
-    .setHeading(DocumentApp.ParagraphHeading.HEADING3);
-  body.appendParagraph(result.masterRubricSsUrl);
-  body.appendParagraph(
-    "Open the SETUP INSTRUCTIONS tab in this sheet for the exact steps.\n" +
-    "Scripts to bind: 00_SharedConfig.js and 05_TeacherIntakePipeline.js"
-  );
-
-  body.appendParagraph("");
-
-  body.appendParagraph("Step 2 — The Master Teacher Matrix Sheet")
-    .setHeading(DocumentApp.ParagraphHeading.HEADING3);
-  body.appendParagraph(result.masterMatrixSsUrl);
-  body.appendParagraph("Nothing to bind: it holds the data the Central Ledger reads.");
-
-  body.appendParagraph("");
-
-  body.appendParagraph("Step 3 — Create and configure the Master Student Template")
-    .setHeading(DocumentApp.ParagraphHeading.HEADING3);
-  body.appendParagraph(
-    // FIX (found while verifying reconciliation decision 10): literal
-    // unescaped newlines replaced with "\n", same as the resumeMsg fix
-    // above. Also updates the Script 09 filename per reconciliation
-    // decision 8 — the retired original 09_StudentRevisionGuidance.js (GAS writes
-    // the report) is archived/superseded; 09_StudentRevisionGuidance_M1Base.js
-    // (Studio writes the report) is the live design. That reference copy was
-    // deleted 2026-11-20 (03 holds the live code); 17 (comments only) 2026-11-21.
-    "1. Create a new blank Google Doc (this is the master student template).\n" +
-    "2. Open Extensions → Apps Script on that doc.\n" +
-    "3. Create two script files and paste: 00_SharedConfig.js, " +
-    "01_StudentDoc_ContainerScript.js\n" +
-    "4. Set Script Properties on that doc:\n" +
-    "     CENTRAL_LEDGER_SS_ID = " + result.ledgerSsId + "\n" +
-    "     ADMIN_SS_ID          = " + result.ledgerSsId + "\n" +
-    "5. Copy the doc's ID from its URL and open this manual's Apps Script project.\n" +
-    "6. In Script Properties, set: MASTER_STUDENT_TEMPLATE_ID = [that doc ID]\n\n" +
-    "This doc is never shared with anyone. Script 02 copies it for each student."
-  );
-  body.appendParagraph("");
-
-  body.appendParagraph("Step 4 — Bind scripts to the Central Ledger Spreadsheet")
-    .setHeading(DocumentApp.ParagraphHeading.HEADING3);
-  body.appendParagraph(result.ledgerSsUrl);
-  body.appendParagraph(
-    "Open the SETUP INSTRUCTIONS tab in this sheet for the exact steps.\n" +
-    "Scripts to bind: 00_SharedConfig.js, 02, 03, 04, 06, 10.\n" +
-    "Triggers to set: bridgeQueue, backPropagateCompletions and runStagingTurnstile\n" +
-    "(each every 1 minute). Then run installLedgerCycle()\n" +
-    "(64): one cycle takes over the three timed triggers and runs each every minute."
-  );
-
-  body.appendParagraph("");
-
-  body.appendParagraph("Step 5 — Deploy web apps and update dashboard URLs")
-    .setHeading(DocumentApp.ParagraphHeading.HEADING3);
-  body.appendParagraph(
-    "After deploying Scripts 07 (Teacher Dashboard) and 13 (Student Dashboard) " +
-    "as web apps, open this document's Apps Script project and update:\n\n" +
-    "  TEACHER_DASHBOARD_URL = [Script 07 deployment URL]\n" +
-    "  STUDENT_DASHBOARD_URL = [Script 13 deployment URL]\n\n" +
-    "These values are stored in Script Properties and inherited by all teacher copies."
-  );
-
-  body.appendParagraph("");
-
-  body.appendParagraph("Step 6 — Distribute teacher manuals")
-    .setHeading(DocumentApp.ParagraphHeading.HEADING3);
-  body.appendParagraph(
-    "Make one copy of THIS document for each teacher.\n" +
-    "Share the copy with the teacher as an editor.\n" +
-    "The teacher opens it, clicks ⚙️ Assignment System → Run Teacher Setup,\n" +
-    "and their workspace is created automatically."
-  );
 
   body.appendParagraph("").appendHorizontalRule();
 
@@ -796,12 +662,11 @@ function runTeacherSetup_() {
     props.setProperty("SETUP_COMPLETE", "true");
 
     ui.alert(
-      "🎉 Setup Complete!",
-      "Your workspace is ready and every asset has been verified.\n\n" +
-      "One final step is needed to activate your rubric upload trigger.\n" +
-      "Instructions have been added to the end of this document.\n\n" +
-      "Use the ⚙️ Assignment System menu to create assignments,\n" +
-      "register students, and open your dashboard.",
+      "✅ The Wizard Is Done",
+      "Your files are made, and each one was checked.\n\n" +
+      "Setup isn't finished: this was step 2 of the setup guide. " +
+      "Go back to the guide and carry on from step 3.\n\n" +
+      "The last page of this document has the line step 3 asks for, with your links filled in.",
       ui.ButtonSet.OK
     );
 
@@ -825,7 +690,7 @@ function runTeacherSetup_() {
 }
 
 // ---------------------------------------------------------------------------
-// createTeacherAssets_ — clones templates, creates forms, sets triggers
+// createTeacherAssets_ — clones templates and creates the form
 //
 // FIXED (Say/Do Ledger cas-ccps finding #2, decided Option A): every asset
 // creation below is now wrapped in resumeOrCreate_() (20_SetupCheckpoint.js)
@@ -1064,7 +929,19 @@ function persistTeacherProperties_(result, teacherName, teacherEmail, subject) {
 }
 
 // ---------------------------------------------------------------------------
-// writeTeacherSummaryPage_
+// wizardBindLine_ — what the guide's step 3 asks for: the two files this
+// wizard made that carry code, each with its link. "kos" is the installer's
+// command; run.js --bind takes the same two (tools/clasp-sync/run.js, BIND).
+// ---------------------------------------------------------------------------
+function wizardBindLine_() {
+  const p = PropertiesService.getScriptProperties();
+  return "kos bind central-ledger=" + centralLedgerUrl_(p.getProperty("CENTRAL_LEDGER_SS_ID")) +
+    " rubric-response-sheet=" + centralLedgerUrl_(p.getProperty("MASTER_RUBRIC_RESPONSE_SS_ID"));
+}
+
+// ---------------------------------------------------------------------------
+// writeTeacherSummaryPage_ — the document's last page: what to do next (the
+// guide's step 3), then what teacher setup made
 // ---------------------------------------------------------------------------
 function writeTeacherSummaryPage_(result, teacherName, teacherEmail, subject) {
   const doc  = DocumentApp.getActiveDocument();
@@ -1086,11 +963,28 @@ function writeTeacherSummaryPage_(result, teacherName, teacherEmail, subject) {
 
   body.appendParagraph("").appendHorizontalRule();
 
+  body.appendParagraph("What to do next")
+    .setHeading(DocumentApp.ParagraphHeading.HEADING2);
+  [
+    "Go back to the setup guide and carry on from step 3. This wizard was step 2, and students can't use anything yet.",
+    "The guide is SETUP_GUIDE.md. In the installer's KOS folder, it is in code\\cas-ccps\\docs.",
+    "Step 3 begins by connecting two of the files this wizard made. Copy this line into the window that Open KOS.cmd opens:"
+  ].forEach(line => body.appendParagraph(line));
+  body.appendParagraph(wizardBindLine_()).setBold(true);
+  [
+    "Not using the installer? Give the same two links to run.js --bind, as step 3 shows.",
+    "The guide's commands put all the code in place. There is nothing to paste by hand, and no other document to make or copy.",
+    "Ran the wizard again on an install that already works? Then there is nothing more to do."
+  ].forEach(line => body.appendParagraph(line));
+
+  body.appendParagraph("").appendHorizontalRule();
+
   body.appendParagraph("Your Forms")
     .setHeading(DocumentApp.ParagraphHeading.HEADING2);
 
-  appendLink_(body, "📤  Assignment Rubric Upload Form", result.rubricFormUrl,
-    "Use this to create new assignments. AI extracts your criteria automatically.");
+  appendLink_(body, "📤  Rubric Upload Form (optional)", result.rubricFormUrl,
+    "You don't need this. Write your lessons in the Teacher Dashboard, under 📅 Lessons. " +
+    "The form does nothing until its flow is built (RUBRIC_EXTRACTION_FLOW.md).");
 
   body.appendParagraph("").appendHorizontalRule();
 
@@ -1100,53 +994,7 @@ function writeTeacherSummaryPage_(result, teacherName, teacherEmail, subject) {
   appendLink_(body, "📊  Teacher Matrix", result.matrixSsUrl,
     "Contains all your assignment configurations. Do not edit directly.");
   appendLink_(body, "📁  Your Admin Folder", result.teacherFolderUrl,
-    "Your forms, response sheets, and Teacher Matrix live here.");
-
-  body.appendParagraph("").appendHorizontalRule();
-
-  // One remaining manual step — trigger authorization
-  body.appendParagraph("⚠️  One Final Step — Activate Your Rubric Trigger")
-    .setHeading(DocumentApp.ParagraphHeading.HEADING2);
-
-  body.appendParagraph(
-    "Your assignment creation flow needs one manual authorization step. " +
-    "This takes about 2 minutes and only needs to be done once."
-  ).setItalic(true);
-
-  body.appendParagraph("");
-
-  [
-    ["Step 1 — Open your Rubric Responses spreadsheet", result.rubricSsUrl],
-    ["Step 2 — Click:  Extensions → Apps Script", null],
-    ["Step 3 — Click the clock icon (⏰) in the left sidebar → + Add Trigger", null],
-    ["Step 4 — Configure the trigger exactly as shown:", null]
-  ].forEach(([heading, url]) => {
-    body.appendParagraph(heading).setHeading(DocumentApp.ParagraphHeading.HEADING3);
-    if (url) body.appendParagraph(url);
-    body.appendParagraph("");
-  });
-
-  [
-    "Function to run:    onTeacherRubricSubmit",
-    "Deployment:         Head",
-    "Event source:       From spreadsheet",
-    "Event type:         On form submit",
-    "Failure notify:     Immediately"
-  ].forEach(line => body.appendParagraph("        " + line).setSpacingBefore(2).setSpacingAfter(2));
-
-  body.appendParagraph("");
-
-  body.appendParagraph("Step 5 — Click Save and authorize when Google prompts you")
-    .setHeading(DocumentApp.ParagraphHeading.HEADING3);
-  body.appendParagraph(
-    "Click Allow. This is a one-time authorization. You will not be asked again."
-  );
-
-  body.appendParagraph("");
-  body.appendParagraph("✅  Once the trigger appears in the list, you are done.").setBold(true);
-
-  body.appendParagraph("");
-  body.appendParagraph("✅  After completing Step 5, your workspace is fully active.").setBold(true);
+    "Your form, its responses, and your Teacher Matrix live here.");
 
   body.appendParagraph("").appendHorizontalRule();
 
@@ -1169,7 +1017,7 @@ function writeTeacherSummaryPage_(result, teacherName, teacherEmail, subject) {
 // =============================================================================
 
 function openRubricForm() {
-  showLink_("Open your Rubric Upload Form to create a new assignment:",
+  showLink_("Your Rubric Upload Form. It does nothing until its flow is built; write lessons in the Teacher Dashboard's 📅 Lessons.",
     PropertiesService.getScriptProperties().getProperty("RUBRIC_FORM_URL"));
 }
 

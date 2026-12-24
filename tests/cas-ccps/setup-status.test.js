@@ -151,6 +151,7 @@ test('a set-up Ledger: every checklist line is OK, and no value of an ID, addres
   S.setProperty('TEACHER_DASHBOARD_URL', 'https://example.invalid/td/exec');
   S.setProperty('STUDENT_DASHBOARD_URL', 'https://example.invalid/sd/exec');
   S.setProperty('ADMIN_ROOT_FOLDER_ID', 'folder-id-value');
+  S.setProperty('MASTER_STUDENT_TEMPLATE_ID', 'template-id-value');
   S.setProperty('ADMIN_NOTIFY_EMAIL', 'admin@example.invalid');
   S.setProperty('MARKING_PERIOD_ENDS', '2627_MP1=2026-10-30');
   S.setProperty('M2_ENABLED', 'true');
@@ -178,7 +179,7 @@ test('a set-up Ledger: every checklist line is OK, and no value of an ID, addres
   assert.match(text, /OK\s+\[8\] Flow 2 has answered \(2 rows\)/);
   assert.match(text, /OK\s+\[10\] A submission has had Flow 2 feedback \(1\)/);
   assert.match(text, /OK\s+\[8\] Flow 6 returns in TurnInCheckReturn \(1\)/);
-  assert.doesNotMatch(text, /example\.invalid|folder-id-value/);
+  assert.doesNotMatch(text, /example\.invalid|folder-id-value|template-id-value/);
   assert.match(r.lines[r.lines.length - 1], /^Every expected trigger is installed\.$/);
 });
 
