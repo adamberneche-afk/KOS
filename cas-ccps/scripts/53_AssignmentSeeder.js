@@ -159,7 +159,7 @@ function seedAssignments_(opts) {
 const AS_REFRESH_COLS_ = { MILESTONES: TM.MILESTONE_1, DOD: TM.DOD, PROMPT_DOC: TM.PROMPT_TEMPLATE_ID,
   COMP_IDS: TM.MILESTONE_1_COMPETENCY_ID, OBJECTIVES: TM.STUDENT_OBJECTIVES }; // 0-based, 00's TM
 const AS_REFRESH_BUDGET_MS = 4.5 * 60 * 1000;
-const AS_REFRESH_CHECKED_KEY = "assignment-refresh-checked"; // script cache: the prompt docs an unfinished refresh has done
+const AS_REFRESH_CHECKED_KEY = "assignment-refresh-checked"; // script cache: { prompt doc ID: its task text's hash } an unfinished refresh has done
 
 // The assignment's "I can" objectives as the TeacherMatrix keeps them: JSON,
 // keys in a fixed order so an unchanged set compares equal. "" with none.
@@ -256,22 +256,22 @@ function refreshAssignments_(opts) {
   // so an assignment seeded before a task change gets it too. Only the
   // template changes: docs already made for students keep their text.
   const cache = CacheService.getScriptCache();
-  const checked = {};
-  (apply ? JSON.parse(cache.get(AS_REFRESH_CHECKED_KEY) || "[]") : []).forEach(mark => { checked[mark] = true; });
+  const checked = apply ? JSON.parse(cache.get(AS_REFRESH_CHECKED_KEY) || "{}") : {};
   let opened = 0;
   known.forEach(k => {
-    // The task text is in the mark, so a doc checked before its lesson changed again is checked again.
-    const mark = k.configId + ":" + _wupHash_(k.promptDocId + "\n" + k.a.promptText); // 55
-    k.docOk = !k.promptDocId || !k.a.promptText || checked[mark] === true;
+    // By its task text, so a doc done before its lesson changed again is checked again.
+    const text = _wupHash_(String(k.a.promptText)); // 55
+    k.docOk = !k.promptDocId || !k.a.promptText || checked[k.promptDocId] === text;
     if (k.docOk) return;
     if (opened > 0 && Date.now() - started > budgetMs) { result.docsLeft++; return; } // at least one a run
     opened++;
     const doc = _asRefreshDoc_(k, apply);
     if (doc === "failed") { result.docsFailed++; return; }
     if (doc === "stale") k.fields.push("task text");
-    k.docOk = checked[mark] = true;
+    k.docOk = true;
+    checked[k.promptDocId] = text;
   });
-  if (apply && (result.docsLeft || result.docsFailed)) cache.put(AS_REFRESH_CHECKED_KEY, JSON.stringify(Object.keys(checked)), 3600);
+  if (apply && (result.docsLeft || result.docsFailed)) cache.put(AS_REFRESH_CHECKED_KEY, JSON.stringify(checked), 3600);
   else if (apply) cache.remove(AS_REFRESH_CHECKED_KEY);
 
   result.changed = known.filter(k => k.fields.length)

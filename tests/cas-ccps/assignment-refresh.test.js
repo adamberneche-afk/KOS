@@ -248,15 +248,22 @@ test('a doc that failed in one run is tried again in the next, and named until i
   assert.equal(calls, 4, 'finished: the next run checks them all');
 });
 
-test('a task that changes between two runs reaches a doc the first run had already done', () => {
+test('a task that changes between two runs, or changes back, reaches a doc an earlier run had already done', () => {
   const env = setup({ promptDoc: '' });
   env.tab.getRange(2, 13).setValue('');
   const seeded = env.exported.LESSON_PARTS['8177-the-global-expansion']
     .map((a) => Object.assign({ a }, staleRow(env, env.exported.casConfigId_(a.key), a.key)));
-  env.exported.refreshAssignments_({ apply: true, budgetMs: -1 });
   // The copy the code reads: `exported` hands back plain copies.
-  env.sandbox.__exported.LESSON_PARTS['8177-the-global-expansion'].forEach((a) => { a.promptText += '\nOne more step.'; });
+  const live = env.sandbox.__exported.LESSON_PARTS['8177-the-global-expansion'];
+  const text = () => seeded[0].doc.getBody().getText().trim();
+  const oneDoc = () => env.exported.refreshAssignments_({ apply: true, budgetMs: -1 });
+  oneDoc();
+  assert.equal(text(), seeded[0].a.promptText.trim());
+  live.forEach((a) => { a.promptText += '\nOne more step.'; });
+  oneDoc();
+  assert.match(text(), /One more step\.$/);
+  live.forEach((a, i) => { a.promptText = seeded[i].a.promptText; }); // the change taken back
   const r = env.exported.refreshAssignments();
   assert.equal(r.docsLeft, 0);
-  seeded.forEach((s) => assert.match(s.doc.getBody().getText(), /One more step\.$/));
+  seeded.forEach((s) => assert.equal(s.doc.getBody().getText().trim(), s.a.promptText.trim()));
 });
