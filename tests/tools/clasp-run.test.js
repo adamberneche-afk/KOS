@@ -210,7 +210,7 @@ else if (a[0] === 'push') {
   }
 } else if (a[0] === 'update-deployment') {
   const d = s.deployments.find((x) => x.id === a[1]);
-  if (!d) { console.error('no such deployment'); code = 1; }
+  if (!d || s.updateMode === 'fail') { console.error('no such deployment'); code = 1; }
   else { d.version = a[a.indexOf('--versionNumber') + 1]; d.desc = a[a.indexOf('--description') + 1]; }
 }
 fs.writeFileSync(f, JSON.stringify(s));
@@ -1222,7 +1222,17 @@ test('--bind refuses without an install, with other flags, a project not in the 
   assert.match(w.run(['--registry', w.registry, '--bind', 'rubric-response-sheet=not a link']).out, /--bind takes project=<file link or ID>/);
   const bad = w.run(['--registry', w.registry, '--bind', 'rubric-response-sheet=short']);
   assert.match(bad.out, /rubric-response-sheet\s+FAILED: not a file link or ID: short/);
-  const again = w.run(['--registry', w.registry, '--bind', 'central-ledger=' + LEDGER_FILE]);
+  // Bound by hand, as from clasp clone: the file's ID is missing, and the builds need it. The link adds it, once.
+  const cl = () => JSON.parse(fs.readFileSync(path.join(w.registry, 'cas-ccps', 'central-ledger', '.clasp.json'), 'utf8'));
+  const push = () => w.run(['--registry', w.registry, '--repo-root', w.repo, '--only', 'teacher-dashboard']).out;
+  fs.writeFileSync(path.join(w.registry, 'cas-ccps', 'teacher-dashboard', '.clasp.json'), JSON.stringify({ scriptId: 'SCRIPT-PILOT-TD' }));
+  assert.match(push(), /none yet\. The registry has the Central Ledger's script but not its file \(run\.js --bind central-ledger=<its link>\)/);
+  const add = w.run(['--registry', w.registry, '--bind', 'central-ledger=' + LEDGER_FILE]);
+  assert.match(add.out, /central-ledger\s+already bound; its file is recorded now/);
+  assert.deepEqual(cl(), { scriptId: 'SCRIPT-PILOT-CL', parentId: LEDGER_FILE });
+  assert.match(push(), /install values: CENTRAL_LEDGER_SS_ID, /);
+  const again = w.run(['--registry', w.registry, '--bind', 'central-ledger=' + 'OTHERFILExxxxxxxxxxxxxx9']);
+  assert.equal(cl().parentId, LEDGER_FILE);
   assert.equal(again.status, 1);
   assert.match(again.out, /central-ledger\s+FAILED: already bound; a file link given for it was not used/);
   assert.match(w.run(['--registry', w.registry, 'central-ledger=x']).out, /Unexpected argument/);
@@ -1237,6 +1247,8 @@ test('--bind: a failed clasp create records nothing for that project and fails t
   const r = w.run(['--registry', w.registry, '--bind']);
   assert.equal(r.status, 1);
   assert.match(r.out, /teacher-dashboard\s+FAILED: clasp create failed/);
+  assert.match(r.out, /Next: fix each FAILED line above and run this again, before any push\./);
+  assert.doesNotMatch(r.out, /Next: (kos push|push the)/);
   assert.equal(fs.existsSync(path.join(w.registry, 'cas-ccps', 'teacher-dashboard', '.clasp.json')), false);
 });
 
@@ -1300,7 +1312,7 @@ test('an install\'s first full push: the dashboards first, so every build carrie
   assert.notEqual(sd, td);
   const own = { CENTRAL_LEDGER_SS_ID: ledger, ADMIN_SS_ID: ledger, TEACHER_EMAIL: PILOT };
   assert.deepEqual(values('teacher-dashboard'), { ...own, STUDENT_DASHBOARD_URL: sd });
-  assert.deepEqual(values('central-ledger'), { MASTER_STUDENT_TEMPLATE_ID: template, STUDENT_DASHBOARD_URL: sd, TEACHER_DASHBOARD_URL: td });
+  assert.deepEqual(values('central-ledger'), { CENTRAL_LEDGER_SS_ID: ledger, MASTER_STUDENT_TEMPLATE_ID: template, STUDENT_DASHBOARD_URL: sd, TEACHER_DASHBOARD_URL: td });
   assert.deepEqual(values('unified-manual'), { TEACHER_DASHBOARD_URL: td }, 'never the Ledger\'s ID: the wizard tells its role by it');
   assert.equal(values('master-student-template'), null, 'students can open that code');
   assert.equal(values('rubric-response-sheet'), null);
@@ -1313,9 +1325,54 @@ test('an install\'s first full push: the dashboards first, so every build carrie
   assert.equal(w.calls('deploy').length, 2, 'no second deployment');
 });
 
+test('an install\'s first push where one dashboard\'s deployment fails: it says so, never "nothing to type"', () => {
+  const w = installWorld(PILOT, {});
+  const put = (p, cfg) => fs.writeFileSync(path.join(w.registry, 'cas-ccps', p, '.clasp.json'), JSON.stringify(cfg));
+  put('central-ledger', { scriptId: 'SCRIPT-PILOT-CL', parentId: 'LEDGER' + 'x'.repeat(30) });
+  put('teacher-dashboard', { scriptId: 'SCRIPT-PILOT-TD' });
+  const r = w.run(['--registry', w.registry, '--repo-root', w.repo]); // the Student Dashboard isn't there
+  assert.match(r.out, /No address yet for student-dashboard\. Fix what its line above says, then run this again/);
+  assert.match(r.out, /So far:\n\s+Teacher Dashboard: https/);
+  assert.doesNotMatch(r.out, /nothing to type/);
+});
+
+// Same commit, other settings: the marker in a deployment's description can't tell the two builds apart.
+test('a build whose release failed is released by the next run, though its commit is already live; --verify says BEHIND', () => {
+  const w = installWorld(PILOT, {});
+  const reg = (p) => path.join(w.registry, 'cas-ccps', p);
+  fs.writeFileSync(path.join(w.repo, run.BUILD_COMMIT_FILE), C1 + '\n');
+  fs.writeFileSync(path.join(w.repo, 'tools', 'clasp-sync', 'sync.js'), SYNC_STUB.replace("'abc1234'", "'" + C1 + "'"));
+  fs.writeFileSync(path.join(reg('central-ledger'), '.clasp.json'), JSON.stringify({ scriptId: 'SCRIPT-PILOT-CL', parentId: 'LEDGER' + 'x'.repeat(30) }));
+  fs.writeFileSync(path.join(reg('teacher-dashboard'), '.clasp.json'), JSON.stringify({ scriptId: 'SCRIPT-PILOT-TD' }));
+  const go = (...more) => w.run(['--registry', w.registry, '--repo-root', w.repo, '--only', 'teacher-dashboard', ...more]);
+  const set = (mode) => { const st = w.state(); st.updateMode = mode; fs.writeFileSync(w.stateFile, JSON.stringify(st)); };
+  const verify = () => w.run(['--registry', w.registry, '--verify', '--only', 'teacher-dashboard']);
+  assert.equal(go().status, 0);
+  assert.equal(verify().status, 0);
+
+  set('fail'); // the second build has the dashboard's own address in it
+  assert.match(go().out, /FAILED: v\d+ -> 0\/1/);
+  set('');
+  assert.match(verify().out, /BEHIND/);
+  const third = go();
+  assert.match(third.out, /not every deployment is on this build yet -- cutting a version from HEAD/);
+  assert.match(third.out, /-> 1\/1 deployment/);
+  assert.equal(verify().status, 0);
+  const cut = w.calls('version').length;
+  assert.match(go().out, /unchanged \(already up to date\)/);
+  assert.equal(w.calls('version').length, cut, 'released: no more versions');
+
+  // --head-only leaves the live deployment behind too.
+  fs.appendFileSync(path.join(w.repo, 'tools', 'clasp-sync', 'sync.js'), "\nfs.writeFileSync(path.join(d, 'More.js'), '');\n");
+  assert.equal(go('--head-only').status, 0);
+  assert.match(verify().out, /BEHIND/);
+  assert.match(go().out, /-> 1\/1 deployment/);
+});
+
 test('an install\'s dashboard before the Ledger is bound: no install values; a failed deploy records nothing', () => {
   const w = installWorld(PILOT);
   const reg = (p) => path.join(w.registry, 'cas-ccps', p);
+  fs.rmSync(path.join(reg('central-ledger'), '.clasp.json'));
   fs.writeFileSync(path.join(reg('student-dashboard'), '.clasp.json'), JSON.stringify({ scriptId: 'SCRIPT-PILOT-SD' }));
   const st = w.state(); st.deployMode = 'fail'; fs.writeFileSync(w.stateFile, JSON.stringify(st));
   const r = w.run(['--registry', w.registry, '--repo-root', w.repo, '--only', 'student-dashboard']);

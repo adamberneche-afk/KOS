@@ -44,6 +44,9 @@ function idsInManual(text) {
 
 const oneLine = (e) => String((e && e.message) || e).replace(/\s+/g, ' ').trim();
 
+/** Drive's status alone: its message names the file's ID. */
+const driveSaid = (e) => { const m = /failed \((\d+)\)/.exec(oneLine(e)); return m ? ` (Drive answered ${m[1]}${m[1] === '404' ? ': deleted, or not this account\'s' : ''})` : ''; };
+
 /** Why a file can't be used, or ''. */
 function wrongWith(file) {
   if (file.trashed) return 'it is in the trash';
@@ -62,7 +65,7 @@ async function findWizardFiles(drive, manualId) {
     if (ids) {
       if (!ids[p]) { out.problems[p] = `the Manual's page does not name ${w.what}`; continue; }
       let file;
-      try { file = await drive.about(ids[p]); } catch (e) { out.problems[p] = `${w.what} the Manual names can't be read: ${oneLine(e)}`; continue; }
+      try { file = await drive.about(ids[p]); } catch (e) { out.problems[p] = `${w.what} the Manual names can't be read${driveSaid(e)}`; continue; }
       const bad = wrongWith(file);
       if (bad) out.problems[p] = `${w.what} the Manual names can't be used: ${bad}`;
       else out.found[p] = { id: ids[p], name: file.name };

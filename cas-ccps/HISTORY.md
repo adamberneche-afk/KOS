@@ -5542,11 +5542,17 @@ second semester. First of the set (audit finding 35).
 - **The dashboards' addresses are now printed in the school-account form.** An
   install's run printed the plain form, and a student's doc accepts only the
   school one (`isSchoolServiceUrl_`, 01), so following the printed line left a
-  new install's student docs with no dashboard link.
+  new install's student docs with no dashboard link. The setup checklist now
+  says so of an address already typed in the plain form.
 - **The course data travels with the push** (`project-map.json`'s `data`) and
   is not looked for in Drive, where an old copy could be read instead. The
   Unified Manual's Module 2 wizard reads it through the CentralLedger library,
   so a Manual pinned to an older library version still looks in Drive.
+- **That wizard's library calls work in an install.** The Ledger knows itself by
+  its attached sheet, and a library has none, so every call failed with "Missing:
+  CENTRAL_LEDGER_SS_ID" and the warm-up half refused to start. Its build now
+  carries the ID. The wizard also lists the courses that come with KOS, keeps
+  another course's name, and says an import worked only when the tab has rows.
 
 Every install now holds the three courses' data, so four places were made
 safe for a teacher of another course:
@@ -5554,15 +5560,21 @@ safe for a teacher of another course:
   sports seed; it now gives that course's own, or none.
 - `importCompetencyRubrics()` (32) rewrote the whole tab, so a second run
   erased a course the teacher had started; other courses' rows stay.
-- `schoolCourseOf_` (00) read "Marketing 8120" as 8175: a code in the name now
-  beats another course's word.
+- `schoolCourseOf_` (00) read "Marketing 8120" and "Fashion Marketing" as 8175.
+  A code in the name now settles it, a code this install doesn't have means no
+  course, and a course started here beats a built-in one's word. The built-in
+  names read as before.
 - Finish Setup's course-data line told a teacher to start a course when the
   data was missing; it now names what is missing and says to push again.
 
 Also: `refreshSharedConfig()` (00) didn't clear the cache where the Ledger's ID
-is built in.
+is built in. A web app whose release failed was called up to date by the next
+run when only its settings had changed; `last-build.json` now records which
+build was released. A project bound by hand can be given its file's link
+(`--bind <project>=<link>`), which its builds need. The marking periods are
+optional in the setup checklist: the built-in calendar serves.
 
 Not run live: reading a pushed data file (`getRawContent`), and reading the
 Manual's Doc with clasp's sign-in. Tests: `install-files.test.js`,
-`course-data-push.test.js`, `clasp-run.test.js`, `setup-wizard.test.js`,
+`module2-wizard.test.js`, `course-data-push.test.js`, `clasp-run.test.js`, `setup-wizard.test.js`,
 `course-start.test.js`, `course-year-builder.test.js`, `finish-setup.test.js`.

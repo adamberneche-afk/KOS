@@ -1119,10 +1119,12 @@ const SETUP_CHECKLIST_SETTINGS = [
   { step: 4, key: "MASTER_STUDENT_TEMPLATE_ID", fix: "kos push builds it in; without the installer, put the student template Doc's ID on the _CONFIG tab (unset, no student doc can be made)" },
   { step: 4, key: "TEACHER_EMAIL",         fix: "set the Script Property here, exactly the ClassSchedule teacher_email", prop: true },
   { step: 4, key: "TEACHER_NAME",          fix: "set the Script Property here", prop: true },
-  { step: 4, key: "MARKING_PERIOD_ENDS",   fix: "set it on the _CONFIG tab (unset, the code's default calendar is used)" },
+  { step: 4, key: "MARKING_PERIOD_ENDS",   fix: "optional: on the _CONFIG tab, or in the Teacher Dashboard's ⚙ Settings, if your marking periods aren't the built-in ones", optional: true },
   { step: 4, key: "SUPPORT_CONTACT",       fix: "optional: on the _CONFIG tab, who helps with this copy of KOS (a name or an address); leave it out if that's you", optional: true },
   { step: 5, key: "TEACHER_DASHBOARD_URL", fix: "kos push makes the address and builds it in (run it once more if this push was the dashboard's first); without the installer, a Script Property here" },
-  { step: 5, key: "STUDENT_DASHBOARD_URL", fix: "kos push makes the address and builds it in; without the installer, put it on the _CONFIG tab" },
+  { step: 5, key: "STUDENT_DASHBOARD_URL", fix: "kos push makes the address and builds it in; without the installer, put it on the _CONFIG tab",
+    form: /^https:\/\/script\.google\.com\/a\/macros\//, // a student's doc uses no other (01's isSchoolServiceUrl_)
+    badForm: "a student's doc uses only the school-account form, https://script.google.com/a/macros/<your domain>/s/<id>/exec. With the installer, delete the one typed here or on the _CONFIG tab: kos push builds the right one in" },
 ];
 
 // What a guide step needs that this project can't see.
@@ -1175,7 +1177,8 @@ function setupChecklist_(all, resolved, handlers, cycleJobs) {
   };
   const settingLine = function (s) {
     const v = String((s.prop ? all[s.key] : values[s.key]) || "").trim();
-    add(s.step, v !== "", s.key + (v ? " set" : ""), s.fix, s.optional);
+    const bad = !!(v && s.form && !s.form.test(v));
+    add(s.step, v !== "" && !bad, s.key + (bad ? " is not in the form it needs" : v ? " set" : ""), bad ? s.badForm : s.fix, s.optional);
   };
   const byStep = function (step) {
     SETUP_CHECKLIST_TABS.filter(function (t) { return t.step === step; }).forEach(tabLine);

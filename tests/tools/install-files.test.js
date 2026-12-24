@@ -29,7 +29,7 @@ async function drive(doc, files) {
     if (id && u.pathname.endsWith('/export')) return id === DOC && doc !== null ? res(doc) : res({ error: { message: 'File not found: ' + id } }, 404);
     if (id) {
       const f = all.find((x) => x.id === id);
-      return f ? res(f) : res({ error: { message: 'File not found' } }, 404);
+      return f ? res(f) : res({ error: { message: 'File not found: ' + id } }, 404);
     }
     const q = u.searchParams.get('q');
     assert.match(q, /mimeType='application\/vnd\.google-apps\.spreadsheet' and trashed=false and 'me' in owners$/);
@@ -56,7 +56,7 @@ test('a Manual the wizard hasn\'t written to yet: waiting, whatever else is in D
 test('a named file that is trashed, someone else\'s, not a spreadsheet or unreadable is a problem, not used', async () => {
   const why = async (ledger) => (await findWizardFiles(await drive(page(LEDGER, RUBRIC), [RUBRIC_FILE].concat(ledger ? [{ ...LEDGER_FILE, ...ledger }] : [])), DOC));
   for (const [f, re] of [[{ trashed: true }, /in the trash/], [{ ownedByMe: false }, /does not own it/],
-    [{ mimeType: 'application/pdf' }, /not a spreadsheet/], [null, /can't be read: Drive GET failed \(404\)/]]) {
+    [{ mimeType: 'application/pdf' }, /not a spreadsheet/], [null, /can't be read \(Drive answered 404: deleted, or not this account's\)$/]]) {
     const r = await why(f);
     assert.match(r.problems['central-ledger'], re);
     assert.deepEqual(Object.keys(r.found), ['rubric-response-sheet'], 'the other one is still found');

@@ -96,7 +96,7 @@ test('View as a student keeps its URL and opens in a new tab; unset, it still sa
   const header = headerOf(html());
   assert.ok(header.includes('<a id="demo-student-btn" role="menuitem" tabindex="-1" href="' + DEMO + '?demo=1" target="_blank" rel="noopener"'));
   const unset = headerOf(html({ studentDashboardUrl: '' }));
-  assert.match(unset, /<button id="demo-student-btn" type="button" role="menuitem" tabindex="-1" onclick="alert\('The Student Dashboard URL is not set\. Set STUDENT_DASHBOARD_URL/);
+  assert.match(unset, /<button id="demo-student-btn" type="button" role="menuitem" tabindex="-1" onclick="alert\('The Student Dashboard has no saved address yet\. Run kos push again, which adds it/);
 });
 
 test('menu items are 44px tall on a touch screen, and the phone header is tighter', () => {

@@ -87,7 +87,7 @@ teacher setup for the same account.
    `cas-ccps/.clasp-build/unified-manual`).
 3. Open the Doc. From **⚙️ Assignment System → 🚀 Run Admin + Teacher
    Setup** (`runSetupWizard()`), answer the prompts. The Doc's last page,
-   "What to do next", has step 3's two commands; the page before it lists
+   "What to do next", has the two commands step 3 starts with; the page before it lists
    what the wizard made.
 
 **The library (gap closed 2026-11-30).** `unified-manual` depends on the
@@ -273,6 +273,9 @@ says each web app's live deployment is on the last push.
    context, competency registry, alignment log), then `runModule2WarmUps()`
    (Phase B: profiles, warm-up tabs, the block schedule into
    `ClassSchedule`). Read each completion alert: it lists the steps left.
+   It lists the courses that come with KOS. For any other course, put its code
+   in the class name (`Finance 8120`): a name with only "marketing" or
+   "management" in it is read as 8175 or 8177 until your course is started.
    Since 2026-10-20 the wizard installs no trigger; step 7 does.
 2. In the Central Ledger, **🏁 Finish Setup** (step 7) runs
    `importCourseData()` (the three importers, `checkCourseData()` and the
@@ -305,7 +308,7 @@ misses through this step. Every step is safe to repeat: after a fix, or a
 run that stopped, run it again. It runs, in order:
 
 1. the teacher's address and name, and the overnight email (step 4.3);
-2. the course data and `M2_ENABLED` (step 6.3), and turn-in codes for every
+2. the course data and `M2_ENABLED` (step 6.2), and turn-in codes for every
    course (`TURN_IN_CODE_COURSES` = `all` on `_CONFIG`, unless it already
    has a value: `off` or a list stays);
 3. the intake jobs (`installIntakeTriggers()`), the feedback and warm-up

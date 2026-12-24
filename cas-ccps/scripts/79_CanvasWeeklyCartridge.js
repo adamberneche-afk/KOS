@@ -236,7 +236,8 @@ function weeklyCanvasCartridge_(opts) {
   const dashboardUrl = cwcDashboardUrl_(cfg);
   if (!dashboardUrl) {
     lines.push("[S79] STUDENT_DASHBOARD_URL isn't set to the Student Dashboard's /exec URL: the assignments link " +
-      "the dashboard the cartridge data was built with. Set it as a _CONFIG row (setup guide step 5).");
+      "the dashboard the cartridge data was built with. Run kos push again, which builds it in; without the installer, " +
+      "add it as a _CONFIG row (setup guide step 5).");
   }
   Object.keys(all).forEach(function (course) {
     if (opts.only && !opts.only(course)) return;

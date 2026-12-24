@@ -2145,7 +2145,7 @@ function buildDashboardHtml_(cfg) {
   return renderPageTemplate_("07_TeacherDashboardPage", {
     demoMenuItem: writingTestMenuItemHtml_() + (demoUrl
             ? '<a id="demo-student-btn" role="menuitem" tabindex="-1" href="' + demoUrl + '" target="_blank" rel="noopener" title="The Student Dashboard with a made-up student, on your lessons. Nothing is saved."><span aria-hidden="true">👁</span> View as a student</a>'
-            : '<button id="demo-student-btn" type="button" role="menuitem" tabindex="-1" onclick="alert(\'The Student Dashboard URL is not set. Set STUDENT_DASHBOARD_URL (a _CONFIG row in the Central Ledger), then reload.\')"><span aria-hidden="true">👁</span> View as a student</button>'),
+            : '<button id="demo-student-btn" type="button" role="menuitem" tabindex="-1" onclick="alert(\'The Student Dashboard has no saved address yet. Run kos push again, which adds it, then reload. Not using the installer? Add a STUDENT_DASHBOARD_URL row to the _CONFIG tab.\')"><span aria-hidden="true">👁</span> View as a student</button>'),
     CLIENT_ESC_JS: CLIENT_ESC_JS,
     CAS_THEME_HTML: CAS_THEME_HTML,
     settingProblems: settingProblemsHtml_(cfg), // 87b

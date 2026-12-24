@@ -109,7 +109,7 @@ function runModule2Setup() {
     "This wizard configures competency alignment tracking.\n\n" +
     "What happens:\n" +
     "  1. Four tabs created on your Central Ledger\n" +
-    "  2. Competency framework imported from CSV\n" +
+    "  2. The courses' competencies added\n" +
     "  3. The backfill trigger's installer named (Central Ledger)\n" +
     "  4. Teacher Dashboard updated with 'New Lesson' button\n\n" +
     "Each step verifies itself before moving on.\n\n" +
@@ -298,10 +298,10 @@ function _resolveCourseNames_(ui, props, ss) {
     const resp = ui.prompt(
       "Your Course Names" + (attempt > 0 ? " (try " + (attempt + 1) + " of 3)" : ""),
       "Enter your course name(s), separated by commas.\n\n" +
-      "These must match the 'subject' column in your CompetencyRegistry CSV exactly.\n\n" +
-      "Example:\n" +
-      "Sports Entertainment and Event Management, " +
-      "Sports Entertainment and Event Marketing",
+      "These courses come with KOS. If you teach one, type its name as written here:\n" +
+      COURSE_TABLE.map(c => "  • " + c.title).join("\n") + "\n\n" +
+      "Another course? Type its name with its course code, like Finance 8120. " +
+      "You start it later, from the Teacher Dashboard.",
       ui.ButtonSet.OK_CANCEL
     );
 
@@ -319,7 +319,7 @@ function _resolveCourseNames_(ui, props, ss) {
     const confirm = ui.alert(
       "Confirm Course Names",
       names.map(c => "  • " + c).join("\n") + "\n\n" +
-      "These must match your CSV exactly. Click OK to confirm.",
+      "Click OK to confirm.",
       ui.ButtonSet.OK_CANCEL
     );
     if (confirm === ui.Button.OK) return names;
@@ -334,6 +334,14 @@ function _resolveCourseNames_(ui, props, ss) {
 // Runs the Central Ledger's importer (the push carries the file) and checks
 // what it wrote.
 // =============================================================================
+
+// An importer whose file isn't in the push logs and returns: rows on its tab
+// are what say it worked.
+function _m2RequireRows_(ss, tab) {
+  const sheet = ss.getSheetByName(tab);
+  if (sheet && sheet.getLastRow() > 1) return;
+  throw new Error("The " + tab + " tab is still empty. The Central Ledger's code may be missing its course files: push it again (kos push).");
+}
 
 function _importRegistryAndVerify_(ui, ss, courseNames) {
   // Run the importer
@@ -419,15 +427,14 @@ function _importRegistryAndVerify_(ui, ss, courseNames) {
   const missingCourses = courseNames.filter(c => !foundCourses.has(c));
   if (missingCourses.length > 0) {
     ui.alert(
-      "⚠ Course Name Mismatch",
-      importedCount + " competencies imported, but these course names\n" +
-      "were not found in the imported data:\n\n" +
+      "⚠ No Competencies for a Course Yet",
+      importedCount + " competencies imported. None of them are for:\n\n" +
       missingCourses.map(c => "  • " + c).join("\n") + "\n\n" +
-      "Course names in the data:\n" +
+      "The courses that come with KOS:\n" +
       [...foundCourses].map(c => "  • " + c).join("\n") + "\n\n" +
-      "The 'New Lesson' modal tabs will show only courses whose names\n" +
-      "match exactly. If the tab names look wrong after updating the Teacher Dashboard,\n" +
-      "re-run setup and give the course names as they are written above.",
+      "Is yours one of these, spelled differently? Run this again and type it as written above.\n\n" +
+      "Is it another course? Keep your name. Setup is fine: start the course from the " +
+      "Teacher Dashboard (📅 Lessons, Start a course).",
       ui.ButtonSet.OK
     );
     // Non-fatal — import succeeded, names just need attention
@@ -585,6 +592,7 @@ function _runPhaseB_(ui, props, ss) {
   } else {
     try {
       CentralLedger.importPacingGuide(); // Script 31, via the CentralLedger Library
+      _m2RequireRows_(ss, TABS.pacingGuide);
       props.setProperty("M2_PACING_GUIDE_IMPORTED", "true");
       Logger.log("[S28] Pacing guide imported successfully.");
     } catch(pgErr) {
@@ -623,6 +631,7 @@ function _runPhaseB_(ui, props, ss) {
   } else {
     try {
       CentralLedger.importCompetencyRubrics(); // Script 32, via the CentralLedger Library
+      _m2RequireRows_(ss, TABS.competencyRubrics);
       props.setProperty("M2_RUBRICS_IMPORTED", "true");
       Logger.log("[S28] Competency rubrics imported successfully.");
     } catch(crErr) {

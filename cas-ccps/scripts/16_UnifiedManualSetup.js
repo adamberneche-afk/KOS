@@ -667,7 +667,7 @@ function runTeacherSetup_() {
       "Your files are made, and each one was checked.\n\n" +
       "Setup isn't finished: this was step 2 of the setup guide. " +
       "Go back to the guide and carry on from step 3.\n\n" +
-      "The last page of this document has step 3's two commands: kos bind, then kos push.",
+      "The last page of this document has the two commands step 3 starts with: kos bind, then kos push.",
       ui.ButtonSet.OK
     );
 
@@ -956,7 +956,7 @@ function writeTeacherSummaryPage_(result, teacherName, teacherEmail, subject) {
   [
     "Go back to the setup guide and carry on from step 3. This wizard was step 2, and students can't use anything yet.",
     "The guide is SETUP_GUIDE.md. In the installer's KOS folder, it is in code\\cas-ccps\\docs.",
-    "Step 3 is two commands. In the window that Open KOS.cmd opens, type each and press Enter. The first finds the files this wizard made; the second puts the code in place:"
+    "Step 3 starts with two commands. In the window that Open KOS.cmd opens, type each and press Enter. The first finds the files this wizard made; the second puts the code in place:"
   ].forEach(line => body.appendParagraph(line));
   ["kos bind", "kos push"].forEach(line => body.appendParagraph(line).setBold(true));
   [

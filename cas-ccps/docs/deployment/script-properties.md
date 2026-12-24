@@ -45,11 +45,11 @@ Split out of `cas-ccps/DEPLOYMENT_HANDOFF.md` on 2026-11-17; the handoff maps wh
   copy of a Doc doesn't take its Script Properties along, so a student's doc
   uses the dashboard link KOS put in it.
 
-**Hard-required:** only the Central Ledger ID, found by step 1 or 2 above.
+**Hard-required:** only the Central Ledger ID, found by step 1, 2 or 4 above.
 Without it `getConfig_()` throws. `ADMIN_SS_ID` defaults to the same
 spreadsheet (every installer sets the two equal). `teacher-dashboard` and
 `student-dashboard` aren't attached to a spreadsheet: in an install,
-`run.js` builds the Ledger's ID into them (step 3 above); otherwise each
+`run.js` builds the Ledger's ID into them (step 4 above); otherwise each
 needs `CENTRAL_LEDGER_SS_ID` as a Script Property.
 
 **Set by hand when you need it:** `ROSTER_CONFIG_ID` (central-ledger), the

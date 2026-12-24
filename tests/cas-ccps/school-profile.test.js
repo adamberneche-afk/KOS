@@ -67,6 +67,21 @@ test('SCHOOL_COURSES sets the courses; a bad value falls back to the default', (
   const own = load({ SCHOOL_COURSES: '8110=exploration,8175=marketing,8177=management,8120=finance' });
   assert.equal(own.schoolCourseOf_('Marketing 8120'), '8120');
   assert.equal(own.schoolCourseOf_('8120 Business Management'), '8120');
+  // Another course's code means no course, until it is started: never the sports courses' lessons.
+  const fresh = load();
+  ['Marketing 8120', 'Block 2 (6115) Management'].forEach((n) => assert.equal(fresh.schoolCourseOf_(n), '', n));
+  // A year, a room or a longer number isn't a course code; a built-in code still counts wherever it is.
+  ['Sports Marketing 2026-2027', 'Marketing Rm 1204', 'Marketing 81201'].forEach((n) => assert.equal(fresh.schoolCourseOf_(n), '8175', n));
+  assert.equal(fresh.schoolCourseOf_('MKT-8177-003 Rm 8120'), '8177');
+  // A course started here (added at the end of the list) beats a built-in one's word.
+  const started = load({ SCHOOL_COURSES: '8110=exploration,8175=marketing,8177=management,8140=Fashion' });
+  assert.equal(started.schoolCourseOf_('Fashion Marketing'), '8140');
+  assert.equal(started.schoolCourseOf_('Sports Marketing'), '8175');
+  assert.equal(started.schoolCourseOf_('Marketing Management'), '8175', 'built-in names read as before');
+  // A code may hold letters.
+  const lettered = load({ SCHOOL_COURSES: 'ALG1=algebra,GEO=geometry' });
+  assert.equal(lettered.schoolCourseOf_('ALG1 Block 2'), 'ALG1');
+  assert.equal(lettered.schoolCourseOf_('GEO'), 'GEO');
   assert.deepEqual(load({ SCHOOL_COURSES: ' , =x' }).schoolCourseCodes_(), ['8110', '8175', '8177']);
   assert.deepEqual(load({ SCHOOL_COURSES: '9000' }).schoolCourseCodes_(), ['9000'], 'the word is optional');
 });

@@ -381,7 +381,15 @@ function bindProjects(install, registry, given, repoRoot) {
     out('');
     out(`== ${p} ==`);
     if (boundScriptId(regDir)) {
-      results[p] = given[p] ? 'FAILED: already bound; a file link given for it was not used' : 'already bound';
+      // Bound by hand (clasp clone): the file's ID isn't there, and the builds need it.
+      const id = given[p] && !boundFileId(registry, p) ? fileIdOf(given[p]) : '';
+      if (id) {
+        const file = path.join(regDir, '.clasp.json');
+        writeUtf8NoBom(file, JSON.stringify({ ...readJson(file), parentId: id }, null, 2) + '\n');
+        results[p] = 'already bound; its file is recorded now';
+      } else {
+        results[p] = given[p] ? 'FAILED: already bound; a file link given for it was not used' : 'already bound';
+      }
       continue;
     }
     let args;
@@ -411,14 +419,17 @@ function bindProjects(install, registry, given, repoRoot) {
   out('');
   out('Script IDs are in the registry, never in the repo.');
   const doc = boundFileId(registry, 'unified-manual');
-  if (Object.values(results).some((r) => r.startsWith('SKIPPED: the setup wizard'))) {
+  const failed = Object.values(results).some((r) => r.startsWith('FAILED'));
+  if (failed) {
+    out('Next: fix each FAILED line above and run this again, before any push.');
+  } else if (Object.values(results).some((r) => r.startsWith('SKIPPED: the setup wizard'))) {
     out('Next: push the Unified Manual (kos push --only unified-manual, or run.js with this --registry and --only unified-manual),');
     out('  run the setup wizard from its menu' + (doc ? `: https://docs.google.com/document/d/${doc}/edit` : '') + ',');
     out('  then run this again: it finds the files the wizard made.');
   } else {
     out(`Next: kos push (or node run.js --registry "${registry}") pushes them.`);
   }
-  return Object.values(results).some((r) => r.startsWith('FAILED')) ? 1 : 0;
+  return failed ? 1 : 0;
 }
 
 // ---------------------------------------------------------------------------
@@ -777,13 +788,17 @@ function stampBuild(workingDir, repoRoot, regDir) {
     const src = readText(file);
     if (MARKER_CONST.test(src)) writeUtf8NoBom(file, src.replace(MARKER_CONST, `$1'${sha}'`));
   }
-  return { sha, hash, reused };
+  return { sha, hash, reused, released: last ? last.released : undefined };
 }
 
-/** After a push lands: what was pushed, so an unchanged build keeps its commit. */
-function recordBuild(regDir, stamp) {
+/**
+ * After a push lands: what was pushed, so an unchanged build keeps its commit,
+ * and the build a web app last released. Two builds of one commit can differ
+ * (an install's settings), so a deployment's marker alone can't tell.
+ */
+function recordBuild(regDir, stamp, released) {
   writeUtf8NoBom(path.join(regDir, LAST_BUILD_FILE),
-    JSON.stringify({ hash: stamp.hash, commit: stamp.sha, at: new Date().toISOString() }, null, 2) + '\n');
+    JSON.stringify({ hash: stamp.hash, commit: stamp.sha, at: new Date().toISOString(), released: released ? stamp.hash : stamp.released }, null, 2) + '\n');
 }
 
 // ---------------------------------------------------------------------------
@@ -1071,7 +1086,11 @@ function run(argv) {
     if (opts.headOnly) {
       out("--head-only: web apps' live deployments were not moved. Test at the /dev links; run again without --head-only to release.");
     } else if (Object.keys(ctx.firstDeployed).length) {
-      out('Your dashboards have their addresses. Later runs keep them, and the other projects carry them, so there is nothing to type:');
+      const without = ['teacher-dashboard', 'student-dashboard'].filter((p) => inInstall({ name: p }) &&
+        getKeepList(path.join(registry, 'cas-ccps', p, 'deployments.txt')) === null);
+      out(without.length && !opts.only.length
+        ? `No address yet for ${without.join(' and ')}. Fix what its line above says, then run this again: the other projects carry the addresses. So far:`
+        : 'New dashboard addresses. Later runs keep them, and the other projects carry them, so there is nothing to type:');
       const td = ctx.firstDeployed['teacher-dashboard'];
       const sd = ctx.firstDeployed['student-dashboard'];
       if (td) out(`  Teacher Dashboard: ${td}`);
@@ -1322,8 +1341,10 @@ function verifyDeployments(ctx, targets) {
   let bad = 0;
   for (const p of targets) {
     const regDir = p.type === 'flat' ? path.join(ctx.registry, p.name) : path.join(ctx.registry, 'cas-ccps', p.name);
-    let last = '';
-    try { last = String(readJson(path.join(regDir, LAST_BUILD_FILE)).commit || ''); } catch { /* not pushed by run.js yet */ }
+    let build = {};
+    try { build = readJson(path.join(regDir, LAST_BUILD_FILE)); } catch { /* not pushed by run.js yet */ }
+    const last = String(build.commit || '');
+    const unreleased = !!build.released && build.released !== build.hash; // same commit, other settings
     const lastShort = SHA40.test(last) ? last.slice(0, 7) : '';
     const lastText = lastShort ? 'last push ' + lastShort : 'no push recorded by run.js yet';
     if (p.mode === 'push') { rows.push([p.name, 'push-only: HEAD runs; ' + lastText]); continue; }
@@ -1342,7 +1363,7 @@ function verifyDeployments(ctx, targets) {
         if (!d) { bad++; rows.push([p.name, `${shortId} NOT LIVE (in deployments.txt, missing from clasp)`]); continue; }
         const m = /^([0-9a-f]{7})\b/i.exec(d.description);
         const on = m ? m[1].toLowerCase() : '';
-        const ok = !!lastShort && on === lastShort;
+        const ok = !!lastShort && on === lastShort && !unreleased;
         if (!ok) bad++;
         rows.push([p.name, `${shortId} v${d.version} ${on || '(no marker)'}: ` +
           (ok ? 'OK' : lastShort ? 'BEHIND (' + lastText + ')' : 'unknown (' + lastText + ')')]);
@@ -1504,7 +1525,7 @@ function invokePushOnly(ctx, workingDir) {
 // ---------------------------------------------------------------------------
 // Web apps: push, cut one version, point every registered deployment at it.
 // ---------------------------------------------------------------------------
-function invokePushAndPromote(ctx, workingDir, deploymentsFile, marker, projectName, codeUnchanged) {
+function invokePushAndPromote(ctx, workingDir, deploymentsFile, marker, projectName, stamp) {
   const keep = getKeepList(deploymentsFile);
   if (keep === null && ctx.install) return firstDeployment(ctx, workingDir, deploymentsFile, marker, projectName);
   if (keep === null) {
@@ -1526,22 +1547,24 @@ function invokePushAndPromote(ctx, workingDir, deploymentsFile, marker, projectN
   // flat project's files every time (leader-hub went v71 -> v72 on
   // 2026-11-02 with no change). The build's own record is the better
   // signal: the same code as the last push keeps its marker (stampBuild).
-  if (push.state === 'unchanged' || codeUnchanged) {
+  if (push.state === 'unchanged' || (stamp && stamp.reused)) {
     // HEAD already has this code. That alone doesn't mean it's released: a
     // --head-only test push, or a push whose promote step never ran, leaves
     // HEAD ahead of the deployments. This script describes each deployment
     // it promotes as "<marker> v<n>", so a deployment already carrying this
-    // build's marker is current. Apps Script caps versions per project, so
-    // only cut one when something isn't.
+    // build's marker is current, unless last-build.json says this build was
+    // never released. Apps Script caps versions per project, so only cut one
+    // when something isn't.
     const current = getDeployments(ctx, workingDir).filter((d) => keep.includes(d.id));
     const behind = current.filter((d) => !d.description.toLowerCase().startsWith((marker + ' ').toLowerCase()));
-    if (current.length === keep.length && behind.length === 0) {
+    const unreleased = !!(stamp && stamp.released && stamp.released !== stamp.hash);
+    if (current.length === keep.length && behind.length === 0 && !unreleased) {
       warn(push.state === 'unchanged'
         ? `  nothing new pushed and every deployment is already on ${marker} -- nothing to do.`
         : `  code unchanged since the last push and every deployment is already on ${marker} -- no new version.`);
       return 'unchanged (already up to date)';
     }
-    out(`    code already on HEAD, but not every deployment is on ${marker} yet -- cutting a version from HEAD`);
+    out(`    code already on HEAD, but not every deployment is on ${unreleased ? 'this build' : marker} yet -- cutting a version from HEAD`);
   }
 
   const ver = runClasp(['version', `${marker} ${isoLocal()}`], workingDir);
@@ -1679,7 +1702,8 @@ const DASHBOARD_VALUES = ['CENTRAL_LEDGER_SS_ID', 'ADMIN_SS_ID', 'TEACHER_EMAIL'
 const INSTALL_VALUES_FOR = {
   'teacher-dashboard': DASHBOARD_VALUES,
   'student-dashboard': DASHBOARD_VALUES,
-  'central-ledger': ['MASTER_STUDENT_TEMPLATE_ID', 'STUDENT_DASHBOARD_URL', 'TEACHER_DASHBOARD_URL'],
+  // Its own ID too: run as the Manual's library, it has no attached sheet to know itself by.
+  'central-ledger': ['CENTRAL_LEDGER_SS_ID', 'MASTER_STUDENT_TEMPLATE_ID', 'STUDENT_DASHBOARD_URL', 'TEACHER_DASHBOARD_URL'],
   'unified-manual': ['TEACHER_DASHBOARD_URL'],
 };
 const INSTALL_VALUES_FILE = 'zz_InstallValues.js';
@@ -1711,8 +1735,10 @@ function installValues(install, registry) {
 function writeInstallValues(install, registry, workingDir, project) {
   const all = installValues(install, registry);
   const wanted = INSTALL_VALUES_FOR[project];
-  if (wanted.includes('CENTRAL_LEDGER_SS_ID') && !all.CENTRAL_LEDGER_SS_ID) {
-    return 'install values: none yet. The Central Ledger is not bound (run the setup wizard, then run.js --bind)';
+  if (wanted === DASHBOARD_VALUES && !all.CENTRAL_LEDGER_SS_ID) {
+    return 'install values: none yet. ' + (boundScriptId(path.join(registry, 'cas-ccps', 'central-ledger'))
+      ? 'The registry has the Central Ledger\'s script but not its file (run.js --bind central-ledger=<its link>)'
+      : 'The Central Ledger is not bound (run the setup wizard, then run.js --bind)');
   }
   const values = {};
   wanted.filter((k) => all[k]).forEach((k) => { values[k] = all[k]; });
@@ -1802,10 +1828,10 @@ function invokeProject(ctx, p) {
   } else if (opts.headOnly) {
     result = invokeHeadOnly(ctx, workingDir, p.name);
   } else {
-    result = invokePushAndPromote(ctx, workingDir, deploymentsFile, marker, p.name, !!(stamp && stamp.reused));
+    result = invokePushAndPromote(ctx, workingDir, deploymentsFile, marker, p.name, stamp);
   }
   // Recorded once the code is on HEAD, whatever happened to the versions.
-  if (stamp && !/^(FAILED: push|SKIPPED)/.test(result)) recordBuild(regDir, stamp);
+  if (stamp && !/^(FAILED: push|SKIPPED)/.test(result)) recordBuild(regDir, stamp, p.mode !== 'push' && !opts.headOnly && !/^FAILED/.test(result));
   return result;
 }
 

@@ -550,14 +550,19 @@ function schoolCourseCodes_() {
   return schoolProfile_().courses.map(function (c) { return c.code; });
 }
 
-// The configured course a name names: a course's code in the name, else a
-// course's word (any case), or "". "Marketing 8120" is 8120, not 8175.
+// The configured course a name names, or "": its code in the name; else, unless the name
+// holds another course's code (Virginia's are 6000 to 9999), its word, any case. A course
+// started here wins over a built-in one: with 8140=fashion, "Fashion Marketing" is 8140.
 function schoolCourseOf_(courseName) {
   const name = String(courseName || "").toLowerCase();
   if (!name) return "";
+  const has = function (text) { return !!text && name.indexOf(text.toLowerCase()) !== -1; };
   const courses = schoolProfile_().courses;
-  const hit = courses.filter(function (c) { return name.indexOf(c.code) !== -1; })[0] ||
-    courses.filter(function (c) { return c.word && name.indexOf(c.word.toLowerCase()) !== -1; })[0];
+  const coded = courses.filter(function (c) { return has(c.code); })[0];
+  if (coded || /(^|\D)[6-9]\d{3}(\D|$)/.test(name)) return coded ? coded.code : "";
+  const named = courses.filter(function (c) { return has(c.word); });
+  const own = named.filter(function (c) { return !COURSE_TABLE.some(function (t) { return t.code === c.code; }); });
+  const hit = own[0] || named[0];
   return hit ? hit.code : "";
 }
 

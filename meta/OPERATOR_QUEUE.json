@@ -502,7 +502,7 @@
       "due": null,
       "after": null,
       "kind": "manual",
-      "note": "In the Central Ledger's Script Properties and _CONFIG tab: SCHOOL_COURSES unset (the course table's list is used), or listing 8110=exploration. cas-ccps/docs/ADD_A_COURSE.md, live step 5.",
+      "note": "In the Central Ledger's Script Properties and _CONFIG tab: SCHOOL_COURSES unset (the course table's list is used), or listing 8110=exploration. cas-ccps/docs/ADD_A_COURSE.md, live step 4.",
       "done": null
     },
     {
