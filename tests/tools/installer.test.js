@@ -54,6 +54,7 @@ test('build: one zip with node.exe, clasp, the launchers and the code (no tests,
   assert.ok(z['KOS/code/tools/clasp-sync/run.js'], 'run.js');
   assert.ok(z['KOS/code/tools/installer/kos.js'], 'the launcher');
   assert.ok(z['KOS/code/cas-ccps/scripts/00_SharedConfig.js'], 'the Apps Script sources');
+  assert.match(z['KOS/code/.kos-build-commit'].toString(), /^[0-9a-f]{40}\n$/, 'without it run.js stamps no build and remembers none: a failed release would look done');
   assert.ok(!names.some((n) => n.startsWith('KOS/code/tests/') || n.startsWith('KOS/code/archive/')));
 
   for (const cmd of ['KOS/kos.cmd', 'KOS/clasp/clasp.cmd', 'KOS/Open KOS.cmd']) {

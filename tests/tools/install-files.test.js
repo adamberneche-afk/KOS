@@ -9,6 +9,10 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const cp = require('child_process');
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
 const { driveClient } = require('../../tools/notebook-publish/publish.js');
 const { findWizardFiles } = require('../../tools/clasp-sync/install-files.js');
 
@@ -16,6 +20,9 @@ const SHEET = 'application/vnd.google-apps.spreadsheet';
 const LEDGER = 'LEDGERxxxxxxxxxxxxxxxxxx1', RUBRIC = 'RUBRICxxxxxxxxxxxxxxxxxx2', DOC = 'MANUALxxxxxxxxxxxxxxxxxx3';
 const page = (ledger, rubric) => `Technical Reference\r\nCentral Ledger SS ID:  ${ledger}\r\nAdmin Root Folder ID:  FOLDER\r\n` +
   `Master Rubric Response SS ID:  ${rubric}\r\nRubric Response SS ID:  TEACHERCOPYxxxxxxxxxxxxxx\r\n`;
+
+/** Like Drive: only the fields the request names. */
+const only = (f, fields) => Object.fromEntries(fields.split(',').map((k) => [k, f[k]]));
 
 /** doc: the Manual's text, or null when this sign-in can't read it. files: [{ id, name, ... }] in Drive. */
 async function drive(doc, files) {
@@ -29,12 +36,12 @@ async function drive(doc, files) {
     if (id && u.pathname.endsWith('/export')) return id === DOC && doc !== null ? res(doc) : res({ error: { message: 'File not found: ' + id } }, 404);
     if (id) {
       const f = all.find((x) => x.id === id);
-      return f ? res(f) : res({ error: { message: 'File not found: ' + id } }, 404);
+      return f ? res(only(f, u.searchParams.get('fields'))) : res({ error: { message: 'File not found: ' + id } }, 404);
     }
     const q = u.searchParams.get('q');
     assert.match(q, /mimeType='application\/vnd\.google-apps\.spreadsheet' and trashed=false and 'me' in owners$/);
     const words = /^name contains '([^']+)'/.exec(q)[1];
-    return res({ files: all.filter((f) => f.ownedByMe && !f.trashed && f.name.includes(words)) });
+    return res({ files: all.filter((f) => f.ownedByMe && !f.trashed && f.name.includes(words)).map((f) => only(f, /files\(([^)]*)\)/.exec(u.searchParams.get('fields'))[1])) });
   });
   return Object.assign(client, { calls });
 }
@@ -76,4 +83,28 @@ test('a Manual that can\'t be read, or isn\'t known: one exact name match counts
   assert.deepEqual(two.found, {});
   assert.match(two.problems['central-ledger'], /2 files are named like the Central Ledger/);
   assert.match(two.problems['rubric-response-sheet'], /no file is named like the MASTER Rubric Response sheet/);
+});
+
+test('run as run.js runs it: clasp\'s own sign-in, and one last line of JSON; no Manual named is one line of error', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'inst-files-'));
+  try {
+    fs.writeFileSync(path.join(dir, 'rc.json'), JSON.stringify({ tokens: { default: { client_id: 'c', refresh_token: 'r' } } }));
+    fs.writeFileSync(path.join(dir, 'fetch.js'), `
+      const files = ${JSON.stringify([LEDGER_FILE, RUBRIC_FILE].map((f) => ({ mimeType: SHEET, trashed: false, ownedByMe: true, ...f })))};
+      globalThis.fetch = async (url) => {
+        const u = String(url);
+        const body = u.includes('oauth2') ? { access_token: 'T' } : u.includes('/${DOC}/export') ? ${JSON.stringify(page(LEDGER, RUBRIC))} : files.find((f) => u.includes('/files/' + f.id));
+        return { ok: !!body, status: body ? 200 : 404, json: async () => body, text: async () => String(body) };
+      };`);
+    const go = (...args) => cp.spawnSync(process.execPath, ['--require', path.join(dir, 'fetch.js'), path.join(__dirname, '..', '..', 'tools', 'clasp-sync', 'install-files.js'), ...args],
+      { encoding: 'utf8', env: { ...process.env, clasp_config_auth: path.join(dir, 'rc.json') } });
+    const r = go('--manual', DOC);
+    assert.equal(r.status, 0, r.stderr);
+    assert.deepEqual(JSON.parse(r.stdout.trim().split('\n').pop()).found, { 'central-ledger': LEDGER_FILE, 'rubric-response-sheet': RUBRIC_FILE });
+    const none = go();
+    assert.equal(none.status, 1);
+    assert.match(none.stderr, /^--manual <the Manual's Doc ID> is required\n$/);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
 });

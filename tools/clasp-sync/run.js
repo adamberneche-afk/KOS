@@ -382,13 +382,18 @@ function bindProjects(install, registry, given, repoRoot) {
     out(`== ${p} ==`);
     if (boundScriptId(regDir)) {
       // Bound by hand (clasp clone): the file's ID isn't there, and the builds need it.
-      const id = given[p] && !boundFileId(registry, p) ? fileIdOf(given[p]) : '';
-      if (id) {
+      const id = given[p] ? fileIdOf(given[p]) : '';
+      const has = boundFileId(registry, p);
+      if (id && !has) {
         const file = path.join(regDir, '.clasp.json');
         writeUtf8NoBom(file, JSON.stringify({ ...readJson(file), parentId: id }, null, 2) + '\n');
         results[p] = 'already bound; its file is recorded now';
+      } else if (given[p] && !id) {
+        results[p] = `FAILED: not a file link or ID: ${given[p]}`;
       } else {
-        results[p] = given[p] ? 'FAILED: already bound; a file link given for it was not used' : 'already bound';
+        results[p] = id && id !== has
+          ? 'FAILED: already bound to another file. To keep that one, run this again without its link; to change it, correct parentId in its .clasp.json'
+          : 'already bound';
       }
       continue;
     }

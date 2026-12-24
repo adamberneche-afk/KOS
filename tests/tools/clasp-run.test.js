@@ -1231,10 +1231,15 @@ test('--bind refuses without an install, with other flags, a project not in the 
   assert.match(add.out, /central-ledger\s+already bound; its file is recorded now/);
   assert.deepEqual(cl(), { scriptId: 'SCRIPT-PILOT-CL', parentId: LEDGER_FILE });
   assert.match(push(), /install values: CENTRAL_LEDGER_SS_ID, /);
+  // The same command again is not a failure; another file's link is, and says what to do.
+  const same = w.run(['--registry', w.registry, '--bind', 'central-ledger=https://docs.google.com/spreadsheets/d/' + LEDGER_FILE + '/edit']);
+  assert.match(same.out, /central-ledger\s+already bound\n/);
+  assert.doesNotMatch(same.out, /central-ledger\s+FAILED/);
+  assert.match(w.run(['--registry', w.registry, '--bind', 'central-ledger=short']).out, /central-ledger\s+FAILED: not a file link or ID: short/);
   const again = w.run(['--registry', w.registry, '--bind', 'central-ledger=' + 'OTHERFILExxxxxxxxxxxxxx9']);
   assert.equal(cl().parentId, LEDGER_FILE);
   assert.equal(again.status, 1);
-  assert.match(again.out, /central-ledger\s+FAILED: already bound; a file link given for it was not used/);
+  assert.match(again.out, /central-ledger\s+FAILED: already bound to another file\. To keep that one, run this again without its link; to change it, correct parentId/);
   assert.match(w.run(['--registry', w.registry, 'central-ledger=x']).out, /Unexpected argument/);
   const other = installWorld(PILOT, { claspAs: ['someone', 'example.org'].join('@') });
   assert.match(other.run(['--registry', other.registry, '--bind']).out, /Nothing was pushed/);
@@ -1283,6 +1288,10 @@ test('an install\'s dashboard: the Ledger ID and TEACHER_EMAIL built in, its fir
   assert.equal(w.calls('update-deployment').length, 1);
   assert.doesNotMatch(r.out, /Teacher Dashboard: https/);
   assert.match(r.out, /https:\/\/script\.google\.com\/a\/macros\/example\.org\/s\/AKfy/, 'the same address, in the same form');
+  r = w.run(['--registry', w.registry, '--repo-root', w.repo, '--only', 'teacher-dashboard', '--rollback-to', '4']);
+  assert.equal(r.status, 0, r.out);
+  assert.match(r.out, /https:\/\/script\.google\.com\/a\/macros\/example\.org\/s\/AKfy/, 'a rollback prints it so too');
+  assert.doesNotMatch(r.out, /script\.google\.com\/macros\/s\//);
 });
 
 test('an install\'s first full push: the dashboards first, so every build carries what it reads; the student template none', () => {
@@ -1334,6 +1343,13 @@ test('an install\'s first push where one dashboard\'s deployment fails: it says 
   assert.match(r.out, /No address yet for student-dashboard\. Fix what its line above says, then run this again/);
   assert.match(r.out, /So far:\n\s+Teacher Dashboard: https/);
   assert.doesNotMatch(r.out, /nothing to type/);
+  // Fixed and run again: that dashboard goes first, so the Ledger's build has its address.
+  put('student-dashboard', { scriptId: 'SCRIPT-PILOT-SD' });
+  const next = w.run(['--registry', w.registry, '--repo-root', w.repo]);
+  assert.match(next.out, /^== student-dashboard /m);
+  assert.ok(next.out.indexOf('== student-dashboard ') < next.out.indexOf('== central-ledger '), 'the dashboards first until both have an address');
+  assert.match(fs.readFileSync(path.join(w.repo, 'cas-ccps', '.clasp-build', 'central-ledger', 'zz_InstallValues.js'), 'utf8'), /STUDENT_DASHBOARD_URL/);
+  assert.match(next.out, /nothing to type/);
 });
 
 // Same commit, other settings: the marker in a deployment's description can't tell the two builds apart.

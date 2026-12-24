@@ -225,7 +225,8 @@ Edits to `_CONFIG` reach every project within 10 minutes;
 `refreshSharedConfig()` in a project makes it immediate there.
 
 **Check:** `showConfigSources()` in each project says where every value
-came from. `showSetupStatus()`: the `[4]` lines are OK.
+came from. `showSetupStatus()`: the `[4]` lines are OK, but for
+`TEACHER_EMAIL` and `TEACHER_NAME`, which Finish Setup sets in step 7.
 
 ---
 

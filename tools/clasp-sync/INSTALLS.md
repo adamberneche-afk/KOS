@@ -58,9 +58,10 @@ bare file ID).
 Each project is made with `clasp create` in a scratch folder, as the
 install's account (the same check as a push), and its script ID, with the
 file's ID when it has one, goes in the project's `.clasp.json` in the
-registry. A project already there is never made or bound again; a link given
-for one is reported, not used. Nothing is pushed. It ends with what to do
-next.
+registry. A project already there is never made or bound again. A link given
+for one bound by hand (`clasp clone` records no file) adds its file's ID,
+which the builds need; another file's link is refused. Nothing is pushed.
+It ends with what to do next.
 
 ## What an install changes in a run
 
@@ -87,7 +88,7 @@ next.
   | Build | Gets |
   |---|---|
   | `teacher-dashboard`, `student-dashboard` | `CENTRAL_LEDGER_SS_ID`, `ADMIN_SS_ID`, `TEACHER_EMAIL`, `STUDENT_DASHBOARD_URL`, `TEACHER_DASHBOARD_URL` |
-  | `central-ledger` | `MASTER_STUDENT_TEMPLATE_ID`, `STUDENT_DASHBOARD_URL`, `TEACHER_DASHBOARD_URL` |
+  | `central-ledger` | `CENTRAL_LEDGER_SS_ID` (for the Manual's calls to it as a library), `MASTER_STUDENT_TEMPLATE_ID`, `STUDENT_DASHBOARD_URL`, `TEACHER_DASHBOARD_URL` |
   | `unified-manual` | `TEACHER_DASHBOARD_URL` |
 
   A Script Property wins over them, and so does a `_CONFIG` row for a shared

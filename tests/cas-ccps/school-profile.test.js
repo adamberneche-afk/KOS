@@ -11,7 +11,7 @@ const path = require('path');
 const { loadGasFiles } = require('../harness/gas-sandbox');
 
 const S = (f) => path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', f);
-const NAMES = ['schoolProfile_', 'schoolCourseCodes_', 'schoolCourseOf_', 'warmUpCourseCode_', 'studentIdRegex_',
+const NAMES = ['COURSE_TABLE', 'schoolProfile_', 'schoolCourseCodes_', 'schoolCourseOf_', 'warmUpCourseCode_', 'studentIdRegex_',
   'studentIdDescription_', 'isSchoolDay_', 'bellScheduleFor_', 'classMinutesFor_', 'bellBlockOf_',
   'bellClassMinutes_', 'bellScheduleLabel_', 'bellRegularSchedules_', '_studentIdPattern_', '_studentEmailDomain_',
   'courseCodeFromName_', '_cybCourseCode_', 'partHeldSchoolDays_', 'SCHOOL_DEFAULTS', 'schoolDaysOff_'];
@@ -78,6 +78,10 @@ test('SCHOOL_COURSES sets the courses; a bad value falls back to the default', (
   assert.equal(started.schoolCourseOf_('Fashion Marketing'), '8140');
   assert.equal(started.schoolCourseOf_('Sports Marketing'), '8175');
   assert.equal(started.schoolCourseOf_('Marketing Management'), '8175', 'built-in names read as before');
+  // Started with a built-in course's own word: a built-in title still means the built-in course.
+  const same = load({ SCHOOL_COURSES: '8110=exploration,8175=marketing,8177=management,8120=Marketing,6115=Management' });
+  same.COURSE_TABLE.forEach((c) => [c.title, c.docTitle, c.title.toUpperCase() + ' P2'].forEach((n) => assert.equal(same.schoolCourseOf_(n), c.code, n)));
+  assert.equal(same.schoolCourseOf_('Marketing Block 3'), '8120');
   // A code may hold letters.
   const lettered = load({ SCHOOL_COURSES: 'ALG1=algebra,GEO=geometry' });
   assert.equal(lettered.schoolCourseOf_('ALG1 Block 2'), 'ALG1');

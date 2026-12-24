@@ -5562,7 +5562,8 @@ safe for a teacher of another course:
   erased a course the teacher had started; other courses' rows stay.
 - `schoolCourseOf_` (00) read "Marketing 8120" and "Fashion Marketing" as 8175.
   A code in the name now settles it, a code this install doesn't have means no
-  course, and a course started here beats a built-in one's word. The built-in
+  course, and a course started here beats a built-in one's word, though not its
+  title. The built-in
   names read as before.
 - Finish Setup's course-data line told a teacher to start a course when the
   data was missing; it now names what is missing and says to push again.
@@ -5570,7 +5571,7 @@ safe for a teacher of another course:
 Also: `refreshSharedConfig()` (00) didn't clear the cache where the Ledger's ID
 is built in. A web app whose release failed was called up to date by the next
 run when only its settings had changed; `last-build.json` now records which
-build was released. A project bound by hand can be given its file's link
+build was released (the installer's package carries its commit, which that needs). A project bound by hand can be given its file's link
 (`--bind <project>=<link>`), which its builds need. The marking periods are
 optional in the setup checklist: the built-in calendar serves.
 

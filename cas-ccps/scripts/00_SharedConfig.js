@@ -551,8 +551,8 @@ function schoolCourseCodes_() {
 }
 
 // The configured course a name names, or "": its code in the name; else, unless the name
-// holds another course's code (Virginia's are 6000 to 9999), its word, any case. A course
-// started here wins over a built-in one: with 8140=fashion, "Fashion Marketing" is 8140.
+// holds another course's code (Virginia's are 6000 to 9999), its built-in title, then its
+// word, any case; a course started here first: with 8140=fashion, "Fashion Marketing" is 8140.
 function schoolCourseOf_(courseName) {
   const name = String(courseName || "").toLowerCase();
   if (!name) return "";
@@ -560,9 +560,10 @@ function schoolCourseOf_(courseName) {
   const courses = schoolProfile_().courses;
   const coded = courses.filter(function (c) { return has(c.code); })[0];
   if (coded || /(^|\D)[6-9]\d{3}(\D|$)/.test(name)) return coded ? coded.code : "";
+  const builtIn = function (c) { return COURSE_TABLE.filter(function (t) { return t.code === c.code; })[0]; };
+  const titled = courses.filter(function (c) { const t = builtIn(c); return t && (has(t.title) || has(t.docTitle)); });
   const named = courses.filter(function (c) { return has(c.word); });
-  const own = named.filter(function (c) { return !COURSE_TABLE.some(function (t) { return t.code === c.code; }); });
-  const hit = own[0] || named[0];
+  const hit = titled[0] || named.filter(function (c) { return !builtIn(c); })[0] || named[0];
   return hit ? hit.code : "";
 }
 

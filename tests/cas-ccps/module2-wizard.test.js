@@ -74,6 +74,12 @@ test('another course: it is told its name is fine and where to start the course,
   assert.match(alert[0], /• Finance 8120\n[\s\S]*Is it another course\? Keep your name\. Setup is fine: start the course from the Teacher Dashboard/);
   w.exported.runModule2WarmUps();
   assert.equal(w.ss.getSheetByName('ClassSchedule').getDataRange().getValues()[1][3], 'Finance 8120');
+  // Run again: it offers the name given, not the courses every Ledger holds.
+  const prompts = w.asked.length;
+  w.exported.runModule2Setup();
+  assert.equal(w.asked.length, prompts, 'nothing typed again');
+  assert.match(w.said('Courses Found in Configuration')[0], /• Finance 8120\n/);
+  assert.equal(w.props.getProperty('M2_COURSES'), 'Finance 8120');
 });
 
 test('a push without the course files: neither phase says an import worked', () => {

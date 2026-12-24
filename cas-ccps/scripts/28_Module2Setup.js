@@ -164,11 +164,10 @@ function _runPhaseA_(ui, props, ss) {
   }
 
   // ── STEP 2: Resolve course names ──────────────────────────────────────────
-  // Read course names from CompetencyRegistry if already populated.
-  // If not, ask the teacher once — compact format, validated inline.
+  // The names given on an earlier run, or ask once.
   _gateAlert_(ui, "Step 2 of 4 — Identifying Your Courses", "");
 
-  let courseNames = _resolveCourseNames_(ui, props, ss);
+  let courseNames = _resolveCourseNames_(ui, props);
   if (!courseNames) return; // teacher cancelled
 
   // ── STEP 3: Import competency registry ───────────────────────────────────
@@ -242,41 +241,12 @@ function _runPhaseA_(ui, props, ss) {
 
 // =============================================================================
 // COURSE NAME RESOLUTION
-// No manual typing if the data is already in the system.
+// Typed once; a second run offers the names given before.
 // =============================================================================
 
-function _resolveCourseNames_(ui, props, ss) {
-  // ── Try 1: Read from populated CompetencyRegistry tab ────────────────────
-  const regSheet = ss.getSheetByName(TABS.competencyRegistry);
-  if (regSheet && regSheet.getLastRow() > 1) {
-    const data     = regSheet.getDataRange().getValues();
-    const headers  = data[0].map(h => String(h).trim());
-    const iSubject = headers.indexOf("subject");
-    if (iSubject !== -1) {
-      const names = new Set();
-      for (let i = 1; i < data.length; i++) {
-        const s = String(data[i][iSubject] || "").trim();
-        if (s) names.add(s);
-      }
-      if (names.size > 0) {
-        const courseList = [...names].sort();
-        const confirm = ui.alert(
-          "✓ Courses Found in Registry",
-          "Found " + courseList.length + " course(s) already in your " +
-          "CompetencyRegistry tab:\n\n" +
-          courseList.map(c => "  • " + c).join("\n") + "\n\n" +
-          "Click OK to use these, or Cancel to enter different courses.",
-          ui.ButtonSet.OK_CANCEL
-        );
-        if (confirm === ui.Button.OK) {
-          props.setProperty("M2_COURSES", courseList.join(","));
-          return courseList;
-        }
-      }
-    }
-  }
-
-  // ── Try 2: Read from stored M2_COURSES property ───────────────────────────
+function _resolveCourseNames_(ui, props) {
+  // ── Try 1: the names given before (M2_COURSES). Not the CompetencyRegistry's:
+  // every Ledger holds the courses that come with KOS, taught here or not ─────
   const storedCourses = props.getProperty("M2_COURSES");
   if (storedCourses) {
     const courseList = storedCourses.split(",").map(c => c.trim()).filter(Boolean);
@@ -292,7 +262,7 @@ function _resolveCourseNames_(ui, props, ss) {
     }
   }
 
-  // ── Try 3: Ask teacher — compact single-line format ───────────────────────
+  // ── Try 2: Ask teacher — compact single-line format ───────────────────────
   // Retry loop — stays in-place on validation failure
   for (let attempt = 0; attempt < 3; attempt++) {
     const resp = ui.prompt(

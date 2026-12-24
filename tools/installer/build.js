@@ -220,6 +220,7 @@ function build(opts) {
       ['KOS/clasp/clasp.cmd', CLASP_CMD],
       ...clasp.map(([r, abs]) => [`KOS/clasp/node_modules/${r}`, fs.readFileSync(abs)]),
       ...codeFiles().map(([r, abs]) => [`KOS/code/${r}`, fs.readFileSync(abs)]),
+      ['KOS/code/.kos-build-commit', commit + '\n'], // as run.js --zip leaves it: it stamps and remembers each build by it
     ];
     if (entries.length >= 0xffff) throw new Fatal(`${entries.length} files: past what the zip writer can hold (65,535).`);
     const zip = writeZip(entries);
