@@ -8,7 +8,8 @@
 // - buildWarmUpQueues (24, 3:30am): one PENDING row per enrolled student for
 //   tomorrow's lesson, a returning student's last answer in the snapshot, no
 //   second row for a student already queued, the lesson marked QUEUED, the
-//   stage stamp; a second run adds nothing; nothing when Module 2 is off. The
+//   stage stamp; a second run adds nothing; nothing when Module 2 is off. Its
+//   row, built into Flow 3's prompt (41), names the lesson's competencies. The
 //   morning check's build for a day (86) writes the same rows, unstamped.
 // - updateAllStudentProfiles (23, 3:00am): one profile per active student of
 //   this teacher, updated in place or appended, carrying the class's
@@ -50,6 +51,7 @@ function ledgerRow({ email, name, teacher = TEACHER, period = '2', status = 'ACT
 function setup(opts = {}) {
   const viewer = opts.viewer || TEACHER;
   const env = loadGasFiles(FILES, ['buildUpcomingLessons', 'buildUpcomingLessonPlan_', 'buildWarmUpQueues', 'buildWarmUpQueuesFor_',
+    'importCompetencyRubrics', 'wfbBuildFlow3Row_',
     'updateAllStudentProfiles', 'createWarmUpTabs_', 'WQ_BASE_WIDTH', 'SP_COL_COUNT'], {
     Session: { getActiveUser: () => ({ getEmail: () => viewer }), getEffectiveUser: () => ({ getEmail: () => TEACHER }),
       getScriptTimeZone: () => 'America/New_York' },
@@ -151,6 +153,31 @@ test('buildWarmUpQueues queues tomorrow\'s warm-up for each enrolled student, on
   exported.buildWarmUpQueues();
   assert.equal(rows(ss, 'WarmUpQueue').length, wq.length, 'a second run adds nothing');
   assert.equal(props.getProperty('M2_STAGE3_STATUS'), 'OK_NONE');
+});
+
+// The row 24 writes, through 41's builder, as Studio gets it (2026-12-24: each
+// half was tested with the other's fields made up, and every lesson's line
+// read "- : ").
+test('the queued row\'s Flow 3 prompt lists the lesson\'s competencies, from the registry, else the rubrics', () => {
+  const line = (prepare) => {
+    const env = setup();
+    prepare(env);
+    env.exported.buildWarmUpQueues();
+    let built = null;
+    assert.ok(env.exported.wfbBuildFlow3Row_({ appendRow: (r) => { built = r; } }, rows(env.ss, 'WarmUpQueue')[3], 'WUQ-T', 0));
+    const prompt = built[built.length - 1];
+    assert.doesNotMatch(prompt, /^- ?:|: - ?:|undefined|\[not found\]/m, 'no empty entry');
+    return (/^Competencies addressed: ([\s\S]*?)\n\n/m.exec(prompt) || [])[1];
+  };
+  const own = '- 8177-1: Build an event budget.\n- 8177-2: Price tickets for an event.';
+  assert.equal(line(() => {}), own, 'the rubrics not imported yet');
+  assert.equal(line((e) => e.exported.importCompetencyRubrics()), own, 'with the rubrics too');
+  const noRegistry = (e) => e.ss.getSheetByName('CompetencyRegistry').getRange(2, 1, 2, 7).clearContent();
+  assert.equal(line((e) => { noRegistry(e); e.exported.importCompetencyRubrics(); }),
+    '- 8177-1: Demonstrate creativity and innovation\n- 8177-2: Demonstrate critical thinking and problem-solving');
+  assert.equal(line(noRegistry), undefined, 'nothing to name: the line is left out');
+  const unknown = (e) => e.ss.getSheetByName('LessonContext').getRange(2, 10).setValue('8177-1,8177-999');
+  assert.equal(line(unknown), '- 8177-1: Build an event budget.', 'an ID nothing knows is left out');
 });
 
 test('the morning check\'s build for a day (86): the same rows, and no Stage 3 stamp', () => {

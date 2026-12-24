@@ -230,18 +230,12 @@ function wfbHasPersistentGap_(signals) {
   return false;
 }
 
-// Prefers the newer competency_rubrics structure when present (Script 32's
-// addRubricsToSnapshot_), falls back to competency_texts — both appear in a
-// live snapshot depending on when that call last succeeded, since
-// 24_WarmUpBridge.js falls back if it throws.
+// The lesson's competencies, one "- 8175-30: Explain ..." line each, from the
+// snapshot's competency_texts (24: { id, text }). Its competency_rubrics name
+// the same competencies with other fields (32). One with no text is left out.
 function wfbFormatCompetencyTexts_(lesson) {
-  const items = lesson.competency_rubrics || lesson.competency_texts || [];
-  if (!items.length) return "";
-  const lines = [];
-  for (let i = 0; i < items.length; i++) {
-    lines.push("- " + (items[i].id || "") + ": " + (items[i].text || ""));
-  }
-  return lines.join("\n");
+  return (lesson.competency_texts || []).filter((c) => c && c.id && c.text)
+    .map((c) => "- " + c.id + ": " + c.text).join("\n");
 }
 
 // Competency IDs as their registry text ("8175-14: Explain ..."), so the
@@ -898,10 +892,9 @@ function wfbPromptFor_(flow, vars) {
 }
 
 // D6 (2026-10-24): a line whose every field is blank never reaches Gemini.
-// Flow 3's "Stage" and "Competencies" lines were blank for every warm-up
-// (the pacing guide was replaced by the teacher's lessons, and a seeded
-// lesson carries no competency IDs), so the model read "Stage )" and an
-// empty list. A line is kept when any of its fields has a value (filled);
+// A warm-up from the teacher's lessons has no pacing-guide stage, and a
+// lesson typed in may have no competency texts; without this the model read
+// "Stage )" and an empty list. A line is kept when any of its fields has a value (filled);
 // "(Stage …)" goes when the stage is blank; a block left with only its
 // heading goes too.
 function wfbDropBlankLines_(template, resolved) {
