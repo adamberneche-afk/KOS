@@ -5454,8 +5454,8 @@ Tests: `weekly-parent-report.test.js` rates all 322 and reads each line;
 
 The December audit (finding 34). The wizard is step 2 of the setup guide, but
 the pages it wrote told the teacher to make a student template that
-`run.js --bind` had already made, paste scripts into six projects by hand, and
-copy the document for each teacher. Its "one final step" couldn't work: a
+`run.js --bind` had already made, paste scripts by hand into the rubric sheet,
+the template and the Ledger, and copy the document for each teacher. Its "one final step" couldn't work: a
 trigger on the teacher's rubric sheet, copied from the MASTER before step 3
 gives the MASTER its code.
 
