@@ -1004,7 +1004,7 @@ function _createM2LightweightTabs_(ss) {
   // (22_LessonContextHandler.js / 24_WarmUpBridge.js).
   // All 18 headers (00's LCTX_HEADERS); this list stopped at "term" until
   // 2026-11-21, leaving warm_up_generated's header blank on a tab made here.
-  ensureTab_(ss, TABS.lessonContext, LCTX_HEADERS.slice(), { textColumns: [4] });
+  ensureTab_(ss, TABS.lessonContext, LCTX_HEADERS.slice(), { textColumns: [4, LCTX.COMPETENCY_IDS + 1] });
   ensureTab_(ss, TABS.competencyRegistry, [
     "competency_id","competency_text","subject","grade_band",
     "strand","teacher_email","active"
@@ -1013,7 +1013,7 @@ function _createM2LightweightTabs_(ss) {
     "log_id","lesson_id","logged_at","lesson_date",
     "teacher_email","learning_objective","competency_id",
     "competency_text","strand"
-  ], { textColumns: [4] });
+  ], { textColumns: [4, 7] });
   ensureTab_(ss, TABS.reportRegistry, [
     "report_id","generated_at","term","teacher_email",
     "doc_id","doc_url","report_type"

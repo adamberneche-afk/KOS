@@ -540,7 +540,7 @@ function findLesson_(lcData, teacherEmail, period, dateStr) {
       activity:        String(row[LCTX.ACTIVITY_DESCRIPTION]    || "").trim(),
       vocabulary:      String(row[LCTX.KEY_VOCABULARY]        || "").trim(),
       priorConnection: String(row[LCTX.PRIOR_LESSON_CONNECTION] || "").trim(),
-      competencyIds:   String(row[LCTX.COMPETENCY_IDS]   || "").trim(),
+      competencyIds:   competencyIdText_(row[LCTX.COMPETENCY_IDS]),
       rowIndex:        i + 1  // 1-based for range writes
     };
   }

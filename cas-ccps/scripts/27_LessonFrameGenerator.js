@@ -131,7 +131,7 @@ function generateLessonFrame_(lessonId) {
   const activity         = String(lessonRow[LCTX.ACTIVITY_DESCRIPTION]    || "").trim();
   const objective        = String(lessonRow[LCTX.LEARNING_OBJECTIVE]      || "").trim();
   const priorConnection  = String(lessonRow[LCTX.PRIOR_LESSON_CONNECTION] || "").trim();
-  const rawCompIds       = String(lessonRow[LCTX.COMPETENCY_IDS]          || "").trim();
+  const rawCompIds       = competencyIdText_(lessonRow[LCTX.COMPETENCY_IDS]);
   const term             = String(lessonRow[LCTX.TERM]                   || "").trim();
   const compIds = rawCompIds ? rawCompIds.split(",").map(id => id.trim()).filter(Boolean) : [];
 

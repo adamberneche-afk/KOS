@@ -86,7 +86,7 @@ function importCompetencyRegistry() {
   const sheetIdCol   = sheetHeaders.indexOf("competency_id");
 
   // Sheets stores "8175-1".."8175-12" (and 8177's) as Dates
-  // (competencyIdText_, 32_CompetencyRubricImporter.js). Turn those cells
+  // (competencyIdText_, 00). Turn those cells
   // back into text, and delete a later row whose ID is already in the
   // registry: an earlier import, not recognizing the Date cells, appended
   // those IDs a second time.

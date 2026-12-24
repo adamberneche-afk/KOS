@@ -77,18 +77,7 @@ const TABS = {
   scrSuggestions:     "SCRSuggestions",
   scrDecisionLog:     "SCRDecisionLog",
 
-  // ── Flow 2's evidence tab (37b_Flow2Evidence.js's
-  // writeCompetencyEvidenceFromFlow2_, this project's own
-  // installSCRTrigger_ in 30_SCRSuggestionEngine.js) — same
-  // "documented but never added" situation as scrSuggestions/
-  // scrDecisionLog above: every existing reference in THIS project
-  // already falls back to this exact literal name via
-  // `|| "CompetencyEvidence"`, so adding it is a no-op for current
-  // behavior. archive/2026-27-Q2/cas-ccps/archived/studio-steps/CommitStudentEvaluationStep.gs
-  // is a separate GAS project with no access to this file or
-  // getConfig_() — it hardcodes the same literal name directly, by
-  // necessity, not via this config key.
-  competencyEvidence: "CompetencyEvidence",
+  competencyEvidence: "CompetencyEvidence", // 37b writes it from Flow 2's answers; 30 reads it
 
   // ── 36_WeeklyParentReport.js ──
   // One row per student per week: what was prepared, and when the
@@ -1441,9 +1430,9 @@ function scrRetryRoles_(ss, cfg) {
         if (!tm || tm.getLastRow() < 2) return;
         tm.getDataRange().getValues().slice(1).forEach(function (row) {
           const assignmentId = String(row[TM.CONFIG_ID] || "").trim();
-          const primary = String(row[TM.MILESTONE_1_COMPETENCY_ID] || "").trim();
+          const primary = competencyIdText_(row[TM.MILESTONE_1_COMPETENCY_ID]);
           if (!assignmentId || !primary) return;
-          const secondaries = [row[TM.MILESTONE_2_COMPETENCY_ID], row[TM.MILESTONE_3_COMPETENCY_ID], row[TM.MILESTONE_4_COMPETENCY_ID]].map(function (x) { return String(x || "").trim(); })
+          const secondaries = [row[TM.MILESTONE_2_COMPETENCY_ID], row[TM.MILESTONE_3_COMPETENCY_ID], row[TM.MILESTONE_4_COMPETENCY_ID]].map(competencyIdText_)
             .filter(function (x) { return x && x !== primary; });
           byAssignment[assignmentId] = { primary: primary, secondaries: secondaries };
           const list = out.linked[primary] = out.linked[primary] || [];
@@ -1485,7 +1474,7 @@ function scrRetryEvidence_(ss, cfg, onlyEmail) {
     if (!email || (only && email !== only)) continue;
     const outcome = String(r[iOut] || "").trim();
     if (VALID_OUTCOMES.indexOf(outcome) === -1) continue;
-    rows.push({ email: email, comp: String(r[iComp] || "").trim(), outcome: outcome,
+    rows.push({ email: email, comp: competencyIdText_(r[iComp]), outcome: outcome,
       configId: iConfig === -1 ? "" : String(r[iConfig] || "").trim(), key: evidenceAssignmentKey_(r, iConfig, iFile, i), at: iAt === -1 ? "" : r[iAt] });
   }
   return rows;
@@ -1558,14 +1547,9 @@ function scrRetryStatus_(ctx, studentEmail, competencyId, currentRating) {
 
 // =============================================================================
 // CLIENT_ESC_JS — exact source of the client-side esc() HTML-escaping
-// helper, shared verbatim by every dashboard's inline <script> block so
-// the three copies (07_TeacherDashboard.js's buildDashboardHtml_() and
-// buildMyContextHtml_(), and 13_StudentDashboard.js's
-// buildStudentDashboardHtml_()) can never drift out of sync again — see
-// archive/summer-2026/meta/CODEBASE_REVIEW.md's P2 finding #5 (the two functions once
-// disagreed on newline handling; a prior audit fixed the divergence, but
-// three independent hardcoded copies meant nothing stopped it recurring).
-// Interpolate as `${CLIENT_ESC_JS}` inside a template literal's own
+// helper, the one copy every dashboard's inline <script> block uses (07's
+// buildDashboardHtml_() and buildMyContextHtml_(), 13's
+// buildStudentDashboardHtml_()). Interpolate as `${CLIENT_ESC_JS}` inside a template literal's own
 // <script> block — this file is already on every cas-ccps GAS project's
 // file list ("INCLUDE IN: Every Apps Script project in this system",
 // above), so no clasp/manifest change is needed to reach any of them.
@@ -1635,6 +1619,19 @@ const SDR_LAST_RUN_HAD_CONTENT = 6;
 // page and Student Context list, and on the Student Dashboard.
 const SCR_COMPLETED_MAX_RATING = 3;
 
+// A competency_id cell as text. Written into a plain cell, "8175-1" to "8175-12" (and 8177's: 24 of the
+// 221 IDs) is read by Sheets as a month and stored as a date. Turns that date, or the text String() makes
+// of it ("Tue Jul 01 8177 00:00:00 GMT-0400 …"), back into the ID; only the first of a month at midnight,
+// as Sheets stores these. Write one with setNumberFormat("@") first, or append it with appendCompetencyRow_ (30c).
+const CID_MONTHS_ = { Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6, Jul: 7, Aug: 8, Sep: 9, Oct: 10, Nov: 11, Dec: 12 };
+const CID_DATE_TEXT_RE_ = /^[A-Z][a-z]{2} ([A-Z][a-z]{2}) 01 (\d{4}) 00:00:00 GMT/;
+function competencyIdText_(value) {
+  // Not `instanceof Date`: a Date from another realm fails that check.
+  if (Object.prototype.toString.call(value) === "[object Date]") return value.getFullYear() + "-" + (value.getMonth() + 1);
+  const text = String(value === null || value === undefined ? "" : value).trim(), m = CID_DATE_TEXT_RE_.exec(text);
+  return m && CID_MONTHS_[m[1]] ? m[2] + "-" + CID_MONTHS_[m[1]] : text;
+}
+
 // The latest confirmed rating per student and competency. Archived rows are
 // left out: past the retention window a row is restricted pending
 // disposition. decidedBy keeps one teacher's decisions only (a teacher sees
@@ -1669,7 +1666,7 @@ function latestScrDecisions_(rows) {
   const newer = (a, b) => !b || (a.decidedAt && (!b.decidedAt || a.decidedAt >= b.decidedAt));
   const byTeacher = new Map(), latest = new Map();
   rows.forEach(function (row) {
-    const email = String(row[SCRDL.STUDENT_EMAIL] || "").trim().toLowerCase(), comp = String(row[SCRDL.COMPETENCY_ID] || "").trim();
+    const email = String(row[SCRDL.STUDENT_EMAIL] || "").trim().toLowerCase(), comp = competencyIdText_(row[SCRDL.COMPETENCY_ID]);
     const rating = row[SCRDL.FINAL_RATING], withdrawn = String(row[SCRDL.DECISION_TYPE]).trim() === "WITHDRAWN";
     if (!email || !comp || (!withdrawn && (rating === "" || rating === null || rating === undefined))) return;
     const at = row[SCRDL.DECIDED_AT], key = email + "\u0000" + comp + "\u0000" + String(row[SCRDL.DECIDED_BY] || "").trim().toLowerCase();

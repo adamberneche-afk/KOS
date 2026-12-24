@@ -618,8 +618,8 @@ function _fiFindTeacherMatrixRow_(matrixSsId, configId) {
         milestone3: at(TM.MILESTONE_3),
         milestone4: at(TM.MILESTONE_4),
         dod: at(TM.DOD),
-        // Competency IDs through 32's competencyIdText_ (2026-11-18): String()
-        // of a cell Sheets stored as a date wrote "Tue Jul 01 8177 …" into
+        // Competency IDs through 00's competencyIdText_: String() of a cell
+        // Sheets stored as a date would write "Tue Jul 01 8177 …" into
         // FlowInput and then CompetencyEvidence.
         milestone1CompetencyId: competencyIdText_(row[TM.MILESTONE_1_COMPETENCY_ID]),
         milestone2CompetencyId: competencyIdText_(row[TM.MILESTONE_2_COMPETENCY_ID]),

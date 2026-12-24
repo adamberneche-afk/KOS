@@ -200,7 +200,7 @@ function _s30Run_(opts) {
 
 // ---------------------------------------------------------------------------
 // aggregateEvidence_
-// Returns Map<"email|||competencyId", { metCount, notMetCount, partialCount }>,
+// Returns Map<"email (lower case)|||competencyId", { metCount, notMetCount, partialCount }>,
 // counting pieces of evidence: one per assignment, at its best outcome.
 // Scans the ENTIRE CompetencyEvidence tab — no time window. Skips rows
 // with an outcome value outside the three valid tokens, logging each
@@ -238,8 +238,8 @@ function aggregateEvidence_(evidenceSheet) {
     // SCRDecisionLog rows are already excluded from their own live reads.
     if (iArchiveStatus !== -1 && String(row[iArchiveStatus] || "").trim()) continue;
 
-    const email = String(row[iEmail]).trim();
-    const compId = String(row[iCompId]).trim();
+    const email = String(row[iEmail]).trim().toLowerCase();
+    const compId = competencyIdText_(row[iCompId]);
     const outcome = String(row[iOutcome]).trim();
 
     if (!email || !compId) continue; // skip rows missing the join key
@@ -270,29 +270,23 @@ function aggregateEvidence_(evidenceSheet) {
 // ---------------------------------------------------------------------------
 // loadExistingSuggestions_
 // Returns Map<pairKey, { rowIndex, status, suggestedRating, metCount,
-// notMetCount, partialCount }>
+// notMetCount, partialCount }>, the row that stands for each pair (30c).
 // ---------------------------------------------------------------------------
 function loadExistingSuggestions_(suggestionsSheet) {
-  const data = suggestionsSheet.getDataRange().getValues();
   const result = new Map();
 
-  for (let i = 1; i < data.length; i++) {
-    const row = data[i];
-    const email = String(row[SCRS.STUDENT_EMAIL]).trim();
-    const compId = String(row[SCRS.COMPETENCY_ID]).trim();
-    if (!email || !compId) continue;
-
-    const pairKey = email + "|||" + compId;
+  scrStandingRows_(suggestionsSheet.getDataRange().getValues(), SCRS).forEach(function (p) {
+    const row = p.row;
     const rawRating = row[SCRS.SUGGESTED_RATING];
-    result.set(pairKey, {
-      rowIndex: i + 1, // 1-based sheet row
-      status: String(row[SCRS.STATUS]).trim(),
+    result.set(p.email.toLowerCase() + "|||" + p.comp, {
+      rowIndex: p.rowNumber, // 1-based sheet row
+      status: p.status,
       suggestedRating: rawRating === "" ? null : Number(rawRating),
       metCount: Number(row[SCRS.MET_COUNT]) || 0,
       notMetCount: Number(row[SCRS.NOT_MET_COUNT]) || 0,
       partialCount: Number(row[SCRS.PARTIAL_COUNT]) || 0,
     });
-  }
+  });
 
   return result;
 }
@@ -302,7 +296,9 @@ function loadExistingSuggestions_(suggestionsSheet) {
 // one. This is the one place in this file that deliberately overwrites
 // rather than appends — see the architectural note at the column
 // constants above for why this tab is exempt from the append-only
-// convention used everywhere else.
+// convention used everywhere else. An update leaves the student and the
+// competency ID as they are: written into a plain cell, "8177-5" would
+// become a date.
 // ---------------------------------------------------------------------------
 function writeSuggestionRow_(sheet, existing, pairKey, counts, result, runTimestamp) {
   const [email, compId] = pairKey.split("|||");
@@ -321,9 +317,10 @@ function writeSuggestionRow_(sheet, existing, pairKey, counts, result, runTimest
   ];
 
   if (existing) {
-    sheet.getRange(existing.rowIndex, 1, 1, rowValues.length).setValues([rowValues]);
+    const from = SCRS.SUGGESTED_RATING;
+    sheet.getRange(existing.rowIndex, from + 1, 1, rowValues.length - from).setValues([rowValues.slice(from)]);
   } else {
-    sheet.appendRow(rowValues);
+    appendCompetencyRow_(sheet, rowValues, SCRS.COMPETENCY_ID); // 30c
   }
 }
 
@@ -380,30 +377,24 @@ function getStudentScrStandingForCompetencies_(studentEmail, competencyIds) {
     const cfg = getConfig_();
     const ss = SpreadsheetApp.openById(cfg.ledgerSsId);
     const suggestionsSheet = ss.getSheetByName(TABS.scrSuggestions);
-    if (!suggestionsSheet) { _scrStandingRawCache_ = { data: [], compTextMap: {} }; }
+    if (!suggestionsSheet) { _scrStandingRawCache_ = { pairs: [], compTextMap: {} }; }
     else {
       const registrySheet = ss.getSheetByName(cfg.tabs.competencyRegistry);
       // getCompetencyTextMap_() (00_SharedConfig.js) — CacheService-backed,
       // external product review Finding 6.
       const compTextMap = getCompetencyTextMap_(registrySheet);
-      _scrStandingRawCache_ = { data: suggestionsSheet.getDataRange().getValues(), compTextMap: compTextMap };
+      _scrStandingRawCache_ = { pairs: scrStandingRows_(suggestionsSheet.getDataRange().getValues(), SCRS), compTextMap: compTextMap };
     }
   }
 
   const idSet = new Set(competencyIds.map(id => String(id).trim()));
   const email = String(studentEmail || "").trim().toLowerCase();
-  const data         = _scrStandingRawCache_.data;
   const compTextMap  = _scrStandingRawCache_.compTextMap;
   const results = [];
 
-  for (let i = 1; i < data.length; i++) {
-    const row = data[i];
-    if (String(row[SCRS.STUDENT_EMAIL]).trim().toLowerCase() !== email) continue;
-    const competencyId = String(row[SCRS.COMPETENCY_ID]).trim();
-    if (!idSet.has(competencyId)) continue;
-
-    const status  = String(row[SCRS.STATUS]).trim();
-    const decided = status === "CONFIRMED" || status === "OVERRIDDEN";
+  for (const p of _scrStandingRawCache_.pairs) {
+    if (p.email.toLowerCase() !== email || !idSet.has(p.comp)) continue;
+    const row = p.row, competencyId = p.comp, decided = p.decided;
     const rating  = decided
       ? Number(row[SCRS.CONFIRMED_RATING])
       : (row[SCRS.SUGGESTED_RATING] === "" ? null : Number(row[SCRS.SUGGESTED_RATING]));
@@ -1041,20 +1032,20 @@ function createSCRTabs_() {
   ensureTab_(ss, TABS.competencyEvidence, [
     "evidence_id", "student_email", "competency_id", "milestone_text",
     "outcome", "config_id", "evaluated_at", "student_file_id", "archive_status"
-  ]);
+  ], { textColumns: [3] }); // the ID column as text in all three (competencyIdText_, 00)
 
   ensureTab_(ss, TABS.scrSuggestions, [
     "student_email", "competency_id", "suggested_rating",
     "met_count", "not_met_count", "partial_count",
     "status", "last_computed_at",
     "confirmed_rating", "confirmed_at", "confirmed_by"
-  ]);
+  ], { textColumns: [SCRS.COMPETENCY_ID + 1] });
 
   ensureTab_(ss, TABS.scrDecisionLog, [
     "decision_id", "student_email", "competency_id", "suggested_rating",
     "final_rating", "decision_type", "decided_at", "decided_by",
     "evidence_snapshot", "archive_status"
-  ]);
+  ], { textColumns: [SCRDL.COMPETENCY_ID + 1] });
 
   Logger.log("[S30] SCR tab creation complete.");
 }

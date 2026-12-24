@@ -441,7 +441,7 @@ function validateArtifactSync() {
     const alData = alSheet.getDataRange().getValues();
     for (let i = 1; i < alData.length; i++) {
       const tEmail = String(alData[i][4] || "").trim().toLowerCase();
-      const compId = String(alData[i][6] || "").trim();
+      const compId = competencyIdText_(alData[i][6]);
       if (tEmail === teacherEmail.toLowerCase() && compId) classCompIds.add(compId);
     }
   }

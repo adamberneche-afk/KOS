@@ -81,7 +81,7 @@ debt rules; this file doesn't repeat them.
 
 ## cas-ccps: data, sheets and config
 
-- **Sheets turns ID-like text into dates** ("8175-1"). Write such cells with number format `@`, and read them through the existing text helpers (`competencyIdText_`, `_lessonPeriodText_`, `_normalizeLessonDateCell_`). (10-07, 10-08)
+- **Sheets turns ID-like text into dates** ("8175-1"). Write such cells with number format `@` (a row with a competency ID: `appendCompetencyRow_`, 30c), and read them through the existing text helpers (`competencyIdText_`, `_lessonPeriodText_`, `_normalizeLessonDateCell_`). (10-07, 10-08)
 - **A Studio flow writes its timestamps as text.** Read them with `sheetTimestampMs_` (00), never `new Date(...)`. A formula comparing such a column with `NOW()` matches every row, and `COUNTIFS` with a date criterion matches none. (10-20, 10-22)
 - **`new Date(<cell>)` is gated** (gas-lint's `raw-sheet-date`): allowed only for a cell a script or a form writes, listed in `tools/gas-lint/raw-sheet-date-allow.json` with who writes it. (12-05)
 - **A tab a person edits is read by header name** through `00g`'s `hdrMap_`, which says which header is missing; never by position. (12-05)

@@ -57,7 +57,7 @@ function _scrOwnership_(cfg, teacherEmail) {
     if (iArchive !== -1 && String(data[i][iArchive] || "").trim() !== "") continue;
     const configId = String(data[i][iConfig] || "").trim();
     if (!configId) continue;
-    const key = _scrPairKey_(data[i][iEmail], data[i][iComp]);
+    const key = _scrPairKey_(data[i][iEmail], competencyIdText_(data[i][iComp]));
     out.traced.add(key);
     if (teacher && teacherByConfig[configId] === teacher) out.owned.add(key);
   }
@@ -78,8 +78,8 @@ function scrAppendRetryDecision_(decisionLogSheet, decisionId, studentEmail, com
   const snapshot = "MET:" + status.all.metCount + " NOT_MET:" + status.all.notMetCount +
     " PARTIALLY_MET:" + status.all.partialCount + " (retry -- previous official rating: " + status.currentRating +
     "; secondary MET:" + status.secondary.metCount + ")";
-  decisionLogSheet.appendRow([decisionId, studentEmail, competencyId, status.newRating, status.newRating,
-    "RETRY_IMPROVED", now, teacherEmail, snapshot, ""]);
+  appendCompetencyRow_(decisionLogSheet, [decisionId, studentEmail, competencyId, status.newRating, status.newRating,
+    "RETRY_IMPROVED", now, teacherEmail, snapshot, ""], SCRDL.COMPETENCY_ID); // 30c
 }
 
 const CAS_TEACHER_TERMS = [

@@ -345,7 +345,7 @@ function buildClassCompetencies_(alData, teacherEmail) {
   for (let i = 1; i < alData.length; i++) {
     const row    = alData[i];
     const tEmail = String(row[AL_TEACHER_EMAIL_23] || "").trim().toLowerCase();
-    const compId = String(row[AL_COMPETENCY_ID_23] || "").trim();
+    const compId = competencyIdText_(row[AL_COMPETENCY_ID_23]);
     if (tEmail === teacherEmail.toLowerCase() && compId) {
       addressedIds.add(compId);
     }

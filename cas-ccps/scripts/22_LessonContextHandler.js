@@ -157,7 +157,7 @@ function onLessonContextSubmit_(payload) {
 
   // ── Write to LessonContext tab ────────────────────────────────────────────
   try {
-    lcSheet.appendRow(sheetSafeRow_(row));
+    appendCompetencyRow_(lcSheet, sheetSafeRow_(row), LCTX.COMPETENCY_IDS); // 30c: a lesson on "8177-5" alone
     Logger.log("[S22] LessonContext row written — LessonID: " + lessonId +
                " | Teacher: " + payload.teacherEmail +
                " | Date: " + payload.lessonDate);
@@ -540,7 +540,7 @@ function createModule2Tabs_() {
   // createLessonContextWarmUpColumn_(), deleted 2026-11-07) at all — and so the frame columns that follow it can never
   // land in its slot. See LCTX.WARM_UP_GENERATED's own comment above for why
   // that matters.
-  ensureTab_(ss, cfg.tabs.lessonContext, LCTX_HEADERS.slice(), { textColumns: [4] });
+  ensureTab_(ss, cfg.tabs.lessonContext, LCTX_HEADERS.slice(), { textColumns: [4, LCTX.COMPETENCY_IDS + 1] });
 
   // CompetencyRegistry
   ensureTab_(ss, cfg.tabs.competencyRegistry, [
@@ -548,12 +548,13 @@ function createModule2Tabs_() {
     "strand", "teacher_email", "active"
   ]);
 
-  // AlignmentLog — same lesson_date risk, same fix (col 4).
+  // AlignmentLog — same lesson_date risk, same fix (col 4), and the
+  // competency_id's (col 7; competencyIdText_, 00).
   ensureTab_(ss, cfg.tabs.alignmentLog, [
     "log_id", "lesson_id", "logged_at", "lesson_date",
     "teacher_email", "learning_objective", "competency_id",
     "competency_text", "strand"
-  ], { textColumns: [4] });
+  ], { textColumns: [4, 7] });
 
   // ReportRegistry — append-only record of every generated alignment report
   ensureTab_(ss, cfg.tabs.reportRegistry, [

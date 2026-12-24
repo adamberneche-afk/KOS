@@ -501,7 +501,9 @@ above) exists to avoid.
 Student email, competency ID, AI-suggested rating (1–5), MET/NOT MET/PARTIAL
 counts, status, confirmed rating, confirmed-at, confirmed-by (the teacher who
 accepted/overrode the suggestion). The working table — superseded by
-SCRDecisionLog once a teacher actually confirms a rating.
+SCRDecisionLog once a teacher actually confirms a rating. One row per student
+and competency: `applyCompetencyIdRepair()` (37b, run by hand) removes extra
+ones, and one with a decision only when SCRDecisionLog holds that decision.
 
 ### SCRDecisionLog
 | | |

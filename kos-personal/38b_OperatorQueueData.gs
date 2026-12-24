@@ -121,6 +121,13 @@ const OPERATOR_QUEUE_ROWS = [
     "done": null
   },
   {
+    "id": "competency-id-repair",
+    "title": "Repair the competency IDs stored as dates",
+    "function": "previewCompetencyIdRepair",
+    "due": "2027-01-04",
+    "done": null
+  },
+  {
     "id": "assignment-refresh",
     "title": "Refresh the assignments so TeacherMatrix carries the new wording (#808)",
     "function": "previewAssignmentRefresh",

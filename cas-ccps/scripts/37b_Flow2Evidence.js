@@ -2,7 +2,8 @@
 // FILE: 37b_Flow2Evidence.js
 // BOUND TO: Central Ledger spreadsheet (cas-ccps:central-ledger)
 // TRIGGERS: none of its own. 37's harvest calls the parser and the evidence
-//           writer; repairCompetencyIdDates() runs from the editor.
+//           writer; previewCompetencyIdRepair() and applyCompetencyIdRepair()
+//           run from the editor.
 //
 // PURPOSE: Reads a Flow 2 result (the compliance stamp, the SCR rating, the milestone outcomes) and writes its CompetencyEvidence rows.
 //
@@ -184,27 +185,40 @@ function writeCompetencyEvidenceFromFlow2_(studentEmail, configId, studentFileId
 }
 
 // ---------------------------------------------------------------------------
-// repairCompetencyIdDates — CompetencyEvidence's competency IDs that Sheets
-// turned into dates (2026-11-17). Before the writer above formatted the
-// column as text, an ID ending in 1 to 12 ("8177-7", "8175-12") was stored as
-// the first of that month in that year, so every reader comparing IDs missed
-// it: a part's unlock, the dashboards' competency counts, the SCR engine.
-// Rewrites each such cell as its ID, as text, and formats the column as
-// text (competencyIdText_ is 32's, from the registry's same fix of 10-06).
-// Dry run by default; the log is counts and IDs only.
-//   repairCompetencyIdDates()       what it would change
-//   repairCompetencyIdDates(true)   change it
+// The competency ID repair, for cells stored before their writers kept the ID
+// as text. An ID ending in 1 to 12 ("8177-7", "8175-12") in a plain cell is
+// stored as the first of that month in that year, so a reader comparing IDs
+// misses it: a part's unlock, the competency counts, a re-rating.
+//   previewCompetencyIdRepair()   what it would change; changes nothing
+//   applyCompetencyIdRepair()     change it; safe to run again
+// Two steps, in one run:
+//   1. Every such cell becomes its ID, and its column text: CompetencyEvidence,
+//      SCRSuggestions, SCRDecisionLog, AlignmentLog, LessonContext, FlowInput
+//      and each registered TeacherMatrix. In SCRDecisionLog, the permanent
+//      record, only that cell is written: no row is changed, moved or removed.
+//   2. SCRSuggestions' extra rows: until the weekly run (30) read such an ID,
+//      it added another row for the pair every week. One row stays, the one
+//      every reader already goes by (30c's scrStandingRows_). An extra row
+//      with a teacher's decision goes only when SCRDecisionLog holds that
+//      decision; otherwise it stays and is counted.
+// Run it when nobody is rating: a dashboard writes a rating by row number.
+// The log is tab names, counts and competency IDs only.
 // ---------------------------------------------------------------------------
-function repairCompetencyIdDates(apply) {
+function previewCompetencyIdRepair() { return runRecorded_("previewCompetencyIdRepair", previewCompetencyIdRepairRecorded_, this, arguments); }
+function previewCompetencyIdRepairRecorded_() { return _competencyIdRepair_(false); }
+function applyCompetencyIdRepair() { return _competencyIdRepair_(true); }
+
+function _competencyIdRepair_(apply) {
   requireScriptOwner_();
-  apply = apply === true;
   const cfg = getConfig_();
   const ss = SpreadsheetApp.openById(cfg.ledgerSsId);
   const out = competencyIdDateRepair_(ss.getSheetByName(TABS.competencyEvidence), apply);
-  // The sources (2026-11-18): FlowInput's and each teacher's TeacherMatrix's
-  // competency ID columns (16 to 19), where a date became the text the
-  // harvest wrote.
-  const more = [];
+  const more = [TABS.scrSuggestions, TABS.scrDecisionLog, TABS.alignmentLog].map(function (name) {
+    return competencyIdDateRepair_(ss.getSheetByName(name), apply, { label: name });
+  });
+  more.push(competencyIdDateRepair_(ss.getSheetByName(TABS.lessonContext), apply, { cols: [LCTX.COMPETENCY_IDS + 1], label: TABS.lessonContext }));
+  // FlowInput's and each teacher's TeacherMatrix's competency ID columns (16
+  // to 19), where a date became the text the harvest wrote.
   more.push(competencyIdDateRepair_(ss.getSheetByName(TABS.flowInput), apply,
     { cols: [16, 17, 18, 19], label: "FlowInput" }));
   const reg = ss.getSheetByName(TABS.matrixRegistry);
@@ -218,10 +232,52 @@ function repairCompetencyIdDates(apply) {
     }
   });
   out.sources = more;
+  out.duplicates = suggestionDuplicatesRepair_(ss, apply);
+  if (apply) SpreadsheetApp.flush();
+  Logger.log("[S37b] " + (apply ? "Done." : "Nothing was changed. To do it, run applyCompetencyIdRepair() when nobody is rating."));
   return out;
 }
 
-// One tab's competency ID cells stored as dates, or as a date's text: by
+// Step 2: { extra, removed, kept }. extra: rows besides the one that stands;
+// removed: those that went, or would; kept: a decision SCRDecisionLog lacks.
+function suggestionDuplicatesRepair_(ss, apply) {
+  const out = { extra: 0, removed: 0, kept: 0 };
+  const sheet = ss.getSheetByName(TABS.scrSuggestions), log = ss.getSheetByName(TABS.scrDecisionLog);
+  if (!sheet || sheet.getLastRow() < 2) return out;
+  const data = sheet.getDataRange().getValues(), stands = {}, logged = {};
+  const decision = function (email, comp, rating, by) {
+    return [String(email).trim().toLowerCase(), competencyIdText_(comp), Number(rating), String(by || "").trim().toLowerCase()].join("|");
+  };
+  scrStandingRows_(data, SCRS).forEach(function (p) { stands[p.rowNumber] = true; });
+  if (log && log.getLastRow() > 1) {
+    log.getDataRange().getValues().slice(1).forEach(function (r) {
+      logged[decision(r[SCRDL.STUDENT_EMAIL], r[SCRDL.COMPETENCY_ID], r[SCRDL.FINAL_RATING], r[SCRDL.DECIDED_BY])] = true;
+    });
+  }
+  const gone = [];
+  data.forEach(function (r, i) {
+    if (!i || stands[i + 1] || !String(r[SCRS.STUDENT_EMAIL] || "").trim() || !competencyIdText_(r[SCRS.COMPETENCY_ID])) return;
+    out.extra++;
+    const status = String(r[SCRS.STATUS]).trim();
+    if ((status === "CONFIRMED" || status === "OVERRIDDEN") &&
+        !logged[decision(r[SCRS.STUDENT_EMAIL], r[SCRS.COMPETENCY_ID], r[SCRS.CONFIRMED_RATING], r[SCRS.CONFIRMED_BY])]) { out.kept++; return; }
+    gone.push(i + 1);
+  });
+  out.removed = gone.length;
+  // From the bottom, a run of rows at a time: one weekly run added its rows together.
+  for (let end = gone.length - 1; apply && end >= 0; end--) {
+    let start = end;
+    while (start > 0 && gone[start - 1] === gone[start] - 1) start--;
+    sheet.deleteRows(gone[start], end - start + 1);
+    end = start;
+  }
+  Logger.log("[S37b] " + TABS.scrSuggestions + ": " + (apply ? "removed " : "would remove ") + out.removed +
+    " extra row(s) for a student and competency that has another" +
+    (out.kept ? "; " + out.kept + " more left in place, with a decision SCRDecisionLog doesn't hold" : "") + ".");
+  return out;
+}
+
+// Step 1 for one tab: its ID cells stored as dates, or as a date's text, by
 // header (CompetencyEvidence's competency_id) or opts.cols (1-based).
 function competencyIdDateRepair_(sheet, apply, opts) {
   opts = opts || {};
@@ -259,7 +315,7 @@ function competencyIdDateRepair_(sheet, apply, opts) {
   });
   out.message = label + ": " + (apply ? "rewrote " : "would rewrite ") + out.fixed + " competency ID cell(s) stored as dates" +
     (out.fixed ? " (" + Object.keys(out.byId).sort().map(function (k) { return k + " " + out.byId[k]; }).join(", ") + ")" : "") +
-    (apply || !out.fixed ? "." : ". Run repairCompetencyIdDates(true) to rewrite them.");
+    ".";
   Logger.log("[S37b] " + out.message);
   return out;
 }

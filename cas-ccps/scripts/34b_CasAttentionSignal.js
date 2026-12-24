@@ -367,13 +367,13 @@ function _casSignalScr_(state, now) {
     return state.scr;
   }
   let scr;
-  let data = null;
+  let pairs = null; // SCRSuggestions' standing rows (30c)
   try {
     const cfg = getConfig_();
     const sheet = SpreadsheetApp.openById(cfg.ledgerSsId).getSheetByName(TABS.scrSuggestions);
     if (!sheet) throw new Error("SCRSuggestions tab missing");
-    data = sheet.getDataRange().getValues();
-    scr = _casSignalScrCounts_(data);
+    pairs = scrStandingRows_(sheet.getDataRange().getValues(), SCRS);
+    scr = _casSignalScrCounts_(pairs);
   } catch (e) {
     console.error("[CasSignal] SCR counts failed: " + e.message);
     scr = { error: "SCRSuggestions couldn't be read" };
@@ -381,29 +381,26 @@ function _casSignalScr_(state, now) {
   state.scr = scr;
   state.scrAt = nowMs;
   if (!scr.error) state.todayBelowSat = scr.belowSat;
-  _casSignalMaybeRetryScan_(state, now, data);
+  _casSignalMaybeRetryScan_(state, now, pairs);
   return scr;
 }
 
-function _casSignalScrCounts_(data) {
+function _casSignalScrCounts_(pairs) {
   let awaiting = 0;
   const awaitingStudents = {};
   const belowSat = {};
-  for (let i = 1; i < data.length; i++) {
-    const row = data[i];
-    const email = String(row[SCRS.STUDENT_EMAIL] || "").trim().toLowerCase();
-    if (!email) continue;
-    const status = String(row[SCRS.STATUS] || "").trim();
+  pairs.forEach(function (p) {
+    const row = p.row, email = p.email.toLowerCase();
     let rating = null;
-    if (status === "SUGGESTED") {
+    if (p.status === "SUGGESTED") {
       awaiting++;
       awaitingStudents[email] = true;
       if (row[SCRS.SUGGESTED_RATING] !== "") rating = Number(row[SCRS.SUGGESTED_RATING]);
-    } else if (status === "CONFIRMED" || status === "OVERRIDDEN") {
-      if (row[SCRS.CONFIRMED_RATING] !== "") rating = Number(row[SCRS.CONFIRMED_RATING]);
+    } else if (p.decided && row[SCRS.CONFIRMED_RATING] !== "") {
+      rating = Number(row[SCRS.CONFIRMED_RATING]);
     }
     if (rating !== null && rating > 3) belowSat[email] = true;
-  }
+  });
   return {
     awaiting: awaiting,
     awaitingStudents: Object.keys(awaitingStudents).length,
@@ -415,23 +412,23 @@ function _casSignalScrCounts_(data) {
 // of yesterday. Between runs only short hash prefixes of the
 // student|competency pairs are kept (in this project's Script Properties),
 // never the emails themselves.
-function _casSignalMaybeRetryScan_(state, now, suggestionData) {
+function _casSignalMaybeRetryScan_(state, now, suggestionPairs) {
   if (state.retryDay === state.day) return;
   const started = Date.now();
   try {
-    let data = suggestionData;
-    if (!data) {
+    let pairs = suggestionPairs;
+    if (!pairs) {
       const cfg = getConfig_();
       const sheet = SpreadsheetApp.openById(cfg.ledgerSsId).getSheetByName(TABS.scrSuggestions);
       if (!sheet) throw new Error("SCRSuggestions tab missing");
-      data = sheet.getDataRange().getValues();
+      pairs = scrStandingRows_(sheet.getDataRange().getValues(), SCRS);
     }
     const hashes = [];
     const newStudents = {};
     const prev = state.prevRetry ? state.prevRetry.reduce(function (m, h) { m[h] = true; return m; }, {}) : null;
-    const candidates = retryCandidates_(data);
+    const candidates = retryCandidates_(pairs);
     // One read of the evidence and the teachers' matrices for the scan (30b).
-    const cache = { suggestions: data };
+    const cache = { suggestions: pairs };
     for (let i = 0; i < candidates.length; i++) {
       if (Date.now() - started > CAS_SIGNAL_RETRY_BUDGET_MS) throw new Error("scan ran past its time budget");
       const c = candidates[i];

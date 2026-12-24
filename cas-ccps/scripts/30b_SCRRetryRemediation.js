@@ -39,40 +39,20 @@
 //   checkRetryEligibility_(studentEmail, competencyId, cache)
 //       -- read-only; the rating from SCRSuggestions. cache ({}) shares one
 //          read of the evidence and the matrices across many calls.
-//   retryCandidates_(data)   -- every teacher-decided rating of 3 or 4
+//   retryCandidates_(pairs)   -- every teacher-decided rating of 3 or 4
 //       (34b's daily scan runs checkRetryEligibility_ on each)
 //   previewScrRetryThresholds()   -- counts at the thresholds and their
 //          neighbours, from the editor; changes nothing
 // =============================================================================
 
 // The pairs a retry can apply to: a teacher-decided rating of 3 or 4.
-// Shared with the CAS attention signal's daily retry scan (34b).
-function retryCandidates_(data) {
-  const candidates = [];
-  for (let i = 1; i < data.length; i++) {
-    const row = data[i];
-    const status = String(row[SCRS.STATUS]).trim();
-    if (status !== "CONFIRMED" && status !== "OVERRIDDEN") continue;
-    const rating = Number(row[SCRS.CONFIRMED_RATING]);
-    if (rating !== 3 && rating !== 4) continue;
-    candidates.push({
-      studentEmail: String(row[SCRS.STUDENT_EMAIL]).trim(),
-      competencyId: String(row[SCRS.COMPETENCY_ID]).trim(),
-    });
-  }
-  return candidates;
-}
-
-// The SCRSuggestions row for one pair: { rowIndex (1-based), row } or null.
-function _retrySuggestionRow_(data, studentEmail, competencyId) {
-  const email = String(studentEmail || "").trim().toLowerCase();
-  for (let i = 1; i < data.length; i++) {
-    if (String(data[i][SCRS.STUDENT_EMAIL]).trim().toLowerCase() === email &&
-        String(data[i][SCRS.COMPETENCY_ID]).trim() === competencyId) {
-      return { rowIndex: i + 1, row: data[i] };
-    }
-  }
-  return null;
+// Shared with the CAS attention signal's daily retry scan (34b). pairs:
+// SCRSuggestions' standing rows (30c's scrStandingRows_), here and below.
+function retryCandidates_(pairs) {
+  return pairs.filter(function (p) {
+    const rating = Number(p.row[SCRS.CONFIRMED_RATING]);
+    return p.decided && (rating === 3 || rating === 4);
+  }).map(function (p) { return { studentEmail: p.email, competencyId: p.comp, rating: Number(p.row[SCRS.CONFIRMED_RATING]) }; });
 }
 
 // ---------------------------------------------------------------------------
@@ -85,13 +65,13 @@ function checkRetryEligibility_(studentEmail, competencyId, cache) {
   const suggestionsSheet = ss.getSheetByName(TABS.scrSuggestions);
   if (!suggestionsSheet) return { eligible: false, reason: "SCRSuggestions tab not found." };
   const c = cache || {};
-  if (!c.suggestions) c.suggestions = suggestionsSheet.getDataRange().getValues();
-  const found = _retrySuggestionRow_(c.suggestions, studentEmail, competencyId);
+  if (!c.suggestions) c.suggestions = scrStandingRows_(suggestionsSheet.getDataRange().getValues(), SCRS);
+  const email = String(studentEmail || "").trim().toLowerCase();
+  const found = c.suggestions.filter(function (p) { return p.comp === competencyId && p.email.toLowerCase() === email; })[0];
   if (!found) return { eligible: false, reason: "No existing suggestion/decision record for this student and competency." };
 
-  const status = String(found.row[SCRS.STATUS]).trim();
-  if (status !== "CONFIRMED" && status !== "OVERRIDDEN") {
-    return { eligible: false, reason: "This competency is not yet decided (status: " + status +
+  if (!found.decided) {
+    return { eligible: false, reason: "This competency is not yet decided (status: " + found.status +
       "). A retry only applies to a confirmed or overridden rating." };
   }
   const rating = Number(found.row[SCRS.CONFIRMED_RATING]);
@@ -121,11 +101,7 @@ function previewScrRetryThresholdsRecorded_() {
   const ss = SpreadsheetApp.openById(cfg.ledgerSsId);
   const suggestionsSheet = ss.getSheetByName(TABS.scrSuggestions);
   if (!suggestionsSheet) { Logger.log("[S30b] SCRSuggestions tab not found."); return { error: "SCRSuggestions tab not found." }; }
-  const data = suggestionsSheet.getDataRange().getValues();
-  const candidates = retryCandidates_(data).map(function (c) {
-    const found = _retrySuggestionRow_(data, c.studentEmail, c.competencyId);
-    return Object.assign({ rating: Number(found.row[SCRS.CONFIRMED_RATING]) }, c);
-  });
+  const candidates = retryCandidates_(scrStandingRows_(suggestionsSheet.getDataRange().getValues(), SCRS));
   const ctx = scrRetryContext_(ss, cfg);
   const current = ctx.thresholds;
   const variants = [current,
