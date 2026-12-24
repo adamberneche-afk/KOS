@@ -5597,3 +5597,22 @@ used the same made-up fields.
 
 A warm-up already queued has the texts, so it gets the right line if its
 prompt isn't built yet. Test: `nightly-jobs.test.js` runs the queue into the prompt.
+
+### 2026-12-24 — A refresh of the assignments reaches lesson parts
+
+`refreshAssignments()` (53) brings TeacherMatrix rows up to the repo's
+criteria. Its list of what the repo has held whole lessons and units, not
+lesson parts (68), so the row of every part of a lesson given in parts (243
+parts of 65 lessons) was counted as "not from the repo (left alone)" and
+kept its old criteria and task text.
+
+- The list now holds each part under its own ConfigID, with its own criteria.
+- With that many more prompt docs to open, a run could pass Apps Script's
+  six minutes. Every row's criteria are written first; the docs stop at 4.5
+  minutes, the log says how many are left, and the next run within the hour
+  opens only those. What it remembers is each doc with its task text, not a
+  place in the list, so a push between two runs is picked up.
+- A prompt doc that can't be opened is counted in the summary line and tried
+  again by the next run. Its row counted as "already current".
+
+Not run live. Test: `assignment-refresh.test.js`.

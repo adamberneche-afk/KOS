@@ -226,7 +226,7 @@
       "due": "2026-12-21",
       "after": "flow-prompts-sync",
       "kind": "run",
-      "note": "previewAssignmentRefresh(), then refreshAssignments(): TeacherMatrix rows get the definition-of-done wording with \"Competency N\".",
+      "note": "previewAssignmentRefresh(), then refreshAssignments(): TeacherMatrix rows get the definition-of-done wording with \"Competency N\", and 8177-74 the state's wording. Push the 12-24 fix first: before it, the refresh skipped every lesson's parts. If the log says it is out of time, or a prompt doc could not be opened, run refreshAssignments() again until it doesn't. A doc that fails twice has been deleted or isn't shared with this account.",
       "done": null
     },
     {

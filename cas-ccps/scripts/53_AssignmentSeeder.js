@@ -142,16 +142,24 @@ function seedAssignments_(opts) {
 // Definition of Done, the milestone competency IDs and the "I can"
 // objectives (2026-10-24) of each row whose ConfigID the repo knows, where
 // they differ, and the task text in the row's prompt doc, which new student
-// docs are made from. Flow 2 reads the row when a student submits (37), so
-// the next submission uses it; a FlowInput row already written, and a
-// student doc already made, keep their text. Nothing else in the row changes.
+// docs are made from. Lessons, their parts (68) and units alike. Flow 2 reads
+// the row when a student submits (37), so the next submission uses it; a
+// FlowInput row already written, and a student doc already made, keep their
+// text. Nothing else in the row changes.
 //
 //   previewAssignmentRefresh()  lists each row that would change, and which
 //                               fields. Changes nothing.
 //   refreshAssignments()        writes them.
+//
+// Every row's criteria are written first. Opening the prompt docs is the slow
+// part: past AS_REFRESH_BUDGET_MS a run stops and says how many are left, and
+// refreshAssignments() run again within the hour opens only those, and any
+// that couldn't be opened.
 // ---------------------------------------------------------------------------
 const AS_REFRESH_COLS_ = { MILESTONES: TM.MILESTONE_1, DOD: TM.DOD, PROMPT_DOC: TM.PROMPT_TEMPLATE_ID,
   COMP_IDS: TM.MILESTONE_1_COMPETENCY_ID, OBJECTIVES: TM.STUDENT_OBJECTIVES }; // 0-based, 00's TM
+const AS_REFRESH_BUDGET_MS = 4.5 * 60 * 1000;
+const AS_REFRESH_CHECKED_KEY = "assignment-refresh-checked"; // script cache: { prompt doc ID: its task text's hash } an unfinished refresh has done
 
 // The assignment's "I can" objectives as the TeacherMatrix keeps them: JSON,
 // keys in a fixed order so an unchanged set compares equal. "" with none.
@@ -173,11 +181,14 @@ function refreshAssignments() {
   return refreshAssignments_({ apply: true });
 }
 
-/** ConfigID -> repo assignment, for every lesson and unit the repo has. */
+/** ConfigID -> repo assignment, for every lesson, lesson part and unit the repo has. */
 function _asByConfigId_() {
   const out = {};
   const lessons = lessonAll_() || {};
-  Object.keys(lessons).forEach(k => { out[lessonConfigId_(k)] = lessons[k]; });
+  Object.keys(lessons).forEach(k => {
+    out[lessonConfigId_(k)] = lessons[k];
+    (lessonPartsOf_(k) || []).forEach(p => { out[p.configId] = p.a; }); // 68
+  });
   Object.keys(UNIT_ASSIGNMENTS).forEach(k => {
     const a = UNIT_ASSIGNMENTS[k];
     const cut = k.lastIndexOf("_");
@@ -188,9 +199,10 @@ function _asByConfigId_() {
 
 function refreshAssignments_(opts) {
   const apply = !!(opts && opts.apply === true);
+  const started = Date.now(), budgetMs = (opts && opts.budgetMs) || AS_REFRESH_BUDGET_MS;
   const cfg = getConfig_();
   const ss = SpreadsheetApp.openById(cfg.ledgerSsId);
-  const result = { apply: apply, changed: [], unchanged: 0, notInRepo: 0, message: "" };
+  const result = { apply: apply, changed: [], unchanged: 0, notInRepo: 0, docsLeft: 0, docsFailed: 0, message: "" };
   const matrix = _asTeacherMatrix_(ss, cfg);
   const sheet = matrix.ss && matrix.ss.getSheetByName(TABS.teacherMatrix);
   if (!sheet || sheet.getLastRow() < 2) {
@@ -204,12 +216,14 @@ function refreshAssignments_(opts) {
   if (apply && String(sheet.getRange(1, AS_REFRESH_COLS_.OBJECTIVES + 1).getValue()).trim() === "") {
     sheet.getRange(1, AS_REFRESH_COLS_.OBJECTIVES + 1).setValue(TM_HEADERS[AS_REFRESH_COLS_.OBJECTIVES]).setFontWeight("bold");
   }
+  const known = [];
   const rows = sheet.getRange(2, 1, sheet.getLastRow() - 1, Math.max(width, sheet.getLastColumn())).getValues();
   rows.forEach((r, i) => {
     const configId = String(r[0]).trim();
     const a = repo[configId];
     if (!a) { result.notInRepo++; return; }
     const fields = [];
+    known.push({ configId: configId, a: a, fields: fields, promptDocId: String(r[AS_REFRESH_COLS_.PROMPT_DOC] || "").trim() });
     const want = {
       milestones: a.milestones.slice(0, 4),
       dod: a.definitionOfDone,
@@ -226,24 +240,7 @@ function refreshAssignments_(opts) {
     if (want.dod.trim() !== have.dod) fields.push("definition of done");
     if (want.ids.some((m, j) => m !== have.ids[j])) fields.push("competency IDs");
     if (want.objectives !== have.objectives) fields.push("objectives");
-    // The task text new student docs are made from (02 reads the prompt
-    // doc), so a lesson seeded before a task change gets it too. Only the
-    // template changes: docs already made for students keep their text.
-    const promptDocId = String(r[AS_REFRESH_COLS_.PROMPT_DOC] || "").trim();
-    let promptDoc = null;
-    if (promptDocId && a.promptText) {
-      try {
-        promptDoc = DocumentApp.openById(promptDocId);
-        if (promptDoc.getBody().getText().trim() !== String(a.promptText).trim()) fields.push("task text");
-        else promptDoc = null;
-      } catch (e) {
-        Logger.log("[S53] Prompt doc for " + configId + " not read: " + e.message);
-        promptDoc = null;
-      }
-    }
-    if (!fields.length) { result.unchanged++; return; }
-    result.changed.push({ configId: configId, unitName: a.unitName, fields: fields.join(", ") });
-    if (!apply) return;
+    if (!apply || !fields.length) return;
     const at = i + 2;
     sheet.getRange(at, AS_REFRESH_COLS_.MILESTONES + 1, 1, 5).setValues([want.milestones.concat([want.dod])]);
     // Text first: Sheets reads "8175-1" as a date (competencyIdText_, 00).
@@ -253,16 +250,58 @@ function refreshAssignments_(opts) {
     const obj = sheet.getRange(at, AS_REFRESH_COLS_.OBJECTIVES + 1);
     obj.setNumberFormat("@");
     obj.setValue(want.objectives);
-    if (promptDoc) {
-      promptDoc.getBody().setText(a.promptText);
-      promptDoc.saveAndClose();
-    }
   });
+
+  // The task text new student docs are made from (02 reads the prompt doc),
+  // so an assignment seeded before a task change gets it too. Only the
+  // template changes: docs already made for students keep their text.
+  const cache = CacheService.getScriptCache();
+  const checked = apply ? JSON.parse(cache.get(AS_REFRESH_CHECKED_KEY) || "{}") : {};
+  let opened = 0;
+  known.forEach(k => {
+    // By its task text, so a doc done before its lesson changed again is checked again.
+    const text = _wupHash_(String(k.a.promptText)); // 55
+    k.docOk = !k.promptDocId || !k.a.promptText || checked[k.promptDocId] === text;
+    if (k.docOk) return;
+    if (opened > 0 && Date.now() - started > budgetMs) { result.docsLeft++; return; } // at least one a run
+    opened++;
+    const doc = _asRefreshDoc_(k, apply);
+    if (doc === "failed") { result.docsFailed++; return; }
+    if (doc === "stale") k.fields.push("task text");
+    k.docOk = true;
+    checked[k.promptDocId] = text;
+  });
+  if (apply && (result.docsLeft || result.docsFailed)) cache.put(AS_REFRESH_CHECKED_KEY, JSON.stringify(checked), 3600);
+  else if (apply) cache.remove(AS_REFRESH_CHECKED_KEY);
+
+  result.changed = known.filter(k => k.fields.length)
+    .map(k => ({ configId: k.configId, unitName: k.a.unitName, fields: k.fields.join(", ") }));
+  result.unchanged = known.filter(k => !k.fields.length && k.docOk).length;
   result.message = (apply ? "Refreshed " : "DRY RUN: would refresh ") + result.changed.length +
-    " assignment(s) from the repo (" + (result.changed.map(c => c.configId + ": " + c.fields).join("; ") || "none") +
-    "); " + result.unchanged + " already current, " + result.notInRepo + " not from the repo (left alone).";
+    " assignment(s) from the repo; " + result.unchanged + " already current, " + result.notInRepo + " not from the repo (left alone)." +
+    (result.docsFailed ? " " + result.docsFailed + " prompt doc(s) could not be opened or changed (see the lines above)" +
+      (apply ? "; refreshAssignments() run again tries them again." : ".") : "") +
+    (!result.docsLeft ? "" : " Out of time with " + result.docsLeft + " prompt doc(s) not checked. " +
+      (apply ? "Run refreshAssignments() again now: it carries on from there." : "refreshAssignments() checks them all, over more than one run if it needs to."));
   Logger.log("[S53] " + result.message);
+  result.changed.forEach(c => Logger.log("[S53]   " + c.configId + ": " + c.fields));
   return result;
+}
+
+/** An assignment's prompt doc against its task text: "current", "stale" (with apply, now rewritten) or "failed". */
+function _asRefreshDoc_(k, apply) {
+  try {
+    const doc = DocumentApp.openById(k.promptDocId);
+    if (doc.getBody().getText().trim() === String(k.a.promptText).trim()) return "current";
+    if (apply) {
+      doc.getBody().setText(k.a.promptText);
+      doc.saveAndClose();
+    }
+    return "stale";
+  } catch (e) {
+    Logger.log("[S53] Prompt doc for " + k.configId + " not refreshed: " + e.message);
+    return "failed";
+  }
 }
 
 function _asAssignment_(id, code) {
