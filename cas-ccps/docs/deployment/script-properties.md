@@ -96,5 +96,4 @@ direct-Gemini call in `25_WarmUpWriter.js` (removed 2026-09-29) that would have
 bypassed the "Walled Garden" Studio-Flow-only boundary. Nothing reads it now,
 and a deployment that sets it is misconfigured.
 `10_AdminRecoveryPanel.js`'s daily health check alerts loudly if it's ever set;
-don't set it during deployment troubleshooting even temporarily. Same caution
-for `FERPA_FLOW3_FULL_NAME_OVERRIDE` — must stay unset/false.
+don't set it during deployment troubleshooting even temporarily.

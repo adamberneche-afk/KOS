@@ -228,7 +228,6 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:36px
   <div class="json-block">
 {
   <span class="jk">"student_email"</span>:          <span class="js">"student@school.edu"</span>,
-  <span class="jk">"student_name"</span>:           <span class="js">"Jordan"</span>,  <span class="jc">// first name only for prompt naturalness</span>
   <span class="jk">"period"</span>:                  <span class="js">"2"</span>,
   <span class="jk">"competencies_addressed"</span>:  [<span class="js">"8175-1"</span>, <span class="js">"8175-2"</span>, <span class="js">"8175-38"</span>, <span class="js">"8175-45"</span>],  <span class="jc">// IDs covered this term</span>
   <span class="jk">"competency_gaps"</span>:         [<span class="js">"8175-52"</span>],  <span class="jc">// today's competencies NOT yet addressed for this student</span>
@@ -257,7 +256,7 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:36px
 
   <div class="callout callout-teal">
     <span class="callout-icon">◈</span>
-    <div class="callout-body"><strong>First name only in the prompt.</strong> Flow 3 addresses the student by first name in the warm-up doc header. The profile snapshot contains the full name — Flow 3 extracts the first word. This makes the doc feel personal without being surveillance-adjacent. The full name appears only in the doc filename, not in the prompt text itself.</div>
+    <div class="callout-body"><strong>No name in the prompt.</strong> Flow 3 is never told who the student is: no name, email or student number in the prompt, its input row or the profile snapshot. The warm-up speaks to them as "you". Script 41 puts the first name in the doc's title and first line after Gemini has answered.</div>
   </div>
 
   <div class="callout callout-amber">
@@ -387,7 +386,6 @@ Objective: <span class="ph">{objective}</span>
 Competencies addressed: <span class="ph">{competency_texts_formatted}</span>
 
 <span class="kw">STUDENT CONTEXT:</span>
-Name: <span class="ph">{first_name}</span>
 Competency gaps today (areas not yet covered): <span class="ph">{competency_gaps_formatted}</span>
 Already covered (closest to this warm-up first): <span class="ph">{competencies_covered_formatted}</span>
 
@@ -459,7 +457,6 @@ Connection to prior lesson: <span class="ph">{prior_connection}</span>
 Competencies addressed: <span class="ph">{competency_texts_formatted}</span>
 
 <span class="kw">STUDENT CONTEXT:</span>
-Name: <span class="ph">{first_name}</span>
 Competencies this student has already covered this term: <span class="ph">{competencies_addressed_count}</span> of <span class="ph">{total_competencies}</span>
 New competency areas introduced today: <span class="ph">{competency_gaps_formatted}</span>
 Already covered (closest to this warm-up first): <span class="ph">{competencies_covered_formatted}</span>
@@ -521,9 +518,7 @@ This student is new to these warm-ups, so little is known yet about how they wor
 {baseline_competency} (in a student's words: {baseline_skill})
 What it looks like at work: {baseline_indicators}
 
-<span class="kw">STUDENT:</span>
-Name: {first_name}
-Course: {course_name}
+<span class="kw">COURSE:</span> {course_name}
 
 <span class="kw">WRITING CONSTRAINTS — follow all of these without exception:</span>
 1. 2 to 4 sentences.

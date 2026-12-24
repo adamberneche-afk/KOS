@@ -382,7 +382,7 @@ content.
 | **Why collected** | The working table for warm-up generation, scoring, and feedback. Studio Flows 3, 4 and 5 no longer touch it: `41_WarmUpFlowBridge.js` copies what each needs into `Flow3Input`/`Flow4Input`/`Flow5Input`, and applies their answers from `WarmUpFlowReturn` back here. |
 | **Written by** | Script 24 (build), Script 25 (scoring, `answered_at`), Script 41 (the harvest of Flows 3/4/5: doc creation or the text-box warm-up, archetype, bridge output, scores, `delivered_at`), Script 34 (`archive_status`), Script 80d (the teacher's change to a score: total and status) |
 | **Read by** | Script 23 (nightly), Script 25, Script 41, Script 34c (counts only), Script 80d (the teacher's own students' warm-ups, one student at a time) |
-| **Visible to** | Apps Script in the Central Ledger project (24, 25, 41, 34). Studio Flows 3 and 4 see only the input row 41 writes for them ("Flow3Input, Flow4Input and WarmUpFlowReturn" below): the prompt Gemini gets carries the student's first name only, and Flow 3's row holds the full name and email beside it (see "Flow 3 name exposure"). Since 2026-11-01 Flow 5 is retired (merged into Flow 3): Flow 3's PromptText carries a returning student's last warm-up answer, which Flow 5's input used to, for the lead-in it now writes; the answer is passed through `neutralizeSystemText_` first, as it was for Flow 5. `Flow5Input` gets no new rows and keeps its old ones until retention ages them out. The custom steps that once did this pre/post-processing (`archive/2026-27-Q2/cas-ccps/archived/studio-steps/`) are **blocked on this account and superseded** by 41. The student sees their own warm-up, in its doc or on the Student Dashboard. |
+| **Visible to** | Apps Script in the Central Ledger project (24, 25, 41, 34). Studio Flows 3 and 4 see only the input row 41 writes for them ("Flow3Input, Flow4Input and WarmUpFlowReturn" below): neither the row nor the prompt Gemini gets names the student (see "Flow 3 and the student's name"). Since 2026-11-01 Flow 5 is retired (merged into Flow 3): Flow 3's PromptText carries a returning student's last warm-up answer, which Flow 5's input used to, for the lead-in it now writes; the answer is passed through `neutralizeSystemText_` first, as it was for Flow 5. `Flow5Input` gets no new rows and keeps its old ones until retention ages them out. The custom steps that once did this pre/post-processing (`archive/2026-27-Q2/cas-ccps/archived/studio-steps/`) are **blocked on this account and superseded** by 41. The student sees their own warm-up, in its doc or on the Student Dashboard. |
 | **Retention** | `WARMUP_QUEUE_RETENTION_YEARS` (Script Property, default 1 school year since 2026-10-13 — see the retention schedule above) via `_archiveExpiredWarmUpQueueRows_()` (`34_QueueWatchdog.js`, which already owns this tab's health monitoring), run automatically on every daily health check and every on-demand admin health check, anchored on `lesson_date`. A row past the window gets `archive_status` set to `"ARCHIVED"`; actual deletion is never automatic. Reversible via the `♻️ Reactivate WarmUpQueue Rows` menu item (`reactivateWarmUpQueueArchival()`), same operational-data treatment as CompetencyEvidence above — this was the one major operational tab with no retention mechanism at all until a third-party review found the gap. |
 
 > This is the tab the Bonus-2 fix below actually touches — see "Flow 3 name exposure" section.
@@ -421,16 +421,18 @@ retention schedule).
 
 ### Flow3Input, Flow4Input and WarmUpFlowReturn
 The warm-up flows' working tabs (`41_WarmUpFlowBridge.js`). A `Flow3Input` row
-is one warm-up to write: the lesson, the student's first name, competencies
-not yet shown, evaluation signals, average engagement score, extra-credit
+is one warm-up to write: the lesson, a queue ID that leads back to the student
+in `WarmUpQueue`, competencies not yet shown, evaluation signals, average engagement score, extra-credit
 count and the finished prompt, which also carries the writing grade above and
-the student's last warm-up answer. It also has two columns, `StudentName` and
-`StudentGoogleID`, holding the student's **full name and email**. The prompt
-doesn't use either. A `Flow4Input` row is one answer to score: the question,
-the student's answer, its word-count score, extra credit, the doc's ID and the
-prompt. `WarmUpFlowReturn` holds Gemini's raw output by queue ID. Retention:
-the two input tabs 1 school year with the working data (`Flow5Input`, retired,
-the same); the return tab's harvested rows 14 days.
+the student's last warm-up answer. Its `FirstName`, `StudentName` and
+`StudentGoogleID` columns are always blank. Rows written before that change
+(2026-12-24) hold the student's **name and email** there, and the first name in
+the saved prompt, until `applyWarmUpInputNameScrub()`
+(`50_StudentDataAccess.js`) takes them out. A `Flow4Input` row is one answer to
+score: the question, the student's answer, its word-count score, extra credit,
+the doc's ID and the prompt. `WarmUpFlowReturn` holds Gemini's raw output by
+queue ID. Retention: the two input tabs 1 school year with the working data
+(`Flow5Input`, retired, the same); the return tab's harvested rows 14 days.
 
 ### STAGING_PIPELINE
 On the Admin spreadsheet: where each submission is on its way to Flow 2
@@ -491,7 +493,7 @@ dropped. Docs older than the `01` change append to ReviewQueue directly
 from their own menu, text included, so `bridgeQueue()` (`03`) empties the
 column on every run. `previewReviewQueueTextScrub()` / `applyReviewQueueTextScrub()`
 (`50_StudentDataAccess.js`) empty the column in older rows, and the health
-check flags any row that still holds text (check (i) in
+check flags any row that still holds text (check (h) in
 `_ferpaHealthChecks_()`).
 
 ### FlowInput
@@ -890,7 +892,7 @@ fingerprint of a value, never the value). Curriculum and calendar:
 - **Every public function of a shared web app** (since 2026-10-31) — both dashboards run as the teacher with domain access and serve students a page, so a student can call any public function of the project through `google.script.run`, including ones shared in from other files. Until 2026-10-31, 36's `recordParentReportCopied` let a student overwrite a classmate's `ParentReportLog` row this way (KOS Audit Docket IV, High). Each such function now calls `_isAuthorizedTeacher_()`, or `requireScriptOwner_()` (`00b`: only the script's own account or a trigger), or acts only on the caller's own identity and is listed with the reason in `tools/gas-lint/webapp-public-allow.json`; gas-lint's `web-app-public-function` check fails anything else.
 - **Student Dashboard** — a student only ever sees their own row. Its record tabs (2026-10-27: Competencies, Warm-ups, My Context) read the student's own CompetencyEvidence, SCRDecisionLog final ratings, WarmUpQueue and WarmUpTextBox rows and Student Context doc, by the session's identity, never a parameter. SCRSuggestions (the AI's suggested ratings) stay teacher-only. Since 2026-11-01 the Competencies tab also says, for a rating of 3 or 4, what more work would unlock a re-rating, computed from the student's own evidence and the assignments' milestones; it never shows the rating a re-rating would give (an unreviewed value), and nothing new is stored.
 - **Admin Recovery Panel** — full read access to Ledger, StudentProfiles, and (via export) SCRDecisionLog. This is the one surface with the broadest reach into student data, and the one place a health-check gap (see below) mattered most.
-- **Studio Flows 1 to 4 and 6** — the native Sheets/Docs/Ask-Gemini connector steps in every flow are still outside this repo's own access-control code; the pre/post-processing around them is this repo's own code and carries no additional access gating beyond what each step's own input mapping already scopes it to. That code used to be the custom steps in `archive/2026-27-Q2/cas-ccps/archived/studio-steps/` (one per flow — see the table above); those are blocked on this account and it now runs in Apps Script (`37_FlowInputBuilder.js`, `41_WarmUpFlowBridge.js`), which moves it inside this repo's own Script-Property and trigger boundary rather than Studio's. The data it touches is unchanged. What each flow's Gemini step is given: Flow 1, a rubric; Flow 2, its row's prompt and the student's response, cut from their Doc between two markers (the name in the Doc's header is outside them); Flow 4, a warm-up question and its answer; Flow 6, one turn-in answer and its question. None is given the student's name by CAS, though a student can type their own into their work. **Flow 3 is given a first name** — see below. The rows themselves hold more than Gemini is given: Flow 2's has the student's email and Doc link, and Flow 3's the full name and email. Flow 5 is retired.
+- **Studio Flows 1 to 4 and 6** — the native Sheets/Docs/Ask-Gemini connector steps in every flow are still outside this repo's own access-control code; the pre/post-processing around them is this repo's own code and carries no additional access gating beyond what each step's own input mapping already scopes it to. That code used to be the custom steps in `archive/2026-27-Q2/cas-ccps/archived/studio-steps/` (one per flow — see the table above); those are blocked on this account and it now runs in Apps Script (`37_FlowInputBuilder.js`, `41_WarmUpFlowBridge.js`), which moves it inside this repo's own Script-Property and trigger boundary rather than Studio's. The data it touches is unchanged. What each flow's Gemini step is given: Flow 1, a rubric; Flow 2, its row's prompt and the student's response, cut from their Doc between two markers (the name in the Doc's header is outside them); Flow 4, a warm-up question and its answer; Flow 6, one turn-in answer and its question. None is given the student's name by CAS, though a student can type their own into their work (see "Flow 3 and the student's name" below). Flow 2's row holds more than Gemini is given: the student's email and Doc link. Flow 5 is retired.
 - **leader-hub JSON API** (`07_TeacherDashboard.js`'s `doPost()`, D1/Addendum 24) — a separate, machine-to-machine trust surface, not a browser session: gated by a Google ID token verified server-side against `oauth2.googleapis.com/tokeninfo`, checked against this deployment's own `TEACHER_EMAIL` (same identity boundary as `_isAuthorizedTeacher_()`, re-implemented for an HTTP caller instead of `Session.getActiveUser()`). Two of its three actions (`getPacingGuide`, `getCompetencyRegistry`) carry no student PII. The third, **`getRoster`** (Addendum 26), does — name, email, and a free-text period field, per-teacher-scoped the same way as everything else in this table. Once returned, this data is out of cas-ccps's control; leader-hub's own handling of it is documented in `leader-hub/docs/cas-ccps-integration.md`, not here.
 
 - **Weekly parent report** (`36_WeeklyParentReport.js`, reached from the Teacher Dashboard's Parent Reports panel) — **the only surface in cas-ccps whose output is meant to leave the school's Workspace domain.** KOS writes the report and never sends it: the teacher copies it and emails the family from their own account (D1, 2026-10-23). Gated by `_isAuthorizedTeacher_()` like every other dashboard surface, and by the rules in the section below. Each copy is recorded in `ParentReportLog` (time and teacher, no recipient).
@@ -902,7 +904,7 @@ the organization's domain. That posture is enforced in code, not just
 described: `exportScrDecisionLogForAudit()` rejects any recipient not on the
 caller's own domain and says so to the user in those terms,
 `exportToWorkbookGrid_()` makes its workbook private at creation, so only the
-people the export names can open it, and health check (c) audits the result.
+people the export names can open it, and health check (b) audits the result.
 
 The weekly parent report is an exception to that, and it is the first one.
 It is written down here because a boundary this system enforces everywhere
@@ -952,83 +954,74 @@ dashboard panel therefore displays the count of excluded students rather than
 inheriting the silent drop, but the underlying accounts still need fixing —
 the system cannot do that for itself.
 
-## Flow 3 name exposure (Bonus 2 — fixed)
+## Flow 3 and the student's name
 
-`getStudentProfileSnapshot_()` (`scripts/23_StudentProfileManager.js`) is the
-only place in cas-ccps that ever wrote a real student name into a Studio Flow
-payload. Investigated options:
+Flow 3 is never told who the student is (since 2026-12-24). `41` writes no
+name, email or student number into the `Flow3Input` row or its prompt, and
+`getStudentProfileSnapshot_()` (`23_StudentProfileManager.js`), which the
+warm-up is built from, holds no name.
 
-- **A full stable-ID substitution** (send an opaque ID instead of a name,
-  restore the real name server-side after Gemini responds) — the originally
-  proposed design. **Doesn't fit these mechanics**: Flow 3 needs the
-  student's name *during* generation, to address them by name inside the
-  warm-up question text it writes — that happens entirely inside the
-  external Studio Flow, so there is no "after Gemini" step this repo's own
-  code could intercept to restore anything.
-- **First-name-only redaction** (what's actually built): Flow 3's own prompt
-  templates only ever use `{first_name}` for personalization — the full last
-  name was never actually needed by the feature. `getStudentProfileSnapshot_()`
-  now sends only the first word of the student's name by default, so the
-  prompt Gemini gets has no last name in it, while preserving what the
-  personalization feature is for.
-- **What it does not cover (found 2026-12-24):** the `Flow3Input` row beside
-  that prompt has `StudentName` and `StudentGoogleID` columns, which `41`
-  still fills with the full name and email. Flow 3's Gemini step is set up to
-  read the prompt cell only, but the Flow that opens the row can see both. No
-  code uses the name; the email is read once, to skip test rows in a timing
-  report (`41f`).
-- **`FERPA_FLOW3_FULL_NAME_OVERRIDE`** — a Script Property, unset/off by
-  default, that reverts to sending the full name if explicitly set to
-  `"true"`. An intentional, auditable escape hatch, not a silent gap — the
-  admin health check (below) alerts if it's ever turned on.
+- **What links a row to its student** is the queue ID, a random key whose
+  student is in `WarmUpQueue`. The Flow isn't given that tab's rows, and the
+  key goes back with the answer so that `41` can deliver it.
+- **What can still name them:** the student. Their last warm-up answer goes into
+  the next prompt, and they can type their own name in it.
+- **What was there before:** a first name in the prompt, which no instruction in
+  it used; the full name and email in the row; and a Script Property that
+  could put the full name in the prompt (`FERPA_FLOW3_FULL_NAME_OVERRIDE`,
+  deleted; nothing reads it).
+- **Older rows** keep those until `previewWarmUpInputNameScrub()` /
+  `applyWarmUpInputNameScrub()` (`50_StudentDataAccess.js`) takes them out. The
+  columns stay, blank, because Studio's steps are bound to the tab's columns.
+- **The first name in a warm-up doc's title** is written by `41` after Gemini
+  has answered.
 
-## Health checks (Bonus 1 — added; items 4-9 added later)
+## Health checks (Bonus 1 — added; items 3-8 added later)
 
 `10_AdminRecoveryPanel.js`'s `_ferpaHealthChecks_()` (shared by the
 overnight check's daily email and KOS_CAS_SIGNAL, where each failing check
 is named with no identifiers, `34c_OvernightHealth.js` since 2026-11-20, and
-`runSystemHealthCheck()`'s on-demand dialog) now checks nine things (its checks (a) to (i)) — one per retention
-policy above, the three original safety-property checks, and ReviewQueue's
+`runSystemHealthCheck()`'s on-demand dialog) now checks eight things (its checks (a) to (h)) — one per retention
+policy above, two safety-property checks, and ReviewQueue's
 empty text column:
 
 1. **`GEMINI_API_KEY` is not set** — it was read only by a commented-out
    direct-Gemini call in `25_WarmUpWriter.js` (removed 2026-09-29) that would
    have bypassed the Studio Flow boundary. Nothing reads it now.
-2. **`FERPA_FLOW3_FULL_NAME_OVERRIDE` is not set to `"true"`** — see above.
-3. **No file matching `exportToWorkbookGrid_()`'s "SCR Export — " naming
+2. **No file matching `exportToWorkbookGrid_()`'s "SCR Export — " naming
    pattern has link sharing turned on** (anything but private to named
    people) — a spot-check against sharing being changed by hand after export.
-4. **No `SCRDecisionLog` rows are past the `SCR_RETENTION_YEARS` window
+3. **No `SCRDecisionLog` rows are past the `SCR_RETENTION_YEARS` window
    without being archived** — both callers already run
    `_archiveExpiredScrDecisions_()` immediately before this check, so a
    nonzero result here means automated archival itself failed to run, not
    just that it hasn't happened yet (Say/Do Ledger cas-ccps Extension 3).
-5. **No `Ledger` rows are past the `LEDGER_RETENTION_YEARS` window without
-   being marked `ARCHIVED`** — same shape as check 4, via
+4. **No `Ledger` rows are past the `LEDGER_RETENTION_YEARS` window without
+   being marked `ARCHIVED`** — same shape as check 3, via
    `_countLedgerRowsPastRetentionUnarchived_()`, with
    `_archiveExpiredLedgerRows_()` run immediately before it (external
    product review, Finding 6).
-6. **No `CompetencyEvidence` rows are past the
+5. **No `CompetencyEvidence` rows are past the
    `COMPETENCY_EVIDENCE_RETENTION_YEARS` window without being marked
    `ARCHIVED`** — same shape again, via
    `_countCompetencyEvidencePastRetentionUnarchived_()`, with
    `_archiveExpiredCompetencyEvidence_()` run immediately before it
    (roadmap 2.2). This closed the last FERPA-scoped tab with no retention
-   mechanism at all — until `ParentReportLog` was added, which is why item 7
+   mechanism at all — until `ParentReportLog` was added, which is why item 6
    exists.
-7. **No `ParentReportLog` rows are past the `PARENT_REPORT_RETENTION_YEARS`
+6. **No `ParentReportLog` rows are past the `PARENT_REPORT_RETENTION_YEARS`
    window without being archived** — same counter-after-archiver shape as
-   4-6, via `_countParentReportsPastRetentionUnarchived_()`, with
+   3-5, via `_countParentReportsPastRetentionUnarchived_()`, with
    `_archiveExpiredParentReports_()` run immediately before it. This is the
    disclosure log (see "Disclosure to parents" above), so of the five
    retention checks it is the one whose window a records request is most
    likely to ask about.
-8. **No `WarmUpQueue` rows are past the `WARMUP_QUEUE_RETENTION_YEARS`
+7. **No `WarmUpQueue` rows are past the `WARMUP_QUEUE_RETENTION_YEARS`
    window without being archived** — same counter-after-archiver shape as
-   4-7, via `_countWarmUpQueueRowsPastRetentionUnarchived_()`, with
+   3-6, via `_countWarmUpQueueRowsPastRetentionUnarchived_()`, with
    `_archiveExpiredWarmUpQueueRows_()` (`34_QueueWatchdog.js`) run
    immediately before it (third-party review).
-9. **No `ReviewQueue` row holds a copy of a student's response** — via
+8. **No `ReviewQueue` row holds a copy of a student's response** — via
    `_countReviewQueueRowsWithText_()`; the fix is
    `applyReviewQueueTextScrub()` (see the ReviewQueue section above).
 

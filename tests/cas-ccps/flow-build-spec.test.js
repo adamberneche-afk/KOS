@@ -150,6 +150,9 @@ test('each warm-up input tab is listed at its real width', () => {
     const tab = exported.WFB_INPUT_TABS[flow];
     const cols = rows.filter((r) => r.tab === tab && r.column && r.surface === 'read');
     assert.equal(cols.length, widths[flow], tab + ' listed ' + cols.length + ' of ' + widths[flow]);
+    // The columns that named the student stay for Studio's binding, always blank (41).
+    assert.deepEqual(cols.filter((r) => /^Always blank/.test(r.notes)).map((r) => r.header),
+      flow === 3 ? ['FirstName', 'StudentGoogleID', 'StudentName'] : [], tab);
   });
 });
 

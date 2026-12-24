@@ -265,6 +265,8 @@ function _fbsAppendWarmUpFlows_(rows) {
           ? "The pre-substituted system prompt. Bind the Gemini step to this chip, and give " +
             "the step no Drive sources: the chip holds everything, and a source lets Gemini " +
             "read the whole Central Ledger, other students' rows included (2026-10-21)."
+          : spec.flow === 3 && WFB_FLOW3_BLANK.indexOf(h) !== -1
+          ? "Always blank: the flow is never told who the student is. Don't bind it."
           : "Read it as a chip. Do not write to it — the harvest owns every write."]);
     });
     rows.push([label, "prompt", FLOW_PROMPT_TAB, "", spec.prompt, "40_FlowPrompts.js",

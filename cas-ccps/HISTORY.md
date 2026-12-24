@@ -5315,3 +5315,30 @@ Each is still a draft for the operator to read.
 - **Built, but called missing:** the sign-up to talk with the teacher, and the
   logs of a teacher's changes. The rating export is private, not domain-wide.
 - The vocabulary's proofs now point at the lines that make each claim true.
+
+### 2026-12-24 — Flow 3 is never told who the student is
+
+Found while correcting the privacy papers: `Flow3Input` had the student's full
+name and email beside a prompt with a first name. Nothing used the full name,
+and no instruction in the prompt used the first name. The operator asked for
+initials and a student number instead; a student number identifies one student
+and starts their school email, so the operator chose no name at all.
+
+- The three warm-up prompts (40) lose their "Name:" line. 41 leaves `FirstName`,
+  `StudentGoogleID` and `StudentName` blank; the columns stay, because Studio's
+  steps are bound to the tab's columns, and `FlowBuildSpec` says not to bind
+  them. The profile snapshot (23) no longer holds a name.
+- `FERPA_FLOW3_FULL_NAME_OVERRIDE`, which could put the full name in the prompt,
+  is deleted with its health check (10).
+- 41f knew a test row by its email, and now by its queue ID, with 69b's pattern.
+- `previewWarmUpInputNameScrub()` and `applyWarmUpInputNameScrub()` (50) take the
+  name out of older rows, the saved prompt's line included. The rows stay for
+  the timing and flow reports. An edit can start Studio on a row still marked
+  READY, so one for today or later is left, and one whose lesson day has passed
+  is marked CONSUMED first.
+
+A warm-up made as a doc keeps the first name in its title: 41 writes that after
+Gemini has answered.
+
+Tests: `warmup-input-name-scrub.test.js`, `warmup-flow-bridge.test.js`,
+`warmup-timing.test.js`, `flow-build-spec.test.js`.

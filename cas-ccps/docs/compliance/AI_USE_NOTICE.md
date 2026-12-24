@@ -30,7 +30,7 @@ In this class, an AI feedback helper reads your work and leaves feedback on your
 ### What it can see
 
 - For feedback on an assignment, it sees the answers you submit for that assignment, your answers to the reflection questions when you submit, and your work on earlier parts of the same lesson.
-- For warm-ups, it sees the lesson, your first name (not your last name), a short summary of your progress in this class, the grade level your past answers were written at, and your warm-up answers.
+- For warm-ups, it sees the lesson, a short summary of your progress in this class, the grade level your past answers were written at, and your warm-up answers. It isn't told your name, email or student number.
 - For the turn-in code, it sees your answer to the turn-in question and the part of the feedback it asks about.
 - No other AI company processes your work. Your work is processed by Google's services, under your school's agreement with Google.
 
@@ -55,7 +55,7 @@ If the feedback looks wrong or you do not understand it, tell your teacher. Your
 | It checks the turn-in answer; the teacher can grant the code | `71_TurnInCodes.js`, `72_TurnInCheckFlow.js`, `73_TurnInTeacherPanel.js` |
 | It sends nothing to families; what a report's numbers and stage words rest on | "The teacher sends each weekly parent report. Its scores and ratings are the teacher's; where each piece of work stands comes from the AI's check, which the teacher can change" (`36_WeeklyParentReport.js`) |
 | Warm-ups are practice; the teacher sets the term goal | Sprint 5.4 (D27): built, with the term goal in the Warm-up points panel; the student guide says warm-ups are practice. **The operator's own wording governs this line** |
-| What it sees | `FERPA_DATA_MAP.md`: Flow 2's input carries the submission's answers, the process reflection and the earlier parts' work (FlowInput, ReflectionLog); Flow 3 the lesson, a first name, a progress summary, the writing grade level (`41c_WarmUpReadingLevel.js`) and the last warm-up answer; Flow 4 the question and the new answer; Flow 6 one answer, its question and competency (TurnInChecks). Flow 5 is retired |
+| What it sees | `FERPA_DATA_MAP.md`: Flow 2's input carries the submission's answers, the process reflection and the earlier parts' work (FlowInput, ReflectionLog); Flow 3 the lesson, a progress summary with no name, email or student number ("Flow 3 and the student's name"), the writing grade level (`41c_WarmUpReadingLevel.js`) and the last warm-up answer; Flow 4 the question and the new answer; Flow 6 one answer, its question and competency (TurnInChecks). Flow 5 is retired |
 | No other AI company processes your work | "No other AI vendor processes student work and there is no API key" (what the teacher's own AI tools read is in Part 3) |
 | Who sees your work | `STUDENT_DATA_ACCESS_POLICY.md`; "Students see the teacher-confirmed rating, with CAS evidence shown separately" |
 | If it looks wrong, tell your teacher | The result line itself says the teacher can review it. The sign-up: "A student whose work came back Revise at least twice can sign up to talk with the teacher about the feedback" (`91_TalkRequests.js`: one open request at a time, 3 a marking period) |

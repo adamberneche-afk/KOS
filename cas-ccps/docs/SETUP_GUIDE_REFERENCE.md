@@ -201,7 +201,6 @@ run in a project, says where each value came from. `CENTRAL_LEDGER_SS_ID` is the
 | `CP_NEXT_CASE` | via the constant CP_CURSOR_KEY | — | 39e_ConsistencyProbe.js | 39e_ConsistencyProbe.js |
 | `CURRENT_TERM` | direct | "(not set)" | 10_AdminRecoveryPanel.js | 00_SharedConfig.js, 10_AdminRecoveryPanel.js |
 | `DEPLOY_DRIFT_GITHUB_TOKEN` | direct | — | no | 00_SharedConfig.js |
-| `FERPA_FLOW3_FULL_NAME_OVERRIDE` | direct | — | no | 10_AdminRecoveryPanel.js, 23_StudentProfileManager.js |
 | `FI_HELD_TWICE` | via the constant FI_HELD_TWICE_PROP | "{}" | 37_FlowInputBuilder.js | 37_FlowInputBuilder.js |
 | `FLOW2_ALERT_STATE` | via the constant FLOW2_ALERT_KEY | "{}" | 03_QueueBridge.js | 03_QueueBridge.js |
 | `GEMINI_API_KEY` | direct | — | no | 10_AdminRecoveryPanel.js |
@@ -326,7 +325,6 @@ Not resolved (the key is built at run time or passed in; read the code):
 |---|---|---|---|---|
 | `CURRENT_TERM` | direct | — | no | 00_SharedConfig.js |
 | `DEPLOY_DRIFT_GITHUB_TOKEN` | direct | — | no | 00_SharedConfig.js |
-| `FERPA_FLOW3_FULL_NAME_OVERRIDE` | direct | — | no | 23_StudentProfileManager.js |
 | `LESSON_DRAFTS_BUILD` | via the constant LDB_PROPERTY | — | no | 65b_LessonDraftBuild.js |
 | `M2_ENABLED` | direct | — | no | 07_TeacherDashboard.js, 22_LessonContextHandler.js, 23_StudentProfileManager.js |
 | `M2_LAST_REPORT_DATE` | direct | — | 26_CompetencyAlignmentLog.js | 26_CompetencyAlignmentLog.js |

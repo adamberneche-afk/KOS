@@ -133,7 +133,6 @@ Objective: {objective}
 Competencies addressed: {competency_texts_formatted}
 
 STUDENT CONTEXT:
-Name: {first_name}
 Competency gaps today (areas not yet covered): {competency_gaps_formatted}
 Already covered (closest to this warm-up first): {competencies_covered_formatted}
 
@@ -198,7 +197,6 @@ Connection to prior lesson: {prior_connection}
 Competencies addressed: {competency_texts_formatted}
 
 STUDENT CONTEXT:
-Name: {first_name}
 Competencies this student has already covered this term: {competencies_addressed_count} of {total_competencies}
 New competency areas introduced today: {competency_gaps_formatted}
 Already covered (closest to this warm-up first): {competencies_covered_formatted}
@@ -258,9 +256,7 @@ THE SKILL FOR THIS WARM-UP:
 {baseline_competency} (in a student's words: {baseline_skill})
 What it looks like at work: {baseline_indicators}
 
-STUDENT:
-Name: {first_name}
-Course: {course_name}
+COURSE: {course_name}
 
 WRITING CONSTRAINTS — follow all of these without exception:
 1. 2 to 4 sentences.

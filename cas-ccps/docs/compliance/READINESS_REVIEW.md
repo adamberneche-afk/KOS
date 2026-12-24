@@ -34,7 +34,7 @@ The applicant is a school division, not a teacher. The Department's guidelines a
 
 ## What changed since the 2026-12-07 audit
 
-- **Corrected 12-24, against the code:** the weekly family report shows the AI check's result for each piece of work, which these papers had said came only from the teacher; Claude Code also reads the monthly run results Doc; and Flow 3's input row holds a full name beside a first-name prompt. `FERPA_DATA_MAP.md` and `PROCESSOR_REGISTER.md` now say so.
+- **Corrected 12-24, against the code:** the weekly family report shows the AI check's result for each piece of work, which these papers had said came only from the teacher; Claude Code also reads the monthly run results Doc; and Flow 3's input row held a full name and email beside a first-name prompt. Since 12-24 neither the row nor the prompt names the student, and `applyWarmUpInputNameScrub()`, a step on the operator's queue, takes the name out of older rows. `FERPA_DATA_MAP.md` and `PROCESSOR_REGISTER.md` now say so.
 - **Flow 3's high set-aside rate had a cause**: IDs had gained two extra characters and the flows could not route. The operator reports it fixed; recovery over a full school week is not yet confirmed.
 - **8110's data is in the repo**: its 101 competencies and rubrics. The audit's "no data" wording was wrong for the repo; the live import is the operator's next step, then the SOL correlations.
 - **The data chain is wider than the audit said.** The RTP's Claude Project reads two name-free documents (`KOS_CAS_SIGNAL` and `KOS_FAMILY_SIGNAL`) through a Drive connector and can search the operator's Gmail with two known gaps (`FERPA_DATA_MAP.md`). `RTP_DISCLOSURE.md` states it plainly.
