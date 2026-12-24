@@ -58,6 +58,7 @@ Need to change what a lesson says, or add one? Use **Edit** or **+ New lesson** 
 | Rate competencies | 🎓 Competency ratings: open the work listed, then confirm the suggestion or enter 1–5 (1 is the highest). Change one later in **Ratings you gave** |
 | Look at one student | The Course, Period and Student filters, or click their name: their assignments, competencies done, feedback history, family contacts, this week's parent report and their Student Context by week |
 | Set the warm-up points goal | More ▾ → ✏ Warm-up points: the goal for the term (100 until you set one) |
+| Change a warm-up score | More ▾ → ✏ Warm-up points → the student → Change score. Pick the points and why; it counts right away |
 | See the whole class against each competency | More ▾ → 🗺 Class map |
 | See each student's history | Student Context: one document per student, updated weekly |
 | Grade | Canvas (SpeedGrader). Students paste their turn-in code there; check the codes each week in 🎟 Turn-in codes |

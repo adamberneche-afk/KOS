@@ -106,6 +106,10 @@ function _retentionSchedule_() {
     // kept as long as the results they explain. A literal name: 94 isn't in this project.
     { label: "ResultCorrections", tier: RETENTION_TIER_RECORD, years: _ledgerRetentionYears_,
       where: ledger("ResultCorrections"), dateCol: "CorrectedAt" },
+    // The teacher's changes to warm-up scores (80d, from the Teacher
+    // Dashboard): what part of a grade rests on. A literal name, as above.
+    { label: "WarmUpScoreChanges", tier: RETENTION_TIER_RECORD, years: _ledgerRetentionYears_,
+      where: ledger("WarmUpScoreChanges"), dateCol: "ChangedAt" },
     // What opened each part of a lesson for a student, their check or the
     // teacher (68), kept as long as the work it opened (2026-10-28).
     { label: "PartUnlocks", tier: RETENTION_TIER_RECORD, years: _ledgerRetentionYears_,

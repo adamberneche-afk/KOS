@@ -1,0 +1,164 @@
+<!-- One student's warm-ups (80d_WarmUpScores.js), shown in the Warm-up points
+     panel (80c) in place of its table: each score, who gave it, the question
+     and the answer, and "Change score" with a reason. -->
+<style>
+.wus-link{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer;text-align:left}
+.wus-card{border-top:1px solid var(--neutral-200);padding:12px 0;font-size:13px;line-height:1.5}
+.wus-top{display:flex;gap:4px 12px;flex-wrap:wrap;align-items:baseline;justify-content:space-between;font-size:14px}
+.wus-quiet{color:var(--text-secondary)}
+.wus-said{font-size:13px;line-height:1.5;margin:8px 0}
+.wus-card details{margin-top:4px}
+.wus-card summary{cursor:pointer}
+.wus-text{white-space:pre-wrap;overflow-wrap:anywhere;margin:4px 0 8px;padding-left:10px;border-left:2px solid var(--neutral-300)}
+.wus-form{display:flex;gap:10px 16px;flex-wrap:wrap;align-items:center;margin-top:8px;padding:10px;background:var(--neutral-100);border-radius:6px}
+.wus-form select{font:inherit;min-height:34px;padding:4px 8px;max-width:100%;border:1px solid var(--neutral-700);border-radius:4px;background:#fff;color:var(--color-deep-canopy,#1A2621)}
+.wus-save{background:var(--color-deep-canopy,#1A2621);color:var(--color-warm-alabaster,#F6F4EE);border:0;border-radius:6px;padding:8px 16px;font:inherit;font-weight:500;cursor:pointer}
+.wus-save:disabled{background:var(--neutral-300);color:var(--text-secondary);cursor:not-allowed}
+.wus-msg:empty{display:none}
+@media (pointer: coarse),(max-width:600px){.wus-link,.wus-form select,.wus-save{min-height:44px}.wus-card summary{padding:12px 0}}
+</style>
+<script>
+let _wus = { data: null, open: "", saved: false }; // open: the warm-up whose form is showing
+
+function openStudentWarmUps(ref) {
+  const st = _wup.students.filter(function (s) { return s.ref === ref; })[0];
+  _wupStudent = ref;
+  _wus = { data: null, open: "", saved: false };
+  document.getElementById("wup-modal-title").textContent = "Warm-ups: " + (st ? st.name : "");
+  const body = document.getElementById("wup-modal-body");
+  body.innerHTML = '<button type="button" class="wus-link" id="wus-all" onclick="backToWarmUpPoints()">← All students</button><p class="wus-quiet wus-said" id="wus-note" role="status">Loading…</p><div id="wus-list"></div>';
+  document.getElementById("wus-all").focus();
+  const show = function (d) {
+    if (_wupStudent !== ref) return; // went back meanwhile
+    _wus.data = d && d.success ? d : null;
+    const term = _wup.terms.filter(function (t) { return t.term === _wupTerm; })[0], list = _wus.data ? studentWarmUps() : [];
+    document.getElementById("wus-note").textContent = _wus.data ? (term ? term.label : "Whole school year") + ": " + list.length + (list.length === 1 ? " warm-up." : " warm-ups, newest first.") :
+      (d && d.error) || "The warm-ups could not be read. Try again.";
+    document.getElementById("wus-list").innerHTML = _wus.data ? studentWarmUpsHtml(list) : "";
+  };
+  google.script.run.withSuccessHandler(show).withFailureHandler(function () { show(null); }).getWarmUpScores(ref);
+}
+
+// The table again, with its numbers read again if a score was changed.
+function backToWarmUpPoints() {
+  const ref = _wupStudent;
+  const table = function () {
+    renderWarmUpPoints();
+    const names = Array.from(document.querySelectorAll("#wup-modal-body .wus-link")).filter(function (b) { return b.dataset.ref === ref; });
+    if (names[0]) names[0].focus();
+  };
+  if (_wus.saved) { loadWarmUpPoints(table); document.querySelector("#wup-modal-backdrop .modal-close").focus(); return; }
+  _wupStudent = "";
+  document.getElementById("wup-modal-title").textContent = "Warm-up points";
+  table();
+}
+
+// The student's warm-ups in the table's chosen term.
+function studentWarmUps() {
+  return _wus.data.warmUps.filter(function (w) { return _wupTerm === "*" || w.term === _wupTerm; });
+}
+function studentWarmUpsHtml(list) {
+  return '<p class="wus-quiet wus-said">Each is out of ' + escNum(_wus.data.max) + ', with extra credit on top. A change counts in the student\'s points right away. ' +
+    'If it is their last warm-up, its card on their page shows the new score and says you set it, not why.</p>' +
+    list.map(function (w) { return '<div class="wus-card" id="wus-' + esc(w.id) + '">' + warmUpScoreHtml(w) + '</div>'; }).join("");
+}
+
+// Who gave the score, in a sentence.
+function warmUpScoreSource(w) {
+  const parts = w.parts ? " (length " + w.parts[0] + " of 6, grammar " + w.parts[1] + " of 1, engagement " + w.parts[2] + " of 3)" : "";
+  if (!w.canChange) {
+    return w.status === "NOT_MEETING" ? "The class didn't meet that day." : "The AI hasn't scored it yet, so it counts 0. You can change the score once it has.";
+  }
+  if (w.changed) {
+    return "You set this score. " + (w.aiStatus === "INCOMPLETE" ? "No answer was written, so it was 0." :
+      w.aiPoints === null ? "The AI's score could not be used." : "The AI gave " + w.aiPoints + parts + ".");
+  }
+  if (w.status === "INCOMPLETE") return "No answer was written, so it counts 0.";
+  if (w.points === null) return "The AI's score could not be used, so it counts 0 until you give it one.";
+  return "The AI gave this score" + parts + ".";
+}
+
+function warmUpScoreHtml(w) {
+  const open = _wus.open === w.id, url = safeDocUrl(w.docUrl);
+  const block = function (label, text) { return text ? '<b>' + label + '</b><div class="wus-text">' + esc(text) + '</div>' : ''; };
+  let h = '<div class="wus-top"><span><b>' + esc(w.day) + '</b> · ' + (w.points === null ? 'No score' : escNum(w.points) + ' of ' + escNum(_wus.data.max)) +
+    (w.extra ? ' <span class="wus-quiet">+1 extra credit</span>' : '') + '</span>' +
+    (w.canChange && !open ? '<button type="button" class="wus-link wus-change" onclick="wusOpen(\'' + jsAttr(w.id) + '\')" aria-label="' + esc("Change the score for " + w.day) + '">Change score</button>' : '') + '</div>' +
+    '<div class="wus-quiet">' + esc(warmUpScoreSource(w)) + '</div>';
+  if (w.shown !== w.points) {
+    h += '<div><b>Two different scores are stored.</b> The Ledger\'s WarmUpQueue tab says ' + (w.shown === null ? 'none' : escNum(w.shown)) + ', but ' +
+      (w.points === null ? 'none' : escNum(w.points)) + ' is what counts. Save the right one to set both.</div>';
+  }
+  h += '<details><summary>Question and answer</summary>' + block("Question", w.question) + block("Answer", w.answer || "No answer was saved.") +
+    block("The AI's feedback", w.feedback) + (url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener">Open their warm-up ↗</a>' : '') + '</details>';
+  if (open) {
+    let options = w.points === null ? '<option value="">Choose</option>' : '';
+    for (let n = _wus.data.max; n >= 0; n--) options += '<option value="' + n + '"' + (n === w.points ? ' selected' : '') + '>' + n + '</option>';
+    h += '<div class="wus-form"><label><b>Score</b> <select id="wus-to" onchange="wusCheck()">' + options + '</select> of ' + escNum(_wus.data.max) + '</label>' +
+      '<label><b>Why</b> <select id="wus-why" onchange="wusCheck()"><option value="">Choose a reason</option>' +
+      _wus.data.reasons.map(function (r) { return '<option value="' + esc(r.key) + '">' + esc(r.label) + '</option>'; }).join("") + '</select></label>' +
+      '<button type="button" class="wus-save" onclick="wusSave()" disabled>Save score</button>' +
+      '<button type="button" class="wus-link" onclick="wusClose()">Cancel</button>' +
+      (w.changed ? '<button type="button" class="wus-link" id="wus-back" onclick="wusSave(true)">' +
+        (w.aiPoints === null ? "Take my score off" : w.aiStatus === "INCOMPLETE" ? "Put back the 0" : "Put back the AI's " + escNum(w.aiPoints)) + '</button>' : '') + '</div>';
+  }
+  return h + '<div class="wus-msg" role="status"></div>';
+}
+
+function _wusItem(id) { return _wus.data.warmUps.filter(function (w) { return w.id === id; })[0]; }
+// Draws one warm-up again; msg goes in after, so it is read out. focus: a selector in it.
+function _wusDraw(id, msg, focus) {
+  const card = document.getElementById("wus-" + id);
+  if (!card) return;
+  const read = card.querySelector("details").open;
+  card.innerHTML = warmUpScoreHtml(_wusItem(id));
+  card.querySelector("details").open = read;
+  card.querySelector(".wus-msg").textContent = msg || "";
+  const at = focus && card.querySelector(focus);
+  if (at) at.focus();
+}
+function wusOpen(id) {
+  const was = _wus.open;
+  _wus.open = id;
+  if (was) _wusDraw(was);
+  const card = document.getElementById("wus-" + id);
+  card.querySelector("details").open = true; // the answer, in view before the score is changed
+  _wusDraw(id, "", "#wus-to");
+}
+function wusClose() {
+  const id = _wus.open;
+  _wus.open = "";
+  _wusDraw(id, "", ".wus-change");
+}
+function _wusChosen() { const v = document.getElementById("wus-to").value; return v === "" ? null : Number(v); }
+// The AI's own score needs no reason: choosing it puts the AI's score back.
+function wusCheck() {
+  const w = _wusItem(_wus.open), to = _wusChosen(), why = document.getElementById("wus-why");
+  why.disabled = to === w.aiPoints;
+  document.querySelector(".wus-save").disabled = to === null || (to === w.points && w.shown === w.points) || (to !== w.aiPoints && !why.value);
+}
+
+function wusSave(back) {
+  const id = _wus.open, w = _wusItem(id), ref = _wupStudent;
+  const score = document.getElementById("wus-to").value, why = document.getElementById("wus-why").value;
+  const change = { was: w.points, to: back ? w.aiPoints : _wusChosen(), reason: why };
+  const card = document.getElementById("wus-" + id);
+  card.querySelectorAll("button, select").forEach(function (x) { x.disabled = true; });
+  card.querySelector(".wus-msg").textContent = "Saving…";
+  _wus.saved = true; // the table is read again on the way back, whatever comes back
+  const done = function (res) {
+    if (_wupStudent !== ref || !_wus.data) return; // went back meanwhile
+    const ok = !!(res && res.success);
+    if (res && res.warmUp) _wus.data.warmUps = _wus.data.warmUps.map(function (x) { return x.id === id ? res.warmUp : x; });
+    if (ok && _wus.open === id) _wus.open = "";
+    const now = _wusItem(id);
+    _wusDraw(id, ok ? "Saved: " + (now.points === null ? "no score" : now.points + " of " + _wus.data.max) + ". It counts in their points now." :
+      (res && res.error) || "It could not be saved. Try again.", ok ? ".wus-change" : "#wus-to");
+    if (ok || !document.getElementById("wus-to")) return;
+    document.getElementById("wus-to").value = score; // what was chosen stays, to try again
+    document.getElementById("wus-why").value = why;
+    wusCheck();
+  };
+  google.script.run.withSuccessHandler(done).withFailureHandler(function () { done(null); }).saveWarmUpScore(id, change);
+}
+</script>

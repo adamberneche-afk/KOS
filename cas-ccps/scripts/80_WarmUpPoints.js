@@ -88,14 +88,34 @@ function warmUpGrade_(earned, extra, goal) {
   return { goal: goal, toward: toward, grade: toward + extra };
 }
 
+// One warm-up's stored total and extra credit, as they count: { points, extra },
+// points 0 to WUP_MAX without the extra credit, or null when it has no score.
+// The same two cells are in WarmUpRegistry (what counts) and WarmUpQueue (what
+// the student's card shows).
+function warmUpRowScore_(total, extraCredit) {
+  const extra = Number(extraCredit || 0) === 1 ? 1 : 0;
+  const none = total === null || total === undefined || String(total).trim() === "" || isNaN(Number(total));
+  return { points: none ? null : Math.max(0, Math.min(WUP_MAX, Number(total) - extra)), extra: extra };
+}
+
+// The points the AI gave one warm-up, from the parts it scored (a WarmUpQueue
+// row), or null when it never finished scoring it. A change by the teacher
+// (80d) leaves the parts alone, so other points than these are the teacher's.
+function warmUpAiPoints_(queueRow) {
+  const parts = [WQ.WORD_COUNT_SCORE, WQ.GRAMMAR_SCORE, WQ.ENGAGEMENT_SCORE].map(function (c) { return String(queueRow[c] === undefined ? "" : queueRow[c]).trim(); });
+  if (parts.some(function (v) { return v === "" || isNaN(Number(v)); })) return null;
+  return parts.reduce(function (sum, v) { return sum + Number(v); }, 0);
+}
+
 // The tally. rows: WarmUpRegistry values without the header. opts:
 //   today:        "YYYY-MM-DD"; a warm-up counts once its lesson day is before it
 //   teacherEmail: only this teacher's rows (optional)
 //   studentEmail: only this student's rows (optional)
 //   schoolYear:   only terms of this school year, "2026-27" (optional)
 //   termOf:       "YYYY-MM-DD" → term, for a row with no term (optional)
-// Returns { terms: [term, ...] sorted, students: { email: { name, terms: {
-//   term: { delivered, scored, earned, extra } } } } }.
+// Returns { terms: [term, ...] sorted, students: { email: { name, ref, terms: {
+//   term: { delivered, scored, earned, extra } } } } }. ref is one of their
+// warm-ups' queue IDs, which 80d opens their list by, so no email is sent.
 function warmUpPointsTally_(rows, opts) {
   const o = opts || {};
   const teacher = String(o.teacherEmail || "").trim().toLowerCase();
@@ -110,16 +130,17 @@ function warmUpPointsTally_(rows, opts) {
     if (day && o.today && day >= o.today) return;
     const term = String(row[WR_TERM] || "").trim().toUpperCase() || (day && o.termOf ? String(o.termOf(day) || "") : "");
     if (o.schoolYear && term && _schoolYearOfTerm_(term) !== o.schoolYear) return;
-    const s = students[email] || (students[email] = { name: String(row[WR_STUDENT_NAME] || "").trim() || email, terms: {} });
+    const s = students[email] || (students[email] = { name: String(row[WR_STUDENT_NAME] || "").trim() || email,
+      ref: "", terms: {} });
+    s.ref = s.ref || String(row[WR_QUEUE_ID] || "").trim();
     const t = s.terms[term] || (s.terms[term] = { delivered: 0, scored: 0, earned: 0, extra: 0 });
     termSeen[term] = true;
     t.delivered++;
-    const total = row[WR_TOTAL_SCORE];
-    if (total === "" || total === null || total === undefined || isNaN(Number(total))) return;
-    const extra = Number(row[WR_EXTRA_CREDIT] || 0) === 1 ? 1 : 0;
+    const score = warmUpRowScore_(row[WR_TOTAL_SCORE], row[WR_EXTRA_CREDIT]);
+    if (score.points === null) return;
     t.scored++;
-    t.extra += extra;
-    t.earned += Math.max(0, Math.min(WUP_MAX, Number(total) - extra));
+    t.extra += score.extra;
+    t.earned += score.points;
   });
   return { terms: Object.keys(termSeen).sort(), students: students };
 }

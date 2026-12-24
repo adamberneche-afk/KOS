@@ -5226,3 +5226,29 @@ place was lost.
 
 Tests: `teacher-dashboard-inline-js.test.js`, and in a browser
 `teacher-dashboard-layout.test.js`.
+
+### 2026-12-24 — A teacher can change a warm-up score, and it counts
+
+The December audit (finding 12). A warm-up's score is stored twice: the
+points count WarmUpRegistry's, the student's card shows WarmUpQueue's. The
+high-stakes statement told teachers to edit WarmUpQueue, so a changed score
+showed on the card and never counted.
+
+- **✏ Warm-up points opens one student** (80d, 80e): each warm-up with its
+  question, answer, feedback, score and who gave it. **Change score** sets both
+  copies, logged first in `WarmUpScoreChanges` with the AI's points and a reason
+  from a list. It can be put back.
+- **The AI can't write over it.** A changed warm-up is SCORED, which the nightly
+  scoring and the Flow 4 harvest already skip. That includes one with no answer
+  that the student answers late, and one whose AI result was set aside. Extra
+  credit found later still adds its point.
+- **Scores edited by hand before this** show in the list as two different
+  scores, with the one that counts; a save sets both.
+- The card of the student's last warm-up says the teacher set the score, in
+  place of the AI's parts. That is read from the parts themselves (80's
+  `warmUpAiPoints_`), so the student page reads no extra tab.
+- Not offered: a score for a warm-up the AI hasn't scored yet, since its feedback
+  would then never come.
+
+Tests: `warmup-score-changes.test.js`, with the nightly job's and the harvest's
+own functions run over the changed sheets.

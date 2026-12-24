@@ -1384,18 +1384,19 @@ function _dashWarmUpView_(w, tz, today, closesOn, paused) {
   const missed = !!tbRow && w.lessonDate < today &&
     (status === "INCOMPLETE" || (status === "DELIVERED" && (!answered || savedLate)));
   const late = savedLate || missed;
+  const feedback = status === "SCORED" ? String(w.row[WQ.FLOW4_FEEDBACK] || "") : "";
   const st = resolveWarmUpStatus_(status, w.lessonDate, today, !!tbRow, tbRow ? answered : null,
     Utilities.formatDate(_dashDayNoon_(w.lessonDate), tz, "EEE, MMM d"),
-    { late: late, lateOpen: missed && open, paused: !!paused });
+    { late: late, lateOpen: missed && open, paused: !!paused, noFeedback: status === "SCORED" && !feedback });
   const credited = Number(w.row[WQ.EXTRA_CREDIT] || 0) === 1;
-  const ecOpen = open && status === "SCORED" && !credited && !late;
+  const points = Number(w.row[WQ.TOTAL_SCORE] || 0) - (credited ? 1 : 0);
+  const ecOpen = open && !!feedback && !credited && !late; // the reply is to the feedback
   const closesLabel = closesOn ? Utilities.formatDate(_dashDayNoon_(closesOn), tz, "EEE, MMM d") : "";
   return {
     queueId:       w.queueId,
     dateLabel:     Utilities.formatDate(_dashDayNoon_(w.lessonDate), tz, "EEE, MMM d"),
     isToday:       w.lessonDate === today,
-    // When the answer box closes: the end of the lesson day, or of the
-    // last day a late answer is taken.
+    // When the answer box closes: the end of the lesson day, or of the last day a late answer is taken.
     openUntil:     missed ? Utilities.formatDate(_dashDayNoon_(closesOn || w.lessonDate), tz, "EEE") : "the day",
     late:          late,
     course:        course,
@@ -1408,14 +1409,13 @@ function _dashWarmUpView_(w, tz, today, closesOn, paused) {
     answer:        answer,
     savedAt:       tbRow && tbRow[WTB.SUBMITTED_AT] ? formatDate_(tbRow[WTB.SUBMITTED_AT]) : null,
     canAnswer:     !!tbRow && ((status === "DELIVERED" && w.lessonDate === today) || (missed && open)),
-    feedback:      status === "SCORED" && !late ? String(w.row[WQ.FLOW4_FEEDBACK] || "") : "",
-    // Shown with the feedback, by the operator's choice (2026-10-17): the
-    // score out of 10 and its parts, extra credit added on top.
+    feedback:      late ? "" : feedback,
+    // The score out of 10 and its parts, extra credit added on top.
     score: status === "SCORED" ? {
-      points:     Number(w.row[WQ.TOTAL_SCORE] || 0) - (credited ? 1 : 0),
+      points:     points,
+      byTeacher:  warmUpAiPoints_(w.row) !== points, // 80: not what the AI gave, so the teacher's (80d)
       max:        DASH_SCORE_MAX,
-      // Each part's maximum (finding 13): 25's word-count thresholds (30+
-      // words for 6) and 41's grammar and engagement ranges.
+      // Each part's maximum: 25's word-count thresholds, and 41's grammar and engagement ranges.
       lengthMax:     6,
       grammarMax:    1,
       engagementMax: 3,
@@ -1434,8 +1434,6 @@ function _dashWarmUpView_(w, tz, today, closesOn, paused) {
     }
   };
 }
-
-// A lesson date read from the sheet is a Date or "YYYY-MM-DD" text.
 
 // Same statusClass names (and colors) as the assignment cards. `answered` is
 // true or false for a text-box warm-up and null for a doc one, whose text
@@ -1468,6 +1466,8 @@ function resolveWarmUpStatus_(status, lessonDate, today, textBox, answered, date
     case "EVAL_ERROR":
       return { displayStatus: opts && opts.paused ? FLOW_PAUSED_WARMUP_LINE : "Being checked — your work is saved", statusClass: "IN_PROGRESS" };
     case "SCORED":
+      // The AI always writes feedback, so none means the teacher scored it (80d).
+      if (opts && opts.noFeedback) return { displayStatus: "Scored by your teacher", statusClass: "DONE" };
       return late
         ? { displayStatus: "Checked — answered late, so no feedback", statusClass: "DONE" }
         : { displayStatus: "Checked — feedback is " + where, statusClass: "DONE" };

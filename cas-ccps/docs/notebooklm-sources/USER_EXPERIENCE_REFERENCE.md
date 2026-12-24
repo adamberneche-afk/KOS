@@ -42,6 +42,8 @@ A student whose work has come back Revise twice can ask to talk about that feedb
 
 **Change result** on a checked row sets Passed or Revise and what the work shows for each goal, with a reason from a list. It reaches the roster, the student’s card (which says the teacher changed it), the evidence, the suggested ratings not yet confirmed and the document’s feedback line. The AI’s written feedback stays as it was, every change is logged with what the AI said, and it can be put back. A new submission gets a new result.
 
+A warm-up score is changed in **✏ Warm-up points**: choose the student, read the question and the answer, and press **Change score**. It counts in their points right away, and the nightly scoring never writes over it.
+
 #### Held feedback When it happens
 
 While re-grades of the same work disagree, new AI feedback waits for the teacher instead of posting. A line above the list counts it across every lesson, and **Show them** lists only those rows, each saying “Feedback held for you”; the panel shows the feedback as it came back, and **Release** posts it at the Ledger’s next harvest. The system never releases it on its own, and a held result the student has since replaced is never posted over the newer work. The student’s card says the work is checked and “With your teacher”.
