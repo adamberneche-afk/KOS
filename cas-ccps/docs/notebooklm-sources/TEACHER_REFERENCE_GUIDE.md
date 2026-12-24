@@ -87,7 +87,7 @@ The header keeps what you use every day. The other tools are under **More ▾**.
 | Button | What it does |
 | --- | --- |
 | + Log today's lesson | Opens “Log a lesson”: the day's objective, activity, vocabulary and the competencies taught, for one or more periods. Shown only when warm-ups (Module 2) are on. Not the same as 📅 Lessons' “+ New lesson” |
-| Student Context | One document per student that gathers their lessons, checks and warm-ups, updated weekly. Course and Student pickers narrow the list; each student shows their competencies done, **By week →** opens their page, and “← Back to dashboard” returns to the roster |
+| Student Context | One document per student that gathers their lessons, checks and warm-ups, updated weekly. A lesson or part the student can't open yet isn't listed; if it opens after that week's update, it appears once they turn it in. Course and Student pickers narrow the list; each student shows their competencies done, **By week →** opens their page, and “← Back to dashboard” returns to the roster |
 | 🎟 Turn-in codes | Answers the turn-in check couldn't decide, giving a code yourself, opening an assignment after its marking period, and checking the codes students pasted in Canvas. See Turn-in Codes |
 | More ▾ | Opens the menu of the tools below. Arrow keys move through it, Enter opens one, Escape or a click elsewhere closes it |
 | ↻ Refresh | Loads the latest |

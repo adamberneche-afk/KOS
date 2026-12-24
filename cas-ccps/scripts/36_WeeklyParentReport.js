@@ -332,10 +332,6 @@ function _prItemStatus_(a) {
   return { key: "NOT_SUBMITTED", words: "Not turned in yet", open: true };
 }
 
-// A row the student can open: not a doc made ahead of its lesson or a locked
-// part (SCHEDULED, 58 and 68), nor one that is gone.
-function _prReleased_(a) { return a.status !== "SCHEDULED" && a.status !== "ARCHIVED"; }
-
 // dueOn(assignmentConfigId) -> "yyyy-MM-dd", or "" when the lesson isn't on
 // the schedule or is its course's last dated one: 00's lessonDueDay_, the day
 // the Student Dashboard and Canvas show. A part is due with its lesson.
@@ -373,7 +369,7 @@ function _prTermState_(ss, today, weekTerm) {
 function _prSortWork_(studentEmail, items, window, ctx) {
   const out = { week: [], open: [], ended: [] };
   const tz = Session.getScriptTimeZone(), from = ymd_(window.start, tz), to = ymd_(window.end, tz);
-  items.filter(_prReleased_).forEach(function (a) {
+  items.filter(openToStudent_).forEach(function (a) {
     const assignmentId = ctx.assignmentOf[a.configId] || "";
     const left = isUnenrolled_(ctx.unenrolled, studentEmail, a.courseName);
     const due = ctx.dueOn(assignmentId);

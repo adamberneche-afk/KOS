@@ -171,7 +171,9 @@ function _s29Run_(opts) {
 
     const since = lastUpdated.get(email.toLowerCase());
     const isNewer = function (e) { return !since || e.timestamp > since; };
-    const assignments = (weeklyAssignments.get(email) || []).filter(isNewer);
+    // What they turned in, and what they can open.
+    const assignments = (weeklyAssignments.get(email) || []).filter(isNewer)
+      .filter(function (a) { return a.submittedAt || openToStudent_(a); });
     const warmUps = (weeklyWarmUps.get(email) || []).filter(isNewer);
     const reflections = (weeklyReflections.get(email.toLowerCase()) || []).filter(isNewer);
 
@@ -282,6 +284,11 @@ function buildValidatedStudentRoster_(ledgerSheet) {
   return roster;
 }
 
+// Whether the student can open one of getWeeklyAssignments_'s entries: not a
+// doc made ahead of its lesson or a locked part (SCHEDULED, 58 and 68), nor
+// one that is gone. Used here and by the parent report (36).
+function openToStudent_(a) { return a.status !== "SCHEDULED" && a.status !== "ARCHIVED"; }
+
 // ---------------------------------------------------------------------------
 // getWeeklyAssignments_
 // Returns Map<email, [{ status, courseName, configId, lastEval,
@@ -300,6 +307,9 @@ function buildValidatedStudentRoster_(ledgerSheet) {
 // parent most wants to know, and would be invisible if this filtered on
 // SubmissionTS alone.
 // ---------------------------------------------------------------------------
+// Every status is returned, work the student can't open included: a caller
+// that lists work for a student or a family leaves that out (openToStudent_).
+//
 // opts.teacherEmail / opts.schoolYear, when given, keep only that teacher's
 // rows from that school year (student-data access policy: a teacher sees
 // only their own students' work, this year's only).
