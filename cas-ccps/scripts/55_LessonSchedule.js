@@ -55,8 +55,9 @@ function lessonConfigId_(key) {
   return casConfigId_(key);
 }
 
-function seedLessonSchedule() {
-  const ss = SpreadsheetApp.openById(getConfig_().ledgerSsId);
+// The tab with its header row. Finish Setup (35c) makes it empty: the
+// dashboard's 📅 Lessons, where a teacher starts their own course, needs it.
+function ensureLessonScheduleTab_(ss) {
   let sheet = ss.getSheetByName(TABS.lessonSchedule);
   if (!sheet) {
     sheet = ss.insertSheet(TABS.lessonSchedule);
@@ -65,6 +66,11 @@ function seedLessonSchedule() {
   } else if (String(sheet.getRange(1, LS_RELEASE_COL).getValue()).trim() !== "release") {
     sheet.getRange(1, LS_RELEASE_COL).setValue("release").setFontWeight("bold");
   }
+  return sheet;
+}
+
+function seedLessonSchedule() {
+  const sheet = ensureLessonScheduleTab_(SpreadsheetApp.openById(getConfig_().ledgerSsId));
   const have = {};
   if (sheet.getLastRow() > 1) {
     sheet.getRange(2, 2, sheet.getLastRow() - 1, 1).getValues().forEach(r => { have[String(r[0]).trim()] = true; });

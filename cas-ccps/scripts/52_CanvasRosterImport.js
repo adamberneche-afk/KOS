@@ -698,8 +698,7 @@ function _criCourseByPeriod_(ss, cfg, teacherEmail) {
   const sheet = ss.getSheetByName(cfg.tabs.classSchedule);
   if (!sheet || sheet.getLastRow() < 2) return out;
   const values = sheet.getRange(1, 1, sheet.getLastRow(), sheet.getLastColumn()).getValues();
-  const c = hdrMap_(values[0], { teacher: "teacher_email", period: "period", course: "course_name" },
-    cfg.tabs.classSchedule, { active: "active" });
+  const c = classScheduleCols_(values[0]); // 00g
   values.slice(1).forEach(r => {
     if (String(r[c.teacher] || "").trim().toLowerCase() !== teacherEmail) return;
     const active = c.active === -1 ? "" : r[c.active];

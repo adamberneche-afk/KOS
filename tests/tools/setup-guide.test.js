@@ -117,15 +117,12 @@ test('triggers: handler and schedule from literals, constants and per-entry list
   assert.deepEqual(t.unresolved.map((u) => u.expr), ['newTrigger(fn)']);
 });
 
-test('the reference prints no library, Drive or script ID, and names the per-install library as a gap', () => {
+test('the reference prints no Drive or script ID, and no project needs a library published by hand', () => {
   const text = sg.buildReference();
-  const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'cas-ccps', 'clasp', 'manifests', 'unified-manual.appsscript.json'), 'utf8'));
-  manifest.dependencies.libraries.forEach((l) => assert.ok(!text.includes(l.libraryId), 'library ID printed'));
   // Nothing the release check (L1) would flag: Drive IDs, links, secrets.
   const rc = require('../../tools/release-check/check.js');
   text.split('\n').forEach((line, i) => assert.deepEqual(rc.scanLine(line).map((f) => f.rule), [], 'line ' + (i + 1)));
-  assert.match(text, /Library: `CentralLedger`, version \d+/);
-  assert.match(text, /\*\*Per-install values in the manifests:\*\*/);
+  assert.doesNotMatch(text, /- Library: /, 'a library is one more thing an install publishes and pins by hand');
 });
 
 test('the reference covers every cas-ccps project, its web app settings, and every declared flow check', () => {

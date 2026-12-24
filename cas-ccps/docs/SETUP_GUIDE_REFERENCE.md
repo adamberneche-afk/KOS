@@ -26,8 +26,8 @@ what the project is bound to (`tools/clasp-sync/DEPLOYMENT_RUNBOOK.md` §3.2b).
 | `master-student-template` | Master Student Template Google Doc (container-bound) | docs | 3 | push (HEAD is what runs) | yes |
 | `rubric-response-sheet` | Rubric Response Sheet (cloned per teacher) | sheets | 4 | push (HEAD is what runs) | yes |
 | `student-dashboard` | Standalone web app | standalone | 29 | promote (web app: push, version, move each listed deployment) | yes |
-| `teacher-dashboard` | Standalone web app | standalone | 68 | promote (web app: push, version, move each listed deployment) | yes |
-| `unified-manual` | Assignment System Manual Google Doc (container-bound) — the setup wizard's own project | docs | 9 | push (HEAD is what runs) | yes |
+| `teacher-dashboard` | Standalone web app | standalone | 69 | promote (web app: push, version, move each listed deployment) | yes |
+| `unified-manual` | Assignment System Manual Google Doc (container-bound) — the setup wizard's own project | docs | 7 | push (HEAD is what runs) | yes |
 
 Files per project (a file listed under more than one project is pasted into each):
 
@@ -36,8 +36,8 @@ Files per project (a file listed under more than one project is pasted into each
 - `master-student-template`: `00_SharedConfig.js`, `01_StudentDoc_ContainerScript.js`, `45_DeployVersionMarker_MasterStudentTemplate.js`
 - `rubric-response-sheet`: `00_SharedConfig.js`, `05_TeacherIntakePipeline.js`, `19_ClonedSheetConfig.js`, `46_DeployVersionMarker_RubricResponseSheet.js`
 - `student-dashboard`: `00_SharedConfig.js`, `00f_SystemTextScreen.js`, `00k_FlowPause.js`, `00b_ScriptOwnerGuard.js`, `00e_StudentDashboardShared.js`, `00i_CasTheme.js`, `13_StudentDashboard.js`, `13b_StudentDashboardDemoLessons.js`, `13c_StudentDashboardLessons.js`, `55c_Lessons.js`, `13d_StudentDashboardReview.js`, `13e_StudentDashboardWarmUpCue.js`, `13g_StudentDashboardCards.js`, `49_DeployVersionMarker_StudentDashboard.js`, `88b_ConfigAuditKeysData.js`, `88c_ConfigFingerprints.js`, `63_DocHeader.js`, `71_TurnInCodes.js`, `71b_TurnInStudent.js`, `75_FormReader.js`, `77_SlidesReader.js`, `78_SheetReader.js`, `80_WarmUpPoints.js`, `91_TalkRequests.js`, `91b_TalkRequestStudent.js`, `00s_SafetyWords.js`, `96_WritingAlerts.js`, `96b_WritingCheck.js`, `94_ResultCorrections.js`
-- `teacher-dashboard`: `00_SharedConfig.js`, `00f_SystemTextScreen.js`, `00k_FlowPause.js`, `00r_RunRecord.js`, `00g_HeaderMap.js`, `00b_ScriptOwnerGuard.js`, `00d_TeacherDashboardShared.js`, `00h_SharedConfigWrite.js`, `00i_CasTheme.js`, `07_TeacherDashboard.js`, `07c_DashboardPack.js`, `22_LessonContextHandler.js`, `23_StudentProfileManager.js`, `26_CompetencyAlignmentLog.js`, `27_LessonFrameGenerator.js`, `29_StudentContextAggregator.js`, `31_PacingGuideManager.js`, `32_CompetencyRubricImporter.js`, `36_WeeklyParentReport.js`, `48_DeployVersionMarker_TeacherDashboard.js`, `88b_ConfigAuditKeysData.js`, `88c_ConfigFingerprints.js`, `55b_LessonAssignmentData.js`, `55c_Lessons.js`, `55d_LessonRules.js`, `65_LessonDrafts.js`, `65b_LessonDraftBuild.js`, `65d_LessonDesigner.js`, `65e_CanvasCourseDrafts.js`, `51b_CourseExport.js`, `51c_CourseStart.js`, `51d_CourseStartDashboard.js`, `55f_LessonMap.js`, `55h_LessonMapPanel.js`, `52e_CanvasPairing.js`, `55e_Courses.js`, `87b_SettingProblems.js`, `66_LessonDoc.js`, `00j_CasEmblemData.js`, `67_AgendaDeck.js`, `52c_Unenrolled.js`, `52d_CanvasIdBridge.js`, `68_LessonParts.js`, `71_TurnInCodes.js`, `73_TurnInTeacherPanel.js`, `74_TurnInCanvasCheck.js`, `80_WarmUpPoints.js`, `80b_WarmUpPointsPanel.js`, `80d_WarmUpScores.js`, `81_FragileConcepts.js`, `82_DoneForYou.js`, `36b_LastWeekParentReport.js`, `83_FamilyContactLog.js`, `90_FeedbackHistory.js`, `91_TalkRequests.js`, `91d_TalkRequestTeacher.js`, `96_WritingAlerts.js`, `96d_WritingAlertTeacher.js`, `94_ResultCorrections.js`, `30c_CompetencyRows.js`, `94b_ResultCorrectionTeacher.js`, `95_CompetencyRatings.js`, `63_DocHeader.js`, `85_HomeLanguage.js`, `84_ClassMap.js`, `56_LessonPacing.js`, `39h_HeldFeedbackRows.js`, `39i_HeldFeedbackTeacher.js`
-- `unified-manual`: `00_SharedConfig.js`, `00r_RunRecord.js`, `16_UnifiedManualSetup.js`, `19_ClonedSheetConfig.js`, `20_SetupCheckpoint.js`, `28_Module2Setup.js`, `44_DeployVersionMarker_UnifiedManual.js`, `88b_ConfigAuditKeysData.js`, `88c_ConfigFingerprints.js`
+- `teacher-dashboard`: `00_SharedConfig.js`, `00f_SystemTextScreen.js`, `00k_FlowPause.js`, `00r_RunRecord.js`, `00g_HeaderMap.js`, `00b_ScriptOwnerGuard.js`, `00d_TeacherDashboardShared.js`, `00h_SharedConfigWrite.js`, `00i_CasTheme.js`, `07_TeacherDashboard.js`, `07c_DashboardPack.js`, `22_LessonContextHandler.js`, `23_StudentProfileManager.js`, `26_CompetencyAlignmentLog.js`, `27_LessonFrameGenerator.js`, `29_StudentContextAggregator.js`, `31_PacingGuideManager.js`, `32_CompetencyRubricImporter.js`, `36_WeeklyParentReport.js`, `48_DeployVersionMarker_TeacherDashboard.js`, `88b_ConfigAuditKeysData.js`, `88c_ConfigFingerprints.js`, `55b_LessonAssignmentData.js`, `55c_Lessons.js`, `55d_LessonRules.js`, `65_LessonDrafts.js`, `65b_LessonDraftBuild.js`, `65d_LessonDesigner.js`, `65e_CanvasCourseDrafts.js`, `51b_CourseExport.js`, `51c_CourseStart.js`, `51d_CourseStartDashboard.js`, `55f_LessonMap.js`, `55h_LessonMapPanel.js`, `52e_CanvasPairing.js`, `55e_Courses.js`, `87b_SettingProblems.js`, `66_LessonDoc.js`, `00j_CasEmblemData.js`, `67_AgendaDeck.js`, `52c_Unenrolled.js`, `52d_CanvasIdBridge.js`, `68_LessonParts.js`, `71_TurnInCodes.js`, `73_TurnInTeacherPanel.js`, `74_TurnInCanvasCheck.js`, `80_WarmUpPoints.js`, `80b_WarmUpPointsPanel.js`, `80d_WarmUpScores.js`, `81_FragileConcepts.js`, `82_DoneForYou.js`, `36b_LastWeekParentReport.js`, `83_FamilyContactLog.js`, `90_FeedbackHistory.js`, `91_TalkRequests.js`, `91d_TalkRequestTeacher.js`, `96_WritingAlerts.js`, `96d_WritingAlertTeacher.js`, `94_ResultCorrections.js`, `30c_CompetencyRows.js`, `94b_ResultCorrectionTeacher.js`, `95_CompetencyRatings.js`, `63_DocHeader.js`, `85_HomeLanguage.js`, `84_ClassMap.js`, `97_ClassSchedule.js`, `56_LessonPacing.js`, `39h_HeldFeedbackRows.js`, `39i_HeldFeedbackTeacher.js`
+- `unified-manual`: `00_SharedConfig.js`, `16_UnifiedManualSetup.js`, `19_ClonedSheetConfig.js`, `20_SetupCheckpoint.js`, `44_DeployVersionMarker_UnifiedManual.js`, `88b_ConfigAuditKeysData.js`, `88c_ConfigFingerprints.js`
 
 ## 2. Manifests
 
@@ -97,12 +97,8 @@ push folder. A new scope means every user of that project approves again after t
 - Time zone: America/New_York; runtime: V8
 - OAuth scopes: `drive`, `spreadsheets`, `documents`, `forms`, `userinfo.email`, `script.external_request`, `script.scriptapp`, `script.container.ui`
 - Advanced services: none
-- Library: `CentralLedger`, version 3, development mode off. Its library ID is pinned in the manifest to one install's project (not printed here).
+- Libraries: none
 - Web app: no
-
-**Per-install values in the manifests:**
-
-- `unified-manual` depends on the library `CentralLedger` pinned to one install's project: a new install publishes its own library version and puts that ID and version in its local copy of the manifest before pushing.
 
 ## 3. Script Properties
 
@@ -222,7 +218,7 @@ run in a project, says where each value came from. `CENTRAL_LEDGER_SS_ID` is the
 | `LEDGER_CYCLE_QUIET_NEXT` | via the constant LC_PROP_QUIET_NEXT | "null" | 64_LedgerCycle.js | 64_LedgerCycle.js |
 | `LEDGER_CYCLE_TIMING` | via the constant LC_PROP_TIMING | "{}" | 64_LedgerCycle.js | 64_LedgerCycle.js |
 | `LEDGER_RETENTION_YEARS` | direct | — | no | 10_AdminRecoveryPanel.js |
-| `M2_ENABLED` | direct | — | 35c_FinishSetup.js | 22_LessonContextHandler.js, 23_StudentProfileManager.js, 24_WarmUpBridge.js, 25_WarmUpWriter.js, 33_ArtifactCompetencyBridge.js, 34c_OvernightHealth.js, 51_CourseYearBuilder.js, 86_MorningCheck.js |
+| `M2_ENABLED` | direct | — | 35c_FinishSetup.js | 22_LessonContextHandler.js, 23_StudentProfileManager.js, 24_WarmUpBridge.js, 25_WarmUpWriter.js, 33_ArtifactCompetencyBridge.js, 34c_OvernightHealth.js, 35c_FinishSetup.js, 51_CourseYearBuilder.js, 86_MorningCheck.js |
 | `M2_LAST_REPORT_DATE` | direct | — | 26_CompetencyAlignmentLog.js | 26_CompetencyAlignmentLog.js |
 | `M2_LAST_REPORT_DOC_ID` | direct | — | 26_CompetencyAlignmentLog.js | 26_CompetencyAlignmentLog.js |
 | `M2_LAST_REPORT_TERM` | direct | — | 26_CompetencyAlignmentLog.js | 26_CompetencyAlignmentLog.js |
@@ -330,7 +326,7 @@ Not resolved (the key is built at run time or passed in; read the code):
 | `CURRENT_TERM` | direct | — | no | 00_SharedConfig.js |
 | `DEPLOY_DRIFT_GITHUB_TOKEN` | direct | — | no | 00_SharedConfig.js |
 | `LESSON_DRAFTS_BUILD` | via the constant LDB_PROPERTY | — | no | 65b_LessonDraftBuild.js |
-| `M2_ENABLED` | direct | — | no | 07_TeacherDashboard.js, 22_LessonContextHandler.js, 23_StudentProfileManager.js |
+| `M2_ENABLED` | direct | — | 97_ClassSchedule.js | 07_TeacherDashboard.js, 22_LessonContextHandler.js, 23_StudentProfileManager.js, 97_ClassSchedule.js |
 | `M2_LAST_REPORT_DATE` | direct | — | 26_CompetencyAlignmentLog.js | 26_CompetencyAlignmentLog.js |
 | `M2_LAST_REPORT_DOC_ID` | direct | — | 26_CompetencyAlignmentLog.js | 26_CompetencyAlignmentLog.js |
 | `M2_LAST_REPORT_TERM` | direct | — | 26_CompetencyAlignmentLog.js | 26_CompetencyAlignmentLog.js |
@@ -347,25 +343,16 @@ Not resolved (the key is built at run time or passed in; read the code):
 | `ADMIN_NOTIFY_EMAIL` | direct | — | 16_UnifiedManualSetup.js | 16_UnifiedManualSetup.js |
 | `ADMIN_ROOT_FOLDER_ID` | direct | — | 16_UnifiedManualSetup.js | 16_UnifiedManualSetup.js |
 | `ADMIN_SS_ID` | direct | — | 16_UnifiedManualSetup.js | 16_UnifiedManualSetup.js |
-| `CENTRAL_LEDGER_SS_ID` | direct | — | 16_UnifiedManualSetup.js | 16_UnifiedManualSetup.js, 28_Module2Setup.js |
+| `CENTRAL_LEDGER_SS_ID` | direct | — | 16_UnifiedManualSetup.js | 16_UnifiedManualSetup.js |
 | `CENTRAL_LEDGER_SS_URL` | direct | computed: `centralLedgerUrl_(…)` | 16_UnifiedManualSetup.js | 16_UnifiedManualSetup.js |
 | `CURRENT_TERM` | direct | — | no | 00_SharedConfig.js |
 | `DEPLOY_DRIFT_GITHUB_TOKEN` | direct | — | no | 00_SharedConfig.js |
-| `M2_COURSES` | direct | "—" | 28_Module2Setup.js | 28_Module2Setup.js |
-| `M2_PACING_GUIDE_IMPORTED` | direct | — | 28_Module2Setup.js | 28_Module2Setup.js |
-| `M2_REGISTRY_IMPORTED` | direct | "false" | 28_Module2Setup.js | 28_Module2Setup.js |
-| `M2_RUBRICS_IMPORTED` | direct | — | 28_Module2Setup.js | 28_Module2Setup.js |
-| `M2_SETUP_COMPLETE` | direct | "false" | 28_Module2Setup.js | 28_Module2Setup.js |
-| `M2_SETUP_PHASE_A_COMPLETE` | direct | "false" | 28_Module2Setup.js | 28_Module2Setup.js |
 | `MARKING_PERIOD_ENDS` | direct | — | no | 00_SharedConfig.js |
 | `MASTER_RUBRIC_RESPONSE_SS_ID` | direct | — | 16_UnifiedManualSetup.js | 16_UnifiedManualSetup.js |
 | `MASTER_TEACHER_MATRIX_SS_ID` | direct | — | 16_UnifiedManualSetup.js | 16_UnifiedManualSetup.js |
 | `RUBRIC_FORM_URL` | direct | — | 16_UnifiedManualSetup.js | 16_UnifiedManualSetup.js |
-| `RUN_RECORD_DOC` | via the constant RUN_RECORD_DOC_PROP | — | 00r_RunRecord.js | 00r_RunRecord.js |
-| `SETUP_COMPLETE` | direct | — | 16_UnifiedManualSetup.js | 16_UnifiedManualSetup.js, 28_Module2Setup.js |
+| `SETUP_COMPLETE` | direct | — | 16_UnifiedManualSetup.js | 16_UnifiedManualSetup.js |
 | `SHARED_CONFIG_LAST_GOOD` | via the constant SHARED_CONFIG_LAST_GOOD_PROP | "null" | 00_SharedConfig.js | 00_SharedConfig.js |
-| `TEACHER_EMAIL` | direct | — | 16_UnifiedManualSetup.js | 28_Module2Setup.js |
-| `TEACHER_NAME` | direct | — | 16_UnifiedManualSetup.js | 28_Module2Setup.js |
 
 Not resolved (the key is built at run time or passed in; read the code):
 

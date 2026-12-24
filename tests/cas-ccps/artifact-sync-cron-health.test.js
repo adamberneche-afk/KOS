@@ -1,30 +1,20 @@
 'use strict';
-// Regression tests for the Script 33 (syncArtifactCompetencies) fixes a
-// third-party review's finding led to:
-//
-// 1. runWarmUpEvaluation() (25_WarmUpWriter.js) now checks the
-//    M2_STAGE1B_LAST_RUN cron-health stamp syncArtifactCompetencies()
-//    (33_ArtifactCompetencyBridge.js) already wrote on every run — nothing
-//    ever checked it before, so a silently-broken 3:05am trigger would
-//    have left every student profile quietly reverted to class-level-only
-//    coverage with no signal anywhere.
-// 2. 28_Module2Setup.js's setup wizard installed that trigger, but in its
-//    own project (cas-ccps:unified-manual), where syncArtifactCompetencies
-//    doesn't exist. Since 2026-10-20 it installs no trigger; it names the
-//    Central Ledger installers, and removeMisplacedTriggers() clears the
-//    triggers it made before.
+// Regression tests for the Script 33 (syncArtifactCompetencies) fix a
+// third-party review's finding led to: runWarmUpEvaluation()
+// (25_WarmUpWriter.js) checks the M2_STAGE1B_LAST_RUN cron-health stamp
+// syncArtifactCompetencies() (33_ArtifactCompetencyBridge.js) writes on every
+// run — nothing ever checked it before, so a silently-broken 3:05am trigger
+// would have left every student profile quietly reverted to class-level-only
+// coverage with no signal anywhere.
 //
 // Loaded together with 22_LessonContextHandler.js/23_StudentProfileManager.js
 // for the same shared-project reasons as warmup-extra-credit-recheck.test.js
 // (25_WarmUpWriter.js and 33_ArtifactCompetencyBridge.js are both bound to
-// cas-ccps:central-ledger — see tools/gas-lint/project-map.json). Script 28
-// is bound to a different project (cas-ccps:unified-manual) and is tested
-// separately below.
+// cas-ccps:central-ledger — see tools/gas-lint/project-map.json).
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('path');
-const fs = require('fs');
 const { loadGasFiles } = require('../harness/gas-sandbox');
 
 const SCRIPTS = path.join(__dirname, '..', '..', 'cas-ccps', 'scripts');
@@ -226,34 +216,4 @@ test('syncArtifactCompetencies uses TEACHER_MATRIX_SS_ID when MatrixRegistry has
   fx.props.deleteProperty('TEACHER_MATRIX_SS_ID');
   exported.syncArtifactCompetencies();
   assert.equal(fx.props.getProperty('M2_STAGE1B_STATUS'), 'NO_MATRIX_ID');
-});
-
-// ── Script 28: no triggers in its own project (cas-ccps:unified-manual) ──
-
-function loadModule2Setup() {
-  return loadGasFiles([
-    path.join(SCRIPTS, '00_SharedConfig.js'), path.join(SCRIPTS, '00r_RunRecord.js'), path.join(SCRIPTS, '28_Module2Setup.js'),
-  ], ['previewMisplacedTriggers', 'removeMisplacedTriggers']);
-}
-
-test('the wizard installs no trigger in its own project and names the Central Ledger installers', () => {
-  const src = fs.readFileSync(path.join(SCRIPTS, '28_Module2Setup.js'), 'utf8');
-  assert.doesNotMatch(src, /newTrigger\(/, 'a trigger made in the Unified Manual project cannot run a Ledger function');
-  ['installAlignmentBackfillTrigger()', 'installWarmUpTriggers()', 'installArtifactSyncTrigger()',
-    'installLedgerCycle()'].forEach((fn) => assert.ok(src.includes(fn), fn + ' must be named'));
-});
-
-test('removeMisplacedTriggers removes only the Ledger triggers this project can\'t run; a preview removes none', () => {
-  const { exported, sandbox } = loadModule2Setup();
-  ['syncArtifactCompetencies', 'registerDeliveredWarmUps', 'installDeployVersionReport']
-    .forEach((fn) => sandbox.ScriptApp.newTrigger(fn).timeBased().everyMinutes(5).create());
-  const handlers = () => sandbox.ScriptApp.getProjectTriggers().map((t) => t.getHandlerFunction());
-
-  const preview = exported.previewMisplacedTriggers();
-  assert.deepEqual(preview.found, ['syncArtifactCompetencies', 'registerDeliveredWarmUps']);
-  assert.equal(handlers().length, 3, 'a preview changes nothing');
-
-  assert.equal(exported.removeMisplacedTriggers().removed, 2);
-  assert.deepEqual(handlers(), ['installDeployVersionReport'], 'a trigger not on the list is kept');
-  assert.equal(exported.removeMisplacedTriggers().removed, 0, 'a second run removes nothing');
 });

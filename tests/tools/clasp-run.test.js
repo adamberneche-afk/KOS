@@ -222,10 +222,6 @@ const fs = require('fs'); const path = require('path');
 const d = path.join('cas-ccps', '.clasp-build', process.argv[2]);
 fs.mkdirSync(d, { recursive: true });
 fs.writeFileSync(path.join(d, '43_DeployVersionMarker_X.js'), "const DEPLOY_VERSION_SHA = 'abc1234';\\n");
-if (process.argv[2] === 'unified-manual') {
-  fs.writeFileSync(path.join(d, 'appsscript.json'), JSON.stringify({ timeZone: 'America/New_York',
-    dependencies: { libraries: [{ userSymbol: 'CentralLedger', libraryId: 'TRACKED-LIB', version: '3', developmentMode: false }] } }));
-}
 console.log('built ' + process.argv[2]);
 `;
 
@@ -1047,7 +1043,6 @@ test('--init starts an install: install.json with the CAS projects, a note per p
   for (const p of run.CAS_INSTALL_PROJECTS.concat(['family-sentinel'])) {
     assert.match(fs.readFileSync(path.join(dir, 'cas-ccps', p, 'README.txt'), 'utf8'), /clasp clone <scriptId>/, p);
   }
-  assert.match(fs.readFileSync(path.join(dir, 'cas-ccps', 'unified-manual', 'README.txt'), 'utf8'), /library-version\.txt/);
   assert.equal(w.state().log.length, 0, 'clasp not called');
   assert.match(r.out, /refuses to push while clasp is signed in as anyone else/);
 });
@@ -1086,34 +1081,6 @@ test('an install runs only its own projects; one outside it is refused', () => {
   const refused = w.run(['--registry', w.registry, '--repo-root', w.repo, '--only', 'leader-hub']);
   assert.equal(refused.status, 1);
   assert.match(refused.out, /Not part of install "Pilot 8110"/);
-});
-
-test('the library pin: this install\'s Ledger and version, else left out until both exist; the tracked pin for the operator', () => {
-  const w = installWorld(PILOT);
-  const built = () => JSON.parse(fs.readFileSync(path.join(w.repo, 'cas-ccps', '.clasp-build', 'unified-manual', 'appsscript.json'), 'utf8'));
-  let r = w.run(['--registry', w.registry, '--repo-root', w.repo, '--only', 'unified-manual']);
-  assert.match(r.out, /CentralLedger library left out: put its version in .*library-version\.txt/);
-  assert.equal(built().dependencies, undefined, 'no library until the Ledger is published');
-
-  fs.writeFileSync(path.join(w.registry, 'cas-ccps', 'unified-manual', 'library-version.txt'), '# the Ledger library\n4\n');
-  r = w.run(['--registry', w.registry, '--repo-root', w.repo, '--only', 'unified-manual']);
-  assert.match(r.out, /CentralLedger library: this install's Central Ledger, version 4/);
-  assert.deepEqual(built().dependencies.libraries, [{ userSymbol: 'CentralLedger', libraryId: 'SCRIPT-PILOT-CL', version: '4', developmentMode: false }]);
-
-  fs.writeFileSync(path.join(w.registry, 'cas-ccps', 'unified-manual', 'library-version.txt'), 'v4\n');
-  assert.match(w.run(['--registry', w.registry, '--repo-root', w.repo, '--only', 'unified-manual']).out, /version number alone, got: v4/);
-
-  // The operator's registry: the tracked library is its own Ledger, no version file, no install.json.
-  const op = path.join(w.work, 'op-registry');
-  fs.mkdirSync(path.join(op, 'cas-ccps', 'central-ledger'), { recursive: true });
-  fs.mkdirSync(path.join(op, 'cas-ccps', 'unified-manual'), { recursive: true });
-  fs.writeFileSync(path.join(op, 'cas-ccps', 'central-ledger', '.clasp.json'), JSON.stringify({ scriptId: 'TRACKED-LIB' }));
-  fs.writeFileSync(path.join(op, 'cas-ccps', 'unified-manual', '.clasp.json'), JSON.stringify({ scriptId: 'SCRIPT-UM' }));
-  r = w.run(['--registry', op, '--repo-root', w.repo, '--only', 'unified-manual']);
-  assert.equal(r.status, 0, r.out);
-  assert.match(r.out, /No install\.json in the registry/);
-  assert.match(r.out, /CentralLedger library: the tracked pin \(version 3\)/);
-  assert.equal(built().dependencies.libraries[0].libraryId, 'TRACKED-LIB');
 });
 
 test('readInstall: no file is null; a bad account or an unknown project is refused', () => {

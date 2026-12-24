@@ -57,14 +57,6 @@
 // LessonContext columns: 00_SharedConfig.js's LCTX (this file's LC24_* copy was
 // folded in 2026-11-21).
 
-// ── ClassSchedule columns, by header name (00g's hdrMap_; B.6) ───────────────
-// The teacher edits this tab, so a column moved or added must not shift what
-// is read. A blank or missing "active" means active.
-function classScheduleCols_(headerRow) {
-  return hdrMap_(headerRow, { teacher: "teacher_email", period: "period", dayType: "day_type", course: "course_name" },
-    "ClassSchedule", { active: "active" });
-}
-
 // Ledger columns: 00_SharedConfig.js's LEDGER (this file's copy was folded in
 // 2026-11-21, structure audit 3.1).
 
@@ -642,7 +634,7 @@ function buildExistingQueueKeys_(wqData) {
 //
 // NOTE: LCTX.WARM_UP_GENERATED (column index 14) is a new column appended
 // to LessonContext beyond the original 14 columns (indices 0–13).
-// createModule2Tabs_() (22) and the Module 2 wizard (28) write its header.
+// createModule2Tabs_() (22) writes its header.
 // ---------------------------------------------------------------------------
 function markLessonQueued_(lcSheet, lcData, lessonId) {
   for (let i = 1; i < lcData.length; i++) {
@@ -935,7 +927,7 @@ function installWarmUpTriggers_() {
   requiredTabs.forEach(tabName => {
     const sheet = ss.getSheetByName(tabName);
     Logger.log("[S23] Tab '" + tabName + "': " +
-               (sheet ? "FOUND ✓" : "MISSING — run createWarmUpTabs_()"));
+               (sheet ? "FOUND ✓" : "MISSING — run 🏁 Finish Setup (⚙️ Admin Controls)"));
   });
 
   // ── Stage 1B trigger (Script 33) ─────────────────────────────────────────

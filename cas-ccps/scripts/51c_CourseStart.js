@@ -213,7 +213,7 @@ function csZipTextFiles_(blob) {
  * 00), and a row is the course's when its ID starts with "<code>-".
  */
 function csReplaceCourseRows_(sheet, code, rows) {
-  if (!sheet) throw new Error("a competency tab is missing: run createModule2Tabs_() first");
+  if (!sheet) throw new Error("a competency tab is missing: run 🏁 Finish Setup in the Central Ledger first");
   const values = sheet.getDataRange().getValues();
   const width = Math.max(values[0].length, rows.length ? rows[0].length : 0);
   const pad = function (r) { r = r.slice(0, width); while (r.length < width) r.push(""); return r; };

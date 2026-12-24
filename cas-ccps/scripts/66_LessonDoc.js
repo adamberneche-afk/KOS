@@ -180,8 +180,7 @@ function _ldocCoursePeriods_(ss, cfg, code) {
   if (!sheet || sheet.getLastRow() < 2) return [];
   const teacher = String(cfg.teacherEmail || "").trim().toLowerCase();
   const values = sheet.getRange(1, 1, sheet.getLastRow(), sheet.getLastColumn()).getValues();
-  const c = hdrMap_(values[0], { teacher: "teacher_email", period: "period", dayType: "day_type", course: "course_name" },
-    TABS.classSchedule, { active: "active" }); // by name (B.6): a column the teacher moves can't shift these
+  const c = classScheduleCols_(values[0]); // 00g: by name, so a column the teacher moves can't shift these
   return values.slice(1).filter(function (r) {
     const a = c.active === -1 ? "" : r[c.active];
     const active = a === "" || a == null ? "TRUE" : String(a).trim().toUpperCase();

@@ -84,8 +84,9 @@ Two things shape the steps:
      date the course from its first day
      ([`features/lesson-schedule.md`](features/lesson-schedule.md)).
 4. **Make sure class names name the course.**
-   - The class names in `ClassSchedule` and Canvas must contain the
-     course's code or its `word` (`schoolCourseOf_`, 00). A code in the name
+   - The class names in Canvas must contain the course's code or its
+     `word` (`schoolCourseOf_`, 00); 🕘 Class schedule (97) writes one that
+     does. A code in the name
      wins over another course's word.
    - If `SCHOOL_COURSES` is set as a Script Property or a `_CONFIG` row,
      that value wins over the table and must list the new course. Check

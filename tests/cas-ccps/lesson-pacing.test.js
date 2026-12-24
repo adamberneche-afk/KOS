@@ -12,7 +12,7 @@ const { loadGasFiles } = require('../harness/gas-sandbox');
 
 const S = (f) => path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', f);
 const FILES = [S('00_SharedConfig.js'), S('00c_CentralLedgerShared.js'), S('00d_TeacherDashboardShared.js'), S('00e_StudentDashboardShared.js'),
-  S('80_WarmUpPoints.js'), S('07_TeacherDashboard.js'), S('84_ClassMap.js'), S('56_LessonPacing.js')];
+  S('80_WarmUpPoints.js'), S('07_TeacherDashboard.js'), S('84_ClassMap.js'), S('97_ClassSchedule.js'), S('55b_LessonAssignmentData.js'), S('55c_Lessons.js'), S('56_LessonPacing.js')];
 const EXPOSE = ['lessonPacing_', 'pacingWhatIf_', 'setCoursePacing', 'setLessonDays', 'setLessonStartDate', 'getLessonSchedule'];
 const TEACHER = 'teacher@example.com';
 const HOLIDAY = '2030-03-13'; // a Wednesday off

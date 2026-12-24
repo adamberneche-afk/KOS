@@ -35,3 +35,13 @@ function hdrRow_(map, width, values) {
   Object.keys(values).forEach(function (k) { if (map[k] >= 0) row[map[k]] = values[k]; });
   return row;
 }
+
+// ── ClassSchedule ───────────────────────────────────────────────────────────
+// One row per class: the teacher picks them on the Teacher Dashboard
+// (97_ClassSchedule.js). A blank or missing "active" means active.
+const CLASS_SCHEDULE_HEADERS = ["teacher_email", "period", "day_type", "course_name", "active"];
+
+function classScheduleCols_(headerRow) {
+  return hdrMap_(headerRow, { teacher: "teacher_email", period: "period", dayType: "day_type", course: "course_name" },
+    "ClassSchedule", { active: "active" });
+}

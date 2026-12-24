@@ -1,6 +1,6 @@
 // =============================================================================
 // FILE: 00r_RunRecord.js
-// INCLUDE IN: cas-ccps:central-ledger, cas-ccps:teacher-dashboard, cas-ccps:unified-manual
+// INCLUDE IN: cas-ccps:central-ledger, cas-ccps:teacher-dashboard
 // PURPOSE: Keeps what each check, report and preview logged in the month's
 //   "KOS run results" Google Doc, so a run's numbers are kept without being
 //   copied out of the editor's log. The Doc is a NotebookLM source and Claude

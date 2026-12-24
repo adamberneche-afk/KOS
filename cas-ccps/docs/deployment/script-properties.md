@@ -40,8 +40,8 @@ Split out of `cas-ccps/DEPLOYMENT_HANDOFF.md` on 2026-11-17; the handoff maps wh
   reach every project within 10 minutes. To use an edit in a project now,
   run `refreshSharedConfig()` there; it clears only that project's cache.
 - Keep the properties in two places: the Unified Manual, whose setup
-  wizard reads them directly, and `M2_ENABLED` wherever it's set, since
-  several files read it directly. The master student template needs none: a
+  wizard reads them directly, and `M2_ENABLED` in the Central Ledger and the
+  Teacher Dashboard, since several files read it directly. The master student template needs none: a
   copy of a Doc doesn't take its Script Properties along, so a student's doc
   uses the dashboard link KOS put in it.
 
@@ -63,10 +63,10 @@ LIVE assignment the Canvas roster import enrolls into (script 52).
 - Script 16 (teacher setup wizard) writes `TEACHER_*`, `ORG_NAME` (its summary page's school name), `*_RESPONSE_SS_ID`,
   `*_FORM_URL`, `MASTER_RUBRIC_RESPONSE_SS_ID`, `MASTER_TEACHER_MATRIX_SS_ID` — all default to `""` (degraded,
   not broken) if somehow missed.
-- `28_Module2Setup.js` writes `M2_ENABLED`, `M2_COURSES`,
-  `M2_SETUP_PHASE_A_COMPLETE`, `M2_REGISTRY_IMPORTED`,
-  `M2_PACING_GUIDE_IMPORTED`, `M2_RUBRICS_IMPORTED`, `M2_SETUP_COMPLETE`,
-  `M2_SETUP_PHASE_B`.
+- `M2_ENABLED` (lesson logging and warm-ups) is one Script Property per
+  project: Finish Setup (`35c`) sets it in the Central Ledger, and the first
+  saved class (`97_ClassSchedule.js`) in the Teacher Dashboard. Neither
+  writes over a value, so `false` keeps it off in that project.
 
 **Set manually before running the wizards:**
 - `MARKING_PERIOD_ENDS` — when each marking period ends (`2627_MP1=2026-10-30,2627_MP2=2027-01-22,...`); the 2026-27 district calendar is the code default. Add next year's four ends before August (a `_CONFIG` row reaches every project).

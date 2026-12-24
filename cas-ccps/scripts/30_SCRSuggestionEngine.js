@@ -984,9 +984,9 @@ function exportScrDecisionLogForAudit() {
 }
 
 // ---------------------------------------------------------------------------
-// createSCRTabs_ — MANUAL, one-time setup. Creates CompetencyEvidence,
-// SCRSuggestions, and SCRDecisionLog with correct headers. Safe to
-// re-run — skips tabs that already exist.
+// createSCRTabs_ — run by setupCompetencySuggestions(), which Finish Setup
+// (35c) runs. Creates CompetencyEvidence, SCRSuggestions and SCRDecisionLog
+// with their headers; a tab that already exists is left alone.
 //
 // CompetencyEvidence's header matches
 // archive/2026-27-Q2/cas-ccps/archived/studio-steps/CommitStudentEvaluationStep.gs's own writer
@@ -998,24 +998,6 @@ function exportScrDecisionLogForAudit() {
 // strictly required for correctness, only for aggregateEvidence_()
 // below and runFlowPreflightCheck() (35_FlowPreflightAndCanary.js) to
 // stop reporting it missing before Flow 2 has ever actually run once.
-//
-// INTEGRATION WITH SCRIPT 16 (same convention as
-// 28_Module2Setup.js's own "INTEGRATION WITH SCRIPT 16" note):
-// createSCRTabs_() and installSCRTrigger_() have no menu entry today —
-// an admin following only the normal setup wizard would never discover
-// Module 5 needs a separate step, which is exactly how "the entire
-// competency-evidence -> SCR-suggestion subsystem is silently dead on
-// a fresh deployment" (this file's own "[S30] Aborting run" log line)
-// happens in practice. To wire this in the same way Module 2's own
-// menu items are documented to be wired (paste into onOpen(), after
-// the Module 2 block):
-//
-//   menu.addSeparator();
-//   if (!ss.getSheetByName(TABS.scrSuggestions)) {
-//     menu.addItem("📐 Set Up Student Competency Records (Module 5)", "createSCRTabs_");
-//   } else {
-//     menu.addItem("📐 Module 5 Status", "installSCRTrigger_");
-//   }
 // ---------------------------------------------------------------------------
 function createSCRTabs_() {
   const cfg = getConfig_();

@@ -5577,7 +5577,7 @@ optional in the setup checklist: the built-in calendar serves.
 
 Not run live: reading a pushed data file (`getRawContent`), and reading the
 Manual's Doc with clasp's sign-in. Tests: `install-files.test.js`,
-`module2-wizard.test.js`, `course-data-push.test.js`, `clasp-run.test.js`, `setup-wizard.test.js`,
+`course-data-push.test.js`, `clasp-run.test.js`, `setup-wizard.test.js`,
 `course-start.test.js`, `course-year-builder.test.js`, `finish-setup.test.js`.
 
 ### 2026-12-24 — Warm-up prompts name the lesson's competencies
@@ -5616,3 +5616,38 @@ kept its old criteria and task text.
   again by the next run. Its row counted as "already current".
 
 Not run live. Test: `assignment-refresh.test.js`.
+
+### 2026-12-24 — The class schedule is picked on the dashboard; the Module 2 wizard and the library are gone
+
+Setup hardening, after the course files (audit finding 35). Setup's step 6
+was run by hand in the Unified Manual's script editor: `runModule2Setup()` and
+`runModule2WarmUps()` (28), which asked for the block schedule and course
+names to be typed. Everything it did is now done elsewhere, and it is retired.
+
+- **More ▾ › 🕘 Class schedule** (`97`, Teacher Dashboard): each class's
+  period, days and course, picked from lists, written to `ClassSchedule`.
+  Only that teacher's active rows change, found by the header's names; it
+  refuses when the tab changed after the panel was opened. It counts the
+  roster's students whose period and course have no class: they would get no
+  new lesson docs (52), and no warm-ups or another course's (24). The class
+  map (84) now takes a student's period from this teacher's row for this
+  year, not the first one in the Ledger.
+- **A gap closed:** "+ Log today's lesson" shows only with `M2_ENABLED` in the
+  Teacher Dashboard's own Script Properties, and no setup step set it there.
+  The first saved class does, unless it has a value; with classes already in
+  the tab, the panel offers a button.
+- **🏁 Finish Setup** (`35c`) makes every lesson and warm-up tab
+  (`createModule2Tabs_()`, `createWarmUpTabs_()`) and an empty
+  `LessonSchedule` (📅 Lessons needs it before a teacher can start their own
+  course; a course in the repo says how many lessons wait for
+  `seedLessonSchedule()`), and adds the alignment log's backfill to the Ledger cycle. It no
+  longer turns warm-ups back on where `M2_ENABLED` was set to `false`. A new
+  WarmUpRegistry has its `extra_credit_checked` column from the start.
+- **The `CentralLedger` library** was there only for the wizard's three
+  calls: gone from the Unified Manual's manifest, `run.js`
+  (`library-version.txt`, an old one is ignored) and the setup guide's step 3.
+- `classScheduleCols_` (the tab's columns by name) is in 00g for the five
+  files that read it. The wizard's temperature and token settings for Flows 3
+  and 4 were already in `CAS_Flow3_Flow4_Specification.html`.
+
+Not run live. Test: `class-schedule.test.js`.

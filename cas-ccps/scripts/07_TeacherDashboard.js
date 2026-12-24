@@ -1539,7 +1539,7 @@ function setLessonStartDate(lessonKey, dateStr, expected, confirmed) {
   try {
     const now = new Date();
     const sheet = SpreadsheetApp.openById(cfg.ledgerSsId).getSheetByName(TABS.lessonSchedule);
-    if (!sheet || sheet.getLastRow() < 2) return { success: false, error: "No LessonSchedule tab on the Central Ledger." };
+    if (!sheet || sheet.getLastRow() < 2) return { success: false, error: "The Central Ledger's LessonSchedule tab has no lessons yet." };
     const rows = sheet.getRange(2, 1, sheet.getLastRow() - 1, TD_LS.NOTES + 1).getValues();
     const i = rows.findIndex(function (r) { return String(r[TD_LS.KEY]).trim() === key; });
     if (i === -1) return { success: false, error: "No lesson " + key + " in LessonSchedule." };
@@ -1590,7 +1590,7 @@ function setLessonHold(lessonKey, hold) {
   }
   try {
     const sheet = SpreadsheetApp.openById(cfg.ledgerSsId).getSheetByName(TABS.lessonSchedule);
-    if (!sheet || sheet.getLastRow() < 2) return { success: false, error: "No LessonSchedule tab on the Central Ledger." };
+    if (!sheet || sheet.getLastRow() < 2) return { success: false, error: "The Central Ledger's LessonSchedule tab has no lessons yet." };
     const keys = sheet.getRange(2, TD_LS.KEY + 1, sheet.getLastRow() - 1, 1).getValues();
     const i = keys.findIndex(function (r) { return String(r[0]).trim() === key; });
     if (i === -1) return { success: false, error: "No lesson " + key + " in LessonSchedule." };
@@ -1633,7 +1633,7 @@ function _tdLessonSchedule_(cfg, now) {
   const today = ymd_(now, tz);
   const ss = SpreadsheetApp.openById(cfg.ledgerSsId);
   const sheet = ss.getSheetByName(TABS.lessonSchedule);
-  if (!sheet) return { success: false, error: "No LessonSchedule tab on the Central Ledger (seedLessonSchedule, 55, makes it)." };
+  if (!sheet) return { success: false, error: "No LessonSchedule tab on the Central Ledger yet. Run 🏁 Finish Setup there." };
   const rows = sheet.getLastRow() > 1
     ? sheet.getRange(2, 1, sheet.getLastRow() - 1, TD_LS.RELEASE + 1).getValues() : [];
   const hasRelease = String(sheet.getRange(1, TD_LS.RELEASE + 1).getValue()).trim().toLowerCase() === "release";
@@ -1682,7 +1682,7 @@ function _tdLessonSchedule_(cfg, now) {
       if (l.start) { seen[l.start] = l.lesson; if (l.start > lastDated) lastDated = l.start; }
     });
     const mode = rollout.modeByCourse[code] || "";
-    return { code: code, lessons: lessons, rolloutMode: mode, current: current ? current.key : "" };
+    return { code: code, lessons: lessons, rolloutMode: mode, current: current ? current.key : "", ready: lessons.length ? 0 : lessonOrder_(code).length }; // ready: written, not on the tab
   });
   return {
     success: true, today: today, leadDays: TD_ROLLOUT_LEAD_DAYS,
@@ -1771,7 +1771,7 @@ function _getCompetenciesForEmail_(cfg, email) {
 
   if (!sheet) {
     Logger.log("[M2] CompetencyRegistry tab not found.");
-    return { error: "CompetencyRegistry tab not found. Run Module 2 setup." };
+    return { error: "CompetencyRegistry tab not found. Run 🏁 Finish Setup in the Central Ledger." };
   }
 
   const data    = sheet.getDataRange().getValues();
@@ -2143,7 +2143,7 @@ function buildDashboardHtml_(cfg) {
   let demoUrl = "";
   try { demoUrl = studentDemoUrl_(cfg || getConfig_()); } catch (e) { demoUrl = ""; }
   return renderPageTemplate_("07_TeacherDashboardPage", {
-    demoMenuItem: writingTestMenuItemHtml_() + (demoUrl
+    demoMenuItem: classScheduleMenuItemHtml_() + writingTestMenuItemHtml_() + (demoUrl
             ? '<a id="demo-student-btn" role="menuitem" tabindex="-1" href="' + demoUrl + '" target="_blank" rel="noopener" title="The Student Dashboard with a made-up student, on your lessons. Nothing is saved."><span aria-hidden="true">👁</span> View as a student</a>'
             : '<button id="demo-student-btn" type="button" role="menuitem" tabindex="-1" onclick="alert(\'The Student Dashboard has no saved address yet. Run kos push again, which adds it, then reload. Not using the installer? Add a STUDENT_DASHBOARD_URL row to the _CONFIG tab.\')"><span aria-hidden="true">👁</span> View as a student</button>'),
     CLIENT_ESC_JS: CLIENT_ESC_JS,
@@ -2157,7 +2157,7 @@ function buildDashboardHtml_(cfg) {
     doneForYouLine: writingAlertPanelHtml_(cfg) + doneForYouLineHtml_() + talkListPanelHtml_() + heldFeedbackPanelHtml_() + resultCorrectionPanelHtml_() + competencyRatingsPanelHtml_() + renderPageTemplate_("07b_WaitStripPanel", {}) + canvasCheckPanelHtml_(), // 96e, 82, 91e, 39j, 94c, 95b, 07b, 74b
     lastWeekReportCard: lastWeekReportCardHtml_(),
     familyContactPanel: feedbackHistoryPanelHtml_() + familyContactPanelHtml_() + homeLanguagePanelHtml_(), // 90b, 83b, 85b
-    classMapPanel: classMapPanelHtml_(),
+    classMapPanel: classMapPanelHtml_() + classSchedulePanelHtml_(), // 84b, 97b
     lessonPacingPanel: lessonPacingPanelHtml_(),
     termsPanel: casTermsPanelHtml_("Terms used on this dashboard", "What each word and number means. The sheets and Studio flows use the system's own names (Flow 2, SCRSuggestions, LessonSchedule).", CAS_TEACHER_TERMS),
   });

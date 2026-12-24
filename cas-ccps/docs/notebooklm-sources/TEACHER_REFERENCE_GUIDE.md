@@ -96,7 +96,7 @@ The header keeps what you use every day. The other tools are under **More ▾**.
 
 | Button | What it does |
 | --- | --- |
-| + Log today's lesson | Opens “Log a lesson”: the day's objective, activity, vocabulary and the competencies taught, for one or more periods. Shown only when warm-ups (Module 2) are on. Not the same as 📅 Lessons' “+ New lesson” |
+| + Log today's lesson | Opens “Log a lesson”: the day's objective, activity, vocabulary and the competencies taught, for one or more periods. It appears once you save your first class in 🕘 Class schedule. Not the same as 📅 Lessons' “+ New lesson” |
 | Student Context | One document per student that gathers their lessons, checks and warm-ups, updated weekly. A lesson or part the student can't open yet isn't listed; if it opens after that week's update, it appears once they turn it in. Course and Student pickers narrow the list; each student shows their competencies done, **By week →** opens their page, and “← Back to dashboard” returns to the roster |
 | 🎟 Turn-in codes | Answers the turn-in check couldn't decide, giving a code yourself, opening an assignment after its marking period, and checking the codes students pasted in Canvas. See Turn-in Codes |
 | More ▾ | Opens the menu of the tools below. Arrow keys move through it, Enter opens one, Escape or a click elsewhere closes it |
@@ -113,6 +113,7 @@ The header keeps what you use every day. The other tools are under **More ▾**.
 | ✏ Warm-up points | Each student's warm-up points for a marking period and course, against the term's goal. Set the goal for the term here (**Save goal**); until you do, it is 100. Students see their points out of this goal. Choose a student to see each warm-up with its question, answer and score, and press **Change score** to give it your own: pick 0 to 10 and why, then **Save score**. It counts right away, the AI never writes over it, and you can put the AI’s score back |
 | 🗺 Class map | Per course, each student against each competency with evidence this school year: Shown, Partly shown or Not shown yet, with the counts. A blank cell means no evidence yet, not a gap |
 | ⚙ Settings | Each feature on or off per course, the marking period dates, and activity and delay days. See Settings |
+| 🕘 Class schedule | The classes you teach: each one’s period, the days it meets and its course, picked from lists. Changes wait for **Save changes**. It also counts any students on your roster whose period and course aren’t on the list, so none miss their lesson docs or warm-ups |
 | 🔔 Send a test alert | Sends a made-up student-writing alert, marked TEST, to this page and your email, to see that alerts reach you. Works while the alert itself is switched off. Press **Read now**, then **Close this test** |
 | 👁 View as a student | Opens the Student Dashboard in a new tab as a made-up student, “Demo Student”, on your own lessons, in every card state. Press its buttons to see what a student sees; nothing is saved and no document opens. Bookmark that tab to come back to it. Only you can open it: anyone else gets their own page |
 | ❓ Terms | What each word and number on the dashboard means. Escape closes it |
@@ -349,11 +350,12 @@ The same list as **❓ Terms** on your dashboard.
 - **Warm-up readiness**: How much the system knows about each student, from checks and warm-up answers. Click a number to see those students.
 - **Personalized learning profile**: The system’s growing guess of what kind of warm-up works for a student; “ready for fully personalized feedback” means it’s confident.
 - **Student Context**: One document per student that gathers their lessons, checks and warm-ups, updated weekly.
-- **More ▾**: The header’s menu of the tools used less often: ✉ Parent Reports, 🎓 Competency ratings, 📅 Lessons, ✏ Warm-up points, 🗺 Class map, ⚙ Settings, 👁 View as a student and ❓ Terms. Student Context, 🎟 Turn-in codes, ↻ Refresh and the year menu stay in the header.
+- **More ▾**: The header’s menu of the tools used less often: ✉ Parent Reports, 🎓 Competency ratings, 📅 Lessons, ✏ Warm-up points, 🗺 Class map, ⚙ Settings, 🕘 Class schedule, 🔔 Send a test alert, 👁 View as a student and ❓ Terms. Student Context, 🎟 Turn-in codes, ↻ Refresh and the year menu stay in the header.
 - **Current lesson**: The lesson whose start date in 📅 Lessons is the latest on or before today, per course.
 - **Rollout**: The nightly job that makes and shares each lesson’s student documents from its start date (2 days ahead). As a trial run (its ⚙ Settings switch off) it only reports what it would do and changes nothing.
 - **Feedback as a comment**: Where a student’s feedback goes: a comment on the document, or written into it. Set per course in ⚙ Settings.
 - **⚙ Settings**: Turns each feature on or off per course (feedback as a comment, warm-ups on the Student Dashboard, the nightly lesson rollout, the reflection on Submit, the warm-up style lock, parent reports ready on Fridays, home language, the Canvas cartridge on Fridays) and sets the marking period end dates. Changes wait for Save changes, closing with unsaved changes asks first, and each saved change is kept in the SettingsLog tab.
+- **Class schedule**: Which periods you teach, the days each meets and its course. Each class’s warm-ups are written overnight for the days it meets. Set it under More ▾ › 🕘 Class schedule.
 - **3-Odd / 3-Even**: The two halves of period 3, which meet on alternate (odd or even) calendar dates.
 - **Marking period**: A term code like 2627_MP1 is marking period 1 of 2026–27.
 - **Turn-in code**: The code a student pastes into the Canvas assignment for completion credit. The Student Dashboard gives it once they answer one question about their feedback and the check says the answer addresses it. In 🎟 Turn-in codes you can give one yourself (with a reason), open an assignment after its marking period, and check the codes in a Canvas submissions download.

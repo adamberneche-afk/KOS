@@ -89,18 +89,13 @@ const IS_WIN = process.platform === 'win32';
 // Manifest: structure only. No scriptIds or deployment IDs here -- those live
 // only in the registry. Push-only projects run first.
 //
-//   push     no web app: HEAD is what runs (triggers, bound menus, library
-//            HEAD for developmentMode consumers)
+//   push     no web app: HEAD is what runs (triggers, bound menus)
 //   promote  web app: /exec serves a pinned version, so it must be moved
 //
 // A project with onHold: true runs only when named in --only (none are,
 // today; central-ledger's hold was lifted once its intake fix went live).
 // ---------------------------------------------------------------------------
 const MANIFEST = [
-  // central-ledger is also a library: unified-manual pins it at version 3
-  // (developmentMode false), so pushing HEAD here does not change what
-  // unified-manual runs until a new library version is cut and that pin
-  // bumped in cas-ccps\clasp\manifests\unified-manual.appsscript.json.
   { name: 'central-ledger', type: 'cas-ccps', mode: 'push' },
   { name: 'unified-manual', type: 'cas-ccps', mode: 'push' },
   // makeCopy templates: new copies get this code, existing copies don't.
@@ -138,16 +133,8 @@ class Fatal extends Error {}
 // is signed in as that account before pushing anything, so a machine holding
 // two installs can't push into the wrong one. A registry without the file
 // (the operator's, made before 2026-11-30) runs as before, with a note.
-//
-// The CentralLedger library pin comes from the install too: unified-manual's
-// build gets this install's central-ledger script ID and the version in
-// <registry>\cas-ccps\unified-manual\library-version.txt (setup guide
-// step 3), so no install edits the tracked manifest. Until both exist, the
-// build leaves the library out (the setup wizard's first push, step 2).
 // ---------------------------------------------------------------------------
 const INSTALL_FILE = 'install.json';
-const LIBRARY_VERSION_FILE = 'library-version.txt';
-const LIBRARY_SYMBOL = 'CentralLedger';
 // A pilot teacher's install: CAS only (kos-personal and leader-hub are the
 // operator's own systems). family-sentinel is optional, so --init adds it
 // to the folders but not to the list; add it to install.json to use it.
@@ -159,8 +146,7 @@ const RETIRED_PROJECTS = { 'teacher-matrix-sheet': '2026-12-21: its only code, t
 // What goes in each new install's registry folder (setup guide steps 2, 3 and 5).
 // run.js --bind fills most of them (setup guide steps 2 and 3).
 const INIT_NOTES = {
-  'unified-manual': 'Step 2: run.js --bind makes the Unified Manual Doc and its project. After step 3, put the\n' +
-    "Central Ledger library's version number alone in library-version.txt.",
+  'unified-manual': 'Step 2: run.js --bind makes the Unified Manual Doc and its project.',
   'central-ledger': 'Step 3: run.js --bind, run again after the wizard, finds the Ledger it made.',
   'rubric-response-sheet': 'Step 3: run.js --bind, run again after the wizard, finds the MASTER Rubric Response sheet it made.',
   'master-student-template': "Step 2: run.js --bind makes a new Doc for it; the Ledger's build carries its ID.",
@@ -206,53 +192,6 @@ function checkInstallAccount(install) {
     throw new Fatal(`clasp is signed in as ${who}, but install "${install.name}" belongs to ${install.account}. ` +
       `Nothing was pushed. Run clasp logout, then clasp login as ${install.account}.`);
   }
-}
-
-/**
- * unified-manual's built manifest gets this install's library: the
- * central-ledger script ID from the registry and the version in
- * library-version.txt. With the tracked pin's own ID and no version file
- * (the operator's install) the tracked pin stays. Otherwise, without both,
- * the library is left out of the build, and the wizard's Ledger calls say
- * to run them from the Ledger (setup guide step 2). Returns what it did.
- */
-function applyLibraryPin(registry, regDir, workingDir) {
-  const manifestFile = path.join(workingDir, 'appsscript.json');
-  if (!fs.existsSync(manifestFile)) return 'no manifest in the build';
-  const manifest = readJson(manifestFile);
-  const libs = (manifest.dependencies && manifest.dependencies.libraries) || [];
-  const tracked = libs.find((l) => l.userSymbol === LIBRARY_SYMBOL);
-  let ledgerId = '';
-  const ledgerCfg = path.join(registry, 'cas-ccps', 'central-ledger', '.clasp.json');
-  if (fs.existsSync(ledgerCfg)) {
-    const id = String(readJson(ledgerCfg).scriptId || '');
-    if (id && id !== 'REPLACE_WITH_REAL_SCRIPT_ID') ledgerId = id;
-  }
-  const versionFile = path.join(regDir, LIBRARY_VERSION_FILE);
-  let version = '';
-  if (fs.existsSync(versionFile)) {
-    version = splitLines(readText(versionFile)).map((l) => l.trim()).filter((l) => l && !l.startsWith('#'))[0] || '';
-    if (!/^[1-9]\d*$/.test(version)) throw new Fatal(`${versionFile} should hold the library's version number alone, got: ${version}`);
-  }
-  let said;
-  if (ledgerId && version) {
-    const pin = { userSymbol: LIBRARY_SYMBOL, libraryId: ledgerId, version, developmentMode: false };
-    manifest.dependencies = manifest.dependencies || {};
-    manifest.dependencies.libraries = libs.filter((l) => l.userSymbol !== LIBRARY_SYMBOL).concat([pin]);
-    said = `${LIBRARY_SYMBOL} library: this install's Central Ledger, version ${version}`;
-  } else if (tracked && ledgerId && tracked.libraryId === ledgerId) {
-    return `${LIBRARY_SYMBOL} library: the tracked pin (version ${tracked.version})`;
-  } else {
-    if (!tracked) return `no ${LIBRARY_SYMBOL} library in the manifest`;
-    manifest.dependencies.libraries = libs.filter((l) => l.userSymbol !== LIBRARY_SYMBOL);
-    if (!manifest.dependencies.libraries.length) delete manifest.dependencies.libraries;
-    if (!Object.keys(manifest.dependencies).length) delete manifest.dependencies;
-    said = `${LIBRARY_SYMBOL} library left out: ` + (ledgerId
-      ? `put its version in ${versionFile} once the Ledger is published as a library (setup guide step 3)`
-      : 'central-ledger is not in the registry yet (setup guide steps 2 and 3)');
-  }
-  writeUtf8NoBom(manifestFile, JSON.stringify(manifest, null, 2) + '\n');
-  return said;
 }
 
 /** --init: a new install's registry folder. Writes nothing into an existing, non-empty folder. */
@@ -1707,7 +1646,7 @@ const DASHBOARD_VALUES = ['CENTRAL_LEDGER_SS_ID', 'ADMIN_SS_ID', 'TEACHER_EMAIL'
 const INSTALL_VALUES_FOR = {
   'teacher-dashboard': DASHBOARD_VALUES,
   'student-dashboard': DASHBOARD_VALUES,
-  // Its own ID too: run as the Manual's library, it has no attached sheet to know itself by.
+  // Its own ID too: a Ledger whose _CONFIG tab is missing or lost its SYSTEM_ROLE row still knows itself.
   'central-ledger': ['CENTRAL_LEDGER_SS_ID', 'MASTER_STUDENT_TEMPLATE_ID', 'STUDENT_DASHBOARD_URL', 'TEACHER_DASHBOARD_URL'],
   'unified-manual': ['TEACHER_DASHBOARD_URL'],
 };
@@ -1802,7 +1741,6 @@ function invokeProject(ctx, p) {
       return 'FAILED: sync.js';
     }
     workingDir = path.join(repoRoot, 'cas-ccps', '.clasp-build', p.name);
-    if (p.name === 'unified-manual') out('  ' + applyLibraryPin(registry, regDir, workingDir));
     if (ctx.install && INSTALL_VALUES_FOR[p.name]) out('  ' + writeInstallValues(ctx.install, registry, workingDir, p.name));
   }
 
@@ -1983,7 +1921,7 @@ module.exports = {
   MANIFEST, Fatal, parseArgs, parseDeploymentLines, getKeepList, getMarker,
   quoteForCmd, crc32, extractZip, isoLocal, run, parseLinks, fillInstructions,
   zipCommit, readBuildCommit, buildHash, stampBuild, BUILD_COMMIT_FILE, LAST_BUILD_FILE, verifyDeployments,
-  readInstall, applyLibraryPin, INSTALL_FILE, LIBRARY_VERSION_FILE, CAS_INSTALL_PROJECTS,
+  readInstall, INSTALL_FILE, CAS_INSTALL_PROJECTS,
 };
 
 if (require.main === module) {

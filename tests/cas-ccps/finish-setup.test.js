@@ -37,12 +37,21 @@ function load(opts = {}) {
 const ui = (name) => ({ ButtonSet: { OK_CANCEL: 1 }, Button: { OK: 'OK' },
   prompt: (title, asks) => ({ getSelectedButton: () => (name ? 'OK' : 'CANCEL'),
     getResponseText: () => (/^Who helps you/.test(asks) ? '' : name || '') }) });
+const COURSE_DATA = 'Course data (competencies, rubrics, pacing guide)';
 const handlers = (env) => env.sandbox.ScriptApp.getProjectTriggers().map((t) => t.getHandlerFunction()).sort();
 
 test('it runs only in the Ledger, once the wizard has made _CONFIG', () => {
   assert.match(load({ noLedger: true }).exported.finishSetupPrecheck_(), /isn't the Central Ledger/);
   assert.match(load({ noConfig: true }).exported.finishSetupPrecheck_(), /Run the setup wizard in the Unified Manual/);
   assert.equal(load().exported.finishSetupPrecheck_(), '');
+});
+
+test('an install\'s Ledger whose _CONFIG tab was never made knows itself by the ID run.js built in, and says what to do', () => {
+  const env = load({ noConfig: true });
+  ['CENTRAL_LEDGER_SS_ID', 'ADMIN_SS_ID'].forEach((k) => env.props.deleteProperty(k)); // an install's Ledger has neither
+  assert.match(env.exported.finishSetupPrecheck_(), /isn't the Central Ledger/, 'without the built-in ID it can\'t tell');
+  env.sandbox.INSTALL_VALUES = { CENTRAL_LEDGER_SS_ID: env.ss.getId() };
+  assert.match(env.exported.finishSetupPrecheck_(), /no _CONFIG tab yet\. Run the setup wizard/);
 });
 
 test('one run: the teacher, the overnight email, warm-ups on, every expected trigger, the flows\' tabs', () => {
@@ -58,13 +67,23 @@ test('one run: the teacher, the overnight email, warm-ups on, every expected tri
   assert.equal(config.ADMIN_NOTIFY_EMAIL, 'teacher@example.com');
   assert.equal(config.TURN_IN_CODE_COURSES, 'all', 'turn-in codes on for every course');
   assert.equal(by['Turn-in codes for every course (TURN_IN_CODE_COURSES)'].note, 'on for every course');
-  assert.match(res.results[2].what, /^Course data/);
-  assert.equal(res.results[2].status, 'OK', res.results[2].note);
-  assert.match(res.results[2].note, /^20 pacing unit\(s\), \d+ no-school day\(s\)$/);
+  assert.equal(by[COURSE_DATA].status, 'OK', by[COURSE_DATA].note);
+  assert.match(by[COURSE_DATA].note, /^20 pacing unit\(s\), \d+ no-school day\(s\)$/);
   assert.equal(env.ss.getSheetByName('CompetencyRubrics').rows.length - 1, 322);
   // Every trigger showSetupStatus() expects, and the Ledger cycle in place of the frequent jobs' own.
   const expected = env.exported.SETUP_STATUS_TRIGGERS.map((t) => t.fn).concat(['runLedgerCycle']).sort();
   assert.deepEqual(handlers(env), expected);
+  // Every lesson and warm-up tab, so nothing is left for the script editor (audit finding 35).
+  ['LessonContext', 'CompetencyRegistry', 'AlignmentLog', 'ReportRegistry', 'StudentProfiles', 'WarmUpQueue', 'WarmUpRegistry',
+    'ClassSchedule', 'PacingGuide', 'CompetencyRubrics', 'LessonSchedule'].forEach((t) => assert.ok(env.ss.getSheetByName(t), t));
+  const head = (t) => env.ss.getSheetByName(t).rows[0];
+  assert.deepEqual([...head('ClassSchedule')], ['teacher_email', 'period', 'day_type', 'course_name', 'active']);
+  assert.deepEqual([...head('LessonSchedule')].slice(0, 4), ['course', 'lesson_key', 'lesson', 'start_date'], 'the dashboard\'s 📅 Lessons, where a course is started, needs the tab');
+  assert.equal(env.ss.getSheetByName('LessonSchedule').rows.length, 1, 'its lessons are step 9\'s');
+  assert.equal(head('WarmUpRegistry')[13], 'extra_credit_checked', 'the column 25 reads');
+  assert.ok(JSON.parse(env.props.getProperty('LEDGER_CYCLE_JOBS')).includes('runAlignmentLogBackfill_'), 'the lesson log\'s backfill runs in the cycle');
+  assert.ok(res.missing.some((m) => /Tab ClassSchedule/.test(m) && /More ▾ › Class schedule/.test(m)), 'the classes are left to the teacher, and it says where');
+  assert.ok(!res.missing.some((m) => /Tab (LessonContext|AlignmentLog|StudentProfiles|WarmUpQueue)/.test(m)));
   ['FlowPrompts', 'FlowBuildSpec', 'Preflight'].forEach((t) => assert.ok(env.ss.getSheetByName(t), t));
   assert.ok(res.missing.every((m) => /^\[[2-7]\]/.test(m)), 'only steps up to 7: the flows and the test student come after');
   const summary = env.exported.finishSetupSummary_(res);
@@ -84,8 +103,9 @@ test('a push without the course files: the step is skipped, naming what is missi
   const env = load();
   ['CompetencyRegistry', 'CompetencyRubrics', 'PacingGuide_CAS_Context'].forEach((n) => { env.sandbox.HtmlService._files[n] = null; });
   const res = JSON.parse(JSON.stringify(env.exported.finishSetupRun_({ ui: ui('Ms. Teacher') })));
-  assert.equal(res.results[2].status, 'SKIPPED');
-  assert.match(res.results[2].note, /^CompetencyRegistry: tab missing or empty; .*PacingGuide: 0 unit\(s\), expected 20\. Push the Central Ledger again \(kos push\), then run this again$/);
+  const course = res.results.find((r) => r.what === COURSE_DATA);
+  assert.equal(course.status, 'SKIPPED');
+  assert.match(course.note, /^CompetencyRegistry: tab missing or empty; .*PacingGuide: 0 unit\(s\), expected 20\. Push the Central Ledger again \(kos push\), then run this again$/);
   assert.deepEqual(res.results.filter((r) => r.status === 'FAILED'), []);
 });
 
@@ -96,6 +116,20 @@ test('turn-in codes: a value already set, "off" included, is the teacher\'s and 
   assert.equal(res.results.find((r) => /^Turn-in codes/.test(r.what)).note, 'already set (off)');
   const rows = env.ss.getSheetByName('_CONFIG').getDataRange().getValues().filter((r) => r[0] === 'TURN_IN_CODE_COURSES');
   assert.deepEqual(rows, [['TURN_IN_CODE_COURSES', 'off']]);
+});
+
+test('warm-ups turned off by hand stay off when Finish Setup runs again, and both places say so', () => {
+  const env = load();
+  env.props.setProperty('M2_ENABLED', 'false');
+  const res = JSON.parse(JSON.stringify(env.exported.finishSetupRun_({ ui: ui('Ms. Teacher') })));
+  const step = res.results.find((r) => /^Warm-ups on/.test(r.what));
+  assert.equal(step.status, 'SKIPPED');
+  assert.match(step.note, /^M2_ENABLED is set to false here, so warm-ups and the nightly lesson plans stay off\. Set it to true/);
+  assert.equal(env.props.getProperty('M2_ENABLED'), 'false');
+  assert.ok(res.missing.some((m) => /M2_ENABLED = true here: it is set to false, so warm-ups are off/.test(m)));
+  env.props.setProperty('M2_ENABLED', 'TRUE'); // what reads it wants "true" exactly
+  env.exported.finishSetupRun_({ ui: ui('Ms. Teacher') });
+  assert.equal(env.props.getProperty('M2_ENABLED'), 'true');
 });
 
 test('no name given: that step is skipped and says so; a failing step is reported and the rest run', () => {

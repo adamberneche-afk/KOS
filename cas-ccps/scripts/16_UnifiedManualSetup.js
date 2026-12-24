@@ -1014,7 +1014,7 @@ function openTeacherDashboard() {
 }
 
 // The Teacher Dashboard's address: run.js builds it in once the dashboard's
-// first push makes it; a Script Property here wins. Also 28's.
+// first push makes it; a Script Property here wins.
 const NO_DASHBOARD_URL_TEXT = "There is no saved address yet. The setup guide's step 3 makes it: run kos push, then reload this document.";
 function teacherDashboardUrl_() {
   try { return getConfig_().teacherDashboardUrl; } catch (e) { return ""; }

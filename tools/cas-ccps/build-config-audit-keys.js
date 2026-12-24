@@ -21,7 +21,7 @@ const OUT = path.join(ROOT, 'cas-ccps', 'scripts', '88b_ConfigAuditKeysData.js')
 // The projects that publish their own settings' fingerprints to the Ledger.
 const PUBLISHERS = ['teacher-dashboard', 'student-dashboard', 'unified-manual'];
 // Files that write a person's setting on their behalf, once, at setup.
-const SETUP_WRITERS = ['35c_FinishSetup.js'];
+const SETUP_WRITERS = ['35c_FinishSetup.js', '97_ClassSchedule.js'];
 
 // Every key the Ledger's code reads or writes, for 88d's property review.
 function ledgerKeysInCode() {

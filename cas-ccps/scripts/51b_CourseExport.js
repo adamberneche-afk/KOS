@@ -194,7 +194,7 @@ function courseRubricsFromExport_(files, course) {
   return rubrics;
 }
 
-/** A course's CompetencyRegistry row for one rubric: the registry's column order (28). title: the course's subject there. */
+/** A course's CompetencyRegistry row for one rubric: the registry's column order (22). title: the course's subject there. */
 function courseRegistryRow_(r, title) {
   return [r.competency_id, r.demonstration_standard, title, '9-12', r.duty_area, '', 'TRUE'];
 }

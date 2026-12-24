@@ -225,8 +225,9 @@ concept sets below, from outside the repo and not filed, are its inputs.
 - **KOS Lite (`LT_*`, reviewed 2026-10-17).** Signed pull-only releases,
   `kos verify` and `kos apply`, and reuse of `run.js`. Before any of it
   is built:
-  - Settle per-adopter config. The Unified Manual manifest hardcodes the
-    operator's Central Ledger library ID (packaging step 3). ~~The code
+  - Settle per-adopter config. ~~The Unified Manual manifest hardcodes the
+    operator's Central Ledger library ID~~ (no project uses a library since
+    2026-12-24). ~~The code
     hardcodes the domain patterns and the course numbers~~ (configuration
     since #363). Deploy versions report to the operator's repo.
   - Decide which files a release may contain. A zip of the repo would

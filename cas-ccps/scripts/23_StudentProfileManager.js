@@ -150,7 +150,7 @@ function updateAllStudentProfiles() {
   const stagingSheet = ss.getSheetByName(cfg.tabs.stagingPipeline);
 
   if (!ledgerSheet) { Logger.log("[S23] Ledger tab not found — aborting.");          return; }
-  if (!spSheet)     { Logger.log("[S23] StudentProfiles tab not found — run createWarmUpTabs_()."); return; }
+  if (!spSheet)     { Logger.log("[S23] StudentProfiles tab not found — run 🏁 Finish Setup (⚙️ Admin Controls)."); return; }
 
   const ledgerData  = ledgerSheet.getDataRange().getValues();
   const alData      = alSheet      ? alSheet.getDataRange().getValues()     : [[]];
@@ -1133,12 +1133,8 @@ function buildDefaultSnapshot_(studentEmail, lessonCompIds, scrStanding) {
 
 // ---------------------------------------------------------------------------
 // createWarmUpTabs_
-// Run once manually if Script 28 setup wizard doesn't yet exist.
-// Creates all four warm-up tabs with correct headers and frozen rows.
-// Safe to re-run — skips tabs that already exist.
-//
-// NOTE: does NOT add LessonContext's warm_up_generated column:
-// createModule2Tabs_() (22) and the Module 2 wizard (28) write that.
+// Run by Finish Setup (35c). Creates the warm-up tabs with their headers and
+// frozen rows; a tab that already exists is left alone.
 // ---------------------------------------------------------------------------
 function createWarmUpTabs_() {
   const cfg = getConfig_();
@@ -1152,22 +1148,17 @@ function createWarmUpTabs_() {
   ]);
 
   // lesson_date (col 6) forced to text format — see the textColumns comment
-  // on 00's ensureTab_. This is a documented fallback tab-creation
-  // path (run manually when Script 28's setup wizard hasn't run yet) that
-  // otherwise reintroduces the exact Sheets-auto-coercion bug already fixed
-  // for 22_LessonContextHandler.js's and 28_Module2Setup.js's tab creators.
+  // on 00's ensureTab_ and createModule2Tabs_() (22).
   ensureTab_(ss, cfg.tabs.warmUpQueue, WQ_HEADERS.slice(0, WQ_BASE_WIDTH), { textColumns: [6] });
 
   // lesson_date (col 4) — same reasoning as above.
   ensureTab_(ss, cfg.tabs.warmUpRegistry, [
     "warmup_id", "queue_id", "lesson_id", "lesson_date", "student_email",
     "student_name", "teacher_email", "doc_id", "doc_url", "generated_at",
-    "total_score", "extra_credit", "term"
+    "total_score", "extra_credit", "term", "extra_credit_checked"
   ], { textColumns: [4] });
 
-  ensureTab_(ss, cfg.tabs.classSchedule, [
-    "teacher_email", "period", "day_type", "course_name", "active"
-  ]);
+  ensureTab_(ss, cfg.tabs.classSchedule, CLASS_SCHEDULE_HEADERS.slice()); // 00g; filled on the Teacher Dashboard (97)
 
   // ── Pacing guide + competency rubric tabs ─────────────────────────────────
   // Created here so they exist before the import scripts run.

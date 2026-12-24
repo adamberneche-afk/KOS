@@ -105,7 +105,7 @@ function onLessonContextSubmit_(payload) {
   const m2Enabled = PropertiesService.getScriptProperties()
     .getProperty("M2_ENABLED");
   if (m2Enabled !== "true") {
-    return { success: false, error: "Module 2 is not enabled on this installation." };
+    return { success: false, error: "Lesson logging isn't on yet. Add your classes first: More ▾ › Class schedule." };
   }
 
   // ── Tab availability check ────────────────────────────────────────────────
@@ -115,7 +115,7 @@ function onLessonContextSubmit_(payload) {
     Logger.log("[S22] LessonContext tab not found.");
     return {
       success: false,
-      error:   "LessonContext tab not found. Run the Module 2 setup wizard first."
+      error:   "The Central Ledger isn't set up for lessons yet. Run 🏁 Finish Setup there (⚙️ Admin Controls), then try again."
     };
   }
 
@@ -521,9 +521,9 @@ function runAlignmentLogBackfill_() {
 
 // ---------------------------------------------------------------------------
 // createModule2Tabs_
-// Run once manually if Script 28 (setup wizard extension) doesn't yet exist.
-// Creates LessonContext, CompetencyRegistry, and AlignmentLog tabs with
-// correct headers. Safe to re-run — skips tabs that already exist.
+// Run by Finish Setup (35c), and by importCourseData() (51) when the registry
+// tab is missing. Creates the LessonContext, CompetencyRegistry, AlignmentLog
+// and ReportRegistry tabs with their headers; a tab that exists is left alone.
 // ---------------------------------------------------------------------------
 function createModule2Tabs_() {
   const cfg = getConfig_();

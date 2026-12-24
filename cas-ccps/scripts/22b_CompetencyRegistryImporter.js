@@ -34,7 +34,7 @@ function importCompetencyRegistry() {
   // ── Find the CompetencyRegistry tab ──────────────────────────────────────
   const regSheet = ss.getSheetByName(cfg.tabs.competencyRegistry);
   if (!regSheet) {
-    Logger.log("[IMPORT] CompetencyRegistry tab not found. Run createModule2Tabs_() first.");
+    Logger.log("[IMPORT] CompetencyRegistry tab not found. Run 🏁 Finish Setup (⚙️ Admin Controls): it makes the tab.");
     return;
   }
 
