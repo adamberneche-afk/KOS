@@ -1645,53 +1645,43 @@ function readLatestScrRatings_(ss, cfg, decidedBy) {
   const sheet = ss.getSheetByName(cfg.tabs.scrDecisionLog);
   const byStudent = new Map();
   if (!sheet || sheet.getLastRow() < 2) return byStudent;
-
-  // One past SCRDL's highest index — the decision log's own width, NOT
-  // ParentReportLog's. Bounded rather than getDataRange() for the reason
-  // LEDGER_COL_COUNT documents: one stray far-right value can widen a
-  // sheet's used range permanently.
-  const SCRDL_COL_COUNT = SCRDL.ARCHIVE_STATUS + 1;
-  const data = sheet.getRange(1, 1, sheet.getLastRow(), SCRDL_COL_COUNT).getValues();
-
-  // Keyed by email + U+0000 + competencyId — a separator neither an email
-  // address nor a competency ID can contain, so two different (email,
-  // competency) pairs cannot collide into one key.
-  const latest = new Map();
-
-  for (let i = 1; i < data.length; i++) {
-    const row = data[i];
-    const email = String(row[SCRDL.STUDENT_EMAIL] || "").trim().toLowerCase();
-    const compId = String(row[SCRDL.COMPETENCY_ID] || "").trim();
-    if (!email || !compId) continue;
-
-    if (String(row[SCRDL.ARCHIVE_STATUS] || "").trim() !== "") continue;
-    if (onlyBy && String(row[SCRDL.DECIDED_BY] || "").trim().toLowerCase() !== onlyBy) continue;
-
-    const rating = row[SCRDL.FINAL_RATING];
-    if (rating === "" || rating === null || rating === undefined) continue;
-
-    const decidedAt = Object.prototype.toString.call(row[SCRDL.DECIDED_AT]) === "[object Date]" ? row[SCRDL.DECIDED_AT] : null;
-    const key = email + "\u0000" + compId;
-    const prior = latest.get(key);
-    // No decidedAt sorts oldest, so a row with a real timestamp always wins
-    // over one missing it rather than depending on sheet order.
-    if (!prior || (decidedAt && (!prior.decidedAt || decidedAt > prior.decidedAt))) {
-      latest.set(key, { email: email, competencyId: compId, rating: rating, decidedAt: decidedAt });
-    }
-  }
-
-  for (const entry of latest.values()) {
-    if (!byStudent.has(entry.email)) byStudent.set(entry.email, []);
-    byStudent.get(entry.email).push({
-      competencyId: entry.competencyId,
-      rating: entry.rating,
-      decidedAt: entry.decidedAt,
-    });
-  }
+  // The log's own width, not getDataRange(): LEDGER_COL_COUNT says why.
+  const rows = sheet.getRange(2, 1, sheet.getLastRow() - 1, SCRDL.ARCHIVE_STATUS + 1).getValues().filter(function (row) {
+    return String(row[SCRDL.ARCHIVE_STATUS] || "").trim() === "" &&
+      (!onlyBy || String(row[SCRDL.DECIDED_BY] || "").trim().toLowerCase() === onlyBy);
+  });
+  latestScrDecisions_(rows).forEach(function (e) {
+    if (!byStudent.has(e.email)) byStudent.set(e.email, []);
+    byStudent.get(e.email).push({ competencyId: e.competencyId, rating: e.rating, decidedAt: e.decidedAt });
+  });
   for (const list of byStudent.values()) {
     list.sort((a, b) => String(a.competencyId).localeCompare(String(b.competencyId)));
   }
   return byStudent;
+}
+
+// The decision that counts for each student and competency, from
+// SCRDecisionLog rows: [{ email (lower case), competencyId, rating,
+// decidedAt }]. Each teacher's newest row, then the newest of those. A
+// WITHDRAWN row (95) takes back only that teacher's own rating, so another
+// teacher's still counts. A row with no date sorts oldest.
+function latestScrDecisions_(rows) {
+  const newer = (a, b) => !b || (a.decidedAt && (!b.decidedAt || a.decidedAt >= b.decidedAt));
+  const byTeacher = new Map(), latest = new Map();
+  rows.forEach(function (row) {
+    const email = String(row[SCRDL.STUDENT_EMAIL] || "").trim().toLowerCase(), comp = String(row[SCRDL.COMPETENCY_ID] || "").trim();
+    const rating = row[SCRDL.FINAL_RATING], withdrawn = String(row[SCRDL.DECISION_TYPE]).trim() === "WITHDRAWN";
+    if (!email || !comp || (!withdrawn && (rating === "" || rating === null || rating === undefined))) return;
+    const at = row[SCRDL.DECIDED_AT], key = email + "\u0000" + comp + "\u0000" + String(row[SCRDL.DECIDED_BY] || "").trim().toLowerCase();
+    const e = { email: email, competencyId: comp, rating: withdrawn ? null : rating,
+      decidedAt: Object.prototype.toString.call(at) === "[object Date]" ? at : null };
+    if (newer(e, byTeacher.get(key))) byTeacher.set(key, e);
+  });
+  byTeacher.forEach(function (e) {
+    const key = e.email + "\u0000" + e.competencyId;
+    if (e.rating !== null && newer(e, latest.get(key))) latest.set(key, e);
+  });
+  return Array.from(latest.values());
 }
 
 // Active competencies per course from the CompetencyRegistry tab, by the
@@ -2357,8 +2347,8 @@ const SCRDL = {
   COMPETENCY_ID: 2,
   SUGGESTED_RATING: 3,       // what the system proposed (blank if teacher
                              // entered cold, with no suggestion shown)
-  FINAL_RATING: 4,           // what the teacher actually decided — 1-5
-  DECISION_TYPE: 5,          // CONFIRMED | OVERRIDDEN
+  FINAL_RATING: 4,           // what the teacher actually decided — 1-5; blank when WITHDRAWN
+  DECISION_TYPE: 5,          // CONFIRMED | OVERRIDDEN | RETRY_IMPROVED | CHANGED | WITHDRAWN (95)
   DECIDED_AT: 6,
   DECIDED_BY: 7,             // teacher email
   EVIDENCE_SNAPSHOT: 8,      // met/notMet/partial counts at decision time,

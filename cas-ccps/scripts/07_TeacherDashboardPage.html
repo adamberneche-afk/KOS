@@ -518,23 +518,6 @@ footer{text-align:center;padding:16px;font-size:12px;color:var(--text-secondary)
   </div>
 </div>
 
-<!-- SCR Review modal — Open Items #4 (30_SCRSuggestionEngine.js). List-based
-     like the Weekly Parent Reports modal above — an SCR queue entry is
-     keyed on student+competency, not a single roster row, so this reuses
-     that per-row-status pattern rather than the single-item Pending
-     Review modal's pattern. -->
-<div class="modal-backdrop" id="scr-review-modal-backdrop" onclick="if(event.target===this)closeScrReviewModal()">
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="scr-review-modal-title" style="max-width:720px">
-    <div class="modal-header">
-      <h2 id="scr-review-modal-title">Competency ratings (SCR)</h2>
-      <button class="modal-close" onclick="closeScrReviewModal()" aria-label="Close">×</button>
-    </div>
-    <div class="modal-body" id="scr-review-modal-body">
-      <p style="font-size:13px;color:var(--text-secondary)">Loading…</p>
-    </div>
-  </div>
-</div>
-
 <!-- Turn-in codes panel (73_TurnInTeacherPanel.js, 74_TurnInCanvasCheck.js). -->
 <div class="modal-backdrop" id="turnin-modal-backdrop" onclick="if(event.target===this)closeTurnInPanel()">
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="turnin-modal-title" style="max-width:820px">
@@ -788,7 +771,8 @@ function studentPanelInner(students) {
   }
   const data = d.data;
   if ((data.competencies || []).length) {
-    h += '<div style="font-size:13px;margin-top:6px" title="Rated 1 to 3 (limited supervision or better) in Competency ratings">🎓 ' + competencyLine(data.competencies) + '</div>';
+    h += '<div style="font-size:13px;margin-top:6px" title="Rated 1 to 3 (limited supervision or better) in Competency ratings">🎓 ' + competencyLine(data.competencies) +
+      ' <button type="button" class="rc-open" style="margin-left:8px" onclick="openRatingsGiven(\'' + jsAttr(_studentFilter) + '\')">Ratings you gave</button></div>';
   }
   h += retryPanelHtml(data) + feedbackHistoryHtml(data) + contactLogHtml(data) + homeLanguageHtml(data);
   h += outsidePanelHtml(data);
@@ -2513,168 +2497,6 @@ let _prCourse = "";
 let _prStudent = "";
 function setPrCourse(v) { _prCourse = v || ""; _prStudent = ""; if (_prData) renderParentReportModal(_prData); }
 function setPrStudent(v) { _prStudent = v || ""; if (_prData) renderParentReportModal(_prData); }
-
-// ── SCR Review modal (Open Items #4) ────────────────────────────────────────
-// List-based like the Weekly Parent Reports modal just above — an SCR queue
-// entry is keyed on student+competency, not a single roster row, so this
-// reuses that per-row-status pattern.
-let _scrQueue = [];
-let _scrShowAll = false; // false: only rows with a suggestion (2026-10-22)
-let _scrRetries = []; // re-ratings ready to confirm (the SCR retry, D15)
-
-function toggleScrShowAll() {
-  _scrShowAll = !_scrShowAll;
-  renderScrReviewModal({ success: true, suggestions: _scrQueue });
-}
-
-function openScrReviewModal() {
-  _openPanel("scr-review-modal-backdrop", closeScrReviewModal);
-  _scrShowAll = false;
-  _scrRetries = [];
-  document.getElementById("scr-review-modal-body").innerHTML =
-    '<p style="font-size:13px;color:var(--text-secondary)">Loading…</p>';
-  google.script.run
-    .withSuccessHandler(renderScrReviewModal)
-    .withFailureHandler(function(e) {
-      document.getElementById("scr-review-modal-body").innerHTML =
-        '<p style="color:#b3261e;font-size:13px">Could not load: ' +
-        esc(e && e.message ? e.message : "unknown error") + '</p>';
-    })
-    .getScrReviewQueue();
-}
-
-function closeScrReviewModal() {
-  _closePanel("scr-review-modal-backdrop");
-}
-
-function renderScrReviewModal(data) {
-  const body = document.getElementById("scr-review-modal-body");
-  if (!data || !data.success) {
-    body.innerHTML = '<p style="color:#b3261e;font-size:13px">' +
-      esc((data && data.error) || "Could not load competency ratings.") + '</p>';
-    return;
-  }
-  _scrQueue = data.suggestions || [];
-  _scrRetries = data.retries || _scrRetries;
-
-  // Only rows with a suggestion are "waiting on your review" by default; the
-  // rest (too little evidence yet, often hundreds early in the year) are
-  // behind a toggle (2026-10-22, UX audit).
-  const suggestedCount = _scrQueue.filter(function(item) { return !!item.suggestedRating; }).length;
-  const otherCount = _scrQueue.length - suggestedCount;
-
-  let html = '<p style="font-size:12.5px;color:var(--text-secondary);margin-bottom:14px">' +
-    (suggestedCount
-      ? escNum(suggestedCount) + ' competenc' + (suggestedCount === 1 ? 'y' : 'ies') + ' waiting on your review.'
-      : 'No competency ratings are waiting on your review right now.') +
-    (otherCount
-      ? ' ' + escNum(otherCount) + ' more ' + (otherCount === 1 ? 'has' : 'have') + ' too little evidence for a suggestion yet. ' +
-        '<button id="scr-show-all-btn" onclick="toggleScrShowAll()" style="background:none;border:1px solid #1A2621;color:#1A2621;' +
-        'border-radius:4px;padding:2px 9px;font-size:12px;cursor:pointer">' + (_scrShowAll ? 'Hide them' : 'Show them') + '</button>'
-      : '') + '</p>';
-
-  if (_scrRetries.length) {
-    html += '<h4 style="margin:0 0 8px">Re-ratings ready (' + escNum(_scrRetries.length) + ')</h4>' +
-      '<p style="font-size:12px;color:var(--text-secondary);margin:0 0 10px">Ratings of 3 or 4 whose evidence now gives a better one. ' +
-      'Open the student to see why and to re-rate.</p>';
-    _scrRetries.forEach(function(r) {
-      html += '<div style="border:1px solid var(--neutral-200);border-radius:8px;padding:10px 14px;margin-bottom:8px;font-size:13px">' +
-        '<strong>' + esc(r.studentName) + '</strong> · ' + esc(r.competencyId) + ' ' + esc(r.competencyText) + '<br>' +
-        'Rated ' + esc('SCR ' + scrLabel(r.currentRating)) + '; the evidence now gives ' + esc('SCR ' + scrLabel(r.newRating)) + '. ' +
-        '<button type="button" onclick="closeScrReviewModal()" data-student="' + esc(String(r.studentEmail).toLowerCase()) + '" ' +
-        'style="background:none;border:1px solid #1A2621;color:#1A2621;border-radius:4px;padding:2px 9px;font-size:12px;cursor:pointer">Open student</button></div>';
-    });
-  }
-
-  _scrQueue.forEach(function(item, i) {
-    if (!_scrShowAll && !item.suggestedRating) return;
-    const suggested = item.suggestedRating;
-    const evidenceNote = 'Evidence so far: ' + escNum(item.metCount) + ' met, ' +
-      escNum(item.notMetCount) + ' not met, ' + escNum(item.partialCount) + ' partially met.';
-
-    html +=
-      '<div style="border:1px solid var(--neutral-200);border-radius:8px;padding:14px;margin-bottom:12px">' +
-        '<div style="font-weight:600;font-size:14px">' + esc(item.studentName) + '</div>' +
-        '<div style="font-size:12.5px;color:var(--text-secondary);margin-bottom:6px">' +
-          esc(item.competencyText) + ' (' + esc(item.competencyId) + ')</div>' +
-        '<div style="font-size:12px;color:var(--text-secondary);margin-bottom:10px">' + evidenceNote + '</div>' +
-        (suggested
-          ? '<p style="font-size:13px;margin-bottom:10px">AI-suggested SCR rating: <strong>' + esc('SCR ' + scrLabel(suggested)) + '</strong></p>' +
-            '<button onclick="submitScrConfirm(' + i + ')" style="margin-right:8px;background:#E08E36;color:#1A2621;' +
-            'border:none;border-radius:4px;padding:6px 14px;font-size:13px;font-weight:600;cursor:pointer">Confirm ' +
-            esc('SCR ' + scrLabel(suggested)) + '</button>'
-          : '<p style="font-size:13px;color:var(--text-secondary);margin-bottom:10px">Not enough evidence yet for ' +
-            'an AI suggestion — enter a rating directly below if you\'re ready to decide.</p>') +
-        '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px">' +
-          '<label for="scr-override-' + i + '" style="font-size:12.5px">Or enter an SCR rating 1–5</label>' +
-          '<input id="scr-override-' + i + '" type="number" min="1" max="5" step="1" ' +
-            'style="width:70px;padding:6px 8px;border:1px solid var(--neutral-300);border-radius:4px;font-size:13px">' +
-          '<div class="hint" style="font-size:12px;color:var(--text-secondary)">1 is the highest (can teach others), 5 the lowest (cannot perform). The AI suggests only 2 to 4; 1 and 5 are yours to give.</div>' +
-          '<button onclick="submitScrOverride(' + i + ')" style="background:none;border:1px solid #E08E36;color:#7A460E;' +
-            'border-radius:4px;padding:5px 13px;font-size:13px;font-weight:500;cursor:pointer">Submit</button>' +
-        '</div>' +
-        '<div id="scr-msg-' + i + '" role="status" aria-live="polite" style="font-size:12.5px;margin-top:8px"></div>' +
-      '</div>';
-  });
-
-  body.innerHTML = html;
-}
-
-function submitScrConfirm(i) {
-  const item = _scrQueue[i];
-  if (!item) return;
-  const msg = document.getElementById("scr-msg-" + i);
-  msg.style.color = "var(--text-secondary)";
-  msg.textContent = "Saving…";
-  google.script.run
-    .withSuccessHandler(function(res) { _handleScrDecisionResult(res, i); })
-    .withFailureHandler(function(e) {
-      msg.style.color = "#d93025";
-      msg.textContent = e && e.message ? e.message : "Could not save — try again.";
-    })
-    .teacherConfirmScrRating(item.studentEmail, item.competencyId);
-}
-
-function submitScrOverride(i) {
-  const item  = _scrQueue[i];
-  if (!item) return;
-  const input = document.getElementById("scr-override-" + i);
-  const msg   = document.getElementById("scr-msg-" + i);
-  const val   = input ? parseInt(input.value, 10) : NaN;
-  if (!Number.isInteger(val) || val < 1 || val > 5) {
-    msg.style.color = "#d93025";
-    msg.textContent = "Enter a whole number from 1 to 5.";
-    return;
-  }
-  msg.style.color = "var(--text-secondary)";
-  msg.textContent = "Saving…";
-  google.script.run
-    .withSuccessHandler(function(res) { _handleScrDecisionResult(res, i); })
-    .withFailureHandler(function(e) {
-      msg.style.color = "#d93025";
-      msg.textContent = e && e.message ? e.message : "Could not save — try again.";
-    })
-    .teacherOverrideScrRating(item.studentEmail, item.competencyId, val);
-}
-
-// On success, the decided item is removed from the queue and the whole
-// list re-rendered from the shrunk array — the smallest state change that
-// reflects what just happened, same preference as the roster refresh after
-// a turn-in decision above, without a second round-trip to re-fetch a
-// queue this client already knows the new shape of.
-function _handleScrDecisionResult(res, i) {
-  const msg = document.getElementById("scr-msg-" + i);
-  if (!res || !res.success) {
-    if (msg) {
-      msg.style.color = "#d93025";
-      msg.textContent = (res && res.error) || "Could not save — try again.";
-    }
-    return;
-  }
-  showToast("✅ Competency rating recorded — SCR " + scrLabel(res.finalRating));
-  _scrQueue.splice(i, 1);
-  renderScrReviewModal({ success: true, suggestions: _scrQueue });
-}
 
 // Per-term client cache — switching the term filter back and forth used to
 // refetch and rebuild the whole dashboard from scratch every time, even

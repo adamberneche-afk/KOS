@@ -25,6 +25,7 @@ CAS gives students feedback and gives the teacher information. **No summative gr
 - The teacher reads the feedback and the work in the student's own Doc and can change anything.
 - The teacher can change an AI result from the dashboard: Passed or Revise, and what the work shows for each goal. The change replaces the AI's outcome in the evidence behind suggested ratings, is logged with the AI's own result and a reason, and the student's card says the teacher changed it (`94b_ResultCorrectionTeacher.js`).
 - Student data stays under the access policy: a student sees their own, only the assigning teacher grades.
+- The teacher sees the work behind each suggested rating, with a link to open it, before they decide. They can change a rating they gave or take it back; every decision stays in `SCRDecisionLog` with the rating before it (`95_CompetencyRatings.js`).
 - The AI-use notice says, in plain language, that scores and ratings are the teacher's.
 
 ## What this statement does not claim

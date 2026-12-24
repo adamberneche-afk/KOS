@@ -1,19 +1,8 @@
 'use strict';
-// Regression tests for the SCR Review feature (Open Items #4) added to
-// 07_TeacherDashboard.js: getScrReviewQueue(), teacherConfirmScrRating(),
-// teacherOverrideScrRating(), and the shared _recordScrDecision_() they
-// both call.
-//
-// WHY THIS FILE EXISTS AT ALL. 30_SCRSuggestionEngine.js's old
-// confirm/override/query functions (deleted 2026-11-07) were dead code
-// in production — only tests/cas-ccps/scr-suggestion-engine.test.js ever
-// called them, because that file is bound to cas-ccps:central-ledger, a
-// DIFFERENT Apps Script project from this standalone teacher-dashboard web
-// app (see tools/gas-lint/project-map.json), with no shared runtime. This
-// tests the from-scratch reimplementation that actually lives in the
-// dashboard project — same locked rules (freeze on decision, reject
-// re-deciding, ratings 1 and 5 reserved for a teacher's own judgment), plus
-// the real per-teacher roster filter Script 30's own version never had.
+// The ratings waiting on the teacher and their first decision on one
+// (95_CompetencyRatings.js): who may decide, what is written, and what is
+// refused. Changing a rating, taking one back, the work behind it and the
+// panel are in competency-ratings.test.js.
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -21,7 +10,7 @@ const path = require('path');
 const { loadGasFiles } = require('../harness/gas-sandbox');
 
 const S = (f) => path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', f);
-const FILES = [S('00_SharedConfig.js'), S('00c_CentralLedgerShared.js'), S('00d_TeacherDashboardShared.js'), S('00e_StudentDashboardShared.js'), S('07_TeacherDashboard.js')];
+const FILES = require('../../tools/gas-lint/project-map.json')['cas-ccps:teacher-dashboard'].files.map((f) => path.join(__dirname, '..', '..', f));
 const EXPOSE = [
   'getScrReviewQueue', 'teacherConfirmScrRating', 'teacherOverrideScrRating',
   'DASHBOARD_SCRS',
@@ -160,7 +149,7 @@ test('getScrReviewQueue: a missing SCRSuggestions tab returns an empty queue rat
   ss.insertSheet('Ledger').appendRow(new Array(23).fill('header'));
 
   const result = exported.getScrReviewQueue();
-  assert.deepEqual(result, { success: true, suggestions: [] });
+  assert.deepEqual(result, { success: true, suggestions: [], works: [], retries: [] });
 });
 
 // ── teacherConfirmScrRating / teacherOverrideScrRating ──────────────────────
@@ -191,7 +180,7 @@ test('teacherConfirmScrRating: confirms the suggested rating, freezes SCRSuggest
     scrRows: [scrRow('student1@ccpsnet.net', 'CAS-M5-1', 3, 'SUGGESTED', { metCount: 3, notMetCount: 0, partialCount: 1 })],
   });
 
-  const result = exported.teacherConfirmScrRating('student1@ccpsnet.net', 'CAS-M5-1');
+  const result = exported.teacherConfirmScrRating('student1@ccpsnet.net', 'CAS-M5-1', 3);
   assert.deepEqual(result, { success: true, finalRating: 3, decisionType: 'CONFIRMED' });
 
   const suggestionRow = fixture.scr.getRange(2, 1, 1, 11).getValues()[0];
@@ -260,7 +249,7 @@ test('a decision is frozen — deciding the same competency twice is rejected, m
     scrRows: [scrRow('student1@ccpsnet.net', 'CAS-M5-1', 3, 'SUGGESTED')],
   });
 
-  const first = exported.teacherConfirmScrRating('student1@ccpsnet.net', 'CAS-M5-1');
+  const first = exported.teacherConfirmScrRating('student1@ccpsnet.net', 'CAS-M5-1', 3);
   assert.equal(first.success, true);
 
   const second = exported.teacherOverrideScrRating('student1@ccpsnet.net', 'CAS-M5-1', 5);
@@ -318,8 +307,8 @@ test('SCR ratings built from another teacher\'s assignment are hidden and refuse
   const queue = exported.getScrReviewQueue();
   assert.deepEqual(queue.suggestions.map((q) => q.competencyId), ['MKT-1']);
 
-  const refused = exported.teacherConfirmScrRating('alice@ccpsnet.net', 'CHEM-1');
+  const refused = exported.teacherConfirmScrRating('alice@ccpsnet.net', 'CHEM-1', 3);
   assert.equal(refused.success, false);
   assert.match(refused.error, /another teacher/);
-  assert.equal(exported.teacherConfirmScrRating('alice@ccpsnet.net', 'MKT-1').success, true);
+  assert.equal(exported.teacherOverrideScrRating('alice@ccpsnet.net', 'MKT-1', 3).success, true);
 });

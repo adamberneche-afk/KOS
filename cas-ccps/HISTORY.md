@@ -5150,3 +5150,31 @@ outcome. `saveResultCorrection` (94b) writes it where every reader looks:
 
 EvaluationLog and the written feedback are the AI's own record and don't change.
 Tests: `result-corrections.test.js`.
+
+### 2026-12-24 — A competency rating shows its work and can be changed
+
+The December audit (finding 26): a card showed counts and a Confirm button, a
+second decision was refused for good, and two quick confirms took the wrong
+card off the list (each answer removed whatever sat at its old position).
+
+The ratings moved out of 07 into `95_CompetencyRatings.js` and
+`95b_CompetencyRatingsPanel.html`:
+
+- **The work.** Each card lists the pieces its suggestion counts, one per
+  assignment at its best result, with a link to the teacher's own students'
+  work. The suggestion is worked out again from the same evidence, so the list
+  and the number always agree.
+- **Confirm records what was shown.** The page sends the rating it displayed; if
+  the evidence gives another one now, nothing is saved and it says so. A
+  decision holds the script lock, which none did.
+- **Changing and taking back.** `CHANGED` and `WITHDRAWN` rows are appended to
+  SCRDecisionLog; no row is altered or removed. **Ratings you gave** lists them,
+  and a card just decided has Undo. This replaces "a decision is final": the
+  D15 retry still governs what the system offers, not what a teacher may do.
+- **One rule for which decision counts.** `latestScrDecisions_` (00) takes each
+  teacher's newest row, then the newest of those, so taking one back leaves
+  another teacher's. The audit export (30) had its own copy of the old rule and
+  now calls it.
+- **Cards don't move.** One decided stays where it is, by its own item.
+
+Tests: `competency-ratings.test.js`.

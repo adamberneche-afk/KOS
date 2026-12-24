@@ -21,7 +21,7 @@ Closed items 1–4 (Flows 2–5 not live, `lesson_unit_id`, the registry and see
    explanation shows the values in force, and `previewScrRetryThresholds()`
    (30b; the Ledger's Admin Controls › 🎯 Preview Re-Rating Thresholds) counts how many ratings of 3 or 4 would be ready
    at the current values and one step either side, counts only. Since D15 the retry is live: the
-   Teacher Dashboard's student page re-rates, SCR Review lists the ready
+   Teacher Dashboard's student page re-rates, 🎓 Competency ratings lists the ready
    ones, and the student's Competencies tab says what unlocks one.
 
 Closed items 7–10 are archived (`archive/2026-27-Q2/cas-ccps/README.md`, "Known gaps").
