@@ -69,8 +69,11 @@ test('every button the guide names is one the page renders', () => {
 test("the stage line's names are 13's STAGE_ORDER", () => {
   const m = DASH.match(/const STAGE_ORDER = (\[[\s\S]*?\]\]);/);
   assert.ok(m, 'STAGE_ORDER found');
-  const names = JSON.parse(m[1]).map((x) => x[1]);
-  assert.deepEqual(names, ['Submitted', 'In line', 'Being checked', 'Feedback ready']);
+  const all = JSON.parse(m[1]).map((x) => x[1]);
+  assert.deepEqual(all, ['Submitted', 'In line', 'Being checked', 'With your teacher', 'Feedback ready']);
+  // "With your teacher" shows only while feedback is held; the guide says so apart from the usual line.
+  const names = all.filter((n) => n !== 'With your teacher');
+  assert.ok(guideText.includes('“With your teacher” before Feedback ready'), 'the guide names the held step');
   assert.ok(guideText.includes(names.join(' → ')), 'the guide shows ' + names.join(' → '));
 });
 

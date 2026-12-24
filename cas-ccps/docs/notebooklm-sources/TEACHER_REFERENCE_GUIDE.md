@@ -70,7 +70,7 @@ Open it, read the summary cards, act on Needs attention. Press **↻ Refresh** t
 
 **Talk to** (above the list, only when someone asked). A student whose work came back Revise twice can ask to talk with you about that feedback. It is a sign-up for a conversation in class, not a message: they pick a reason (“I don't understand it”, “I think it's wrong” or “Something else”) and type nothing. One request at a time, 3 per marking period. Each student shows their period, the assignment, the attempt, their reason, when they asked and how many requests they've used, with **Open document ↗** to read the work first. After you talk, pick how it came out (**The feedback stands**, **The feedback was wrong** or **Reteach**), tick **Concern** if you want to follow up, and press **Talked**; their card then says you talked. Nothing changes a score, a rating or the feedback: change those where you always do. The list checks for new requests every 5 minutes and on ↻ Refresh.
 
-**Feedback held for you.** When the feedback checker grades the same work differently on re-checks, new feedback waits for you instead of reaching the student. See Understanding Status.
+**Feedback held for you.** When the feedback checker grades the same work differently on re-checks, new feedback waits for you instead of reaching the student. A line above the list counts it across all your lessons; **Show them** lists only those rows. Your **Needs attention** count includes them. See Understanding Status.
 
 ### Header buttons
 

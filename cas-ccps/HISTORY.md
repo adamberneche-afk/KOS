@@ -5095,3 +5095,30 @@ over it: a student's answer, a code, or an assignment opened for codes.
 - `tests/harness/two-at-once.js` starts the second run before every sheet call
   the first makes. The four new tests fail on the code before this, and the two
   for codes fail with only the flush added.
+### 2026-12-24 — Held feedback is said on both dashboards
+
+While Flow 2's re-grades disagree (39g), a checked result waits for the
+teacher. The December audit (finding 20) found that neither page said so.
+
+- **The student's card.** 39g wrote a line for it ("your teacher may be
+  reviewing this feedback"), but the submission's ReviewQueue row stays STAGED
+  until the release, and the card asked the queue first. So it read "In line",
+  then after 8 minutes "Taking a while… Check again". `dashPipelineOf_` (13g)
+  now decides for the card and for the news check: being checked, then held,
+  then in line; a PENDING row, which is a newer Submit, still beats an older
+  held result. The stage line has a "With your teacher" step, only then.
+- **The teacher's count.** "Needs attention" left held rows out, and the list
+  opens on the current lesson. 39j's line above the list counts held feedback
+  across every lesson whatever is filtered, and Show them lists only those.
+  "Needs attention" and each lesson's heading include it.
+- **A lesson in parts.** The teacher's one row per student stands on the
+  furthest open part, so an earlier part's held feedback showed nowhere. 68
+  passes `heldParts`, and the row has a button for each.
+- **The waiting strip** listed held students as waiting on the checker. It now
+  says "feedback held for you".
+- A result released from the page stops counting at once, though its row stays
+  HELD until the harvest. If it is still held 15 minutes later it counts again.
+
+What is held, and how it is released, didn't change.
+`held-feedback-shown.test.js` runs both pages; 9 of its 10 tests fail on the
+code before this.

@@ -734,14 +734,14 @@ function _tdWaitingStrip_(cfg, now) {
   Object.keys(mine).forEach(function (fid) {
     const r = mine[fid];
     const stage = lastStage[fid];
-    const inFlight = stage && (stage.st === "IN_PROCESS" || stage.st === "PENDING_INFERENCE");
+    const inFlight = stage && (stage.st === "IN_PROCESS" || stage.st === "PENDING_INFERENCE"), held = !!stage && stage.st === "HELD"; // 39g
     const sub = sheetTimestampMs_(r[LEDGER.SUBMISSION_TS]) || 0;
-    const stopped = String(r[LEDGER.STATUS]).trim() === "ERROR_TIMEOUT" && !inFlight && !queued[fid] &&
+    const stopped = String(r[LEDGER.STATUS]).trim() === "ERROR_TIMEOUT" && !inFlight && !held && !queued[fid] &&
       sub && t - sub < TD_WAIT_TIMED_OUT_HOURS * 3600000;
-    if (!inFlight && !queued[fid] && !stopped) return;
+    if (!inFlight && !held && !queued[fid] && !stopped) return;
     const since = sub || (stage && stage.at) || 0;
     if (!since) return;
-    waiting.push(_tdWaitEntry_(r, "feedback", since, t, stopped));
+    waiting.push(_tdWaitEntry_(r, "feedback", since, t, stopped, held));
   });
 
   // TurnInChecks: answers waiting for Flow 6, and its newest verdict.
@@ -780,7 +780,7 @@ function _tdTabRows_(ss, name, width) {
     : sheet.getDataRange().getValues().slice(1);
 }
 
-function _tdWaitEntry_(row, kind, since, t, stopped) {
+function _tdWaitEntry_(row, kind, since, t, stopped, held) {
   return {
     name: String(row[LEDGER.STUDENT_NAME] || "").trim() || "—",
     googleId: String(row[LEDGER.GOOGLE_ID] || "").trim().toLowerCase(),
@@ -788,7 +788,7 @@ function _tdWaitEntry_(row, kind, since, t, stopped) {
     assignment: String(row[LEDGER.COURSE_NAME] || "").trim(),
     period: String(row[LEDGER.PERIOD] || "").trim(),
     kind: kind,
-    stopped: !!stopped,
+    stopped: !!stopped, held: !!held, // held: waiting for the teacher, not the checker
     minutes: Math.max(0, Math.floor((t - since) / 60000))
   };
 }

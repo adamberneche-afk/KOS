@@ -68,7 +68,7 @@ test('the dashboards no longer show the jargon the audit found', () => {
     assert.ok(!teacher.includes(gone), 'teacher: ' + gone);
   }
   assert.match(teacher, /const BADGE_WORDS = \{ queued: "Waiting to be checked", active: "Being checked now",/);
-  assert.match(teacher, /esc\(BADGE_WORDS\[s\.statusClass\] \|\| s\.status\)/, 'the roster badge prints the words, not the code');
+  assert.match(teacher, /esc\(heldBadgeWords\(s\) \|\| BADGE_WORDS\[s\.statusClass\] \|\| s\.status\)/, 'the roster badge prints the words, not the code');
 });
 
 test('each dashboard has a Terms panel that explains its words', () => {

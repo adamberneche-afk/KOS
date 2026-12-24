@@ -40,7 +40,7 @@ A student whose work has come back Revise twice can ask to talk about that feedb
 
 #### Held feedback When it happens
 
-While re-grades of the same work disagree, new AI feedback waits for the teacher instead of posting. The student’s row says “Feedback held for you”; its panel shows the feedback as it came back, and **Release** posts it at the Ledger’s next harvest. The system never releases it on its own, and a held result the student has since replaced is never posted over the newer work.
+While re-grades of the same work disagree, new AI feedback waits for the teacher instead of posting. A line above the list counts it across every lesson, and **Show them** lists only those rows, each saying “Feedback held for you”; the panel shows the feedback as it came back, and **Release** posts it at the Ledger’s next harvest. The system never releases it on its own, and a held result the student has since replaced is never posted over the newer work. The student’s card says the work is checked and “With your teacher”.
 
 #### Turn-in codes and grading Each week
 
