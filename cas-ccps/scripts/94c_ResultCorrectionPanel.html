@@ -1,0 +1,172 @@
+<!-- Changing an AI result (94b): opened from a checked row's "Change result",
+     or from the Talk to list after "The feedback was wrong" (91e). Shows
+     Passed or Revise and each goal, with what the AI said beside anything
+     changed. Passed needs the first goal shown and none "not shown yet", so
+     choosing Passed raises the goals that fall short, and lowering one of
+     those turns the result to Revise; the panel says when it did either. -->
+<style>
+.rc-line{font-size:12px;color:var(--text-secondary);margin-top:4px}
+.rc-open{background:none;border:none;padding:0;font-size:12px;color:#1A2621;text-decoration:underline;text-underline-offset:2px;cursor:pointer;margin-right:10px}
+#rc-backdrop fieldset{border:none;padding:0;margin:0 0 14px}
+#rc-backdrop legend,#rc-backdrop .rc-h{font-weight:600;font-size:14px;margin:0 0 6px;padding:0}
+#rc-backdrop p{font-size:13px;line-height:1.5;color:var(--neutral-800);margin:0 0 12px}
+#rc-backdrop .rc-choice{display:inline-flex;align-items:center;gap:6px;margin-right:20px;font-size:14px;min-height:32px;cursor:pointer}
+#rc-backdrop input[type=radio]{width:16px;height:16px;accent-color:var(--color-deep-canopy,#1A2621)}
+#rc-backdrop .rc-goal{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;border-top:1px solid var(--neutral-200);padding:8px 0;font-size:13px;line-height:1.45}
+#rc-backdrop select{font:inherit;font-size:13px;min-height:34px;padding:4px 8px;border:1px solid var(--neutral-700);border-radius:4px;background:#fff;color:var(--color-deep-canopy,#1A2621)}
+#rc-backdrop .rc-ai{font-size:12px;color:var(--text-secondary)}
+#rc-backdrop .rc-pick{flex:none;text-align:right}
+#rc-back{background:none;border:1px solid var(--color-deep-canopy,#1A2621);color:var(--color-deep-canopy,#1A2621);border-radius:6px;font-size:13px;padding:8px 12px;cursor:pointer}
+#rc-cancel{background:none;border:none;color:var(--text-secondary);font-size:14px;cursor:pointer;padding:9px 14px}
+#rc-save{background:var(--color-deep-canopy,#1A2621);color:var(--color-warm-alabaster,#F6F4EE);border:none;padding:9px 22px;border-radius:6px;font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap}
+#rc-save:disabled{background:var(--neutral-300);color:var(--text-secondary);cursor:not-allowed}
+@media (max-width:600px){#rc-backdrop .rc-goal{flex-direction:column;gap:6px}#rc-backdrop .rc-pick{text-align:left}}
+@media (pointer: coarse){.rc-open,#rc-backdrop select,#rc-backdrop .rc-choice{min-height:44px}}
+</style>
+<div class="modal-backdrop" id="rc-backdrop" onclick="if(event.target===this)closeResultCorrection()">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="rc-title">
+    <div class="modal-header">
+      <h2 id="rc-title">Change the result</h2>
+      <button class="modal-close" type="button" onclick="closeResultCorrection()" aria-label="Close">×</button>
+    </div>
+    <div class="modal-body" id="rc-body"></div>
+    <div class="modal-footer">
+      <span id="rc-msg" role="status" aria-live="polite" style="margin-right:auto;font-size:13px"></span>
+      <button type="button" id="rc-cancel" onclick="closeResultCorrection()">Close</button>
+      <button type="button" id="rc-save" onclick="saveResultCorrectionNow()" hidden>Save change</button>
+    </div>
+  </div>
+</div>
+<script>
+const RC_WORDS = { MET: "Shown", PARTIALLY_MET: "Partly shown", NOT_MET: "Not shown yet", SET_ASIDE: "Don't count it" }; // the student card's words
+const RC_RESULT_WORDS = { PASSED: "Passed", NEEDS_REVISION: "Revise" };
+let _rc = { configId: "", opener: null, data: null, result: "", goals: [], saved: false };
+
+// A checked row's line (07's render): whether the teacher changed its result,
+// and the button, one per checked part for a lesson in parts.
+function correctionRowHtml(s) {
+  const settled = function (x) { return x.checkCount && (x.statusClass === "evaluated" || x.statusClass === "compliant"); };
+  const parts = (s.parts || []).filter(function (p) { return p.open && settled(p); });
+  const btn = function (id, n) {
+    return '<button type="button" class="rc-open" onclick="openResultCorrection(\'' + jsAttr(id) + '\', \'' + jsAttr(s.name + ", " + s.assignmentName + (n ? ", Part " + n : "")) + '\', this)"' +
+      ' aria-label="' + esc("Change " + s.name + "'s result" + (n ? ", Part " + n : "")) + '">Change result' + (n && parts.length > 1 ? ", Part " + escNum(n) : "") + '</button>';
+  };
+  const html = s.part ? parts.map(function (p) { return btn(p.configId, p.n); }).join("") : settled(s) ? btn(s.configId, 0) : "";
+  return html || s.corrected ? '<div class="rc-line">' + (s.corrected ? "You changed the AI's result. " : "") + html + '</div>' : "";
+}
+
+function openResultCorrection(configId, name, opener) {
+  _rc = { configId: configId, opener: opener || null, data: null, result: "", goals: [], saved: false };
+  document.getElementById("rc-title").textContent = "Change the result: " + name;
+  document.getElementById("rc-body").innerHTML = '<p>Loading…</p>';
+  document.getElementById("rc-msg").textContent = "";
+  document.getElementById("rc-save").hidden = true;
+  document.getElementById("rc-backdrop").classList.add("open");
+  document.querySelector("#rc-backdrop .modal-close").focus();
+  const failed = function (text) { document.getElementById("rc-body").innerHTML = '<p>' + esc(text) + '</p>'; };
+  google.script.run.withSuccessHandler(function (d) {
+    if (_rc.configId !== configId) return;
+    if (!d || !d.success) return failed((d && d.error) || "The result could not be read. Try again.");
+    _rc.data = d; _rc.result = d.result; _rc.goals = d.goals.map(function (g) { return g.now; });
+    document.getElementById("rc-body").innerHTML = resultCorrectionBodyHtml(d);
+    document.getElementById("rc-save").hidden = false;
+    rcRefresh("");
+  }).withFailureHandler(function () { failed("The result could not be read. Try again."); }).getResultToCorrect(configId);
+}
+
+function resultCorrectionBodyHtml(d) {
+  const url = safeDocUrl(d.docUrl);
+  const radio = function (v) {
+    return '<label class="rc-choice"><input type="radio" name="rc-result" value="' + v + '" onchange="rcPickResult(this.value)"> ' + RC_RESULT_WORDS[v] + '</label>';
+  };
+  let h = '<p>' + (url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener">Open their work ↗</a> · ' : '') +
+    'The AI’s written feedback stays as it is. The student’s card will say you changed its result.</p>' +
+    '<fieldset><legend>Result</legend>' + radio("PASSED") + radio("NEEDS_REVISION") + '<div class="rc-ai">The AI said: ' + esc(RC_RESULT_WORDS[d.checkerResult]) + '</div></fieldset>';
+  if (d.goals.length) {
+    h += '<div class="rc-h" id="rc-goals">What the work shows</div>' + d.goals.map(function (g, i) {
+      const name = g.text || g.comps.join(", ");
+      return '<div class="rc-goal"><div>' + esc(name) + ' <span class="rc-ai">' + esc([g.text ? g.comps.join(", ") : "", g.also ? "extra, not needed to pass" : i === 0 ? "main goal" : ""].filter(Boolean).join(" · ")) + '</span></div>' +
+        '<div class="rc-pick"><select id="rc-g-' + i + '" aria-label="' + esc(name) + '" onchange="rcPickGoal(' + i + ', this.value)">' +
+        (g.also ? ["MET", "SET_ASIDE"] : ["MET", "PARTIALLY_MET", "NOT_MET"]).map(function (o) { return '<option value="' + o + '">' + esc(RC_WORDS[o]) + '</option>'; }).join("") +
+        '</select><div class="rc-ai" id="rc-ai-' + i + '"></div></div></div>';
+    }).join("");
+  }
+  return h + '<div style="margin-top:12px"><label style="font-size:13px"><b>Why</b> <select id="rc-reason" onchange="rcRefresh(\'\')"><option value="">Choose a reason</option>' +
+    d.reasons.map(function (r) { return '<option value="' + esc(r.key) + '">' + esc(r.label) + '</option>'; }).join("") + '</select></label></div>' +
+    '<div style="margin-top:14px"><button type="button" id="rc-back" onclick="rcPutBack()">Put back the AI’s result</button></div>';
+}
+
+function rcGraded() { return _rc.goals.filter(function (o, i) { return !_rc.data.goals[i].also; }); }
+function rcMayPass() { const g = rcGraded(); return !g.length || (g[0] === "MET" && g.indexOf("NOT_MET") === -1); }
+function rcPickResult(v) {
+  _rc.result = v;
+  let raised = 0;
+  if (v === "PASSED") {
+    _rc.goals = _rc.goals.map(function (o, i) {
+      const to = _rc.data.goals[i].also ? o : i === 0 ? "MET" : o === "NOT_MET" ? "PARTIALLY_MET" : o;
+      if (to !== o) raised++;
+      return to;
+    });
+  }
+  rcRefresh(raised ? "Raised " + raised + (raised === 1 ? " goal" : " goals") + ": a pass needs the main goal shown and the rest at least partly." : "");
+}
+function rcPickGoal(i, v) {
+  _rc.goals[i] = v;
+  const flip = _rc.result === "PASSED" && !rcMayPass();
+  if (flip) _rc.result = "NEEDS_REVISION";
+  rcRefresh(flip ? "The result is now Revise: a pass needs the main goal shown and the rest at least partly." : "");
+}
+function rcPutBack() {
+  _rc.result = _rc.data.checkerResult;
+  _rc.goals = _rc.data.goals.map(function (g) { return g.checker; });
+  rcRefresh("This is what the AI said. Press Save change to put it back.");
+}
+// The form from _rc: choices, what the AI said beside each change, and whether Save can be pressed.
+function rcRefresh(msg) {
+  const d = _rc.data;
+  if (!d) return;
+  document.querySelectorAll('#rc-body input[name="rc-result"]').forEach(function (r) { r.checked = r.value === _rc.result; });
+  d.goals.forEach(function (g, i) {
+    document.getElementById("rc-g-" + i).value = _rc.goals[i];
+    document.getElementById("rc-ai-" + i).textContent = _rc.goals[i] !== g.checker ? "The AI said: " + RC_WORDS[g.checker] : "";
+  });
+  const differs = _rc.result !== d.checkerResult || d.goals.some(function (g, i) { return _rc.goals[i] !== g.checker; });
+  const changed = _rc.result !== d.result || d.goals.some(function (g, i) { return _rc.goals[i] !== g.now; });
+  const reason = document.getElementById("rc-reason");
+  reason.disabled = !differs;
+  document.getElementById("rc-back").hidden = !differs;
+  document.getElementById("rc-save").disabled = !changed || (differs && !reason.value);
+  document.getElementById("rc-msg").textContent = msg || (changed && differs && !reason.value ? "Choose a reason to save." : "");
+}
+
+function saveResultCorrectionNow() {
+  const btn = document.getElementById("rc-save");
+  btn.disabled = true; btn.textContent = "Saving…";
+  const id = _rc.configId;
+  _rc.saved = true; // the roster is read again on close, whatever comes back
+  const done = function (res) {
+    btn.textContent = "Save change";
+    if (_rc.configId !== id || !document.getElementById("rc-backdrop").classList.contains("open")) return loadData(); // closed meanwhile
+    if (res && res.success) {
+      btn.hidden = true;
+      document.getElementById("rc-body").innerHTML = '<p>' + esc(res.note) + '</p>';
+      document.getElementById("rc-msg").textContent = "";
+      document.getElementById("rc-cancel").focus();
+      showToast("Saved.");
+    } else {
+      btn.disabled = false;
+      document.getElementById("rc-msg").textContent = (res && res.error) || "It could not be saved. Try again.";
+    }
+  };
+  google.script.run.withSuccessHandler(done).withFailureHandler(function () { done(null); })
+    .saveResultCorrection(id, { attempt: _rc.data.attempt, result: _rc.result, goals: _rc.goals, reason: document.getElementById("rc-reason").value });
+}
+function closeResultCorrection() {
+  const el = document.getElementById("rc-backdrop");
+  if (!el.classList.contains("open")) return;
+  el.classList.remove("open");
+  if (_rc.opener && _rc.opener.focus) _rc.opener.focus();
+  if (_rc.saved) loadData();
+}
+document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeResultCorrection(); });
+</script>

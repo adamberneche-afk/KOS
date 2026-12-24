@@ -735,7 +735,7 @@ function reactivateCompetencyEvidence() {
   for (let i = 1; i < data.length; i++) {
     const row = data[i];
     if (String(row[iEmail]).trim().toLowerCase() !== email) continue;
-    if (!String(row[iArchiveStatus] || "").trim()) continue; // wasn't archived
+    if (String(row[iArchiveStatus] || "").trim() !== "ARCHIVED") continue; // not archived, or set aside by the teacher (94b)
     sheet.getRange(i + 1, iArchiveStatus + 1).setValue("");
     reactivated++;
   }

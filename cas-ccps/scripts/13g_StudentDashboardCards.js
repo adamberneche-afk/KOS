@@ -73,6 +73,7 @@ function _dashReadContext_(googleId) {
   // A form, deck or sheet copy's snapshot doc, its feedback page (Phase 4b/4c, 00).
   ctx.snapshotDocs = {};
   try { ctx.snapshotDocs = formSnapshotDocIds_(ss); } catch (e) { Logger.log("[Dashboard] FormSnapshots unreadable: " + e.message); }
+  ctx.corrections = standingCorrections_(ss); // the work whose AI result the teacher changed (94)
   let usualCheck; // FlowMeasures' Flow 2 median, read only when a card is being checked
   ctx.usualCheck = function () {
     if (usualCheck === undefined) usualCheck = dashUsualCheckMinutes_(ss);
@@ -196,6 +197,8 @@ function _dashBuildCards_(ctx) {
   return built;
 }
 
+const DASH_CORRECTED_NOTE = "Your teacher reviewed this work and changed the AI’s result.";
+
 // One card from one of the student's Ledger rows in this marking period.
 function _dashCardFromRow_(ctx, row, rowTerm, inTerm, part) {
   const pipelineStatus = ctx.pipelineStatus, unitNames = ctx.unitNames, assignmentOf = ctx.assignmentOf;
@@ -241,7 +244,7 @@ function _dashCardFromRow_(ctx, row, rowTerm, inTerm, part) {
     // The card's short pill and the line under the title (UX audit,
     // "Status pills: short pills"): displayStatus split in two.
     statusPill:    resolveStudentPill_(status, pipeline, lastResult),
-    statusNote:    studentStatusNote_(displayStatus),
+    statusNote:    (isCorrectedRow_(ctx.corrections, row) && !dashWaiting_(status, pipeline) ? DASH_CORRECTED_NOTE + " " : "") + studentStatusNote_(displayStatus),
     // "Not yet: <what the last check didn't find>", filled below for a
     // card that needs revising (_dashNotYet_).
     notYet:        "",

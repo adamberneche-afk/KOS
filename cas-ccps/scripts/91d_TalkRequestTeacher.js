@@ -11,8 +11,8 @@
 // that opens the work. After the conversation the teacher marks it Talked
 // with an outcome (the feedback stands, was wrong, or reteach) and, if
 // wanted, a concern for their own follow-up. Nothing is sent and nothing is typed
-// back to the student; their card says they talked. A rating change, if
-// any, is made in the controls that already exist.
+// back to the student; their card says they talked. After "the feedback was
+// wrong" the list offers Change the result (94b).
 // WHO CAN CALL: both functions check _isAuthorizedTeacher_() first and act
 // only on requests made to this teacher. The panel is 91e_TalkListPanel.html,
 // placed by 07's buildDashboardHtml_.
@@ -77,7 +77,7 @@ function _talkList_(ss, cfg, now) {
     const l = lessons.lessons[lessons.assignmentOf[q.configId]];
     const used = talkStanding_(requests, q.email, term).used;
     const type = workFileTypeOfUrl_(r[LEDGER.ADMIN_FILE_URL]);
-    out.open.push({ id: q.id, studentEmail: q.email, name: String(r[LEDGER.STUDENT_NAME] || "").trim() || q.email,
+    out.open.push({ id: q.id, configId: q.configId, studentEmail: q.email, name: String(r[LEDGER.STUDENT_NAME] || "").trim() || q.email,
       period: String(r[LEDGER.PERIOD] || "").trim(), assignment: (l && l.name) || String(r[LEDGER.COURSE_NAME] || "").trim() || q.configId,
       attempt: q.attempt, reason: TALK_REASONS[q.reason] || q.reason,
       requestedAt: q.requestedAt instanceof Date ? Utilities.formatDate(q.requestedAt, tz, "EEE MMM d, h:mm a") : "",

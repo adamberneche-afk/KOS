@@ -5122,3 +5122,31 @@ teacher. The December audit (finding 20) found that neither page said so.
 What is held, and how it is released, didn't change.
 `held-feedback-shown.test.js` runs both pages; 9 of its 10 tests fail on the
 code before this.
+
+### 2026-12-24 — A teacher can correct an AI result
+
+The December audit (finding 25) found no way to correct a wrong result from the
+dashboard. Marking a talk "The feedback was wrong" recorded that and changed
+nothing: the Revise stayed, and its evidence still fed the suggested rating.
+
+**Change result** on a checked row (94c) sets Passed or Revise and each goal's
+outcome. `saveResultCorrection` (94b) writes it where every reader looks:
+
+- **In place, never appended.** 37's harvest appends to CompetencyEvidence from
+  the Ledger's project, whose lock the dashboard doesn't share.
+- **Lowering a goal sets aside earlier checks' better rows.** Ratings keep the
+  best outcome per assignment, so changing only the latest check would have
+  changed nothing. `SET_ASIDE` in `archive_status` is skipped by every reader,
+  and 30's `reactivateCompetencyEvidence` now brings back only ARCHIVED rows.
+- **A pass and its goals agree.** Part unlocks and ratings read the goals, not
+  `LAST_RESULT`, so Passed raises the goals that fall short and says so.
+- **It belongs to one check.** `ResultCorrections` (94) logs each save under the
+  Ledger's CheckCount; a newer check is a new result, and the card stops saying
+  the teacher changed it.
+- **Suggested ratings are worked out again at once,** not at the weekly run. A
+  rating already confirmed stays as the teacher set it, and the panel names it.
+- The log row is written first, with the AI's own values, so nothing changes
+  unrecorded and "Put back the AI's result" restores every cell.
+
+EvaluationLog and the written feedback are the AI's own record and don't change.
+Tests: `result-corrections.test.js`.

@@ -184,7 +184,7 @@ Keep your dashboard open: the card shows where your work is (Submitted, In line,
 
 ### I revised and it still says Revise. Can I talk to my teacher?
 
-Yes. Once you have revised and the feedback still says Revise, the card offers **Talk with my teacher about this**. Pick why you want to talk, then press **Put me on the list**, and bring the work to class. You can be on the list for one assignment at a time, and you have 3 requests each marking period.
+Yes. Once you have revised and the feedback still says Revise, the card offers **Talk with my teacher about this**. Pick why you want to talk, then press **Put me on the list**, and bring the work to class. You can be on the list for one assignment at a time, and you have 3 requests each marking period. If your teacher changes the result, the card says so.
 
 ### It says something is paused.
 

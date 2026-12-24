@@ -492,7 +492,7 @@ function getDashboardData(termFilter) {
   const unitMap   = {};
   const allTerms  = new Set();
   const year      = _currentSchoolYear_();
-  const lessonCtx = _tdLessonContext_(ss), unenrolledSet = unenrolledSet_(ss); // 52c: labelled, still shown
+  const lessonCtx = _tdLessonContext_(ss), unenrolledSet = unenrolledSet_(ss), corrections = standingCorrections_(ss); // 52c: labelled, still shown; 94
 
   for (let i = 1; i < ledgerData.length; i++) {
     const row = ledgerData[i];
@@ -521,7 +521,7 @@ function getDashboardData(termFilter) {
     const assignmentId    = partInfo ? partInfo.lessonConfigId : (lessonCtx.assignmentOf[studentConfigId] || "");
     const lesson          = lessonCtx.lessons[assignmentId];
     const lastResult      = String(row[LEDGER.LAST_RESULT] || "").trim();
-    const ratingRaw       = row[LEDGER.LAST_SCR_RATING];
+    const corrected = isCorrectedRow_(corrections, row), ratingRaw = corrected ? null : row[LEDGER.LAST_SCR_RATING]; // the AI's rating went with its result
 
     students.push({
       // The lesson this workspace is for (StudentAssignments → LessonSchedule).
@@ -534,9 +534,9 @@ function getDashboardData(termFilter) {
       isCurrentLesson: !!assignmentId && lessonCtx.current.has(assignmentId),
       // Each evaluation's result (37's recordEvaluationResult_).
       evalState:       _tdEvalState_(lastResult, row[LEDGER.FIRST_PASSED_AT]),
-      checkCount:      Number(row[LEDGER.CHECK_COUNT]) || 0,
+      checkCount:      Number(row[LEDGER.CHECK_COUNT]) || 0, corrected: corrected,
       firstPassedAt:   row[LEDGER.FIRST_PASSED_AT] ? formatDate_(row[LEDGER.FIRST_PASSED_AT]) : null,
-      lastScrRating: (ratingRaw === undefined || ratingRaw === "") ? legacyScoreToScr_(row[LEDGER.LAST_SUGGESTED_SCORE]) : Number(ratingRaw),
+      lastScrRating: ratingRaw === null ? null : (ratingRaw === undefined || ratingRaw === "") ? legacyScoreToScr_(row[LEDGER.LAST_SUGGESTED_SCORE]) : Number(ratingRaw),
       name:        String(row[LEDGER.STUDENT_NAME]).trim()  || "—",
       googleId:    String(row[LEDGER.GOOGLE_ID]).trim(),
       block:       String(row[LEDGER.BLOCK]).trim(),
@@ -2394,7 +2394,7 @@ function buildDashboardHtml_(cfg) {
     CLIENT_WORDS_JS: CLIENT_WORDS_JS,
     warmUpPointsPanel: warmUpPointsPanelHtml_(),
     fragileCard: fragileCardHtml_(),
-    doneForYouLine: doneForYouLineHtml_() + talkListPanelHtml_() + heldFeedbackPanelHtml_() + renderPageTemplate_("07b_WaitStripPanel", {}) + canvasCheckPanelHtml_(), // 82, 91e, 39j, 07b, 74b
+    doneForYouLine: doneForYouLineHtml_() + talkListPanelHtml_() + heldFeedbackPanelHtml_() + resultCorrectionPanelHtml_() + renderPageTemplate_("07b_WaitStripPanel", {}) + canvasCheckPanelHtml_(), // 82, 91e, 39j, 94c, 07b, 74b
     lastWeekReportCard: lastWeekReportCardHtml_(),
     familyContactPanel: feedbackHistoryPanelHtml_() + familyContactPanelHtml_() + homeLanguagePanelHtml_(), // 90b, 83b, 85b
     classMapPanel: classMapPanelHtml_(),

@@ -102,6 +102,10 @@ function _retentionSchedule_() {
       where: ledger(function (cfg) { return TABS.reflectionLog; }), dateCol: "SubmittedAt" },
     { label: "EvaluationLog", tier: RETENTION_TIER_RECORD, years: _ledgerRetentionYears_,
       where: ledger(function (cfg) { return TABS.evaluationLog; }), dateCol: "EvaluatedAt" },
+    // The teacher's changes to AI results (94, from the Teacher Dashboard),
+    // kept as long as the results they explain. A literal name: 94 isn't in this project.
+    { label: "ResultCorrections", tier: RETENTION_TIER_RECORD, years: _ledgerRetentionYears_,
+      where: ledger("ResultCorrections"), dateCol: "CorrectedAt" },
     // What opened each part of a lesson for a student, their check or the
     // teacher (68), kept as long as the work it opened (2026-10-28).
     { label: "PartUnlocks", tier: RETENTION_TIER_RECORD, years: _ledgerRetentionYears_,
