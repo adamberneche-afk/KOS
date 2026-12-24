@@ -91,7 +91,7 @@ header button:not([role="menuitem"]):focus-visible,header select:focus-visible{o
 .lesson-picker{display:flex;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap}
 .lesson-picker label{font-size:13px;color:var(--text-secondary)}
 .lesson-picker select{padding:6px 10px;border-radius:4px;border:1px solid var(--neutral-300);font-size:13px;max-width:100%}
-.roster-filters{display:flex;align-items:center;gap:8px 16px;margin-bottom:10px;flex-wrap:wrap}
+.roster-filters{scroll-margin-top:8px;display:flex;align-items:center;gap:8px 16px;margin-bottom:10px;flex-wrap:wrap}
 .roster-filters label{font-size:13px;color:var(--text-secondary);display:flex;align-items:center;gap:6px}
 .roster-filters select{padding:6px 10px;border-radius:4px;border:1px solid var(--neutral-300);font-size:13px;max-width:100%}
 .student-panel{background:#fff;border:1px solid var(--neutral-200);border-radius:8px;padding:14px 16px;margin-bottom:14px}
@@ -696,7 +696,7 @@ function rosterFilterBar(students) {
   h += '<label>Student <select id="student-filter" onchange="setStudentFilter(this.value)">' + opt("", "All students", _studentFilter) +
     o.students.map(p => opt(p.key, p.name + (!_periodFilter && p.period ? " (Period " + p.period + ")" : ""), _studentFilter)).join("") + '</select></label>';
   if (_courseFilter || _periodFilter || _studentFilter) h += '<button type="button" onclick="clearRosterFilters()">Clear filters</button>';
-  return h + '</div>';
+  return h + '</div>' + (_studentNote ? '<p id="student-note" class="student-panel" tabindex="-1">' + esc(_studentNote) + '</p>' : '');
 }
 // The readiness numbers for the filtered students only (its email lists
 // are the whole roster's).
@@ -715,11 +715,23 @@ function scopedReadiness(r, scoped) {
 let _studentDetail = null; // { key, loading } or { key, data }
 let _ctxWeek = 0;
 let _prPast = 0;
+let _studentNote = ""; // why no page opened, drawn by the next render only
+// A tapped name, wherever it is. The window is what scrolls (#main doesn't),
+// so the page goes to the filters, with the student's page under them, and
+// takes the focus: the tapped name is gone once the list is drawn again.
 function openStudent(key) {
   _studentFilter = String(key || "").toLowerCase();
+  const all = (_lastDashData && _lastDashData.students) || [], mine = all.filter(s => rosterKey(s) === _studentFilter);
+  // A name from the talk list or 🎓 can be outside the course or period chosen.
+  if (mine.length && !mine.some(s => _rosterMatch(s, "period"))) { _courseFilter = ""; _periodFilter = ""; }
+  if (all.length && !mine.length) _studentNote = _lastDashData.activeTerm === "ALL" ? "This student has no assignments yet, so there is no page to show."
+    : "This student has no work in the marking period shown. To see their page, choose “Whole school year” at the top, then their name again.";
   _rerenderFilters();
-  const main = document.getElementById("main");
-  if (main) main.scrollTop = 0;
+  _studentNote = "";
+  const at = document.getElementById("student-panel") || document.getElementById("student-note");
+  if (!at || !at.focus) return;
+  at.focus({ preventScroll: true });
+  (document.querySelector(".roster-filters") || at).scrollIntoView({ block: "start" });
 }
 function _loadStudentDetail(key) {
   google.script.run
@@ -753,14 +765,14 @@ function studentPanelHtml(students) {
     _prPast = 0;
     _loadStudentDetail(_studentFilter);
   }
-  return '<section id="student-panel" class="student-panel" aria-label="This student">' + studentPanelInner(students) + '</section>';
+  return '<section id="student-panel" class="student-panel" tabindex="-1" aria-labelledby="student-panel-name">' + studentPanelInner(students) + '</section>';
 }
 function studentPanelInner(students) {
   const rows = (students || []).filter(s => rosterKey(s) === _studentFilter);
   const first = rows[0] || {};
   const courses = Array.from(new Set(rows.map(s => s.courseCode).filter(Boolean))).sort();
   const periods = Array.from(new Set(rows.map(s => String(s.period || "")).filter(Boolean))).sort();
-  let h = '<h3>' + esc(first.name || _studentFilter) + '</h3>' +
+  let h = '<h3 id="student-panel-name">' + esc(first.name || _studentFilter) + '</h3>' +
     '<div style="font-size:12.5px;color:var(--text-secondary)">' +
     (courses.length ? esc(courses.join(", ")) : "") + (periods.length ? " · Period " + esc(periods.join(", ")) : "") +
     ' · ' + escNum(rows.length) + ' assignment' + (rows.length === 1 ? '' : 's') + ' below</div>';
@@ -2609,13 +2621,7 @@ function loadData() {
 
 function render(data) {
   const main = document.getElementById("main");
-  // NEW (finding #13): cache so a warm-up-readiness filter click can
-  // re-render without a fresh round-trip — see applyWrFilter()/clearWrFilter().
-  _lastDashData = data;
-  // Any refresh (manual, term change, or a cache revalidation) rebuilds the
-  // whole list via innerHTML — preserve where the teacher was scrolled to
-  // instead of dumping them back to the top of a long roster.
-  const _scrollTop = main.scrollTop;
+  _lastDashData = data; // a filter click renders again from this, with no server call
   if (!data || !data.students || data.students.length === 0) {
     // "No results" from picking a term with nothing in it is a completely
     // different situation from "this class genuinely has no roster yet" —
@@ -2639,11 +2645,7 @@ If you expect to see students here:
     </div>`;
     document.getElementById("loading").style.display = "none";
     main.style.display = "block";
-    // FIXED: this early return used to skip straight past the term-dropdown
-    // population/sync logic at the end of this function, so a teacher who
-    // hit a genuinely empty roster (or an empty filtered term) never got
-    // real term options in the dropdown at all — mirrors the same fix
-    // already applied to _populateTermDropdown() in 13_StudentDashboard.js.
+    // An empty roster or term still needs the real term options.
     _populateTermDropdown(data);
     return;
   }
@@ -2822,7 +2824,6 @@ If you expect to see students here:
   main.innerHTML = html;
   document.getElementById("loading").style.display = "none";
   main.style.display = "block";
-  main.scrollTop = _scrollTop;
   document.getElementById("footer").textContent = "Last refreshed: " + data.generatedAt;
 
   // ── M2: Render warm-up readiness panel ───────────────────────────────────
@@ -2841,10 +2842,7 @@ If you expect to see students here:
   _populateTermDropdown(data);
 }
 
-// Was only ever called from the end of the full-render path, so the term
-// dropdown never got populated with real options when a filtered view came
-// back empty — factored out so both branches can call it (same fix as
-// 13_StudentDashboard.js's helper of the same name).
+// The term dropdown's real options (both of render()'s paths need it).
 function _populateTermDropdown(data) {
   const sel = document.getElementById("term-filter");
   if (!sel) return;

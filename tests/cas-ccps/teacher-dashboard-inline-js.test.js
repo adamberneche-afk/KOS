@@ -606,6 +606,44 @@ test("the student page offers last week's report, builds it on request, and copi
   assert.match(panel(), /Last week&#39;s report could not be built\./, 'a failed build says so, escaped');
 });
 
+test('a tapped name goes to the filters and the student\'s page under them, and takes the focus', () => {
+  const { context, els } = renderedRoster(filterRoster3());
+  const did = [];
+  els['student-panel'] = { innerHTML: '', focus: (o) => did.push(['focus', o.preventScroll]) };
+  context.document.querySelector = (q) => (q === '.roster-filters' ? { scrollIntoView: (o) => did.push(['scroll', o.block]) } : null);
+  context.google = { script: { run: runStub({ keys: [] }) } };
+  context.openStudent('amy@example.invalid');
+  assert.deepEqual(did, [['focus', true], ['scroll', 'start']]);
+  assert.match(els.main.innerHTML, /<section id="student-panel" class="student-panel" tabindex="-1" aria-labelledby="student-panel-name"><h3 id="student-panel-name">Amy<\/h3>/);
+});
+
+test('a tapped name outside the course or period chosen opens; one with no rows says why and keeps the filters', () => {
+  const { context, els, data } = renderedRoster(filterRoster3());
+  context.google = { script: { run: runStub({ keys: [] }) } };
+  const roster = filterRoster3(), amy = roster.find((r) => r.googleId === 'amy@example.invalid');
+  const other = roster.find((r) => r.period !== amy.period).period;
+  context.setPeriodFilter(other);
+  assert.doesNotMatch(els.main.innerHTML, /id="student-panel"/);
+  context.openStudent(amy.googleId);
+  assert.match(els.main.innerHTML, /<h3 id="student-panel-name">Amy</);
+  assert.match(els.main.innerHTML, /<option value="" selected>All periods/);
+  // Inside the period chosen, the filter stays.
+  context.setPeriodFilter(amy.period);
+  context.openStudent(amy.googleId);
+  assert.match(els.main.innerHTML, new RegExp('<option value="' + amy.period + '" selected>Period'));
+
+  context.setPeriodFilter(other);
+  context.openStudent('gone@example.invalid');
+  assert.match(els.main.innerHTML, /<p id="student-note"[^>]*>This student has no assignments yet/);
+  assert.match(els.main.innerHTML, new RegExp('<option value="' + other + '" selected>Period'));
+  assert.doesNotMatch(els.main.innerHTML, /id="student-panel"|gone@example/);
+  data.activeTerm = '2627_MP2';
+  context.openStudent('gone@example.invalid');
+  assert.match(els.main.innerHTML, /<p id="student-note"[^>]*>This student has no work in the marking period shown\. To see their page, choose “Whole school year”/);
+  context.render(data);
+  assert.doesNotMatch(els.main.innerHTML, /student-note/, 'said once');
+});
+
 test('a name in the list opens that student\'s page: report and Student Context by week', () => {
   const { main, context, els } = renderedRoster(filterRoster3());
   assert.match(main, /<button type="button" class="name-link" data-student="amy@example.invalid"[^>]*>Amy<\/button>/);
