@@ -1710,10 +1710,10 @@ function _wuPrevious(w, label) {
   if (w.score) {
     h += '<div class="wu-score"><b>' + esc(w.score.points) + '/' + esc(w.score.max) + '</b>' +
       (w.score.extra ? ' <span class="wu-plus">+' + esc(w.score.extra) + ' extra credit</span>' : '') +
-      '<span class="wu-parts">Length ' + esc(w.score.length) + '/' + esc(w.score.lengthMax) +
+      '<span class="wu-parts">' + (w.score.byTeacher ? 'Your teacher set this score.' : 'Length ' + esc(w.score.length) + '/' + esc(w.score.lengthMax) +
       ' · Grammar ' + esc(w.score.grammar) + '/' + esc(w.score.grammarMax) +
       ' · Engagement ' + esc(w.score.engagement) + '/' + esc(w.score.engagementMax) +
-      ' (' + WU_FULL_WORDS + '+ words for full length)</span></div>';
+      ' (' + WU_FULL_WORDS + '+ words for full length)') + '</span></div>';
   }
   if (w.feedback) h += '<div class="wu-feedback">' + esc(w.feedback) + '</div>';
   if (!w.textBox) h += _wuOpenLink(w);

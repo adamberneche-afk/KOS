@@ -31,7 +31,7 @@ function wqRow(date, lesson, profile) {
 function load(rows, levels) {
   const { exported, sandbox } = loadGasFiles(
     [S('00_SharedConfig.js'), S('00c_CentralLedgerShared.js'), S('00d_TeacherDashboardShared.js'), S('00e_StudentDashboardShared.js'),
-      S('00k_FlowPause.js'), S('13_StudentDashboard.js'), S('13e_StudentDashboardWarmUpCue.js'), S('71_TurnInCodes.js'), S('71b_TurnInStudent.js')],
+      S('00k_FlowPause.js'), S('13_StudentDashboard.js'), S('80_WarmUpPoints.js'), S('13e_StudentDashboardWarmUpCue.js'), S('71_TurnInCodes.js'), S('71b_TurnInStudent.js')],
     ['getStudentWarmUps_', 'dashWarmUpCue_', 'WU_CUE_CLIENT_JS', 'CLIENT_ESC_JS'],
     { Session: { getActiveUser: () => ({ getEmail: () => ME }), getScriptTimeZone: () => 'America/New_York' } });
   const ss = sandbox.SpreadsheetApp.create('Central Ledger');

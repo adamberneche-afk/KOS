@@ -556,8 +556,9 @@ function buildWarmupData_(wqData) {
 
     result[email].scores.push({
       // SCORED or INCOMPLETE (25's stamp for a blank answer), so a count of
-      // students who answered can leave the blank ones out.
-      status:           status,
+      // students who answered can leave the blank ones out. One the teacher
+      // gave points for (80d) is SCORED and still blank.
+      status:           status === "SCORED" && String(row[WQ.WORD_COUNT]).trim() === "0" ? "INCOMPLETE" : status,
       queue_id:         queueId,
       lesson_id:        lessonId,
       date:             date,

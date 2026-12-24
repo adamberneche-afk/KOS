@@ -100,7 +100,7 @@ The header keeps what you use every day. The other tools are under **More ▾**.
 | ✉ Parent Reports | This week's report for each student, to copy into an email you send yourself. Course and Student pickers show one course or one student. See Parent Reports |
 | 🎓 Competency ratings | Confirm or set each student's SCR rating, with the work behind it, and change one you gave. See Grading and Competency Ratings |
 | 📅 Lessons | Start dates, rollout status, and lesson edits. See Lessons and Start Dates. The tools for building a course (Lesson map, Use pacing, Course starts, Start a course, Paste from your designer, Canvas-course drafts) are in `cas-ccps/docs/BUILD_YOUR_COURSE.md` |
-| ✏ Warm-up points | Each student's warm-up points for a marking period and course, against the term's goal. Set the goal for the term here (**Save goal**); until you do, it is 100. Students see their points out of this goal |
+| ✏ Warm-up points | Each student's warm-up points for a marking period and course, against the term's goal. Set the goal for the term here (**Save goal**); until you do, it is 100. Students see their points out of this goal. Choose a student to see each warm-up with its question, answer and score, and press **Change score** to give it your own: pick 0 to 10 and why, then **Save score**. It counts right away, the AI never writes over it, and you can put the AI’s score back |
 | 🗺 Class map | Per course, each student against each competency with evidence this school year: Shown, Partly shown or Not shown yet, with the counts. A blank cell means no evidence yet, not a gap |
 | ⚙ Settings | Each feature on or off per course, the marking period dates, and activity and delay days. See Settings |
 | 👁 View as a student | Opens the Student Dashboard in a new tab as a made-up student, “Demo Student”, on your own lessons, in every card state. Press its buttons to see what a student sees; nothing is saved and no document opens. Bookmark that tab to come back to it. Only you can open it: anyone else gets their own page |
@@ -304,6 +304,7 @@ Use the year menu in the header. It starts on **Whole school year**. Pick a mark
 | A new lesson | ✅ Through a draft | 📅 Lessons → + New lesson |
 | Features (feedback as a comment, warm-ups, the rollout, the reflection, the warm-up style lock, parent reports, home language, the Canvas cartridge) | ✅ Yes | ⚙ Settings, per course |
 | The warm-up points goal | ✅ Yes | ✏ Warm-up points → Goal for the term |
+| A warm-up score the AI gave | ✅ Yes | ✏ Warm-up points → the student → Change score. Don't type it into a sheet: the score is kept in two places, and this sets both |
 | Marking period dates | ✅ Yes | ⚙ Settings → Marking periods |
 | Activity and delay days | ✅ Yes | ⚙ Settings → Activity and delay days |
 | Student details (name, class, period) | ❌ Ask your admin | They come from the Canvas roster |

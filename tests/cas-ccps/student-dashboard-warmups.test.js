@@ -17,7 +17,8 @@ const S = (f) => path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', f);
 const ME = 'student@ccpsnet.net';
 
 let n = 0;
-function wqRow({ googleId = ME, date, status, docId = '', extraCredit = '', feedback = '', scores = null }) {
+function wqRow({ googleId = ME, date, status, docId = '', extraCredit = '',
+  feedback = status === 'SCORED' ? 'Your response has been reviewed.' : '', scores = null }) { // 41 always writes some
   const row = new Array(21).fill('');
   row[0] = 'WQ-' + (++n);
   row[4] = googleId;
@@ -34,7 +35,7 @@ function wqRow({ googleId = ME, date, status, docId = '', extraCredit = '', feed
 // rows: [{ wq, tb? }] where tb is { warmup, response, submittedAt, reply }.
 function load(rows, viewer = ME) {
   const { exported, sandbox } = loadGasFiles(
-    [S('00_SharedConfig.js'), S('00f_SystemTextScreen.js'), S('00c_CentralLedgerShared.js'), S('00d_TeacherDashboardShared.js'), S('00i_CasTheme.js'), S('00e_StudentDashboardShared.js'), S('00k_FlowPause.js'), S('13_StudentDashboard.js'), S('91_TalkRequests.js'), S('91b_TalkRequestStudent.js'), S('13e_StudentDashboardWarmUpCue.js'), S('71_TurnInCodes.js'), S('71b_TurnInStudent.js')],
+    [S('00_SharedConfig.js'), S('00f_SystemTextScreen.js'), S('00c_CentralLedgerShared.js'), S('00d_TeacherDashboardShared.js'), S('00i_CasTheme.js'), S('00e_StudentDashboardShared.js'), S('00k_FlowPause.js'), S('13_StudentDashboard.js'), S('80_WarmUpPoints.js'), S('91_TalkRequests.js'), S('91b_TalkRequestStudent.js'), S('13e_StudentDashboardWarmUpCue.js'), S('71_TurnInCodes.js'), S('71b_TurnInStudent.js')],
     ['getStudentWarmUps_', 'resolveWarmUpStatus_', 'buildStudentDashboardHtml_', 'submitWarmUpAnswer', 'submitWarmUpReply'],
     { Session: { getActiveUser: () => ({ getEmail: () => viewer }), getScriptTimeZone: () => 'America/New_York' } });
   const ss = sandbox.SpreadsheetApp.create('Central Ledger');
@@ -115,7 +116,7 @@ test('with no later class queued, the last warm-up stays open through day + 6, t
 test('the score shows with the feedback: out of 10, its parts, extra credit on top', () => {
   let { exported, ss } = load([{ wq: wqRow({ date: '2026-10-20', status: 'SCORED', scores: [5, 1, 2, 8] }), tb: {} }]);
   assert.deepEqual(exported.getStudentWarmUps_(ss, CFG, ME, NOW).previous.score,
-    { points: 8, max: 10, lengthMax: 6, grammarMax: 1, engagementMax: 3, length: 5, grammar: 1, engagement: 2, extra: 0 });
+    { points: 8, max: 10, lengthMax: 6, grammarMax: 1, engagementMax: 3, length: 5, grammar: 1, engagement: 2, extra: 0, byTeacher: false });
   ({ exported, ss } = load([{ wq: wqRow({ date: '2026-10-20', status: 'SCORED', extraCredit: 1, scores: [5, 1, 2, 9] }), tb: {} }]));
   const sc = exported.getStudentWarmUps_(ss, CFG, ME, NOW).previous.score;
   assert.deepEqual([sc.points, sc.extra], [8, 1]);

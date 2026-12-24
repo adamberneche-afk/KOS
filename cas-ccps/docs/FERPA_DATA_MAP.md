@@ -40,7 +40,7 @@ earlier is past; a 1-year record from 2024-25 or earlier is past.
 
 | Tier | Period | Records | Script Property |
 |---|---|---|---|
-| Record: what a grade, a rating decision or a disclosure rests on, and the student's own work | 5 years | `Ledger`, `StudentAssignments`, `StudentDocRegistry`, `EvaluationLog`, `ReflectionLog`, `PartUnlocks`, `FormSnapshots` (and the snapshot doc each row names), `TurnInCodes`, `TurnInChecks`, `TurnInOverrides`, `TurnInCanvasRuns`, `FamilyContactLog`, `StudentHomeLanguage`, `ResultCorrections` | `LEDGER_RETENTION_YEARS` |
+| Record: what a grade, a rating decision or a disclosure rests on, and the student's own work | 5 years | `Ledger`, `StudentAssignments`, `StudentDocRegistry`, `EvaluationLog`, `ReflectionLog`, `PartUnlocks`, `FormSnapshots` (and the snapshot doc each row names), `TurnInCodes`, `TurnInChecks`, `TurnInOverrides`, `TurnInCanvasRuns`, `FamilyContactLog`, `StudentHomeLanguage`, `ResultCorrections`, `WarmUpScoreChanges` | `LEDGER_RETENTION_YEARS` |
 | | 5 years | `CompetencyEvidence` | `COMPETENCY_EVIDENCE_RETENTION_YEARS` |
 | | 5 years | `SCRDecisionLog` | `SCR_RETENTION_YEARS` |
 | | 5 years | `ParentReportLog` | `PARENT_REPORT_RETENTION_YEARS` |
@@ -376,8 +376,8 @@ content.
 |---|---|
 | **Fields** | Queue ID, lesson ID, student email, student name, "GoogleID" (= email), lesson date, **lesson-context snapshot** and **student-profile snapshot** (both full JSON payloads sent to Studio Flows 3/5), status, generated doc ID/URL, word count, grammar/engagement/total scores, extra credit, Flow 4 feedback, response text, archetype, bridge output; after them `archive_status`, `delivered_at` and `answered_at` (2026-10-23: when it was delivered, and when the student last answered: the text box's save time or the doc's last edit) |
 | **Why collected** | The working table for warm-up generation, scoring, and feedback. Studio Flows 3, 4 and 5 no longer touch it: `41_WarmUpFlowBridge.js` copies what each needs into `Flow3Input`/`Flow4Input`/`Flow5Input`, and applies their answers from `WarmUpFlowReturn` back here. |
-| **Written by** | Script 24 (build), Script 25 (scoring, `answered_at`), Script 41 (the harvest of Flows 3/4/5: doc creation or the text-box warm-up, archetype, bridge output, scores, `delivered_at`), Script 34 (`archive_status`) |
-| **Read by** | Script 23 (nightly), Script 25, Script 41, Script 34c (counts only) |
+| **Written by** | Script 24 (build), Script 25 (scoring, `answered_at`), Script 41 (the harvest of Flows 3/4/5: doc creation or the text-box warm-up, archetype, bridge output, scores, `delivered_at`), Script 34 (`archive_status`), Script 80d (the teacher's change to a score: total and status) |
+| **Read by** | Script 23 (nightly), Script 25, Script 41, Script 34c (counts only), Script 80d (the teacher's own students' warm-ups, one student at a time) |
 | **Visible to** | Apps Script in the Central Ledger project (24, 25, 41, 34). Studio Flows 3/4/5 see only the input row 41 writes for them, which carries the lesson and profile snapshots (first name only, see "Flow 3 name exposure"). Since 2026-11-01 Flow 5 is retired (merged into Flow 3): Flow 3's PromptText carries a returning student's last warm-up answer, which Flow 5's input used to, for the lead-in it now writes; the answer is passed through `neutralizeSystemText_` first, as it was for Flow 5. `Flow5Input` gets no new rows and keeps its old ones until retention ages them out. The custom steps that once did this pre/post-processing (`archive/2026-27-Q2/cas-ccps/archived/studio-steps/`) are **blocked on this account and superseded** by 41. The student sees their own warm-up, in its doc or on the Student Dashboard. |
 | **Retention** | `WARMUP_QUEUE_RETENTION_YEARS` (Script Property, default 1 school year since 2026-10-13 — see the retention schedule above) via `_archiveExpiredWarmUpQueueRows_()` (`34_QueueWatchdog.js`, which already owns this tab's health monitoring), run automatically on every daily health check and every on-demand admin health check, anchored on `lesson_date`. A row past the window gets `archive_status` set to `"ARCHIVED"`; actual deletion is never automatic. Reversible via the `♻️ Reactivate WarmUpQueue Rows` menu item (`reactivateWarmUpQueueArchival()`), same operational-data treatment as CompetencyEvidence above — this was the one major operational tab with no retention mechanism at all until a third-party review found the gap. |
 
@@ -385,8 +385,10 @@ content.
 
 ### WarmUpRegistry
 Per-warm-up record (student email/name, teacher, doc ID/URL, generated-at,
-scores, term). Read by Script 23 only; not surfaced to any teacher/student
-UI directly.
+scores, term). Its total is what counts: 80's tally reads it for the teacher's
+Warm-up points panel, the student's own points and the term report. 80d shows
+a teacher each of a student's warm-ups with its score, and writes the total
+when the teacher changes one.
 
 ### WarmUpTextBox
 One row per warm-up answered on the Student Dashboard (`WARMUP_TEXT_BOX`),
@@ -540,6 +542,15 @@ ones, and one with a decision only when SCRDecisionLog holds that decision.
 | **Read by** | 94b: the work being changed. 07 and 13g: whether a result was changed, for the teacher's row and the student's card. |
 | **Visible to** | The authorized teacher, via `_isAuthorizedTeacher_()`, only for their own students this school year; the student sees that their teacher changed the result, not the reason |
 | **Retention** | `LEDGER_RETENTION_YEARS` (RECORD tier, 5 years) in 57's schedule, by `CorrectedAt` |
+
+### WarmUpScoreChanges
+| | |
+|---|---|
+| **Fields** | Changed-at, teacher email, student email, the warm-up's queue ID and lesson date, the points the AI gave and the status they had, the points before and after, reason (one of five fixed choices, or put back), stands (YES or NO). No typed text, no answer. |
+| **Why collected** | **The teacher's changes to warm-up scores** (`80d_WarmUpScores.js`): what the AI gave, what the teacher decided and why, so a change to part of a grade is on record and can be put back. The change itself is made in `WarmUpRegistry` (`total_score`) and `WarmUpQueue` (`total_score`, `status`). |
+| **Read by** | 80d: the student whose warm-ups are open |
+| **Visible to** | The authorized teacher, via `_isAuthorizedTeacher_()`, only for their own warm-ups of this school year; the card of a student's last warm-up says their teacher set the score, never the reason |
+| **Retention** | `LEDGER_RETENTION_YEARS` (RECORD tier, 5 years) in 57's schedule, by `ChangedAt` |
 
 ### WarmUpGoals
 | | |

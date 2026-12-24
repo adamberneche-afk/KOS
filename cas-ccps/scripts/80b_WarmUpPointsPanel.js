@@ -11,7 +11,8 @@
 // the Ledger, and per term the points earned out of the possible (80's
 // rule), the warm-ups scored out of those delivered, extra credit, and the
 // grade toward the term's goal, which the teacher sets here (80's
-// WarmUpGoals tab, one row per change).
+// WarmUpGoals tab, one row per change). A student's name opens their warm-ups
+// one by one, where a score can be changed (80d, 80e).
 //
 // WHO CAN CALL: getWarmUpPoints and setWarmUpGoal check
 // _isAuthorizedTeacher_() first and answer { success: false, error: "Not
@@ -31,7 +32,7 @@ function getWarmUpPoints() {
   }
 }
 
-// { success, currentTerm, terms: [{ term, label }], students: [{ name,
+// { success, currentTerm, terms: [{ term, label }], students: [{ name, ref (80),
 // courses, periods, terms: { term: 80's warmUpTermSummary_ } }] }, students
 // by name. A student no longer on this year's Ledger keeps their points,
 // with no course.
@@ -50,7 +51,7 @@ function warmUpPointsPayload_(ss, cfg, now) {
   const students = Object.keys(tally.students).map(function (email) {
     const st = tally.students[email];
     const r = roster[email] || { courses: [], periods: [] };
-    const out = { name: st.name, courses: r.courses, periods: r.periods, terms: {} };
+    const out = { name: st.name, ref: st.ref, courses: r.courses, periods: r.periods, terms: {} };
     Object.keys(st.terms).forEach(function (t) { out.terms[t] = warmUpTermSummary_(st.terms[t], goalOf[t].goal); });
     return out;
   }).sort(function (a, b) { return a.name.localeCompare(b.name); });
@@ -107,7 +108,7 @@ function _wupRoster_(ss, cfg) {
   return out;
 }
 
-// The panel's markup and client code, for 07's page.
+// The panel's markup and client code, and the one-student view's (80e), for 07's page.
 function warmUpPointsPanelHtml_() {
-  return renderPageTemplate_("80c_WarmUpPointsPanel", {});
+  return renderPageTemplate_("80c_WarmUpPointsPanel", {}) + renderPageTemplate_("80e_WarmUpScoresPanel", {});
 }
