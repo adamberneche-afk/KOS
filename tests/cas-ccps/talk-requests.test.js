@@ -16,10 +16,10 @@ const { loadGasFiles } = require('../harness/gas-sandbox');
 const S = (f) => path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', f);
 const FILES = ['00_SharedConfig.js', '00c_CentralLedgerShared.js', '00d_TeacherDashboardShared.js', '00i_CasTheme.js',
   '00e_StudentDashboardShared.js', '13_StudentDashboard.js', '91_TalkRequests.js', '91b_TalkRequestStudent.js',
-  '13g_StudentDashboardCards.js', '13e_StudentDashboardWarmUpCue.js', '13c_StudentDashboardLessons.js', '71_TurnInCodes.js',
+  '13g_StudentDashboardCards.js', '94_ResultCorrections.js', '13e_StudentDashboardWarmUpCue.js', '13c_StudentDashboardLessons.js', '71_TurnInCodes.js',
   '71b_TurnInStudent.js', '07_TeacherDashboard.js', '22_LessonContextHandler.js', '80_WarmUpPoints.js', '80b_WarmUpPointsPanel.js',
   '81_FragileConcepts.js', '82_DoneForYou.js', '36b_LastWeekParentReport.js', '83_FamilyContactLog.js', '85_HomeLanguage.js',
-  '90_FeedbackHistory.js', '91d_TalkRequestTeacher.js', '84_ClassMap.js', '56_LessonPacing.js'].map(S);
+  '90_FeedbackHistory.js', '91d_TalkRequestTeacher.js', '94b_ResultCorrectionTeacher.js', '84_ClassMap.js', '56_LessonPacing.js'].map(S);
 const TEACHER = 'teacher@example.com'; // the sandbox's signed-in user
 const AMY = ['1234567', 'example.invalid'].join('@');
 const BEN = ['7654321', 'example.invalid'].join('@');

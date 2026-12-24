@@ -478,11 +478,12 @@ function foldPartRows_(students, now) {
       heldByFailure: heldDays >= 1 ? { schoolDays: heldDays } : null,
       parts: x.map(function (s) {
         return { n: s.part.n, title: s.part.title, open: s.status !== "SCHEDULED", docUrl: s.status !== "SCHEDULED" ? s.docUrl : null,
-          workType: s.workType || "doc" };
+          workType: s.workType || "doc", configId: s.configId, statusClass: s.statusClass, checkCount: s.checkCount };
       }),
       nextPart: next ? { n: next.part.n, title: next.part.title } : null,
       // Every open part whose feedback is held for the teacher (39g): an
       // earlier part's would be hidden under the furthest one.
+      corrected: open.some(function (s) { return s.corrected; }), // 94: any part's
       heldParts: held.length ? held.map(function (s) { return { n: s.part.n, configId: s.configId }; }) : null
     });
   });

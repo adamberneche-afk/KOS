@@ -63,6 +63,7 @@ Need to change what a lesson says, or add one? Use **Edit** or **+ New lesson** 
 | Grade | Canvas (SpeedGrader). Students paste their turn-in code there; check the codes each week in 🎟 Turn-in codes |
 | See who is waiting for a check | The waiting strip under the header: students waiting over 10 minutes, with Give a code |
 | Answer a student who asked to talk | The Talk to list: talk in class, then mark it Talked |
+| Correct a wrong AI result | The student's row: Change result. Pick Passed or Revise and what the work shows; their card says you changed it |
 | Release held feedback | The line above the list that counts held feedback: Show them → Read and release → |
 | Send parent reports | ✉ Parent Reports: copy a student's report and paste it into an email you send from your own account. KOS never sends it |
 | See another part of the year | The menu that says “Whole school year”: pick a marking period |

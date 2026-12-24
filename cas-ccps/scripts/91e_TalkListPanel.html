@@ -23,11 +23,16 @@
 </style>
 <script>
 const TK_RELOAD_MS = 5 * 60 * 1000;
-let _tk = { data: null, open: true, msg: "", failed: false };
+let _tk = { data: null, open: true, msg: "", fix: null, failed: false };
+// The last message, and after "The feedback was wrong" the way to change that result (94c).
+function talkMsgHtml() {
+  return '<span id="tk-msg" role="status" aria-live="polite">' + esc(_tk.msg) + '</span>' + (_tk.msg && _tk.fix
+    ? ' <button type="button" id="tk-fix" onclick="openResultCorrection(_tk.fix.configId, _tk.fix.name, this)">Change the result →</button>' : '');
+}
 function talkListHtml(d) {
   const list = (d && d.success && d.open) || [];
   const failed = _tk.failed ? '<p class="tk-failed">' + esc("Couldn't load the talk list, so someone who asked may be missing. Press ↻ Refresh to try again.") + '</p>' : '';
-  if (!list.length) return failed + '<span id="tk-msg" role="status" aria-live="polite">' + esc(_tk.msg) + '</span>';
+  if (!list.length) return failed + talkMsgHtml();
   let h = failed + '<div class="tk-head"><b>' + esc("Talk to: " + list.length + (list.length === 1 ? " student" : " students")) + '</b> ' +
     '<span class="tk-sub">asked to talk with you about their feedback, after revising twice</span> ' +
     '<button type="button" id="tk-toggle" aria-expanded="' + _tk.open + '" aria-controls="tk-list" onclick="toggleTalkList()">' + (_tk.open ? "Hide" : "Show") + '</button></div>';
@@ -41,8 +46,7 @@ function talkListHtml(d) {
         return '<option value="' + esc(o.key) + '">' + esc(o.label) + '</option>';
       }).join("") + '</select></label> <label><input type="checkbox" id="tk-concern-' + i + '"> Concern (for my follow-up)</label> ' +
       '<button type="button" class="tk-talked" data-tk="' + i + '" onclick="markTalkedFromList(this)">Talked</button></div></li>';
-  }).join("") + '</ul>' +
-  '<span id="tk-msg" role="status" aria-live="polite">' + esc(_tk.msg) + '</span>';
+  }).join("") + '</ul>' + talkMsgHtml();
   return h;
 }
 // The button to the work the student asked about, labeled as the class list's
@@ -80,7 +84,7 @@ function toggleTalkList() {
 function loadTalkList() {
   google.script.run.withSuccessHandler(function (d) {
     _tk.failed = !(d && d.success);
-    if (!_tk.failed) { _tk.data = d; _tk.msg = ""; }
+    if (!_tk.failed) { _tk.data = d; _tk.msg = ""; _tk.fix = null; }
     renderTalkList();
   }).withFailureHandler(function () { _tk.failed = true; renderTalkList(); }).getTalkList();
 }
@@ -95,7 +99,9 @@ function markTalkedFromList(btn) {
     if (res && res.success) {
       _tk.data = res;
       _tk.msg = res.note || ("Marked: talked with " + q.name + ".");
+      _tk.fix = outcome === "WRONG" ? { configId: q.configId, name: q.name + ", " + q.assignment } : null;
     } else {
+      _tk.fix = null;
       _tk.msg = (res && res.error) || "Couldn't save. Try again.";
       btn.disabled = false; btn.textContent = "Talked";
     }

@@ -2,7 +2,8 @@
 // FILE: 63_DocHeader.js
 // PROJECTS: cas-ccps:central-ledger (02 stamps the header, 37 sets results)
 //           cas-ccps:student-dashboard (13 sets CHECKING, "waiting for feedback")
-//           and cas-ccps:teacher-dashboard (90 links each feedback comment)
+//           and cas-ccps:teacher-dashboard (90 links each feedback comment;
+//           94b sets a result the teacher changed)
 // PURPOSE: The assignment doc's page header: who and what, a dashboard link, and the feedback line.
 // Not in 00: it calls DocumentApp, and not every project that loads 00 has
 // the documents scope.
@@ -28,6 +29,10 @@ const DOC_FEEDBACK_STATES  = {
   HELD:          { text: "checked {when}. Your teacher may be reviewing this feedback.", color: DOC_HEADER_GREY, bold: false }, // 39g
   PASSED:        { text: "✅ Passed ({when}). See {where}.", color: "#184A34", bold: true },
   REVISE:        { text: "✏️ Revise, then submit again ({when}). Read {where} first.",
+                   color: "#7A460E", bold: true },
+  // The teacher changed the AI's result (94b); the feedback itself is still the AI's.
+  TEACHER_PASSED: { text: "✅ Passed. Your teacher changed the AI's result ({when}). See {where} for the AI's feedback.", color: "#184A34", bold: true },
+  TEACHER_REVISE: { text: "✏️ Revise, then submit again. Your teacher changed the AI's result ({when}). See {where} for the AI's feedback.",
                    color: "#7A460E", bold: true },
   // Honest failure states (2026-10-22, UX audit fix-first 4): the line used
   // to say "waiting for feedback" for good after a timeout or a failed

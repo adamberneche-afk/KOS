@@ -2987,7 +2987,7 @@ If you expect to see students here:
             ? `<a class="doc-link" href="${esc(safeDocUrl(s.docUrl))}" target="_blank">${workTypeShort(s.workType) ? "Open " + workTypeShort(s.workType) : "Open document"} ↗</a>`
             : '<span style="color:var(--text-secondary);font-size:13px;">Document not yet available</span>'
           }
-          ${wrNextStep}
+          ${correctionRowHtml(s)}${wrNextStep}
           ${reviewNextStep}
           ${s.flagReason ? `<div class="flag-reason" style="font-size:13px;color:#b3261e;margin-top:4px">${esc(s.flagReason)}</div>` : ""}
         </div>

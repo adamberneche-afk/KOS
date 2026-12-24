@@ -55,9 +55,10 @@ const TAB_NAMES = {
   Flow3Input: 'Flow3Input', Flow4Input: 'Flow4Input', Flow5Input: 'Flow5Input',
   ReviewQueue: 'ReviewQueue', STAGING_PIPELINE: 'STAGING_PIPELINE',
   TalkRequests: 'TalkRequests',
+  ResultCorrections: 'ResultCorrections',
 };
 const RECORD = ['Ledger', 'StudentAssignments', 'StudentDocRegistry', 'CompetencyEvidence', 'SCRDecisionLog', 'EvaluationLog', 'ReflectionLog',
-  'ParentReportLog', 'PartUnlocks', 'FormSnapshots', 'TurnInCodes', 'TurnInChecks', 'TurnInOverrides', 'TurnInCanvasRuns', 'FamilyContactLog', 'StudentHomeLanguage'];
+  'ParentReportLog', 'PartUnlocks', 'FormSnapshots', 'TurnInCodes', 'TurnInChecks', 'TurnInOverrides', 'TurnInCanvasRuns', 'FamilyContactLog', 'StudentHomeLanguage', 'ResultCorrections'];
 
 function byLabel(results) {
   const r = {};

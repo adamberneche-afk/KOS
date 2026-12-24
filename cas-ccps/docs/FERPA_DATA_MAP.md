@@ -40,7 +40,7 @@ earlier is past; a 1-year record from 2024-25 or earlier is past.
 
 | Tier | Period | Records | Script Property |
 |---|---|---|---|
-| Record: what a grade, a rating decision or a disclosure rests on, and the student's own work | 5 years | `Ledger`, `StudentAssignments`, `StudentDocRegistry`, `EvaluationLog`, `ReflectionLog`, `PartUnlocks`, `FormSnapshots` (and the snapshot doc each row names), `TurnInCodes`, `TurnInChecks`, `TurnInOverrides`, `TurnInCanvasRuns`, `FamilyContactLog`, `StudentHomeLanguage` | `LEDGER_RETENTION_YEARS` |
+| Record: what a grade, a rating decision or a disclosure rests on, and the student's own work | 5 years | `Ledger`, `StudentAssignments`, `StudentDocRegistry`, `EvaluationLog`, `ReflectionLog`, `PartUnlocks`, `FormSnapshots` (and the snapshot doc each row names), `TurnInCodes`, `TurnInChecks`, `TurnInOverrides`, `TurnInCanvasRuns`, `FamilyContactLog`, `StudentHomeLanguage`, `ResultCorrections` | `LEDGER_RETENTION_YEARS` |
 | | 5 years | `CompetencyEvidence` | `COMPETENCY_EVIDENCE_RETENTION_YEARS` |
 | | 5 years | `SCRDecisionLog` | `SCR_RETENTION_YEARS` |
 | | 5 years | `ParentReportLog` | `PARENT_REPORT_RETENTION_YEARS` |
@@ -529,6 +529,15 @@ SCRDecisionLog once a teacher actually confirms a rating.
 | **Read by** | 91b: the student's own requests, for the card on their work. 91d: the Teacher Dashboard's "Talk to" list, the teacher's own students' open requests. 86's morning check: a count of open requests and the oldest's age, no names. 91f, through 69's weekly report: counts by week and course in the `TalkMeasures` tab (requests, talks, days to talk, reasons, outcomes), no identifier. |
 | **Visible to** | The student, their own requests only (by session identity); the authorized teacher, via `_isAuthorizedTeacher_()`, only requests for their own students |
 | **Retention** | Working data in 57's schedule, by `RequestedAt`, until D-B decides its tier |
+
+### ResultCorrections
+| | |
+|---|---|
+| **Fields** | Corrected-at, teacher email, student email, the work's file ID and ConfigID, attempt (the check count), the AI's result, the result before and after, the outcomes changed (evidence IDs with the outcome before and after), reason (one of four fixed choices, or put back), stands (YES or NO). No typed text. |
+| **Why collected** | **The teacher's changes to AI results they disagree with** (`94b_ResultCorrectionTeacher.js`): what the AI said, what the teacher decided and why, so a change is on record and can be put back. The change itself is made in the `Ledger` row (`LastResult`, `FirstPassedAt`), in `CompetencyEvidence` (`outcome`, and `SET_ASIDE` in `archive_status` for a row that no longer counts) and in the student's undecided `SCRSuggestions` rows. |
+| **Read by** | 94b: the work being changed. 07 and 13g: whether a result was changed, for the teacher's row and the student's card. |
+| **Visible to** | The authorized teacher, via `_isAuthorizedTeacher_()`, only for their own students this school year; the student sees that their teacher changed the result, not the reason |
+| **Retention** | `LEDGER_RETENTION_YEARS` (RECORD tier, 5 years) in 57's schedule, by `CorrectedAt` |
 
 ### WarmUpGoals
 | | |

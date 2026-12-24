@@ -36,7 +36,11 @@ The waiting strip under the header lists the teacher’s own students who have w
 
 #### Students who asked to talk In person
 
-A student whose work has come back Revise twice can ask to talk about that feedback: a sign-up, not a message, one open at a time, three per marking period. “Students to talk to” lists them, each with a button that opens the work they asked about; after the conversation the teacher marks it **Talked** with an outcome. Nothing changes a score or the feedback.
+A student whose work has come back Revise twice can ask to talk about that feedback: a sign-up, not a message, one open at a time, three per marking period. “Students to talk to” lists them, each with a button that opens the work they asked about; after the conversation the teacher marks it **Talked** with an outcome. After “The feedback was wrong” the list offers **Change the result**.
+
+#### Correcting an AI result When it happens
+
+**Change result** on a checked row sets Passed or Revise and what the work shows for each goal, with a reason from a list. It reaches the roster, the student’s card (which says the teacher changed it), the evidence, the suggested ratings not yet confirmed and the document’s feedback line. The AI’s written feedback stays as it was, every change is logged with what the AI said, and it can be put back. A new submission gets a new result.
 
 #### Held feedback When it happens
 
