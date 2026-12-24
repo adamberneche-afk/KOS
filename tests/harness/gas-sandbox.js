@@ -911,6 +911,10 @@ class FakeParagraph {
   setSpacingBefore(pt) { this.spacingBefore = pt; return this; }
   // Real Docs drops the old text's formatting, links included.
   setText(text) { this.text = text; this.links = []; return this; }
+  // Real Apps Script API — Paragraph.appendText(text): adds a run at the end
+  // and returns it as a Text element. First needed by cas-ccps 16's summary
+  // pages ("Label:  value", the label bold).
+  appendText(text) { this.text += text; return this.editAsText(); }
   setGlyphType() { return this; }
   // Real Apps Script API — Element.asText(), the Text-typed view
   // findText()'s callers mutate through (deleteText/insertText), rather
@@ -1462,8 +1466,10 @@ function formatDateMock(date, timeZone, format) {
     h: String(H % 12 === 0 ? 12 : H % 12), mm: pad2(m), ss: pad2(sec), a: H < 12 ? 'AM' : 'PM',
   };
   // SimpleDateFormat-style: runs of one letter are a token; anything else
-  // is literal. An unsupported token throws rather than guessing.
-  return String(format).replace(/([A-Za-z])\1*/g, (run) => {
+  // is literal, as is text in single quotes ('at'; '' is one quote). An
+  // unsupported token throws rather than guessing.
+  return String(format).replace(/'([^']*)'|([A-Za-z])\2*/g, (run, quoted) => {
+    if (run[0] === "'") return quoted || "'";
     if (Object.prototype.hasOwnProperty.call(tokens, run)) return tokens[run];
     throw new Error('formatDateMock: unsupported format token "' + run + '" in "' + format +
       '" — add it to tests/harness/gas-sandbox.js');

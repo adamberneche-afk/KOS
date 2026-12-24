@@ -1117,6 +1117,7 @@ const SETUP_CHECKLIST_TABS = [
 const SETUP_CHECKLIST_SETTINGS = [
   { step: 4, key: "ADMIN_ROOT_FOLDER_ID",  fix: "set it on the _CONFIG tab (the wizard wrote it in the Unified Manual)" },
   { step: 4, key: "ADMIN_NOTIFY_EMAIL",    fix: "set it on the _CONFIG tab" },
+  { step: 4, key: "MASTER_STUDENT_TEMPLATE_ID", fix: "set it on the _CONFIG tab: run.js --bind printed it (unset, no student doc can be made)" },
   { step: 4, key: "TEACHER_EMAIL",         fix: "set the Script Property here, exactly the ClassSchedule teacher_email", prop: true },
   { step: 4, key: "TEACHER_NAME",          fix: "set the Script Property here", prop: true },
   { step: 4, key: "MARKING_PERIOD_ENDS",   fix: "set it on the _CONFIG tab (unset, the code's default calendar is used)" },

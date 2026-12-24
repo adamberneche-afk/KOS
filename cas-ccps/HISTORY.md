@@ -5449,3 +5449,29 @@ Not done: plainer names than the state's own wording.
 Tests: `weekly-parent-report.test.js` rates all 322 and reads each line;
 `teacher-dashboard-student-page.test.js`; `teacher-dashboard-inline-js.test.js`;
 `shared-config.test.js`.
+
+### 2026-12-24 — The setup wizard ends by sending you back to the guide
+
+The December audit (finding 34). The wizard is step 2 of the setup guide, but
+the pages it wrote told the teacher to make a student template that
+`run.js --bind` had already made, paste scripts into six projects by hand, and
+copy the document for each teacher. Its "one final step" couldn't work: a
+trigger on the teacher's rubric sheet, copied from the MASTER before step 3
+gives the MASTER its code.
+
+- **One next step.** The last page and the closing message say go back to the
+  guide, step 3, with the `kos bind` line filled in from this install's files.
+  The admin page lists what was made and points there.
+- **No second set of steps.** The SETUP INSTRUCTIONS tabs (Central Ledger,
+  MASTER Rubric Response sheet) are no longer made. An older install keeps its
+  tabs and pages; nothing reads them.
+- **The Rubric Upload form** is marked optional, in the menu too. What it needs
+  is in `RUBRIC_EXTRACTION_FLOW.md`.
+- **`MASTER_STUDENT_TEMPLATE_ID`** is in the guide's step 4 and the setup
+  checklist. Only the old page asked for it, and no student doc is made
+  without it.
+
+Not run live, in a new install or an old one.
+
+Tests: `setup-wizard.test.js` runs the wizard whole and reads every page, tab
+and message it leaves.
