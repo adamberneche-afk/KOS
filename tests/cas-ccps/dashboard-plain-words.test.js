@@ -322,7 +322,14 @@ test('Student Dashboard: no "Not checked yet" while the work is being checked', 
   assert.doesNotMatch(ctx.cardHtml(failed), /Not checked yet|eval-line/);
   assert.equal(ctx.evalLine(Object.assign({}, failed, { status: 'ERROR_TIMEOUT', statusPill: 'Check stopped ⚠' })), '');
   assert.match(ctx.evalLine(by.A3), /^Last checked: Oct 21, 2026/);
-  assert.match(ctx.cardHtml(by.A3), /Last checked: Oct 21, 2026[^<]* · AI feedback\. Your teacher decides your score\.<\/div>/, 'feedback is labelled AI (5.18)');
+  // The AI's part is labelled, and never called the teacher's (Vocabulary.json, rule 4).
+  const OURS = / · AI feedback and result\. Your teacher can change the result\.<\/div>/;
+  assert.match(ctx.cardHtml(by.A3), new RegExp('Last checked: Oct 21, 2026[^<]*' + OURS.source), 'Revise');
+  assert.match(ctx.cardHtml(by.A1), OURS, 'Passed');
+  for (const [why, over] of [['a result the teacher changed', { corrected: true }], ['the teacher\'s own Done', { statusPill: 'Done ✓' }],
+    ['no result showing', { statusPill: 'Waiting for feedback' }]]) {
+    assert.match(ctx.cardHtml(Object.assign({}, by.A3, over)), /Last checked: [^<]* · AI feedback<\/div>/, why);
+  }
   assert.doesNotMatch(ctx.cardHtml(Object.assign({}, by.A3, { lastEval: '' })), /AI feedback/, 'no label before any feedback');
   assert.equal(ctx.evalLine({ statusClass: 'IN_PROGRESS', statusPill: 'Waiting for feedback', lastEval: '' }), 'Not checked yet');
 });
@@ -421,6 +428,19 @@ test('both teacher guides list the same words and meanings as the Terms panel', 
 
 // The student guide's glossary says it is the dashboard's ❓ What do these
 // mean? list; it had drifted (a term missing, a meaning out of date).
+// The word lists say what CAS is in the vocabulary's own words, so the two can't drift.
+test('both word lists say what the AI decides and what the teacher decides', () => {
+  const { exported } = pages();
+  const v = require('../../cas-ccps/data/Vocabulary.json');
+  const meaning = (list, term) => list.find((t) => t[0] === term)[1];
+  const after = (text, start) => text.slice(text.indexOf(start));
+  assert.ok(meaning(exported.CAS_TEACHER_TERMS, 'CAS').endsWith(after(v.definitions.teacher, 'It gives students feedback')));
+  assert.ok(meaning(exported.CAS_STUDENT_TERMS, 'AI feedback helper').endsWith(after(v.definitions.student, 'Your teacher decides')));
+  for (const word of ['Passed ✓', 'Revise']) {
+    assert.match(meaning(exported.CAS_STUDENT_TERMS, word), /^The AI’s check found[\s\S]*your teacher can review it and change the result\.$/, word);
+  }
+});
+
 test('the student guide lists the same words and meanings as What do these mean?', () => {
   const { exported } = pages();
   const asHtml = (x) => x.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');

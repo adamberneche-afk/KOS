@@ -234,6 +234,7 @@ test('the student\'s card says the teacher changed it, shows the new result, and
   saved(1, 'YES');
   assert.equal(card().statusPill, 'Passed ✓');
   assert.match(card().statusNote, /^Your teacher reviewed this work and changed the AI’s result\. Feedback is ready/);
+  assert.equal(card().corrected, true, 'so the page doesn\'t call the result the AI\'s');
   saved(1, 'NO');
   assert.doesNotMatch(card().statusNote, /changed/, 'put back');
   saved(1, 'YES');

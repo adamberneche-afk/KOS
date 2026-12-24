@@ -76,6 +76,15 @@ test('the scanner finds a planted retired claim and a planted review phrase', ()
   const review = scanText(v, 'a FERPA-scoped system', 'x.md');
   assert.equal(review[0].severity, 'review');
   assert.deepEqual(scanText(v, 'CAS suggests; your teacher decides.', 'x.md'), []);
+  // The sentences the dashboards, guides and impact page used to say (2026-12-24).
+  for (const [id, text] of [
+    ['teacher-decides-score', 'AI feedback. Your teacher decides your score.'],
+    ['teacher-decides-score', 'Your teacher decides your scores and ratings.'],
+    ['teacher-decides-score', 'The teacher decides every score.'],
+    ['teacher-decides-score', 'the teacher reviews it and decides the score.'],
+    ['suggests-scores', 'It drafts feedback, finds evidence and suggests scores and ratings; you review and decide.'],
+  ]) assert.deepEqual(scanText(v, text, 'x.md').map((h) => h.id), [id], text);
+  assert.deepEqual(scanText(v, 'Your teacher decides your ratings and can change any score. It scores warm-ups and suggests ratings.', 'x.md'), []);
 });
 
 test('no retired claim (severity fail) is in the docs or student-facing strings', () => {

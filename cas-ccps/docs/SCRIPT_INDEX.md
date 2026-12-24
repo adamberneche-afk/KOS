@@ -42,7 +42,7 @@ shares each project's global scope.
 | `13b_StudentDashboardDemoLessons.js` | student-dashboard | `build-dashboard-demo-lessons.js` | The teacher's lessons for the Student Dashboard's demo mode: lesson definitions only. |
 | `13c_StudentDashboardLessons.js` | student-dashboard | `build-dashboard-lessons.js` | Each course's teaching order and each lesson's card text, for the Student Dashboard. |
 | `13d_StudentDashboardReview.js` | student-dashboard | `build-dashboard-review.js` | The Competencies tab's Review panel: each lesson's recaps, key terms and videos. |
-| `13e_StudentDashboardWarmUpCue.js` | student-dashboard |  | The line under today's warm-up saying what it was built from, so a student can see it was written for them. |
+| `13e_StudentDashboardWarmUpCue.js` | student-dashboard |  | The line under today's warm-up saying what it was built from, so a student can see it was written for them, and the page's words for what the AI did (a warm-up's question and score, a check's result). |
 | `13g_StudentDashboardCards.js` | student-dashboard |  | The student page's data: who is asking, their cards for this marking period, and what goes around them. |
 | `15b_StudioFlowPrompts_Flow2_Revised.js` | central-ledger |  | Flow 2's (Student Evaluation) system prompt, FLOW_2_SYSTEM_PROMPT, and its build spec. |
 | `16_UnifiedManualSetup.js` | unified-manual |  | The setup wizard, for the admin and for each teacher: one document and script, the role decided when it runs. |

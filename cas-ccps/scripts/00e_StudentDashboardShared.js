@@ -30,7 +30,7 @@ function studentContextDocFor_(ss, cfg, email) {
 
 // What each dashboard's Terms panel explains: [word on screen, meaning].
 const CAS_STUDENT_TERMS = [
-  ["AI feedback helper", "The AI in this class. It reads your work and leaves feedback on your document. Your teacher decides your scores and ratings."],
+  ["AI feedback helper", "The AI in this class. It reads your work, leaves feedback on your document, says Passed or Revise, and scores your warm-ups. Your teacher decides your ratings and summative grades, and can change any result the helper gives."],
   ["Competencies done", "Competencies in your course that your teacher has rated you able to do with limited supervision or better (1 to 3 on the state's 5-point scale), out of every competency in the course."],
   ["Competency rating", "Your teacher's rating of a competency on Virginia's 1 to 5 scale, where 1 is the highest: 1 Can teach others, 2 Without supervision, 3 Limited supervision, 4 With supervision, 5 Cannot perform. “Not rated yet” until your teacher decides."],
   ["Evidence", "What a checked piece of your work showed for a competency: Shown, Partly shown or Not shown yet. Each assignment counts once, at its best result, so an early draft doesn't count against you."],
@@ -40,8 +40,8 @@ const CAS_STUDENT_TERMS = [
   ["Not started", "You haven’t submitted this one yet. Open your document, write under “Your response”, then press Submit for Feedback."],
   ["Waiting for feedback", "Your work is in line to be checked. Nothing to do yet: the card shows where it is, and this page shows your feedback when it's ready. “With your teacher” means it has been checked and your teacher may be reviewing the feedback before you get it."],
   ["Being checked", "Your work is being read right now."],
-  ["Passed ✓", "Your work meets the standard for this assignment. You can still improve it and submit again. This is formative feedback: your teacher can review it."],
-  ["Revise", "Read the feedback, change your work, then press Submit for Feedback again. This is formative feedback: your teacher can review it."],
+  ["Passed ✓", "The AI’s check found that your work meets the standard for this assignment. You can still improve it and submit again. This is formative feedback: your teacher can review it and change the result."],
+  ["Revise", "The AI’s check found something to improve. Read the feedback, change your work, then press Submit for Feedback again. This is formative feedback: your teacher can review it and change the result."],
   ["Not yet", "The part of the assignment your last check didn’t find in your work yet. Start your revision there."],
   ["Done ✓", "Your teacher marked this assignment done."],
   ["Check stopped", "The check took too long and was stopped. Your work is saved. Press Try again on the card to put it back in line."],
@@ -49,7 +49,7 @@ const CAS_STUDENT_TERMS = [
   ["Comments", "Your feedback appears as a comment on your document. Open the document and click the Comments button (top right). Resolving a comment doesn’t delete it."],
   ["Last submitted", "When you last pressed Submit for Feedback on this assignment."],
   ["Last checked", "When your work was last checked and given feedback."],
-  ["Warm-up", "A short question at the start of class. Type your answer here and save it before the end of the day. Missed one? You can answer it late until the end of your next class day, for points but no feedback or extra credit."],
+  ["Warm-up", "A short question at the start of class. AI helps write the question, scores your answer and writes the feedback; your teacher can change the score. Type your answer here and save it before the end of the day. Missed one? You can answer it late until the end of your next class day, for points but no feedback or extra credit."],
   ["Extra credit", "After a warm-up is checked, reply to its feedback in at least 10 words by the date shown (the end of your next class day) for an extra point."],
   ["Marking period", "Part of the school year. Your dashboard shows this marking period’s work."],
   ["Block and period", "When your class meets. 3-Odd and 3-Even are the two halves of period 3 that meet on alternate days."],

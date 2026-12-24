@@ -56,7 +56,8 @@ Use at first use on each surface; after that, say "CAS."
 | Surface | Wording | Status |
 |---|---|---|
 | Feedback comment on a Doc | CAS feedback (AI) | proposed |
-| Student Dashboard | AI feedback. Your teacher decides your score. | proposed |
+| Student Dashboard, a Passed or Revise card | AI feedback and result. Your teacher can change the result. | proposed |
+| Student Dashboard, warm-ups | AI helps write these questions. / AI scored Grammar and Engagement. Your teacher can change your score. / AI feedback | proposed |
 | Weekly parent report | A line saying which parts are suggestions and that the teacher sent it | proposed |
 | Home-language report | Machine translation | proposed |
 
@@ -98,11 +99,13 @@ Each has files that support it and a proof the test re-checks.
 | zero PII egress | fail | Student work is processed by Google's services. | Processed only by Google services under the district's agreement. |
 | sovereign | fail | CAS runs from a teacher's account; the district has not made that claim. | Drop it until the division administers CAS. |
 | non-surveillant | fail | CAS keeps logs and reads family mail; use data-minimization wording. | Collects only what the feedback loop needs. |
-| mechanical rubric checks | fail | Feedback is Gemini's reading of the work. | Feedback from an AI, decided by the teacher. |
+| mechanical rubric checks | fail | Feedback is Gemini's reading of the work. | Feedback from an AI; the teacher decides every rating and summative grade. |
 | 90-second check-in / Request Teacher Check-In | fail | Not built. | A waiting list, and a sign-up to talk with the teacher. |
 | 5-node SCR Mastery Scale | fail | The real SCR ratings are 2, 3 and 4; SCR is the state's record. | Teacher-confirmed ratings with evidence. |
 | never a vendor's training set | fail | Unconfirmed until the district replies. | State it only in the district's words. |
 | FERPA-scoped (as a label) | review | The district has not made that statement; the data map documents the data flows. | Describe the documented data flows. |
 | no student data leaves the school | fail | Student work is processed by Google's services, off the school's premises; the claim the deployment supports is narrower (5.6, 2026-12-05). | Processed only by Google services under the district's agreement. |
 | students now submit 2–3 drafts | fail | No measurement behind it; the baseline (5.3) and logged outcomes will say (5.6). | Report drafts per student from the baseline and logged outcomes. |
-| grading burden eliminated | fail | The teacher still reviews AI feedback and decides every rating and summative grade (5.6). | Feedback from an AI, decided by the teacher. |
+| grading burden eliminated | fail | The teacher still reviews AI feedback and decides every rating and summative grade (5.6). | Feedback from an AI; the teacher decides every rating and summative grade. |
+| the teacher decides every score | fail | The AI scores warm-ups and gives Passed or Revise; the teacher can change either. | The teacher decides every rating and summative grade, and can change any result the AI gives. |
+| CAS suggests scores | fail | It suggests ratings. A warm-up's score counts as soon as the AI gives it. | Scores warm-ups and suggests ratings. |

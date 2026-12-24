@@ -979,7 +979,7 @@ function primaryActionFor(a) {
 // yet" beside "Couldn't be checked" read as a contradiction.
 function evalLine(a) {
   if (a.statusPill === "Being checked" || a.statusClass === "NOT_STARTED" || a.statusClass === "ISSUE" || (isHeld(a) && !a.lastEval)) return "";
-  return a.lastEval ? "Last checked: " + a.lastEval : "Not checked yet";
+  return a.lastEval ? "Last checked: " + a.lastEval + " · " + aiResultLabel(a) : "Not checked yet";
 }
 
 // The assignment's name as the card shows it (F16 item 6): the name
@@ -1176,7 +1176,7 @@ function cardHtml(a, opts) {
     <!-- F16 item 6: no "Period · Subject" line; the block header above
          the class says it. -->
     ${a.dueText ? `<div class="due-line${/^Was due/.test(a.dueText) ? " past" : ""}">${esc(a.dueText)}</div>` : ""}
-    ${ev ? `<div class="eval-line">${esc(ev)}${a.lastEval ? " · AI feedback. Your teacher decides your score." : ""}</div>` : ""}
+    ${ev ? `<div class="eval-line">${esc(ev)}</div>` : ""}
     ${stageLineHtml(a)}
     <div class="card-actions">
     ${retryBtn}${primary === "submit" ? submitBtn + docBtn : docBtn + submitBtn}
@@ -1693,7 +1693,7 @@ function _wuPrevious(w, label) {
   let h = '<div class="wu-section">' + _wuHead(label || "Last warm-up", w);
   if (w.canAnswer) {
     // Missed on its day: answer it late, scored without feedback.
-    h += '<div class="wu-prompt">' + esc(w.warmup) + '</div>' +
+    h += '<div class="wu-prompt">' + esc(w.warmup) + '</div>' + WU_AI_QUESTION +
       '<div class="wu-ec">You missed this one. Answer it by the end of ' + esc(w.openUntil) +
       ' for points. A late answer gets no feedback and no extra credit.</div>' + _wuAnswer(w);
     return h + '</div>';
@@ -1713,9 +1713,9 @@ function _wuPrevious(w, label) {
       '<span class="wu-parts">' + (w.score.byTeacher ? 'Your teacher set this score.' : 'Length ' + esc(w.score.length) + '/' + esc(w.score.lengthMax) +
       ' · Grammar ' + esc(w.score.grammar) + '/' + esc(w.score.grammarMax) +
       ' · Engagement ' + esc(w.score.engagement) + '/' + esc(w.score.engagementMax) +
-      ' (' + WU_FULL_WORDS + '+ words for full length)') + '</span></div>';
+      ' (' + WU_FULL_WORDS + '+ words for full length)') + '</span>' + (w.score.byTeacher ? '' : WU_AI_SCORE) + '</div>';
   }
-  if (w.feedback) h += '<div class="wu-feedback">' + esc(w.feedback) + '</div>';
+  if (w.feedback) h += '<div class="wu-feedback"><b>AI feedback</b><br>' + esc(w.feedback) + '</div>';
   if (!w.textBox) h += _wuOpenLink(w);
   const ec = w.extraCredit || {};
   if (label && ec.reply) h += '<div class="wu-answer"><b>Your reply</b><br>' + esc(ec.reply) + '</div>';
@@ -1735,7 +1735,7 @@ function _wuCurrent(w) {
   let h = '<div class="wu-section">' + _wuHead(w.isToday ? "Today's warm-up" : "Next warm-up", w);
   if (!w.textBox) return h + _wuOpenLink(w) + '</div>';
   if (w.bridge) h += '<div class="wu-bridge">' + esc(w.bridge) + '</div>';
-  h += '<div class="wu-prompt">' + esc(w.warmup) + '</div>' + wuCue(w.cue);
+  h += '<div class="wu-prompt">' + esc(w.warmup) + '</div>' + wuCue(w.cue) + WU_AI_QUESTION;
   if (w.canAnswer) {
     h += _wuAnswer(w);
   } else if (w.answer) {

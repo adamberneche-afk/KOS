@@ -4,7 +4,7 @@
 
 Notebook source: STUDENT_QUICK_START.
 
-Write in your document. Press Submit for Feedback. Answer one question about your feedback. Paste your turn-in code into Canvas. Here's how each step works. Your class uses an AI feedback helper: it reads your work and leaves feedback on your document. Your teacher decides your scores and ratings.
+Write in your document. Press Submit for Feedback. Answer one question about your feedback. Paste your turn-in code into Canvas. Here's how each step works. Your class uses an AI feedback helper: it reads your work, leaves feedback on your document and scores your warm-ups. Your teacher decides your ratings and summative grades, and can change any result the helper gives.
 
 📄 Open the assignment ✍️ Write under the grey line 📊 Submit for Feedback 💬 Answer the question about your feedback ✅ Paste your turn-in code into Canvas
 
@@ -67,7 +67,7 @@ Cards that need you are listed first, under **Do next**, at the top of the page.
 
 - **Couldn’t be checked ⚠**: Something went wrong on our side, not with your work. The line under the title says whether you can submit again or should tell your teacher; the card has a link to email them.
 
-The card also shows **Last submitted** (when you last pressed Submit for Feedback) and **Last checked** (when you last got feedback), or “Not checked yet”.
+The card also shows **Last submitted** (when you last pressed Submit for Feedback) and **Last checked** (when you last got feedback), or “Not checked yet”. Beside a Passed or Revise it says **AI feedback and result. Your teacher can change the result.**
 
 > ⏱️ **Most checks take a few minutes.** While you wait, the card shows where your work is (Submitted, In line, Being checked) and this page shows your feedback when it’s ready. If a check takes longer than 12 minutes, the system stops it, your card says “Check stopped ⚠”, and your teacher is told by email. Press Try again on the card; you do not need to submit again.
 
@@ -119,10 +119,10 @@ If your work needs more, the result line is different, and there's a list of wha
 
 ## Warm-ups
 
-A warm-up is a short question at the start of class. You answer it on your dashboard, in the **Warm-ups** card at the top.
+A warm-up is a short question at the start of class. AI helps write the questions from your lesson and your earlier work. You answer it on your dashboard, in the **Warm-ups** card at the top.
 
 1. **Type your answer and press Save answer**: Find **Today's warm-up**. Type in the box, then press **Save answer**. You can change it until the end of the day: the button then says **Update answer**.
-2. **Read your score and feedback**: Warm-ups are checked overnight. Next time, **Last warm-up** shows your score out of 10 (Length, Grammar and Engagement) and your feedback. Length is about word count: 30 words or more gets the full length points. Your teacher can change a score; the card then says your teacher set it. Warm-ups are practice. Your points count up to your teacher's goal for the marking period, so you don't have to answer every one, and extra credit adds on top. The **✏️ Warm-ups** tab shows your points out of the goal.
+2. **Read your score and feedback**: AI checks your warm-up overnight. Next time, **Last warm-up** shows your score out of 10 (Length, Grammar and Engagement) and your feedback, marked **AI feedback**. Length is about word count: 30 words or more gets the full length points. AI scores Grammar and Engagement. Your teacher can change a score; the card then says your teacher set it. Warm-ups are practice. Your points count up to your teacher's goal for the marking period, so you don't have to answer every one, and extra credit adds on top. The **✏️ Warm-ups** tab shows your points out of the goal.
 3. **Earn extra credit**: Under the feedback, reply to it in **at least 10 words** by the date shown (the end of your next class day), and press **Save reply**. Replies are checked overnight. Once it counts, you'll see “✓ Extra credit earned” and “+1 extra credit”.
 4. **Missed a warm-up?**: If you didn't answer last class's warm-up, **Last warm-up** shows it with a box until the end of your next class day. A late answer is scored, but you don't get feedback on it or a chance at extra credit.
 
@@ -246,7 +246,7 @@ Open **More ▾**, then **ℹ️ My Info**, and press **✉ Request a correction
 
 The same list as **❓ What do these mean?** on your dashboard.
 
-- **AI feedback helper**: The AI in this class. It reads your work and leaves feedback on your document. Your teacher decides your scores and ratings.
+- **AI feedback helper**: The AI in this class. It reads your work, leaves feedback on your document, says Passed or Revise, and scores your warm-ups. Your teacher decides your ratings and summative grades, and can change any result the helper gives.
 - **Competencies done**: Competencies in your course that your teacher has rated you able to do with limited supervision or better (1 to 3 on the state's 5-point scale), out of every competency in the course.
 - **Competency rating**: Your teacher's rating of a competency on Virginia's 1 to 5 scale, where 1 is the highest: 1 Can teach others, 2 Without supervision, 3 Limited supervision, 4 With supervision, 5 Cannot perform. “Not rated yet” until your teacher decides.
 - **Evidence**: What a checked piece of your work showed for a competency: Shown, Partly shown or Not shown yet. Each assignment counts once, at its best result, so an early draft doesn't count against you.
@@ -256,8 +256,8 @@ The same list as **❓ What do these mean?** on your dashboard.
 - **Not started**: You haven’t submitted this one yet. Open your document, write under “Your response”, then press Submit for Feedback.
 - **Waiting for feedback**: Your work is in line to be checked. Nothing to do yet: the card shows where it is, and this page shows your feedback when it's ready. “With your teacher” means it has been checked and your teacher may be reviewing the feedback before you get it.
 - **Being checked**: Your work is being read right now.
-- **Passed ✓**: Your work meets the standard for this assignment. You can still improve it and submit again. This is formative feedback: your teacher can review it.
-- **Revise**: Read the feedback, change your work, then press Submit for Feedback again. This is formative feedback: your teacher can review it.
+- **Passed ✓**: The AI’s check found that your work meets the standard for this assignment. You can still improve it and submit again. This is formative feedback: your teacher can review it and change the result.
+- **Revise**: The AI’s check found something to improve. Read the feedback, change your work, then press Submit for Feedback again. This is formative feedback: your teacher can review it and change the result.
 - **Not yet**: The part of the assignment your last check didn’t find in your work yet. Start your revision there.
 - **Done ✓**: Your teacher marked this assignment done.
 - **Check stopped**: The check took too long and was stopped. Your work is saved. Press Try again on the card to put it back in line.
@@ -265,7 +265,7 @@ The same list as **❓ What do these mean?** on your dashboard.
 - **Comments**: Your feedback appears as a comment on your document. Open the document and click the Comments button (top right). Resolving a comment doesn’t delete it.
 - **Last submitted**: When you last pressed Submit for Feedback on this assignment.
 - **Last checked**: When your work was last checked and given feedback.
-- **Warm-up**: A short question at the start of class. Type your answer here and save it before the end of the day. Missed one? You can answer it late until the end of your next class day, for points but no feedback or extra credit.
+- **Warm-up**: A short question at the start of class. AI helps write the question, scores your answer and writes the feedback; your teacher can change the score. Type your answer here and save it before the end of the day. Missed one? You can answer it late until the end of your next class day, for points but no feedback or extra credit.
 - **Extra credit**: After a warm-up is checked, reply to its feedback in at least 10 words by the date shown (the end of your next class day) for an extra point.
 - **Marking period**: Part of the school year. Your dashboard shows this marking period’s work.
 - **Block and period**: When your class meets. 3-Odd and 3-Even are the two halves of period 3 that meet on alternate days.

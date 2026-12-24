@@ -130,8 +130,13 @@
    "status": "proposed"
   },
   {
-   "surface": "Student Dashboard",
-   "wording": "AI feedback. Your teacher decides your score.",
+   "surface": "Student Dashboard, a Passed or Revise card",
+   "wording": "AI feedback and result. Your teacher can change the result.",
+   "status": "proposed"
+  },
+  {
+   "surface": "Student Dashboard, warm-ups",
+   "wording": "AI helps write these questions. / AI scored Grammar and Engagement. Your teacher can change your score. / AI feedback",
    "status": "proposed"
   },
   {
@@ -362,7 +367,7 @@
    "pattern": "mechanical rubric",
    "severity": "fail",
    "why": "Feedback is Gemini's reading of the work.",
-   "say_instead": "Feedback from an AI, decided by the teacher."
+   "say_instead": "Feedback from an AI; the teacher decides every rating and summative grade."
   },
   {
    "id": "check-in",
@@ -418,7 +423,23 @@
    "pattern": "burden eliminated",
    "severity": "fail",
    "why": "The teacher still reviews AI feedback and decides every rating and summative grade (5.6).",
-   "say_instead": "Feedback from an AI, decided by the teacher."
+   "say_instead": "Feedback from an AI; the teacher decides every rating and summative grade."
+  },
+  {
+   "id": "teacher-decides-score",
+   "phrase": "the teacher decides every score",
+   "pattern": "(teacher|you)\\b[^.]{0,40}\\bdecides? (your|every|the|each|all) scores?\\b",
+   "severity": "fail",
+   "why": "The AI scores warm-ups and gives Passed or Revise; the teacher can change either.",
+   "say_instead": "The teacher decides every rating and summative grade, and can change any result the AI gives."
+  },
+  {
+   "id": "suggests-scores",
+   "phrase": "CAS suggests scores",
+   "pattern": "suggests? (a )?scores?\\b",
+   "severity": "fail",
+   "why": "It suggests ratings. A warm-up's score counts as soon as the AI gives it.",
+   "say_instead": "Scores warm-ups and suggests ratings."
   }
  ],
  "scan": {
@@ -451,7 +472,9 @@
    "cas-ccps/scripts/13c_StudentDashboardLessons.js",
    "cas-ccps/scripts/13d_StudentDashboardReview.js",
    "cas-ccps/scripts/13e_StudentDashboardWarmUpCue.js",
-   "cas-ccps/scripts/71b_TurnInStudent.js"
+   "cas-ccps/scripts/71b_TurnInStudent.js",
+   "cas-ccps/scripts/00d_TeacherDashboardShared.js",
+   "cas-ccps/scripts/00e_StudentDashboardShared.js"
   ],
   "exclude_files": []
  }

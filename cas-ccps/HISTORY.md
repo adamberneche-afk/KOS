@@ -5342,3 +5342,30 @@ Gemini has answered.
 
 Tests: `warmup-input-name-scrub.test.js`, `warmup-flow-bridge.test.js`,
 `warmup-timing.test.js`, `flow-build-spec.test.js`.
+
+### 2026-12-24 — The pages say what the AI decides
+
+The student page, both word lists, the guides and the impact page said the
+teacher decides every score, or that CAS suggests scores. The AI gives Passed or
+Revise and scores warm-ups, and those stand unless the teacher changes them
+(the audit's finding 13). The vocabulary had been corrected with the privacy
+papers; these pages had not.
+
+- **A checked card** (13) says "AI feedback and result. Your teacher can change
+  the result." beside Passed or Revise. A result the teacher changed (13g's new
+  `corrected`) or a Done card says only "AI feedback".
+- **The warm-up card** had no AI label. It now marks the feedback, the Grammar
+  and Engagement scores (never a score the teacher set) and the question. The
+  question's line is "AI helps write these questions": when the AI's fails 41's
+  checks, one from the lesson goes out instead. The words are in 13e.
+- **The word lists** (00d, 00e) use the vocabulary's own sentences, and a test
+  compares them.
+- **The impact page** also listed Flow 5 as live; it was merged into Flow 3 on
+  2026-11-01.
+- **Two retired claims**, `teacher-decides-score` and `suggests-scores`, fail CI
+  if either sentence comes back to the docs, the pages or the word lists.
+
+Feedback written into a Doc, a warm-up's included, still has no AI label.
+
+Tests: `dashboard-plain-words.test.js`, `student-dashboard-warmups.test.js`,
+`result-corrections.test.js`, `vocabulary.test.js`.

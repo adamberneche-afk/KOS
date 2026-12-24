@@ -3,7 +3,8 @@
 // BOUND TO: the Student Dashboard web app (cas-ccps:student-dashboard)
 // TRIGGERS: none. 13 calls it for today's warm-up when the page loads.
 //
-// PURPOSE: The line under today's warm-up saying what it was built from, so a student can see it was written for them.
+// PURPOSE: The line under today's warm-up saying what it was built from, so a student can see it was written for them,
+// and the page's words for what the AI did (a warm-up's question and score, a check's result).
 //
 // WHAT IT SAYS: only what Flow 3 was given for this warm-up, read from the
 // student's own WarmUpQueue row (24 wrote its snapshots): the lesson's unit,
@@ -67,8 +68,17 @@ function dashWarmUpsWithCue_(ss, pair) {
 const DASH_DEMO_WARMUP_CUE = { parts: ["today's lesson (Your Personal Brand)", "your last warm-up answer",
   "what you've already shown in class"], level: true };
 
-// The page's renderer (13's page includes it after CLIENT_ESC_JS).
+// The page's renderer (13's page includes it after CLIENT_ESC_JS), and its
+// labels for what the AI did (Vocabulary.json, labels). "Helps": when the
+// AI's question fails 41's checks, one from the lesson goes out instead.
 const WU_CUE_CLIENT_JS = `
+const WU_AI_QUESTION = '<div class="wu-cue">AI helps write these questions.</div>';
+const WU_AI_SCORE = '<span class="wu-parts">AI scored Grammar and Engagement. Your teacher can change your score.</span>';
+// Passed and Revise are the AI's result until the teacher changes it (a.corrected).
+function aiResultLabel(a) {
+  return /^(Passed|Revise)/.test(a.statusPill || "") && !a.corrected
+    ? "AI feedback and result. Your teacher can change the result." : "AI feedback";
+}
 function wuCue(c) {
   if (!c || !c.parts || !c.parts.length) return "";
   const p = c.parts.map(esc);
