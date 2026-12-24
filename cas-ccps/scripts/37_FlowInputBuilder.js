@@ -1808,7 +1808,7 @@ function _fiFormatFeedbackBlock_(studentFacingReport, complianceStatus) {
   // doc that has none, so on a resubmission the first evaluation's steps
   // used to stay put while new results arrived below them.
   return "\n── EVALUATION " + timestamp + " ──\n" +
-    resultLine + "\n\n" +
+    "CAS feedback (AI)\n" + resultLine + "\n\n" +
     _fiPassedRevisionsHeading_(studentFacingReport, complianceStatus) + "\n" +
     buildNextStepsText_(complianceStatus) +
     "\n── END EVALUATION ──\n";

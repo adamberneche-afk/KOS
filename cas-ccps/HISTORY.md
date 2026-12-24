@@ -5369,3 +5369,22 @@ Feedback written into a Doc, a warm-up's included, still has no AI label.
 
 Tests: `dashboard-plain-words.test.js`, `student-dashboard-warmups.test.js`,
 `result-corrections.test.js`, `vocabulary.test.js`.
+
+### 2026-12-24 — Feedback in a Doc says it is from the AI, and so does the tour
+
+The last places a student read the AI's feedback without being told it was AI
+(the audit's findings 13 and 24).
+
+- Feedback written into a Doc, for a course with "Feedback as a comment" off,
+  opens with "CAS feedback (AI)" after its EVALUATION line (37), as a comment
+  does. Feedback in a warm-up Doc opens with it too (25). Both sit inside the
+  markers other code reads, so an answer and an extra-credit reply read as
+  before. Feedback already in a Doc isn't changed.
+- "Show me around" (13) names the AI on its first step, which every page shows,
+  and where a student submits work or answers the turn-in question. A student
+  who has seen the tour sees it again only from More.
+
+A turn-in "Not yet" still has no AI label.
+
+Tests: `flow-input-builder.test.js`, `warmup-extra-credit-recheck.test.js`,
+`student-dashboard-navigation.test.js`.

@@ -44,7 +44,7 @@ function load(extraGlobals) {
     [SHARED_CONFIG_PATH, ...SHARED_CONFIG_PATH_PARTS, path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', '32_CompetencyRubricImporter.js'), DOC_HEADER_PATH, QUEUE_BRIDGE_PATH, TURNIN_GATE_PATH, FLOW2_PROMPT_PATH, SERVICE_PATH, BUILDER_PATH, PARTS_PATH, PROMPTS_PATH,
       ASSIGNMENTS_PATH, path.join(path.dirname(HELD_PATH), '55c_Lessons.js'), CONSISTENCY_PATH, HELD_PATH, path.join(path.dirname(HELD_PATH), '39h_HeldFeedbackRows.js')],
     [
-      'buildFlowInputRows', 'harvestFlowInputResults', 'FI', 'FI_HEADERS', 'TABS', '_fiTiersFromDod_',
+      'buildFlowInputRows', 'harvestFlowInputResults', '_fiFormatFeedbackComment_', 'FI', 'FI_HEADERS', 'TABS', '_fiTiersFromDod_',
       'STG_STATUS', 'STG_STUDENT_FILE_ID', 'STG_CONFIG_ID', 'STG_TEACHER_EMAIL',
       'LEDGER', '_fiCheckPlausibility_', '_fiDistinguishingWords_', 'recordStudentAssignment_',
       '_fiInsertEvaluation_', 'responseZoneBounds_', 'flow2HeldTwiceLine_',
@@ -486,6 +486,16 @@ test('harvestFlowInputResults: the evaluation lands inside the feedback zone, in
   const block = body.paragraphs.find((p) => p.getText().indexOf('── EVALUATION') !== -1);
   assert.deepEqual(block.getAttributes(), { FONT_SIZE: 11, FOREGROUND_COLOR: '#000000' },
     'not the 1-point white text of the system block it used to inherit');
+});
+
+test('harvestFlowInputResults: feedback written into the doc opens with the AI label, as a comment does', () => {
+  const label = require('../../cas-ccps/data/Vocabulary.json').labels.find((l) => /^Feedback on a Doc/.test(l.surface)).wording;
+  for (const [output, result] of [[APPROVED_OUTPUT, 'Result: ✅ Passed.'], [REVISION_OUTPUT, 'Result: ✏️ Revise']]) {
+    const { text, exported } = harvestOneEvaluation(output);
+    assert.match(text, new RegExp('── EVALUATION [^\\n]* ──\\n' + label.replace(/[()]/g, '\\$&') + '\\n' + result.replace('.', '\\.')));
+    assert.equal(text.split(label).length, 2, 'once');
+    assert.ok(exported._fiFormatFeedbackComment_('Report.', 'APPROVED').startsWith(label + ', '), 'the comment\'s words');
+  }
 });
 
 test('harvestFlowInputResults: a revision block above the real marker never changes what is read as the student\'s response', () => {

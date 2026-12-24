@@ -12,7 +12,7 @@ In this class, an AI feedback helper reads your work and leaves feedback on your
 
 ### What the helper does
 
-- It reads what you submit for an assignment and writes feedback you can use to improve. Its comments on your document are labeled as AI feedback.
+- It reads what you submit for an assignment and writes feedback you can use to improve. Its feedback on your document is labeled as AI feedback.
 - It gives a result: Passed, or Revise and submit again. This is formative feedback, which means it is meant to help you improve. Your teacher can change the result.
 - Your feedback usually arrives as soon as it is checked, before your teacher has read it. Your teacher can review any of it, and sometimes holds new feedback to look at first.
 - It also helps write your warm-up questions, writes the feedback on your warm-ups, and checks your answer to the turn-in question.
@@ -47,7 +47,7 @@ If the feedback looks wrong or you do not understand it, tell your teacher. Your
 | Notice sentence | Claim or file that supports it |
 |---|---|
 | The AI is Gemini, running inside the school's Google account | "CAS runs inside the district's Google Workspace"; "Google's services (Gemini through Workspace Studio, and Google Translate for home-language reports) process the AI parts" |
-| Its comments are labeled as AI feedback | `37_FlowInputBuilder.js`: the comment begins "CAS feedback (AI)". This deployment posts feedback as a comment (`FEEDBACK_AS_COMMENT` on `_CONFIG`); warm-up feedback on the dashboard is labeled too (`13_StudentDashboardPage.html`); feedback written into a Doc, a warm-up's included, and a turn-in "Not yet" are not, so the notice says only that comments are |
+| Its feedback on a document is labeled as AI feedback | `37_FlowInputBuilder.js`: the feedback begins "CAS feedback (AI)", as a comment (this deployment's setting, `FEEDBACK_AS_COMMENT` on `_CONFIG`) or written into the Doc; `25_WarmUpWriter.js` for a warm-up Doc; `13_StudentDashboardPage.html` for the dashboard. Feedback written into a Doc before that label was live has none. A turn-in "Not yet" has no label, so the notice doesn't say it does |
 | It helps write the warm-up questions | `41_WarmUpFlowBridge.js`: Flow 3 writes the question, and one from the lesson goes out when the AI's fails its checks |
 | Result is Passed or Revise; formative; the teacher can change it | `FI_RESULT_PASSED` and `FI_RESULT_REVISE` in `37_FlowInputBuilder.js`; the glossary in `00e`; `94b_ResultCorrectionTeacher.js` |
 | Feedback usually arrives before the teacher reads it; sometimes held | Flow 2's harvest posts without review; the consistency hold (`39g_HeldFeedback.js`) holds new feedback below the agreement threshold |

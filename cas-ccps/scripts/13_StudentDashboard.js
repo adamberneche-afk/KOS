@@ -2650,15 +2650,15 @@ function _tourTurnInOn() {
 
 function _tourSteps() {
   return [
-    { title: "Welcome to your dashboard", text: "This is where you find your work, send it for feedback, and read what comes back. This tour takes about a minute." },
+    { title: "Welcome to your dashboard", text: "This is where you find your work, send it for feedback, and read what comes back. An AI reads your work and writes the feedback. Your teacher can change any result it gives. This tour takes about a minute." },
     { title: "Your record", text: "Assignments is your work. Competencies shows the skills you have shown so far. Warm-ups has your warm-up feedback. My Context is your week-by-week record.", el: function () { return _tourQ(".dash-tabs"); } },
     { title: "Start here", text: "Do next lists the work that needs you now. Click a name to jump to its card.", el: function () { return _tourQ(".do-next"); } },
     { title: "Open your work", text: "Each card opens your own work: a document, or for some parts a Slides deck. Work there. It saves as you type.", el: function () { return _tourButton("Open"); } },
     { title: "A Slides part", when: _tourHasSlides, el: function () { return _tourButton("Open your slides"); }, center: true, text: "When the work is a deck, Submit checks it first: the number of slides, lines per slide, speaker notes. If something is off, the card says what to fix. Your feedback comes back as a comment on your deck." },
-    { title: "Send it for feedback", text: "When you are ready, press Submit for Feedback. Your feedback comes back in a few minutes.", el: function () { return _tourButton("Submit for Feedback"); } },
+    { title: "Send it for feedback", text: "When you are ready, press Submit for Feedback. The AI reads your work, and your feedback comes back in a few minutes.", el: function () { return _tourButton("Submit for Feedback"); } },
     { title: "Read your feedback", text: "When feedback is ready, View feedback opens your document or your deck with the feedback already open.", el: function () { return _tourButton("View feedback"); } },
     { title: "Inside your document", art: TOUR_DOC_ART, text: "Your feedback is a comment. If it is closed, click Comments at the top right. The outline on the left lists the parts of your document: click one to jump there. If you do not see it, click the outline icon at the top left." },
-    { title: "Earn your turn-in code", when: _tourTurnInOn, center: true, el: function () { var q = _tourQ(".ti .ti-a"); return (q && q.closest && q.closest(".ti")) || _tourQ(".ti"); }, text: "Once your feedback is back, answer one short question about it on the card. A check reads your answer. In a few minutes your turn-in code shows on the card." },
+    { title: "Earn your turn-in code", when: _tourTurnInOn, center: true, el: function () { var q = _tourQ(".ti .ti-a"); return (q && q.closest && q.closest(".ti")) || _tourQ(".ti"); }, text: "Once your feedback is back, answer one short question about it on the card. The AI checks your answer. In a few minutes your turn-in code shows on the card." },
     { title: "Turn it in on Canvas", when: _tourTurnInOn, art: TOUR_CANVAS_ART, text: "Copy the code. In Canvas, open the same assignment, paste the code in the text box, and submit. The code is how you turn in, not a file or a link. You can still revise after." },
     { title: "Come back any time", text: "This tour is under More, in Show me around.", el: function () { return _tourQ("#more-btn"); } }
   ];

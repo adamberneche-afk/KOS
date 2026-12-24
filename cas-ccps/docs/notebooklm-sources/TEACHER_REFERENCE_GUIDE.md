@@ -179,7 +179,7 @@ Nothing to do. You don't register students one at a time. The nightly rollout (a
 
 **Activity and delay days.** A day that runs a different bell schedule from usual: an activity day, a 2-hour delay, an early release that isn't on the district calendar, or an A or B day swapped. Press **+ Add a day**, pick the date and the schedule, and save. The lesson doc and the daily agenda then use that day's minutes. An agenda already made for the day changes when you press **Today's agenda** in 📅 Lessons again. The district calendar's early release days are already known, so you don't need to add them.
 
-**What a feedback comment says.** “CAS feedback (AI), <date and time>”, then “Result: ✅ Passed. Your work meets the standard.” or “Result: ✏️ Revise, then submit again.”, then the report (overall assessment, each competency and task requirement MET / PARTIALLY MET / NOT MET, and required revisions, which on a pass are “TO MAKE IT STRONGER (optional)”) and what to do next. It ends by saying that resolving the comment only hides it.
+**What a feedback comment says.** “CAS feedback (AI), <date and time>”, then “Result: ✅ Passed. Your work meets the standard.” or “Result: ✏️ Revise, then submit again.”, then the report (overall assessment, each competency and task requirement MET / PARTIALLY MET / NOT MET, and required revisions, which on a pass are “TO MAKE IT STRONGER (optional)”) and what to do next. It ends by saying that resolving the comment only hides it. With **Feedback as a comment** off, the feedback in the document starts with the same “CAS feedback (AI)”.
 
 🧭
 
