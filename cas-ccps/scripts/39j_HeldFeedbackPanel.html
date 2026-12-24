@@ -2,8 +2,11 @@
      disagree (7.2, 39g), opened from their row's "Read and release" button.
      Shows the result as Flow 2 returned it and Release, which posts it at
      the Ledger's next harvest. The row's own look ("held") is styled here
-     too, since 07's page is at its size budget. -->
+     too, since 07's page is at its size budget. heldBannerHtml puts the
+     count across every lesson above the list, whatever the list is showing. -->
 <style>
+.hf-banner{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--color-sunlit-parchment,#ECE8DD);color:var(--color-deep-canopy,#1A2621);border-left:4px solid var(--color-deep-canopy,#1A2621);border-radius:8px;padding:12px 16px;margin-bottom:16px;font-size:14px}
+.hf-banner button{background:var(--color-deep-canopy,#1A2621);color:var(--color-warm-alabaster,#F6F4EE);border:none;border-radius:6px;padding:9px 16px;font-size:14px;font-weight:600;cursor:pointer}
 .student-row.held{border-left-color:var(--color-deep-canopy,#1A2621)}
 .badge-held{background:var(--color-sunlit-parchment,#ECE8DD);color:var(--color-deep-canopy,#1A2621)}
 #hf-backdrop .hf-text{white-space:pre-wrap;font-size:13px;line-height:1.5;background:var(--color-warm-alabaster,#F6F4EE);border:1px solid var(--neutral-200);border-radius:6px;padding:12px;max-height:340px;overflow-y:auto}
@@ -30,9 +33,44 @@
 <script>
 let _hf = { configId: "", name: "", opener: null, released: false };
 // The row's next step (07's renderStudents): what a held row shows instead of the score review.
+// Held feedback on a row: its own, or that of any open part of its lesson
+// (68's heldParts), as [{ n (0: not a part), configId }]. A result released
+// from this page is left out for as long as its harvest should take, since
+// the row stays HELD until then; after that it shows again.
+const HF_RELEASE_SHOWN_MS = 15 * 60 * 1000;
+let _hfReleased = {}; // configId -> when this page released it
+function heldOf(s) {
+  const all = s.heldParts || (s.statusClass === "held" ? [{ n: s.part ? s.part.n : 0, configId: s.configId }] : []);
+  return all.filter(function (h) { return !(Date.now() - _hfReleased[h.configId] < HF_RELEASE_SHOWN_MS); });
+}
+// Rows that need the teacher: couldn't be checked, or held for them.
+function needsTeacher(s) { return s.statusClass === "flagged" || heldOf(s).length > 0; }
+function heldBadgeWords(s) { return s.statusClass === "held" && !heldOf(s).length ? "Feedback released" : ""; }
+// The count across every lesson, whatever the filters show. "" when none.
+function heldBannerHtml(students) {
+  const n = (students || []).reduce(function (sum, s) { return sum + heldOf(s).length; }, 0);
+  if (!n) return "";
+  return '<div class="hf-banner"><span><b>' + escNum(n) + (n === 1 ? " piece" : " pieces") + ' of feedback held for you</b>, across all lessons. ' +
+    (n === 1 ? "The student gets it" : "Students get it") + ' after you read and release it.</span>' +
+    (_evalFilter === "HELD" ? "" : '<button type="button" onclick="showHeldRows()">Show ' + (n === 1 ? "it" : "them") + '</button>') + '</div>';
+}
+function showHeldRows() {
+  _courseFilter = _periodFilter = _studentFilter = "";
+  _activeWrFilter = null;
+  _lessonView = "ALL";
+  _evalFilter = "HELD";
+  if (_lastDashData) render(_lastDashData);
+  const first = document.querySelector("[data-held]");
+  if (first) first.focus();
+}
 function heldRowStep(s) {
+  const items = heldOf(s);
+  if (!items.length) return s.statusClass === "held" ? '<div style="font-size:12px;color:#1A2621;margin-top:4px">Released. It reaches the student within a few minutes.</div>' : "";
   return '<div style="font-size:12px;color:#1A2621;margin-top:4px">The feedback checker is grading the same work differently on re-checks, so this feedback waits for you.</div>' +
-    '<button type="button" onclick="openHeldFeedback(\'' + jsAttr(s.configId) + '\', \'' + jsAttr(s.name) + '\', this)" style="margin-top:6px;background:#1A2621;color:#fff;border:none;border-radius:4px;padding:4px 10px;font-size:12px;font-weight:600;cursor:pointer">Read and release →</button>';
+    items.map(function (h) {
+      const part = h.n ? "Part " + escNum(h.n) : "";
+      return '<button type="button" data-held onclick="openHeldFeedback(\'' + jsAttr(h.configId) + '\', \'' + jsAttr(s.name + (part ? ", " + part : "")) + '\', this)" style="margin:6px 8px 0 0;background:#1A2621;color:#fff;border:none;border-radius:4px;padding:4px 10px;font-size:12px;font-weight:600;cursor:pointer">Read and release' + (part ? " " + part : "") + ' →</button>';
+    }).join("");
 }
 function heldFeedbackBodyHtml(d) {
   const items = d.items || [];
@@ -75,6 +113,7 @@ function releaseHeldFeedbackNow() {
     btn.disabled = false; btn.textContent = "Release to the student";
     if (res && res.success) {
       _hf.released = true;
+      _hfReleased[_hf.configId] = Date.now();
       btn.hidden = true;
       document.getElementById("hf-close").focus();
       document.getElementById("hf-msg").textContent = res.note || "Released.";

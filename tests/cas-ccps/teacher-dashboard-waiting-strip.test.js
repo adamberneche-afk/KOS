@@ -93,7 +93,7 @@ test('the strip: this teacher\'s students waiting over 10 minutes, longest first
   assert.equal(d.waitingCount, 4, 'Bo waits 3 minutes: counted, not over');
   assert.ok(!JSON.stringify(d).includes('Ed'), 'another teacher\'s student never appears');
   assert.deepEqual(d.over[1], { name: 'Amy', googleId: 'amy@ccpsnet.net', configId: 'A1', assignment: 'Lesson A1',
-    period: '3', kind: 'feedback', stopped: false, minutes: 14 });
+    period: '3', kind: 'feedback', stopped: false, held: false, minutes: 14 });
   // Flow 2: work 12 (and 45) minutes old, the last real verdict 25 minutes ago
   // (the canary's a minute ago doesn't count): red. Flow 6: a verdict 3 minutes ago: ok.
   assert.equal(d.health.flow2.state, 'red');

@@ -38,7 +38,7 @@ const CAS_STUDENT_TERMS = [
   ["Submit for Feedback", "Sends what you wrote under “Your response” to be checked. Press it when you’re ready; you can submit again after you revise."],
   ["Do next", "The list at the top of your assignments: the ones waiting on you. Click one to jump to it."],
   ["Not started", "You haven’t submitted this one yet. Open your document, write under “Your response”, then press Submit for Feedback."],
-  ["Waiting for feedback", "Your work is in line to be checked. Nothing to do yet: the card shows where it is, and this page shows your feedback when it's ready."],
+  ["Waiting for feedback", "Your work is in line to be checked. Nothing to do yet: the card shows where it is, and this page shows your feedback when it's ready. “With your teacher” means it has been checked and your teacher may be reviewing the feedback before you get it."],
   ["Being checked", "Your work is being read right now."],
   ["Passed ✓", "Your work meets the standard for this assignment. You can still improve it and submit again. This is formative feedback: your teacher can review it."],
   ["Revise", "Read the feedback, change your work, then press Submit for Feedback again. This is formative feedback: your teacher can review it."],

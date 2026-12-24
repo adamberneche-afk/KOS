@@ -50,7 +50,7 @@ function waitStripHtml(d) {
       (_ws.open ? "Hide" : "Show") + '</button>' +
       '<ul id="ws-list"' + (_ws.open ? '' : ' hidden') + '>' + d.over.map(function (w, i) {
         return '<li>' + esc(w.name) + (w.period ? " · Period " + esc(w.period) : "") + " · " + esc(w.assignment || "") +
-          " · " + esc(w.minutes + " min") + " (" + esc(w.kind === "turnIn" ? "turn-in answer" : w.stopped ? "check stopped" : "feedback") + ")" +
+          " · " + esc(w.minutes + " min") + " (" + esc(w.kind === "turnIn" ? "turn-in answer" : w.held ? "feedback held for you" : w.stopped ? "check stopped" : "feedback") + ")" +
           '<button type="button" data-ws="' + i + '" onclick="waitGrant(this)">Give a code</button></li>';
       }).join("") + '</ul>';
   }

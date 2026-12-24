@@ -1675,7 +1675,7 @@ const DASH_MIN_RESPONSE_WORDS = 25;  // 01's MIN_RESPONSE_WORDS
 // A ReviewQueue row in these states is a submission not yet evaluated.
 const DASH_OPEN_QUEUE_STATUSES = { PENDING: true, STAGED: true };
 
-// fileId -> true for every student file with an open ReviewQueue row. The
+// fileId -> its open ReviewQueue row's status, PENDING over STAGED. The
 // queue lives in the admin spreadsheet; if it can't be read the dashboard
 // shows statuses from the Ledger alone, as before.
 function dashQueuedFileIds_(cfg) {
@@ -1684,8 +1684,8 @@ function dashQueuedFileIds_(cfg) {
     const queue = SpreadsheetApp.openById(cfg.adminSsId).getSheetByName(cfg.tabs.reviewQueue);
     if (!queue) return out;
     queue.getDataRange().getValues().slice(1).forEach(r => {
-      const fid = String(r[2]).trim();
-      if (fid && DASH_OPEN_QUEUE_STATUSES[String(r[5]).trim()]) out[fid] = true;
+      const fid = String(r[2]).trim(), st = String(r[5]).trim();
+      if (fid && DASH_OPEN_QUEUE_STATUSES[st] && out[fid] !== "PENDING") out[fid] = st;
     });
   } catch (e) {
     Logger.log("[Dashboard] ReviewQueue unreadable: " + e.message);
@@ -2189,9 +2189,9 @@ const DASH_WAIT_CACHE_SECONDS = 15;
 // The script cache takes up to 100 KB a value; a bigger snapshot isn't kept.
 const DASH_WAIT_CACHE_MAX_CHARS = 90000;
 
-// In line or being checked: what the page waits on.
+// In line, being checked, or held for the teacher (39g): what the page waits on.
 function dashWaiting_(status, pipeline) {
-  return pipeline === "IN_PROCESS" || pipeline === "QUEUED" || pipeline === "PENDING_INFERENCE" ||
+  return pipeline === "IN_PROCESS" || pipeline === "QUEUED" || pipeline === "PENDING_INFERENCE" || pipeline === "HELD" ||
     status === "PENDING" || status === "STAGED";
 }
 
@@ -2233,8 +2233,7 @@ function _dashWaitingStatus_(cards) {
     if (!row) return; // not the caller's: nothing about it
     const status = String(row[LEDGER.STATUS]).trim();
     const lastResult = String(row[LEDGER.LAST_RESULT] || "").trim();
-    const pipeline = snap.pipeline[c.fileId] === "IN_PROCESS" ? "IN_PROCESS"
-      : snap.queued[c.fileId] ? "QUEUED" : snap.pipeline[c.fileId];
+    const pipeline = dashPipelineOf_(snap.pipeline[c.fileId], snap.queued[c.fileId]); // 13g
     if (!inComments && status === "COMPLETE") inComments = feedbackAsCommentChecker_();
     const display = resolveStudentStatus_(status, pipeline,
       status === "COMPLETE" ? inComments(c.configId, ledgerRowCourseCode_(row)) : false, lastResult);
@@ -2243,7 +2242,7 @@ function _dashWaitingStatus_(cards) {
       statusPill: resolveStudentPill_(status, pipeline, lastResult),
       statusClass: resolveStudentClass_(status, pipeline, lastResult),
       displayStatus: display, statusNote: studentStatusNote_(display),
-      canSubmit: !DASH_NO_SUBMIT_STATUSES[status] && !(pipeline === "IN_PROCESS" || pipeline === "QUEUED"),
+      canSubmit: !DASH_NO_SUBMIT_STATUSES[status] && pipeline !== "IN_PROCESS" && !snap.queued[c.fileId],
       lastEval: row[LEDGER.LAST_EVAL] ? formatDate_(row[LEDGER.LAST_EVAL]) : "",
       canRetry: status === "ERROR_TIMEOUT" && !dashWaiting_(status, pipeline)
     };
@@ -2303,7 +2302,7 @@ function _dashWaitSnapshot_(ss, cfg) {
     }
   }
   Object.keys(last).forEach(function (fid) {
-    if (last[fid] === "IN_PROCESS" || last[fid] === "PENDING_INFERENCE") {
+    if (last[fid] === "IN_PROCESS" || last[fid] === "PENDING_INFERENCE" || last[fid] === "HELD") {
       snap.pipeline[fid] = last[fid];
       if (lastAt[fid]) snap.at[fid] = lastAt[fid];
     }
@@ -2374,7 +2373,7 @@ const DASH_USUAL_CACHE_KEY = "dashUsualCheckMinutes";
 const DASH_USUAL_CACHE_SECONDS = 60 * 60;
 const DASH_FM_FLOW2_LABEL = "Flow 2 evaluation"; // 69b's FM_FLOWS label (69b isn't in this project)
 
-// { current: "IN_LINE" | "CHECKING", submitted, inLine, checking (time
+// { current: "IN_LINE" | "CHECKING" | "HELD" (39g), submitted, inLine, checking (time
 // labels, "" when not recorded), since (ms the current stage began, 0 when
 // not recorded), usualMin (number or null), pausedNote (00k's line, or "") }.
 function dashStages_(row, pipeline, stagingStatus, stagingAt, usual, now) {
@@ -2386,16 +2385,16 @@ function dashStages_(row, pipeline, stagingStatus, stagingAt, usual, now) {
     return Utilities.formatDate(d, tz, sameDay ? "h:mm a" : "MMM d, h:mm a");
   };
   const sub = sheetTimestampMs_(row[LEDGER.SUBMISSION_TS]) || 0;
-  const checking = pipeline === "IN_PROCESS";
+  const checking = pipeline === "IN_PROCESS", held = pipeline === "HELD";
   const inLineAt = stagingStatus === "PENDING_INFERENCE" ? stagingAt || 0 : 0;
-  const checkingAt = checking ? stagingAt || 0 : 0;
+  const checkingAt = checking || held ? stagingAt || 0 : 0;
   return {
-    current: checking ? "CHECKING" : "IN_LINE",
+    current: held ? "HELD" : checking ? "CHECKING" : "IN_LINE",
     submitted: label(sub),
     inLine: label(inLineAt),
     checking: label(checkingAt),
-    since: checking ? checkingAt : (inLineAt || sub),
-    usualMin: checking ? usual() : null, pausedNote: checking ? "" : flowPausedStudentNote_() // 00k
+    since: held ? 0 : checking ? checkingAt : (inLineAt || sub), // held: no "Taking a while"
+    usualMin: checking ? usual() : null, pausedNote: checking || held ? "" : flowPausedStudentNote_() // 00k
   };
 }
 

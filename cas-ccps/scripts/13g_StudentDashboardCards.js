@@ -121,6 +121,15 @@ function _dashPipeline_(ss, cfg) {
   return { pipelineStatus: pipelineStatus, pipelineAt: pipelineAt, queuedFiles: queuedFiles };
 }
 
+// Where a student's work is, from its newest staging row's status and its
+// open ReviewQueue row ("PENDING", "STAGED", or none). Feedback held for the
+// teacher (39g) leaves the queue row STAGED until it is released, so HELD is
+// asked first: "in line" would be wrong. A PENDING row is a newer Submit.
+function dashPipelineOf_(staging, queued) {
+  if (staging === "IN_PROCESS" || (staging === "HELD" && queued !== "PENDING")) return staging;
+  return queued ? "QUEUED" : staging;
+}
+
 // The student's cards from the Ledger, with what the reply counts on the way:
 // { assignments, locked, closedTermRows, ownRows, firstRegistered, courseNames }.
 function _dashBuildCards_(ctx) {
@@ -206,12 +215,10 @@ function _dashCardFromRow_(ctx, row, rowTerm, inTerm, part) {
 
   const configId = String(row[LEDGER.CONFIG_ID]).trim();
   const feedbackInComments = ctx.feedbackAsComment(configId, ledgerRowCourseCode_(row));
-  // "QUEUED" stands in for a pipeline stage when the work is in line but
-  // not yet being evaluated; IN_PROCESS (evaluating now) wins.
-  const pipeline = pipelineStatus[fileId] === "IN_PROCESS" ? "IN_PROCESS"
-    : ctx.queuedFiles[fileId] ? "QUEUED" : pipelineStatus[fileId];
+  const pipeline = dashPipelineOf_(pipelineStatus[fileId], ctx.queuedFiles[fileId]);
   const lastResult = String(row[LEDGER.LAST_RESULT] || "").trim();
-  const inLine = pipeline === "IN_PROCESS" || pipeline === "QUEUED";
+  // An open queue row: Submit would be refused, held feedback included.
+  const inLine = pipeline === "IN_PROCESS" || !!ctx.queuedFiles[fileId];
   const displayStatus = resolveStudentStatus_(status, pipeline, feedbackInComments, lastResult);
 
   return {
@@ -251,15 +258,15 @@ function _dashCardFromRow_(ctx, row, rowTerm, inTerm, part) {
     fileId:        fileId,
     // A form, Slides or Sheets part's Submit reads the file (Phase 4b/4c, 75/77): on, as a doc's.
     canSubmit:     !!fileId && !DASH_NO_SUBMIT_STATUSES[status] && !inLine,
-    // In line or being checked: the page checks for news while any card
-    // is (getMyWaitingStatus, 2026-11-14).
+    // In line, being checked or held: the page checks for news while any
+    // card is (getMyWaitingStatus, 2026-11-14).
     waiting:       dashWaiting_(status, pipeline),
     // Where the work is (2026-11-14): Submitted, In line, Being checked,
     // with the times the sheets hold.
     stages:        dashWaiting_(status, pipeline)
       ? dashStages_(row, pipeline, pipelineStatus[fileId], ctx.pipelineAt[fileId], ctx.usualCheck, ctx.now) : null,
     // A timed-out check the student can put back in line (retryMyCheck).
-    canRetry:      status === "ERROR_TIMEOUT" && !inLine,
+    canRetry:      status === "ERROR_TIMEOUT" && !dashWaiting_(status, pipeline),
     retryWaitMin:  status === "ERROR_TIMEOUT" ? _dashRetryWaitMin_(ctx.retryAt, ctx.googleId, fileId, ctx.now) : 0,
     // A form, Slides or Sheets part's feedback page: its snapshot doc (00), where
     // the check reads the file as submitted and the feedback goes. null

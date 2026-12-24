@@ -108,7 +108,7 @@ test('the panel shows the result escaped, names the row to edit, and says when a
   assert.match(body, /GeminiFullOutput cell in the Central Ledger's FlowInput tab, row 2/);
   assert.match(p.heldFeedbackBodyHtml({ items: [{ row: 3, text: 'x', superseded: true }] }), /submitted again since/);
   assert.match(p.heldFeedbackBodyHtml({ items: [], released: true }), /was released/);
-  const step = p.heldRowStep({ configId: "cfg'A", name: 'Made Up' });
+  const step = p.heldRowStep({ configId: "cfg'A", name: 'Made Up', statusClass: 'held' });
   assert.match(step, /openHeldFeedback\(/);
   assert.match(step, /Read and release/);
 });
@@ -118,7 +118,7 @@ test('the dashboard places the panel, and its buttons call the two server functi
   assert.match(exported.heldFeedbackPanelHtml_(), /id="hf-backdrop"/);
   assert.match(fs.readFileSync(S('07_TeacherDashboard.js'), 'utf8'), /heldFeedbackPanelHtml_\(\)/);
   const page = fs.readFileSync(S('07_TeacherDashboardPage.html'), 'utf8');
-  assert.match(page, /s\.statusClass === "held"\) reviewNextStep = heldRowStep\(s\)/);
+  assert.match(page, /reviewNextStep = heldRowStep\(s\)/);
   const html = fs.readFileSync(S('39j_HeldFeedbackPanel.html'), 'utf8');
   assert.match(html, /\.getHeldFeedback\(configId\)/);
   assert.match(html, /\.releaseHeldFeedbackFor\(_hf\.configId\)/);

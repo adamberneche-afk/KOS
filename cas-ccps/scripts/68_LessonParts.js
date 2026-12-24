@@ -469,6 +469,7 @@ function foldPartRows_(students, now) {
     x.sort(function (a, b) { return a.part.n - b.part.n; });
     const open = x.filter(function (s) { return s.status !== "SCHEDULED"; });
     const cur = open.length ? open[open.length - 1] : x[0];
+    const held = open.filter(function (s) { return s.statusClass === "held"; });
     const next = open.length ? x.filter(function (s) { return s.status === "SCHEDULED" && s.part.n > cur.part.n; })[0] : null;
     const heldDays = next && LP_FAILED_CHECK_STATUSES.indexOf(cur.ledgerStatus) !== -1
       ? partHeldSchoolDays_(cur.submittedAtMs, now || new Date()) : 0;
@@ -479,7 +480,10 @@ function foldPartRows_(students, now) {
         return { n: s.part.n, title: s.part.title, open: s.status !== "SCHEDULED", docUrl: s.status !== "SCHEDULED" ? s.docUrl : null,
           workType: s.workType || "doc" };
       }),
-      nextPart: next ? { n: next.part.n, title: next.part.title } : null
+      nextPart: next ? { n: next.part.n, title: next.part.title } : null,
+      // Every open part whose feedback is held for the teacher (39g): an
+      // earlier part's would be hidden under the furthest one.
+      heldParts: held.length ? held.map(function (s) { return { n: s.part.n, configId: s.configId }; }) : null
     });
   });
 }

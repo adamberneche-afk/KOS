@@ -617,19 +617,19 @@ const SLOW_MS = 8 * 60 * 1000;
 const CHECK_AGAIN_EVERY_MS = 60 * 1000;
 let _lastCheckAgain = 0;
 const STAGE_ORDER = [["SUBMITTED", "Submitted", "submitted"], ["IN_LINE", "In line", "inLine"],
-  ["CHECKING", "Being checked", "checking"], ["READY", "Feedback ready", ""]];
+  ["CHECKING", "Being checked", "checking"], ["HELD", "With your teacher", ""], ["READY", "Feedback ready", ""]];
 function stageLineHtml(a) {
   const st = a && a.waiting && a.stages;
   if (!st) return "";
   const at = STAGE_ORDER.map(x => x[0]).indexOf(st.current);
   let h = '<ol class="stages" aria-label="Where your work is">';
   STAGE_ORDER.forEach((x, i) => {
-    if (x[0] === "SUBMITTED" && !st.submitted) return; // no stamp: not shown
+    if ((x[0] === "SUBMITTED" && !st.submitted) || (x[0] === "HELD" && st.current !== "HELD")) return; // no stamp, or not held
     const cls = i < at ? "done" : i === at ? "now" : "";
     const time = x[2] && st[x[2]] ? st[x[2]] : "";
     const usual = x[0] === "CHECKING" && st.usualMin ? "usually about " + st.usualMin + " min" : "";
     h += '<li' + (cls ? ' class="' + cls + '"' : '') + (i === at ? ' aria-current="step"' : '') + '>' +
-      (i < at ? "✓ " : "") + esc(x[1]) +
+      (i < at ? "✓ " : "") + esc(x[0] === "CHECKING" && i < at ? "Checked" : x[1]) +
       (time ? '<span class="st-time">' + esc(time) + '</span>' : usual ? '<span class="st-time">' + esc(usual) + '</span>' : '') +
       '</li>';
   });
@@ -641,6 +641,7 @@ function stageLineHtml(a) {
   }
   return h;
 }
+function isHeld(a) { return !!(a && a.stages && a.stages.current === "HELD"); } // checked, and waiting for the teacher
 function checkAgain(btn) {
   if (Date.now() - _lastCheckAgain < CHECK_AGAIN_EVERY_MS || _poll.busy) {
     _newsSay("Checked a moment ago. This page keeps checking for you.");
@@ -977,7 +978,7 @@ function primaryActionFor(a) {
 // out (ISSUE): its own line already says what happened, and "Not checked
 // yet" beside "Couldn't be checked" read as a contradiction.
 function evalLine(a) {
-  if (a.statusPill === "Being checked" || a.statusClass === "NOT_STARTED" || a.statusClass === "ISSUE") return "";
+  if (a.statusPill === "Being checked" || a.statusClass === "NOT_STARTED" || a.statusClass === "ISSUE" || (isHeld(a) && !a.lastEval)) return "";
   return a.lastEval ? "Last checked: " + a.lastEval : "Not checked yet";
 }
 
@@ -1211,9 +1212,8 @@ function marksToggled(el) { _marksOpen[el.getAttribute("data-key")] = el.open; }
 function marksHtml(a, acrossParts) {
   const list = a.milestones || [];
   if (!list.length) return "";
-  // While a check runs, a milestone it hasn't found yet shows no tag (2026-11-15):
-  // "Being checked" on each line repeated the card's label, and "Not checked
-  // yet" beside it read as a contradiction. A caption says it instead.
+  // While a check runs or its feedback is held, a milestone it hasn't found yet
+  // shows no tag: "Not checked yet" would contradict the card. The caption says it.
   const checking = a.statusPill === "Being checked";
   // A lesson in parts (2026-11-15): the marks are the lesson's best results
   // across every part so far, so a card on a part not started yet can show
@@ -1224,7 +1224,7 @@ function marksHtml(a, acrossParts) {
   return '<details class="marks-box" data-key="' + esc(key) + '" ontoggle="marksToggled(this)"' + (_marksOpen[key] ? ' open' : '') + '>' +
     '<summary class="marks-cap">' + esc(cap) + '</summary>' +
     '<ul class="marks" aria-label="' + esc(cap) + '">' + list.map(m =>
-    '<li>' + (m.markKey === "UNCHECKED" && checking ? '' : '<span class="mark mark-' + esc(m.markKey) + '">' + esc(m.mark) +
+    '<li>' + (m.markKey === "UNCHECKED" && (checking || isHeld(a)) ? '' : '<span class="mark mark-' + esc(m.markKey) + '">' + esc(m.mark) +
       (acrossParts && m.where ? ' ' + esc(m.where) : '') + '</span>') +
     esc(m.text) + '</li>').join("") + '</ul></details>';
 }

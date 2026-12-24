@@ -15,11 +15,11 @@
       "why": "Over budget when the budget began (2026-11-21). It may not grow; split it when it is next reworked."
     },
     "cas-ccps/scripts/07_TeacherDashboardPage.html": {
-      "lines": 3939,
+      "lines": 3938,
       "why": "The Teacher Dashboard's whole page (audit 4.5 moved it out of its .js). Split by panel when next reworked."
     },
     "cas-ccps/scripts/13_StudentDashboard.js": {
-      "lines": 2808,
+      "lines": 2807,
       "why": "Over budget when the budget began (2026-11-21). It may not grow; split it when it is next reworked."
     },
     "cas-ccps/scripts/13_StudentDashboard.js#literal": {
