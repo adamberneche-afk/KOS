@@ -77,19 +77,18 @@ teacher's forms, and writes the Manual's Script Properties; then it runs
 teacher setup for the same account.
 
 1. Make the projects that need no file from the wizard:
-   `node run.js --registry <your registry> --bind`. It makes the Unified
-   Manual's Doc and project, the master student template's Doc and project
-   (and prints its `MASTER_STUDENT_TEMPLATE_ID`, for `_CONFIG` once it
-   exists), and the two dashboards' standalone projects, and records each
+   `kos bind` (`node run.js --registry <your registry> --bind`). It makes the
+   Unified Manual's Doc and project, the master student template's Doc and
+   project, and the two dashboards' standalone projects, and records each
    script ID in the registry ([`INSTALLS.md`](../../tools/clasp-sync/INSTALLS.md)).
-   It pushes nothing, and it lists the wizard's files it is still waiting
-   for.
-2. Push it: `node run.js --only unified-manual` (or `sync.js unified-manual`
-   then `clasp push` in `cas-ccps/.clasp-build/unified-manual`).
+   It pushes nothing, and it ends with what to do next and the Doc's link.
+2. Push it: `kos push --only unified-manual` (`node run.js --only
+   unified-manual`; or `sync.js unified-manual` then `clasp push` in
+   `cas-ccps/.clasp-build/unified-manual`).
 3. Open the Doc. From **⚙️ Assignment System → 🚀 Run Admin + Teacher
    Setup** (`runSetupWizard()`), answer the prompts. The Doc's last page,
-   "What to do next", has the line step 3 asks for with your links filled
-   in; the page before it lists what the wizard made.
+   "What to do next", has the two commands step 3 starts with; the page before it lists
+   what the wizard made.
 
 **The library (gap closed 2026-11-30).** `unified-manual` depends on the
 library `CentralLedger`. With an `install.json` registry, `run.js` leaves the
@@ -115,20 +114,20 @@ the Ledger shows `OK [2]` for the five Module 1 tabs.
 
 ## Step 3 — Bind and push the other projects
 
-Bind the two files the wizard made that carry code (the MASTER Teacher
-Matrix sheet holds data only, so it has no project). The Manual's last page
-has this line with both links filled in, starting `kos bind`:
-
-```
-node run.js --registry <your registry> --bind central-ledger=<the Ledger's link> rubric-response-sheet=<the MASTER Rubric Response sheet's link>
-```
+Run `kos bind` again (`node run.js --registry <your registry> --bind`). It
+finds the two files the wizard made that carry code, the Central Ledger and
+the MASTER Rubric Response sheet (the MASTER Teacher Matrix sheet holds data
+only, so it has no project): the wizard wrote their IDs into the Manual's
+Doc, and the command reads them there. There is no link to copy.
 
 Each becomes a project bound to its file (`clasp create --parentId`), and
 the Ledger's spreadsheet ID is kept in the registry with its script ID. A
-project already in the registry is never rebound. The optional
+project already in the registry is never rebound. If a line says FAILED, it
+says why, and takes the file's link instead: `kos bind
+central-ledger=<the Ledger's link>`. The optional
 `family-sentinel` is bound the same way, to a new private sheet the teacher
 owns (`cas-ccps/docs/FAMILY_MAIL_SENTINEL.md`), once it is in
-`install.json`'s projects. By hand instead: open the file, **Extensions →
+`install.json`'s projects (`kos bind family-sentinel=<its link>`). By hand instead: open the file, **Extensions →
 Apps Script**, **Project Settings → Script ID**, and put that ID in the
 registry (`cas-ccps\<project>\.clasp.json`, as from `clasp clone
 <scriptId>`); reference §1 lists each project's file.
@@ -139,13 +138,13 @@ the operator's district blocks, and the flows were rebuilt without them;
 the installer needed the Apps Script API through a Cloud project, and its
 file lists predated most of the code.
 
-Then push everything: `node run.js` from the folder holding your copy of
-`run.js` (`--only <names>` to limit it; `kos push` from the installer
-does the same). In an install, a dashboard with no `deployments.txt` yet
-gets its first deployment from this push: `run.js` pushes it, cuts a
-version, deploys it, records the deployment in `deployments.txt` and prints
-its `/exec` link (step 5 uses it). Every later push promotes that same
-deployment, so the link never changes.
+Then push everything: `kos push` (`node run.js` from the folder holding your
+copy of `run.js`; `--only <names>` limits it). In an install, a dashboard
+with no `deployments.txt` yet gets its first deployment from this push:
+`run.js` pushes it, cuts a version, deploys it, records the deployment in
+`deployments.txt` and prints its address. The dashboards go first, so the
+other projects are built with those addresses (step 4). Every later push
+promotes that same deployment, so the address never changes.
 
 Then publish the library and point the Manual at it:
 
@@ -168,16 +167,23 @@ editor, `showSetupStatus()` runs at all (the push landed) and
 
 Settings resolve in each project in this order: its own Script Property,
 then (for the Ledger ID) the sheet it is bound to, then the Central
-Ledger's `_CONFIG` tab for the keys a row may supply (reference §3.0).
+Ledger's `_CONFIG` tab for the keys a row may supply, then what `run.js`
+built in (reference §3.0). In an install, for a school with the operator's
+calendar and email domains, there is nothing to type in this step until the
+flows are built (point 5).
 
 1. The wizard (step 2) ends by making the Ledger's `_CONFIG` tab, marking
    it `SYSTEM_ROLE = CENTRAL_LEDGER` and copying in the district-wide values
    it wrote (`seedLedgerConfigTab()`, which never overwrites a row; run it
    in the Unified Manual's editor if the wizard's log says it didn't).
-2. On `_CONFIG`, add what the wizard doesn't write: `MASTER_STUDENT_TEMPLATE_ID`
-   (step 2's `--bind` printed it; without it no student doc is made),
-   `MARKING_PERIOD_ENDS` (`2627_MP1=2026-10-30,...`),
-   and, for a school other than the operator's, the school profile:
+2. In an install, `run.js` builds in what its registry knows
+   (`INSTALL_VALUES`): the student template's ID (`MASTER_STUDENT_TEMPLATE_ID`;
+   without it no student doc is made) and both dashboards' addresses. Outside
+   an install, set those by hand (step 5.3), the template's ID on `_CONFIG`.
+   Also on `_CONFIG`, only where the built-in value isn't yours:
+   `MARKING_PERIOD_ENDS` (`2627_MP1=2026-10-30,...`; the Teacher Dashboard's
+   ⚙ Settings writes it), and, for a school other than the operator's, the
+   school profile:
    `SCHOOL_COURSES`, `STUDENT_EMAIL_DOMAIN`, `STUDENT_ID_PATTERN`,
    `STUDENT_MAIL_DOMAIN`, `STAFF_MAIL_DOMAIN`, `EARLY_RELEASE_DAYS`,
    `SCHOOL_YEAR_DAYS` (each new school year), `SCHOOL_DAYS_OFF`, `BELL_SCHEDULE` (their defaults are one school's;
@@ -206,12 +212,12 @@ Ledger's `_CONFIG` tab for the keys a row may supply (reference §3.0).
    nothing to set ([`BUILD_YOUR_COURSE.md`](BUILD_YOUR_COURSE.md));
    `LESSON_DRAFTS_BUILD` = `REPO` in the Teacher Dashboard sends drafts to
    an import in the repo instead.
-5. The master student template's copies run as the student and can't open
-   the Ledger, so it keeps its own: `STUDENT_DASHBOARD_URL` (after step 5),
-   `STUDENT_EMAIL_DOMAIN`, and `AI_FLOWS_LIVE` = `true` once Flow 2 answers
-   (step 8). The Student Dashboard reads `AI_FLOWS_LIVE` too: set it there
-   as well. Until it is `true`, neither promises students feedback within
-   minutes (`00_SharedConfig.js`, `aiFlowsLive`).
+5. `AI_FLOWS_LIVE` = `true`, once Flow 2 answers (step 8): a Script Property
+   of the Student Dashboard. Until then it doesn't promise students feedback
+   within minutes (`00_SharedConfig.js`, `aiFlowsLive`). The master student
+   template needs no property: a copy of a Doc doesn't take its Script
+   Properties along, and each student's doc carries the dashboard's link that
+   KOS puts in it.
 6. Leave unset: `GEMINI_API_KEY` (`10_AdminRecoveryPanel.js`'s health check
    alerts on it).
 
@@ -219,7 +225,8 @@ Edits to `_CONFIG` reach every project within 10 minutes;
 `refreshSharedConfig()` in a project makes it immediate there.
 
 **Check:** `showConfigSources()` in each project says where every value
-came from. `showSetupStatus()`: the `[4]` lines are OK.
+came from. `showSetupStatus()`: the `[4]` lines are OK, but for
+`TEACHER_EMAIL` and `TEACHER_NAME`, which Finish Setup sets in step 7.
 
 ---
 
@@ -235,9 +242,13 @@ came from. `showSetupStatus()`: the `[4]` lines are OK.
    version, so the `/exec` URL never changes. (Outside an install, or if
    the deploy fails: **Deploy → New deployment → Web app** in the editor,
    and put its ID in `deployments.txt`.)
-3. The run ends by printing both `/exec` URLs. Set `TEACHER_DASHBOARD_URL` (Central Ledger and Unified Manual Script
-   Properties) and `STUDENT_DASHBOARD_URL` (`_CONFIG`, and the master
-   student template) to the `/exec` URLs.
+3. The run ends by printing both addresses; the other projects are built
+   with them, so there is nothing to set. Bookmark the Teacher Dashboard's.
+   Outside an install, set `TEACHER_DASHBOARD_URL` (Central Ledger and
+   Unified Manual Script Properties) and `STUDENT_DASHBOARD_URL` (`_CONFIG`)
+   yourself, the second in the school-account form,
+   `https://script.google.com/a/macros/<your domain>/s/<id>/exec`: a
+   student's doc uses no other.
 4. Optional: the leader-hub connection, `LEADER_HUB_OAUTH_CLIENT_ID`
    (`cas-ccps/docs/LEADERHUB_CONNECTION_SETUP.md`;
    `runLeaderHubConnectionCheck()` in the Teacher Dashboard).
@@ -247,8 +258,8 @@ packages link the operator's Student Dashboard. Another install builds its
 own with `node tools/cas-ccps/build-canvas-cartridge.js --student-url <its
 /exec URL> --out <a folder>`, and imports those. Its weekly cartridges
 (`buildWeeklyCanvasCartridge()`, 79) link the dashboard in its own
-`STUDENT_DASHBOARD_URL` (point 3), so set that first; while it is unset the
-run says so and the assignments link the operator's.
+`STUDENT_DASHBOARD_URL` (point 3); while it is unset the run says so and the
+assignments link the operator's.
 
 **Check:** open the Teacher Dashboard's `/exec` URL signed in as the
 teacher: it loads (any other account is refused). `node run.js --verify`
@@ -259,22 +270,23 @@ says each web app's live deployment is on the last push.
 
 ## Step 6 — Module 2 and the course data
 
-1. Upload to the teacher's Drive the three files the importers find by
-   name: `CompetencyRegistry.csv` and `CompetencyRubrics.json`
-   (`cas-ccps/data/`), `PacingGuide_CAS_Context.json`
-   (`cas-ccps/curriculum/`).
-2. In the Unified Manual's editor: `runModule2Setup()` (Phase A: lesson
+1. In the Unified Manual's editor: `runModule2Setup()` (Phase A: lesson
    context, competency registry, alignment log), then `runModule2WarmUps()`
    (Phase B: profiles, warm-up tabs, the block schedule into
    `ClassSchedule`). Read each completion alert: it lists the steps left.
+   It lists the courses that come with KOS. For any other course, put its code
+   in the class name (`Finance 8120`): a name with only "marketing" or
+   "management" in it is read as 8175 or 8177 until your course is started.
    Since 2026-10-20 the wizard installs no trigger; step 7 does.
-3. In the Central Ledger, **🏁 Finish Setup** (step 7) runs
+2. In the Central Ledger, **🏁 Finish Setup** (step 7) runs
    `importCourseData()` (the three importers, `checkCourseData()` and the
    `NoSchoolDays` tab) and sets `M2_ENABLED` = `true` there (the wizard sets
-   it only in the Unified Manual). Without the three files it skips the
-   import and says so: a teacher whose course isn't in the repo starts it
-   from the Teacher Dashboard instead (📅 Lessons, Start a course).
-4. Redeploy the Teacher Dashboard (`node run.js --only teacher-dashboard`).
+   it only in the Unified Manual). The competencies, rubrics and pacing guide
+   come with the push of step 3 (`cas-ccps/data/`, `cas-ccps/curriculum/`):
+   nothing is uploaded. A teacher whose course isn't in the repo starts it
+   from the Teacher Dashboard (📅 Lessons, Start a course); it stays when the
+   import runs again.
+3. Redeploy the Teacher Dashboard (`node run.js --only teacher-dashboard`).
 
 **Gap (courses).** The course data, lessons and Canvas cartridges in this
 repo are the operator's courses. Adding another is
@@ -297,7 +309,7 @@ misses through this step. Every step is safe to repeat: after a fix, or a
 run that stopped, run it again. It runs, in order:
 
 1. the teacher's address and name, and the overnight email (step 4.3);
-2. the course data and `M2_ENABLED` (step 6.3), and turn-in codes for every
+2. the course data and `M2_ENABLED` (step 6.2), and turn-in codes for every
    course (`TURN_IN_CODE_COURSES` = `all` on `_CONFIG`, unless it already
    has a value: `off` or a list stays);
 3. the intake jobs (`installIntakeTriggers()`), the feedback and warm-up
@@ -505,3 +517,7 @@ answered row; `showSetupStatus()`: the `[10]` lines are OK.
    clasp, and CI runs them on a Windows runner; whether a district laptop
    without the operator's setup lets them run is known only once the pilot
    teacher installs (plan step 4).
+9. **Another school's domain.** A student's doc accepts the dashboard's link
+   only in the built-in school domain (`01`, `_schoolScriptDomain_()`): it
+   can't read `_CONFIG`, and the template's Script Properties don't reach it.
+   Nothing to do for a teacher in the operator's division.

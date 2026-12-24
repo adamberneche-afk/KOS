@@ -50,7 +50,7 @@ shares each project's global scope.
 | `19_ClonedSheetConfig.js` | unified-manual, rubric-response-sheet |  | Config persistence for cloned sheet projects, and the _CONFIG-tab writer used by the Unified Manual setup wizard. |
 | `20_SetupCheckpoint.js` | unified-manual |  | Transaction-safe checkpoint system for the setup wizard. |
 | `22_LessonContextHandler.js` | central-ledger, teacher-dashboard |  | Handles Lesson Context submissions routed from Script 07's submitLessonContext() server function. |
-| `22b_CompetencyRegistryImporter.js` | central-ledger |  | One-time import of CompetencyRegistry data from a CSV file in Google Drive into the CompetencyRegistry tab. |
+| `22b_CompetencyRegistryImporter.js` | central-ledger |  | Adds cas-ccps/data/CompetencyRegistry.csv, which the push carries, to the CompetencyRegistry tab. |
 | `23_StudentProfileManager.js` | central-ledger, teacher-dashboard |  | Nightly batch update of the StudentProfiles tab. |
 | `24_WarmUpBridge.js` | central-ledger |  | Stage 3 of the 3am cron — builds WarmUpQueue rows for all students in classes meeting tomorrow. |
 | `25_WarmUpWriter.js` | central-ledger |  | Registers each warm-up doc Flow 3 delivered, and scores the day's warm-up responses each night. |

@@ -47,7 +47,8 @@ const fs   = require('fs');
 const path = require('path');
 
 const REPO_ROOT    = path.resolve(__dirname, '..', '..');
-const PROJECT_MAP  = require('../lib/repo.js').projectMap();
+const { projectMap, dataFileName } = require('../lib/repo.js');
+const PROJECT_MAP  = projectMap();
 const MANIFEST_DIR = path.join(REPO_ROOT, 'cas-ccps/clasp/manifests');
 const TEMPLATE_DIR = path.join(REPO_ROOT, 'cas-ccps/clasp/templates');
 const LOCAL_DIR    = path.join(REPO_ROOT, 'cas-ccps/clasp/local'); // gitignored — real scriptIds
@@ -85,7 +86,7 @@ for (const [projectKey, def] of Object.entries(PROJECT_MAP)) {
 
   // Refuse to build this project at all if any of its listed addendum
   // files are still pure paste-instructions — merge them first.
-  const candidateFiles = [...(def.files || []), ...(def.html || [])];
+  const candidateFiles = [...(def.files || []), ...(def.html || []), ...(def.data || [])];
   const unmergedAddenda = candidateFiles.filter(relPath => {
     if (!relPath.includes('_ADDENDUM')) return false;
     const abs = path.join(REPO_ROOT, relPath);
@@ -127,6 +128,10 @@ for (const [projectKey, def] of Object.entries(PROJECT_MAP)) {
   for (const relPath of files) {
     const src = path.join(REPO_ROOT, relPath);
     fs.copyFileSync(src, path.join(outDir, path.basename(relPath)));
+    copied++;
+  }
+  for (const relPath of def.data || []) {
+    fs.copyFileSync(path.join(REPO_ROOT, relPath), path.join(outDir, dataFileName(relPath)));
     copied++;
   }
 

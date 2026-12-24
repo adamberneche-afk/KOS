@@ -15,9 +15,9 @@ const { loadGasFiles, zipBase64 } = require('../harness/gas-sandbox');
 
 const S = (f) => path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', f);
 const FILES = ['00_SharedConfig.js', '00r_RunRecord.js', '00b_ScriptOwnerGuard.js', '00c_CentralLedgerShared.js', '00h_SharedConfigWrite.js',
-  '32_CompetencyRubricImporter.js', '40_FlowPrompts.js', '51b_CourseExport.js', '51c_CourseStart.js', '55e_Courses.js'].map(S);
+  '31_PacingGuideManager.js', '32_CompetencyRubricImporter.js', '40_FlowPrompts.js', '51b_CourseExport.js', '51c_CourseStart.js', '55e_Courses.js'].map(S);
 const EXPOSE = ['previewStartCourses', 'startCourses', 'courseInfo_', 'coursesTabForget_', 'flowCourseTitle_',
-  'schoolCourseCodes_', 'COURSES_TAB_HEADERS', 'CR_HEADERS'];
+  'schoolCourseCodes_', 'COURSES_TAB_HEADERS', 'CR_HEADERS', 'importCompetencyRubrics'];
 
 // A made-up export: two duty areas, three task pages, one optional.
 const page = (title, body) => '<html><head><title>' + title + '</title></head><body>' + body + '</body></html>';
@@ -98,6 +98,44 @@ test('starting a course replaces its rubric and registry rows, keeps the others,
   assert.equal(String(c('optional')), '2');
   const setting = rows(env.ss, '_CONFIG').filter((r) => r[0] === 'SCHOOL_COURSES')[0];
   assert.equal(setting[1], '8110=exploration,8175=marketing,8177=management,8199=retail');
+});
+
+// Finish Setup says "Safe to run again", and every install's push now carries
+// the file, so a second run must not cost a teacher the course they started.
+test('importing the rubrics again keeps a course started here, and rewrites the built-in ones', () => {
+  const env = setUp();
+  env.exported.startCourses();
+  const cr = env.ss.getSheetByName('CompetencyRubrics');
+  const own = rows(env.ss, 'CompetencyRubrics').slice(1).filter((r) => r[1] === '8199').map((r) => r.slice());
+  assert.equal(own.length, 3);
+  cr.appendRow(['8175-999', '8175', 999, 'Duty', 'Gone from the file', '', '[]', '[]', '']);
+  cr.appendRow([new Date(8199, 11, 1), '8199', 12, 'Duty', 'Stored as a date', '', '[]', '[]']); // Sheets, on "8199-12"; an older 8-column row
+  const file = { competency_rubrics: [1, 2].map((n) => ({ competency_id: '8175-' + n, course: '8175', task_number: n,
+    duty_area: 'Duty', competency_text: 'From the file ' + n, demonstration_indicators: ['x'], skill_questions: ['q'] })) };
+  env.sandbox.HtmlService._files.CompetencyRubrics = JSON.stringify(file);
+  for (const run of ['first', 'second']) {
+    env.exported.importCompetencyRubrics();
+    const got = rows(env.ss, 'CompetencyRubrics');
+    assert.deepEqual([...got[0]], [...env.exported.CR_HEADERS]);
+    assert.deepEqual(got.slice(1).map((r) => r[0]), ['8175-1', '8175-2', '8199-1', '8199-2', '8199-3', '8199-12'], run + ' run');
+    assert.equal(got[1][4], 'From the file 1', 'a built-in course is rewritten');
+    assert.equal(JSON.stringify(got.slice(3, 6)), JSON.stringify(own), 'the started course as it was');
+    assert.ok(got.every((r) => r.length === 9 && r.every((v) => v !== undefined)));
+  }
+  // A tab from before the definition column: the kept rows gain an empty one.
+  cr.rows = cr.rows.map((r) => r.slice(0, 8));
+  const written = [];
+  const range = cr.getRange.bind(cr);
+  cr.getRange = (...a) => { const g = range(...a), set = g.setValues.bind(g); g.setValues = (v) => { written.push(...v); return set(v); }; return g; };
+  env.exported.importCompetencyRubrics();
+  const kept = written.filter((r) => r[1] === '8199');
+  assert.equal(kept.length, 4);
+  assert.ok(kept.every((r) => r.length === 9 && r[8] === ''), JSON.stringify(kept.map((r) => r[8])));
+
+  // A build without the file: said in the log, and the tab is left alone.
+  env.sandbox.HtmlService._files.CompetencyRubrics = null;
+  env.exported.importCompetencyRubrics();
+  assert.equal(rows(env.ss, 'CompetencyRubrics').length, 7);
 });
 
 test('a task the export gives no questions takes the same VDOE task\'s from a course already in the tab', () => {

@@ -238,7 +238,7 @@
       "due": "2026-12-21",
       "after": "push-watchdog-fix",
       "kind": "run",
-      "note": "First delete older copies of CompetencyRubrics.json from Drive, empty the trash, and upload the repo's cas-ccps/data/CompetencyRubrics.json: the import reads Drive, not the pushed code. If the Courses tab has a LIVE course other than 8110, 8175 or 8177, stop and ask first: the import rewrites the whole tab. The tab gains a definition column, which drafts built in the Ledger (now the default, #822) read, and 8177-74 the state's wording.",
+      "note": "Push first: the import reads the file the push carries, and nothing is uploaded to Drive. It rewrites 8110, 8175 and 8177 and keeps any other course on the tab; expect 322 rubrics written. The tab gains a definition column, which drafts built in the Ledger (now the default, #822) read, and 8177-74 the state's wording.",
       "done": null
     },
     {
@@ -502,7 +502,7 @@
       "due": null,
       "after": null,
       "kind": "manual",
-      "note": "In the Central Ledger's Script Properties and _CONFIG tab: SCHOOL_COURSES unset (the course table's list is used), or listing 8110=exploration. cas-ccps/docs/ADD_A_COURSE.md, live step 5.",
+      "note": "In the Central Ledger's Script Properties and _CONFIG tab: SCHOOL_COURSES unset (the course table's list is used), or listing 8110=exploration. cas-ccps/docs/ADD_A_COURSE.md, live step 4.",
       "done": null
     },
     {

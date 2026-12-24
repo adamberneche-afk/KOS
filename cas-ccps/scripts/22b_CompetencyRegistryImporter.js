@@ -1,15 +1,12 @@
 // =============================================================================
 // FILE: 22b_CompetencyRegistryImporter.js
 // BOUND TO: Central Ledger spreadsheet (same project as Script 22)
-// PURPOSE: One-time import of CompetencyRegistry data from a CSV file
-//          in Google Drive into the CompetencyRegistry tab.
+// PURPOSE: Adds cas-ccps/data/CompetencyRegistry.csv, which the push carries,
+//          to the CompetencyRegistry tab.
 //
-// USAGE:
-//   1. Upload CompetencyRegistry.csv to your Google Drive teacher folder.
-//   2. Set the CSV_FILE_NAME constant below (or leave as default).
-//   3. Run importCompetencyRegistry() from the Script Editor.
-//   4. Check the CompetencyRegistry tab — rows will be appended.
-//   5. Safe to re-run: duplicate competency_ids are skipped, not overwritten.
+// USAGE: importCourseData() (51, 🏁 Finish Setup) runs importCompetencyRegistry();
+//   it can also be run alone from the Script Editor. Safe to re-run:
+//   an ID already in the tab is skipped, never overwritten.
 //
 // CSV FORMAT (must match exactly — headers on row 1):
 //   competency_id, competency_text, subject, grade_band,
@@ -27,11 +24,6 @@
 //
 // =============================================================================
 
-// Name of the CSV file in Drive to import from.
-// Script searches the teacher's folder (cfg.teacherFolderId) first,
-// then falls back to searching all of Drive.
-const REGISTRY_CSV_FILENAME = "CompetencyRegistry.csv";
-
 // ---------------------------------------------------------------------------
 // importCompetencyRegistry — primary entry point. Run from Script Editor.
 // ---------------------------------------------------------------------------
@@ -46,17 +38,9 @@ function importCompetencyRegistry() {
     return;
   }
 
-  // ── Find the CSV file in Drive ────────────────────────────────────────────
-  const csvFile = findCsvFile_(cfg);
-  if (!csvFile) {
-    Logger.log("[IMPORT] CSV file '" + REGISTRY_CSV_FILENAME + "' not found in Drive.");
-    Logger.log("[IMPORT] Upload the file to your teacher folder and try again.");
-    return;
-  }
-  Logger.log("[IMPORT] Found CSV: " + csvFile.getName() + " (" + csvFile.getId() + ")");
-
-  // ── Parse CSV ─────────────────────────────────────────────────────────────
-  const csvText = csvFile.getBlob().getDataAsString("UTF-8");
+  // ── Read the file the push carries (31) ───────────────────────────────────
+  const csvText = courseFileText_("CompetencyRegistry");
+  if (csvText === null) return;
   const parsed  = parseCsv_(csvText);
   if (!parsed || parsed.length < 2) {
     Logger.log("[IMPORT] CSV appears empty or header-only.");
@@ -170,28 +154,6 @@ function importCompetencyRegistry() {
   Logger.log("[IMPORT]   Imported: " + toAppend.length + " row(s)");
   Logger.log("[IMPORT]   Skipped (already present): " + skipped + " row(s)");
   Logger.log("[IMPORT]   Total in registry: " + (existingIds.size) + " competencies");
-}
-
-// ---------------------------------------------------------------------------
-// findCsvFile_ — searches teacher folder first, then all of Drive
-// ---------------------------------------------------------------------------
-function findCsvFile_(cfg) {
-  // Search teacher folder first (preferred — unambiguous)
-  if (cfg.teacherFolderId) {
-    try {
-      const folder = DriveApp.getFolderById(cfg.teacherFolderId);
-      const files  = folder.getFilesByName(REGISTRY_CSV_FILENAME);
-      if (files.hasNext()) return files.next();
-    } catch (e) {
-      Logger.log("[IMPORT] Could not search teacher folder: " + e.message);
-    }
-  }
-
-  // Fall back to Drive-wide search
-  const files = DriveApp.getFilesByName(REGISTRY_CSV_FILENAME);
-  if (files.hasNext()) return files.next();
-
-  return null;
 }
 
 // ---------------------------------------------------------------------------

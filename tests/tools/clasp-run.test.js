@@ -210,7 +210,7 @@ else if (a[0] === 'push') {
   }
 } else if (a[0] === 'update-deployment') {
   const d = s.deployments.find((x) => x.id === a[1]);
-  if (!d) { console.error('no such deployment'); code = 1; }
+  if (!d || s.updateMode === 'fail') { console.error('no such deployment'); code = 1; }
   else { d.version = a[a.indexOf('--versionNumber') + 1]; d.desc = a[a.indexOf('--description') + 1]; }
 }
 fs.writeFileSync(f, JSON.stringify(s));
@@ -236,6 +236,10 @@ function world(opts = {}) {
   const registry = path.join(work, 'clasp-registry');
   fs.mkdirSync(path.join(repo, 'tools', 'clasp-sync'), { recursive: true });
   fs.writeFileSync(path.join(repo, 'tools', 'clasp-sync', 'sync.js'), SYNC_STUB);
+  // The wizard's files, as install-files.js would report them (its own test: install-files.test.js).
+  fs.writeFileSync(path.join(repo, 'tools', 'clasp-sync', 'install-files.js'),
+    "console.log(process.env.FAKE_WIZARD_FILES || JSON.stringify({ found: {}, waiting: true, problems: {} }));\n" +
+    "require('fs').appendFileSync(process.env.FAKE_CLASP_STATE + '.looked', process.argv.slice(2).join(' ') + '\\n');\n");
   fs.mkdirSync(path.join(repo, 'leader-hub'), { recursive: true });
   fs.writeFileSync(path.join(repo, 'leader-hub', 'DeployVersionMarker.gs'), "var DEPLOY_VERSION_SHA = 'abc1234deadbeef';\n");
 
@@ -1144,7 +1148,7 @@ test('readInstall: a retired project an older install.json still names is skippe
 const LEDGER_FILE = 'LEDGERFILExxxxxxxxxxxxxx1';
 const sheetLink = (id) => 'https://docs.google.com/spreadsheets/' + 'd/' + id + '/edit#gid=0';
 
-test('--bind makes the Manual, the dashboards and the template, binds the wizard\'s files from their links, pushes nothing', () => {
+test('--bind makes the Manual, the dashboards and the template, then finds the wizard\'s files itself, pushes nothing', () => {
   const w = world({ registerLeaderHub: false, state: { account: PILOT } });
   fs.rmSync(w.registry, { recursive: true, force: true });
   assert.equal(w.run(['--init', w.registry, '--name', 'Pilot 8110', '--account', PILOT]).status, 0);
@@ -1162,20 +1166,51 @@ test('--bind makes the Manual, the dashboards and the template, binds the wizard
   assert.equal(cfg('unified-manual').scriptId, 'SCRIPT-MADE-1');
   assert.match(cfg('unified-manual').parentId, /^NEWDOC/, 'the new Doc, read from what clasp said');
   assert.deepEqual(Object.keys(cfg('teacher-dashboard')), ['scriptId'], 'standalone: no parent');
-  assert.match(first.out, /central-ledger\s+SKIPPED: give the Central Ledger: central-ledger=<its link> \(the wizard's summary/);
-  assert.match(first.out, /MASTER_STUDENT_TEMPLATE_ID = NEWDOC/, 'the template Doc\'s ID, for _CONFIG');
+  assert.match(first.out, /central-ledger\s+SKIPPED: the setup wizard makes its file\. Run the wizard, then this again/);
+  assert.match(first.out, /Next: push the Unified Manual .*\n.*its menu: https:\/\/docs\.google\.com\/document\/d\/NEWDOC/);
+  assert.doesNotMatch(first.out, /_CONFIG|MASTER_STUDENT_TEMPLATE_ID/, 'nothing to type');
   assert.equal(w.calls('push').length, 0, 'nothing pushed');
+  const looked = () => (fs.existsSync(w.stateFile + '.looked') ? fs.readFileSync(w.stateFile + '.looked', 'utf8').trim().split('\n') : []);
+  assert.deepEqual(looked(), [], 'a Manual made in this run has no wizard page to read');
 
-  // After the wizard: its files by link; what is bound already is left alone.
-  const second = w.run(['--registry', w.registry, '--bind', 'central-ledger=' + sheetLink(LEDGER_FILE),
-    'rubric-response-sheet=' + sheetLink('RUBRICFILExxxxxxxxxxxxx2')]);
+  // Again before the wizard has run: it looks, and still waits.
+  const early = w.run(['--registry', w.registry, '--bind']);
+  assert.equal(early.status, 0, early.out);
+  assert.match(early.out, /central-ledger\s+SKIPPED: the setup wizard makes its file/);
+  assert.deepEqual(looked(), ['--manual ' + cfg('unified-manual').parentId]);
+  assert.equal(w.calls('create').length, 4);
+
+  // After the wizard: its files found; what is bound already is left alone.
+  const second = w.run(['--registry', w.registry, '--bind'], { FAKE_WIZARD_FILES: JSON.stringify({ waiting: false, problems: {}, found: {
+    'central-ledger': { id: LEDGER_FILE, name: 'Example High — Assignment System Ledger' },
+    'rubric-response-sheet': { id: 'RUBRICFILExxxxxxxxxxxxx2', name: 'MASTER — Rubric Response Sheet' } } }) });
   assert.equal(second.status, 0, second.out);
+  assert.match(second.out, /central-ledger\s+bound to "Example High — Assignment System Ledger"/);
+  assert.match(second.out, /Next: kos push /);
+  assert.doesNotMatch(second.out, new RegExp(LEDGER_FILE + '|SCRIPT-MADE'), 'no ID printed');
   const bound = w.calls('create').slice(4).map((c) => c.args);
   assert.deepEqual(bound.map((a) => a[2]), [LEDGER_FILE, 'RUBRICFILExxxxxxxxxxxxx2']);
   assert.ok(bound.every((a) => a[1] === '--parentId'));
   assert.equal(cfg('central-ledger').parentId, LEDGER_FILE, 'the Ledger\'s spreadsheet, kept for the dashboards');
   assert.match(second.out, /unified-manual\s+already bound/);
   assert.equal(w.calls('create').length, 6, 'nothing made twice');
+});
+
+test('--bind: a file it can\'t be sure of is not bound, says why and takes a link; a link given is used without looking', () => {
+  const w = installWorld(PILOT);
+  const why = w.run(['--registry', w.registry, '--bind'], { FAKE_WIZARD_FILES: JSON.stringify({ waiting: false, found: {},
+    problems: { 'rubric-response-sheet': 'two files are named like it' } }) });
+  assert.equal(why.status, 1, why.out);
+  assert.match(why.out, /rubric-response-sheet\s+FAILED: two files are named like it\. Give its link instead: rubric-response-sheet=<the link of the MASTER Rubric Response sheet>/);
+  assert.equal(fs.readFileSync(w.stateFile + '.looked', 'utf8'), '--manual \n', 'no Doc recorded for the Manual: it looks by name');
+  const broken = w.run(['--registry', w.registry, '--bind'], { FAKE_WIZARD_FILES: 'not JSON' });
+  assert.match(broken.out, /rubric-response-sheet\s+FAILED: .*Give its link instead/);
+
+  fs.rmSync(w.stateFile + '.looked');
+  const given = w.run(['--registry', w.registry, '--bind', 'rubric-response-sheet=' + sheetLink('RUBRICFILExxxxxxxxxxxxx2')]);
+  assert.equal(given.status, 0, given.out);
+  assert.match(given.out, /rubric-response-sheet\s+bound to the file given/);
+  assert.equal(fs.existsSync(w.stateFile + '.looked'), false, 'nothing left to look for');
 });
 
 test('--bind refuses without an install, with other flags, a project not in the install, or a bad link; a bound one is not rebound', () => {
@@ -1187,9 +1222,24 @@ test('--bind refuses without an install, with other flags, a project not in the 
   assert.match(w.run(['--registry', w.registry, '--bind', 'rubric-response-sheet=not a link']).out, /--bind takes project=<file link or ID>/);
   const bad = w.run(['--registry', w.registry, '--bind', 'rubric-response-sheet=short']);
   assert.match(bad.out, /rubric-response-sheet\s+FAILED: not a file link or ID: short/);
-  const again = w.run(['--registry', w.registry, '--bind', 'central-ledger=' + LEDGER_FILE]);
+  // Bound by hand, as from clasp clone: the file's ID is missing, and the builds need it. The link adds it, once.
+  const cl = () => JSON.parse(fs.readFileSync(path.join(w.registry, 'cas-ccps', 'central-ledger', '.clasp.json'), 'utf8'));
+  const push = () => w.run(['--registry', w.registry, '--repo-root', w.repo, '--only', 'teacher-dashboard']).out;
+  fs.writeFileSync(path.join(w.registry, 'cas-ccps', 'teacher-dashboard', '.clasp.json'), JSON.stringify({ scriptId: 'SCRIPT-PILOT-TD' }));
+  assert.match(push(), /none yet\. The registry has the Central Ledger's script but not its file \(run\.js --bind central-ledger=<its link>\)/);
+  const add = w.run(['--registry', w.registry, '--bind', 'central-ledger=' + LEDGER_FILE]);
+  assert.match(add.out, /central-ledger\s+already bound; its file is recorded now/);
+  assert.deepEqual(cl(), { scriptId: 'SCRIPT-PILOT-CL', parentId: LEDGER_FILE });
+  assert.match(push(), /install values: CENTRAL_LEDGER_SS_ID, /);
+  // The same command again is not a failure; another file's link is, and says what to do.
+  const same = w.run(['--registry', w.registry, '--bind', 'central-ledger=https://docs.google.com/spreadsheets/d/' + LEDGER_FILE + '/edit']);
+  assert.match(same.out, /central-ledger\s+already bound\n/);
+  assert.doesNotMatch(same.out, /central-ledger\s+FAILED/);
+  assert.match(w.run(['--registry', w.registry, '--bind', 'central-ledger=short']).out, /central-ledger\s+FAILED: not a file link or ID: short/);
+  const again = w.run(['--registry', w.registry, '--bind', 'central-ledger=' + 'OTHERFILExxxxxxxxxxxxxx9']);
+  assert.equal(cl().parentId, LEDGER_FILE);
   assert.equal(again.status, 1);
-  assert.match(again.out, /central-ledger\s+FAILED: already bound; a file link given for it was not used/);
+  assert.match(again.out, /central-ledger\s+FAILED: already bound to another file\. To keep that one, run this again without its link; to change it, correct parentId/);
   assert.match(w.run(['--registry', w.registry, 'central-ledger=x']).out, /Unexpected argument/);
   const other = installWorld(PILOT, { claspAs: ['someone', 'example.org'].join('@') });
   assert.match(other.run(['--registry', other.registry, '--bind']).out, /Nothing was pushed/);
@@ -1202,6 +1252,8 @@ test('--bind: a failed clasp create records nothing for that project and fails t
   const r = w.run(['--registry', w.registry, '--bind']);
   assert.equal(r.status, 1);
   assert.match(r.out, /teacher-dashboard\s+FAILED: clasp create failed/);
+  assert.match(r.out, /Next: fix each FAILED line above and run this again, before any push\./);
+  assert.doesNotMatch(r.out, /Next: (kos push|push the)/);
   assert.equal(fs.existsSync(path.join(w.registry, 'cas-ccps', 'teacher-dashboard', '.clasp.json')), false);
 });
 
@@ -1218,29 +1270,130 @@ test('an install\'s dashboard: the Ledger ID and TEACHER_EMAIL built in, its fir
   const sandbox = {};
   new Function('box', fs.readFileSync(built, 'utf8') + '\nbox.v = INSTALL_VALUES;')(sandbox);
   assert.deepEqual(sandbox.v, { CENTRAL_LEDGER_SS_ID: ledger, ADMIN_SS_ID: ledger, TEACHER_EMAIL: PILOT });
+  assert.match(r.out, /install values: CENTRAL_LEDGER_SS_ID, ADMIN_SS_ID, TEACHER_EMAIL built in; not known yet: STUDENT_DASHBOARD_URL, TEACHER_DASHBOARD_URL/);
+  assert.ok(!r.out.includes(ledger), 'names, never a value');
   assert.equal(w.calls('deploy').length, 1);
   const id = 'AKfy' + 'cbFAKEDEPLOYMENTxxxxxx4';
   assert.deepEqual(w.calls('deploy')[0].args.slice(0, 3), ['deploy', '--versionNumber', '4']);
   assert.equal(fs.readFileSync(path.join(reg('teacher-dashboard'), 'deployments.txt'), 'utf8'), id + '\n');
   assert.match(r.out, /v4 -> its first deployment, recorded in deployments\.txt/);
-  assert.ok(r.out.includes('TEACHER_DASHBOARD_URL = https://script.google.com/macros/s/' + id + '/exec'), r.out);
+  assert.ok(r.out.includes('Teacher Dashboard: https://script.google.com/a/macros/example.org/s/' + id + '/exec'), r.out);
+  assert.match(r.out, /nothing to type:/);
+  assert.match(r.out, /Run this once more without --only, so the other projects get them/);
 
   // The next run promotes that deployment: no second one.
   r = w.run(['--registry', w.registry, '--repo-root', w.repo, '--only', 'teacher-dashboard']);
   assert.equal(r.status, 0, r.out);
   assert.equal(w.calls('deploy').length, 1);
   assert.equal(w.calls('update-deployment').length, 1);
-  assert.doesNotMatch(r.out, /TEACHER_DASHBOARD_URL =/);
+  assert.doesNotMatch(r.out, /Teacher Dashboard: https/);
+  assert.match(r.out, /https:\/\/script\.google\.com\/a\/macros\/example\.org\/s\/AKfy/, 'the same address, in the same form');
+  r = w.run(['--registry', w.registry, '--repo-root', w.repo, '--only', 'teacher-dashboard', '--rollback-to', '4']);
+  assert.equal(r.status, 0, r.out);
+  assert.match(r.out, /https:\/\/script\.google\.com\/a\/macros\/example\.org\/s\/AKfy/, 'a rollback prints it so too');
+  assert.doesNotMatch(r.out, /script\.google\.com\/macros\/s\//);
+});
+
+test('an install\'s first full push: the dashboards first, so every build carries what it reads; the student template none', () => {
+  const w = installWorld(PILOT, {});
+  const reg = (p) => path.join(w.registry, 'cas-ccps', p);
+  const ledger = 'LEDGER' + 'x'.repeat(30), template = 'TEMPLATE' + 'x'.repeat(30);
+  const put = (p, cfg) => { fs.mkdirSync(reg(p), { recursive: true }); fs.writeFileSync(path.join(reg(p), '.clasp.json'), JSON.stringify(cfg)); };
+  put('central-ledger', { scriptId: 'SCRIPT-PILOT-CL', parentId: ledger });
+  put('teacher-dashboard', { scriptId: 'SCRIPT-PILOT-TD' });
+  put('student-dashboard', { scriptId: 'SCRIPT-PILOT-SD' });
+  put('master-student-template', { scriptId: 'SCRIPT-PILOT-MT', parentId: template });
+  put('rubric-response-sheet', { scriptId: 'SCRIPT-PILOT-RR', parentId: 'RUBRIC' + 'x'.repeat(30) });
+  const values = (p) => {
+    const f = path.join(w.repo, 'cas-ccps', '.clasp-build', p, 'zz_InstallValues.js');
+    if (!fs.existsSync(f)) return null;
+    const box = {};
+    new Function('box', fs.readFileSync(f, 'utf8') + '\nbox.v = INSTALL_VALUES;')(box);
+    return box.v;
+  };
+  const order = (out) => [...out.matchAll(/^== ([a-z-]+) /gm)].map((m) => m[1]);
+
+  let r = w.run(['--registry', w.registry, '--repo-root', w.repo]);
+  assert.equal(r.status, 0, r.out);
+  assert.deepEqual(order(r.out), ['student-dashboard', 'teacher-dashboard', 'central-ledger', 'unified-manual', 'master-student-template', 'rubric-response-sheet']);
+  const url = (p) => 'https://script.google.com/a/macros/example.org/s/' + fs.readFileSync(path.join(reg(p), 'deployments.txt'), 'utf8').trim() + '/exec';
+  const sd = url('student-dashboard'), td = url('teacher-dashboard');
+  assert.notEqual(sd, td);
+  const own = { CENTRAL_LEDGER_SS_ID: ledger, ADMIN_SS_ID: ledger, TEACHER_EMAIL: PILOT };
+  assert.deepEqual(values('teacher-dashboard'), { ...own, STUDENT_DASHBOARD_URL: sd });
+  assert.deepEqual(values('central-ledger'), { CENTRAL_LEDGER_SS_ID: ledger, MASTER_STUDENT_TEMPLATE_ID: template, STUDENT_DASHBOARD_URL: sd, TEACHER_DASHBOARD_URL: td });
+  assert.deepEqual(values('unified-manual'), { TEACHER_DASHBOARD_URL: td }, 'never the Ledger\'s ID: the wizard tells its role by it');
+  assert.equal(values('master-student-template'), null, 'students can open that code');
+  assert.equal(values('rubric-response-sheet'), null);
+
+  // Later pushes: the usual order, and both dashboards know both addresses.
+  r = w.run(['--registry', w.registry, '--repo-root', w.repo]);
+  assert.equal(r.status, 0, r.out);
+  assert.equal(order(r.out)[0], 'central-ledger');
+  assert.deepEqual(values('student-dashboard'), { ...own, STUDENT_DASHBOARD_URL: sd, TEACHER_DASHBOARD_URL: td });
+  assert.equal(w.calls('deploy').length, 2, 'no second deployment');
+});
+
+test('an install\'s first push where one dashboard\'s deployment fails: it says so, never "nothing to type"', () => {
+  const w = installWorld(PILOT, {});
+  const put = (p, cfg) => fs.writeFileSync(path.join(w.registry, 'cas-ccps', p, '.clasp.json'), JSON.stringify(cfg));
+  put('central-ledger', { scriptId: 'SCRIPT-PILOT-CL', parentId: 'LEDGER' + 'x'.repeat(30) });
+  put('teacher-dashboard', { scriptId: 'SCRIPT-PILOT-TD' });
+  const r = w.run(['--registry', w.registry, '--repo-root', w.repo]); // the Student Dashboard isn't there
+  assert.match(r.out, /No address yet for student-dashboard\. Fix what its line above says, then run this again/);
+  assert.match(r.out, /So far:\n\s+Teacher Dashboard: https/);
+  assert.doesNotMatch(r.out, /nothing to type/);
+  // Fixed and run again: that dashboard goes first, so the Ledger's build has its address.
+  put('student-dashboard', { scriptId: 'SCRIPT-PILOT-SD' });
+  const next = w.run(['--registry', w.registry, '--repo-root', w.repo]);
+  assert.match(next.out, /^== student-dashboard /m);
+  assert.ok(next.out.indexOf('== student-dashboard ') < next.out.indexOf('== central-ledger '), 'the dashboards first until both have an address');
+  assert.match(fs.readFileSync(path.join(w.repo, 'cas-ccps', '.clasp-build', 'central-ledger', 'zz_InstallValues.js'), 'utf8'), /STUDENT_DASHBOARD_URL/);
+  assert.match(next.out, /nothing to type/);
+});
+
+// Same commit, other settings: the marker in a deployment's description can't tell the two builds apart.
+test('a build whose release failed is released by the next run, though its commit is already live; --verify says BEHIND', () => {
+  const w = installWorld(PILOT, {});
+  const reg = (p) => path.join(w.registry, 'cas-ccps', p);
+  fs.writeFileSync(path.join(w.repo, run.BUILD_COMMIT_FILE), C1 + '\n');
+  fs.writeFileSync(path.join(w.repo, 'tools', 'clasp-sync', 'sync.js'), SYNC_STUB.replace("'abc1234'", "'" + C1 + "'"));
+  fs.writeFileSync(path.join(reg('central-ledger'), '.clasp.json'), JSON.stringify({ scriptId: 'SCRIPT-PILOT-CL', parentId: 'LEDGER' + 'x'.repeat(30) }));
+  fs.writeFileSync(path.join(reg('teacher-dashboard'), '.clasp.json'), JSON.stringify({ scriptId: 'SCRIPT-PILOT-TD' }));
+  const go = (...more) => w.run(['--registry', w.registry, '--repo-root', w.repo, '--only', 'teacher-dashboard', ...more]);
+  const set = (mode) => { const st = w.state(); st.updateMode = mode; fs.writeFileSync(w.stateFile, JSON.stringify(st)); };
+  const verify = () => w.run(['--registry', w.registry, '--verify', '--only', 'teacher-dashboard']);
+  assert.equal(go().status, 0);
+  assert.equal(verify().status, 0);
+
+  set('fail'); // the second build has the dashboard's own address in it
+  assert.match(go().out, /FAILED: v\d+ -> 0\/1/);
+  set('');
+  assert.match(verify().out, /BEHIND/);
+  const third = go();
+  assert.match(third.out, /not every deployment is on this build yet -- cutting a version from HEAD/);
+  assert.match(third.out, /-> 1\/1 deployment/);
+  assert.equal(verify().status, 0);
+  const cut = w.calls('version').length;
+  assert.match(go().out, /unchanged \(already up to date\)/);
+  assert.equal(w.calls('version').length, cut, 'released: no more versions');
+
+  // --head-only leaves the live deployment behind too.
+  fs.appendFileSync(path.join(w.repo, 'tools', 'clasp-sync', 'sync.js'), "\nfs.writeFileSync(path.join(d, 'More.js'), '');\n");
+  assert.equal(go('--head-only').status, 0);
+  assert.match(verify().out, /BEHIND/);
+  assert.match(go().out, /-> 1\/1 deployment/);
 });
 
 test('an install\'s dashboard before the Ledger is bound: no install values; a failed deploy records nothing', () => {
   const w = installWorld(PILOT);
   const reg = (p) => path.join(w.registry, 'cas-ccps', p);
+  fs.rmSync(path.join(reg('central-ledger'), '.clasp.json'));
   fs.writeFileSync(path.join(reg('student-dashboard'), '.clasp.json'), JSON.stringify({ scriptId: 'SCRIPT-PILOT-SD' }));
   const st = w.state(); st.deployMode = 'fail'; fs.writeFileSync(w.stateFile, JSON.stringify(st));
   const r = w.run(['--registry', w.registry, '--repo-root', w.repo, '--only', 'student-dashboard']);
   assert.equal(r.status, 1, r.out);
-  assert.match(r.out, /the Central Ledger is not bound yet .*set CENTRAL_LEDGER_SS_ID here by hand/);
+  assert.match(r.out, /install values: none yet\. The Central Ledger is not bound \(run the setup wizard, then run\.js --bind\)/);
   assert.equal(fs.existsSync(path.join(w.repo, 'cas-ccps', '.clasp-build', 'student-dashboard', 'zz_InstallValues.js')), false);
   assert.match(r.out, /FAILED: deploy \(v4 is cut/);
   assert.equal(fs.existsSync(path.join(reg('student-dashboard'), 'deployments.txt')), false);

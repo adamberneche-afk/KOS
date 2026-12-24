@@ -41,20 +41,27 @@ on every run.
 
 ```
 node run.js --registry C:\installs\pilot-8110 --bind
-node run.js --registry C:\installs\pilot-8110 --bind central-ledger=<link> rubric-response-sheet=<link>
 ```
 
-The first, before the setup wizard (setup guide step 2), makes the Unified
-Manual (a new Doc and its project), the master student template (the same,
-and prints its `MASTER_STUDENT_TEMPLATE_ID` for `_CONFIG`) and the two
-dashboards (standalone). The second, after the wizard (step 3), binds a
-project to each file the wizard made, given by the link its summary lists
-(or the bare file ID). Each project is made with `clasp create` in a
-scratch folder, as the install's account (the same check as a push), and
-its script ID, with the file's ID when it has one, goes in the project's
-`.clasp.json` in the registry. A project already there is never made or
-bound again; a link given for one is reported, not used. Nothing is
-pushed.
+Run it twice. The first, before the setup wizard (setup guide step 2), makes
+the Unified Manual (a new Doc and its project), the master student template
+(the same) and the two dashboards (standalone). The second, after the wizard
+(step 3), binds a project to each file the wizard made. It finds them itself:
+[`install-files.js`](./install-files.js) reads the IDs the wizard wrote into
+the Manual's Doc, with clasp's own sign-in, and checks that each is this
+account's own spreadsheet and not in the trash. If the Doc can't be read, it
+looks for the files by name and takes a name only one file has. When it
+can't be sure it says why and binds nothing; the link can then be given by
+hand: `--bind central-ledger=<link> rubric-response-sheet=<link>` (or the
+bare file ID).
+
+Each project is made with `clasp create` in a scratch folder, as the
+install's account (the same check as a push), and its script ID, with the
+file's ID when it has one, goes in the project's `.clasp.json` in the
+registry. A project already there is never made or bound again. A link given
+for one bound by hand (`clasp clone` records no file) adds its file's ID,
+which the builds need; another file's link is refused. Nothing is pushed.
+It ends with what to do next.
 
 ## What an install changes in a run
 
@@ -72,15 +79,30 @@ pushed.
   publishes the library. Until both exist the library is left out of the
   build, which is what the setup wizard's first push (step 2) needs. No
   install edits the tracked manifest.
-- **The dashboards' config.** Each dashboard's build gets
-  `zz_InstallValues.js`: `CENTRAL_LEDGER_SS_ID` and `ADMIN_SS_ID` from the
-  Ledger's ID that `--bind` recorded (its `parentId`), and `TEACHER_EMAIL`
-  from `install.json`. `getConfig_()` reads them after the project's own
-  Script Properties (setup guide step 4.4). Before the Ledger is bound the
-  run says so and builds none.
+- **The settings it already knows.** Four projects' builds get
+  `zz_InstallValues.js` (`INSTALL_VALUES_FOR` in `run.js`), so nobody types
+  them. The Ledger's ID and the student template's come from what `--bind`
+  recorded (each `parentId`), `TEACHER_EMAIL` from `install.json`, and the
+  dashboards' addresses from their `deployments.txt`:
+
+  | Build | Gets |
+  |---|---|
+  | `teacher-dashboard`, `student-dashboard` | `CENTRAL_LEDGER_SS_ID`, `ADMIN_SS_ID`, `TEACHER_EMAIL`, `STUDENT_DASHBOARD_URL`, `TEACHER_DASHBOARD_URL` |
+  | `central-ledger` | `CENTRAL_LEDGER_SS_ID` (for the Manual's calls to it as a library), `MASTER_STUDENT_TEMPLATE_ID`, `STUDENT_DASHBOARD_URL`, `TEACHER_DASHBOARD_URL` |
+  | `unified-manual` | `TEACHER_DASHBOARD_URL` |
+
+  A Script Property wins over them, and so does a `_CONFIG` row for a shared
+  setting. The student template gets none: a student can open its code, and
+  each student's doc carries the link KOS puts in it. Each run says which
+  names it built in and which it doesn't know yet, never a value. Before the
+  Ledger is bound the dashboards get none.
 - **The first deployment.** A dashboard with no `deployments.txt` gets one:
   push, a version, `clasp deploy`, and its ID written to `deployments.txt`.
-  The run ends by printing the `/exec` URLs to set (setup guide step 5).
+  Until both have one, the dashboards are pushed first, so the other builds
+  in the same run carry their addresses. (The Student Dashboard goes ahead of
+  the Teacher one, so it gets the Teacher Dashboard's address on the next
+  push.) An address is written in the school-account form
+  (`…/a/macros/<domain>/s/<id>/exec`): a student's doc uses no other.
 
 A registry without `install.json` (the operator's, older than this) runs as
 before: every project, no account check (`run.js` says so), no install
@@ -96,5 +118,6 @@ values or first deployments, and the tracked library pin when its ID is that reg
   --student-url <url> --out <folder>` builds an install's own.
 
 Tests: `tests/tools/clasp-run.test.js` (`--init`, `--bind`, the account
-check, the project list, the library pin, the dashboards' config and first
-deployment).
+check, the project list, the library pin, the settings built in and the
+first deployment), `tests/tools/install-files.test.js` (finding the
+wizard's files).

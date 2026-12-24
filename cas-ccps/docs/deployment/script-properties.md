@@ -10,10 +10,7 @@ Split out of `cas-ccps/DEPLOYMENT_HANDOFF.md` on 2026-11-17; the handoff maps wh
    central-ledger uses its own ID. A teacher's cloned Matrix or Rubric sheet
    uses the `CENTRAL_LEDGER_SS_ID` row the setup wizard wrote into its own
    `_CONFIG` tab.
-3. In a dashboard of a teacher's install: the Ledger ID and `TEACHER_EMAIL`
-   that `run.js` writes into the build (`INSTALL_VALUES`, `zz_InstallValues.js`;
-   `docs/SETUP_GUIDE.md` step 3). A Script Property set by hand still wins.
-4. District-wide settings from the Central Ledger's `_CONFIG` tab: the keys
+3. District-wide settings from the Central Ledger's `_CONFIG` tab: the keys
    in `SHARED_CONFIG_KEYS` (`00`). The full list, with who sets each one, is
    generated: [`SETUP_GUIDE_REFERENCE.md`](../SETUP_GUIDE_REFERENCE.md) §3.0.
    They include the admin folder and notify email, the Student Dashboard
@@ -25,6 +22,10 @@ Split out of `cas-ccps/DEPLOYMENT_HANDOFF.md` on 2026-11-17; the handoff maps wh
    Script Properties or the install values: `TEACHER_EMAIL` is the Teacher
    Dashboard's access gate, so a shared value would let that one address
    into every dashboard that hadn't set its own.
+4. In a teacher's install: what `run.js` writes into the build
+   (`INSTALL_VALUES`, `zz_InstallValues.js`): the Ledger and student template
+   IDs, `TEACHER_EMAIL` and the dashboards' addresses, each only in the
+   builds that read it ([`INSTALLS.md`](../../../tools/clasp-sync/INSTALLS.md)).
 
 **Setting it up, once:**
 - Run `seedLedgerConfigTab()` from the Unified Manual's Apps Script editor.
@@ -38,16 +39,17 @@ Split out of `cas-ccps/DEPLOYMENT_HANDOFF.md` on 2026-11-17; the handoff maps wh
   delete the duplicate Script Property from that project. Edits to the tab
   reach every project within 10 minutes. To use an edit in a project now,
   run `refreshSharedConfig()` there; it clears only that project's cache.
-- Keep the properties in three places: the Unified Manual, whose setup
-  wizard reads them directly; the master student template,
-  whose student-doc copies run as the student and can't open the Ledger;
-  and `M2_ENABLED` wherever it's set, since several files read it directly.
+- Keep the properties in two places: the Unified Manual, whose setup
+  wizard reads them directly, and `M2_ENABLED` wherever it's set, since
+  several files read it directly. The master student template needs none: a
+  copy of a Doc doesn't take its Script Properties along, so a student's doc
+  uses the dashboard link KOS put in it.
 
-**Hard-required:** only the Central Ledger ID, found by step 1 or 2 above.
+**Hard-required:** only the Central Ledger ID, found by step 1, 2 or 4 above.
 Without it `getConfig_()` throws. `ADMIN_SS_ID` defaults to the same
 spreadsheet (every installer sets the two equal). `teacher-dashboard` and
 `student-dashboard` aren't attached to a spreadsheet: in an install,
-`run.js` builds the Ledger's ID into them (step 3 above); otherwise each
+`run.js` builds the Ledger's ID into them (step 4 above); otherwise each
 needs `CENTRAL_LEDGER_SS_ID` as a Script Property.
 
 **Set by hand when you need it:** `ROSTER_CONFIG_ID` (central-ledger), the
@@ -75,9 +77,9 @@ LIVE assignment the Canvas roster import enrolls into (script 52).
   `"ALL"` per call site (degraded, not fatal, but set it). Set it from the
   Central Ledger's **⚙️ Admin Controls → 📅 Set Current Term** menu
   (`setCurrentTerm()`).
-- `MASTER_STUDENT_TEMPLATE_ID` — on the Ledger's `_CONFIG` tab, after the
-  setup wizard makes it. `run.js --bind` makes the template and prints the ID.
-  Unset, no student doc can be made.
+- `MASTER_STUDENT_TEMPLATE_ID` — `run.js --bind` makes the template, and the
+  Ledger's build carries its ID in an install. Otherwise a row of the
+  Ledger's `_CONFIG` tab. Unset, no student doc can be made.
 - `SUPPORT_CONTACT` — optional: who helps with this copy of KOS, a name or an
   address, on the `_CONFIG` tab (🏁 Finish Setup asks once). Messages about
   something that keeps failing name them (`supportLine_()`, `00`). Unset, a

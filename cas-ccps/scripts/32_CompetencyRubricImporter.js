@@ -20,14 +20,14 @@
 //          compiling a Lesson Frame's competency-alignment section.
 //
 // ENTRY POINTS:
-//   importCompetencyRubrics()          — run once manually from Script Editor
+//   importCompetencyRubrics()          — run by Finish Setup (35c), or by hand; safe to re-run
 //   validateRubricImport()             — run after import to verify data
 //   getRubricsForLesson_(compIds)      — called by Script 24 for full lesson,
 //                                        and by Script 27 for a Lesson Frame
 //
 // TAB SCHEMA (CompetencyRubrics):
 //   competency_id | course | task_number | duty_area | competency_text
-//   demonstration_standard | demonstration_indicators | skill_questions
+//   demonstration_standard | demonstration_indicators | skill_questions | definition
 //
 //   demonstration_indicators — JSON array string
 //   skill_questions          — JSON array string (min 1, avg ~5)
@@ -71,15 +71,14 @@ const CR_HEADERS = [
   "demonstration_indicators", "skill_questions", "definition"
 ];
 
-const RUBRIC_JSON_FILENAME = "CompetencyRubrics.json";
 const RUBRIC_CACHE_PREFIX  = "M2_RUBRIC_";
 
 // ---------------------------------------------------------------------------
 // importCompetencyRubrics
-// Run once manually from Script Editor.
-// Reads CompetencyRubrics.json from teacher Drive folder.
-// Clears and rewrites the CompetencyRubrics tab.
-// Safe to re-run — clears existing data before writing.
+// Run by importCourseData() (51), or by hand. Rewrites the CompetencyRubrics
+// tab from CompetencyRubrics.json, which the push carries. Safe to re-run: a
+// course the file doesn't have (one started in this install, 51c) keeps its
+// rows, after the file's.
 // ---------------------------------------------------------------------------
 function importCompetencyRubrics() {
   requireScriptOwnerInteractive_();
@@ -93,19 +92,13 @@ function importCompetencyRubrics() {
     Logger.log("[S32] Created CompetencyRubrics tab.");
   }
 
-  // ── Find JSON file ────────────────────────────────────────────────────────
-  const jsonFile = _findRubricFile_(cfg);
-  if (!jsonFile) {
-    Logger.log("[S32] " + RUBRIC_JSON_FILENAME + " not found in Drive.");
-    Logger.log("[S32] Upload to your teacher folder and try again.");
-    return;
-  }
-  Logger.log("[S32] Found: " + jsonFile.getName() + " (" + jsonFile.getId() + ")");
+  // ── Read the file the push carries (31) ───────────────────────────────────
+  const raw = courseFileText_("CompetencyRubrics");
+  if (raw === null) return;
 
   // ── Parse JSON ────────────────────────────────────────────────────────────
   let rubricData;
   try {
-    const raw = jsonFile.getBlob().getDataAsString("UTF-8");
     rubricData = JSON.parse(raw);
   } catch (e) {
     Logger.log("[S32] JSON parse error: " + e.message);
@@ -118,6 +111,10 @@ function importCompetencyRubrics() {
     return;
   }
 
+  // ── Build rows, then the tab's rows for courses the file doesn't have ─────
+  const fromFile = rubrics.map(crRowOf_);
+  const rows = fromFile.concat(crOtherCourseRows_(crSheet, fromFile));
+
   // ── Write header row ──────────────────────────────────────────────────────
   crSheet.clearContents();
   crSheet.getRange(1, 1, 1, CR_COL_COUNT)
@@ -125,9 +122,6 @@ function importCompetencyRubrics() {
     .setFontWeight("bold")
     .setBackground("#f3f3f3");
   crSheet.setFrozenRows(1);
-
-  // ── Build rows ────────────────────────────────────────────────────────────
-  const rows = rubrics.map(crRowOf_);
 
   // ── Batch write ────────────────────────────────────────────────────────────
   // IDs as text: see competencyIdText_ (00) for what Sheets does to "8175-1".
@@ -137,7 +131,8 @@ function importCompetencyRubrics() {
   // ── Invalidate cache ───────────────────────────────────────────────────────
   _invalidateRubricCache_();
 
-  Logger.log("[S32] Import complete: " + rows.length + " rubrics written.");
+  Logger.log("[S32] Import complete: " + fromFile.length + " rubrics written" +
+    (rows.length > fromFile.length ? "; " + (rows.length - fromFile.length) + " row(s) of other courses kept" : "") + ".");
   Logger.log("[S32] Cache invalidated.");
 
   validateRubricImport();
@@ -157,6 +152,20 @@ function crRowOf_(r) {
     JSON.stringify(r.skill_questions          || []),
     String(r.definition              || "").trim()
   ];
+}
+
+// The tab's rows (CR_HEADERS' order, IDs as text) for courses rows has none
+// of. An older tab has no definition column: it reads as "".
+function crOtherCourseRows_(sheet, rows) {
+  if (sheet.getLastRow() < 2) return [];
+  const courseOf = function (id) { return id.split("-")[0]; };
+  const have = {};
+  rows.forEach(function (r) { have[courseOf(r[CR_COMPETENCY_ID])] = true; });
+  return sheet.getDataRange().getValues().slice(1).map(function (r) {
+    return CR_HEADERS.map(function (h, i) {
+      return i === CR_COMPETENCY_ID ? competencyIdText_(r[i]) : r[i] === undefined ? "" : r[i];
+    });
+  }).filter(function (r) { return r[CR_COMPETENCY_ID] && !have[courseOf(r[CR_COMPETENCY_ID])]; });
 }
 
 // ---------------------------------------------------------------------------
@@ -327,25 +336,6 @@ function _loadAllRubrics_() {
   }
 
   return map;
-}
-
-// ---------------------------------------------------------------------------
-// _findRubricFile_
-// Searches teacher folder then all of Drive for CompetencyRubrics.json.
-// ---------------------------------------------------------------------------
-function _findRubricFile_(cfg) {
-  if (cfg.teacherFolderId) {
-    try {
-      const folder = DriveApp.getFolderById(cfg.teacherFolderId);
-      const files  = folder.getFilesByName(RUBRIC_JSON_FILENAME);
-      if (files.hasNext()) return files.next();
-    } catch(e) {
-      Logger.log("[S32] Could not search teacher folder: " + e.message);
-    }
-  }
-  const files = DriveApp.getFilesByName(RUBRIC_JSON_FILENAME);
-  if (files.hasNext()) return files.next();
-  return null;
 }
 
 // ---------------------------------------------------------------------------

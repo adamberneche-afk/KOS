@@ -235,6 +235,9 @@ class FakeSheet {
   // export freezes both identifying columns, not just the name).
   setFrozenColumns(n) { this.frozenColumns = n; return this; }
   clear() { this.rows = []; return this; }
+  // Real Apps Script API — Sheet.clearContents(): the cells emptied, the
+  // formats and frozen rows kept (31's and 32's imports).
+  clearContents() { this.rows = []; return this; }
   deleteRow(rowNum1Based) { this.rows.splice(rowNum1Based - 1, 1); }
   // Real Apps Script API — Sheet.deleteRows(rowPosition, howMany), the
   // bulk form of deleteRow() above. archiveErrorLog() needs it: sweeping a
@@ -1594,17 +1597,31 @@ function renderTemplateText(text, scope) {
     return kind === '!=' ? String(v) : esc(v);
   });
 }
+// project-map.json's "data" files, which a push carries as <name>.html.
+function projectDataFiles(name) {
+  const path = require('path');
+  const { ROOT, projectMap, dataFileName } = require('../../tools/lib/repo.js');
+  return Object.values(projectMap()).flatMap((p) => p.data || [])
+    .filter((f) => dataFileName(f) === name + '.html').map((f) => path.join(ROOT, f));
+}
 function makeHtmlServiceMock(absPaths) {
   const dirs = [...new Set((absPaths || []).map((p) => require('path').dirname(p)))];
   return {
     XFrameOptionsMode: { ALLOWALL: 'ALLOWALL', DEFAULT: 'DEFAULT' },
+    _files: {},
     createHtmlOutput: (html) => makeHtmlOutput(String(html == null ? '' : html)),
     createTemplateFromFile(name) {
       const fs = require('fs');
-      const file = dirs.map((d) => require('path').join(d, name + '.html')).find((f) => fs.existsSync(f));
-      if (!file) throw new Error('gas-sandbox HtmlService: no ' + name + '.html beside the loaded files');
-      const text = fs.readFileSync(file, 'utf8');
+      const path = require('path');
+      // _files: a test's own { name: text }, or null for a file the project lacks.
+      let text = this._files[name];
+      if (text === undefined) {
+        const file = dirs.map((d) => path.join(d, name + '.html')).concat(projectDataFiles(name)).find((f) => fs.existsSync(f));
+        text = file ? fs.readFileSync(file, 'utf8') : null;
+      }
+      if (text === null) throw new Error('gas-sandbox HtmlService: no ' + name + '.html beside the loaded files');
       const t = {};
+      Object.defineProperty(t, 'getRawContent', { enumerable: false, value: () => text });
       Object.defineProperty(t, 'evaluate', { enumerable: false, value: () => {
         const scope = {}; Object.keys(t).forEach((k) => { scope[k] = t[k]; });
         return makeHtmlOutput(renderTemplateText(text, scope));

@@ -124,13 +124,15 @@ the workflow, for understanding):
 
 ## What changes structurally — and what doesn't
 
-**Stays in Drive:** data files (`CompetencyRubrics.json`,
-`CompetencyRegistry.csv`, `PacingGuide_CAS_Context_v2.json`), the bound
+**Stays in Drive:** the bound
 Sheet or Doc the script is attached to, documentation, and the live
 deployment itself — Apps Script still runs bound to Drive; that never
 changes.
 
-**Moves out of Drive as the source of truth:** the *code itself*. A `.gs`
+**Moves out of Drive as the source of truth:** the course data files
+(`CompetencyRubrics.json`, `CompetencyRegistry.csv`,
+`PacingGuide_CAS_Context.json`; the push carries them, 2026-12-24) and the
+*code itself*. A `.gs`
 file in a dated Drive folder stops being "the" version — the git repo's
 history is. Drive keeps a live, working copy because Apps Script requires
 it to run; the repo keeps the actual record of what changed and why.

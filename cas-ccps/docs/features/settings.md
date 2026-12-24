@@ -6,13 +6,15 @@ Moved from `cas-ccps/README.md` on 2026-11-21 (meta/AUDIT_STRUCTURE_2026-11-20.m
 `getConfig_()` (`00_SharedConfig.js`) checks four places in order:
 1. The project's own Script Properties.
 2. For the Central Ledger ID only, the spreadsheet the project is attached to.
-3. In a dashboard of a teacher's install, the Ledger ID and `TEACHER_EMAIL`
-   that `run.js` writes into the build (`INSTALL_VALUES`).
-4. The Central Ledger's `_CONFIG` tab, for district-wide values and the
+3. The Central Ledger's `_CONFIG` tab, for district-wide values and the
    switches and calendar every project shares (`SHARED_CONFIG_KEYS` in
    `00`; the generated list is
    [`SETUP_GUIDE_REFERENCE.md`](../SETUP_GUIDE_REFERENCE.md) §3.0). The
    Teacher Dashboard's ⚙ Settings writes the per-course switches there.
+4. In a teacher's install, what `run.js` writes into the build
+   (`INSTALL_VALUES`: the Ledger and student template IDs, `TEACHER_EMAIL`,
+   the dashboards' addresses;
+   [`INSTALLS.md`](../../../tools/clasp-sync/INSTALLS.md)).
 
 A project that is attached to the Ledger, or to a teacher's cloned sheet,
 therefore needs no properties for these at all. The dashboards need the

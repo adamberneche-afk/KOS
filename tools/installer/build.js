@@ -56,8 +56,8 @@ function readme(versions) {
     'Double-click "Open KOS.cmd". In the window it opens:',
     '  kos login            sign in to Google as the account that owns the install',
     '  kos start "<name>"   start the install (its folder is %USERPROFILE%\\KOS-install)',
-    '  kos bind             make the projects (setup guide step 2), then after the',
-    '                       wizard: kos bind central-ledger=<link> ... (step 3)',
+    '  kos bind             make the projects (setup guide step 2); run it again',
+    '                       after the setup wizard, to find its files (step 3)',
     '  kos push             push every project (and make the dashboards\' deployments)',
     '  kos help             everything else',
     '',
@@ -220,6 +220,7 @@ function build(opts) {
       ['KOS/clasp/clasp.cmd', CLASP_CMD],
       ...clasp.map(([r, abs]) => [`KOS/clasp/node_modules/${r}`, fs.readFileSync(abs)]),
       ...codeFiles().map(([r, abs]) => [`KOS/code/${r}`, fs.readFileSync(abs)]),
+      ['KOS/code/.kos-build-commit', commit + '\n'], // as run.js --zip leaves it: it stamps and remembers each build by it
     ];
     if (entries.length >= 0xffff) throw new Fatal(`${entries.length} files: past what the zip writer can hold (65,535).`);
     const zip = writeZip(entries);

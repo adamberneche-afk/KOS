@@ -149,11 +149,10 @@ test('a set-up Ledger: every checklist line is OK, and no value of an ID, addres
   S.setProperty('TEACHER_EMAIL', 'teacher@example.invalid');
   S.setProperty('TEACHER_NAME', 'Test Teacher');
   S.setProperty('TEACHER_DASHBOARD_URL', 'https://example.invalid/td/exec');
-  S.setProperty('STUDENT_DASHBOARD_URL', 'https://example.invalid/sd/exec');
+  S.setProperty('STUDENT_DASHBOARD_URL', 'https://script.google.com/a/macros/example.invalid/s/SD-ID/exec');
   S.setProperty('ADMIN_ROOT_FOLDER_ID', 'folder-id-value');
   S.setProperty('MASTER_STUDENT_TEMPLATE_ID', 'template-id-value');
   S.setProperty('ADMIN_NOTIFY_EMAIL', 'admin@example.invalid');
-  S.setProperty('MARKING_PERIOD_ENDS', '2627_MP1=2026-10-30');
   S.setProperty('M2_ENABLED', 'true');
   S.setProperty('ROLLOUT_AUTO_APPLY', 'all');
   S.setProperty('TURN_IN_CODE_COURSES', 'all');
@@ -179,8 +178,29 @@ test('a set-up Ledger: every checklist line is OK, and no value of an ID, addres
   assert.match(text, /OK\s+\[8\] Flow 2 has answered \(2 rows\)/);
   assert.match(text, /OK\s+\[10\] A submission has had Flow 2 feedback \(1\)/);
   assert.match(text, /OK\s+\[8\] Flow 6 returns in TurnInCheckReturn \(1\)/);
-  assert.doesNotMatch(text, /example\.invalid|folder-id-value|template-id-value/);
+  assert.doesNotMatch(text, /example\.invalid|folder-id-value|template-id-value|SD-ID/);
+  assert.match(text, /OPTIONAL \[4\] MARKING_PERIOD_ENDS/, 'the built-in calendar serves: nothing to type');
+
+  // What run.js printed before 2026-12-24: a student's doc refuses this form.
+  S.setProperty('STUDENT_DASHBOARD_URL', 'https://script.google.com/macros/s/SD-ID/exec');
+  const plain = checklistLines(env.exported.showSetupStatus()).filter((l) => /MISSING/.test(l));
+  assert.equal(plain.length, 1);
+  assert.match(plain[0], /\[5\] STUDENT_DASHBOARD_URL is not in the form it needs: .*delete the one typed here or on the _CONFIG tab: kos push builds the right one in/);
+  assert.doesNotMatch(plain[0], /SD-ID/);
   assert.match(r.lines[r.lines.length - 1], /^Every expected trigger is installed\.$/);
+});
+
+test('what run.js built in counts as set: the checklist asks for none of it', () => {
+  const env = load();
+  const url = (id) => 'https://script.google.com/a/macros/example.invalid/s/' + id + '/exec';
+  env.sandbox.INSTALL_VALUES = { MASTER_STUDENT_TEMPLATE_ID: 'template-id-value', STUDENT_DASHBOARD_URL: url('SD-ID'), TEACHER_DASHBOARD_URL: url('TD-ID') };
+  const lines = checklistLines(env.exported.showSetupStatus());
+  Object.keys(env.sandbox.INSTALL_VALUES).forEach((k) => assert.ok(lines.some((l) => /\bOK\s+\[\d\] /.test(l) && l.includes('] ' + k)), k + ': ' + lines.filter((l) => l.includes(k))));
+});
+
+test('before Finish Setup, the teacher\'s two lines point to it, not to typing', () => {
+  const lines = checklistLines(load().exported.showSetupStatus());
+  ['TEACHER_EMAIL', 'TEACHER_NAME'].forEach((k) => assert.ok(lines.some((l) => l.includes('MISSING [4] ' + k) && /Finish Setup \(step 7\)/.test(l)), k));
 });
 
 test('a Preflight with a FAIL line, or a tab with no rows, is MISSING', () => {

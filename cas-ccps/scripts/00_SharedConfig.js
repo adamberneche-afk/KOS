@@ -19,12 +19,11 @@
 //      the setup wizard via 19_ClonedSheetConfig.js). ADMIN_SS_ID defaults
 //      to the Ledger ID: every installer and the setup wizard set the two
 //      to the same spreadsheet.
-//   3. In a dashboard of a teacher's install, the Ledger ID and
-//      TEACHER_EMAIL that run.js wrote into the build (INSTALL_VALUES).
-//   4. District-wide settings (SHARED_CONFIG_KEYS, below) from the Central
+//   3. District-wide settings (SHARED_CONFIG_KEYS, below) from the Central
 //      Ledger's own _CONFIG tab — one place instead of one property per
-//      project. seedLedgerConfigTab() creates it; showConfigSources() says
-//      where each value came from.
+//      project. seedLedgerConfigTab() creates it.
+//   4. In a teacher's install, what run.js wrote into the build
+//      (INSTALL_VALUES). showConfigSources() says where each value came from.
 //
 // Every key, who sets it and where: SETUP_GUIDE_REFERENCE.md §3.0.
 
@@ -551,18 +550,21 @@ function schoolCourseCodes_() {
   return schoolProfile_().courses.map(function (c) { return c.code; });
 }
 
-// The configured course a name names (its code in the name, or its word,
-// any case), or "".
+// The configured course a name names, or "": its code in the name; else, unless the name
+// holds another course's code (Virginia's are 6000 to 9999), its built-in title, then its
+// word, any case; a course started here first: with 8140=fashion, "Fashion Marketing" is 8140.
 function schoolCourseOf_(courseName) {
-  const name = String(courseName || "");
+  const name = String(courseName || "").toLowerCase();
   if (!name) return "";
+  const has = function (text) { return !!text && name.indexOf(text.toLowerCase()) !== -1; };
   const courses = schoolProfile_().courses;
-  for (let i = 0; i < courses.length; i++) {
-    const c = courses[i];
-    if (name.indexOf(c.code) !== -1) return c.code;
-    if (c.word && name.toLowerCase().indexOf(c.word.toLowerCase()) !== -1) return c.code;
-  }
-  return "";
+  const coded = courses.filter(function (c) { return has(c.code); })[0];
+  if (coded || /(^|\D)[6-9]\d{3}(\D|$)/.test(name)) return coded ? coded.code : "";
+  const builtIn = function (c) { return COURSE_TABLE.filter(function (t) { return t.code === c.code; })[0]; };
+  const titled = courses.filter(function (c) { const t = builtIn(c); return t && (has(t.title) || has(t.docTitle)); });
+  const named = courses.filter(function (c) { return has(c.word); });
+  const hit = titled[0] || named.filter(function (c) { return !builtIn(c); })[0] || named[0];
+  return hit ? hit.code : "";
 }
 
 // A bare student ID (no @): /^(?:STUDENT_ID_PATTERN)$/. The whole account
@@ -892,12 +894,12 @@ function _resolveConfigValues_() {
       sources.CENTRAL_LEDGER_SS_ID = fromSheet.source;
     }
   }
-  // A dashboard's build in a teacher's install carries INSTALL_VALUES
-  // (run.js writes it; no other file declares it).
+  // Only run.js declares INSTALL_VALUES. A shared one waits for the tab: a row wins.
   const inst = typeof INSTALL_VALUES === "object" && INSTALL_VALUES ? INSTALL_VALUES : {};
-  Object.keys(inst).forEach(function (k) {
+  const fromBuild = function (k) {
     if (!values[k] && inst[k]) { values[k] = String(inst[k]); sources[k] = "this install's build (run.js)"; }
-  });
+  };
+  Object.keys(inst).filter(function (k) { return SHARED_CONFIG_KEYS.indexOf(k) === -1; }).forEach(fromBuild);
   if (!values.CENTRAL_LEDGER_SS_ID) {
     throw new Error(
       "Script Properties not configured. Missing: CENTRAL_LEDGER_SS_ID\n" +
@@ -919,6 +921,7 @@ function _resolveConfigValues_() {
         sources[k] = "Central Ledger _CONFIG tab";
       }
     });
+  Object.keys(inst).forEach(fromBuild);
   return { values: values, sources: sources };
 }
 
@@ -1096,12 +1099,8 @@ function _seedLedgerConfigTab_() {
 function refreshSharedConfig() {
   // 00b is only in the projects that serve a web app beyond the owner.
   if (typeof requireScriptOwnerInteractive_ === "function") requireScriptOwnerInteractive_();
-  const props = PropertiesService.getScriptProperties().getProperties();
-  let ledgerId = props.CENTRAL_LEDGER_SS_ID || "";
-  if (!ledgerId) {
-    const fromSheet = _ledgerIdFromAttachedSheet_();
-    ledgerId = fromSheet ? fromSheet.id : "";
-  }
+  let ledgerId = "";
+  try { ledgerId = _resolveConfigValues_().values.CENTRAL_LEDGER_SS_ID; } catch (e) { /* no Ledger known: nothing is cached */ }
   if (ledgerId) {
     try { CacheService.getScriptCache().remove(SHARED_CONFIG_CACHE_PREFIX + ledgerId); } catch (e) { /* ignore */ }
   }
