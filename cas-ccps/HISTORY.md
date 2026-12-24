@@ -5579,3 +5579,21 @@ Not run live: reading a pushed data file (`getRawContent`), and reading the
 Manual's Doc with clasp's sign-in. Tests: `install-files.test.js`,
 `module2-wizard.test.js`, `course-data-push.test.js`, `clasp-run.test.js`, `setup-wizard.test.js`,
 `course-start.test.js`, `course-year-builder.test.js`, `finish-setup.test.js`.
+
+### 2026-12-24 — Warm-up prompts name the lesson's competencies
+
+Flow 3's prompt has a line, "Competencies addressed:", for the lesson's
+competencies. The formatter (41) read `id` and `text` from the snapshot's
+`competency_rubrics`, whose fields are `competency_id` and
+`competency_text` (32), so every lesson's line was a row of "- : ". Its test
+used the same made-up fields.
+
+- 41 now reads `competency_texts` (`id`, `text`), and leaves out one with no text.
+- 24 puts the CompetencyRegistry's texts in every snapshot. They were a
+  fallback for when 32 threw, but 32 doesn't throw when its tab is empty: it
+  returned nothing and the texts were lost. 32 fills them when the registry has none.
+- 24 and 32 read their competency ID cells through `competencyIdText_`, like
+  the other readers.
+
+A warm-up already queued has the texts, so it gets the right line if its
+prompt isn't built yet. Test: `nightly-jobs.test.js` runs the queue into the prompt.

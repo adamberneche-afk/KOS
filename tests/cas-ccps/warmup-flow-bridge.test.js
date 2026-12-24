@@ -282,17 +282,14 @@ test('every materialized field is a string, since the sheet stores literals', ()
   assert.equal(fields.avgEngagementScore, '2.5');
 });
 
-test('competency rubrics are preferred over the older texts array', () => {
+test('the lesson\'s competencies: one line each from the snapshot\'s texts, one with no text left out', () => {
   const { exported } = load();
-  // Both shapes appear in a live snapshot depending on when Script 32's
-  // addRubricsToSnapshot_ last succeeded.
-  assert.match(exported.wfbFormatCompetencyTexts_({
-    competency_rubrics: [{ id: 'R1', text: 'rubric' }],
-    competency_texts: [{ id: 'T1', text: 'older' }],
-  }), /R1: rubric/);
-  assert.match(exported.wfbFormatCompetencyTexts_({
-    competency_texts: [{ id: 'T1', text: 'older' }],
-  }), /T1: older/);
+  // The two arrays as 24 and 32 write them (nightly-jobs.test.js runs the two together).
+  assert.equal(exported.wfbFormatCompetencyTexts_({
+    competency_rubrics: [{ competency_id: '8175-30', competency_text: 'Explain pricing', skill_questions: [] }],
+    competency_texts: [{ id: '8175-30', text: 'Explain pricing' }, { id: '8175-31', text: 'Set a price' }, { id: '8175-32', text: '' }],
+  }), '- 8175-30: Explain pricing\n- 8175-31: Set a price');
+  assert.equal(exported.wfbFormatCompetencyTexts_({ competency_texts: [], competency_rubrics: [] }), '');
   assert.equal(exported.wfbFormatCompetencyTexts_({}), '');
 });
 

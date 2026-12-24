@@ -197,10 +197,8 @@ function buildWarmUpQueuesFor_(tomorrow, opts) {
     // Resolve competency IDs to full texts for Flow 3
     const compIds    = lesson.competencyIds
       .split(",").map(id => id.trim()).filter(Boolean);
-    const compTexts  = compIds.map(id => ({
-      id:     id,
-      text:   compMap[id] ? compMap[id].text   : "[not found]",
-      strand: compMap[id] ? compMap[id].strand : ""
+    const compTexts  = compIds.filter(id => compMap[id]).map(id => ({
+      id: id, text: compMap[id].text, strand: compMap[id].strand
     }));
 
     // ── Resolve pacing guide unit + warmup anchor for this lesson ────────
@@ -218,11 +216,8 @@ function buildWarmUpQueuesFor_(tomorrow, opts) {
     const pacingCompIds = (anchorData && anchorData.pacing_competency_ids) || [];
 
     // ── Build lesson context snapshot object ──────────────────────────────
-    // Rubric data added by addRubricsToSnapshot_() from Script 32.
-    // competency_rubrics replaces the simpler competency_texts array —
-    // each entry includes skill_questions and archetype_question_map
-    // so Flow 3 can select the best question per archetype without
-    // needing to index into a flat array.
+    // competency_texts is what Flow 3's prompt lists (41); the rubrics
+    // (32's addRubricsToSnapshot_, below) go beside it.
     const snapshotObj = {
       lesson_id:            lesson.lessonId,
       lesson_date:          tomorrowStr,
@@ -231,6 +226,7 @@ function buildWarmUpQueuesFor_(tomorrow, opts) {
       vocabulary:           lesson.vocabulary,
       prior_connection:     lesson.priorConnection,
       competency_ids:       compIds,
+      competency_texts:     compTexts,
       course_name:          courseName,
       period:               period,
       // ── Drive config — sourced from Script Properties via getConfig_() ──
@@ -254,16 +250,12 @@ function buildWarmUpQueuesFor_(tomorrow, opts) {
     };
 
     // ── Add competency rubrics — Script 32 ───────────────────────────────
-    // Mutates snapshotObj in place. Adds competency_rubrics array and
-    // keeps competency_texts for backward compatibility.
-    // If CompetencyRubrics tab is empty (import not yet run), falls back
-    // to the simple competency_texts array already built above.
+    // Adds competency_rubrics; competency_texts too, when the registry had none.
     try {
       addRubricsToSnapshot_(snapshotObj, compIds); // Script 32
     } catch (rubricErr) {
-      Logger.log("[S24] Rubric lookup failed — using basic competency texts: " +
+      Logger.log("[S24] Rubric lookup failed — the snapshot has the competency texts only: " +
                  rubricErr.message);
-      snapshotObj.competency_texts = compTexts; // fallback
     }
 
     // snapshotObj is serialized per-student below as JSON.stringify(studentSnapshot)
@@ -612,7 +604,7 @@ function buildCompetencyLookup_(regSheet) {
     const active = iActive === -1 ? true
       : String(row[iActive]).trim().toUpperCase() !== "FALSE";
     if (!active) continue;
-    const id = String(row[iId]).trim();
+    const id = competencyIdText_(row[iId]);
     if (!id) continue;
     map[id] = {
       text:    iText    !== -1 ? String(row[iText]).trim()    : "",

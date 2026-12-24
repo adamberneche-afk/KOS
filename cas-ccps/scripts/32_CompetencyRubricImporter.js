@@ -314,7 +314,7 @@ function _loadAllRubrics_() {
 
   for (let i = 1; i < data.length; i++) {
     const row    = data[i];
-    const compId = String(row[CR_COMPETENCY_ID] || "").trim();
+    const compId = competencyIdText_(row[CR_COMPETENCY_ID]);
     if (!compId) continue;
 
     let indicators = [], questions = [];
@@ -368,8 +368,8 @@ function _invalidateRubricCache_() {
 //   snapshotObj.competency_rubrics = [{ competency_id, skill_questions,
 //     demonstration_indicators, archetype_question_map, competency_text }]
 //
-// This is the function Script 24 calls. It replaces the simpler
-// competency_texts array with a richer rubric payload.
+// competency_texts (24, from the CompetencyRegistry) is what Flow 3's prompt
+// lists (41). When the registry gave none, the rubrics' own texts fill it.
 // ---------------------------------------------------------------------------
 function addRubricsToSnapshot_(snapshotObj, compIds) {
   if (!snapshotObj || !compIds || compIds.length === 0) return;
@@ -377,9 +377,7 @@ function addRubricsToSnapshot_(snapshotObj, compIds) {
   const rubrics = getRubricsForLesson_(compIds);
   snapshotObj.competency_rubrics = rubrics;
 
-  // Keep competency_texts for backward compatibility with existing Flow 3 prompts
-  // that reference {competency_texts_formatted}
-  if (!snapshotObj.competency_texts) {
+  if (!(snapshotObj.competency_texts || []).length) {
     snapshotObj.competency_texts = rubrics.map(r => ({
       id:     r.competency_id,
       text:   r.competency_text,
