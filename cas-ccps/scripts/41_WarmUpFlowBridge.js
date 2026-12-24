@@ -66,8 +66,8 @@ const WFB_RET = {
   HARVEST_STATUS: 4, ATTEMPTS: 5, ERROR: 6,
 };
 
-// Flow 3's input: the archetype decision and every {placeholder} its prompt interpolates, as plain text. The flow gets a
-// first name only: StudentGoogleID and StudentName are always blank, kept because Studio is bound to this tab's columns.
+// Flow 3's input: the archetype decision and every {placeholder} its prompt interpolates, as plain text. It never names
+// the student: the WFB_FLOW3_BLANK columns are always blank, kept because Studio is bound to this tab's columns.
 const WFB_FLOW3_HEADERS = [
   "Timestamp", "QueueID", "Status",
   "Mode", "Archetype", "FirstName", "WarmupAnchor",
@@ -78,7 +78,7 @@ const WFB_FLOW3_HEADERS = [
   "CompetenciesAddressedCount", "TotalCompetencies", "BridgeOutput",
   "StudentGoogleID", "StudentName", "LessonDate", "PromptText",
 ];
-const WFB_FLOW3_BLANK_COL = WFB_FLOW3_HEADERS.indexOf("StudentGoogleID"); // 0-based; StudentName is the next one
+const WFB_FLOW3_BLANK = ["FirstName", "StudentGoogleID", "StudentName"];
 
 // Flow 4's inputs are almost all already on the WarmUpQueue row by the time
 // Script 25 sets PENDING_EVAL; OriginalPromptText is the one that isn't, and
@@ -429,7 +429,6 @@ function wfbBuildBaselineFields_(lesson, profile, n) {
     mode: "C",
     archetype: WFB_ARCHETYPE_BASELINE,
     archetypeCell: WFB_ARCHETYPE_BASELINE + " " + course + "-" + n,
-    firstName: String(profile.student_name || "").trim().split(/\s+/)[0] || "",
     courseName: lesson.course_name || "",
     baselineCompetency: sk.text,
     baselineSkill: sk.skill,
@@ -448,7 +447,6 @@ function wfbBuildFlow3Fields_(lesson, profile, opts) {
   return {
     mode: mode,
     archetype: wfbSelectArchetype_(lesson, profile, opts),
-    firstName: String(profile.student_name || "").trim().split(/\s+/)[0] || "",
     warmupAnchor: lesson.warmup_anchor || "",
     pacingUnitName: lesson.pacing_unit_name || "",
     pacingStage: lesson.pacing_stage != null ? String(lesson.pacing_stage) : "",
@@ -574,8 +572,8 @@ function wfbRetryStaleInputs_(ss, tabs, budget, now) {
       const at = new Date(r[0]).getTime();
       if (!isNaN(at) && now.getTime() - at < WFB_INPUT_RETRY_AFTER_MS) continue;
       if ((tries[id] || 0) >= WFB_MAX_INPUT_RETRIES) continue;
-      const copy = r.slice(); copy[0] = now;
-      if (flow === 3) copy[WFB_FLOW3_BLANK_COL] = copy[WFB_FLOW3_BLANK_COL + 1] = "";
+      const copy = r.slice();
+      copy[0] = now;
       sheet.getRange(i + 2, 3).setValue("RETRIED");
       sheet.appendRow(sheetSafeRow_(copy));
       tries[id] = (tries[id] || 0) + 1;
@@ -766,7 +764,7 @@ function wfbBuildFlow3Row_(sheet, row, queueId, baselineN) {
         writingGrade: rlPromptGradeFor_(lesson.course_name, row[WQ.STUDENT_EMAIL]) });
   sheet.appendRow(sheetSafeRow_([
     new Date(), queueId, "READY",
-    f.mode, f.archetype, f.firstName, f.warmupAnchor,
+    f.mode, f.archetype, "", f.warmupAnchor, // "": FirstName, blank (see the headers)
     f.pacingUnitName, f.pacingStage, f.courseObjective, f.pacingPriorConnection,
     f.pacingKeyVocabulary, f.courseName, f.objective, f.activity, f.vocabulary,
     f.priorConnection, f.competencyTexts, f.competencyGaps, f.evaluationSignals,
@@ -835,7 +833,6 @@ const WFB_PROMPT_VARS = {
     vocabulary: "vocabulary",
     prior_connection: "priorConnection",
     competency_texts_formatted: "competencyTexts",
-    first_name: "firstName",
     competency_gaps_formatted: "competencyGaps",
     evaluation_signals_formatted: "evaluationSignals",
     avg_engagement_score: "avgEngagementScore",
@@ -2355,12 +2352,12 @@ function runWarmUpFlowCanary() {
     // localises to the ported decision table rather than the plumbing.
     const fields = wfbBuildFlow3Fields_(
       { warmup_anchor: "an anchor", course_name: "CAS", pacing_stage: 2 },
-      { student_name: "Test Student", competency_gaps: ["c1"], avg_engagement_score: 1.0 });
+      { competency_gaps: ["c1"], avg_engagement_score: 1.0 });
     step("Flow 3 fields materialize, Mode A when an anchor is present",
-      fields.mode === "A" && fields.firstName === "Test" && fields.archetype === "CONCRETE_SCENARIO",
+      fields.mode === "A" && fields.archetype === "CONCRETE_SCENARIO",
       JSON.stringify({ mode: fields.mode, archetype: fields.archetype }));
 
-    const modeB = wfbBuildFlow3Fields_({ course_name: "CAS" }, { student_name: "X" });
+    const modeB = wfbBuildFlow3Fields_({ course_name: "CAS" }, {});
     step("Mode B when there is no anchor", modeB.mode === "B", modeB.mode);
 
     // The lock is off unless PIVOT_ARCHETYPE_LOCK enables it (P0-02), so the

@@ -106,9 +106,9 @@ test('every prompt is non-trivial and carries the placeholders its flow needs', 
   const expected = {
     FLOW_1: ['{{COURSE_NAME}}', '{{RUBRIC_TEXT}}', '{{TIER}}'],
     FLOW_2: ['{{UNIT_NAME}}', '{{TIER}}', '{{PERSONA}}', '{{STUDENT_TEXT}}'],
-    FLOW_3_MODE_A: ['{archetype}', '{warmup_anchor}', '{first_name}'],
-    FLOW_3_MODE_B: ['{archetype}', '{objective}', '{first_name}'],
-    FLOW_3_MODE_C: ['{baseline_competency}', '{baseline_skill}', '{baseline_indicators}', '{first_name}', '{course_name}'],
+    FLOW_3_MODE_A: ['{archetype}', '{warmup_anchor}'],
+    FLOW_3_MODE_B: ['{archetype}', '{objective}'],
+    FLOW_3_MODE_C: ['{baseline_competency}', '{baseline_skill}', '{baseline_indicators}', '{course_name}'],
     FLOW_4: ['{response_text}', '{word_count_score}'],
   };
   Object.keys(expected).forEach((key) => {

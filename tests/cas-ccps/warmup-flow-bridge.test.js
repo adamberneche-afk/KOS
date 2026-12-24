@@ -223,15 +223,6 @@ test('Mode A when a warm-up anchor exists, Mode B when it does not', () => {
   assert.equal(exported.wfbBuildFlow3Fields_({ warmup_anchor: null }, {}).mode, 'B');
 });
 
-test('firstName is the first whitespace-delimited token of the student name', () => {
-  const { exported } = load();
-  const f = (n) => exported.wfbBuildFlow3Fields_({}, { student_name: n }).firstName;
-  assert.equal(f('Ada Lovelace'), 'Ada');
-  assert.equal(f('  Ada   Lovelace '), 'Ada');
-  assert.equal(f(''), '');
-  assert.equal(f(undefined), '');
-});
-
 test('totalCompetencies is addressed + gaps, both counted', () => {
   const { exported } = load();
   const fields = exported.wfbBuildFlow3Fields_({}, {
@@ -897,7 +888,7 @@ test('Flow 3 PromptText is fully substituted, Mode A and Mode B', () => {
     const prompt = builtPrompt(exported, 'wfbBuildFlow3Row_', queueRow(exported, lesson, FULL_PROFILE));
     assert.deepEqual(exported.flowPromptPlaceholders_(prompt), [],
       'unfilled placeholders reach Gemini (Mode ' + (lesson.warmup_anchor ? 'A' : 'B') + ')');
-    assert.match(prompt, /Ada/);
+    assert.doesNotMatch(prompt, /Ada|Lovelace|^Name:/m, 'the student is never named');
     assert.match(prompt, /COURSE-NAME/);
     assert.match(prompt, /LESSON-OBJ/);
   });
@@ -1100,7 +1091,7 @@ test('D6: a Mode C prompt is fully substituted, names the skill and none of the 
   assert.deepEqual(exported.flowPromptPlaceholders_(prompt), []);
   assert.match(prompt, /You are writing a baseline warm-up/);
   assert.match(prompt, /Manage time and resources \(in a student's words: managing your time\)/);
-  assert.match(prompt, /Name: Ada/);
+  assert.doesNotMatch(prompt, /Ada|Lovelace|^Name:/m, 'the student is never named');
   assert.ok(!/ANCHOR-TEXT|LESSON-OBJ|PRIOR-RESPONSE/.test(prompt), 'nothing from the lesson');
 });
 

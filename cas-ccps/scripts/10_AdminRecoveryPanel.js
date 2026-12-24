@@ -179,10 +179,10 @@ function _stagingPipelineHealthChecks_(ss, cfg) {
 //   alertText   — daily-email wording (only used when !ok)
 //   displayLine — on-demand dialog's one-line summary (always shown)
 // ---------------------------------------------------------------------------
-// Check (c)'s Drive walk over "SCR Export — " files (process hardening 2b):
+// Check (b)'s Drive walk over "SCR Export — " files (process hardening 2b):
 // one file per export run, so 200 is far past real use; 60 seconds keeps the
 // daily health check well inside Apps Script's 6-minute limit. Stopping at
-// either fails check (c), so the stop reaches the admin alert.
+// either fails check (b), so the stop reaches the admin alert.
 const FERPA_MAX_EXPORT_FILES = 200;
 const FERPA_EXPORT_SCAN_MS   = 60 * 1000;
 
@@ -213,26 +213,7 @@ function _ferpaHealthChecks_(opts) {
       : "✅  No direct-Gemini-API key configured",
   });
 
-  // (b) getStudentProfileSnapshot_() (23_StudentProfileManager.js) redacts
-  // full student names to first-name-only by default before Flow 3 ever
-  // sees them. FERPA_FLOW3_FULL_NAME_OVERRIDE is the one Script Property
-  // that can turn that safety default back off — alert if it's ever set.
-  const nameOverride = scriptProps.getProperty("FERPA_FLOW3_FULL_NAME_OVERRIDE") === "true";
-  checks.push({
-    ok: !nameOverride,
-    alertText:
-      "🚨 FLOW 3 FULL-NAME OVERRIDE IS ON\n" +
-      "   FERPA_FLOW3_FULL_NAME_OVERRIDE is set to true — warm-up generation is\n" +
-      "   sending each student's full name to Studio Flow 3 instead of the\n" +
-      "   first-name-only default.\n" +
-      "   Action: Remove this Script Property unless there's a specific,\n" +
-      "   reviewed reason the override is needed.",
-    displayLine: nameOverride
-      ? "🚨  Flow 3 full-name override is ON — sending full names, see the overnight email"
-      : "✅  Flow 3 sends first-name-only (safety default active)",
-  });
-
-  // (c) exportToWorkbookGrid_() (30_SCRSuggestionEngine.js) restricts its
+  // (b) exportToWorkbookGrid_() (30_SCRSuggestionEngine.js) restricts its
   // export spreadsheet's sharing at creation time, but sharing can always
   // be widened by hand afterward — spot-check any file matching its naming
   // pattern for sharing broader than private (named viewers only).
@@ -285,7 +266,7 @@ function _ferpaHealthChecks_(opts) {
         : "✅  No SCR export files shared beyond the organization",
   });
 
-  // (d) SCRDecisionLog rows past the configured retention window that
+  // (c) SCRDecisionLog rows past the configured retention window that
   // haven't moved to the restricted "Archived — pending disposition review"
   // state (Say/Do Ledger cas-ccps Extension 3). Both callers of this
   // function (the overnight check (34c; autoHealthAlert until 2026-11-20) and runSystemHealthCheck()) already run
@@ -314,9 +295,9 @@ function _ferpaHealthChecks_(opts) {
       : "✅  No SCRDecisionLog rows past retention awaiting archival",
   });
 
-  // (e) Ledger rows past the configured retention window that haven't been
+  // (d) Ledger rows past the configured retention window that haven't been
   // marked ARCHIVED (external product review, Finding 6 — same pattern as
-  // check (d) above, extended to the Ledger). Both callers already run
+  // check (c) above, extended to the Ledger). Both callers already run
   // _archiveExpiredLedgerRows_() immediately before calling this, so a
   // nonzero count here means archival itself failed or didn't run.
   let ledgerPastRetentionUnarchived = 0;
@@ -342,7 +323,7 @@ function _ferpaHealthChecks_(opts) {
       : "✅  No Ledger rows past retention awaiting archival",
   });
 
-  // (f) CompetencyEvidence rows past the configured retention window that
+  // (e) CompetencyEvidence rows past the configured retention window that
   // haven't been marked ARCHIVED (roadmap 2.2 — same pattern as (d)/(e),
   // extended to the one FERPA-scoped tab that had no archival mechanism
   // at all). Both callers already run _archiveExpiredCompetencyEvidence_()

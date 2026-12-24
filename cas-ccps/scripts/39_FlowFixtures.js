@@ -656,7 +656,6 @@ function installWarmUpFixtures() {
 
   const profileBase = {
     student_email: FX_STUDENT_EMAIL,
-    student_name: "Fixture Student",
     period: "1",
     competencies_addressed: ["FIXTURE-COMP-1"],
     competency_gaps: ["FIXTURE-COMP-2"],

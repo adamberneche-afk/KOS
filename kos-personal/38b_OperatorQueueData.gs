@@ -129,7 +129,7 @@ const OPERATOR_QUEUE_ROWS = [
   },
   {
     "id": "warmup-input-names",
-    "title": "Empty the names and emails in the warm-up flow's old rows",
+    "title": "Take students' names out of the warm-up flow's old rows",
     "function": "previewWarmUpInputNameScrub",
     "due": "2027-01-04",
     "done": null
