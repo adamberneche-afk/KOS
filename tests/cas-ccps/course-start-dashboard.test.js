@@ -17,9 +17,9 @@ const FILES = ['00_SharedConfig.js', '00b_ScriptOwnerGuard.js', '00c_CentralLedg
   '00h_SharedConfigWrite.js', '00i_CasTheme.js', '00e_StudentDashboardShared.js', '80_WarmUpPoints.js', '07_TeacherDashboard.js',
   '07c_DashboardPack.js', '80b_WarmUpPointsPanel.js', '81_FragileConcepts.js', '82_DoneForYou.js', '87b_SettingProblems.js', '36b_LastWeekParentReport.js',
   '83_FamilyContactLog.js', '85_HomeLanguage.js', '90_FeedbackHistory.js', '91_TalkRequests.js', '91d_TalkRequestTeacher.js', '94_ResultCorrections.js', '94b_ResultCorrectionTeacher.js', '95_CompetencyRatings.js',
-  '74_TurnInCanvasCheck.js', '84_ClassMap.js', '97_ClassSchedule.js', '56_LessonPacing.js', '39i_HeldFeedbackTeacher.js',
+  '74_TurnInCanvasCheck.js', '84_ClassMap.js', '97_ClassSchedule.js', '55b_LessonAssignmentData.js', '55c_Lessons.js', '56_LessonPacing.js', '39i_HeldFeedbackTeacher.js',
   '32_CompetencyRubricImporter.js', '51b_CourseExport.js', '51c_CourseStart.js', '51d_CourseStartDashboard.js', '55e_Courses.js'].map(S);
-const EXPOSE = ['startCourseFromDashboard', 'getLessonSchedule', 'courseInfo_', 'coursesTabForget_', 'CR_HEADERS', 'COURSES_TAB_HEADERS'];
+const EXPOSE = ['startCourseFromDashboard', 'setCoursePacing', 'getLessonSchedule', 'courseInfo_', 'coursesTabForget_', 'CR_HEADERS', 'COURSES_TAB_HEADERS'];
 
 // The same made-up export as course-start.test.js: three tasks, one optional.
 const page = (title, body) => '<html><head><title>' + title + '</title></head><body>' + body + '</body></html>';
@@ -77,10 +77,15 @@ test('the preview reads the export the teacher chose and writes nothing, not eve
 
 test('a new install: with the empty LessonSchedule tab Finish Setup makes, 📅 Lessons opens and a course can be started', () => {
   assert.match(setUp({ noSchedule: true }).exported.getLessonSchedule().error, /Run 🏁 Finish Setup/, 'before it, the panel says what to do');
-  assert.equal(setUp({ emptySchedule: true }).exported.getLessonSchedule().success, true, 'the panel draws, Start a course with it');
+  const empty = plain(setUp({ emptySchedule: true }).exported.getLessonSchedule());
+  assert.equal(empty.success, true, 'the panel draws, Start a course with it');
+  assert.ok(empty.courses.length === 3 && empty.courses.every((c) => c.ready > 0), 'the courses in the repo have lessons to add');
+  assert.match(setUp({ emptySchedule: true }).exported.setCoursePacing('8175', '', false).error, /LessonSchedule tab has no lessons yet/);
+  const page = require('fs').readFileSync(S('07_TeacherDashboardPage.html'), 'utf8');
+  assert.match(page, /c\.ready \? 'This course comes with ' \+ c\.ready \+ ' lessons, not on your schedule yet\./, 'and the panel says so, not "No lessons yet"');
   const env = setUp({ emptySchedule: true }); // each call from the page is its own run
   assert.equal(env.exported.startCourseFromDashboard(Object.assign({ apply: true }, START)).success, true);
-  assert.deepEqual(plain(env.exported.getLessonSchedule()).courses.filter((c) => c.code === '8199').length, 1);
+  assert.deepEqual(plain(env.exported.getLessonSchedule()).courses.filter((c) => c.code === '8199').map((c) => c.ready), [0], 'a course just started has none');
 });
 
 test('starting writes what startCourses writes, records a LIVE Courses row, and the schedule lists the course to start its lessons', () => {

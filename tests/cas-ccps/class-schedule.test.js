@@ -225,26 +225,28 @@ test('students are counted per period and course, never named', () => {
   assert.doesNotMatch(JSON.stringify(d), /Example|invalid/);
 });
 
-test('archived rows and unenrolled students are not counted: no warm-up goes to them either way', () => {
+test('a student is counted by the row the warm-ups use: not an archived one, another teacher\'s or an earlier year\'s; unenrolled, not at all', () => {
   const w = world([[ME, '3-Odd', 'ODD', '8175', 'TRUE']]);
   const { LEDGER: L, LEDGER_HEADERS } = w.exported;
   const ledger = w.ss.insertSheet('Ledger');
   ledger.appendRow([...LEDGER_HEADERS]);
-  const add = (email, period, status) => {
+  const add = (email, period, status, o = {}) => {
     const row = new Array(LEDGER_HEADERS.length).fill('');
-    row[L.GOOGLE_ID] = email; row[L.STUDENT_NAME] = 'Made Up'; row[L.TEACHER_EMAIL] = ME; row[L.PERIOD] = period;
-    row[L.COURSE_NAME] = 'Sports Marketing 8175'; row[L.STATUS] = status; row[L.ACADEMIC_YEAR] = w.sandbox.currentTerm_();
+    row[L.GOOGLE_ID] = email; row[L.STUDENT_NAME] = 'Made Up'; row[L.TEACHER_EMAIL] = o.teacher || ME; row[L.PERIOD] = period;
+    row[L.COURSE_NAME] = 'Sports Marketing 8175'; row[L.STATUS] = status; row[L.ACADEMIC_YEAR] = o.term || w.sandbox.currentTerm_();
     ledger.appendRow(row);
   };
   add('a@example.invalid', '3', 'ARCHIVED'); // the period was split later: the live row has the half
   add('a@example.invalid', '3-Odd', 'NOT_STARTED');
+  add('b@example.invalid', '2', 'ACTIVE', { teacher: 'other@example.com' }); // moved in from another teacher's class
+  add('b@example.invalid', '1', 'NOT_STARTED', { term: '2425_MP1' }); // and took the course before
   add('b@example.invalid', '4', 'NOT_STARTED');
   assert.deepEqual(w.get().students, [{ period: '3-Odd', course: '8175', count: 1 }, { period: '4', course: '8175', count: 1 }]);
   const gone = w.ss.insertSheet('Unenrolled');
   gone.appendRow([...w.exported.UNENROLLED_HEADERS]);
   gone.appendRow(['b@example.invalid', '8175']);
   assert.deepEqual(w.get().students, [{ period: '3-Odd', course: '8175', count: 1 }]);
-  assert.deepEqual(plain(w.exported.classMapRoster_(w.ss, w.sandbox.getConfig_())).map((s) => s.period), ['3', '4'], 'the class map still has everyone, by their first row');
+  assert.deepEqual(plain(w.exported.classMapRoster_(w.ss, w.sandbox.getConfig_())).map((s) => s.period), ['3', '4'], 'the class map keeps everyone, by their first row of this teacher\'s and this year\'s');
 });
 
 // ── The panel (97b) ──
@@ -261,7 +263,7 @@ function panel(data) {
   };
   vm.runInNewContext(html.slice(html.indexOf('<script>') + 8, html.lastIndexOf('</script>')), ctx);
   ctx.body = () => els['csch-modal-body'].innerHTML;
-  ctx.bar = () => ctx.body().slice(ctx.body().indexOf('setting-savebar')).replace(/<\/li>/g, '\n').replace(/<[^>]*>/g, '');
+  ctx.bar = () => ctx.body().slice(ctx.body().indexOf('setting-savebar')).split('</li>').join('\n').split('<').map((s, i) => (i ? s.slice(s.indexOf('>') + 1) : s)).join('');
   ctx.els = els;
   ctx.openClassSchedule();
   if (data) ctx.ok(plain(data));
@@ -280,7 +282,7 @@ test('the panel: nothing to save at first, everything is picked from a list, and
   assert.match(p.bar(), /All changes saved\./);
   assert.doesNotMatch(p.body(), /<input/, 'nothing is typed');
   assert.match(p.body(), /21 students on your roster/);
-  assert.match(p.body(), /On your roster but not on this list: 1 student in period 2-Even, Events \(8177\)\. Without their class here they get no new lesson docs, and no warm-ups or another course's\./);
+  assert.match(p.body(), /On your roster but not on this list: 1 student in period 2-Even, Events \(8177\)\. Without their class here they get no new lesson docs, and either no warm-ups or another course's warm-ups\./);
 });
 
 test('the panel: a roster period spelled another way is named, not counted under the class', () => {
@@ -342,6 +344,7 @@ test('the panel: closed while it saves, the reply still says what happened and s
   const reply = q.ok;
   q.closeClassSchedule();
   q.openClassSchedule();
+  assert.equal(q.els['csch-status'].textContent, '', 'a new opening says nothing about the last one');
   q.ok(plain(DATA));
   q.addClassRow();
   reply(Object.assign({}, DATA, { lessonsOn: true }));

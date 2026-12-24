@@ -124,7 +124,7 @@ test('warm-ups turned off by hand stay off when Finish Setup runs again, and bot
   const res = JSON.parse(JSON.stringify(env.exported.finishSetupRun_({ ui: ui('Ms. Teacher') })));
   const step = res.results.find((r) => /^Warm-ups on/.test(r.what));
   assert.equal(step.status, 'SKIPPED');
-  assert.match(step.note, /^M2_ENABLED is set to false here, so warm-ups and lesson drafts stay off\. Set it to true/);
+  assert.match(step.note, /^M2_ENABLED is set to false here, so warm-ups and the nightly lesson plans stay off\. Set it to true/);
   assert.equal(env.props.getProperty('M2_ENABLED'), 'false');
   assert.ok(res.missing.some((m) => /M2_ENABLED = true here: it is set to false, so warm-ups are off/.test(m)));
   env.props.setProperty('M2_ENABLED', 'TRUE'); // what reads it wants "true" exactly

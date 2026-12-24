@@ -5629,7 +5629,9 @@ names to be typed. Everything it did is now done elsewhere, and it is retired.
   Only that teacher's active rows change, found by the header's names; it
   refuses when the tab changed after the panel was opened. It counts the
   roster's students whose period and course have no class: they would get no
-  new lesson docs (52), and no warm-ups or another course's (24).
+  new lesson docs (52), and no warm-ups or another course's (24). The class
+  map (84) now takes a student's period from this teacher's row for this
+  year, not the first one in the Ledger.
 - **A gap closed:** "+ Log today's lesson" shows only with `M2_ENABLED` in the
   Teacher Dashboard's own Script Properties, and no setup step set it there.
   The first saved class does, unless it has a value; with classes already in
@@ -5637,7 +5639,8 @@ names to be typed. Everything it did is now done elsewhere, and it is retired.
 - **🏁 Finish Setup** (`35c`) makes every lesson and warm-up tab
   (`createModule2Tabs_()`, `createWarmUpTabs_()`) and an empty
   `LessonSchedule` (📅 Lessons needs it before a teacher can start their own
-  course), and adds the alignment log's backfill to the Ledger cycle. It no
+  course; a course in the repo says how many lessons wait for
+  `seedLessonSchedule()`), and adds the alignment log's backfill to the Ledger cycle. It no
   longer turns warm-ups back on where `M2_ENABLED` was set to `false`. A new
   WarmUpRegistry has its `extra_credit_checked` column from the start.
 - **The `CentralLedger` library** was there only for the wizard's three

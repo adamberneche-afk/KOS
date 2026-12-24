@@ -1539,7 +1539,7 @@ function setLessonStartDate(lessonKey, dateStr, expected, confirmed) {
   try {
     const now = new Date();
     const sheet = SpreadsheetApp.openById(cfg.ledgerSsId).getSheetByName(TABS.lessonSchedule);
-    if (!sheet || sheet.getLastRow() < 2) return { success: false, error: "No LessonSchedule tab on the Central Ledger." };
+    if (!sheet || sheet.getLastRow() < 2) return { success: false, error: "The Central Ledger's LessonSchedule tab has no lessons yet." };
     const rows = sheet.getRange(2, 1, sheet.getLastRow() - 1, TD_LS.NOTES + 1).getValues();
     const i = rows.findIndex(function (r) { return String(r[TD_LS.KEY]).trim() === key; });
     if (i === -1) return { success: false, error: "No lesson " + key + " in LessonSchedule." };
@@ -1590,7 +1590,7 @@ function setLessonHold(lessonKey, hold) {
   }
   try {
     const sheet = SpreadsheetApp.openById(cfg.ledgerSsId).getSheetByName(TABS.lessonSchedule);
-    if (!sheet || sheet.getLastRow() < 2) return { success: false, error: "No LessonSchedule tab on the Central Ledger." };
+    if (!sheet || sheet.getLastRow() < 2) return { success: false, error: "The Central Ledger's LessonSchedule tab has no lessons yet." };
     const keys = sheet.getRange(2, TD_LS.KEY + 1, sheet.getLastRow() - 1, 1).getValues();
     const i = keys.findIndex(function (r) { return String(r[0]).trim() === key; });
     if (i === -1) return { success: false, error: "No lesson " + key + " in LessonSchedule." };
@@ -1682,7 +1682,7 @@ function _tdLessonSchedule_(cfg, now) {
       if (l.start) { seen[l.start] = l.lesson; if (l.start > lastDated) lastDated = l.start; }
     });
     const mode = rollout.modeByCourse[code] || "";
-    return { code: code, lessons: lessons, rolloutMode: mode, current: current ? current.key : "" };
+    return { code: code, lessons: lessons, rolloutMode: mode, current: current ? current.key : "", ready: lessons.length ? 0 : lessonOrder_(code).length }; // ready: written, not on the tab
   });
   return {
     success: true, today: today, leadDays: TD_ROLLOUT_LEAD_DAYS,

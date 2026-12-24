@@ -41,21 +41,23 @@ function getClassMap() {
 }
 
 // This teacher's students this school year: [{ email, name, course, period }],
-// one per student and course (07's _tdStudentCourses_ decides who; the
-// Ledger gives the name and period). current: without ARCHIVED rows and
-// unenrolled students (52c), as the warm-ups count them (24).
+// one per student and course, from the student's first row that is this
+// teacher's and this year's. current: only students the warm-ups count (24):
+// no ARCHIVED row, nobody unenrolled (52c).
 function classMapRoster_(ss, cfg, current) {
-  const courses = _tdStudentCourses_(ss, cfg);
   const sheet = ss.getSheetByName(cfg.tabs.ledger);
   const seen = {};
   const out = [];
   if (!sheet || sheet.getLastRow() < 2) return out;
+  const teacher = String(cfg.teacherEmail || "").trim().toLowerCase();
+  const year = _currentSchoolYear_();
   const unenrolled = current ? unenrolledSet_(ss) : {};
   sheet.getRange(2, 1, sheet.getLastRow() - 1, LEDGER_COL_COUNT).getValues().forEach(function (row) {
     const email = String(row[LEDGER.GOOGLE_ID] || "").trim().toLowerCase();
+    if (!email || String(row[LEDGER.TEACHER_EMAIL] || "").trim().toLowerCase() !== teacher || !_isCurrentSchoolYearRow_(row, year)) return;
     const code = ledgerRowCourseCode_(row);
+    if (!code || seen[email + "|" + code]) return;
     if (current && (String(row[LEDGER.STATUS] || "").trim() === "ARCHIVED" || isUnenrolled_(unenrolled, email, code))) return;
-    if (!email || !code || (courses[email] || []).indexOf(code) === -1 || seen[email + "|" + code]) return;
     seen[email + "|" + code] = true;
     out.push({ email: email, name: String(row[LEDGER.STUDENT_NAME] || "").trim() || email,
       course: code, period: String(row[LEDGER.PERIOD] || "").trim() });

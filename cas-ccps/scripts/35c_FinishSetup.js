@@ -156,13 +156,13 @@ function fsNotifyEmail_() {
   return "set to the teacher";
 }
 
-// Warm-ups and lesson drafts run only with "true". A value already there
+// Warm-ups and the nightly lesson plans run only with "true". A value already there
 // stays: "false" is a teacher who turned them off.
 function fsWarmUpsOn_() {
   const props = PropertiesService.getScriptProperties();
   const v = String(props.getProperty("M2_ENABLED") || "").trim();
   if (v && v.toLowerCase() !== "true") {
-    return "SKIPPED: M2_ENABLED is set to " + v + " here, so warm-ups and lesson drafts stay off. Set it to true to turn them on";
+    return "SKIPPED: M2_ENABLED is set to " + v + " here, so warm-ups and the nightly lesson plans stay off. Set it to true to turn them on";
   }
   props.setProperty("M2_ENABLED", "true");
   return "";

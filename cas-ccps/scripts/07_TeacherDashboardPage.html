@@ -1440,7 +1440,7 @@ function renderLessonSchedule(data) {
         '</td>' +
         '<td style="padding:6px 4px">' + _lsRolloutText(l) + '</td></tr>';
     });
-    html += '</table>' + (c.lessons.length ? '' : '<p style="font-size:12.5px;color:var(--text-secondary)">No lessons yet. + New lesson writes the first, from your designer or your Canvas course.</p>');
+    html += '</table>' + (c.lessons.length ? '' : '<p style="font-size:12.5px;color:var(--text-secondary)">' + (c.ready ? 'This course comes with ' + c.ready + ' lessons, not on your schedule yet. To add them, run seedLessonSchedule() in the Central Ledger (setup guide, step 9).' : 'No lessons yet. + New lesson writes the first, from your designer or your Canvas course.') + '</p>');
   });
   body.innerHTML = '<div id="ld-drafts"></div>' + html + csStartHtml(); // 51d
   loadLessonDrafts();

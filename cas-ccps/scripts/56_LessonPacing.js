@@ -246,7 +246,7 @@ function setCoursePacing(code, start, confirmed) {
   if (date && !_tdIsRealYmd_(date)) return { success: false, error: "Not a date: " + date + " (use YYYY-MM-DD)." };
   return _lpLocked_(function () {
     const sheet = _lpSheet_();
-    if (!sheet || sheet.getLastRow() < 2) return { success: false, error: "No LessonSchedule tab on the Central Ledger." };
+    if (!sheet || sheet.getLastRow() < 2) return { success: false, error: "The Central Ledger's LessonSchedule tab has no lessons yet." };
     if (!_lpCourseRows_(sheet, _lpColumns_(sheet, false), course).length) return { success: false, error: "No lessons for " + course + " in LessonSchedule." };
     const opts = date ? { start: date } : {};
     if (!confirmed) {
@@ -279,7 +279,7 @@ function setLessonDays(lessonKey, days, confirmed) {
   if (n !== "" && !lpDays_(n)) return { success: false, error: "A lesson's length is a whole number of school days, 1 to " + LP_MAX_DAYS + "." };
   return _lpLocked_(function () {
     const sheet = _lpSheet_();
-    if (!sheet || sheet.getLastRow() < 2) return { success: false, error: "No LessonSchedule tab on the Central Ledger." };
+    if (!sheet || sheet.getLastRow() < 2) return { success: false, error: "The Central Ledger's LessonSchedule tab has no lessons yet." };
     const col = _lpColumns_(sheet, true);
     let found = null;
     sheet.getRange(2, 1, sheet.getLastRow() - 1, col.width).getValues().forEach(function (r, i) {
