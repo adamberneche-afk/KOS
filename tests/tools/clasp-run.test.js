@@ -1288,7 +1288,7 @@ test('an install\'s first full push: the dashboards first, so every build carrie
   assert.notEqual(sd, td);
   const own = { CENTRAL_LEDGER_SS_ID: ledger, ADMIN_SS_ID: ledger, TEACHER_EMAIL: PILOT };
   assert.deepEqual(values('teacher-dashboard'), { ...own, STUDENT_DASHBOARD_URL: sd });
-  assert.deepEqual(values('central-ledger'), { MASTER_STUDENT_TEMPLATE_ID: template, STUDENT_DASHBOARD_URL: sd, TEACHER_DASHBOARD_URL: td });
+  assert.deepEqual(values('central-ledger'), { CENTRAL_LEDGER_SS_ID: ledger, MASTER_STUDENT_TEMPLATE_ID: template, STUDENT_DASHBOARD_URL: sd, TEACHER_DASHBOARD_URL: td });
   assert.deepEqual(values('unified-manual'), { TEACHER_DASHBOARD_URL: td }, 'never the Ledger\'s ID: the wizard tells its role by it');
   assert.equal(values('master-student-template'), null, 'students can open that code');
   assert.equal(values('rubric-response-sheet'), null);

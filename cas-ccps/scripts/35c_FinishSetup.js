@@ -28,9 +28,10 @@ function finishSetupSteps_() {
   return [
     { step: 4, what: "The teacher's address and name", run: fsTeacher_ },
     { step: 4, what: "The overnight email goes to the teacher", run: fsNotifyEmail_ },
-    { step: 6, what: "The lesson and warm-up tabs", run: function () { createModule2Tabs_(); createWarmUpTabs_(); return ""; } },
+    { step: 6, what: "The lesson and warm-up tabs", run: function () {
+      createModule2Tabs_(); createWarmUpTabs_(); ensureLessonScheduleTab_(SpreadsheetApp.openById(getConfig_().ledgerSsId)); return ""; } },
     { step: 6, what: "Course data (competencies, rubrics, pacing guide)", run: fsCourseData_ },
-    { step: 6, what: "Warm-ups on (M2_ENABLED)", run: function () { PropertiesService.getScriptProperties().setProperty("M2_ENABLED", "true"); return ""; } },
+    { step: 6, what: "Warm-ups on (M2_ENABLED)", run: fsWarmUpsOn_ },
     { step: 6, what: "Turn-in codes for every course (TURN_IN_CODE_COURSES)", run: fsTurnInCodes_ },
     { step: 7, what: "Intake jobs", run: function () { installIntakeTriggers(); return ""; } },
     { step: 7, what: "Feedback and warm-up jobs", run: function () {
@@ -153,6 +154,18 @@ function fsNotifyEmail_() {
   if (!teacher) return "SKIPPED: no teacher address yet";
   setSharedConfigValue_("ADMIN_NOTIFY_EMAIL", teacher);
   return "set to the teacher";
+}
+
+// Warm-ups and lesson drafts run only with "true". A value already there
+// stays: "false" is a teacher who turned them off.
+function fsWarmUpsOn_() {
+  const props = PropertiesService.getScriptProperties();
+  const v = String(props.getProperty("M2_ENABLED") || "").trim();
+  if (v && v.toLowerCase() !== "true") {
+    return "SKIPPED: M2_ENABLED is set to " + v + " here, so warm-ups and lesson drafts stay off. Set it to true to turn them on";
+  }
+  props.setProperty("M2_ENABLED", "true");
+  return "";
 }
 
 // An install turns work in with codes (the operator, 12-20): "all" on

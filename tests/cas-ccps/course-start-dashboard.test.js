@@ -54,9 +54,10 @@ function setUp(opts) {
   const reg = ss.insertSheet('CompetencyRegistry');
   reg.appendRow(['competency_id', 'competency_text', 'subject', 'grade_band', 'strand', 'teacher_email', 'active']);
   reg.appendRow(['8175-1', 'Define retailing.', 'Marketing', '9-12', 'Duty', '', 'TRUE']);
+  if (o.noSchedule) return Object.assign(env, { ss });
   const ls = ss.insertSheet('LessonSchedule');
   ls.appendRow(['course', 'lesson_key', 'lesson', 'start_date', 'config_id', 'notes', 'release']);
-  ls.appendRow(['8175', '8175-L01', 'Lesson 01', '', 'CAS-8175-L01', '', '']);
+  if (!o.emptySchedule) ls.appendRow(['8175', '8175-L01', 'Lesson 01', '', 'CAS-8175-L01', '', '']);
   return Object.assign(env, { ss });
 }
 
@@ -72,6 +73,14 @@ test('the preview reads the export the teacher chose and writes nothing, not eve
   assert.deepEqual(['CompetencyRubrics', 'CompetencyRegistry'].map((t) => JSON.stringify(rows(env.ss, t))), before);
   assert.equal(rows(env.ss, 'Courses').length, 1, 'the tab, made with its header, holds no row');
   assert.equal(env.ss.getSheetByName('_CONFIG'), null, 'no setting written');
+});
+
+test('a new install: with the empty LessonSchedule tab Finish Setup makes, 📅 Lessons opens and a course can be started', () => {
+  assert.match(setUp({ noSchedule: true }).exported.getLessonSchedule().error, /Run 🏁 Finish Setup/, 'before it, the panel says what to do');
+  assert.equal(setUp({ emptySchedule: true }).exported.getLessonSchedule().success, true, 'the panel draws, Start a course with it');
+  const env = setUp({ emptySchedule: true }); // each call from the page is its own run
+  assert.equal(env.exported.startCourseFromDashboard(Object.assign({ apply: true }, START)).success, true);
+  assert.deepEqual(plain(env.exported.getLessonSchedule()).courses.filter((c) => c.code === '8199').length, 1);
 });
 
 test('starting writes what startCourses writes, records a LIVE Courses row, and the schedule lists the course to start its lessons', () => {

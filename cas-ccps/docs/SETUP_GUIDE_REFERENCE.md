@@ -218,7 +218,7 @@ run in a project, says where each value came from. `CENTRAL_LEDGER_SS_ID` is the
 | `LEDGER_CYCLE_QUIET_NEXT` | via the constant LC_PROP_QUIET_NEXT | "null" | 64_LedgerCycle.js | 64_LedgerCycle.js |
 | `LEDGER_CYCLE_TIMING` | via the constant LC_PROP_TIMING | "{}" | 64_LedgerCycle.js | 64_LedgerCycle.js |
 | `LEDGER_RETENTION_YEARS` | direct | — | no | 10_AdminRecoveryPanel.js |
-| `M2_ENABLED` | direct | — | 35c_FinishSetup.js | 22_LessonContextHandler.js, 23_StudentProfileManager.js, 24_WarmUpBridge.js, 25_WarmUpWriter.js, 33_ArtifactCompetencyBridge.js, 34c_OvernightHealth.js, 51_CourseYearBuilder.js, 86_MorningCheck.js |
+| `M2_ENABLED` | direct | — | 35c_FinishSetup.js | 22_LessonContextHandler.js, 23_StudentProfileManager.js, 24_WarmUpBridge.js, 25_WarmUpWriter.js, 33_ArtifactCompetencyBridge.js, 34c_OvernightHealth.js, 35c_FinishSetup.js, 51_CourseYearBuilder.js, 86_MorningCheck.js |
 | `M2_LAST_REPORT_DATE` | direct | — | 26_CompetencyAlignmentLog.js | 26_CompetencyAlignmentLog.js |
 | `M2_LAST_REPORT_DOC_ID` | direct | — | 26_CompetencyAlignmentLog.js | 26_CompetencyAlignmentLog.js |
 | `M2_LAST_REPORT_TERM` | direct | — | 26_CompetencyAlignmentLog.js | 26_CompetencyAlignmentLog.js |

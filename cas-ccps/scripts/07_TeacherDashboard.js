@@ -1633,7 +1633,7 @@ function _tdLessonSchedule_(cfg, now) {
   const today = ymd_(now, tz);
   const ss = SpreadsheetApp.openById(cfg.ledgerSsId);
   const sheet = ss.getSheetByName(TABS.lessonSchedule);
-  if (!sheet) return { success: false, error: "No LessonSchedule tab on the Central Ledger (seedLessonSchedule, 55, makes it)." };
+  if (!sheet) return { success: false, error: "No LessonSchedule tab on the Central Ledger yet. Run 🏁 Finish Setup there." };
   const rows = sheet.getLastRow() > 1
     ? sheet.getRange(2, 1, sheet.getLastRow() - 1, TD_LS.RELEASE + 1).getValues() : [];
   const hasRelease = String(sheet.getRange(1, TD_LS.RELEASE + 1).getValue()).trim().toLowerCase() === "release";

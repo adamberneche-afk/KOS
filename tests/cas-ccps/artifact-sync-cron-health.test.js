@@ -10,14 +10,11 @@
 // Loaded together with 22_LessonContextHandler.js/23_StudentProfileManager.js
 // for the same shared-project reasons as warmup-extra-credit-recheck.test.js
 // (25_WarmUpWriter.js and 33_ArtifactCompetencyBridge.js are both bound to
-// cas-ccps:central-ledger — see tools/gas-lint/project-map.json). Script 28
-// is bound to a different project (cas-ccps:unified-manual) and is tested
-// separately below.
+// cas-ccps:central-ledger — see tools/gas-lint/project-map.json).
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('path');
-const fs = require('fs');
 const { loadGasFiles } = require('../harness/gas-sandbox');
 
 const SCRIPTS = path.join(__dirname, '..', '..', 'cas-ccps', 'scripts');

@@ -1188,8 +1188,9 @@ function setupChecklist_(all, resolved, handlers, cycleJobs) {
   byStep(5);
 
   byStep(6);
-  add(6, String(all.M2_ENABLED || "").trim().toLowerCase() === "true", "M2_ENABLED = true here",
-    "run 🏁 Finish Setup (step 7), or set the Script Property here");
+  const m2 = String(all.M2_ENABLED || "").trim();
+  add(6, m2.toLowerCase() === "true", "M2_ENABLED = true here", m2 ? "it is set to " + m2 + ", so warm-ups are off: set the Script Property to true to turn them on"
+    : "run 🏁 Finish Setup (step 7), or set the Script Property here");
 
   // Step 7: triggers.
   const T = SETUP_CHECKLIST_TRIGGER_STEP;

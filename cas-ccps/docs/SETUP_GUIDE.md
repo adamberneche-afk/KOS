@@ -255,18 +255,22 @@ says each web app's live deployment is on the last push.
 1. On the Teacher Dashboard, **More ▾ → 🕘 Class schedule** (`97`): add
    each class you teach by picking its period, the days it meets and its
    course from the lists, then Save changes. Nothing is typed. The first save
-   also turns on **+ Log today's lesson** (the dashboard's own `M2_ENABLED`).
+   also turns on **+ Log today's lesson** (the dashboard's own `M2_ENABLED`);
+   if the tab already has classes, the panel shows a **Turn it on** button.
    If two groups meet in one period on alternate dates, pick the odd-dates
    and the even-dates half of the period (`3-Odd`, `3-Even`); those are the
    names the Canvas sections get in step 9.
 2. In the Central Ledger, **🏁 Finish Setup** (step 7) makes the lesson and
    warm-up tabs, runs `importCourseData()` (the three importers,
    `checkCourseData()` and the `NoSchoolDays` tab) and sets the Ledger's
-   `M2_ENABLED` = `true`. The competencies, rubrics and pacing guide come with
+   `M2_ENABLED` = `true`, unless it already has a value. The competencies, rubrics and pacing guide come with
    the push of step 3 (`cas-ccps/data/`, `cas-ccps/curriculum/`): nothing is
-   uploaded. A teacher whose course isn't in the repo starts it from the
-   Teacher Dashboard (📅 Lessons, Start a course) before adding its classes;
-   it stays when the import runs again.
+   uploaded.
+
+**A course that isn't in the repo:** run 🏁 Finish Setup first (it makes the
+tabs a course goes in), then start the course from the Teacher Dashboard
+(📅 Lessons, Start a course), then add its classes (point 1). It stays when
+Finish Setup runs again.
 
 **Gap (courses).** The course data, lessons and Canvas cartridges in this
 repo are the operator's courses. Adding another is

@@ -16,9 +16,10 @@
 // list loses its row; a new one gets a row. Rows for another teacher, or with
 // active set to FALSE by hand, are never shown or changed. It refuses when the
 // tab changed after the panel was opened (the stamp), and checks everything
-// before writing anything. The first saved class also turns lesson logging on
-// in this project (M2_ENABLED, only when it has no value): Finish Setup (35c)
-// turns it on in the Ledger and can't reach this one. The panel's markup and
+// before writing anything. The first save with a class also turns lesson
+// logging on in this project (M2_ENABLED, only when it has no value): Finish
+// Setup (35c) turns it on in the Ledger and can't reach this one. With classes
+// already in the tab and no value, the panel offers to. The panel's markup and
 // script are 97b_ClassSchedulePanel.html, placed by 07's buildDashboardHtml_.
 //
 // DATA BOUNDARY: no student data is written or logged; the panel shows how many
@@ -30,7 +31,7 @@ const CLASS_SCHEDULE_DAYS = [
   { code: "DAILY", label: "Every school day" },
   { code: "ODD", label: "Odd dates (1, 3, 5…)" },
   { code: "EVEN", label: "Even dates (2, 4, 6…)" },
-  { code: "DAILY_HALF", label: "Every school day, for half the time" },
+  { code: "DAILY_HALF", label: "Every school day, for half the time (a new warm-up every other day)" },
 ];
 const CLASS_SCHEDULE_UNREADABLE = "The class schedule could not be read. Try again in a minute.";
 
@@ -47,8 +48,10 @@ function cschCourseKey_(name) {
 }
 
 // What a new row's course_name holds: the course's title, with its code when
-// the title alone doesn't name the course (00's schoolCourseOf_).
+// the title alone doesn't name the course (00's schoolCourseOf_); the name as
+// typed for one no course matches.
 function cschCourseName_(code) {
+  if (code.charAt(0) === "=") return code.slice(1);
   const info = courseInfo_(code);
   const title = info ? info.title : "";
   return title && schoolCourseOf_(title) === code ? title : (title + " " + code).trim();
@@ -79,12 +82,14 @@ function cschStamp_(rows) {
   return JSON.stringify(rows.map(function (r) { return [r.period, r.days, r.name]; }));
 }
 
-function cschKey_(c) { return c.period.toLowerCase() + "|" + c.course; }
+// The period exactly as written: 24 matches a student's period that way.
+function cschKey_(c) { return c.period + "|" + c.course; }
 
 // The panel's data. Periods and courses are lists to pick from; one already in
 // the tab that isn't on them is added, so nothing saved can't be shown.
 // students: how many this school year have each period and course,
 // [{ period, course, count }], so one with no class on the list can be named.
+// lessonsOff: there are classes, and lesson logging was never turned on here.
 function cschView_(ss, cfg, read) {
   const whole = [], halves = [];
   for (let n = 1; bellBlockOf_(n); n++) { // the bell schedule's blocks (00)
@@ -101,7 +106,7 @@ function cschView_(ss, cfg, read) {
     if (!courses.some(function (c) { return c.key === r.course; })) courses.push({ key: r.course, title: r.name || "(no course)", unknown: true });
   });
   const students = {};
-  classMapRoster_(ss, cfg).forEach(function (s) {
+  classMapRoster_(ss, cfg, true).forEach(function (s) {
     if (!s.period) return;
     const k = cschKey_(s);
     students[k] = students[k] || { period: s.period, course: s.course, count: 0 };
@@ -111,6 +116,7 @@ function cschView_(ss, cfg, read) {
     success: true, stamp: cschStamp_(read.rows), periods: periods, courses: courses, days: CLASS_SCHEDULE_DAYS,
     students: Object.keys(students).map(function (k) { return students[k]; }),
     classes: read.rows.map(function (r) { return { period: r.period, days: r.days, course: r.course }; }),
+    lessonsOff: read.rows.length > 0 && !cschLessonsSet_(),
   };
 }
 
@@ -134,7 +140,8 @@ function cschProblem_(classes, known) {
     const c = classes[i];
     const okPeriod = known.periods.some(function (p) { return p.period === c.period; });
     const okCourse = known.courses.some(function (k) { return k.key === c.course; });
-    if (!c.period || !c.course || !okPeriod || !okCourse) return "Choose a period and a course for each class.";
+    const noCourse = c.course === "=" && !known.classes.some(function (k) { return cschKey_(k) === cschKey_(c); }); // a row with none can only stay
+    if (!c.period || !c.course || !okPeriod || !okCourse || noCourse) return "Choose a period and a course for each class.";
     if (dayCodes.indexOf(c.days) === -1) return "Choose the days period " + c.period + " meets.";
     const split = cschSplitDays_(c.period);
     if (split && c.days !== split) return "Period " + c.period + " meets on " + split.toLowerCase() + " dates.";
@@ -171,7 +178,8 @@ function saveClassSchedule(classes, stamp) {
 
 function cschSave_(cfg, want, stamp) {
   const ss = SpreadsheetApp.openById(cfg.ledgerSsId);
-  ensureTab_(ss, cfg.tabs.classSchedule, CLASS_SCHEDULE_HEADERS.slice());
+  const tab = ensureTab_(ss, cfg.tabs.classSchedule, CLASS_SCHEDULE_HEADERS.slice());
+  if (tab.getLastRow() === 0) tab.getRange(1, 1, 1, CLASS_SCHEDULE_HEADERS.length).setValues([CLASS_SCHEDULE_HEADERS.slice()]); // cleared by hand
   const now = cschRead_(ss, cfg);
   if (cschStamp_(now.rows) !== stamp) {
     return { success: false, error: "The class schedule changed after you opened it. Close this and open it again; nothing was saved." };
@@ -207,10 +215,12 @@ function cschSave_(cfg, want, stamp) {
 
 // "+ Log today's lesson" shows, and 22 takes a lesson, only with M2_ENABLED
 // "true" in this project's own Script Properties. A value already there stays.
+function cschLessonsSet_() {
+  return !!String(PropertiesService.getScriptProperties().getProperty("M2_ENABLED") || "").trim();
+}
 function cschTurnLessonsOn_() {
-  const props = PropertiesService.getScriptProperties();
-  if (String(props.getProperty("M2_ENABLED") || "").trim()) return false;
-  props.setProperty("M2_ENABLED", "true");
+  if (cschLessonsSet_()) return false;
+  PropertiesService.getScriptProperties().setProperty("M2_ENABLED", "true");
   return true;
 }
 

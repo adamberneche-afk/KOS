@@ -1646,7 +1646,8 @@ const DASHBOARD_VALUES = ['CENTRAL_LEDGER_SS_ID', 'ADMIN_SS_ID', 'TEACHER_EMAIL'
 const INSTALL_VALUES_FOR = {
   'teacher-dashboard': DASHBOARD_VALUES,
   'student-dashboard': DASHBOARD_VALUES,
-  'central-ledger': ['MASTER_STUDENT_TEMPLATE_ID', 'STUDENT_DASHBOARD_URL', 'TEACHER_DASHBOARD_URL'],
+  // Its own ID too: a Ledger whose _CONFIG tab is missing or lost its SYSTEM_ROLE row still knows itself.
+  'central-ledger': ['CENTRAL_LEDGER_SS_ID', 'MASTER_STUDENT_TEMPLATE_ID', 'STUDENT_DASHBOARD_URL', 'TEACHER_DASHBOARD_URL'],
   'unified-manual': ['TEACHER_DASHBOARD_URL'],
 };
 const INSTALL_VALUES_FILE = 'zz_InstallValues.js';

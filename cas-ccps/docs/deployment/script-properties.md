@@ -65,8 +65,8 @@ LIVE assignment the Canvas roster import enrolls into (script 52).
   not broken) if somehow missed.
 - `M2_ENABLED` (lesson logging and warm-ups) is one Script Property per
   project: Finish Setup (`35c`) sets it in the Central Ledger, and the first
-  saved class (`97_ClassSchedule.js`) in the Teacher Dashboard. A value
-  already there stays, so `false` keeps it off.
+  saved class (`97_ClassSchedule.js`) in the Teacher Dashboard. Neither
+  writes over a value, so `false` keeps it off in that project.
 
 **Set manually before running the wizards:**
 - `MARKING_PERIOD_ENDS` — when each marking period ends (`2627_MP1=2026-10-30,2627_MP2=2027-01-22,...`); the 2026-27 district calendar is the code default. Add next year's four ends before August (a `_CONFIG` row reaches every project).

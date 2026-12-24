@@ -23,7 +23,7 @@ const HEAD = ['teacher_email', 'period', 'day_type', 'course_name', 'active'];
 // The whole Teacher Dashboard project, with a Ledger. rows: ClassSchedule's rows
 // after the header; null for no tab.
 function world(rows, opts = {}) {
-  const env = loadGasFiles(files('cas-ccps:teacher-dashboard'), ['getClassSchedule', 'saveClassSchedule', 'LEDGER_HEADERS', 'LEDGER', 'TM_HEADERS', 'TM']);
+  const env = loadGasFiles(files('cas-ccps:teacher-dashboard'), ['getClassSchedule', 'saveClassSchedule', 'LEDGER_HEADERS', 'LEDGER', 'UNENROLLED_HEADERS', 'classMapRoster_']);
   const ss = env.sandbox.SpreadsheetApp.create('Central Ledger');
   env.sandbox.SpreadsheetApp._registry.set(ss.getId(), ss);
   const props = env.sandbox.PropertiesService.getScriptProperties();
@@ -121,6 +121,46 @@ test('nothing is written when a rule fails, and the message says what to do', ()
   refuse([C('2', 'ODD', '8175'), C('2', 'EVEN', '8177')], /two different sets of days.*odd-dates and the even-dates half/);
 });
 
+test('a class whose course no list has keeps its name when it is moved; one with no course can stay but not move', () => {
+  const w = world([[ME, '2', 'ODD', 'Finance 8120', 'TRUE'], [ME, '4', 'EVEN', '', 'TRUE']]);
+  const [fin, none] = w.get().classes;
+  assert.equal(w.save([Object.assign({}, fin, { period: '3' }), none]).success, true);
+  assert.deepEqual(w.tab().slice(1).map((r) => [r[1], r[3]]), [['4', ''], ['3', 'Finance 8120']]);
+  assert.match(w.save([Object.assign({}, none, { period: '1' })]).error, /Choose a period and a course/);
+});
+
+test('a period is compared as written, as the warm-ups compare it', () => {
+  const w = world([[ME, '3-odd', 'ODD', '8175', 'TRUE']]);
+  w.sandbox.classMapRoster_ = () => [{ email: 'a@example.invalid', name: 'Amy Example', course: '8175', period: '3-odd' }];
+  assert.equal(w.save([C('3-Odd', 'ODD', '8175')]).success, true);
+  assert.deepEqual(w.tab().slice(1).map((r) => r[1]), ['3-Odd'], 'a label typed another way can be put right');
+  assert.deepEqual(w.get().students, [{ period: '3-odd', course: '8175', count: 1 }], 'and the roster\'s own spelling is what the panel compares');
+});
+
+test('a tab cleared by hand, its header included, gets its header back with the first save', () => {
+  const w = world(null);
+  w.ss.insertSheet('ClassSchedule');
+  assert.deepEqual(w.get().classes, []);
+  const out = w.save([C('1', 'DAILY', '8175')]);
+  assert.equal(out.success, true, out.error);
+  assert.deepEqual(w.tab()[0], HEAD);
+  assert.deepEqual(w.tab()[1].slice(0, 3), [ME, '1', 'DAILY']);
+});
+
+test('classes already in the tab but lesson logging never turned on: the panel is told, and saving the same list turns it on', () => {
+  const w = world([[ME, '1', 'DAILY', '8175', 'TRUE']]);
+  const d = w.get();
+  assert.equal(d.lessonsOff, true);
+  assert.equal(w.props.getProperty('M2_ENABLED'), null, 'reading changes nothing');
+  const before = w.tab();
+  const out = w.save(d.classes);
+  assert.deepEqual([out.lessonsOn, out.lessonsOff], [true, false]);
+  assert.deepEqual(w.tab(), before);
+  w.props.setProperty('M2_ENABLED', 'false');
+  assert.equal(w.get().lessonsOff, false, 'turned off by hand is the teacher\'s choice');
+  assert.equal(world([]).get().lessonsOff, false, 'no classes yet: the first save does it');
+});
+
 test('it refuses when the tab changed after the panel was opened', () => {
   const w = world([[ME, '1', 'DAILY', '8175', 'TRUE']]);
   const { stamp } = w.get();
@@ -185,14 +225,37 @@ test('students are counted per period and course, never named', () => {
   assert.doesNotMatch(JSON.stringify(d), /Example|invalid/);
 });
 
+test('archived rows and unenrolled students are not counted: no warm-up goes to them either way', () => {
+  const w = world([[ME, '3-Odd', 'ODD', '8175', 'TRUE']]);
+  const { LEDGER: L, LEDGER_HEADERS } = w.exported;
+  const ledger = w.ss.insertSheet('Ledger');
+  ledger.appendRow([...LEDGER_HEADERS]);
+  const add = (email, period, status) => {
+    const row = new Array(LEDGER_HEADERS.length).fill('');
+    row[L.GOOGLE_ID] = email; row[L.STUDENT_NAME] = 'Made Up'; row[L.TEACHER_EMAIL] = ME; row[L.PERIOD] = period;
+    row[L.COURSE_NAME] = 'Sports Marketing 8175'; row[L.STATUS] = status; row[L.ACADEMIC_YEAR] = w.sandbox.currentTerm_();
+    ledger.appendRow(row);
+  };
+  add('a@example.invalid', '3', 'ARCHIVED'); // the period was split later: the live row has the half
+  add('a@example.invalid', '3-Odd', 'NOT_STARTED');
+  add('b@example.invalid', '4', 'NOT_STARTED');
+  assert.deepEqual(w.get().students, [{ period: '3-Odd', course: '8175', count: 1 }, { period: '4', course: '8175', count: 1 }]);
+  const gone = w.ss.insertSheet('Unenrolled');
+  gone.appendRow([...w.exported.UNENROLLED_HEADERS]);
+  gone.appendRow(['b@example.invalid', '8175']);
+  assert.deepEqual(w.get().students, [{ period: '3-Odd', course: '8175', count: 1 }]);
+  assert.deepEqual(plain(w.exported.classMapRoster_(w.ss, w.sandbox.getConfig_())).map((s) => s.period), ['3', '4'], 'the class map still has everyone, by their first row');
+});
+
 // ── The panel (97b) ──
 function panel(data) {
   const html = fs.readFileSync(path.join(ROOT, 'cas-ccps/scripts/97b_ClassSchedulePanel.html'), 'utf8');
-  const els = { 'csch-modal-body': { innerHTML: '' }, 'new-lesson-btn': { style: { display: 'none' } } };
+  const els = { 'csch-modal-body': { innerHTML: '' }, 'csch-status': { textContent: '' }, 'new-lesson-btn': { style: { display: 'none' } } };
   const ctx = {
     document: { getElementById: (id) => els[id] || null }, window: { confirm: (t) => { ctx.asked = t; return ctx.leave; }, addEventListener() {} },
     esc: (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'),
     _openPanel(id) { ctx.open = id; }, _closePanel() { ctx.open = null; }, _m2Enabled: false,
+    showToast(msg, bad) { ctx.toast = [msg, !!bad]; },
     google: { script: { run: { withSuccessHandler(f) { ctx.ok = f; return this; }, withFailureHandler(f) { ctx.fail = f; return this; },
       getClassSchedule() {}, saveClassSchedule(list, stamp) { ctx.sent = { list: plain(list), stamp }; } } } },
   };
@@ -217,7 +280,13 @@ test('the panel: nothing to save at first, everything is picked from a list, and
   assert.match(p.bar(), /All changes saved\./);
   assert.doesNotMatch(p.body(), /<input/, 'nothing is typed');
   assert.match(p.body(), /21 students on your roster/);
-  assert.match(p.body(), /On your roster but not on this list: 1 student in period 2-Even, Events \(8177\)\. Without their class here they get no warm-ups, or another course's\./);
+  assert.match(p.body(), /On your roster but not on this list: 1 student in period 2-Even, Events \(8177\)\. Without their class here they get no new lesson docs, and no warm-ups or another course's\./);
+});
+
+test('the panel: a roster period spelled another way is named, not counted under the class', () => {
+  const p = panel(Object.assign({}, DATA, { classes: [C('2-Even', 'EVEN', '8177')], students: [{ period: '2-even', course: '8177', count: 4 }] }));
+  assert.match(p.body(), /0 students on your roster/);
+  assert.match(p.body(), /On your roster but not on this list: 4 students in period 2-even, Events/);
 });
 
 test('the panel: adding, changing and removing are listed, and Save sends the whole list with the stamp', () => {
@@ -228,17 +297,20 @@ test('the panel: adding, changing and removing are listed, and Save sends the wh
   assert.match(p.body(), /Meets on even dates/, 'a half sets its own days');
   assert.match(p.bar(), /choose the course for class 2/);
   p._cschSet(1, 'course', '8177');
-  assert.match(p.bar(), /Add Period 2, even dates, Events \(8177\)/);
+  assert.match(p.bar(), /Add Period 2-Even \(even dates\), Events \(8177\)/);
   assert.doesNotMatch(p.body(), /On your roster but not on this list/);
   p._cschSet(1, 'period', '2');
   assert.match(p.bar(), /choose the days for class 2/, 'a whole period doesn\'t keep the half\'s days');
   p._cschSet(1, 'days', 'ODD');
   assert.match(p.bar(), /Add Period 2, Events \(8177\): odd dates/);
   p.removeClassRow(0);
-  assert.match(p.bar(), /Remove Period 1, Sports \(8175\): its 21 students stay on your roster but get no new warm-ups for it/);
+  assert.match(p.bar(), /Remove Period 1, Sports \(8175\): its 21 students stay on your roster but get no new lesson docs or warm-ups for it/);
   p.saveClassScheduleChanges();
   assert.deepEqual(p.sent, { list: [C('2', 'ODD', '8177')], stamp: 'S1' });
   assert.match(p.bar(), /Saving…/);
+  assert.equal(p.els['csch-status'].textContent, 'Saving…');
+  assert.match(p.body(), /<fieldset [^>]*disabled>/, 'nothing can be picked that Save wouldn\'t send');
+  assert.match(p.body(), /id="csch-add"[^>]* disabled>/);
   p.addClassRow();
   assert.equal((p.body().match(/<fieldset/g) || []).length, 1, 'no edits while it saves');
 
@@ -250,11 +322,64 @@ test('the panel: adding, changing and removing are listed, and Save sends the wh
   p.ok(Object.assign({}, DATA, { classes: [C('2', 'ODD', '8177')], stamp: 'S2', lessonsOn: true }));
   assert.match(p.bar(), /Saved\. \+ Log today's lesson is now at the top of the page\.[\s\S]*All changes saved/);
   assert.equal(p.els['new-lesson-btn'].style.display, '');
+  assert.match(p.els['csch-status'].textContent, /^Saved\./, 'said outside the part that is drawn again');
+  assert.doesNotMatch(p.body(), /role="status"/);
+});
+
+test('the panel: closed while it saves, the reply still says what happened and still shows + Log today\'s lesson', () => {
+  const p = panel(DATA);
+  p._cschSet(0, 'days', 'ODD');
+  p.saveClassScheduleChanges();
+  p.closeClassSchedule();
+  assert.equal(p.open, null);
+  assert.equal(p.asked, undefined, 'the changes were sent: nothing to lose');
+  p.ok({ success: false, error: 'It changed after you opened it.' });
+  assert.deepEqual(plain(p.toast), ['Class schedule: It changed after you opened it.', true]);
+
+  const q = panel(DATA);
+  q._cschSet(0, 'days', 'ODD');
+  q.saveClassScheduleChanges();
+  const reply = q.ok;
+  q.closeClassSchedule();
+  q.openClassSchedule();
+  q.ok(plain(DATA));
+  q.addClassRow();
+  reply(Object.assign({}, DATA, { lessonsOn: true }));
+  assert.deepEqual(plain(q.toast), ['Class schedule: Saved. + Log today\'s lesson is now at the top of the page.', false]);
+  assert.equal(q.els['new-lesson-btn'].style.display, '');
+  assert.match(q.bar(), /for class 2/, 'the list opened since is left alone');
+});
+
+test('the panel: a slow reply from an earlier opening doesn\'t replace the list being edited', () => {
+  const p = panel();
+  const slow = p.ok, slowFail = p.fail;
+  p.closeClassSchedule();
+  p.openClassSchedule();
+  p.ok(plain(DATA));
+  p.addClassRow();
+  slow(plain(DATA)); slowFail();
+  assert.equal((p.body().match(/<fieldset/g) || []).length, 2);
+});
+
+test('the panel: lesson logging never turned on gets its own button, and isn\'t an unsaved change', () => {
+  const p = panel(Object.assign({}, DATA, { lessonsOff: true }));
+  assert.match(p.bar(), /All changes saved\.\+ Log today's lesson is off\. Turn it on/);
+  p.saveClassScheduleChanges();
+  assert.deepEqual(p.sent, { list: DATA.classes, stamp: 'S1' });
+  p.ok(Object.assign({}, DATA, { lessonsOn: true, lessonsOff: false }));
+  assert.doesNotMatch(p.bar(), /is off/);
+  p.closeClassSchedule();
+  assert.equal(p.asked, undefined);
+});
+
+test('the panel scrolls inside its window, so Save stays on screen with a full schedule', () => {
+  const page = fs.readFileSync(path.join(ROOT, 'cas-ccps/scripts/07_TeacherDashboardPage.html'), 'utf8');
+  assert.match(page, /#settings-modal-body,#csch-modal-body\{max-height:calc\(100vh - 170px\);overflow-y:auto\}/);
 });
 
 test('the panel: closing with changes asks first; a half saved with the wrong days is put right', () => {
   const p = panel(Object.assign({}, DATA, { classes: [C('2-Odd', 'EVEN', '8175')] }));
-  assert.match(p.bar(), /Period 2, odd dates, Sports \(8175\): odd dates/);
+  assert.match(p.bar(), /Period 2-Odd \(odd dates\), Sports \(8175\): odd dates/);
   p.leave = false; p.closeClassSchedule();
   assert.match(p.asked, /Leave Class schedule without saving\? 1 change will be lost\./);
   assert.equal(p.open, 'csch-modal-backdrop');

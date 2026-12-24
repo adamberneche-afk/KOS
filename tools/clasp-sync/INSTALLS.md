@@ -81,7 +81,7 @@ It ends with what to do next.
   | Build | Gets |
   |---|---|
   | `teacher-dashboard`, `student-dashboard` | `CENTRAL_LEDGER_SS_ID`, `ADMIN_SS_ID`, `TEACHER_EMAIL`, `STUDENT_DASHBOARD_URL`, `TEACHER_DASHBOARD_URL` |
-  | `central-ledger` | `MASTER_STUDENT_TEMPLATE_ID`, `STUDENT_DASHBOARD_URL`, `TEACHER_DASHBOARD_URL` |
+  | `central-ledger` | `CENTRAL_LEDGER_SS_ID`, `MASTER_STUDENT_TEMPLATE_ID`, `STUDENT_DASHBOARD_URL`, `TEACHER_DASHBOARD_URL` |
   | `unified-manual` | `TEACHER_DASHBOARD_URL` |
 
   A Script Property wins over them, and so does a `_CONFIG` row for a shared
@@ -111,6 +111,5 @@ values or first deployments.
   --student-url <url> --out <folder>` builds an install's own.
 
 Tests: `tests/tools/clasp-run.test.js` (`--init`, `--bind`, the account
-check, the project list, the library pin, the settings built in and the
-first deployment), `tests/tools/install-files.test.js` (finding the
+check, the project list, the settings built in and the first deployment), `tests/tools/install-files.test.js` (finding the
 wizard's files).
