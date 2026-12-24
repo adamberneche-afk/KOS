@@ -18,7 +18,8 @@
 //
 // The consequence, and it is a hard constraint: this file may call only
 // functions that exist in BOTH projects. In practice that means
-// 00_SharedConfig.js and 29_StudentContextAggregator.js. It must NOT call
+// 00_SharedConfig.js, 29_StudentContextAggregator.js, 52c_Unenrolled.js,
+// 55b's lesson data and 71_TurnInCodes.js. It must NOT call
 // anything in 30_SCRSuggestionEngine.js, which is bound to central-ledger
 // only — that file's own header calls such a call "a real, silent
 // cross-project bug." Reading a *sheet* across projects is fine (it's the
@@ -69,7 +70,8 @@
 // The report has two sections because the underlying data has two grains and
 // conflating them would mislead:
 //
-//   "This week"          — Ledger rows inside a 7-day window. Genuinely weekly.
+//   "This week"          — Ledger rows turned in, assigned or due inside a
+//                          7-day window. Genuinely weekly.
 //   "Progress so far"    — SCRDecisionLog competency decisions to date.
 //                          Cumulative, and labelled cumulative, because
 //                          Script 30 deliberately never windows ("the
@@ -81,7 +83,11 @@
 //   - Every rostered student gets one, "nothing due or turned in" included.
 //   - Each item is the lesson's title and where the work stands, in words
 //     (passed, revising, waiting for feedback, not turned in yet).
-//   - "What to do this week" names the work still open.
+//   - "What to do this week" lists every assignment still open, from any
+//     week (_prOpenWork_): what the student's own page shows as not turned in
+//     or to revise. Never a doc made ahead that they can't open yet (a later
+//     lesson, a locked part), a course they left, or a marking period that
+//     has closed; work left unfinished when one closed is named as that.
 //   - Progress covers the current marking period only, with each
 //     competency's text and the 1-5 scale in words (1 is the highest).
 //   - The student's first name, never their account; the teacher's name and
@@ -309,8 +315,14 @@ function _prCurrentTermWindow_(now) {
 
 // Where one item stands, in words a family reads. Same stages the student
 // card shows (13's resolveStudentStatus_), from the Ledger's result columns.
+// Work turned in again after its last check is waiting, not to revise.
 function _prItemStatus_(a) {
+  if (a.status === "COMPLIANT") return { key: "PASSED", words: "Done: confirmed by the teacher" };
   if (a.lastResult === "PASSED") return { key: "PASSED", words: "Passed: met the standard" };
+  const checkedMs = a.lastEval ? sheetTimestampMs_(a.lastEval) : 0;
+  if (a.lastResult === "NEEDS_REVISION" && a.submittedAt && checkedMs > 0 && a.submittedAt.getTime() > checkedMs) {
+    return { key: "SUBMITTED", words: "Turned in again; waiting for feedback" };
+  }
   if (a.lastResult === "NEEDS_REVISION") {
     return a.firstPassedAt
       ? { key: "REVISING", words: "Passed before; now improving it", open: false }
@@ -318,6 +330,66 @@ function _prItemStatus_(a) {
   }
   if (a.submittedAt) return { key: "SUBMITTED", words: "Turned in; waiting for feedback" };
   return { key: "NOT_SUBMITTED", words: "Not turned in yet", open: true };
+}
+
+// A row the student can open: not a doc made ahead of its lesson or a locked
+// part (SCHEDULED, 58 and 68), nor one that is gone.
+function _prReleased_(a) { return a.status !== "SCHEDULED" && a.status !== "ARCHIVED"; }
+
+// dueOn(assignmentConfigId) -> "yyyy-MM-dd", or "" when the lesson isn't on
+// the schedule or is its course's last dated one: 00's lessonDueDay_, the day
+// the Student Dashboard and Canvas show. A part is due with its lesson.
+function _prDueDays_(ss) {
+  const schedule = lessonScheduleRows_(ss, Session.getScriptTimeZone()), known = {};
+  return function (assignmentId) {
+    const id = parseCasId_(assignmentId);
+    if (!id) return "";
+    if (known[id.lessonKey] === undefined) {
+      const rows = schedule[id.course] || [];
+      const lesson = rows.filter(function (r) { return r.key.toUpperCase() === id.lessonKey; })[0];
+      known[id.lessonKey] = lesson ? lessonDueDay_(rows, lesson) : "";
+    }
+    return known[id.lessonKey];
+  };
+}
+
+// Whether a row can still be worked on, by its marking period: "open" (the
+// one today is in, none on the row, or opened past its end by the teacher,
+// as on the student's page), "ended" (the one the report's week began in,
+// over since) or "past". weekTerm: the week's marking period.
+function _prTermState_(ss, today, weekTerm) {
+  const scope = String(currentTerm_(today) || "").trim().toUpperCase(), cache = {};
+  return function (a, assignmentId) {
+    if (!MP_TERM_RE_.test(scope) || !MP_TERM_RE_.test(a.term) || a.term === scope) return "open";
+    if (_turnInOpenOverride_(ss, assignmentId || a.configId, today, cache)) return "open";
+    return a.term === weekTerm ? "ended" : "past";
+  };
+}
+
+// The report's items split by the lists they belong in: week (turned in,
+// assigned or due in the window), open (unfinished and still possible, the
+// earliest due first) and ended (unfinished when the week's marking period
+// closed).
+function _prSortWork_(studentEmail, items, window, ctx) {
+  const out = { week: [], open: [], ended: [] };
+  const tz = Session.getScriptTimeZone(), from = ymd_(window.start, tz), to = ymd_(window.end, tz);
+  items.filter(_prReleased_).forEach(function (a) {
+    const assignmentId = ctx.assignmentOf[a.configId] || "";
+    const left = isUnenrolled_(ctx.unenrolled, studentEmail, a.courseName);
+    const due = ctx.dueOn(assignmentId);
+    const inWeek = !!a.timestamp && a.timestamp >= window.start && a.timestamp <= window.end;
+    const item = Object.assign({}, a, { dueOn: due, byDue: !inWeek });
+    if ((inWeek || (due && due >= from && due <= to)) && (!left || a.submittedAt)) out.week.push(item);
+    // Assigned after the week (last week's report) isn't in it yet.
+    if (left || !_prItemStatus_(a).open || (a.assignedAt && a.assignedAt > window.end)) return;
+    const state = ctx.termState(a, assignmentId);
+    if (out[state]) out[state].push(item);
+  });
+  const at = function (a) { return (a.dueOn || "9999") + "|" + (a.assignedAt ? ymd_(a.assignedAt, tz) : ""); };
+  const byDue = function (a, b) { return at(a) < at(b) ? -1 : at(a) > at(b) ? 1 : 0; };
+  out.open.sort(byDue);
+  out.ended.sort(byDue);
+  return out;
 }
 
 function _prFirstName_(name) {
@@ -330,16 +402,17 @@ function _prFirstName_(name) {
 // Assembles ONE student's report into a plain object. No I/O, no sending —
 // which is what makes the disclosure rules testable in isolation.
 //
-// ctx: { titles, competencyText, assignmentOf, term } (generateWeeklyParentReports
-// fills it; each part may be missing, and the label falls back to the
-// course name).
+// work: { week, open, ended } from _prSortWork_.
+// ctx: { titles, competencyText, assignmentOf, term, endedTerm, today }
+// (generateWeeklyParentReports fills it; each part may be missing, and the
+// label falls back to the course name).
 //
 // thisWeek entries carry `score: number|null`. A null score means "no number
 // may be printed for this item" — the renderer must not fall back to the
 // suggested value, and there is deliberately no suggested value on the entry
 // to fall back to.
 // ---------------------------------------------------------------------------
-function buildWeeklyParentReport_(studentEmail, studentName, assignments, decisions, window, ctx) {
+function buildWeeklyParentReport_(studentEmail, studentName, work, decisions, window, ctx) {
   const c = ctx || {};
   const titles = c.titles || {};
   const assignmentOf = c.assignmentOf || {};
@@ -347,23 +420,28 @@ function buildWeeklyParentReport_(studentEmail, studentName, assignments, decisi
   const thisWeek = [];
   let confirmedCount = 0;
   let pendingCount = 0;
+  const labelOf = function (a) { return titles[assignmentOf[a.configId] || ""] || a.courseName || "Coursework"; };
+  const unfinished = function (list) {
+    return (list || []).map(function (a) {
+      return { label: labelOf(a), stageWords: _prItemStatus_(a).words, dueOn: a.dueOn || "" };
+    });
+  };
 
-  (assignments || []).forEach(function (a) {
+  (work.week || []).forEach(function (a) {
     // finalScore is the ONLY score that may reach a parent. See the header.
     const hasConfirmedScore = (a.finalScore !== null && a.finalScore !== undefined);
     if (hasConfirmedScore) confirmedCount++; else pendingCount++;
     const status = _prItemStatus_(a);
-    const title = titles[assignmentOf[a.configId] || ""] || "";
 
     thisWeek.push({
       courseName: a.courseName || "",
       configId: a.configId || "",
       status: a.status || "",
       date: a.timestamp || null,
-      label: title || a.courseName || "Coursework",
+      dueOn: a.byDue ? a.dueOn : "", // here because it was due this week
+      label: labelOf(a),
       stage: status.key,
       stageWords: status.words,
-      open: !!status.open,
       score: hasConfirmedScore ? a.finalScore : null,
     });
   });
@@ -386,6 +464,10 @@ function buildWeeklyParentReport_(studentEmail, studentName, assignments, decisi
     weekEnd: window.end,
     termLabel: c.term ? termLabel_(c.term.term) : "",
     thisWeek: thisWeek,
+    open: unfinished(work.open),
+    ended: unfinished(work.ended),
+    endedLabel: c.endedTerm ? termLabel_(c.endedTerm) : "",
+    today: c.today || "",
     progress: progress,
     confirmedCount: confirmedCount,
     pendingCount: pendingCount,
@@ -416,6 +498,7 @@ function renderWeeklyParentReportText_(report) {
   const fmt = function (d) {
     return (d instanceof Date) ? Utilities.formatDate(d, tz, "MMMM d, yyyy") : "";
   };
+  const fmtDay = function (ymd) { return fmt(new Date(ymd + "T12:00:00")); };
   const who = report.firstName || "your student";
 
   const lines = [];
@@ -428,7 +511,7 @@ function renderWeeklyParentReportText_(report) {
     lines.push("  Nothing was due or turned in this week.");
   } else {
     report.thisWeek.forEach(function (item) {
-      const when = item.date ? " (" + fmt(item.date) + ")" : "";
+      const when = item.dueOn ? " (due " + fmtDay(item.dueOn) + ")" : item.date ? " (" + fmt(item.date) + ")" : "";
       let line = "  • " + item.label + when + ": " + (item.stageWords || "with your teacher");
       if (item.score !== null && item.score !== undefined) {
         // Only a score the teacher decided. See this file's header.
@@ -440,13 +523,21 @@ function renderWeeklyParentReportText_(report) {
 
   lines.push("");
   lines.push("WHAT TO DO THIS WEEK");
-  const open = report.thisWeek.filter(function (i) { return i.open; });
-  if (!open.length) {
-    lines.push("  Nothing is outstanding. Ask " + who + " what they worked on this week.");
-  } else {
-    lines.push("  Ask " + who + " to finish: " + open.map(function (i) { return i.label; }).join("; ") + ".");
+  if (report.open.length) {
+    lines.push("  Ask " + who + " to finish:");
+    report.open.forEach(function (i) {
+      const due = i.dueOn ? " (" + (i.dueOn < report.today ? "was due " : "due ") + fmtDay(i.dueOn) + ")" : "";
+      lines.push("  • " + i.label + due + ": " + i.stageWords);
+    });
     lines.push("  Feedback is a comment on each assignment's Google Doc, and " + who +
       " can submit again as often as they like.");
+  }
+  if (report.ended.length) {
+    lines.push("  " + report.endedLabel + " has ended with this work not finished: " +
+      report.ended.map(function (i) { return i.label; }).join("; ") + ". Reply to this email to ask about it.");
+  }
+  if (!report.open.length && !report.ended.length) {
+    lines.push("  Nothing assigned so far this marking period is left to finish. Ask " + who + " what they worked on this week.");
   }
 
   lines.push("");
@@ -494,7 +585,9 @@ function renderWeeklyParentReportText_(report) {
 // onlyEmail (optional): build just that student's report, for the Teacher
 // Dashboard's one-student page; the roster scope and excluded count are the
 // same either way.
-function generateWeeklyParentReports(now, onlyEmail) {
+// today (optional): the day the report is read on, when now names an earlier
+// week (36b): what is still open, and what is past due, are as of today.
+function generateWeeklyParentReports(now, onlyEmail, today) {
   requireScriptOwner_();
   const cfg = getConfig_();
   const ss = SpreadsheetApp.openById(cfg.ledgerSsId);
@@ -517,21 +610,30 @@ function generateWeeklyParentReports(now, onlyEmail) {
   const schoolYear = _currentSchoolYear_(asOf);
 
   const window = _weekWindow_(now);
-  const assignmentsByStudent = getWeeklyAssignments_(ledgerSheet, window.start,
-    { teacherEmail: teacher, schoolYear: schoolYear, windowEnd: window.end });
+  const day = today instanceof Date ? today : (asOf || new Date());
+  const weekTerm = String(currentTerm_(window.start) || "").trim().toUpperCase();
+  // Every assignment this school year: work left open in an earlier week
+  // still has to be finished.
+  const assignmentsByStudent = getWeeklyAssignments_(ledgerSheet, null,
+    { teacherEmail: teacher, schoolYear: schoolYear });
   const decisionsByStudent = _readConfirmedCompetencyDecisions_(cfg, teacher);
   const ctx = {
     titles: _prLessonTitles_(),
     competencyText: _prCompetencyText_(),
     assignmentOf: _prAssignmentOfWorkspace_(ss),
     term: _prCurrentTermWindow_(asOf),
+    endedTerm: weekTerm,
+    today: ymd_(day, Session.getScriptTimeZone()),
+    unenrolled: unenrolledSet_(ss),
+    dueOn: _prDueDays_(ss),
+    termState: _prTermState_(ss, day, weekTerm),
     teacherName: String(cfg.teacherName || "").trim(),
     teacherEmail: String(cfg.teacherEmail || "").trim(),
   };
 
   // The roster (this teacher's students this school year), names and the
   // excluded count all come from the Ledger directly: getWeeklyAssignments_
-  // drops the name, students with nothing this week, and the excluded rows.
+  // drops the name and the excluded rows.
   const names = new Map();
   let excludedStudentCount = 0;
   const excludedSeen = new Set();
@@ -562,7 +664,7 @@ function generateWeeklyParentReports(now, onlyEmail) {
     reports.push(buildWeeklyParentReport_(
       email,
       name,
-      assignmentsByStudent.get(email) || [],
+      _prSortWork_(email, assignmentsByStudent.get(email) || [], window, ctx),
       decisionsByStudent.get(String(email).toLowerCase()) || [],
       window,
       ctx

@@ -5252,3 +5252,26 @@ showed on the card and never counted.
 
 Tests: `warmup-score-changes.test.js`, with the nightly job's and the harvest's
 own functions run over the changed sheets.
+
+### 2026-12-24 — The parent report lists all the work still open
+
+The December audit (finding 30). The report built "What to do this week" from
+the week's own Ledger rows, so a student with two lessons never turned in and a
+Revise from earlier weeks got "Nothing is outstanding". The teacher's review card
+counted the same rows, so it showed nothing to catch.
+
+- **Every assignment still open is listed, with its due date** (36's
+  `_prSortWork_`): not turned in or to revise, from any week, the earliest due
+  first. The due day is 00's `lessonDueDay_`, the one Canvas and the Student
+  Dashboard show. The review card counts these.
+- **Only work the student can do.** Later lessons and locked parts, made ahead
+  and not shared yet, had been listed as "Not turned in yet". They are left out,
+  with a course the student left and a marking period that has closed, unless
+  the teacher opened the assignment past its end.
+- **The week a marking period ends** names what was left unfinished.
+- Work turned in again after a Revise says it is waiting, and work the teacher
+  marked done says so. Work due in the week is under This week, whenever it was
+  assigned.
+- Last week's report (36b) is as of today: what is open and what is past due.
+
+Tests: `weekly-parent-report.test.js`.

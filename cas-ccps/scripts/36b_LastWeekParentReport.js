@@ -6,8 +6,8 @@
 // PURPOSE: Last week's parent report on a student's page, for a week whose report wasn't copied in time.
 //
 // 36 builds a report for the week containing a date; this asks it for the
-// date a week ago. The assignments are last week's, their stages and the
-// confirmed ratings as they stand now. The teacher copies it as they copy
+// date a week ago. The assignments are last week's; their stages, what is
+// still to finish and the confirmed ratings are as they stand now. The teacher copies it as they copy
 // this week's: the page puts it on the clipboard, and the copy is logged
 // under last week in ParentReportLog (36's recordParentReportCopied, with
 // the copy's own time). Nothing is sent. The card's markup and script are
@@ -35,7 +35,7 @@ function getLastWeekParentReport(studentEmail) {
   const email = String(studentEmail || "").trim().toLowerCase();
   if (!email) return { success: false, error: "No student chosen." };
   try {
-    const generated = generateWeeklyParentReports(lastWeekRef_(new Date()), email);
+    const generated = generateWeeklyParentReports(lastWeekRef_(new Date()), email, new Date());
     const tz = Session.getScriptTimeZone();
     const fmt = function (d) { return d instanceof Date ? Utilities.formatDate(d, tz, "MMMM d, yyyy") : ""; };
     const r = generated.reports[0];

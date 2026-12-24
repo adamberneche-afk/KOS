@@ -285,9 +285,11 @@ function buildValidatedStudentRoster_(ledgerSheet) {
 // ---------------------------------------------------------------------------
 // getWeeklyAssignments_
 // Returns Map<email, [{ status, courseName, configId, lastEval,
-//   studentFileURL, timestamp, suggestedScore, finalScore, scoreDecidedBy,
-//   scoreDecidedAt }]>
-// Filtered to rows where SubmissionTS or Timestamp falls inside the window.
+//   studentFileURL, timestamp, assignedAt, term, suggestedScore, finalScore,
+//   scoreDecidedBy, scoreDecidedAt }]>
+// Filtered to rows where SubmissionTS or Timestamp falls inside the window;
+// with windowStart null, every row, one with no date included (36 needs the
+// work still open from earlier weeks).
 // Uses SubmissionTS preferentially since that reflects actual student
 // submission time; falls back to Timestamp if SubmissionTS is blank.
 //
@@ -298,7 +300,6 @@ function buildValidatedStudentRoster_(ledgerSheet) {
 // parent most wants to know, and would be invisible if this filtered on
 // SubmissionTS alone.
 // ---------------------------------------------------------------------------
-// opts.windowEnd, when given, drops rows after it (a past week's report).
 // opts.teacherEmail / opts.schoolYear, when given, keep only that teacher's
 // rows from that school year (student-data access policy: a teacher sees
 // only their own students' work, this year's only).
@@ -322,8 +323,7 @@ function getWeeklyAssignments_(ledgerSheet, windowStart, opts) {
     const effectiveTs = (submissionTs instanceof Date) ? submissionTs
       : (fallbackTs instanceof Date) ? fallbackTs : null;
 
-    if (!effectiveTs || effectiveTs < windowStart) continue;
-    if (o.windowEnd instanceof Date && effectiveTs > o.windowEnd) continue;
+    if (windowStart && (!effectiveTs || effectiveTs < windowStart)) continue;
 
     const entry = {
       courseName: String(row[LEDGER.COURSE_NAME] || "").trim(),
@@ -332,6 +332,8 @@ function getWeeklyAssignments_(ledgerSheet, windowStart, opts) {
       lastEval: row[LEDGER.LAST_EVAL] || null,
       studentFileURL: String(row[LEDGER.STUDENT_FILE_URL] || "").trim(),
       timestamp: effectiveTs,
+      assignedAt: (fallbackTs instanceof Date) ? fallbackTs : null,
+      term: String(row[LEDGER.ACADEMIC_YEAR] || "").trim().toUpperCase(),
 
       // Turn-in review marks (LEDGER.TURN_IN_*), stored on the old 5-highest
       // scale and carried as SCR ratings (legacyScoreToScr_, 00): null for an
