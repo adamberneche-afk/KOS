@@ -14,7 +14,7 @@ Work from the Teacher Dashboard. You rarely need anything else.
 
 | Thing | What it's for | Where to find it |
 | --- | --- | --- |
-| Teacher Dashboard | Your students' progress, lessons, feedback setting and competency ratings | The link your admin gave you, or ⚙️ Assignment System → 📊 Open My Dashboard in your Teacher Manual |
+| Teacher Dashboard | Your students' progress, lessons, feedback setting and competency ratings | Its link (setup prints it, and whoever set up your copy of KOS has it), or ⚙️ Assignment System → 📊 Open My Dashboard in your Teacher Manual |
 | Student Dashboard | Where students press Submit for Feedback, answer warm-ups and see where each assignment stands | The “Your dashboard” link in every student document's page header, and in each Canvas assignment |
 | Student documents | One Google Doc per student per lesson, where the student writes | “Open document ↗” on the student's row |
 | Canvas assignment | Where students paste their turn-in code (or their document's link, where the assignment's instructions say so) and where you grade | Your Canvas course |
@@ -50,7 +50,7 @@ Open it, read the summary cards, act on Needs attention. Press **↻ Refresh** t
 
 - **🎓 Competencies done** for each of your courses they take: the competencies you've rated 1 to 3, out of every competency in the course (for example “8175: 12 of 113 competencies done”). See Grading and Competency Ratings.
 - **This week's parent report**, with Copy subject and Copy report, the same as in ✉ Parent Reports. Under it, **Past reports**: each earlier week's report exactly as you copied it, with **‹ Older** and **Newer ›**. A report is kept once you press Copy report (from 2026-10-28 on); a week you never copied isn't there.
-- **Student Context**, one week at a time: **‹ Older** and **Newer ›** move between weeks, and **Open this week ↗** opens the doc at that week. (A week from before 2026-10-28 shows **Open the doc ↗** until your admin adds its link.)
+- **Student Context**, one week at a time: **‹ Older** and **Newer ›** move between weeks, and **Open this week ↗** opens the doc at that week. (A week from before 2026-10-28 shows **Open the doc ↗**.)
 - **Re-ratings**: see Grading and Competency Ratings.
 - **Show feedback history**: every feedback the student has had, read live from their documents.
 - **Family contacts**, with **Log this contact**; and, with ⚙ Settings › Home language on, the student's **Home language**.
@@ -74,7 +74,9 @@ Open it, read the summary cards, act on Needs attention. Press **↻ Refresh** t
 
 **Warm-up readiness strip** (under the header, when warm-ups are on). The pacing guide unit, then “x of N students have had work checked”, “y answered a warm-up”, “building a personalized learning profile” and “ready for fully personalized feedback”. Click a number to show those students.
 
-**Waiting strip** (under the header). Who is waiting longest for something only the system or you can give. A light for each checker, the **Feedback checker** and the **Turn-in checker**, says how much work it has; it turns red only when the oldest work and the silence are both 10 minutes old, and then the flow needs looking at in Studio (tell your admin). A checker your admin has switched off shows as **Paused on purpose**. Under the lights: “No one waiting for a check”, or how many of your students have waited more than 10 minutes, with **Show** to list them, longest first, each with what they wait for (feedback, a turn-in answer, or a check that stopped) and **Give a code**, which opens 🎟 Turn-in codes on that student and assignment for you to add a reason. It checks every minute while the page is open and says when it last checked, or that it couldn't.
+**Settings strip** (under the header, only when something is wrong). Names a school setting that can’t be read as it was typed, such as the course list or the student ID pattern, what KOS is doing instead, and where to fix it.
+
+**Waiting strip** (under the header). Who is waiting longest for something only the system or you can give. A light for each checker, the **Feedback checker** and the **Turn-in checker**, says how much work it has; it turns red only when the oldest work and the silence are both 10 minutes old, and then the checker has stopped: open its flow in Google Workspace Studio and check that it is turned on. A checker that was switched off shows as **Paused on purpose**. Under the lights: “No one waiting for a check”, or how many of your students have waited more than 10 minutes, with **Show** to list them, longest first, each with what they wait for (feedback, a turn-in answer, or a check that stopped) and **Give a code**, which opens 🎟 Turn-in codes on that student and assignment for you to add a reason. It checks every minute while the page is open and says when it last checked, or that it couldn't.
 
 **Talk to** (above the list, only when someone asked). A student whose work came back Revise twice can ask to talk with you about that feedback. It is a sign-up for a conversation in class, not a message: they pick a reason (“I don't understand it”, “I think it's wrong” or “Something else”) and type nothing. One request at a time, 3 per marking period. Each student shows their period, the assignment, the attempt, their reason, when they asked and how many requests they've used, with **Open document ↗** to read the work first. After you talk, pick how it came out (**The feedback stands**, **The feedback was wrong** or **Reteach**), tick **Concern** if you want to follow up, and press **Talked**; their card then says you talked. If the feedback was wrong, **Change the result →** appears once you mark it; otherwise nothing about their work changes. The list checks for new requests every 5 minutes and on ↻ Refresh.
 
@@ -165,7 +167,7 @@ Nothing to do. You don't register students one at a time. The nightly rollout (a
 2. **Make the documents**: Each student gets their own document for the lesson. Until the lesson's release night, it isn't shared yet.
 3. **Share them the night before**: The night before a lesson starts, each document is shared with its student and appears on their dashboard. A student who joins late gets theirs after the next run.
 
-> **A student is missing?** Check they're in the Canvas section. A late joiner only appears once a fresh Canvas roster export is in place; an old export shows as a ⚠ line in 📅 Lessons' Last rollout column. Tell your admin.
+> **A student is missing?** Check they're in the Canvas section. A late joiner only appears once a fresh Canvas roster export is in place; an old export shows as a ⚠ line in 📅 Lessons' Last rollout column, and a fresh one in your Drive (export the gradebook again, and don’t open the file first) fixes it that night.
 
 ⚙️
 
@@ -252,16 +254,16 @@ Students are matched by the ID in each file's name, never by the name in it. Can
 
 | Student says… | What's happening | What to do |
 | --- | --- | --- |
-| “My card says Check stopped ⚠” or “Couldn't be checked ⚠” | The check timed out, or its result could not be used. Not their fault; their work is safe | Follow the email you got. A timeout (“Feedback didn’t finish”) gives the steps to restart the check; the student can also press Try again on the card (once every 10 minutes), which puts it back in line. A result that could not be used (“Feedback couldn’t be made”) asks you to have the student press Submit for Feedback again. The row on your dashboard says which. Contact your admin if it keeps happening |
+| “My card says Check stopped ⚠” or “Couldn't be checked ⚠” | The check timed out, or its result could not be used. Not their fault; their work is safe | Follow the email you got. A timeout (“Feedback didn’t finish”) gives the steps to restart the check; the student can also press Try again on the card (once every 10 minutes), which puts it back in line. A result that could not be used (“Feedback couldn’t be made”) asks you to have the student press Submit for Feedback again. The row on your dashboard says which. If it keeps happening, look at the Feedback checker light in the waiting strip |
 | “I submitted but there's no feedback” | The check may still be in line or running | Feedback is a comment: have them open the document and click Comments. Their card says “Waiting for feedback…” or “Being checked now…” while it's on its way |
 | “It says Write a little more first” | Fewer than 25 words below the grey line | Ask them to write more under “── YOUR RESPONSE BEGINS HERE ──”, above the last line of the page |
 | “My assignment isn't on my dashboard” | Wrong Google account, the lesson hasn't been released, or they're not enrolled | Have them sign into their school account. Check the lesson has a start date in 📅 Lessons. If they're not on your roster either, see How Students Get Their Documents |
 | “I don't see the 📊 menu in my document” | Expected: that menu doesn't run for student accounts | Send them to their dashboard to press **Submit for Feedback** |
-| “I deleted part of my document” | They changed the assignment, the grey line or the bottom line | File → Version history → See version history to restore. If the grey line or the last line (“↑ Write your response above…”) is gone for good, contact your admin |
-| “My Info is wrong” | Their name, class, period or teacher is wrong on file | They can press ✉ Request a correction in My Info, which opens an email to you. Ask your admin to fix it |
+| “I deleted part of my document” | They changed the assignment, the grey line or the bottom line | File → Version history → See version history to restore. If the grey line or the last line (“↑ Write your response above…”) is gone for good, read the work and grade it yourself |
+| “My Info is wrong” | Their name, class, period or teacher is wrong on file | They can press ✉ Request a correction in My Info, which opens an email to you. They come from the Canvas roster: new lessons use a fresh export, and work already made is corrected in the student’s rows on the Central Ledger’s Ledger tab |
 | “How do I turn it in?” | They turn in on Canvas, with a turn-in code | Once feedback is ready, their card asks one question about it. When the answer is checked, the card shows a code to copy and paste into the Canvas assignment's text entry. Where the Canvas instructions ask for the document's link instead, they paste that. See Turn-in Codes |
 | “My card says my teacher may be reviewing this feedback” | The feedback is held for you | Find the row that says **Feedback held for you** and press **Read and release →**. See Understanding Status |
-| “It says AI feedback is paused” (or turn-in checks or warm-up scoring are paused) | Your admin switched that checker off for now. The waiting strip says **Paused on purpose** | Nothing is lost: their work waits and goes once it is switched back on. Look at their work yourself if they need it now; for a turn-in answer, you can **Give a code** |
+| “It says AI feedback is paused” (or turn-in checks or warm-up scoring are paused) | That checker was switched off for now, on purpose. The waiting strip says **Paused on purpose** | Nothing is lost: their work waits and goes once it is switched back on. Look at their work yourself if they need it now; for a turn-in answer, you can **Give a code** |
 | “I asked to talk with you” | They're on your **Talk to** list | Talk in class, then mark it **Talked** with how it came out. See Your Dashboard |
 
 🎓
@@ -298,7 +300,7 @@ Students are matched by the ID in each file's name, never by the name in it. Can
 
 Use the year menu in the header. It starts on **Whole school year**. Pick a marking period, such as “Marking period 1, 2026–27”, to see only that part. A student's work belongs to the marking period it was made in. The dates each marking period ends are in ⚙ Settings.
 
-> **Archiving is your admin's job.** At the end of a school year, the admin archives it. Archived work no longer shows on the dashboard. It's kept, not deleted, and the admin can bring a year back.
+> **Archive a year when it ends.** In the Central Ledger, ⚙️ Admin Controls → 📦 Archive a Completed School Year. Archived work no longer shows on the dashboard. It's kept, not deleted, and ♻️ Reactivate an Archived School Year brings it back.
 
 > **Before a marking period ends:** click ⚪ Not checked yet and ✏️ Checked, not passing yet, and reach out to those students.
 
@@ -316,7 +318,7 @@ Use the year menu in the header. It starts on **Whole school year**. Pick a mark
 | A warm-up score the AI gave | ✅ Yes | ✏ Warm-up points → the student → Change score. Don't type it into a sheet: the score is kept in two places, and this sets both |
 | Marking period dates | ✅ Yes | ⚙ Settings → Marking periods |
 | Activity and delay days | ✅ Yes | ⚙ Settings → Activity and delay days |
-| Student details (name, class, period) | ❌ Ask your admin | They come from the Canvas roster |
+| Student details (name, class, period) | ❌ In Canvas | They come from the Canvas roster. New lessons use a fresh export; work already made is corrected on the Central Ledger’s Ledger tab |
 | A student's document | 💬 Comment only | The student edits; you can comment |
 | Grades | ✅ In Canvas | The suggested rating is a reference; the grade is yours |
 | Competency ratings | ✅ Yes | 🎓 Competency ratings: confirm, or enter 1–5; change one later in Ratings you gave |
@@ -339,7 +341,7 @@ The same list as **❓ Terms** on your dashboard.
 - **Couldn’t be checked**: The check failed or timed out, not the student’s work. The timeout email says what to do.
 - **Waiting strip**: The line under the header: your students who have waited more than 10 minutes for a check or a turn-in answer, longest first, each with Give a code, and a light for each checker. It checks every minute by itself while the page is open.
 - **Feedback held for you**: The feedback checker is grading the same work differently on re-checks, so new feedback waits for you instead of reaching the student. Read and release → shows it as it came back; Release to the student posts it within a few minutes. Nothing is released without you.
-- **Paused on purpose**: An AI checker your admin has switched off for now. Nothing new goes to it and nothing waiting fails or times out; the work goes once it is switched back on. Students see a line that says it is paused and what happens instead.
+- **Paused on purpose**: An AI checker that was switched off for now, in the Central Ledger’s settings. Nothing new goes to it and nothing waiting fails or times out; the work goes once it is switched back on. Students see a line that says it is paused and what happens instead.
 - **Talk to**: Students who asked to talk with you about their feedback after it said Revise twice on the same work: a sign-up for a conversation in class, not a message, one at a time and 3 per marking period. Open document ↗ opens their work; after you talk, mark it Talked with how it came out.
 - **AI’s suggested rating**: On a passing check, the AI rates the work on the SCR scale, where 1 is the highest: 2 (Without supervision), 3 (Limited supervision) or 4 (With supervision). It never suggests 1 or 5.
 - **Competency rating (SCR)**: The Virginia CTE Student Competency Record, 1 to 5, where 1 is the highest: 1 Can teach others, 2 Without supervision, 3 Limited supervision, 4 With supervision, 5 Cannot perform. The AI suggests 2 to 4 once there are 3 pieces of evidence; 1 and 5 are yours alone.
@@ -356,4 +358,4 @@ The same list as **❓ Terms** on your dashboard.
 - **Marking period**: A term code like 2627_MP1 is marking period 1 of 2026–27.
 - **Turn-in code**: The code a student pastes into the Canvas assignment for completion credit. The Student Dashboard gives it once they answer one question about their feedback and the check says the answer addresses it. In 🎟 Turn-in codes you can give one yourself (with a reason), open an assignment after its marking period, and check the codes in a Canvas submissions download.
 
-Assignment System — Teacher Reference Guide · Contact your system admin for anything not covered here.
+Assignment System — Teacher Reference Guide · For anything not covered here, ask whoever set up your copy of KOS. If that was you, the setup guide has more.

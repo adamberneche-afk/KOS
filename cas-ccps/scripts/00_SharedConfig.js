@@ -225,9 +225,9 @@ const SHARED_CONFIG_KEYS = [
   "FEEDBACK_AS_COMMENT",
   // Warm-ups answered on the Student Dashboard; read through warmUpTextBoxFor_().
   "WARMUP_TEXT_BOX",
+  // Who helps with this copy of KOS, a name or an address; read through supportLine_().
+  "SUPPORT_CONTACT",
   // The nightly lesson rollout's switch (58); read through pivotFlagFor_().
-  // Missing until 2026-10-22, so a _CONFIG row was ignored though the docs
-  // said it worked there (UX audit, fix-first 6).
   "ROLLOUT_AUTO_APPLY",
   // The process reflection on Submit (13); read through pivotFlagFor_().
   "REFLECTION_ON_SUBMIT",
@@ -242,22 +242,24 @@ const SHARED_CONFIG_KEYS = [
   // Workspace Studio's runs-per-day quota, copied from Studio's quota page;
   // blank = not known. Read through 69b's studioDailyRunLimit_().
   "STUDIO_DAILY_RUN_LIMIT",
-  // How many submissions per teacher Flow 2 checks at once (06's turnstile,
-  // 2026-11-14): a whole number, 1 to 10; blank = 3, and 1 is the old one at
-  // a time. Read through 06's turnstileLanes_().
+  // How many submissions per teacher Flow 2 checks at once: a whole number,
+  // 1 to 10; blank = 3. Read through 06's turnstileLanes_().
   "FLOW2_PARALLEL_LANES",
-  // The Ledger cycle's settings (64, 2026-11-15): its cadences, checks, quiet
-  // hours and backstop. Read through 64's lcSetting_, a Script Property in
-  // the Central Ledger first; until then only the property was read.
+  // The Ledger cycle's settings (64): its cadences, checks, quiet hours and
+  // backstop. Read through 64's lcSetting_, a Script Property there first.
   "LEDGER_CYCLE_EVERY",
   "LEDGER_CYCLE_GATES",
   "LEDGER_CYCLE_QUIET",
   "LEDGER_CYCLE_BACKSTOP", "HOME_LANGUAGE", "ROSTER_CONFIG_ID", "FLOW_2_PAUSED", "FLOW_3_PAUSED", "FLOW_4_PAUSED", "FLOW_6_PAUSED", "STUDENT_WRITING_CHECK", "STUDENT_WRITING_BACKUP_EMAIL" // 85: home language, per course; 52: the roster import's assignment; 00k: the pause per flow; 96: the check on student writing
 ];
 
-// The system-text screen (SYSTEM_TEXT_PATTERNS, findSystemText_,
-// neutralizeSystemText_) is 00f_SystemTextScreen.js, in each project that
-// screens a student's words.
+// The last line of a message about something that keeps going wrong: who to ask (SUPPORT_CONTACT) and what to
+// give them, or "" when nobody is named, since whoever reads it may be the one who runs this copy of KOS.
+function supportLine_(give) {
+  let who = "";
+  try { who = String(_resolveConfigValues_().values.SUPPORT_CONTACT || "").trim(); } catch (e) { who = ""; }
+  return who ? " If that doesn't fix it, contact " + who + (give ? " and give them " + give : "") + "." : "";
+}
 
 // Whether a research-pivot flag is on for a course. Values: blank or "off"
 // (default), "all", or a course code ("8175" / "8177") to enable one course
@@ -899,8 +901,8 @@ function _resolveConfigValues_() {
   if (!values.CENTRAL_LEDGER_SS_ID) {
     throw new Error(
       "Script Properties not configured. Missing: CENTRAL_LEDGER_SS_ID\n" +
-      "Run the Teacher Manual setup wizard, set CENTRAL_LEDGER_SS_ID in Script Properties, " +
-      "or contact your system administrator."
+      "Run the setup wizard in the Unified Manual, or set CENTRAL_LEDGER_SS_ID in this project's " +
+      "Script Properties (setup guide, step 4)."
     );
   }
   if (!values.ADMIN_SS_ID) {
@@ -908,8 +910,7 @@ function _resolveConfigValues_() {
     sources.ADMIN_SS_ID = "same as CENTRAL_LEDGER_SS_ID";
   }
 
-  // Read whenever a shared key is missing, or always since 2026-11-19: a
-  // part's template (WORK_TEMPLATE_…) may be a row of the tab. Cached.
+  // Always read: a part's template (WORK_TEMPLATE_…) may be a row of the tab. Cached.
   const shared = _readSharedConfig_(values.CENTRAL_LEDGER_SS_ID);
   SHARED_CONFIG_KEYS.concat(Object.keys(shared).filter(function (k) { return WORK_TEMPLATE_KEY_RE.test(k); }))
     .forEach(function (k) {
@@ -969,8 +970,7 @@ function _ledgerIdFromAttachedSheet_() {
 // fully authorized run by the same person, and anyone who uses
 // getConfig_() can already open the Ledger (the Student Dashboard reads it
 // as the student).
-// A part's work template setting (68's workTemplateKey): a Script Property
-// or, since 2026-11-19, a row of the Central Ledger's _CONFIG tab.
+// A part's work template setting (68's workTemplateKey): a Script Property or a row of the _CONFIG tab.
 const WORK_TEMPLATE_KEY_RE = /^WORK_TEMPLATE_[A-Z0-9_]+$/;
 // The last _CONFIG values read, in this project's Script Properties.
 const SHARED_CONFIG_LAST_GOOD_PROP = "SHARED_CONFIG_LAST_GOOD";

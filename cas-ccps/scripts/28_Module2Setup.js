@@ -69,8 +69,7 @@ function runModule2Setup() {
     ui.alert(
       "⚠ Configuration Error",
       "CENTRAL_LEDGER_SS_ID is missing from Script Properties.\n\n" +
-      "This value is set during Module 1 admin setup.\n" +
-      "Contact your system administrator.",
+      "The setup wizard sets it. Run it from ⚙️ Assignment System, then return here.",
       ui.ButtonSet.OK
     );
     return;
@@ -535,7 +534,7 @@ function runModule2WarmUps() {
   let ss;
   try { ss = SpreadsheetApp.openById(ledgerSsId); }
   catch (e) {
-    ui.alert("⚠ Cannot reach Central Ledger. Contact your administrator.", ui.ButtonSet.OK);
+    ui.alert("⚠ This account can't open the Central Ledger. Use the account that ran the setup wizard, then try again." + supportLine_(), ui.ButtonSet.OK);
     return;
   }
 
@@ -1273,7 +1272,7 @@ function openLessonDashboard() {
     .getProperty("TEACHER_DASHBOARD_URL");
   showLink_(
     "Open your Teacher Dashboard to log lessons and view student status:",
-    url || "Dashboard URL not configured — contact your admin."
+    url || "There is no saved address yet. Setup guide, step 5 makes it: add it to this manual as the Script Property TEACHER_DASHBOARD_URL."
   );
 }
 

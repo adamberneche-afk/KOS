@@ -181,10 +181,15 @@ Ledger's `_CONFIG` tab for the keys a row may supply (reference §3.0).
    `SCHOOL_COURSES`, `STUDENT_EMAIL_DOMAIN`, `STUDENT_ID_PATTERN`,
    `STUDENT_MAIL_DOMAIN`, `STAFF_MAIL_DOMAIN`, `EARLY_RELEASE_DAYS`,
    `SCHOOL_YEAR_DAYS` (each new school year), `SCHOOL_DAYS_OFF`, `BELL_SCHEDULE` (their defaults are one school's;
-   reference §3.0 lists them).
+   reference §3.0 lists them). One that can't be read as typed is not used, and
+   is named in the setup checklist, the overnight email, `checkConfigTab()`
+   and a strip at the top of the Teacher Dashboard.
+   Optional: `SUPPORT_CONTACT`, who helps with this copy of KOS (a name or an
+   address). KOS's messages name them; with none, each gives its next step only.
 3. Central Ledger Script Properties `TEACHER_EMAIL` and `TEACHER_NAME`:
    **⚙️ Admin Controls → 🏁 Finish Setup** (step 7) sets them, the address
-   from the account running it and the name asked for once. The overnight
+   from the account running it and the name asked for once, along with
+   `SUPPORT_CONTACT`. The overnight
    email's address, `ADMIN_NOTIFY_EMAIL`, comes from the wizard (step 2);
    Finish Setup sets it on `_CONFIG` to the teacher's address only if it is
    blank. A value already set is kept. `TEACHER_EMAIL` must be exactly the address the

@@ -231,7 +231,7 @@ function onLessonContextSubmit_(payload) {
 function validateLessonPayload_(payload, cfg, ss) {
   // ── Required fields ───────────────────────────────────────────────────────
   if (!payload.teacherEmail || !payload.teacherEmail.trim()) {
-    return { valid: false, error: "Teacher identity could not be determined. Contact your administrator." };
+    return { valid: false, error: "KOS can't tell who the teacher is: TEACHER_EMAIL isn't set in this project's Script Properties (setup guide, step 4)." + supportLine_() };
   }
   if (!payload.lessonDate || !payload.lessonDate.trim()) {
     return { valid: false, error: "Lesson date is required." };

@@ -562,7 +562,9 @@ function runTeacherSetup_() {
       "⚠️ Admin Setup Required First",
       "This manual cannot run teacher setup yet.\n\n" +
       "Missing configuration:\n" + missing.map(k => "  • " + k).join("\n") + "\n\n" +
-      "Contact your system administrator.",
+      "Admin setup lists each ID in this document, on the page headed 🔧 Admin Setup Details, under Technical " +
+      "Reference. Add what's missing in Extensions › Apps Script › Project Settings › Script Properties, " +
+      "then run setup again." + supportLine_(),
       ui.ButtonSet.OK
     );
     return;
@@ -674,15 +676,13 @@ function runTeacherSetup_() {
     // FIXED (finding #3, gate 02 — name the cause, give a path forward):
     // createTeacherAssets_()'s steps are now checkpointed (resumeOrCreate_,
     // 20_SetupCheckpoint.js), so re-running genuinely resumes rather than
-    // duplicating — the error message can say so honestly instead of just
-    // pointing at "contact your administrator."
+    // duplicating, and the error message can say so honestly.
     ui.alert(
       "❌ Teacher Setup Failed",
       "Setup stopped while creating your workspace: " + err.message + "\n\n" +
       "Nothing already created above was lost — those steps are " +
       "checkpointed. Reopen the ⚙️ Assignment System menu and run setup " +
-      "again to resume from here. If it keeps failing at the same step, " +
-      "contact your system administrator.",
+      "again to resume from here." + supportLine_("the message above"),
       ui.ButtonSet.OK
     );
     Logger.log("[TEACHER SETUP] Error: " + err.message + "\n" + err.stack);
@@ -993,7 +993,7 @@ function writeTeacherSummaryPage_(result, teacherName, teacherEmail, subject) {
 
   appendLink_(body, "📊  Teacher Matrix", result.matrixSsUrl,
     "Contains all your assignment configurations. Do not edit directly.");
-  appendLink_(body, "📁  Your Admin Folder", result.teacherFolderUrl,
+  appendLink_(body, "📁  Your Teacher Folder", result.teacherFolderUrl,
     "Your form, its responses, and your Teacher Matrix live here.");
 
   body.appendParagraph("").appendHorizontalRule();
@@ -1024,7 +1024,7 @@ function openRubricForm() {
 function openTeacherDashboard() {
   const url = PropertiesService.getScriptProperties().getProperty("TEACHER_DASHBOARD_URL");
   showLink_("Open your Teacher Dashboard:",
-    url || "Dashboard URL not configured yet — contact your admin after they deploy Script 07.");
+    url || "There is no saved address yet. Setup guide, step 5 makes it: add it to this manual as the Script Property TEACHER_DASHBOARD_URL.");
 }
 
 // The Central Ledger's link. Setup writes it (since 2026-11-01); a manual
@@ -1093,6 +1093,6 @@ function appendLink_(body, label, url, description) {
 
 function showLink_(message, url) {
   DocumentApp.getUi().alert("Open This Link",
-    message + "\n\n" + (url || "Not configured — contact your admin."),
+    message + "\n\n" + (url || "There is no saved link yet. Run setup again from ⚙️ Assignment System: nothing already made is made twice."),
     DocumentApp.getUi().ButtonSet.OK);
 }

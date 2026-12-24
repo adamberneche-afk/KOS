@@ -33,7 +33,7 @@ function _wsLight(label, h) {
   // One answer written into several rows this week: Studio's Update row
   // step needs StagingRowRef (the copies were held back, not sent).
   const dup = h.duplicates ? "; " + h.duplicates + " answer(s) copied into another submission this week, held back. " +
-    "Ask your admin to set Flow 2's Update rows step to match on StagingRowRef" : "";
+    "To stop it, open the feedback flow in Workspace Studio and set its Update rows step to match on StagingRowRef" : "";
   return '<span class="ws-light ws-' + esc(h.duplicates ? "red" : h.state) + '"><span class="ws-dot" aria-hidden="true"></span>' +
     esc(label + ": " + words + dup) + '</span>';
 }

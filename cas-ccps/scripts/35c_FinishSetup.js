@@ -15,7 +15,7 @@
 //
 // DATA BOUNDARY: setup only. The summary names steps and counts; the
 // teacher's address is shown to the teacher in the confirmation, never
-// logged.
+// logged, and neither is who helps them (SUPPORT_CONTACT).
 // =============================================================================
 
 // The steps, in the guide's order. Built when called (each run sees the
@@ -132,6 +132,13 @@ function fsTeacher_(opts) {
     if (!name) return "SKIPPED: no name given; run Finish Setup again to add it";
     props.setProperty("TEACHER_NAME", name);
     set.push("name");
+    // Asked with the name, so once: who a message should send the teacher to.
+    if (!String(_resolveConfigValues_().values.SUPPORT_CONTACT || "").trim()) {
+      const help = ui.prompt("🏁 Finish Setup", "Who helps you with KOS? Type a name or an email address, and KOS's messages will name " +
+        "them. Leave it blank if you run it yourself.", ui.ButtonSet.OK_CANCEL);
+      const who = help.getSelectedButton() === ui.Button.OK ? String(help.getResponseText() || "").trim() : "";
+      if (who) { setSharedConfigValue_("SUPPORT_CONTACT", who); set.push("who helps"); }
+    }
   }
   return set.length ? set.join(" and ") + " set" : "already set";
 }

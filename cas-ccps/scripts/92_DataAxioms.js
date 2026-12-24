@@ -92,9 +92,7 @@ function dataAxiomsReport_(ss, values, today) {
 
   // R3: the called days and the early releases.
   const minutes = profile.bell.classMinutes;
-  String(values.SCHEDULE_DAYS || "").split(",").forEach(function (pair) {
-    const t = pair.trim();
-    if (!t) return;
+  settingParts_(values.SCHEDULE_DAYS).forEach(function (t) {
     const m = /^(\d{4}-\d{2}-\d{2})\s*=\s*([A-Za-z_]+)$/.exec(t);
     const where = "SCHEDULE_DAYS entry " + JSON.stringify(t.slice(0, 40));
     if (!m) { bad("R3", where, "not \"yyyy-MM-dd=SCHEDULE\""); return; }
@@ -178,9 +176,7 @@ function _daConfigDates_(values, key, bad) {
   const out = [];
   const v = values[key];
   const raw = v === undefined || v === null || String(v).trim() === "" ? SCHOOL_DEFAULTS[key] || "" : String(v);
-  raw.split(",").forEach(function (t) {
-    const s = t.trim();
-    if (!s) return;
+  settingParts_(raw).forEach(function (s) {
     const d = _schoolDateCell_(s);
     if (d) out.push(d); else bad(key + " entry " + JSON.stringify(s.slice(0, 20)), "a date that can't be read");
   });

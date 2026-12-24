@@ -4,7 +4,7 @@
 // TRIGGERS: none of its own. Run checkConfigTab() from the editor; 34c's
 //           setup checks (every 6 hours) add one line when a row is ignored.
 //
-// PURPOSE: Names each row of the Ledger's _CONFIG tab that no code reads, so a typo or an unsupported key is said instead of silently doing nothing.
+// PURPOSE: Names each row of the Ledger's _CONFIG tab that no code reads, and each school setting that can't be read as typed (87b), so a typo is said instead of silently doing nothing.
 //
 // WHY: getConfig_() reads only SHARED_CONFIG_KEYS (00) and part templates
 // (WORK_TEMPLATE_…) from the tab, plus the Ledger's own SYSTEM_ROLE and
@@ -13,8 +13,8 @@
 // nothing said so (SPRINTS_2027-01, 5.13; Loud Checks A2). It warns and
 // never fails (the 11-24 plan's default: a stopped run over a typo is worse).
 //
-// DATA: key names and row numbers only; a value is never read into the
-// report or logged.
+// DATA: key names and row numbers. A value isn't logged, except the short
+// entry 87b quotes from a list it can't read.
 // =============================================================================
 
 const CFR_MAX_DISTANCE = 2;
@@ -81,5 +81,8 @@ function checkConfigTabRecorded_() {
     Logger.log("[S87]   row " + x.row + ": " + x.key + " is read by nothing" +
       (x.suggestion ? " (did you mean " + x.suggestion + "?)" : ""));
   });
+  report.unread = settingProblems_();
+  Logger.log("[S87] School settings that can't be read as typed: " + (report.unread.length || "none") + ".");
+  report.unread.forEach(function (p) { Logger.log("[S87]   " + settingProblemLine_(p, "Central Ledger project")); });
   return report;
 }

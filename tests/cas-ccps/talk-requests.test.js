@@ -18,7 +18,7 @@ const FILES = ['00_SharedConfig.js', '00c_CentralLedgerShared.js', '00d_TeacherD
   '00e_StudentDashboardShared.js', '13_StudentDashboard.js', '91_TalkRequests.js', '91b_TalkRequestStudent.js',
   '13g_StudentDashboardCards.js', '94_ResultCorrections.js', '13e_StudentDashboardWarmUpCue.js', '13c_StudentDashboardLessons.js', '71_TurnInCodes.js',
   '71b_TurnInStudent.js', '07_TeacherDashboard.js', '22_LessonContextHandler.js', '80_WarmUpPoints.js', '80b_WarmUpPointsPanel.js',
-  '81_FragileConcepts.js', '82_DoneForYou.js', '36b_LastWeekParentReport.js', '83_FamilyContactLog.js', '85_HomeLanguage.js',
+  '81_FragileConcepts.js', '82_DoneForYou.js', '87b_SettingProblems.js', '36b_LastWeekParentReport.js', '83_FamilyContactLog.js', '85_HomeLanguage.js',
   '90_FeedbackHistory.js', '91d_TalkRequestTeacher.js', '94b_ResultCorrectionTeacher.js', '95_CompetencyRatings.js', '84_ClassMap.js', '56_LessonPacing.js'].map(S);
 const TEACHER = 'teacher@example.com'; // the sandbox's signed-in user
 const AMY = ['1234567', 'example.invalid'].join('@');
