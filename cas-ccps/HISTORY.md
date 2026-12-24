@@ -5475,3 +5475,34 @@ Not run live, in a new install or an old one.
 
 Tests: `setup-wizard.test.js` runs the wizard whole and reads every page, tab
 and message it leaves.
+
+### 2026-12-24 — A mistyped setting says so, and messages stop saying "your admin"
+
+The December audit (finding 36). A school setting that couldn't be read fell
+back to the operator's school, and a bad entry in a list was dropped, with at
+most a log line. And about 30 messages and guide lines sent the teacher to "your
+admin", who in a one-teacher install is the teacher.
+
+- **Each bad setting is named** (`87b`): the courses, the student ID pattern,
+  the three domains, the date lists, called days, marking periods and the bell
+  schedule. It says what KOS does instead, and how to type it. What KOS does is
+  unchanged.
+- **Where it shows:** a strip at the top of the Teacher Dashboard, the setup
+  checklist (so Finish Setup lists it), the overnight email and
+  `checkConfigTab()`. The ID pattern and domains are never quoted back: someone
+  may have typed a real ID or address there.
+- **A pattern that compiles but fits no ID** counts too: `d{7}` with its
+  backslash lost, "7 digits", or one real ID.
+- **One contact, optional.** `SUPPORT_CONTACT` is who helps with this copy of
+  KOS; Finish Setup asks once. Each message gives its own next step first, then
+  names them. With none set it names nobody.
+- **Called days cleared in ⚙ Settings** ("(none)") no longer count as a bad row
+  in the nightly data axioms (92).
+
+Not checked: a setting that reads fine but is wrong for the school, such as
+`\d{6}` where IDs have 7 digits. The rollout's line counts those students as
+skipped. Not run live.
+
+Tests: `setting-problems.test.js` compares each message with what
+`schoolProfile_()` really used; `finish-setup.test.js`; `setup-status.test.js`;
+`dashboard-plain-words.test.js`.

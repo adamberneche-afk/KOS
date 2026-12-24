@@ -78,6 +78,10 @@ LIVE assignment the Canvas roster import enrolls into (script 52).
 - `MASTER_STUDENT_TEMPLATE_ID` — on the Ledger's `_CONFIG` tab, after the
   setup wizard makes it. `run.js --bind` makes the template and prints the ID.
   Unset, no student doc can be made.
+- `SUPPORT_CONTACT` — optional: who helps with this copy of KOS, a name or an
+  address, on the `_CONFIG` tab (🏁 Finish Setup asks once). Messages about
+  something that keeps failing name them (`supportLine_()`, `00`). Unset, a
+  message gives its next step and names nobody.
 - `ADMIN_ROOT_FOLDER_ID`, `ADMIN_NOTIFY_EMAIL` — admin-tier: the setup wizard
   (`16`) writes both, and ⚙️ Admin Controls › 🏁 Finish Setup (`35c`) sets
   `ADMIN_NOTIFY_EMAIL` to the teacher's address if it is still blank. Keep

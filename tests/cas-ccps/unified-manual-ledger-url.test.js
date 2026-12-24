@@ -42,6 +42,6 @@ test('Open Admin Health Check: neither set says so, rather than an empty link', 
   const { exported, sandbox } = load();
   exported.openAdminHealthCheck();
   const calls = sandbox.DocumentApp.getUi()._calls;
-  assert.match(calls[calls.length - 1].message, /Not configured/);
+  assert.match(calls[calls.length - 1].message, /There is no saved link yet\. Run setup again/);
   assert.equal(exported.centralLedgerUrl_('  '), '');
 });

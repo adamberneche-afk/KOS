@@ -1121,6 +1121,7 @@ const SETUP_CHECKLIST_SETTINGS = [
   { step: 4, key: "TEACHER_EMAIL",         fix: "set the Script Property here, exactly the ClassSchedule teacher_email", prop: true },
   { step: 4, key: "TEACHER_NAME",          fix: "set the Script Property here", prop: true },
   { step: 4, key: "MARKING_PERIOD_ENDS",   fix: "set it on the _CONFIG tab (unset, the code's default calendar is used)" },
+  { step: 4, key: "SUPPORT_CONTACT",       fix: "optional: on the _CONFIG tab, who helps with this copy of KOS (a name or an address); leave it out if that's you", optional: true },
   { step: 5, key: "TEACHER_DASHBOARD_URL", fix: "deploy the Teacher Dashboard, then set its /exec URL as a Script Property here", prop: true },
   { step: 5, key: "STUDENT_DASHBOARD_URL", fix: "deploy the Student Dashboard, then set its /exec URL on the _CONFIG tab" },
 ];
@@ -1175,7 +1176,7 @@ function setupChecklist_(all, resolved, handlers, cycleJobs) {
   };
   const settingLine = function (s) {
     const v = String((s.prop ? all[s.key] : values[s.key]) || "").trim();
-    add(s.step, v !== "", s.key + (v ? " set" : ""), s.fix);
+    add(s.step, v !== "", s.key + (v ? " set" : ""), s.fix, s.optional);
   };
   const byStep = function (step) {
     SETUP_CHECKLIST_TABS.filter(function (t) { return t.step === step; }).forEach(tabLine);
@@ -1188,6 +1189,10 @@ function setupChecklist_(all, resolved, handlers, cycleJobs) {
   add(4, !!values.CENTRAL_LEDGER_SS_ID, "CENTRAL_LEDGER_SS_ID resolves" + (values.CENTRAL_LEDGER_SS_ID ? " (" + (resolved.sources.CENTRAL_LEDGER_SS_ID || "?") + ")" : ""),
     "set it as a Script Property here, or check this sheet's _CONFIG tab says SYSTEM_ROLE = CENTRAL_LEDGER");
   byStep(4);
+  // Typed but not readable (87b): the run would go on with the built-in school.
+  const unread = settingProblems_({ values: values, sources: (resolved && resolved.sources) || {} });
+  unread.forEach(function (p) { add(4, false, p.key + " can be read", settingProblemLine_(p, "Central Ledger project")); });
+  if (!unread.length) add(4, true, "The school settings can be read", "");
   byStep(5);
 
   byStep(6);

@@ -556,6 +556,11 @@ function _onSetupChecks_(props, ss, now) {
     if (n) problems.push("_CONFIG: " + n + " row(s) that no code reads (a typo, or a key not supported there). Run checkConfigTab() to name them");
   });
 
+  // A school setting that can't be read as typed (87b): the run uses the built-in one.
+  run("School settings", function () {
+    settingProblems_().forEach(function (p) { problems.push(settingProblemLine_(p, "Central Ledger project")); });
+  });
+
   // Configuration changes (88, sprint 6.4): logged to ConfigChangeLog, one line here.
   run("Configuration changes", function () {
     const line = configChangeLine_(configChangeCheck_(ss, props, now));

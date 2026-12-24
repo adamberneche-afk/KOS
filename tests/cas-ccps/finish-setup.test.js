@@ -32,8 +32,10 @@ function load(opts = {}) {
   return Object.assign(env, { ss, props });
 }
 
+// Answers the name's question; "Who helps you with KOS?" is left blank (setting-problems.test.js has that one).
 const ui = (name) => ({ ButtonSet: { OK_CANCEL: 1 }, Button: { OK: 'OK' },
-  prompt: () => ({ getSelectedButton: () => (name ? 'OK' : 'CANCEL'), getResponseText: () => name || '' }) });
+  prompt: (title, asks) => ({ getSelectedButton: () => (name ? 'OK' : 'CANCEL'),
+    getResponseText: () => (/^Who helps you/.test(asks) ? '' : name || '') }) });
 const handlers = (env) => env.sandbox.ScriptApp.getProjectTriggers().map((t) => t.getHandlerFunction()).sort();
 
 test('it runs only in the Ledger, once the wizard has made _CONFIG', () => {

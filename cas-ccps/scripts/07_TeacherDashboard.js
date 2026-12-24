@@ -2089,8 +2089,7 @@ function resolveDisplay_(ledger, pipeline) {
   }
 }
 
-// Why a row is "Couldn't be checked ⚠", and the next step (2026-10-22, UX
-// audit fix-first 4): the row used to say FLAGGED with no reason.
+// Why a row is "Couldn't be checked ⚠", and the next step.
 function _tdFlagReason_(ledgerStatus) {
   if (ledgerStatus === "ERROR_TIMEOUT") {
     return "The check didn't finish in time. Next: wait; it restarts by itself. If there's no feedback in an hour, ask the student to press Submit for Feedback again.";
@@ -2098,7 +2097,7 @@ function _tdFlagReason_(ledgerStatus) {
   if (ledgerStatus === "ERROR_EVALUATION") {
     return "The check ran, but its result couldn't be used. Next: ask the student to submit again.";
   }
-  return "Something went wrong on the system's side. Next: tell your system admin (code " + ledgerStatus + ").";
+  return "Something went wrong on the system's side. Next: ask the student to submit again." + supportLine_("the code " + ledgerStatus);
 }
 
 // How a denial log names the caller (2026-10-22): a student who opens the
@@ -2149,6 +2148,7 @@ function buildDashboardHtml_(cfg) {
             : '<button id="demo-student-btn" type="button" role="menuitem" tabindex="-1" onclick="alert(\'The Student Dashboard URL is not set. Set STUDENT_DASHBOARD_URL (a _CONFIG row in the Central Ledger), then reload.\')"><span aria-hidden="true">👁</span> View as a student</button>'),
     CLIENT_ESC_JS: CLIENT_ESC_JS,
     CAS_THEME_HTML: CAS_THEME_HTML,
+    settingProblems: settingProblemsHtml_(cfg), // 87b
     dashPackJs: pageScriptJs_("07c_DashboardPackScript") + pageScriptJs_("65d_LessonPasteScript") + pageScriptJs_("51d_CourseStartScript") + pageScriptJs_("55h_LessonMapScript"), // 07c: the packed roster's reader; 65d: the lesson editor's paste; 51d: start a course; 55h: the lesson map
     CLIENT_SAFE_DOC_URL_JS: CLIENT_SAFE_DOC_URL_JS,
     CLIENT_WORDS_JS: CLIENT_WORDS_JS,

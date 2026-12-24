@@ -566,7 +566,10 @@ function notifyTimeoutToTeacher_(cfg, teacherEmail, fileId, configId, ledgerShee
       "the feedback lands and the student's status updates by itself, even late.\n" +
       "If there is still no feedback in an hour, ask the student to press Submit for\n" +
       "Feedback again on the Student Dashboard. That starts the check again.\n\n" +
-      "If this keeps happening, tell your system admin and give them this code: " + configId + "\n\n" +
+      "If this keeps happening, look at the Feedback checker light on your Teacher Dashboard. Red\n" +
+      "means it has stopped: open the feedback flow (Flow 2) in Google Workspace Studio and check\n" +
+      "that it is turned on." +
+      supportLine_("the code " + configId) + "\n\n" +
       "— Classroom Agency System (automated alert)"
     ));
   } catch (e) {
@@ -615,8 +618,8 @@ function notifyFailedCheckToTeacher_(cfg, teacherEmail, fileId, configId, ledger
       (dashboardUrl ? "Teacher Dashboard: " + dashboardUrl + "\n" : "") +
       "\nWhat to do: ask the student to press Submit for Feedback again on the Student " +
       "Dashboard. That starts a fresh check.\n\n" +
-      "If it happens again for the same work, tell your system admin and give them this code: " +
-      configId + "\n\n" +
+      "If it happens again for the same work, read and grade that one yourself." +
+      supportLine_("the code " + configId) + "\n\n" +
       "— Classroom Agency System (automated alert)"
     ));
   } catch (e) {

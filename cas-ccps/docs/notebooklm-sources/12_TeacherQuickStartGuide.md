@@ -10,13 +10,13 @@ Lessons, student documents and enrollment run by themselves each night. This gui
 
 ## Open Your Dashboard
 
-Bookmark the Teacher Dashboard link your admin gave you. You can also open it from your Teacher Manual: `⚙️ Assignment System → 📊 Open My Dashboard`.
+Bookmark your Teacher Dashboard link (setup prints it, and whoever set up your copy of KOS has it). You can also open it from your Teacher Manual: `⚙️ Assignment System → 📊 Open My Dashboard`.
 
 It opens on **📊 Teacher Dashboard**, showing the current lesson for each course. The page doesn't update by itself: press **↻ Refresh** to see the latest.
 
 > ❓ **Not sure what a word means?** Press **More ▾** in the header, then **❓ Terms**. The same list is at the end of this guide.
 
-> 💡 **Setting up a new teacher's workspace is your admin's job.** You don't need to activate anything to use the dashboard.
+> 💡 **Setting up KOS happens once.** If someone set it up for you, you don't need to activate anything to use the dashboard. If you set it up yourself, the setup guide is your list. A strip at the top of the dashboard says so when a school setting needs fixing.
 
 ## Check Your Lesson Dates
 
@@ -26,7 +26,7 @@ Students get a lesson's document only when that lesson has a start date. Set the
 2. **Set or change a start date**: Type or pick a date in the Starts column, then press Enter or leave the box. The row says **Saved ✓**, or why it was not saved. A date in the next 2 days, in the past, or on the current lesson asks you to confirm first. A lesson runs from its start date until the next one starts. **Hold** (under the status) keeps the nightly rollout from making or sharing that lesson's student documents, whatever its date, until you press **Release**. A held lesson also gets no lesson doc and no agenda slide: a day it would be taught is left off the agenda; the row says **Held: no student docs**. Documents students already have stay shared, so holding a lesson that has started asks first.
 3. **Let the nightly rollout do the rest**: Each night, the rollout enrolls students from the Canvas roster, makes each student's document for lessons starting within 2 days, and shares it with the student the night before the lesson. You don't register students one at a time.
 
-> ⚠️ **Read the Last rollout column.** A ⚠ line there means a step failed, for example an old Canvas roster export. Tell your admin. A course marked “rollout a trial run (changes nothing)” is only practising: it makes no documents yet.
+> ⚠️ **Read the Last rollout column.** A ⚠ line there means a step failed, for example an old Canvas roster export: export the gradebook again and put it in your Drive without opening it. A course marked “rollout a trial run (changes nothing)” is only practising: it makes no documents yet.
 
 Need to change what a lesson says, or add one? Use **Edit** or **+ New lesson** in 📅 Lessons. That makes a draft, which is reviewed before students see it. See the Teacher Reference Guide.
 
@@ -96,7 +96,7 @@ The same list as **❓ Terms** on your dashboard.
 - **Couldn’t be checked**: The check failed or timed out, not the student’s work. The timeout email says what to do.
 - **Waiting strip**: The line under the header: your students who have waited more than 10 minutes for a check or a turn-in answer, longest first, each with Give a code, and a light for each checker. It checks every minute by itself while the page is open.
 - **Feedback held for you**: The feedback checker is grading the same work differently on re-checks, so new feedback waits for you instead of reaching the student. Read and release → shows it as it came back; Release to the student posts it within a few minutes. Nothing is released without you.
-- **Paused on purpose**: An AI checker your admin has switched off for now. Nothing new goes to it and nothing waiting fails or times out; the work goes once it is switched back on. Students see a line that says it is paused and what happens instead.
+- **Paused on purpose**: An AI checker that was switched off for now, in the Central Ledger’s settings. Nothing new goes to it and nothing waiting fails or times out; the work goes once it is switched back on. Students see a line that says it is paused and what happens instead.
 - **Talk to**: Students who asked to talk with you about their feedback after it said Revise twice on the same work: a sign-up for a conversation in class, not a message, one at a time and 3 per marking period. Open document ↗ opens their work; after you talk, mark it Talked with how it came out.
 - **AI’s suggested rating**: On a passing check, the AI rates the work on the SCR scale, where 1 is the highest: 2 (Without supervision), 3 (Limited supervision) or 4 (With supervision). It never suggests 1 or 5.
 - **Competency rating (SCR)**: The Virginia CTE Student Competency Record, 1 to 5, where 1 is the highest: 1 Can teach others, 2 Without supervision, 3 Limited supervision, 4 With supervision, 5 Cannot perform. The AI suggests 2 to 4 once there are 3 pieces of evidence; 1 and 5 are yours alone.

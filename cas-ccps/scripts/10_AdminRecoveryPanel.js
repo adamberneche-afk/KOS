@@ -971,8 +971,7 @@ function archiveCompletedTerm() {
 // The genuinely missing half of archiveCompletedTerm() above: until this,
 // nothing in cas-ccps had a way back from ARCHIVED at all —
 // archiveCompletedTerm()'s own confirm dialog says so explicitly ("This
-// cannot be undone automatically — contact your admin to restore"). This
-// IS that restore path.
+// cannot be undone automatically"). This is that restore path.
 //
 // Sets a school year's ARCHIVED rows back to ACTIVE — a deliberate
 // simplification, not a bug: archiveCompletedTerm() overwrites whichever

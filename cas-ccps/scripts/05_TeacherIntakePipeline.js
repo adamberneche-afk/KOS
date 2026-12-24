@@ -93,8 +93,8 @@ function onTeacherRubricSubmit(e) {
       "To fix this:\n" +
       "  1. Open your prompt template Google Doc\n" +
       "  2. Click Share (top right)\n" +
-      "  3. Add the admin account as a viewer: " +
-             (cfg.adminNotifyEmail || "[contact your admin for their email]") + "\n" +
+      "  3. Add the account that set up KOS as a viewer" +
+             (cfg.adminNotifyEmail ? ": " + cfg.adminNotifyEmail : "") + "\n" +
       "  4. Resubmit your rubric upload form"
     );
     return;
@@ -104,8 +104,8 @@ function onTeacherRubricSubmit(e) {
   if (!cfg.adminSsId) {
     throw new Error(
       "_CONFIG tab on this sheet is missing ADMIN_SS_ID. " +
-      "The setup wizard may not have completed successfully. " +
-      "Contact your system administrator."
+      "The setup wizard may not have finished: open the Unified Manual and run it again " +
+      "(⚙️ Assignment System)." + supportLine_()
     );
   }
 
