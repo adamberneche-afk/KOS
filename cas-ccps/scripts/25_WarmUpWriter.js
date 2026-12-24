@@ -90,6 +90,8 @@ const RR25_REPORT_TYPE   = 6;
 const RESPONSE_ZONE_MARKER  = "── YOUR RESPONSE ──";
 const FEEDBACK_START_MARKER = "── FEEDBACK ──";
 const FEEDBACK_END_MARKER   = "── END FEEDBACK ──";
+// What the feedback opens with: 37's words for an assignment's, pinned equal by a test.
+const WARMUP_FEEDBACK_LABEL = "CAS feedback (AI)";
 
 // ── Scoring constants ─────────────────────────────────────────────────────────
 const WORD_COUNT_THRESHOLDS = [
@@ -987,9 +989,8 @@ function writeRegistryScores_(wrSheet, wrRowNum, total, extraCredit) {
 //
 // Structure written:
 //   ── FEEDBACK ──
+//   CAS feedback (AI)
 //   [feedback text]
-//
-//   Word count: N words
 //   ── END FEEDBACK ──
 //
 // The score breakdown is intentionally omitted from the doc — students see
@@ -1002,7 +1003,7 @@ function writeFeedbackToDoc_(fileId, feedbackText, wordCountScore,
     const body = doc.getBody();
 
     const feedbackBlock =
-      "\n" + FEEDBACK_START_MARKER + "\n" +
+      "\n" + FEEDBACK_START_MARKER + "\n" + WARMUP_FEEDBACK_LABEL + "\n" +
       (feedbackText || "Your response has been reviewed.") + "\n" +
       "\n" + FEEDBACK_END_MARKER + "\n";
 

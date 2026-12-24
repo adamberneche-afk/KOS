@@ -31,7 +31,7 @@ const PATHS = [
   path.join(SCRIPTS, '25_WarmUpWriter.js'),
 ];
 const EXPORTS = [
-  'runWarmUpEvaluation',
+  'runWarmUpEvaluation', 'writeFeedbackToDoc_', 'evaluateWarmUpDoc_',
   'WQ', 'WQ', 'WQ', 'WQ', 'WQ_BASE_WIDTH',
   'WR_WARMUP_ID', 'WR_QUEUE_ID', 'WR_LESSON_ID', 'WR_LESSON_DATE', 'WR_STUDENT_EMAIL',
   'WR_STUDENT_NAME', 'WR_TEACHER_EMAIL', 'WR_DOC_ID', 'WR_DOC_URL', 'WR_GENERATED_AT',
@@ -268,4 +268,19 @@ test('the warm-up doc stays editable while the extra-credit window is open', () 
   exported.runWarmUpEvaluation();
 
   assert.equal(file._access('1234567@ccpsnet.net'), 'editor', 'the student may still reply for extra credit');
+});
+
+test('feedback in a warm-up doc opens with the AI label, and the answer and an extra-credit reply still read right', () => {
+  const { exported, sandbox } = load();
+  const label = require('../../cas-ccps/data/Vocabulary.json').labels.find((l) => /^Feedback on a Doc/.test(l.surface)).wording;
+  const doc = sandbox.DocumentApp.create('Warm-Up Doc');
+  const answer = 'A real warm-up response with enough words.';
+  doc.getBody().appendParagraph('── WARM-UP PROMPT ──\nprompt text\n── END PROMPT ──\n\n── YOUR RESPONSE ──\n' + answer);
+  exported.writeFeedbackToDoc_(doc.getId(), 'Name a price next time.', 1, 1, 2, 4);
+  assert.ok(doc.getBody().getText().includes('── FEEDBACK ──\n' + label + '\nName a price next time.\n\n── END FEEDBACK ──'));
+  let r = exported.evaluateWarmUpDoc_(doc.getId());
+  assert.deepEqual([r.error, r.responseText, r.wordCount, r.extraCredit], [null, answer, 7, 0], 'the label is no part of the answer or a reply');
+  doc.getBody().appendParagraph('I would charge five dollars because water is scarce at the park.');
+  r = exported.evaluateWarmUpDoc_(doc.getId());
+  assert.deepEqual([r.responseText, r.extraCredit], [answer, 1]);
 });

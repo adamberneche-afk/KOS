@@ -576,4 +576,9 @@ test('Show me around: the steps, in plain words, skip a part that isn\'t on the 
   assert.match(steps.find((s) => s.title === 'Inside your document').text, /outline on the left/);
   assert.match(steps.find((s) => s.title === 'Inside your document').art, /<svg[^>]*role="img"[^>]*aria-label="A Google Doc: Comments at the top right, the outline on the left"/);
   steps.forEach((s) => assert.ok(s.text.split(/\s+/).length <= 45, 'short: ' + s.title));
+  // The AI is named on the first step, which every page shows, and where it reads their words.
+  assert.match(steps[0].text, /An AI reads your work and writes the feedback\. Your teacher can change any result it gives\./);
+  assert.ok(!steps[0].when && !steps[0].el, 'never skipped');
+  assert.match(steps.find((s) => s.title === 'Send it for feedback').text, /The AI reads your work/);
+  assert.match(steps.find((s) => s.title === 'Earn your turn-in code').text, /The AI checks your answer/);
 });
