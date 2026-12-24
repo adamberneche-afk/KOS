@@ -21,7 +21,7 @@ CAS gives students feedback and gives the teacher information. **No summative gr
 
 ## What keeps the human in the loop
 
-- Flow 2 feedback posted as a comment (this deployment's setting, `FEEDBACK_AS_COMMENT` on `_CONFIG`) is labeled "CAS feedback (AI)", and its result line says the teacher can review it. Feedback written into the Doc instead, warm-up feedback and a turn-in "Not yet" carry no AI label (`37_FlowInputBuilder.js`, `25_WarmUpWriter.js`, `71b_TurnInStudent.js`).
+- Flow 2 feedback posted as a comment (this deployment's setting, `FEEDBACK_AS_COMMENT` on `_CONFIG`) is labeled "CAS feedback (AI)", and its result line says the teacher can review it. The Student Dashboard labels a Passed or Revise and a warm-up's score and feedback as the AI's, and says the teacher can change them (`13_StudentDashboardPage.html`). Feedback written into a Doc instead, a warm-up's included, and a turn-in "Not yet" carry no AI label (`37_FlowInputBuilder.js`, `25_WarmUpWriter.js`, `71b_TurnInStudent.js`).
 - When the consistency test shows the AI's results agreeing with themselves less than the threshold, new feedback is held for the teacher (`39g_HeldFeedback.js`). The hold fails open: if the test can't be read, nothing is held, and the overnight check reports the unreadable test.
 - The teacher reads the feedback and the work in the student's own Doc and can change anything.
 - The teacher can change an AI result from the dashboard: Passed or Revise, and what the work shows for each goal. The change replaces the AI's outcome in the evidence behind suggested ratings, is logged with the AI's own result and a reason, and the student's card says the teacher changed it (`94b_ResultCorrectionTeacher.js`).

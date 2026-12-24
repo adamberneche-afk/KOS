@@ -223,6 +223,8 @@ function _dashCardFromRow_(ctx, row, rowTerm, inTerm, part) {
   // An open queue row: Submit would be refused, held feedback included.
   const inLine = pipeline === "IN_PROCESS" || !!ctx.queuedFiles[fileId];
   const displayStatus = resolveStudentStatus_(status, pipeline, feedbackInComments, lastResult);
+  // The result shown is one the teacher changed (94), not the AI's.
+  const corrected   = isCorrectedRow_(ctx.corrections, row) && !dashWaiting_(status, pipeline);
 
   return {
     configId:      configId,
@@ -244,7 +246,8 @@ function _dashCardFromRow_(ctx, row, rowTerm, inTerm, part) {
     // The card's short pill and the line under the title (UX audit,
     // "Status pills: short pills"): displayStatus split in two.
     statusPill:    resolveStudentPill_(status, pipeline, lastResult),
-    statusNote:    (isCorrectedRow_(ctx.corrections, row) && !dashWaiting_(status, pipeline) ? DASH_CORRECTED_NOTE + " " : "") + studentStatusNote_(displayStatus),
+    statusNote:    (corrected ? DASH_CORRECTED_NOTE + " " : "") + studentStatusNote_(displayStatus),
+    corrected:     corrected,
     // "Not yet: <what the last check didn't find>", filled below for a
     // card that needs revising (_dashNotYet_).
     notYet:        "",

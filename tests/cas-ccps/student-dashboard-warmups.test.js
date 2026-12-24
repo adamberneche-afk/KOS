@@ -359,6 +359,29 @@ test('Last warm-up: the score shows each part out of its maximum; the question a
   assert.ok(!h.includes('<details open'), 'collapsed by default');
 });
 
+test('the card labels the AI\'s part: its question, its two scores and its feedback', () => {
+  const { ctx } = page();
+  const QUESTION = 'AI helps write these questions.';
+  const SCORE = 'AI scored Grammar and Engagement. Your teacher can change your score.';
+  const one = (html, text, n, why) => assert.equal(html.split(text).length - 1, n, why);
+  const w = { queueId: 'Q1', textBox: true, isToday: true, dateLabel: 'Wed, Oct 21', warmup: 'Why pay $5 for water?', canAnswer: true };
+  one(ctx._wuCurrent(w), QUESTION, 1, 'today\'s question');
+  one(ctx._wuPrevious(w), QUESTION, 1, 'a missed one, still open');
+  one(ctx._wuCurrent(Object.assign({}, w, { textBox: false, docUrl: 'https://docs.google.com/document/d/x/edit' })), QUESTION, 0, 'a link shows no question');
+  const score = { points: 6, max: 10, length: 3, lengthMax: 6, grammar: 1, grammarMax: 1, engagement: 2, engagementMax: 3 };
+  const done = { queueId: 'Q2', textBox: true, dateLabel: 'Tue, Oct 20', score, feedback: 'Name a <price>.' };
+  const h = ctx._wuPrevious(done);
+  one(h, SCORE, 1);
+  one(h, '<div class="wu-feedback"><b>AI feedback</b><br>Name a &lt;price&gt;.</div>', 1);
+  const changed = ctx._wuPrevious(Object.assign({}, done, { score: Object.assign({}, score, { byTeacher: true }) }));
+  one(changed, 'Your teacher set this score.', 1);
+  one(changed, SCORE, 0, 'a score the teacher set is not called the AI\'s');
+  one(changed, 'AI feedback', 1, 'the feedback still is');
+  const late = ctx._wuPrevious(Object.assign({}, done, { feedback: '', late: true, answer: 'x' }));
+  assert.deepEqual([late.includes(SCORE), late.includes('AI feedback')], [true, false], 'a late answer: scored, no feedback to label');
+  assert.doesNotMatch(ctx._wuPrevious(Object.assign({}, done, { score: null, feedback: '' })), /\bAI\b/, 'nothing from the AI, no label');
+});
+
 test('My Info: one card per class, period and teacher, not one per assignment', () => {
   const { ctx, els } = page();
   const a = { studentName: 'Sam', className: 'Sports Marketing', period: '3-Odd', teacherName: 'Ms. Teacher' };

@@ -499,7 +499,7 @@ body{font-family:var(--sans);background:var(--bg);color:var(--ink);font-size:15p
            adoption, then CORRECTED after the first real deployment, then
            UPDATED once Flows 2-5 were actually built and verified): the
            paragraph below describes the full pipeline in the present
-           tense, and as of this update all five flows are live and
+           tense, and as of that update all five flows were live and
            verified end to end in Studio — but "verified" here means a
            real Studio run against seeded fixture data (installFlowFixtures()/
            installWarmUpFlowFixtures()), not a real student submission.
@@ -507,7 +507,8 @@ body{font-family:var(--sans);background:var(--bg);color:var(--ink);font-size:15p
            2026-10-15 and the warm-up flows since 2026-10-19
            (cas-ccps/HISTORY.md). The metrics above still read 0 because
            no outcomes have been entered here, and they stay
-           "not independently verified".
+           "not independently verified". Flow 5 was merged into Flow 3 on
+           2026-11-01, so it has no badge.
 
            The badges used to say "Built, Not Deployed" for Flows 2-5,
            which was read as "someone just needs to push it." That was
@@ -532,11 +533,10 @@ body{font-family:var(--sans);background:var(--bg);color:var(--ink);font-size:15p
         <span class="deploy-status status-active">Flow 2 ✅ Live</span>
         <span class="deploy-status status-active">Flow 3 ✅ Live</span>
         <span class="deploy-status status-active">Flow 4 ✅ Live</span>
-        <span class="deploy-status status-active">Flow 5 ✅ Live</span>
         <span class="deploy-status status-pending">Custom Studio steps ⛔ Blocked (no Cloud project on this account)</span>
       </div>
       <div style="font-size:14px;color:var(--mid);line-height:1.75">
-        <p style="margin-bottom:10px">Students receive AI-powered feedback on written work within a few minutes — as many times as they need, any time of day. Each lesson&rsquo;s criteria are defined once, and the same criteria are applied to every student and every draft. The teacher decides every score.</p>
+        <p style="margin-bottom:10px">Students receive feedback from an AI on written work within a few minutes — as many times as they need, any time of day. Each lesson&rsquo;s criteria are defined once, and the same criteria are applied to every student and every draft. The AI marks each draft Passed or Revise and scores the daily warm-ups; the teacher can change any of those results, and decides every competency rating and every summative grade.</p>
         <p style="margin-bottom:10px">The system runs inside the district&rsquo;s Google Workspace: student work is processed only by Google services (Apps Script and Gemini) under the district&rsquo;s agreement, and the few alerts sent elsewhere carry counts only (the FERPA data map lists each). No additional licensing fees beyond our existing Workspace agreement.</p>
         <p>Students turn in on Canvas, where teachers grade. The Teacher Dashboard shows each student&rsquo;s checks and latest result, so the teacher knows where each student&rsquo;s draft stands before opening the final work.</p>
       </div>
@@ -553,7 +553,7 @@ body{font-family:var(--sans);background:var(--bg);color:var(--ink);font-size:15p
              render()), and says plainly that it's self-reported, not
              independently verified — no dashboard visitor could previously
              tell this number apart from a real measured result. -->
-        <p style="margin-bottom:10px"><strong style="color:var(--ink)">For teachers:</strong> Feedback on drafts is drafted by the AI before the teacher opens the work; the teacher reviews it and decides the score. <span id="why-hours-note">No teacher-reported hours data yet — this will show the self-reported average once outcomes are logged.</span></p>
+        <p style="margin-bottom:10px"><strong style="color:var(--ink)">For teachers:</strong> The AI gives feedback on drafts, usually before the teacher opens the work; the teacher can review it and change the result, and decides every competency rating and every summative grade. <span id="why-hours-note">No teacher-reported hours data yet — this will show the self-reported average once outcomes are logged.</span></p>
         <p><strong style="color:var(--ink)">For the district:</strong> No new vendor holds student work: it stays in the district&rsquo;s Google Workspace. Whether a privacy review or other approval applies is the district&rsquo;s decision.</p>
       </div>
     </div>

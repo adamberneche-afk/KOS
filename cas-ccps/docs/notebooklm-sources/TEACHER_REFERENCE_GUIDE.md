@@ -4,7 +4,7 @@
 
 Notebook source: TEACHER_REFERENCE_GUIDE.
 
-CAS, the Classroom Agency System, is an AI system built to protect student and teacher agency: it drafts feedback, finds evidence for competencies and suggests scores and ratings, and you review and decide. Look things up here when you have a question. Each section starts with what to do. The words match the Teacher Dashboard and its ❓ Terms panel.
+CAS, the Classroom Agency System, is an AI system built to protect student and teacher agency. It gives students feedback, scores their warm-ups, finds evidence for competencies and suggests ratings. You decide every rating and every summative grade, and can change any result it gives. Look things up here when you have a question. Each section starts with what to do. The words match the Teacher Dashboard and its ❓ Terms panel.
 
 ⚙️
 
@@ -319,7 +319,7 @@ Use the year menu in the header. It starts on **Whole school year**. Pick a mark
 
 The same list as **❓ Terms** on your dashboard.
 
-- **CAS**: The Classroom Agency System: an AI system built to protect student and teacher agency. It drafts feedback, finds evidence and suggests scores and ratings; you review and decide.
+- **CAS**: The Classroom Agency System: an AI system built to protect student and teacher agency. It gives students feedback, scores their warm-ups, finds evidence for competencies and suggests ratings. You decide every rating and every summative grade, and can change any result it gives.
 - **Competencies done**: For each course, the competencies you have rated 1 to 3 (limited supervision or better) in Competency ratings, out of every competency in the course (the CompetencyRegistry tab). Only your own confirmed ratings count.
 - **Check**: One AI evaluation of a submission against the assignment’s criteria (Flow 2). A student can be checked many times.
 - **Feedback checker**: The AI step that checks a submission and writes its feedback (Flow 2 in Studio). Its light on the waiting strip turns red when it has work and hasn’t answered for a while.
