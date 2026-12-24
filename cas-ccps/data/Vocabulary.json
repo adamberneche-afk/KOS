@@ -1,6 +1,6 @@
 {
- "version": "0.1",
- "updated": "2026-12-01",
+ "version": "0.2",
+ "updated": "2026-12-24",
  "note": "Source of truth for what CAS calls things and what it may claim. Edit this file, then run node tools/cas-ccps/build-vocabulary.js. docs/compliance/VOCABULARY.md is generated.",
  "product": {
   "id": "cas",
@@ -15,10 +15,10 @@
   "gemini": "The Google model CAS uses for one step. Named in documentation, not on student screens."
  },
  "definitions": {
-  "student": "CAS is the AI feedback helper in this class. It reads your work and leaves feedback on your Doc. Your teacher decides your scores and ratings.",
-  "family": "CAS, the Classroom Agency System, is an AI system built to protect student and teacher agency. It uses AI, inside the school's Google accounts, to give students feedback and to suggest scores to the teacher. Teachers make every grade and rating decision.",
-  "teacher": "CAS, the Classroom Agency System, is an AI system built to protect student and teacher agency. It drafts feedback, finds evidence for competencies, and suggests scores and ratings. You review and decide.",
-  "district": "CAS, the Classroom Agency System, is an AI system built to protect student and teacher agency, built on Google Workspace and Workspace Studio. It gives formative feedback and suggests competency ratings; every score and rating is decided by a teacher. Google's services process student work inside the district's accounts."
+  "student": "CAS is the AI feedback helper in this class. It reads your work, leaves feedback on your Doc and scores your warm-ups. Your teacher decides your ratings and summative grades, and can change any result the helper gives.",
+  "family": "CAS, the Classroom Agency System, is an AI system built to protect student and teacher agency. It uses AI, inside the school's Google accounts, to give students feedback, to score practice work (warm-ups and turn-in checks) and to suggest competency ratings to the teacher. The teacher decides every rating and every summative grade, and can change any result the AI gives.",
+  "teacher": "CAS, the Classroom Agency System, is an AI system built to protect student and teacher agency. It gives students feedback, scores their warm-ups, finds evidence for competencies and suggests ratings. You decide every rating and every summative grade, and can change any result it gives.",
+  "district": "CAS, the Classroom Agency System, is an AI system built to protect student and teacher agency, built on Google Workspace and Workspace Studio. It gives formative feedback, scores warm-up practice, checks turn-in answers and suggests competency ratings. A teacher decides every rating and every summative grade, and can change any result the AI gives. Google's services process student work inside the district's accounts."
  },
  "terms": [
   {
@@ -47,21 +47,21 @@
   },
   {
    "term": "Suggestion",
-   "means": "A score or rating CAS proposes to the teacher",
-   "say": "suggested score, suggested rating",
+   "means": "A competency rating CAS proposes to the teacher",
+   "say": "suggested rating",
    "avoid": "Recommended grade"
   },
   {
    "term": "Result",
-   "means": "The Passed or Revise line a student sees with feedback; formative, the student can revise and submit again",
+   "means": "The Passed or Revise line a student sees with feedback, from the AI's check; formative: the student can revise and submit again, and the teacher can change it",
    "say": "Passed or Revise",
    "avoid": "Pass/fail, approved, rejected"
   },
   {
    "term": "Score",
-   "means": "A number the teacher decides in the score review",
-   "say": "Your teacher's score",
-   "avoid": "Any score that implies CAS set it"
+   "means": "A warm-up's points. The AI gives them, and the teacher can change any of them",
+   "say": "Warm-up score; \"set by your teacher\" only when the teacher changed it",
+   "avoid": "Saying the teacher decided a score the AI gave"
   },
   {
    "term": "Rating",
@@ -116,6 +116,7 @@
   "Say it once: define CAS at first use on each surface, then use CAS. For families, teachers and the district the definition names the Classroom Agency System and says what it is for (\"an AI system built to protect student and teacher agency\"), since Agency can read as AI agent (decided 2026-12-07). Students are told about the AI feedback helper, not the name.",
   "The tagline (decided 2026-12-07): Automate the machine. Protect the human moments.",
   "Name the actor: CAS suggests, your teacher decides. Never a sentence where CAS grades, passes, approves or verifies a score or rating.",
+  "Where the AI's result stands until someone changes it (Passed or Revise, a warm-up's score, the turn-in check), say it is the AI's and that the teacher can overrule it. Never say the teacher decided it.",
   "Label AI output where it is read (see labels).",
   "Do not personify: CAS has no chat, no name beyond CAS, and no I.",
   "Keep student words and governance words apart: students see submit for feedback, revise, your teacher decides; district and records documents use override, decision log, confirmation.",
@@ -173,7 +174,7 @@
     ]
    },
    {
-    "claim": "No other AI vendor processes student work and there is no API key; the one link to another AI service is a counts-only attention summary that the teacher's own Claude Project reads",
+    "claim": "No other AI vendor processes student work and there is no API key; the teacher's own AI tools outside Google (a Claude Project and Claude Code) read only CAS documents made to hold no student names, by instruction rather than by permission",
     "files": [
      "meta/FLOW_DOCTRINE.md",
      "cas-ccps/docs/FERPA_DATA_MAP.md"
@@ -186,14 +187,21 @@
      {
       "file": "cas-ccps/docs/FERPA_DATA_MAP.md",
       "pattern": "Claude Project"
+     },
+     {
+      "file": "cas-ccps/docs/FERPA_DATA_MAP.md",
+      "pattern": "Claude Code through its Google Drive connector"
      }
     ]
    },
    {
-    "claim": "Scores are decided by the teacher; ratings are confirmed or overridden by the teacher",
+    "claim": "Every competency rating and every summative grade is decided by the teacher; the AI's own results (Passed or Revise, a warm-up's score, the turn-in check) are formative, and the teacher can overrule them",
     "files": [
      "cas-ccps/docs/STUDENT_DATA_ACCESS_POLICY.md",
-     "cas-ccps/scripts/30_SCRSuggestionEngine.js"
+     "cas-ccps/scripts/30_SCRSuggestionEngine.js",
+     "cas-ccps/scripts/94b_ResultCorrectionTeacher.js",
+     "cas-ccps/scripts/80d_WarmUpScores.js",
+     "cas-ccps/scripts/73_TurnInTeacherPanel.js"
     ],
     "proof": [
      {
@@ -203,6 +211,18 @@
      {
       "file": "cas-ccps/docs/STUDENT_DATA_ACCESS_POLICY.md",
       "pattern": "decided by"
+     },
+     {
+      "file": "cas-ccps/scripts/94b_ResultCorrectionTeacher.js",
+      "pattern": "The teacher changes an AI result"
+     },
+     {
+      "file": "cas-ccps/scripts/80d_WarmUpScores.js",
+      "pattern": "WARMUP_SCORE_CHANGES_HEADERS"
+     },
+     {
+      "file": "cas-ccps/scripts/73_TurnInTeacherPanel.js",
+      "pattern": "function turnInPanelGrant\\("
      }
     ]
    },
@@ -220,14 +240,30 @@
     ]
    },
    {
-    "claim": "Weekly parent reports are built from teacher-confirmed decisions only and sent by the teacher",
+    "claim": "The teacher sends each weekly parent report. Its scores and ratings are the teacher's; where each piece of work stands comes from the AI's check, which the teacher can change",
     "files": [
      "cas-ccps/scripts/36_WeeklyParentReport.js"
     ],
     "proof": [
      {
       "file": "cas-ccps/scripts/36_WeeklyParentReport.js",
-      "pattern": "TURN_IN_SUGGESTED_SCORE"
+      "pattern": "score: hasConfirmedScore \\? a\\.finalScore : null"
+     },
+     {
+      "file": "cas-ccps/scripts/36_WeeklyParentReport.js",
+      "pattern": "a\\.lastResult === \"PASSED\"\\) return \\{ key: \"PASSED\""
+     }
+    ]
+   },
+   {
+    "claim": "A student whose work came back Revise at least twice can sign up to talk with the teacher about the feedback",
+    "files": [
+     "cas-ccps/scripts/91_TalkRequests.js"
+    ],
+    "proof": [
+     {
+      "file": "cas-ccps/scripts/91_TalkRequests.js",
+      "pattern": "TALK_MIN_REVISES = 2;"
      }
     ]
    },
@@ -254,8 +290,8 @@
     "needs": "The AI-use notice is published"
    },
    {
-    "claim": "A student can ask for a human review",
-    "needs": "The ask-my-teacher-to-review feature is built"
+    "claim": "A student can ask for a human review of any AI result",
+    "needs": "A decision, by the operator and the division, on whether the sign-up to talk with the teacher (built 2026-12-12, for work that came back Revise at least twice) is the review the statute means"
    },
    {
     "claim": "CAS is division-managed",
@@ -334,7 +370,7 @@
    "pattern": "90-second (desk )?check|Request Teacher Check",
    "severity": "fail",
    "why": "Not built.",
-   "say_instead": "A waiting queue and a score review."
+   "say_instead": "A waiting list, and a sign-up to talk with the teacher."
   },
   {
    "id": "five-node",
@@ -381,7 +417,7 @@
    "phrase": "grading burden eliminated",
    "pattern": "burden eliminated",
    "severity": "fail",
-   "why": "The teacher still reviews AI feedback and decides every score (5.6).",
+   "why": "The teacher still reviews AI feedback and decides every rating and summative grade (5.6).",
    "say_instead": "Feedback from an AI, decided by the teacher."
   }
  ],
