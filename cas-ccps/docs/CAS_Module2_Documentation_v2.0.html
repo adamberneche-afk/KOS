@@ -368,7 +368,7 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:40px
     </li>
     <li class="decision-item">
       <span class="decision-key">MULTI-TEACHER</span>
-      <span class="decision-val"><strong>Each colleague gets their own Central Ledger installation.</strong> Script 28 (setup wizard extension) handles cloning. <code>M2_ENABLED</code> defaults to <code>false</code> — explicit opt-in required per installation.</span>
+      <span class="decision-val"><strong>Each colleague gets their own Central Ledger installation.</strong> The setup guide (<code>SETUP_GUIDE.md</code>) sets each one up. <code>M2_ENABLED</code> defaults to <code>false</code> — explicit opt-in required per installation.</span>
     </li>
   </ul>
 </div>
@@ -497,11 +497,11 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:40px
     Module 3/4 build: Script 29 = StudentContextAggregator · Script 30 = SCRSuggestionEngine.
     Resolution: renumber Module 3/4 scripts to 32 and 33 (with 33b for SCRRetryRemediation).
     No function name conflicts exist — the collision is file-number only. Update all cross-references in the Module 3/4 addendum files before pasting into the same project.
-    Master script number map: S07 Dashboard · S16 UnifiedSetup · S19 ClonedSheetConfig · S22 LessonContextHandler · S22b CompetencyRegistryImporter · S23 StudentProfileManager · S24 WarmUpBridge · S25 WarmUpWriter · S26 CompetencyAlignmentLog · S28 Module2Setup · S29 PacingGuideManager · S30 CompetencyRubricImporter · S31 ArtifactCompetencyBridge · S32 StudentContextAggregator · S33 SCRSuggestionEngine · S33b SCRRetryRemediation · S08 TeacherConfirmationStep.</div>
+    Master script number map: S07 Dashboard · S16 UnifiedSetup · S19 ClonedSheetConfig · S22 LessonContextHandler · S22b CompetencyRegistryImporter · S23 StudentProfileManager · S24 WarmUpBridge · S25 WarmUpWriter · S26 CompetencyAlignmentLog · S29 PacingGuideManager · S30 CompetencyRubricImporter · S31 ArtifactCompetencyBridge · S32 StudentContextAggregator · S33 SCRSuggestionEngine · S33b SCRRetryRemediation · S08 TeacherConfirmationStep.</div>
   </div>
 
   <h3 style="font-family:var(--display);font-size:18px;font-weight:700;color:var(--text-bright);margin:36px 0 12px">Setup wizard — contextual gates</h3>
-  <p style="font-size:14px;color:var(--text-dim);line-height:1.8;margin-bottom:16px">Script 28 implements the <strong>Contextual Gates</strong> design philosophy throughout. Every setup step verifies its own output before declaring success. Every failure surfaces at the point of action with an exact path forward. No instruction is deferred to a document the teacher won't read. The teacher never types something the system already knows. A "complete" state means verified complete — not "the script ran without errors." This philosophy is documented in full in <code>CAS_ContextualGates_DesignPrinciples.html</code> and applies to every deployment-adjacent flow in the system.</p>
+  <p style="font-size:14px;color:var(--text-dim);line-height:1.8;margin-bottom:16px">Setup (🏁 Finish Setup in the Ledger, Script 35c, and the dashboard’s Class schedule panel, Script 97) follows the <strong>Contextual Gates</strong> design philosophy. Every setup step verifies its own output before declaring success. Every failure surfaces at the point of action with an exact path forward. No instruction is deferred to a document the teacher won't read. The teacher never types something the system already knows. A "complete" state means verified complete — not "the script ran without errors." This philosophy is documented in full in <code>CAS_ContextualGates_DesignPrinciples.html</code> and applies to every deployment-adjacent flow in the system.</p>
 
   <h3 style="font-family:var(--display);font-size:18px;font-weight:700;color:var(--text-bright);margin:36px 0 12px">Cron health monitoring — weak point 3 resolved</h3>
   <p style="font-size:14px;color:var(--text-dim);line-height:1.8;margin-bottom:16px">Each cron stage writes a health stamp to Script Properties on completion. The subsequent stage reads that stamp at startup and checks whether it's within the expected window. If a stage ran more than 45 minutes ago, Script 25's <code>_checkCronHealth_()</code> sends one email alert to the teacher (or admin) and sets a flag to prevent repeat alerts for the same stale event.</p>
@@ -706,7 +706,7 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:40px
       <tr><td class="tn">StudentProfiles</td><td class="tm">Full</td><td class="tw">S23</td><td class="ta no">No (upsert)</td><td class="tm">12</td></tr>
       <tr><td class="tn">WarmUpQueue</td><td class="tm">Full</td><td class="tw">S24, Flow 3, S25, Flow 4</td><td class="ta no">No (status + score updates)</td><td class="tm">21 + 3</td></tr>
       <tr><td class="tn">WarmUpRegistry</td><td class="tm">Full</td><td class="tw">S25</td><td class="ta no">Mostly (scores updated post-eval)</td><td class="tm">13</td></tr>
-      <tr><td class="tn">ClassSchedule</td><td class="tm">Full</td><td class="tw">Manual / S28</td><td class="ta no">No</td><td class="tm">5</td></tr>
+      <tr><td class="tn">ClassSchedule</td><td class="tm">Full</td><td class="tw">Dashboard / S97</td><td class="ta no">No</td><td class="tm">5</td></tr>
       <tr><td class="tn">PacingGuide</td><td class="tm">Full</td><td class="tw">S29 (import)</td><td class="ta no">No (read-only)</td><td class="tm">16</td></tr>
       <tr><td class="tn">CompetencyRubrics</td><td class="tm">Full</td><td class="tw">S30 (import)</td><td class="ta no">No (read-only)</td><td class="tm">8</td></tr>
     </tbody>
@@ -809,7 +809,7 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:40px
       </div></div>
       <div class="step"><div class="step-n">6</div><div class="step-body">
         <h4>Install lightweight trigger — run <code>installAlignmentBackfillTrigger()</code> from Script 64 (Central Ledger)</h4>
-        <p>Puts <code>runAlignmentLogBackfill_</code> (every 5 minutes) in the Ledger cycle, or gives it its own trigger when the cycle isn't installed. Safe to re-run. The Module 2 wizard (Script 28) checks the required tabs. (Script 22's old <code>installModule2Triggers_()</code> was removed 2026-11-07.)</p>
+        <p>Puts <code>runAlignmentLogBackfill_</code> (every 5 minutes) in the Ledger cycle, or gives it its own trigger when the cycle isn't installed. Safe to re-run; 🏁 Finish Setup runs it. (Script 22's old <code>installModule2Triggers_()</code> was removed 2026-11-07.)</p>
       </div></div>
       <div class="step"><div class="step-n">7</div><div class="step-body">
         <h4>Update and redeploy Script 07</h4>
@@ -843,7 +843,7 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:40px
       </div></div>
       <div class="step"><div class="step-n">11</div><div class="step-body">
         <h4>Extend LessonContext tab — nothing to run</h4>
-        <p><code>warm_up_generated</code> (column 15) is written by <code>createModule2Tabs_()</code> (Script 22) on a fresh install and added by the Module 2 wizard (Script 28) when missing. (Script 24's old <code>createLessonContextWarmUpColumn_()</code> was removed 2026-11-07.)</p>
+        <p><code>warm_up_generated</code> (column 15) is written by <code>createModule2Tabs_()</code> (Script 22) when it makes the tab. (Script 24's old <code>createLessonContextWarmUpColumn_()</code> was removed 2026-11-07.)</p>
       </div></div>
       <div class="step"><div class="step-n">12</div><div class="step-body">
         <h4>Create warm-up tabs — run <code>createWarmUpTabs_()</code> from Script 23</h4>
@@ -851,7 +851,7 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:40px
         <div class="step-tags">
           <span class="badge badge-orange">StudentProfiles — 14 cols</span>
           <span class="badge badge-orange">WarmUpQueue — 21 cols (+ archive_status, delivered_at, answered_at)</span>
-          <span class="badge badge-orange">WarmUpRegistry — 13 cols</span>
+          <span class="badge badge-orange">WarmUpRegistry — 14 cols</span>
           <span class="badge badge-orange">ClassSchedule — 5 cols</span>
         </div>
       </div></div>
@@ -864,8 +864,8 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:40px
         <p>Upload <code>CompetencyRubrics.json</code> to your teacher Drive folder. Run <code>importCompetencyRubrics()</code> — creates CompetencyRubrics tab with 220 rubrics. Run <code>validateRubricImport()</code> — expect 113 for 8175, 107 for 8177. Enables skill question enrichment in all warm-up snapshots.</p>
       </div></div>
       <div class="step"><div class="step-n">13</div><div class="step-body">
-        <h4>Populate ClassSchedule tab</h4>
-        <p>Manually enter one row per period. Columns: <code>teacher_email</code> · <code>period</code> · <code>day_type</code> · <code>course_name</code> · <code>active</code>. Day type values: <code>DAILY</code> (Period 1) · <code>ODD</code> · <code>EVEN</code>. Course name must match exactly the <code>subject</code> column in CompetencyRegistry.</p>
+        <h4>Add your classes — Teacher Dashboard, More ▾ → 🕘 Class schedule</h4>
+        <p>Pick each class’s period, the days it meets and its course; Save writes the ClassSchedule tab (Script 97). Columns: <code>teacher_email</code> · <code>period</code> · <code>day_type</code> · <code>course_name</code> · <code>active</code>. Day type values: <code>DAILY</code> · <code>DAILY_HALF</code> · <code>ODD</code> · <code>EVEN</code>.</p>
       </div></div>
       <div class="step"><div class="step-n">12d</div><div class="step-body">
         <h4>Add Script 31 — artifact competency bridge</h4>

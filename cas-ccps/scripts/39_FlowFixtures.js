@@ -559,10 +559,9 @@ function checkFlow2ReflectionFixtureRecorded_() {
 //     --25_WarmUpWriter.js runWarmUpEvaluation()--> PENDING_EVAL
 //     --Flow 4--> SCORED
 //
-// Note Flow 4's trigger is PENDING_EVAL, not DELIVERED — 28_Module2Setup.js's
-// own Phase B dialog says PENDING_EVAL (line ~871) and
-// 34_QueueWatchdog.js watches that status; the DELIVERED -> PENDING_EVAL hop
-// belongs to Script 25, not to any flow.
+// Note Flow 4's trigger is PENDING_EVAL, not DELIVERED: 34_QueueWatchdog.js
+// watches that status; the DELIVERED -> PENDING_EVAL hop belongs to Script 25,
+// not to any flow.
 // ---------------------------------------------------------------------------
 /**
  * Builds a scratch warm-up document for the Flow 4 fixture, with the same
@@ -620,9 +619,8 @@ function installWarmUpFixtures() {
   const ss = SpreadsheetApp.openById(cfg.ledgerSsId);
   const sheet = ss.getSheetByName(TABS.warmUpQueue);
   if (!sheet) {
-    Logger.log("[Fixtures] Flows 3/4/5: WarmUpQueue tab not found. That tab is " +
-               "created by 28_Module2Setup.js's Module 2 Full setup — if you " +
-               "haven't run that, these three flows aren't deployable yet anyway.");
+    Logger.log("[Fixtures] Flows 3/4/5: WarmUpQueue tab not found. 🏁 Finish Setup " +
+               "(⚙️ Admin Controls) makes it; run that first.");
     return { flow: "3/4/5", seeded: 0, skipped: 0, error: "WarmUpQueue tab missing" };
   }
 

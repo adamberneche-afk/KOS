@@ -19,7 +19,7 @@ const { idsInManual, WIZARD_FILES } = require('../../tools/clasp-sync/install-fi
 
 // A new account: no Script Properties. Prompts answer in the wizard's order.
 function world(answers) {
-  const env = loadGasFiles(FILES, ['runSetupWizard', 'onOpen', 'openRubricForm', 'openTeacherDashboard', 'openLessonDashboard']);
+  const env = loadGasFiles(FILES, ['runSetupWizard', 'onOpen', 'openRubricForm', 'openTeacherDashboard']);
   const { sandbox } = env, { SpreadsheetApp, DriveApp, DocumentApp } = sandbox;
   const doc = DocumentApp.create('CAS - Unified Manual'), ui = SpreadsheetApp.getUi(), menus = [];
   const asked = answers || ['admin@example.invalid', 'Example High', 'Pat Example', 'pat@example.invalid', 'Marketing'];
@@ -121,16 +121,16 @@ test('run.js --bind finds the wizard\'s files in what the wizard wrote, the last
   assert.deepEqual(waits.sort(), Object.keys(WIZARD_FILES).sort());
 });
 
-test('its dashboard links: the address the push built in, a Script Property first, else how to get one', () => {
+test('its dashboard link: the address the push built in, a Script Property first, else how to get one', () => {
   const w = world();
   w.exported.runSetupWizard();
   const said = (fn) => { w.exported[fn](); return w.ui._calls[w.ui._calls.length - 1].message; };
-  const fns = ['openTeacherDashboard', 'openLessonDashboard'];
-  fns.forEach((fn) => assert.match(said(fn), /There is no saved address yet\. The setup guide's step 3 makes it: run kos push/));
+  const fn = 'openTeacherDashboard';
+  assert.match(said(fn), /There is no saved address yet\. The setup guide's step 3 makes it: run kos push/);
   w.sandbox.INSTALL_VALUES = { TEACHER_DASHBOARD_URL: 'https://built.example/exec' };
-  fns.forEach((fn) => assert.match(said(fn), /https:\/\/built\.example\/exec/));
+  assert.match(said(fn), /https:\/\/built\.example\/exec/);
   w.props.setProperty('TEACHER_DASHBOARD_URL', 'https://typed.example/exec');
-  fns.forEach((fn) => assert.match(said(fn), /https:\/\/typed\.example\/exec/));
+  assert.match(said(fn), /https:\/\/typed\.example\/exec/);
 });
 
 test('run again: it finds what it made, and the page says a working install needs nothing more', () => {

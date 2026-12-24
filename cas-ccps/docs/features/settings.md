@@ -58,9 +58,8 @@ when a value is unset:
 A value that doesn't parse falls back to its default and logs `[SCHOOL]`.
 Some things stay course-specific on purpose:
 - the lesson and unit data (53b, 55b);
-- the pacing guide's `objective_8175` / `_8177` columns (31, 23, 28);
+- the pacing guide's `objective_8175` / `_8177` columns (31, 23);
 - 51's expected registry counts.
 
-The Unified Manual's library ID is in the manifests and comes with the
-install registry (step 3). `tests/cas-ccps/school-profile.test.js` pins the
-defaults and checks each override.
+`tests/cas-ccps/school-profile.test.js` pins the defaults and checks each
+override.

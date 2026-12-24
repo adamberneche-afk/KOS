@@ -28,9 +28,8 @@
 // its cadence (rounded to a cadence Apps Script accepts), the cycle removed.
 // previewLedgerCycle() changes nothing. Logs function names and counts only.
 //
-// registerDeliveredWarmUps is always one of the cycle's jobs (LC_ALWAYS): the
-// setup wizard (28) put its trigger in the Unified Manual project, so the
-// Ledger never had one and 117 warm-ups were registered by hand on 10-19.
+// registerDeliveredWarmUps is always one of the cycle's jobs (LC_ALWAYS):
+// without it no delivered warm-up is ever scored.
 // So is runWritingAlerts (96c), so no installer has to be remembered for it.
 // installRegistrationTrigger() and installAlignmentBackfillTrigger() are the
 // Run-menu entry points for those two jobs (2026-10-20): each adds its job to

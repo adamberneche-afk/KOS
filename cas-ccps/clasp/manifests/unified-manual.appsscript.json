@@ -1,15 +1,5 @@
 {
   "timeZone": "America/New_York",
-  "dependencies": {
-    "libraries": [
-      {
-        "userSymbol": "CentralLedger",
-        "libraryId": "1I1tkeOoalfDVo88yRgn6UwIzWQhzRqKapn-OpfZTV1UJILyMga2CbUXi",
-        "version": "3",
-        "developmentMode": false
-      }
-    ]
-  },
   "exceptionLogging": "STACKDRIVER",
   "runtimeVersion": "V8",
   "oauthScopes": [

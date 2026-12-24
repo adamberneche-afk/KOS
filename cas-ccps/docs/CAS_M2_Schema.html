@@ -184,7 +184,7 @@ body{font-family:var(--body);background:var(--void);color:var(--text);font-size:
       <p>One row per competency from the district framework. Set up once. Never written by any script after initial load — only read. Powers the form dropdown and the alignment log.</p>
       <div class="ic-meta">
         <span class="badge badge-amber">7 columns</span>
-        <span class="badge badge-ghost">Written by: Manual / S28</span>
+        <span class="badge badge-ghost">Written by: S22b</span>
         <span class="badge badge-ghost">Read by: S22, S26</span>
       </div>
     </div>
@@ -377,37 +377,37 @@ body{font-family:var(--body);background:var(--void);color:var(--text);font-size:
       <div class="schema-row cols-4">
         <span class="col-field">competency_id</span>
         <span class="col-type">String</span>
-        <span class="col-writer">Manual / S28</span>
+        <span class="col-writer">S22b</span>
         <span class="col-desc">Primary key. Short human-readable code. E.g. <code style="font-family:var(--mono);font-size:11px;color:var(--teal)">ELA-W-1</code>, <code style="font-family:var(--mono);font-size:11px;color:var(--teal)">SCI-INQ-3</code>. No spaces. Validated against this registry when LessonContext form is submitted. Must be unique within the sheet.</span>
       </div>
       <div class="schema-row cols-4">
         <span class="col-field">competency_text</span>
         <span class="col-type">Text</span>
-        <span class="col-writer">Manual / S28</span>
+        <span class="col-writer">S22b</span>
         <span class="col-desc">Full competency statement as written in the district framework. Pasted verbatim. This is the text that appears in the Alignment Log and any documentation exports.</span>
       </div>
       <div class="schema-row cols-4">
         <span class="col-field">subject</span>
         <span class="col-type">String</span>
-        <span class="col-writer">Manual / S28</span>
+        <span class="col-writer">S22b</span>
         <span class="col-desc">Subject area. E.g. <code style="font-family:var(--mono);font-size:11px;color:var(--teal)">ELA</code>, <code style="font-family:var(--mono);font-size:11px;color:var(--teal)">Science</code>, <code style="font-family:var(--mono);font-size:11px;color:var(--teal)">History</code>. Used to filter the Lesson Context Form dropdown to show only relevant competencies to each teacher.</span>
       </div>
       <div class="schema-row cols-4">
         <span class="col-field">grade_band</span>
         <span class="col-type">String</span>
-        <span class="col-writer">Manual / S28</span>
+        <span class="col-writer">S22b</span>
         <span class="col-desc">Grade range. E.g. <code style="font-family:var(--mono);font-size:11px;color:var(--teal)">9-10</code>, <code style="font-family:var(--mono);font-size:11px;color:var(--teal)">11-12</code>. Nullable for frameworks that span all grades. Secondary filter for form dropdown.</span>
       </div>
       <div class="schema-row cols-4">
         <span class="col-field">strand</span>
         <span class="col-type">String</span>
-        <span class="col-writer">Manual / S28</span>
+        <span class="col-writer">S22b</span>
         <span class="col-desc">Competency category within subject. E.g. <code style="font-family:var(--mono);font-size:11px;color:var(--teal)">Writing</code>, <code style="font-family:var(--mono);font-size:11px;color:var(--teal)">Reading</code>, <code style="font-family:var(--mono);font-size:11px;color:var(--teal)">Speaking &amp; Listening</code>. Used in AlignmentLog coverage report to group competencies by domain.</span>
       </div>
       <div class="schema-row cols-4">
         <span class="col-field">teacher_email</span>
         <span class="col-type">String</span>
-        <span class="col-writer">Manual / S28</span>
+        <span class="col-writer">S22b</span>
         <span class="col-desc">Optional. If populated, this competency is only surfaced to this teacher's Lesson Context Form dropdown. Null = available to all teachers with matching subject. Enables subject-specific frameworks per teacher without separate sheets.</span>
       </div>
       <div class="schema-row cols-4">
@@ -521,7 +521,7 @@ body{font-family:var(--body);background:var(--void);color:var(--text);font-size:
 
     <div style="background:var(--ink);padding:24px 28px;display:grid;grid-template-columns:140px 1fr;gap:24px;align-items:start;font-size:13.5px">
       <span style="font-family:var(--mono);font-size:11px;color:var(--amber);padding-top:2px">TAB CREATION</span>
-      <span style="color:var(--text-dim);line-height:1.7">Script 28 (setup wizard extension) should be the one that creates all three tabs with the correct headers. Scripts 22 and 26 should detect missing tabs and throw a clear error rather than attempting to create them — keeps setup concerns separated from operational concerns. For the lightweight build before S28 exists, a manual setup function in S22 is acceptable.</span>
+      <span style="color:var(--text-dim);line-height:1.7">🏁 Finish Setup (Script 35c) creates all three tabs with the correct headers, through <code>createModule2Tabs_()</code> (Script 22). Scripts 22 and 26 detect a missing tab and say so rather than attempting to create it — keeps setup concerns separated from operational concerns.</span>
     </div>
 
     <div style="background:var(--ink);padding:24px 28px;display:grid;grid-template-columns:140px 1fr;gap:24px;align-items:start;font-size:13.5px;border-top:1px solid var(--border)">

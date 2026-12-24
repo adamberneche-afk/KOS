@@ -421,21 +421,21 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:36px
 <div class="section" id="schema">
   <div class="sec-eyebrow">Data model</div>
   <h2>Four new tabs</h2>
-  <p class="section-intro">All four tabs live on the Central Ledger spreadsheet. ClassSchedule is set once during setup. The other three are operational — written continuously by the pipeline.</p>
+  <p class="section-intro">All four tabs live on the Central Ledger spreadsheet. ClassSchedule is set by the teacher on the dashboard. The other three are operational — written continuously by the pipeline.</p>
 
   <!-- ClassSchedule -->
   <div class="tab-block">
     <div class="tab-header">
       <h3>ClassSchedule</h3>
-      <div class="tab-meta">Set once during Module 2 setup · Never written by operational scripts · Read by Script 24</div>
+      <div class="tab-meta">Written by the Teacher Dashboard’s Class schedule panel (Script 97) · Read by Script 24</div>
     </div>
     <div class="schema">
       <div class="schema-head"><h4>5 columns</h4><span>One row per class period per teacher</span></div>
       <div class="sr hdr"><span>Column</span><span>Type</span><span>Writer</span><span>Description</span></div>
-      <div class="sr"><span class="cf">teacher_email</span><span class="ct">String</span><span class="cw">Manual / S28</span><span class="cd">Teacher this schedule row applies to. Matches <code>TEACHER_EMAIL</code> Script Property.</span></div>
-      <div class="sr"><span class="cf">period</span><span class="ct">String</span><span class="cw">Manual / S28</span><span class="cd">Period identifier. e.g. <code>1</code>, <code>2</code>, <code>3</code>, <code>4</code>. Must match <code>period_or_class</code> values in LessonContext.</span></div>
-      <div class="sr"><span class="cf">day_type</span><span class="ct">Enum</span><span class="cw">Manual / S28</span><span class="cd">When this period meets. <code>ODD</code> = odd calendar days, <code>EVEN</code> = even calendar days, <code>DAILY</code> = every school day (first period).</span></div>
-      <div class="sr"><span class="cf">course_name</span><span class="ct">String</span><span class="cw">Manual / S28</span><span class="cd">Full course name. Must match <code>subject</code> in CompetencyRegistry for correct competency filtering.</span></div>
+      <div class="sr"><span class="cf">teacher_email</span><span class="ct">String</span><span class="cw">Dashboard / S97</span><span class="cd">Teacher this schedule row applies to. Matches <code>TEACHER_EMAIL</code> Script Property.</span></div>
+      <div class="sr"><span class="cf">period</span><span class="ct">String</span><span class="cw">Dashboard / S97</span><span class="cd">Period identifier. e.g. <code>1</code>, <code>2</code>, <code>3</code>, <code>4</code>. Must match <code>period_or_class</code> values in LessonContext.</span></div>
+      <div class="sr"><span class="cf">day_type</span><span class="ct">Enum</span><span class="cw">Dashboard / S97</span><span class="cd">When this period meets. <code>ODD</code> = odd calendar days, <code>EVEN</code> = even calendar days, <code>DAILY</code> = every school day, <code>DAILY_HALF</code> = every school day for half the time.</span></div>
+      <div class="sr"><span class="cf">course_name</span><span class="ct">String</span><span class="cw">Dashboard / S97</span><span class="cd">The course’s title, as the teacher picked it; its code is read from the name (<code>schoolCourseOf_</code>, 00).</span></div>
       <div class="sr"><span class="cf">active</span><span class="ct">Boolean</span><span class="cw">Manual</span><span class="cd">TRUE = active this term. FALSE = retired. Allows carrying forward prior-term rows without deleting them.</span></div>
     </div>
 

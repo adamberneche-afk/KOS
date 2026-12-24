@@ -1771,7 +1771,7 @@ function _getCompetenciesForEmail_(cfg, email) {
 
   if (!sheet) {
     Logger.log("[M2] CompetencyRegistry tab not found.");
-    return { error: "CompetencyRegistry tab not found. Run Module 2 setup." };
+    return { error: "CompetencyRegistry tab not found. Run 🏁 Finish Setup in the Central Ledger." };
   }
 
   const data    = sheet.getDataRange().getValues();
@@ -2143,7 +2143,7 @@ function buildDashboardHtml_(cfg) {
   let demoUrl = "";
   try { demoUrl = studentDemoUrl_(cfg || getConfig_()); } catch (e) { demoUrl = ""; }
   return renderPageTemplate_("07_TeacherDashboardPage", {
-    demoMenuItem: writingTestMenuItemHtml_() + (demoUrl
+    demoMenuItem: classScheduleMenuItemHtml_() + writingTestMenuItemHtml_() + (demoUrl
             ? '<a id="demo-student-btn" role="menuitem" tabindex="-1" href="' + demoUrl + '" target="_blank" rel="noopener" title="The Student Dashboard with a made-up student, on your lessons. Nothing is saved."><span aria-hidden="true">👁</span> View as a student</a>'
             : '<button id="demo-student-btn" type="button" role="menuitem" tabindex="-1" onclick="alert(\'The Student Dashboard has no saved address yet. Run kos push again, which adds it, then reload. Not using the installer? Add a STUDENT_DASHBOARD_URL row to the _CONFIG tab.\')"><span aria-hidden="true">👁</span> View as a student</button>'),
     CLIENT_ESC_JS: CLIENT_ESC_JS,
@@ -2157,7 +2157,7 @@ function buildDashboardHtml_(cfg) {
     doneForYouLine: writingAlertPanelHtml_(cfg) + doneForYouLineHtml_() + talkListPanelHtml_() + heldFeedbackPanelHtml_() + resultCorrectionPanelHtml_() + competencyRatingsPanelHtml_() + renderPageTemplate_("07b_WaitStripPanel", {}) + canvasCheckPanelHtml_(), // 96e, 82, 91e, 39j, 94c, 95b, 07b, 74b
     lastWeekReportCard: lastWeekReportCardHtml_(),
     familyContactPanel: feedbackHistoryPanelHtml_() + familyContactPanelHtml_() + homeLanguagePanelHtml_(), // 90b, 83b, 85b
-    classMapPanel: classMapPanelHtml_(),
+    classMapPanel: classMapPanelHtml_() + classSchedulePanelHtml_(), // 84b, 97b
     lessonPacingPanel: lessonPacingPanelHtml_(),
     termsPanel: casTermsPanelHtml_("Terms used on this dashboard", "What each word and number means. The sheets and Studio flows use the system's own names (Flow 2, SCRSuggestions, LessonSchedule).", CAS_TEACHER_TERMS),
   });

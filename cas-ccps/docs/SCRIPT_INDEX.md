@@ -27,7 +27,7 @@ shares each project's global scope.
 | `00i_CasTheme.js` | teacher-dashboard, student-dashboard |  | The CAS brand (approved 2026-12-05: the logo, the fonts and the colors), layered over both dashboards. |
 | `00j_CasEmblemData.js` | central-ledger, teacher-dashboard | `build-emblem-png.js` | The CAS emblem as a PNG, for the agenda deck (Slides takes no SVG). |
 | `00k_FlowPause.js` | central-ledger, teacher-dashboard, student-dashboard |  | The pause switch per flow: whether a flow is paused, the paused flows in words, and the line a student sees while feedback is paused. |
-| `00r_RunRecord.js` | central-ledger, unified-manual, teacher-dashboard |  | Keeps what each check, report and preview logged in the month's "KOS run results" Google Doc, so a run's numbers are kept without being copied out of the editor's log. |
+| `00r_RunRecord.js` | central-ledger, teacher-dashboard |  | Keeps what each check, report and preview logged in the month's "KOS run results" Google Doc, so a run's numbers are kept without being copied out of the editor's log. |
 | `00s_SafetyWords.js` | central-ledger, student-dashboard, family-sentinel |  | The words that may mean a student is in danger, in English and Spanish, and the matching that finds them. |
 | `01_StudentDoc_ContainerScript.js` | master-student-template |  | The student doc's own menu, kept for the teacher; students submit from the Student Dashboard (13). |
 | `02_Form1_IntakeAndWorkspaceGenerator.js` | central-ledger |  | Intake: makes each student's work file from the master template, stamps its IDs, shares it and adds its Ledger row. |
@@ -56,7 +56,6 @@ shares each project's global scope.
 | `25_WarmUpWriter.js` | central-ledger |  | Registers each warm-up doc Flow 3 delivered, and scores the day's warm-up responses each night. |
 | `26_CompetencyAlignmentLog.js` | central-ledger, teacher-dashboard |  | Reads LessonContext rows with status=RECEIVED and writes one AlignmentLog row per competency. |
 | `27_LessonFrameGenerator.js` | central-ledger, teacher-dashboard |  | Compiles a formatted "Lesson Frame" Google Doc from a LessonContext row — the objective, activity, prior-lesson connection, and competency alignment a teacher already entered — for the teacher to … |
-| `28_Module2Setup.js` | unified-manual |  | Module 2 setup wizard — two phases, contextual gates throughout. |
 | `29_StudentContextAggregator.js` | central-ledger, teacher-dashboard |  | Weekly aggregation of each student's completed assignments, warm-up responses and process reflections (ReflectionLog, from Submit on the Student Dashboard) into a single living Google Doc, owned by … |
 | `30_SCRSuggestionEngine.js` | central-ledger |  | Suggests an SCR rating per student and competency from CompetencyEvidence, for the teacher to confirm or override. |
 | `30b_SCRRetryRemediation.js` | central-ledger |  | The SCR retry from the central-ledger side: the bulk scan the CAS attention signal counts (34b). |
@@ -69,7 +68,7 @@ shares each project's global scope.
 | `34c_OvernightHealth.js` | central-ledger |  | The morning check on the night's runs (2026-10-18). |
 | `35_FlowPreflightAndCanary.js` | central-ledger |  | Two flow diagnostics: a structural preflight check, and canaries that seed, verify and clean up a test row. |
 | `35b_AfterPush.js` | central-ledger |  | One verdict after a push, PASS or ATTENTION, from the read-only checks that follow a push. |
-| `35c_FinishSetup.js` | central-ledger |  | The setup guide's Ledger steps in one run from the menu, with no script editor: the teacher's address and name, the overnight email's address, the course data, warm-ups and turn-in codes (step 6) … |
+| `35c_FinishSetup.js` | central-ledger |  | The setup guide's Ledger steps in one run from the menu, with no script editor: the teacher's address and name, the overnight email's address, the lesson and warm-up tabs, the course data, warm-ups … |
 | `36_WeeklyParentReport.js` | central-ledger, teacher-dashboard |  | Assembles a weekly, per-student progress report the teacher copies and emails to a family from their own account, and records when each was copied. |
 | `36b_LastWeekParentReport.js` | teacher-dashboard |  | Last week's parent report on a student's page, for a week whose report wasn't copied in time. |
 | `37_FlowInputBuilder.js` | central-ledger |  | Flow 2's Apps Script half: builds each flat input row for Studio and harvests the result. |
@@ -187,3 +186,4 @@ shares each project's global scope.
 | `96b_WritingCheck.js` | central-ledger, student-dashboard |  | The check itself: whether a piece of student writing holds the words in 00s, and the WritingAlerts row when it does. |
 | `96c_WritingAlertSender.js` | central-ledger |  | The student-writing alert's two emails, the second pass over what students saved, and the morning email's lines about both. |
 | `96d_WritingAlertTeacher.js` | teacher-dashboard |  | The teacher's list of student writing that may mean someone is in danger (96): how many are waiting, the writing itself once opened, closing one, and sending a test alert. |
+| `97_ClassSchedule.js` | teacher-dashboard |  | More ▾ › Class schedule: the teacher picks which periods they teach, the days each meets and its course, and Save writes the Ledger's ClassSchedule tab. |

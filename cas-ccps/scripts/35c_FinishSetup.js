@@ -5,13 +5,15 @@
 //
 // PURPOSE: The setup guide's Ledger steps in one run from the menu, with no
 // script editor: the teacher's address and name, the overnight email's
-// address, the course data, warm-ups and turn-in codes (step 6), every
-// trigger (step 7),
+// address, the lesson and warm-up tabs, the course data, warm-ups and turn-in
+// codes (step 6), every trigger (step 7),
 // and the flow prompts, build spec, fixtures and preflight (steps 7 and 8).
 // Each step reports OK, SKIPPED or FAILED and the run goes on; every step is
 // safe to repeat, so a run that stops or fails is run again. It ends with
-// showSetupStatus()'s checklist lines that are still MISSING, and what is
-// left by hand: the Studio flows (step 8) and the test student (step 10).
+// showSetupStatus()'s checklist lines that are still MISSING (the class
+// schedule among them until the teacher adds it on the Teacher Dashboard, 97),
+// and what is left by hand: the Studio flows (step 8) and the test student
+// (step 10).
 //
 // DATA BOUNDARY: setup only. The summary names steps and counts; the
 // teacher's address is shown to the teacher in the confirmation, never
@@ -26,12 +28,14 @@ function finishSetupSteps_() {
   return [
     { step: 4, what: "The teacher's address and name", run: fsTeacher_ },
     { step: 4, what: "The overnight email goes to the teacher", run: fsNotifyEmail_ },
+    { step: 6, what: "The lesson and warm-up tabs", run: function () { createModule2Tabs_(); createWarmUpTabs_(); return ""; } },
     { step: 6, what: "Course data (competencies, rubrics, pacing guide)", run: fsCourseData_ },
     { step: 6, what: "Warm-ups on (M2_ENABLED)", run: function () { PropertiesService.getScriptProperties().setProperty("M2_ENABLED", "true"); return ""; } },
     { step: 6, what: "Turn-in codes for every course (TURN_IN_CODE_COURSES)", run: fsTurnInCodes_ },
     { step: 7, what: "Intake jobs", run: function () { installIntakeTriggers(); return ""; } },
     { step: 7, what: "Feedback and warm-up jobs", run: function () {
-      installFlowInputTriggers(); installWarmUpFlowTriggers(); installQueueWatchdogTrigger(); installRegistrationTrigger(); return ""; } },
+      installFlowInputTriggers(); installWarmUpFlowTriggers(); installQueueWatchdogTrigger(); installRegistrationTrigger();
+      installAlignmentBackfillTrigger(); return ""; } },
     { step: 7, what: "The Ledger cycle (one trigger runs the jobs above)", run: function () { installLedgerCycle(); return ""; } },
     { step: 7, what: "Nightly and weekly jobs", run: function () {
       // The guard-free halves of setupStudentContextDocs() and installDeployVersionReportTrigger(): a menu item

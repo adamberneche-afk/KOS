@@ -692,7 +692,6 @@ function buildReference(opts) {
   L.push('From `cas-ccps/clasp/manifests/<project>.appsscript.json`, which `sync.js` copies into each');
   L.push('push folder. A new scope means every user of that project approves again after the push.');
   L.push('');
-  const manifestNotes = [];
   names.forEach((k) => {
     const p = projects[k];
     const rel = p.def.manifest || ('cas-ccps/clasp/manifests/' + p.short + '.appsscript.json');
@@ -714,9 +713,7 @@ function buildReference(opts) {
     if (libs.length) {
       libs.forEach((l) => {
         L.push('- Library: `' + l.userSymbol + '`, version ' + l.version + ', development mode ' + (l.developmentMode ? 'on' : 'off') +
-          '. Its library ID is pinned in the manifest to one install\'s project (not printed here).');
-        manifestNotes.push('`' + p.short + '` depends on the library `' + l.userSymbol + '` pinned to one install\'s project: a new install' +
-          ' publishes its own library version and puts that ID and version in its local copy of the manifest before pushing.');
+          '. Its ID is in the manifest (not printed here).');
       });
     } else {
       L.push('- Libraries: none');
@@ -729,12 +726,6 @@ function buildReference(opts) {
     }
     L.push('');
   });
-  if (manifestNotes.length) {
-    L.push('**Per-install values in the manifests:**');
-    L.push('');
-    manifestNotes.forEach((n) => L.push('- ' + n));
-    L.push('');
-  }
 
   // 3. Script Properties
   L.push('## 3. Script Properties');

@@ -72,13 +72,6 @@ It ends with what to do next.
   another's projects.
 - **The projects.** A run without `--only` runs the install's projects
   only; `--only` naming another one is refused.
-- **The library.** `unified-manual` depends on the Central Ledger as a
-  library. Its build gets this install's `central-ledger` script ID and the
-  version in `cas-ccps\unified-manual\library-version.txt` (the version
-  number alone; `#` comments allowed), written after setup guide step 3
-  publishes the library. Until both exist the library is left out of the
-  build, which is what the setup wizard's first push (step 2) needs. No
-  install edits the tracked manifest.
 - **The settings it already knows.** Four projects' builds get
   `zz_InstallValues.js` (`INSTALL_VALUES_FOR` in `run.js`), so nobody types
   them. The Ledger's ID and the student template's come from what `--bind`
@@ -88,7 +81,7 @@ It ends with what to do next.
   | Build | Gets |
   |---|---|
   | `teacher-dashboard`, `student-dashboard` | `CENTRAL_LEDGER_SS_ID`, `ADMIN_SS_ID`, `TEACHER_EMAIL`, `STUDENT_DASHBOARD_URL`, `TEACHER_DASHBOARD_URL` |
-  | `central-ledger` | `CENTRAL_LEDGER_SS_ID` (for the Manual's calls to it as a library), `MASTER_STUDENT_TEMPLATE_ID`, `STUDENT_DASHBOARD_URL`, `TEACHER_DASHBOARD_URL` |
+  | `central-ledger` | `MASTER_STUDENT_TEMPLATE_ID`, `STUDENT_DASHBOARD_URL`, `TEACHER_DASHBOARD_URL` |
   | `unified-manual` | `TEACHER_DASHBOARD_URL` |
 
   A Script Property wins over them, and so does a `_CONFIG` row for a shared
@@ -105,8 +98,8 @@ It ends with what to do next.
   (`…/a/macros/<domain>/s/<id>/exec`): a student's doc uses no other.
 
 A registry without `install.json` (the operator's, older than this) runs as
-before: every project, no account check (`run.js` says so), no install
-values or first deployments, and the tracked library pin when its ID is that registry's own Central Ledger.
+before: every project, no account check (`run.js` says so), and no install
+values or first deployments.
 
 ## Still open for packaging
 

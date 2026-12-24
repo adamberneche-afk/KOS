@@ -48,20 +48,10 @@
 // report -> clean up) remains the template for Flows 3-5 once their
 // fixtures exist — see the closing notes.
 //
-// THE CompetencyEvidence CHECK BELOW IS A TRUE POSITIVE, NOT A BUG:
-// on a fresh deployment this fails — confirmed directly, not assumed:
-// neither 16_UnifiedManualSetup.js nor 28_Module2Setup.js's automatic
-// setup flow creates CompetencyEvidence, SCRSuggestions, or
-// SCRDecisionLog. All three are only ever created by
-// createSCRTabs_() (30_SCRSuggestionEngine.js) — a MANUAL, one-time
-// admin action with no menu entry of its own (see that file's own
-// "INTEGRATION WITH SCRIPT 16" note on making it discoverable the same
-// way 28_Module2Setup.js's own menu items already are) — or, for
-// CompetencyEvidence specifically, self-created the first time
-// archive/2026-27-Q2/cas-ccps/archived/studio-steps/CommitStudentEvaluationStep.gs actually writes
-// to it. Keep this check; it's exactly the gap
-// 30_SCRSuggestionEngine.js's own "[S30] Aborting run" log line
-// describes on a fresh deployment that hasn't run createSCRTabs_() yet.
+// THE CompetencyEvidence CHECK BELOW: on a Ledger where Finish Setup (35c)
+// has not run, it fails, and that is right. createSCRTabs_() (30, through
+// setupCompetencySuggestions()) makes CompetencyEvidence, SCRSuggestions and
+// SCRDecisionLog; without them 30 logs "[S30] Aborting run".
 //
 // FIXES APPLIED HERE, per the Studio Steps adoption review:
 //   - Dropped the dead ADMIN_SS_ID script-property check from
@@ -1097,12 +1087,12 @@ const SETUP_CHECKLIST_TABS = [
   { step: 2, tab: "RubricQueue",        fix: "run the Unified Manual's setup wizard" },
   { step: 2, tab: "MatrixRegistry",     fix: "run the Unified Manual's setup wizard" },
   { step: 4, tab: "_CONFIG",            fix: "run the Unified Manual's setup wizard (it seeds _CONFIG), or seedLedgerConfigTab() there" },
-  { step: 6, tab: "LessonContext",      fix: "run runModule2Setup() in the Unified Manual's editor" },
+  { step: 6, tab: "LessonContext",      fix: "run 🏁 Finish Setup (step 7)" },
   { step: 6, tab: "CompetencyRegistry", fix: "run importCourseData() here", rows: true },
-  { step: 6, tab: "AlignmentLog",       fix: "run runModule2Setup() in the Unified Manual's editor" },
-  { step: 6, tab: "StudentProfiles",    fix: "run runModule2WarmUps() in the Unified Manual's editor" },
-  { step: 6, tab: "WarmUpQueue",        fix: "run runModule2WarmUps() in the Unified Manual's editor" },
-  { step: 6, tab: "ClassSchedule",      fix: "enter the block schedule in runModule2WarmUps()", rows: true },
+  { step: 6, tab: "AlignmentLog",       fix: "run 🏁 Finish Setup (step 7)" },
+  { step: 6, tab: "StudentProfiles",    fix: "run 🏁 Finish Setup (step 7)" },
+  { step: 6, tab: "WarmUpQueue",        fix: "run 🏁 Finish Setup (step 7)" },
+  { step: 6, tab: "ClassSchedule",      fix: "add your classes on the Teacher Dashboard: More ▾ › Class schedule", rows: true },
   { step: 6, tab: "PacingGuide",        fix: "run importCourseData() here", rows: true },
   { step: 6, tab: "CompetencyRubrics",  fix: "run importCourseData() here", rows: true },
   { step: 8, tab: "FlowPrompts",        fix: "run syncFlowPromptsToSheet()" },
@@ -1199,7 +1189,7 @@ function setupChecklist_(all, resolved, handlers, cycleJobs) {
 
   byStep(6);
   add(6, String(all.M2_ENABLED || "").trim().toLowerCase() === "true", "M2_ENABLED = true here",
-    "set the Script Property here (the Module 2 wizard sets it only in the Unified Manual)");
+    "run 🏁 Finish Setup (step 7), or set the Script Property here");
 
   // Step 7: triggers.
   const T = SETUP_CHECKLIST_TRIGGER_STEP;

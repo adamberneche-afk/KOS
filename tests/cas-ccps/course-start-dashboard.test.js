@@ -17,7 +17,7 @@ const FILES = ['00_SharedConfig.js', '00b_ScriptOwnerGuard.js', '00c_CentralLedg
   '00h_SharedConfigWrite.js', '00i_CasTheme.js', '00e_StudentDashboardShared.js', '80_WarmUpPoints.js', '07_TeacherDashboard.js',
   '07c_DashboardPack.js', '80b_WarmUpPointsPanel.js', '81_FragileConcepts.js', '82_DoneForYou.js', '87b_SettingProblems.js', '36b_LastWeekParentReport.js',
   '83_FamilyContactLog.js', '85_HomeLanguage.js', '90_FeedbackHistory.js', '91_TalkRequests.js', '91d_TalkRequestTeacher.js', '94_ResultCorrections.js', '94b_ResultCorrectionTeacher.js', '95_CompetencyRatings.js',
-  '74_TurnInCanvasCheck.js', '84_ClassMap.js', '56_LessonPacing.js', '39i_HeldFeedbackTeacher.js',
+  '74_TurnInCanvasCheck.js', '84_ClassMap.js', '97_ClassSchedule.js', '56_LessonPacing.js', '39i_HeldFeedbackTeacher.js',
   '32_CompetencyRubricImporter.js', '51b_CourseExport.js', '51c_CourseStart.js', '51d_CourseStartDashboard.js', '55e_Courses.js'].map(S);
 const EXPOSE = ['startCourseFromDashboard', 'getLessonSchedule', 'courseInfo_', 'coursesTabForget_', 'CR_HEADERS', 'COURSES_TAB_HEADERS'];
 

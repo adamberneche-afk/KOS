@@ -90,13 +90,6 @@ teacher setup for the same account.
    "What to do next", has the two commands step 3 starts with; the page before it lists
    what the wizard made.
 
-**The library (gap closed 2026-11-30).** `unified-manual` depends on the
-library `CentralLedger`. With an `install.json` registry, `run.js` leaves the
-library out of this first push, because the install has no Ledger yet; the
-Module 2 wizard's three calls into the Ledger fall back to "run this from
-the Central Ledger" (`28_Module2Setup.js`). Step 3 adds your own library;
-nothing edits the tracked manifest.
-
 **Gap (which Ledger).** The operator's install was made the other way round
 (the hand-run runbook, archived: `archive/2026-27-Q2/tools/clasp-sync/DEPLOYMENT_RUNBOOK.md` §3.2b): every project made with
 `clasp create`, so the Ledger had no Module 1 tabs and a throwaway function
@@ -145,17 +138,6 @@ with no `deployments.txt` yet gets its first deployment from this push:
 `deployments.txt` and prints its address. The dashboards go first, so the
 other projects are built with those addresses (step 4). Every later push
 promotes that same deployment, so the address never changes.
-
-Then publish the library and point the Manual at it:
-
-1. In the `central-ledger` editor, **Deploy → New deployment → Library**.
-2. Put the version just published, the number alone, in the registry's
-   `cas-ccps\unified-manual\library-version.txt`. `run.js` pins the library
-   to this install's Central Ledger at that version in the build
-   ([`INSTALLS.md`](../../tools/clasp-sync/INSTALLS.md)); a new library
-   version later is the same edit.
-3. `node run.js --only unified-manual`. It prints "CentralLedger library:
-   this install's Central Ledger, version N".
 
 **Check:** `node run.js` ends with no FAILED project. In the Ledger's
 editor, `showSetupStatus()` runs at all (the push landed) and
@@ -268,25 +250,23 @@ says each web app's live deployment is on the last push.
 
 ---
 
-## Step 6 — Module 2 and the course data
+## Step 6 — Your classes and the course data
 
-1. In the Unified Manual's editor: `runModule2Setup()` (Phase A: lesson
-   context, competency registry, alignment log), then `runModule2WarmUps()`
-   (Phase B: profiles, warm-up tabs, the block schedule into
-   `ClassSchedule`). Read each completion alert: it lists the steps left.
-   It lists the courses that come with KOS. For any other course, put its code
-   in the class name (`Finance 8120`): a name with only "marketing" or
-   "management" in it is read as 8175 or 8177 until your course is started.
-   Since 2026-10-20 the wizard installs no trigger; step 7 does.
-2. In the Central Ledger, **🏁 Finish Setup** (step 7) runs
-   `importCourseData()` (the three importers, `checkCourseData()` and the
-   `NoSchoolDays` tab) and sets `M2_ENABLED` = `true` there (the wizard sets
-   it only in the Unified Manual). The competencies, rubrics and pacing guide
-   come with the push of step 3 (`cas-ccps/data/`, `cas-ccps/curriculum/`):
-   nothing is uploaded. A teacher whose course isn't in the repo starts it
-   from the Teacher Dashboard (📅 Lessons, Start a course); it stays when the
-   import runs again.
-3. Redeploy the Teacher Dashboard (`node run.js --only teacher-dashboard`).
+1. On the Teacher Dashboard, **More ▾ → 🕘 Class schedule** (`97`): add
+   each class you teach by picking its period, the days it meets and its
+   course from the lists, then Save changes. Nothing is typed. The first save
+   also turns on **+ Log today's lesson** (the dashboard's own `M2_ENABLED`).
+   If two groups meet in one period on alternate dates, pick the odd-dates
+   and the even-dates half of the period (`3-Odd`, `3-Even`); those are the
+   names the Canvas sections get in step 9.
+2. In the Central Ledger, **🏁 Finish Setup** (step 7) makes the lesson and
+   warm-up tabs, runs `importCourseData()` (the three importers,
+   `checkCourseData()` and the `NoSchoolDays` tab) and sets the Ledger's
+   `M2_ENABLED` = `true`. The competencies, rubrics and pacing guide come with
+   the push of step 3 (`cas-ccps/data/`, `cas-ccps/curriculum/`): nothing is
+   uploaded. A teacher whose course isn't in the repo starts it from the
+   Teacher Dashboard (📅 Lessons, Start a course) before adding its classes;
+   it stays when the import runs again.
 
 **Gap (courses).** The course data, lessons and Canvas cartridges in this
 repo are the operator's courses. Adding another is
@@ -309,14 +289,14 @@ misses through this step. Every step is safe to repeat: after a fix, or a
 run that stopped, run it again. It runs, in order:
 
 1. the teacher's address and name, and the overnight email (step 4.3);
-2. the course data and `M2_ENABLED` (step 6.2), and turn-in codes for every
-   course (`TURN_IN_CODE_COURSES` = `all` on `_CONFIG`, unless it already
-   has a value: `off` or a list stays);
+2. the lesson and warm-up tabs, the course data and `M2_ENABLED` (step 6.2),
+   and turn-in codes for every course (`TURN_IN_CODE_COURSES` = `all` on
+   `_CONFIG`, unless it already has a value: `off` or a list stays);
 3. the intake jobs (`installIntakeTriggers()`), the feedback and warm-up
    jobs (`installFlowInputTriggers()`, `installWarmUpFlowTriggers()`,
-   `installQueueWatchdogTrigger()`, `installRegistrationTrigger()`), then
-   `installLedgerCycle()`: one `runLedgerCycle` trigger every minute takes
-   over those jobs;
+   `installQueueWatchdogTrigger()`, `installRegistrationTrigger()`,
+   `installAlignmentBackfillTrigger()`), then `installLedgerCycle()`: one
+   `runLedgerCycle` trigger every minute takes over those jobs;
 4. the nightly and weekly jobs (`installWarmUpTriggers()`,
    `installArtifactSyncTrigger()`, `installLessonPlanTrigger()`, the Student
    Context docs, `setupCompetencySuggestions()`, the deploy version report,
@@ -370,8 +350,8 @@ canary, binding and liveness checks.
    works with Studio stubbed.
 4. Build Flow 2, then Flows 3 and 4 (Flow 5 is merged into Flow 3), from
    the `FlowBuildSpec` tab. The judgement half (connector names,
-   temperature, token limits) is in the Module 2 wizard's dialogs (and, for
-   Flow 1, `cas-ccps/docs/RUBRIC_EXTRACTION_FLOW.md`). Keep `checkFlow2Binding()` /
+   temperature, token limits) is in `cas-ccps/docs/CAS_Flow3_Flow4_Specification.html`
+   for Flows 3 and 4 and `cas-ccps/docs/RUBRIC_EXTRACTION_FLOW.md` for Flow 1. Keep `checkFlow2Binding()` /
    `checkFlowBinding()` open while wiring each Flow's last step.
    **Every flow, one row per run** (2026-11-19): Studio's starter can hand
    a run several changed rows and binds a chip as a "Full list" by
@@ -490,9 +470,7 @@ answered row; `showSetupStatus()`: the `[10]` lines are OK.
 
 ## The gaps, for packaging step 3
 
-1. ~~**The library pin.**~~ **Closed 2026-11-30:** each install's registry
-   gives the library (`run.js`, [`INSTALLS.md`](../../tools/clasp-sync/INSTALLS.md));
-   nothing edits the tracked manifest.
+1. ~~**The library pin.**~~ **Closed 2026-12-24:** no project uses a library.
 2. **The order of the first install.** Wizard first (this guide) versus
    `clasp create` everything first (the runbook, what the operator did):
    only the second has been run, and its Ledger-tab workaround was a

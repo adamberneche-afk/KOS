@@ -117,21 +117,6 @@ test('no script keeps its own copy of LessonContext\'s columns or header row', (
   assert.deepEqual(copies, [], 'use 00_SharedConfig.js\'s LCTX and LCTX_HEADERS');
 });
 
-test('28 heads warm_up_generated in its own column, not past the frame columns', () => {
-  const env = loadGasFiles([path.join(SCRIPTS, '00_SharedConfig.js'), path.join(SCRIPTS, '00c_CentralLedgerShared.js'), path.join(SCRIPTS, '00d_TeacherDashboardShared.js'), path.join(SCRIPTS, '00e_StudentDashboardShared.js'), path.join(SCRIPTS, '28_Module2Setup.js')],
-    ['_addWarmUpGeneratedColumn_', 'LCTX', 'LCTX_HEADERS', 'PG', 'PG_HEADERS']);
-  const ss = env.sandbox.SpreadsheetApp.create('Central Ledger');
-  const sheet = ss.insertSheet('LessonContext');
-  const headers = env.exported.LCTX_HEADERS.slice();
-  headers[env.exported.LCTX.WARM_UP_GENERATED] = ''; // a tab made by the old 14-header setup, frames added since
-  sheet.appendRow(headers);
-  env.exported._addWarmUpGeneratedColumn_(ss);
-  const after = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
-  assert.deepEqual(after.map(String), [...env.exported.LCTX_HEADERS]);
-  env.exported._addWarmUpGeneratedColumn_(ss);
-  assert.equal(sheet.getLastColumn(), env.exported.LCTX_HEADERS.length, 'a second run adds nothing');
-});
-
 test('PacingGuide: PG\'s indexes are PG_HEADERS\' positions', () => {
   const odd = { UNIT_ID: 'lesson_unit_id', UNIT_NAME: 'lesson_unit_name', OBJ_8175: 'objective_8175',
     OBJ_8177: 'objective_8177', COMP_IDS_8175: 'competency_ids_8175', COMP_IDS_8177: 'competency_ids_8177',

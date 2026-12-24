@@ -36,33 +36,8 @@ Closed items 7–10 are archived (`archive/2026-27-Q2/cas-ccps/README.md`, "Know
     from each assignment's milestones, so the seed is not imported.
 
 Closed items 12–14 (duplicate declarations, the queue bridge's lock, the warm-up anchor cache) are archived (`archive/2026-27-Q2/cas-ccps/README.md`, "Known gaps").
+Item 15 (the setup wizard's library) closed 2026-12-24: the wizard step and the library are gone (`HISTORY.md`).
 
-15. **Setup wizard's three cross-project import calls, corrected fix
-    (external product review, Finding 5)** — `28_Module2Setup.js` calls
-    `importCompetencyRegistry()`/`importPacingGuide()`/
-    `importCompetencyRubrics()` (Scripts 22b/31/32), all bound to the
-    Central Ledger project, not `unified-manual` — genuinely separate
-    Apps Script projects, confirmed via `tools/gas-lint/project-map.json`.
-    **Real fix: an Apps Script Library**, the platform's own first-class
-    mechanism for exactly this "share functions across bound projects"
-    problem. `cas-ccps/clasp/manifests/unified-manual.appsscript.json` now
-    declares a `dependencies.libraries` entry (`userSymbol: "CentralLedger"`),
-    and all three call sites in `28_Module2Setup.js` now call
-    `CentralLedger.importCompetencyRegistry()` etc. — resolved via
-    `tools/gas-lint/check.js`'s own `checkUndefinedFunctionCalls`
-    (the 3 warnings these calls used to produce are gone; `.`-prefixed
-    calls are outside that check's scope by design, since it only flags
-    bare identifier calls). Each call site keeps its existing
-    `typeof ... !== "function"` guard (now checking `CentralLedger` itself)
-    so a deployment that hasn't wired up the Library yet still gets the
-    same graceful manual-fallback instructions instead of a bare
-    ReferenceError. **Closed 2026-11-30 for every install:** the library's ID
-    and version come from the install's registry, never the tracked
-    manifest: publish the Ledger as a library and put the version in
-    the registry's `cas-ccps\unified-manual\library-version.txt`, and `run.js` pins it in the
-    build (`docs/SETUP_GUIDE.md` step 3,
-    [`tools/clasp-sync/INSTALLS.md`](../../tools/clasp-sync/INSTALLS.md)). A new
-    library version later is the same edit.
 16. **Scaling fixes (external product review, Finding 6, "this quarter")**
     The review's count and the first two fixes (bounded Ledger reads, the CompetencyRegistry cache) are archived (`archive/2026-27-Q2/cas-ccps/README.md`, "Known gaps", item 16).
     - **Ledger retention, extending the `SCR_RETENTION_YEARS` pattern.**
