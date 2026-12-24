@@ -8,7 +8,7 @@
  * (a monolith this size is hard to navigate, and a single-line edit
  * anywhere in it can shift line numbers everything else — including
  * tests/leaderhub/*.test.js's own extractLines() calls — used to depend
- * on). Split into the 14 files under leader-hub/src/ this script
+ * on). Split into the 15 files under leader-hub/src/ this script
  * concatenates back together, in the exact order manifest.json lists.
  *
  * WHY PURE TEXTUAL CONCATENATION IS SAFE HERE, DESPITE 189+ SCATTERED

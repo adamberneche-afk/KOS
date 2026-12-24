@@ -1,0 +1,354 @@
+// ══════════════════════════════════════════════════════════════════════════════
+// SUB PLAN GENERATOR
+// Builds a printable plan from the date's bell schedule and odd or even day,
+// the classes that meet then (SCR_COURSES), and what the teacher typed in the
+// modal (src/13). No AI. A fact nobody has typed prints as a [blank], never as
+// a guess: a substitute acts on this page. Student notes print once, by name,
+// in a section of their own at the end; the emailed copy and the saved log
+// leave them out.
+// ══════════════════════════════════════════════════════════════════════════════
+
+const SP_DEFAULT_INSTRUCTIONS = 'Students should log into Canvas and complete today\'s assignment. Work independently and quietly.';
+
+// The "Where things are" boxes: setting, the plan's label, its blank.
+const SP_LOCATIONS = [
+  ['subfolder', 'Sub folder and materials', 'where the sub folder is'],
+  ['seating',   'Seating charts',           'where the seating charts are'],
+  ['nurse',     'Nurse',                    'nurse location'],
+  ['aed',       'AED and emergency binder', 'AED location'],
+];
+
+// Sample answers an earlier version put in those boxes and saved as if the
+// teacher had typed them. They are nobody's answer, so they count as blank.
+const SP_SAMPLE_LOCATIONS = [
+  'Top drawer of teacher desk — red folder labeled SUB PLANS',
+  'Inside sub folder — one seating chart per class, labeled by period',
+  'Room 100 — Main Office hallway (follow red emergency signs)',
+  'Hallway outside Room 214 — mounted on wall in green cabinet',
+];
+
+let _spPeriods = []; // the date's blocks, rebuilt when the date, schedule or day changes
+let _spPlan = null;  // the last plan made: { date, reason, text, shared, notes }
+
+function subPlanLocations() {
+  const saved = LS.get('lh_sub_settings', {});
+  const out = {};
+  SP_LOCATIONS.forEach(([key]) => {
+    const v = String(saved[key] || '').trim();
+    out[key] = SP_SAMPLE_LOCATIONS.includes(v) ? '' : v;
+  });
+  return out;
+}
+
+function getSubPlanPeriodsForDay(schedType, oddEven) {
+  const sched = BELL_SCHEDULES[schedType];
+  if (!sched) return [];
+  const ord = n => n === 1 ? '1st' : n === 2 ? '2nd' : n === 3 ? '3rd' : n + 'th';
+  return sched.periods.filter(p => p.block).map(p => {
+    // The period key as SCR_COURSES has it: "4th Odd", "2nd Even".
+    const periodKey = `${ord(p.block)} ${oddEven}`;
+    const course = Object.keys(SCR_COURSES).find(code => (SCR_COURSES[code].periods || {})[periodKey]) || null;
+    return {
+      block: p.block, start: p.start, end: p.end,
+      course, periodKey: course ? periodKey : null,
+      courseName: course ? SCR_COURSES[course].name : null,
+      students: course ? SCR_COURSES[course].periods[periodKey].length : 0,
+    };
+  });
+}
+
+// What the teacher typed for a class on a date, or the standard instructions.
+// Saved by date and class, so one absence's words never print in another's.
+function subPeriodWork(dateStr, periodKey) {
+  const saved = LS.get('lh_sub_period_assignments', {})[`${dateStr}|${periodKey}`] || {};
+  return { canvasUrl: String(saved.canvasUrl || '').trim(), instructions: String(saved.instructions || '').trim() || SP_DEFAULT_INSTRUCTIONS };
+}
+
+function saveSubPeriodAssignment(block) {
+  const p = _spPeriods.find(x => x.block === block);
+  const dateStr = document.getElementById('sp-date').value;
+  if (!p || !p.course || !dateStr) return;
+  const saved = LS.get('lh_sub_period_assignments', {});
+  saved[`${dateStr}|${p.periodKey}`] = {
+    canvasUrl:    document.getElementById(`sp-canvas-${block}`)?.value || '',
+    instructions: document.getElementById(`sp-instr-${block}`)?.value || '',
+  };
+  LS.set('lh_sub_period_assignments', saved);
+}
+
+function openSubPlanModal() {
+  document.getElementById('sp-date').value = _localDateStr_(); // local, not UTC
+  const where = subPlanLocations();
+  SP_LOCATIONS.forEach(([key]) => { document.getElementById('sp-loc-' + key).value = where[key]; });
+  renderSubStudentNotes(LS.get('lh_sub_student_notes', []));
+  setSubPlanStep('setup');
+  onSubPlanDateChange();
+  openModal('subplan');
+}
+
+function onSubPlanDateChange() {
+  const dateStr = document.getElementById('sp-date').value;
+  if (!dateStr) return;
+  // The bell schedule module's dated rotation; blank on a day with no school.
+  document.getElementById('sp-schedule').innerHTML = _schedTypeOptions(getScheduleTypeFor(dateStr));
+  const day = buildOddEvenMap(LP_QUARTERS[1].start, dateStr)[dateStr];
+  const known = day === 'Odd' || day === 'Even';
+  if (known) document.getElementById(day === 'Odd' ? 'sp-odd' : 'sp-even').checked = true;
+  document.getElementById('sp-oddeven-note').textContent = known
+    ? `📅 From the school calendar: ${day} day`
+    : '⚠ The school calendar doesn\'t say odd or even for this date. Pick one.';
+  buildSubPlanPeriods();
+}
+
+// Reads the schedule and day as they are on the form now, whether the
+// calendar or the teacher set them.
+function buildSubPlanPeriods() {
+  const dateStr = document.getElementById('sp-date').value;
+  const oddEven = document.querySelector('input[name="sp-oddeven"]:checked')?.value || 'Odd';
+  _spPeriods = getSubPlanPeriodsForDay(document.getElementById('sp-schedule').value, oddEven);
+
+  document.getElementById('sp-periods-preview').textContent = _spPeriods.length
+    ? _spPeriods.map(p => `Block ${p.block}  ${fmtTime(p.start)}–${fmtTime(p.end)}  ·  ` +
+        (p.course ? `${p.courseName} (${p.periodKey})${p.students ? ` — ${p.students} students` : ''}` : 'Planning / No class')).join('\n')
+    : '⚠ No school on this date, by the school calendar. If that\'s wrong, pick the bell schedule above.';
+
+  document.getElementById('sp-period-cards').innerHTML = _spPeriods.map(p => {
+    const when = `Block ${p.block} · ${fmtTime(p.start)}–${fmtTime(p.end)}`;
+    if (!p.course) return `<div class="subplan-card"><strong>${when}</strong> <span style="color:var(--muted)">— No class this block: planning time.</span></div>`;
+    const work = subPeriodWork(dateStr, p.periodKey);
+    const lesson = getTodayLessonForCourse(p.course, dateStr);
+    return `<div class="subplan-card">
+      <div style="margin-bottom:.4rem"><strong>${when}</strong> <span style="color:var(--muted)">— ${escH(p.courseName)} (${escH(p.periodKey)})</span></div>
+      <label for="sp-canvas-${p.block}">Canvas Assignment URL</label>
+      <input id="sp-canvas-${p.block}" value="${escH(work.canvasUrl)}" placeholder="https://mychesterfieldschools.instructure.com/courses/…" onchange="saveSubPeriodAssignment(${p.block})">
+      <label for="sp-instr-${p.block}">Sub Instructions for This Period</label>
+      <textarea id="sp-instr-${p.block}" rows="2" onchange="saveSubPeriodAssignment(${p.block})">${escH(work.instructions)}</textarea>
+      ${lesson ? `<div style="font-size:.75rem;color:var(--muted);margin-top:.2rem">📖 By counting one lesson per class meeting, this could be <em>${escH(lesson.title)}: ${escH(lesson.subtitle)}</em>. It isn't printed. If it's right, type it above.</div>` : ''}
+    </div>`;
+  }).join('');
+}
+
+function fmtTime(t) {
+  if (!t) return '';
+  const [h, m] = t.split(':').map(Number);
+  const ampm = h >= 12 ? 'PM' : 'AM';
+  return `${h > 12 ? h - 12 : h || 12}:${String(m).padStart(2,'0')} ${ampm}`;
+}
+
+function setSubPlanStep(step) {
+  ['setup','periods','notes','preview'].forEach(s => {
+    document.getElementById('subplan-step-' + s).style.display = s === step ? '' : 'none';
+    document.getElementById('sptab-' + s).classList.toggle('active', s === step);
+  });
+  if (step === 'periods') buildSubPlanPeriods();
+  if (step !== 'notes') saveSubLocations();
+}
+
+function saveSubLocations() {
+  const typed = {};
+  SP_LOCATIONS.forEach(([key]) => { typed[key] = document.getElementById('sp-loc-' + key)?.value || ''; });
+  LS.set('lh_sub_settings', typed);
+}
+
+// ── Student notes ─────────────────────────────────────────────────────────────
+function renderSubStudentNotes(notes) {
+  const container = document.getElementById('sp-student-note-list');
+  if (!container) return;
+  container.innerHTML = notes.map((n, i) => `
+    <div style="display:flex;gap:.4rem;align-items:center">
+      <input value="${escH(n.name)}" placeholder="Student name" aria-label="Student name"
+        style="width:180px;flex-shrink:0;font-size:.75rem;border:1px solid var(--border);border-radius:5px;padding:.28rem .4rem"
+        onchange="updateSubStudentNote(${i},'name',this.value)">
+      <input value="${escH(n.note)}" placeholder="One-line note for sub (e.g. extended time on all work)" aria-label="Note for the substitute"
+        style="flex:1;font-size:.75rem;border:1px solid var(--border);border-radius:5px;padding:.28rem .4rem"
+        onchange="updateSubStudentNote(${i},'note',this.value)">
+      <button onclick="removeSubStudentNote(${i})" aria-label="Remove this note"
+        style="background:none;border:none;color:var(--muted);cursor:pointer;font-size:.85rem;padding:.1rem .3rem">✕</button>
+    </div>`).join('');
+}
+
+function addSubStudentNote() {
+  const notes = LS.get('lh_sub_student_notes', []);
+  notes.push({ name: '', note: '' });
+  LS.set('lh_sub_student_notes', notes);
+  renderSubStudentNotes(notes);
+}
+
+function updateSubStudentNote(i, field, val) {
+  const notes = LS.get('lh_sub_student_notes', []);
+  if (notes[i]) { notes[i][field] = val; LS.set('lh_sub_student_notes', notes); }
+}
+
+function removeSubStudentNote(i) {
+  const notes = LS.get('lh_sub_student_notes', []);
+  const [removed] = notes.splice(i, 1);
+  LS.set('lh_sub_student_notes', notes);
+  renderSubStudentNotes(notes);
+  if (removed) {
+    _undoToast(removed.name ? `Note on ${removed.name} removed` : 'Note removed', () => {
+      const current = LS.get('lh_sub_student_notes', []);
+      current.splice(i, 0, removed);
+      LS.set('lh_sub_student_notes', current);
+      renderSubStudentNotes(current);
+    });
+  }
+}
+
+// ── The plan ──────────────────────────────────────────────────────────────────
+function subPlanDateLabel(dateStr) {
+  return new Date(dateStr + 'T12:00:00').toLocaleDateString('en-US', { weekday:'long', month:'long', day:'numeric', year:'numeric' });
+}
+function subPlanReasonLabel(reason) {
+  return ({ sick:'Sick Day', deca:`${(ORGANIZATIONS.deca||{}).name || 'DECA'} Trip`, conference:'Conference / PD Day', personal:'Personal Day' })[reason] || reason;
+}
+
+// The plan's words, from plain values only. Headings are alone in their
+// paragraph: that is how the Google Doc (EmailBridge.gs) finds them.
+// d: { date, reason, schedule, oddEven, blocks, where, context, notes, teacher }
+// Returns { shared, notes, text, missing }: shared is everything but the
+// student notes, text is both, missing names the blanks nobody has filled in.
+function composeSubPlan(d) {
+  const missing = SP_LOCATIONS.filter(([key]) => !d.where[key]).map(([, label]) => label);
+  const blocks = d.blocks.map(b => {
+    const when = `Block ${b.block}, ${fmtTime(b.start)}–${fmtTime(b.end)}: `;
+    if (!b.course) return when + 'Planning, no class';
+    return [when + `${b.courseName} (${b.periodKey})`, b.canvasUrl ? 'Canvas: ' + b.canvasUrl : '', b.instructions].filter(Boolean).join('\n');
+  });
+  const shared = [
+    'SUBSTITUTE TEACHER PLAN',
+    [`Date: ${d.date}`, `Teacher: ${d.teacher}`, `Reason: ${d.reason}`, `Schedule: ${d.schedule}, ${d.oddEven} day`].join('\n'),
+    'WHERE THINGS ARE',
+    SP_LOCATIONS.map(([key, label, blank]) => `${label}: ${d.where[key] || `[${blank}]`}`).join('\n'),
+    'CLASSES',
+    ...blocks,
+    'GENERAL NOTES',
+    d.context || 'Students know the routines. Raise expectations — CTE students respond well to professional norms.',
+    'Attendance: use Synergy.\nGrade book: do not enter grades — collect work and leave on desk.\nThank you for covering my classes.',
+  ].join('\n\n');
+  const lines = (d.notes || []).map(n => [String(n.name || '').trim(), String(n.note || '').trim()])
+    .filter(([name, note]) => name || note)
+    .map(([name, note]) => `${name || '[student name]'}: ${note || '[note]'}`);
+  const notes = lines.length ? 'STUDENT NOTES - CONFIDENTIAL\n\n' + lines.join('\n') : '';
+  return { shared, notes, text: notes ? shared + '\n\n' + notes : shared, missing };
+}
+
+async function generateSubPlan() {
+  saveSubLocations();
+  setSubPlanStep('preview');
+  const val = id => document.getElementById(id)?.value || '';
+  const show = msg => { document.getElementById('sp-preview-output').textContent = msg; };
+  const status = msg => { document.getElementById('sp-ai-status').textContent = msg; };
+  const link = document.getElementById('sp-doc-link');
+  _spPlan = null;
+  link.innerHTML = '';
+  status('');
+
+  const date = val('sp-date'), reason = val('sp-reason');
+  if (!date) { show('⚠ Pick an absence date first, in step 1.'); return; }
+  buildSubPlanPeriods();
+  if (!_spPeriods.length) { show('⚠ No school on this date, by the school calendar. If that\'s wrong, pick the bell schedule in step 1.'); return; }
+
+  const plan = composeSubPlan({
+    date: subPlanDateLabel(date),
+    reason: subPlanReasonLabel(reason),
+    schedule: BELL_SCHEDULES[val('sp-schedule')].label,
+    oddEven: document.querySelector('input[name="sp-oddeven"]:checked')?.value || 'Odd',
+    blocks: _spPeriods.map(p => p.course ? { ...p, ...subPeriodWork(date, p.periodKey) } : p),
+    where: subPlanLocations(),
+    context: val('sp-context').trim(),
+    notes: LS.get('lh_sub_student_notes', []),
+    teacher: `${PROFILE.name} — ${PROFILE.classroomTitle}, ${PROFILE.school}`,
+  });
+  _spPlan = { date, reason, text: plan.text, shared: plan.shared, notes: plan.notes };
+  show(plan.text);
+  const todo = plan.missing.length ? ` ⚠ Not filled in: ${plan.missing.join(', ')}. Add them in step 3, then generate again.` : '';
+  status('✓ Plan ready.' + todo);
+
+  // The log keeps the plan without the student notes.
+  const log = LS.get('lh_sub_plan_log', []);
+  log.unshift({ date, reason, plan: plan.shared, createdAt: new Date().toISOString() });
+  LS.set('lh_sub_plan_log', log.slice(0, 30));
+  refreshNextAction();
+
+  if (!_lhBridgeAvailable_()) return;
+  const made = _spPlan;
+  status('⏳ Making the Google Doc…' + todo);
+  let docUrl = '';
+  try { docUrl = (await callGAS('subPlan', { date, reason, plan: plan.text }) || {}).docUrl || ''; } catch (e) { /* said below */ }
+  if (_spPlan !== made) return; // a newer plan is on the page
+  status((docUrl ? `✅ Google Doc made${plan.notes ? ', with the student notes on its last page' : ''}.` : '⚠ The Google Doc couldn\'t be made. The plan below is complete: copy or print it.') + todo);
+  if (docUrl) link.innerHTML = `<a href="${escH(docUrl)}" target="_blank" rel="noopener" style="color:#0369a1;font-weight:700">📄 Open in Google Docs →</a>`;
+}
+
+// ── Copy, email, print ────────────────────────────────────────────────────────
+function _spConfirm(msg) {
+  const el = document.getElementById('sp-copy-confirm');
+  el.textContent = msg;
+  setTimeout(() => { if (el.textContent === msg) el.textContent = ''; }, 6000);
+}
+function _spPlanOrSay() {
+  if (!_spPlan) _spConfirm('⚠ Generate the plan first.');
+  return _spPlan;
+}
+
+async function _spCopy(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch (e) { /* the older way below */ }
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) { /* said by the caller */ }
+  document.body.removeChild(ta);
+  return ok;
+}
+
+async function copySubPlan() {
+  const plan = _spPlanOrSay();
+  if (!plan) return;
+  _spConfirm(await _spCopy(plan.text)
+    ? '✓ Copied to clipboard' + (plan.notes ? ', with the confidential student notes' : '')
+    : '⚠ Could not copy — select and copy the text manually');
+}
+
+// The emailed copy leaves out the student notes and says so. Some mail apps
+// drop a long message, so the words are on the clipboard too.
+function emailSubPlanToAttendance() {
+  const plan = _spPlanOrSay();
+  if (!plan) return;
+  const dateLabel = subPlanDateLabel(plan.date);
+  const f = {
+    to: PROFILE.attendanceCoordEmail || '',
+    subject: `Sub Plan — ${subPlanReasonLabel(plan.reason)} — ${dateLabel}`,
+    body: `Hi ${PROFILE.attendanceCoordFirstName || 'there'},\n\nMy sub plan for my absence on ${dateLabel} is below.\n\n---\n\n${plan.shared}\n\n` +
+      (plan.notes ? 'Student notes are confidential, so they are in the printed plan and not in this email.\n\n' : '') +
+      `---\n\nThank you,\n${PROFILE.name}`,
+  };
+  const send = async () => {
+    window.open(_emailMailtoUrl(f));
+    const copied = await _spCopy(f.body);
+    _spConfirm((f.to ? '' : 'No attendance email is saved in Settings: add the address yourself. ') +
+      (plan.notes ? 'The student notes were left out. ' : '') +
+      (copied ? 'If the email opens without the plan, paste it: it\'s copied.' : ''));
+  };
+  if (f.to) lhCheckEmailBeforeSending(f, send); else send();
+}
+
+// The student notes print on their own page, so they can be handed over apart.
+function printSubPlan() {
+  const plan = _spPlanOrSay();
+  if (!plan) return;
+  const win = window.open('', '_blank');
+  if (!win) { _spConfirm('⚠ The browser blocked the print window. Allow pop-ups for this page, or copy the text.'); return; }
+  win.document.write(`<!DOCTYPE html><html><head><title>Sub Plan</title>
+    <style>body{font-family:Arial,sans-serif;font-size:12pt;line-height:1.6;margin:1in;color:#111}
+    h2{font-size:14pt}pre{white-space:pre-wrap;font-family:inherit}.own-page{break-before:page}</style></head>
+    <body><h2>${escH(PROFILE.school)}</h2><pre>${escH(plan.shared)}</pre>${plan.notes ? `<pre class="own-page">${escH(plan.notes)}</pre>` : ''}</body></html>`);
+  win.document.close();
+  win.print();
+}
+
+function saveSubPlanToLog() {
+  if (_spPlanOrSay()) _spConfirm('✓ Saved when you generated it, without the student notes');
+}
+

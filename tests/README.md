@@ -44,7 +44,7 @@ the Drive advanced service with no "shared with you" email (DriveApp when the
 service is off or fails, the student's share unchanged), and every CAS mail
 sent with the `[CAS] ` subject prefix and the sender name CAS
 (`gmail-noise.test.js`);
-`tests/leaderhub/` covers the Google Doc IDs read from the data spreadsheet's `doc_ids` tab rather than the code (`doc-ids.test.js`), escaping/XSS guards (including the School
+`tests/leaderhub/` covers the Google Doc IDs read from the data spreadsheet's `doc_ids` tab rather than the code (`doc-ids.test.js`), the Sub Plan Generator whole, what was typed against what prints (`sub-plan.test.js`), escaping/XSS guards (including the School
 Store Sales Log's own renderer — Open Items #10, `leader-hub/HISTORY.md`),
 the pacing/calendar helpers (with the published CCPS 2026-27 calendar as an import fixture, `fixtures/ccps-2026-27-calendar.txt`, and the built-in calendar's own consistency, `school-calendar-defaults.test.js`), the page's sync code never overwriting an
 edit the server hasn't accepted (`sync-pending.test.js`), the DECA hub's key contacts and chapter reference lists (`deca-hub-lists.test.js`), the `?diag` modes (`diagnostics.test.js`,

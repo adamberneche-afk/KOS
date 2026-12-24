@@ -279,6 +279,8 @@ function createSubPlanDoc_(body) {
     const trimmed = section.trim();
     if (!trimmed) return;
     if (/^[A-Z][A-Z &\-\/]{3,}$/.test(trimmed)) {
+      // The confidential notes start their own page, so they can be kept apart.
+      if (/CONFIDENTIAL$/.test(trimmed)) b.appendPageBreak();
       b.appendParagraph(trimmed).setHeading(DocumentApp.ParagraphHeading.HEADING2);
     } else {
       trimmed.split('\n').forEach(line => { if (line.trim()) b.appendParagraph(line.trim()); });

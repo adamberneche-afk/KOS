@@ -119,7 +119,7 @@
     <div class="mhdr" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem">
       <div>
         <div style="font-family:'Bebas Neue',Impact,'Arial Narrow',sans-serif;font-size:1.2rem;letter-spacing:2px">📋 Sub Plan Generator</div>
-        <div style="font-size:.75rem;color:rgba(255,255,255,.75)" id="subplan-header-note">Auto-fills from your schedule, rosters, and lesson plans</div>
+        <div style="font-size:.75rem;color:rgba(255,255,255,.75)" id="subplan-header-note">Fills in from your bell schedule, your classes and what you type here</div>
       </div>
       <div style="display:flex;gap:.5rem;align-items:center">
         <button class="btn btn-gold btn-sm" onclick="generateSubPlan()" id="subplan-gen-btn">✨ Generate Plan</button>
@@ -129,10 +129,10 @@
 
     <!-- Step tabs -->
     <div style="display:flex;gap:0;background:#f0eeea;border-bottom:2px solid var(--border)">
-      <button class="subplan-step active" id="sptab-setup"   onclick="setSubPlanStep('setup',this)"  style="flex:1">① Absence Info</button>
-      <button class="subplan-step"        id="sptab-periods" onclick="setSubPlanStep('periods',this)" style="flex:1">② Per-Period Tasks</button>
-      <button class="subplan-step"        id="sptab-notes"   onclick="setSubPlanStep('notes',this)"   style="flex:1">③ Student Notes</button>
-      <button class="subplan-step"        id="sptab-preview" onclick="setSubPlanStep('preview',this)" style="flex:1">④ Preview & Send</button>
+      <button class="subplan-step active" id="sptab-setup"   onclick="setSubPlanStep('setup')"  style="flex:1">① Absence Info</button>
+      <button class="subplan-step"        id="sptab-periods" onclick="setSubPlanStep('periods')" style="flex:1">② Per-Period Tasks</button>
+      <button class="subplan-step"        id="sptab-notes"   onclick="setSubPlanStep('notes')"   style="flex:1">③ Student Notes</button>
+      <button class="subplan-step"        id="sptab-preview" onclick="setSubPlanStep('preview')" style="flex:1">④ Preview & Send</button>
     </div>
 
     <div style="flex:1;overflow-y:auto;padding:1rem 1.25rem">
@@ -155,12 +155,7 @@
           </div>
           <div>
             <label style="font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);display:block;margin-bottom:3px">Bell Schedule</label>
-            <select id="sp-schedule" style="width:100%;font-size:.82rem;border:1px solid var(--border);border-radius:6px;padding:.38rem">
-              <option value="A">Schedule A (Regular)</option>
-              <option value="B">Schedule B (Cav Morning / HR)</option>
-              <option value="ACT">Activity Day</option>
-              <option value="DELAY2">2-Hour Delay</option>
-              <option value="EARLY3">3-Hour Early Release</option>
+            <select id="sp-schedule" onchange="buildSubPlanPeriods()" style="width:100%;font-size:.82rem;border:1px solid var(--border);border-radius:6px;padding:.38rem">
             </select>
           </div>
         </div>
@@ -170,10 +165,10 @@
             <label style="font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);display:block;margin-bottom:3px">Odd or Even Day?</label>
             <div style="display:flex;gap:.5rem">
               <label style="display:flex;align-items:center;gap:.35rem;font-size:.82rem;cursor:pointer">
-                <input type="radio" name="sp-oddeven" value="Odd" id="sp-odd" checked> Odd Day
+                <input type="radio" name="sp-oddeven" value="Odd" id="sp-odd" onchange="buildSubPlanPeriods()" checked> Odd Day
               </label>
               <label style="display:flex;align-items:center;gap:.35rem;font-size:.82rem;cursor:pointer">
-                <input type="radio" name="sp-oddeven" value="Even" id="sp-even"> Even Day
+                <input type="radio" name="sp-oddeven" value="Even" id="sp-even" onchange="buildSubPlanPeriods()"> Even Day
               </label>
             </div>
             <div id="sp-oddeven-note" style="font-size:.75rem;color:var(--muted);margin-top:3px"></div>
@@ -187,14 +182,14 @@
         <!-- Detected periods preview -->
         <div style="background:#f8f7f4;border:1px solid var(--border);border-radius:8px;padding:.65rem .9rem">
           <div style="font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:.4rem">Classes That Will Meet</div>
-          <div id="sp-periods-preview" style="font-size:.8rem;color:#374151;line-height:1.8">Select a date to auto-detect classes.</div>
+          <div id="sp-periods-preview" style="font-size:.8rem;color:#374151;line-height:1.8;white-space:pre-line">Select a date to auto-detect classes.</div>
         </div>
       </div>
 
       <!-- ── STEP 2: PER-PERIOD TASKS ── -->
       <div id="subplan-step-periods" style="display:none">
         <div style="font-size:.78rem;color:var(--muted);margin-bottom:.65rem">
-          Each class will do independent Canvas work. Add the Canvas assignment URL and any specific instructions for each period.
+          What each class does. Add the Canvas assignment URL and any instructions: the plan prints exactly what these boxes say. They are saved for this date and class.
         </div>
         <div id="sp-period-cards" style="display:flex;flex-direction:column;gap:.65rem"></div>
       </div>
@@ -202,14 +197,14 @@
       <!-- ── STEP 3: STUDENT NOTES ── -->
       <div id="subplan-step-notes" style="display:none">
         <div style="font-size:.78rem;color:var(--muted);margin-bottom:.65rem">
-          Flag any students the sub should know about. These go in a confidential section at the bottom of the plan. Keep notes brief — one line per student.
+          Flag any students the sub should know about, one line each. They print once, by name, in a confidential section at the end of the plan, and are left out of the emailed copy and the saved log. Every note here prints, so remove any for a class that doesn't meet that day.
         </div>
         <div id="sp-student-note-list" style="display:flex;flex-direction:column;gap:.4rem;margin-bottom:.65rem"></div>
         <button class="btn btn-outline btn-sm" onclick="addSubStudentNote()" style="font-size:.75rem">+ Add Student Note</button>
 
         <!-- Static info section -->
         <div style="margin-top:1rem;padding:.75rem;background:#fef9c3;border:1px solid #fde68a;border-radius:8px">
-          <div style="font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#92400e;margin-bottom:.5rem">📍 Where Things Are (pre-filled every plan)</div>
+          <div style="font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#92400e;margin-bottom:.5rem">📍 Where Things Are (printed on every plan)</div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:.5rem">
             <div>
               <label style="font-size:.75rem;font-weight:600;color:var(--muted);display:block;margin-bottom:2px">Sub Folder / Materials</label>
@@ -228,15 +223,16 @@
               <input id="sp-loc-aed" style="width:100%;font-size:.75rem;border:1px solid var(--border);border-radius:5px;padding:.3rem" placeholder="e.g. Hallway outside Room 214">
             </div>
           </div>
-          <div style="font-size:.75rem;color:#92400e;margin-top:.4rem">These values save automatically and pre-fill next time.</div>
+          <div style="font-size:.75rem;color:#92400e;margin-top:.4rem">These save automatically and fill in next time. One left empty prints as a blank.</div>
         </div>
       </div>
 
       <!-- ── STEP 4: PREVIEW ── -->
       <div id="subplan-step-preview" style="display:none">
-        <div id="sp-ai-status" style="font-size:.78rem;color:var(--muted);font-style:italic;margin-bottom:.5rem;min-height:18px"></div>
+        <div id="sp-ai-status" style="font-size:.78rem;color:var(--muted);font-style:italic;margin-bottom:.5rem;min-height:18px" role="status"></div>
+        <div id="sp-doc-link" style="margin-bottom:.5rem"></div>
         <div id="sp-preview-output" style="font-size:.8rem;line-height:1.7;white-space:pre-wrap;background:#fafafa;border:1px solid var(--border);border-radius:8px;padding:.85rem 1rem;min-height:300px;font-family:'DM Sans',sans-serif">
-          Click ✨ Generate Plan above to build your sub plan from your schedule and rosters.
+          Click ✨ Generate Plan above to build your sub plan.
         </div>
         <div style="display:flex;gap:.5rem;margin-top:.75rem;flex-wrap:wrap">
           <button class="btn btn-primary btn-sm" onclick="copySubPlan()" style="flex:1">📋 Copy Text</button>
@@ -259,6 +255,10 @@
 }
 .subplan-step.active { color:var(--navy);border-bottom-color:var(--gold); }
 .subplan-step:hover  { color:var(--navy); }
+.subplan-card { background:#fff;border:1px solid var(--border);border-radius:8px;padding:.65rem .85rem;font-size:.82rem; }
+.subplan-card label { font-size:.75rem;font-weight:600;color:var(--muted);display:block;margin:.35rem 0 2px; }
+.subplan-card input, .subplan-card textarea { width:100%;font-size:.75rem;font-family:inherit;border:1px solid var(--border);border-radius:5px;padding:.28rem .4rem; }
+.subplan-card textarea { resize:vertical; }
 </style>
 
 <!-- ══ BRAG BOARD MODAL ══════════════════════════════════════════════════════ -->

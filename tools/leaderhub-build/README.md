@@ -115,14 +115,12 @@ original vs. minified size, the reduction percentage, and (for a split
 block) every resulting chunk's size next to the target.
 
 **One region is honestly tangled, not cleanly modular:**
-`12-integrations-pacing-subplan-brag.html` (~3,700 lines, banner
+`12-integrations-pacing-subplan-brag.html` (~3,400 lines, banner
 "LEADERHUB COMMAND ENGINE v3" continues into it) mixes the AI-job engine,
 dashboard widgets, the journal/cron engine, Settings sub-panels, EmailBridge
-polling, the cas-ccps bridge, pacing calendar, sub-plan generator, and Brag
-Board. A couple of feature pairs (e.g. `generateSubPlan`'s engine call vs.
-its UI trigger) end up thousands of lines apart regardless of where a future
-finer split cuts. Flagged here plainly rather than pretending a cleaner
-story than the source supports.
+polling, the cas-ccps bridge, pacing calendar, and Brag Board. The sub-plan
+generator left it for `11b-sub-plan.html` on 2026-12-24, whole: that is how
+to split the rest, a feature at a time as each is reworked.
 
 ## Usage
 

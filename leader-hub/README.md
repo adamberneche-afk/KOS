@@ -18,7 +18,7 @@ only, covers a materially wider scope than cas-ccps's courses
 server, no build step — and **none of that is true any more** (since
 2026-10-22 nothing is stored in the browser at all, and the file no longer
 runs opened from disk): the app is
-now generated from 14 fragments in `src/` by `tools/leaderhub-build/build.js`
+now generated from 15 fragments in `src/` by `tools/leaderhub-build/build.js`
 and runs only as an Apps Script Web App (`Code.gs`, `Data.gs`, `SCR.gs`,
 `Config.gs`). See "Where the data lives" below, and "JJ1 — Server-deployed
 web app" for how it got there. The app's original design called for AI features
@@ -35,7 +35,7 @@ key at all).
 |---|---|
 | `LICENSE` | Polyform Noncommercial 1.0.0, the same as `cas-ccps/` (added 2026-11-20 with the release gate, L1). |
 | `student-leader-hub.html` | The live app (single file, about 19,000 lines — run `wc -l student-leader-hub.html` for the exact current count rather than trusting a number here, since a prior version of this table went stale mid-project). `clasp` pushes it and `Code.gs`'s `doGet()` serves it; opened from disk it only shows "LeaderHub now runs as a web app" (see "Where the data lives"). **Generated** (external product review, Finding 4 / "this quarter" maintainability fix) from `src/*.html` via `tools/leaderhub-build/build.js` — stays committed at this path so a push needs no build step, but **never hand-edit it directly**; edit the relevant fragment under `src/` and rebuild. See `tools/leaderhub-build/README.md`. |
-| `src/` | The 14 fragments `student-leader-hub.html` is generated from, in file order — `00-shell-head.html` through `13-markup-modals-tail.html`. This is where you actually make edits. |
+| `src/` | The 15 fragments `student-leader-hub.html` is generated from, in file order — `00-shell-head.html` through `13-markup-modals-tail.html`. This is where you actually make edits. |
 | `EmailBridge.gs` | Apps Script bridge — sub-plan Docs, brag emails (sent via `MailApp`), Organization Sync (owner plus `ORG_SYNC_CO_ADVISORS`), and the AI-drafting job queue (see below). The Gmail horizon source was retired on 2026-11-23 (#565; HISTORY.md): horizon items are the manual lists (`src/03`). `LEADERHUB_AI_FLOW_SETUP.md` covers the queue. |
 | `LEADERHUB_*.md` | Project reference docs: `LEADERHUB_PRINCIPLES.md` and `LEADERHUB_AI_FLOW_SETUP.md` (the Gem prompt is in `prompts/`; the email setup doc is archived in `archive/2026-27-Q1/leader-hub/`) |
 | `prompts/` (since 2026-11-21): `BRAG_EMAIL_FLOW_PROMPT.md`, `ARCHIVE_INSIGHTS_FLOW_PROMPT.md`, `WBL_INSIGHTS_FLOW_PROMPT.md`, `LP_ASSIST_FLOW_PROMPT.md`, `EMAIL_COMPOSE_FLOW_PROMPT.md`, `FIN_ANALYSIS_FLOW_PROMPT.md`, the Gem's `LEADERHUB_GEM_PROMPT.md` | Exact Gemini system prompts for each AI job type — see `LEADERHUB_AI_FLOW_SETUP.md` |
@@ -177,7 +177,7 @@ Each feature's detail is in its own doc under `docs/` ([index](docs/README.md)).
   - [II1 — 6115's pacing-guide import](docs/pacing-and-calendar-import.md#ii1--6115s-pacing-guide-import-a-filled-in-template-now-actually-reaches-the-calendar): "Closes the gap GG1's own "Deliberately not done" note left open."
 - **[cas-ccps↔leader-hub integration (D1 + Addendum 26)](docs/cas-ccps-integration.md)**: "**Status (D16, 2026-11-01): parked until `checkCasServerSignIn()` passes.**"
 - **[Hardcoded-credentials cleanup](docs/hardcoded-credentials-cleanup.md)**: "Three real-PII surfaces in `student-leader-hub.html` got scrubbed to blank defaults."
-- **[`student-leader-hub.html` split into `src/`](docs/src-split.md)**: "The single ~22,000-line file is now generated from 14 fragments under `src/` via `tools/leaderhub-build/build.js`."
+- **[`student-leader-hub.html` split into `src/`](docs/src-split.md)**: "The single ~22,000-line file is now generated from 15 fragments under `src/` via `tools/leaderhub-build/build.js`."
 - **[JJ1 — Server-deployed web app](docs/jj1-server-deployed-web-app.md)**: makes leader-hub run the way the CAS Teacher Dashboard does: a real Apps Script Web App reachable at a `/exec` URL, sign-in-gated to one owner.
 - **[Deploy-drift self-report (process-hardening sprint Phase 3a)](docs/deploy-drift-self-report.md)**: "`DeployVersionReport.gs` + `DeployVersionMarker.gs` self-report this project's live version to the KOS repo."
 - **[Permissions (S4)](docs/scopes.md)**: each scope in `appsscript.json` beside the calls that need it, and whether it can be narrowed (full Drive held until a test on a copy).
