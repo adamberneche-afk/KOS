@@ -5506,3 +5506,20 @@ skipped. Not run live.
 Tests: `setting-problems.test.js` compares each message with what
 `schoolProfile_()` really used; `finish-setup.test.js`; `setup-status.test.js`;
 `dashboard-plain-words.test.js`.
+
+### 2026-12-24 — 8177-74 says what the state's list says
+
+The operator, 12-24: "8177-74 should match the registry." The registry and
+the state's list end it "event marketing process"; `CompetencyRubrics.json`,
+two lesson docs and everything built from them said "event industries". The
+rubrics had more of it wrong: 74 carried task 80's evidence line and four
+questions, and sat under Economics rather than Legal Aspects. All of it now
+matches the state's document (`data/sol-correlations/`, the 8177 printable
+version). 74 and 80 are worded alike in that document, so their evidence is
+what tells them apart to the AI: with 80's evidence on both, a whole-lesson
+check of The Global Expansion would have listed one competency twice. Tests
+hold the wording and duty area to the registry's, and no two competencies of
+a course to the same evidence. Task 33's duty area still differs (both
+courses), left for the operator. Live: re-upload `CompetencyRubrics.json`
+and run `importCompetencyRubrics()`; `refreshAssignments()` rewrites the
+assignments already in the TeacherMatrix, except a lesson's parts.

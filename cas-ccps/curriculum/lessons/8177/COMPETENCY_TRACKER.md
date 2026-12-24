@@ -1,6 +1,6 @@
 <!-- source: the Google Doc titled below (the repo keeps no Drive IDs) -->
 <!-- title: 8177 Competency Coverage Tracker -->
-<!-- rebuilt: 2026-10-12 from the lesson plans' Competency Alignment sections, against the 2025 VDOE framework (12163-II) in data/CompetencyRubrics.json. The Drive doc matches. -->
+<!-- rebuilt: 2026-10-12 from the lesson plans' Competency Alignment sections, against the 2025 VDOE framework (12163-II) in data/CompetencyRubrics.json. The Drive doc matches, but for 74, corrected here on 2026-12-24 to the state's wording and place. -->
 
 # **8177: Sports, Entertainment, and Event Management**
 
@@ -118,13 +118,7 @@ Earlier versions of this tracker and the lesson plans used a different numbering
   - **71:** Identify unions relevant to labor relations in the sports, entertainment, and event industries. *(The Millionaire's Strike)*
   - **72:** Explain how the Americans with Disabilities Act (ADA) has influenced the planning of events and design of facilities. *(Venue Operations & The Employee Handbook, Venue Layout & The Cavalier Shop Planogram)*
   - **73:** Explain how legal requirements influence operations in the sports, entertainment, and event industries. *(Venue Operations & The Employee Handbook, Venue Layout & The Cavalier Shop Planogram)*
-
-**Describing the Economics of the Sports, Entertainment, and Event Industries**
-
-  - **74:** Describe external factors affecting the sports, entertainment, and event industries. *(The Global Expansion)*
-
-**Exploring the Legal Aspects of Sports, Entertainment, and Event Industries**
-
+  - **74:** Describe external factors affecting the sports, entertainment, and event marketing process. *(The Global Expansion)*
   - **75:** Describe the effects of national, state, and local laws and regulations on the sports, entertainment, and event industries. *(The NIL Deal)*
   - **76:** Identify the purposes of licensing. *(The Franchise Evolution)*
 

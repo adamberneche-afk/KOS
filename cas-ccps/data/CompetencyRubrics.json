@@ -7521,17 +7521,15 @@
       "competency_id": "8177-74",
       "course": "8177",
       "task_number": 74,
-      "duty_area": "Describing the Economics of the Sports, Entertainment, and Event Industries",
-      "competency_text": "Describe external factors affecting the sports, entertainment, and event industries",
-      "demonstration_standard": "Describe external factors affecting the sports, entertainment, and event industries.",
+      "duty_area": "Exploring the Legal Aspects of Sports, Entertainment, and Event Industries",
+      "competency_text": "Describe external factors affecting the sports, entertainment, and event marketing process",
+      "demonstration_standard": "Describe external factors affecting the sports, entertainment, and event marketing process.",
       "demonstration_indicators": [
-        "Description should include how sports, entertainment, and event marketers are faced with political, economic, social, technological, environmental, and legal environments that affect strategic decisions"
+        "Description should include how sports, entertainment, and event marketers work in political, legal, and regulatory environments that affect their strategic decisions"
       ],
       "skill_questions": [
-        "How do economic factors, such as inflation or changes in consumer income, influence marketing research strategies?",
-        "What role does technology play in shaping marketing research for sports, entertainment, and event organizations?",
-        "How do marketers adjust their research strategies based on emerging digital trends?",
-        "How do legal regulations affect the way marketers collect and use consumer data in sports, entertainment, and event marketing research?"
+        "What challenges do marketers currently face?",
+        "How can marketers respond to the evolving challenges in the current landscape?"
       ],
       "sol_correlations": {
         "English": [

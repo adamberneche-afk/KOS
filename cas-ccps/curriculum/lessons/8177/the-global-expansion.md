@@ -21,7 +21,7 @@ Why does the NFL play regular-season games in London and Germany? Why does the N
 This lesson addresses the final macro-economic and marketing competencies from the **8177** framework, achieving 100% course coverage:
 
   - **Competency 51:** (Optional) Identify cultural and political environmental factors and their economic impact on the global sports, entertainment, and event industries (Understanding how merchandise is manufactured globally and how sports products/broadcasts are exported to foreign markets; Adapting brand messaging, event times, and promotional strategies to fit different cultural norms and global time zones).
-  - **Competency 74:** Describe external factors affecting the sports, entertainment, and event industries (Calculating how a strong or weak US Dollar affects the profit margin of a jersey sold in Euros, Pounds, or Yen).
+  - **Competency 74:** Describe external factors affecting the sports, entertainment, and event marketing process (Calculating how a strong or weak US Dollar affects the profit margin of a jersey sold in Euros, Pounds, or Yen).
   - **Competency 80:** Describe external factors affecting the sports, entertainment, and event marketing process (Adapting a marketing campaign to a foreign audience's culture).
 
 ## **3. Learning Objectives**
