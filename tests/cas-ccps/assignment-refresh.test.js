@@ -4,7 +4,9 @@
 // milestone competency IDs) and nothing else in the row changes. Also pins
 // the generator fixes it carries: L07 no longer grades peer replies, its
 // thin competencies use the state definition, and a milestone holding
-// several competencies lists them all, each getting evidence (37b).
+// several competencies lists them all, each getting evidence (37b). A lesson's
+// parts are refreshed like the lesson (2026-12-24); every row's criteria are
+// written before any prompt doc is opened, and a run out of time carries on.
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -15,12 +17,12 @@ const S = (f) => path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', f);
 const FILES = ['00_SharedConfig.js', '00r_RunRecord.js', '00c_CentralLedgerShared.js', '00d_TeacherDashboardShared.js', '00e_StudentDashboardShared.js', '22_LessonContextHandler.js', '23_StudentProfileManager.js',
   '31_PacingGuideManager.js', '32_CompetencyRubricImporter.js', '02_Form1_IntakeAndWorkspaceGenerator.js',
   '29_StudentContextAggregator.js', '53b_UnitAssignmentData.js', '53_AssignmentSeeder.js',
-  '54_StudentAssignments.js', '55b_LessonAssignmentData.js', '55c_Lessons.js', '55_LessonSchedule.js'].map(S);
+  '54_StudentAssignments.js', '55b_LessonAssignmentData.js', '55c_Lessons.js', '55_LessonSchedule.js', '68_LessonParts.js'].map(S);
 const TEACHER = 'owner.teacher@ccpsnet.net';
 
 function setup(opts) {
   const { exported, sandbox } = loadGasFiles(FILES,
-    ['previewAssignmentRefresh', 'refreshAssignments', 'LESSON_ASSIGNMENTS', 'UNIT_ASSIGNMENTS', 'TM_HEADERS']);
+    ['previewAssignmentRefresh', 'refreshAssignments', 'refreshAssignments_', 'LESSON_PARTS', 'casConfigId_', 'LESSON_ASSIGNMENTS', 'UNIT_ASSIGNMENTS', 'TM_HEADERS']);
   const props = sandbox.PropertiesService.getScriptProperties();
   const ledger = sandbox.SpreadsheetApp.create('Central Ledger');
   sandbox.SpreadsheetApp._registry.set(ledger.getId(), ledger);
@@ -141,4 +143,120 @@ test('refresh rewrites a stale prompt doc with the repo task, "I can" objectives
   assert.equal(doc.getBody().getText().trim(), a.promptText.trim());
   assert.match(doc.getBody().getText(), /What your work needs to show:\n\n- I can /);
   assert.equal(env.exported.previewAssignmentRefresh().changed.length, 0, 'a second run changes nothing');
+});
+
+/** A row as an older push seeded it, with its own prompt doc. */
+function staleRow(env, configId, key) {
+  const doc = env.sandbox.DocumentApp.create(configId + ' prompt template');
+  doc.getBody().setText('Old task');
+  env.tab.appendRow([configId, 'name', 'Tier 1 Core', 'persona', 'm1', '', '', '', 'old definition', TEACHER,
+    new Date(), 'LIVE', doc.getId(), 'subject', 'course', '8177-74', '', '', '', key, '']);
+  return { doc, at: env.tab.getLastRow() };
+}
+
+test('a lesson\'s parts are refreshed like the lesson: each part\'s own criteria and task, never the whole lesson\'s', () => {
+  const env = setup({ promptDoc: '' });
+  const lesson = '8177-the-global-expansion';
+  const parts = env.exported.LESSON_PARTS[lesson];
+  const seeded = parts.map((a) => Object.assign({ a }, staleRow(env, env.exported.casConfigId_(a.key), a.key)));
+  assert.equal(seeded.length, 4);
+  const p = env.exported.previewAssignmentRefresh();
+  assert.equal(p.notInRepo, 1, 'the handmade row only');
+  assert.deepEqual(p.changed.map((c) => c.configId).slice(1), parts.map((a) => 'CAS-8177-THE-GLOBAL-EXPANSION-P' + a.part));
+  env.exported.refreshAssignments();
+  seeded.forEach(({ a, doc, at }) => {
+    const row = env.tab.getRange(at, 1, 1, 21).getValues()[0];
+    assert.deepEqual(row.slice(4, 8), a.milestones);
+    assert.equal(row[8], a.definitionOfDone);
+    assert.deepEqual(row.slice(15, 19), a.milestoneCompetencyIds);
+    assert.deepEqual(JSON.parse(row[20]), a.objectives);
+    assert.equal(doc.getBody().getText().trim(), a.promptText.trim());
+  });
+  assert.equal(env.exported.previewAssignmentRefresh().changed.length, 0, 'a second run changes nothing');
+});
+
+test('every part in the repo has the fields the refresh writes, under its own ConfigID', () => {
+  const { exported } = setup();
+  const ids = {};
+  Object.values(exported.LESSON_PARTS).flat().forEach((a) => {
+    const id = exported.casConfigId_(a.key);
+    assert.ok(!ids[id], id + ' twice'); ids[id] = true;
+    assert.equal(a.milestones.length, 4, id); assert.equal(a.milestoneCompetencyIds.length, 4, id);
+    assert.ok(a.definitionOfDone && a.promptText, id);
+  });
+  assert.ok(Object.keys(ids).length >= 243);
+});
+
+test('out of time: every row\'s criteria are in, the docs carry on in the next run, and the message says so', () => {
+  const env = setup({ promptDoc: '' });
+  env.tab.getRange(2, 13).setValue(''); // the L07 row has no prompt doc
+  const parts = env.exported.LESSON_PARTS['8177-the-global-expansion'];
+  const seeded = parts.map((a) => Object.assign({ a }, staleRow(env, env.exported.casConfigId_(a.key), a.key)));
+  const old = () => seeded.filter((s) => s.doc.getBody().getText() === 'Old task').length;
+  const run = () => env.exported.refreshAssignments_({ apply: true, budgetMs: -1 }); // one doc a run
+  const first = run();
+  assert.equal(old(), 3);
+  assert.equal(first.docsLeft, 3);
+  assert.match(first.message, /Out of time with 3 prompt doc\(s\) not checked\. Run refreshAssignments\(\) again now: it carries on/);
+  seeded.forEach(({ a, at }) => assert.equal(env.tab.getRange(at, 9).getValue(), a.definitionOfDone, 'criteria first'));
+  assert.equal(run().docsLeft, 2);
+  const dry = env.exported.refreshAssignments_({ apply: false, budgetMs: -1 });
+  assert.deepEqual([dry.changed.length, dry.unchanged], [0, 2], 'the one it read and the one with no doc; not the ones it didn\'t reach');
+  assert.match(dry.message, /DRY RUN[\s\S]*Out of time with 3 prompt doc\(s\) not checked\. refreshAssignments\(\) checks them all/);
+  assert.deepEqual([run(), run()].map((r) => r.docsLeft), [1, 0], 'a preview between runs does not lose the place');
+  assert.equal(old(), 0);
+  assert.equal(run().docsLeft, 3, 'finished: the next run starts from the first doc again');
+});
+
+test('a prompt doc that can\'t be opened is counted, and the rest are still refreshed', () => {
+  const env = setup({ promptDoc: '' });
+  env.tab.getRange(2, 13).setValue(''); // the L07 row has no prompt doc
+  const a = env.exported.LESSON_PARTS['8177-the-global-expansion'];
+  const gone = staleRow(env, env.exported.casConfigId_(a[0].key), a[0].key);
+  env.tab.getRange(gone.at, 13).setValue('no-such-doc');
+  const next = staleRow(env, env.exported.casConfigId_(a[1].key), a[1].key);
+  const r = env.exported.refreshAssignments();
+  assert.equal(r.docsFailed, 1);
+  assert.match(r.message, /1 prompt doc\(s\) could not be opened or changed \(see the lines above\); refreshAssignments\(\) run again tries them again\./);
+  assert.equal(next.doc.getBody().getText().trim(), a[1].promptText.trim());
+  assert.equal(env.tab.getRange(gone.at, 9).getValue(), a[0].definitionOfDone);
+});
+
+test('a doc that failed in one run is tried again in the next, and named until it opens', () => {
+  const env = setup({ promptDoc: '' });
+  env.tab.getRange(2, 13).setValue('');
+  const seeded = env.exported.LESSON_PARTS['8177-the-global-expansion']
+    .map((a) => Object.assign({ a }, staleRow(env, env.exported.casConfigId_(a.key), a.key)));
+  const app = env.sandbox.DocumentApp, open = app.openById;
+  let calls = 0, down = true;
+  app.openById = (id) => {
+    calls++;
+    if (down && id === seeded[0].doc.getId()) throw new Error('Service Documents timed out');
+    return open.call(app, id);
+  };
+  const run = () => { calls = 0; return env.exported.refreshAssignments(); };
+  assert.equal(run().docsFailed, 1);
+  const again = run();
+  assert.deepEqual([calls, again.docsFailed], [1, 1], 'only the one that failed is opened');
+  assert.match(again.message, /1 prompt doc\(s\) could not be opened/);
+  assert.equal(again.unchanged, 4, 'the row whose doc failed is not called current');
+  down = false;
+  const last = run();
+  assert.deepEqual([calls, last.docsFailed, last.changed.length], [1, 0, 1]);
+  assert.equal(seeded[0].doc.getBody().getText().trim(), seeded[0].a.promptText.trim());
+  run();
+  assert.equal(calls, 4, 'finished: the next run checks them all');
+});
+
+test('a task that changes between two runs reaches a doc the first run had already done', () => {
+  const env = setup({ promptDoc: '' });
+  env.tab.getRange(2, 13).setValue('');
+  const seeded = env.exported.LESSON_PARTS['8177-the-global-expansion']
+    .map((a) => Object.assign({ a }, staleRow(env, env.exported.casConfigId_(a.key), a.key)));
+  env.exported.refreshAssignments_({ apply: true, budgetMs: -1 });
+  // The copy the code reads: `exported` hands back plain copies.
+  env.sandbox.__exported.LESSON_PARTS['8177-the-global-expansion'].forEach((a) => { a.promptText += '\nOne more step.'; });
+  const r = env.exported.refreshAssignments();
+  assert.equal(r.docsLeft, 0);
+  seeded.forEach((s) => assert.match(s.doc.getBody().getText(), /One more step\.$/));
 });
