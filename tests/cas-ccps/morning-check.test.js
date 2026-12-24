@@ -118,6 +118,24 @@ test('a paused flow is a line, and so is a switch that doesn\'t pause (13.3); wi
   assert.equal(statusOf(fx, 'Q-PAUSED'), 'DELIVERED');
 });
 
+test('student writing still open (96) is the first line, as a count; nothing while the check is off', () => {
+  const fx = setup();
+  fx.sandbox.agendaMissingDay_ = () => '';
+  const now = new fx.sandbox.Date('2026-11-30T11:15:00Z');
+  fx.props.setProperty('FLOW_2_PAUSED', 'all');
+  assert.equal(fx.exported.morningCheck_(now).lines.length, 1);
+  const tab = fx.ss.insertSheet('WritingAlerts');
+  tab.appendRow(['AlertID', 'FoundAt']);
+  tab.appendRow(['WAL-1', new Date('2026-11-29T22:00:00Z'), 'student1@example.invalid', 'WARM_UP', 'Q1', '', 'made up', 'm1',
+    'teacher@ccpsnet.net', 'OPEN', '', '', '', '', '']);
+  const lines = fx.exported.morningCheck_(now).lines;
+  assert.match(lines[0], /^1 piece of student writing .* still open at the top of your Teacher Dashboard \(Nov 29\)/);
+  assert.match(lines[1], /^Paused on purpose/);
+  assert.doesNotMatch(lines[0], /student1|made up/);
+  fx.sandbox.writingAlertLines_ = () => { throw new Error('no sheet'); };
+  assert.match(fx.exported.morningCheck_(now).lines[0], /alerts about student writing couldn't be read \(no sheet\)/, 'and it says when it can\'t look');
+});
+
 test('the notice: one email, no push; with no address it says so and sends nothing', () => {
   const fx = setup();
   const result = { day: '2026-11-30', lines: ['Today\'s agenda was missing: made it.',

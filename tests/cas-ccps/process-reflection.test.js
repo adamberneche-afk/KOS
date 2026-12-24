@@ -108,7 +108,7 @@ function sessionAs(email) {
 }
 
 function loadDashboard(flag, docBody, objectives) {
-  const loaded = loadGasFiles([S('00_SharedConfig.js'), S('00f_SystemTextScreen.js'), S('00c_CentralLedgerShared.js'), S('00d_TeacherDashboardShared.js'), S('00e_StudentDashboardShared.js'), S('63_DocHeader.js'), S('13_StudentDashboard.js'), S('71_TurnInCodes.js'), S('71b_TurnInStudent.js'), S('75_FormReader.js'), S('77_SlidesReader.js'), S('78_SheetReader.js')],
+  const loaded = loadGasFiles([S('00_SharedConfig.js'), S('00f_SystemTextScreen.js'), S('00c_CentralLedgerShared.js'), S('00d_TeacherDashboardShared.js'), S('00e_StudentDashboardShared.js'), S('63_DocHeader.js'), S('13_StudentDashboard.js'), S('71_TurnInCodes.js'), S('71b_TurnInStudent.js'), S('00s_SafetyWords.js'), S('96_WritingAlerts.js'), S('96b_WritingCheck.js'), S('75_FormReader.js'), S('77_SlidesReader.js'), S('78_SheetReader.js')],
     ['submitMyWork', 'getSubmitReflection', 'LEDGER', 'handleStudentDocRequest_'],
     { Session: sessionAs('ben@ccpsnet.net') });
   const { sandbox, exported } = loaded;

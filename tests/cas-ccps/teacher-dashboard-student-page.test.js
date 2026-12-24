@@ -158,7 +158,7 @@ test('the student page and the Student Context list carry the counter for the st
 });
 
 test('the Student Dashboard shows the student every teacher\'s count for each of their courses', () => {
-  const SD = ['00_SharedConfig.js', '00k_FlowPause.js', '00c_CentralLedgerShared.js', '00d_TeacherDashboardShared.js', '00i_CasTheme.js', '00e_StudentDashboardShared.js', '63_DocHeader.js', '13_StudentDashboard.js', '80_WarmUpPoints.js', '91_TalkRequests.js', '91b_TalkRequestStudent.js', '13g_StudentDashboardCards.js', '94_ResultCorrections.js', '13e_StudentDashboardWarmUpCue.js', '13c_StudentDashboardLessons.js', '55c_Lessons.js', '71_TurnInCodes.js', '71b_TurnInStudent.js']
+  const SD = ['00_SharedConfig.js', '00k_FlowPause.js', '00c_CentralLedgerShared.js', '00d_TeacherDashboardShared.js', '00i_CasTheme.js', '00e_StudentDashboardShared.js', '63_DocHeader.js', '13_StudentDashboard.js', '80_WarmUpPoints.js', '91_TalkRequests.js', '91b_TalkRequestStudent.js', '13g_StudentDashboardCards.js', '94_ResultCorrections.js', '13e_StudentDashboardWarmUpCue.js', '13c_StudentDashboardLessons.js', '55c_Lessons.js', '71_TurnInCodes.js', '71b_TurnInStudent.js', '00s_SafetyWords.js', '96_WritingAlerts.js', '96b_WritingCheck.js']
     .map(f => path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', f));
   const { exported, sandbox } = loadGasFiles(SD, ['getStudentDashboardData', 'LEDGER', 'SCRDL', 'buildStudentDashboardHtml_'],
     { Session: { getActiveUser: () => ({ getEmail: () => AMY }), getEffectiveUser: () => ({ getEmail: () => AMY }),

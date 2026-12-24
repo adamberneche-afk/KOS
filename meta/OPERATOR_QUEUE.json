@@ -434,6 +434,18 @@
       "done": null
     },
     {
+      "id": "writing-alert-test",
+      "title": "Send yourself a test student-writing alert",
+      "project": "Teacher Dashboard",
+      "file": null,
+      "function": null,
+      "due": "2027-01-05",
+      "after": "push-watchdog-fix",
+      "kind": "manual",
+      "note": "More ▾ › Send a test alert. A TEST email should arrive within about five minutes; leave it unopened and a second one follows five minutes later. Then Read now, and Close this test. The check on student writing stays off.",
+      "done": null
+    },
+    {
       "id": "ntfy-token",
       "title": "Save an ntfy.sh access token as FAMILY_ALERT_NTFY_TOKEN",
       "project": "Family Mail Sentinel",
@@ -1079,6 +1091,18 @@
       "after": null,
       "kind": "decide",
       "note": "The Family Mail Sentinel's safety email goes to the teacher only.",
+      "done": null
+    },
+    {
+      "id": "writing-alert-answers",
+      "title": "Student-writing alert: get a counselor’s and an administrator’s answers",
+      "project": "Repo",
+      "file": null,
+      "function": null,
+      "due": null,
+      "after": null,
+      "kind": "decide",
+      "note": "The alert (96) is built and switched off. Before STUDENT_WRITING_CHECK is set to \"all\": a counselor reads the word list (00s), and the school says who the backup person is, what students and families are told, how long an alert is kept, and what happens out of school hours. The plan’s decisions table lists them.",
       "done": null
     },
     {

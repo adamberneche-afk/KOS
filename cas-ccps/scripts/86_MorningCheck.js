@@ -21,7 +21,8 @@
 //      Students on the Talk to list (91) are a line: how many, and how old
 //      the oldest request is, so it is in front of the teacher before class.
 //      A flow paused on purpose (00k's FLOW_<n>_PAUSED) is a line, and so
-//      is a switch set to a value that doesn't pause.
+//      is a switch set to a value that doesn't pause. Student writing that may
+//      mean danger and is still open (96c) comes before all of them.
 //   4. The notice: every school day, one email to the teacher (Google's
 //      own mail, nothing outside the domain): what 1–3 did, or "all clear",
 //      and the overnight check's count (34c). The run is stamped in
@@ -30,7 +31,7 @@
 // SCHEDULED, NEVER URGENT (the operator, 12-06): a problem with the system
 // waits for a scheduled notice (this one, or 86b's at 3:45) and never
 // interrupts. The loud channel is for a student who may be in danger only:
-// the Family Mail Sentinel's safety push (60), the one send outside Google.
+// the Family Mail Sentinel's email (60d) and the student-writing alert's (96c).
 //
 // DATA BOUNDARY: the email carries dates and counts only: no student,
 // course name, queue ID or file. It goes to the teacher's own address.
@@ -62,7 +63,12 @@ function morningCheck_(now) {
   const cfg = getConfig_();
   const ss = SpreadsheetApp.openById(cfg.ledgerSsId);
   const day = localYmd_(now);
-  const lines = [];
+  let lines = [];
+  try {
+    lines = writingAlertLines_(ss, cfg, now); // 96c
+  } catch (e) {
+    lines.push("The alerts about student writing couldn't be read (" + e.message + "): open your Teacher Dashboard.");
+  }
 
   let agenda;
   try {

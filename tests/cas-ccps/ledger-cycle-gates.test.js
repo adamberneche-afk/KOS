@@ -89,6 +89,8 @@ function setup(opts = {}) {
   sb.ScriptApp.newTrigger('runLedgerCycle').timeBased().everyMinutes(1).create();
   const last = { _backstop: clock.ms - (opts.backstopAgo === undefined ? MIN : opts.backstopAgo) };
   jobs.forEach((fn) => { last[fn] = opts.lastRun === undefined ? clock.ms - 61 * 1000 : opts.lastRun; });
+  // The always-on jobs, when a test doesn't ask for them, aren't due.
+  ['registerDeliveredWarmUps', 'runWritingAlerts'].forEach((fn) => { if (!jobs.includes(fn)) last[fn] = clock.ms + 7 * 24 * 60 * MIN; });
   props.setProperty('LEDGER_CYCLE_LAST_RUN', JSON.stringify(last));
 
   const calls = [];

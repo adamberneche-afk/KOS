@@ -5399,3 +5399,33 @@ The teacher does that in Turn-in codes: Review answers with the box ticked, or
 Give a code.
 
 Tests: `turn-in-code.test.js`.
+
+### 2026-12-24 — Student writing that may mean someone is in danger: the alert, switched off
+
+Nothing told anyone when a student's own writing suggested danger (the audit's
+finding 3). The check, the emails and the teacher's list are built (96, 96b to
+96e) and **off** until a counselor has approved the word list and the school
+has named a backup person, said what students and families are told, and said
+how long an alert is kept.
+
+- **The check** (96b) runs where a student's words arrive, before any rule can
+  turn them away: Submit (13), the reflection, every save of a warm-up, the
+  turn-in answer (71b), a warm-up in a Doc (25). Off, it returns at once. It
+  never changes what the student sees.
+- **The word list** moved out of 60b into 00s, unchanged, so family mail and
+  student writing read the same words.
+- **The emails** (96c) hold a count and the dashboard's link. The second, to
+  the teacher and the backup person, goes when nobody opened the alert within
+  an hour of a school day. A second pass every five minutes reads what was
+  saved, in case a page's check failed.
+- **The teacher's list** (96d, 96e) shows a count until Read now. More ▾ ›
+  Send a test alert goes the same way as a real one, with the check on or off.
+- **The Ledger cycle** (64) added its always-on jobs only when it was
+  installed, so a new one would have waited for a reinstall. It now adds them
+  as it runs.
+
+Not built: holding the AI's feedback, a second check by an AI model, and a look
+back at writing saved before the check is on.
+
+Tests: `writing-alerts.test.js`, `ledger-cycle.test.js`,
+`family-mail-sentinel.test.js`, `teacher-dashboard-more-menu.test.js`.

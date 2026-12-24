@@ -46,6 +46,7 @@ function turnInView_(ss, cfg, row, now, cache) {
   if (!prompt) return null;
   if (!turnInTermOpen_(ss, row, now, cache)) return { state: "TERM_CLOSED" };
   const view = { state: "ANSWER", kind: prompt.kind, question: prompt.question, goals: prompt.goals || [], minWords: REFLECTION_MIN_WORDS };
+  if (writingCheckOn_(cfg)) view.sendShort = true; // the page sends a short answer too: it is read, then turned away
   if (check && String(check[TCHK.STATUS]).trim() === TURN_IN_NOT_YET) {
     view.state = TURN_IN_NOT_YET;
     view.reason = String(check[TCHK.REASON] || "").trim();
@@ -96,6 +97,9 @@ function _turnInSubmit_(configId, text, now) {
   if (!row) return _turnInRefuse_("NOT_REGISTERED");
   const ss = SpreadsheetApp.openById(cfg.ledgerSsId);
   if (!turnInSwitchCoversRow_(ss, row)) return _turnInRefuse_("OFF");
+  // Before any rule can turn the answer away (96b).
+  writingCheck_(cfg, { kind: "TURN_IN", ref: String(row[LEDGER.CONFIG_ID]).trim(), student: googleId,
+    fileId: row[LEDGER.FILE_ID], typed: true, text: text });
   const before = turnInView_(ss, cfg, row, now);
   if (!before) return _turnInRefuse_("NO_FEEDBACK");
   if (before.state === "READY") return Object.assign(_turnInRefuse_("HAS_CODE"), { turnIn: before });
@@ -271,7 +275,7 @@ function turnInCardHtml(a) {
     h += '<label class="ti-q" for="' + id + '-a">' + esc(t.question) + '</label>' +
       '<textarea id="' + id + '-a" class="ti-a" rows="3" data-config="' + esc(a.configId) + '" data-min="' + min + '" oninput="turnInInput(this)">' + esc(draft) + '</textarea>' +
       '<div class="ti-count" id="' + id + '-a-n">' + countWords(draft) + ' of ' + min + ' words</div>' +
-      '<button type="button" class="act act-secondary" data-config="' + esc(a.configId) + '" data-min="' + min + '" onclick="turnInSend(this)">Send answer</button>';
+      '<button type="button" class="act act-secondary" data-config="' + esc(a.configId) + '" data-min="' + min + '"' + (t.sendShort ? ' data-short="1"' : '') + ' onclick="turnInSend(this)">Send answer</button>';
   }
   h += '<div class="ti-msg' + (msg ? (msg.ok ? " ok" : " err") : "") + '" id="' + id + '-msg" role="status" aria-live="polite">' + (msg ? esc(msg.text) : "") + '</div>';
   return h + '</div>';
@@ -293,7 +297,7 @@ function turnInSend(btn) {
   var configId = btn.getAttribute("data-config");
   var min = Number(btn.getAttribute("data-min")) || TI_MIN_WORDS;
   var text = _tiDrafts[configId] || "";
-  if (countWords(text) < min) {
+  if (countWords(text) < min && !(text.trim() && btn.getAttribute("data-short"))) {
     _tiMsgs[configId] = { ok: false, text: "Write at least " + min + " words, in your own words." };
     _tiRerender();
     return;

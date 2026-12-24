@@ -19,7 +19,7 @@ const { loadGasFiles } = require('../harness/gas-sandbox');
 const S = (f) => path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', f);
 const JOBS = ['bridgeQueue', 'runStagingTurnstile', 'buildFlowInputRows', 'harvestFlowInputResults',
   'backPropagateCompletions', 'buildWarmUpFlowInputs', 'harvestWarmUpFlowReturns', 'registerDeliveredWarmUps',
-  'runAlignmentLogBackfill_', 'runQueueWatchdog'];
+  'runAlignmentLogBackfill_', 'runQueueWatchdog', 'runWritingAlerts'];
 // The jobs every minute since 2026-11-14 (harvestFlowInputResults was 5,
 // backPropagateCompletions 2): restore gives each a 1-minute trigger.
 
@@ -53,10 +53,19 @@ test('install replaces the jobs\' own triggers with one cycle trigger; preview c
   env.exported.installLedgerCycle();
   assert.deepEqual(env.handlers().sort(), ['buildWarmUpQueues', 'runLedgerCycle']);
   assert.deepEqual(JSON.parse(env.props.getProperty('LEDGER_CYCLE_JOBS')),
-    ['bridgeQueue', 'buildWarmUpFlowInputs', 'runQueueWatchdog', 'registerDeliveredWarmUps'],
-    'registerDeliveredWarmUps is a job even with no trigger of its own');
+    ['bridgeQueue', 'buildWarmUpFlowInputs', 'runQueueWatchdog', 'registerDeliveredWarmUps', 'runWritingAlerts'],
+    'registerDeliveredWarmUps and runWritingAlerts (96c) are jobs even with no trigger of their own');
   env.exported.installLedgerCycle();
   assert.equal(env.handlers().filter((h) => h === 'runLedgerCycle').length, 1, 'idempotent');
+});
+
+test('a cycle installed before a job was always on runs it without a reinstall; no cycle, no jobs', () => {
+  const env = setup(['bridgeQueue']);
+  env.exported.installLedgerCycle();
+  env.props.setProperty('LEDGER_CYCLE_JOBS', JSON.stringify(['bridgeQueue'])); // as an older install left it
+  assert.deepEqual(env.exported.runLedgerCycle().ran, ['bridgeQueue', 'runWritingAlerts', 'registerDeliveredWarmUps']);
+  env.props.deleteProperty('LEDGER_CYCLE_JOBS');
+  assert.equal(env.exported.lcRecordedJobs_(env.props).length, 0);
 });
 
 test('the cycle runs only recorded jobs, at their cadence, and keeps going past an error', () => {
@@ -64,15 +73,15 @@ test('the cycle runs only recorded jobs, at their cadence, and keeps going past 
   env.exported.installLedgerCycle();
   env.sandbox.harvestWarmUpFlowReturns = () => { throw new Error("We're sorry, a server error occurred."); };
   const first = env.exported.runLedgerCycle();
-  assert.deepEqual(first.ran.sort(), ['bridgeQueue', 'registerDeliveredWarmUps', 'runQueueWatchdog']);
+  assert.deepEqual(first.ran.sort(), ['bridgeQueue', 'registerDeliveredWarmUps', 'runQueueWatchdog', 'runWritingAlerts']);
   assert.match(first.errors[0], /^harvestWarmUpFlowReturns: We're sorry/);
   assert.equal(env.calls.indexOf('runStagingTurnstile'), -1, 'never installed, never run');
 
-  // A minute later only the 1-minute job is due.
+  // A minute later only the 1-minute jobs are due.
   const last = JSON.parse(env.props.getProperty('LEDGER_CYCLE_LAST_RUN'));
   Object.keys(last).forEach((k) => { last[k] -= 61 * 1000; });
   env.props.setProperty('LEDGER_CYCLE_LAST_RUN', JSON.stringify(last));
-  assert.deepEqual(env.exported.runLedgerCycle().ran, ['bridgeQueue']);
+  assert.deepEqual(env.exported.runLedgerCycle().ran, ['bridgeQueue', 'runWritingAlerts']);
   assert.equal(env.props.getProperty('LEDGER_CYCLE_BUSY_UNTIL'), null, 'the guard is cleared');
 });
 
@@ -105,7 +114,7 @@ test('no job starts after the time budget; the rest wait for the next cycle', ()
   env.sandbox.bridgeQueue = () => { t += 5 * 60 * 1000; };
   const r = env.exported.runLedgerCycle();
   env.sandbox.Date.now = realNow;
-  assert.deepEqual([r.ran, r.deferred], [['bridgeQueue'], ['runStagingTurnstile', 'registerDeliveredWarmUps']]);
+  assert.deepEqual([r.ran, r.deferred], [['bridgeQueue'], ['runStagingTurnstile', 'runWritingAlerts', 'registerDeliveredWarmUps']]);
 });
 
 test('restore puts each job\'s own trigger back at an accepted cadence and removes the cycle', () => {
@@ -113,9 +122,9 @@ test('restore puts each job\'s own trigger back at an accepted cadence and remov
   env.exported.installLedgerCycle();
   const r = env.exported.restoreLedgerTriggers();
   assert.deepEqual(r.restored, ['bridgeQueue (1 min)', 'backPropagateCompletions (1 min)',
-    'registerDeliveredWarmUps (5 min)', 'runQueueWatchdog (10 min)']);
+    'registerDeliveredWarmUps (5 min)', 'runQueueWatchdog (10 min)', 'runWritingAlerts (1 min)']);
   assert.deepEqual(env.handlers().sort(),
-    ['backPropagateCompletions', 'bridgeQueue', 'registerDeliveredWarmUps', 'runQueueWatchdog']);
+    ['backPropagateCompletions', 'bridgeQueue', 'registerDeliveredWarmUps', 'runQueueWatchdog', 'runWritingAlerts']);
   assert.equal(env.props.getProperty('LEDGER_CYCLE_JOBS'), null);
 });
 
@@ -137,7 +146,7 @@ test('the two installers add their job to an installed cycle, once, with no trig
   const r = env.exported.installRegistrationTrigger();
   assert.match(r.message, /already runs in the Ledger cycle/);
   assert.deepEqual(JSON.parse(env.props.getProperty('LEDGER_CYCLE_JOBS')),
-    ['bridgeQueue', 'registerDeliveredWarmUps', 'runAlignmentLogBackfill_']);
+    ['bridgeQueue', 'registerDeliveredWarmUps', 'runWritingAlerts', 'runAlignmentLogBackfill_']);
   assert.deepEqual(env.handlers(), ['runLedgerCycle']);
   assert.ok(env.exported.runLedgerCycle().ran.includes('runAlignmentLogBackfill_'));
 });
@@ -150,7 +159,7 @@ test('installPartUnlocks adds unlockReadyParts to the cycle, or its own trigger 
   env.exported.installLedgerCycle();
   env.exported.installPartUnlocks();
   assert.deepEqual(JSON.parse(env.props.getProperty('LEDGER_CYCLE_JOBS')),
-    ['bridgeQueue', 'registerDeliveredWarmUps', 'unlockReadyParts']);
+    ['bridgeQueue', 'registerDeliveredWarmUps', 'runWritingAlerts', 'unlockReadyParts']);
   assert.deepEqual(env.handlers(), ['runLedgerCycle']);
   const bare = setup([]);
   bare.exported.installPartUnlocks();
@@ -165,11 +174,11 @@ test('installIntakeTriggers adds the three intake jobs to the cycle, or each its
   env.exported.installIntakeTriggers();
   env.exported.installIntakeTriggers();
   assert.deepEqual(JSON.parse(env.props.getProperty('LEDGER_CYCLE_JOBS')),
-    ['buildFlowInputRows', 'registerDeliveredWarmUps', 'bridgeQueue', 'runStagingTurnstile', 'backPropagateCompletions']);
+    ['buildFlowInputRows', 'registerDeliveredWarmUps', 'runWritingAlerts', 'bridgeQueue', 'runStagingTurnstile', 'backPropagateCompletions']);
   assert.deepEqual(env.handlers(), ['runLedgerCycle']);
   const ran = env.exported.runLedgerCycle().ran.sort();
   assert.deepEqual(ran, ['backPropagateCompletions', 'bridgeQueue', 'buildFlowInputRows', 'registerDeliveredWarmUps',
-    'runStagingTurnstile']);
+    'runStagingTurnstile', 'runWritingAlerts']);
 
   const bare = setup([]);
   bare.exported.installIntakeTriggers();
@@ -322,7 +331,7 @@ test('LEDGER_CYCLE_EVERY slows a job without a push; a bad value is ignored', ()
   const last = JSON.parse(env.props.getProperty('LEDGER_CYCLE_LAST_RUN'));
   Object.keys(last).forEach((k) => { last[k] -= 61 * 1000; });
   env.props.setProperty('LEDGER_CYCLE_LAST_RUN', JSON.stringify(last));
-  assert.deepEqual(env.exported.runLedgerCycle().ran, ['bridgeQueue'], 'the harvest waits its 5 minutes');
+  assert.deepEqual(env.exported.runLedgerCycle().ran, ['bridgeQueue', 'runWritingAlerts'], 'the harvest waits its 5 minutes');
   assert.match(env.exported.lcTimingReport_(env.props).schedule, /harvestFlowInputResults every 5/);
   env.props.setProperty('LEDGER_CYCLE_EVERY', 'not json');
   assert.equal(env.exported.lcJobEvery_('harvestFlowInputResults', env.props), 1);

@@ -37,7 +37,7 @@ CAS gives students feedback and gives the teacher information. **No summative gr
 |---|---|---|
 | That a student can never see the suggested rating (the SCR rating) | `37_FlowInputBuilder.js` strips it from the comment a student reads, but keeps it in the Doc when feedback is written into the Doc; one live submission has not been checked | 5.5 |
 | That a student can ask for a human review of any result | The sign-up to talk (above) covers work that came back Revise at least twice, not a first result, a warm-up score or a rating; whether it is the review the statute describes isn't decided | The operator, and the division (5.2) |
-| That CAS responds to a student in danger | It does not. A concern is handled by people and the school's own procedure; an automated hold is only proposed | 7.3 (proposed), and the division's procedure |
+| That CAS notices or responds to a student in danger | It does not. A word check that would email the teacher is built and switched off (`96`); even switched on it can miss things, and a person decides what a match means. A concern is handled by people and the school's own procedure; an automated hold is only proposed | A counselor's review of the word list, a named backup person, and the division's procedure (7.3) |
 | How often the teacher changes an AI result | Every change is logged with the AI's own result (`ResultCorrections`, `WarmUpScoreChanges`, `SCRDecisionLog`), but nothing adds them up yet | 7.1 |
 | That the feedback is the same for every student | A consistency probe tests agreement on dialect variants; it does not prove fairness | 7.2, 10.2 |
 

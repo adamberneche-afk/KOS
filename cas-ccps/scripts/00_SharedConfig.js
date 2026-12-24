@@ -166,7 +166,7 @@ function getConfig_() {
     // Default is "false" — explicit opt-in required per installation. Set
     // M2_ENABLED = true in Script Properties to activate. A cloned ledger
     // without this property skips all M2 handlers.
-    m2Enabled:                       p.M2_ENABLED || "false",
+    m2Enabled:                       p.M2_ENABLED || "false", writingCheck: p.STUDENT_WRITING_CHECK || "", writingBackupEmail: p.STUDENT_WRITING_BACKUP_EMAIL || "", // 96: the check on student writing
 
     // ── Shared tab names: TABS below (a copy, so a caller can't change the
     // shared one) ──
@@ -252,7 +252,7 @@ const SHARED_CONFIG_KEYS = [
   "LEDGER_CYCLE_EVERY",
   "LEDGER_CYCLE_GATES",
   "LEDGER_CYCLE_QUIET",
-  "LEDGER_CYCLE_BACKSTOP", "HOME_LANGUAGE", "ROSTER_CONFIG_ID", "FLOW_2_PAUSED", "FLOW_3_PAUSED", "FLOW_4_PAUSED", "FLOW_6_PAUSED" // 85: home language, per course; 52: the roster import's assignment; 00k: the pause per flow
+  "LEDGER_CYCLE_BACKSTOP", "HOME_LANGUAGE", "ROSTER_CONFIG_ID", "FLOW_2_PAUSED", "FLOW_3_PAUSED", "FLOW_4_PAUSED", "FLOW_6_PAUSED", "STUDENT_WRITING_CHECK", "STUDENT_WRITING_BACKUP_EMAIL" // 85: home language, per course; 52: the roster import's assignment; 00k: the pause per flow; 96: the check on student writing
 ];
 
 // The system-text screen (SYSTEM_TEXT_PATTERNS, findSystemText_,

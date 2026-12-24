@@ -28,7 +28,7 @@ const SCRIPTS = path.join(REPO, 'cas-ccps', 'scripts');
 const PATHS = [
   path.join(SCRIPTS, '00_SharedConfig.js'), path.join(SCRIPTS, '00c_CentralLedgerShared.js'), path.join(SCRIPTS, '00d_TeacherDashboardShared.js'), path.join(SCRIPTS, '00e_StudentDashboardShared.js'),
   path.join(SCRIPTS, '60_FamilyMailSentinel.js'),
-  path.join(SCRIPTS, '60b_FamilyMailFold.js'),
+  path.join(SCRIPTS, '60b_FamilyMailFold.js'), path.join(SCRIPTS, '00s_SafetyWords.js'),
   path.join(SCRIPTS, '60d_SafetyAlert.js'),
   path.join(SCRIPTS, '60e_SafetyAlertRecord.js'),
   path.join(SCRIPTS, '61_FamilyMailPrompt.js'),

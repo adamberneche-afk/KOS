@@ -31,6 +31,7 @@
 // registerDeliveredWarmUps is always one of the cycle's jobs (LC_ALWAYS): the
 // setup wizard (28) put its trigger in the Unified Manual project, so the
 // Ledger never had one and 117 warm-ups were registered by hand on 10-19.
+// So is runWritingAlerts (96c), so no installer has to be remembered for it.
 // installRegistrationTrigger() and installAlignmentBackfillTrigger() are the
 // Run-menu entry points for those two jobs (2026-10-20): each adds its job to
 // the cycle, or gives it its own trigger when the cycle isn't installed.
@@ -105,7 +106,7 @@ const LC_DAILY_TRIGGER_MINUTES = 360;
 // feedback (or a turn-in code, or the next part) run every minute since
 // 2026-11-14; the warm-up jobs and the watchdog keep the installers'
 // cadences.
-const LC_ALWAYS = ["registerDeliveredWarmUps"];
+const LC_ALWAYS = ["registerDeliveredWarmUps", "runWritingAlerts"];
 
 const LC_JOBS = [
   { fn: "bridgeQueue",               every: 1  }, // 03
@@ -120,6 +121,7 @@ const LC_JOBS = [
   { fn: "runQueueWatchdog",          every: 10 }, // 34
   { fn: "unlockReadyParts",          every: 1  }, // 68 (5 before 2026-11-14)
   { fn: "runTurnInCheckFlow",        every: 1  }, // 72 (Flow 6; installTurnInCheckFlow(); 2 before 2026-11-14)
+  { fn: "runWritingAlerts",          every: 1  }, // 96c (student writing that may mean danger; its check is a glance while nothing is due)
 ];
 
 // The jobs between a student's Submit and the feedback on their card, in
@@ -182,6 +184,7 @@ const LC_GATES = {
   "backPropagateCompletions": "backPropagateHasWork_",     // 03
   "unlockReadyParts":         "partUnlocksHaveWork_",      // 68
   "runTurnInCheckFlow":       "turnInCheckHasWork_",       // 72
+  "runWritingAlerts":         "writingAlertsHaveWork_",    // 96c
 };
 // Flow 6 is one job already (harvest, then retry and send), and what feeds
 // it (a student's answer) is written by the Student Dashboard, so it has no
@@ -942,10 +945,13 @@ function lcProjection_(props, timing) {
 }
 
 /** The jobs installLedgerCycle() found triggers for. */
+// The installed cycle's jobs, [] when it isn't installed. LC_ALWAYS's are
+// added here, so one new since the install runs from the first cycle after a push.
 function lcRecordedJobs_(props) {
   try {
     const v = JSON.parse(props.getProperty(LC_PROP_JOBS) || "[]");
-    return Array.isArray(v) ? v : [];
+    if (!Array.isArray(v) || !v.length) return [];
+    return v.concat(LC_ALWAYS.filter(function (fn) { return v.indexOf(fn) === -1; }));
   } catch (e) {
     return [];
   }

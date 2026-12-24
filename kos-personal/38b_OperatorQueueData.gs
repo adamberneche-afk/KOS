@@ -261,6 +261,13 @@ const OPERATOR_QUEUE_ROWS = [
     "done": null
   },
   {
+    "id": "writing-alert-test",
+    "title": "Send yourself a test student-writing alert",
+    "function": null,
+    "due": "2027-01-05",
+    "done": null
+  },
+  {
     "id": "ntfy-token",
     "title": "Save an ntfy.sh access token as FAMILY_ALERT_NTFY_TOKEN",
     "function": "familyAlertStatus",
@@ -634,6 +641,13 @@ const OPERATOR_QUEUE_ROWS = [
   {
     "id": "safety-alert-backup",
     "title": "Who else gets a safety alert while the teacher is away",
+    "function": null,
+    "due": null,
+    "done": null
+  },
+  {
+    "id": "writing-alert-answers",
+    "title": "Student-writing alert: get a counselor’s and an administrator’s answers",
     "function": null,
     "due": null,
     "done": null
