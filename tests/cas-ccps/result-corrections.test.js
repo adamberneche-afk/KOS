@@ -261,7 +261,7 @@ function panel(d) {
   const run = { withSuccessHandler(f) { ok = f; return run; }, withFailureHandler() { return run; },
     getResultToCorrect() { ok(d); }, saveResultCorrection(...a) { calls.push(a); out.answer = () => ok({ success: true, note: 'Saved.' }); if (!out.hold) out.answer(); } };
   const ctx = vm.createContext({ google: { script: { run } }, loadData() { calls.push('reload'); }, showToast() {}, safeDocUrl: (u) => u, escNum: (n) => String(n),
-    esc: (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'), jsAttr: (s) => String(s).replace(/'/g, "\\'"),
+    esc: (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'), jsAttr: (s) => String(s).replace(/\\/g, '\\\\').replace(/'/g, "\\'"),
     document: { getElementById: el, querySelector: () => ({ focus() {} }), querySelectorAll: () => radios, addEventListener() {} } });
   vm.runInContext(html.slice(html.indexOf('<script>') + 8, html.indexOf('</script>')), ctx);
   return Object.assign(out, { ctx, el, radios, calls, goals: () => plain(vm.runInContext('_rc.goals', ctx)), result: () => vm.runInContext('_rc.result', ctx) });
