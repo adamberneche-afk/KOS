@@ -2,13 +2,13 @@
 
 Split out of `leader-hub/README.md` on 2026-11-17; the README maps where everything is.
 
-The single file (about 19,000 lines) is now generated from 14 fragments under
+The single file (about 19,000 lines) is now generated from 15 fragments under
 `src/` (`00-shell-head.html` through `13-markup-modals-tail.html`) via
 `tools/leaderhub-build/build.js` — see that tool's own README.md for the
 full design rationale (why a pure textual concatenation is safe here
 despite 189+ scattered top-level declarations and no central config
 object) and one region flagged honestly as tangled, not cleanly modular
-(`12-integrations-pacing-subplan-brag.html`, ~3,600 lines mixing several
+(`12-integrations-pacing-subplan-brag.html`, ~3,400 lines mixing several
 genuinely unrelated features).
 
 **The build does more than concatenate now.** Chasing the

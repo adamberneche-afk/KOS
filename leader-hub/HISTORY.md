@@ -193,3 +193,34 @@ The draft check (`EmailBridge.gs`) refused an email for a phrase such as "I do
 not have a signed permission slip" or "couldn't open the form". It now refuses
 only the model saying it couldn't read or wasn't given what it needed. The
 patterns are shared with cas-ccps; its HISTORY.md has the measurements.
+
+## The Sub Plan prints what the teacher typed, 2026-12-24
+
+The December audit (finding 37) read a generated plan against the form. The
+generator asked each block for `p.id` and `p.activity`; the blocks have
+neither, so nothing failed and nothing showed:
+
+- **Dropped:** the instructions, the Canvas links and the four "Where Things
+  Are" boxes never printed. Invented placeholders did.
+- **Wrong:** every schedule printed as "2-Hour Delay" (the code compared with
+  keys that don't exist), and every student note printed under every period
+  (`undefined === undefined`), without the student's name.
+- **Guessed:** the nurse, AED, folder and seating boxes came filled in with
+  sample rooms, saved as if typed; the default instructions named a lesson
+  found by counting class meetings.
+- **Carried over:** instructions were saved by block number, so one absence's
+  words showed for another day's class. Changing the schedule or the day by
+  hand didn't redraw the classes.
+
+Now one function, `composeSubPlan()`, makes the words for the page, the Google
+Doc, the copy, the print and the email. A fact nobody typed prints as a
+`[blank]`, and the status names what's missing; the four sample answers count
+as blank wherever they were saved. Instructions are saved by date and class;
+what was saved by block number is left alone and not used. Student notes print
+once, by name, on their own last page, and the emailed copy and the 30-plan
+log leave them out. The log's older entries keep what they had.
+
+The code moved out of `src/10` and `src/12` (both at their size budget) into
+`src/11b-sub-plan.html`, and both budgets came down. `tests/leaderhub/sub-plan.test.js`
+runs the whole generator against the real bell schedules and calendar: 12 of
+its 13 tests fail on the old code.
