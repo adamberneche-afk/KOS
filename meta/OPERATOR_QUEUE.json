@@ -194,6 +194,18 @@
       "done": null
     },
     {
+      "id": "competency-id-repair",
+      "title": "Repair the competency IDs stored as dates",
+      "project": "Central Ledger",
+      "file": "37b_Flow2Evidence",
+      "function": "previewCompetencyIdRepair",
+      "due": "2027-01-04",
+      "after": "push-watchdog-fix",
+      "kind": "record",
+      "note": "Competencies 1 to 12 of 8175 and 8177. The preview changes nothing: per tab, how many IDs it would rewrite and how many extra rows it would remove from SCRSuggestions. Then, when you aren't rating, applyCompetencyIdRepair(). It is safe to run again. Your ratings are read correctly from the push on; the repair clears the extra rows.",
+      "done": null
+    },
+    {
       "id": "assignment-refresh",
       "title": "Refresh the assignments so TeacherMatrix carries the new wording (#808)",
       "project": "Central Ledger",

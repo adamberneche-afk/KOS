@@ -352,7 +352,7 @@ To resolve a row's course, use the same lookup existing course-scoped code uses,
 - Append `review_mode` and `teacher_rating_before_reveal` to SCRDecisionLog:
   - extend `SCRDL` and `createSCRTabs_()`;
   - add a header self-heal in the style of `_ensureScrDecisionLogArchiveColumn_()`;
-  - write all 12 columns only from `95`'s `_scrLogDecision_()`;
+  - write all 12 columns only from `95`'s `_scrDecideLocked_()`;
   - leave the `30` and `30b` writers at 10. Readers treat a missing `review_mode` as `STANDARD`.
 
 **Secondary effects.**

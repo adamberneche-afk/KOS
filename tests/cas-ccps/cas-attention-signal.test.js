@@ -15,7 +15,7 @@ const { loadGasFiles } = require('../harness/gas-sandbox');
 const S = (f) => path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', f);
 const FILES = [
   '00_SharedConfig.js', '00r_RunRecord.js', '00k_FlowPause.js', '00c_CentralLedgerShared.js', '00d_TeacherDashboardShared.js', '00e_StudentDashboardShared.js', '80_WarmUpPoints.js', '06_StagingPipeline_Turnstile.js', '10_AdminRecoveryPanel.js',
-  '22_LessonContextHandler.js', '23_StudentProfileManager.js', '30_SCRSuggestionEngine.js', '30b_SCRRetryRemediation.js',
+  '22_LessonContextHandler.js', '23_StudentProfileManager.js', '30_SCRSuggestionEngine.js', '30b_SCRRetryRemediation.js', '30c_CompetencyRows.js',
   '34_QueueWatchdog.js', '34b_CasAttentionSignal.js', '34c_OvernightHealth.js', '93c_GuardrailCounts.js', '00f_SystemTextScreen.js', '86_MorningCheck.js', '60e_SafetyAlertRecord.js', '58_LessonRollout.js', '00g_HeaderMap.js', '66_LessonDoc.js', '67_AgendaDeck.js', '87_ConfigTabReport.js', '88_ConfigChangeLog.js', '39e_ConsistencyProbe.js', '39g_HeldFeedback.js', '39h_HeldFeedbackRows.js', '88b_ConfigAuditKeysData.js', '88c_ConfigFingerprints.js', '36_WeeklyParentReport.js', '43_DeployVersionMarker_CentralLedger.js',
   '50_StudentDataAccess.js', '64_LedgerCycle.js',
   // What 34c's setup checks reach (38, 40, 41, 57 and their collaborators).
@@ -27,7 +27,7 @@ const FILES = [
 function load() {
   const env = loadGasFiles(FILES, [
     'runQueueWatchdog', 'writeCasSignal_', 'runStagingTurnstile',
-    '_stagingPipelineHealthChecks_', 'getConfig_', 'retryCandidates_',
+    '_stagingPipelineHealthChecks_', 'getConfig_', 'retryCandidates_', 'scrStandingRows_', 'SCRS',
   ]);
   const ss = env.sandbox.SpreadsheetApp.create('Central Ledger');
   const props = env.sandbox.PropertiesService.getScriptProperties();
@@ -256,6 +256,17 @@ test('writeCasSignal_: "since yesterday" compares against the end of the previou
   assert.match(signalText(env), /below satisfactory on the SCR \(a 4 or 5\): 2 \(\+2 since yesterday\)/);
 });
 
+test('writeCasSignal_: a rating the weekly run had added twice is counted once, as its decided row says', () => {
+  const env = load();
+  staging(env.ss, []);
+  const may = new Date(8177, 4, 1); // "8177-5" as Sheets stored it
+  suggestions(env.ss, [scrRow('a@s.net', may, 'CONFIRMED', 4, 2), scrRow('a@s.net', may, 'SUGGESTED', 4), scrRow('b@s.net', may, 'SUGGESTED', 3), scrRow('b@s.net', '8177-5', 'SUGGESTED', 3)]);
+  env.sandbox.checkRetryEligibility_ = () => ({ eligible: false });
+  env.exported.writeCasSignal_(okWatchdog(), new Date('2026-10-12T15:00:00Z'));
+  assert.match(signalText(env), /SCR suggestions awaiting your confirm: 1\b/);
+  assert.doesNotMatch(signalText(env), /below satisfactory/, 'the extra row\'s 4 is not the student\'s rating');
+});
+
 test('writeCasSignal_: SCR counts are cached for an hour', () => {
   const env = load();
   staging(env.ss, []);
@@ -299,7 +310,7 @@ test('retryCandidates_: teacher-decided ratings of 3 or 4 only', () => {
   const rows = [['h'],
     scrRow('a', 'C1', 'CONFIRMED', '', 3), scrRow('b', 'C1', 'OVERRIDDEN', '', 4),
     scrRow('c', 'C1', 'CONFIRMED', '', 2), scrRow('d', 'C1', 'SUGGESTED', 3)];
-  assert.deepEqual(env.exported.retryCandidates_(rows).map((c) => c.studentEmail), ['a', 'b']);
+  assert.deepEqual(env.exported.retryCandidates_(env.exported.scrStandingRows_(rows, env.exported.SCRS)).map((c) => c.studentEmail), ['a', 'b']);
 });
 
 test('runQueueWatchdog: writes the signal, and still writes it when the run fails', () => {

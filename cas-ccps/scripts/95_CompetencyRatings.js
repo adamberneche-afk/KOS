@@ -43,7 +43,6 @@ const DASHBOARD_SCRS = {
   CONFIRMED_AT: 9,
   CONFIRMED_BY: 10,
 };
-const SCR_DECIDED = { CONFIRMED: true, OVERRIDDEN: true };
 const SCR_CHANGE_REASONS = { LOOKED_AGAIN: "I looked at the work again", NEWER_WORK: "Newer work shows it", MISTAKE: "I picked the wrong one" };
 const SCR_GIVEN_LIMIT = 50; // "Ratings you gave", with no student picked
 
@@ -53,7 +52,7 @@ function getScrReviewQueue() {
   if (!_isAuthorizedTeacher_(cfg)) return { success: false, error: "Not authorized." };
   const ss = SpreadsheetApp.openById(cfg.ledgerSsId);
   const roster = _scrRoster_(cfg), texts = getCompetencyTextMap_(ss.getSheetByName(cfg.tabs.competencyRegistry));
-  const pairs = _scrPairs_(ss).filter(function (p) { return !SCR_DECIDED[p.status]; });
+  const pairs = _scrPairs_(ss).filter(function (p) { return !p.decided; });
   if (!pairs.length) return { success: true, suggestions: [], works: [], retries: _scrReadyRetries_(cfg, ss) };
   const ownership = _scrOwnership_(cfg, cfg.teacherEmail); // 00d
   const pieces = _scrPieces_(scrRetryEvidence_(ss, cfg)), works = _scrWorks_(ss, cfg);
@@ -130,23 +129,10 @@ function _scrByName_(a, b) {
   return a.studentName.localeCompare(b.studentName) || a.competencyId.localeCompare(b.competencyId);
 }
 
-// SCRSuggestions, one entry per student and competency: { email, comp, status,
-// row, rowNumber }. Sheets keeps "8175-5" written into a plain cell as a date,
-// so the ID is read back as text (32), and a pair can have a second row the
-// weekly run added when it didn't recognize the first. A decided row wins,
-// then the last.
+// SCRSuggestions, the row that stands for each student and competency (30c).
 function _scrPairs_(ss) {
   const sheet = ss.getSheetByName(TABS.scrSuggestions);
-  if (!sheet || sheet.getLastRow() < 2) return [];
-  const byKey = new Map();
-  sheet.getDataRange().getValues().forEach(function (row, i) {
-    const email = String(row[DASHBOARD_SCRS.STUDENT_EMAIL] || "").trim(), comp = competencyIdText_(row[DASHBOARD_SCRS.COMPETENCY_ID]);
-    if (!i || !email || !comp) return;
-    const key = _scrPairKey_(email, comp), prior = byKey.get(key);
-    const p = { email: email, comp: comp, status: String(row[DASHBOARD_SCRS.STATUS]).trim(), row: row, rowNumber: i + 1 };
-    if (!prior || !SCR_DECIDED[prior.status] || SCR_DECIDED[p.status]) byKey.set(key, p);
-  });
-  return Array.from(byKey.values());
+  return sheet && sheet.getLastRow() > 1 ? scrStandingRows_(sheet.getDataRange().getValues(), DASHBOARD_SCRS) : [];
 }
 
 function _scrPair_(ss, key) {
@@ -154,7 +140,7 @@ function _scrPair_(ss, key) {
 }
 
 function _scrGaveIt_(cfg, roster, p) {
-  return !!SCR_DECIDED[p.status] && roster.emails.has(p.email.toLowerCase()) &&
+  return p.decided && roster.emails.has(p.email.toLowerCase()) &&
     String(p.row[DASHBOARD_SCRS.CONFIRMED_BY] || "").trim().toLowerCase() === String(cfg.teacherEmail || "").trim().toLowerCase();
 }
 
@@ -164,7 +150,7 @@ function _scrGaveIt_(cfg, roster, p) {
 function _scrPieces_(evidence) {
   const out = new Map();
   evidence.forEach(function (e) {
-    const key = _scrPairKey_(e.email, competencyIdText_(e.comp));
+    const key = _scrPairKey_(e.email, e.comp);
     if (!out.has(key)) out.set(key, new Map());
     keepBestOutcome_(out.get(key), e.key, e.outcome);
   });
@@ -270,7 +256,7 @@ function _scrDecideLocked_(cfg, email, comp, want) {
   if (!p) return refuse("No suggestion row found for this student and " + comp + ".");
   const was = _scrNum_(p.row[DASHBOARD_SCRS.CONFIRMED_RATING]), rating = Number(want.rating);
 
-  if (first && SCR_DECIDED[p.status]) return refuse("This competency has already been decided (" + p.status + "). You can change it in Ratings you gave.");
+  if (first && p.decided) return refuse("This competency has already been decided (" + p.status + "). You can change it in Ratings you gave.");
   if (!first && !_scrGaveIt_(cfg, roster, p)) return refuse("You have no rating on file for this student and competency.");
   if (!first && was !== _scrNum_(want.shown)) return refuse("This rating changed since you opened it. Close this and open it again.");
   if ((want.type === "OVERRIDDEN" || want.type === "CHANGED") && (!Number.isInteger(rating) || rating < 1 || rating > 5)) {
@@ -286,9 +272,10 @@ function _scrDecideLocked_(cfg, email, comp, want) {
 
   const now = new Date(), back = want.type === "WITHDRAWN";
   const final = back ? "" : want.type === "CONFIRMED" ? fresh.rating : rating;
-  _scrLogDecision_(log, [_generateScrDecisionId_(), p.email, comp, fresh.rating === null ? "" : fresh.rating, final, want.type, now, cfg.teacherEmail,
+  appendCompetencyRow_(log, [_generateScrDecisionId_(), p.email, comp, fresh.rating === null ? "" : fresh.rating, final, want.type, now, cfg.teacherEmail,
     "MET:" + fresh.metCount + " NOT_MET:" + fresh.notMetCount + " PARTIALLY_MET:" + fresh.partialCount +
-      (first ? "" : " (previous rating: " + was + (back ? ")" : "; reason: " + want.reason + ")")), ""]);
+      (first ? "" : " (previous rating: " + was + (back ? ")" : "; reason: " + want.reason + ")")), ""], SCRDL.COMPETENCY_ID); // 30c
+  SpreadsheetApp.flush();
   // The row again, right before writing: another project writes this tab too.
   const row = _scrPair_(ss, key);
   if (!row) throw new Error("logged, but its SCRSuggestions row is gone");
@@ -302,14 +289,6 @@ function _scrDecideLocked_(cfg, email, comp, want) {
   Logger.log("[S95] A competency rating was saved: " + want.type + ".");
   const out = { success: true, finalRating: back ? null : final, decisionType: want.type };
   return back ? Object.assign(out, { item: outside ? null : _scrItem_(p, fresh) }) : out;
-}
-
-// Appends one decision, then writes its competency ID again as text: in a
-// plain cell Sheets keeps "8175-5" as May of the year 8175 (32).
-function _scrLogDecision_(log, row) {
-  log.appendRow(row);
-  log.getRange(log.getLastRow(), SCRDL.COMPETENCY_ID + 1).setNumberFormat("@").setValue(row[SCRDL.COMPETENCY_ID]);
-  SpreadsheetApp.flush();
 }
 
 // "SCD-" + yyyyMMdd + "-" + four hex characters.

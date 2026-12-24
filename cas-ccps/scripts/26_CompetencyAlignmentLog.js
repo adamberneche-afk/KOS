@@ -115,7 +115,7 @@ function logAlignmentForLesson_(lessonId) {
   }
 
   // ── Parse competency IDs ──────────────────────────────────────────────────
-  const rawIds = String(lessonRow[LCTX.COMPETENCY_IDS]).trim();
+  const rawIds = competencyIdText_(lessonRow[LCTX.COMPETENCY_IDS]);
   if (!rawIds) {
     return { success: false, retry: false, error: "No competency_ids on LessonContext row " + lessonId };
   }
@@ -167,9 +167,11 @@ function logAlignmentForLesson_(lessonId) {
   // first competencies were counted twice in the coverage report. One
   // setValues() either writes every row or none. The lock above means
   // nothing else appends to AlignmentLog between getLastRow() and the write.
+  // The ID cells are text first: Sheets reads "8177-5" as a date.
   try {
-    alSheet.getRange(alSheet.getLastRow() + 1, 1, rowsToAppend.length, rowsToAppend[0].length)
-      .setValues(rowsToAppend);
+    const at = alSheet.getLastRow() + 1;
+    alSheet.getRange(at, AL_COMPETENCY_ID + 1, rowsToAppend.length, 1).setNumberFormat("@");
+    alSheet.getRange(at, 1, rowsToAppend.length, rowsToAppend[0].length).setValues(rowsToAppend);
   } catch (err) {
     return { success: false, error: "Could not write AlignmentLog rows: " + err.message };
   }
@@ -326,7 +328,7 @@ function generateAlignmentReport() {
   // competency) are intentionally kept — they show breadth of coverage.
   const coverage = {};
   for (const row of myRows) {
-    const compId  = String(row[iCompId]).trim();
+    const compId  = competencyIdText_(row[iCompId]);
     const date    = String(row[iDate]).trim();
     const obj     = String(row[iObj]).trim();
     const text    = String(row[iText]).trim();

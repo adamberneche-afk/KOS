@@ -11,6 +11,7 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 const { loadGasFiles } = require('../harness/gas-sandbox');
+const { likeSheets } = require('../harness/like-sheets');
 
 const ROOT = path.join(__dirname, '..', '..');
 const MAP = require('../../tools/gas-lint/project-map.json');
@@ -216,6 +217,7 @@ test('Ratings you gave: newest first, one student\'s when asked, capped when not
 test('a competency ID Sheets stored as a date is read as its ID, listed once, and logged as text', () => {
   const env = setUp({ evidence: [1, 2, 3].map((n) => [BO, '8177-5', 'MET', 'B' + n]),
     scr: [1, 2].map(() => [BO, new Date(8177, 4, 1), 2, 3, 0, 0, 'SUGGESTED', new Date(), '', '', '']) });
+  likeSheets(env.log);
   const q = plain(env.x.getScrReviewQueue()).suggestions;
   assert.deepEqual(q.map((s) => s.competencyId), ['8177-5'], 'one card, though the weekly run added a second row');
   assert.equal(env.x.teacherConfirmScrRating(BO, '8177-5', 2).success, true);

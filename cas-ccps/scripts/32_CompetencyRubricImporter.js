@@ -130,7 +130,7 @@ function importCompetencyRubrics() {
   const rows = rubrics.map(crRowOf_);
 
   // ── Batch write ────────────────────────────────────────────────────────────
-  // IDs as text: see competencyIdText_ for what Sheets does to "8175-1".
+  // IDs as text: see competencyIdText_ (00) for what Sheets does to "8175-1".
   crSheet.getRange(2, CR_COMPETENCY_ID + 1, rows.length, 1).setNumberFormat("@");
   crSheet.getRange(2, 1, rows.length, CR_COL_COUNT).setValues(rows);
 
@@ -157,34 +157,6 @@ function crRowOf_(r) {
     JSON.stringify(r.skill_questions          || []),
     String(r.definition              || "").trim()
   ];
-}
-
-// ---------------------------------------------------------------------------
-// competencyIdText_
-// A competency_id cell as text. Sheets reads "8175-1" through "8175-12" (and
-// 8177's) as a year and month and stores a Date, so getValues() returns a
-// Date for 24 of the 221 IDs. Seen live 2026-10-06: checkCourseData counted
-// 101/96 rows instead of 113/108, and the registry import, not recognizing
-// the Date cells, appended those 24 IDs again. Writers format the column as
-// text first (CR / registry imports); readers go through this.
-// ---------------------------------------------------------------------------
-// 2026-11-18: also such a Date already turned into text, "Tue Jul 01 8177
-// 00:00:00 GMT-0400 (Eastern Daylight Time)": a reader that took String() of
-// the Date cell (37's TeacherMatrix read did) wrote that into FlowInput, and
-// the harvest into CompetencyEvidence. Only the first of a month at
-// midnight, as Sheets stores these.
-const CID_MONTHS_ = { Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6, Jul: 7, Aug: 8, Sep: 9, Oct: 10, Nov: 11, Dec: 12 };
-const CID_DATE_TEXT_RE_ = /^[A-Z][a-z]{2} ([A-Z][a-z]{2}) 01 (\d{4}) 00:00:00 GMT/;
-
-function competencyIdText_(value) {
-  // Not just `instanceof Date`: a Date from another realm fails that check.
-  if (value instanceof Date || Object.prototype.toString.call(value) === "[object Date]") {
-    return value.getFullYear() + "-" + (value.getMonth() + 1);
-  }
-  const text = String(value === null || value === undefined ? "" : value).trim();
-  const m = CID_DATE_TEXT_RE_.exec(text);
-  if (m && CID_MONTHS_[m[1]]) return m[2] + "-" + CID_MONTHS_[m[1]];
-  return text;
 }
 
 // ---------------------------------------------------------------------------

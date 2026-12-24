@@ -15,6 +15,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('path');
 const { loadGasFiles } = require('../harness/gas-sandbox');
+const { likeSheets } = require('../harness/like-sheets');
 
 const S = (f) => path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', f);
 const TEACHER = 'teacher@example.com'; // the sandbox's default signed-in user
@@ -156,8 +157,8 @@ test('only ratings of 3 or 4 apply; archived evidence is left out', () => {
 // ── 30b: the scan the attention signal counts ────────────────────────────────
 
 function central(evidence, opts) {
-  const env = loadGasFiles([S('00_SharedConfig.js'), S('00r_RunRecord.js'), S('00c_CentralLedgerShared.js'), S('00d_TeacherDashboardShared.js'), S('00e_StudentDashboardShared.js'), S('30_SCRSuggestionEngine.js'), S('30b_SCRRetryRemediation.js')],
-    ['checkRetryEligibility_', 'retryCandidates_', 'previewScrRetryThresholds']);
+  const env = loadGasFiles([S('00_SharedConfig.js'), S('00r_RunRecord.js'), S('00c_CentralLedgerShared.js'), S('00d_TeacherDashboardShared.js'), S('00e_StudentDashboardShared.js'), S('30_SCRSuggestionEngine.js'), S('30b_SCRRetryRemediation.js'), S('30c_CompetencyRows.js')],
+    ['checkRetryEligibility_', 'retryCandidates_', 'previewScrRetryThresholds', 'scrStandingRows_', 'SCRS']);
   return Object.assign(env, fixture(env.sandbox, evidence, opts));
 }
 
@@ -169,7 +170,7 @@ test('30b: a confirmed 3 with enough evidence is eligible, with no LessonPrimary
   assert.equal(r.newRating, 2);
   const rows = env.sandbox.SpreadsheetApp.openById(env.sandbox.PropertiesService.getScriptProperties()
     .getProperty('CENTRAL_LEDGER_SS_ID')).getSheetByName('SCRSuggestions').getDataRange().getValues();
-  assert.equal(env.exported.retryCandidates_(rows).length, 1, 'the scan 34b counts finds the one 3');
+  assert.equal(env.exported.retryCandidates_(env.exported.scrStandingRows_(rows, env.exported.SCRS)).length, 1, 'the scan 34b counts finds the one 3');
 });
 
 test('30b: an undecided rating is not a retry', () => {
@@ -210,6 +211,51 @@ test('07: Re-rate updates the current rating and appends RETRY_IMPROVED; the fir
   assert.equal(env.scr.getDataRange().getValues()[1][8], 2);
   const again = env.exported.teacherConfirmScrRetry(ME, 'P');
   assert.equal(again.success, false, 'a 2 is past the retry');
+});
+
+// "8177-5" written into a plain cell is stored as May 8177 (competencyIdText_, 00).
+// P becomes 8177-5 and its linked S1 8177-6, in every tab, with an extra
+// undecided row and another student's rating of the same competency.
+function storedAsDates(make, evidence) {
+  const env = make(evidence || READY);
+  const ids = { P: '8177-5', S1: '8177-6' };
+  const matrix = env.sandbox.SpreadsheetApp.openById(env.ss.getSheetByName('MatrixRegistry').getRange(2, 3).getValue()).getSheetByName('TeacherMatrix');
+  [env.scr, env.log, env.ss.getSheetByName('CompetencyEvidence'), matrix].forEach((sheet) => {
+    likeSheets(sheet);
+    sheet.getDataRange().getValues().forEach((r, i) => r.forEach((v, c) => { if (ids[v]) sheet.getRange(i + 1, c + 1).setValue(ids[v]); }));
+  });
+  const mine = env.scr.getRange(2, 1, 1, 11).getValues()[0];
+  env.scr.getRange(2, 1, 1, 11).setValues([['7654321@ccpsnet.net', '8177-5', 2, 0, 0, 0, 'CONFIRMED', new Date(), 2, new Date(), TEACHER]]);
+  env.scr.appendRow(mine);
+  env.scr.appendRow([ME, '8177-5', 3, 0, 0, 0, 'SUGGESTED', new Date(), '', '', '']);
+  assert.ok(env.scr.getRange(3, 2).getValue() instanceof Date, 'the fixture is as Sheets stores it');
+  return env;
+}
+
+test('07: a competency whose ID Sheets stored as a date is re-rated like any other', () => {
+  const env = storedAsDates(dashboard);
+  assert.deepEqual(env.exported._tdRetryRows_(env.exported.getConfig_(), env.ss, ME).map((r) => [r.competencyId, r.eligible]), [['8177-5', true]]);
+  assert.equal(env.exported.teacherConfirmScrRetry(ME, '8177-5').newRating, 2);
+  assert.deepEqual([3, 4].map((r) => env.scr.getRange(r, 9).getValue()), [2, ''], 'the decided row, not the extra one');
+  assert.deepEqual([env.log.getRange(3, 3).getValue(), env.log.getRange(3, 6).getValue()], ['8177-5', 'RETRY_IMPROVED']);
+});
+
+test('07: another teacher\'s rating stays theirs when its evidence is stored as a date', () => {
+  const env = storedAsDates(dashboard);
+  const ledger = env.ss.getSheetByName('Ledger');
+  // The student is still on this roster (C4, C5); the evidence is from the other class.
+  for (let r = 2; r <= 4; r++) ledger.getRange(r, 9).setValue('other.teacher@example.com');
+  assert.deepEqual(env.exported._tdRetryRows_(env.exported.getConfig_(), env.ss, ME), []);
+});
+
+test('30b: a competency whose ID Sheets stored as a date is counted once, for the right student', () => {
+  const env = storedAsDates(central);
+  const r = env.exported.checkRetryEligibility_(ME, '8177-5');
+  assert.deepEqual([r.eligible, r.currentOfficialRating, r.newRating], [true, 3, 2]);
+  assert.match(env.exported.checkRetryEligibility_('7654321@ccpsnet.net', '8177-5').reason, /The rating is 2/);
+  assert.equal(env.exported.previewScrRetryThresholds().candidates, 1);
+  // Its linked competency counts too, though the matrix and the evidence hold it as a date.
+  assert.equal(storedAsDates(central, READY.filter(([c]) => c !== 'S1')).exported.checkRetryEligibility_(ME, '8177-5').eligible, false);
 });
 
 test('07: Re-rate refuses when the evidence is not enough, and for a caller who is not the teacher', () => {
@@ -303,7 +349,7 @@ test('30b: previewScrRetryThresholds counts at the current values and one step e
 
 // Sprint 3.3: the preview in the Ledger (Admin Controls), beside _CONFIG.
 test('the re-rating threshold preview reads as counts, now and one step either way', () => {
-  const { scrRetryPreviewText_ } = loadGasFiles([S('00_SharedConfig.js'), S('00r_RunRecord.js'), S('00c_CentralLedgerShared.js'), S('00d_TeacherDashboardShared.js'), S('00e_StudentDashboardShared.js'), S('30_SCRSuggestionEngine.js'), S('30b_SCRRetryRemediation.js')],
+  const { scrRetryPreviewText_ } = loadGasFiles([S('00_SharedConfig.js'), S('00r_RunRecord.js'), S('00c_CentralLedgerShared.js'), S('00d_TeacherDashboardShared.js'), S('00e_StudentDashboardShared.js'), S('30_SCRSuggestionEngine.js'), S('30b_SCRRetryRemediation.js'), S('30c_CompetencyRows.js')],
     ['scrRetryPreviewText_']).exported;
   const row = (minMet, linkedPerMiss, ready) => ({ minMet, linkedPerMiss, ready, eligibleNotBetter: 1, notYet: 2, noLinked: 0 });
   const t = scrRetryPreviewText_({ candidates: 4, rows: [row(5, 2, 1), row(4, 2, 2), row(6, 2, 0)] });

@@ -110,7 +110,7 @@ function seedAssignments_(opts) {
         _asObjectivesJson_(a)
       ];
       const at = tab.getLastRow() + 1;
-      // Text first: Sheets reads "8175-1" as a date (competencyIdText_, 32).
+      // Text first: Sheets reads "8175-1" as a date (competencyIdText_, 00).
       tab.getRange(at, 1, 1, row.length).setNumberFormat("@");
       tab.getRange(at, 11).setNumberFormat("yyyy-mm-dd hh:mm");
       tab.getRange(at, 1, 1, row.length).setValues([row]);
@@ -246,7 +246,7 @@ function refreshAssignments_(opts) {
     if (!apply) return;
     const at = i + 2;
     sheet.getRange(at, AS_REFRESH_COLS_.MILESTONES + 1, 1, 5).setValues([want.milestones.concat([want.dod])]);
-    // Text first: Sheets reads "8175-1" as a date (competencyIdText_, 32).
+    // Text first: Sheets reads "8175-1" as a date (competencyIdText_, 00).
     const ids = sheet.getRange(at, AS_REFRESH_COLS_.COMP_IDS + 1, 1, 4);
     ids.setNumberFormat("@");
     ids.setValues([want.ids]);

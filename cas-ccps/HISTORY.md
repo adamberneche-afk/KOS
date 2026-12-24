@@ -5178,3 +5178,32 @@ The ratings moved out of 07 into `95_CompetencyRatings.js` and
 - **Cards don't move.** One decided stays where it is, by its own item.
 
 Tests: `competency-ratings.test.js`.
+
+### 2026-12-24 — Competencies 1 to 12 keep one rating row, and the stored IDs are repaired
+
+Found while building the ratings panel above, and confirmed in a simulation of
+how Sheets reads cells, not on the live Ledger. The November fix reached
+CompetencyEvidence, FlowInput and TeacherMatrix; SCRSuggestions,
+SCRDecisionLog, AlignmentLog and LessonContext were still written into plain
+cells, so "8177-5" became May 8177 there. The weekly run didn't recognize such
+a row as its own and added another every week; a decision on one didn't count
+toward "competencies done", and a 3 or 4 on one could never be re-rated.
+
+- **One reader, in every project.** `competencyIdText_` moved from 32 to 00, so
+  the Student Dashboard has it. The rating readers, the re-rating (00, 07, 30b)
+  and the lesson and alignment readers go through it.
+- **One append.** `appendCompetencyRow_` (30c, new) adds the row, then writes a
+  date-like ID again as text, only when the last row is the one it added. An
+  update by the weekly run no longer rewrites the student and the ID.
+- **One rule for which row stands.** `scrStandingRows_` (30c): a decided row,
+  then the newest decision, then the lowest row. The weekly run, both
+  dashboards' ratings, the warm-ups' standing, the re-rating scan and the
+  attention signal's counts all use it.
+- **The repair.** `repairCompetencyIdDates(true)` needed an argument the
+  editor's Run button can't pass. It is now `previewCompetencyIdRepair()` and
+  `applyCompetencyIdRepair()`, covers the four tabs, and removes the weekly
+  extras from SCRSuggestions. An extra row with a decision goes only when
+  SCRDecisionLog holds that decision, and no SCRDecisionLog row is removed.
+
+Tests: `competency-id-dates.test.js`, with a sheet that reads cells as Sheets
+does; `scr-retry.test.js`; `cas-attention-signal.test.js`.

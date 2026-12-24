@@ -900,8 +900,8 @@ function _tdOutsideCompetencies_(ss, cfg, email, courses) {
 // needPrimaryMet, secondaryIds }] for this teacher's decided ratings of 3
 // or 4; onlyEmail narrows to one student.
 function _tdRetryRows_(cfg, ss, onlyEmail) {
-  const suggestionsSheet = ss.getSheetByName(TABS.scrSuggestions);
-  if (!suggestionsSheet || suggestionsSheet.getLastRow() < 2) return [];
+  const rated = _scrPairs_(ss).filter(function (p) { return p.decided; }); // 95
+  if (!rated.length) return [];
   const only = onlyEmail ? String(onlyEmail).trim().toLowerCase() : "";
   const roster = _getRosterForEmail_(cfg, cfg.teacherEmail);
   const myEmails = new Set(roster.map(function (s) { return s.email.toLowerCase(); }));
@@ -909,13 +909,9 @@ function _tdRetryRows_(cfg, ss, onlyEmail) {
   roster.forEach(function (s) { nameByEmail[s.email.toLowerCase()] = s.name; });
   const ownership = _scrOwnership_(cfg, cfg.teacherEmail);
   const pairs = [];
-  suggestionsSheet.getDataRange().getValues().slice(1).forEach(function (row) {
-    const email = String(row[DASHBOARD_SCRS.STUDENT_EMAIL]).trim();
-    const compId = String(row[DASHBOARD_SCRS.COMPETENCY_ID]).trim();
-    if (!email || !compId || (only && email.toLowerCase() !== only)) return;
-    const status = String(row[DASHBOARD_SCRS.STATUS]).trim();
-    if (status !== "CONFIRMED" && status !== "OVERRIDDEN") return;
-    const rating = Number(row[DASHBOARD_SCRS.CONFIRMED_RATING]);
+  rated.forEach(function (p) {
+    const email = p.email, compId = p.comp, rating = Number(p.row[DASHBOARD_SCRS.CONFIRMED_RATING]);
+    if (only && email.toLowerCase() !== only) return;
     if (rating !== 3 && rating !== 4) return;
     if (!myEmails.has(email.toLowerCase()) || !_scrIsMine_(ownership, myEmails, email, compId)) return;
     pairs.push({ email: email, compId: compId, rating: rating });
@@ -959,13 +955,7 @@ function teacherConfirmScrRetry(studentEmail, competencyId) {
     const suggestionsSheet = ss.getSheetByName(TABS.scrSuggestions);
     const decisionLogSheet = ss.getSheetByName(TABS.scrDecisionLog);
     if (!decisionLogSheet) return { success: false, error: "SCRDecisionLog tab not found." };
-    const data = suggestionsSheet.getDataRange().getValues();
-    let rowIndex = -1;
-    for (let i = 1; i < data.length; i++) {
-      if (String(data[i][DASHBOARD_SCRS.STUDENT_EMAIL]).trim().toLowerCase() === email.toLowerCase() &&
-          String(data[i][DASHBOARD_SCRS.COMPETENCY_ID]).trim() === compId) { rowIndex = i + 1; break; }
-    }
-    if (rowIndex === -1) return { success: false, error: "SCRSuggestions row not found." };
+    const rowIndex = _scrPair_(ss, _scrPairKey_(email, compId)).rowNumber; // 95
     const now = new Date();
     suggestionsSheet.getRange(rowIndex, DASHBOARD_SCRS.CONFIRMED_RATING + 1).setValue(row.newRating);
     suggestionsSheet.getRange(rowIndex, DASHBOARD_SCRS.CONFIRMED_AT + 1).setValue(now);

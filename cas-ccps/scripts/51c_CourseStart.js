@@ -210,7 +210,7 @@ function csZipTextFiles_(blob) {
 /**
  * A competency tab with one course's rows replaced by rows (added at the
  * end). The first column is the competency ID, kept as text (competencyIdText_,
- * 32), and a row is the course's when its ID starts with "<code>-".
+ * 00), and a row is the course's when its ID starts with "<code>-".
  */
 function csReplaceCourseRows_(sheet, code, rows) {
   if (!sheet) throw new Error("a competency tab is missing: run createModule2Tabs_() first");
