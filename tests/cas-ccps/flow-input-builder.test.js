@@ -492,7 +492,10 @@ test('harvestFlowInputResults: feedback written into the doc opens with the AI l
   const label = require('../../cas-ccps/data/Vocabulary.json').labels.find((l) => /^Feedback on a Doc/.test(l.surface)).wording;
   for (const [output, result] of [[APPROVED_OUTPUT, 'Result: ✅ Passed.'], [REVISION_OUTPUT, 'Result: ✏️ Revise']]) {
     const { text, exported } = harvestOneEvaluation(output);
-    assert.match(text, new RegExp('── EVALUATION [^\\n]* ──\\n' + label.replace(/[()]/g, '\\$&') + '\\n' + result.replace('.', '\\.')));
+    const lines = text.split('\n');
+    const at = lines.findIndex((l) => l.startsWith('── EVALUATION '));
+    assert.equal(lines[at + 1], label, 'right under the EVALUATION line');
+    assert.ok(lines[at + 2].startsWith(result), lines[at + 2]);
     assert.equal(text.split(label).length, 2, 'once');
     assert.ok(exported._fiFormatFeedbackComment_('Report.', 'APPROVED').startsWith(label + ', '), 'the comment\'s words');
   }
