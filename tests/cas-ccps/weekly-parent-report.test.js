@@ -232,15 +232,17 @@ test('only SCRDecisionLog feeds the progress section, and archived rows are excl
         suggestedRating: 3, finalRating: '', decidedAt: new D(2026, 1, 1) }),
     ],
   });
+  const registry = fx.ss.insertSheet('CompetencyRegistry');
+  [['competency_id', 'competency_text'], ['COMP-A', 'First'], ['COMP-B', 'Second'], ['COMP-C', 'Third']].forEach((r) => registry.appendRow(r));
 
   const report = exported.generateWeeklyParentReports(fx.now).reports[0];
   const ids = report.progress.map((p) => p.competencyId);
   assert.deepEqual(ids, ['COMP-A']);
 
   const body = exported.renderWeeklyParentReportText_(report);
-  assert.match(body, /COMP-A: 2/);
-  assert.ok(!/COMP-B/.test(body), 'an archived decision must not reach a parent');
-  assert.ok(!/COMP-C/.test(body), 'a row with no final rating is not a decision');
+  assert.match(body, /First \[COMP-A\]: 2/);
+  assert.ok(!/COMP-B|Second/.test(body), 'an archived decision must not reach a parent');
+  assert.ok(!/COMP-C|Third|more compet/.test(body), 'a row with no final rating is not a decision');
 });
 
 test('the latest decision per competency wins', () => {
@@ -603,6 +605,51 @@ test('items carry the lesson title and their real status; competencies their tex
   assert.match(body, /Ask Alice to finish:\n  • The Seven Eras of Marketing/);
   assert.match(body, /Explain marketing as it relates to the sports, entertainment, and event industries \[8175-39\]: 2 \(without supervision\)/);
   assert.match(body, /1 to 5 competency scale, where 1 is the highest/);
+});
+
+// The registry as imported: every competency of the three courses.
+const REGISTRY = require('fs').readFileSync(path.join(__dirname, '..', '..', 'cas-ccps', 'data', 'CompetencyRegistry.csv'), 'utf8')
+  .trim().split(/\r?\n/).slice(1).map((line) => /^([^,]+),(?:"((?:[^"]|"")*)"|([^,]*)),/.exec(line)).map((m) => [m[1], (m[2] || m[3]).replace(/""/g, '"')]);
+const ratedReport = (registry, ids) => {
+  const { exported, sandbox } = load();
+  const fx = setUpFixture(sandbox, exported, {
+    ledgerRows: [(sb, ts) => ledgerRow(sb, { timestamp: ts, googleId: '1234567@ccpsnet.net', name: 'Alice', configId: 'VDOE-AAA-1' })],
+    scrRows: ids.map((id) => scrRow({ studentEmail: '1234567@ccpsnet.net', competencyId: id, finalRating: 2, decidedAt: new sandbox.Date(2026, 2, 2) })),
+  });
+  if (registry) {
+    const sheet = fx.ss.insertSheet('CompetencyRegistry');
+    [['competency_id', 'competency_text']].concat(registry).forEach((r) => sheet.appendRow(r));
+  }
+  const report = exported.generateWeeklyParentReports(fx.now).reports[0];
+  return { report, body: exported.renderWeeklyParentReportText_(report) };
+};
+
+test('every competency of the three courses reads as words, not a code', () => {
+  assert.equal(REGISTRY.length, 322);
+  const { report, body } = ratedReport(REGISTRY, REGISTRY.map((r) => r[0]));
+  assert.equal(report.progress.length, 322);
+  const lines = body.split('\n').filter((l) => /\[\d{4}-\d+\]/.test(l));
+  assert.equal(lines.length, 322);
+  lines.forEach((l) => assert.match(l, /^  • [A-Z].{8,}[^.\s] \[\d{4}-\d+\]: 2 \(without supervision\)$/));
+  assert.doesNotMatch(body, /• \d{4}-\d+|more competenc/);
+  // No lesson quotes 8175-23. A run of spaces in the registry is one.
+  assert.ok(body.includes("  • Examine aspects of planning within an industry/organization [8175-23]: 2"));
+  assert.match(body, /critical thinking and problem solving \[8175-2\]/);
+});
+
+test('the registry\'s words win over a lesson\'s, and a lesson\'s fill in for one it lacks', () => {
+  const { body } = ratedReport([['8175-39', 'The registry\'s words.']], ['8175-39', '8175-41']);
+  assert.match(body, /• The registry's words \[8175-39\]: 2/);
+  assert.match(ratedReport(null, ['8175-39']).body, /• Explain marketing as it relates to .* \[8175-39\]: 2/, 'no registry tab: the lessons\' words');
+});
+
+test('a competency with no words anywhere is counted, never shown as a code', () => {
+  const two = ratedReport(REGISTRY, ['8175-39', '9999-1', '9999-2']);
+  assert.match(two.body, /\[8175-39\]: 2 \(without supervision\)\n  • 2 more competencies were rated\. Reply to this email to ask about them\./);
+  assert.doesNotMatch(two.body, /9999/);
+  const one = ratedReport(REGISTRY, ['9999-1']);
+  assert.match(one.body, /\n  • 1 competency was rated\. Reply to this email to ask about it\./);
+  assert.doesNotMatch(one.body, /No competency ratings confirmed yet|9999/, 'and it isn\'t called no ratings');
 });
 
 test('8177 items and the parts of a lesson carry their assignment title too, not the unit name', () => {

@@ -730,6 +730,11 @@ test('✉ Parent Reports and Student Context narrow by course and student', () =
   context.document.getElementById = (id) => (id === 'parent-report-modal-body' ? body : realGet(id));
   context.renderParentReportModal({ success: true, weekStart: 'Oct 26', weekEnd: 'Oct 30', reports });
   assert.equal((body.innerHTML.match(/data-pr-copy="text"/g) || []).length, 3);
+  assert.doesNotMatch(body.innerHTML, /no wording found/);
+  context.renderParentReportModal({ success: true, weekStart: 'Oct 26', weekEnd: 'Oct 30',
+    reports: reports.map((r, i) => Object.assign({}, r, { progressCount: 2, unnamed: i ? ['9999-1', '<b>'] : ['9999-1'] })) });
+  assert.match(body.innerHTML, /2 competencies rated this marking period · <span[^>]*>no wording found for 9999-1, so the report counts it without a name/);
+  assert.match(body.innerHTML, /no wording found for 9999-1, &lt;b&gt;, so the report counts them without a name/, 'and as text');
   context.setPrCourse('8177');
   assert.equal((body.innerHTML.match(/data-pr-copy="text"/g) || []).length, 1);
   assert.match(body.innerHTML, /data-pr-i="2"/, 'a card keeps its index for Copy');

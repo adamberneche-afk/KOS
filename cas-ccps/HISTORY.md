@@ -5429,3 +5429,23 @@ back at writing saved before the check is on.
 
 Tests: `writing-alerts.test.js`, `ledger-cycle.test.js`,
 `family-mail-sentinel.test.js`, `teacher-dashboard-more-menu.test.js`.
+
+### 2026-12-24 — The family report names every competency
+
+The December audit (finding 31). "Progress so far" took a competency's words
+from the lessons' milestones, which quote 124 of the 221 in 8175 and 8177, so
+a rating on any other reached the family as a bare code ("8175-23: 2").
+
+- **The words** come from the CompetencyRegistry tab, which holds all 322 of
+  the three courses and is what the teacher rates against. A lesson's words
+  fill in for one the tab lacks.
+- **No bare codes.** One with no words anywhere is counted ("1 more competency
+  was rated"), and the teacher's card names it.
+- **`getCompetencyTextMap_`** (00) reads an ID that Sheets stored as a date, as
+  the rating readers do. Its cache key is now v2.
+
+Not done: plainer names than the state's own wording.
+
+Tests: `weekly-parent-report.test.js` rates all 322 and reads each line;
+`teacher-dashboard-student-page.test.js`; `teacher-dashboard-inline-js.test.js`;
+`shared-config.test.js`.

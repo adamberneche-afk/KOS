@@ -2362,7 +2362,7 @@ const SCRDL = {
 // same day; any cache error (such as the 100KB-per-key cap) falls back to
 // an uncached read rather than throwing.
 // =============================================================================
-const COMPETENCY_REGISTRY_CACHE_KEY = "competency_registry_text_map_v1";
+const COMPETENCY_REGISTRY_CACHE_KEY = "competency_registry_text_map_v2";
 const COMPETENCY_REGISTRY_CACHE_TTL_SECONDS = 6 * 60 * 60; // 6 hours
 
 function getCompetencyTextMap_(registrySheet) {
@@ -2384,7 +2384,7 @@ function getCompetencyTextMap_(registrySheet) {
     const iText = regHeaders.indexOf("competency_text");
     if (iId !== -1 && iText !== -1) {
       for (let i = 1; i < regData.length; i++) {
-        compTextMap[String(regData[i][iId]).trim()] = String(regData[i][iText]).trim();
+        compTextMap[competencyIdText_(regData[i][iId])] = String(regData[i][iText]).trim();
       }
     }
   }

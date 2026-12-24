@@ -1009,7 +1009,7 @@ function _tdParentReportView_(r, copied) {
     pendingCount: r.pendingCount,
     itemCount: r.thisWeek.length,
     openCount: r.open.length, // every week's, not only this one's
-    progressCount: r.progress.length,
+    progressCount: r.progress.length, unnamed: r.progress.filter(function (p) { return !p.text; }).map(function (p) { return p.competencyId; }),
     // The exact text the teacher copies, so they review what the
     // family will read rather than a summary of it.
     subject: weeklyParentReportSubject_(r),
