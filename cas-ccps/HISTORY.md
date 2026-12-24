@@ -5388,3 +5388,14 @@ A turn-in "Not yet" still has no AI label.
 
 Tests: `flow-input-builder.test.js`, `warmup-extra-credit-recheck.test.js`,
 `student-dashboard-navigation.test.js`.
+
+### 2026-12-24 — A turn-in "Not yet" says AI checked the answer
+
+The check behind a turn-in code is Flow 6's: its verdict alone turns an answer
+down. The card gave the reason without saying so, or saying what a student who
+disagrees can do. Under the reason it now says "AI checked this answer. If you
+think the check is wrong, ask your teacher, who can give you the code." (71b).
+The teacher does that in Turn-in codes: Review answers with the box ticked, or
+Give a code.
+
+Tests: `turn-in-code.test.js`.

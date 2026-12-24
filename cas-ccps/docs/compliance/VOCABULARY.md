@@ -58,6 +58,7 @@ Use at first use on each surface; after that, say "CAS."
 | Feedback on a Doc, as a comment or written in, a warm-up Doc included | CAS feedback (AI) | proposed |
 | Student Dashboard, a Passed or Revise card | AI feedback and result. Your teacher can change the result. | proposed |
 | Student Dashboard, warm-ups | AI helps write these questions. / AI scored Grammar and Engagement. Your teacher can change your score. / AI feedback | proposed |
+| Student Dashboard, a turn-in Not yet | AI checked this answer. If you think the check is wrong, ask your teacher, who can give you the code. | proposed |
 | Weekly parent report | A line saying which parts are suggestions and that the teacher sent it | proposed |
 | Home-language report | Machine translation | proposed |
 
