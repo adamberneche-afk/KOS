@@ -238,7 +238,7 @@
       "due": "2026-12-21",
       "after": "push-watchdog-fix",
       "kind": "run",
-      "note": "The tab gains a definition column, which drafts built in the Ledger (now the default, #822) read.",
+      "note": "First delete older copies of CompetencyRubrics.json from Drive, empty the trash, and upload the repo's cas-ccps/data/CompetencyRubrics.json: the import reads Drive, not the pushed code. If the Courses tab has a LIVE course other than 8110, 8175 or 8177, stop and ask first: the import rewrites the whole tab. The tab gains a definition column, which drafts built in the Ledger (now the default, #822) read, and 8177-74 the state's wording.",
       "done": null
     },
     {

@@ -1903,10 +1903,10 @@ The "Still open" lines are questions the drafts raised, left for when each lesso
 
 | Part | Work file | Primary (unlocks the next part) | Secondary | Tertiary |
 |---|---|---|---|---|
-| 1. The Destination | Doc | 8177-74 Describe external factors affecting the sports, entertainment, and event industries | — | — |
-| 2. The Money | Doc | 8177-74 Describe external factors affecting the sports, entertainment, and event industries | — | — |
+| 1. The Destination | Doc | 8177-74 Describe external factors affecting the sports, entertainment, and event marketing process | — | — |
+| 2. The Money | Doc | 8177-74 Describe external factors affecting the sports, entertainment, and event marketing process | — | — |
 | 3. The Culture | Doc | 8177-80 Describe external factors affecting the sports, entertainment, and event marketing process | — | 8177-51 (Optional) Identify cultural and political environmental factors and their economic impact on the global sports, entertainment, and event industries |
-| 4. The Challenge | Doc | 8177-74 Describe external factors affecting the sports, entertainment, and event industries | — | 8177-51 (Optional) Identify cultural and political environmental factors and their economic impact on the global sports, entertainment, and event industries |
+| 4. The Challenge | Doc | 8177-74 Describe external factors affecting the sports, entertainment, and event marketing process | — | 8177-51 (Optional) Identify cultural and political environmental factors and their economic impact on the global sports, entertainment, and event industries |
 
 **Why:** Parts 1, 2 and 4 are the outside factors of going abroad (74): why the market exists, the real exchange-rate conversion, and one overseas problem solved. Part 3 is adapting the marketing to the culture (80). A cultural or political factor that affects the money (51) can show in Part 3's change or Part 4's problem (tax rules). Every lesson competency is covered: 74 (Parts 1, 2, 4), 80 (Part 3), 51 (Parts 3, 4).
 
