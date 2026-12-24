@@ -371,6 +371,52 @@ test('preview changes nothing; a run makes a doc only for a student with somethi
   assert.equal(exported.buildStudentContextDocsNow().updated, 1, 'only what is new');
 });
 
+// Work made ahead of its lesson, and a lesson's locked parts, have a Ledger
+// row the student can't open yet. The week listed them as "Ask your teacher",
+// linked to a doc not shared with the student.
+test('a week lists what the student can open or turned in, never work made ahead, a locked part or a doc that is gone', () => {
+  const { exported, sandbox } = loadRun();
+  const ss = runFixture(sandbox);
+  exported.setupStudentContextDocs();
+  const ledger = ss.getSheetByName('Ledger');
+  const ago = (days) => new sandbox.Date(Date.now() - days * 86400000);
+  const add = (googleId, course, status, submitted, result) => {
+    const row = new Array(28).fill('');
+    Object.assign(row, { 0: ago(2), 1: googleId, 2: 'W-' + course, 4: 'S', 8: 'teacher@ccpsnet.net', 10: course, 12: status,
+      13: submitted || '', 17: 'https://docs.google.com/document/d/x/edit', 24: result || '' });
+    ledger.appendRow(row);
+    return ledger.getLastRow();
+  };
+  const ALICE = '1234567@ccpsnet.net', BOB = '2345678@ccpsnet.net';
+  add(ALICE, 'Open Lesson', 'ACTIVE');
+  const ahead = add(ALICE, 'Later Lesson', 'SCHEDULED');
+  add(ALICE, 'Big Lesson — Part 1: Start', 'COMPLETE', ago(1), 'PASSED');
+  add(ALICE, 'Big Lesson — Part 2: Finish', 'SCHEDULED');
+  add(ALICE, 'Duplicate Lesson', 'ARCHIVED');
+  add(ALICE, 'Archived Later', 'ARCHIVED', ago(1), 'PASSED');
+  add(BOB, 'Later Lesson', 'SCHEDULED'); // nothing else this week
+
+  const preview = exported.previewStudentContextDocs();
+  assert.deepEqual([preview.created, preview.noContent], [1, 1]);
+  const run = exported.buildStudentContextDocsNow();
+  assert.deepEqual([run.created, run.noContent, run.failed], [1, 1, 0], 'no doc and no week for work Bob can\'t open');
+
+  const reg = ss.getSheetByName('StudentDocRegistry').getDataRange().getValues();
+  assert.deepEqual(reg.slice(1).map((r) => r[0]), [ALICE]);
+  const said = () => sandbox.DocumentApp.openById(reg[1][2]).getBody().paragraphs.map((p) => p.text).join('\n');
+  assert.match(said(), /^Open Lesson — Not started$/m);
+  assert.match(said(), /^Part 1: Start — Passed ✓/m);
+  assert.match(said(), /^Archived Later — /m, 'work turned in stays in the record');
+  assert.doesNotMatch(said(), /Later Lesson|Part 2|Duplicate Lesson/);
+
+  // Opened since, and turned in: the next week has it.
+  ledger.getRange(ahead, 13).setValue('COMPLETE');
+  ledger.getRange(ahead, 14).setValue(new sandbox.Date(Date.now() + 1000));
+  ledger.getRange(ahead, 25).setValue('NEEDS_REVISION');
+  assert.equal(exported.buildStudentContextDocsNow().updated, 1);
+  assert.match(said(), /^Later Lesson — Revise/m);
+});
+
 // 2026-11-19, the operator: My Context was hard to read. A week now says what
 // the card says (Passed ✓, Revise, Turned in), a day without a time, a
 // lesson's parts nested under it, and the days it covers.

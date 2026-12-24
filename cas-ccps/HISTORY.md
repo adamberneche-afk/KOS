@@ -5275,3 +5275,19 @@ counted the same rows, so it showed nothing to catch.
 - Last week's report (36b) is as of today: what is open and what is past due.
 
 Tests: `weekly-parent-report.test.js`.
+
+### 2026-12-24 — The Student Context doc leaves out work that isn't open yet
+
+Found while fixing the parent report. The weekly run (29) wrote every Ledger row
+of the week, so a lesson made ahead and a locked part were listed as "Ask your
+teacher", linked to a doc not shared with the student. A week now lists what the
+student turned in and what they can open.
+
+- One rule for both: 29's `openToStudent_`, which the parent report uses too.
+- A student whose only new rows are locked gets no section, and no doc.
+- Work turned in stays listed after its row is archived.
+- Opening a doc changes its row's status, not its date. So work made before a
+  weekly run and opened after it is first listed when the student turns it in.
+- Weeks already written keep their lines: the doc only grows.
+
+Tests: `student-context-aggregator.test.js`.
