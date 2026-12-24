@@ -805,236 +805,6 @@ function _tdHealthLight_(f, t) {
     duplicates: f.duplicates || 0 };
 }
 
-// ── SCR REVIEW (Open Items #4 — Module 5 competency SCR confirm/override) ──
-// The teacher's own confirm/override decision on an AI-suggested Module 5
-// competency rating (SCRSuggestions, computed weekly by
-// 30_SCRSuggestionEngine.js's runWeeklySCRSuggestionUpdate_()). Until this,
-// nothing anywhere actually called that file's confirm/override/query
-// functions except tests (deleted 2026-11-07), because they lived in
-// cas-ccps:central-ledger — a DIFFERENT Apps Script
-// project from this standalone dashboard (cas-ccps:teacher-dashboard, see
-// tools/gas-lint/project-map.json) — with no shared runtime. This section
-// reimplements the same confirm/override/query logic natively in THIS
-// project, following that file's locked rules exactly (freeze on decision,
-// reject re-deciding, ratings 1 and 5 reserved for a teacher's own
-// judgment, never auto-suggested).
-//
-// DASHBOARD_SCRS below is a deliberate, minimal duplicate of
-// 30_SCRSuggestionEngine.js's own SCRS column map. That file's header
-// explains why SCRS never moved to 00_SharedConfig.js (unlike SCRDL,
-// which did): nothing outside central-ledger had any business reading
-// SCRSuggestions, an AI-values-nobody-has-acted-on-yet tab, so a
-// dashboard-project file referencing it would fail loudly at load rather
-// than quietly render an unreviewed rating. This dashboard is now a real,
-// teacher-scoped consumer of that data, so it needs its own copy of the
-// schema — named distinctly (not "SCRS") so nobody mistakes this for a
-// shared constant if the two files are ever read side by side. Column
-// order must stay byte-identical to Script 30's SCRS — covered by
-// tests/cas-ccps/teacher-dashboard-scr-review.test.js's schema-compat check.
-const DASHBOARD_SCRS = {
-  STUDENT_EMAIL: 0,
-  COMPETENCY_ID: 1,
-  SUGGESTED_RATING: 2,
-  MET_COUNT: 3,
-  NOT_MET_COUNT: 4,
-  PARTIAL_COUNT: 5,
-  STATUS: 6,
-  LAST_COMPUTED_AT: 7,
-  CONFIRMED_RATING: 8,
-  CONFIRMED_AT: 9,
-  CONFIRMED_BY: 10,
-};
-
-// ---------------------------------------------------------------------------
-// getScrReviewQueue — called client-side via google.script.run. Returns
-// every NON-FROZEN SCRSuggestions row (status SUGGESTED or
-// INSUFFICIENT_EVIDENCE) for students on THIS teacher's own roster.
-// Unlike 30_SCRSuggestionEngine.js's old getSCRDashboardData_() (deleted
-// 2026-11-07: uncalled, and despite its comment it never scoped to "the
-// calling teacher's students"), this one actually
-// joins against the Ledger via _getRosterForEmail_ (already used above for
-// the leader-hub API) to enforce that scoping for real.
-// ---------------------------------------------------------------------------
-// _scrPairKey_/_scrOwnership_/_scrIsMine_ live in 00_SharedConfig.js, so
-// 30_SCRSuggestionEngine.js's writers in the central-ledger project apply
-// the same rule 3 check.
-
-function getScrReviewQueue() {
-  const cfg = getConfig_();
-  if (!_isAuthorizedTeacher_(cfg)) return { success: false, error: "Not authorized." };
-
-  const ss = SpreadsheetApp.openById(cfg.ledgerSsId);
-  const suggestionsSheet = ss.getSheetByName(TABS.scrSuggestions);
-  if (!suggestionsSheet) return { success: true, suggestions: [] };
-
-  const roster   = _getRosterForEmail_(cfg, cfg.teacherEmail);
-  const myEmails = new Set(roster.map(function (s) { return s.email.toLowerCase(); }));
-  const nameByEmail = {};
-  roster.forEach(function (s) { nameByEmail[s.email.toLowerCase()] = s.name; });
-
-  const registrySheet = ss.getSheetByName(cfg.tabs.competencyRegistry);
-  const compTextMap   = getCompetencyTextMap_(registrySheet);
-
-  const ownership = _scrOwnership_(cfg, cfg.teacherEmail);
-  const data = suggestionsSheet.getDataRange().getValues();
-  const results = [];
-  for (let i = 1; i < data.length; i++) {
-    const row   = data[i];
-    const email = String(row[DASHBOARD_SCRS.STUDENT_EMAIL]).trim();
-    const compId = String(row[DASHBOARD_SCRS.COMPETENCY_ID]).trim();
-    // Only ratings built from this teacher's own assignments (rule 3).
-    if (!_scrIsMine_(ownership, myEmails, email, compId)) continue;
-
-    const status = String(row[DASHBOARD_SCRS.STATUS]).trim();
-    if (status !== "SUGGESTED" && status !== "INSUFFICIENT_EVIDENCE") continue;
-
-    results.push({
-      studentEmail:    email,
-      studentName:     nameByEmail[email.toLowerCase()] || email,
-      competencyId:    compId,
-      competencyText:  compTextMap[compId] || "(text not found in registry)",
-      suggestedRating: row[DASHBOARD_SCRS.SUGGESTED_RATING] === "" ? null : Number(row[DASHBOARD_SCRS.SUGGESTED_RATING]),
-      metCount:        Number(row[DASHBOARD_SCRS.MET_COUNT]) || 0,
-      notMetCount:     Number(row[DASHBOARD_SCRS.NOT_MET_COUNT]) || 0,
-      partialCount:    Number(row[DASHBOARD_SCRS.PARTIAL_COUNT]) || 0,
-      status:          status,
-    });
-  }
-
-  results.sort(function (a, b) {
-    return a.studentName.localeCompare(b.studentName) || a.competencyId.localeCompare(b.competencyId);
-  });
-
-  // Re-ratings ready to confirm (the SCR retry, D15): eligible, and the
-  // evidence gives a better rating. Fails alone; the queue still shows.
-  let retries = [];
-  try {
-    retries = _tdRetryRows_(cfg, ss).filter(function (r) { return r.eligible && r.improved; });
-  } catch (e) {
-    Logger.log("[S07] getScrReviewQueue retries failed: " + e.message);
-  }
-  return { success: true, suggestions: results, retries: retries, generatedAt: new Date().toISOString() };
-}
-
-// ---------------------------------------------------------------------------
-// _generateScrDecisionId_ — same "SCD-" + yyyyMMdd + "-" + 4-hex-char shape
-// SCRDecisionLog has always used. 30_SCRSuggestionEngine.js's own
-// generateDecisionId_() went with its uncalled confirm/override (2026-11-07),
-// so the dashboard is the only writer that mints one now.
-// ---------------------------------------------------------------------------
-function _generateScrDecisionId_() {
-  const now  = new Date();
-  const yyyy = now.getFullYear();
-  const mm   = String(now.getMonth() + 1).padStart(2, "0");
-  const dd   = String(now.getDate()).padStart(2, "0");
-  const hex  = Math.floor(Math.random() * 0xffff).toString(16).toUpperCase().padStart(4, "0");
-  return "SCD-" + yyyy + mm + dd + "-" + hex;
-}
-
-// ---------------------------------------------------------------------------
-// _recordScrDecision_ — shared logic for confirm and override (freeze on
-// decision, reject re-deciding, evidence-snapshot denormalization), plus a
-// real roster-ownership check, since this project is reachable by exactly
-// one teacher's deployment but reads a Ledger shared across every teacher.
-// (30_SCRSuggestionEngine.js's uncalled recordDecision_() was deleted
-// 2026-11-07; this is the only SCR confirm/override.)
-// ---------------------------------------------------------------------------
-function _recordScrDecision_(cfg, studentEmail, competencyId, overrideRating, decisionType) {
-  const roster   = _getRosterForEmail_(cfg, cfg.teacherEmail);
-  const myEmails = new Set(roster.map(function (s) { return s.email.toLowerCase(); }));
-  if (!myEmails.has(String(studentEmail || "").toLowerCase())) {
-    return { success: false, error: "This student is not on your roster." };
-  }
-  // Rule 3: only the teacher whose assignments produced this competency's
-  // evidence rates it, not every teacher who has the student.
-  if (!_scrIsMine_(_scrOwnership_(cfg, cfg.teacherEmail), myEmails, studentEmail, competencyId)) {
-    return { success: false, error: "This competency's evidence comes from another teacher's assignments." };
-  }
-
-  const ss = SpreadsheetApp.openById(cfg.ledgerSsId);
-  const suggestionsSheet = ss.getSheetByName(TABS.scrSuggestions);
-  const decisionLogSheet = ss.getSheetByName(TABS.scrDecisionLog);
-  if (!suggestionsSheet || !decisionLogSheet) {
-    return { success: false, error: "SCRSuggestions or SCRDecisionLog tab not found." };
-  }
-
-  const data = suggestionsSheet.getDataRange().getValues();
-  let rowIndex = -1;
-  let row = null;
-  for (let i = 1; i < data.length; i++) {
-    if (String(data[i][DASHBOARD_SCRS.STUDENT_EMAIL]).trim().toLowerCase() === studentEmail.toLowerCase() &&
-        String(data[i][DASHBOARD_SCRS.COMPETENCY_ID]).trim() === competencyId) {
-      rowIndex = i + 1;
-      row = data[i];
-      break;
-    }
-  }
-  if (!row) {
-    return { success: false, error: "No suggestion row found for " + studentEmail + " / " + competencyId + "." };
-  }
-
-  const currentStatus = String(row[DASHBOARD_SCRS.STATUS]).trim();
-  if (currentStatus === "CONFIRMED" || currentStatus === "OVERRIDDEN") {
-    return { success: false, error: "This competency has already been decided (" + currentStatus + ")." };
-  }
-
-  const suggestedRating = row[DASHBOARD_SCRS.SUGGESTED_RATING] === "" ? null : Number(row[DASHBOARD_SCRS.SUGGESTED_RATING]);
-
-  if (decisionType === "CONFIRMED" && suggestedRating === null) {
-    return { success: false, error: "Cannot confirm — there is no suggestion to confirm (status is INSUFFICIENT_EVIDENCE). Use an override instead." };
-  }
-
-  const finalRating = decisionType === "CONFIRMED" ? suggestedRating : Number(overrideRating);
-  if (decisionType === "OVERRIDDEN" && (!Number.isInteger(finalRating) || finalRating < 1 || finalRating > 5)) {
-    return { success: false, error: "Rating must be an integer from 1 to 5." };
-  }
-
-  const now = new Date();
-  suggestionsSheet.getRange(rowIndex, DASHBOARD_SCRS.STATUS + 1).setValue(decisionType);
-  suggestionsSheet.getRange(rowIndex, DASHBOARD_SCRS.CONFIRMED_RATING + 1).setValue(finalRating);
-  suggestionsSheet.getRange(rowIndex, DASHBOARD_SCRS.CONFIRMED_AT + 1).setValue(now);
-  suggestionsSheet.getRange(rowIndex, DASHBOARD_SCRS.CONFIRMED_BY + 1).setValue(cfg.teacherEmail);
-
-  const evidenceSnapshot = "MET:" + row[DASHBOARD_SCRS.MET_COUNT] +
-    " NOT_MET:" + row[DASHBOARD_SCRS.NOT_MET_COUNT] +
-    " PARTIALLY_MET:" + row[DASHBOARD_SCRS.PARTIAL_COUNT];
-
-  decisionLogSheet.appendRow([
-    _generateScrDecisionId_(),
-    studentEmail,
-    competencyId,
-    suggestedRating === null ? "" : suggestedRating,
-    finalRating,
-    decisionType,
-    now,
-    cfg.teacherEmail,
-    evidenceSnapshot,
-    "", // archive_status — blank until _archiveExpiredScrDecisions_() (Script 30) ages it out
-  ]);
-
-  SpreadsheetApp.flush();
-  Logger.log("[S07] SCR decision recorded — " + decisionType + " | " + competencyId +
-    " | final rating: " + finalRating);
-
-  return { success: true, finalRating: finalRating, decisionType: decisionType };
-}
-
-// Exposed entry points, called via google.script.run from the SCR Review
-// modal's client JS below. Both gate on _isAuthorizedTeacher_ first,
-// matching every other exported function in this file (see the ACCESS
-// MODEL note at the top of this file).
-function teacherConfirmScrRating(studentEmail, competencyId) {
-  const cfg = getConfig_();
-  if (!_isAuthorizedTeacher_(cfg)) return { success: false, error: "Not authorized." };
-  return _recordScrDecision_(cfg, studentEmail, competencyId, null, "CONFIRMED");
-}
-
-function teacherOverrideScrRating(studentEmail, competencyId, rating) {
-  const cfg = getConfig_();
-  if (!_isAuthorizedTeacher_(cfg)) return { success: false, error: "Not authorized." };
-  return _recordScrDecision_(cfg, studentEmail, competencyId, rating, "OVERRIDDEN");
-}
-
 // ── Competencies no lesson measures (Q26, the operator, 2026-11-20) ──────────
 // Student organization (DECA) and work-based learning (00's
 // COMPETENCIES_OUTSIDE_LESSONS): no lesson names them, so there is no
@@ -1121,7 +891,7 @@ function _tdOutsideCompetencies_(ss, cfg, email, courses) {
 // ── The SCR retry (D15, 2026-11-01) ──────────────────────────────────────────
 // A competency this teacher rated 3 or 4 can be re-rated once the student's
 // evidence since unlocks it (00's scrRetryStatus_, the rule 30b documents).
-// The student's page lists each one with what it needs; SCR Review lists the
+// The student's page lists each one with what it needs; 🎓 Competency ratings (95) lists the
 // ready ones; teacherConfirmScrRetry records a re-rating. Only ratings built
 // from this teacher's assignments (rule 3), as everywhere else here.
 
@@ -1167,7 +937,7 @@ function _tdRetryRows_(cfg, ss, onlyEmail) {
   });
 }
 
-// The re-rating, from the student's page or SCR Review. Checked again under
+// The re-rating, from the student's page. Checked again under
 // the script lock: the student on this teacher's roster, the rating theirs
 // (rule 3), still 3 or 4, eligible, and the evidence's rating better. Then
 // SCRSuggestions' current rating is updated and a RETRY_IMPROVED row
@@ -2394,7 +2164,7 @@ function buildDashboardHtml_(cfg) {
     CLIENT_WORDS_JS: CLIENT_WORDS_JS,
     warmUpPointsPanel: warmUpPointsPanelHtml_(),
     fragileCard: fragileCardHtml_(),
-    doneForYouLine: doneForYouLineHtml_() + talkListPanelHtml_() + heldFeedbackPanelHtml_() + resultCorrectionPanelHtml_() + renderPageTemplate_("07b_WaitStripPanel", {}) + canvasCheckPanelHtml_(), // 82, 91e, 39j, 94c, 07b, 74b
+    doneForYouLine: doneForYouLineHtml_() + talkListPanelHtml_() + heldFeedbackPanelHtml_() + resultCorrectionPanelHtml_() + competencyRatingsPanelHtml_() + renderPageTemplate_("07b_WaitStripPanel", {}) + canvasCheckPanelHtml_(), // 82, 91e, 39j, 94c, 95b, 07b, 74b
     lastWeekReportCard: lastWeekReportCardHtml_(),
     familyContactPanel: feedbackHistoryPanelHtml_() + familyContactPanelHtml_() + homeLanguagePanelHtml_(), // 90b, 83b, 85b
     classMapPanel: classMapPanelHtml_(),

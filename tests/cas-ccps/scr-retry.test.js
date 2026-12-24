@@ -180,7 +180,7 @@ test('30b: an undecided rating is not a retry', () => {
 // ── 07: the student page, SCR Review, and the re-rating ──────────────────────
 
 function dashboard(evidence, opts) {
-  const env = loadGasFiles([S('00_SharedConfig.js'), S('00r_RunRecord.js'), S('00c_CentralLedgerShared.js'), S('00d_TeacherDashboardShared.js'), S('00e_StudentDashboardShared.js'), S('07_TeacherDashboard.js')],
+  const env = loadGasFiles(require('../../tools/gas-lint/project-map.json')['cas-ccps:teacher-dashboard'].files.map((f) => path.join(__dirname, '..', '..', f)),
     ['teacherConfirmScrRetry', 'getScrReviewQueue', '_tdRetryRows_', 'getConfig_']);
   return Object.assign(env, fixture(env.sandbox, evidence, opts));
 }

@@ -48,7 +48,7 @@ While re-grades of the same work disagree, new AI feedback waits for the teacher
 
 #### Turn-in codes and grading Each week
 
-Each student’s code is checked from a Canvas submissions download in 🎟 Turn-in codes; a code can be given by hand, with a reason. Grading is in Canvas. Competency ratings are confirmed in 🎓 Competency ratings: the AI suggests, the teacher decides.
+Each student’s code is checked from a Canvas submissions download in 🎟 Turn-in codes; a code can be given by hand, with a reason. Grading is in Canvas. Competency ratings are confirmed in 🎓 Competency ratings: each one lists the work behind it, the AI suggests, the teacher decides, and a rating can be changed or taken back later.
 
 ## The Student Experience
 

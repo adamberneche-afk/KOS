@@ -16,7 +16,7 @@ const S = (f) => path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', f);
 const FILES = ['00_SharedConfig.js', '00g_HeaderMap.js', '00c_CentralLedgerShared.js', '00d_TeacherDashboardShared.js', '00i_CasTheme.js',
   '00e_StudentDashboardShared.js', '80_WarmUpPoints.js', '07_TeacherDashboard.js', '80b_WarmUpPointsPanel.js', '81_FragileConcepts.js',
   '82_DoneForYou.js', '36b_LastWeekParentReport.js', '83_FamilyContactLog.js', '85_HomeLanguage.js', '90_FeedbackHistory.js',
-  '91_TalkRequests.js', '91d_TalkRequestTeacher.js', '94_ResultCorrections.js', '94b_ResultCorrectionTeacher.js', '84_ClassMap.js', '56_LessonPacing.js', '39h_HeldFeedbackRows.js',
+  '91_TalkRequests.js', '91d_TalkRequestTeacher.js', '94_ResultCorrections.js', '94b_ResultCorrectionTeacher.js', '95_CompetencyRatings.js', '84_ClassMap.js', '56_LessonPacing.js', '39h_HeldFeedbackRows.js',
   '39i_HeldFeedbackTeacher.js'].map(S);
 const TEACHER = 'teacher@example.com'; // the sandbox's signed-in user
 const plain = (x) => JSON.parse(JSON.stringify(x));

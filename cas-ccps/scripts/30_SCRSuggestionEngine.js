@@ -49,7 +49,7 @@
 //   runWeeklySCRSuggestionUpdate_()  — installed as a 7-day time trigger,
 //                                       same cadence as Module 4's Script 29
 //   (A teacher's confirm or override is the Teacher Dashboard's:
-//   07_TeacherDashboard.js's teacherConfirmScrRating/teacherOverrideScrRating.
+//   95_CompetencyRatings.js.
 //   This file's own uncalled copies were deleted 2026-11-07.)
 //   exportToWorkbookGrid_()          — MANUAL, run from the Script Editor
 //                                       or a Teacher Dashboard button.
@@ -161,10 +161,8 @@ function _s30Run_(opts) {
     const existing = existingRows.get(pairKey);
 
     // A pair already CONFIRMED or OVERRIDDEN is frozen — the weekly
-    // trigger never recomputes or overwrites it. New evidence arriving
-    // after a decision is intentionally not reflected here; surfacing
-    // that as a fresh suggestion cycle is a real future feature, not
-    // solved by this version (see architectural notes at end of file).
+    // trigger never recomputes or overwrites it. What reopens one is in
+    // the notes at the end of this file.
     if (existing && (existing.status === "CONFIRMED" || existing.status === "OVERRIDDEN")) {
       skippedFrozen++;
       continue;
@@ -341,7 +339,7 @@ function writeSuggestionRow_(sheet, existing, pairKey, counts, result, runTimest
 // file (lines ~703-733) — consumed as-is, stale or not, per this
 // extension's own scoping.
 //
-// Unlike the Teacher Dashboard's getScrReviewQueue() (07, which shows a
+// Unlike the Teacher Dashboard's getScrReviewQueue() (95, which shows a
 // teacher what still needs a decision, so it deliberately EXCLUDES
 // CONFIRMED/OVERRIDDEN rows), this function's job is "what does the record actually say about
 // this student on these competencies right now" — so a teacher's already-
@@ -834,22 +832,11 @@ function exportToWorkbookGrid_() {
     Logger.log("[S30] No StudentDocRegistry rows — export will have no doc links.");
   }
 
-  // ── Read only CONFIRMED / OVERRIDDEN decisions, most recent per pair ──
-  const decisionData = decisionLogSheet.getDataRange().getValues();
-  const latestDecision = new Map(); // pairKey -> { finalRating, decidedAt }
-  for (let i = 1; i < decisionData.length; i++) {
-    const row = decisionData[i];
-    const email = String(row[SCRDL.STUDENT_EMAIL]).trim();
-    const compId = String(row[SCRDL.COMPETENCY_ID]).trim();
-    const finalRating = row[SCRDL.FINAL_RATING];
-    const decidedAt = row[SCRDL.DECIDED_AT];
-    const pairKey = email + "|||" + compId;
-
-    const existing = latestDecision.get(pairKey);
-    if (!existing || new Date(decidedAt) > new Date(existing.decidedAt)) {
-      latestDecision.set(pairKey, { finalRating, decidedAt });
-    }
-  }
+  // ── The decision that counts per student and competency (00's rule) ──
+  const latestDecision = new Map(); // email (lower case) + "|||" + competency -> rating
+  latestScrDecisions_(decisionLogSheet.getDataRange().getValues().slice(1)).forEach(function (d) {
+    latestDecision.set(d.email + "|||" + d.competencyId, d.rating);
+  });
 
   // ── Group by class ──
   const byClass = new Map(); // className -> Set of student emails
@@ -913,8 +900,8 @@ function exportToWorkbookGrid_() {
       // finding about the student rather than a gap in the data.
       const row = [info.name, docUrlByEmail.get(email) || ""];
       for (const compId of sortedCompIds) {
-        const decision = latestDecision.get(email + "|||" + compId);
-        row.push(decision ? decision.finalRating : "");
+        const rating = latestDecision.get(email.toLowerCase() + "|||" + compId);
+        row.push(rating === undefined ? "" : rating);
       }
       rows.push(row);
     }
@@ -1152,21 +1139,10 @@ function buildCompetencySuggestionsNow() {
 // human decision actually occurs.
 //
 // WHAT HAPPENS WHEN NEW EVIDENCE ARRIVES AFTER A CONFIRMED/OVERRIDDEN
-// DECISION — BUILT SINCE (2026-11-01, D15): the SCR retry,
-// 30b_SCRRetryRemediation.js, is the reopen path for a 3 or 4: once enough
-// new evidence is in, the teacher re-rates it on the student's page.
-// What follows is the original note.
-// This version freezes a pair permanently once decided. If a student
-// produces new evidence for an already-decided competency (e.g. a later
-// assignment also addresses it), that evidence accumulates in
-// CompetencyEvidence but has no path back into a fresh suggestion cycle.
-// A real future version likely needs an explicit "reopen" action — a
-// teacher-initiated decision to un-freeze a pair (a human choosing to
-// reopen, rather than the system automatically expiring something).
-// Not built now because it wasn't asked for and guessing at the right
-// reopening trigger (time-based? evidence-count-based? always manual?)
-// would be exactly the kind of unrequested scope expansion this session
-// has otherwise avoided throughout Module 5's design.
+// DECISION: this run leaves a decided pair alone. Three things reopen one,
+// each the teacher's: the SCR retry for a 3 or 4 (30b's rule, re-rated on the
+// student's page), a change of rating, and taking a rating back, which puts
+// the pair back to SUGGESTED for this run to recompute (95).
 //
 // WHY THE EXPORT IS MANUAL, NOT PART OF THE WEEKLY TRIGGER:
 // Locked design decision, restated: exporting to the Excel-workbook shape

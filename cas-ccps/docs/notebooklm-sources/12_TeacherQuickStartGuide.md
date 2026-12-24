@@ -55,7 +55,7 @@ Need to change what a lesson says, or add one? Use **Edit** or **+ New lesson** 
 | Change or add a lesson | 📅 Lessons → Edit, or + New lesson. Submit, then accept the proposal it builds: the lesson is live at once |
 | Add students | Nothing to do: the nightly rollout enrolls them from Canvas |
 | Turn a feature on or off (where feedback goes, warm-ups, the nightly rollout, the reflection, the warm-up style lock, parent reports ready on Fridays, home language, the Canvas cartridge on Fridays) | ⚙ Settings: a switch per course; nothing changes until you press Save changes |
-| Rate competencies | 🎓 Competency ratings: confirm the suggestion, or enter 1–5 (1 is the highest) |
+| Rate competencies | 🎓 Competency ratings: open the work listed, then confirm the suggestion or enter 1–5 (1 is the highest). Change one later in **Ratings you gave** |
 | Look at one student | The Course, Period and Student filters, or click their name: their assignments, competencies done, feedback history, family contacts, this week's parent report and their Student Context by week |
 | Set the warm-up points goal | More ▾ → ✏ Warm-up points: the goal for the term (100 until you set one) |
 | See the whole class against each competency | More ▾ → 🗺 Class map |

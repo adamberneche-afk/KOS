@@ -45,7 +45,7 @@ CAS agrees with the research on AI guardrails but does not implement the interve
 |---|---|---|---|
 | Word count is 6 of 10 warm-up points. Tiers are 30+ words → 6, 25+ → 5, 15+ → 3, under 15 → 0. The total is summed in `41` `wfbApplyFlow4_()` (`41:903`), not in `25`. | `25` `WORD_COUNT_THRESHOLDS`; `41:903`; `39:482` | Perelman (2014) | P1-06 |
 | No measure of learning without AI feedback | No unaided task exists | Bastani et al. (2025) | P1-04 |
-| The SCR review card shows the AI suggestion next to Confirm (`07:2274`), so a one-click confirm and a real judgment look identical in SCRDecisionLog | `07` `getScrReviewQueue()`, `_recordScrDecision_()` | Automation bias (Selwyn et al.) | P1-03 |
+| The SCR review card shows the AI suggestion next to Confirm (`95b`'s `crCardHtml()`), so a one-click confirm and a real judgment look identical in SCRDecisionLog | `95` `getScrReviewQueue()`, `_scrDecide_()` | Automation bias (Selwyn et al.) | P1-03 |
 | No de-identified view of outcomes | Ledger columns 24–27, SCRDecisionLog | All | P1-02 |
 | `competency_gaps` is class-level and **usually empty**. AlignmentLog rows are written when the teacher submits a lesson (`22:206`), before the 3 a.m. profile run, so the lesson's own competencies already count as "addressed". | `23` (`23:994`) | Kalyuga et al. (2003) | P2-01 |
 | BRIDGE (one of four archetypes: PROVOCATION, PARADOX, CONCRETE_SCENARIO, BRIDGE) is one sentence of instruction with no worked example and no fading. It appears in **both** Flow 3 modes. Mode A is the anchor-aware prompt and Mode B the generative one. | Flow 3 prompts in the spec HTML | Kirschner, Sweller & Clark (2006); Kalyuga et al. (2003) | P2-02 |
@@ -352,11 +352,11 @@ To resolve a row's course, use the same lookup existing course-scoped code uses,
 - Append `review_mode` and `teacher_rating_before_reveal` to SCRDecisionLog:
   - extend `SCRDL` and `createSCRTabs_()`;
   - add a header self-heal in the style of `_ensureScrDecisionLogArchiveColumn_()`;
-  - write all 12 columns only from `07`'s `_recordScrDecision_()`;
+  - write all 12 columns only from `95`'s `_scrLogDecision_()`;
   - leave the `30` and `30b` writers at 10. Readers treat a missing `review_mode` as `STANDARD`.
 
 **Secondary effects.**
-- **Card rebuild.** The suggestion and Confirm render together today (`07:2274-2278`), so the blind card is a new card, not a hidden field.
+- **Card rebuild.** The suggestion and Confirm render together today (`95b`'s `crCardHtml()`), so the blind card is a new card, not a hidden field.
 - **Export.** `exportToWorkbookGrid_()` does not filter by decision type, so blind decisions export as ordinary decisions. That is intended. Nothing else changes in the export.
 - **Width assertion.** `teacher-dashboard-scr-review.test.js:202` asserts a 10-column row. Update that assertion and nothing else in the test.
 - **Other readers.** `36` reads only up to `SCRDL.ARCHIVE_STATUS`, so it is unaffected. The archive and count readers use `getDataRange()` and tolerate the width.

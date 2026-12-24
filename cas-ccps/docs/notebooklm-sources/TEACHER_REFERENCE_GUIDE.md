@@ -98,7 +98,7 @@ The header keeps what you use every day. The other tools are under **More ▾**.
 | Menu item | What it does |
 | --- | --- |
 | ✉ Parent Reports | This week's report for each student, to copy into an email you send yourself. Course and Student pickers show one course or one student. See Parent Reports |
-| 🎓 Competency ratings | Confirm or set each student's SCR rating. See Grading and Competency Ratings |
+| 🎓 Competency ratings | Confirm or set each student's SCR rating, with the work behind it, and change one you gave. See Grading and Competency Ratings |
 | 📅 Lessons | Start dates, rollout status, and lesson edits. See Lessons and Start Dates. The tools for building a course (Lesson map, Use pacing, Course starts, Start a course, Paste from your designer, Canvas-course drafts) are in `cas-ccps/docs/BUILD_YOUR_COURSE.md` |
 | ✏ Warm-up points | Each student's warm-up points for a marking period and course, against the term's goal. Set the goal for the term here (**Save goal**); until you do, it is 100. Students see their points out of this goal |
 | 🗺 Class map | Per course, each student against each competency with evidence this school year: Shown, Partly shown or Not shown yet, with the counts. A blank cell means no evidence yet, not a gap |
@@ -261,7 +261,7 @@ Students are matched by the ID in each file's name, never by the name in it. Can
 
 **Grade in Canvas.** Each Canvas assignment takes the student's turn-in code for completion credit (see Turn-in Codes), or their document's link where its instructions say so. The system doesn't send grades to Canvas. The AI's suggested rating on a passing check, SCR 2, 3 or 4 (1 is the highest), is a reference only.
 
-**Rate competencies in 🎓 Competency ratings.** Each item shows the student, the competency, “Evidence so far: n met, n not met, n partially met”, and the AI-suggested rating. Press **Confirm** to accept it, or type 1–5 under “Or enter 1–5” and press **Submit**. The list shows items with a suggestion. Items with too little evidence are counted under it (“N more have too little evidence for a suggestion yet”); **Show them** lists them, and you can still enter a rating.
+**Rate competencies in 🎓 Competency ratings.** Each item shows the student, the competency, “Evidence so far: n met, n not met, n partially met”, each piece of work with its result and a link to open it, and the AI-suggested rating. The AI judged each piece, so open the work before you decide; if a result is wrong, change it first with **Change result** on the student's row. Press **Confirm** to accept the suggestion, or type 1–5 under “Or enter an SCR rating 1–5” and press **Submit**. The item then says “Recorded” and has an **Undo**. If the evidence changed after you opened the list, Confirm says so and saves nothing. The list shows items with a suggestion. Items with too little evidence are counted under it (“N more have too little evidence for a suggestion yet”); **Show them** lists them, and you can still enter a rating.
 
 | Rating | Meaning (1 is the highest) |
 | --- | --- |
@@ -270,6 +270,8 @@ Students are matched by the ID in each file's name, never by the name in it. Can
 | 3 | Limited supervision |
 | 4 | With supervision |
 | 5 | Cannot perform |
+
+**Change a rating you gave, or take it back.** In 🎓 Competency ratings, open **Ratings you gave** at the bottom, or press it on a student's page. Pick a student to see all of theirs, press **Change**, then choose the new rating and why, or **Take it back**. A rating taken back is no longer shown to the student as yours, and the competency waits on your review again. You can change any rating of your own at any time. Every change is kept, with the rating before it.
 
 **Re-rate a 3 or a 4.** A student's page shows **Re-ratings: n ready of n rated 3 or 4**. A rating of 3 or 4 can be re-rated once the student has 5 pieces of work meeting that competency or a linked one, with 2 linked pieces for each primary piece not met. Each row says what is still needed; a ready one has a **Re-rate** button with the rating the evidence now gives. The student's Competencies tab tells them what would unlock a re-rating.
 
@@ -307,7 +309,7 @@ Use the year menu in the header. It starts on **Whole school year**. Pick a mark
 | Student details (name, class, period) | ❌ Ask your admin | They come from the Canvas roster |
 | A student's document | 💬 Comment only | The student edits; you can comment |
 | Grades | ✅ In Canvas | The suggested rating is a reference; the grade is yours |
-| Competency ratings | ✅ Yes | 🎓 Competency ratings: confirm, or enter 1–5 |
+| Competency ratings | ✅ Yes | 🎓 Competency ratings: confirm, or enter 1–5; change one later in Ratings you gave |
 | The system's spreadsheets | ❌ Don't edit | Except a step a timeout email asks for, a held feedback's wording, and your agenda announcements (the Central Ledger's *AgendaAnnouncements* tab) |
 
 ❓

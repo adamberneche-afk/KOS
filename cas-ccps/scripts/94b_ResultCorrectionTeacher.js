@@ -284,16 +284,14 @@ function _rcFirstPassed_(w, result, now) {
 function _rcRefreshSuggestions_(ss, cfg, studentEmail, comps, now) {
   const sheet = ss.getSheetByName(TABS.scrSuggestions);
   if (!comps.length || !sheet || sheet.getLastRow() < 2) return [];
-  const evidence = scrRetryEvidence_(ss, cfg, studentEmail);
+  const pieces = _scrPieces_(scrRetryEvidence_(ss, cfg, studentEmail)); // 95
   const decided = [];
   sheet.getDataRange().getValues().forEach(function (r, i) {
     const comp = competencyIdText_(r[DASHBOARD_SCRS.COMPETENCY_ID]);
     if (!i || comps.indexOf(comp) === -1 || String(r[DASHBOARD_SCRS.STUDENT_EMAIL]).trim().toLowerCase() !== studentEmail.toLowerCase()) return;
     const status = String(r[DASHBOARD_SCRS.STATUS]).trim();
     if (status === "CONFIRMED" || status === "OVERRIDDEN") { decided.push(comp); return; }
-    const best = new Map();
-    evidence.forEach(function (e) { if (competencyIdText_(e.comp) === comp) keepBestOutcome_(best, e.key, e.outcome); });
-    const n = countOutcomes_(best), s = computeSuggestion_(n);
+    const n = countOutcomes_(pieces.get(_scrPairKey_(studentEmail, comp)) || new Map()), s = computeSuggestion_(n);
     sheet.getRange(i + 1, DASHBOARD_SCRS.SUGGESTED_RATING + 1, 1, 6).setValues([[s.suggestedRating === null ? "" : s.suggestedRating,
       n.metCount, n.notMetCount, n.partialCount, s.status, now]]);
   });
@@ -326,7 +324,7 @@ function _rcNote_(ss, w, plan, decided) {
   if (info && info.next) parts.push("If Part " + (info.n + 1) + " is still locked, it opens within about 15 minutes.");
   if (decided.length) {
     parts.push("You already decided the rating for " + decided.filter(function (c, i) { return decided.indexOf(c) === i; }).join(", ") +
-      ", which this work counted toward. It stays as you set it.");
+      ", which this work counted toward. It stays as you set it; change it in 🎓 Competency ratings, Ratings you gave.");
   }
   return parts.join(" ");
 }

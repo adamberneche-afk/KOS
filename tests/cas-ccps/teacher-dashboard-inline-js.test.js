@@ -27,7 +27,7 @@ const SCRIPTS = path.join(__dirname, '..', '..', 'cas-ccps', 'scripts');
 
 function renderDashboard() {
   const { exported } = loadGasFiles(
-    [path.join(SCRIPTS, '00_SharedConfig.js'), path.join(SCRIPTS, '00c_CentralLedgerShared.js'), path.join(SCRIPTS, '00d_TeacherDashboardShared.js'), path.join(SCRIPTS, '00i_CasTheme.js'), path.join(SCRIPTS, '00e_StudentDashboardShared.js'), path.join(SCRIPTS, '80_WarmUpPoints.js'), path.join(SCRIPTS, '07_TeacherDashboard.js'), path.join(SCRIPTS, '07c_DashboardPack.js'), path.join(SCRIPTS, '80b_WarmUpPointsPanel.js'), path.join(SCRIPTS, '81_FragileConcepts.js'), path.join(SCRIPTS, '82_DoneForYou.js'), path.join(SCRIPTS, '36b_LastWeekParentReport.js'), path.join(SCRIPTS, '83_FamilyContactLog.js'), path.join(SCRIPTS, '85_HomeLanguage.js'), path.join(SCRIPTS, '90_FeedbackHistory.js'), path.join(SCRIPTS, '91_TalkRequests.js'), path.join(SCRIPTS, '91d_TalkRequestTeacher.js'), path.join(SCRIPTS, '94_ResultCorrections.js'), path.join(SCRIPTS, '94b_ResultCorrectionTeacher.js'), path.join(SCRIPTS, '74_TurnInCanvasCheck.js'), path.join(SCRIPTS, '84_ClassMap.js'), path.join(SCRIPTS, '56_LessonPacing.js'), path.join(SCRIPTS, '39i_HeldFeedbackTeacher.js')],
+    [path.join(SCRIPTS, '00_SharedConfig.js'), path.join(SCRIPTS, '00c_CentralLedgerShared.js'), path.join(SCRIPTS, '00d_TeacherDashboardShared.js'), path.join(SCRIPTS, '00i_CasTheme.js'), path.join(SCRIPTS, '00e_StudentDashboardShared.js'), path.join(SCRIPTS, '80_WarmUpPoints.js'), path.join(SCRIPTS, '07_TeacherDashboard.js'), path.join(SCRIPTS, '07c_DashboardPack.js'), path.join(SCRIPTS, '80b_WarmUpPointsPanel.js'), path.join(SCRIPTS, '81_FragileConcepts.js'), path.join(SCRIPTS, '82_DoneForYou.js'), path.join(SCRIPTS, '36b_LastWeekParentReport.js'), path.join(SCRIPTS, '83_FamilyContactLog.js'), path.join(SCRIPTS, '85_HomeLanguage.js'), path.join(SCRIPTS, '90_FeedbackHistory.js'), path.join(SCRIPTS, '91_TalkRequests.js'), path.join(SCRIPTS, '91d_TalkRequestTeacher.js'), path.join(SCRIPTS, '94_ResultCorrections.js'), path.join(SCRIPTS, '94b_ResultCorrectionTeacher.js'), path.join(SCRIPTS, '95_CompetencyRatings.js'), path.join(SCRIPTS, '74_TurnInCanvasCheck.js'), path.join(SCRIPTS, '84_ClassMap.js'), path.join(SCRIPTS, '56_LessonPacing.js'), path.join(SCRIPTS, '39i_HeldFeedbackTeacher.js')],
     ['buildDashboardHtml_', 'buildMyContextHtml_'],
   );
   return exported;
@@ -725,7 +725,9 @@ test('rows that need the teacher come first in each lesson section', () => {
 
 function scrContext() {
   const html = renderDashboard().buildDashboardHtml_();
-  const context = firstContextWith(html, ['renderScrReviewModal', 'toggleScrShowAll']);
+  // The panel (95b) is its own script block, and calls the page's helpers.
+  const context = firstContextWith(html, ['esc', 'workTypeShort']);
+  vm.runInContext(extractInlineScripts(html).find((code) => code.includes('function renderScrReviewModal(')), context);
   const body = { innerHTML: '' };
   context.document = { getElementById: () => body };
   return { context, body };
