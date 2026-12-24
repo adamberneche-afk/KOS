@@ -19,7 +19,7 @@
  "definitions": {
   "user": "RTP is the AI thinking partner that remembers your work with AI. You add your AI sessions; RTP reads them with Google's AI, keeps the decisions and action items, and gives you a short briefing to start the next session. You decide what becomes a core fact.",
   "adopter": "RTP (the Recursive Thought Partner) is a personal pipeline for AI-session knowledge, built on Google Apps Script and Workspace Studio, with one thinking partner on any harness (a Claude Project, Gemini skills or another chat LLM). It takes one person's AI working sessions, extracts structured knowledge with Gemini, and routes it into spreadsheets and documents that person owns. It is licensed for noncommercial use, and it is one of three systems in the KOS repo.",
-  "district": "RTP is one teacher's personal thinking partner for their own AI work. It runs under the teacher's district account (ccpsnet.net). By rule it holds no student records, and it is separate from CAS: it sees CAS only as a counts-only summary. Its thinking partner runs as Gemini skills inside the district's Google account or in a Claude Project, a service outside Google."
+  "district": "RTP is one teacher's personal thinking partner for their own AI work. It runs under the teacher's district account (ccpsnet.net). By rule it holds no student records, and it is separate from CAS: it sees CAS only through two name-free summaries. Its thinking partner runs as Gemini skills inside the district's Google account or in a Claude Project, a service outside Google."
  },
  "terms": [
   {
@@ -142,7 +142,7 @@
   "Advisors are AI points of view, not people. Never write the council decided.",
   "Seven Bridges is the name of the sequestered review. The name is not a count: there are six advisors.",
   "Name where things go: RTP's data lives in the Drive and Sheets of the district account it runs under, Gemini reads items in Studio flows, and the thinking partner runs as Gemini skills (Google) or in a Claude Project (Anthropic).",
-  "No student data: session logs carry none by rule, and RTP sees CAS only as a counts-only summary.",
+  "No student data: session logs carry none by rule, and RTP sees CAS only through two name-free summaries (counts, and family mail as course, category and wait).",
   "Claim only what the claims register supports.",
   "Keep RTP and CAS apart in language: RTP is not part of the classroom system, and CAS is not part of RTP."
  ],
@@ -250,7 +250,7 @@
     ]
    },
    {
-    "claim": "RTP sees CAS only through a counts-only summary; the Claude Project never reads CAS sheets",
+    "claim": "RTP sees CAS only through two name-free summaries (KOS_CAS_SIGNAL and KOS_FAMILY_SIGNAL); by instruction, the Claude Project never reads CAS sheets",
     "files": [
      "cas-ccps/docs/FERPA_DATA_MAP.md"
     ],

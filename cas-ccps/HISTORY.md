@@ -5291,3 +5291,27 @@ student turned in and what they can open.
 - Weeks already written keep their lines: the doc only grows.
 
 Tests: `student-context-aggregator.test.js`.
+
+### 2026-12-24 — The privacy papers say what the code does
+
+The papers written for the division (`docs/compliance/`, `kos-personal/docs/RTP_DISCLOSURE.md`)
+and the data map had fallen behind the code, and some claims were never true.
+Each is still a draft for the operator to read.
+
+- **Weekly family report.** The papers said it held only what a teacher had
+  confirmed. Its scores and ratings are the teacher's; "Passed" and "Revising"
+  are the AI check's result, which the teacher can change first.
+- **What reaches an AI tool outside Google.** The monthly run results Doc, which
+  Claude Code reads, was in no paper. Neither were the NotebookLM notebooks'
+  live sources.
+- **Flow 3's row** holds the student's full name and email beside a prompt with
+  the first name only. The papers said first name only. The code is unchanged.
+- **`WarmUpReadingLevel`** (the grade level a student writes at), the warm-up
+  flows' tabs and STAGING_PIPELINE were missing from the data map. That log and
+  the run results Docs have no retention period yet.
+- **What the AI decides.** The vocabulary said the teacher decides every score.
+  The AI gives Passed or Revise, warm-up scores and the turn-in check; the
+  teacher can overrule each, and decides every rating and summative grade.
+- **Built, but called missing:** the sign-up to talk with the teacher, and the
+  logs of a teacher's changes. The rating export is private, not domain-wide.
+- The vocabulary's proofs now point at the lines that make each claim true.

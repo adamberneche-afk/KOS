@@ -40,8 +40,9 @@ at the head of `PROJECT_INSTRUCTIONS.md` (the operator queue's
   thread waiting on the operator (course, period, category, a one-line ask,
   hours waiting), no names or text. cas-ccps's Family Mail Sentinel writes
   it and labels the threads `KOS/Family`; Gemini, in a Workspace Flow, does
-  the triage (`cas-ccps/docs/FAMILY_MAIL_SENTINEL.md`). Mail arriving
-  between two 15-minute scans is the remaining gap.
+  the triage (`cas-ccps/docs/FAMILY_MAIL_SENTINEL.md`). Two gaps
+  remain: mail about a student from staff or an address it doesn't
+  recognize, and mail arriving between two 15-minute scans.
 - **Same council and guardrails.** The six personas, ALIGNMENT's A–D
   thresholds and pause, and the HITL firewall carry over from V6.0, made
   lighter: personas speak when they sharpen the thinking, without a

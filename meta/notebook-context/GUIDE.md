@@ -18,8 +18,8 @@ CTE business and marketing teacher at Clover Hill High School,
 Chesterfield County Public Schools, Virginia).
 Each runs on Google Apps Script in the district's Google Workspace. CAS's
 AI calls go through Workspace's own Gemini (Studio Flows); RTP's thinking
-partner is a Claude Project (a Gemini harness is on trial), which reads
-CAS only as a counts-only summary. The three systems are kept apart on
+partner is a Claude Project (a Gemini harness is on trial), which sees
+CAS only through two name-free summaries. The three systems are kept apart on
 purpose:
 
 | System | What it is | Who uses it |

@@ -61,6 +61,10 @@ the CAS attention signal (overwritten every run), the `Measures`,
 `FlowMeasures` and `TalkMeasures` tabs (counts only, eight weeks, rewritten every run), and the
 Canvas gradebook exports (deleted after enrolling).
 
+**No rule yet** (found 2026-12-24): the `WarmUpReadingLevel` log and the
+monthly run results Docs, both described below. Each is kept until someone
+deletes it. A period for them belongs in the records officer's answer.
+
 **Disposition.** Past its period, a row in a tab with an archive marker
 (`Ledger`, `CompetencyEvidence`, `SCRDecisionLog`, `ParentReportLog`,
 `WarmUpQueue`) is archived automatically by the health checks, as below.
@@ -189,9 +193,9 @@ marks or removes those rows yet.
 
 | | |
 |---|---|
-| **Fields** | Timestamp, GoogleID (student's district **email**, not a Google account ID — see note below), ConfigID, FileID, StudentName, Block, ClassName, TeacherName, TeacherEmail, Subject, CourseName, Period, Status, SubmissionTS, Notes, LastEval, AdminFileURL, StudentFileURL, AcademicYear; then the turn-in score columns (suggested score, final score, decided by, decided at) and the latest evaluation's CheckCount, LastResult, FirstPassedAt and LastSuggestedScore (`LEDGER` in `00`) |
+| **Fields** | Timestamp, GoogleID (student's district **email**, not a Google account ID — see note below), ConfigID, FileID, StudentName, Block, ClassName, TeacherName, TeacherEmail, Subject, CourseName, Period, Status, SubmissionTS, Notes, LastEval, AdminFileURL, StudentFileURL, AcademicYear; then four turn-in score columns (suggested score, final score, decided by, decided at) from a review that is retired: nothing writes them now, and older values stay; then the latest evaluation's CheckCount, LastResult, FirstPassedAt and LastSuggestedScore (`LEDGER` in `00`) |
 | **Why collected** | The system-of-record for every assignment: who submitted what, when, to which teacher, with what evaluation outcome. Every other tab in cas-ccps traces back to a Ledger row. |
-| **Written by** | Scripts 02 (intake, from the form or from 52's Canvas roster import, both through `intakeStudent_()`; `SCHEDULED` for a doc made ahead), 03 (status as evaluations close), 13 (SubmissionTS on Submit), 37 (the evaluation result columns), 07 (a teacher's turn-in score decision), 52 (Period, when a period is relabeled), 58 (`SCHEDULED` to `ACTIVE` at release), 10 (manual `archiveCompletedTerm()` and automatic `_archiveExpiredLedgerRows_()` — both only ever set `Status` to `ARCHIVED`, never any other field). The turn-in gate (04) that also wrote it was retired on 2026-10-10. |
+| **Written by** | Scripts 02 (intake, from the form or from 52's Canvas roster import, both through `intakeStudent_()`; `SCHEDULED` for a doc made ahead), 03 (status as evaluations close), 13 (SubmissionTS on Submit), 37 (the evaluation result columns), 94b (the teacher's change to an AI result: LastResult and FirstPassedAt), 52 (Period, when a period is relabeled), 58 (`SCHEDULED` to `ACTIVE` at release), 10 (manual `archiveCompletedTerm()` and automatic `_archiveExpiredLedgerRows_()` — both only ever set `Status` to `ARCHIVED`, never any other field). The turn-in gate (04) that also wrote it was retired on 2026-10-10. |
 | **Read by** | Scripts 03, 07 (Teacher Dashboard), 10 (Admin Recovery Panel), 13 (Student Dashboard), 23, 24, 29, 30, 33, 36, 37, 52, 58 |
 | **Visible to** | The student's own teacher (Teacher Dashboard, gated by `_isAuthorizedTeacher_()`); the student themselves (Student Dashboard, own row only); admin (Admin Recovery Panel) |
 | **Retention** | `LEDGER_RETENTION_YEARS` (Script Property, default 5, unconfirmed — see above) via `_archiveExpiredLedgerRows_()`, run automatically on every daily health check and every on-demand admin health check. A `COMPLIANT`/`ACTIVE`/`COMPLETE` row past the window gets `Status` set to `ARCHIVED`; `ERROR`-prefixed rows are left for admin review. Actual deletion is never automatic. |
@@ -254,7 +258,7 @@ marks or removes those rows yet.
 | **Fields** | SubmittedAt, GoogleID (district email), ConfigID (the student's workspace ID), StudentFileID (their workspace Doc), Kind, FrameID and CompetencyID (which question), Question (as asked), **Answer: the student's own words**, one row per answer. No names. |
 | **Why collected** | The process reflection on Submit (`REFLECTION_ON_SUBMIT`, `archive/2026-27-Q2/meta/STUDENT_WORK_PLAN_2026-10.md`): how a student worked and what they weighed, kept together so it can build their context across assignments (operator's decision, 2026-10-24). This is the first student writing kept in the Ledger outside WarmUpQueue: the work itself still stays only in the student's Doc. |
 | **Written by** | `submitMyWork()` (13), before the work is queued, written as plain text (never a formula). |
-| **Read by** | 13 (which questions the student has already answered), 37 (`buildFlowInputRows`: the submission's answers go into that FlowInput row's `PromptText` for Flow 2, and back to the student as a comment on their Doc) and, since 2026-11-01, 29 (the weekly run copies each week's questions and answers into the student's Student Context doc, under "Reflections on Submit"). |
+| **Read by** | 13 (which questions the student has already answered), 37 (`buildFlowInputRows`: the submission's answers go into that FlowInput row's `PromptText` for Flow 2, and back to the student as a comment on their Doc) and, since 2026-11-01, 29 (the weekly run copies each week's questions and answers into the student's Student Context doc, under "What you said when you submitted"). |
 | **Visible to** | Whoever can open the Central Ledger: the same people as the Ledger. Studio's Flow 2 sees one submission's answers in its prompt. The student sees their own answers as a comment on their Doc; the teacher, who can comment on the Doc, sees that comment too. Since 2026-11-01 they are also in the student's Student Context doc: the student (view-only, their own doc) and the teacher (the Teacher Dashboard's student page) read them there. |
 | **Retention** | With the student's work (the operator, 2026-10-24): `LEDGER_RETENTION_YEARS`, as their workspace Doc follows its Ledger row (counted in `checkRetentionSchedule()`). The comment on the Doc goes with the Doc. |
 | **Portfolio** | The student's own writing, so it belongs to the portfolio they take at graduation (`archive/2026-27-Q1/meta/CAS_DESIGN_THREADS_2026-10-16.md`, Thread B): a copy given to the student through an export they choose, not removed from the school's records. The question each answer responds to goes with it, so the export reads on its own. Not an evaluative record: no score or flag is kept with it. |
@@ -378,7 +382,7 @@ content.
 | **Why collected** | The working table for warm-up generation, scoring, and feedback. Studio Flows 3, 4 and 5 no longer touch it: `41_WarmUpFlowBridge.js` copies what each needs into `Flow3Input`/`Flow4Input`/`Flow5Input`, and applies their answers from `WarmUpFlowReturn` back here. |
 | **Written by** | Script 24 (build), Script 25 (scoring, `answered_at`), Script 41 (the harvest of Flows 3/4/5: doc creation or the text-box warm-up, archetype, bridge output, scores, `delivered_at`), Script 34 (`archive_status`), Script 80d (the teacher's change to a score: total and status) |
 | **Read by** | Script 23 (nightly), Script 25, Script 41, Script 34c (counts only), Script 80d (the teacher's own students' warm-ups, one student at a time) |
-| **Visible to** | Apps Script in the Central Ledger project (24, 25, 41, 34). Studio Flows 3/4/5 see only the input row 41 writes for them, which carries the lesson and profile snapshots (first name only, see "Flow 3 name exposure"). Since 2026-11-01 Flow 5 is retired (merged into Flow 3): Flow 3's PromptText carries a returning student's last warm-up answer, which Flow 5's input used to, for the lead-in it now writes; the answer is passed through `neutralizeSystemText_` first, as it was for Flow 5. `Flow5Input` gets no new rows and keeps its old ones until retention ages them out. The custom steps that once did this pre/post-processing (`archive/2026-27-Q2/cas-ccps/archived/studio-steps/`) are **blocked on this account and superseded** by 41. The student sees their own warm-up, in its doc or on the Student Dashboard. |
+| **Visible to** | Apps Script in the Central Ledger project (24, 25, 41, 34). Studio Flows 3 and 4 see only the input row 41 writes for them ("Flow3Input, Flow4Input and WarmUpFlowReturn" below): the prompt Gemini gets carries the student's first name only, and Flow 3's row holds the full name and email beside it (see "Flow 3 name exposure"). Since 2026-11-01 Flow 5 is retired (merged into Flow 3): Flow 3's PromptText carries a returning student's last warm-up answer, which Flow 5's input used to, for the lead-in it now writes; the answer is passed through `neutralizeSystemText_` first, as it was for Flow 5. `Flow5Input` gets no new rows and keeps its old ones until retention ages them out. The custom steps that once did this pre/post-processing (`archive/2026-27-Q2/cas-ccps/archived/studio-steps/`) are **blocked on this account and superseded** by 41. The student sees their own warm-up, in its doc or on the Student Dashboard. |
 | **Retention** | `WARMUP_QUEUE_RETENTION_YEARS` (Script Property, default 1 school year since 2026-10-13 — see the retention schedule above) via `_archiveExpiredWarmUpQueueRows_()` (`34_QueueWatchdog.js`, which already owns this tab's health monitoring), run automatically on every daily health check and every on-demand admin health check, anchored on `lesson_date`. A row past the window gets `archive_status` set to `"ARCHIVED"`; actual deletion is never automatic. Reversible via the `♻️ Reactivate WarmUpQueue Rows` menu item (`reactivateWarmUpQueueArchival()`), same operational-data treatment as CompetencyEvidence above — this was the one major operational tab with no retention mechanism at all until a third-party review found the gap. |
 
 > This is the tab the Bonus-2 fix below actually touches — see "Flow 3 name exposure" section.
@@ -401,6 +405,38 @@ the answer into WarmUpQueue's `response_text` as it does for a doc warm-up.
 The Student Dashboard shows a student only their own last and current
 warm-up, and (since 2026-10-27, its ✏️ Warm-ups tab) their own past ones,
 read-only. Retention: working data, 1 year, on `lesson_date`.
+
+### WarmUpReadingLevel
+One row per delivered warm-up, written by `41c_WarmUpReadingLevel.js`: when,
+WarmUpQueue's queue ID, the course, the warm-up's reading grade, **the grade
+level the student writes at** (the median of their own recent answers), what
+that was measured from, and how far apart the two are. Numbers only: no name,
+email or text. The queue ID leads back to the student through WarmUpQueue, so
+it is a student record all the same. The same writing grade goes into Flow 3's
+prompt, so the warm-up is written at a level the student can read, and is kept
+for up to 6 hours in the script's cache. Read by 41c's report (counts per
+course) and by the Student Dashboard (13e), which tells a student their
+warm-up was written to their level. Retention: none set yet (see the
+retention schedule).
+
+### Flow3Input, Flow4Input and WarmUpFlowReturn
+The warm-up flows' working tabs (`41_WarmUpFlowBridge.js`). A `Flow3Input` row
+is one warm-up to write: the lesson, the student's first name, competencies
+not yet shown, evaluation signals, average engagement score, extra-credit
+count and the finished prompt, which also carries the writing grade above and
+the student's last warm-up answer. It also has two columns, `StudentName` and
+`StudentGoogleID`, holding the student's **full name and email**. The prompt
+doesn't use either. A `Flow4Input` row is one answer to score: the question,
+the student's answer, its word-count score, extra credit, the doc's ID and the
+prompt. `WarmUpFlowReturn` holds Gemini's raw output by queue ID. Retention:
+the two input tabs 1 school year with the working data (`Flow5Input`, retired,
+the same); the return tab's harvested rows 14 days.
+
+### STAGING_PIPELINE
+On the Admin spreadsheet: where each submission is on its way to Flow 2
+(`03_QueueBridge.js`): a time, the ReviewQueue row, the student's file ID,
+ConfigID, the teacher's email and a status. No student name, email or text.
+Retention: working data, 1 school year.
 
 ### WarmUpResponses
 Raw student-written warm-up response text, keyed by student email + lesson
@@ -500,7 +536,7 @@ regression this tab's own design (`{{STUDENT_TEXT}}` left unsubstituted,
 above) exists to avoid.
 
 ### SCRSuggestions
-Student email, competency ID, AI-suggested rating (1–5), MET/NOT MET/PARTIAL
+Student email, competency ID, suggested rating (2, 3 or 4), MET/NOT MET/PARTIAL
 counts, status, confirmed rating, confirmed-at, confirmed-by (the teacher who
 accepted/overrode the suggestion). The working table — superseded by
 SCRDecisionLog once a teacher actually confirms a rating. One row per student
@@ -512,7 +548,7 @@ ones, and one with a decision only when SCRDecisionLog holds that decision.
 |---|---|
 | **Fields** | Decision ID, student email, competency ID, suggested rating, final rating, decision type, decided-at, decided-by, evidence snapshot, archive status. Decision types: CONFIRMED, OVERRIDDEN, RETRY_IMPROVED (the SCR retry, D15: a later, better rating), CHANGED (the teacher's new rating in place of one they gave, with the earlier rating and a reason from a fixed list in the snapshot) and WITHDRAWN (they took their rating back; the final rating is blank). Each is a new row; the earlier decision row stays (`95_CompetencyRatings.js`) |
 | **Why collected** | **The actual legally-retained record** — this is the one tab in cas-ccps whose retention obligation is named in a code comment already (the Library of Virginia's General Schedule GS-21 for public school divisions / 8VAC20-120-120; earlier versions of this map called GS-21 VDOE's), append-only — rows are never deleted by any code path, though a row can now be marked archived (see Retention below). |
-| **Read by** | `exportToWorkbookGrid_()` (Script 30), via the admin-facing `exportScrDecisionLogForAudit()` menu item. The export is a pivoted grid — one tab per class, one row per student, one column per competency holding that student's latest final rating (blank when it was taken back) — **not** a dump of this tab's own columns; `decision_type`, `decided_by`, `suggested_rating` and `evidence_snapshot` do not appear in it. It now also carries a **Student Doc** column joined from `StudentDocRegistry`, so an auditor reading a rating can reach the work behind it. That link implies no new sharing: the doc is already shared with its own student via `addViewer()`, and the workbook is already domain-restricted at creation. |
+| **Read by** | `exportToWorkbookGrid_()` (Script 30), via the admin-facing `exportScrDecisionLogForAudit()` menu item. The export is a pivoted grid — one tab per class, one row per student, one column per competency holding that student's latest final rating (blank when it was taken back) — **not** a dump of this tab's own columns; `decision_type`, `decided_by`, `suggested_rating` and `evidence_snapshot` do not appear in it. It now also carries a **Student Doc** column joined from `StudentDocRegistry`, so an auditor reading a rating can reach the work behind it. That link implies no new sharing: the doc is already shared with its own student via `addViewer()`, and the workbook is private from the moment it is made (`30`), opened only to the named people the export shares it with. |
 | **Visible to** | Admin (via export, now shared directly with specific central-office accounts on the same domain — see Extension 3 note above). Since 2026-10-27, the student's own latest final rating per competency (not the suggested rating, decision type or evidence snapshot) on the Student Dashboard's 🎓 Competencies tab and counter, and the teacher's own students' counts on the Teacher Dashboard (`readLatestScrRatings_`, 00). In 🎓 Competency ratings the teacher sees the ratings they gave, with links to their own students' work behind each; work from another teacher's class is said to be that, with no name or link |
 | **Retention** | `SCR_RETENTION_YEARS` (Script Property, default 5 — see the Extension 3 note above) via `_archiveExpiredScrDecisions_()`, run automatically on every daily health check and every on-demand admin health check. A row past the window gets `archive_status` set to "ARCHIVED — pending disposition review"; actual deletion is never automatic. Deliberately has no reactivate action, unlike Ledger and CompetencyEvidence below — this status is a disposition hold on the legally-retained record itself, not a hibernate state meant to be casually reversed. |
 
@@ -611,8 +647,12 @@ health, discipline, family situation, safety) show only "sensitive" and the
 wait. No name, address or message text. The Project's own mail search
 excludes the `KOS/Family` label, `student.ccpsnet.net` and Canvas, and skips
 a student account's mail (seven digits at `ccpsnet.net`), so Claude does not
-open these messages; mail that arrives between two 15-minute scans
-is the remaining gap (`docs/FAMILY_MAIL_SENTINEL.md`).
+open these messages. Two gaps remain (`docs/FAMILY_MAIL_SENTINEL.md`): mail
+about a student from staff, or from an address the Sentinel doesn't recognize
+as a family's, which the Project is told to count and not read; and mail that
+arrives between two 15-minute scans, before it is labeled. The operator's RTP
+notebook (NotebookLM, `kos-personal/rtp/notebook/`), once set up, takes the
+same signal doc as a source; it has no mail access.
 
 **The safety alert stays inside Google.** For a safety message, the
 sentinel emails the teacher's own address through Gmail: fixed wording and a
@@ -627,7 +667,7 @@ answer from Studio"), never a student, course name or file.
 | **Where** | A Google Doc in the teacher's Drive, rewritten in place by `34b_CasAttentionSignal.js` (Central Ledger project) at the end of every queue-watchdog run. Its ID is in `CAS_SIGNAL_DOC_ID`. |
 | **Fields** | Counts only: submissions waiting on feedback, submissions that failed or timed out, SCR suggestions awaiting confirm (and how many students), students newly retry-eligible, students rated below satisfactory on the SCR, a 4 or 5 (and the change since yesterday), plus admin counts (Ledger cycle jobs failing, by function name; watchdog mode, timed-out and unknown-status queue rows, rows with no timestamp, Submit for Feedback failures per error code, the nightly rollout's remaining problems, docs left and stale-export note (counts and reason text only), and courses in shadow, failing FERPA checks). No name, email, file ID, config ID, competency, rating per student or student text. |
 | **Why collected** | So the KOS Claude Project can tell the teacher what in CAS needs attention without reading any CAS sheet (SMP-018: RTP never reads CAS sheets). |
-| **Read by** | The teacher, and the KOS Claude Project through its Google Drive connector. |
+| **Read by** | The teacher; the KOS Claude Project through its Google Drive connector; and, where a teacher sets one up, that teacher's own RTP notebook (NotebookLM, `cas-ccps/teacher-rtp/`), which takes this Doc as a source beside the lesson lists "Covered So Far" (no student data). |
 | **Retention** | Overwritten every run; it holds only the latest counts. To tell "since yesterday" apart, the Central Ledger's `CAS_SIGNAL_STATE` Script Property keeps yesterday's count and 12-character SHA-256 prefixes of the retry-eligible student and competency pairs, never the emails. |
 
 A count is a fact about a group, and a small one (1 student) can point at a
@@ -646,6 +686,16 @@ unset. The email carries the same counts plus the deployment (project,
 version marker, teacher account, time zone); no student name, email, queue
 ID, file ID or student text. With more than one deployment, each one's admin
 address decides who sees its counts.
+
+### Run results Docs ("KOS run results — yyyy-MM")
+| | |
+|---|---|
+| **Where** | One Google Doc a month, in the *KOS run results* folder of the teacher's My Drive (`00r_RunRecord.js`; the recorder is `shared/run-record/`). |
+| **Fields** | What each check, report and preview function printed when it ran: the function's name, the time and up to 200 lines of output, which are counts, tab names, row numbers and status words. The Central Ledger, Teacher Dashboard and unified-manual projects write to it, and so do kos-personal and LeaderHub. The Student Dashboard, the student doc's script and the Family Mail Sentinel do not. |
+| **What is left out** | Before an entry is saved, a line with an email address, a Drive file ID, a student ConfigID, a 7-digit number or a word from the Ledger's list of student names is dropped, and the entry says how many lines were. If the list of names can't be read, nothing is saved. **This is a word match, not a guarantee: a name written differently from the Ledger's can get through.** The functions are written to print counts, so the match is the second guard, not the first. |
+| **Why collected** | So the numbers a check printed can be compared later without copying them out of the editor's log. |
+| **Read by** | The teacher; NotebookLM, where the teacher adds the Doc to a notebook; and Claude Code through its Google Drive connector (outside Google, on the operator's own account). |
+| **Retention** | None set yet: each month's Doc stays until someone deletes it. |
 
 ### GuardrailScreen and GuardrailCounts (00f, 93c)
 | | |
@@ -720,7 +770,11 @@ until the teacher projects or shares it, holds curriculum and school
 information only (the lesson, its goals, the itinerary, the periods
 meeting, the bell schedule, due dates, the teacher's announcements and
 speaker notes): no student data. The `AgendaAnnouncements` tab holds the
-teacher's announcements (dates, course, text).
+teacher's announcements (dates, course, text). One that came by email (`60c`)
+is that email's subject line, up to 140 characters, shown on the slide with no
+review: the teacher chooses which mail is labeled for it, so mail whose
+subject names a student must not be. `ScheduleProposals` keeps the subject of
+an email that changes a day's bell, for the teacher to approve.
 
 ### Student work forms (S02, Phase 4a)
 A part marked `workType: "form"` (2026-11-08) gets each student a copy of
@@ -818,6 +872,17 @@ their CAS document), under Canvas's own controls, outside cas-ccps.
 
 ---
 
+### Tabs that hold no student
+Listed so a reader comparing the spreadsheet with this map finds each one.
+Errors: `SubmitFailures` (a time and an error code), `Flow2Duplicates` (three
+times and a status). Counts by course or lesson: `DraftsPerStudent`,
+`LessonReport`. Tests on made-up text: `Flow2Consistency`, `ZeroShotResults`.
+Settings: `_CONFIG`, `SettingsLog`, `ConfigChangeLog`, `ConfigSnapshot`,
+`ConfigFingerprints` (names, times, the teacher's address; 88 keeps a
+fingerprint of a value, never the value). Curriculum and calendar:
+`ClassSchedule`, `LessonSchedule`, `WarmUpPlan`, `DraftUnits`, `FlowPrompts`,
+`FlowBuildSpec`.
+
 ## Trust surfaces and access boundaries
 
 - **One model route** (since 2026-12-13, SPRINTS_2027-02 9.1): student text reaches a model only through the Studio flows, inside the district's Workspace. No CAS file calls a model API: the direct-Gemini path was removed, and gas-lint's `outbound-host` check fails any `UrlFetchApp` call to a host not listed in `tools/gas-lint/outbound-hosts-allow.json` with why it carries no student text (today: the deploy report to GitHub, Google's token check, the operator's Chat alerts, and Apps Script web apps of the school's own; the safety alert is email, through Gmail, since 2026-12-19).
@@ -825,7 +890,7 @@ their CAS document), under Canvas's own controls, outside cas-ccps.
 - **Every public function of a shared web app** (since 2026-10-31) — both dashboards run as the teacher with domain access and serve students a page, so a student can call any public function of the project through `google.script.run`, including ones shared in from other files. Until 2026-10-31, 36's `recordParentReportCopied` let a student overwrite a classmate's `ParentReportLog` row this way (KOS Audit Docket IV, High). Each such function now calls `_isAuthorizedTeacher_()`, or `requireScriptOwner_()` (`00b`: only the script's own account or a trigger), or acts only on the caller's own identity and is listed with the reason in `tools/gas-lint/webapp-public-allow.json`; gas-lint's `web-app-public-function` check fails anything else.
 - **Student Dashboard** — a student only ever sees their own row. Its record tabs (2026-10-27: Competencies, Warm-ups, My Context) read the student's own CompetencyEvidence, SCRDecisionLog final ratings, WarmUpQueue and WarmUpTextBox rows and Student Context doc, by the session's identity, never a parameter. SCRSuggestions (the AI's suggested ratings) stay teacher-only. Since 2026-11-01 the Competencies tab also says, for a rating of 3 or 4, what more work would unlock a re-rating, computed from the student's own evidence and the assignments' milestones; it never shows the rating a re-rating would give (an unreviewed value), and nothing new is stored.
 - **Admin Recovery Panel** — full read access to Ledger, StudentProfiles, and (via export) SCRDecisionLog. This is the one surface with the broadest reach into student data, and the one place a health-check gap (see below) mattered most.
-- **Studio Flows 1–5** — the native Sheets/Docs/Ask-Gemini connector steps in every flow are still outside this repo's own access-control code; the pre/post-processing around them is this repo's own code and carries no additional access gating beyond what each step's own input mapping already scopes it to. That code used to be the custom steps in `archive/2026-27-Q2/cas-ccps/archived/studio-steps/` (one per flow — see the table above); those are blocked on this account and it now runs in Apps Script (`37_FlowInputBuilder.js`, `41_WarmUpFlowBridge.js`), which moves it inside this repo's own Script-Property and trigger boundary rather than Studio's. The data it touches is unchanged. Flows 1, 2, 4, 5 never receive a real student name (opaque IDs/content only, already true before this document). **Flow 3 is the one exception** — see below.
+- **Studio Flows 1 to 4 and 6** — the native Sheets/Docs/Ask-Gemini connector steps in every flow are still outside this repo's own access-control code; the pre/post-processing around them is this repo's own code and carries no additional access gating beyond what each step's own input mapping already scopes it to. That code used to be the custom steps in `archive/2026-27-Q2/cas-ccps/archived/studio-steps/` (one per flow — see the table above); those are blocked on this account and it now runs in Apps Script (`37_FlowInputBuilder.js`, `41_WarmUpFlowBridge.js`), which moves it inside this repo's own Script-Property and trigger boundary rather than Studio's. The data it touches is unchanged. What each flow's Gemini step is given: Flow 1, a rubric; Flow 2, its row's prompt and the student's response, cut from their Doc between two markers (the name in the Doc's header is outside them); Flow 4, a warm-up question and its answer; Flow 6, one turn-in answer and its question. None is given the student's name by CAS, though a student can type their own into their work. **Flow 3 is given a first name** — see below. The rows themselves hold more than Gemini is given: Flow 2's has the student's email and Doc link, and Flow 3's the full name and email. Flow 5 is retired.
 - **leader-hub JSON API** (`07_TeacherDashboard.js`'s `doPost()`, D1/Addendum 24) — a separate, machine-to-machine trust surface, not a browser session: gated by a Google ID token verified server-side against `oauth2.googleapis.com/tokeninfo`, checked against this deployment's own `TEACHER_EMAIL` (same identity boundary as `_isAuthorizedTeacher_()`, re-implemented for an HTTP caller instead of `Session.getActiveUser()`). Two of its three actions (`getPacingGuide`, `getCompetencyRegistry`) carry no student PII. The third, **`getRoster`** (Addendum 26), does — name, email, and a free-text period field, per-teacher-scoped the same way as everything else in this table. Once returned, this data is out of cas-ccps's control; leader-hub's own handling of it is documented in `leader-hub/docs/cas-ccps-integration.md`, not here.
 
 - **Weekly parent report** (`36_WeeklyParentReport.js`, reached from the Teacher Dashboard's Parent Reports panel) — **the only surface in cas-ccps whose output is meant to leave the school's Workspace domain.** KOS writes the report and never sends it: the teacher copies it and emails the family from their own account (D1, 2026-10-23). Gated by `_isAuthorizedTeacher_()` like every other dashboard surface, and by the rules in the section below. Each copy is recorded in `ParentReportLog` (time and teacher, no recipient).
@@ -836,8 +901,8 @@ Everything else in this document describes a system whose data does not leave
 the organization's domain. That posture is enforced in code, not just
 described: `exportScrDecisionLogForAudit()` rejects any recipient not on the
 caller's own domain and says so to the user in those terms,
-`exportToWorkbookGrid_()` applies `DriveApp.Access.DOMAIN` at creation, and
-health check (c) audits the result.
+`exportToWorkbookGrid_()` makes its workbook private at creation, so only the
+people the export names can open it, and health check (c) audits the result.
 
 The weekly parent report is an exception to that, and it is the first one.
 It is written down here because a boundary this system enforces everywhere
@@ -856,13 +921,17 @@ enforced in code:
    guardians the school has on file: choosing them (one or both, a student
    18 or older, a family that opted out) is the teacher's job, since KOS
    has no guardian list.
-2. **Only teacher-decided values leave.** A confirmed score prints a number;
-   anything still awaiting review prints no number and is counted instead.
-   The report reads Ledger `TURN_IN_FINAL_SCORE` and `SCRDecisionLog`, and
-   never `TURN_IN_SUGGESTED_SCORE` or `SCRSuggestions`. Nothing an AI
-   suggests is final until the teacher confirms or overrides it, and a parent
-   is further from the work than the student, so the rule applies with more
-   force, not less.
+2. **Every number is the teacher's; the stage words are the AI check's.** A
+   score or a competency rating prints only when the teacher decided it: the
+   report reads Ledger `TURN_IN_FINAL_SCORE` (a retired review's older marks)
+   and `SCRDecisionLog`, and never `TURN_IN_SUGGESTED_SCORE` or
+   `SCRSuggestions`. **Where each assignment stands is different.** "Passed:
+   met the standard" and "Revising: feedback given, not passing yet" come from
+   the AI's latest check, which the teacher may not have looked at; the
+   teacher can change it first (`94b_ResultCorrectionTeacher.js`), and work
+   the teacher marked done says "confirmed by the teacher". The report's last
+   lines say that parts were suggested by CAS, an AI system, and that the
+   teacher reviewed and sent it.
 3. **One student at a time.** There is no "copy all" action. Each report is
    one child's record, and a bulk control would make the most consequential
    action the easiest one to take by accident.
@@ -870,9 +939,10 @@ enforced in code:
    teacher. The recipient is in the teacher's Sent mail.
 
 **What this does NOT extend to.** Nothing else in this document becomes
-sendable off-domain. The SCR audit export's domain check stays; so does
-`DriveApp.Access.DOMAIN` on generated workbooks. This exception covers one
-report, sent by the teacher to that student's family, containing only values a teacher decided.
+sendable off-domain. The SCR audit export's domain check stays, and its
+workbooks stay private. This exception covers one report, sent by the teacher
+to that student's family: their work this week, what is still open with its due
+dates, where each piece stands, and any score or rating the teacher decided.
 
 **Known limitation, surfaced rather than hidden.** Report assembly reuses
 `getWeeklyAssignments_()`, which filters on `_studentIdPattern_()`
@@ -898,9 +968,15 @@ payload. Investigated options:
 - **First-name-only redaction** (what's actually built): Flow 3's own prompt
   templates only ever use `{first_name}` for personalization — the full last
   name was never actually needed by the feature. `getStudentProfileSnapshot_()`
-  now sends only the first word of the student's name by default, closing
-  almost all of the real exposure (no last name ever leaves the `WarmUpQueue`
-  cell) while preserving what the personalization feature is for.
+  now sends only the first word of the student's name by default, so the
+  prompt Gemini gets has no last name in it, while preserving what the
+  personalization feature is for.
+- **What it does not cover (found 2026-12-24):** the `Flow3Input` row beside
+  that prompt has `StudentName` and `StudentGoogleID` columns, which `41`
+  still fills with the full name and email. Flow 3's Gemini step is set up to
+  read the prompt cell only, but the Flow that opens the row can see both. No
+  code uses the name; the email is read once, to skip test rows in a timing
+  report (`41f`).
 - **`FERPA_FLOW3_FULL_NAME_OVERRIDE`** — a Script Property, unset/off by
   default, that reverts to sending the full name if explicitly set to
   `"true"`. An intentional, auditable escape hatch, not a silent gap — the
@@ -920,8 +996,8 @@ empty text column:
    have bypassed the Studio Flow boundary. Nothing reads it now.
 2. **`FERPA_FLOW3_FULL_NAME_OVERRIDE` is not set to `"true"`** — see above.
 3. **No file matching `exportToWorkbookGrid_()`'s "SCR Export — " naming
-   pattern is shared broader than the organization's domain** — a spot-check
-   against ordinary Drive sharing being changed by hand after export.
+   pattern has link sharing turned on** (anything but private to named
+   people) — a spot-check against sharing being changed by hand after export.
 4. **No `SCRDecisionLog` rows are past the `SCR_RETENTION_YEARS` window
    without being archived** — both callers already run
    `_archiveExpiredScrDecisions_()` immediately before this check, so a
@@ -962,5 +1038,6 @@ empty text column:
 standalone spreadsheet of student names + competency ratings on every export
 and, until this fix, applied no sharing restriction at creation — the one
 real "could leave the org via ordinary Drive sharing" vector found anywhere
-in cas-ccps. Now restricted to the file owner's own Workspace domain
-(`DriveApp.Access.DOMAIN`) at the moment it's created.
+in cas-ccps. It is now private from the moment it's created. (It was first
+limited to the school's domain, which students' accounts are on too, so that
+was tightened to private.)

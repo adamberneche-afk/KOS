@@ -28,8 +28,8 @@
 // ── THE DISCLOSURE BOUNDARY ─────────────────────────────────────────────────
 // Nothing in cas-ccps sends student data outside the school's Workspace
 // domain: the SCR audit export rejects off-domain recipients outright,
-// exportToWorkbookGrid_ applies DriveApp.Access.DOMAIN at creation, and
-// _ferpaHealthChecks_ audits both.
+// exportToWorkbookGrid_ makes its workbook private at creation, and
+// _ferpaHealthChecks_ audits that.
 //
 // A family is the one legitimate audience off the domain (FERPA gives a
 // parent the right to their own child's record), and D1 (2026-10-23) put
@@ -43,10 +43,10 @@
 //
 //   1. Nothing on a timer reaches a family. generateWeeklyParentReports()
 //      prepares; recordParentReportCopied() logs that the teacher copied one.
-//   2. Only teacher-decided values appear. See the next section.
+//   2. Every number is the teacher's. See the next section.
 //
-// ── NO UNREVIEWED AI VALUE REACHES A PARENT ─────────────────────────────────
-// No AI value is final until a teacher confirms or overrides it.
+// ── NO UNREVIEWED AI NUMBER REACHES A PARENT ────────────────────────────────
+// No score or rating the AI suggests is final until a teacher decides it.
 // 30_SCRSuggestionEngine.js puts it harder still: "a suggestion that
 // was never acted on by a teacher has no place in the official record, by
 // design." A parent is further from the work than the student is, so the
@@ -54,10 +54,13 @@
 //
 // So: a confirmed score prints a number. Everything else prints no number at
 // all; the item says where the work stands instead (passed, revising,
-// waiting for feedback, not turned in). Concretely, this file reads Ledger TURN_IN_FINAL_SCORE and
-// SCRDecisionLog, and never reads TURN_IN_SUGGESTED_SCORE or SCRSuggestions
-// for output. SCRSuggestions' column map (SCRS) isn't even in scope in the
-// dashboard project, which makes that structural rather than a promise.
+// waiting for feedback, not turned in). "Passed" and "Revising" are the AI
+// check's result (LAST_RESULT), which the teacher can change first (94b); the
+// report's last lines say parts were suggested by an AI system. Concretely,
+// this file reads Ledger TURN_IN_FINAL_SCORE and SCRDecisionLog, and never
+// reads TURN_IN_SUGGESTED_SCORE or SCRSuggestions for output. SCRSuggestions'
+// column map (SCRS) isn't even in scope in the dashboard project, which makes
+// that structural rather than a promise.
 //
 // One exception, chosen by the operator (2026-11-30, UX-010b): behind the
 // HOME_LANGUAGE switch, off by default, a teacher may ask 85 for a machine

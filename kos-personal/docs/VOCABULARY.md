@@ -18,7 +18,7 @@ Use at first use on each surface; after that, say "RTP."
 |---|---|
 | user | RTP is the AI thinking partner that remembers your work with AI. You add your AI sessions; RTP reads them with Google's AI, keeps the decisions and action items, and gives you a short briefing to start the next session. You decide what becomes a core fact. |
 | adopter | RTP (the Recursive Thought Partner) is a personal pipeline for AI-session knowledge, built on Google Apps Script and Workspace Studio, with one thinking partner on any harness (a Claude Project, Gemini skills or another chat LLM). It takes one person's AI working sessions, extracts structured knowledge with Gemini, and routes it into spreadsheets and documents that person owns. It is licensed for noncommercial use, and it is one of three systems in the KOS repo. |
-| district | RTP is one teacher's personal thinking partner for their own AI work. It runs under the teacher's district account (ccpsnet.net). By rule it holds no student records, and it is separate from CAS: it sees CAS only as a counts-only summary. Its thinking partner runs as Gemini skills inside the district's Google account or in a Claude Project, a service outside Google. |
+| district | RTP is one teacher's personal thinking partner for their own AI work. It runs under the teacher's district account (ccpsnet.net). By rule it holds no student records, and it is separate from CAS: it sees CAS only through two name-free summaries. Its thinking partner runs as Gemini skills inside the district's Google account or in a Claude Project, a service outside Google. |
 
 ## Terms
 
@@ -47,7 +47,7 @@ Use at first use on each surface; after that, say "RTP."
 4. Advisors are AI points of view, not people. Never write the council decided.
 5. Seven Bridges is the name of the sequestered review. The name is not a count: there are six advisors.
 6. Name where things go: RTP's data lives in the Drive and Sheets of the district account it runs under, Gemini reads items in Studio flows, and the thinking partner runs as Gemini skills (Google) or in a Claude Project (Anthropic).
-7. No student data: session logs carry none by rule, and RTP sees CAS only as a counts-only summary.
+7. No student data: session logs carry none by rule, and RTP sees CAS only through two name-free summaries (counts, and family mail as course, category and wait).
 8. Claim only what the claims register supports.
 9. Keep RTP and CAS apart in language: RTP is not part of the classroom system, and CAS is not part of RTP.
 
@@ -72,7 +72,7 @@ Each has files that support it and a proof the test re-checks.
 | Nothing is stored in the browser | `kos-personal/README.md` |
 | A second AI pass checks the first before an item is saved | `kos-personal/8_WebApp_UI.html` |
 | Session logs are written with no student data | `kos-personal/claude-project/SESSION_LOG_FORMAT.md` |
-| RTP sees CAS only through a counts-only summary; the Claude Project never reads CAS sheets | `cas-ccps/docs/FERPA_DATA_MAP.md` |
+| RTP sees CAS only through two name-free summaries (KOS_CAS_SIGNAL and KOS_FAMILY_SIGNAL); by instruction, the Claude Project never reads CAS sheets | `cas-ccps/docs/FERPA_DATA_MAP.md` |
 | RTP's own code makes two kinds of outside call: a deploy report to GitHub (project name and commit hash) and an optional chat alert webhook the operator sets | `kos-personal/17_DeployVersionReport.gs`, `kos-personal/5_Error_And_Utilities.gs` |
 | RTP and CAS share one repo and its tooling, not runtime code | `README.md` |
 | RTP is licensed for noncommercial use | `kos-personal/LICENSE` |

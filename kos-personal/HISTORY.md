@@ -752,3 +752,10 @@ The groundedness gate (12, and 24 through it) failed a summary for saying a
 script "had no access to" a folder, or that something "was not provided". It
 now fails only the model saying it couldn't read its own input. The patterns
 are shared with cas-ccps; its HISTORY.md has the measurements.
+
+## The district disclosure, corrected, 2026-12-24
+
+`docs/RTP_DISCLOSURE.md` and the vocabulary said RTP sees CAS through one
+counts-only summary. It is two name-free documents, and Claude Code also reads
+the monthly run results Doc. The mail gap for staff mail about a student also
+covers an address the Sentinel doesn't recognize as a family's.
