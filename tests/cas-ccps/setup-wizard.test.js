@@ -1,9 +1,10 @@
 'use strict';
 // 16_UnifiedManualSetup.js, the setup guide's step 2, run whole. Pins what it
-// leaves the person to read: one next step (the guide's step 3) with the line
-// to paste, that the line is one run.js --bind takes, and none of the steps
-// the guide's commands already do (pasting scripts, making the student
-// template, copying the document, a trigger on a sheet with no code).
+// leaves the person to read: one next step (the guide's step 3) with its two
+// commands and nothing to copy, that run.js --bind finds the wizard's files in
+// what it wrote, and none of the steps the guide's commands already do (pasting
+// scripts, making the student template, copying the document, a trigger on a
+// sheet with no code).
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -14,11 +15,11 @@ const { loadGasFiles } = require('../harness/gas-sandbox');
 const ROOT = path.join(__dirname, '..', '..');
 const PROJECT = require('../../tools/gas-lint/project-map.json')['cas-ccps:unified-manual'];
 const FILES = PROJECT.files.map((f) => path.join(ROOT, f));
-const link = (id) => 'https://docs.google.com/spreadsheets/d/' + id + '/edit';
+const { idsInManual, WIZARD_FILES } = require('../../tools/clasp-sync/install-files.js');
 
 // A new account: no Script Properties. Prompts answer in the wizard's order.
 function world(answers) {
-  const env = loadGasFiles(FILES, ['runSetupWizard', 'onOpen', 'openRubricForm', 'wizardBindLine_']);
+  const env = loadGasFiles(FILES, ['runSetupWizard', 'onOpen', 'openRubricForm', 'openTeacherDashboard', 'openLessonDashboard']);
   const { sandbox } = env, { SpreadsheetApp, DriveApp, DocumentApp } = sandbox;
   const doc = DocumentApp.create('CAS - Unified Manual'), ui = SpreadsheetApp.getUi(), menus = [];
   const asked = answers || ['admin@example.invalid', 'Example High', 'Pat Example', 'pat@example.invalid', 'Marketing'];
@@ -59,14 +60,15 @@ function world(answers) {
 
 const lastPage = (text) => text.slice(text.lastIndexOf('⚙️ Your Teacher Setup Details'));
 
-test('the wizard ends on one next step: the guide, step 3, with this install\'s line to paste', () => {
+test('the wizard ends on one next step: the guide, step 3, with its two commands and nothing to copy', () => {
   const w = world();
   w.exported.runSetupWizard();
   assert.equal(w.props.getProperty('SETUP_COMPLETE'), 'true', JSON.stringify(w.ui._calls.slice(-1)));
   const ledger = w.props.getProperty('CENTRAL_LEDGER_SS_ID'), rubric = w.props.getProperty('MASTER_RUBRIC_RESPONSE_SS_ID');
   assert.ok(ledger && rubric && ledger !== rubric);
   const page = lastPage(w.text());
-  assert.ok(page.includes('\nkos bind central-ledger=' + link(ledger) + ' rubric-response-sheet=' + link(rubric) + '\n'));
+  assert.ok(page.includes('\nkos bind\nkos push\n'), page);
+  assert.doesNotMatch(w.text(), /central-ledger=|copy this/i, 'no line to paste');
   assert.match(page, /What to do next\nGo back to the setup guide and carry on from step 3\./);
   assert.ok(page.indexOf('What to do next') < page.indexOf('Your Forms'), 'before what it made');
   const done = w.ui._calls[w.ui._calls.length - 1];
@@ -88,20 +90,47 @@ test('nothing it writes repeats, or contradicts, what the guide\'s commands do',
   assert.match(all, /Rubric Upload Form \(optional\)\nYou don't need this\./);
 });
 
-test('the line it gives is one the bind command takes', () => {
+test('run.js --bind finds the wizard\'s files in what the wizard wrote, the last run\'s when there are two', () => {
+  const w = world();
+  // Sheets with IDs as long as Drive's.
+  const make = w.sandbox.SpreadsheetApp.create.bind(w.sandbox.SpreadsheetApp), reg = w.sandbox.SpreadsheetApp._registry;
+  w.sandbox.SpreadsheetApp.create = (name) => {
+    const ss = make(name), id = 'SHEETxxxxxxxxxxxxxxxx' + (reg.size + 1);
+    reg.delete(ss.getId());
+    ss.getId = () => id;
+    reg.set(id, ss);
+    return ss;
+  };
+  w.exported.runSetupWizard();
+  assert.equal(w.props.getProperty('SETUP_COMPLETE'), 'true', JSON.stringify(w.ui._calls.slice(-1)));
+  const want = { 'central-ledger': w.props.getProperty('CENTRAL_LEDGER_SS_ID'), 'rubric-response-sheet': w.props.getProperty('MASTER_RUBRIC_RESPONSE_SS_ID') };
+  assert.match(want['central-ledger'], /^SHEETx/);
+  assert.deepEqual(idsInManual(w.text()), want, 'not the teacher page\'s own "Rubric Response SS ID"');
+  assert.deepEqual(idsInManual(w.text().replace(/\n/g, '\r\n')), want, 'as Drive exports a Doc');
+  assert.deepEqual(idsInManual('Central Ledger SS ID:  OLDxxxxxxxxxxxxxxxxxxxx\n' + w.text()), want);
+  assert.deepEqual(idsInManual('Central Ledger SS ID:  —\n'), {}, 'nothing made');
+  // The names it falls back to are the names the wizard gives.
+  const names = [...reg.values()].filter((ss) => Object.values(want).includes(ss.getId())).map((ss) => ss.getName());
+  Object.values(WIZARD_FILES).forEach((f) => {
+    assert.equal(names.filter((n) => n.endsWith(f.title)).length, 1, f.title + ' in ' + names.join(' | '));
+    assert.ok(f.title.includes(f.words));
+  });
+  // Every project --bind waits on the wizard for is one this finds.
   const run = fs.readFileSync(path.join(ROOT, 'tools/clasp-sync/run.js'), 'utf8');
+  const waits = [...run.matchAll(/'([a-z-]+)': \{ title: '[^']*', wizard: '[^']*', found: true/g)].map((m) => m[1]);
+  assert.deepEqual(waits.sort(), Object.keys(WIZARD_FILES).sort());
+});
+
+test('its dashboard links: the address the push built in, a Script Property first, else how to get one', () => {
   const w = world();
   w.exported.runSetupWizard();
-  const parts = w.exported.wizardBindLine_().split(' ');
-  assert.deepEqual(parts.slice(0, 2), ['kos', 'bind']);
-  const given = parts.slice(2).map((p) => /^([a-z-]+)=(\S+)$/.exec(p));
-  given.forEach((m) => assert.ok(run.includes("'" + m[1] + "': { title: "), m[1] + ' is a project --bind knows'));
-  // Every project --bind waits on the wizard for, less the optional sentinel.
-  const waits = [...run.matchAll(/'([a-z-]+)': \{ title: '[^']*', wizard:/g)].map((m) => m[1]).filter((p) => p !== 'family-sentinel');
-  assert.deepEqual(given.map((m) => m[1]).sort(), waits.sort());
-  const guide = fs.readFileSync(path.join(ROOT, 'cas-ccps/docs/SETUP_GUIDE.md'), 'utf8');
-  const step3 = guide.slice(guide.indexOf('## Step 3'), guide.indexOf('## Step 4'));
-  given.forEach((m) => assert.ok(step3.includes(m[1] + '='), 'the guide\'s step 3 asks for ' + m[1]));
+  const said = (fn) => { w.exported[fn](); return w.ui._calls[w.ui._calls.length - 1].message; };
+  const fns = ['openTeacherDashboard', 'openLessonDashboard'];
+  fns.forEach((fn) => assert.match(said(fn), /There is no saved address yet\. The setup guide's step 3 makes it: run kos push/));
+  w.sandbox.INSTALL_VALUES = { TEACHER_DASHBOARD_URL: 'https://built.example/exec' };
+  fns.forEach((fn) => assert.match(said(fn), /https:\/\/built\.example\/exec/));
+  w.props.setProperty('TEACHER_DASHBOARD_URL', 'https://typed.example/exec');
+  fns.forEach((fn) => assert.match(said(fn), /https:\/\/typed\.example\/exec/));
 });
 
 test('run again: it finds what it made, and the page says a working install needs nothing more', () => {
@@ -125,12 +154,12 @@ test('the menu after setup doesn\'t offer the upload form as the way to make an 
   assert.match(w.ui._calls[w.ui._calls.length - 1].message, /does nothing until its flow is built; write lessons in the Teacher Dashboard's 📅 Lessons\.\n\nhttps:/);
 });
 
-test('the setup guide and checklist ask for the student template\'s ID, which the wizard leaves blank', () => {
+test('the setup guide and checklist name the student template\'s ID, which the wizard leaves blank and run.js builds in', () => {
   const w = world();
   w.exported.runSetupWizard();
   assert.equal(w.props.getProperty('MASTER_STUDENT_TEMPLATE_ID'), '');
   const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
   const guide = read('cas-ccps/docs/SETUP_GUIDE.md');
   assert.match(guide.slice(guide.indexOf('## Step 4'), guide.indexOf('## Step 5')), /`MASTER_STUDENT_TEMPLATE_ID`/);
-  assert.match(read('cas-ccps/scripts/35_FlowPreflightAndCanary.js'), /\{ step: 4, key: "MASTER_STUDENT_TEMPLATE_ID"/);
+  assert.match(read('cas-ccps/scripts/35_FlowPreflightAndCanary.js'), /\{ step: 4, key: "MASTER_STUDENT_TEMPLATE_ID", fix: "kos push builds it in/);
 });

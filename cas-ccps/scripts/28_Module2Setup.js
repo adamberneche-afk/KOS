@@ -173,9 +173,9 @@ function _runPhaseA_(ui, props, ss) {
 
   // ── STEP 3: Import competency registry ───────────────────────────────────
   _gateAlert_(ui, "Step 3 of 4 — Importing Competency Framework",
-    "Searching for CompetencyRegistry.csv in your teacher folder and Drive...");
+    "Adding the competencies to the Central Ledger...");
 
-  const importResult = _runRegistryImportWithGate_(ui, props, ss, courseNames);
+  const importResult = _importRegistryAndVerify_(ui, ss, courseNames);
   // importResult: { success, rowCount, deferred, message }
   // If deferred, menu will reflect this — setup continues but marks incomplete
 
@@ -204,7 +204,7 @@ function _runPhaseA_(ui, props, ss) {
   _writePhaseASummaryDoc_(teacherName, teacherEmail, courseNames, importResult, props);
 
   // ── Completion alert — instructions inline, not deferred ─────────────────
-  const dashUrl = props.getProperty("TEACHER_DASHBOARD_URL") || "[Dashboard URL not set]";
+  const dashUrl = teacherDashboardUrl_() || NO_DASHBOARD_URL_TEXT;
 
   const importLine = importResult.success
     ? "✓ " + importResult.rowCount + " competencies imported."
@@ -330,59 +330,12 @@ function _resolveCourseNames_(ui, props, ss) {
 }
 
 // =============================================================================
-// REGISTRY IMPORT WITH INLINE GATE
-// Runs the import, verifies the result, offers retry in-place.
+// REGISTRY IMPORT
+// Runs the Central Ledger's importer (the push carries the file) and checks
+// what it wrote.
 // =============================================================================
 
-function _runRegistryImportWithGate_(ui, props, ss, courseNames) {
-  const teacherFolderUrl = props.getProperty("TEACHER_FOLDER_URL") || "";
-
-  // ── Check if CSV is findable before running importer ─────────────────────
-  const csvFile = _findCsvFile_(props);
-
-  if (!csvFile) {
-    // File not found — give exact instructions and offer retry in-place
-    for (let attempt = 0; attempt < 3; attempt++) {
-      const retry = ui.alert(
-        "⚠ CompetencyRegistry.csv Not Found" +
-        (attempt > 0 ? " (attempt " + (attempt + 1) + " of 3)" : ""),
-
-        "The competency data file could not be found in your Drive.\n\n" +
-        "To fix this:\n" +
-        "  1. Open your teacher folder:\n" +
-        "     " + (teacherFolderUrl || "[TEACHER_FOLDER_URL not set]") + "\n" +
-        "  2. Upload the file: CompetencyRegistry.csv\n" +
-        "  3. Click OK to try again, or Cancel to skip import now.\n\n" +
-        "⚠ If you skip, the 'New Lesson' competency dropdown will be empty\n" +
-        "until you run: Assignment System → ⚠ Module 2 — Import Required",
-
-        ui.ButtonSet.OK_CANCEL
-      );
-
-      if (retry !== ui.Button.OK) {
-        // Teacher explicitly deferred — mark in properties
-        props.setProperty("M2_REGISTRY_IMPORTED", "false");
-        return { success: false, deferred: true, rowCount: 0,
-                 message: "Import deferred — use menu to complete." };
-      }
-
-      // Try again
-      const retryFile = _findCsvFile_(props);
-      if (retryFile) {
-        return _executeImportAndVerify_(ui, ss, retryFile, courseNames);
-      }
-    }
-
-    // Three attempts failed
-    props.setProperty("M2_REGISTRY_IMPORTED", "false");
-    return { success: false, deferred: true, rowCount: 0,
-             message: "File not found after 3 attempts — import deferred." };
-  }
-
-  return _executeImportAndVerify_(ui, ss, csvFile, courseNames);
-}
-
-function _executeImportAndVerify_(ui, ss, csvFile, courseNames) {
+function _importRegistryAndVerify_(ui, ss, courseNames) {
   // Run the importer
   let importedCount = 0;
   // FIXED (external review pass, folded in — Addendum 22 R1; corrected fix,
@@ -441,10 +394,8 @@ function _executeImportAndVerify_(ui, ss, csvFile, courseNames) {
     ui.alert(
       "✗ Import Verification Failed",
       "The import ran but the CompetencyRegistry tab appears empty.\n\n" +
-      "This can happen if the CSV format doesn't match the expected headers.\n\n" +
-      "Expected header row:\n" +
-      "competency_id, competency_text, subject, grade_band, strand, teacher_email, active\n\n" +
-      "Check your CSV and retry from the menu.",
+      "The Central Ledger's code may be missing its course files. Push it again (kos push),\n" +
+      "then run importCourseData() in the Central Ledger (file 51_CourseYearBuilder).",
       ui.ButtonSet.OK
     );
     return { success: false, deferred: true, rowCount: 0,
@@ -472,11 +423,11 @@ function _executeImportAndVerify_(ui, ss, csvFile, courseNames) {
       importedCount + " competencies imported, but these course names\n" +
       "were not found in the imported data:\n\n" +
       missingCourses.map(c => "  • " + c).join("\n") + "\n\n" +
-      "Course names in the CSV:\n" +
+      "Course names in the data:\n" +
       [...foundCourses].map(c => "  • " + c).join("\n") + "\n\n" +
       "The 'New Lesson' modal tabs will show only courses whose names\n" +
       "match exactly. If the tab names look wrong after updating the Teacher Dashboard,\n" +
-      "re-run setup and confirm course names match the CSV 'subject' column.",
+      "re-run setup and give the course names as they are written above.",
       ui.ButtonSet.OK
     );
     // Non-fatal — import succeeded, names just need attention
@@ -610,24 +561,12 @@ function _runPhaseB_(ui, props, ss) {
   // ── STEP 2: Import pacing guide ──────────────────────────────────────────
   // Non-blocking — Phase B completes whether or not import succeeds.
   // Deferred state shown in menu until resolved.
-  const pgFile = _findFileInDrive_(props, "PacingGuide_CAS_Context.json");
-  if (!pgFile) {
-    ui.alert(
-      "⚠ Pacing Guide Not Found",
-      "PacingGuide_CAS_Context.json was not found in your teacher folder.\n\n" +
-      "Upload the file to:\n" + (props.getProperty("TEACHER_FOLDER_URL") || "[teacher folder]") + "\n\n" +
-      "Then run importPacingGuide() (file 31_PacingGuideManager) in the Script Editor.\n\n" +
-      "Warm-up prompts will generate using Mode B (generative) until the " +
-      "pacing guide is imported.",
-      ui.ButtonSet.OK
-    );
-    props.setProperty("M2_PACING_GUIDE_IMPORTED", "false");
-  } else if (typeof CentralLedger === "undefined" || typeof CentralLedger.importPacingGuide !== "function") {
+  if (typeof CentralLedger === "undefined" || typeof CentralLedger.importPacingGuide !== "function") {
     // FIXED (external review pass, folded in — Addendum 22 R1; corrected
     // fix, external product review Finding 5): importPacingGuide() is
     // defined in Script 31, bound to the Central Ledger project. Same
     // CentralLedger Library fix as the registry import in
-    // _executeImportAndVerify_() above — see that function's comment for
+    // _importRegistryAndVerify_() above — see that function's comment for
     // the full explanation.
     ui.alert(
       "⚠ Import Not Available From This Sheet",
@@ -661,23 +600,12 @@ function _runPhaseB_(ui, props, ss) {
 
   // ── STEP 3: Import competency rubrics ─────────────────────────────────────
   // Non-blocking. Rubric data enriches warm-up quality but is not required.
-  const crFile = _findFileInDrive_(props, "CompetencyRubrics.json");
-  if (!crFile) {
-    ui.alert(
-      "⚠ Competency Rubrics Not Found",
-      "CompetencyRubrics.json was not found in your teacher folder.\n\n" +
-      "Upload the file to:\n" + (props.getProperty("TEACHER_FOLDER_URL") || "[teacher folder]") + "\n\n" +
-      "Then run importCompetencyRubrics() (file 32_CompetencyRubricImporter) in the Script Editor.\n\n" +
-      "Warm-up prompts will generate without skill question enrichment until imported.",
-      ui.ButtonSet.OK
-    );
-    props.setProperty("M2_RUBRICS_IMPORTED", "false");
-  } else if (typeof CentralLedger === "undefined" || typeof CentralLedger.importCompetencyRubrics !== "function") {
+  if (typeof CentralLedger === "undefined" || typeof CentralLedger.importCompetencyRubrics !== "function") {
     // FIXED (external review pass, folded in — Addendum 22 R1; corrected
     // fix, external product review Finding 5): importCompetencyRubrics()
     // is defined in Script 32, bound to the Central Ledger project. Same
     // CentralLedger Library fix as the two imports above — see
-    // _executeImportAndVerify_()'s comment for the full explanation.
+    // _importRegistryAndVerify_()'s comment for the full explanation.
     ui.alert(
       "⚠ Import Not Available From This Sheet",
       "The competency rubrics importer (32_CompetencyRubricImporter) is bound to the Central " +
@@ -1037,8 +965,7 @@ function _createM2WarmUpTabs_(ss) {
   ]);
 
   // ── Pacing guide + competency rubric tabs ─────────────────────────────────
-  // Headers only — content populated by importPacingGuide() (S29)
-  // and importCompetencyRubrics() (S30) after upload.
+  // Headers only: importPacingGuide() (31) and importCompetencyRubrics() (32) fill them.
   ensureTab_(ss, TABS.pacingGuide, PG_HEADERS.slice());
 
   ensureTab_(ss, TABS.competencyRubrics, [
@@ -1112,31 +1039,6 @@ function _s28MisplacedTriggers_(apply) {
     ". Install them in the Central Ledger instead (see the wizard's steps).";
   Logger.log("[S28] " + message);
   return { apply: apply, found: names, removed: apply ? names.length : 0, message: message };
-}
-
-// =============================================================================
-// CSV FILE FINDER
-// =============================================================================
-
-function _findCsvFile_(props) {
-  const FILENAME = "CompetencyRegistry.csv";
-
-  // Search teacher folder first
-  const folderId = props.getProperty("TEACHER_FOLDER_ID");
-  if (folderId) {
-    try {
-      const folder = DriveApp.getFolderById(folderId);
-      const files  = folder.getFilesByName(FILENAME);
-      if (files.hasNext()) return files.next();
-    } catch (e) {
-      Logger.log("[S28] Could not search teacher folder: " + e.message);
-    }
-  }
-
-  // Fall back to Drive-wide search
-  const files = DriveApp.getFilesByName(FILENAME);
-  if (files.hasNext()) return files.next();
-  return null;
 }
 
 // =============================================================================
@@ -1243,37 +1145,12 @@ function _writePhaseBSummaryDoc_(teacherName, teacherEmail, scheduleResult, prop
   doc.saveAndClose();
 }
 
-// ---------------------------------------------------------------------------
-// _findFileInDrive_
-// Searches teacher folder then all of Drive for a named file.
-// Used by Phase B import gates to check file availability before running.
-// ---------------------------------------------------------------------------
-function _findFileInDrive_(props, filename) {
-  const folderId = props.getProperty("TEACHER_FOLDER_ID");
-  if (folderId) {
-    try {
-      const folder = DriveApp.getFolderById(folderId);
-      const files  = folder.getFilesByName(filename);
-      if (files.hasNext()) return files.next();
-    } catch(e) {
-      Logger.log("[S28] Could not search teacher folder: " + e.message);
-    }
-  }
-  const files = DriveApp.getFilesByName(filename);
-  return files.hasNext() ? files.next() : null;
-}
-
 // =============================================================================
 // MENU ACTIONS
 // =============================================================================
 
 function openLessonDashboard() {
-  const url = PropertiesService.getScriptProperties()
-    .getProperty("TEACHER_DASHBOARD_URL");
-  showLink_(
-    "Open your Teacher Dashboard to log lessons and view student status:",
-    url || "There is no saved address yet. Setup guide, step 5 makes it: add it to this manual as the Script Property TEACHER_DASHBOARD_URL."
-  );
+  showLink_("Open your Teacher Dashboard to log lessons and view student status:", teacherDashboardUrl_() || NO_DASHBOARD_URL_TEXT);
 }
 
 function runModule2ImportOnly() {
@@ -1283,7 +1160,7 @@ function runModule2ImportOnly() {
   const courseNames = (props.getProperty("M2_COURSES") || "")
     .split(",").map(c => c.trim()).filter(Boolean);
 
-  const result = _runRegistryImportWithGate_(ui, props, ss, courseNames);
+  const result = _importRegistryAndVerify_(ui, ss, courseNames);
   if (result.success) {
     props.setProperty("M2_REGISTRY_IMPORTED", "true");
     ui.alert(

@@ -63,6 +63,10 @@ test('SCHOOL_COURSES sets the courses; a bad value falls back to the default', (
   assert.equal(x.schoolCourseOf_('Accounting I'), '6115');
   assert.equal(x.schoolCourseOf_('6320 Graphic Design'), '6320');
   assert.equal(x.schoolCourseOf_('8175 Marketing'), '');
+  // A course's code in the name beats another course's word, wherever it is in the list.
+  const own = load({ SCHOOL_COURSES: '8110=exploration,8175=marketing,8177=management,8120=finance' });
+  assert.equal(own.schoolCourseOf_('Marketing 8120'), '8120');
+  assert.equal(own.schoolCourseOf_('8120 Business Management'), '8120');
   assert.deepEqual(load({ SCHOOL_COURSES: ' , =x' }).schoolCourseCodes_(), ['8110', '8175', '8177']);
   assert.deepEqual(load({ SCHOOL_COURSES: '9000' }).schoolCourseCodes_(), ['9000'], 'the word is optional');
 });

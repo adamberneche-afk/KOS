@@ -2539,7 +2539,7 @@ function checkUnusedFiles() {
 function findSameNames(files) {
   const by = {};
   files.forEach((f) => {
-    const name = path.basename(f).replace(/\.(js|gs|html)$/, '');
+    const name = path.basename(f).replace(/\.(js|gs|html|json|csv)$/, '');
     (by[name] = by[name] || []).push(f);
   });
   return Object.keys(by).filter((n) => by[n].length > 1).map((n) => ({ name: n, files: by[n] }));
@@ -2548,7 +2548,7 @@ function findSameNames(files) {
 function checkSameNames() {
   for (const [name, def] of Object.entries(PROJECT_MAP)) {
     if (name.startsWith('_')) continue;
-    for (const c of findSameNames((def.files || []).concat(def.html || []))) {
+    for (const c of findSameNames((def.files || []).concat(def.html || [], def.data || []))) {
       err('same-name', `${name}: ${c.files.join(' and ')} have the same name in Apps Script (${c.name}), which ` +
         `names a file without its extension, so the push fails. Rename one.`, c.files[1]);
     }

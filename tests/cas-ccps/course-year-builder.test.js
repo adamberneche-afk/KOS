@@ -19,14 +19,14 @@ const { loadGasFiles, FakeDriveFolder } = require('../harness/gas-sandbox');
 
 const ROOT = path.join(__dirname, '..', '..');
 const S = (f) => path.join(ROOT, 'cas-ccps', 'scripts', f);
-const FILES = ['00_SharedConfig.js', '00r_RunRecord.js', '00c_CentralLedgerShared.js', '00d_TeacherDashboardShared.js', '00e_StudentDashboardShared.js', '22_LessonContextHandler.js', '22b_CompetencyRegistryImporter.js',
+const FILES = ['00_SharedConfig.js', '00r_RunRecord.js', '00b_ScriptOwnerGuard.js', '00c_CentralLedgerShared.js', '00d_TeacherDashboardShared.js', '00e_StudentDashboardShared.js', '22_LessonContextHandler.js', '22b_CompetencyRegistryImporter.js',
   '23_StudentProfileManager.js', '00g_HeaderMap.js', '24_WarmUpBridge.js', '26_CompetencyAlignmentLog.js',
   '27_LessonFrameGenerator.js', '31_PacingGuideManager.js', '32_CompetencyRubricImporter.js', '30c_CompetencyRows.js',
   '51_CourseYearBuilder.js', '55e_Courses.js', '55b_LessonAssignmentData.js', '55c_Lessons.js', '55_LessonSchedule.js'].map(S);
 const EXPOSE = ['checkCourseData', 'previewUpcomingLessons', 'buildUpcomingLessonPlan_', 'onLessonContextSubmit_',
   'resolveUnitForCourseDate_', 'getWarmUpAnchor_', '_loadPacingGuide_', '_clearPacingGuideCache_', 'installLessonPlanTrigger',
   'removeLessonPlanTrigger', 'CYB_NO_SCHOOL_2026_27', 'COURSE_DATA_EXPECTED', 'PG_HEADERS',
-  'importCompetencyRegistry', 'competencyIdText_', 'removeDraftedLessons_', '_lessonPeriodText_'];
+  'importCompetencyRegistry', 'importCourseData', 'competencyIdText_', 'removeDraftedLessons_', '_lessonPeriodText_'];
 
 const TEACHER = 'teacher@ccpsnet.net';
 const pad = (n) => String(n).padStart(2, '0');
@@ -208,7 +208,7 @@ test('checkCourseData: counts competency IDs that Sheets stored as dates', () =>
 });
 
 test('importCompetencyRegistry: turns Date IDs back into text and removes the rows a past import appended again', () => {
-  const { exported, ss, sandbox, props } = setup();
+  const { exported, ss } = setup();
   const reg = ss.getSheetByName('CompetencyRegistry');
   // The live state: the 36 date-shaped IDs stored as Dates, then appended
   // a second time (also as Dates) by an import that didn't recognize them.
@@ -217,12 +217,7 @@ test('importCompetencyRegistry: turns Date IDs back into text and removes the ro
   mangled.forEach((r) => reg.appendRow([new Date(r[0].getTime())].concat(r.slice(1))));
   assert.equal(reg.getLastRow() - 1, 358);
 
-  const csv = fs.readFileSync(path.join(ROOT, 'cas-ccps/data/CompetencyRegistry.csv'), 'utf8');
-  const folder = sandbox.DriveApp.getFolderById(props.getProperty('TEACHER_FOLDER_ID'));
-  folder.files.push({ name: 'CompetencyRegistry.csv', getName: () => 'CompetencyRegistry.csv',
-    getId: () => 'csv-1', getBlob: () => ({ getDataAsString: () => csv }) });
-
-  exported.importCompetencyRegistry();
+  exported.importCompetencyRegistry(); // reads the repo's file, as the push carries it
 
   const ids = reg.rows.slice(1).map((r) => r[0]);
   assert.equal(ids.length, 322, 'the 36 re-appended rows are gone and nothing new is appended');
@@ -230,6 +225,30 @@ test('importCompetencyRegistry: turns Date IDs back into text and removes the ro
   assert.equal(new Set(ids).size, 322);
   assert.deepEqual(ids.slice().sort(), REGISTRY.slice(1).map((r) => r[0]).sort());
   assert.equal(exported.checkCourseData().ok, true);
+});
+
+test('importCourseData: fills empty tabs from the files the push carries, with nothing in Drive; a second run changes nothing', () => {
+  const { exported, ss, sandbox } = setup();
+  ['CompetencyRegistry', 'CompetencyRubrics', 'PacingGuide'].forEach((t) => { ss.getSheetByName(t).rows.length = 1; });
+  sandbox.DriveApp.getFilesByName = () => { throw new Error('Drive was searched'); };
+  const first = exported.importCourseData();
+  assert.equal(first.ok, true, first.problems.join('; '));
+  assert.equal(first.pacingUnits, PACING.length);
+  const tabs = () => ['CompetencyRegistry', 'CompetencyRubrics', 'PacingGuide'].map((t) => JSON.stringify(ss.getSheetByName(t).getDataRange().getValues()));
+  const before = tabs();
+  assert.deepEqual(ss.getSheetByName('CompetencyRubrics').rows.slice(1).map((r) => r[0]).sort(), RUBRICS.map((r) => r.competency_id).sort());
+  assert.equal(exported.importCourseData().ok, true);
+  assert.deepEqual(tabs(), before);
+});
+
+test('importCourseData: a push without the files says what to do, and leaves what is in the tabs', () => {
+  const { exported, ss, sandbox } = setup();
+  const lines = [];
+  sandbox.Logger.log = (s) => { lines.push(String(s)); };
+  ['CompetencyRegistry', 'CompetencyRubrics', 'PacingGuide_CAS_Context'].forEach((n) => { sandbox.HtmlService._files[n] = null; });
+  assert.equal(exported.importCourseData().ok, true, 'the tabs were filled already');
+  assert.equal(lines.filter((l) => /is not in this project .*kos push/.test(l)).length, 3);
+  assert.equal(ss.getSheetByName('CompetencyRubrics').rows.length - 1, 322);
 });
 
 // ── pacing guide reads ────────────────────────────────────────────────
@@ -263,6 +282,29 @@ test('an 8177 class during S8-U2 gets its own unit and warm-up anchor, not 8175-
   assert.ok(a, 'used to be null: the first unit covering the date was 8175-only');
   assert.equal(a.unit_id, 'S8-U2');
   assert.equal(a.anchor, s8u2.warmup_anchor);
+});
+
+// The pacing guide covers 8175 and 8177 only, and is in every install.
+test('getWarmUpAnchor_: a class gets its own course\'s seed, or none: never the sports courses\' one', () => {
+  const { exported, sandbox } = setup();
+  const seed = (name, date) => exported.getWarmUpAnchor_(date || '2027-04-15', name);
+  assert.equal(seed('8120 Finance'), null, 'a course the install doesn\'t list');
+  assert.equal(seed('Marketing 8110'), null, 'a built-in course with no pacing units and no dated lesson');
+  assert.equal(seed(''), null);
+  assert.equal(seed('Sports Entertainment and Event Marketing').unit_id, 'S7-U1');
+  const s7 = PACING.find((u) => u.lesson_unit_id === 'S7-U1');
+  assert.equal(seed('8175 P2').course_objective, s7.objective_8175);
+  assert.deepEqual([...seed('8175 P2').pacing_competency_ids], s7.competency_ids_8175.split(',').map((s) => s.trim()));
+
+  // Once a course has dated lessons, they are its seed: any course's, not only 8175's and 8177's.
+  const lesson = { lesson_unit_id: '8110-x', lesson_unit_name: 'Own lesson', approx_start: '2027-04-01', approx_end: '', overlap_type: '8110 only',
+    warmup_anchor: 'What makes you pick a brand?', objective_8110: 'Explore branding.', competency_ids_8110: '8110-4,8110-5' };
+  sandbox.scheduledLessonUnit_ = (date, code) => (code === '8110' ? lesson : null);
+  sandbox.plannedWarmUpUnit_ = () => null;
+  const own = seed('Marketing Exploration P3');
+  assert.equal(own.anchor, 'What makes you pick a brand?');
+  assert.equal(own.course_objective, 'Explore branding.');
+  assert.deepEqual([...own.pacing_competency_ids], ['8110-4', '8110-5']);
 });
 
 // ── lesson builder ────────────────────────────────────────────────────

@@ -171,6 +171,11 @@
     ],
     "html": [
       "cas-ccps/scripts/10c_RoutineChecksSidebar.html"
+    ],
+    "data": [
+      "cas-ccps/data/CompetencyRegistry.csv",
+      "cas-ccps/data/CompetencyRubrics.json",
+      "cas-ccps/curriculum/PacingGuide_CAS_Context.json"
     ]
   },
   "cas-ccps:unified-manual": {

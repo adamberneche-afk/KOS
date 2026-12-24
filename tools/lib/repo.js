@@ -81,4 +81,11 @@ function projectMap() {
   return JSON.parse(fs.readFileSync(PROJECT_MAP_PATH, 'utf8'));
 }
 
-module.exports = { ROOT, PROJECT_MAP_PATH, NO_GIT_REASON, NotAGitCheckout, hasGit, trackedFiles, walkFiles, repoFiles, skipped, projectMap };
+// A project's "data" files (project-map.json) go into its build as <name>.html:
+// Apps Script takes only .js, .gs and .html, and an .html file is read only
+// when code asks for it (31's courseFileText_), never loaded with the code.
+function dataFileName(rel) {
+  return path.basename(rel, path.extname(rel)) + '.html';
+}
+
+module.exports = { ROOT, PROJECT_MAP_PATH, NO_GIT_REASON, NotAGitCheckout, hasGit, trackedFiles, walkFiles, repoFiles, skipped, projectMap, dataFileName };

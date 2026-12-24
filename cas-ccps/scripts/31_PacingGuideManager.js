@@ -13,7 +13,8 @@
 //          seeds to Script 24 for inclusion in WarmUpQueue snapshots.
 //
 // ENTRY POINTS:
-//   importPacingGuide()          — run once manually from Script Editor
+//   importPacingGuide()          — run by importCourseData() (51), or by hand
+//   courseFileText_(name)        — a course file the push carries (22b, 32)
 //   resolveUnitForDate_(dateStr) — called by Script 23 (shadow matrix)
 //   getWarmUpAnchor_(dateStr, courseName) — called by Script 24 (snapshot)
 //
@@ -75,8 +76,8 @@ const PACING_CACHE_MAX_BYTES   = 100 * 1024; // CacheService's per-value limit
 
 // ---------------------------------------------------------------------------
 // importPacingGuide
-// Run once manually from Script Editor.
-// Reads PacingGuide_CAS_Context.json from teacher Drive folder.
+// Run by Finish Setup (35c), or by hand from the Script Editor.
+// Reads PacingGuide_CAS_Context.json, which the push carries (courseFileText_).
 // Writes all units to the PacingGuide tab on the Central Ledger.
 // Safe to re-run — clears existing data and rewrites from JSON.
 // ---------------------------------------------------------------------------
@@ -92,19 +93,13 @@ function importPacingGuide() {
     Logger.log("[S31] Created PacingGuide tab.");
   }
 
-  // ── Find JSON file in Drive ────────────────────────────────────────────────
-  const jsonFile = _findPacingGuideFile_(cfg);
-  if (!jsonFile) {
-    Logger.log("[S31] PacingGuide_CAS_Context.json not found in Drive.");
-    Logger.log("[S31] Upload the file to your teacher folder and try again.");
-    return;
-  }
-  Logger.log("[S31] Found pacing guide: " + jsonFile.getName());
+  // ── Read the file the push carries ────────────────────────────────────────
+  const raw = courseFileText_("PacingGuide_CAS_Context");
+  if (raw === null) return;
 
   // ── Parse JSON ────────────────────────────────────────────────────────────
   let guide;
   try {
-    const raw = jsonFile.getBlob().getDataAsString("UTF-8");
     guide = JSON.parse(raw);
   } catch (e) {
     Logger.log("[S31] JSON parse error: " + e.message);
@@ -335,9 +330,11 @@ function resolveUnitForCourseDate_(dateStr, courseCode) {
 // Returns the warmup_anchor string for a given date and course name.
 // Called by Script 24 when building the lessonContextSnapshot.
 //
-// If courseName contains "8175" → uses objective_8175
-// If courseName contains "8177" → uses objective_8177
-// warmup_anchor is the same for both courses within a unit.
+// The class's own course decides it (00's schoolCourseOf_): its planned or
+// scheduled lesson (55), else the pacing-guide unit that lists competencies
+// for that course. A course with neither, or a class name no course matches,
+// gets null, and its warm-up is written from the lesson itself: the guide
+// covers 8175 and 8177 only, and is in every install.
 //
 // Returns: { anchor, unit_id, unit_name, stage, prior_connection,
 //            key_vocabulary, course_objective, chain_node,
@@ -345,57 +342,21 @@ function resolveUnitForCourseDate_(dateStr, courseCode) {
 //            studio_flow_hooks } or null
 // ---------------------------------------------------------------------------
 function getWarmUpAnchor_(dateStr, courseName) {
-  // Select course-specific objective
-  const is8175 = courseName && courseName.includes("8175") ||
-                 (courseName && courseName.toLowerCase().includes("marketing"));
-  const is8177 = courseName && courseName.includes("8177") ||
-                 (courseName && courseName.toLowerCase().includes("management"));
-
-  // Units overlap: S8-U2 (8177 only) runs inside S7-U1 (8175 only), S7-U2
-  // and S8-U1, and resolveUnitForDate_ returns the first unit covering the
-  // date whatever the course, so an 8177 class got the 8175-only unit and
-  // no anchor at all. For a known course, take that course's own unit.
-  let unit = resolveUnitForDate_(dateStr);
-  const courseCode = is8175 ? "8175" : (is8177 ? "8177" : "");
-  if (courseCode) {
-    // A WarmUpPlan row (55) picks another lesson's seed for this day.
-    const planned = typeof plannedWarmUpUnit_ === "function" ? plannedWarmUpUnit_(dateStr, courseCode) : null;
-    const own = planned || resolveUnitForCourseDate_(dateStr, courseCode);
-    if (own) unit = _pgUnitView_(own);
-  }
-  if (!unit) return null;
-
-  let courseObjective = "";
-  if (is8175)      courseObjective = unit.objective_8175;
-  else if (is8177) courseObjective = unit.objective_8177;
-  else             courseObjective = unit.objective_8175 || unit.objective_8177;
-
-  // Check course-specific unit availability
-  const overlap = String(unit.overlap_type || "").trim();
-  if (overlap === "8175 only" && is8177) {
-    Logger.log("[S31] Unit " + unit.unit_id + " is 8175-only — no anchor for 8177.");
-    return null;
-  }
-  if (overlap === "8177 only" && is8175) {
-    Logger.log("[S31] Unit " + unit.unit_id + " is 8177-only — no anchor for 8175.");
-    return null;
-  }
+  const courseCode = schoolCourseOf_(courseName);
+  if (!courseCode) return null;
+  // A WarmUpPlan row (55) picks another lesson's seed for this day.
+  const planned = typeof plannedWarmUpUnit_ === "function" ? plannedWarmUpUnit_(dateStr, courseCode) : null;
+  const own = planned || resolveUnitForCourseDate_(dateStr, courseCode);
+  if (!own) return null;
+  const unit = _pgUnitView_(own);
 
   const anchorText = unit.warmup_anchor;
 
-  // Say/Do Ledger cas-ccps Extension 1 (SCR-to-warmup bridge): the same
-  // course-specific selection this function already does for
-  // course_objective above, applied to the unit's competency IDs — this is
-  // "today's resolved pacing-unit's competency IDs" the bridge needs,
-  // reusing is8175/is8177 rather than re-deriving course selection a second
-  // time somewhere else.
-  let pacingCompetencyIds = [];
-  const compIdsField = is8175 ? unit.competency_ids_8175
-    : is8177 ? unit.competency_ids_8177
-    : (unit.competency_ids_8175 || unit.competency_ids_8177);
-  if (compIdsField) {
-    pacingCompetencyIds = String(compIdsField).split(",").map(s => s.trim()).filter(Boolean);
-  }
+  // Say/Do Ledger cas-ccps Extension 1 (SCR-to-warmup bridge): the unit's
+  // competency IDs for this course, "today's resolved pacing-unit's
+  // competency IDs" the bridge needs.
+  const pacingCompetencyIds = String(own["competency_ids_" + courseCode] || "")
+    .split(",").map(s => s.trim()).filter(Boolean);
 
   return {
     anchor:           anchorText,
@@ -405,7 +366,7 @@ function getWarmUpAnchor_(dateStr, courseName) {
     stage_name:       unit.stage_name,
     prior_connection: unit.prior_connection,
     key_vocabulary:   unit.key_vocabulary,
-    course_objective: courseObjective,
+    course_objective: own["objective_" + courseCode] || "",
     // Say/Do Ledger cas-ccps Extension 1 — the pacing unit's own
     // course-specific competency list, distinct from a LessonContext row's
     // teacher-checked competency IDs (a different, already-existing signal
@@ -633,23 +594,16 @@ function _parsePacingJsonField_(cellValue, defaultValue) {
 }
 
 // ---------------------------------------------------------------------------
-// _findPacingGuideFile_
-// Searches teacher folder then all of Drive for the pacing guide JSON.
+// courseFileText_ — the text of a course file this project's push carries
+// (project-map.json's "data" list: CompetencyRegistry, CompetencyRubrics,
+// PacingGuide_CAS_Context), or null with a log line when this build has none.
+// getRawContent() gives the file as it is; nothing in it is run as a template.
 // ---------------------------------------------------------------------------
-function _findPacingGuideFile_(cfg) {
-  const FILENAME = "PacingGuide_CAS_Context.json";
-
-  if (cfg.teacherFolderId) {
-    try {
-      const folder = DriveApp.getFolderById(cfg.teacherFolderId);
-      const files  = folder.getFilesByName(FILENAME);
-      if (files.hasNext()) return files.next();
-    } catch (e) {
-      Logger.log("[S31] Could not search teacher folder: " + e.message);
-    }
+function courseFileText_(name) {
+  try {
+    return HtmlService.createTemplateFromFile(name).getRawContent().replace(/^\uFEFF/, "");
+  } catch (e) {
+    Logger.log("[S31] " + name + " is not in this project (" + e.message + "). kos push (run.js) puts it there; then run this again.");
+    return null;
   }
-
-  const files = DriveApp.getFilesByName(FILENAME);
-  if (files.hasNext()) return files.next();
-  return null;
 }

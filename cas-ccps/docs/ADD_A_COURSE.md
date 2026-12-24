@@ -71,46 +71,40 @@ Two things shape the steps:
 1. **Push** after the PR merges: `node run.js --latest`
    ([`tools/clasp-sync/README.md`](../../tools/clasp-sync/README.md)).
    The course reaches the Central Ledger, the Teacher Dashboard and the
-   Student Dashboard.
-2. **Upload the three data files to the teacher's Drive folder,** by
-   exactly these names:
-   - `CompetencyRegistry.csv` and `CompetencyRubrics.json`, from
-     `cas-ccps/data/`;
-   - `PacingGuide_CAS_Context.json`, from `cas-ccps/curriculum/`.
-
-   First delete the older copies and empty the trash: the importers look in
-   the teacher folder first, then search all of Drive, so an old copy can be
-   read instead.
-3. **In the Central Ledger, run `importCourseData()`.** It runs the three
+   Student Dashboard. The push carries the course's competencies, rubrics and
+   the pacing guide too: nothing is uploaded to Drive.
+2. **In the Central Ledger, run `importCourseData()`.** It runs the three
    importers, then `checkCourseData()`. Success logs
    `[S51] Course data OK: registry, rubrics, <n> pacing unit(s), <m> no-school day(s).`
    A wrong count logs one line naming the course and both counts.
-4. **Date the lessons:**
+   A course a teacher started from the dashboard keeps its rows.
+3. **Date the lessons:**
    - In the Central Ledger, run `seedLessonSchedule()` (55).
    - On the Teacher Dashboard's 📅 Lessons panel, use **Course starts** to
      date the course from its first day
      ([`features/lesson-schedule.md`](features/lesson-schedule.md)).
-5. **Make sure class names name the course.**
+4. **Make sure class names name the course.**
    - The class names in `ClassSchedule` and Canvas must contain the
-     course's code or its `word` (`schoolCourseOf_`, 00).
+     course's code or its `word` (`schoolCourseOf_`, 00). A code in the name
+     wins over another course's word.
    - If `SCHOOL_COURSES` is set as a Script Property or a `_CONFIG` row,
      that value wins over the table and must list the new course. Check
      both places; with neither set, the table's list is used.
-6. **Check the lessons:**
+5. **Check the lessons:**
    - `previewUpcomingLessons()`, then `buildUpcomingLessons()`.
    - A slot skipped as `UNKNOWN_COURSE` has a class name with no course in
      it. One skipped as `NO_UNIT` has no dated lesson.
-7. **Work templates:** `previewWorkTemplates()`, then
+6. **Work templates:** `previewWorkTemplates()`, then
    `makeMissingWorkTemplates()` (68b). These make a `WORK_TEMPLATE_<part>`
    row for each new part that needs one.
-8. **Canvas:**
+7. **Canvas:**
    - Import `<code>.imscc` once, through Settings → Import Course Content
      ([`features/canvas-cartridges.md`](features/canvas-cartridges.md)). A
      course's first import is safe; never re-import a full cartridge after
      that.
    - Then the rosters: `prepareRosterSections()` and `CanvasSectionMap`
      ([`SETUP_GUIDE.md`](SETUP_GUIDE.md), Step 9).
-9. **The rollout:** run `previewLessonRollout()` and read what it would do
+8. **The rollout:** run `previewLessonRollout()` and read what it would do
    for the course. In the Teacher Dashboard's ⚙ Settings, **Nightly lesson
    rollout** (`ROLLOUT_AUTO_APPLY`): `all` takes the new course in at once;
    a list of codes takes it only once its code is turned on

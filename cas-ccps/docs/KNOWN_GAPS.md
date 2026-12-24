@@ -30,7 +30,7 @@ Closed items 7–10 are archived (`archive/2026-27-Q2/cas-ccps/README.md`, "Know
     **closed for the registry, the pacing guide and the rubrics:**
     `importCourseData()` (script 51) runs all three importers and ran live
     on 2026-10-06 (`archive/2026-27-Q1/meta/HANDOFF_2026-10-06.md`); `checkCourseData()`
-    reports what is live. Still open: `data/sol-correlations/` has no
+    reports what is live. The push carries the files (2026-12-24). Still open: `data/sol-correlations/` has no
     importer. `LessonPrimarySecondary_Seed.csv` is **superseded** (D15,
     2026-11-01): the SCR retry takes primary and secondary competencies
     from each assignment's milestones, so the seed is not imported.

@@ -26,7 +26,7 @@ function finishSetupSteps_() {
   return [
     { step: 4, what: "The teacher's address and name", run: fsTeacher_ },
     { step: 4, what: "The overnight email goes to the teacher", run: fsNotifyEmail_ },
-    { step: 6, what: "Course data (CompetencyRegistry.csv, CompetencyRubrics.json, PacingGuide_CAS_Context.json)", run: fsCourseData_ },
+    { step: 6, what: "Course data (competencies, rubrics, pacing guide)", run: fsCourseData_ },
     { step: 6, what: "Warm-ups on (M2_ENABLED)", run: function () { PropertiesService.getScriptProperties().setProperty("M2_ENABLED", "true"); return ""; } },
     { step: 6, what: "Turn-in codes for every course (TURN_IN_CODE_COURSES)", run: fsTurnInCodes_ },
     { step: 7, what: "Intake jobs", run: function () { installIntakeTriggers(); return ""; } },
@@ -166,6 +166,7 @@ function fsTurnInCodes_() {
 function fsCourseData_() {
   const res = importCourseData();
   if (res && res.ok) return res.pacingUnits + " pacing unit(s), " + res.noSchoolDays + " no-school day(s)";
-  return "SKIPPED: " + ((res && res.problems && res.problems.length) || 0) + " problem(s): upload the three files to " +
-    "your teacher folder and run this again, or start your course from the Teacher Dashboard (📅 Lessons, Start a course)";
+  const p = (res && res.problems) || [];
+  return "SKIPPED: " + p.slice(0, 3).join("; ") + (p.length > 3 ? "; and " + (p.length - 3) + " more" : "") +
+    ". Push the Central Ledger again (kos push), then run this again";
 }

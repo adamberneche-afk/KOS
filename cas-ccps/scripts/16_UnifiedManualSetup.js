@@ -16,7 +16,7 @@
 //     the Rubric Upload form and registers the teacher in MatrixRegistry.
 //
 //   The last page it writes (writeTeacherSummaryPage_) says what comes next:
-//   the guide's step 3, with the line to paste. It repeats no other step.
+//   the guide's step 3, with its two commands. It repeats no other step.
 // =============================================================================
 
 // ---------------------------------------------------------------------------
@@ -464,10 +464,9 @@ function persistAdminProperties_(result, adminEmail, orgName) {
     MASTER_RUBRIC_RESPONSE_SS_ID: result.masterRubricSsId,
     MASTER_TEACHER_MATRIX_SS_ID:  result.masterMatrixSsId,
 
-    // Blank here: run.js --bind makes the template and prints its ID, which goes on _CONFIG (guide step 4)
+    // Blank here: run.js knows the student template's ID and, after the
+    // dashboards' first push, their addresses, and builds them in (INSTALL_VALUES)
     MASTER_STUDENT_TEMPLATE_ID:   "",
-
-    // Blank until the dashboards' first push (guide step 5)
     TEACHER_DASHBOARD_URL:        "",
     STUDENT_DASHBOARD_URL:        ""
   });
@@ -513,7 +512,7 @@ function writeAdminSummaryPage_(result, adminEmail, orgName) {
     "The two MASTER sheets below.");
   appendLink_(body, "📄  MASTER — Rubric Response Sheet",
     result.masterRubricSsUrl,
-    "The setup guide's step 3 needs this link.");
+    "The setup guide's step 3 finds it by itself. Nothing to do here.");
   appendLink_(body, "📄  MASTER — Teacher Matrix Sheet",
     result.masterMatrixSsUrl,
     "Data the Central Ledger reads. Nothing to do here.");
@@ -668,7 +667,7 @@ function runTeacherSetup_() {
       "Your files are made, and each one was checked.\n\n" +
       "Setup isn't finished: this was step 2 of the setup guide. " +
       "Go back to the guide and carry on from step 3.\n\n" +
-      "The last page of this document has the line step 3 asks for, with your links filled in.",
+      "The last page of this document has step 3's two commands: kos bind, then kos push.",
       ui.ButtonSet.OK
     );
 
@@ -929,17 +928,6 @@ function persistTeacherProperties_(result, teacherName, teacherEmail, subject) {
 }
 
 // ---------------------------------------------------------------------------
-// wizardBindLine_ — what the guide's step 3 asks for: the two files this
-// wizard made that carry code, each with its link. "kos" is the installer's
-// command; run.js --bind takes the same two (tools/clasp-sync/run.js, BIND).
-// ---------------------------------------------------------------------------
-function wizardBindLine_() {
-  const p = PropertiesService.getScriptProperties();
-  return "kos bind central-ledger=" + centralLedgerUrl_(p.getProperty("CENTRAL_LEDGER_SS_ID")) +
-    " rubric-response-sheet=" + centralLedgerUrl_(p.getProperty("MASTER_RUBRIC_RESPONSE_SS_ID"));
-}
-
-// ---------------------------------------------------------------------------
 // writeTeacherSummaryPage_ — the document's last page: what to do next (the
 // guide's step 3), then what teacher setup made
 // ---------------------------------------------------------------------------
@@ -968,11 +956,11 @@ function writeTeacherSummaryPage_(result, teacherName, teacherEmail, subject) {
   [
     "Go back to the setup guide and carry on from step 3. This wizard was step 2, and students can't use anything yet.",
     "The guide is SETUP_GUIDE.md. In the installer's KOS folder, it is in code\\cas-ccps\\docs.",
-    "Step 3 begins by connecting two of the files this wizard made. Copy this line into the window that Open KOS.cmd opens:"
+    "Step 3 is two commands. In the window that Open KOS.cmd opens, type each and press Enter. The first finds the files this wizard made; the second puts the code in place:"
   ].forEach(line => body.appendParagraph(line));
-  body.appendParagraph(wizardBindLine_()).setBold(true);
+  ["kos bind", "kos push"].forEach(line => body.appendParagraph(line).setBold(true));
   [
-    "Not using the installer? Give the same two links to run.js --bind, as step 3 shows.",
+    "Not using the installer? Run run.js --bind and then run.js, as step 3 shows.",
     "The guide's commands put all the code in place. There is nothing to paste by hand, and no other document to make or copy.",
     "Ran the wizard again on an install that already works? Then there is nothing more to do."
   ].forEach(line => body.appendParagraph(line));
@@ -1022,9 +1010,14 @@ function openRubricForm() {
 }
 
 function openTeacherDashboard() {
-  const url = PropertiesService.getScriptProperties().getProperty("TEACHER_DASHBOARD_URL");
-  showLink_("Open your Teacher Dashboard:",
-    url || "There is no saved address yet. Setup guide, step 5 makes it: add it to this manual as the Script Property TEACHER_DASHBOARD_URL.");
+  showLink_("Open your Teacher Dashboard:", teacherDashboardUrl_() || NO_DASHBOARD_URL_TEXT);
+}
+
+// The Teacher Dashboard's address: run.js builds it in once the dashboard's
+// first push makes it; a Script Property here wins. Also 28's.
+const NO_DASHBOARD_URL_TEXT = "There is no saved address yet. The setup guide's step 3 makes it: run kos push, then reload this document.";
+function teacherDashboardUrl_() {
+  try { return getConfig_().teacherDashboardUrl; } catch (e) { return ""; }
 }
 
 // The Central Ledger's link. Setup writes it (since 2026-11-01); a manual

@@ -72,8 +72,9 @@ function filesForProject(projectName) {
   // The manifest and the html file(s) are as much "this project's live
   // surface" as its .gs/.js files — a manifest-only OAuth scope change or an
   // HTML-only edit is still a real change that needs pushing, so both are
-  // in scope for "what commit last touched this project."
-  const files = [...(def.files || []), ...(def.html || [])];
+  // in scope for "what commit last touched this project." So are its data
+  // files, which the push carries.
+  const files = [...(def.files || []), ...(def.html || []), ...(def.data || [])];
   if (def.manifest) files.push(def.manifest);
   return files;
 }

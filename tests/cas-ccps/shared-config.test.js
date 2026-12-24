@@ -348,6 +348,16 @@ test('getConfig_: a dashboard\'s build values (INSTALL_VALUES, from run.js) fill
   const r = exported.showConfigSources();
   assert.match(r.CENTRAL_LEDGER_SS_ID.source, /this install's build \(run\.js\)/);
 
+  // A shared setting (the student template's ID, a dashboard's address): the _CONFIG tab's row wins over the build's.
+  Object.assign(sandbox.INSTALL_VALUES, { STUDENT_DASHBOARD_URL: 'https://built.example/s/exec', TEACHER_DASHBOARD_URL: 'https://built.example/t/exec', MASTER_STUDENT_TEMPLATE_ID: 'BUILT-TEMPLATE' });
+  assert.equal(exported.getConfig_().studentDashboardUrl, 'https://built.example/s/exec');
+  assert.equal(exported.getConfig_().teacherDashboardUrl, 'https://built.example/t/exec');
+  assert.equal(exported.getConfig_().masterStudentTemplateId, 'BUILT-TEMPLATE');
+  ledger.getSheetByName('_CONFIG').appendRow(['STUDENT_DASHBOARD_URL', 'https://typed.example/s/exec']);
+  exported.refreshSharedConfig();
+  assert.equal(exported.getConfig_().studentDashboardUrl, 'https://typed.example/s/exec');
+  assert.match(exported.showConfigSources().STUDENT_DASHBOARD_URL.source, /_CONFIG tab/);
+
   sandbox.PropertiesService.getScriptProperties().setProperty('TEACHER_EMAIL', 'set-by-hand@example.org');
   assert.equal(exported.getConfig_().teacherEmail, 'set-by-hand@example.org', 'a Script Property wins');
 });

@@ -20,9 +20,9 @@ const HELP = `kos: a teacher's KOS install, from this package.
   kos logout                sign out
   kos whoami                the account clasp is signed in as
   kos start "<name>"        start the install, for the account signed in
-  kos bind                  make the projects (setup guide step 2)
-  kos bind central-ledger=<link> rubric-response-sheet=<link>
-                            bind the wizard's files (step 3)
+  kos bind                  make the projects (setup guide step 2); run again
+                            after the setup wizard, it finds the wizard's
+                            files (step 3)
   kos push [run.js flags]   push every project; the dashboards' first push
                             makes their deployments (steps 3 and 5)
   kos verify                is each dashboard's live deployment on the last push?

@@ -157,8 +157,8 @@ projects sharing overlapping files (5 spreadsheet/doc-bound projects, the
 standalone Teacher and Student Dashboard web apps, and
 `family-sentinel`, bound to the teacher's private Family Mail Sentinel sheet;
 a 9th, `studio-steps`, was archived 2026-11-17). This tool generates a throwaway per-project push folder for
-each of the 8 from `tools/gas-lint/project-map.json`, so `cas-ccps/scripts/`
-itself never gets reorganized or duplicated in git. Every real project
+each of the 8 from `tools/gas-lint/project-map.json` (its `data`: the course files, as `.html`),
+so `cas-ccps/scripts/` is never duplicated; `install-files.js` finds the wizard's files for `--bind`. Every real project
 across the repo now has a committed `appsscript.json`. `clasp
 login` against a real Google account is now working — see
 [`meta/CLASP_AND_APPS_SCRIPT.md`](../meta/CLASP_AND_APPS_SCRIPT.md) for

@@ -4,8 +4,9 @@
 // or has no _CONFIG tab (the wizard makes it); one run sets the teacher's
 // address and name, the overnight email, M2_ENABLED, turn-in codes for every
 // course (unless the switch has a value) and every trigger the
-// setup checklist expects, and the flows' tabs; missing course files are a
-// SKIPPED step, not a failure; a failing step is reported and the rest run;
+// setup checklist expects, the course data from the files the push carries,
+// and the flows' tabs; a push without those files is a SKIPPED step that says
+// what to do, not a failure; a failing step is reported and the rest run;
 // a second run changes nothing; the wizard seeds _CONFIG itself.
 
 const test = require('node:test');
@@ -57,8 +58,10 @@ test('one run: the teacher, the overnight email, warm-ups on, every expected tri
   assert.equal(config.ADMIN_NOTIFY_EMAIL, 'teacher@example.com');
   assert.equal(config.TURN_IN_CODE_COURSES, 'all', 'turn-in codes on for every course');
   assert.equal(by['Turn-in codes for every course (TURN_IN_CODE_COURSES)'].note, 'on for every course');
-  assert.equal(by[res.results[2].what].status, 'SKIPPED', 'no course files uploaded: skipped, with what to do');
-  assert.match(res.results[2].note, /Start a course/);
+  assert.match(res.results[2].what, /^Course data/);
+  assert.equal(res.results[2].status, 'OK', res.results[2].note);
+  assert.match(res.results[2].note, /^20 pacing unit\(s\), \d+ no-school day\(s\)$/);
+  assert.equal(env.ss.getSheetByName('CompetencyRubrics').rows.length - 1, 322);
   // Every trigger showSetupStatus() expects, and the Ledger cycle in place of the frequent jobs' own.
   const expected = env.exported.SETUP_STATUS_TRIGGERS.map((t) => t.fn).concat(['runLedgerCycle']).sort();
   assert.deepEqual(handlers(env), expected);
@@ -66,7 +69,7 @@ test('one run: the teacher, the overnight email, warm-ups on, every expected tri
   assert.ok(res.missing.every((m) => /^\[[2-7]\]/.test(m)), 'only steps up to 7: the flows and the test student come after');
   const summary = env.exported.finishSetupSummary_(res);
   assert.match(summary, /^✓ The teacher's address and name: address and name set$/m);
-  assert.match(summary, /^– Course data/m);
+  assert.match(summary, /^✓ Course data/m);
   assert.match(summary, /Left by hand: build the Studio flows/);
   assert.doesNotMatch(summary, /teacher@example\.com/, 'no address in the summary');
 
@@ -75,6 +78,15 @@ test('one run: the teacher, the overnight email, warm-ups on, every expected tri
   assert.equal(again.results[0].note, 'already set');
   assert.equal(env.props.getProperty('TEACHER_NAME'), 'Ms. Teacher', 'never overwritten');
   assert.equal(again.results.find((r) => /^Turn-in codes/.test(r.what)).note, 'already set (all)');
+});
+
+test('a push without the course files: the step is skipped, naming what is missing and what to do; the rest runs', () => {
+  const env = load();
+  ['CompetencyRegistry', 'CompetencyRubrics', 'PacingGuide_CAS_Context'].forEach((n) => { env.sandbox.HtmlService._files[n] = null; });
+  const res = JSON.parse(JSON.stringify(env.exported.finishSetupRun_({ ui: ui('Ms. Teacher') })));
+  assert.equal(res.results[2].status, 'SKIPPED');
+  assert.match(res.results[2].note, /^CompetencyRegistry: tab missing or empty; .*PacingGuide: 0 unit\(s\), expected 20\. Push the Central Ledger again \(kos push\), then run this again$/);
+  assert.deepEqual(res.results.filter((r) => r.status === 'FAILED'), []);
 });
 
 test('turn-in codes: a value already set, "off" included, is the teacher\'s and stays', () => {

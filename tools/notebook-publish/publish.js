@@ -257,6 +257,11 @@ async function driveClient(creds, fetchFn = globalThis.fetch) {
     async exportText(id) {
       return (await call(`${API}/${encodeURIComponent(id)}/export?mimeType=text%2Fplain`)).text();
     },
+    // A file's name, kind, owner and trash state, and this account's own files by name (tools/clasp-sync/install-files.js).
+    async about(id) {
+      return (await call(`${API}/${encodeURIComponent(id)}?fields=id,name,mimeType,trashed,ownedByMe`)).json();
+    },
+    mineQuery: (name, mime) => `name contains '${q(name)}' and mimeType='${q(mime)}' and trashed=false and 'me' in owners`,
   };
 }
 

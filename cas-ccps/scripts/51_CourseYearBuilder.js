@@ -75,11 +75,12 @@ const CYB_NO_SCHOOL_2026_27 = [
 // ================================================================
 
 /**
- * Runs the three importers, then checkCourseData(). Each importer finds its
- * file in Drive by name (teacher folder first): CompetencyRegistry.csv,
- * PacingGuide_CAS_Context.json and CompetencyRubrics.json, from cas-ccps/data
- * and cas-ccps/curriculum. Safe to re-run: the registry import only adds
- * missing IDs, and the other two rewrite their tabs.
+ * Runs the three importers, then checkCourseData(). Each reads the file the
+ * push carries (31's courseFileText_): CompetencyRegistry.csv and
+ * CompetencyRubrics.json from cas-ccps/data, PacingGuide_CAS_Context.json
+ * from cas-ccps/curriculum. Safe to re-run: the registry
+ * import only adds missing IDs, the rubric import keeps the rows of a course
+ * started in this install (51c), and the pacing guide is rewritten.
  */
 function importCourseData() {
   const cfg = getConfig_();
@@ -146,7 +147,7 @@ function checkCourseDataRecorded_() {
   Logger.log("[S51] Course data " + (ok ? "OK" : "INCOMPLETE") + ": registry, rubrics, " +
     units.length + " pacing unit(s), " + noSchool.size + " no-school day(s).");
   problems.forEach(p => Logger.log("[S51]   " + p));
-  if (!ok) Logger.log("[S51] Upload the repo's data files to your teacher folder and run importCourseData().");
+  if (!ok) Logger.log("[S51] Run importCourseData(). If a line above stays, push the Central Ledger (kos push) and run it again.");
   return { ok: ok, problems: problems, noSchoolDays: noSchool.size, pacingUnits: units.length };
 }
 

@@ -5523,3 +5523,46 @@ a course to the same evidence. Task 33's duty area still differs (both
 courses), left for the operator. Live: re-upload `CompetencyRubrics.json`
 and run `importCompetencyRubrics()`; `refreshAssignments()` rewrites the
 assignments already in the TeacherMatrix, except a lesson's parts.
+
+### 2026-12-24 — Setup: no link to copy, no address to type, no course file to upload
+
+The operator, 12-24: no copying and pasting in setup, for more teachers in the
+second semester. First of the set (audit finding 35).
+
+- **`kos bind` finds the wizard's files.** The wizard writes each file's ID in
+  the Manual's Doc; `install-files.js` reads them there with clasp's own
+  sign-in and checks each (a spreadsheet, this account's own, not in the
+  trash). If the Doc can't be read, one exact name match counts. Any doubt is a
+  FAILED line that takes the link instead. The wizard's last page now shows two
+  short commands in place of a line to paste.
+- **`run.js` builds in what it knows** (`INSTALL_VALUES_FOR`): the student
+  template's ID and both dashboards' addresses, besides the Ledger's ID and the
+  teacher's address. A Script Property or a `_CONFIG` row still wins. The first
+  push does the dashboards first, so the rest are built with their addresses.
+- **The dashboards' addresses are now printed in the school-account form.** An
+  install's run printed the plain form, and a student's doc accepts only the
+  school one (`isSchoolServiceUrl_`, 01), so following the printed line left a
+  new install's student docs with no dashboard link.
+- **The course data travels with the push** (`project-map.json`'s `data`) and
+  is not looked for in Drive, where an old copy could be read instead. The
+  Unified Manual's Module 2 wizard reads it through the CentralLedger library,
+  so a Manual pinned to an older library version still looks in Drive.
+
+Every install now holds the three courses' data, so four places were made
+safe for a teacher of another course:
+- `getWarmUpAnchor_` (31) gave a class of any other course an 8175 or 8177
+  sports seed; it now gives that course's own, or none.
+- `importCompetencyRubrics()` (32) rewrote the whole tab, so a second run
+  erased a course the teacher had started; other courses' rows stay.
+- `schoolCourseOf_` (00) read "Marketing 8120" as 8175: a code in the name now
+  beats another course's word.
+- Finish Setup's course-data line told a teacher to start a course when the
+  data was missing; it now names what is missing and says to push again.
+
+Also: `refreshSharedConfig()` (00) didn't clear the cache where the Ledger's ID
+is built in.
+
+Not run live: reading a pushed data file (`getRawContent`), and reading the
+Manual's Doc with clasp's sign-in. Tests: `install-files.test.js`,
+`course-data-push.test.js`, `clasp-run.test.js`, `setup-wizard.test.js`,
+`course-start.test.js`, `course-year-builder.test.js`, `finish-setup.test.js`.

@@ -34,8 +34,8 @@ steps are blocked on this account) and is no longer a project here.
 `sync.js` reads that same `project-map.json` and, for each
 `cas-ccps:*` project, generates a throwaway push folder under
 `cas-ccps/.clasp-build/<project-name>/` containing exactly that
-project's files (flattened to basenames — Apps Script projects are a
-flat namespace) plus its `appsscript.json` and `.clasp.json`.
+project's files (flattened to basenames — Apps Script projects are a flat
+namespace), its `data` (course files, as `.html`), `appsscript.json` and `.clasp.json`.
 `cas-ccps/scripts/*.js` stays the single source of truth in git; nothing
 under `.clasp-build/` is ever hand-edited or committed (it's
 `.gitignore`d, and regenerated fresh — `fs.rmSync` clears the old
