@@ -5315,3 +5315,21 @@ Each is still a draft for the operator to read.
 - **Built, but called missing:** the sign-up to talk with the teacher, and the
   logs of a teacher's changes. The rating export is private, not domain-wide.
 - The vocabulary's proofs now point at the lines that make each claim true.
+
+### 2026-12-24 — Flow 3's row holds a first name only
+
+Found while correcting the privacy papers. `Flow3Input` had the student's full
+name and email in two columns beside a prompt with a first name only. Nothing
+used the name; the timing report (41f) read the email to skip test rows.
+
+- 41 leaves `StudentGoogleID` and `StudentName` blank, on a new row and on a
+  retried copy of an old one. The columns stay, because Studio's steps are bound
+  to the tab's columns, and `FlowBuildSpec` says not to bind them.
+- 41f knows a test row by its queue ID, with 69b's pattern.
+- `previewWarmUpInputNameScrub()` and `applyWarmUpInputNameScrub()` (50) empty
+  the two columns in older rows. The rows stay for the timing and flow reports.
+  An edit can start Studio on a row still marked READY, so one for today or
+  later is left, and one whose lesson day has passed is marked CONSUMED first.
+
+Tests: `warmup-input-name-scrub.test.js`, `warmup-timing.test.js`,
+`flow-build-spec.test.js`.

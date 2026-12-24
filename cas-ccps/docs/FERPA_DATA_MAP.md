@@ -382,7 +382,7 @@ content.
 | **Why collected** | The working table for warm-up generation, scoring, and feedback. Studio Flows 3, 4 and 5 no longer touch it: `41_WarmUpFlowBridge.js` copies what each needs into `Flow3Input`/`Flow4Input`/`Flow5Input`, and applies their answers from `WarmUpFlowReturn` back here. |
 | **Written by** | Script 24 (build), Script 25 (scoring, `answered_at`), Script 41 (the harvest of Flows 3/4/5: doc creation or the text-box warm-up, archetype, bridge output, scores, `delivered_at`), Script 34 (`archive_status`), Script 80d (the teacher's change to a score: total and status) |
 | **Read by** | Script 23 (nightly), Script 25, Script 41, Script 34c (counts only), Script 80d (the teacher's own students' warm-ups, one student at a time) |
-| **Visible to** | Apps Script in the Central Ledger project (24, 25, 41, 34). Studio Flows 3 and 4 see only the input row 41 writes for them ("Flow3Input, Flow4Input and WarmUpFlowReturn" below): the prompt Gemini gets carries the student's first name only, and Flow 3's row holds the full name and email beside it (see "Flow 3 name exposure"). Since 2026-11-01 Flow 5 is retired (merged into Flow 3): Flow 3's PromptText carries a returning student's last warm-up answer, which Flow 5's input used to, for the lead-in it now writes; the answer is passed through `neutralizeSystemText_` first, as it was for Flow 5. `Flow5Input` gets no new rows and keeps its old ones until retention ages them out. The custom steps that once did this pre/post-processing (`archive/2026-27-Q2/cas-ccps/archived/studio-steps/`) are **blocked on this account and superseded** by 41. The student sees their own warm-up, in its doc or on the Student Dashboard. |
+| **Visible to** | Apps Script in the Central Ledger project (24, 25, 41, 34). Studio Flows 3 and 4 see only the input row 41 writes for them ("Flow3Input, Flow4Input and WarmUpFlowReturn" below): the student's first name only, in the row and in the prompt Gemini gets (see "Flow 3 name exposure"). Since 2026-11-01 Flow 5 is retired (merged into Flow 3): Flow 3's PromptText carries a returning student's last warm-up answer, which Flow 5's input used to, for the lead-in it now writes; the answer is passed through `neutralizeSystemText_` first, as it was for Flow 5. `Flow5Input` gets no new rows and keeps its old ones until retention ages them out. The custom steps that once did this pre/post-processing (`archive/2026-27-Q2/cas-ccps/archived/studio-steps/`) are **blocked on this account and superseded** by 41. The student sees their own warm-up, in its doc or on the Student Dashboard. |
 | **Retention** | `WARMUP_QUEUE_RETENTION_YEARS` (Script Property, default 1 school year since 2026-10-13 — see the retention schedule above) via `_archiveExpiredWarmUpQueueRows_()` (`34_QueueWatchdog.js`, which already owns this tab's health monitoring), run automatically on every daily health check and every on-demand admin health check, anchored on `lesson_date`. A row past the window gets `archive_status` set to `"ARCHIVED"`; actual deletion is never automatic. Reversible via the `♻️ Reactivate WarmUpQueue Rows` menu item (`reactivateWarmUpQueueArchival()`), same operational-data treatment as CompetencyEvidence above — this was the one major operational tab with no retention mechanism at all until a third-party review found the gap. |
 
 > This is the tab the Bonus-2 fix below actually touches — see "Flow 3 name exposure" section.
@@ -424,13 +424,14 @@ The warm-up flows' working tabs (`41_WarmUpFlowBridge.js`). A `Flow3Input` row
 is one warm-up to write: the lesson, the student's first name, competencies
 not yet shown, evaluation signals, average engagement score, extra-credit
 count and the finished prompt, which also carries the writing grade above and
-the student's last warm-up answer. It also has two columns, `StudentName` and
-`StudentGoogleID`, holding the student's **full name and email**. The prompt
-doesn't use either. A `Flow4Input` row is one answer to score: the question,
-the student's answer, its word-count score, extra credit, the doc's ID and the
-prompt. `WarmUpFlowReturn` holds Gemini's raw output by queue ID. Retention:
-the two input tabs 1 school year with the working data (`Flow5Input`, retired,
-the same); the return tab's harvested rows 14 days.
+the student's last warm-up answer. Its `StudentName` and `StudentGoogleID`
+columns are always blank; rows written before that change (2026-12-24) hold the
+student's **full name and email** until `applyWarmUpInputNameScrub()`
+(`50_StudentDataAccess.js`) empties them. A `Flow4Input` row is one answer to
+score: the question, the student's answer, its word-count score, extra credit,
+the doc's ID and the prompt. `WarmUpFlowReturn` holds Gemini's raw output by
+queue ID. Retention: the two input tabs 1 school year with the working data
+(`Flow5Input`, retired, the same); the return tab's harvested rows 14 days.
 
 ### STAGING_PIPELINE
 On the Admin spreadsheet: where each submission is on its way to Flow 2
@@ -971,12 +972,13 @@ payload. Investigated options:
   now sends only the first word of the student's name by default, so the
   prompt Gemini gets has no last name in it, while preserving what the
   personalization feature is for.
-- **What it does not cover (found 2026-12-24):** the `Flow3Input` row beside
-  that prompt has `StudentName` and `StudentGoogleID` columns, which `41`
-  still fills with the full name and email. Flow 3's Gemini step is set up to
-  read the prompt cell only, but the Flow that opens the row can see both. No
-  code uses the name; the email is read once, to skip test rows in a timing
-  report (`41f`).
+- **The row beside the prompt (since 2026-12-24):** `41` leaves `Flow3Input`'s
+  `StudentName` and `StudentGoogleID` columns blank, on a new row and on a
+  retried copy, so the Flow that opens the row gets a first name only too. The
+  columns stay because Studio's steps are bound to the tab's columns. Until
+  then `41` filled both, though nothing used them. Rows written before keep the
+  full name and email until `previewWarmUpInputNameScrub()` /
+  `applyWarmUpInputNameScrub()` (`50_StudentDataAccess.js`) empties them.
 - **`FERPA_FLOW3_FULL_NAME_OVERRIDE`** — a Script Property, unset/off by
   default, that reverts to sending the full name if explicitly set to
   `"true"`. An intentional, auditable escape hatch, not a silent gap — the

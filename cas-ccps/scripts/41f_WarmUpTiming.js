@@ -23,7 +23,7 @@
 //
 // DATA BOUNDARY: counts, minutes and character codes only; no queue ID,
 // student or output.
-// Fixture students (.invalid) and the canary are left out.
+// Fixtures and the canary, known by their queue IDs (69b), are left out.
 // =============================================================================
 const WT_DAYS = 14;
 
@@ -63,8 +63,7 @@ function warmUpTiming_(ss, now, days) {
     inTab.getRange(2, 1, inTab.getLastRow() - 1, WFB_FLOW3_HEADERS.length).getValues().forEach(function (r) {
       const id = flowKey_(r[col("QueueID")]);
       const at = sheetTimestampMs_(r[col("Timestamp")]);
-      if (!id || isNaN(at) || at < since || id.indexOf(WFB_CANARY_PREFIX) === 0) return;
-      if (/\.invalid$/i.test(String(r[col("StudentGoogleID")] || "").trim())) return;
+      if (!id || isNaN(at) || at < since || FM_SYNTHETIC_RE.test(id)) return;
       const ymd = wfbNormalizeDateIso_(r[col("LessonDate")]);
       if (!/^\d{4}-\d{2}-\d{2}$/.test(ymd)) return;
       const j = jobs[id] || (jobs[id] = { ymd: ymd, sent: at });

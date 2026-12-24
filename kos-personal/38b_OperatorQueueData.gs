@@ -128,6 +128,13 @@ const OPERATOR_QUEUE_ROWS = [
     "done": null
   },
   {
+    "id": "warmup-input-names",
+    "title": "Empty the names and emails in the warm-up flow's old rows",
+    "function": "previewWarmUpInputNameScrub",
+    "due": "2027-01-04",
+    "done": null
+  },
+  {
     "id": "assignment-refresh",
     "title": "Refresh the assignments so TeacherMatrix carries the new wording (#808)",
     "function": "previewAssignmentRefresh",

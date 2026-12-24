@@ -66,8 +66,8 @@ const WFB_RET = {
   HARVEST_STATUS: 4, ATTEMPTS: 5, ERROR: 6,
 };
 
-// Flow 3's full materialized input: the archetype decision plus every
-// {placeholder} its system prompt interpolates, pre-formatted as plain text.
+// Flow 3's input: the archetype decision and every {placeholder} its prompt interpolates, as plain text. The flow gets a
+// first name only: StudentGoogleID and StudentName are always blank, kept because Studio is bound to this tab's columns.
 const WFB_FLOW3_HEADERS = [
   "Timestamp", "QueueID", "Status",
   "Mode", "Archetype", "FirstName", "WarmupAnchor",
@@ -78,6 +78,7 @@ const WFB_FLOW3_HEADERS = [
   "CompetenciesAddressedCount", "TotalCompetencies", "BridgeOutput",
   "StudentGoogleID", "StudentName", "LessonDate", "PromptText",
 ];
+const WFB_FLOW3_BLANK_COL = WFB_FLOW3_HEADERS.indexOf("StudentGoogleID"); // 0-based; StudentName is the next one
 
 // Flow 4's inputs are almost all already on the WarmUpQueue row by the time
 // Script 25 sets PENDING_EVAL; OriginalPromptText is the one that isn't, and
@@ -573,8 +574,8 @@ function wfbRetryStaleInputs_(ss, tabs, budget, now) {
       const at = new Date(r[0]).getTime();
       if (!isNaN(at) && now.getTime() - at < WFB_INPUT_RETRY_AFTER_MS) continue;
       if ((tries[id] || 0) >= WFB_MAX_INPUT_RETRIES) continue;
-      const copy = r.slice();
-      copy[0] = now;
+      const copy = r.slice(); copy[0] = now;
+      if (flow === 3) copy[WFB_FLOW3_BLANK_COL] = copy[WFB_FLOW3_BLANK_COL + 1] = "";
       sheet.getRange(i + 2, 3).setValue("RETRIED");
       sheet.appendRow(sheetSafeRow_(copy));
       tries[id] = (tries[id] || 0) + 1;
@@ -772,8 +773,7 @@ function wfbBuildFlow3Row_(sheet, row, queueId, baselineN) {
     f.avgEngagementScore, f.extraCreditCount, f.shadowArchetypeNote,
     f.competenciesAddressedCount, f.totalCompetencies,
     f.mode === "C" ? "" : String(row[WQ.BRIDGE_OUTPUT] || ""),
-    String(row[WQ.GOOGLE_ID] || ""), String(row[WQ.STUDENT_NAME] || ""),
-    row[WQ.LESSON_DATE],
+    "", "", row[WQ.LESSON_DATE], // StudentGoogleID, StudentName: blank (see the headers)
     wfbPromptFor_(3, f),
   ]));
   return f.archetypeCell || f.archetype; // recorded on the WarmUpQueue row (column 19), read back by the shadow matrix

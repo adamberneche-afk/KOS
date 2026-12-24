@@ -206,6 +206,18 @@
       "done": null
     },
     {
+      "id": "warmup-input-names",
+      "title": "Empty the names and emails in the warm-up flow's old rows",
+      "project": "Central Ledger",
+      "file": "50_StudentDataAccess",
+      "function": "previewWarmUpInputNameScrub",
+      "due": "2027-01-04",
+      "after": "push-watchdog-fix",
+      "kind": "record",
+      "note": "New Flow3Input rows hold a first name only once the push is live. The preview changes nothing: how many older rows still hold a full name or email. Then applyWarmUpInputNameScrub(), at any time but 3:30 to 7:00 in the morning, when warm-ups go out. It leaves a row still waiting for Studio and says so: run it again after that lesson day. Safe to run again.",
+      "done": null
+    },
+    {
       "id": "assignment-refresh",
       "title": "Refresh the assignments so TeacherMatrix carries the new wording (#808)",
       "project": "Central Ledger",

@@ -43,6 +43,9 @@
 //   previewReviewQueueTextScrub()    — counts ReviewQueue rows still holding
 //                                      a student's writing; changes nothing.
 //   applyReviewQueueTextScrub()      — empties that column (see below).
+//   previewWarmUpInputNameScrub()    — counts Flow3Input rows still holding
+//                                      a full name or email; changes nothing.
+//   applyWarmUpInputNameScrub()      — empties those two columns (see below).
 // =============================================================================
 
 const SDA_SUBMITTED_STATUSES = ["COMPLIANT"];
@@ -424,4 +427,69 @@ function _sdaReviewQueueText_() {
 function _sdaReviewQueue_() {
   const cfg = getConfig_();
   return SpreadsheetApp.openById(cfg.adminSsId).getSheetByName(cfg.tabs.reviewQueue);
+}
+
+// ── Flow3Input's StudentGoogleID and StudentName columns ────────────────────
+// 41 leaves both blank; rows written before 2026-12-24 hold the student's
+// email and full name, which no code or prompt reads. Emptying them keeps the
+// rows, which the timing and flow reports count. An edit can start Studio
+// again on a row still marked READY, so a READY row for today or later is left
+// for a later run, and one whose lesson day has passed is marked CONSUMED
+// first, as 41g finishes an expired warm-up. Safe to run again.
+function previewWarmUpInputNameScrub() { return runRecorded_("previewWarmUpInputNameScrub", previewWarmUpInputNameScrubRecorded_, this, arguments); }
+function previewWarmUpInputNameScrubRecorded_() {
+  return scrubWarmUpInputNames_({ apply: false });
+}
+
+function applyWarmUpInputNameScrub() {
+  return scrubWarmUpInputNames_({ apply: true });
+}
+
+/**
+ * @param {{apply?: boolean, now?: Date}} opts
+ * @returns {{apply: boolean, holding: number, cleared: number, waiting: number, message: string}}
+ */
+function scrubWarmUpInputNames_(opts) {
+  const o = opts || {};
+  const sheet = SpreadsheetApp.openById(getConfig_().ledgerSsId).getSheetByName(WFB_INPUT_TABS[3]);
+  const out = { apply: !!o.apply, holding: 0, cleared: 0, waiting: 0, message: "" };
+  const say = function (text) {
+    out.message = text;
+    Logger.log("[Flow3Input scrub] " + text);
+    return out;
+  };
+  if (!sheet || sheet.getLastRow() < 2) return say("No Flow3Input rows.");
+  const col = WFB_FLOW3_BLANK_COL;
+  const data = sheet.getRange(1, 1, sheet.getLastRow(), WFB_FLOW3_HEADERS.length).getValues();
+  if (data[0][col] !== WFB_FLOW3_HEADERS[col] || data[0][col + 1] !== WFB_FLOW3_HEADERS[col + 1]) {
+    return say("Stopped, nothing changed: columns " + (col + 1) + " and " + (col + 2) +
+      " of Flow3Input aren't headed " + WFB_FLOW3_HEADERS[col] + " and " + WFB_FLOW3_HEADERS[col + 1] + ".");
+  }
+  const today = localYmd_(o.now || new Date());
+  const dayCol = WFB_FLOW3_HEADERS.indexOf("LessonDate");
+  const clear = []; // 1-based sheet rows
+  data.forEach(function (r, i) {
+    if (!i || !(String(r[col]).trim() || String(r[col + 1]).trim())) return;
+    out.holding++;
+    if (String(r[2]).trim() === "READY") {
+      const day = wfbNormalizeDateIso_(r[dayCol]);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || day >= today) { out.waiting++; return; }
+      if (out.apply) sheet.getRange(i + 1, 3).setValue("CONSUMED");
+    }
+    clear.push(i + 1);
+  });
+  if (out.apply) {
+    // A run of rows at a time: one edit for each, not one for each row.
+    for (let a = 0, b; a < clear.length; a = b) {
+      b = a + 1;
+      while (b < clear.length && clear[b] === clear[b - 1] + 1) b++;
+      sheet.getRange(clear[a], col + 1, b - a, 2).clearContent();
+    }
+    out.cleared = clear.length;
+  }
+  return say((out.apply
+    ? "Emptied the name and email in " + out.cleared + " Flow3Input row(s)."
+    : "DRY RUN: " + out.holding + " Flow3Input row(s) hold a full name or email; applyWarmUpInputNameScrub() empties them.") +
+    (out.waiting ? " " + out.waiting + " still waiting for Studio " + (out.apply ? "were left" : "would be left") +
+      ": run it again after their lesson day." : ""));
 }

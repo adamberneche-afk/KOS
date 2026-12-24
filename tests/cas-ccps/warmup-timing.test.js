@@ -27,13 +27,12 @@ function setup() {
   const ret = ss.insertSheet('WarmUpFlowReturn');
   ret.appendRow(x.WFB_RETURN_HEADERS);
   const col = (h) => x.WFB_FLOW3_HEADERS.indexOf(h);
-  const send = (at, id, lessonDate, gid) => {
+  const send = (at, id, lessonDate) => {
     const row = x.WFB_FLOW3_HEADERS.map(() => '');
     row[col('Timestamp')] = at;
     row[col('QueueID')] = id;
     row[col('Status')] = 'READY';
     row[col('LessonDate')] = lessonDate;
-    row[col('StudentGoogleID')] = gid || 'student@example.org';
     input.appendRow(row);
   };
   const answer = (at, id, raw) => ret.appendRow([at, 3, id, raw, 'HARVESTED', 1, '']);
@@ -102,7 +101,7 @@ test('sent in time, answered after 6:15: Studio is slow', () => {
 test('fixtures, the canary and old rows are left out; nothing sent is said', () => {
   const t = setup();
   t.send(T('2026-12-10T05:00:00'), 'WUQ-CANARY-1', '2026-12-10');
-  t.send(T('2026-12-10T05:00:00'), 'WUQ-FIX', '2026-12-10', 'fixture@cas-test.invalid');
+  t.send(T('2026-12-10T05:00:00'), 'WUQ-FIXTURE-F3', '2026-12-10');
   t.send(T('2026-11-01T05:00:00'), 'WUQ-OLD', '2026-11-02');
   const r = t.x.warmUpTiming_(t.ss, NOW, 14);
   assert.equal(r.jobs, 0);
