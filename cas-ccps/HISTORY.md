@@ -5207,3 +5207,22 @@ toward "competencies done", and a 3 or 4 on one could never be re-rated.
 
 Tests: `competency-id-dates.test.js`, with a sheet that reads cells as Sheets
 does; `scr-retry.test.js`; `cas-attention-signal.test.js`.
+
+### 2026-12-24 — Tapping a student's name brings their page on screen
+
+The December audit (finding 28). `openStudent` (07's page) scrolled `#main`,
+which doesn't scroll; the window does. With one assignment each the page
+shrank enough to hide the fault. With nine, the student's page opened about
+1,400 px above the screen on a desktop and 2,500 on a phone, and the keyboard's
+place was lost.
+
+- The page goes to the filters with the student's page under them, so **Clear
+  filters** is in view, and the student's page takes the focus.
+- **Two taps that did nothing.** A name from the talk list outside the period or
+  course chosen: those filters are cleared first. A student with no work in the
+  marking period shown: a line says so, and to choose Whole school year.
+- A refresh already kept its place (the window's, by itself), so `render`'s
+  saving of `#main`'s own scroll position is gone.
+
+Tests: `teacher-dashboard-inline-js.test.js`, and in a browser
+`teacher-dashboard-layout.test.js`.

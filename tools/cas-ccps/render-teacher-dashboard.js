@@ -94,14 +94,19 @@ const FIXTURES = {
   getTalkList: () => ({ success: true, open: [], cap: 3, outcomes: [] }), // no one waiting: the panel stays hidden
   getDoneForYou: () => ({ success: true, week: 'this', feedback: 42, warmups: 120, turnIns: 15, medianMin: 6 }),
   // What 07c sends: the same roster, gzipped JSON in base64.
-  getDashboardDataPacked: () => ({ packed: require('zlib').gzipSync(JSON.stringify(FIXTURES.getDashboardData())).toString('base64') }),
+  getDashboardDataPacked: () => packed(FIXTURES.getDashboardData()),
 };
+const packed = (data) => ({ packed: require('zlib').gzipSync(JSON.stringify(data)).toString('base64') });
 
 // The page as 07 builds it, with google.script.run answered from FIXTURES.
-function pageHtml() {
+// data: another getDashboardData answer (a test's own roster); more: other
+// calls' answers, by name.
+function pageHtml(data, more) {
+  const answers = Object.assign(Object.fromEntries(Object.keys(FIXTURES).map((k) => [k, FIXTURES[k]()])), more);
+  if (data) Object.assign(answers, { getDashboardData: data, getDashboardDataPacked: packed(data) });
   const files = require('../lib/repo.js').projectMap()['cas-ccps:teacher-dashboard'].files.map((f) => path.join(ROOT, f));
   const { exported } = loadGasFiles(files, ['buildDashboardHtml_']);
-  const stub = '<script>(function(){var F=' + JSON.stringify(Object.fromEntries(Object.keys(FIXTURES).map((k) => [k, FIXTURES[k]()]))) +
+  const stub = '<script>(function(){var F=' + JSON.stringify(answers) +
     ';function runner(ok,fail){return new Proxy({},{get:function(_,name){' +
     'if(name==="withSuccessHandler")return function(f){return runner(f,fail);};' +
     'if(name==="withFailureHandler")return function(f){return runner(ok,f);};' +
@@ -163,4 +168,4 @@ if (require.main === module) {
   }).catch((e) => { console.error(e.message); process.exit(1); });
 }
 
-module.exports = { render, pageHtml, VIEWPORTS, TARGET_MIN };
+module.exports = { render, pageHtml, FIXTURES, VIEWPORTS, TARGET_MIN };
