@@ -896,7 +896,9 @@ fingerprint of a value, never the value). Curriculum and calendar:
 `ClassSchedule`, `LessonSchedule`, `WarmUpPlan`, `DraftUnits`, `FlowPrompts`,
 `FlowBuildSpec`. KOS's own prompts and release number: `KosLibrary`, in a
 teacher's install, copied nightly from a sheet the school can view
-(`98_KosLibrary.js`; it reads that sheet and sends nothing).
+(`98_KosLibrary.js`; it reads that sheet and sends nothing). A newer wording of
+a prompt there is used from that night on; it can't change which fields of a
+student's work a prompt is given (`flowPromptFixed_()`, 40).
 
 ## Trust surfaces and access boundaries
 

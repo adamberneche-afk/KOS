@@ -857,23 +857,17 @@ const WFB_PROMPT_VARS = {
  * Every placeholder in WFB_PROMPT_VARS is filled; one whose field is absent
  * gets "" rather than reaching Gemini as literal text.
  *
- * Resolves through 40_FlowPrompts.js so a prompt change stays a `clasp push`
- * plus one function run. Returns "" rather than throwing when that file is
- * absent, because an input row with no prompt is still a useful diagnostic —
- * the Flow can carry a pasted prompt as it always could.
+ * The wording in use comes from 40_FlowPrompts.js. Returns "" rather than
+ * throwing when that file is absent, because an input row with no prompt is
+ * still a useful diagnostic: the Flow can carry a pasted prompt.
  */
 function wfbPromptFor_(flow, vars) {
   if (typeof substituteFlowPrompt_ !== "function") return "";
-  let template = "";
-  if (flow === 4 && typeof FLOW_4_PROMPT === "string") template = FLOW_4_PROMPT;
-  if (flow === 3) {
-    // Flow 3 has three prompts: Mode A is anchor-aware, Mode B generative,
-    // Mode C the baseline (D6).
-    const mode = (vars && vars.mode) || "";
-    if (mode === "A" && typeof FLOW_3_PROMPT_MODE_A === "string") template = FLOW_3_PROMPT_MODE_A;
-    if (mode === "C" && typeof FLOW_3_PROMPT_MODE_C === "string") template = FLOW_3_PROMPT_MODE_C;
-    if (mode !== "A" && mode !== "C" && typeof FLOW_3_PROMPT_MODE_B === "string") template = FLOW_3_PROMPT_MODE_B;
-  }
+  // Flow 3 has three prompts: Mode A is anchor-aware, Mode B generative,
+  // Mode C the baseline (D6).
+  const mode = (vars && vars.mode) || "";
+  let template = flow === 4 ? flowPromptText_("FLOW_4")
+    : flow === 3 ? flowPromptText_("FLOW_3_MODE_" + (mode === "A" || mode === "C" ? mode : "B")) : "";
   if (!template) return "";
   const map = WFB_PROMPT_VARS[flow] || {};
   const fields = Object.assign({ courseTitle: flowCourseTitle_((vars || {}).courseName) }, vars); // derived: no sheet column

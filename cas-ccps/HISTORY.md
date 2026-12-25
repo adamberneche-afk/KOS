@@ -5801,3 +5801,44 @@ Not run live. How long the steps take in Google isn't known, which is why a run
 stops at three and a half minutes and another carries on. Tests:
 `after-update.test.js`, `finish-setup.test.js`, `assignment-refresh.test.js`,
 `course-start.test.js`, `clasp-run.test.js`.
+
+## New wording of a prompt reaches teachers overnight, 2026-12-25
+
+A better wording of a prompt still waited for each teacher to run Update KOS,
+though the central library already held it. Sharing a Studio flow copies its
+steps and not what they later say, so prompts had to come from one place.
+
+- **One reader** (`flowPromptText_()`, 40). The flows' inputs are built by the
+  Ledger, so nothing in Studio changed: 37, 41 and 72 ask 40 for the wording in
+  use, and Flow 1 reads the FlowPrompts tab, which is brought in step the same
+  night. It is the code's own wording, or a newer one from the nightly copy.
+- **Newer is a version, not a guess.** The record gives each prompt a version,
+  and the push builds the versions into the Ledger (`KOS_PROMPT_VERSIONS`), so
+  a copy from before an update can't put an older wording back.
+- **Which code can use a wording is a version too, not a release number.** The
+  record named the lowest release at first. That was wrong whenever a prompt's
+  PR merged on the other side of a release than it was written for. It now
+  names the first version of the prompt whose code can use the wording, and
+  each Ledger knows the version its own code came with.
+- **"Wording only" is checked twice.** `release.js --wording` is refused when
+  what code relies on in a prompt changed (placeholders, markers, labels, JSON
+  keys, numbers and lengths, their order, the opening words), and each Ledger
+  checks the same against its own code.
+  Tried on the changes so far, the rule tells the rewordings from those that
+  changed what the code fills in or reads.
+- **The last usable wording stays** when the library moves on to one that needs
+  newer code. The library holds one wording a prompt, so the Ledger keeps
+  its own copy of the one in use.
+- **Said, not asked.** The overnight email says once which flow's wording
+  changed. EvaluationLog already records the version each result was graded
+  with, and it is the same whether the wording came from the library or an
+  update.
+- **A change undone in git** has a lower version, which teachers would never
+  take, so the push stops and says how to give it a higher one.
+- **A row's fingerprint covers its versions,** since a wrong number on one row
+  would otherwise have kept an old wording in use for good.
+- The library's sheet has other columns than before. None had been made yet.
+
+The operator's own Ledger is as before: its prompts change with the push. Not
+run live. Tests: `library-prompts.test.js`, `kos-library-sync.test.js`,
+`kos-library.test.js`, `clasp-run.test.js`.

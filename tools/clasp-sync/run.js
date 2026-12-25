@@ -1750,7 +1750,8 @@ const INSTALL_VALUES_FOR = {
   'student-dashboard': DASHBOARD_VALUES,
   // Its own ID too: a Ledger whose _CONFIG tab is missing or lost its SYSTEM_ROLE row still knows itself.
   // Its release: when it changes, the steps after an update run by themselves (35d).
-  'central-ledger': ['CENTRAL_LEDGER_SS_ID', 'MASTER_STUDENT_TEMPLATE_ID', 'STUDENT_DASHBOARD_URL', 'TEACHER_DASHBOARD_URL', 'KOS_LIBRARY_ID', 'KOS_RELEASE'],
+  // Its prompts' versions: a newer wording in the library, that this code can use, is used instead (40).
+  'central-ledger': ['CENTRAL_LEDGER_SS_ID', 'MASTER_STUDENT_TEMPLATE_ID', 'STUDENT_DASHBOARD_URL', 'TEACHER_DASHBOARD_URL', 'KOS_LIBRARY_ID', 'KOS_RELEASE', 'KOS_PROMPT_VERSIONS'],
   'unified-manual': ['TEACHER_DASHBOARD_URL'],
 };
 const INSTALL_VALUES_FILE = 'zz_InstallValues.js';
@@ -1766,6 +1767,7 @@ function webAppUrl(install, deploymentId) {
 }
 
 function installValues(install, registry, repoRoot, wanted) {
+  const record = releaseRecord(repoRoot);
   const ledger = boundFileId(registry, 'central-ledger');
   const url = (p) => {
     const live = getKeepList(path.join(registry, 'cas-ccps', p, 'deployments.txt')) || [];
@@ -1775,7 +1777,8 @@ function installValues(install, registry, repoRoot, wanted) {
     CENTRAL_LEDGER_SS_ID: ledger, ADMIN_SS_ID: ledger, TEACHER_EMAIL: install.account,
     MASTER_STUDENT_TEMPLATE_ID: boundFileId(registry, 'master-student-template'),
     STUDENT_DASHBOARD_URL: url('student-dashboard'), TEACHER_DASHBOARD_URL: url('teacher-dashboard'),
-    KOS_RELEASE: releaseRecord(repoRoot).release,
+    KOS_RELEASE: record.release,
+    KOS_PROMPT_VERSIONS: record.prompts ? JSON.stringify(Object.fromEntries(Object.entries(record.prompts).map(([key, p]) => [key, p.version]))) : '',
     KOS_LIBRARY_ID: wanted.includes('KOS_LIBRARY_ID') ? libraryId(repoRoot, registry) : '',
   };
 }

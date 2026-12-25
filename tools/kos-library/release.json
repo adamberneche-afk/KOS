@@ -4,32 +4,46 @@
   "library": "",
   "prompts": {
     "FLOW_1": {
+      "version": 1,
       "sha256": "14725fa68c8bf20ca3cdaab4369ba5a1af2894c72134fb70520006c398317733",
-      "needs": 1
+      "from": 1,
+      "fixed": "9e410776b9607d4a7588532cf18cac9a59604c19c72d0144ebdee659011ea170"
     },
     "FLOW_2": {
+      "version": 1,
       "sha256": "a57ea172752d2bc6759decd4a3509a73b5763230753de54847311b05720a6061",
-      "needs": 1
+      "from": 1,
+      "fixed": "ff937fee4fd2e247562e1672639cbf31f6e8a57ef214fa0c51313a004adcaf20"
     },
     "FLOW_3_MODE_A": {
+      "version": 1,
       "sha256": "b4f3e206189bdb5a18aae6c615094bc5d605703406e5ca8c9d53b75a17546644",
-      "needs": 1
+      "from": 1,
+      "fixed": "97d588dc789a1ea54ce084210268f03f8bf7a3992e469e191b7fe733c9f7e7e4"
     },
     "FLOW_3_MODE_B": {
+      "version": 1,
       "sha256": "3e4b8edb24cf72c0aa05b900941c5db9d36a22fc5ef5b365e6b8c07f302d26ce",
-      "needs": 1
+      "from": 1,
+      "fixed": "5395c3c339ac5b3962dbf106141f3f55d2f480271fcf19015d9e7ff65dabc170"
     },
     "FLOW_3_MODE_C": {
+      "version": 1,
       "sha256": "d6c41be1a121e0b4d1f92d344fe4ff57c650555837196bd7798147193bb71833",
-      "needs": 1
+      "from": 1,
+      "fixed": "50a7b0c4e746dca1a7752543b559be30fec515800911ed1c6838892cf8cd9a46"
     },
     "FLOW_4": {
+      "version": 1,
       "sha256": "062441e8296150e93606d1c64d17f61ec7d9f224fb6cf1c1d3115032037a37e3",
-      "needs": 1
+      "from": 1,
+      "fixed": "a22f75675bf41c4e89aabe3bf3a5656db983add53bef0ba14f9a73abe5446939"
     },
     "FLOW_6": {
+      "version": 1,
       "sha256": "c99996a6bce438f4141f8874aa400146ac26461cc96f3d1ae97c605517481833",
-      "needs": 1
+      "from": 1,
+      "fixed": "bdb44309b66f9601d6164f17b41298a0c7b67148c81e29da1a63de3590c5531b"
     }
   },
   "flows": {

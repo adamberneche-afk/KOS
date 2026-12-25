@@ -74,7 +74,7 @@ Open it, read the summary cards, act on Needs attention. Press **↻ Refresh** t
 
 **Warm-up readiness strip** (under the header, when warm-ups are on). The pacing guide unit, then “x of N students have had work checked”, “y answered a warm-up”, “building a personalized learning profile” and “ready for fully personalized feedback”. Click a number to show those students.
 
-**An update to KOS is ready** (under the header, only when there is one). Says what is new. When no class is using KOS, go to the laptop you set it up on, open the KOS folder and double-click **Update KOS**. The strip goes away once the update is in. KOS then finishes setting itself up, and there is nothing else to do. A task document you edited yourself keeps your words.
+**An update to KOS is ready** (under the header, only when there is one). Says what is new. When no class is using KOS, go to the laptop you set it up on, open the KOS folder and double-click **Update KOS**. The strip goes away once the update is in. KOS then finishes setting itself up, and there is nothing else to do. A task document you edited yourself keeps your words. Between updates, better wording of the AI’s instructions can come in by itself overnight. The overnight email says so, and there is nothing to do.
 
 **Settings strip** (under the header, only when something is wrong). Names a school setting that can’t be read as it was typed, such as the course list or the student ID pattern, what KOS is doing instead, and where to fix it.
 

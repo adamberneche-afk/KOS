@@ -82,14 +82,15 @@ are made first for that: a project with a new Doc would leave the Doc behind.
   them. The Ledger's ID and the student template's come from what `--bind`
   recorded (each `parentId`), `TEACHER_EMAIL` from `install.json`, and the
   dashboards' addresses from their `deployments.txt`. `KOS_RELEASE` is the
-  checkout's release, and `KOS_LIBRARY_ID` the
-  [central library](../kos-library/README.md)'s sheet, looked up in Drive by
-  its fingerprint and kept in the registry's `library.json`:
+  checkout's release, `KOS_PROMPT_VERSIONS` its prompts' versions, and
+  `KOS_LIBRARY_ID` the [central library](../kos-library/README.md)'s sheet,
+  looked up in Drive by its fingerprint and kept in the registry's
+  `library.json`:
 
   | Build | Gets |
   |---|---|
   | `teacher-dashboard`, `student-dashboard` | `CENTRAL_LEDGER_SS_ID`, `ADMIN_SS_ID`, `TEACHER_EMAIL`, `STUDENT_DASHBOARD_URL`, `TEACHER_DASHBOARD_URL`; the Teacher Dashboard `KOS_RELEASE` too |
-  | `central-ledger` | `CENTRAL_LEDGER_SS_ID`, `MASTER_STUDENT_TEMPLATE_ID`, `STUDENT_DASHBOARD_URL`, `TEACHER_DASHBOARD_URL`, `KOS_LIBRARY_ID` |
+  | `central-ledger` | `CENTRAL_LEDGER_SS_ID`, `MASTER_STUDENT_TEMPLATE_ID`, `STUDENT_DASHBOARD_URL`, `TEACHER_DASHBOARD_URL`, `KOS_LIBRARY_ID`, `KOS_RELEASE`, `KOS_PROMPT_VERSIONS` |
   | `unified-manual` | `TEACHER_DASHBOARD_URL` |
 
   A Script Property wins over them, and so does a `_CONFIG` row for a shared

@@ -19,4 +19,7 @@ are, and this table is the one place that says where each one is.
 
 Edit the source, run its generator (`--check` reports drift), push, then run
 `syncFlowPromptsToSheet()` so Studio reads the new text (`meta/FLOW_DOCTRINE.md`
-rule 16).
+rule 16). CI also asks for the change in the release record
+([`tools/kos-library/`](../../tools/kos-library/README.md)): a Studio prompt whose
+wording alone changed reaches teachers' installs overnight, any other change
+with their next update.

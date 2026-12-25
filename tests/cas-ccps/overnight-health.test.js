@@ -315,7 +315,7 @@ test('setup checks: a shifted Ledger column, a drifted prompt and a shifted retu
   const h = env.exported.overnightHealth_(NOW);
   const lines = setupLines(h).join('\n');
   assert.match(lines, /Ledger columns out of order: column 5 is "FileURL", expected "StudentName"/);
-  assert.match(lines, /Flow prompts on the FlowPrompts tab: 1 differ from the code, 0 missing/);
+  assert.match(lines, /Flow prompts on the FlowPrompts tab: 1 differ from the wording in use, 0 missing/);
   assert.match(lines, /Studio returns in the wrong columns \(last 24 hours\): 1 of 1 WarmUpFlowReturn rows/);
   assert.equal(h.allClear, '');
   assert.doesNotMatch(lines, /Q1|s@ccpsnet|Sam/, 'counts and header names only');

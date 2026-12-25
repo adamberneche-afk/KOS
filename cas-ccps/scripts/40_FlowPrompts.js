@@ -7,7 +7,8 @@
 //
 // PURPOSE: one deployable home for every Studio Flow's system prompt, so
 // changing a prompt is a `clasp push` plus one function run instead of a
-// hand-paste into each flow's Ask Gemini step.
+// hand-paste into each flow's Ask Gemini step. In a teacher's install a newer
+// wording from the central library takes its place (flowPromptText_()).
 //
 // THE GAP THIS CLOSES: before this file, five of the six prompt texts had no
 // deployable home at all —
@@ -387,7 +388,8 @@ const FLOW_PROMPT_HEADERS = [
   "prompt_key", "flow", "title", "placeholders", "chars", "synced_at", "prompt_text",
 ];
 
-// Returns the raw, unsubstituted prompt text for a key, or "" if unknown.
+// This code's own wording of a prompt, nothing filled in, or "" for a key it
+// doesn't know. What a flow gets is flowPromptText_(), below.
 // Kept as a function rather than a literal map so FLOW_2_SYSTEM_PROMPT is
 // read at call time — a top-level map object would capture it at parse time,
 // and GAS's file concatenation order across a project is not something worth
@@ -403,7 +405,7 @@ function flowCourseTitle_(courseName) {
   return row ? row.docTitle : FLOW_COURSE_TITLE_FALLBACK;
 }
 
-function flowPromptText_(key) {
+function flowPromptOwn_(key) {
   switch (key) {
     case "FLOW_1":        return FLOW_1_PROMPT;
     case "FLOW_2":        return FLOW_2_SYSTEM_PROMPT;
@@ -414,6 +416,129 @@ function flowPromptText_(key) {
     case "FLOW_6":        return FLOW_6_PROMPT;
     default:              return "";
   }
+}
+
+// ── The wording in use ───────────────────────────────────────────────────────
+//
+// flowPromptText_() is the one reader: this code's own wording, or in a
+// teacher's install a newer one from the central library (98 copies it every
+// night), so a prompt can be reworded for every teacher with no update to run.
+// The operator's Ledger has no library: a prompt there changes with the push.
+//
+// A newer wording is used only when all of this holds:
+//   - its version is above the one this code was pushed with
+//     (KOS_PROMPT_VERSIONS, run.js), so an older one never replaces it;
+//   - this code can use it: "from", the first version whose code can, is that
+//     version or lower;
+//   - its row is as the push wrote it (its fingerprint);
+//   - flowPromptFixed_() finds in it all that it finds in this code's own
+//     wording, and nothing else.
+// Failing any, or if the copy can't be read, the code's own wording is used:
+// that one always works with the code around it.
+
+let _flowPromptNewerMemo_ = null; // read once a run
+let _flowPromptUnread_ = "";      // why the copy couldn't be read, when it couldn't
+
+function flowPromptText_(key) {
+  if (!_flowPromptNewerMemo_) _flowPromptNewerMemo_ = _flowPromptNewerNow_();
+  const newer = _flowPromptNewerMemo_[key];
+  return newer ? newer.text : flowPromptOwn_(key);
+}
+
+/** The version of the library's wording in use for a prompt, or 0 when it is the code's own. */
+function flowPromptLibraryVersion_(key) {
+  flowPromptText_(key);
+  return (_flowPromptNewerMemo_[key] || {}).version || 0;
+}
+
+/** The wordings in use from these rows on (98, with the copy it has just written), or with none, from the next read. */
+function flowPromptsFrom_(rows) {
+  _flowPromptNewerMemo_ = rows ? flowPromptNewer_(rows) : null;
+  _flowPromptUnread_ = "";
+}
+
+// For what writes or judges the FlowPrompts tab. A flow's input can go out with
+// the code's own wording when the copy can't be read, but the tab would then
+// be put back to an older one, or called wrong: those stop, and are run again.
+function _flowPromptsKnown_() {
+  flowPromptText_("FLOW_1");
+  if (_flowPromptUnread_) throw new Error("the library's copy couldn't be read, so which wording is in use isn't known: " + _flowPromptUnread_);
+}
+
+function _flowPromptNewerNow_() {
+  if (!_flowPromptVersions_()) return {};
+  try {
+    const sheet = SpreadsheetApp.openById(getConfig_().ledgerSsId).getSheetByName(KL_TAB);
+    return sheet && sheet.getLastRow() ? flowPromptNewer_(klRows_(sheet.getDataRange().getValues())) : {};
+  } catch (e) {
+    _flowPromptUnread_ = String(e.message);
+    console.error("[Prompts] The library's copy couldn't be read, so this code's own wording is used: " + e.message);
+    return {};
+  }
+}
+
+// { key: the version of this code's own wording }, or null outside an install.
+// From the build itself, never a setting: a read of the settings can fail, and
+// a failure isn't "no install".
+function _flowPromptVersions_() {
+  try {
+    return typeof INSTALL_VALUES === "object" ? JSON.parse(INSTALL_VALUES.KOS_PROMPT_VERSIONS || "null") : null;
+  } catch (e) { return null; }
+}
+
+/**
+ * The newer wordings among the library's rows that this code can use:
+ * { key: { version, row, text } }. "kept" is a wording 98 held on to after the
+ * library moved on to one that needs newer code.
+ */
+function flowPromptNewer_(rows) {
+  const here = _flowPromptVersions_(), out = {};
+  if (!here) return out;
+  rows.forEach(function (row) {
+    const key = row[KL.NAME], version = Number(row[KL.NUMBER]), from = Number(row[KL.FROM]);
+    if (["prompt", "kept"].indexOf(row[KL.PART]) === -1) return;
+    const own = flowPromptOwn_(key), above = out[key] ? out[key].version : here[key];
+    if (!own || !(version > above) || !(from >= 1 && from <= here[key]) || !klRowIsWhole_(row)) return;
+    if (flowPromptFixed_(row[KL.TEXT]) !== flowPromptFixed_(own)) {
+      console.warn("[Prompts] The library's wording " + version + " of " + key + " doesn't fit this code, so it isn't used.");
+      return;
+    }
+    out[key] = { version: version, row: row, text: row[KL.TEXT] };
+  });
+  return out;
+}
+
+/**
+ * What code relies on in a prompt, as one string: two wordings with the same
+ * one are the same to the code around them. The placeholders it fills in, how
+ * often (37 takes a student's earlier parts out again in one place), and by
+ * line and block (41 drops a line whose placeholders are all blank, and the
+ * block when only headings ending in ":" are left of it); the markers, answer
+ * lines, JSON keys and labels it looks for in the answer, in their order; every
+ * number and length asked for, since code holds a score to its range and an
+ * answer to a size; and the opening words, by which 41 knows a prompt sent
+ * back. release.js compares the same before a change may be called wording only.
+ */
+function flowPromptFixed_(text) {
+  const t = String(text).trim(), found = [];
+  const add = function (part) { if (found.indexOf(part) === -1) found.push(part); };
+  add("starts: " + t.split(/\s+/).slice(0, 6).join(" ").toLowerCase());
+  t.split("\n").forEach(function (line) {
+    const holds = line.match(/\([^()]*\{[a-z_0-9]+\}[^()]*\)|\{\{[A-Za-z_0-9]+\}\}|\{[a-z_0-9]+\}/g);
+    if (holds) add(holds.join(" "));
+    (line.match(/<<<[^>]*>>>|\[[A-Z][A-Z_]+[^\]]*|"[A-Za-z0-9_]+"(?=\s*:)|\b[A-Z]+(?:_[A-Z]+)+\b/g) || [])
+      .forEach(function (m) { add(m === line ? m + " on its own line" : m); }); // 37 takes earlier parts out again by that
+    const label = /^\s*(?:\d+[a-z]?\. |- )?([A-Z][A-Z' -]+?[A-Z])(?=:| -|$)(: *[A-Z][A-Z_]+\b)?/.exec(line);
+    if (label) add(label[1] + (label[2] || "")); // with the word it is answered by: VERDICT: ADDRESSES
+  });
+  t.split("\n\n").forEach(function (block) {
+    const fields = block.match(/\{[a-z_0-9]+\}/g);
+    if (fields && block.split("\n").every(function (line) { return /\{[a-z_0-9]+\}|:\s*$/.test(line); })) add("only headings beside " + fields.join(" "));
+  });
+  add("fills: " + (t.match(/\{\{[A-Za-z_0-9]+\}\}|\{[a-z_0-9]+\}/g) || []).sort().join(" "));
+  add("numbers: " + (t.toLowerCase().replace(/^\s*\d+[a-z]?\. /gm, "").match( // a list's own numbers aren't asked for
+    /\d+|\b(?:two|three|four|five|six|seven|eight|nine|ten)\b(?=(?: \S+){0,2} (?:word|sentence|line|paragraph|character)s?\b)/g) || []).sort().join(" "));
+  return found.join("\n");
 }
 
 function flowPromptMeta_(key) {
@@ -487,6 +612,7 @@ function substituteFlowPrompt_(text, vars, keepUnmatched) {
 // rather than letting Sheets truncate silently if a prompt ever grows past it.
 // ---------------------------------------------------------------------------
 function syncFlowPromptsToSheet() {
+  _flowPromptsKnown_();
   const CELL_LIMIT = 50000;
   const cfg = getConfig_();
   const ss = SpreadsheetApp.openById(cfg.ledgerSsId);
@@ -534,12 +660,13 @@ function syncFlowPromptsToSheet() {
 }
 
 // ---------------------------------------------------------------------------
-// checkFlowPrompts — read-only. Reports whether the sheet matches the code,
-// which is the question that matters after someone edits a prompt: did the
-// clasp push actually reach the tab the flows read?
+// checkFlowPrompts — read-only. Reports whether the sheet matches the wording
+// in use, which is the question that matters after a prompt changes: did the
+// change reach the tab the flows read?
 // ---------------------------------------------------------------------------
 function checkFlowPrompts() { return runRecorded_("checkFlowPrompts", checkFlowPromptsRecorded_, this, arguments); }
 function checkFlowPromptsRecorded_() {
+  _flowPromptsKnown_();
   const cfg = getConfig_();
   const ss = SpreadsheetApp.openById(cfg.ledgerSsId);
   const sheet = ss.getSheetByName(FLOW_PROMPT_TAB);
@@ -566,9 +693,9 @@ function checkFlowPromptsRecorded_() {
       Logger.log("[Prompts] ⬜ " + key + " — not on the sheet at all.");
     } else if (onSheet[key] !== code) {
       drifted++;
-      Logger.log("[Prompts] ⚠️ " + key + " — sheet differs from code (" +
+      Logger.log("[Prompts] ⚠️ " + key + " — sheet differs from the wording in use (" +
                  onSheet[key].length + " chars on sheet vs " + code.length +
-                 " in code). Re-run syncFlowPromptsToSheet().");
+                 "). Re-run syncFlowPromptsToSheet().");
     } else {
       inSync++;
       Logger.log("[Prompts] ✅ " + key + " — in sync.");
