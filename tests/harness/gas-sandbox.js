@@ -1812,6 +1812,7 @@ function loadGasFiles(absPaths, exposeNames, extraGlobals = {}) {
           getDataAsString: () => { throw new Error('A zip is not text.'); } };
       },
       DigestAlgorithm: { MD5: 'MD5', SHA_1: 'SHA_1', SHA_256: 'SHA_256', SHA_512: 'SHA_512' },
+      Charset: { US_ASCII: 'US_ASCII', UTF_8: 'UTF_8' },
       computeDigest(algorithm, value) {
         const nodeAlgo = { MD5: 'md5', SHA_1: 'sha1', SHA_256: 'sha256', SHA_512: 'sha512' }[algorithm];
         if (!nodeAlgo) throw new Error('computeDigest mock: unsupported algorithm "' + algorithm + '"');

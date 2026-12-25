@@ -302,15 +302,27 @@
       "done": null
     },
     {
-      "id": "installer-release",
-      "title": "Publish the installer release (#829)",
-      "project": "Repo",
+      "id": "kos-library-sheet",
+      "title": "Make the central library sheet",
+      "project": "Drive",
       "file": null,
       "function": null,
       "due": null,
       "after": null,
+      "kind": "paste",
+      "note": "After node run.js --latest: node run.js --library --share. It makes the sheet in your Drive and lets the school view it. Paste the 64-character fingerprint it prints to Claude Code, which records it in a small PR. Never paste the sheet's link. Steps: tools/kos-library/README.md.",
+      "done": null
+    },
+    {
+      "id": "installer-release",
+      "title": "Publish installer release 1 (#829)",
+      "project": "Repo",
+      "file": null,
+      "function": null,
+      "due": null,
+      "after": "kos-library-sheet",
       "kind": "manual",
-      "note": "When you want the package downloadable: push a tag installer-<name>, or Actions › installer › Run workflow with a tag name. CI publishes the zip after its Windows run passes; the release page is public. No tag exists yet.",
+      "note": "Actions › Installer package › Run workflow, with \"publish\" ticked. CI publishes the zip after its Windows run passes; the release page is public. Then node run.js --latest --library, so the library sheet names it. Before a second teacher installs: do this after the library's fingerprint is recorded, or that install won't know the sheet.",
       "done": null
     },
     {

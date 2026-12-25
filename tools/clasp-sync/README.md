@@ -258,7 +258,7 @@ anyway, for testing a local edit.
 **Flags:** `--zip`, `--latest`, `--head-only`, `--rollback-to`,
 `--repo-root`, `--registry`, `--skip-script-check`, `--only`,
 `--instructions`, `--verify`, `--hub`, and for an install `--init` and
-`--bind` ([`INSTALLS.md`](./INSTALLS.md)), and `--notebooks`, which writes the NotebookLM notebooks into Google Docs and starts `notebooks.txt` (a full push then keeps them current; `--only`, `--head-only` or a failed push skip them: [`notebook-publish`](../notebook-publish/README.md)). The old PowerShell spellings (`-Zip`, `-Latest`,
+`--bind` ([`INSTALLS.md`](./INSTALLS.md)), `--library` (`--share`), which writes the [central library sheet](../kos-library/README.md), and `--notebooks`, which writes the NotebookLM notebooks into Google Docs and starts `notebooks.txt` (a full push then keeps them current; `--only`, `--head-only` or a failed push skip them: [`notebook-publish`](../notebook-publish/README.md)). The old PowerShell spellings (`-Zip`, `-Latest`,
 `-HeadOnly`, `-RollbackTo`, `-RepoRoot`, `-Registry`, `-SkipScriptCheck`,
 `-Only`) work too, in any case, so a command copied from an older note
 still runs. `--only a,b`, `--only a --only b` and `--only a b` are the

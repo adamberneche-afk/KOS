@@ -12,6 +12,7 @@ const crypto = require('crypto');
 const { writeZip, readZip } = require('../../tools/lib/zip');
 const build = require('../../tools/installer/build');
 const kos = require('../../tools/installer/kos');
+const { readRecord } = require('../../tools/kos-library/release');
 
 function tmp() { return fs.mkdtempSync(path.join(os.tmpdir(), 'kos-installer-test-')); }
 
@@ -67,7 +68,7 @@ test('build: one zip with node.exe, clasp, the launchers and the code (no tests,
   assert.match(z['KOS/Set up KOS.cmd'].toString(), /if not exist "%~dp0node\\node\.exe" \(\r\n {2}echo Unzip the whole KOS folder first/, 'opened inside the zip');
   assert.ok(z['KOS/code/tools/installer/setup.js'], 'the walkthrough');
   assert.match(z['KOS/README.txt'].toString(), /Double-click "Set up KOS\.cmd"/);
-  assert.match(z['KOS/README.txt'].toString(), new RegExp(`Node ${build.NODE_VERSION}, clasp 3\\.4\\.1, KOS [0-9a-f]{40}`));
+  assert.match(z['KOS/README.txt'].toString(), new RegExp(`KOS release ${readRecord().release} \\([0-9a-f]{40}\\), Node ${build.NODE_VERSION}, clasp 3\\.4\\.1`));
 });
 
 test('build: a Node zip whose SHA-256 is not the pinned one is refused, and nothing is written', () => {

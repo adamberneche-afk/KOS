@@ -497,6 +497,12 @@ answered row; `showSetupStatus()`: the `[10]` lines are OK.
 - Each push: `node run.js --latest` (`kos push` in an install), then the
   checks the handoff lists. If its summary names a new permission, approve it
   as it says: opening the page won't ask.
+- An install made from the package: when a new release of KOS is out, a strip
+  at the top of the Teacher Dashboard says so the next morning. Double-click
+  **Update KOS.cmd** in the KOS folder: it downloads the release, puts it in
+  place and pushes it
+  ([`tools/installer/`](../../tools/installer/README.md)). Then do what the
+  Ledger's next overnight email names, if anything.
 - The NotebookLM notebooks: `node run.js --latest --notebooks` (`kos
   notebooks`) writes them into Google Docs once and starts `notebooks.txt`
   in the registry (an install's comes from `run.js --init`, with the user

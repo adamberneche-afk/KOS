@@ -229,12 +229,30 @@ async function driveClient(creds, fetchFn = globalThis.fetch) {
     return { headers: { 'Content-Type': `multipart/related; boundary=${b}` }, body };
   }
   const q = (s) => s.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+  const at = (id) => `${API}/${encodeURIComponent(id)}`;
+  // A file made (no id) or rewritten from text, which Google converts to the file's own kind.
+  const upload = async (id, meta, mime, text) => (await call(`${UPLOAD}${id ? '/' + encodeURIComponent(id) : ''}?uploadType=multipart&fields=id,webViewLink`,
+    { method: id ? 'PATCH' : 'POST', ...multipart(meta, mime, text) })).json();
+  const sendJson = (url, method, body) => call(url, { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  const exportAs = async (id, mime) => (await call(`${at(id)}/export?mimeType=${encodeURIComponent(mime)}`)).text();
   return {
-    async list(query) {
+    upload,
+    exportAs,
+    patch: (id, meta) => sendJson(`${at(id)}?fields=id`, 'PATCH', meta),
+    async permissions(id) {
+      return (await (await call(`${at(id)}/permissions?fields=${encodeURIComponent('permissions(type,role,domain,allowFileDiscovery)')}`)).json()).permissions || [];
+    },
+    share: (id, permission) => sendJson(`${at(id)}/permissions?fields=id`, 'POST', permission),
+    async myAddress() {
+      const about = await (await call('https://www.googleapis.com/drive/v3/about?fields=user(emailAddress)')).json();
+      return String((about.user || {}).emailAddress || '').toLowerCase();
+    },
+    // corpora: 'user' (Google's default) is what this account owns, was given or has opened; 'domain', what its school can find in search.
+    async list(query, corpora = '') {
       const files = [];
       let page = '';
       do {
-        const u = `${API}?q=${encodeURIComponent(query)}&fields=${encodeURIComponent('nextPageToken,files(id,name,appProperties,webViewLink)')}&pageSize=200${page ? '&pageToken=' + page : ''}`;
+        const u = `${API}?q=${encodeURIComponent(query)}&fields=${encodeURIComponent('nextPageToken,files(id,name,properties,appProperties,webViewLink)')}&pageSize=200${corpora ? '&corpora=' + corpora : ''}${page ? '&pageToken=' + encodeURIComponent(page) : ''}`;
         const j = await (await call(u)).json();
         files.push(...(j.files || []));
         page = j.nextPageToken || '';
@@ -244,27 +262,15 @@ async function driveClient(creds, fetchFn = globalThis.fetch) {
     folderQuery: (key) => `mimeType='${FOLDER_MIME}' and trashed=false and appProperties has { key='kosNotebook' and value='${q(key)}' }`,
     sourcesQuery: (folderId) => `'${q(folderId)}' in parents and trashed=false and appProperties has { key='kosRole' and value='source' }`,
     async createFolder(name, key) {
-      return (await call(`${API}?fields=id`, { method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, mimeType: FOLDER_MIME, appProperties: { kosNotebook: key, kosRole: 'folder' } }) })).json();
+      return (await sendJson(`${API}?fields=id`, 'POST', { name, mimeType: FOLDER_MIME, appProperties: { kosNotebook: key, kosRole: 'folder' } })).json();
     },
-    async createDoc(name, folderId, appProperties, mime, text) {
-      const m = multipart({ name, mimeType: DOC_MIME, parents: [folderId], appProperties }, mime, text);
-      return (await call(`${UPLOAD}?uploadType=multipart&fields=id,webViewLink`, { method: 'POST', ...m })).json();
-    },
-    async updateDoc(id, appProperties, mime, text) {
-      const m = multipart({ appProperties }, mime, text);
-      return (await call(`${UPLOAD}/${encodeURIComponent(id)}?uploadType=multipart&fields=id`, { method: 'PATCH', ...m })).json();
-    },
-    async setProperties(id, appProperties) {
-      await call(`${API}/${encodeURIComponent(id)}?fields=id`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ appProperties }) });
-    },
-    async exportText(id) {
-      return (await call(`${API}/${encodeURIComponent(id)}/export?mimeType=text%2Fplain`)).text();
-    },
+    createDoc: (name, folderId, appProperties, mime, text) => upload('', { name, mimeType: DOC_MIME, parents: [folderId], appProperties }, mime, text),
+    updateDoc: (id, appProperties, mime, text) => upload(id, { appProperties }, mime, text),
+    setProperties: (id, appProperties) => sendJson(`${at(id)}?fields=id`, 'PATCH', { appProperties }),
+    exportText: (id) => exportAs(id, 'text/plain'),
     // A file's name, kind, owner and trash state, and this account's own files by name (tools/clasp-sync/install-files.js).
     async about(id) {
-      return (await call(`${API}/${encodeURIComponent(id)}?fields=id,name,mimeType,trashed,ownedByMe`)).json();
+      return (await call(`${at(id)}?fields=id,name,mimeType,trashed,ownedByMe`)).json();
     },
     mineQuery: (name, mime) => `name contains '${q(name)}' and mimeType='${q(mime)}' and trashed=false and 'me' in owners`,
   };

@@ -695,7 +695,9 @@ function overnightMaybeMail_(health, now, tz) {
   // or the Family Mail Sentinel has gone quiet.
   let safety;
   try { safety = safetyAlertLine_(now, tz); } catch (e) { safety = { line: "Safety push: unavailable (" + e.message + ")" }; }
-  const problems = health.problems.concat(safety.problem ? [safety.problem] : []);
+  let library = "";
+  try { library = kosLibraryProblem_(now); } catch (e) { library = "KOS updates: unavailable (" + e.message + ")"; } // 98
+  const problems = health.problems.concat(safety.problem || [], library || []);
   const n = problems.length;
   // Flow 2's week (69, 2026-11-01): one line, and the Measures tab rewritten
   // once a day. Its failure doesn't hold the email back.

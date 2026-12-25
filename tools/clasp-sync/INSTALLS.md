@@ -81,24 +81,32 @@ are made first for that: a project with a new Doc would leave the Doc behind.
   `zz_InstallValues.js` (`INSTALL_VALUES_FOR` in `run.js`), so nobody types
   them. The Ledger's ID and the student template's come from what `--bind`
   recorded (each `parentId`), `TEACHER_EMAIL` from `install.json`, and the
-  dashboards' addresses from their `deployments.txt`:
+  dashboards' addresses from their `deployments.txt`. `KOS_RELEASE` is the
+  checkout's release, and `KOS_LIBRARY_ID` the
+  [central library](../kos-library/README.md)'s sheet, looked up in Drive by
+  its fingerprint and kept in the registry's `library.json`:
 
   | Build | Gets |
   |---|---|
-  | `teacher-dashboard`, `student-dashboard` | `CENTRAL_LEDGER_SS_ID`, `ADMIN_SS_ID`, `TEACHER_EMAIL`, `STUDENT_DASHBOARD_URL`, `TEACHER_DASHBOARD_URL` |
-  | `central-ledger` | `CENTRAL_LEDGER_SS_ID`, `MASTER_STUDENT_TEMPLATE_ID`, `STUDENT_DASHBOARD_URL`, `TEACHER_DASHBOARD_URL` |
+  | `teacher-dashboard`, `student-dashboard` | `CENTRAL_LEDGER_SS_ID`, `ADMIN_SS_ID`, `TEACHER_EMAIL`, `STUDENT_DASHBOARD_URL`, `TEACHER_DASHBOARD_URL`; the Teacher Dashboard `KOS_RELEASE` too |
+  | `central-ledger` | `CENTRAL_LEDGER_SS_ID`, `MASTER_STUDENT_TEMPLATE_ID`, `STUDENT_DASHBOARD_URL`, `TEACHER_DASHBOARD_URL`, `KOS_LIBRARY_ID` |
   | `unified-manual` | `TEACHER_DASHBOARD_URL` |
 
   A Script Property wins over them, and so does a `_CONFIG` row for a shared
   setting. The student template gets none: a student can open its code, and
   each student's doc carries the link KOS puts in it. Each run says which
   names it built in and which it doesn't know yet, never a value. Before the
-  Ledger is bound the dashboards get none.
+  Ledger is bound the dashboards get none. A library the account can't see
+  is said, and the push goes on without it.
+- **A new permission** is also written to `approvals.json` in the registry,
+  for **Update KOS** to ask for ([`tools/installer/`](../installer/README.md)).
 - **The first deployment.** A dashboard with no `deployments.txt` gets one:
   push, a version, `clasp deploy`, and its ID written to `deployments.txt`.
   Until both have one, the dashboards are pushed first, so the other builds
   in the same run carry their addresses, and both go once more at the end of
-  that run, so each carries both. An address is written in the school-account form
+  that run, so each carries both. After that the Teacher Dashboard goes last,
+  and carries the release before when another project failed, so its update
+  notice stays. An address is written in the school-account form
   (`…/a/macros/<domain>/s/<id>/exec`): a student's doc uses no other.
 
 A registry without `install.json` (the operator's, older than this) runs as
@@ -115,5 +123,5 @@ values or first deployments.
   --student-url <url> --out <folder>` builds an install's own.
 
 Tests: `tests/tools/clasp-run.test.js` (`--init`, `--bind`, the account
-check, the project list, the settings built in and the first deployment), `tests/tools/install-files.test.js` (finding the
+check, the project list, the settings built in, the library and the first deployment), `tests/tools/install-files.test.js` (finding the
 wizard's files).
