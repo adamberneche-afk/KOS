@@ -51,15 +51,31 @@ function whereToStart(metaDir) {
   ];
 }
 
+// What an open step waits on, following `after` through the steps still open:
+// 'push' (a "push" row, or push-<numbers>), 'step', or '' (nothing left).
+function waitsOn(row, rows) {
+  let on = '';
+  const seen = new Set();
+  for (let id = row.after; id && !seen.has(id);) {
+    seen.add(id);
+    const next = rows.find((r) => r.id === id);
+    if (next && next.done) break;
+    if (/^push(-\d+)*$/.test(id)) return 'push';
+    on = 'step';
+    id = next && next.after;
+  }
+  return on;
+}
+
 function waitingOnOperator(queue) {
   if (!queue || !Array.isArray(queue.rows)) return [notFound('meta/OPERATOR_QUEUE.json "rows"')];
   const all = queue.rows.filter((r) => !r.done);
   const open = all.filter((r) => !r.hold);
   const n = (f) => open.filter(f).length;
-  const kinds = ['run', 'paste', 'manual', 'decide'].map((k) => k + ' ' + n((r) => r.kind === k)).join(', ');
+  const kinds = ['run', 'record', 'paste', 'manual', 'decide'].map((k) => k + ' ' + n((r) => r.kind === k)).join(', ');
   const out = [
-    '- ' + open.length + ' open steps (' + kinds + '): ' + n((r) => r.after === 'push') + ' wait on a push, ' +
-      n((r) => r.after && r.after !== 'push') + ' on another step, ' + n((r) => !r.after) + ' on nothing. ' +
+    '- ' + open.length + ' open steps (' + kinds + '): ' + n((r) => waitsOn(r, queue.rows) === 'push') + ' wait on a push, ' +
+      n((r) => waitsOn(r, queue.rows) === 'step') + ' on another step, ' + n((r) => !waitsOn(r, queue.rows)) + ' on nothing. ' +
       'Each step, with its due date, is in the handoff\'s queue table.',
   ];
   const decide = open.filter((r) => r.kind === 'decide');
