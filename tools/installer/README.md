@@ -109,4 +109,4 @@ the same install; `KOS_REGISTRY` points elsewhere.
 Tests: `tests/tools/installer.test.js`, the walkthrough's,
 `tests/tools/installer-setup.test.js`, and the update's,
 `tests/tools/installer-update.test.js` (on Windows, in the workflow,
-`tests/tools/installer-update-windows.js`).
+`tests/tools/installer-update-windows.js`, with the update's other tests).

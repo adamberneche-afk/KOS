@@ -19,6 +19,7 @@ on:
       - 'tools/clasp-sync/run.js'
       - 'tools/clasp-sync/install-files.js'
       - 'tools/notebook-publish/**'
+      - 'tests/tools/installer-update*.js'
       - '.github/workflows/installer.yml'
   workflow_dispatch:
     inputs:
@@ -44,6 +45,9 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '24'
+
+      - name: The update window's tests, on Windows
+        run: node --test tests/tools/installer-update.test.js
 
       - name: Build the package
         shell: bash
