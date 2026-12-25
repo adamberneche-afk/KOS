@@ -56,7 +56,7 @@ test('a fixture page names the newest handoff, counts the queue and the register
   const root = fixture();
   const page = build({ root, files: FILES });
   assert.match(page, /The newest handoff: \[`HANDOFF_2026-12-12\.md`\]/);
-  assert.match(page, /2 open steps \(run 1, paste 0, manual 0, decide 1\): 1 wait on a push, 0 on another step, 1 on nothing/);
+  assert.match(page, /2 open steps \(run 1, record 0, paste 0, manual 0, decide 1\): 1 wait on a push, 0 on another step, 1 on nothing/);
   assert.match(page, /  - Decide a thing \(`b`\)/);
   assert.doesNotMatch(page, /Done thing/);
   assert.match(page, /- On hold, with no date: Paused thing \(`d`\)\./);
@@ -64,6 +64,18 @@ test('a fixture page names the newest handoff, counts the queue and the register
   assert.match(page, /1 files, 0 string literals, 0 READMEs/);
   assert.match(page, /not yet held: `a\.js`\./);
   fs.rmSync(root, { recursive: true, force: true });
+});
+
+test('a step waits on a push through the steps before it, and on nothing once they are done', () => {
+  const row = (id, after, done) => ({ id, title: id, kind: 'run', after: after || null, done: done || null });
+  const line = (rows) => waitingOnOperator({ rows })[0].match(/: (\d+ wait on a push, \d+ on another step, \d+ on nothing)/)[1];
+  assert.equal(line([row('push-851-887'), row('a', 'push-851-887'), row('b', 'a')]),
+    '2 wait on a push, 0 on another step, 1 on nothing');
+  assert.equal(line([row('push-1-2', null, '2026-12-21'), row('a', 'push-1-2'), row('b', 'a')]),
+    '0 wait on a push, 1 on another step, 1 on nothing', 'the push is done');
+  assert.equal(line([row('push-sentinel-email-only'), row('a', 'push-sentinel-email-only')]),
+    '0 wait on a push, 1 on another step, 1 on nothing', 'named for a push, not one');
+  assert.equal(line([row('a', 'b'), row('b', 'a')]), '0 wait on a push, 2 on another step, 0 on nothing', 'a loop ends');
 });
 
 test('a changed queue row or register state changes the page', () => {

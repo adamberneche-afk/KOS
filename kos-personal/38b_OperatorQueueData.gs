@@ -40,7 +40,7 @@ const OPERATOR_QUEUE_ROWS = [
     "id": "check-canvas-zip",
     "title": "Check Canvas with the submissions ZIP alone",
     "function": null,
-    "due": "2027-01-05",
+    "due": null,
     "done": null
   },
   {
@@ -54,7 +54,7 @@ const OPERATOR_QUEUE_ROWS = [
     "id": "unenroll-left-students",
     "title": "Unenroll the students who left (about five)",
     "function": "unenrollStudentFromCourse",
-    "due": "2026-12-21",
+    "due": "2027-01-03",
     "done": null
   },
   {
@@ -75,77 +75,91 @@ const OPERATOR_QUEUE_ROWS = [
     "id": "flow2-studio-confirm",
     "title": "Flow 2’s probe changed: check Studio, then confirm",
     "function": "confirmStudioConfig",
-    "due": "2027-01-05",
+    "due": "2026-12-28",
     "done": null
   },
   {
     "id": "warmup-timing-recheck",
     "title": "Flow 3’s timing after a school day with its flow back on",
     "function": "reportWarmUpTiming",
-    "due": "2027-01-05",
+    "due": "2026-12-28",
+    "done": null
+  },
+  {
+    "id": "flow3-failed-returns",
+    "title": "Flow 3's failed returns: old rows, or new ones?",
+    "function": "previewFlowKeyRepair",
+    "due": "2026-12-28",
     "done": null
   },
   {
     "id": "push-watchdog-fix",
-    "title": "Push every project (#787–#833)",
+    "title": "Push every project (#787–#850)",
     "function": null,
     "due": "2026-12-21",
+    "done": "2026-12-21"
+  },
+  {
+    "id": "push-851-887",
+    "title": "Push every project (#851 on)",
+    "function": null,
+    "due": null,
     "done": null
   },
   {
     "id": "text-cells-check",
     "title": "Check that typed text is stored as text",
     "function": "checkTextCells",
-    "due": "2026-12-23",
+    "due": null,
     "done": null
   },
   {
     "id": "hold-state-check",
     "title": "See whether feedback is being held, by the corrected rule",
     "function": "reportFlow2Consistency",
-    "due": "2026-12-23",
+    "due": null,
     "done": null
   },
   {
     "id": "flow-prompts-sync",
-    "title": "Sync the flow prompts, then re-check the fixtures (#808)",
-    "function": "syncFlowPromptsToSheet",
-    "due": "2026-12-21",
+    "title": "Test the grader with the made-up submission",
+    "function": "checkFlow2Fixture",
+    "due": "2027-01-03",
     "done": null
   },
   {
     "id": "flow2-received-check",
     "title": "Check that the grader says it was given the student's work",
     "function": "checkFlow2Fixture",
-    "due": "2026-12-23",
+    "due": null,
     "done": null
   },
   {
     "id": "competency-id-repair",
     "title": "Repair the competency IDs stored as dates",
     "function": "previewCompetencyIdRepair",
-    "due": "2027-01-04",
+    "due": null,
     "done": null
   },
   {
     "id": "warmup-input-names",
     "title": "Take students' names out of the warm-up flow's old rows",
     "function": "previewWarmUpInputNameScrub",
-    "due": "2027-01-04",
+    "due": null,
     "done": null
   },
   {
     "id": "assignment-refresh",
     "title": "Refresh the assignments so TeacherMatrix carries the new wording (#808)",
     "function": "previewAssignmentRefresh",
-    "due": "2026-12-21",
+    "due": null,
     "done": null
   },
   {
     "id": "rubric-reimport",
     "title": "Re-import the competency rubrics once (#807)",
     "function": "importCompetencyRubrics",
-    "due": "2026-12-21",
+    "due": null,
     "done": null
   },
   {
@@ -153,34 +167,34 @@ const OPERATOR_QUEUE_ROWS = [
     "title": "Build the lesson map once (#813)",
     "function": "refreshLessonMap",
     "due": "2026-12-21",
-    "done": null
+    "done": "2026-12-25"
   },
   {
     "id": "lesson-drafts-property",
     "title": "Delete LESSON_DRAFTS_BUILD (#822)",
     "function": null,
-    "due": "2026-12-21",
+    "due": null,
     "done": null
   },
   {
     "id": "matrix-sheet-triggers",
     "title": "Delete the Teacher Matrix sheet's triggers (08 retired)",
     "function": null,
-    "due": "2026-12-21",
+    "due": "2027-01-03",
     "done": null
   },
   {
     "id": "friday-cartridge-switch",
     "title": "Check the Friday Canvas cartridge switch (#822)",
     "function": null,
-    "due": "2026-12-21",
+    "due": "2027-01-01",
     "done": null
   },
   {
     "id": "designer-repaste",
     "title": "Re-paste the lesson designer and add its Gemini skill (#814, #817)",
     "function": null,
-    "due": "2026-12-21",
+    "due": null,
     "done": null
   },
   {
@@ -202,20 +216,20 @@ const OPERATOR_QUEUE_ROWS = [
     "title": "Put back answered warm-ups the watchdog marked INCOMPLETE",
     "function": "previewWatchdogIncompleteRepair",
     "due": "2026-12-21",
-    "done": null
+    "done": "2026-12-21"
   },
   {
     "id": "late-warmup-zeros-count",
     "title": "Count the warm-ups delivered late and scored 0",
     "function": null,
-    "due": "2026-12-21",
+    "due": null,
     "done": null
   },
   {
     "id": "guardrail-counts-first-row",
     "title": "The first GuardrailCounts row after the push",
     "function": null,
-    "due": "2026-12-22",
+    "due": null,
     "done": null
   },
   {
@@ -227,51 +241,51 @@ const OPERATOR_QUEUE_ROWS = [
   },
   {
     "id": "warmup-sender-every-5",
-    "title": "Run the warm-up sender every 5 minutes again",
+    "title": "Bring the Ledger under Google's daily time limit (three _CONFIG cells)",
     "function": null,
-    "due": "2026-12-21",
+    "due": "2027-01-03",
     "done": null
   },
   {
     "id": "trigger-time-after-sender",
     "title": "The Ledger cycle’s trigger time after a school day",
     "function": "reportEvaluationHealth",
-    "due": "2026-12-22",
+    "due": "2027-01-05",
     "done": null
   },
   {
     "id": "push-sentinel-email-only",
     "title": "Delete the two ntfy properties from the Family Mail Sentinel",
     "function": null,
-    "due": "2026-12-21",
+    "due": "2026-12-28",
     "done": null
   },
   {
     "id": "turn-in-goal-check",
     "title": "A turn-in on a lesson with tertiary competencies shows its primary goal",
     "function": null,
-    "due": "2026-12-22",
+    "due": null,
     "done": null
   },
   {
     "id": "dashboard-load-times",
     "title": "Read the dashboards' load times after the push",
     "function": null,
-    "due": "2026-12-22",
+    "due": null,
     "done": null
   },
   {
     "id": "safety-alert-fixture",
     "title": "Test the safety alert: a TEST email",
     "function": "runFamilySafetyAlertFixture",
-    "due": "2026-12-21",
+    "due": "2026-12-28",
     "done": null
   },
   {
     "id": "writing-alert-test",
     "title": "Send yourself a test student-writing alert",
     "function": null,
-    "due": "2027-01-05",
+    "due": null,
     "done": null
   },
   {
@@ -305,7 +319,7 @@ const OPERATOR_QUEUE_ROWS = [
   {
     "id": "8110-school-courses",
     "title": "8110 go-live: check SCHOOL_COURSES leaves 8110 in",
-    "function": null,
+    "function": "showConfigSources",
     "due": null,
     "done": null
   },
@@ -321,7 +335,7 @@ const OPERATOR_QUEUE_ROWS = [
     "title": "8110 go-live: its work templates",
     "function": "makeMissingWorkTemplates",
     "due": null,
-    "done": null
+    "done": "2026-12-25"
   },
   {
     "id": "8110-canvas",
@@ -362,7 +376,7 @@ const OPERATOR_QUEUE_ROWS = [
     "id": "feedback-history-check",
     "title": "Open a student's feedback history on the Teacher Dashboard",
     "function": null,
-    "due": "2027-01-05",
+    "due": null,
     "done": null
   },
   {
@@ -418,7 +432,7 @@ const OPERATOR_QUEUE_ROWS = [
     "id": "district-letters",
     "title": "Send the two district letters (5.1)",
     "function": null,
-    "due": "2027-01-05",
+    "due": null,
     "done": null
   },
   {
@@ -432,49 +446,49 @@ const OPERATOR_QUEUE_ROWS = [
     "id": "baseline-capture",
     "title": "Capture the baseline (5.3)",
     "function": null,
-    "due": "2027-01-05",
+    "due": null,
     "done": null
   },
   {
     "id": "calendar-vs-primer",
     "title": "The calendar against the primer (5.10)",
     "function": "checkCourseData",
-    "due": "2027-01-05",
+    "due": "2027-01-03",
     "done": null
   },
   {
     "id": "deploy-drift-token",
     "title": "Confirm the deploy-drift token is fine-grained (5.19)",
     "function": null,
-    "due": "2027-01-05",
+    "due": null,
     "done": null
   },
   {
     "id": "contract-suite-run",
     "title": "R4: the live contract suite (6.6)",
     "function": null,
-    "due": "2027-01-05",
+    "due": null,
     "done": null
   },
   {
     "id": "switches-confirm",
     "title": "Say how three switches are set: CAS_WATCHDOG_DRY_RUN, AI_FLOWS_LIVE, M2_ENABLED",
-    "function": null,
-    "due": "2027-01-05",
+    "function": "showSetupStatus",
+    "due": null,
     "done": null
   },
   {
     "id": "bounce-reasons",
     "title": "Read the Registrar's bounce reasons (weekly)",
     "function": "reportBounceReasons",
-    "due": "2026-12-21",
+    "due": null,
     "done": null
   },
   {
     "id": "turn-in-answers",
     "title": "The turn-in answers, a week after the push",
     "function": "reportTurnInAnswers",
-    "due": "2026-12-21",
+    "due": null,
     "done": null
   },
   {
@@ -495,14 +509,14 @@ const OPERATOR_QUEUE_ROWS = [
     "id": "runbook-tabletop",
     "title": "The runbook tabletop",
     "function": null,
-    "due": "2026-12-21",
+    "due": null,
     "done": null
   },
   {
     "id": "leaderhub-drive-test",
     "title": "LeaderHub's Drive test",
     "function": null,
-    "due": "2026-12-21",
+    "due": null,
     "done": null
   },
   {
@@ -524,20 +538,20 @@ const OPERATOR_QUEUE_ROWS = [
     "title": "Run npm run check in a git clone (Q11)",
     "function": null,
     "due": null,
-    "done": null
+    "done": "2026-12-25"
   },
   {
     "id": "notebooks-first-write",
     "title": "Write the notebooks into Google Docs (once: one command, then add the Docs)",
     "function": null,
-    "due": "2026-12-21",
+    "due": null,
     "done": null
   },
   {
     "id": "notebooks-refresh-check",
     "title": "NotebookLM shows a rewritten Doc's new text by itself",
     "function": null,
-    "due": "2026-12-23",
+    "due": null,
     "done": null
   },
   {
@@ -565,7 +579,7 @@ const OPERATOR_QUEUE_ROWS = [
     "id": "safety-record-check",
     "title": "The overnight email's safety alert line",
     "function": null,
-    "due": "2026-12-22",
+    "due": "2026-12-28",
     "done": null
   },
   {

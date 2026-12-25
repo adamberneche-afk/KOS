@@ -69,7 +69,7 @@ or `archive/INDEX.md`); the 2026-12-20 documentation audit filed the last batch.
   teachers; the next 14 days in detail, the rest of November and December
   in outline, and the decisions.
 - **`HANDOFF_2026-12-21.md`** — the repo-wide session handoff: what is
-  live (through #786; #787–#833 in the 12-21 push), what merged since 12-12
+  live (through #850; #851–#887 in the next push), what merged since 12-12
   in short, the operator's queue and its decisions (generated), what the
   operator decided on 12-20 (the course library, the installer, the
   notebooks, and the documentation audit's answers), what is open in the
