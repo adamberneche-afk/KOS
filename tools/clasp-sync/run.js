@@ -400,7 +400,7 @@ function bindProjects(install, registry, given, repoRoot) {
 // Arguments
 // ---------------------------------------------------------------------------
 const VALUE_FLAGS = new Set(['zip', 'rollbackto', 'reporoot', 'registry', 'only', 'hub', 'init', 'name', 'account']);
-const SWITCH_FLAGS = new Set(['latest', 'headonly', 'skipscriptcheck', 'instructions', 'verify', 'help', 'bind', 'notebooks']);
+const SWITCH_FLAGS = new Set(['latest', 'headonly', 'skipscriptcheck', 'instructions', 'verify', 'help', 'bind', 'notebooks', 'library', 'share']);
 
 /**
  * Accepts --zip x, --zip=x, -Zip x, --head-only, -HeadOnly, any case.
@@ -411,7 +411,7 @@ function parseArgs(argv) {
     zip: '', latest: false, headOnly: false, rollbackTo: 0,
     repoRoot: 'KOS-main', registry: 'clasp-registry',
     skipScriptCheck: false, only: [], instructions: false, verify: false, help: false,
-    hub: '', init: '', name: '', account: '', bind: false, bindFiles: {}, notebooks: false,
+    hub: '', init: '', name: '', account: '', bind: false, bindFiles: {}, notebooks: false, library: false, share: false,
   };
   let lastFlag = '';
   for (let i = 0; i < argv.length; i++) {
@@ -441,6 +441,8 @@ function parseArgs(argv) {
       else if (name === 'verify') opts.verify = true;
       else if (name === 'bind') opts.bind = true;
       else if (name === 'notebooks') opts.notebooks = true;
+      else if (name === 'library') opts.library = true;
+      else if (name === 'share') opts.share = true;
       else opts.help = true;
     } else if (VALUE_FLAGS.has(name)) {
       let value = m[2];
@@ -504,6 +506,10 @@ function usage() {
     '                        (started with all of them if missing) into their',
     '                        Google Docs; pushes nothing. A full push',
     '                        (no --only or --head-only) does this after it succeeds',
+    '  --library [--share]   write the central library sheet teachers\' installs check',
+    '                        for updates (made the first time; the operator\'s registry',
+    '                        only); pushes nothing. A full push then keeps it current.',
+    '                        --share lets your whole school view it',
     '',
     'Projects: ' + MANIFEST.map((p) => p.name).join(', '),
     '',
@@ -690,6 +696,7 @@ function getMarker(dir) {
 // ---------------------------------------------------------------------------
 const BUILD_COMMIT_FILE = '.kos-build-commit';
 const LAST_BUILD_FILE = 'last-build.json';
+const APPROVALS_FILE = 'approvals.json'; // an install's: { project: the permissions its owner has still to approve }
 const SHA40 = /^[0-9a-f]{40}$/;
 const MARKER_CONST = /((?:const|var|let)\s+[A-Z_]*DEPLOY_VERSION_SHA\s*=\s*)'[0-9a-f]{40}'/;
 
@@ -904,6 +911,10 @@ function run(argv) {
   if (opts.notebooks && (opts.rollbackTo || opts.headOnly || opts.only.length || opts.instructions || opts.verify || opts.hub)) {
     throw new Fatal('--notebooks pushes nothing, so it only combines with --latest or --zip.');
   }
+  if (opts.share && !opts.library) throw new Fatal('--share goes with --library.');
+  if (opts.library && (opts.headOnly || opts.rollbackTo || opts.instructions || opts.verify || opts.notebooks || opts.bind || opts.hub || opts.only.length)) {
+    throw new Fatal('--library pushes nothing, so it only combines with --share, --latest or --zip.');
+  }
   if (opts.rollbackTo && opts.only.length !== 1) {
     throw new Fatal('--rollback-to needs exactly one project in --only: version numbers are per project.');
   }
@@ -1012,16 +1023,20 @@ function run(argv) {
   if (install) checkInstallAccount(install);
 
   if (opts.notebooks) return writeNotebooks(repoRoot, registry, true);
+  if (opts.library) {
+    if (install) throw new Fatal(`This is install "${install.name}": the library belongs to the person who releases KOS. Use their registry.`);
+    return writeLibrary(repoRoot, registry, opts.share);
+  }
 
-  const ctx = { opts, repoRoot, registry, install, markers: {}, links: {}, lastDeploymentLines: [], firstDeployed: {}, newPermissions: {} };
+  const ctx = { opts, repoRoot, registry, install, markers: {}, links: {}, lastDeploymentLines: [], firstDeployed: {}, newPermissions: {}, results: {} };
   if (opts.verify) {
     const code = verifyDeployments(ctx, targets);
     const line = notebooksLine(repoRoot, registry);
     if (line) { out(''); out(line); }
     return code;
   }
-  const results = {};
-  if (install && !opts.rollbackTo && !opts.headOnly) targets = firstPushOrder(targets, registry);
+  const results = ctx.results;
+  if (install && !opts.rollbackTo && !opts.headOnly) targets = pushOrder(targets, registry);
   for (const project of targets) {
     // One project failing doesn't stop the rest; the summary says which.
     try {
@@ -1093,6 +1108,12 @@ function run(argv) {
     } else {
       writeNotebooks(repoRoot, registry, false);
     }
+  }
+
+  if (!install && !opts.rollbackTo && !opts.only.length && !opts.headOnly && fs.existsSync(path.join(registry, LIBRARY_FILE)) &&
+      !Object.values(results).some((r) => r.startsWith('FAILED'))) {
+    out('');
+    writeLibrary(repoRoot, registry, false);
   }
 
   const stale = instructionsChanged(repoRoot, registry);
@@ -1185,6 +1206,45 @@ function writeNotebooks(repoRoot, registry, alone) {
   const r = cp.spawnSync(process.execPath, [script, '--registry', registry, '--repo-root', repoRoot], { stdio: 'inherit' });
   if (r.status !== 0 && !alone) warn('Notebooks: not all written (above). The push itself is unaffected; the next push or run.js --notebooks tries again.');
   return r.status === 0 ? 0 : 1;
+}
+
+// ---------------------------------------------------------------------------
+// The central library (tools/kos-library): the sheet every teacher's install
+// checks for updates. The operator's run writes it (--library, then after
+// each full push); an install's run finds it, and builds its ID into the Ledger.
+// ---------------------------------------------------------------------------
+const LIBRARY_DIR_REL = path.join('tools', 'kos-library');
+const LIBRARY_FILE = 'library.json';
+
+/** Writes the library sheet, in its own node (it is async). A failure never changes a push's exit code. */
+function writeLibrary(repoRoot, registry, share) {
+  const script = path.join(repoRoot, LIBRARY_DIR_REL, 'publish.js');
+  if (!fs.existsSync(script)) { warn(`Library: not written: this checkout has no ${LIBRARY_DIR_REL}.`); return 1; }
+  return cp.spawnSync(process.execPath, [script, '--registry', registry, '--repo-root', repoRoot, ...(share ? ['--share'] : [])], { stdio: 'inherit' }).status === 0 ? 0 : 1;
+}
+
+/** The checkout's release record (tools/kos-library/release.json), or {}. */
+function releaseRecord(repoRoot) {
+  try { return readJson(path.join(repoRoot, LIBRARY_DIR_REL, 'release.json')); } catch { return {}; }
+}
+
+/**
+ * The library sheet's file ID, or ''. Looked up in Drive once, and kept in
+ * the install's library.json for as long as it has the recorded fingerprint.
+ */
+function libraryId(repoRoot, registry) {
+  const fingerprint = releaseRecord(repoRoot).library;
+  if (!fingerprint) return '';
+  const kept = path.join(registry, LIBRARY_FILE);
+  const isIt = (id) => !!id && crypto.createHash('sha256').update(String(id), 'utf8').digest('hex') === fingerprint;
+  try { const { id } = readJson(kept); if (isIt(id)) return id; } catch { /* not looked up yet */ }
+  const r = cp.spawnSync(process.execPath, [path.join(repoRoot, LIBRARY_DIR_REL, 'find.js')], { encoding: 'utf8' });
+  let id = '';
+  try { id = r.status === 0 ? JSON.parse(splitLines(r.stdout).filter(Boolean).pop()).id : ''; } catch { /* said below */ }
+  if (isIt(id)) { writeUtf8NoBom(kept, JSON.stringify({ id }, null, 2) + '\n'); return id; }
+  warn(`  the central library: ${r.status === 0 ? 'this account can\'t see it yet' : 'not looked up (' + (splitLines(r.stderr).filter(Boolean).pop() || 'exit ' + r.status) + ')'}. ` +
+    'Everything else works; KOS won\'t say when an update is ready. The next push looks again.');
+  return '';
 }
 
 /** run.js --verify's line on the notebooks, or '' when there are none. */
@@ -1685,10 +1745,11 @@ function firstDeployment(ctx, workingDir, deploymentsFile, marker, projectName) 
 const DASHBOARD_NAMES = ['student-dashboard', 'teacher-dashboard'];
 const DASHBOARD_VALUES = ['CENTRAL_LEDGER_SS_ID', 'ADMIN_SS_ID', 'TEACHER_EMAIL', 'STUDENT_DASHBOARD_URL', 'TEACHER_DASHBOARD_URL'];
 const INSTALL_VALUES_FOR = {
-  'teacher-dashboard': DASHBOARD_VALUES,
+  // Its release too: the update notice compares it with the library's (98b).
+  'teacher-dashboard': DASHBOARD_VALUES.concat('KOS_RELEASE'),
   'student-dashboard': DASHBOARD_VALUES,
   // Its own ID too: a Ledger whose _CONFIG tab is missing or lost its SYSTEM_ROLE row still knows itself.
-  'central-ledger': ['CENTRAL_LEDGER_SS_ID', 'MASTER_STUDENT_TEMPLATE_ID', 'STUDENT_DASHBOARD_URL', 'TEACHER_DASHBOARD_URL'],
+  'central-ledger': ['CENTRAL_LEDGER_SS_ID', 'MASTER_STUDENT_TEMPLATE_ID', 'STUDENT_DASHBOARD_URL', 'TEACHER_DASHBOARD_URL', 'KOS_LIBRARY_ID'],
   'unified-manual': ['TEACHER_DASHBOARD_URL'],
 };
 const INSTALL_VALUES_FILE = 'zz_InstallValues.js';
@@ -1703,7 +1764,7 @@ function webAppUrl(install, deploymentId) {
   return `https://script.google.com/${school}/s/${deploymentId}/exec`;
 }
 
-function installValues(install, registry) {
+function installValues(install, registry, repoRoot, wanted) {
   const ledger = boundFileId(registry, 'central-ledger');
   const url = (p) => {
     const live = getKeepList(path.join(registry, 'cas-ccps', p, 'deployments.txt')) || [];
@@ -1713,20 +1774,24 @@ function installValues(install, registry) {
     CENTRAL_LEDGER_SS_ID: ledger, ADMIN_SS_ID: ledger, TEACHER_EMAIL: install.account,
     MASTER_STUDENT_TEMPLATE_ID: boundFileId(registry, 'master-student-template'),
     STUDENT_DASHBOARD_URL: url('student-dashboard'), TEACHER_DASHBOARD_URL: url('teacher-dashboard'),
+    KOS_RELEASE: releaseRecord(repoRoot).release,
+    KOS_LIBRARY_ID: wanted.includes('KOS_LIBRARY_ID') ? libraryId(repoRoot, registry) : '',
   };
 }
 
 /** Writes a project's INSTALL_VALUES into its build; returns what it did, as names, never values. */
-function writeInstallValues(install, registry, workingDir, project) {
-  const all = installValues(install, registry);
+function writeInstallValues({ install, registry, repoRoot, results }, workingDir, project) {
   const wanted = INSTALL_VALUES_FOR[project];
-  if (wanted === DASHBOARD_VALUES && !all.CENTRAL_LEDGER_SS_ID) {
+  const all = installValues(install, registry, repoRoot, wanted);
+  // With a project that failed, the release isn't in: the update notice stays until a whole push.
+  if (Object.values(results).some((r) => r.startsWith('FAILED'))) all.KOS_RELEASE = Math.max(0, all.KOS_RELEASE - 1) || '';
+  if (DASHBOARD_NAMES.includes(project) && !all.CENTRAL_LEDGER_SS_ID) {
     return 'install values: none yet. ' + (boundScriptId(path.join(registry, 'cas-ccps', 'central-ledger'))
       ? 'The registry has the Central Ledger\'s script but not its file (run.js --bind central-ledger=<its link>)'
       : 'The Central Ledger is not bound (run the setup wizard, then run.js --bind)');
   }
   const values = {};
-  wanted.filter((k) => all[k]).forEach((k) => { values[k] = all[k]; });
+  wanted.filter((k) => all[k]).forEach((k) => { values[k] = String(all[k]); });
   const later = wanted.filter((k) => !all[k]);
   if (Object.keys(values).length) {
     writeUtf8NoBom(path.join(workingDir, INSTALL_VALUES_FILE),
@@ -1740,12 +1805,16 @@ function writeInstallValues(install, registry, workingDir, project) {
 /**
  * An install's first push makes the dashboards' addresses, which the other
  * builds carry: until both exist the dashboards go first, the Student one
- * ahead of the Teacher one, which links to it.
+ * ahead of the Teacher one, which links to it. After that the Teacher one goes
+ * last: its update notice (98b) goes with it, once the rest is in.
  */
-function firstPushOrder(targets, registry) {
+function pushOrder(targets, registry) {
   const first = DASHBOARD_NAMES;
   const bound = (p) => boundScriptId(path.join(registry, 'cas-ccps', p));
-  if (!first.some((p) => bound(p) && getKeepList(path.join(registry, 'cas-ccps', p, 'deployments.txt')) === null)) return targets;
+  if (!first.some((p) => bound(p) && getKeepList(path.join(registry, 'cas-ccps', p, 'deployments.txt')) === null)) {
+    const last = (t) => t.name === 'teacher-dashboard';
+    return targets.filter((t) => !last(t)).concat(targets.filter(last));
+  }
   const rank = (t) => { const i = first.indexOf(t.name); return i === -1 ? first.length : i; };
   return targets.slice().sort((a, b) => rank(a) - rank(b));
 }
@@ -1767,6 +1836,14 @@ function pushDashboardsAgain(ctx, targets, results) {
     try { r = invokeProject(ctx, p); } catch (e) { warn(`  ${p.name}: ${e.message}`); r = `FAILED: ${e.message}`; }
     results[p.name] = r.startsWith('FAILED') ? `${r} (its second push, with both addresses)` : `${results[p.name]}; then with both addresses`;
   }
+}
+
+/** Notes a permission an install's owner has still to approve: kos update asks for each, and empties the file. */
+function keepApproval(registry, project, scopes) {
+  const file = path.join(registry, APPROVALS_FILE);
+  let waiting = {};
+  try { waiting = readJson(file); } catch { /* none waiting */ }
+  writeUtf8NoBom(file, JSON.stringify({ ...waiting, [project]: scopes }, null, 2) + '\n');
 }
 
 // ---------------------------------------------------------------------------
@@ -1801,7 +1878,7 @@ function invokeProject(ctx, p) {
       return 'FAILED: sync.js';
     }
     workingDir = path.join(repoRoot, 'cas-ccps', '.clasp-build', p.name);
-    if (ctx.install && INSTALL_VALUES_FOR[p.name]) out('  ' + writeInstallValues(ctx.install, registry, workingDir, p.name));
+    if (ctx.install && INSTALL_VALUES_FOR[p.name]) out('  ' + writeInstallValues(ctx, workingDir, p.name));
   }
 
   try {
@@ -1835,8 +1912,11 @@ function invokeProject(ctx, p) {
   }
   // Recorded once the code is on HEAD, whatever happened to the versions.
   if (stamp && !/^(FAILED: push|SKIPPED)/.test(result)) {
+    if (stamp.newScopes.length) {
+      ctx.newPermissions[p.name] = stamp.newScopes;
+      if (ctx.install) keepApproval(registry, p.name, stamp.newScopes); // before recordBuild, which makes them old
+    }
     recordBuild(regDir, stamp, p.mode !== 'push' && !opts.headOnly && !/^FAILED/.test(result));
-    if (stamp.newScopes.length) ctx.newPermissions[p.name] = stamp.newScopes;
   }
   return result;
 }
@@ -1984,7 +2064,7 @@ module.exports = {
   MANIFEST, Fatal, parseArgs, parseDeploymentLines, getKeepList, getMarker,
   quoteForCmd, crc32, extractZip, isoLocal, run, parseLinks, fillInstructions,
   zipCommit, readBuildCommit, buildHash, stampBuild, BUILD_COMMIT_FILE, LAST_BUILD_FILE, verifyDeployments,
-  readInstall, INSTALL_FILE, CAS_INSTALL_PROJECTS,
+  readInstall, INSTALL_FILE, CAS_INSTALL_PROJECTS, APPROVALS_FILE,
   boundScriptId, boundFileId, webAppUrl, API_OFF, API_SETTINGS_URL, API_OFF_EXIT,
 };
 

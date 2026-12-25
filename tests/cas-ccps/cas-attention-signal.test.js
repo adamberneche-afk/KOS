@@ -16,7 +16,7 @@ const S = (f) => path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', f);
 const FILES = [
   '00_SharedConfig.js', '00r_RunRecord.js', '00k_FlowPause.js', '00c_CentralLedgerShared.js', '87b_SettingProblems.js', '55e_Courses.js', '00d_TeacherDashboardShared.js', '00e_StudentDashboardShared.js', '80_WarmUpPoints.js', '06_StagingPipeline_Turnstile.js', '10_AdminRecoveryPanel.js',
   '22_LessonContextHandler.js', '23_StudentProfileManager.js', '30_SCRSuggestionEngine.js', '30b_SCRRetryRemediation.js', '30c_CompetencyRows.js',
-  '34_QueueWatchdog.js', '34b_CasAttentionSignal.js', '34c_OvernightHealth.js', '93c_GuardrailCounts.js', '00f_SystemTextScreen.js', '86_MorningCheck.js', '60e_SafetyAlertRecord.js', '58_LessonRollout.js', '00g_HeaderMap.js', '66_LessonDoc.js', '67_AgendaDeck.js', '87_ConfigTabReport.js', '88_ConfigChangeLog.js', '39e_ConsistencyProbe.js', '39g_HeldFeedback.js', '39h_HeldFeedbackRows.js', '88b_ConfigAuditKeysData.js', '88c_ConfigFingerprints.js', '36_WeeklyParentReport.js', '43_DeployVersionMarker_CentralLedger.js',
+  '34_QueueWatchdog.js', '34b_CasAttentionSignal.js', '34c_OvernightHealth.js', '98_KosLibrary.js', '00h_SharedConfigWrite.js', '93c_GuardrailCounts.js', '00f_SystemTextScreen.js', '86_MorningCheck.js', '60e_SafetyAlertRecord.js', '58_LessonRollout.js', '00g_HeaderMap.js', '66_LessonDoc.js', '67_AgendaDeck.js', '87_ConfigTabReport.js', '88_ConfigChangeLog.js', '39e_ConsistencyProbe.js', '39g_HeldFeedback.js', '39h_HeldFeedbackRows.js', '88b_ConfigAuditKeysData.js', '88c_ConfigFingerprints.js', '36_WeeklyParentReport.js', '43_DeployVersionMarker_CentralLedger.js',
   '50_StudentDataAccess.js', '64_LedgerCycle.js',
   // What 34c's setup checks reach (38, 40, 41, 57 and their collaborators).
   '03_QueueBridge.js', '15b_StudioFlowPrompts_Flow2_Revised.js', '25_WarmUpWriter.js', '00s_SafetyWords.js', '96_WritingAlerts.js', '96b_WritingCheck.js', '29_StudentContextAggregator.js',
@@ -88,6 +88,21 @@ test('writeCasSignal_: creates the doc once, then rewrites the same doc', () => 
   assert.match(text, /2\. ADMIN\nNothing needs attention\./);
   // Its own heartbeat, for 86's morning check (5.17).
   assert.ok(Date.now() - Date.parse(env.props.getProperty('CAS_SIGNAL_WRITTEN_AT')) < 60000);
+});
+
+test('writeCasSignal_: in an install, the central library is checked too, and a failure there never stops the signal', () => {
+  const env = load();
+  staging(env.ss, []);
+  suggestions(env.ss, []);
+  env.exported.writeCasSignal_(okWatchdog());
+  assert.equal(env.props.getProperty('KOS_LIBRARY_STATE'), null, 'no library in this build');
+  env.sandbox.INSTALL_VALUES = { KOS_LIBRARY_ID: 'NO-SUCH-SHEET' };
+  env.exported.writeCasSignal_(okWatchdog());
+  assert.ok(JSON.parse(env.props.getProperty('KOS_LIBRARY_STATE')).why, 'tried');
+  env.props.deleteProperty('CAS_SIGNAL_WRITTEN_AT');
+  env.sandbox.syncKosLibraryDaily_ = () => { throw new Error('boom'); };
+  env.exported.writeCasSignal_(okWatchdog());
+  assert.ok(env.props.getProperty('CAS_SIGNAL_WRITTEN_AT'), 'the signal is written all the same');
 });
 
 test('writeCasSignal_: students first, counts only, no identifiers in the doc', () => {

@@ -249,7 +249,7 @@ const SHARED_CONFIG_KEYS = [
   "LEDGER_CYCLE_EVERY",
   "LEDGER_CYCLE_GATES",
   "LEDGER_CYCLE_QUIET",
-  "LEDGER_CYCLE_BACKSTOP", "HOME_LANGUAGE", "ROSTER_CONFIG_ID", "FLOW_2_PAUSED", "FLOW_3_PAUSED", "FLOW_4_PAUSED", "FLOW_6_PAUSED", "STUDENT_WRITING_CHECK", "STUDENT_WRITING_BACKUP_EMAIL" // 85: home language, per course; 52: the roster import's assignment; 00k: the pause per flow; 96: the check on student writing
+  "LEDGER_CYCLE_BACKSTOP", "HOME_LANGUAGE", "ROSTER_CONFIG_ID", "FLOW_2_PAUSED", "FLOW_3_PAUSED", "FLOW_4_PAUSED", "FLOW_6_PAUSED", "STUDENT_WRITING_CHECK", "STUDENT_WRITING_BACKUP_EMAIL", "KOS_UPDATE" // 98: the newest release; 85: home language, per course; 52: the roster import's assignment; 00k: the pause per flow; 96: the check on student writing
 ];
 
 // The last line of a message about something that keeps going wrong: who to ask (SUPPORT_CONTACT) and what to

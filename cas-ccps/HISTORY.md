@@ -5719,3 +5719,42 @@ Not run live. The API answer read as "off" is Google's own sentence as clasp
 prints it; whether Google gives it for a script that doesn't exist isn't known
 from here, which is why `--bind` checks again. Tests:
 `installer-setup.test.js`, `clasp-run.test.js`.
+
+## The central library, and Update KOS, 2026-12-25
+
+A second teacher's install would have gone stale the day it was made: nothing
+told its teacher that a newer KOS was out, and updating meant finding the new
+package and knowing to type `kos push` from it.
+
+- **One sheet says what is current** (`tools/kos-library/`): the newest
+  release, every Studio prompt with the lowest release its wording works with,
+  and each flow's version. The operator owns it, decided 12-25 over reading the
+  GitHub release alone: it can be opened and looked at, and its prompts and
+  versions stay readable if the repo goes private (the packages wouldn't: they
+  come from the repo's public releases). The push writes it; nobody edits it.
+- **Its ID isn't in the repo.** `release.json` holds the ID's SHA-256, so an
+  install can find the sheet by a Drive search and tell it from another with
+  the same name.
+- **A release number, not a commit.** `run.js` keeps the old commit in a build
+  that didn't change, so a notice comparing commits would never have cleared.
+  The number is in the Teacher Dashboard's build (`KOS_RELEASE`), which an
+  install now pushes last, one number lower when another project failed: the
+  notice stays until a whole push.
+- **Each Ledger keeps a nightly copy** (`98_KosLibrary.js`, called from 34b's
+  run, with no trigger of its own), not a live formula: every row is checked first, and one
+  bad row keeps the whole last copy. A week without a good read is a line in
+  the overnight email. It runs only where the push built in the library's ID,
+  so the operator's own Ledger has none of it.
+- **The Teacher Dashboard says when a newer release is out** (`98b`), and
+  **Update KOS.cmd** (`tools/installer/update.js`) downloads it, checks it
+  against the library's SHA-256, puts it in place and pushes it.
+- **A changed prompt needs a decision:** CI fails until `release.js` records
+  whether the new wording works with the code teachers already have. That is
+  what sending prompts out by themselves will need.
+- Not in it yet: the Ledger's own steps after an update still wait for the
+  teacher, and no flow reads the copy.
+
+Not run live. Two things only a school laptop can show: whether a school-wide
+search finds the sheet from clasp's sign-in, and whether the laptop may
+download from GitHub. Tests: `kos-library.test.js`, `kos-library-sync.test.js`,
+`installer-update.test.js`, `clasp-run.test.js`.

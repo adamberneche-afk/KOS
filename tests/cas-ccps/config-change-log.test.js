@@ -52,6 +52,15 @@ test('the first check takes the snapshot and logs nothing; an unchanged check lo
   assert.deepEqual(again.changes, []);
 });
 
+test('a new release of KOS, which the nightly check writes to _CONFIG, is nobody\'s change of a setting', () => {
+  const env = setup();
+  env.check(T0);
+  env.config.appendRow(['KOS_UPDATE', '{"n":2,"note":""}']);
+  assert.deepEqual(env.check(T1).changes, []);
+  env.config.getRange(4, 2).setValue('{"n":3,"note":""}');
+  assert.deepEqual(env.check(T1).changes, []);
+});
+
 test('added, changed and removed, across the three sources, with fingerprints and no values', () => {
   const env = setup();
   env.check(T0);

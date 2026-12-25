@@ -392,4 +392,5 @@ function realWorld(kos, account) {
   };
 }
 
-module.exports = { setup, realWorld, readApiSwitch, readPermissionMissing, openCommand, Closed, STEPS, PROGRESS_FILE };
+module.exports = { setup, realWorld, readApiSwitch, readPermissionMissing, openCommand, Closed, STEPS, PROGRESS_FILE,
+  state, signIn, untilDone, openPage, typed, approve, APPROVAL, DASHBOARDS };

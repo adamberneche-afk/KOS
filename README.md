@@ -152,7 +152,8 @@ student-data scans still read them.
 ## [`tools/`](./tools/README.md) — checks, generators, the clasp bridge
 
 Static checks (`gas-lint`, `doc-currency`, `release-check`, the student-data
-scan), the clasp bridge and installer (`clasp-sync`, `installer`), the
+scan), the clasp bridge, installer and update library (`clasp-sync`,
+`installer`, `kos-library`), the
 generators, the notebooks and the operator's queue and state page. Code
 every system must hold identically lives once in `shared/` (the deploy
 report, the sheet timestamp parser, the run record) and is copied in by
@@ -175,7 +176,7 @@ without the tests). The checks copied from the Mothership hub's CI floor
 (doc-link-check, doc-placeholder-check, secrets-doctor) and how the hub reads
 this repo: [`meta/CI_FLOOR.md`](./meta/CI_FLOOR.md).
 `installer.yml` builds the teacher's installer package on Windows, runs it,
-and publishes it as a release on an `installer-*` tag
+and publishes it as a numbered release when its run says so
 ([`tools/installer/`](./tools/installer/README.md)).
 
 ## Why this repo is public

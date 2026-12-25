@@ -184,8 +184,15 @@ const OPERATOR_QUEUE_ROWS = [
     "done": null
   },
   {
+    "id": "kos-library-sheet",
+    "title": "Make the central library sheet",
+    "function": null,
+    "due": null,
+    "done": null
+  },
+  {
     "id": "installer-release",
-    "title": "Publish the installer release (#829)",
+    "title": "Publish installer release 1 (#829)",
     "function": null,
     "due": null,
     "done": null

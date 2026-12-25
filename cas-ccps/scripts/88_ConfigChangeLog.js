@@ -45,7 +45,7 @@ function _cclCurrentState_(ss, props) {
   if (config && config.getLastRow() > 1) {
     config.getRange(2, 1, config.getLastRow() - 1, 2).getValues().forEach(function (r) {
       const key = String(r[0] || "").trim();
-      if (key) put(CCL_SOURCES.config, key, r[1]);
+      if (key && key !== "KOS_UPDATE") put(CCL_SOURCES.config, key, r[1]); // 98 writes that one; nobody set it
     });
   }
   const all = props.getProperties();

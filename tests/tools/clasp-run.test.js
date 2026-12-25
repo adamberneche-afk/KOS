@@ -1035,6 +1035,91 @@ function installWorld(account, extra = {}) {
 }
 const PILOT = ['teacher.two', 'example.org'].join('@');
 
+// Stand-ins for tools/kos-library: publish.js records how run.js called it,
+// find.js answers FAKE_LIBRARY (an ID, '' for not seen, 'down' for no answer).
+function withLibrary(w, record) {
+  const dir = path.join(w.repo, 'tools', 'kos-library'), log = path.join(w.work, 'library.log');
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, 'release.json'), JSON.stringify(record));
+  const logs = `require('fs').appendFileSync(${JSON.stringify(log)}, JSON.stringify([require('path').basename(__filename), ...process.argv.slice(2)]) + '\\n');\n`;
+  fs.writeFileSync(path.join(dir, 'publish.js'), logs + "console.log('stub library written'); process.exit(Number(process.env.FAKE_LIBRARY_EXIT || 0));");
+  fs.writeFileSync(path.join(dir, 'find.js'), logs + "const id = process.env.FAKE_LIBRARY || ''; if (id === 'down') { console.error('Drive said no'); process.exit(1); } console.log(JSON.stringify({ id }));");
+  w.library = () => (fs.existsSync(log) ? fs.readFileSync(log, 'utf8').trim().split('\n').map((l) => JSON.parse(l)) : []);
+}
+
+test('--library: the operator\'s run writes the sheet and pushes nothing; after that every full push does, and a failure there never fails the push', () => {
+  const w = world();
+  withLibrary(w, { release: 1, library: '' });
+  w.run([]);
+  assert.deepEqual(w.library(), [], 'no library yet: a push doesn\'t start one');
+  const pushes = w.calls('push').length;
+  let r = w.run(['--library', '--share']);
+  assert.equal(r.status, 0, r.out);
+  assert.deepEqual(w.library(), [['publish.js', '--registry', w.registry, '--repo-root', w.repo, '--share']]);
+  assert.equal(w.calls('push').length, pushes);
+  assert.equal(w.run(['--library'], { FAKE_LIBRARY_EXIT: '1' }).status, 1, 'alone, a failure is the exit code');
+  assert.equal(w.library().length, 2);
+
+  fs.writeFileSync(path.join(w.registry, 'library.json'), '{}'); // publish.js leaves it
+  r = w.run([], { FAKE_LIBRARY_EXIT: '1' });
+  assert.equal(r.status, 0, 'the push stands: ' + r.out);
+  assert.ok(r.out.indexOf('Summary') < r.out.indexOf('stub library written'), 'after the push');
+  assert.deepEqual(w.library()[2].slice(-1), [w.repo], 'and never shares by itself');
+  for (const part of [['--only', 'leader-hub'], ['--head-only']]) w.run(part);
+  assert.equal(w.library().length, 3, 'a full push only');
+  fs.writeFileSync(w.stateFile, JSON.stringify({ ...w.state(), pushMode: 'fail' }));
+  w.run([]);
+  assert.equal(w.library().length, 3, 'and one that finished');
+});
+
+test('--library goes with --share only, and never from an install', () => {
+  const w = world();
+  withLibrary(w, { release: 1, library: '' });
+  assert.match(w.run(['--share']).out, /--share goes with --library/);
+  for (const more of [['--only', 'leader-hub'], ['--head-only'], ['--notebooks'], ['--verify']]) {
+    assert.match(w.run(['--library', ...more]).out, /--library pushes nothing/, more.join(' '));
+  }
+  const t = installWorld(PILOT);
+  withLibrary(t, { release: 1, library: '' });
+  assert.match(t.run(['--registry', t.registry, '--repo-root', t.repo, '--library']).out, /belongs to the person who releases KOS/);
+  fs.writeFileSync(path.join(t.registry, 'library.json'), '{}');
+  t.run(['--registry', t.registry, '--repo-root', t.repo]);
+  assert.deepEqual([...w.library(), ...t.library()].filter(([f]) => f === 'publish.js'), []);
+});
+
+test('an install\'s Ledger carries the library\'s ID: only the recorded one, looked up once, and a push goes on without it', () => {
+  const w = installWorld(PILOT, {});
+  const id = 'LIBRARY' + 'x'.repeat(30), fp = require('crypto').createHash('sha256').update(id).digest('hex');
+  withLibrary(w, { release: 1, library: fp });
+  const push = (found) => w.run(['--registry', w.registry, '--repo-root', w.repo, '--only', 'central-ledger'], { FAKE_LIBRARY: found });
+  const built = () => fs.readFileSync(path.join(w.repo, 'cas-ccps', '.clasp-build', 'central-ledger', 'zz_InstallValues.js'), 'utf8');
+  const nothingYet = () => !fs.existsSync(path.join(w.repo, 'cas-ccps', '.clasp-build', 'central-ledger', 'zz_InstallValues.js')) || !/KOS_LIBRARY_ID/.test(built());
+  let r = push('');
+  assert.equal(r.status, 0, r.out);
+  assert.match(r.out, /central library: this account can't see it yet\. Everything else works/);
+  assert.match(r.out, /not known yet: .*KOS_LIBRARY_ID/);
+  assert.ok(nothingYet());
+  r = push('down');
+  assert.equal(r.status, 0, r.out);
+  assert.match(r.out, /not looked up \(Drive said no\)/);
+  push('ANOTHERSHEET');
+  assert.ok(nothingYet(), 'a sheet without the fingerprint is no library');
+  assert.equal(w.library().length, 3);
+
+  r = push(id);
+  assert.match(r.out, /KOS_LIBRARY_ID built in/);
+  assert.match(built(), new RegExp('"KOS_LIBRARY_ID": "' + id + '"'));
+  assert.ok(!r.out.includes(id), 'its name, never its ID');
+  push('down');
+  assert.equal(w.library().length, 4, 'kept after the first time');
+  assert.match(built(), /KOS_LIBRARY_ID/);
+  withLibrary(w, { release: 2, library: 'ab'.repeat(32) });
+  fs.rmSync(path.join(w.repo, 'cas-ccps', '.clasp-build'), { recursive: true }); // sync.js starts each build empty
+  push('');
+  assert.equal(w.library().length, 5, 'another library is looked up again');
+  assert.ok(nothingYet());
+});
+
 test('--init starts an install: install.json with the CAS projects, a note per project, nothing pushed', () => {
   const w = world({ registerLeaderHub: false });
   const dir = path.join(w.work, 'pilot-registry');
@@ -1275,8 +1360,9 @@ test('kos setup against the real run.js: the wizard\'s files bound, every projec
   assert.ok(opened.some((u) => /\/a\/macros\/example\.org\/s\/AKfy\S+\/exec$/.test(u)), opened.join('\n'));
 });
 
-test('an install\'s dashboard: the Ledger ID and TEACHER_EMAIL built in, its first deployment made and recorded', () => {
+test('an install\'s dashboard: the Ledger ID, TEACHER_EMAIL and its release built in, its first deployment made and recorded', () => {
   const w = installWorld(PILOT, {});
+  withLibrary(w, { release: 3, library: '' });
   const reg = (p) => path.join(w.registry, 'cas-ccps', p);
   const ledger = 'LEDGER' + 'x'.repeat(30);
   fs.writeFileSync(path.join(reg('central-ledger'), '.clasp.json'), JSON.stringify({ scriptId: 'SCRIPT-PILOT-CL', parentId: ledger }));
@@ -1287,8 +1373,8 @@ test('an install\'s dashboard: the Ledger ID and TEACHER_EMAIL built in, its fir
   assert.equal(r.status, 0, r.out);
   const sandbox = {};
   new Function('box', fs.readFileSync(built, 'utf8') + '\nbox.v = INSTALL_VALUES;')(sandbox);
-  assert.deepEqual(sandbox.v, { CENTRAL_LEDGER_SS_ID: ledger, ADMIN_SS_ID: ledger, TEACHER_EMAIL: PILOT });
-  assert.match(r.out, /install values: CENTRAL_LEDGER_SS_ID, ADMIN_SS_ID, TEACHER_EMAIL built in; not known yet: STUDENT_DASHBOARD_URL, TEACHER_DASHBOARD_URL/);
+  assert.deepEqual(sandbox.v, { CENTRAL_LEDGER_SS_ID: ledger, ADMIN_SS_ID: ledger, TEACHER_EMAIL: PILOT, KOS_RELEASE: '3' });
+  assert.match(r.out, /install values: CENTRAL_LEDGER_SS_ID, ADMIN_SS_ID, TEACHER_EMAIL, KOS_RELEASE built in; not known yet: STUDENT_DASHBOARD_URL, TEACHER_DASHBOARD_URL/);
   assert.ok(!r.out.includes(ledger), 'names, never a value');
   assert.equal(w.calls('deploy').length, 1);
   const id = 'AKfy' + 'cbFAKEDEPLOYMENTxxxxxx4';
@@ -1341,19 +1427,60 @@ test('an install\'s first full push: the dashboards first and again, so every bu
   assert.notEqual(sd, td);
   const own = { CENTRAL_LEDGER_SS_ID: ledger, ADMIN_SS_ID: ledger, TEACHER_EMAIL: PILOT };
   assert.deepEqual(values('teacher-dashboard'), { ...own, STUDENT_DASHBOARD_URL: sd, TEACHER_DASHBOARD_URL: td });
-  assert.deepEqual(values('student-dashboard'), values('teacher-dashboard'));
+  assert.deepEqual(values('student-dashboard'), values('teacher-dashboard'), 'no release record in this checkout, so no KOS_RELEASE');
   assert.equal(w.calls('update-deployment').length, 2, 'the live pages carry them, not only the code');
   assert.deepEqual(values('central-ledger'), { CENTRAL_LEDGER_SS_ID: ledger, MASTER_STUDENT_TEMPLATE_ID: template, STUDENT_DASHBOARD_URL: sd, TEACHER_DASHBOARD_URL: td });
+  assert.doesNotMatch(r.out, /central library/, 'no library recorded: nothing looked up, nothing said');
   assert.deepEqual(values('unified-manual'), { TEACHER_DASHBOARD_URL: td }, 'never the Ledger\'s ID: the wizard tells its role by it');
   assert.equal(values('master-student-template'), null, 'students can open that code');
   assert.equal(values('rubric-response-sheet'), null);
 
-  // Later pushes: the usual order, each project once.
+  // Later pushes: each project once, the Teacher Dashboard last.
   r = w.run(['--registry', w.registry, '--repo-root', w.repo]);
   assert.equal(r.status, 0, r.out);
   assert.equal(order(r.out)[0], 'central-ledger');
   assert.equal(order(r.out).length, 6);
+  assert.equal(order(r.out)[5], 'teacher-dashboard');
   assert.equal(w.calls('deploy').length, 2, 'no second deployment');
+});
+
+test('an install whose push only half worked keeps the update notice: the Teacher Dashboard goes last, and says the older release', () => {
+  const w = installWorld(PILOT, {});
+  withLibrary(w, { release: 3, library: '' });
+  const put = (p, cfg) => fs.writeFileSync(path.join(w.registry, 'cas-ccps', p, '.clasp.json'), JSON.stringify(cfg));
+  put('central-ledger', { scriptId: 'SCRIPT-PILOT-CL', parentId: 'LEDGER' + 'x'.repeat(30) });
+  put('teacher-dashboard', { scriptId: 'SCRIPT-PILOT-TD' });
+  put('student-dashboard', { scriptId: 'SCRIPT-PILOT-SD' });
+  const release = () => (/"KOS_RELEASE": "(\d+)"/.exec(fs.readFileSync(path.join(w.repo, 'cas-ccps', '.clasp-build', 'teacher-dashboard', 'zz_InstallValues.js'), 'utf8')) || [])[1];
+  const push = () => w.run(['--registry', w.registry, '--repo-root', w.repo]);
+  assert.equal(push().status, 0);
+  assert.equal(release(), '3');
+  const sync = path.join(w.repo, 'tools', 'clasp-sync', 'sync.js'), stub = fs.readFileSync(sync, 'utf8');
+  fs.writeFileSync(sync, "if (process.argv[2] === 'central-ledger') { console.error('boom'); process.exit(1); }\n" + stub);
+  assert.equal(push().status, 1);
+  assert.equal(release(), '2', 'the library names 3, so the notice stays');
+  fs.writeFileSync(sync, stub);
+  assert.equal(push().status, 0);
+  assert.equal(release(), '3');
+});
+
+test('a new permission is noted for the update window as its project lands, so a run closed after that doesn\'t lose it', () => {
+  const w = installWorld(PILOT, {});
+  const sync = path.join(w.repo, 'tools', 'clasp-sync', 'sync.js'), stub = fs.readFileSync(sync, 'utf8');
+  const scopes = (p, list) => `if (process.argv[2] === '${p}') require('fs').writeFileSync(require('path').join('cas-ccps', '.clasp-build', '${p}', 'appsscript.json'), JSON.stringify({ oauthScopes: ${JSON.stringify(list)} }));\n`;
+  const push = () => w.run(['--registry', w.registry, '--repo-root', w.repo]);
+  const file = path.join(w.registry, run.APPROVALS_FILE);
+  fs.writeFileSync(path.join(w.repo, '.kos-build-commit'), 'a'.repeat(40) + '\n');
+  fs.writeFileSync(sync, stub + scopes('central-ledger', ['x/documents']));
+  assert.equal(push().status, 0);
+  assert.equal(fs.existsSync(file), false, 'a first push: nothing to compare with');
+  // The next project kills run.js, as a closed window does.
+  fs.writeFileSync(sync, "if (process.argv[2] === 'unified-manual') process.kill(process.ppid, 'SIGKILL');\n" + stub + scopes('central-ledger', ['x/documents', 'x/drive']));
+  assert.notEqual(push().status, 0);
+  assert.deepEqual(JSON.parse(fs.readFileSync(file, 'utf8')), { 'central-ledger': ['x/drive'] });
+  fs.writeFileSync(sync, stub + scopes('central-ledger', ['x/documents', 'x/drive']) + scopes('unified-manual', ['x/mail']));
+  assert.equal(push().status, 0);
+  assert.deepEqual(JSON.parse(fs.readFileSync(file, 'utf8')), { 'central-ledger': ['x/drive'], 'unified-manual': ['x/mail'] }, 'kept, with the next one');
 });
 
 test('an install\'s first push where one dashboard\'s deployment fails: it says so, never "nothing to type"', () => {

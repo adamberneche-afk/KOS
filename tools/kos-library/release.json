@@ -1,0 +1,57 @@
+{
+  "release": 1,
+  "note": "The first release.",
+  "library": "",
+  "prompts": {
+    "FLOW_1": {
+      "sha256": "14725fa68c8bf20ca3cdaab4369ba5a1af2894c72134fb70520006c398317733",
+      "needs": 1
+    },
+    "FLOW_2": {
+      "sha256": "a57ea172752d2bc6759decd4a3509a73b5763230753de54847311b05720a6061",
+      "needs": 1
+    },
+    "FLOW_3_MODE_A": {
+      "sha256": "b4f3e206189bdb5a18aae6c615094bc5d605703406e5ca8c9d53b75a17546644",
+      "needs": 1
+    },
+    "FLOW_3_MODE_B": {
+      "sha256": "3e4b8edb24cf72c0aa05b900941c5db9d36a22fc5ef5b365e6b8c07f302d26ce",
+      "needs": 1
+    },
+    "FLOW_3_MODE_C": {
+      "sha256": "d6c41be1a121e0b4d1f92d344fe4ff57c650555837196bd7798147193bb71833",
+      "needs": 1
+    },
+    "FLOW_4": {
+      "sha256": "062441e8296150e93606d1c64d17f61ec7d9f224fb6cf1c1d3115032037a37e3",
+      "needs": 1
+    },
+    "FLOW_6": {
+      "sha256": "c99996a6bce438f4141f8874aa400146ac26461cc96f3d1ae97c605517481833",
+      "needs": 1
+    }
+  },
+  "flows": {
+    "Flow 1": {
+      "version": 1,
+      "sha256": "2209fc112e8ab97d91d0a1054c8bc89db707cdb7be84d11248fb9208dfe45aee"
+    },
+    "Flow 2": {
+      "version": 1,
+      "sha256": "42bbc9016bd12dd7eeec393b969a8be68d8b2b2d2e9b2b56a73fb1a517ad461e"
+    },
+    "Flow 3": {
+      "version": 1,
+      "sha256": "641b28bc9b2121e03972da985bdb2898beef92ebd99b84c42538838a0542206a"
+    },
+    "Flow 4": {
+      "version": 1,
+      "sha256": "335b1d5bac5f3acb8bd319027bf6da13f96a11ea672f9e7d696f543806c2c98b"
+    },
+    "Flow 6": {
+      "version": 1,
+      "sha256": "853569006dfa24bbda349b4df30e8b3b60c6dac70d7466fb8ab6e50ca7f091da"
+    }
+  }
+}

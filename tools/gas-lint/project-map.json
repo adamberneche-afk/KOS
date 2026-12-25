@@ -167,6 +167,7 @@
       "cas-ccps/scripts/96_WritingAlerts.js",
       "cas-ccps/scripts/96b_WritingCheck.js",
       "cas-ccps/scripts/96c_WritingAlertSender.js",
+      "cas-ccps/scripts/98_KosLibrary.js",
       "cas-ccps/scripts/91f_TalkMeasures.js"
     ],
     "html": [
@@ -309,6 +310,7 @@
       "cas-ccps/scripts/85_HomeLanguage.js",
       "cas-ccps/scripts/84_ClassMap.js",
       "cas-ccps/scripts/97_ClassSchedule.js",
+      "cas-ccps/scripts/98b_UpdateNotice.js",
       "cas-ccps/scripts/56_LessonPacing.js",
       "cas-ccps/scripts/39h_HeldFeedbackRows.js",
       "cas-ccps/scripts/39i_HeldFeedbackTeacher.js"

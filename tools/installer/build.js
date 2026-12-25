@@ -9,6 +9,9 @@
 //   KOS/code/         this repo's tracked files (no archive/, no tests/)
 //   KOS/kos.cmd       the launcher (tools/installer/kos.js)
 //   KOS/Open KOS.cmd  a command window where `kos` works
+// and the two files to double-click, Set up KOS.cmd and Update KOS.cmd.
+// Beside the zip goes package.json: the release's number, note, file and
+// SHA-256, which the central library (tools/kos-library) passes to teachers.
 // Nothing in the package downloads anything when it runs; only the build
 // does (the Node zip from nodejs.org, clasp's packages from npm).
 //
@@ -23,6 +26,7 @@ const path = require('path');
 const cp = require('child_process');
 const crypto = require('crypto');
 const { zipEntries, zipRead, writeZip } = require('../lib/zip');
+const { readRecord } = require('../kos-library/release');
 
 const REPO_ROOT = path.resolve(__dirname, '..', '..');
 const NODE_VERSION = '24.24.0';
@@ -45,15 +49,23 @@ const KOS_CMD = crlf(['@"%~dp0node\\node.exe" "%~dp0code\\tools\\installer\\kos.
 const CLASP_CMD = crlf(['@"%~dp0..\\node\\node.exe" "%~dp0' + CLASP_ENTRY.replace(/\//g, '\\') + '" %*']);
 // Opened inside the zip, Windows unpacks this file alone: say so. The pause
 // keeps the window, and what it last said, on the screen.
-const SETUP_CMD = crlf(['@echo off',
+const UNZIPPED = ['@echo off',
   'if not exist "%~dp0node\\node.exe" (',
   '  echo Unzip the whole KOS folder first: right-click the zip and choose Extract All.',
   '  echo Then open this file again from the unzipped folder.',
   '  pause',
   '  exit /b 1',
-  ')',
+  ')'];
+const SETUP_CMD = crlf([...UNZIPPED,
   'call "%~dp0kos.cmd" setup',
   'pause']);
+// An update replaces this file while it runs, and Windows reads a .cmd line by
+// line: so everything from node on is one line, and it ends the run. The first
+// line puts back what was between places when a window was closed.
+const UPDATE_CMD = crlf(['@echo off',
+  'for %%d in (code clasp node\\node.exe) do if not exist "%~dp0%%d" if exist "%~dp0update-files\\old\\%%d" move "%~dp0update-files\\old\\%%d" "%~dp0%%d" >nul',
+  ...UNZIPPED.slice(1),
+  '"%~dp0node\\node.exe" "%~dp0code\\tools\\installer\\kos.js" update & pause & exit /b']);
 const OPEN_CMD = crlf(['@cd /d "%~dp0"', '@cmd /k "set PATH=%~dp0;%PATH%&& kos help"']);
 
 function readme(versions) {
@@ -68,10 +80,12 @@ function readme(versions) {
     'click when a page opens. Close it whenever you like: opened again, it carries',
     'on where it stopped.',
     '',
-    'Later, "Open KOS.cmd" opens a window for the kos commands (kos help lists',
-    'them). To put a newer version of KOS in place: unzip the new package, open its',
-    '"Open KOS.cmd" and type kos push. Your install stays where it is, in',
-    '%USERPROFILE%\\KOS-install.',
+    'Later, when your Teacher Dashboard says an update is ready, double-click',
+    '"Update KOS.cmd". It downloads the new version, puts it in place and puts it',
+    'into your KOS files. Keep this folder: the update happens in it.',
+    '',
+    '"Open KOS.cmd" opens a window for the kos commands (kos help lists them). Your',
+    'install is in %USERPROFILE%\\KOS-install, outside this folder.',
     '',
     'The setup guide: code\\cas-ccps\\docs\\SETUP_GUIDE.md',
     '',
@@ -221,12 +235,14 @@ function build(opts) {
     const clasp = claspFiles(modules);
     const claspVersion = JSON.parse(fs.readFileSync(path.join(modules, '@google', 'clasp', 'package.json'), 'utf8')).version;
     const commit = git(['rev-parse', 'HEAD']).trim();
-    const versions = `Node ${NODE_VERSION}, clasp ${claspVersion}, KOS ${commit}`;
+    const { release, note } = readRecord(REPO_ROOT);
+    const versions = `KOS release ${release} (${commit}), Node ${NODE_VERSION}, clasp ${claspVersion}`;
 
     const entries = [
       ['KOS/README.txt', readme(versions)],
       ['KOS/kos.cmd', KOS_CMD],
       ['KOS/Set up KOS.cmd', SETUP_CMD],
+      ['KOS/Update KOS.cmd', UPDATE_CMD],
       ['KOS/Open KOS.cmd', OPEN_CMD],
       ['KOS/node/node.exe', node['node.exe']],
       ['KOS/node/LICENSE', node.LICENSE],
@@ -241,6 +257,8 @@ function build(opts) {
     fs.mkdirSync(opts.out, { recursive: true });
     const file = path.join(opts.out, `KOS-installer-${commit.slice(0, 7)}.zip`);
     fs.writeFileSync(file, zip);
+    fs.writeFileSync(path.join(opts.out, 'package.json'), JSON.stringify({ release, note, commit, file: path.basename(file),
+      sha256: crypto.createHash('sha256').update(zip).digest('hex') }, null, 2) + '\n');
     console.log(`${file}: ${entries.length} files, ${(zip.length / 1e6).toFixed(1)} MB (${versions})`);
     return file;
   } finally {
@@ -258,4 +276,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { build, parseArgs, trimGoogleApis, nodeFiles, claspFiles, Fatal, NODE_VERSION, KEEP_APIS, KOS_CMD, CLASP_CMD };
+module.exports = { build, parseArgs, trimGoogleApis, nodeFiles, claspFiles, Fatal, NODE_VERSION, KEEP_APIS, KOS_CMD, CLASP_CMD, UPDATE_CMD };

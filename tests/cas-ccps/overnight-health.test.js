@@ -14,7 +14,7 @@ const { loadGasFiles } = require('../harness/gas-sandbox');
 const S = (f) => path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', f);
 // 34c's setup checks reach 38, 40, 41 and 57, and those reach the rest
 // (the retention schedule names every record's tab and columns).
-const FILES = ['00_SharedConfig.js', '00r_RunRecord.js', '00k_FlowPause.js', '00c_CentralLedgerShared.js', '87b_SettingProblems.js', '55e_Courses.js', '00d_TeacherDashboardShared.js', '00e_StudentDashboardShared.js', '80_WarmUpPoints.js', '22_LessonContextHandler.js', '50_StudentDataAccess.js', '34c_OvernightHealth.js', '60e_SafetyAlertRecord.js', '58_LessonRollout.js', '00g_HeaderMap.js', '66_LessonDoc.js', '67_AgendaDeck.js', '87_ConfigTabReport.js', '88_ConfigChangeLog.js', '39e_ConsistencyProbe.js', '39g_HeldFeedback.js', '39h_HeldFeedbackRows.js', '88b_ConfigAuditKeysData.js', '88c_ConfigFingerprints.js', '43_DeployVersionMarker_CentralLedger.js', '64_LedgerCycle.js',
+const FILES = ['00_SharedConfig.js', '00r_RunRecord.js', '00k_FlowPause.js', '00c_CentralLedgerShared.js', '87b_SettingProblems.js', '55e_Courses.js', '00d_TeacherDashboardShared.js', '00e_StudentDashboardShared.js', '80_WarmUpPoints.js', '22_LessonContextHandler.js', '50_StudentDataAccess.js', '34c_OvernightHealth.js', '98_KosLibrary.js', '60e_SafetyAlertRecord.js', '58_LessonRollout.js', '00g_HeaderMap.js', '66_LessonDoc.js', '67_AgendaDeck.js', '87_ConfigTabReport.js', '88_ConfigChangeLog.js', '39e_ConsistencyProbe.js', '39g_HeldFeedback.js', '39h_HeldFeedbackRows.js', '88b_ConfigAuditKeysData.js', '88c_ConfigFingerprints.js', '43_DeployVersionMarker_CentralLedger.js', '64_LedgerCycle.js',
   '03_QueueBridge.js', '10_AdminRecoveryPanel.js', '15b_StudioFlowPrompts_Flow2_Revised.js', '23_StudentProfileManager.js',
   '25_WarmUpWriter.js', '29_StudentContextAggregator.js', '30_SCRSuggestionEngine.js', '34_QueueWatchdog.js',
   '36_WeeklyParentReport.js', '32_CompetencyRubricImporter.js', '37_FlowInputBuilder.js', '39b_Flow2Provenance.js', '55b_LessonAssignmentData.js', '55c_Lessons.js', '52c_Unenrolled.js', '68_LessonParts.js', '38_LedgerSchemaGuard.js', '40_FlowPrompts.js',
@@ -239,6 +239,17 @@ test('a failed safety alert, or a quiet Family Mail Sentinel, is a problem line 
   mail = env.sandbox.MailApp.getSentMessages()[0];
   assert.match(mail.subject, /: 2 problems /);
   assert.match(mail.body, /- Family Mail Sentinel: no report for 4 hours \(last 10-19 02:00\), so a safety alert may not go out/);
+});
+
+test('an install whose library check has failed for a week says so, as a problem that counts; the operator\'s Ledger never does', () => {
+  const env = load();
+  const mail = (at) => { env.exported.overnightMaybeMail_({ problems: [], allClear: 'All clear: ok.' }, at); return env.sandbox.MailApp.getSentMessages().pop(); };
+  env.props.setProperty('KOS_LIBRARY_STATE', JSON.stringify({ since: HOURS(24 * 9).toISOString(), good: HOURS(24 * 8).toISOString(), why: 'no access' }));
+  assert.doesNotMatch(mail(NOW).body, /KOS updates/);
+  env.sandbox.INSTALL_VALUES = { KOS_LIBRARY_ID: 'LIBRARY' };
+  const next = mail(new Date(NOW.getTime() + 86400000));
+  assert.match(next.subject, /: 1 problem /);
+  assert.match(next.body, /- KOS updates: the central library hasn't been read for 9 days \(no access\)/);
 });
 
 // UX audit fix-first 5 (2026-10-22): a Ledger cycle job still failing is a problem line.

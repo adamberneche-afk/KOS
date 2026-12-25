@@ -74,6 +74,8 @@ Open it, read the summary cards, act on Needs attention. Press **↻ Refresh** t
 
 **Warm-up readiness strip** (under the header, when warm-ups are on). The pacing guide unit, then “x of N students have had work checked”, “y answered a warm-up”, “building a personalized learning profile” and “ready for fully personalized feedback”. Click a number to show those students.
 
+**An update to KOS is ready** (under the header, only when there is one). Says what is new. When no class is using KOS, go to the laptop you set it up on, open the KOS folder and double-click **Update KOS**. The strip goes away once the update is in.
+
 **Settings strip** (under the header, only when something is wrong). Names a school setting that can’t be read as it was typed, such as the course list or the student ID pattern, what KOS is doing instead, and where to fix it.
 
 **Waiting strip** (under the header). Who is waiting longest for something only the system or you can give. A light for each checker, the **Feedback checker** and the **Turn-in checker**, says how much work it has; it turns red only when the oldest work and the silence are both 10 minutes old, and then the checker has stopped: open its flow in Google Workspace Studio and check that it is turned on. A checker that was switched off shows as **Paused on purpose**. Under the lights: “No one waiting for a check”, or how many of your students have waited more than 10 minutes, with **Show** to list them, longest first, each with what they wait for (feedback, a turn-in answer, or a check that stopped) and **Give a code**, which opens 🎟 Turn-in codes on that student and assignment for you to add a reason. It checks every minute while the page is open and says when it last checked, or that it couldn't.

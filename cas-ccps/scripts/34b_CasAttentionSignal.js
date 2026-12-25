@@ -235,6 +235,12 @@ function writeCasSignal_(watchdog, now) {
   } catch (e) {
     console.error("[CasSignal] Guardrail counts failed: " + e.message);
   }
+  // Is there a newer release of KOS? Once a day, in a teacher's install (98).
+  try {
+    syncKosLibraryDaily_(now, tz);
+  } catch (e) {
+    console.error("[CasSignal] The central library's check failed: " + e.message);
+  }
 
   // ── Last night (34c): the 3 a.m. runs and warm-ups; emailed once a day ──
   let lastNight;

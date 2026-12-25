@@ -19,7 +19,10 @@ const HELP = `kos: a teacher's KOS install, from this package.
   kos setup                 the whole setup, step by step ("Set up KOS.cmd");
                             run again, it carries on where it stopped
 
-  Its steps one at a time, and what comes later:
+  kos update                the newest release: downloads it, puts it in place
+                            and pushes it ("Update KOS.cmd")
+
+  Setup's steps one at a time, and what comes later:
   kos login                 sign in to Google (clasp) as the install's account
   kos logout                sign out
   kos whoami                the account clasp is signed in as
@@ -76,6 +79,7 @@ function plan(argv, where, account) {
     case 'verify': return runJs('--registry', where.registry, '--repo-root', where.code, '--verify');
     case 'notebooks': return runJs('--registry', where.registry, '--repo-root', where.code, '--notebooks');
     case 'setup': return { setup: true };
+    case 'update': return { update: true };
     case 'where': return { text: `install: ${where.registry}\ncode:    ${where.code}\nclasp:   ${where.claspJs}` };
     case '': case 'help': case '-h': case '--help': case '/?': return { text: HELP };
     default: throw new Error(`Not a kos command: ${cmd}\n\n${HELP}`);
@@ -100,24 +104,27 @@ function runKos(argv, where) {
     return 1;
   }
   if (p.text) { console.log(p.text); return 0; }
-  if (p.setup) return walkThrough(where);
+  if (p.setup) return inWindow('Set up KOS', where, (w) => require('./setup.js').setup(w, where));
+  if (p.update) return inWindow('Update KOS', where, (w) => require('./update.js').update(w, where));
   const env = { ...process.env, KOS_RUN_CLASP: where.claspCmd };
   const r = cp.spawnSync(process.execPath, p.args, { stdio: 'inherit', env });
+  // A push of everything puts this package's release live: kos update asks.
+  if (r.status === 0 && argv.length === 1 && argv[0].toLowerCase() === 'push') require('./update.js').recordLive(where);
   return r.status === null ? 1 : r.status;
 }
 
-/** kos setup (setup.js); a promise of its exit code. */
-async function walkThrough(where) {
-  const { setup, realWorld, Closed } = require('./setup.js');
-  process.env.KOS_SETUP = '1'; // run.js leaves out what to run next: this runs it
+/** A window that asks and waits (setup.js, update.js), opened from its .cmd file; a promise of its exit code. */
+async function inWindow(file, where, go) {
+  const { realWorld, Closed } = require('./setup.js');
+  process.env.KOS_SETUP = '1'; // run.js leaves out what to run next: the window runs it
   try {
-    return await setup(realWorld((args) => runKos(args, where), () => signedInAs(where)), where);
+    return await go(realWorld((args) => runKos(args, where), () => signedInAs(where)));
   } catch (e) {
-    console.log(e instanceof Closed ? '\nStopped. Open "Set up KOS" again and it carries on from here.' : e.message);
+    console.log(e instanceof Closed ? `\nStopped. Open "${file}" again and it carries on from here.` : e.message);
     return 1;
   }
 }
 
 if (require.main === module) Promise.resolve(runKos(process.argv.slice(2), layout())).then((code) => process.exit(code));
 
-module.exports = { plan, layout, HELP };
+module.exports = { plan, layout, runKos, HELP };
