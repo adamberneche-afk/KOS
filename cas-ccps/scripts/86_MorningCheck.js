@@ -100,8 +100,9 @@ function morningCheck_(now) {
   const signal = _mcSignalLine_(PropertiesService.getScriptProperties().getProperty(CAS_SIGNAL_WRITTEN_KEY), now);
   if (signal) lines.push(signal);
   // A push with no afterPush() verdict yet, or one that said ATTENTION (35b).
-  const pushed = afterPushLine_(PropertiesService.getScriptProperties().getProperty(AP_LAST_KEY),
-    String(DEPLOY_VERSION_SHA).slice(0, 7));
+  // In a teacher's install the steps run by themselves: only what's stuck (35d).
+  const pushed = afterUpdateRelease_() ? afterUpdateLine_(now) : afterPushLine_(
+    PropertiesService.getScriptProperties().getProperty(AP_LAST_KEY), String(DEPLOY_VERSION_SHA).slice(0, 7));
   if (pushed) lines.push(pushed);
   // The flows paused on purpose, and a switch set to a value that doesn't pause (00k).
   flowPauseLines_().forEach(function (l) { lines.push(l); });

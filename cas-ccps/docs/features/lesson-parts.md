@@ -176,7 +176,8 @@ Flow 2 reads a snapshot of it.
 **Marking a part as a form (the operator, or an agent at the operator's
 word):**
 1. Mark the part (steps 3 and 4), then after the push run
-   `makeMissingWorkTemplates()` in the Central Ledger (68b): it makes a
+   `makeMissingWorkTemplates()` in the Central Ledger (68b; a teacher's
+   install runs it by itself after an update, 35d): it makes a
    blank file of the part's type in the running account's Drive (a form
    with no questions, a deck with one empty title slide, a sheet with one
    empty tab), titled and described as a template, and adds its

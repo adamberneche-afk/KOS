@@ -50,7 +50,7 @@ copy from there if this page and the tab ever differ.
 | Does the Apps Script half work? (Studio stubbed) | `runTurnInCheckFlowCanary()` |
 | Are the return columns bound right? | `checkTurnInCheckFlowBinding()`, after the flow answered the fixture |
 | Has the flow ever answered? | `checkTurnInCheckFlowLiveness()` |
-| Is the job running? | `installTurnInCheckFlow()` once (the Ledger cycle, or its own trigger), then `showSetupStatus()` |
+| Is the job running? | `showSetupStatus()`. Finish Setup installs it; by hand, `installTurnInCheckFlow()` once (the Ledger cycle, or its own trigger) |
 
 `removeTurnInCheckFixtures()` clears the fixture rows afterwards. Only then,
 when ready to pilot, set `TURN_IN_CODE_COURSES` to the pilot's lessons (the

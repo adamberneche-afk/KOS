@@ -47,6 +47,7 @@ const LESSONS_CACHE_SECONDS = 600;
 const LESSONS_CARD_MILESTONES = 3; // 13c's MAX_MILESTONES
 
 let _lessonsTabMemo_ = null;
+let _lessonsTabUnread_ = false; // the memo is empty because the read failed
 let _lessonsMergedMemo_ = null;
 
 // ── The generated data, with the tab's LIVE rows over it ──────────────────
@@ -111,8 +112,16 @@ function lessonsTabProblems_() {
 /** Forget what was read, so the next read is of the tab itself. */
 function lessonsTabForget_() {
   _lessonsTabMemo_ = null;
+  _lessonsTabUnread_ = false;
   _lessonsMergedMemo_ = null;
   try { CacheService.getScriptCache().remove(LESSONS_CACHE_KEY); } catch (e) { /* nothing cached */ }
+}
+
+/** Reads the tab now, or throws: where a failed read would put a built-in lesson over a teacher's own version of it (53). */
+function lessonsTabSure_() {
+  lessonsTabForget_();
+  _lessonsTab_();
+  if (_lessonsTabUnread_) throw new Error("The Lessons tab couldn't be read, so no assignment was checked. Try again.");
 }
 
 /** This run reads only the built-in lessons: for a page that opens no sheet (the demo). */
@@ -143,6 +152,7 @@ function _lessonsTabValues_() {
   } catch (e) {
     console.warn("[S55c] The Lessons tab couldn't be read (" + String(e && e.message || e).slice(0, 120) +
       "); this run uses the built-in lessons only.");
+    _lessonsTabUnread_ = true;
     return [];
   }
   try {

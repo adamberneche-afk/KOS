@@ -80,9 +80,11 @@ const CYB_NO_SCHOOL_2026_27 = [
  * CompetencyRubrics.json from cas-ccps/data, PacingGuide_CAS_Context.json
  * from cas-ccps/curriculum. Safe to re-run: the registry
  * import only adds missing IDs, the rubric import keeps the rows of a course
- * started in this install (51c), and the pacing guide is rewritten.
+ * started in this install (51c), and a tab that already matches isn't written.
+ * Finish Setup and an update's own steps run it too (35c, 35d).
  */
 function importCourseData() {
+  coursesTabForget_(); // a course just started keeps its rows (55e)
   const cfg = getConfig_();
   const ss = SpreadsheetApp.openById(cfg.ledgerSsId);
   if (!ss.getSheetByName(cfg.tabs.competencyRegistry)) {
@@ -90,8 +92,8 @@ function importCourseData() {
     createModule2Tabs_();
   }
   importCompetencyRegistry();
-  importPacingGuide();
-  importCompetencyRubrics();
+  importPacingGuide_();
+  importCompetencyRubrics_();
   return checkCourseData();
 }
 

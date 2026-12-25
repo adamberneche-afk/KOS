@@ -241,6 +241,12 @@ function writeCasSignal_(watchdog, now) {
   } catch (e) {
     console.error("[CasSignal] The central library's check failed: " + e.message);
   }
+  // Has an update come in? Its steps run by themselves, in a teacher's install (35d).
+  try {
+    afterUpdateWatch_(now);
+  } catch (e) {
+    console.error("[CasSignal] The steps after an update couldn't be started: " + e.message);
+  }
 
   // ── Last night (34c): the 3 a.m. runs and warm-ups; emailed once a day ──
   let lastNight;

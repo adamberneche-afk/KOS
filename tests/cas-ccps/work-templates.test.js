@@ -10,7 +10,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('path');
-const { loadGasFiles, FakeDriveFile } = require('../harness/gas-sandbox');
+const { loadGasFiles, letScriptsMakeFiles, FakeDriveFile } = require('../harness/gas-sandbox');
 
 const ROOT = path.join(__dirname, '..', '..');
 const PROJECT = require('../../tools/gas-lint/project-map.json')['cas-ccps:central-ledger'];
@@ -27,48 +27,17 @@ const MIME = {
   doc: 'application/vnd.google-apps.document',
 };
 
-// The Ledger with these _CONFIG rows, and Drive, Slides and Sheets fakes that
-// register what they make. opts.formFails: FormApp.create throws that message.
+// The Ledger with these _CONFIG rows. opts: letScriptsMakeFiles()'s.
 function setup(rows, opts = {}) {
-  const made = [];
-  let n = 0;
-  let driveApp = null;
-  const register = (name, mime) => {
-    const f = new FakeDriveFile('made-' + (++n), name, mime);
-    driveApp._registerFile(f);
-    made.push(f);
-    return f;
-  };
-  const forms = [];
-  const globals = {
-    SlidesApp: { create: (title) => { const f = register(title, MIME.slides); return { getId: () => f.getId() }; } },
-    FormApp: {
-      create: (title) => {
-        if (opts.formFails) throw new Error(opts.formFails);
-        const f = register(title, MIME.form);
-        const form = { collectEmail: true, getId: () => f.getId(), setCollectEmail(v) { this.collectEmail = v; return this; } };
-        forms.push(form);
-        return form;
-      },
-    },
-  };
-  const env = loadGasFiles(FILES, EXPOSE, globals);
-  driveApp = env.sandbox.DriveApp;
+  const env = loadGasFiles(FILES, EXPOSE);
+  const driveApp = env.sandbox.DriveApp;
   const ss = env.sandbox.SpreadsheetApp.create('Central Ledger');
   const props = env.sandbox.PropertiesService.getScriptProperties();
   props.setProperty('CENTRAL_LEDGER_SS_ID', ss.getId());
   const tab = ss.insertSheet('_CONFIG');
   tab.appendRow(['Key', 'Value']);
   rows.forEach((r) => tab.appendRow(r));
-  // A new sheet is a Drive file too.
-  const createSheet = env.sandbox.SpreadsheetApp.create.bind(env.sandbox.SpreadsheetApp);
-  env.sandbox.SpreadsheetApp.create = (name) => {
-    const s = createSheet(name);
-    const f = new FakeDriveFile(s.getId(), name, MIME.sheet);
-    driveApp._registerFile(f);
-    made.push(f);
-    return s;
-  };
+  const { made, forms } = letScriptsMakeFiles(env.sandbox, opts);
   const logged = [];
   env.sandbox.Logger.log = (m) => logged.push(String(m));
   const file = (id, mime) => { const f = new FakeDriveFile(id, 'existing', mime); driveApp._registerFile(f); return f; };

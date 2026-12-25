@@ -106,7 +106,8 @@ are made first for that: a project with a new Doc would leave the Doc behind.
   in the same run carry their addresses, and both go once more at the end of
   that run, so each carries both. After that the Teacher Dashboard goes last,
   and carries the release before when another project failed, so its update
-  notice stays. An address is written in the school-account form
+  notice stays. The Central Ledger's build has the release too: when it
+  changes, the Ledger does the steps after an update by itself (35d). An address is written in the school-account form
   (`…/a/macros/<domain>/s/<id>/exec`): a student's doc uses no other.
 
 A registry without `install.json` (the operator's, older than this) runs as

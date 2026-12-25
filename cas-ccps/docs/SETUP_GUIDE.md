@@ -328,11 +328,12 @@ run that stopped, run it again. It runs, in order:
 2. the lesson and warm-up tabs, the course data and `M2_ENABLED` (step 6.2),
    and turn-in codes for every course (`TURN_IN_CODE_COURSES` = `all` on
    `_CONFIG`, unless it already has a value: `off` or a list stays);
-3. the intake jobs (`installIntakeTriggers()`), the feedback and warm-up
-   jobs (`installFlowInputTriggers()`, `installWarmUpFlowTriggers()`,
+3. `installLedgerCycle()`: one `runLedgerCycle` trigger every minute, which
+   runs the intake jobs (`installIntakeTriggers()`) and the feedback and
+   warm-up jobs (`installFlowInputTriggers()`, `installWarmUpFlowTriggers()`,
    `installQueueWatchdogTrigger()`, `installRegistrationTrigger()`,
-   `installAlignmentBackfillTrigger()`), then `installLedgerCycle()`: one
-   `runLedgerCycle` trigger every minute takes over those jobs;
+   `installAlignmentBackfillTrigger()`, `installPartUnlocks()`,
+   `installTurnInCheckFlow()`);
 4. the nightly and weekly jobs (`installWarmUpTriggers()`,
    `installArtifactSyncTrigger()`, `installLessonPlanTrigger()`, the Student
    Context docs, `setupCompetencySuggestions()`, the deploy version report,
@@ -343,7 +344,12 @@ run that stopped, run it again. It runs, in order:
    34c, with the watchdog: nothing to install);
 5. `checkLedgerSchema()`, the flows' tabs (step 8.1, 8.2:
    `syncFlowPromptsToSheet()`, `syncFlowBuildSpec()`,
-   `installFlowFixtures()`), and last `runFlowPreflightCheck()`.
+   `installFlowFixtures()`), a blank file for each lesson part that needs one
+   (`makeMissingWorkTemplates()`), and last `runFlowPreflightCheck()`.
+
+The same list runs by itself after each update, in an install made from the
+package (After setup, below), without the steps that ask the teacher or set a
+choice of theirs.
 
 Each dashboard's own 6-hour report to the Ledger was set up when you approved it
 (step 5.4), and opening the dashboard sets it up again if it stops (`43b`);
@@ -416,7 +422,7 @@ canary, binding and liveness checks.
      every run.
 5. Flow 6 (the turn-in check): Finish Setup turned turn-in codes on, so
    build it unless you set them `off`:
-   `cas-ccps/docs/TURN_IN_CHECK_FLOW.md`, `installTurnInCheckFlow()`.
+   `cas-ccps/docs/TURN_IN_CHECK_FLOW.md`. Its job is already running (step 7).
    Flow 1 (rubric extraction) is optional: assignments now come from the
    repo (`seedAssignments()`), not from rubric uploads. The wizard's Rubric
    Upload form does nothing without it (`cas-ccps/docs/RUBRIC_EXTRACTION_FLOW.md`).
@@ -501,8 +507,12 @@ answered row; `showSetupStatus()`: the `[10]` lines are OK.
   at the top of the Teacher Dashboard says so the next morning. Double-click
   **Update KOS.cmd** in the KOS folder: it downloads the release, puts it in
   place and pushes it
-  ([`tools/installer/`](../../tools/installer/README.md)). Then do what the
-  Ledger's next overnight email names, if anything.
+  ([`tools/installer/`](../../tools/installer/README.md)). The Ledger then does
+  its own steps, starting within half an hour (`35d_AfterUpdate.js`): new tabs, the
+  course data, scheduled jobs, the prompts, the assignments already made, and
+  a check. A prompt document you edited keeps your text. Nothing to do, unless
+  the morning notice says an update hasn't finished setting itself up;
+  `showSetupStatus()` shows how far it is.
 - The NotebookLM notebooks: `node run.js --latest --notebooks` (`kos
   notebooks`) writes them into Google Docs once and starts `notebooks.txt`
   in the registry (an install's comes from `run.js --init`, with the user

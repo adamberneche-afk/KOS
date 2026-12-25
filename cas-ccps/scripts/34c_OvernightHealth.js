@@ -521,7 +521,7 @@ function _onSetupChecks_(props, ss, now) {
     const r = checkFlowPrompts();
     if (r.drifted || r.missing) {
       problems.push("Flow prompts on the FlowPrompts tab: " + r.drifted + " differ from the code, " + r.missing +
-        " missing. Studio reads that tab, so run syncFlowPromptsToSheet()");
+        " missing. " + (afterUpdateRelease_() ? "The next update to KOS puts its own text back" : "Studio reads that tab, so run syncFlowPromptsToSheet()"));
     }
   });
 

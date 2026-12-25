@@ -145,6 +145,62 @@ test('refresh rewrites a stale prompt doc with the repo task, "I can" objectives
   assert.equal(env.exported.previewAssignmentRefresh().changed.length, 0, 'a second run changes nothing');
 });
 
+// An update's own steps (35d) run it with keepEdited: a teacher's edit is known
+// by the mark KOS leaves in the doc's description.
+test('an update keeps a prompt doc the teacher edited; one KOS wrote, or one with no mark, is rewritten; a run by hand writes over', () => {
+  const env = setup({ promptDoc: '' });
+  env.tab.getRange(2, 13).setValue('');
+  const [a, b, c] = env.exported.LESSON_PARTS['8177-the-global-expansion'];
+  const s = [a, b, c].map((p) => staleRow(env, env.exported.casConfigId_(p.key), p.key));
+  const text = (i) => s[i].doc.getBody().getText().trim();
+  const about = (i) => env.sandbox.DriveApp.getFileById(s[i].doc.getId()).getDescription();
+  const update = () => env.exported.refreshAssignments_({ apply: true, keepEdited: true });
+  assert.equal(update().docsKept, 0, 'seeded before the marks: taken as KOS\'s own');
+  assert.deepEqual([0, 1, 2].map(text), [a, b, c].map((p) => p.promptText.trim()));
+  assert.match(about(0), /^KOS made this document[\s\S]* An update to KOS leaves text you have edited here alone\. \[KOS text \d+\]$/);
+  s[0].doc.getBody().setText('My own version of the task');
+  s[1].doc.getBody().setText('An older release\'s task');
+  env.sandbox._asMarkDoc_(s[1].doc.getId(), 'An older release\'s task');
+  const r = update();
+  assert.deepEqual([r.docsKept, r.docsFailed, r.docsLeft], [1, 0, 0]);
+  assert.match(r.message, / 1 prompt doc\(s\) edited by hand kept their text\./);
+  assert.equal(text(0), 'My own version of the task');
+  assert.equal(text(1), b.promptText.trim());
+  // One that already had the release's text gets its mark, so a later edit is known.
+  env.sandbox._asMarkDoc_(s[1].doc.getId(), null);
+  update();
+  s[1].doc.getBody().setText('Mine too');
+  assert.equal(update().docsKept, 2);
+  assert.equal(text(1), 'Mine too');
+  // Stopped while the text goes in: the next run doesn't take what is there for the teacher's.
+  const third = s[2].doc.getBody(), write = third.setText;
+  s[2].doc.getBody().setText('An older release\'s task');
+  env.sandbox._asMarkDoc_(s[2].doc.getId(), 'An older release\'s task');
+  let stop = true;
+  s[2].doc.getBody = () => Object.assign(third, { setText(t) { write.call(third, stop ? 'Half' : t); if (stop) throw new Error('stopped'); } });
+  assert.equal(update().docsFailed, 1);
+  assert.equal(text(2), 'Half');
+  stop = false;
+  update();
+  assert.equal(text(0), 'My own version of the task');
+  assert.equal(text(2), c.promptText.trim());
+  env.exported.refreshAssignments();
+  assert.equal(text(0), a.promptText.trim(), 'run by hand, as before');
+});
+
+// A teacher's own version of a lesson is a Lessons row (55c); a failed read of
+// that tab reads as none, and would put the built-in criteria over theirs.
+test('the Lessons tab can\'t be read: nothing is checked or written, and it says so', () => {
+  const env = setup();
+  const ss = env.sandbox.SpreadsheetApp.openById(env.sandbox.PropertiesService.getScriptProperties().getProperty('CENTRAL_LEDGER_SS_ID'));
+  const find = ss.getSheetByName.bind(ss);
+  ss.getSheetByName = (n) => { if (n === 'Lessons') throw new Error('Service Spreadsheets failed'); return find(n); };
+  assert.throws(() => env.exported.refreshAssignments(), /The Lessons tab couldn't be read, so no assignment was checked/);
+  assert.equal(env.tab.getRange(2, 9).getValue(), env.old[8]);
+  ss.getSheetByName = find;
+  assert.equal(env.exported.refreshAssignments().changed.length, 1, 'and the next try reads it');
+});
+
 /** A row as an older push seeded it, with its own prompt doc. */
 function staleRow(env, configId, key) {
   const doc = env.sandbox.DocumentApp.create(configId + ' prompt template');

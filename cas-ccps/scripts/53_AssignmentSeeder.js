@@ -98,7 +98,9 @@ function seedAssignments_(opts) {
       const a = p.a;
       const doc = DocumentApp.create(a.unitName + " (" + a.code + ") — Prompt template");
       doc.getBody().setText(a.promptText);
+      const written = doc.getBody().getText();
       doc.saveAndClose();
+      _asMarkDoc_(doc.getId(), written);
       if (folder) DriveApp.getFileById(doc.getId()).moveTo(folder);
       const row = [
         p.configId, a.unitName, a.tier, a.persona,
@@ -151,6 +153,10 @@ function seedAssignments_(opts) {
 //                               fields. Changes nothing.
 //   refreshAssignments()        writes them.
 //
+// An update's own steps (35d) run it with keepEdited: a prompt doc someone has
+// edited since KOS last wrote it keeps its text. KOS knows by the mark it
+// leaves in the doc's description (_asMarkDoc_). Run by hand, it writes over.
+//
 // Every row's criteria are written first. Opening the prompt docs is the slow
 // part: past AS_REFRESH_BUDGET_MS a run stops and says how many are left, and
 // refreshAssignments() run again within the hour opens only those, and any
@@ -202,7 +208,7 @@ function refreshAssignments_(opts) {
   const started = Date.now(), budgetMs = (opts && opts.budgetMs) || AS_REFRESH_BUDGET_MS;
   const cfg = getConfig_();
   const ss = SpreadsheetApp.openById(cfg.ledgerSsId);
-  const result = { apply: apply, changed: [], unchanged: 0, notInRepo: 0, docsLeft: 0, docsFailed: 0, message: "" };
+  const result = { apply: apply, changed: [], unchanged: 0, notInRepo: 0, docsLeft: 0, docsFailed: 0, docsKept: 0, message: "" };
   const matrix = _asTeacherMatrix_(ss, cfg);
   const sheet = matrix.ss && matrix.ss.getSheetByName(TABS.teacherMatrix);
   if (!sheet || sheet.getLastRow() < 2) {
@@ -210,6 +216,7 @@ function refreshAssignments_(opts) {
     Logger.log("[S53] " + result.message);
     return result;
   }
+  lessonsTabSure_(); // 55c
   const repo = _asByConfigId_();
   const width = AS_REFRESH_COLS_.OBJECTIVES + 1;
   // The header for the objectives column on a sheet made before it existed.
@@ -265,8 +272,9 @@ function refreshAssignments_(opts) {
     if (k.docOk) return;
     if (opened > 0 && Date.now() - started > budgetMs) { result.docsLeft++; return; } // at least one a run
     opened++;
-    const doc = _asRefreshDoc_(k, apply);
+    const doc = _asRefreshDoc_(k, apply, !!(opts && opts.keepEdited));
     if (doc === "failed") { result.docsFailed++; return; }
+    if (doc === "edited") result.docsKept++;
     if (doc === "stale") k.fields.push("task text");
     k.docOk = true;
     checked[k.promptDocId] = text;
@@ -281,6 +289,7 @@ function refreshAssignments_(opts) {
     " assignment(s) from the repo; " + result.unchanged + " already current, " + result.notInRepo + " not from the repo (left alone)." +
     (result.docsFailed ? " " + result.docsFailed + " prompt doc(s) could not be opened or changed (see the lines above)" +
       (apply ? "; refreshAssignments() run again tries them again." : ".") : "") +
+    (result.docsKept ? " " + result.docsKept + " prompt doc(s) edited by hand kept their text." : "") +
     (!result.docsLeft ? "" : " Out of time with " + result.docsLeft + " prompt doc(s) not checked. " +
       (apply ? "Run refreshAssignments() again now: it carries on from there." : "refreshAssignments() checks them all, over more than one run if it needs to."));
   Logger.log("[S53] " + result.message);
@@ -288,19 +297,44 @@ function refreshAssignments_(opts) {
   return result;
 }
 
-/** An assignment's prompt doc against its task text: "current", "stale" (with apply, now rewritten) or "failed". */
-function _asRefreshDoc_(k, apply) {
+/** An assignment's prompt doc against its task text: "current", "stale" (with apply, now rewritten), "edited" (with keepEdited, left as it is) or "failed". */
+function _asRefreshDoc_(k, apply, keepEdited) {
   try {
     const doc = DocumentApp.openById(k.promptDocId);
-    if (doc.getBody().getText().trim() === String(k.a.promptText).trim()) return "current";
+    const text = doc.getBody().getText();
+    const current = text.trim() === String(k.a.promptText).trim();
+    if (apply && keepEdited) {
+      const mark = AS_DOC_MARK_RE.exec(DriveApp.getFileById(k.promptDocId).getDescription() || "");
+      const known = mark && mark[1] === _asDocHash_(text);
+      if (current && !known) _asMarkDoc_(k.promptDocId, text); // so a later edit is known for one
+      if (!current && mark && !known) return "edited";
+    }
+    if (current) return "current";
     if (apply) {
+      _asMarkDoc_(k.promptDocId, null); // no mark while it is written: a run stopped here leaves a doc the next one rewrites
       doc.getBody().setText(k.a.promptText);
+      const written = doc.getBody().getText();
       doc.saveAndClose();
+      _asMarkDoc_(k.promptDocId, written);
     }
     return "stale";
   } catch (e) {
     Logger.log("[S53] Prompt doc for " + k.configId + " not refreshed: " + e.message);
     return "failed";
+  }
+}
+
+// The text KOS last wrote to a prompt doc, as the doc gives it back, in a mark
+// in the doc's description (null clears it). A mark that can't be written isn't an error: a doc
+// without one is taken as KOS's own text.
+const AS_DOC_MARK_RE = /\[KOS text (\d+)\]/;
+function _asDocHash_(text) { return String(_wupHash_(String(text).trim())); } // 55
+function _asMarkDoc_(docId, text) {
+  try {
+    DriveApp.getFileById(docId).setDescription(text === null ? "" : "KOS made this document and keeps its text up to date. " +
+      "An update to KOS leaves text you have edited here alone. [KOS text " + _asDocHash_(text) + "]");
+  } catch (e) {
+    Logger.log("[S53] A prompt doc's description couldn't be set: " + e.message);
   }
 }
 

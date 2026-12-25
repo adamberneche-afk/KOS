@@ -23,6 +23,13 @@ already public in this repo.
 3. They double-click **Update KOS** in the KOS folder: it downloads that
    release's package, uses it only if its SHA-256 is the one the sheet names,
    puts it in place and pushes it ([`tools/installer/`](../installer/README.md)).
+4. Their Ledger does the steps that follow, by itself (`35d_AfterUpdate.js`):
+   tabs, course data, scheduled jobs, prompts, the assignments already made.
+   A PR that adds one of those puts it in `finishSetupSteps_()` (35c), once,
+   for new installs and updated ones; CI fails on a scheduled job left out.
+   Something to do once, for one release (a repair of stored data, a new time
+   for a job teachers already have), is a step with `when: "update"` and
+   `release: <number>`.
 
 An install sends the library nothing, and the operator can't see from it who
 has updated. No flow reads the sheet or the copy: prompts come with the push.
