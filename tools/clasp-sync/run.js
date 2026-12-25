@@ -1749,7 +1749,8 @@ const INSTALL_VALUES_FOR = {
   'teacher-dashboard': DASHBOARD_VALUES.concat('KOS_RELEASE'),
   'student-dashboard': DASHBOARD_VALUES,
   // Its own ID too: a Ledger whose _CONFIG tab is missing or lost its SYSTEM_ROLE row still knows itself.
-  'central-ledger': ['CENTRAL_LEDGER_SS_ID', 'MASTER_STUDENT_TEMPLATE_ID', 'STUDENT_DASHBOARD_URL', 'TEACHER_DASHBOARD_URL', 'KOS_LIBRARY_ID'],
+  // Its release: when it changes, the steps after an update run by themselves (35d).
+  'central-ledger': ['CENTRAL_LEDGER_SS_ID', 'MASTER_STUDENT_TEMPLATE_ID', 'STUDENT_DASHBOARD_URL', 'TEACHER_DASHBOARD_URL', 'KOS_LIBRARY_ID', 'KOS_RELEASE'],
   'unified-manual': ['TEACHER_DASHBOARD_URL'],
 };
 const INSTALL_VALUES_FILE = 'zz_InstallValues.js';
@@ -1784,7 +1785,7 @@ function writeInstallValues({ install, registry, repoRoot, results }, workingDir
   const wanted = INSTALL_VALUES_FOR[project];
   const all = installValues(install, registry, repoRoot, wanted);
   // With a project that failed, the release isn't in: the update notice stays until a whole push.
-  if (Object.values(results).some((r) => r.startsWith('FAILED'))) all.KOS_RELEASE = Math.max(0, all.KOS_RELEASE - 1) || '';
+  if (project === 'teacher-dashboard' && Object.values(results).some((r) => r.startsWith('FAILED'))) all.KOS_RELEASE = Math.max(0, all.KOS_RELEASE - 1) || '';
   if (DASHBOARD_NAMES.includes(project) && !all.CENTRAL_LEDGER_SS_ID) {
     return 'install values: none yet. ' + (boundScriptId(path.join(registry, 'cas-ccps', 'central-ledger'))
       ? 'The registry has the Central Ledger\'s script but not its file (run.js --bind central-ledger=<its link>)'

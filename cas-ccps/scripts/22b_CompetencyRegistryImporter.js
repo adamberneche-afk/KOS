@@ -16,7 +16,8 @@
 //
 // RE-IMPORT BEHAVIOR:
 //   - Existing rows with the same competency_id are SKIPPED (not overwritten).
-//   - New IDs are appended.
+//   - New IDs are appended, except to a course started in this install (51c),
+//     which keeps the list its start wrote (55e: it wins over a built-in one).
 //   - To replace a competency, set active=FALSE on the old row manually,
 //     then change the ID in the CSV and re-import.
 //   - To do a full reset: delete all rows below the header in
@@ -101,6 +102,8 @@ function importCompetencyRegistry() {
   // ── Build rows to append ──────────────────────────────────────────────────
   const toAppend = [];
   let skipped    = 0;
+  const own = coursesTabRowsSure_().filter(function (c) { return c.competencies; }).map(function (c) { return c.code + "-"; });
+  const ownHere = own.filter(function (p) { return Array.from(existingIds).some(function (id) { return id.indexOf(p) === 0; }); });
 
   for (let i = 1; i < parsed.length; i++) {
     const row = parsed[i];
@@ -109,7 +112,7 @@ function importCompetencyRegistry() {
     const id = iId !== -1 ? String(row[iId] || "").trim() : "";
     if (!id) continue;
 
-    if (existingIds.has(id)) {
+    if (existingIds.has(id) || ownHere.some(function (p) { return id.indexOf(p) === 0; })) {
       skipped++;
       continue;
     }

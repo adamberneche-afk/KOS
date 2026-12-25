@@ -20,7 +20,7 @@
 //          compiling a Lesson Frame's competency-alignment section.
 //
 // ENTRY POINTS:
-//   importCompetencyRubrics()          — run by Finish Setup (35c), or by hand; safe to re-run
+//   importCompetencyRubrics()          — by hand; importCourseData() (51) runs importCompetencyRubrics_()
 //   validateRubricImport()             — run after import to verify data
 //   getRubricsForLesson_(compIds)      — called by Script 24 for full lesson,
 //                                        and by Script 27 for a Lesson Frame
@@ -75,13 +75,18 @@ const RUBRIC_CACHE_PREFIX  = "M2_RUBRIC_";
 
 // ---------------------------------------------------------------------------
 // importCompetencyRubrics
-// Run by importCourseData() (51), or by hand. Rewrites the CompetencyRubrics
-// tab from CompetencyRubrics.json, which the push carries. Safe to re-run: a
-// course the file doesn't have (one started in this install, 51c) keeps its
-// rows, after the file's.
+// Run by hand; importCompetencyRubrics_ is the same without the guard, for
+// importCourseData() (51), which an update's trigger runs too (35d). Rewrites
+// the CompetencyRubrics tab from CompetencyRubrics.json, which the push
+// carries. Safe to re-run: a course started in this install (51c) keeps its
+// rows, after the file's, and so does any other the file doesn't have.
 // ---------------------------------------------------------------------------
 function importCompetencyRubrics() {
   requireScriptOwnerInteractive_();
+  importCompetencyRubrics_();
+}
+
+function importCompetencyRubrics_() {
   const cfg = getConfig_();
   const ss  = SpreadsheetApp.openById(cfg.ledgerSsId);
 
@@ -111,31 +116,23 @@ function importCompetencyRubrics() {
     return;
   }
 
-  // ── Build rows, then the tab's rows for courses the file doesn't have ─────
-  const fromFile = rubrics.map(crRowOf_);
-  const rows = fromFile.concat(crOtherCourseRows_(crSheet, fromFile));
+  // ── The file's rows, then the ones the tab keeps ──────────────────────────
+  const inFile = rubrics.map(crRowOf_);
+  const kept = crKeptRows_(crSheet, inFile);
+  const fromFile = inFile.filter(function (r) { return !kept.some(function (k) { return crCourseOf_(k) === crCourseOf_(r); }); });
+  const rows = fromFile.concat(kept);
 
-  // ── Write header row ──────────────────────────────────────────────────────
-  crSheet.clearContents();
-  crSheet.getRange(1, 1, 1, CR_COL_COUNT)
-    .setValues([CR_HEADERS])
-    .setFontWeight("bold")
-    .setBackground("#f3f3f3");
-  crSheet.setFrozenRows(1);
-
-  // ── Batch write ────────────────────────────────────────────────────────────
   // IDs as text: see competencyIdText_ (00) for what Sheets does to "8175-1".
-  crSheet.getRange(2, CR_COMPETENCY_ID + 1, rows.length, 1).setNumberFormat("@");
-  crSheet.getRange(2, 1, rows.length, CR_COL_COUNT).setValues(rows);
+  courseTabWrite_(crSheet, CR_HEADERS, rows, [CR_COMPETENCY_ID + 1]); // 31
 
   // ── Invalidate cache ───────────────────────────────────────────────────────
   _invalidateRubricCache_();
 
-  Logger.log("[S32] Import complete: " + fromFile.length + " rubrics written" +
-    (rows.length > fromFile.length ? "; " + (rows.length - fromFile.length) + " row(s) of other courses kept" : "") + ".");
+  Logger.log("[S32] Import complete: " + fromFile.length + " rubrics from the file" +
+    (kept.length ? "; " + kept.length + " row(s) of other courses kept" : "") + ".");
   Logger.log("[S32] Cache invalidated.");
 
-  validateRubricImport();
+  _validateRubricImport_();
 }
 
 // One CompetencyRubrics row (CR_HEADERS' order) from a rubric in
@@ -154,18 +151,22 @@ function crRowOf_(r) {
   ];
 }
 
-// The tab's rows (CR_HEADERS' order, IDs as text) for courses rows has none
-// of. An older tab has no definition column: it reads as "".
-function crOtherCourseRows_(sheet, rows) {
+function crCourseOf_(row) { return row[CR_COMPETENCY_ID].split("-")[0]; }
+
+// The tab's rows (CR_HEADERS' order, IDs as text) that the file's don't
+// replace: courses it has none of, and one started in this install (51c),
+// which wins over a built-in course with its code everywhere (55e). An older
+// tab has no definition column: it reads as "".
+function crKeptRows_(sheet, inFile) {
   if (sheet.getLastRow() < 2) return [];
-  const courseOf = function (id) { return id.split("-")[0]; };
-  const have = {};
-  rows.forEach(function (r) { have[courseOf(r[CR_COMPETENCY_ID])] = true; });
+  const replaced = {};
+  inFile.forEach(function (r) { replaced[crCourseOf_(r)] = true; });
+  coursesTabRowsSure_().forEach(function (c) { if (c.competencies) replaced[c.code] = false; });
   return sheet.getDataRange().getValues().slice(1).map(function (r) {
     return CR_HEADERS.map(function (h, i) {
       return i === CR_COMPETENCY_ID ? competencyIdText_(r[i]) : r[i] === undefined ? "" : r[i];
     });
-  }).filter(function (r) { return r[CR_COMPETENCY_ID] && !have[courseOf(r[CR_COMPETENCY_ID])]; });
+  }).filter(function (r) { return r[CR_COMPETENCY_ID] && !replaced[crCourseOf_(r)]; });
 }
 
 // ---------------------------------------------------------------------------
@@ -175,6 +176,10 @@ function crOtherCourseRows_(sheet, rows) {
 // ---------------------------------------------------------------------------
 function validateRubricImport() {
   requireScriptOwnerInteractive_();
+  _validateRubricImport_();
+}
+
+function _validateRubricImport_() {
   const cfg   = getConfig_();
   const ss    = SpreadsheetApp.openById(cfg.ledgerSsId);
   const sheet = ss.getSheetByName(TABS.competencyRubrics);

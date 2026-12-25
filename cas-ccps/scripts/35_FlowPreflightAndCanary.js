@@ -990,6 +990,10 @@ function setupStatus_() {
   lines.push("  " + (count(ROLLOUT_CATCHUP_FN) ? "pending  " : "none     ") +
     "Lessons: rollout catch-up (" + ROLLOUT_CATCHUP_FN + "), one-off, " + catchUpToday + " of at most " +
     ROLLOUT_CATCHUP_MAX + " today" + (count(ROLLOUT_CATCHUP_FN) ? "" : "; scheduled only when the nightly rollout stops short"));
+  // The steps after an update (35d), a teacher's install only: a one-off too.
+  expected[AU_TRIGGER_FN] = true;
+  const update = afterUpdateStatus_();
+  if (update) lines.push("  " + (count(AU_TRIGGER_FN) ? "pending  " : "none     ") + "After an update (" + AU_TRIGGER_FN + "), one-off: " + update);
   const other = handlers.filter(function (h, i) { return !expected[h] && handlers.indexOf(h) === i; });
   if (other.length) lines.push("  Other triggers: " + other.join(", "));
 

@@ -6,8 +6,9 @@
 // PURPOSE: The setup guide's Ledger steps in one run from the menu, with no
 // script editor: the teacher's address and name, the overnight email's
 // address, the lesson and warm-up tabs, the course data, warm-ups and turn-in
-// codes (step 6), every trigger (step 7),
-// and the flow prompts, build spec, fixtures and preflight (steps 7 and 8).
+// codes (step 6), every trigger (step 7), the flow prompts, build spec,
+// fixtures and preflight (steps 7 and 8), and the blank files parts need.
+// The same list is what an update does by itself in a teacher's install (35d).
 // Each step reports OK, SKIPPED or FAILED and the run goes on; every step is
 // safe to repeat, so a run that stops or fails is run again. It ends with
 // showSetupStatus()'s checklist lines that are still MISSING (the class
@@ -22,33 +23,41 @@
 
 // The steps, in the guide's order. Built when called (each run sees the
 // functions as the project has them). note: a short result, or "" for OK.
+// when: "setup" for a step an update leaves alone (the teacher's choices, the
+// fixtures), "update" for one a new install has no need of; without one, both.
+// So a new tab, scheduled job or import goes here once and reaches both. A
+// step for one update alone has release: <number> (35d).
 const FS_LAST_STEP = 7;
+const FS_BUSY = "KOS is setting itself up after an update. Nothing is wrong: try again in ten minutes.";
 
 function finishSetupSteps_() {
   return [
-    { step: 4, what: "The teacher's address and name", run: fsTeacher_ },
-    { step: 4, what: "The overnight email goes to the teacher", run: fsNotifyEmail_ },
-    { step: 6, what: "The lesson and warm-up tabs", run: function () {
+    { key: "teacher", when: "setup", step: 4, what: "The teacher's address and name", run: fsTeacher_ },
+    { key: "notify", when: "setup", step: 4, what: "The overnight email goes to the teacher", run: fsNotifyEmail_ },
+    { key: "tabs", step: 6, what: "The lesson and warm-up tabs", run: function () {
       createModule2Tabs_(); createWarmUpTabs_(); ensureLessonScheduleTab_(SpreadsheetApp.openById(getConfig_().ledgerSsId)); return ""; } },
-    { step: 6, what: "Course data (competencies, rubrics, pacing guide)", run: fsCourseData_ },
-    { step: 6, what: "Warm-ups on (M2_ENABLED)", run: fsWarmUpsOn_ },
-    { step: 6, what: "Turn-in codes for every course (TURN_IN_CODE_COURSES)", run: fsTurnInCodes_ },
-    { step: 7, what: "Intake jobs", run: function () { installIntakeTriggers(); return ""; } },
-    { step: 7, what: "Feedback and warm-up jobs", run: function () {
+    { key: "course-data", step: 6, what: "Course data (competencies, rubrics, pacing guide)", run: fsCourseData_ },
+    { key: "warm-ups", when: "setup", step: 6, what: "Warm-ups on (M2_ENABLED)", run: fsWarmUpsOn_ },
+    { key: "turn-in-codes", when: "setup", step: 6, what: "Turn-in codes for every course (TURN_IN_CODE_COURSES)", run: fsTurnInCodes_ },
+    { key: "cycle", step: 7, what: "The Ledger cycle (one trigger runs the jobs below)", run: function () { installLedgerCycle(); return ""; } },
+    { key: "intake", step: 7, what: "Intake jobs", run: function () { installIntakeTriggers(); return ""; } },
+    { key: "feedback-jobs", step: 7, what: "Feedback and warm-up jobs", run: function () {
       installFlowInputTriggers(); installWarmUpFlowTriggers(); installQueueWatchdogTrigger(); installRegistrationTrigger();
-      installAlignmentBackfillTrigger(); return ""; } },
-    { step: 7, what: "The Ledger cycle (one trigger runs the jobs above)", run: function () { installLedgerCycle(); return ""; } },
-    { step: 7, what: "Nightly and weekly jobs", run: function () {
+      installAlignmentBackfillTrigger(); installPartUnlocks(); installTurnInCheckFlow(); return ""; } },
+    { key: "nightly", step: 7, what: "Nightly and weekly jobs", run: function () {
       // The guard-free halves of setupStudentContextDocs() and installDeployVersionReportTrigger(): a menu item
       // counts as a trigger for gas-lint's owner-guard-kind check.
       installWarmUpTriggers(); installArtifactSyncTrigger(); installLessonPlanTrigger(); createStudentAggregatorTabs_();
       installStudentAggregatorTrigger_(); setupCompetencySuggestions(); _installDeployVersionReportTrigger_();
       installLessonRolloutTrigger(); return ""; } },
-    { step: 7, what: "The morning and afternoon notices", run: function () { installMorningCheckTrigger(); installAfternoonNoticeTrigger(); return ""; } },
-    { step: 7, what: "The Ledger tab's columns", run: function () { checkLedgerSchema(); return ""; } },
-    { step: 8, what: "Flow prompts and the build spec (FlowPrompts, FlowBuildSpec)", run: function () { syncFlowPromptsToSheet(); syncFlowBuildSpec(); return ""; } },
-    { step: 8, what: "A fixture row for each flow", run: function () { installFlowFixtures(); return ""; } },
-    { step: 7, what: "The preflight", run: function () { runFlowPreflightCheck(); return ""; } },
+    { key: "notices", step: 7, what: "The morning and afternoon notices", run: function () { installMorningCheckTrigger(); installAfternoonNoticeTrigger(); return ""; } },
+    { key: "columns", step: 7, what: "The Ledger tab's columns", run: function () { checkLedgerSchema(); return ""; } },
+    { key: "prompts", step: 8, what: "Flow prompts and the build spec (FlowPrompts, FlowBuildSpec)", run: function () { syncFlowPromptsToSheet(); syncFlowBuildSpec(); return ""; } },
+    { key: "fixtures", when: "setup", step: 8, what: "A fixture row for each flow", run: function () { installFlowFixtures(); return ""; } },
+    { key: "assignments", when: "update", step: 9, what: "The assignments already made", run: auAssignments_ },
+    { key: "templates", step: 9, what: "Blank files for parts that need one", run: fsTemplates_ },
+    { key: "preflight", step: 7, what: "The preflight", run: function () { runFlowPreflightCheck(); return ""; } },
+    { key: "check", when: "update", step: 7, what: "A check of the result", run: auCheck_ },
   ];
 }
 
@@ -77,15 +86,19 @@ function finishSetupPrecheck_() {
     return "The Ledger has no " + CONFIG_TAB_NAME + " tab yet. Run the setup wizard in the Unified Manual first: it makes it. " +
       "In the Manual's menu, ⚙️ Assignment System, that is 🚀 Run Admin + Teacher Setup, or 🔄 Re-Run Setup (Advanced) once it has run.";
   }
+  if (afterUpdateBusy_()) return FS_BUSY;
   return "";
 }
 
 // opts.ui: for the teacher's name when it isn't set. Returns { results:
 // [{ step, what, status: OK|SKIPPED|FAILED, note }], missing: [checklist
-// lines still MISSING through step 7; 8 to 10 come after it] }.
+// lines still MISSING through step 7; 8 to 10 come after it] }, or only
+// { busy } when an update's steps began while the teacher was asked.
 function finishSetupRun_(opts) {
   opts = opts || {};
-  const results = finishSetupSteps_().map(function (s) {
+  if (!afterUpdateHold_()) return { busy: FS_BUSY, results: [], missing: [] }; // 35d
+  const isNew = !ScriptApp.getProjectTriggers().length; // its first run makes them
+  const results = finishSetupSteps_().filter(function (s) { return s.when !== "update"; }).map(function (s) {
     let status = "OK", note = "";
     try {
       note = s.run(opts) || "";
@@ -104,10 +117,12 @@ function finishSetupRun_(opts) {
   } catch (e) {
     missing = ["The setup checklist couldn't be read: " + e.message];
   }
+  afterUpdateSetUp_(isNew && results.every(function (r) { return r.status !== "FAILED"; }));
   return { results: results, missing: missing };
 }
 
 function finishSetupSummary_(res) {
+  if (res.busy) return res.busy;
   const lines = res.results.map(function (r) {
     return (r.status === "OK" ? "✓ " : r.status === "SKIPPED" ? "– " : "✗ ") + r.what + (r.note ? ": " + r.note : "");
   });
@@ -176,6 +191,14 @@ function fsTurnInCodes_() {
   if (v) return "already set (" + v + ")";
   setSharedConfigValue_("TURN_IN_CODE_COURSES", "all");
   return "on for every course";
+}
+
+// A blank file for each Form, Slides or Sheet part that has none (68b).
+function fsTemplates_(opts) {
+  const r = makeMissingWorkTemplates();
+  if (opts.update) opts.update.rows = opts.update.rows.concat(r.made); // 35d
+  if (r.failed.length) throw new Error(r.failed.length + " couldn't be made: " + r.failed[0].reason);
+  return r.made.length ? r.made.length + " made" : "";
 }
 
 // A teacher whose course isn't in the repo starts it from the Teacher

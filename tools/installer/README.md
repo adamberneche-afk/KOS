@@ -85,9 +85,9 @@ a newer package someone unzipped by hand. If a window closed in the middle of
 step 2, **Update KOS.cmd** puts the old folder back and does it again. A second
 window opened meanwhile says so and stops.
 
-It updates the code. It doesn't yet run the steps the Central Ledger needs
-after a push (new tabs and columns, new jobs, the prompts tab): the Ledger's
-overnight email names those.
+The steps the Central Ledger needs after that (new tabs and columns, new jobs,
+the prompts tab) it does by itself: it sees that its release number changed
+and starts them, within half an hour (`35d_AfterUpdate.js`).
 
 ## The commands
 

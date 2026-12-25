@@ -1107,7 +1107,7 @@ test('an install\'s Ledger carries the library\'s ID: only the recorded one, loo
   assert.equal(w.library().length, 3);
 
   r = push(id);
-  assert.match(r.out, /KOS_LIBRARY_ID built in/);
+  assert.match(r.out, /KOS_LIBRARY_ID, KOS_RELEASE built in/);
   assert.match(built(), new RegExp('"KOS_LIBRARY_ID": "' + id + '"'));
   assert.ok(!r.out.includes(id), 'its name, never its ID');
   push('down');
@@ -1451,11 +1451,17 @@ test('an install whose push only half worked keeps the update notice: the Teache
   put('central-ledger', { scriptId: 'SCRIPT-PILOT-CL', parentId: 'LEDGER' + 'x'.repeat(30) });
   put('teacher-dashboard', { scriptId: 'SCRIPT-PILOT-TD' });
   put('student-dashboard', { scriptId: 'SCRIPT-PILOT-SD' });
-  const release = () => (/"KOS_RELEASE": "(\d+)"/.exec(fs.readFileSync(path.join(w.repo, 'cas-ccps', '.clasp-build', 'teacher-dashboard', 'zz_InstallValues.js'), 'utf8')) || [])[1];
+  const release = (p = 'teacher-dashboard') => (/"KOS_RELEASE": "(\d+)"/.exec(fs.readFileSync(path.join(w.repo, 'cas-ccps', '.clasp-build', p, 'zz_InstallValues.js'), 'utf8')) || [])[1];
   const push = () => w.run(['--registry', w.registry, '--repo-root', w.repo]);
+  const sync = path.join(w.repo, 'tools', 'clasp-sync', 'sync.js'), stub = fs.readFileSync(sync, 'utf8');
+  // A dashboard, first in a first push, failed: the Ledger has this release's code all the same, so its steps are this release's.
+  fs.writeFileSync(sync, "if (process.argv[2] === 'student-dashboard') { console.error('boom'); process.exit(1); }\n" + stub);
+  assert.equal(push().status, 1);
+  assert.deepEqual([release(), release('central-ledger')], ['2', '3']);
+  fs.writeFileSync(sync, stub);
   assert.equal(push().status, 0);
   assert.equal(release(), '3');
-  const sync = path.join(w.repo, 'tools', 'clasp-sync', 'sync.js'), stub = fs.readFileSync(sync, 'utf8');
+  assert.equal(release('central-ledger'), '3', 'the steps after an update run by it (35d)');
   fs.writeFileSync(sync, "if (process.argv[2] === 'central-ledger') { console.error('boom'); process.exit(1); }\n" + stub);
   assert.equal(push().status, 1);
   assert.equal(release(), '2', 'the library names 3, so the notice stays');

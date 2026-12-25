@@ -13,7 +13,8 @@
 //          seeds to Script 24 for inclusion in WarmUpQueue snapshots.
 //
 // ENTRY POINTS:
-//   importPacingGuide()          — run by importCourseData() (51), or by hand
+//   importPacingGuide()          — by hand; importCourseData() (51) runs importPacingGuide_()
+//   courseTabWrite_(...)         — a whole course tab from its file (here, 32)
 //   courseFileText_(name)        — a course file the push carries (22b, 32)
 //   resolveUnitForDate_(dateStr) — called by Script 23 (shadow matrix)
 //   getWarmUpAnchor_(dateStr, courseName) — called by Script 24 (snapshot)
@@ -76,13 +77,18 @@ const PACING_CACHE_MAX_BYTES   = 100 * 1024; // CacheService's per-value limit
 
 // ---------------------------------------------------------------------------
 // importPacingGuide
-// Run by Finish Setup (35c), or by hand from the Script Editor.
+// Run by hand from the Script Editor; importPacingGuide_ is the same without
+// the guard, for importCourseData() (51), which an update's trigger runs too (35d).
 // Reads PacingGuide_CAS_Context.json, which the push carries (courseFileText_).
 // Writes all units to the PacingGuide tab on the Central Ledger.
-// Safe to re-run — clears existing data and rewrites from JSON.
+// Safe to re-run — a tab that already matches the file isn't written.
 // ---------------------------------------------------------------------------
 function importPacingGuide() {
   requireScriptOwnerInteractive_();
+  importPacingGuide_();
+}
+
+function importPacingGuide_() {
   const cfg = getConfig_();
   const ss  = SpreadsheetApp.openById(cfg.ledgerSsId);
 
@@ -112,14 +118,6 @@ function importPacingGuide() {
     return;
   }
 
-  // ── Write header row ──────────────────────────────────────────────────────
-  pgSheet.clearContents();
-  pgSheet.getRange(1, 1, 1, PG_HEADERS.length)
-    .setValues([PG_HEADERS])
-    .setFontWeight("bold")
-    .setBackground("#f3f3f3");
-  pgSheet.setFrozenRows(1);
-
   // ── Build rows ────────────────────────────────────────────────────────────
   const rows = units.map(u => [
     String(u.lesson_unit_id         || "").trim(),
@@ -144,20 +142,39 @@ function importPacingGuide() {
     _stringifyPacingJsonField_(u.studio_flow_hooks, PG_JSON_FIELDS.studio_flow_hooks)
   ]);
 
-  // ── Batch write ────────────────────────────────────────────────────────────
+  // ── Write ─────────────────────────────────────────────────────────────────
   // Keep the dates as text: a written "YYYY-MM-DD" otherwise becomes a Date
   // cell, which _loadPacingGuide_ used to read back as "Fri Sep 25 2026 ...".
-  pgSheet.getRange(2, PG.APPROX_START + 1, rows.length, 2).setNumberFormat("@");
-  pgSheet.getRange(2, 1, rows.length, PG_HEADERS.length).setValues(rows);
+  const wrote = courseTabWrite_(pgSheet, PG_HEADERS, rows, [PG.APPROX_START + 1, PG.APPROX_END + 1]);
 
   // ── Invalidate cache ──────────────────────────────────────────────────────
   _clearPacingGuideCache_();
 
-  Logger.log("[S31] Pacing guide imported: " + rows.length + " units.");
+  Logger.log("[S31] Pacing guide " + (wrote ? "imported: " : "already in the tab: ") + rows.length + " units.");
   Logger.log("[S31] Cache invalidated.");
 
   // ── Validate ──────────────────────────────────────────────────────────────
-  validatePacingGuide();
+  _validatePacingGuide_();
+}
+
+// A whole course tab, header first, written over what is there. It is never
+// cleared first, so no job that reads it meets an empty tab, and a tab that
+// already reads the same isn't written at all. textColumns (1-based) are kept
+// as text. Returns whether it wrote.
+function courseTabWrite_(sheet, headers, rows, textColumns) {
+  const want = [headers].concat(rows);
+  const had = sheet.getLastRow(), width = Math.max(sheet.getLastColumn(), headers.length);
+  const text = function (v) { return String(v === undefined || v === null ? "" : v); };
+  if (had === want.length && sheet.getRange(1, 1, had, width).getValues().every(function (r, i) {
+    return r.every(function (v, j) { return text(v) === text(want[i][j]); });
+  })) return false;
+  textColumns.forEach(function (c) { sheet.getRange(2, c, rows.length, 1).setNumberFormat("@"); });
+  sheet.getRange(1, 1, want.length, headers.length).setValues(want);
+  if (had > want.length) sheet.getRange(want.length + 1, 1, had - want.length, width).clearContent();
+  if (width > headers.length) sheet.getRange(1, headers.length + 1, want.length, width - headers.length).clearContent();
+  sheet.getRange(1, 1, 1, headers.length).setFontWeight("bold").setBackground("#f3f3f3");
+  sheet.setFrozenRows(1);
+  return true;
 }
 
 // ---------------------------------------------------------------------------
@@ -165,6 +182,10 @@ function importPacingGuide() {
 // ---------------------------------------------------------------------------
 function validatePacingGuide() {
   requireScriptOwnerInteractive_();
+  _validatePacingGuide_();
+}
+
+function _validatePacingGuide_() {
   const cfg = getConfig_();
   const ss  = SpreadsheetApp.openById(cfg.ledgerSsId);
   const sheet = ss.getSheetByName(TABS.pacingGuide);

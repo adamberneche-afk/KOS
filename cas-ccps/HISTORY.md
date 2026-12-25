@@ -5758,3 +5758,46 @@ Not run live. Two things only a school laptop can show: whether a school-wide
 search finds the sheet from clasp's sign-in, and whether the laptop may
 download from GitHub. Tests: `kos-library.test.js`, `kos-library-sync.test.js`,
 `installer-update.test.js`, `clasp-run.test.js`.
+
+## After an update, a teacher's Ledger sets itself up, 2026-12-25
+
+Update KOS put new code in place, and the steps that code needs (a new tab or
+job, the prompts tab, course data, assignments already made) still waited for
+someone to run functions by name, which no teacher would.
+
+- **The release number starts it** (`35d_AfterUpdate.js`). The push now builds
+  `KOS_RELEASE` into the Ledger too. The queue watchdog's run compares it with
+  the last release whose steps finished and asks for a one-off run. No standing
+  trigger was added. The operator's own Ledger has no such number and none of
+  this: a push there is followed by hand, as before.
+- **One list, not two.** The steps are Finish Setup's (35c), less the ones that
+  ask the teacher or set a choice of theirs. A release adds to that list only
+  when it brings a new kind of step, and `after-update.test.js` fails when a
+  scheduled job is added and no step makes it.
+- **It carries on and doesn't give up.** Each step done is written down; one
+  that fails gets three tries a day, every day, and the morning notice says
+  what is stuck after half a day. The check at the end is afterPush()'s (35b),
+  for the four things the steps answer for.
+- **What it must not undo.** Assignment prompt docs now carry a mark of the
+  text KOS wrote, so one the teacher edited keeps their words. A course started
+  in the install keeps its rubrics and competency list, though a release brings
+  a built-in course with its code. The course tabs are written over, not
+  emptied first, since students' jobs may be reading them, and not written at
+  all when nothing changed.
+- **A tab that can't be read is not an empty one.** The Courses and Lessons
+  readers fall back to the built-in list when Google fails a read, which is
+  right for a page and wrong for an import: it would put KOS's own version over
+  the teacher's. The importers and the assignment refresh stop there instead,
+  and the step is tried again.
+- **One at a time.** Finish Setup and an update's run share one mark, claimed
+  after the teacher presses OK, so a scheduled job isn't made twice.
+- **Finish Setup gained what a new install was missing:** a blank file for each
+  Form, Slides or Sheet part, and the jobs that open a lesson's next part and
+  read turn-in checks, which it left to the script editor.
+- What an update changed is credited to it in ConfigChangeLog and left out of
+  the overnight email.
+
+Not run live. How long the steps take in Google isn't known, which is why a run
+stops at three and a half minutes and another carries on. Tests:
+`after-update.test.js`, `finish-setup.test.js`, `assignment-refresh.test.js`,
+`course-start.test.js`, `clasp-run.test.js`.

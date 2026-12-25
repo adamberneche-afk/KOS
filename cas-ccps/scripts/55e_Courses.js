@@ -29,6 +29,7 @@ const COURSES_CACHE_KEY = "CAS_COURSES_TAB_V1";
 const COURSES_CACHE_SECONDS = 600;
 
 let _coursesTabMemo_ = null;
+let _coursesTabUnread_ = false; // the memo is empty because the read failed
 
 /**
  * One course's settings: { code, word, title, docTitle, subject, persona,
@@ -50,9 +51,17 @@ function coursesTabRows_() {
   return _coursesTabMemo_;
 }
 
+/** The same, but a tab that couldn't be read is an error: the importers (22b, 32) would take it for no course started here. */
+function coursesTabRowsSure_() {
+  const rows = coursesTabRows_();
+  if (_coursesTabUnread_) throw new Error("The Courses tab couldn't be read, so this wasn't imported. Try again.");
+  return rows;
+}
+
 /** Forget what was read, so the next read is of the tab itself. */
 function coursesTabForget_() {
   _coursesTabMemo_ = null;
+  _coursesTabUnread_ = false;
   try { CacheService.getScriptCache().remove(COURSES_CACHE_KEY); } catch (e) { /* nothing cached */ }
 }
 
@@ -71,6 +80,7 @@ function _coursesTabValues_() {
   } catch (e) {
     console.warn("[S55e] The Courses tab couldn't be read (" + String(e && e.message || e).slice(0, 120) +
       "); this run uses the built-in courses only.");
+    _coursesTabUnread_ = true;
     return [];
   }
   try {

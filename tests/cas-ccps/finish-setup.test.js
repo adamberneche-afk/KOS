@@ -13,7 +13,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
-const { loadGasFiles } = require('../harness/gas-sandbox');
+const { loadGasFiles, letScriptsMakeFiles } = require('../harness/gas-sandbox');
 
 const ROOT = path.join(__dirname, '..', '..');
 const PROJECT = require('../../tools/gas-lint/project-map.json')['cas-ccps:central-ledger'];
@@ -30,6 +30,7 @@ function load(opts = {}) {
   props.setProperty('ADMIN_SS_ID', ss.getId());
   if (!opts.noLedger) ss.insertSheet('Ledger');
   if (!opts.noConfig) ss.insertSheet('_CONFIG').appendRow(['Key', 'Value']);
+  letScriptsMakeFiles(sandbox); // a blank file for each part that needs one (68b)
   return Object.assign(env, { ss, props });
 }
 
@@ -66,6 +67,7 @@ test('one run: the teacher, the overnight email, warm-ups on, every expected tri
   const config = Object.fromEntries(env.ss.getSheetByName('_CONFIG').getDataRange().getValues());
   assert.equal(config.ADMIN_NOTIFY_EMAIL, 'teacher@example.com');
   assert.equal(config.TURN_IN_CODE_COURSES, 'all', 'turn-in codes on for every course');
+  assert.equal(Object.keys(config).filter((k) => /^WORK_TEMPLATE_/.test(k) && config[k]).length, 3, 'a blank file for each part that needs one');
   assert.equal(by['Turn-in codes for every course (TURN_IN_CODE_COURSES)'].note, 'on for every course');
   assert.equal(by[COURSE_DATA].status, 'OK', by[COURSE_DATA].note);
   assert.match(by[COURSE_DATA].note, /^20 pacing unit\(s\), \d+ no-school day\(s\)$/);

@@ -177,6 +177,18 @@ say so to the operator.
   `setupCompetencySuggestions()` (`30_SCRSuggestionEngine`), Central
   Ledger.
 
+### `runAfterUpdate`
+
+- **Runs:** in a teacher's install only, once, a minute after the queue
+  watchdog sees a new release (`35d_AfterUpdate`): the steps after an update.
+  A run out of time, or a step that failed, is carried on ten or so minutes
+  later, a step at most three times a day, then again the next day.
+- **Ran?** `showSetupStatus()`: "After an update"; Executions has each step.
+- **Breaks first:** nothing a student sees: a new tab, job or prompt waits.
+  The morning notice says so after half a day.
+- **Restart:** nothing to install: the watchdog asks for it again. 🏁 Finish
+  Setup does most of the same steps by hand.
+
 ### `runFlow2DriftProbe`, `runFlow2ConsistencyProbe`, `onLedgerChangeProbe`, `runLessonRolloutCatchUp`
 
 - **Runs:** measurement and repair, not daily work: the drift probe at
@@ -342,6 +354,7 @@ WAITING ON YOU; SCR suggestions.
 | `registerDeliveredWarmUps` | every `mins` (computed) min | `restoreLedgerTriggers()` (64_LedgerCycle.js) | yes |
 | `reportDeployVersion` | every 6 h | `_installDeployVersionReportTrigger_()` (00_SharedConfig.js) | yes |
 | `runAfternoonNotice` | daily, about 15:00 | `installAfternoonNoticeTrigger()` (86b_AfternoonNotice.js) | yes |
+| `runAfterUpdate` | once, after AU_DELAY_MS | `afterUpdateWatch_()` (35d_AfterUpdate.js) | yes |
 | `runAlignmentLogBackfill_` | every `mins` (computed) min | `restoreLedgerTriggers()` (64_LedgerCycle.js) | yes |
 | `runFlow2ConsistencyProbe` | daily, about 07:00 | `installFlow2ConsistencyProbe()` (39e_ConsistencyProbe.js) | yes |
 | `runFlow2DriftProbe` | daily, about 06:00 | `installFlow2DriftProbe()` (39b_Flow2Provenance.js) | yes |

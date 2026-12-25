@@ -15,9 +15,9 @@ const { loadGasFiles, zipBase64 } = require('../harness/gas-sandbox');
 
 const S = (f) => path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', f);
 const FILES = ['00_SharedConfig.js', '00r_RunRecord.js', '00b_ScriptOwnerGuard.js', '00c_CentralLedgerShared.js', '00h_SharedConfigWrite.js',
-  '31_PacingGuideManager.js', '32_CompetencyRubricImporter.js', '40_FlowPrompts.js', '51b_CourseExport.js', '51c_CourseStart.js', '55e_Courses.js'].map(S);
+  '22b_CompetencyRegistryImporter.js', '31_PacingGuideManager.js', '32_CompetencyRubricImporter.js', '40_FlowPrompts.js', '51b_CourseExport.js', '51c_CourseStart.js', '55e_Courses.js'].map(S);
 const EXPOSE = ['previewStartCourses', 'startCourses', 'courseInfo_', 'coursesTabForget_', 'flowCourseTitle_',
-  'schoolCourseCodes_', 'COURSES_TAB_HEADERS', 'CR_HEADERS', 'importCompetencyRubrics'];
+  'schoolCourseCodes_', 'COURSES_TAB_HEADERS', 'CR_HEADERS', 'importCompetencyRubrics', 'importCompetencyRegistry'];
 
 // A made-up export: two duty areas, three task pages, one optional.
 const page = (title, body) => '<html><head><title>' + title + '</title></head><body>' + body + '</body></html>';
@@ -102,6 +102,26 @@ test('starting a course replaces its rubric and registry rows, keeps the others,
 
 // Finish Setup says "Safe to run again", and every install's push now carries
 // the file, so a second run must not cost a teacher the course they started.
+test('a course tab is written over, never emptied first, and one that already matches isn\'t written', () => {
+  const env = setUp();
+  const write = env.sandbox.courseTabWrite_, tab = env.ss.insertSheet('T');
+  [['a', 'b', 'gone'], [1, 'x', 'y'], [2, 'x', 'y'], [3, 'x', 'y']].forEach((r) => tab.appendRow(r));
+  const did = [], range = tab.getRange.bind(tab);
+  ['clear', 'clearContents'].forEach((f) => { tab[f] = () => { throw new Error('emptied'); }; });
+  tab.getRange = (...a) => { const g = range(...a); const set = g.setValues.bind(g);
+    g.setValues = (v) => { did.push('write ' + a.join(',')); return set(v); };
+    g.clearContent = () => { did.push('clear ' + a.join(',')); set(Array.from({ length: a[2] }, () => new Array(a[3]).fill(''))); return g; };
+    return g; };
+  assert.equal(write(tab, ['a', 'b'], [[1, 'x'], [2, 'new']], []), true);
+  assert.deepEqual(did, ['write 1,1,3,2', 'clear 4,1,1,3', 'clear 1,3,3,1'], 'the new rows first, then what is left over');
+  assert.deepEqual(rows(env.ss, 'T').map((r) => r.join('|').replace(/\|+$/, '')).filter(Boolean), ['a|b', '1|x', '2|new']);
+  did.length = 0;
+  tab.rows = tab.rows.slice(0, 3).map((r) => r.slice(0, 2));
+  assert.equal(write(tab, ['a', 'b'], [['1', 'x'], [2, 'new']], []), false, 'Sheets keeps "1" as a number');
+  assert.deepEqual(did, []);
+  assert.equal(write(tab, ['a', 'b'], [[1, 'x'], [2, 'new'], [3, 'z']], []), true);
+});
+
 test('importing the rubrics again keeps a course started here, and rewrites the built-in ones', () => {
   const env = setUp();
   env.exported.startCourses();
@@ -131,6 +151,33 @@ test('importing the rubrics again keeps a course started here, and rewrites the 
   const kept = written.filter((r) => r[1] === '8199');
   assert.equal(kept.length, 4);
   assert.ok(kept.every((r) => r.length === 9 && r[8] === ''), JSON.stringify(kept.map((r) => r[8])));
+
+  // A built-in course with the same code as one started here: the started one's rows stay (55e).
+  env.sandbox.HtmlService._files.CompetencyRubrics = JSON.stringify({ competency_rubrics: file.competency_rubrics
+    .concat([1, 2, 3, 4].map((n) => Object.assign({}, file.competency_rubrics[0], { competency_id: '8199-' + n, course: '8199' }))) });
+  env.exported.importCompetencyRubrics();
+  assert.deepEqual(rows(env.ss, 'CompetencyRubrics').slice(1).map((r) => [r[0], r[4]]).filter((r) => /^8199/.test(r[0])),
+    [['8199-1', 'Define retailing'], ['8199-2', 'Identify retail trends'], ['8199-3', 'Explain the selling process'], ['8199-12', 'Stored as a date']]);
+
+  // And its registry rows: the built-in list's other numbers aren't added to it.
+  env.sandbox.HtmlService._files.CompetencyRegistry = 'competency_id,competency_text,subject,grade_band,strand,teacher_email,active\n' +
+    ['8199-3', '8199-4', '8175-2'].map((id) => id + ',From the file,Retail,9-12,Duty,,TRUE').join('\n');
+  env.exported.importCompetencyRegistry();
+  assert.deepEqual(rows(env.ss, 'CompetencyRegistry').slice(1).map((r) => r[0]), ['8175-1', '8199-1', '8199-2', '8199-3', '8175-2']);
+
+  // The Courses tab can't be read: that isn't "no course was started here", so nothing is written.
+  const before = ['CompetencyRubrics', 'CompetencyRegistry'].map((t) => JSON.stringify(rows(env.ss, t)));
+  const find = env.ss.getSheetByName.bind(env.ss);
+  env.ss.getSheetByName = (n) => { if (n === 'Courses') throw new Error('Service Spreadsheets failed'); return find(n); };
+  for (const run of ['importCompetencyRubrics', 'importCompetencyRegistry']) {
+    env.exported.coursesTabForget_();
+    assert.throws(() => env.exported[run](), /The Courses tab couldn't be read, so this wasn't imported/);
+  }
+  env.ss.getSheetByName = find;
+  assert.deepEqual(['CompetencyRubrics', 'CompetencyRegistry'].map((t) => JSON.stringify(rows(env.ss, t))), before);
+  env.exported.coursesTabForget_();
+  env.exported.importCompetencyRubrics();
+  assert.equal(JSON.stringify(rows(env.ss, 'CompetencyRubrics')), before[0]);
 
   // A build without the file: said in the log, and the tab is left alone.
   env.sandbox.HtmlService._files.CompetencyRubrics = null;

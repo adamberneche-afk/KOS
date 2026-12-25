@@ -19,6 +19,8 @@
 // A change is a ConfigChangeLog row: ADDED, CHANGED or REMOVED. ⚙ Settings
 // already logs its own writes, with the teacher, in SettingsLog (07); a
 // _CONFIG change it logged since the last check is credited to that teacher.
+// What an update's own steps wrote in a teacher's install (35d: the prompts,
+// a new part's blank file) is credited to the update, and isn't a line.
 // Anything else (a hand edit, a script that keeps no log) says "not
 // recorded". Changes are found at the next check, so When is when the
 // check saw it, up to 6 hours late.
@@ -126,7 +128,10 @@ function configChangeCheck_(ss, props, now) {
     const was = last.state[k], is = current[k];
     if (was && is && was.fingerprint === is.fingerprint) return;
     const e = is || was;
-    const credited = e.source === CCL_SOURCES.config && by[e.key];
+    const isPrompt = e.source === CCL_SOURCES.prompt;
+    const credited = (e.source === CCL_SOURCES.config && by[e.key]) ||
+      (isPrompt || (e.source === CCL_SOURCES.config && !was)) && afterUpdateMade_(props, isPrompt, e.key, isPrompt &&
+        (is ? is.fingerprint === _cclFingerprint_(flowPromptText_(e.key)) : FLOW_PROMPT_KEYS.indexOf(e.key) === -1)); // 35d
     changes.push({ source: e.source, key: e.key, change: !was ? "ADDED" : !is ? "REMOVED" : "CHANGED",
       old: was ? was.fingerprint : "", now: is ? is.fingerprint : "", by: credited || CCL_NOT_RECORDED });
   });
@@ -143,12 +148,13 @@ function configChangeCheck_(ss, props, now) {
   return { first: false, changes: changes };
 }
 
-// The setup checks' line, or "" when nothing changed.
+// The setup checks' line, or "" when nothing changed but by an update.
 function configChangeLine_(result) {
-  if (!result || !result.changes.length) return "";
-  const n = result.changes.length;
+  const changes = ((result && result.changes) || []).filter(function (c) { return c.by.indexOf(AU_CREDIT) !== 0; });
+  if (!changes.length) return "";
+  const n = changes.length;
   return "Configuration: " + n + " change" + (n === 1 ? "" : "s") + " since the last check (" +
-    result.changes.map(function (c) { return c.key + " " + c.change.toLowerCase(); }).join(", ") +
+    changes.map(function (c) { return c.key + " " + c.change.toLowerCase(); }).join(", ") +
     "). " + CCL_LOG_TAB + " has when and, where known, who";
 }
 

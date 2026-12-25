@@ -1885,8 +1885,34 @@ function makeStudioEvent(inputMap) {
   return { workflow: { actionInvocation: { inputs } } };
 }
 
+// New Forms, decks and sheets as Drive files, for code that makes them
+// (cas-ccps 68b_WorkTemplates.js). A test asks for it: the FormApp and
+// SlidesApp mocks above only read, so a script that makes a file where no
+// test expects one throws. Returns { made: FakeDriveFile[], forms }.
+// opts.formFails: FormApp.create throws that message.
+function letScriptsMakeFiles(sandbox, opts = {}) {
+  const made = [], forms = [];
+  const register = (id, name, type) => {
+    const f = new FakeDriveFile(id || 'made-' + (made.length + 1), name, 'application/vnd.google-apps.' + type);
+    sandbox.DriveApp._registerFile(f);
+    made.push(f);
+    return f;
+  };
+  sandbox.SlidesApp.create = (title) => { const f = register('', title, 'presentation'); return { getId: () => f.getId() }; };
+  sandbox.FormApp.create = (title) => {
+    if (opts.formFails) throw new Error(opts.formFails);
+    const f = register('', title, 'form');
+    const form = { collectEmail: true, getId: () => f.getId(), setCollectEmail(v) { this.collectEmail = v; return this; } };
+    forms.push(form);
+    return form;
+  };
+  const createSheet = sandbox.SpreadsheetApp.create.bind(sandbox.SpreadsheetApp);
+  sandbox.SpreadsheetApp.create = (name) => { const s = createSheet(name); register(s.getId(), name, 'spreadsheet'); return s; };
+  return { made, forms };
+}
+
 module.exports = {
-  makeHtmlServiceMock,
+  makeHtmlServiceMock, letScriptsMakeFiles,
   loadGasFile, loadGasFiles, FakeSheet, FakeSpreadsheet,
   FakeDriveFolder, FakeDriveFile, FakeDoc, makeStudioEvent, zipBase64,
   makeDriveAdvancedMock, makeWorkSheetMock,
