@@ -142,6 +142,9 @@ test('a project the Ledger can\'t read publishes its settings\' fingerprints, an
   env.props.setProperty('PARENT_REPORT_RETENTION_YEARS', '5');
   env.props.setProperty('M2_LAST_REPORT_DATE', '2026-12-01'); // code writes it: not a setting
   assert.equal(x.publishConfigFingerprints_('unified-manual', T0), 0, 'none of its watched keys is set');
+  const none = env.ss.getSheetByName('ConfigFingerprints').getDataRange().getValues().slice(1);
+  assert.deepEqual(none.map((r) => r.slice(0, 3)), [['unified-manual', '', '']], 'it still says it reported');
+  assert.equal(env.check(T0).changes.filter((c) => /unified-manual/.test(c.source)).length, 0, 'and that row is no setting');
   env.props.setProperty('CURRENT_TERM', 'S2');
   assert.equal(x.publishConfigFingerprints_('unified-manual', T0), 1);
   assert.equal(x.publishConfigFingerprints_('teacher-dashboard', T0), 2, 'PARENT_REPORT_RETENTION_YEARS and CURRENT_TERM');

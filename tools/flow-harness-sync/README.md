@@ -112,8 +112,8 @@ project can have.
   `17_DeployVersionReport.gs`, leader-hub `DeployVersionReport.gs`). A
   block, not named constants, because the unit is a group of functions.
 - What stays per project: the marker file with its stamped SHA, and the
-  public `reportDeployVersion()` and installer, each with that project's
-  caller guard.
+  public `reportDeployVersion()` and whatever installs its trigger, each with
+  that project's caller guard.
 - Tests: `tests/tools/deploy-report-sync.test.js` (the copies match; no
   report or trigger outside the block; kos-personal and leader-hub fail on
   a missing permission) and the three systems' own report tests.

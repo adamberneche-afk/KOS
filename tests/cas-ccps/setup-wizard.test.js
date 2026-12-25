@@ -75,6 +75,18 @@ test('the wizard ends on one next step: the guide, step 3, with its two commands
   assert.match(done.message, /Setup isn't finished: this was step 2 of the setup guide\. Go back to the guide and carry on from step 3/);
 });
 
+test('it sets up the Manual\'s own 6-hour report, once there is a Ledger to report to', () => {
+  const w = world();
+  const jobs = () => w.sandbox.ScriptApp.getProjectTriggers().map((t) => t.getHandlerFunction());
+  const ask = w.ui.alert;
+  w.ui.alert = () => 'CANCEL';
+  w.exported.runSetupWizard();
+  assert.deepEqual([w.props.getProperty('CENTRAL_LEDGER_SS_ID'), jobs()], [null, []], 'cancelled at the first question');
+  w.ui.alert = ask;
+  w.exported.runSetupWizard();
+  assert.deepEqual(jobs(), ['reportDeployVersion']);
+});
+
 test('nothing it writes repeats, or contradicts, what the guide\'s commands do', () => {
   const w = world();
   w.exported.runSetupWizard();

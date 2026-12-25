@@ -88,5 +88,20 @@ test('the other projects\' settings: a project whose newest fingerprint is over 
   const check = env.checks.find((c) => c.name === "Other projects' settings");
   const r = check.run({ now, ss: () => env.ss });
   assert.equal(r.ok, false);
-  assert.match(r.detail, /^student-dashboard: no settings published in 12 h/);
+  assert.equal(r.detail, "student-dashboard: no report in 12 h (open the Student Dashboard's own address (not the demo)); " +
+    'unified-manual: has never reported (in the Unified Manual, ⚙️ Assignment System › 📋 View My Setup Details). ' +
+    'That sets its 6-hour report up again; the first one can take 6 hours. Still listed tomorrow: do it once more, ' +
+    "then read reportDeployVersion's log on that project's Executions page");
+  tab.appendRow(['student-dashboard', '', '', new D(now.getTime() - HOUR)]); // none of its settings is set: a row with no key
+  tab.appendRow(['unified-manual', 'CURRENT_TERM', 'def', new D(now.getTime() - 12 * HOUR)]);
+  assert.deepEqual(JSON.parse(JSON.stringify(check.run({ now, ss: () => env.ss }))), { ok: true, detail: '3 projects reported in the last 12 h' });
+});
+
+test('the other projects\' settings: every publishing project says how to set its report up again', () => {
+  const env = setup();
+  const keys = (name) => Object.keys(vm.runInContext(name, env.sandbox)).sort();
+  assert.deepEqual(keys('AP_PUBLISH_RESTART'), keys('CONFIG_AUDIT_PROJECT_KEYS'));
+  const r = env.checks.find((c) => c.name === "Other projects' settings").run({ now: new env.sandbox.Date(), ss: () => env.ss });
+  assert.equal(r.ok, false, 'no tab yet: none has reported');
+  assert.equal(r.detail.split('has never reported').length, 4);
 });

@@ -112,12 +112,19 @@ say so to the operator.
 
 ### `reportDeployVersion`
 
-- **Runs:** every 6 hours, in every project.
-- **Ran?** It logs the deployed version marker; `node tools/clasp-sync/run.js`
-  prints the marker each push should report.
-- **Breaks first:** nothing a student sees; a stale deployment goes
-  unnoticed.
-- **Restart:** `installDeployVersionReportTrigger()` in the project.
+- **Runs:** every 6 hours, in every project (in a teacher's install, not in
+  the student template or the rubric sheet).
+- **Ran?** The Ledger's `afterPush()` names a dashboard or Unified Manual that
+  hasn't reported in 12 hours. With `DEPLOY_DRIFT_GITHUB_TOKEN` set, it logs
+  the marker `node tools/clasp-sync/run.js` printed at the push.
+- **Breaks first:** nothing a student sees; a stale deployment, a changed
+  setting or a missing permission goes unnoticed.
+- **Restart:** the project does it (`43b`), once 9 hours have passed since the
+  job last ran, or was set up or first seen by `43b`: open the dashboard; 📋
+  View My Setup Details in the Unified Manual; the family sentinel's next run.
+  In the Central Ledger, 🏁 Finish Setup or
+  `installDeployVersionReportTrigger()`, which the student template and the
+  rubric sheet have too (the operator's install only).
 
 ### `generateDailyPrimer`
 

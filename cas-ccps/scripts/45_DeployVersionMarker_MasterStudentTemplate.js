@@ -24,7 +24,7 @@
  *      §3.5, or run.js). Not a web app, so HEAD is what runs and the push is
  *      the whole deploy.
  *
- * ONE-TIME SETUP: Script Properties → DEPLOY_DRIFT_GITHUB_TOKEN (a
+ * ONE-TIME SETUP, the operator's install only (43b says why): Script Properties → DEPLOY_DRIFT_GITHUB_TOKEN (a
  * fine-grained GitHub PAT scoped to only adamberneche-afk/KOS — see
  * tools/deploy-drift/README.md), then run
  * installDeployVersionReportTrigger() once from the Apps Script editor.

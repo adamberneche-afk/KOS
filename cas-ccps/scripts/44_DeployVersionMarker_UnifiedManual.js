@@ -24,24 +24,14 @@
  *      §3.5, or run.js). Not a web app, so HEAD is what runs and the push is
  *      the whole deploy.
  *
- * ONE-TIME SETUP: Script Properties → DEPLOY_DRIFT_GITHUB_TOKEN (a
- * fine-grained GitHub PAT scoped to only adamberneche-afk/KOS — see
- * tools/deploy-drift/README.md), then run
- * installDeployVersionReportTrigger() once from the Apps Script editor.
+ * The setup wizard sets up the 6-hour job (43b). The operator's
+ * install also reports to GitHub: Script Properties → DEPLOY_DRIFT_GITHUB_TOKEN,
+ * a fine-grained PAT scoped to only adamberneche-afk/KOS (tools/deploy-drift/README.md).
  */
 const DEPLOY_VERSION_SHA = '3f8e4b2639bd6991fb7be16ce4b9c3a0ab1805c1'; // stamped by tools/deploy-drift/stamp.js — never hand-edit
 
-function reportDeployVersion() {
+function reportDeployVersion(e) {
+  deployReportRan_(e); // 43b
   publishConfigFingerprints_('unified-manual'); // 88c: this project's settings, for the Ledger's change log
   return _reportDeployVersion_('cas-ccps:unified-manual', DEPLOY_VERSION_SHA);
-}
-
-/**
- * One-time (idempotent) installer — this project has no bulk trigger
- * setup function to fold into. Run manually from the Apps Script
- * editor's function dropdown after setting DEPLOY_DRIFT_GITHUB_TOKEN (see
- * this file's header).
- */
-function installDeployVersionReportTrigger() {
-  _installDeployVersionReportTrigger_();
 }

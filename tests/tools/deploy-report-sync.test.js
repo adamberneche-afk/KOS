@@ -27,11 +27,15 @@ test('each copy appears once, and no target keeps a second report of its own', (
   }
 });
 
-test('no cas-ccps marker file installs its trigger by hand', () => {
+test('every cas-ccps marker\'s trigger comes from the shared installer: its own installer, or 43b', () => {
   const dir = path.join(ROOT, 'cas-ccps', 'scripts');
+  const map = require('../../tools/gas-lint/project-map.json');
   fs.readdirSync(dir).filter((f) => /_DeployVersionMarker_/.test(f)).forEach((f) => {
     const text = fs.readFileSync(path.join(dir, f), 'utf8');
-    assert.match(text, /_installDeployVersionReportTrigger_\(\);/, f);
+    const project = Object.values(map).find((p) => (p.files || []).includes('cas-ccps/scripts/' + f));
+    const selfSet = project.files.includes('cas-ccps/scripts/43b_DeployReportJob.js');
+    assert.equal(/_installDeployVersionReportTrigger_\(\);/.test(text), !selfSet, f);
+    assert.equal(/deployReportRan_\(e\);/.test(text), selfSet, f + ': a job 43b looks after says when it ran');
     assert.doesNotMatch(text, /ScriptApp\.newTrigger/, f);
   });
 });

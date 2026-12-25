@@ -34,6 +34,12 @@ const MARKER_FILES = [
   { file: '62_DeployVersionMarker_FamilySentinel.js', project: 'cas-ccps:family-sentinel' },
 ];
 
+// The Ledger's (🏁 Finish Setup runs its shared half) and the two a teacher's
+// install goes without (43b says why). The others set theirs up themselves
+// (deploy-report-job.test.js).
+const INSTALLED_BY_HAND = ['43_DeployVersionMarker_CentralLedger.js', '45_DeployVersionMarker_MasterStudentTemplate.js',
+  '46_DeployVersionMarker_RubricResponseSheet.js'];
+
 // ── shared implementation, tested once ───────────────────────────────────
 
 function loadShared(overrides = {}) {
@@ -104,8 +110,8 @@ for (const { file, project } of MARKER_FILES) {
     let capturedPayload;
     const { exported, sandbox } = loadGasFiles(
       [SHARED_CONFIG, ...SHARED_CONFIG_PARTS, path.join(SCRIPTS, '00b_ScriptOwnerGuard.js'),
-        path.join(SCRIPTS, '88b_ConfigAuditKeysData.js'), path.join(SCRIPTS, '88c_ConfigFingerprints.js'), path.join(SCRIPTS, file)],
-      ['reportDeployVersion', 'installDeployVersionReportTrigger', 'DEPLOY_VERSION_SHA'],
+        path.join(SCRIPTS, '88b_ConfigAuditKeysData.js'), path.join(SCRIPTS, '88c_ConfigFingerprints.js'), path.join(SCRIPTS, '43b_DeployReportJob.js'), path.join(SCRIPTS, file)],
+      ['reportDeployVersion', 'DEPLOY_VERSION_SHA'],
       { UrlFetchApp: { fetch: (url, opts) => { capturedPayload = JSON.parse(opts.payload); return { getResponseCode: () => 204 }; } } }
     );
     sandbox.PropertiesService.getScriptProperties().setProperty('DEPLOY_DRIFT_GITHUB_TOKEN', 'tok');
@@ -116,10 +122,11 @@ for (const { file, project } of MARKER_FILES) {
     assert.match(exported.DEPLOY_VERSION_SHA, /^[0-9a-f]{40}$/);
   });
 
+  if (!INSTALLED_BY_HAND.includes(file)) continue;
   test(`${file}: installDeployVersionReportTrigger() creates exactly one 6-hourly trigger, idempotently`, () => {
     const { exported, sandbox } = loadGasFiles(
       [SHARED_CONFIG, ...SHARED_CONFIG_PARTS, path.join(SCRIPTS, '00b_ScriptOwnerGuard.js'),
-        path.join(SCRIPTS, '88b_ConfigAuditKeysData.js'), path.join(SCRIPTS, '88c_ConfigFingerprints.js'), path.join(SCRIPTS, file)],
+        path.join(SCRIPTS, '88b_ConfigAuditKeysData.js'), path.join(SCRIPTS, '88c_ConfigFingerprints.js'), path.join(SCRIPTS, '43b_DeployReportJob.js'), path.join(SCRIPTS, file)],
       ['installDeployVersionReportTrigger']
     );
     exported.installDeployVersionReportTrigger();
@@ -168,7 +175,7 @@ function loadStudentDashboardMarker(overrides) {
   const sent = [];
   const env = loadGasFiles(
     [path.join(SCRIPTS, '00_SharedConfig.js'), path.join(SCRIPTS, '00c_CentralLedgerShared.js'), path.join(SCRIPTS, '00d_TeacherDashboardShared.js'), path.join(SCRIPTS, '00e_StudentDashboardShared.js'), path.join(SCRIPTS, '00b_ScriptOwnerGuard.js'),
-      path.join(SCRIPTS, '88b_ConfigAuditKeysData.js'), path.join(SCRIPTS, '88c_ConfigFingerprints.js'),
+      path.join(SCRIPTS, '88b_ConfigAuditKeysData.js'), path.join(SCRIPTS, '88c_ConfigFingerprints.js'), path.join(SCRIPTS, '43b_DeployReportJob.js'),
       path.join(SCRIPTS, '49_DeployVersionMarker_StudentDashboard.js')],
     ['reportDeployVersion', '_deployPermissionGaps_'],
     Object.assign({ UrlFetchApp: { fetch: (url, opts) => { sent.push(JSON.parse(opts.payload)); return { getResponseCode: () => 204 }; } } },

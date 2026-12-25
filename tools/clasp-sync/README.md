@@ -235,9 +235,9 @@ at the end lists them. `run.js` stamps that marker itself (2026-10-28):
 with `--zip` or `--latest`, each build carries the commit its zip was cut
 from, or the last push's commit when its code hasn't changed (the
 registry's `<project>\last-build.json`; `tools/deploy-drift/README.md`,
-"run.js stamps the push"). After the run, reload each editor tab and run
-`reportDeployVersion`; it should report the same SHA. `clasp run` can't do
-that step for you, because it needs a GCP project.
+"run.js stamps the push"). Then, in the operator's install, reload each editor
+tab and run `reportDeployVersion`: it should report the same SHA. A teacher's
+needs that only for a project the summary names with a new permission.
 
 ```
 cd C:\Users\<you>\kos

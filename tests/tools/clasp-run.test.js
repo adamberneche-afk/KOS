@@ -309,6 +309,8 @@ test('promote: pushes, cuts one version, moves each registered deployment, print
   assert.match(r.out, /\/exec\s+https:\/\/script\.google\.com\/macros\/s\/DEPA\/exec/);
   assert.match(r.out, /editor\s+https:\/\/script\.google\.com\/d\/SCRIPT-LH\/edit/);
   assert.match(r.out, /Deployment IDs are unchanged/);
+  assert.match(r.out, /marker in this build: abc1234  \(reportDeployVersion should say the same after the push\)/);
+  assert.match(r.out, /reload each pushed project's editor tab and run reportDeployVersion/);
 
   // The bound config: BOM tolerated on the way in, rootDir forced to ".", no BOM on the way out.
   const written = fs.readFileSync(path.join(w.repo, 'leader-hub', '.clasp.json'));
@@ -1078,6 +1080,8 @@ test('an install runs only its own projects; one outside it is refused', () => {
   assert.doesNotMatch(r.out, /== (kos-personal|leader-hub|family-sentinel) /, 'not in install.json');
   assert.match(r.out, /== central-ledger /);
   assert.ok(w.calls('push').length >= 2, 'central-ledger and unified-manual pushed');
+  assert.match(r.out, /marker in this build: \w+/);
+  assert.doesNotMatch(r.out, /reportDeployVersion/, 'no editor to open: the report needs the operator\'s token');
   const refused = w.run(['--registry', w.registry, '--repo-root', w.repo, '--only', 'leader-hub']);
   assert.equal(refused.status, 1);
   assert.match(refused.out, /Not part of install "Pilot 8110"/);
@@ -1317,6 +1321,36 @@ test('an install\'s first push where one dashboard\'s deployment fails: it says 
   assert.ok(next.out.indexOf('== student-dashboard ') < next.out.indexOf('== central-ledger '), 'the dashboards first until both have an address');
   assert.match(fs.readFileSync(path.join(w.repo, 'cas-ccps', '.clasp-build', 'central-ledger', 'zz_InstallValues.js'), 'utf8'), /STUDENT_DASHBOARD_URL/);
   assert.match(next.out, /nothing to type/);
+});
+
+// A run in the editor is what asks for a new permission; opening a page never does.
+test('a push that adds a permission names the project and the permission, once', () => {
+  const w = installWorld(PILOT);
+  const reg = (p) => path.join(w.registry, 'cas-ccps', p, run.LAST_BUILD_FILE);
+  fs.writeFileSync(path.join(w.repo, run.BUILD_COMMIT_FILE), C1 + '\n');
+  const scoped = (scopes) => fs.writeFileSync(path.join(w.repo, 'tools', 'clasp-sync', 'sync.js'), SYNC_STUB +
+    `\nif (process.argv[2] === 'unified-manual') require('fs').writeFileSync(require('path').join('cas-ccps', '.clasp-build', 'unified-manual', 'appsscript.json'), ${JSON.stringify(JSON.stringify({ oauthScopes: scopes.map((s) => 'https://www.googleapis.com/auth/' + s) }))});\n`);
+  const go = (...more) => { const r = w.run(['--registry', w.registry, '--repo-root', w.repo, ...more]); assert.equal(r.status, 0, r.out); return r.out; };
+  const named = (out) => (out.match(/^New permission in .*$/gm) || []);
+
+  scoped(['documents']);
+  assert.deepEqual(named(go()), [], 'a first push: setup approves it all');
+  scoped(['documents', 'presentations', 'forms.body']);
+  const mode = (pushMode) => fs.writeFileSync(w.stateFile, JSON.stringify({ ...w.state(), pushMode }));
+  mode('fail');
+  assert.deepEqual(named(w.run(['--registry', w.registry, '--repo-root', w.repo]).out), [], 'nothing landed, so nothing to approve yet');
+  mode('pushed');
+  const out = go();
+  assert.equal(named(out).length, 1, 'only that project');
+  assert.match(out, /^New permission in unified-manual \(presentations, forms\.body\): open its editor \(link above\), run\n  reportDeployVersion and approve what Google asks\./m);
+  assert.deepEqual(named(go()), [], 'said once');
+  scoped(['documents']);
+  assert.deepEqual(named(go()), [], 'one taken away needs nothing');
+
+  scoped(['documents', 'presentations']);
+  const old = JSON.parse(fs.readFileSync(reg('unified-manual'), 'utf8')); delete old.scopes;
+  fs.writeFileSync(reg('unified-manual'), JSON.stringify(old));
+  assert.deepEqual(named(go()), [], 'a record from before permissions were kept: not known, so not said');
 });
 
 // Same commit, other settings: the marker in a deployment's description can't tell the two builds apart.

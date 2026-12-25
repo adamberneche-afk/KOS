@@ -127,9 +127,9 @@ its next stamp.
 **A deliberate, narrower tradeoff in the `cas-ccps` marker files
 specifically:** `kos-personal`/`leader-hub`'s marker files hold *only*
 the SHA constant — every line of real reporting logic lives in a
-separate, fully-tracked file. `cas-ccps`'s 8 marker+wrapper files (e.g.
+separate, fully-tracked file. `cas-ccps`'s 7 marker+wrapper files (e.g.
 `43_DeployVersionMarker_CentralLedger.js`) also carry the thin
-`reportDeployVersion()` wrapper and the one-line `installDeployVersionReportTrigger()`
+`reportDeployVersion()` wrapper and, in three of them, the one-line `installDeployVersionReportTrigger()`
 — both excluded from `expected-marker.js`'s computation along with the
 constant, since they're in the same file. A future edit to either
 wouldn't register as a "real" code change for that project's drift
@@ -213,9 +213,9 @@ generating a credential is inherently something only you can do.
    change isn't actually deployed until `clasp push`+`clasp deploy` happen
    — not just the workflow file, once, at the start.
 8. Run `installDeployVersionReportTrigger()` once from the Apps Script
-   editor's function dropdown, then run `reportDeployVersion` directly to
-   confirm — a clean execution log (or, once logging was added, a
-   "Reported ... successfully" line) means it worked.
+   editor (a project with `43b_DeployReportJob.js` sets its trigger up
+   itself), then run `reportDeployVersion` there to confirm: the log says
+   "Reported ... successfully".
 
 ## Threat model — what a leaked or misused token could actually do
 
@@ -268,6 +268,6 @@ fixed by a human running a real `clasp push` + `clasp deploy`.
   reporting function, with a mocked `UrlFetchApp`.
 - `tests/cas-ccps/deploy-version-report.test.js` — the shared
   `_reportDeployVersion_()` in `00_SharedConfig.js` once, then every one
-  of the 8 per-project marker+wrapper files, confirming each reports its
+  of the per-project marker+wrapper files, confirming each reports its
   own real `project-map.json` key and its own `DEPLOY_VERSION_SHA` — the
-  one thing easy to typo across 8 near-identical files.
+  one thing easy to typo across near-identical files.

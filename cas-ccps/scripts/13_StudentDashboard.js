@@ -551,7 +551,7 @@ function dashDemoFixture_(now) {
 function getStudentDashboardData(termFilter) {
   const startedMs = Date.now(), out = _dashData_(termFilter);
   Logger.log("[S13] page data: " + (Date.now() - startedMs) + " ms, " + (out.assignments || []).length + " cards");
-  return out;
+  ensureDeployReportJob_(); return out; // 43b: this project's 6-hour report
 }
 
 // The page shows the current marking period only (F16, approved

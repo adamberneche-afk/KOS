@@ -22,22 +22,22 @@ what the project is bound to (`tools/clasp-sync/DEPLOYMENT_RUNBOOK.md` §3.2b).
 | Project | Bound to | clasp create --type | Script files | run.js | .clasp.json template |
 |---|---|---|---|---|---|
 | `central-ledger` | Central Ledger spreadsheet | sheets | 114 | push (HEAD is what runs) | yes |
-| `family-sentinel` | Family Mail Sentinel spreadsheet, a private sheet the teacher owns (container-bound). Reads the teacher's Gmail through the advanced Gmail service; the only cas-ccps project with a Gmail scope, on purpose. | sheets | 10 | push (HEAD is what runs) | yes |
+| `family-sentinel` | Family Mail Sentinel spreadsheet, a private sheet the teacher owns (container-bound). Reads the teacher's Gmail through the advanced Gmail service; the only cas-ccps project with a Gmail scope, on purpose. | sheets | 11 | push (HEAD is what runs) | yes |
 | `master-student-template` | Master Student Template Google Doc (container-bound) | docs | 3 | push (HEAD is what runs) | yes |
 | `rubric-response-sheet` | Rubric Response Sheet (cloned per teacher) | sheets | 4 | push (HEAD is what runs) | yes |
-| `student-dashboard` | Standalone web app | standalone | 29 | promote (web app: push, version, move each listed deployment) | yes |
-| `teacher-dashboard` | Standalone web app | standalone | 69 | promote (web app: push, version, move each listed deployment) | yes |
-| `unified-manual` | Assignment System Manual Google Doc (container-bound) — the setup wizard's own project | docs | 7 | push (HEAD is what runs) | yes |
+| `student-dashboard` | Standalone web app | standalone | 30 | promote (web app: push, version, move each listed deployment) | yes |
+| `teacher-dashboard` | Standalone web app | standalone | 70 | promote (web app: push, version, move each listed deployment) | yes |
+| `unified-manual` | Assignment System Manual Google Doc (container-bound) — the setup wizard's own project | docs | 8 | push (HEAD is what runs) | yes |
 
 Files per project (a file listed under more than one project is pasted into each):
 
 - `central-ledger`: `00_SharedConfig.js`, `00f_SystemTextScreen.js`, `00k_FlowPause.js`, `00r_RunRecord.js`, `00g_HeaderMap.js`, `00b_ScriptOwnerGuard.js`, `00c_CentralLedgerShared.js`, `02_Form1_IntakeAndWorkspaceGenerator.js`, `03_QueueBridge.js`, `04_Form2_TurnInGate.js`, `06_StagingPipeline_Turnstile.js`, `10_AdminRecoveryPanel.js`, `10b_RoutineChecks.js`, `15b_StudioFlowPrompts_Flow2_Revised.js`, `37b_Flow2Evidence.js`, `22_LessonContextHandler.js`, `22b_CompetencyRegistryImporter.js`, `23_StudentProfileManager.js`, `24_WarmUpBridge.js`, `25_WarmUpWriter.js`, `26_CompetencyAlignmentLog.js`, `27_LessonFrameGenerator.js`, `29_StudentContextAggregator.js`, `30_SCRSuggestionEngine.js`, `30b_SCRRetryRemediation.js`, `30c_CompetencyRows.js`, `31_PacingGuideManager.js`, `32_CompetencyRubricImporter.js`, `33_ArtifactCompetencyBridge.js`, `34_QueueWatchdog.js`, `34b_CasAttentionSignal.js`, `34c_OvernightHealth.js`, `35_FlowPreflightAndCanary.js`, `35b_AfterPush.js`, `35c_FinishSetup.js`, `36_WeeklyParentReport.js`, `37_FlowInputBuilder.js`, `38_LedgerSchemaGuard.js`, `39_FlowFixtures.js`, `39b_Flow2Provenance.js`, `39c_ZeroShotAnswers.js`, `39d_ZeroShotFixture.js`, `39e_ConsistencyProbe.js`, `39f_ConsistencyCaseData.js`, `39g_HeldFeedback.js`, `39h_HeldFeedbackRows.js`, `40_FlowPrompts.js`, `41_WarmUpFlowBridge.js`, `41d_FlowKeyRepair.js`, `41e_WarmUpSetAsideReport.js`, `41f_WarmUpTiming.js`, `41g_WarmUpExpiry.js`, `41c_WarmUpReadingLevel.js`, `42_FlowBuildSpec.js`, `43_DeployVersionMarker_CentralLedger.js`, `50_StudentDataAccess.js`, `51_CourseYearBuilder.js`, `51b_CourseExport.js`, `51c_CourseStart.js`, `55e_Courses.js`, `55f_LessonMap.js`, `55g_LessonMapWrite.js`, `00h_SharedConfigWrite.js`, `52_CanvasRosterImport.js`, `53_AssignmentSeeder.js`, `53b_UnitAssignmentData.js`, `54_StudentAssignments.js`, `55_LessonSchedule.js`, `55b_LessonAssignmentData.js`, `55c_Lessons.js`, `57_RetentionSchedule.js`, `58_LessonRollout.js`, `60e_SafetyAlertRecord.js`, `63_DocHeader.js`, `64_LedgerCycle.js`, `66_LessonDoc.js`, `00j_CasEmblemData.js`, `67_AgendaDeck.js`, `52c_Unenrolled.js`, `52d_CanvasIdBridge.js`, `52e_CanvasPairing.js`, `68_LessonParts.js`, `68b_WorkTemplates.js`, `69_EvaluationHealth.js`, `69b_FlowMeasures.js`, `69c_DraftsPerStudent.js`, `69c_LessonReport.js`, `71_TurnInCodes.js`, `71b_TurnInStudent.js`, `72_TurnInCheckFlow.js`, `76_CoveredSoFar.js`, `79_CanvasWeeklyCartridge.js`, `79b_CanvasCartridgeData.js`, `79c_CanvasAssignment.js`, `80_WarmUpPoints.js`, `86_MorningCheck.js`, `86b_AfternoonNotice.js`, `87_ConfigTabReport.js`, `87b_SettingProblems.js`, `92_DataAxioms.js`, `93_Guardrails.js`, `93b_GuardrailsList.js`, `93c_GuardrailCounts.js`, `88_ConfigChangeLog.js`, `88b_ConfigAuditKeysData.js`, `88c_ConfigFingerprints.js`, `88d_ScriptPropertyReview.js`, `89_CommentHistoryCheck.js`, `91_TalkRequests.js`, `00s_SafetyWords.js`, `96_WritingAlerts.js`, `96b_WritingCheck.js`, `96c_WritingAlertSender.js`, `91f_TalkMeasures.js`
-- `family-sentinel`: `00_SharedConfig.js`, `00h_SharedConfigWrite.js`, `60_FamilyMailSentinel.js`, `60b_FamilyMailFold.js`, `00s_SafetyWords.js`, `60c_AgendaMail.js`, `60d_SafetyAlert.js`, `60e_SafetyAlertRecord.js`, `61_FamilyMailPrompt.js`, `62_DeployVersionMarker_FamilySentinel.js`
+- `family-sentinel`: `00_SharedConfig.js`, `00h_SharedConfigWrite.js`, `60_FamilyMailSentinel.js`, `60b_FamilyMailFold.js`, `00s_SafetyWords.js`, `60c_AgendaMail.js`, `60d_SafetyAlert.js`, `60e_SafetyAlertRecord.js`, `61_FamilyMailPrompt.js`, `43b_DeployReportJob.js`, `62_DeployVersionMarker_FamilySentinel.js`
 - `master-student-template`: `00_SharedConfig.js`, `01_StudentDoc_ContainerScript.js`, `45_DeployVersionMarker_MasterStudentTemplate.js`
 - `rubric-response-sheet`: `00_SharedConfig.js`, `05_TeacherIntakePipeline.js`, `19_ClonedSheetConfig.js`, `46_DeployVersionMarker_RubricResponseSheet.js`
-- `student-dashboard`: `00_SharedConfig.js`, `00f_SystemTextScreen.js`, `00k_FlowPause.js`, `00b_ScriptOwnerGuard.js`, `00e_StudentDashboardShared.js`, `00i_CasTheme.js`, `13_StudentDashboard.js`, `13b_StudentDashboardDemoLessons.js`, `13c_StudentDashboardLessons.js`, `55c_Lessons.js`, `13d_StudentDashboardReview.js`, `13e_StudentDashboardWarmUpCue.js`, `13g_StudentDashboardCards.js`, `49_DeployVersionMarker_StudentDashboard.js`, `88b_ConfigAuditKeysData.js`, `88c_ConfigFingerprints.js`, `63_DocHeader.js`, `71_TurnInCodes.js`, `71b_TurnInStudent.js`, `75_FormReader.js`, `77_SlidesReader.js`, `78_SheetReader.js`, `80_WarmUpPoints.js`, `91_TalkRequests.js`, `91b_TalkRequestStudent.js`, `00s_SafetyWords.js`, `96_WritingAlerts.js`, `96b_WritingCheck.js`, `94_ResultCorrections.js`
-- `teacher-dashboard`: `00_SharedConfig.js`, `00f_SystemTextScreen.js`, `00k_FlowPause.js`, `00r_RunRecord.js`, `00g_HeaderMap.js`, `00b_ScriptOwnerGuard.js`, `00d_TeacherDashboardShared.js`, `00h_SharedConfigWrite.js`, `00i_CasTheme.js`, `07_TeacherDashboard.js`, `07c_DashboardPack.js`, `22_LessonContextHandler.js`, `23_StudentProfileManager.js`, `26_CompetencyAlignmentLog.js`, `27_LessonFrameGenerator.js`, `29_StudentContextAggregator.js`, `31_PacingGuideManager.js`, `32_CompetencyRubricImporter.js`, `36_WeeklyParentReport.js`, `48_DeployVersionMarker_TeacherDashboard.js`, `88b_ConfigAuditKeysData.js`, `88c_ConfigFingerprints.js`, `55b_LessonAssignmentData.js`, `55c_Lessons.js`, `55d_LessonRules.js`, `65_LessonDrafts.js`, `65b_LessonDraftBuild.js`, `65d_LessonDesigner.js`, `65e_CanvasCourseDrafts.js`, `51b_CourseExport.js`, `51c_CourseStart.js`, `51d_CourseStartDashboard.js`, `55f_LessonMap.js`, `55h_LessonMapPanel.js`, `52e_CanvasPairing.js`, `55e_Courses.js`, `87b_SettingProblems.js`, `66_LessonDoc.js`, `00j_CasEmblemData.js`, `67_AgendaDeck.js`, `52c_Unenrolled.js`, `52d_CanvasIdBridge.js`, `68_LessonParts.js`, `71_TurnInCodes.js`, `73_TurnInTeacherPanel.js`, `74_TurnInCanvasCheck.js`, `80_WarmUpPoints.js`, `80b_WarmUpPointsPanel.js`, `80d_WarmUpScores.js`, `81_FragileConcepts.js`, `82_DoneForYou.js`, `36b_LastWeekParentReport.js`, `83_FamilyContactLog.js`, `90_FeedbackHistory.js`, `91_TalkRequests.js`, `91d_TalkRequestTeacher.js`, `96_WritingAlerts.js`, `96d_WritingAlertTeacher.js`, `94_ResultCorrections.js`, `30c_CompetencyRows.js`, `94b_ResultCorrectionTeacher.js`, `95_CompetencyRatings.js`, `63_DocHeader.js`, `85_HomeLanguage.js`, `84_ClassMap.js`, `97_ClassSchedule.js`, `56_LessonPacing.js`, `39h_HeldFeedbackRows.js`, `39i_HeldFeedbackTeacher.js`
-- `unified-manual`: `00_SharedConfig.js`, `16_UnifiedManualSetup.js`, `19_ClonedSheetConfig.js`, `20_SetupCheckpoint.js`, `44_DeployVersionMarker_UnifiedManual.js`, `88b_ConfigAuditKeysData.js`, `88c_ConfigFingerprints.js`
+- `student-dashboard`: `00_SharedConfig.js`, `00f_SystemTextScreen.js`, `00k_FlowPause.js`, `00b_ScriptOwnerGuard.js`, `00e_StudentDashboardShared.js`, `00i_CasTheme.js`, `13_StudentDashboard.js`, `13b_StudentDashboardDemoLessons.js`, `13c_StudentDashboardLessons.js`, `55c_Lessons.js`, `13d_StudentDashboardReview.js`, `13e_StudentDashboardWarmUpCue.js`, `13g_StudentDashboardCards.js`, `43b_DeployReportJob.js`, `49_DeployVersionMarker_StudentDashboard.js`, `88b_ConfigAuditKeysData.js`, `88c_ConfigFingerprints.js`, `63_DocHeader.js`, `71_TurnInCodes.js`, `71b_TurnInStudent.js`, `75_FormReader.js`, `77_SlidesReader.js`, `78_SheetReader.js`, `80_WarmUpPoints.js`, `91_TalkRequests.js`, `91b_TalkRequestStudent.js`, `00s_SafetyWords.js`, `96_WritingAlerts.js`, `96b_WritingCheck.js`, `94_ResultCorrections.js`
+- `teacher-dashboard`: `00_SharedConfig.js`, `00f_SystemTextScreen.js`, `00k_FlowPause.js`, `00r_RunRecord.js`, `00g_HeaderMap.js`, `00b_ScriptOwnerGuard.js`, `00d_TeacherDashboardShared.js`, `00h_SharedConfigWrite.js`, `00i_CasTheme.js`, `07_TeacherDashboard.js`, `07c_DashboardPack.js`, `22_LessonContextHandler.js`, `23_StudentProfileManager.js`, `26_CompetencyAlignmentLog.js`, `27_LessonFrameGenerator.js`, `29_StudentContextAggregator.js`, `31_PacingGuideManager.js`, `32_CompetencyRubricImporter.js`, `36_WeeklyParentReport.js`, `43b_DeployReportJob.js`, `48_DeployVersionMarker_TeacherDashboard.js`, `88b_ConfigAuditKeysData.js`, `88c_ConfigFingerprints.js`, `55b_LessonAssignmentData.js`, `55c_Lessons.js`, `55d_LessonRules.js`, `65_LessonDrafts.js`, `65b_LessonDraftBuild.js`, `65d_LessonDesigner.js`, `65e_CanvasCourseDrafts.js`, `51b_CourseExport.js`, `51c_CourseStart.js`, `51d_CourseStartDashboard.js`, `55f_LessonMap.js`, `55h_LessonMapPanel.js`, `52e_CanvasPairing.js`, `55e_Courses.js`, `87b_SettingProblems.js`, `66_LessonDoc.js`, `00j_CasEmblemData.js`, `67_AgendaDeck.js`, `52c_Unenrolled.js`, `52d_CanvasIdBridge.js`, `68_LessonParts.js`, `71_TurnInCodes.js`, `73_TurnInTeacherPanel.js`, `74_TurnInCanvasCheck.js`, `80_WarmUpPoints.js`, `80b_WarmUpPointsPanel.js`, `80d_WarmUpScores.js`, `81_FragileConcepts.js`, `82_DoneForYou.js`, `36b_LastWeekParentReport.js`, `83_FamilyContactLog.js`, `90_FeedbackHistory.js`, `91_TalkRequests.js`, `91d_TalkRequestTeacher.js`, `96_WritingAlerts.js`, `96d_WritingAlertTeacher.js`, `94_ResultCorrections.js`, `30c_CompetencyRows.js`, `94b_ResultCorrectionTeacher.js`, `95_CompetencyRatings.js`, `63_DocHeader.js`, `85_HomeLanguage.js`, `84_ClassMap.js`, `97_ClassSchedule.js`, `56_LessonPacing.js`, `39h_HeldFeedbackRows.js`, `39i_HeldFeedbackTeacher.js`
+- `unified-manual`: `00_SharedConfig.js`, `16_UnifiedManualSetup.js`, `19_ClonedSheetConfig.js`, `20_SetupCheckpoint.js`, `43b_DeployReportJob.js`, `44_DeployVersionMarker_UnifiedManual.js`, `88b_ConfigAuditKeysData.js`, `88c_ConfigFingerprints.js`
 
 ## 2. Manifests
 
@@ -262,6 +262,7 @@ Not resolved (the key is built at run time or passed in; read the code):
 | `AGENDA_MAIL_LABEL` | via the constant AM_LABEL_KEY | `AM_LABEL_DEFAULT` | no | 60c_AgendaMail.js |
 | `CURRENT_TERM` | direct | — | no | 00_SharedConfig.js |
 | `DEPLOY_DRIFT_GITHUB_TOKEN` | direct | — | no | 00_SharedConfig.js |
+| `DEPLOY_REPORT_AT` | via the constant DEPLOY_REPORT_AT_KEY | — | 43b_DeployReportJob.js | 43b_DeployReportJob.js |
 | `FAMILY_ALERT_EMAILED` | via the constant FMS_ALERT_EMAILED_KEY | "{}" | 60d_SafetyAlert.js | 60d_SafetyAlert.js |
 | `FAMILY_ALERT_LAST` | via the constant FMS_ALERT_LAST_KEY | "null" | 60d_SafetyAlert.js | 60d_SafetyAlert.js |
 | `FAMILY_SENTINEL_ENABLED` | via _fmsProp_() | — | no | 60_FamilyMailSentinel.js |
@@ -311,6 +312,7 @@ Not resolved (the key is built at run time or passed in; read the code):
 | `DASH_RETRY_AT` | via the constant DASH_RETRY_PROP | "{}" | 13_StudentDashboard.js | 13_StudentDashboard.js |
 | `DASH_TOUR_SEEN` | via the constant DASH_TOUR_PROP | — | 13_StudentDashboard.js | 13_StudentDashboard.js |
 | `DEPLOY_DRIFT_GITHUB_TOKEN` | direct | — | no | 00_SharedConfig.js |
+| `DEPLOY_REPORT_AT` | via the constant DEPLOY_REPORT_AT_KEY | — | 43b_DeployReportJob.js | 43b_DeployReportJob.js |
 | `MARKING_PERIOD_ENDS` | direct | — | no | 00_SharedConfig.js, 13_StudentDashboard.js |
 | `SHARED_CONFIG_LAST_GOOD` | via the constant SHARED_CONFIG_LAST_GOOD_PROP | "null" | 00_SharedConfig.js | 00_SharedConfig.js |
 | `TEACHER_EMAIL` | direct | — | no | 13_StudentDashboard.js |
@@ -325,6 +327,7 @@ Not resolved (the key is built at run time or passed in; read the code):
 |---|---|---|---|---|
 | `CURRENT_TERM` | direct | — | no | 00_SharedConfig.js |
 | `DEPLOY_DRIFT_GITHUB_TOKEN` | direct | — | no | 00_SharedConfig.js |
+| `DEPLOY_REPORT_AT` | via the constant DEPLOY_REPORT_AT_KEY | — | 43b_DeployReportJob.js | 43b_DeployReportJob.js |
 | `LESSON_DRAFTS_BUILD` | via the constant LDB_PROPERTY | — | no | 65b_LessonDraftBuild.js |
 | `M2_ENABLED` | direct | — | 97_ClassSchedule.js | 07_TeacherDashboard.js, 22_LessonContextHandler.js, 23_StudentProfileManager.js, 97_ClassSchedule.js |
 | `M2_LAST_REPORT_DATE` | direct | — | 26_CompetencyAlignmentLog.js | 26_CompetencyAlignmentLog.js |
@@ -347,6 +350,7 @@ Not resolved (the key is built at run time or passed in; read the code):
 | `CENTRAL_LEDGER_SS_URL` | direct | computed: `centralLedgerUrl_(…)` | 16_UnifiedManualSetup.js | 16_UnifiedManualSetup.js |
 | `CURRENT_TERM` | direct | — | no | 00_SharedConfig.js |
 | `DEPLOY_DRIFT_GITHUB_TOKEN` | direct | — | no | 00_SharedConfig.js |
+| `DEPLOY_REPORT_AT` | via the constant DEPLOY_REPORT_AT_KEY | — | 43b_DeployReportJob.js | 43b_DeployReportJob.js |
 | `MARKING_PERIOD_ENDS` | direct | — | no | 00_SharedConfig.js |
 | `MASTER_RUBRIC_RESPONSE_SS_ID` | direct | — | 16_UnifiedManualSetup.js | 16_UnifiedManualSetup.js |
 | `MASTER_TEACHER_MATRIX_SS_ID` | direct | — | 16_UnifiedManualSetup.js | 16_UnifiedManualSetup.js |
@@ -363,7 +367,8 @@ Not resolved (the key is built at run time or passed in; read the code):
 
 Every `ScriptApp.newTrigger(...)` call, by project: the handler it runs, the function that
 installs it (run that one from the editor; one ending in `_` is hidden from the Run dropdown,
-so the public function that calls it is named), and the schedule. Times are the project's time zone.
+so the public function that calls it is named; a project that "sets it up itself" needs neither),
+and the schedule. Times are the project's time zone.
 A file pasted into several projects carries its installers into each: run an installer in the
 project `SETUP_GUIDE.md` names, which for the nightly jobs is the Central Ledger.
 
@@ -436,7 +441,7 @@ cycle checks only every `LEDGER_CYCLE_QUIET_EVERY` minutes (default 5; the minut
 
 | Handler | Installed by | Schedule | File |
 |---|---|---|---|
-| `reportDeployVersion` | `_installDeployVersionReportTrigger_()` (run via `installDeployVersionReportTrigger()`) | every 6 h | 00_SharedConfig.js |
+| `reportDeployVersion` | `_installDeployVersionReportTrigger_()` (the project sets it up itself: `ensureDeployReportJob_()`) | every 6 h | 00_SharedConfig.js |
 | `runAgendaMail` | `installAgendaMailTrigger()` | every 1 h | 60c_AgendaMail.js |
 | `runFamilySentinel` | `installFamilySentinelTrigger()` | every 15 min | 60_FamilyMailSentinel.js |
 
@@ -456,13 +461,13 @@ cycle checks only every `LEDGER_CYCLE_QUIET_EVERY` minutes (default 5; the minut
 
 | Handler | Installed by | Schedule | File |
 |---|---|---|---|
-| `reportDeployVersion` | `_installDeployVersionReportTrigger_()` (run via `installDeployVersionReportTrigger()`) | every 6 h | 00_SharedConfig.js |
+| `reportDeployVersion` | `_installDeployVersionReportTrigger_()` (the project sets it up itself: `ensureDeployReportJob_()`) | every 6 h | 00_SharedConfig.js |
 
 ### `teacher-dashboard`
 
 | Handler | Installed by | Schedule | File |
 |---|---|---|---|
-| `reportDeployVersion` | `_installDeployVersionReportTrigger_()` (run via `installDeployVersionReportTrigger()`) | every 6 h | 00_SharedConfig.js |
+| `reportDeployVersion` | `_installDeployVersionReportTrigger_()` (the project sets it up itself: `ensureDeployReportJob_()`) | every 6 h | 00_SharedConfig.js |
 | `runWeeklyParentReportPrep` | `installWeeklyParentReportTrigger()` | Fridays, about 05:00 | 36_WeeklyParentReport.js |
 | `runWeeklyStudentAggregation_` | `installStudentAggregatorTrigger_()` (run via `setupStudentContextDocs()`) | every 7 days, about 03:00 | 29_StudentContextAggregator.js |
 
@@ -470,7 +475,7 @@ cycle checks only every `LEDGER_CYCLE_QUIET_EVERY` minutes (default 5; the minut
 
 | Handler | Installed by | Schedule | File |
 |---|---|---|---|
-| `reportDeployVersion` | `_installDeployVersionReportTrigger_()` (run via `installDeployVersionReportTrigger()`) | every 6 h | 00_SharedConfig.js |
+| `reportDeployVersion` | `_installDeployVersionReportTrigger_()` (the project sets it up itself: `ensureDeployReportJob_()`) | every 6 h | 00_SharedConfig.js |
 
 ## 5. Studio Flows
 

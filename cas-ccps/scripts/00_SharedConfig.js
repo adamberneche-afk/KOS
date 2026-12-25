@@ -2559,10 +2559,10 @@ function _sendDeployVersionReport_(projectName, sha) {
   }
 }
 
-// The 6-hourly trigger for reportDeployVersion, installed idempotently. Each
-// project's public installDeployVersionReportTrigger() guards its caller as
-// that project does (a web app's, with requireScriptOwner_), then calls this;
-// kos-personal installs it in setupAllTriggers() instead.
+// The 6-hourly trigger for reportDeployVersion, installed idempotently. Called
+// by a project's public installDeployVersionReportTrigger() where it has one (a
+// web app's checks its owner first), and in cas-ccps by Finish Setup (35c) and
+// 43b; kos-personal makes the trigger in setupAllTriggers() instead.
 function _installDeployVersionReportTrigger_() {
   ScriptApp.getProjectTriggers().forEach(function (t) {
     if (t.getHandlerFunction() === 'reportDeployVersion') ScriptApp.deleteTrigger(t);
