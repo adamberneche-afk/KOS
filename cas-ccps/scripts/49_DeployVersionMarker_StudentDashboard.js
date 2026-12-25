@@ -25,26 +25,15 @@
  *      it (tools/clasp-sync/DEPLOYMENT_RUNBOOK.md §3.6, or run.js) — pushing
  *      HEAD alone does not update a live web app's /exec deployment.
  *
- * ONE-TIME SETUP: Script Properties → DEPLOY_DRIFT_GITHUB_TOKEN (a
- * fine-grained GitHub PAT scoped to only adamberneche-afk/KOS — see
- * tools/deploy-drift/README.md), then run
- * installDeployVersionReportTrigger() once from the Apps Script editor.
+ * Opening the dashboard sets up the 6-hour job (43b). The operator's
+ * install also reports to GitHub: Script Properties → DEPLOY_DRIFT_GITHUB_TOKEN,
+ * a fine-grained PAT scoped to only adamberneche-afk/KOS (tools/deploy-drift/README.md).
  */
 const DEPLOY_VERSION_SHA = '965b94dd60050772502dad7095c39887fd820821'; // stamped by tools/deploy-drift/stamp.js — never hand-edit
 
-function reportDeployVersion() {
+function reportDeployVersion(e) {
   requireScriptOwner_();
+  deployReportRan_(e); // 43b
   publishConfigFingerprints_('student-dashboard'); // 88c: this project's settings, for the Ledger's change log
   return _reportDeployVersion_('cas-ccps:student-dashboard', DEPLOY_VERSION_SHA);
-}
-
-/**
- * One-time (idempotent) installer — this project has no bulk trigger
- * setup function to fold into. Run manually from the Apps Script
- * editor's function dropdown after setting DEPLOY_DRIFT_GITHUB_TOKEN (see
- * this file's header).
- */
-function installDeployVersionReportTrigger() {
-  requireScriptOwnerInteractive_();
-  _installDeployVersionReportTrigger_();
 }

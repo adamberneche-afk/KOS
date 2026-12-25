@@ -569,6 +569,15 @@ function scanTriggers(project) {
 
 /** For an installer hidden from the Run dropdown (trailing _), the public functions that call it. */
 function publicCallers(project, name) {
+  return callersOf(project, name).filter((c) => !/_$/.test(c));
+}
+
+/** The ensure…_() a project calls from its own work to install that trigger, so nobody runs anything. */
+function selfInstallers(project, name) {
+  return callersOf(project, name).filter((c) => /^ensure.*_$/.test(c));
+}
+
+function callersOf(project, name) {
   if (!/_$/.test(name)) return [];
   const callers = [];
   project.files.forEach((file) => {
@@ -576,7 +585,7 @@ function publicCallers(project, name) {
     let m;
     while ((m = re.exec(file.code)) !== null) {
       const fn = enclosingFunction(file, m.index);
-      if (fn && fn.name !== name && !/_$/.test(fn.name) && callers.indexOf(fn.name) === -1) callers.push(fn.name);
+      if (fn && fn.name !== name && callers.indexOf(fn.name) === -1) callers.push(fn.name);
     }
   });
   return callers.sort();
@@ -795,7 +804,8 @@ function buildReference(opts) {
   L.push('');
   L.push('Every `ScriptApp.newTrigger(...)` call, by project: the handler it runs, the function that');
   L.push('installs it (run that one from the editor; one ending in `_` is hidden from the Run dropdown,');
-  L.push('so the public function that calls it is named), and the schedule. Times are the project\'s time zone.');
+  L.push('so the public function that calls it is named; a project that "sets it up itself" needs neither),');
+  L.push('and the schedule. Times are the project\'s time zone.');
   L.push('A file pasted into several projects carries its installers into each: run an installer in the');
   L.push('project `SETUP_GUIDE.md` names, which for the nightly jobs is the Central Ledger.');
   L.push('');
@@ -809,7 +819,9 @@ function buildReference(opts) {
       const rows = t.triggers.slice().sort((a, b) => a.handler.localeCompare(b.handler) || a.installer.localeCompare(b.installer))
         .map((tr) => {
           const pub = publicCallers(p, tr.installer);
-          return ['`' + tr.handler + '`', '`' + tr.installer + '()`' + (pub.length ? ' (run via ' + pub.map((c) => '`' + c + '()`').join(', ') + ')' : ''),
+          const self = selfInstallers(p, tr.installer);
+          return ['`' + tr.handler + '`', '`' + tr.installer + '()`' + (pub.length ? ' (run via ' + pub.map((c) => '`' + c + '()`').join(', ') + ')' : '') +
+            (self.length ? ' (the project sets it up itself: ' + self.map((c) => '`' + c + '()`').join(', ') + ')' : ''),
             tr.schedule, tr.file];
         });
       L.push(table(['Handler', 'Installed by', 'Schedule', 'File'], dedupeRows(rows)));

@@ -140,8 +140,7 @@ other projects are built with those addresses (step 4). Every later push
 promotes that same deployment, so the address never changes.
 
 **Check:** `node run.js` ends with no FAILED project. In the Ledger's
-editor, `showSetupStatus()` runs at all (the push landed) and
-`reportDeployVersion()` in each project logs the commit `run.js` printed.
+editor, `showSetupStatus()` runs at all (the push landed).
 
 ---
 
@@ -313,8 +312,11 @@ run that stopped, run it again. It runs, in order:
    `syncFlowPromptsToSheet()`, `syncFlowBuildSpec()`,
    `installFlowFixtures()`), and last `runFlowPreflightCheck()`.
 
-In each other project, `installDeployVersionReportTrigger()`; in the family
-sentinel, `installFamilySentinelTrigger()`.
+Then open both dashboards once (the Student Dashboard at its own address, not
+the demo). Each sets up its own 6-hour report to the Ledger, and sets it up
+again if it stops (`43b`); the Unified Manual did so when the wizard ended.
+The student template and the rubric sheet have no job to set up. The optional
+family sentinel has its own steps (`FAMILY_MAIL_SENTINEL.md`).
 
 The queue watchdog starts in dry run (`CAS_WATCHDOG_DRY_RUN`, reference
 §3.1); set it to `false` when you want it to time out stuck RubricQueue
@@ -460,7 +462,8 @@ answered row; `showSetupStatus()`: the `[10]` lines are OK.
 - Every morning the CAS signal (`KOS_CAS_SIGNAL`) and its 5 a.m. email
   report last night's jobs and the setup checks (`34c_OvernightHealth.js`).
 - Each push: `node run.js --latest` (`kos push` in an install), then the
-  checks the handoff lists.
+  checks the handoff lists. If its summary names a new permission, approve it
+  as it says: opening the page won't ask.
 - The NotebookLM notebooks: `node run.js --latest --notebooks` (`kos
   notebooks`) writes them into Google Docs once and starts `notebooks.txt`
   in the registry (an install's comes from `run.js --init`, with the user

@@ -89,6 +89,7 @@ function runSetupWizard() {
   // Step 4: the Ledger's _CONFIG tab from what the wizard wrote (adds rows, never overwrites), so 🏁 Finish Setup comes next.
   if (PropertiesService.getScriptProperties().getProperty("CENTRAL_LEDGER_SS_ID")) {
     try { _seedLedgerConfigTab_(); } catch (e) { Logger.log("[SETUP] _CONFIG not seeded (" + e.message + "): run seedLedgerConfigTab()."); }
+    ensureDeployReportJob_(); // 43b: this project's 6-hour report
   }
 }
 
@@ -1045,6 +1046,7 @@ function showAdminSummary() {
 }
 
 function showTeacherSummary() {
+  ensureDeployReportJob_(); // 43b: sets this project's 6-hour report up again if it stopped
   const p  = PropertiesService.getScriptProperties().getProperties();
   DocumentApp.getUi().alert("Your Setup Summary",
     "Name:    " + (p.TEACHER_NAME    || "—") + "\n" +

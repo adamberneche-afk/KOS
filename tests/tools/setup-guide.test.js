@@ -140,6 +140,7 @@ test('the reference covers every cas-ccps project, its web app settings, and eve
   // The Ledger cycle's jobs and the installers hidden behind a public wrapper.
   assert.match(text, /\*\*The Ledger cycle\*\* \(`LC_JOBS`\)/);
   assert.match(text, /`installWarmUpTriggers_\(\)` \(run via `installWarmUpTriggers\(\)`\)/);
+  assert.match(text, /\(the project sets it up itself: `ensureDeployReportJob_\(\)`\)/);
 });
 
 test('claspType reads what a project is bound to', () => {

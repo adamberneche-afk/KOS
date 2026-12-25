@@ -15,8 +15,7 @@
 // that throws is ATTENTION with its name, never a skip. Notes (showSetupStatus's
 // WARN lines) are printed under the verdict but don't change it.
 //
-// It never installs, repairs or syncs: ATTENTION names the function that
-// fixes it. Two after-push steps are not here because they write: the flow
+// It never installs, repairs or syncs: ATTENTION names what fixes it. Two after-push steps are not here because they write: the flow
 // preflight (its Preflight tab) and reportDeployVersion (a GitHub report;
 // tools/deploy-drift compares what each project runs with git). Its one
 // write is its own record, AFTER_PUSH_LAST: the pushed commit, the time and
@@ -27,6 +26,12 @@
 
 const AP_LAST_KEY = "AFTER_PUSH_LAST";
 const AP_PUBLISH_STALE_MS = 12 * 60 * 60 * 1000; // two of the projects' 6-hour deploy reports
+// What sets each project's report up again (43b), done by the teacher.
+const AP_PUBLISH_RESTART = {
+  "teacher-dashboard": "open the Teacher Dashboard",
+  "student-dashboard": "open the Student Dashboard's own address (not the demo)",
+  "unified-manual": "in the Unified Manual, ⚙️ Assignment System › 📋 View My Setup Details",
+};
 
 const AFTER_PUSH_CHECKS = [
   { name: "Triggers", run: function (c) {
@@ -60,16 +65,20 @@ const AFTER_PUSH_CHECKS = [
   } },
   { name: "Other projects' settings", run: function (c) {
     const ages = afterPushPublishAges_(c.ss(), c.now);
-    const stale = Object.keys(ages).filter(function (p) { return ages[p] > AP_PUBLISH_STALE_MS; });
-    return { ok: !stale.length, detail: stale.length
-      ? stale.join(", ") + ": no settings published in " + Math.round(AP_PUBLISH_STALE_MS / 3600000) +
-        " h, so its deploy report isn't running: run installDeployVersionReportTrigger() there"
-      : Object.keys(ages).length + " project(s) published in the last " + Math.round(AP_PUBLISH_STALE_MS / 3600000) + " h" };
+    const hours = Math.round(AP_PUBLISH_STALE_MS / 3600000);
+    const projects = Object.keys(CONFIG_AUDIT_PROJECT_KEYS);
+    const quiet = projects.filter(function (p) { return !(ages[p] <= AP_PUBLISH_STALE_MS); });
+    return { ok: !quiet.length, detail: quiet.length
+      ? quiet.map(function (p) {
+        return p + ": " + (p in ages ? "no report in " + hours + " h" : "has never reported") + " (" + AP_PUBLISH_RESTART[p] + ")";
+      }).join("; ") + ". That sets its 6-hour report up again; the first one can take 6 hours. Still listed tomorrow: " +
+        "do it once more, then read reportDeployVersion's log on that project's Executions page"
+      : projects.length + " projects reported in the last " + hours + " h" };
   } },
 ];
 
 // { project: ms since its newest ConfigFingerprints row } for each project
-// with a row (a project with no person-set keys publishes none).
+// with a row.
 function afterPushPublishAges_(ss, now) {
   const sheet = ss.getSheetByName(CCL_PUBLISHED_TAB);
   const ages = {};

@@ -24,10 +24,9 @@
  *      §3.5, or run.js). Not a web app, so HEAD is what runs and the push is
  *      the whole deploy.
  *
- * ONE-TIME SETUP: Script Properties → DEPLOY_DRIFT_GITHUB_TOKEN (a
- * fine-grained GitHub PAT scoped to only adamberneche-afk/KOS — see
- * tools/deploy-drift/README.md), then run
- * installDeployVersionReportTrigger() once from the Apps Script editor.
+ * 🏁 Finish Setup (35c) sets up the 6-hour job. The operator's
+ * install also reports to GitHub: Script Properties → DEPLOY_DRIFT_GITHUB_TOKEN,
+ * a fine-grained PAT scoped to only adamberneche-afk/KOS (tools/deploy-drift/README.md).
  */
 const DEPLOY_VERSION_SHA = '965b94dd60050772502dad7095c39887fd820821'; // stamped by tools/deploy-drift/stamp.js — never hand-edit
 
@@ -35,12 +34,7 @@ function reportDeployVersion() {
   return _reportDeployVersion_('cas-ccps:central-ledger', DEPLOY_VERSION_SHA);
 }
 
-/**
- * One-time (idempotent) installer — this project has no bulk trigger
- * setup function to fold into. Run manually from the Apps Script
- * editor's function dropdown after setting DEPLOY_DRIFT_GITHUB_TOKEN (see
- * this file's header).
- */
+// Sets the 6-hour job up again by itself; 🏁 Finish Setup does too.
 function installDeployVersionReportTrigger() {
   _installDeployVersionReportTrigger_();
 }

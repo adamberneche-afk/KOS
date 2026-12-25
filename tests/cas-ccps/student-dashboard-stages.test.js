@@ -17,7 +17,7 @@ const { extractInlineScripts } = require('../../tools/html-lint/check.js');
 const ALLOW = require('../../tools/gas-lint/webapp-public-allow.json');
 
 const S = (f) => path.join(__dirname, '..', '..', 'cas-ccps', 'scripts', f);
-const SD = ['00_SharedConfig.js', '00k_FlowPause.js', '00f_SystemTextScreen.js', '00c_CentralLedgerShared.js', '00d_TeacherDashboardShared.js', '00i_CasTheme.js', '00e_StudentDashboardShared.js', '00b_ScriptOwnerGuard.js', '13_StudentDashboard.js', '80_WarmUpPoints.js', '91_TalkRequests.js', '91b_TalkRequestStudent.js', '13g_StudentDashboardCards.js', '94_ResultCorrections.js', '13e_StudentDashboardWarmUpCue.js', '13b_StudentDashboardDemoLessons.js',
+const SD = ['00_SharedConfig.js', '00k_FlowPause.js', '00f_SystemTextScreen.js', '00c_CentralLedgerShared.js', '00d_TeacherDashboardShared.js', '00i_CasTheme.js', '00e_StudentDashboardShared.js', '00b_ScriptOwnerGuard.js', '43b_DeployReportJob.js', '13_StudentDashboard.js', '80_WarmUpPoints.js', '91_TalkRequests.js', '91b_TalkRequestStudent.js', '13g_StudentDashboardCards.js', '94_ResultCorrections.js', '13e_StudentDashboardWarmUpCue.js', '13b_StudentDashboardDemoLessons.js',
   '13c_StudentDashboardLessons.js', '55c_Lessons.js', '13d_StudentDashboardReview.js', '63_DocHeader.js', '71_TurnInCodes.js',
   '71b_TurnInStudent.js', '00s_SafetyWords.js', '96_WritingAlerts.js', '96b_WritingCheck.js'].map(S);
 const AMY = 'amy@ccpsnet.net';

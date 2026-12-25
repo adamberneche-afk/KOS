@@ -27,6 +27,7 @@ const REPO = path.join(__dirname, '..', '..');
 const SCRIPTS = path.join(REPO, 'cas-ccps', 'scripts');
 const PATHS = [
   path.join(SCRIPTS, '00_SharedConfig.js'), path.join(SCRIPTS, '00c_CentralLedgerShared.js'), path.join(SCRIPTS, '00d_TeacherDashboardShared.js'), path.join(SCRIPTS, '00e_StudentDashboardShared.js'),
+  path.join(SCRIPTS, '43b_DeployReportJob.js'),
   path.join(SCRIPTS, '60_FamilyMailSentinel.js'),
   path.join(SCRIPTS, '60b_FamilyMailFold.js'), path.join(SCRIPTS, '00s_SafetyWords.js'),
   path.join(SCRIPTS, '60d_SafetyAlert.js'),
@@ -382,6 +383,21 @@ test('a safety message is emailed to the teacher once, with no detail, before Ge
   assert.ok(logByMessage(fx.ss, LOG, 's1')[LOG.ALERTED_AT]);
   fx.exported.familyAlertStatus();
   assert.deepEqual(Object.keys(JSON.parse(fx.props.getProperty('FAMILY_ALERT_LAST'))), ['at', 'test', 'threads', 'email']);
+});
+
+test('a run sets up this project\'s 6-hour report (43b), after it lets go of the lock; a switched-off sentinel doesn\'t', () => {
+  const fx = setUp([SAFE('s8', 'ts8')]);
+  const jobs = () => fx.sandbox.ScriptApp.getProjectTriggers().filter((t) => t.getHandlerFunction() === 'reportDeployVersion').length;
+  const lock = fx.sandbox.LockService.getScriptLock(), real = lock.tryLock, held = [];
+  lock.tryLock = (ms) => { held.push(lock.hasLock()); return real(ms); };
+  fx.props.setProperty('FAMILY_SENTINEL_ENABLED', 'false');
+  fx.exported.runFamilySentinel();
+  assert.equal(jobs(), 0);
+  fx.props.deleteProperty('FAMILY_SENTINEL_ENABLED');
+  assert.equal(fx.exported.runFamilySentinel().alertAfterScan.sent, 1, 'the alert first');
+  fx.exported.runFamilySentinel();
+  assert.equal(jobs(), 1);
+  assert.ok(held.length >= 3 && held.every((h) => h === false), 'never asked for while the run held it');
 });
 
 // Q7 (60e): the last alert copied to the Ledger for the overnight email,

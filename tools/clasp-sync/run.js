@@ -714,10 +714,16 @@ function buildHash(dir) {
   return hash.digest('hex');
 }
 
+/** The permissions this build asks for (its appsscript.json), or []. */
+function buildScopes(dir) {
+  try { return readJson(path.join(dir, 'appsscript.json')).oauthScopes || []; } catch { return []; }
+}
+
 /**
  * Stamps the build's marker file(s) for this push. Returns { sha, hash,
- * reused } or null when the checkout has no recorded commit (the marker
- * stays as committed).
+ * reused, scopes, newScopes } or null when the checkout has no recorded commit
+ * (the marker stays as committed). newScopes: asked for now, not by the last
+ * push; none when that isn't known.
  */
 function stampBuild(workingDir, repoRoot, regDir) {
   const commit = readBuildCommit(repoRoot);
@@ -732,7 +738,9 @@ function stampBuild(workingDir, repoRoot, regDir) {
     const src = readText(file);
     if (MARKER_CONST.test(src)) writeUtf8NoBom(file, src.replace(MARKER_CONST, `$1'${sha}'`));
   }
-  return { sha, hash, reused, released: last ? last.released : undefined };
+  const scopes = buildScopes(workingDir);
+  const newScopes = last && last.scopes ? scopes.filter((s) => !last.scopes.includes(s)) : [];
+  return { sha, hash, reused, scopes, newScopes, released: last ? last.released : undefined };
 }
 
 /**
@@ -742,7 +750,7 @@ function stampBuild(workingDir, repoRoot, regDir) {
  */
 function recordBuild(regDir, stamp, released) {
   writeUtf8NoBom(path.join(regDir, LAST_BUILD_FILE),
-    JSON.stringify({ hash: stamp.hash, commit: stamp.sha, at: new Date().toISOString(), released: released ? stamp.hash : stamp.released }, null, 2) + '\n');
+    JSON.stringify({ hash: stamp.hash, commit: stamp.sha, at: new Date().toISOString(), released: released ? stamp.hash : stamp.released, scopes: stamp.scopes }, null, 2) + '\n');
 }
 
 // ---------------------------------------------------------------------------
@@ -980,7 +988,7 @@ function run(argv) {
 
   if (opts.notebooks) return writeNotebooks(repoRoot, registry, true);
 
-  const ctx = { opts, repoRoot, registry, install, markers: {}, links: {}, lastDeploymentLines: [], firstDeployed: {} };
+  const ctx = { opts, repoRoot, registry, install, markers: {}, links: {}, lastDeploymentLines: [], firstDeployed: {}, newPermissions: {} };
   if (opts.verify) {
     const code = verifyDeployments(ctx, targets);
     const line = notebooksLine(repoRoot, registry);
@@ -1025,8 +1033,14 @@ function run(argv) {
   if (opts.rollbackTo) {
     out('Rolled back only -- nothing was pushed. Deployment IDs are unchanged.');
   } else {
-    out("Next, by hand: reload each pushed project's editor tab and run reportDeployVersion.");
-    out("It should report the marker above. (clasp run can't do this -- it needs a GCP project.)");
+    for (const name of Object.keys(ctx.newPermissions)) {
+      out(`New permission in ${name} (${ctx.newPermissions[name].map((s) => s.split('/').pop()).join(', ')}): open its editor (link above), run`);
+      out('  reportDeployVersion and approve what Google asks. Until then, whatever needs it fails.');
+    }
+    if (!install) { // comparing the commit takes the operator's GitHub token
+      out("Next, by hand: reload each pushed project's editor tab and run reportDeployVersion.");
+      out("It should report the marker above. (clasp run can't do this -- it needs a GCP project.)");
+    }
     if (opts.headOnly) {
       out("--head-only: web apps' live deployments were not moved. Test at the /dev links; run again without --head-only to release.");
     } else if (Object.keys(ctx.firstDeployed).length) {
@@ -1761,7 +1775,7 @@ function invokeProject(ctx, p) {
   if (!stamp) warn('  no commit recorded for this checkout (use --zip or --latest): the marker is the committed one, which may be stale');
   else if (stamp.reused) out('  code unchanged since the last push: the marker keeps that push\'s commit');
   const marker = getMarker(workingDir);
-  out(`  marker in this build: ${marker}  (reportDeployVersion should say the same after the push)`);
+  out(`  marker in this build: ${marker}` + (ctx.install ? '' : '  (reportDeployVersion should say the same after the push)'));
   ctx.markers[p.name] = marker;
 
   let result;
@@ -1774,7 +1788,10 @@ function invokeProject(ctx, p) {
     result = invokePushAndPromote(ctx, workingDir, deploymentsFile, marker, p.name, stamp);
   }
   // Recorded once the code is on HEAD, whatever happened to the versions.
-  if (stamp && !/^(FAILED: push|SKIPPED)/.test(result)) recordBuild(regDir, stamp, p.mode !== 'push' && !opts.headOnly && !/^FAILED/.test(result));
+  if (stamp && !/^(FAILED: push|SKIPPED)/.test(result)) {
+    recordBuild(regDir, stamp, p.mode !== 'push' && !opts.headOnly && !/^FAILED/.test(result));
+    if (stamp.newScopes.length) ctx.newPermissions[p.name] = stamp.newScopes;
+  }
   return result;
 }
 

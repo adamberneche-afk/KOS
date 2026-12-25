@@ -265,7 +265,7 @@ function runFamilySentinel() {
     lock.releaseLock();
   }
   Logger.log("Family Mail Sentinel: " + JSON.stringify(result));
-  return result;
+  ensureDeployReportJob_(); return result; // 43b: this project's 6-hour report
 }
 
 function installFamilySentinelTrigger() {

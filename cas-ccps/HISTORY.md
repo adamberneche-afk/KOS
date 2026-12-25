@@ -5651,3 +5651,38 @@ names to be typed. Everything it did is now done elsewhere, and it is retired.
   and 4 were already in `CAS_Flow3_Flow4_Specification.html`.
 
 Not run live. Test: `class-schedule.test.js`.
+
+### 2026-12-24 — The deploy report jobs set themselves up
+
+Setup's step 7 ended with `installDeployVersionReportTrigger()` run by hand in
+the script editor of six projects. What the 6-hour job does differs, so the
+six didn't need the same thing:
+
+- **Both dashboards and the Unified Manual** publish their settings'
+  fingerprints to the Ledger (88c) and check their permissions; **the Family
+  Mail Sentinel** checks its permissions. These four now set the job up
+  themselves (`43b`), from work that already runs as the teacher: the
+  dashboard's page, the end of the setup wizard, a family mail run. Each run
+  of the job leaves a time (`DEPLOY_REPORT_AT`; a run by hand doesn't); when it
+  is 9 hours old, one run missed, the job is replaced. A job already set up
+  from the editor is left alone while it runs. Their
+  `installDeployVersionReportTrigger()` is deleted.
+- **The student template and the rubric sheet** report to GitHub, with the
+  operator's token, and check the master file's permissions, not those of the
+  copies people use. A teacher's install goes without; the operator's keep
+  theirs. The template must never set one up by itself: every student doc is a
+  copy of it, code included.
+- **`run.js`** no longer ends a teacher's push with "run reportDeployVersion in
+  each editor": without the token there is no commit in its log. That run is
+  also how a new permission is approved, so when a push adds one, `run.js`
+  names the project and the permission.
+- **`afterPush()`** now also names a project that has *never* reported (before,
+  only one that had stopped), and says what to open instead of which function
+  to run, and where to look if that doesn't help. A project with none of its settings set leaves a row with no key in
+  `ConfigFingerprints`, so it counts as reporting.
+
+Google doesn't say whether a trigger made by a web app runs the version that
+made it or the newest code. Either way the job reports, and either way it is
+replaced when it stops.
+
+Not run live. Test: `deploy-report-job.test.js`.

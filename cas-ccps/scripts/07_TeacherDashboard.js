@@ -654,7 +654,7 @@ const TD_DUP_TAIL = 50;
 function getWaitingStrip() {
   const cfg = getConfig_();
   if (!_isAuthorizedTeacher_(cfg)) return { success: false, error: "Not authorized." };
-  try {
+  try { ensureDeployReportJob_(); // 43b: this project's 6-hour report
     return Object.assign({ success: true }, _tdWaitingStrip_(cfg, new Date()));
   } catch (e) {
     Logger.log("[S07] getWaitingStrip failed: " + e.message);

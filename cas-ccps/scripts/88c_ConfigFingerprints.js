@@ -27,8 +27,10 @@ function _cclFingerprint_(value) {
 
 // Writes this project's person-set keys' fingerprints to the Ledger, in
 // place of its earlier rows. project: a key of CONFIG_AUDIT_PROJECT_KEYS.
-// Returns the number of keys published; never throws (a failed publish must
-// not stop the deploy report that calls it).
+// A project with none of its keys set publishes one row with no key, so the
+// Ledger still sees that it reported (35b); 88 skips that row. Returns the
+// number of keys published; never throws (a failed publish must not stop the
+// deploy report that calls it).
 function publishConfigFingerprints_(project, now) {
   try {
     const all = PropertiesService.getScriptProperties().getProperties();
@@ -45,7 +47,7 @@ function publishConfigFingerprints_(project, now) {
       ? sheet.getRange(2, 1, sheet.getLastRow() - 1, CCL_PUBLISHED_HEADERS.length).getValues()
         .filter(function (r) { return String(r[0]) !== project; })
       : [];
-    const out = kept.concat(rows);
+    const out = kept.concat(rows.length ? rows : [[project, "", "", now || new Date()]]);
     if (sheet.getLastRow() > 1) sheet.getRange(2, 1, sheet.getLastRow() - 1, CCL_PUBLISHED_HEADERS.length).clearContent();
     if (out.length) sheet.getRange(2, 1, out.length, CCL_PUBLISHED_HEADERS.length).setValues(out);
     console.log("[S88c] " + project + ": " + rows.length + " setting fingerprint(s) published to the Ledger.");
