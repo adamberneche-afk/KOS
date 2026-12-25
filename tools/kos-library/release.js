@@ -8,22 +8,30 @@
 //   note      one sentence for teachers: what is new.
 //   library   the central library sheet's fingerprint (SHA-256 of its file
 //             ID), so an install knows the real sheet without its ID here.
-//   prompts   each Studio prompt's fingerprint, and `needs`: the lowest
-//             release whose code works with this wording.
+//   prompts   each Studio prompt's fingerprint; its version, one higher with
+//             every change; `from`, the first version whose code can use this
+//             wording; and `fixed`, a fingerprint of what code relies on in
+//             it (40's flowPromptFixed_: placeholders, markers, labels, sizes).
 //   flows     each flow's version: one higher when a tab, column or trigger
 //             its Studio steps are bound to changes.
 //
 //   node tools/kos-library/release.js                 record what changed
 //   node tools/kos-library/release.js --check         CI: is it recorded?
-//     --wording FLOW_2,FLOW_4   those prompts changed in wording only: the
-//                               code before the change works with them too
+//     --wording FLOW_2,FLOW_4   those prompts changed in wording only: the code
+//                               teachers already have works with them too, so
+//                               they get them overnight, with no update to
+//                               run. Refused when `fixed` changed.
+//     --above FLOW_2:3          a wording taken back in git after the library
+//                               had version 3: this one becomes version 4
 //     --flow "Flow 2"           a change inside Studio that no column shows
 //     --next "What is new."     the next release: number up, new note
 //     --library <fingerprint>   the library sheet, as publish.js prints it
 //
-// A changed prompt needs the next release unless --wording says otherwise:
-// of the prompt changes so far, most also changed the code that fills the
-// prompt in or reads the answer.
+// A changed prompt goes out with the code it came with unless --wording says
+// otherwise: of the prompt changes so far, most also changed the code that
+// fills the prompt in or reads the answer. The code teachers have is the last
+// release's, not main's: when an earlier change made room for this one, it
+// isn't wording only.
 
 const fs = require('fs');
 const path = require('path');
@@ -51,7 +59,7 @@ function readRecord(root = REPO_ROOT) {
 
 /**
  * The prompts and flows as the code has them: { prompts: { key: { flow, title,
- * text } }, flows: { name: fingerprint } }. The harness is only in the repo,
+ * text, fixed } }, flows: { name: fingerprint } }. The harness is only in the repo,
  * never in a teacher's package, so it loads here.
  */
 function current(root = REPO_ROOT) {
@@ -62,11 +70,11 @@ function current(root = REPO_ROOT) {
     '41_WarmUpFlowBridge.js', '42_FlowBuildSpec.js', '71_TurnInCodes.js', '71b_TurnInStudent.js', '72_TurnInCheckFlow.js']
     .map((f) => path.join(root, 'cas-ccps', 'scripts', f));
   const SPEC = ['_fbsAppendFlow1_', '_fbsAppendFlow2_', '_fbsAppendWarmUpFlows_', '_fbsAppendReturnSurface_', '_fbsAppendFlow6_'];
-  const g = loadGasFiles(files, ['FLOW_PROMPT_KEYS', 'flowPromptText_', 'flowPromptMeta_', ...SPEC]).exported;
+  const g = loadGasFiles(files, ['FLOW_PROMPT_KEYS', 'flowPromptOwn_', 'flowPromptFixed_', 'flowPromptMeta_', ...SPEC]).exported;
   const prompts = {};
   for (const key of g.FLOW_PROMPT_KEYS) {
-    const meta = g.flowPromptMeta_(key);
-    prompts[key] = { flow: 'Flow ' + meta.flow, title: meta.title, text: normal(g.flowPromptText_(key)) };
+    const meta = g.flowPromptMeta_(key), text = normal(g.flowPromptOwn_(key));
+    prompts[key] = { flow: 'Flow ' + meta.flow, title: meta.title, text, fixed: sha256(g.flowPromptFixed_(text)) };
   }
   const rows = [];
   SPEC.forEach((f) => g[f](rows));
@@ -97,6 +105,8 @@ function plan(record, now, opts = {}) {
   const known = (list, have, what) => list.filter((k) => !have[k]).forEach((k) => { throw new Error(`${k} is not a ${what} (these are: ${Object.keys(have).join(', ')})`); });
   known(wording, now.prompts, 'prompt');
   known(flows, now.flows, 'flow');
+  const above = opts.above || {};
+  known(Object.keys(above), now.prompts, 'prompt');
   if (opts.next !== undefined) {
     r.note = noteOf(opts.next);
     r.release += 1;
@@ -107,19 +117,23 @@ function plan(record, now, opts = {}) {
     r.library = opts.library;
     changes.push('the library sheet\'s fingerprint');
   }
-  // A change made with --next goes out in that release; without it, in the one after.
-  const goesOut = opts.next !== undefined ? r.release : r.release + 1;
   const prompts = {};
   for (const [key, p] of Object.entries(now.prompts)) {
     const was = (record.prompts || {})[key], hash = sha256(p.text);
-    if (was && was.sha256 === hash) {
+    if (above[key] !== undefined && !(was && above[key] >= was.version)) throw new Error(`${key} is recorded as version ${was ? was.version : 0}: --above is for that one or a higher one in the library`);
+    if (was && was.sha256 === hash && !above[key]) {
       if (wording.includes(key)) throw new Error(`${key}'s wording is the one already recorded`);
-      prompts[key] = was;
+      prompts[key] = { ...was, fixed: p.fixed };
+      if (was.fixed !== p.fixed) changes.push(`${key}: what code relies on in it is worked out another way now`);
       continue;
     }
-    if (!was && wording.includes(key)) throw new Error(`${key} is new: no earlier code has it`);
-    prompts[key] = { sha256: hash, needs: wording.includes(key) ? was.needs : goesOut };
-    changes.push(`${key}: new wording, for release ${prompts[key].needs} and later`);
+    if (wording.includes(key)) {
+      if (!was) throw new Error(`${key} is new: no earlier code has it`);
+      if (was.fixed !== p.fixed) throw new Error(`${key} changed in more than wording: a placeholder, marker, label, JSON key, number or length, their order, or its opening words. The code teachers have may not work with it, so record it without --wording`);
+    }
+    const version = (above[key] || (was ? was.version : 0)) + 1, from = wording.includes(key) ? was.from : version;
+    prompts[key] = { version, sha256: hash, from, fixed: p.fixed };
+    changes.push(`${key}: wording ${version}, ${from < version ? `overnight for teachers whose code has ${from} or later` : 'with the next update'}`);
   }
   Object.keys(record.prompts || {}).filter((k) => !now.prompts[k]).forEach((k) => changes.push(`${k}: gone`));
   r.prompts = prompts;
@@ -155,7 +169,11 @@ function parseArgs(argv) {
     };
     if (flag === '--check') o.check = true;
     else if (flag === '--wording') o.wording = (o.wording || []).concat(list(value()));
-    else if (flag === '--flow') o.flow = (o.flow || []).concat(list(value()));
+    else if (flag === '--above') {
+      const m = /^([A-Z0-9_]+):(\d+)$/.exec(value());
+      if (!m) throw new Error('--above takes a prompt and the version the library has, e.g. --above FLOW_2:3');
+      o.above = { ...o.above, [m[1]]: Number(m[2]) };
+    } else if (flag === '--flow') o.flow = (o.flow || []).concat(list(value()));
     else if (flag === '--next') o.next = value();
     else if (flag === '--library') o.library = value().trim().toLowerCase();
     else throw new Error(`unknown argument: ${argv[i]}`);
@@ -171,7 +189,7 @@ function main(argv) {
     if (!changes.length) { console.log(`release record: release ${record.release}, ${Object.keys(record.prompts).length} prompts, ${Object.keys(record.flows).length} flows, all recorded.`); return 0; }
     console.log(`release record: ${changes.length} change(s) not recorded in ${RECORD_REL}:`);
     changes.forEach((c) => console.log('  ' + c));
-    console.log('Run: node tools/kos-library/release.js   (a prompt whose wording alone changed: --wording <its key>)');
+    console.log('Run: node tools/kos-library/release.js   (a prompt whose wording alone changed: --wording <its key>, and teachers get it overnight)');
     return 1;
   }
   if (changes.length) fs.writeFileSync(path.join(REPO_ROOT, RECORD_REL), JSON.stringify(record, null, 2) + '\n');

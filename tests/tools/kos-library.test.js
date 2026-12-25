@@ -1,7 +1,7 @@
 'use strict';
 // tools/kos-library: the release record (release.js), the central library
 // sheet (publish.js) and an install's side of it (find.js). Pins: a changed
-// prompt needs the next release unless its change was wording only; the sheet
+// prompt goes out with its code unless its change was wording only; the sheet
 // names a release only once its package is on GitHub, and only after it read
 // back as written; an unchanged one isn't rewritten; nothing is shared
 // without --share, and then view-only; an install takes only the sheet with
@@ -32,23 +32,59 @@ test('the record is up to date with the code (CI runs --check)', () => {
   assert.deepEqual(lib.plan(RECORD, CODE).changes, []);
   assert.deepEqual(Object.keys(RECORD.prompts), Object.keys(CODE.prompts));
   assert.deepEqual(Object.keys(RECORD.flows), ['Flow 1', 'Flow 2', 'Flow 3', 'Flow 4', 'Flow 6']);
-  Object.values(RECORD.prompts).forEach((p) => assert.ok(p.needs >= 1 && p.needs <= RECORD.release + 1));
+  Object.values(RECORD.prompts).forEach((p) => assert.ok(p.from >= 1 && p.from <= p.version));
   assert.equal(lib.noteOf(RECORD.note), RECORD.note);
 });
 
-test('a changed prompt needs the next release; said to be wording only, it keeps the one it had', () => {
+test('a changed prompt goes out with its code; said to be wording only, the code that could use the last one can use it', () => {
   const now = { prompts: { ...CODE.prompts, FLOW_2: { ...CODE.prompts.FLOW_2, text: 'Another wording.' } }, flows: CODE.flows };
-  const had = { ...RECORD, release: 7, prompts: { ...RECORD.prompts, FLOW_2: { ...RECORD.prompts.FLOW_2, needs: 3 } } };
+  const had = { ...RECORD, release: 7, prompts: { ...RECORD.prompts, FLOW_2: { ...RECORD.prompts.FLOW_2, version: 5, from: 3 } } };
   const byDefault = lib.plan(had, now);
-  assert.deepEqual(byDefault.record.prompts.FLOW_2, { sha256: lib.sha256('Another wording.'), needs: 8 });
+  assert.deepEqual(byDefault.record.prompts.FLOW_2, { version: 6, sha256: lib.sha256('Another wording.'), from: 6, fixed: CODE.prompts.FLOW_2.fixed });
   assert.equal(byDefault.record.release, 7, 'the number goes up only with --next');
-  assert.deepEqual(byDefault.changes, ['FLOW_2: new wording, for release 8 and later']);
-  assert.equal(lib.plan(had, now, { wording: ['FLOW_2'] }).record.prompts.FLOW_2.needs, 3);
+  assert.deepEqual(byDefault.changes, ['FLOW_2: wording 6, with the next update']);
+  const wording = lib.plan(had, now, { wording: ['FLOW_2'] });
+  assert.deepEqual([wording.record.prompts.FLOW_2.version, wording.record.prompts.FLOW_2.from], [6, 3]);
+  assert.deepEqual(wording.changes, ['FLOW_2: wording 6, overnight for teachers whose code has 3 or later']);
   const next = lib.plan(had, now, { next: 'Shorter feedback.' }).record;
-  assert.deepEqual([next.release, next.note, next.prompts.FLOW_2.needs], [8, 'Shorter feedback.', 8], 'recorded with the release, it goes out in it');
+  assert.deepEqual([next.release, next.note, next.prompts.FLOW_2.from], [8, 'Shorter feedback.', 6]);
   assert.throws(() => lib.plan(had, now, { wording: ['FLOW_4'] }), /FLOW_4's wording is the one already recorded/);
   assert.throws(() => lib.plan(had, now, { wording: ['FLOW_9'] }), /FLOW_9 is not a prompt/);
   assert.throws(() => lib.plan({ ...had, prompts: {} }, now, { wording: ['FLOW_2'] }), /FLOW_2 is new/);
+});
+
+test('--wording is refused when the change touches what code fills in or looks for; a real reword passes', () => {
+  // What each prompt's change is worked out from is the Ledger's own (40), tried there on each kind of change.
+  const S = (f) => path.join(ROOT, 'cas-ccps', 'scripts', f);
+  const { exported } = loadGasFiles([S('00_SharedConfig.js'), S('00c_CentralLedgerShared.js'), S('00d_TeacherDashboardShared.js'), S('00e_StudentDashboardShared.js'),
+    S('15b_StudioFlowPrompts_Flow2_Revised.js'), S('40_FlowPrompts.js')], ['flowPromptFixed_']);
+  const as = (key, from, to) => {
+    assert.ok(CODE.prompts[key].text.includes(from), from);
+    const text = CODE.prompts[key].text.split(from).join(to);
+    return { prompts: { ...CODE.prompts, [key]: { ...CODE.prompts[key], text, fixed: lib.sha256(exported.flowPromptFixed_(text)) } }, flows: CODE.flows };
+  };
+  const reword = lib.plan(RECORD, as('FLOW_2', 'Be direct.', 'Be direct, and kind.'), { wording: ['FLOW_2'] });
+  assert.equal(reword.record.prompts.FLOW_2.from, RECORD.prompts.FLOW_2.from);
+  assert.equal(reword.record.prompts.FLOW_2.fixed, RECORD.prompts.FLOW_2.fixed);
+  const more = as('FLOW_2', '[SYSTEM: APPROVED]', '[SYSTEM: PASSED]');
+  assert.throws(() => lib.plan(RECORD, more, { wording: ['FLOW_2'] }), /FLOW_2 changed in more than wording: .* record it without --wording/);
+  assert.equal(lib.plan(RECORD, more).record.prompts.FLOW_2.from, RECORD.prompts.FLOW_2.version + 1);
+  const other = { ...RECORD, prompts: { ...RECORD.prompts, FLOW_1: { ...RECORD.prompts.FLOW_1, fixed: SHA } } };
+  assert.deepEqual(lib.plan(other, CODE).changes, ['FLOW_1: what code relies on in it is worked out another way now']);
+  assert.deepEqual(lib.plan(other, CODE).record, RECORD, 'the same version of the same wording');
+});
+
+test('a wording taken back in git goes above the one the library has, so teachers get it back', () => {
+  const v = RECORD.prompts.FLOW_4;
+  const o = lib.parseArgs(['--above', 'FLOW_4:' + (v.version + 2), '--wording', 'FLOW_4']);
+  const back = lib.plan(RECORD, CODE, o);
+  assert.deepEqual(back.record.prompts.FLOW_4, { ...v, version: v.version + 3 }, 'the same text, under a version of its own, for the code it had');
+  assert.deepEqual(lib.plan(back.record, CODE).changes, []);
+  assert.equal(lib.plan(RECORD, CODE, { above: { FLOW_4: v.version + 2 } }).record.prompts.FLOW_4.from, v.version + 3, 'without --wording, with the next update');
+  assert.equal(lib.plan(RECORD, CODE, { above: { FLOW_4: v.version } }).record.prompts.FLOW_4.version, v.version + 1, 'the same number, on other words');
+  assert.throws(() => lib.plan(RECORD, CODE, { above: { FLOW_4: v.version - 1 } }), /recorded as version \d+: --above is for that one or a higher one/);
+  assert.throws(() => lib.plan(RECORD, CODE, { above: { FLOW_9: 4 } }), /FLOW_9 is not a prompt/);
+  assert.throws(() => lib.parseArgs(['--above', 'FLOW_4']), /e\.g\. --above FLOW_2:3/);
 });
 
 test('a flow\'s version goes up when what its steps are bound to changes, not when a note is reworded', () => {
@@ -157,7 +193,7 @@ test('the first run makes the sheet, read back before it names a release; the ne
   assert.deepEqual(w.g.calls, ['GET files', 'POST files', 'GET export', 'PATCH ' + w.sheet().id, 'GET permissions'], 'named only after the read-back');
   const rows = w.cells();
   assert.deepEqual(rows[0], pub.HEADERS);
-  assert.deepEqual(rows.filter((r) => r[0] === 'release'), [['release', 'KOS', '2', '', 'What release 2 brings.']]);
+  assert.deepEqual(rows.filter((r) => r[0] === 'release'), [['release', 'KOS', '2', '', '', 'What release 2 brings.']]);
   assert.deepEqual(rows.filter((r) => r[0] === 'prompt').map((r) => r[1]), Object.keys(CODE.prompts));
   assert.deepEqual(rows.filter((r) => r[0] === 'flow').map((r) => [r[1], r[2]]), Object.entries(RECORD.flows).map(([n, f]) => [n, String(f.version)]));
   assert.match(w.said(), /made and written \(release 2, 7 prompts, 5 flows\)/);
@@ -182,7 +218,7 @@ test('a release whose package isn\'t on GitHub isn\'t named: the newest that is 
   const w = operator({ released: [1] });
   await w.go();
   assert.equal(w.sheet().properties.kosRelease, '1');
-  assert.deepEqual(w.cells().find((r) => r[0] === 'release').slice(2), ['1', '', 'What release 1 brings.']);
+  assert.deepEqual(w.cells().find((r) => r[0] === 'release').slice(2), ['1', '', '', 'What release 1 brings.']);
   assert.match(w.said(), /installer-2 isn't on GitHub yet, so teachers aren't told of it/);
   w.g.released = [1, 2];
   await w.go();
@@ -201,6 +237,39 @@ test('a release whose package isn\'t on GitHub isn\'t named: the newest that is 
   const odd = operator({ released: [2] });
   odd.g.manifest = { file: '../../evil.zip' };
   await assert.rejects(odd.go(), /doesn't describe release 2/);
+});
+
+test('the push says which new wordings teachers get tonight, once', async () => {
+  const w = operator({ released: [2] });
+  await w.go();
+  assert.doesNotMatch(w.said(), /New wording/, 'a first sheet has nothing new');
+  const at = (version, from, more) => w.record({ release: 2, prompts: { ...RECORD.prompts, FLOW_4: { ...RECORD.prompts.FLOW_4, version, from }, ...more } });
+  at(9, 8, { FLOW_1: { ...RECORD.prompts.FLOW_1, version: 5, from: 5 } });
+  await w.go();
+  assert.deepEqual(w.lines.filter((l) => /New wording/.test(l)), ['  New wording of FLOW_1: teachers get it with the update that brings its code.', '  New wording of FLOW_4: teachers get it tonight.']);
+  await w.go();
+  assert.doesNotMatch(w.said(), /New wording/);
+});
+
+test('a lower version than the library\'s is not written, since teachers would keep the higher one: it says what to do', async () => {
+  const w = operator({ released: [2] });
+  const at = (version) => w.record({ release: 2, prompts: { ...RECORD.prompts, FLOW_4: { ...RECORD.prompts.FLOW_4, version } } });
+  at(9);
+  await w.go();
+  const good = w.sheet().csv;
+  at(7); // the change taken back with git, or an older checkout
+  await assert.rejects(w.go(), /other wording than this checkout, under the same version or a newer one \(FLOW_4: 9, here 7\)\. If this is an older copy of KOS, .*--latest\. If a change was taken back .*release\.js --above FLOW_4:9, with --wording/);
+  assert.equal(w.sheet().csv, good);
+  // Undone in git and another change recorded since, under the number the library has on other words.
+  w.record({ release: 2, prompts: { ...RECORD.prompts, FLOW_4: { ...RECORD.prompts.FLOW_4, version: 9, from: 9 } } });
+  await assert.rejects(w.go(), /\(FLOW_4: 9, here 9\).*--above FLOW_4:9/);
+  assert.equal(w.sheet().csv, good);
+  // A version someone typed into the sheet is no version the push wrote.
+  at(9);
+  w.sheet().csv = good.replace(/"FLOW_4","9"/, '"FLOW_4","99"');
+  assert.notEqual(w.sheet().csv, good);
+  await w.go();
+  assert.equal(w.sheet().csv, good);
 });
 
 test('a sheet that doesn\'t read back names nothing new, and the next run writes it again', async () => {
@@ -253,7 +322,7 @@ test('two library sheets, or a record behind the code: nothing is written', asyn
   await w.go();
   w.g.files.push({ ...w.sheet(), id: 'ANOTHER' });
   await assert.rejects(w.go(), /2 library sheets in your Drive/);
-  const old = operator({ released: [2], record: { prompts: { ...RECORD.prompts, FLOW_4: { sha256: SHA, needs: 1 } } } });
+  const old = operator({ released: [2], record: { prompts: { ...RECORD.prompts, FLOW_4: { ...RECORD.prompts.FLOW_4, sha256: SHA } } } });
   await assert.rejects(old.go(), /release record is behind the code/);
   assert.equal(old.g.files.length, 0);
 });
@@ -325,13 +394,14 @@ test('what the push writes, a teacher\'s Ledger accepts, every prompt to the let
   const w = operator({ released: [2] });
   await w.go();
   const S = (f) => path.join(ROOT, 'cas-ccps', 'scripts', f);
-  const { exported } = loadGasFiles([S('00_SharedConfig.js'), S('00h_SharedConfigWrite.js'), S('98_KosLibrary.js')], ['kosLibraryChecked_', 'KL_HEADERS', 'KL_NOTE_MAX']);
+  const { exported } = loadGasFiles(['00_SharedConfig.js', '00c_CentralLedgerShared.js', '00d_TeacherDashboardShared.js', '00e_StudentDashboardShared.js', '98_KosLibrary.js'].map(S),
+    ['kosLibraryChecked_', 'KL_HEADERS', 'KL_NOTE_MAX']);
   assert.deepEqual([...exported.KL_HEADERS], pub.HEADERS);
   assert.equal(exported.KL_NOTE_MAX, lib.NOTE_MAX);
   // As a sheet gives it back: numbers as numbers.
-  const cells = w.cells().map((r) => r.map((c, i) => (i === 2 && /^\d+$/.test(c) ? Number(c) : c)));
+  const cells = w.cells().map((r) => r.map((c, i) => ((i === 2 || i === 3) && /^\d+$/.test(c) ? Number(c) : c)));
   const got = exported.kosLibraryChecked_(cells);
   assert.deepEqual({ ...got.release }, { number: 2, note: 'What release 2 brings.' });
-  assert.equal(got.rows.find((r) => r[1] === 'FLOW_2')[4], CODE.prompts.FLOW_2.text);
+  assert.equal(got.rows.find((r) => r[1] === 'FLOW_2')[5], CODE.prompts.FLOW_2.text);
   assert.match(CODE.prompts.FLOW_2.text, /[^\x00-\x7F]/, 'with letters outside ASCII, which both sides must fingerprint alike');
 });

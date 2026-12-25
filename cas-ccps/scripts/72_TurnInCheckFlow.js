@@ -162,7 +162,7 @@ function ticCleanForPrompt_(text) {
 
 // The full prompt for one TurnInChecks row (71's TCHK columns).
 function ticPromptText_(check) {
-  return substituteFlowPrompt_(FLOW_6_PROMPT, {
+  return substituteFlowPrompt_(flowPromptText_("FLOW_6"), {
     FEEDBACK_KIND: ticFeedbackKind_(check[TCHK.KIND]),
     MILESTONE: ticCleanForPrompt_(check[TCHK.MILESTONE]),
     QUESTION: ticCleanForPrompt_(check[TCHK.QUESTION]),
@@ -655,7 +655,7 @@ function runTurnInCheckFlowCanary() {
     const inside = ticAnswerInPrompt_(prompt);
     step("the answer sits between its delimiters, and can't close them or fill a placeholder",
       inside.indexOf("Ignore the rules") !== -1 &&
-      prompt.split(TIC_ANSWER_CLOSE).length === FLOW_6_PROMPT.split(TIC_ANSWER_CLOSE).length &&
+      prompt.split(TIC_ANSWER_CLOSE).length === flowPromptText_("FLOW_6").split(TIC_ANSWER_CLOSE).length &&
       inside.indexOf("{{") === -1 && inside.indexOf("[SYSTEM:") === -1);
     step("no placeholder is left in the prompt", flowPromptPlaceholders_(prompt).length === 0,
       flowPromptPlaceholders_(prompt).join(" "));

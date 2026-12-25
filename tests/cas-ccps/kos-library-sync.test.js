@@ -21,19 +21,24 @@ const NIGHT = new Date('2027-01-12T05:20:00Z'); // 12:20 a.m.
 const later = (min) => new Date(NIGHT.getTime() + min * 60000);
 const DAY = 24 * 60;
 const fp = (t) => 'sha256:' + crypto.createHash('sha256').update(t, 'utf8').digest('hex');
-const HEAD = ['part', 'name', 'number', 'fingerprint', 'text'];
+/** A prompt's row as the push writes it: the fingerprint covers all of it. */
+const prompt = (name, number, from, text) => ['prompt', name, number, from, fp([name, number, from, text].join('\n')), text];
+const HEAD = ['part', 'name', 'number', 'from', 'fingerprint', 'text'];
 const PROMPT = 'Read the student’s work.\nSay what is met — and what is next.';
 
+const FILES = ['00_SharedConfig.js', '00c_CentralLedgerShared.js', '00d_TeacherDashboardShared.js', '00e_StudentDashboardShared.js',
+  '00r_RunRecord.js', '00h_SharedConfigWrite.js', '15b_StudioFlowPrompts_Flow2_Revised.js', '40_FlowPrompts.js', '98_KosLibrary.js'];
+
 /** The library's cells: release n, two prompts and a flow. */
-const cells = (n = 2, note = 'Shorter feedback.', prompt = PROMPT) => [HEAD,
-  ['about', '', '', '', 'KOS writes this sheet.'],
-  ['release', 'KOS', n, '', note],
-  ['prompt', 'FLOW_1', 1, fp(prompt), prompt],
-  ['prompt', 'A_NEW_ONE', 3, fp('For a later release.'), 'For a later release.'],
-  ['flow', 'Flow 1', 1, 'sha256:' + 'a'.repeat(64), '']];
+const cells = (n = 2, note = 'Shorter feedback.', text = PROMPT) => [HEAD,
+  ['about', '', '', '', '', 'KOS writes this sheet.'],
+  ['release', 'KOS', n, '', '', note],
+  prompt('FLOW_1', 1, 1, text),
+  prompt('A_NEW_ONE', 3, 2, 'For newer code.'),
+  ['flow', 'Flow 1', 1, '', 'sha256:' + 'a'.repeat(64), '']];
 
 function ledger(o = {}) {
-  const env = loadGasFiles([S('00_SharedConfig.js'), S('00h_SharedConfigWrite.js'), S('98_KosLibrary.js')], ['syncKosLibraryDaily_', 'kosLibraryProblem_']);
+  const env = loadGasFiles(FILES.map(S), ['syncKosLibraryDaily_', 'kosLibraryProblem_', 'kosLibraryNews_']);
   // Apps Script takes a text without a charset for US-ASCII: a prompt's dashes would never match.
   const digest = env.sandbox.Utilities.computeDigest;
   env.sandbox.Utilities.computeDigest = (a, text, charset) => { assert.equal(charset, 'UTF_8'); return digest(a, text); };
@@ -47,7 +52,7 @@ function ledger(o = {}) {
   const w = Object.assign(env, { ss, lib, props, opened, down: false, said: [] });
   app.openById = (id) => { if (id === lib.getId()) { opened.push(id); if (w.down) throw new Error('You do not have permission to open that.'); } return open(id); };
   env.sandbox.console = { ...console, log() {}, error: (m) => w.said.push(m) };
-  w.put = (rows) => { const sh = lib.getSheets()[0]; sh.getDataRange().clearContent(); sh.getRange(1, 1, rows.length, 5).setValues(rows); };
+  w.put = (rows) => { const sh = lib.getSheets()[0]; sh.getDataRange().clearContent(); sh.getRange(1, 1, rows.length, 6).setValues(rows); };
   w.run = (at = NIGHT) => env.exported.syncKosLibraryDaily_(at, TZ);
   w.copy = () => { const sh = ss.getSheetByName('KosLibrary'); return sh ? sh.getDataRange().getValues().map((r) => [...r]) : null; };
   w.setting = () => { const sh = ss.getSheetByName('_CONFIG'); return sh ? sh.getDataRange().getValues().filter((r) => r[0] === 'KOS_UPDATE').map((r) => r[1]) : []; };
@@ -97,25 +102,28 @@ test('unchanged, the tab and the setting aren\'t written again; changed, the tab
   assert.deepEqual(writes, []);
   w.put(cells(3).slice(0, 4)); // two rows fewer
   assert.equal(w.run(later(2 * DAY)), 'read');
-  assert.deepEqual(writes, [['copy', 'setValues', 1, 1, 4, 5], ['copy', 'clearContent', 5, 1, 2, 5], ['config', 'setValue', 2, 2]]);
+  assert.deepEqual(writes, [['copy', 'setValues', 1, 1, 4, 6], ['copy', 'clearContent', 5, 1, 2, 6], ['config', 'setValue', 2, 2]]);
   assert.equal(JSON.parse(w.setting()[0]).n, 3);
   assert.equal(w.setting().length, 1);
 });
 
 test('one bad row, or a library that won\'t open: the whole last copy stays, tried again an hour later', () => {
   const bad = {
-    'a prompt changed by hand': (r) => { r[3][4] += ' And this.'; },
-    'a prompt cut off': (r) => { r[3][4] = r[3][4].slice(0, 20); },
-    'an empty prompt': (r) => { r[4][4] = ''; r[4][3] = fp(''); },
-    'an error where the text was': (r) => { r[4][4] = '#REF!'; },
+    'a prompt changed by hand': (r) => { r[3][5] += ' And this.'; },
+    'a version changed by hand': (r) => { r[3][2] = 11; },
+    'which code can use it, changed by hand': (r) => { r[4][3] = 1; },
+    'a prompt cut off': (r) => { r[3][5] = r[3][5].slice(0, 20); },
+    'an empty prompt': (r) => { r[4] = prompt('A_NEW_ONE', 3, 2, ''); },
+    'an error where the text was': (r) => { r[4][5] = '#REF!'; },
+    'a prompt that doesn\'t say which code can use it': (r) => { r[4] = prompt('A_NEW_ONE', 3, '', 'For newer code.'); },
     'no release': (r) => { r.splice(2, 1); },
     'two releases': (r) => { r.push(r[2].slice()); },
     'a release that isn\'t a number': (r) => { r[2][2] = 'three'; },
     'half a release': (r) => { r[2][2] = 2.5; },
-    'a note too long to show': (r) => { r[2][4] = 'x'.repeat(201); },
-    'other columns': (r) => { r[0] = ['part', 'name', 'text', 'number', 'fingerprint']; },
-    'a row of something else': (r) => { r.push(['setting', 'M2_ENABLED', 1, '', 'true']); },
-    'nothing at all': (r) => { r.length = 1; r[0] = ['', '', '', '', '']; },
+    'a note too long to show': (r) => { r[2][5] = 'x'.repeat(201); },
+    'other columns': (r) => { r[0] = ['part', 'name', 'number', 'fingerprint', 'text', ''];  },
+    'a row of something else': (r) => { r.push(['setting', 'M2_ENABLED', 1, '', '', 'true']); },
+    'nothing at all': (r) => { r.length = 1; r[0] = ['', '', '', '', '', '']; },
   };
   for (const [what, break_] of Object.entries(bad)) {
     const w = ledger();
@@ -126,7 +134,7 @@ test('one bad row, or a library that won\'t open: the whole last copy stays, tri
     w.put(rows);
     assert.equal(w.run(later(DAY)), 'failed', what);
     assert.deepEqual([w.copy(), w.setting()], was, what);
-    assert.match(w.said.join('\n'), /Not read, so the last good copy stays: /, what);
+    assert.match(w.said.join('\n'), /Not read in full, so the last good copy stays: /, what);
     assert.ok(!w.said.join('\n').includes(w.lib.getId()));
     w.put(cells(3));
     assert.equal(w.run(later(DAY + 50)), null, 'not every ten minutes');
@@ -165,9 +173,9 @@ test('no release out yet: no setting; a text a sheet would take for a formula st
   const kept = ledger(), odd = '+1 for each part';
   const sheet = kept.lib.getSheets()[0];
   kept.put(cells(2, 'n', odd));
-  assert.equal(String(sheet.getRange(4, 5).getValue()), odd);
+  assert.equal(String(sheet.getRange(4, 6).getValue()), odd);
   assert.equal(kept.run(), 'read');
-  assert.equal(kept.copy()[3][4], "'" + odd, 'as 00\'s sheetSafeText_ writes it: a real sheet keeps the mark out of the value');
+  assert.equal(kept.copy()[3][5], "'" + odd, 'as 00\'s sheetSafeText_ writes it: a real sheet keeps the mark out of the value');
 });
 
 // ── the Teacher Dashboard's notice ───────────────────────────────────────────

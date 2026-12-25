@@ -155,9 +155,9 @@ test('the historical fixture sandbox is reported as having a hole', () => {
   });
 });
 
-test('adding the two files closes it', () => {
+test('adding the files they are in, and 00c, which 40 reads the library\'s rows with, closes it', () => {
   const gaps = findScopeGaps('cas-ccps:central-ledger',
-    HISTORICAL_FIXTURE_SCOPE.concat(['15b_StudioFlowPrompts_Flow2_Revised.js', '40_FlowPrompts.js']),
+    HISTORICAL_FIXTURE_SCOPE.concat(['00c_CentralLedgerShared.js', '15b_StudioFlowPrompts_Flow2_Revised.js', '40_FlowPrompts.js']),
     ['installFlowFixtures', 'installFlow2Fixture', 'installWarmUpFixtures']);
   assert.deepEqual(gaps.map(g => g.name), []);
 });
@@ -182,7 +182,7 @@ test('reachability is what keeps this quiet — an unexercised collaborator is n
 
 test('an allowed name is not reported', () => {
   const gaps = findScopeGaps('cas-ccps:central-ledger', HISTORICAL_FIXTURE_SCOPE,
-    ['installFlow2Fixture'], new Set(['substituteFlowPrompt_', 'FLOW_2_SYSTEM_PROMPT']));
+    ['installFlow2Fixture'], new Set(['substituteFlowPrompt_', 'FLOW_2_SYSTEM_PROMPT', 'flowPromptText_']));
   assert.deepEqual(gaps.map(g => g.name), [],
     'sandboxScope.allow in flow-map.json is the documented escape hatch');
 });

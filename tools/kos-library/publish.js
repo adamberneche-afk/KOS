@@ -2,7 +2,7 @@
 'use strict';
 // Writes the central library: one Google Sheet the operator owns and the
 // school can only view, holding the newest release, every Studio prompt with
-// the lowest release its wording works with, and each flow's version. Each
+// the first version whose code can use its wording, and each flow's version. Each
 // teacher's Central Ledger reads it overnight (cas-ccps/scripts/98_KosLibrary.js)
 // and each teacher's laptop finds the newest package by it (find.js).
 //
@@ -34,21 +34,28 @@ const SHEET_MIME = 'application/vnd.google-apps.spreadsheet';
 // How both sides find the sheet: its own mark, or its name should the mark not show.
 const FIND = `mimeType='${SHEET_MIME}' and trashed=false and (properties has { key='kosRole' and value='library' } or name='${TITLE}')`;
 const REGISTRY_FILE = 'library.json'; // in the registry: this machine keeps a library (the operator), or where it is (an install)
-const HEADERS = ['part', 'name', 'number', 'fingerprint', 'text']; // the Ledger's copy (98) has the same
+const HEADERS = ['part', 'name', 'number', 'from', 'fingerprint', 'text']; // the Ledger's copy has the same (00c's KL_HEADERS)
 const ABOUT = 'Written by the push, which overwrites an edit made here. ' +
-  'number: a release\'s own; for a prompt, the lowest release its wording works with; for a flow, its version.';
+  'number: a release\'s own, or a prompt\'s or flow\'s version. from: the first version of a prompt whose code can use this wording.';
 const CELL_CAP = 50000;
 const PACKAGE_FILE = /^KOS-installer-[0-9a-f]{7}\.zip$/;
 
+/** A prompt row's fingerprint, of all of it: a version changed by hand is refused as a changed text is (00c's klRowIsWhole_). */
+const rowFingerprint = (key, version, from, text) => 'sha256:' + sha256([key, version, from, text].join('\n'));
+
 /** The sheet, as rows. pkg: the newest package on GitHub, or null. */
 function libraryRows(record, prompts, pkg) {
-  const rows = [HEADERS.slice(), ['about', '', '', '', ABOUT],
-    ['release', 'KOS', pkg ? pkg.release : 0, '', pkg ? pkg.note : 'No release yet.']];
-  for (const [key, p] of Object.entries(prompts)) rows.push(['prompt', key, record.prompts[key].needs, 'sha256:' + sha256(p.text), p.text]);
-  for (const [name, f] of Object.entries(record.flows)) rows.push(['flow', name, f.version, 'sha256:' + f.sha256, '']);
+  const rows = [HEADERS.slice(), ['about', '', '', '', '', ABOUT],
+    ['release', 'KOS', pkg ? pkg.release : 0, '', '', pkg ? pkg.note : 'No release yet.']];
+  for (const [key, p] of Object.entries(prompts)) {
+    const { version, from } = record.prompts[key];
+    rows.push(['prompt', key, version, from, rowFingerprint(key, version, from, p.text), p.text]);
+  }
+  for (const [name, f] of Object.entries(record.flows)) rows.push(['flow', name, f.version, '', 'sha256:' + f.sha256, '']);
   for (const r of rows.slice(1)) {
-    if (/^[=+\-@']/.test(r[4])) throw new Error(`${r[1]}'s text starts with ${r[4][0]}, which a sheet would not keep as text`);
-    if (r[4].length > CELL_CAP) throw new Error(`${r[1]}'s text is ${r[4].length} characters; a cell holds ${CELL_CAP}`);
+    const text = r[r.length - 1];
+    if (/^[=+\-@']/.test(text)) throw new Error(`${r[1]}'s text starts with ${text[0]}, which a sheet would not keep as text`);
+    if (text.length > CELL_CAP) throw new Error(`${r[1]}'s text is ${text.length} characters; a cell holds ${CELL_CAP}`);
   }
   return rows;
 }
@@ -91,11 +98,11 @@ async function newestPackage(n, fetchFn) {
 async function sharing(drive, id, share, log) {
   const all = await drive.permissions(id);
   const named = all.filter((p) => ['user', 'group'].includes(p.type) && p.role !== 'owner');
-  if (named.some((p) => p.role !== 'reader')) log('  WARNING: someone you shared it with by name can change it. In the sheet: Share, set them to Viewer.');
+  if (named.some((p) => p.role !== 'reader')) log('  WARNING: someone you shared it with by name can change it, and so what every teacher\'s KOS tells the AI. In the sheet: Share, set them to Viewer.');
   if (all.some((p) => p.type === 'anyone')) log('  WARNING: anyone with the link can open it, not only your school. Change that in the sheet: Share, General access.');
   const school = all.filter((p) => p.type === 'domain');
   if (school.some((p) => p.role !== 'reader')) {
-    log('  WARNING: your whole school can change it. In the sheet: Share, General access, set your school to Viewer.');
+    log('  WARNING: your whole school can change it, and so what every teacher\'s KOS tells the AI. In the sheet: Share, General access, set your school to Viewer.');
     return;
   }
   if (school.some((p) => p.allowFileDiscovery)) { log('  Your school can view it and find it in search.'); return; }
@@ -128,9 +135,20 @@ async function publishLibrary({ registry, repoRoot, share = false, env = process
   const named = Number(((mine[0] || {}).properties || {}).kosRelease) || 0;
   if (named > record.release) throw new Error(`the library names release ${named} and this checkout is release ${record.release}: download a new KOS-main zip and add --latest`);
   if (named > (pkg ? pkg.release : 0)) throw new Error(`the library names release ${named}, and its package isn't on GitHub any more (or the repo is private): put it back, or put out a newer release`);
-  const asWritten = async () => sameRows(parseCsv(await drive.exportAs(id, 'text/csv')), rows);
+  const cells = async () => parseCsv(await drive.exportAs(id, 'text/csv'));
+  const asWritten = async () => sameRows(await cells(), rows);
   if (id && (mine[0].appProperties || {}).kosHash === hash && await asWritten()) log(`Library: up to date (${says}).`);
   else {
+    // What the sheet has now, a row changed by hand left out.
+    const has = new Map((id ? await cells() : []).filter((r) => r[0] === 'prompt' && r[4] === rowFingerprint(r[1], r[2], r[3], normal(r[5]))).map((r) => [r[1], { version: Number(r[2]), print: r[4] }]));
+    const reworded = rows.filter((r) => r[0] === 'prompt' && has.has(r[1]) && has.get(r[1]).version < r[2]);
+    // Teachers' Ledgers go by the number: a lower one, or the same one on other words, would leave what they have in use.
+    const back = rows.filter((r) => r[0] === 'prompt' && has.has(r[1]) && (has.get(r[1]).version > r[2] || (has.get(r[1]).version === r[2] && has.get(r[1]).print !== r[4])));
+    if (back.length) {
+      throw new Error(`the library has other wording than this checkout, under the same version or a newer one (${back.map((r) => `${r[1]}: ${has.get(r[1]).version}, here ${r[2]}`).join('; ')}). ` +
+        'If this is an older copy of KOS, download a new KOS-main zip and add --latest. If a change was taken back in the repo, record that as a new version: ' +
+        back.map((r) => `node tools/kos-library/release.js --above ${r[1]}:${has.get(r[1]).version}`).join(', then ') + ', with --wording <its key> too if only wording had changed.');
+    }
     const meta = { name: TITLE, mimeType: SHEET_MIME, properties: { kosRole: 'library' }, appProperties: { kosRole: 'library', kosHash: '' } };
     const made = await drive.upload(id || '', id ? { appProperties: { kosHash: '' } } : meta, 'text/csv', toCsv(rows));
     id = made.id;
@@ -141,6 +159,7 @@ async function publishLibrary({ registry, repoRoot, share = false, env = process
       appProperties: { kosHash: hash } });
     log(`Library: ${mine.length ? 'written' : 'made and written'} (${says}, ${Object.keys(code.prompts).length} prompts, ${Object.keys(record.flows).length} flows).`);
     if (!mine.length) log(`  ${link}`);
+    for (const r of reworded) log(`  New wording of ${r[1]}: ${r[3] < r[2] ? 'teachers get it tonight' : 'teachers get it with the update that brings its code'}.`);
   }
   if (!pkg || pkg.release < record.release) log(`  ${releaseTag(record.release)} isn't on GitHub yet, so teachers aren't told of it. Publish it, then run this again.`);
   const fingerprint = sha256(id);

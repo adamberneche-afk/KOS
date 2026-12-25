@@ -275,5 +275,6 @@ function afterUpdateMade_(props, isPrompt, key, matchesCode) {
   if (!afterUpdateRelease_()) return "";
   const release = run ? run.release : state.finished;
   const made = isPrompt ? matchesCode : (run ? run.rows : state.rows || []).indexOf(key) !== -1;
-  return release && made ? AU_CREDIT + release : "";
+  const wording = isPrompt ? flowPromptLibraryVersion_(key) : 0; // from the central library, between updates (40)
+  return release && made ? AU_CREDIT + release + (wording ? ", the library's wording " + wording : "") : "";
 }

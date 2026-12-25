@@ -190,5 +190,5 @@ shares each project's global scope.
 | `96c_WritingAlertSender.js` | central-ledger |  | The student-writing alert's two emails, the second pass over what students saved, and the morning email's lines about both. |
 | `96d_WritingAlertTeacher.js` | teacher-dashboard |  | The teacher's list of student writing that may mean someone is in danger (96): how many are waiting, the writing itself once opened, closing one, and sending a test alert. |
 | `97_ClassSchedule.js` | teacher-dashboard |  | More ▾ › Class schedule: the teacher picks which periods they teach, the days each meets and its course, and Save writes the Ledger's ClassSchedule tab. |
-| `98_KosLibrary.js` | central-ledger |  | A teacher's install checks the central library overnight, keeps the last good copy on its KosLibrary tab, and passes the newest release on to the Teacher Dashboard's update notice (98b). |
+| `98_KosLibrary.js` | central-ledger |  | A teacher's install checks the central library overnight, keeps the last good copy on its KosLibrary tab for the prompts (40), and passes the newest release on to the Teacher Dashboard's update notice … |
 | `98b_UpdateNotice.js` | teacher-dashboard |  | The strip at the top of the Teacher Dashboard that says an update to KOS is ready, and what to double-click. |

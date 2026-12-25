@@ -520,8 +520,8 @@ function _onSetupChecks_(props, ss, now) {
   run("Flow prompts", function () {
     const r = checkFlowPrompts();
     if (r.drifted || r.missing) {
-      problems.push("Flow prompts on the FlowPrompts tab: " + r.drifted + " differ from the code, " + r.missing +
-        " missing. " + (afterUpdateRelease_() ? "The next update to KOS puts its own text back" : "Studio reads that tab, so run syncFlowPromptsToSheet()"));
+      problems.push("Flow prompts on the FlowPrompts tab: " + r.drifted + " differ from the wording in use, " + r.missing +
+        " missing. " + (afterUpdateRelease_() ? "KOS puts its own text back by itself, overnight or with the next update" : "Studio reads that tab, so run syncFlowPromptsToSheet()"));
     }
   });
 
@@ -695,8 +695,8 @@ function overnightMaybeMail_(health, now, tz) {
   // or the Family Mail Sentinel has gone quiet.
   let safety;
   try { safety = safetyAlertLine_(now, tz); } catch (e) { safety = { line: "Safety push: unavailable (" + e.message + ")" }; }
-  let library = "";
-  try { library = kosLibraryProblem_(now); } catch (e) { library = "KOS updates: unavailable (" + e.message + ")"; } // 98
+  let library = "", news = "";
+  try { news = kosLibraryNews_(); library = kosLibraryProblem_(now); } catch (e) { library = "KOS updates: unavailable (" + e.message + ")"; } // 98
   const problems = health.problems.concat(safety.problem || [], library || []);
   const n = problems.length;
   // Flow 2's week (69, 2026-11-01): one line, and the Measures tab rewritten
@@ -720,10 +720,11 @@ function overnightMaybeMail_(health, now, tz) {
     "Counts only. The same lines are in KOS_CAS_SIGNAL under LAST NIGHT.",
     "",
     measures,
-  ].concat(safety.line ? [safety.line] : []).concat(runRecordMonthLine_(now, tz) || []).concat([""])
+  ].concat(safety.line ? [safety.line] : []).concat(news || [], runRecordMonthLine_(now, tz) || []).concat([""])
     .concat(n ? problems.map(function (p) { return "- " + p; }) : [health.allClear || "No problems found."])
     .join("\n");
   MailApp.sendEmail(casMail_(to, subject, body));
   props.setProperty(ON_MAIL_STATE_KEY, today);
+  if (news) kosLibraryNewsSaid_();
   return true;
 }

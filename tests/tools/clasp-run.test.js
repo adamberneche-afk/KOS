@@ -1090,7 +1090,7 @@ test('--library goes with --share only, and never from an install', () => {
 test('an install\'s Ledger carries the library\'s ID: only the recorded one, looked up once, and a push goes on without it', () => {
   const w = installWorld(PILOT, {});
   const id = 'LIBRARY' + 'x'.repeat(30), fp = require('crypto').createHash('sha256').update(id).digest('hex');
-  withLibrary(w, { release: 1, library: fp });
+  withLibrary(w, { release: 1, library: fp, prompts: { FLOW_1: { version: 1, needs: 1 }, FLOW_2: { version: 4, needs: 1 } } });
   const push = (found) => w.run(['--registry', w.registry, '--repo-root', w.repo, '--only', 'central-ledger'], { FAKE_LIBRARY: found });
   const built = () => fs.readFileSync(path.join(w.repo, 'cas-ccps', '.clasp-build', 'central-ledger', 'zz_InstallValues.js'), 'utf8');
   const nothingYet = () => !fs.existsSync(path.join(w.repo, 'cas-ccps', '.clasp-build', 'central-ledger', 'zz_InstallValues.js')) || !/KOS_LIBRARY_ID/.test(built());
@@ -1107,7 +1107,10 @@ test('an install\'s Ledger carries the library\'s ID: only the recorded one, loo
   assert.equal(w.library().length, 3);
 
   r = push(id);
-  assert.match(r.out, /KOS_LIBRARY_ID, KOS_RELEASE built in/);
+  assert.match(r.out, /KOS_LIBRARY_ID, KOS_RELEASE, KOS_PROMPT_VERSIONS built in/);
+  const values = {};
+  new Function('box', built() + '\nbox.v = INSTALL_VALUES;')(values);
+  assert.deepEqual(JSON.parse(values.v.KOS_PROMPT_VERSIONS), { FLOW_1: 1, FLOW_2: 4 }, 'so it knows a newer wording from its own (40)');
   assert.match(built(), new RegExp('"KOS_LIBRARY_ID": "' + id + '"'));
   assert.ok(!r.out.includes(id), 'its name, never its ID');
   push('down');

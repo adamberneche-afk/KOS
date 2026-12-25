@@ -513,6 +513,9 @@ answered row; `showSetupStatus()`: the `[10]` lines are OK.
   a check. A prompt document you edited keeps your text. Nothing to do, unless
   the morning notice says an update hasn't finished setting itself up;
   `showSetupStatus()` shows how far it is.
+- Between updates, better wording of the AI's instructions can come in by itself
+  overnight. The next CAS overnight email names the flow, and
+  `ConfigChangeLog` keeps when. Nothing to do.
 - The NotebookLM notebooks: `node run.js --latest --notebooks` (`kos
   notebooks`) writes them into Google Docs once and starts `notebooks.txt`
   in the registry (an install's comes from `run.js --init`, with the user

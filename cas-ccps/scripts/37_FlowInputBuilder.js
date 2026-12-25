@@ -667,7 +667,7 @@ function _fiBuildPromptText_(matrixRow, processReflection, earlierParts, runKey)
                "will need a pasted prompt instead of the @trigger.PromptText chip.");
     return "";
   }
-  return substituteFlowPrompt_(FLOW_2_SYSTEM_PROMPT, {
+  return substituteFlowPrompt_(flowPromptText_("FLOW_2"), {
     UNIT_NAME:   matrixRow.unitName,
     TIER:        matrixRow.tier,
     PERSONA:     matrixRow.persona,
@@ -691,8 +691,8 @@ function _fiBuildPromptText_(matrixRow, processReflection, earlierParts, runKey)
 // behavior, and Studio and its model; meta/FLOW2_VERSIONS_2026-11.md).
 //   - CodeVersion: this project's deploy marker (43's DEPLOY_VERSION_SHA,
 //     stamped by run.js with the pushed commit), first 7 characters.
-//   - PromptVersion: "f2-" + the first 8 hex of FLOW_2_SYSTEM_PROMPT's
-//     SHA-256, the template before anything is filled in. It changes only
+//   - PromptVersion: "f2-" + the first 8 hex of the SHA-256 of Flow 2's
+//     wording in use (40), before anything is filled in. It changes only
 //     when the prompt does. Read from the row's own PromptText, so it is the
 //     version the row was sent, not today's.
 //   - PromptHash: the first 12 hex of the row's whole PromptText.
@@ -761,7 +761,7 @@ function _fiNewRunKey_() {
 }
 
 function _fiPromptVersion_() {
-  return "f2-" + _fiOutputHash_(FLOW_2_SYSTEM_PROMPT).slice(0, 8);
+  return "f2-" + _fiOutputHash_(flowPromptText_("FLOW_2")).slice(0, 8);
 }
 
 function _fiCodeVersion_() {

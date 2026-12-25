@@ -1,7 +1,7 @@
 // =============================================================================
 // FILE: 00c_CentralLedgerShared.js
 // BOUND TO: Central Ledger spreadsheet (cas-ccps:central-ledger)
-// PURPOSE: The Central Ledger's share of what 00 held: helpers only its own scripts call (the run-slot claim, the warm-up text box, Canvas title matching, Studio full-list notes, a work file's snapshot text, the not-shared note).
+// PURPOSE: The Central Ledger's share of what 00 held: helpers only its own scripts call (the run-slot claim, the warm-up text box, Canvas title matching, Studio full-list notes, a work file's snapshot text, the central library's rows, the not-shared note).
 // Moved out of 00_SharedConfig.js on 2026-11-21 (structure audit 4.6): 00 is
 // in all eight cas-ccps projects, and nothing outside this one calls these.
 // Named 00c/00d/00e so it sits right after 00 and 00b; every reference to
@@ -135,6 +135,30 @@ function workFeedbackDocId_(ledgerSs, fileId) {
 // The snapshot doc's fixed text (02 writes it, 13 rewrites between the
 // response marker and the "[CONFIG_ID:" line, which every reader stops at).
 const FORM_SNAPSHOT_NOT_SUBMITTED = "(Not submitted yet. Build your form, then press Submit for Feedback on your dashboard.)";
+
+// A teacher's Ledger's copy of the central library: 98 keeps the tab, 40 takes
+// a prompt's newer wording from it. Columns as tools/kos-library/publish.js
+// writes them. number: a release's own, or a prompt's or flow's version.
+// from: the first version of the prompt whose code can use that wording.
+const KL_TAB = "KosLibrary";
+const KL_HEADERS = ["part", "name", "number", "from", "fingerprint", "text"];
+const KL = { PART: 0, NAME: 1, NUMBER: 2, FROM: 3, FINGERPRINT: 4, TEXT: 5 };
+
+// The library's cells, or the copy's, as rows of text: line ends as \n and no
+// space around, as release.js's normal() has it. Empty rows are left out.
+function klRows_(values) {
+  return values.map(function (r) {
+    return KL_HEADERS.map(function (h, i) { return String(r[i] === undefined || r[i] === null ? "" : r[i]).replace(/\r\n?/g, "\n").trim(); });
+  }).filter(function (r) { return r.join(""); });
+}
+
+// Whether a prompt's row is as the push wrote it: its fingerprint covers its
+// name and versions as well as its text.
+function klRowIsWhole_(row) {
+  return !!row[KL.TEXT] && row[KL.FINGERPRINT] === "sha256:" + Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,
+    [row[KL.NAME], row[KL.NUMBER], row[KL.FROM], row[KL.TEXT]].join("\n"), Utilities.Charset.UTF_8)
+      .map(function (b) { return ("0" + ((b + 256) % 256).toString(16)).slice(-2); }).join("");
+}
 
 const SLIDES_SNAPSHOT_NOT_SUBMITTED = "(Not submitted yet. Make your slides, then press Submit for Feedback on your dashboard.)";
 
