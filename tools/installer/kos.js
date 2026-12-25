@@ -16,6 +16,10 @@ const cp = require('child_process');
 
 const HELP = `kos: a teacher's KOS install, from this package.
 
+  kos setup                 the whole setup, step by step ("Set up KOS.cmd");
+                            run again, it carries on where it stopped
+
+  Its steps one at a time, and what comes later:
   kos login                 sign in to Google (clasp) as the install's account
   kos logout                sign out
   kos whoami                the account clasp is signed in as
@@ -65,12 +69,13 @@ function plan(argv, where, account) {
     case 'start': {
       if (rest.length !== 1 || !rest[0].trim()) throw new Error('kos start needs the install\'s name, in quotes: kos start "Pilot 8110"');
       if (!account) throw new Error('Sign in first: kos login (as the account that will own the install).');
-      return runJs('--init', where.registry, '--name', rest[0], '--account', account);
+      return runJs('--init', where.registry, '--repo-root', where.code, '--name', rest[0], '--account', account);
     }
     case 'bind': return runJs('--registry', where.registry, '--repo-root', where.code, '--bind', ...rest);
     case 'push': return runJs('--registry', where.registry, '--repo-root', where.code, ...rest);
     case 'verify': return runJs('--registry', where.registry, '--repo-root', where.code, '--verify');
     case 'notebooks': return runJs('--registry', where.registry, '--repo-root', where.code, '--notebooks');
+    case 'setup': return { setup: true };
     case 'where': return { text: `install: ${where.registry}\ncode:    ${where.code}\nclasp:   ${where.claspJs}` };
     case '': case 'help': case '-h': case '--help': case '/?': return { text: HELP };
     default: throw new Error(`Not a kos command: ${cmd}\n\n${HELP}`);
@@ -84,8 +89,8 @@ function signedInAs(where) {
   return m ? m[0].toLowerCase() : '';
 }
 
-function main(argv) {
-  const where = layout();
+/** Runs one kos command here; its exit code. */
+function runKos(argv, where) {
   const account = (argv[0] || '').toLowerCase() === 'start' ? signedInAs(where) : '';
   let p;
   try {
@@ -95,11 +100,24 @@ function main(argv) {
     return 1;
   }
   if (p.text) { console.log(p.text); return 0; }
+  if (p.setup) return walkThrough(where);
   const env = { ...process.env, KOS_RUN_CLASP: where.claspCmd };
   const r = cp.spawnSync(process.execPath, p.args, { stdio: 'inherit', env });
   return r.status === null ? 1 : r.status;
 }
 
-if (require.main === module) process.exit(main(process.argv.slice(2)));
+/** kos setup (setup.js); a promise of its exit code. */
+async function walkThrough(where) {
+  const { setup, realWorld, Closed } = require('./setup.js');
+  process.env.KOS_SETUP = '1'; // run.js leaves out what to run next: this runs it
+  try {
+    return await setup(realWorld((args) => runKos(args, where), () => signedInAs(where)), where);
+  } catch (e) {
+    console.log(e instanceof Closed ? '\nStopped. Open "Set up KOS" again and it carries on from here.' : e.message);
+    return 1;
+  }
+}
+
+if (require.main === module) Promise.resolve(runKos(process.argv.slice(2), layout())).then((code) => process.exit(code));
 
 module.exports = { plan, layout, HELP };

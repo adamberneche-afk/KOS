@@ -27,6 +27,9 @@ const WIZARD_FILES = {
   'rubric-response-sheet': { label: 'Master Rubric Response SS ID', title: 'MASTER — Rubric Response Sheet', words: 'Rubric Response Sheet', what: 'the MASTER Rubric Response sheet' },
 };
 
+// A line of the wizard's last page only (writeTeacherSummaryPage_, 16).
+const LAST_PAGE_LABEL = 'Teacher Folder ID:';
+
 /** The IDs on the wizard's page, { project: id }. A wizard run twice wrote two pages: the last one counts. */
 function idsInManual(text) {
   const out = {};
@@ -40,6 +43,14 @@ function idsInManual(text) {
     }
   }
   return out;
+}
+
+/**
+ * Has the wizard written its last page? The IDs above are on the page before
+ * it, written while the wizard still asks questions. null: the Doc can't be read.
+ */
+async function wizardFinished(drive, manualId) {
+  try { return String(await drive.exportText(manualId)).split(/\r?\n/).some((l) => l.trim().startsWith(LAST_PAGE_LABEL)); } catch { return null; }
 }
 
 const oneLine = (e) => String((e && e.message) || e).replace(/\s+/g, ' ').trim();
@@ -78,7 +89,7 @@ async function findWizardFiles(drive, manualId) {
   return out;
 }
 
-module.exports = { WIZARD_FILES, idsInManual, findWizardFiles };
+module.exports = { WIZARD_FILES, idsInManual, findWizardFiles, wizardFinished };
 
 if (require.main === module) {
   const at = process.argv.indexOf('--manual');

@@ -194,6 +194,7 @@ else if (a[0] === 'push') {
   const arg = (k) => (a.indexOf(k) === -1 ? '' : a[a.indexOf(k) + 1]);
   const cfg = { scriptId: 'SCRIPT-MADE-' + s.made, rootDir: '.' };
   if (s.createMode === 'fail') { console.error('create exploded'); code = 1; }
+  else if (s.createMode === 'api off') { console.error('User has not enabled the Apps Script API. Enable it by visiting https://script.google.com/home/usersettings then retry.'); code = 1; }
   else {
     if (arg('--parentId')) cfg.parentId = [arg('--parentId')];
     else if (arg('--type') === 'docs') console.log('Created new Google Doc: https://drive.google.com/open?' + 'id=' + 'NEWDOCxxxxxxxxxxxxxxxxx' + s.made);
@@ -1130,11 +1131,11 @@ test('--bind makes the Manual, the dashboards and the template, then finds the w
   assert.equal(first.status, 0, first.out);
   const creates = w.calls('create').map((c) => c.args);
   assert.deepEqual(creates.map((a) => a.slice(0, 4)), [
-    ['create', '--type', 'docs', '--title'], ['create', '--type', 'docs', '--title'],
-    ['create', '--type', 'standalone', '--title'], ['create', '--type', 'standalone', '--title']]);
+    ['create', '--type', 'standalone', '--title'], ['create', '--type', 'standalone', '--title'],
+    ['create', '--type', 'docs', '--title'], ['create', '--type', 'docs', '--title']]);
   assert.ok(creates.every((a) => a.slice(-2).join(' ') === '--rootDir .'));
   assert.ok(w.calls('create').every((c) => !c.cwd.startsWith(w.registry)), 'made in a scratch folder, not the registry');
-  assert.equal(cfg('unified-manual').scriptId, 'SCRIPT-MADE-1');
+  assert.equal(cfg('unified-manual').scriptId, 'SCRIPT-MADE-3');
   assert.match(cfg('unified-manual').parentId, /^NEWDOC/, 'the new Doc, read from what clasp said');
   assert.deepEqual(Object.keys(cfg('teacher-dashboard')), ['scriptId'], 'standalone: no parent');
   assert.match(first.out, /central-ledger\s+SKIPPED: the setup wizard makes its file\. Run the wizard, then this again/);
@@ -1228,6 +1229,52 @@ test('--bind: a failed clasp create records nothing for that project and fails t
   assert.equal(fs.existsSync(path.join(w.registry, 'cas-ccps', 'teacher-dashboard', '.clasp.json')), false);
 });
 
+test('--bind with the Apps Script API off: it stops at the first project, leaves no Doc behind, says what to turn on', () => {
+  const w = installWorld(PILOT);
+  const set = (mode) => { const st = w.state(); st.createMode = mode; fs.writeFileSync(w.stateFile, JSON.stringify(st)); };
+  fs.rmSync(path.join(w.registry, 'cas-ccps', 'unified-manual', '.clasp.json'));
+  set('api off');
+  const r = w.run(['--registry', w.registry, '--bind']);
+  assert.equal(r.status, run.API_OFF_EXIT);
+  assert.notEqual(run.API_OFF_EXIT, 1, 'told apart from any other failure');
+  assert.deepEqual(w.calls('create').map((c) => c.args[2]), ['standalone'], 'one with a new Doc would leave the Doc');
+  assert.match(r.out, /-dashboard\s+FAILED: the Apps Script API is off for this account/);
+  assert.match(r.out, /Next: open https:\/\/script\.google\.com\/home\/usersettings, turn the Google Apps Script API on/);
+  assert.doesNotMatch(r.out, /Next: (kos push|push the|fix each)/);
+  set('');
+  assert.equal(w.run(['--registry', w.registry, '--bind']).status, 0);
+});
+
+test('kos setup against the real run.js: the wizard\'s files bound, every project pushed once, the dashboards again with both addresses', async () => {
+  const kos = require('../../tools/installer/kos.js');
+  const { setup } = require('../../tools/installer/setup.js');
+  const w = world({ registerLeaderHub: false, state: { account: PILOT } });
+  fs.rmSync(w.registry, { recursive: true, force: true });
+  fs.writeFileSync(path.join(w.repo, run.BUILD_COMMIT_FILE), 'a'.repeat(40) + '\n');
+  const where = { registry: w.registry, code: w.repo, runJs: RUN_JS, claspJs: 'unused' };
+  const codes = [], opened = [], said = [];
+  const files = { waiting: false, problems: {}, found: { 'central-ledger': { id: LEDGER_FILE, name: 'Ledger' },
+    'rubric-response-sheet': { id: 'RUBRICFILExxxxxxxxxxxxx2', name: 'Rubric' } } };
+  await setup({
+    say: (t) => said.push(t), open: (u) => opened.push(u), account: () => PILOT, pause: async () => null,
+    ask: async (q) => (/Type done/.test(q) ? 'done' : /short name/.test(q) ? 'Room 12' : ''),
+    permissionMissing: async () => false, apiSwitch: async () => 'ok', wizardDone: async () => true,
+    kos: (args) => {
+      const r = w.run(kos.plan(args, where, PILOT).args.slice(1), { KOS_SETUP: '1', FAKE_WIZARD_FILES: JSON.stringify(files) });
+      codes.push([args.join(' '), r.status]);
+      assert.doesNotMatch(r.out, /^Next:|Run: node run\.js/m, 'no advice to run what the window runs');
+      if (r.status) said.push(r.out);
+      return r.status;
+    },
+  }, where);
+  assert.deepEqual(codes, [['start Room 12', 0], ['bind', 0], ['push --only unified-manual', 0], ['bind', 0], ['push', 0]], said.join('\n'));
+  assert.equal(run.readInstall(w.registry).name, 'Room 12');
+  assert.equal(w.calls('create').length, 6);
+  assert.equal(w.calls('deploy').length, 2);
+  assert.ok(opened.some((u) => u.includes('/spreadsheets/d/' + LEDGER_FILE + '/')), opened.join('\n'));
+  assert.ok(opened.some((u) => /\/a\/macros\/example\.org\/s\/AKfy\S+\/exec$/.test(u)), opened.join('\n'));
+});
+
 test('an install\'s dashboard: the Ledger ID and TEACHER_EMAIL built in, its first deployment made and recorded', () => {
   const w = installWorld(PILOT, {});
   const reg = (p) => path.join(w.registry, 'cas-ccps', p);
@@ -1265,7 +1312,7 @@ test('an install\'s dashboard: the Ledger ID and TEACHER_EMAIL built in, its fir
   assert.doesNotMatch(r.out, /script\.google\.com\/macros\/s\//);
 });
 
-test('an install\'s first full push: the dashboards first, so every build carries what it reads; the student template none', () => {
+test('an install\'s first full push: the dashboards first and again, so every build carries what it reads; the student template none', () => {
   const w = installWorld(PILOT, {});
   const reg = (p) => path.join(w.registry, 'cas-ccps', p);
   const ledger = 'LEDGER' + 'x'.repeat(30), template = 'TEMPLATE' + 'x'.repeat(30);
@@ -1286,22 +1333,26 @@ test('an install\'s first full push: the dashboards first, so every build carrie
 
   let r = w.run(['--registry', w.registry, '--repo-root', w.repo]);
   assert.equal(r.status, 0, r.out);
-  assert.deepEqual(order(r.out), ['student-dashboard', 'teacher-dashboard', 'central-ledger', 'unified-manual', 'master-student-template', 'rubric-response-sheet']);
+  assert.deepEqual(order(r.out), ['student-dashboard', 'teacher-dashboard', 'central-ledger', 'unified-manual', 'master-student-template', 'rubric-response-sheet',
+    'student-dashboard', 'teacher-dashboard'], 'then the dashboards again, with both addresses');
+  assert.match(r.out, /teacher-dashboard\s+\S+\s+v\d+ -> its first deployment, recorded in deployments\.txt; then with both addresses/);
   const url = (p) => 'https://script.google.com/a/macros/example.org/s/' + fs.readFileSync(path.join(reg(p), 'deployments.txt'), 'utf8').trim() + '/exec';
   const sd = url('student-dashboard'), td = url('teacher-dashboard');
   assert.notEqual(sd, td);
   const own = { CENTRAL_LEDGER_SS_ID: ledger, ADMIN_SS_ID: ledger, TEACHER_EMAIL: PILOT };
-  assert.deepEqual(values('teacher-dashboard'), { ...own, STUDENT_DASHBOARD_URL: sd });
+  assert.deepEqual(values('teacher-dashboard'), { ...own, STUDENT_DASHBOARD_URL: sd, TEACHER_DASHBOARD_URL: td });
+  assert.deepEqual(values('student-dashboard'), values('teacher-dashboard'));
+  assert.equal(w.calls('update-deployment').length, 2, 'the live pages carry them, not only the code');
   assert.deepEqual(values('central-ledger'), { CENTRAL_LEDGER_SS_ID: ledger, MASTER_STUDENT_TEMPLATE_ID: template, STUDENT_DASHBOARD_URL: sd, TEACHER_DASHBOARD_URL: td });
   assert.deepEqual(values('unified-manual'), { TEACHER_DASHBOARD_URL: td }, 'never the Ledger\'s ID: the wizard tells its role by it');
   assert.equal(values('master-student-template'), null, 'students can open that code');
   assert.equal(values('rubric-response-sheet'), null);
 
-  // Later pushes: the usual order, and both dashboards know both addresses.
+  // Later pushes: the usual order, each project once.
   r = w.run(['--registry', w.registry, '--repo-root', w.repo]);
   assert.equal(r.status, 0, r.out);
   assert.equal(order(r.out)[0], 'central-ledger');
-  assert.deepEqual(values('student-dashboard'), { ...own, STUDENT_DASHBOARD_URL: sd, TEACHER_DASHBOARD_URL: td });
+  assert.equal(order(r.out).length, 6);
   assert.equal(w.calls('deploy').length, 2, 'no second deployment');
 });
 
@@ -1314,6 +1365,7 @@ test('an install\'s first push where one dashboard\'s deployment fails: it says 
   assert.match(r.out, /No address yet for student-dashboard\. Fix what its line above says, then run this again/);
   assert.match(r.out, /So far:\n\s+Teacher Dashboard: https/);
   assert.doesNotMatch(r.out, /nothing to type/);
+  assert.doesNotMatch(r.out, /The dashboards once more/, 'one address: a second push would add nothing');
   // Fixed and run again: that dashboard goes first, so the Ledger's build has its address.
   put('student-dashboard', { scriptId: 'SCRIPT-PILOT-SD' });
   const next = w.run(['--registry', w.registry, '--repo-root', w.repo]);
@@ -1321,6 +1373,24 @@ test('an install\'s first push where one dashboard\'s deployment fails: it says 
   assert.ok(next.out.indexOf('== student-dashboard ') < next.out.indexOf('== central-ledger '), 'the dashboards first until both have an address');
   assert.match(fs.readFileSync(path.join(w.repo, 'cas-ccps', '.clasp-build', 'central-ledger', 'zz_InstallValues.js'), 'utf8'), /STUDENT_DASHBOARD_URL/);
   assert.match(next.out, /nothing to type/);
+  assert.match(next.out, /The dashboards once more, now that both have an address/);
+});
+
+test('an install\'s first push where the dashboards\' second one fails: the run fails and says which; the next run mends it', () => {
+  const w = installWorld(PILOT, {});
+  const put = (p, cfg) => fs.writeFileSync(path.join(w.registry, 'cas-ccps', p, '.clasp.json'), JSON.stringify(cfg));
+  put('central-ledger', { scriptId: 'SCRIPT-PILOT-CL', parentId: 'LEDGER' + 'x'.repeat(30) });
+  put('teacher-dashboard', { scriptId: 'SCRIPT-PILOT-TD' });
+  put('student-dashboard', { scriptId: 'SCRIPT-PILOT-SD' });
+  const set = (mode) => { const st = w.state(); st.updateMode = mode; fs.writeFileSync(w.stateFile, JSON.stringify(st)); };
+  set('fail');
+  const r = w.run(['--registry', w.registry, '--repo-root', w.repo]);
+  assert.notEqual(r.status, 0);
+  assert.match(r.out, /^ {2}teacher-dashboard .*FAILED.*\(its second push, with both addresses\)$/m);
+  set('');
+  const next = w.run(['--registry', w.registry, '--repo-root', w.repo]);
+  assert.equal(next.status, 0, next.out);
+  assert.match(fs.readFileSync(path.join(w.repo, 'cas-ccps', '.clasp-build', 'student-dashboard', 'zz_InstallValues.js'), 'utf8'), /TEACHER_DASHBOARD_URL/);
 });
 
 // A run in the editor is what asks for a new permission; opening a page never does.

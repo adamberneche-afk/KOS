@@ -15,7 +15,7 @@ const { loadGasFiles } = require('../harness/gas-sandbox');
 const ROOT = path.join(__dirname, '..', '..');
 const PROJECT = require('../../tools/gas-lint/project-map.json')['cas-ccps:unified-manual'];
 const FILES = PROJECT.files.map((f) => path.join(ROOT, f));
-const { idsInManual, WIZARD_FILES } = require('../../tools/clasp-sync/install-files.js');
+const { idsInManual, wizardFinished, WIZARD_FILES } = require('../../tools/clasp-sync/install-files.js');
 
 // A new account: no Script Properties. Prompts answer in the wizard's order.
 function world(answers) {
@@ -60,7 +60,7 @@ function world(answers) {
 
 const lastPage = (text) => text.slice(text.lastIndexOf('⚙️ Your Teacher Setup Details'));
 
-test('the wizard ends on one next step: the guide, step 3, with its two commands and nothing to copy', () => {
+test('the wizard ends on one next step: back to the setup window, or by hand the guide\'s step 3; nothing to copy', () => {
   const w = world();
   w.exported.runSetupWizard();
   assert.equal(w.props.getProperty('SETUP_COMPLETE'), 'true', JSON.stringify(w.ui._calls.slice(-1)));
@@ -69,10 +69,11 @@ test('the wizard ends on one next step: the guide, step 3, with its two commands
   const page = lastPage(w.text());
   assert.ok(page.includes('\nkos bind\nkos push\n'), page);
   assert.doesNotMatch(w.text(), /central-ledger=|copy this/i, 'no line to paste');
-  assert.match(page, /What to do next\nGo back to the setup guide and carry on from step 3\./);
+  assert.match(page, /What to do next\nGo back to the KOS setup window: it carries on by itself\. If you closed it, double-click Set up KOS/);
+  assert.match(page, /Setting up by hand\? Carry on from step 3 of the setup guide/);
   assert.ok(page.indexOf('What to do next') < page.indexOf('Your Forms'), 'before what it made');
   const done = w.ui._calls[w.ui._calls.length - 1];
-  assert.match(done.message, /Setup isn't finished: this was step 2 of the setup guide\. Go back to the guide and carry on from step 3/);
+  assert.match(done.message, /Setup isn't finished\. Click OK, then go back to the KOS setup window: it carries on by itself\.[\s\S]*Setting up by hand\? This was step 2/);
 });
 
 test('it sets up the Manual\'s own 6-hour report, once there is a Ledger to report to', () => {
@@ -100,6 +101,35 @@ test('nothing it writes repeats, or contradicts, what the guide\'s commands do',
   assert.doesNotMatch(all, /\b\d\d_[A-Z]\w+\.js\b/, 'no script to paste is named');
   assert.match(all, /nothing to paste by hand, and no other document to make or copy/);
   assert.match(all, /Rubric Upload Form \(optional\)\nYou don't need this\./);
+});
+
+test('kos setup sees the wizard\'s last page, and not the one it writes before the teacher\'s questions', async () => {
+  const finished = (w) => wizardFinished({ exportText: async () => w.text() }, 'DOC');
+  const early = world(['admin@example.invalid', 'Example High']); // no name given: teacher setup stops
+  early.exported.runSetupWizard();
+  assert.match(early.text(), /Admin Setup Details/);
+  assert.equal(early.props.getProperty('SETUP_COMPLETE'), null);
+  assert.equal(await finished(early), false);
+  const half = early.sandbox.SpreadsheetApp.openById(early.props.getProperty('CENTRAL_LEDGER_SS_ID'));
+  assert.ok(half.getSheetByName('_CONFIG'), 'its Ledger is set up as far as the wizard got');
+  const w = world();
+  w.exported.runSetupWizard();
+  assert.equal(await finished(w), true);
+});
+
+test('all its work is done before that page: a closing box nobody clicks leaves nothing out', async () => {
+  const w = world();
+  const ledgerHas = () => !!w.sandbox.SpreadsheetApp.openById(w.props.getProperty('CENTRAL_LEDGER_SS_ID')).getSheetByName('_CONFIG');
+  const seen = {};
+  const newTrigger = w.sandbox.ScriptApp.newTrigger.bind(w.sandbox.ScriptApp);
+  w.sandbox.ScriptApp.newTrigger = (fn) => { seen.job = [ledgerHas(), /Teacher Folder ID:/.test(w.text())]; return newTrigger(fn); };
+  const alert = w.ui.alert.bind(w.ui);
+  w.ui.alert = (title, ...rest) => {
+    if (/The Wizard Is Done/.test(title)) seen.box = [ledgerHas(), w.sandbox.ScriptApp.getProjectTriggers().length];
+    return alert(title, ...rest);
+  };
+  w.exported.runSetupWizard();
+  assert.deepEqual(seen, { job: [true, false], box: [true, 1] }, '_CONFIG, then the report, then the page');
 });
 
 test('run.js --bind finds the wizard\'s files in what the wizard wrote, the last run\'s when there are two', () => {

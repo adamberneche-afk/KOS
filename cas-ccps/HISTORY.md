@@ -5686,3 +5686,36 @@ made it or the newest code. Either way the job reports, and either way it is
 replaced when it stops.
 
 Not run live. Test: `deploy-report-job.test.js`.
+
+## Setup is one double-click, 2026-12-25
+
+The guide's steps 1 to 7 were commands to type in order, with a menu and a
+code page between them, and it never said how a dashboard gets its first
+Google approval.
+
+- **Set up KOS.cmd** (`kos setup`, `tools/installer/setup.js`) runs those
+  steps in one window: it does what it can, opens each page, says what to
+  click, and checks each step before the next. Closed and opened again, it
+  carries on; what only the person can see counts when they type `done`,
+  never on Enter alone, which can be left over from a long push.
+- **The sign-in is checked**, not only the account: Google lets each permission
+  be left unticked, and without one kos needs, every later command fails the
+  same way. It signs in again then, or whenever `signin` is typed at a failure.
+- **The Apps Script API switch** is read from Google first. `run.js --bind`
+  makes the dashboards first and stops, with exit 3, when Google says the
+  switch is off: before, it would have left a new Doc behind on every try.
+- **Approving a dashboard is one click on Run.** `00_ApproveKos.js` is each
+  dashboard's first file, so its editor opens on it, and holds one function,
+  `approveKos()`: it checks every permission was given and sets up the 6-hour
+  report (43b), so nobody opens the dashboards for that.
+- **A first push pushes the dashboards twice** (`pushDashboardsAgain` in
+  `run.js`): the first build of each lacked an address the second carries.
+- The wizard's last page and message send the teacher back to that window. The
+  wizard now makes the Ledger's `_CONFIG` tab and the Manual's 6-hour report
+  before it writes that page: it did so after its closing box, so a Doc closed
+  without clicking OK left Finish Setup refusing to run.
+
+Not run live. The API answer read as "off" is Google's own sentence as clasp
+prints it; whether Google gives it for a script that doesn't exist isn't known
+from here, which is why `--bind` checks again. Tests:
+`installer-setup.test.js`, `clasp-run.test.js`.

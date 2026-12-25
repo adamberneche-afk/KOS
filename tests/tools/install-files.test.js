@@ -14,7 +14,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const { driveClient } = require('../../tools/notebook-publish/publish.js');
-const { findWizardFiles } = require('../../tools/clasp-sync/install-files.js');
+const { findWizardFiles, wizardFinished } = require('../../tools/clasp-sync/install-files.js');
 
 const SHEET = 'application/vnd.google-apps.spreadsheet';
 const LEDGER = 'LEDGERxxxxxxxxxxxxxxxxxx1', RUBRIC = 'RUBRICxxxxxxxxxxxxxxxxxx2', DOC = 'MANUALxxxxxxxxxxxxxxxxxx3';
@@ -58,6 +58,13 @@ test('it finds the wizard\'s two files from the Manual\'s page, and only reads',
 test('a Manual the wizard hasn\'t written to yet: waiting, whatever else is in Drive', async () => {
   const d = await drive('CAS - Unified Manual\r\n', [LEDGER_FILE, RUBRIC_FILE]);
   assert.deepEqual(await findWizardFiles(d, DOC), { found: {}, waiting: true, problems: {} });
+});
+
+test('wizardFinished: only its last page counts; null when the Doc can\'t be read', async () => {
+  assert.equal(await wizardFinished(await drive(page(LEDGER, RUBRIC), []), DOC), false, 'the page before it, written while it still asks questions');
+  assert.equal(await wizardFinished(await drive(page(LEDGER, RUBRIC) + 'Teacher Folder ID:  FOLDERxxxxxxxxxxxxxxxxxxxx\r\n', []), DOC), true);
+  assert.equal(await wizardFinished(await drive('My notes: Teacher Folder ID:  x', []), DOC), false);
+  assert.equal(await wizardFinished(await drive(null, []), DOC), null);
 });
 
 test('a named file that is trashed, someone else\'s, not a spreadsheet or unreadable is a problem, not used', async () => {

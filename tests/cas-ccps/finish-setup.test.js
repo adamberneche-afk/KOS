@@ -51,7 +51,7 @@ test('an install\'s Ledger whose _CONFIG tab was never made knows itself by the 
   ['CENTRAL_LEDGER_SS_ID', 'ADMIN_SS_ID'].forEach((k) => env.props.deleteProperty(k)); // an install's Ledger has neither
   assert.match(env.exported.finishSetupPrecheck_(), /isn't the Central Ledger/, 'without the built-in ID it can\'t tell');
   env.sandbox.INSTALL_VALUES = { CENTRAL_LEDGER_SS_ID: env.ss.getId() };
-  assert.match(env.exported.finishSetupPrecheck_(), /no _CONFIG tab yet\. Run the setup wizard/);
+  assert.match(env.exported.finishSetupPrecheck_(), /no _CONFIG tab yet\. Run the setup wizard[\s\S]*Run Admin \+ Teacher Setup, or .*Re-Run Setup \(Advanced\)/);
 });
 
 test('one run: the teacher, the overnight email, warm-ups on, every expected trigger, the flows\' tabs', () => {
@@ -148,7 +148,8 @@ test('the menu has it, and the setup wizard seeds _CONFIG so Finish Setup comes 
   const src = (f) => fs.readFileSync(path.join(ROOT, 'cas-ccps/scripts', f), 'utf8');
   assert.match(src('10_AdminRecoveryPanel.js'), /\.addItem\("🏁 Finish Setup",\s*"finishSetup"\)/);
   const wizard = src('16_UnifiedManualSetup.js');
-  const body = wizard.slice(wizard.indexOf('function runSetupWizard()'), wizard.indexOf('\n}\n', wizard.indexOf('function runSetupWizard()')));
-  assert.match(body, /_seedLedgerConfigTab_\(\)/);
+  const body = (fn) => wizard.slice(wizard.indexOf('function ' + fn + '('), wizard.indexOf('\n}\n', wizard.indexOf('function ' + fn + '(')));
+  assert.match(body('_seedLedgerAndReport_'), /_seedLedgerConfigTab_\(\)/);
+  for (const fn of ['runSetupWizard', 'runTeacherSetup_']) assert.match(body(fn), /_seedLedgerAndReport_\(\)/, fn);
   assert.match(src('00_SharedConfig.js'), /function seedLedgerConfigTab\(\) \{\n.*requireScriptOwnerInteractive_\(\).*\n {2}return _seedLedgerConfigTab_\(\);/);
 });

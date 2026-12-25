@@ -201,8 +201,8 @@ function claspCredentials(env = process.env) {
   return c;
 }
 
-/** A Drive client over fetch, with a fresh access token. Never logs the token. */
-async function driveClient(creds, fetchFn = globalThis.fetch) {
+/** Google's answer to clasp's sign-in: { access_token, scope }, scope the permissions it was given. Never logged. */
+async function freshToken(creds, fetchFn = globalThis.fetch) {
   if (typeof fetchFn !== 'function') throw new Error('this Node has no fetch: use Node 18 or later (the installer ships one)');
   const tok = await fetchFn('https://oauth2.googleapis.com/token', {
     method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
@@ -210,7 +210,12 @@ async function driveClient(creds, fetchFn = globalThis.fetch) {
       refresh_token: creds.refresh_token, grant_type: 'refresh_token' }).toString(),
   });
   if (!tok.ok) throw new Error(`Google refused clasp's sign-in (${tok.status}): run kos login again`);
-  const auth = { Authorization: 'Bearer ' + (await tok.json()).access_token };
+  return tok.json();
+}
+
+/** A Drive client over fetch. */
+async function driveClient(creds, fetchFn = globalThis.fetch) {
+  const auth = { Authorization: 'Bearer ' + (await freshToken(creds, fetchFn)).access_token };
 
   async function call(url, init = {}) {
     const r = await fetchFn(url, { ...init, headers: { ...auth, ...(init.headers || {}) } });
@@ -367,7 +372,7 @@ function parseArgs(argv) {
 }
 
 module.exports = { NOTEBOOKS, forRegistry, teacherRtpSources, courseCodes, courseSources, pack, PART_CHARS, SELECTION_FILE, LAST_FILE, DOC_CAP, readSelection, hashOf, stampLine, planNotebook,
-  claspCredentials, driveClient, readsBack, publishNotebook, publish, lastLine, parseArgs };
+  claspCredentials, freshToken, driveClient, readsBack, publishNotebook, publish, lastLine, parseArgs };
 
 if (require.main === module) {
   let opts;

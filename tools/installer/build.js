@@ -43,6 +43,17 @@ function crlf(lines) { return lines.join('\r\n') + '\r\n'; }
 
 const KOS_CMD = crlf(['@"%~dp0node\\node.exe" "%~dp0code\\tools\\installer\\kos.js" %*']);
 const CLASP_CMD = crlf(['@"%~dp0..\\node\\node.exe" "%~dp0' + CLASP_ENTRY.replace(/\//g, '\\') + '" %*']);
+// Opened inside the zip, Windows unpacks this file alone: say so. The pause
+// keeps the window, and what it last said, on the screen.
+const SETUP_CMD = crlf(['@echo off',
+  'if not exist "%~dp0node\\node.exe" (',
+  '  echo Unzip the whole KOS folder first: right-click the zip and choose Extract All.',
+  '  echo Then open this file again from the unzipped folder.',
+  '  pause',
+  '  exit /b 1',
+  ')',
+  'call "%~dp0kos.cmd" setup',
+  'pause']);
 const OPEN_CMD = crlf(['@cd /d "%~dp0"', '@cmd /k "set PATH=%~dp0;%PATH%&& kos help"']);
 
 function readme(versions) {
@@ -53,13 +64,14 @@ function readme(versions) {
     'If Windows warns about the zip, right-click it, Properties, tick Unblock,',
     'then unzip. Nothing is installed and nothing needs admin rights.',
     '',
-    'Double-click "Open KOS.cmd". In the window it opens:',
-    '  kos login            sign in to Google as the account that owns the install',
-    '  kos start "<name>"   start the install (its folder is %USERPROFILE%\\KOS-install)',
-    '  kos bind             make the projects (setup guide step 2); run it again',
-    '                       after the setup wizard, to find its files (step 3)',
-    '  kos push             push every project (and make the dashboards\' deployments)',
-    '  kos help             everything else',
+    'Double-click "Set up KOS.cmd". It takes you through setup, and says what to',
+    'click when a page opens. Close it whenever you like: opened again, it carries',
+    'on where it stopped.',
+    '',
+    'Later, "Open KOS.cmd" opens a window for the kos commands (kos help lists',
+    'them). To put a newer version of KOS in place: unzip the new package, open its',
+    '"Open KOS.cmd" and type kos push. Your install stays where it is, in',
+    '%USERPROFILE%\\KOS-install.',
     '',
     'The setup guide: code\\cas-ccps\\docs\\SETUP_GUIDE.md',
     '',
@@ -214,6 +226,7 @@ function build(opts) {
     const entries = [
       ['KOS/README.txt', readme(versions)],
       ['KOS/kos.cmd', KOS_CMD],
+      ['KOS/Set up KOS.cmd', SETUP_CMD],
       ['KOS/Open KOS.cmd', OPEN_CMD],
       ['KOS/node/node.exe', node['node.exe']],
       ['KOS/node/LICENSE', node.LICENSE],

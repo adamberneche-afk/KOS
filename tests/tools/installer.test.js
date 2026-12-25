@@ -57,12 +57,16 @@ test('build: one zip with node.exe, clasp, the launchers and the code (no tests,
   assert.match(z['KOS/code/.kos-build-commit'].toString(), /^[0-9a-f]{40}\n$/, 'without it run.js stamps no build and remembers none: a failed release would look done');
   assert.ok(!names.some((n) => n.startsWith('KOS/code/tests/') || n.startsWith('KOS/code/archive/')));
 
-  for (const cmd of ['KOS/kos.cmd', 'KOS/clasp/clasp.cmd', 'KOS/Open KOS.cmd']) {
+  for (const cmd of ['KOS/kos.cmd', 'KOS/clasp/clasp.cmd', 'KOS/Open KOS.cmd', 'KOS/Set up KOS.cmd']) {
     assert.match(z[cmd].toString(), /\r\n$/, `${cmd} has Windows line ends`);
     assert.doesNotMatch(z[cmd].toString(), /[^\r]\n/, cmd);
   }
   assert.match(z['KOS/kos.cmd'].toString(), /node\\node\.exe" "%~dp0code\\tools\\installer\\kos\.js" %\*/);
   assert.match(z['KOS/clasp/clasp.cmd'].toString(), /@google\\clasp\\build\\src\\index\.js" %\*/);
+  assert.match(z['KOS/Set up KOS.cmd'].toString(), /\r\ncall "%~dp0kos\.cmd" setup\r\npause\r\n$/, 'the window stays to be read');
+  assert.match(z['KOS/Set up KOS.cmd'].toString(), /if not exist "%~dp0node\\node\.exe" \(\r\n {2}echo Unzip the whole KOS folder first/, 'opened inside the zip');
+  assert.ok(z['KOS/code/tools/installer/setup.js'], 'the walkthrough');
+  assert.match(z['KOS/README.txt'].toString(), /Double-click "Set up KOS\.cmd"/);
   assert.match(z['KOS/README.txt'].toString(), new RegExp(`Node ${build.NODE_VERSION}, clasp 3\\.4\\.1, KOS [0-9a-f]{40}`));
 });
 
@@ -115,13 +119,14 @@ test('kos: each command is a run.js or clasp call on the install folder and the 
   assert.deepEqual(kos.plan(['whoami'], where).args, ['H/clasp.js', 'show-authorized-user']);
   assert.deepEqual(kos.plan(['clasp', 'list'], where).args, ['H/clasp.js', 'list']);
   assert.deepEqual(kos.plan(['start', 'Pilot 8110'], where, who).args,
-    ['H/code/run.js', '--init', 'R', '--name', 'Pilot 8110', '--account', who]);
+    ['H/code/run.js', '--init', 'R', '--repo-root', 'H/code', '--name', 'Pilot 8110', '--account', who]);
   assert.deepEqual(kos.plan(['bind', 'central-ledger=L'], where).args,
     ['H/code/run.js', '--registry', 'R', '--repo-root', 'H/code', '--bind', 'central-ledger=L']);
   assert.deepEqual(kos.plan(['PUSH', '--only', 'teacher-dashboard'], where).args,
     ['H/code/run.js', '--registry', 'R', '--repo-root', 'H/code', '--only', 'teacher-dashboard']);
   assert.deepEqual(kos.plan(['verify'], where).args.slice(-1), ['--verify']);
   assert.deepEqual(kos.plan(['notebooks'], where).args.slice(-1), ['--notebooks']);
+  assert.deepEqual(kos.plan(['Setup'], where), { setup: true });
   assert.equal(kos.plan([], where).text, kos.HELP);
   assert.throws(() => kos.plan(['start', 'Pilot'], where, ''), /Sign in first: kos login/);
   assert.throws(() => kos.plan(['start'], where, who), /needs the install's name/);

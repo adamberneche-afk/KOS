@@ -9,7 +9,8 @@ hold the operator's install and a pilot teacher's, each in its own folder.
 
 On a teacher's Windows laptop, the installer package
 ([`tools/installer/`](../installer/README.md)) runs these same steps with
-its own Node and clasp: `kos start`, `kos bind`, `kos push`.
+its own Node and clasp: `kos start`, `kos bind`, `kos push`, or all of
+setup in one window, `kos setup`.
 
 ```
 node run.js --init C:\installs\pilot-8110 --name "Pilot 8110" --account teacher@school.example
@@ -19,7 +20,7 @@ It makes the folder (outside the repo, and only if it doesn't exist or is
 empty) with:
 
 - `install.json`: the install's name, the Google account that owns it, and
-  its projects: the seven CAS projects. kos-personal and leader-hub are the
+  its projects: the six CAS projects. kos-personal and leader-hub are the
   operator's own systems and are left out; `family-sentinel` is optional
   (add it to `projects` to push it).
 - `notebooks.txt`: the notebooks every full push writes into Google Docs,
@@ -63,6 +64,10 @@ for one bound by hand (`clasp clone` records no file) adds its file's ID,
 which the builds need; another file's link is refused. Nothing is pushed.
 It ends with what to do next.
 
+With the account's Apps Script API off, the first project fails, nothing is
+made, and the run says which switch to turn on and exits 3. The dashboards
+are made first for that: a project with a new Doc would leave the Doc behind.
+
 ## What an install changes in a run
 
 - **The account.** Before anything is read or pushed, `run.js` asks
@@ -92,9 +97,8 @@ It ends with what to do next.
 - **The first deployment.** A dashboard with no `deployments.txt` gets one:
   push, a version, `clasp deploy`, and its ID written to `deployments.txt`.
   Until both have one, the dashboards are pushed first, so the other builds
-  in the same run carry their addresses. (The Student Dashboard goes ahead of
-  the Teacher one, so it gets the Teacher Dashboard's address on the next
-  push.) An address is written in the school-account form
+  in the same run carry their addresses, and both go once more at the end of
+  that run, so each carries both. An address is written in the school-account form
   (`…/a/macros/<domain>/s/<id>/exec`): a student's doc uses no other.
 
 A registry without `install.json` (the operator's, older than this) runs as
