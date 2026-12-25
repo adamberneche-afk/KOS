@@ -223,8 +223,8 @@ function initInstall(opts) {
   out(`  ${INSTALL_FILE}: ${CAS_INSTALL_PROJECTS.length} CAS projects (family-sentinel optional; add it there to use it)`);
   out(`  ${NOTEBOOKS_FILE}: ${notebooks.join(', ')}; every full push writes them into Google Docs`);
   out('  Each project folder has a README.txt saying what goes in it.');
-  out('Next: follow cas-ccps/docs/SETUP_GUIDE.md from step 1, signed in to clasp as ' + account + ',');
-  out(`  and run run.js with --registry "${dir}". It refuses to push while clasp is signed in as anyone else.`);
+  next('Next: follow cas-ccps/docs/SETUP_GUIDE.md from step 1, signed in to clasp as ' + account + ',',
+    `  and run run.js with --registry "${dir}". It refuses to push while clasp is signed in as anyone else.`);
   return 0;
 }
 
@@ -285,7 +285,13 @@ function lookForWizardFiles(repoRoot, manualId) {
   return { failed: (splitLines(r.stderr).filter(Boolean).pop() || `exit ${r.status}`).trim() };
 }
 
-/** clasp create in a scratch folder; { scriptId, parentId } or { error }. */
+// clasp's words, from Google, when the account's own switch is off.
+const API_OFF = /has not enabled the Apps Script API/i;
+const API_SETTINGS_URL = 'https://script.google.com/home/usersettings';
+// --bind's exit code when that is why it stopped (kos setup turns to the switch).
+const API_OFF_EXIT = 3;
+
+/** clasp create in a scratch folder; { scriptId, parentId } or { error, apiOff }. */
 function claspCreate(args) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'kos-bind-'));
   try {
@@ -293,9 +299,10 @@ function claspCreate(args) {
     echo(r.stdout);
     echo(r.stderr);
     const cfgFile = path.join(dir, '.clasp.json');
+    const said = [...r.stdout, ...r.stderr].join('\n');
+    if (API_OFF.test(said)) return { error: 'the Apps Script API is off for this account', apiOff: true };
     if (r.status !== 0 || !fs.existsSync(cfgFile)) return { error: `clasp create failed (exit ${r.status})` };
     const cfg = readJson(cfgFile);
-    const said = [...r.stdout, ...r.stderr].join('\n');
     const parent = [].concat(cfg.parentId || [])[0] || (/drive\.google\.com\/open\?id=([A-Za-z0-9_-]{20,})/.exec(said) || [])[1] || '';
     return cfg.scriptId ? { scriptId: String(cfg.scriptId), parentId: String(parent) } : { error: 'clasp create wrote no scriptId' };
   } finally {
@@ -314,7 +321,11 @@ function bindProjects(install, registry, given, repoRoot) {
   const look = manualThere && needed.length ? lookForWizardFiles(repoRoot, boundFileId(registry, 'unified-manual')) : { waiting: true };
   const names = {};
   needed.forEach((p) => { const f = (look.found || {})[p]; if (f) { files[p] = f.id; names[p] = f.name; } });
-  for (const p of install.projects.filter((x) => BIND[x])) {
+  // The standalone ones first: with the Apps Script API off, one fails cleanly,
+  // where one with a new Doc would leave the Doc behind.
+  const alone = (p) => (BIND[p].type === 'standalone' ? 0 : 1);
+  let apiOff = false;
+  for (const p of install.projects.filter((x) => BIND[x]).sort((a, b) => alone(a) - alone(b))) {
     const b = BIND[p];
     const regDir = path.join(registry, 'cas-ccps', p);
     out('');
@@ -350,7 +361,11 @@ function bindProjects(install, registry, given, repoRoot) {
       args = ['--type', b.type, '--title', b.title];
     }
     const made = claspCreate(args);
-    if (made.error) { results[p] = `FAILED: ${made.error}`; continue; }
+    if (made.error) {
+      results[p] = `FAILED: ${made.error}`;
+      if (made.apiOff) { apiOff = true; break; }
+      continue;
+    }
     fs.mkdirSync(regDir, { recursive: true });
     const cfg = { scriptId: made.scriptId };
     if (made.parentId) cfg.parentId = made.parentId;
@@ -364,14 +379,19 @@ function bindProjects(install, registry, given, repoRoot) {
   out('Script IDs are in the registry, never in the repo.');
   const doc = boundFileId(registry, 'unified-manual');
   const failed = Object.values(results).some((r) => r.startsWith('FAILED'));
+  if (apiOff) {
+    next(`Next: open ${API_SETTINGS_URL}, turn the Google Apps Script API on, wait a few minutes, and run this again.`,
+      '  Nothing after that line was tried.');
+    return API_OFF_EXIT;
+  }
   if (failed) {
     out('Next: fix each FAILED line above and run this again, before any push.');
   } else if (Object.values(results).some((r) => r.startsWith('SKIPPED: the setup wizard'))) {
-    out('Next: push the Unified Manual (kos push --only unified-manual, or run.js with this --registry and --only unified-manual),');
-    out('  run the setup wizard from its menu' + (doc ? `: https://docs.google.com/document/d/${doc}/edit` : '') + ',');
-    out('  then run this again: it finds the files the wizard made.');
+    next('Next: push the Unified Manual (kos push --only unified-manual, or run.js with this --registry and --only unified-manual),',
+      '  run the setup wizard from its menu' + (doc ? `: https://docs.google.com/document/d/${doc}/edit` : '') + ',',
+      '  then run this again: it finds the files the wizard made.');
   } else {
-    out(`Next: kos push (or node run.js --registry "${registry}") pushes them.`);
+    next(`Next: kos push (or node run.js --registry "${registry}") pushes them.`);
   }
   return failed ? 1 : 0;
 }
@@ -551,6 +571,11 @@ function toConsole(line) {
 
 function out(line = '') {
   console.log(toConsole(line));
+}
+
+/** What to run next: kept quiet in kos setup's window (KOS_SETUP), which runs it itself. */
+function next(...lines) {
+  if (!process.env.KOS_SETUP) lines.forEach(out);
 }
 
 function warn(line) {
@@ -1006,6 +1031,7 @@ function run(argv) {
       results[project.name] = `FAILED: ${e.message}`;
     }
   }
+  if (install && !opts.only.length) pushDashboardsAgain(ctx, targets, results);
   if (hubRoot) {
     try {
       results[HUB_NAME] = invokeHub(ctx, hubRoot);
@@ -1063,7 +1089,7 @@ function run(argv) {
     out('');
     const failed = Object.values(results).some((r) => r.startsWith('FAILED'));
     if (opts.only.length || opts.headOnly || failed) {
-      out(`Notebooks: not written (${failed ? 'a push failed' : opts.headOnly ? '--head-only' : '--only'}): they follow a full push. Run: node run.js --notebooks`);
+      next(`Notebooks: not written (${failed ? 'a push failed' : opts.headOnly ? '--head-only' : '--only'}): they follow a full push. Run: node run.js --notebooks`);
     } else {
       writeNotebooks(repoRoot, registry, false);
     }
@@ -1656,6 +1682,7 @@ function firstDeployment(ctx, workingDir, deploymentsFile, marker, projectName) 
 // Property wins, and so does a _CONFIG row for a shared setting). The build is
 // never committed. The student template and the rubric sheet get none: students
 // can open the template's code, and neither reads one of these.
+const DASHBOARD_NAMES = ['student-dashboard', 'teacher-dashboard'];
 const DASHBOARD_VALUES = ['CENTRAL_LEDGER_SS_ID', 'ADMIN_SS_ID', 'TEACHER_EMAIL', 'STUDENT_DASHBOARD_URL', 'TEACHER_DASHBOARD_URL'];
 const INSTALL_VALUES_FOR = {
   'teacher-dashboard': DASHBOARD_VALUES,
@@ -1716,11 +1743,30 @@ function writeInstallValues(install, registry, workingDir, project) {
  * ahead of the Teacher one, which links to it.
  */
 function firstPushOrder(targets, registry) {
-  const first = ['student-dashboard', 'teacher-dashboard'];
+  const first = DASHBOARD_NAMES;
   const bound = (p) => boundScriptId(path.join(registry, 'cas-ccps', p));
   if (!first.some((p) => bound(p) && getKeepList(path.join(registry, 'cas-ccps', p, 'deployments.txt')) === null)) return targets;
   const rank = (t) => { const i = first.indexOf(t.name); return i === -1 ? first.length : i; };
   return targets.slice().sort((a, b) => rank(a) - rank(b));
+}
+
+/**
+ * A dashboard's first push builds it before its own address exists, and the
+ * Student one before the Teacher one's. Once both exist, in that same run, both
+ * are pushed again: each carries the two addresses, and nobody runs it twice.
+ */
+function pushDashboardsAgain(ctx, targets, results) {
+  const again = targets.filter((t) => DASHBOARD_NAMES.includes(t.name));
+  const live = (p) => (getKeepList(path.join(ctx.registry, 'cas-ccps', p.name, 'deployments.txt')) || []).length;
+  if (!Object.keys(ctx.firstDeployed).length || !again.every(live)) return;
+  out('');
+  out('The dashboards once more, now that both have an address:');
+  for (const p of again) {
+    if (results[p.name].startsWith('FAILED')) continue;
+    let r;
+    try { r = invokeProject(ctx, p); } catch (e) { warn(`  ${p.name}: ${e.message}`); r = `FAILED: ${e.message}`; }
+    results[p.name] = r.startsWith('FAILED') ? `${r} (its second push, with both addresses)` : `${results[p.name]}; then with both addresses`;
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -1939,6 +1985,7 @@ module.exports = {
   quoteForCmd, crc32, extractZip, isoLocal, run, parseLinks, fillInstructions,
   zipCommit, readBuildCommit, buildHash, stampBuild, BUILD_COMMIT_FILE, LAST_BUILD_FILE, verifyDeployments,
   readInstall, INSTALL_FILE, CAS_INSTALL_PROJECTS,
+  boundScriptId, boundFileId, webAppUrl, API_OFF, API_SETTINGS_URL, API_OFF_EXIT,
 };
 
 if (require.main === module) {

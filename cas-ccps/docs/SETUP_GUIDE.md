@@ -6,6 +6,24 @@ dashboards and Studio Flows, from this repo's code (shape A in
 from the code. Each step ends with **the check that says it worked**: a
 function to run or something you can see.
 
+**The short way: Set up KOS.** On a Windows laptop, unzip the installer
+package ([`tools/installer/`](../../tools/installer/README.md)) in your user
+folder and double-click **Set up KOS.cmd** (`kos setup`). It runs steps 1 to 7
+below in one window: it does what it can by itself, opens each page you need,
+and says what to click there. Nothing is copied or pasted. Close it whenever
+you like; opened again, it carries on where it stopped. It asks you to:
+
+1. sign in to Google, once, as the account that will own the install;
+2. turn on one Google setting, the Apps Script API, if it is off;
+3. answer the setup wizard's questions (step 2);
+4. click **Run** once in each dashboard's code page and approve what Google
+   asks (step 5);
+5. pick your classes from the lists (step 6), and run 🏁 Finish Setup (step 7).
+
+Steps 8 to 10 come after it: the Studio flows, the lessons' dates and the
+students, and a test student. The steps below are the same work by hand, with
+what each one does and how to check it.
+
 **What each step refers to** (projects, manifests, every Script Property,
 every trigger, every flow and its checks) is generated from the code in
 [`SETUP_GUIDE_REFERENCE.md`](./SETUP_GUIDE_REFERENCE.md), so it can't go
@@ -37,14 +55,17 @@ You need:
 - On a Windows laptop, the **installer package** (`KOS-installer-<commit>.zip`,
   [`tools/installer/`](../../tools/installer/README.md)): Node, clasp and
   the code in one folder, nothing to install, no admin rights. Unzip it in
-  your user folder, double-click **Open KOS.cmd**, then `kos login` as that
+  your user folder. **Set up KOS.cmd** does these steps for you (above). To do
+  them by hand, double-click **Open KOS.cmd**, then `kos login` as that
   account and `kos start "<install>"`. With the package, `kos bind` and
   `kos push` stand for the `run.js --bind` and `run.js --registry …` lines
   below. Otherwise (the operator's way): Node 20 or later, clasp 3.x
   (`npm install -g @google/clasp`) and a checkout of this repo, then
   `clasp login` as that account.
-- clasp needs the Apps Script API turned on in that account's Apps Script
-  settings (Settings → Google Apps Script API).
+- clasp needs the Apps Script API turned on for that account, once:
+  <https://script.google.com/home/usersettings>, **Google Apps Script API**,
+  on. It can take a few minutes to reach the rest of Google. With it off,
+  `kos bind` stops at the first project, makes nothing, and says so.
 - A **registry folder outside the code** for the install's real script IDs
   (`tools/clasp-sync/README.md`, "run.js"). IDs never go in the repo. `kos
   start` makes it (`%USERPROFILE%\KOS-install`); from a checkout, `node
@@ -136,7 +157,8 @@ copy of `run.js`; `--only <names>` limits it). In an install, a dashboard
 with no `deployments.txt` yet gets its first deployment from this push:
 `run.js` pushes it, cuts a version, deploys it, records the deployment in
 `deployments.txt` and prints its address. The dashboards go first, so the
-other projects are built with those addresses (step 4). Every later push
+other projects are built with those addresses (step 4), and once more at the
+end, so each carries both. Every later push
 promotes that same deployment, so the address never changes.
 
 **Check:** `node run.js` ends with no FAILED project. In the Ledger's
@@ -230,7 +252,18 @@ came from. `showSetupStatus()`: the `[4]` lines are OK, but for
    yourself, the second in the school-account form,
    `https://script.google.com/a/macros/<your domain>/s/<id>/exec`: a
    student's doc uses no other.
-4. Optional: the leader-hub connection, `LEADER_HUB_OAUTH_CLIENT_ID`
+4. **Approve each dashboard, once.** It runs as you, so Google needs your
+   approval for what it uses, and opening the page never asks for it. Open the
+   project's editor (the push prints the link): it opens on
+   `00_ApproveKos`, which holds one function. Click **Run**, pick your
+   account, tick every box, and allow it. "Execution completed" in the log
+   means every permission is there; it also sets up the dashboard's 6-hour
+   report to the Ledger. A red line names a permission that is missing: remove
+   the project at <https://myaccount.google.com/connections> and click Run
+   again. (The Unified Manual and the Ledger ask when you first use their
+   menus, in steps 2 and 7. The student template and the rubric sheet need no
+   approval of yours.)
+5. Optional: the leader-hub connection, `LEADER_HUB_OAUTH_CLIENT_ID`
    (`cas-ccps/docs/LEADERHUB_CONNECTION_SETUP.md`;
    `runLeaderHubConnectionCheck()` in the Teacher Dashboard).
 
@@ -312,9 +345,9 @@ run that stopped, run it again. It runs, in order:
    `syncFlowPromptsToSheet()`, `syncFlowBuildSpec()`,
    `installFlowFixtures()`), and last `runFlowPreflightCheck()`.
 
-Then open both dashboards once (the Student Dashboard at its own address, not
-the demo). Each sets up its own 6-hour report to the Ledger, and sets it up
-again if it stops (`43b`); the Unified Manual did so when the wizard ended.
+Each dashboard's own 6-hour report to the Ledger was set up when you approved it
+(step 5.4), and opening the dashboard sets it up again if it stops (`43b`);
+the Unified Manual's was set up when the wizard ended.
 The student template and the rubric sheet have no job to set up. The optional
 family sentinel has its own steps (`FAMILY_MAIL_SENTINEL.md`).
 
@@ -499,7 +532,9 @@ answered row; `showSetupStatus()`: the `[10]` lines are OK.
 7. **`21_AutoInstaller.js`** (archived 2026-11-17) described an install path
    that needed a Cloud project; `run.js` is the install path (step 3).
 8. **A district laptop.** The installer package bundles `node.exe` and
-   clasp, and CI runs them on a Windows runner; whether a district laptop
+   clasp, and CI runs them, and the start of **Set up KOS.cmd**, on a Windows
+   runner; the whole walkthrough has been played only against stand-ins for
+   Google; whether a district laptop
    without the operator's setup lets them run is known only once the pilot
    teacher installs (plan step 4).
 9. **Another school's domain.** A student's doc accepts the dashboard's link

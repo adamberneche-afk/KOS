@@ -31,7 +31,7 @@ PDF.
 
 | To | Read |
 |---|---|
-| Install CAS on a new account | [`docs/SETUP_GUIDE.md`](./docs/SETUP_GUIDE.md), with its generated [reference](./docs/SETUP_GUIDE_REFERENCE.md); the installer package (`kos`) is [`tools/installer/`](../tools/installer/README.md) |
+| Install CAS on a new account | [`docs/SETUP_GUIDE.md`](./docs/SETUP_GUIDE.md), with its generated [reference](./docs/SETUP_GUIDE_REFERENCE.md); the installer package, whose **Set up KOS.cmd** runs steps 1 to 7, is [`tools/installer/`](../tools/installer/README.md) |
 | Push the code live | `node tools/clasp-sync/run.js --latest`, or `kos push` in an install ([`tools/clasp-sync/`](../tools/clasp-sync/README.md)); `--notebooks` also writes the NotebookLM notebooks |
 | Add a course | [`docs/ADD_A_COURSE.md`](./docs/ADD_A_COURSE.md): the repo steps, then the live ones, in order |
 | Build a course as a teacher, with no repo step | [`docs/BUILD_YOUR_COURSE.md`](./docs/BUILD_YOUR_COURSE.md): start it, design lessons with the designer, check, schedule and roll them out |
@@ -171,7 +171,7 @@ teachers have their own copies.
 **Setting up a new install:**
 [`docs/SETUP_GUIDE.md`](./docs/SETUP_GUIDE.md) is the one install path, the
 steps in order, each with the check that says it worked: the installer
-package (`tools/installer/`, `kos start`), `run.js --bind` to make and bind
+package (`tools/installer/`; **Set up KOS.cmd** runs the first seven), `run.js --bind` to make and bind
 the projects, the settings `run.js` builds in (`INSTALL_VALUES`), and ⚙️ Admin
 Controls › 🏁 Finish Setup in the Ledger;
 [`docs/SETUP_GUIDE_REFERENCE.md`](./docs/SETUP_GUIDE_REFERENCE.md) is

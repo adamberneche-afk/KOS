@@ -241,6 +241,7 @@
       "cas-ccps/scripts/55h_LessonMapScript.html"
     ],
     "files": [
+      "cas-ccps/scripts/00_ApproveKos.js",
       "cas-ccps/scripts/00_SharedConfig.js",
       "cas-ccps/scripts/00f_SystemTextScreen.js",
       "cas-ccps/scripts/00k_FlowPause.js",
@@ -321,6 +322,7 @@
       "cas-ccps/scripts/91c_TalkRequestCard.html"
     ],
     "files": [
+      "cas-ccps/scripts/00_ApproveKos.js",
       "cas-ccps/scripts/00_SharedConfig.js",
       "cas-ccps/scripts/00f_SystemTextScreen.js",
       "cas-ccps/scripts/00k_FlowPause.js",

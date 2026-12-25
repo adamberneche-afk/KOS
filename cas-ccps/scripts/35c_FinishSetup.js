@@ -74,8 +74,8 @@ function finishSetupPrecheck_() {
   try { ss = SpreadsheetApp.openById(getConfig_().ledgerSsId); } catch (e) { ss = null; }
   if (!ss || !ss.getSheetByName("Ledger")) return "This isn't the Central Ledger. Open the Ledger the setup wizard made and run it there.";
   if (!ss.getSheetByName(CONFIG_TAB_NAME)) {
-    return "The Ledger has no " + CONFIG_TAB_NAME + " tab yet. Run the setup wizard in the Unified Manual " +
-      "(⚙️ Assignment System › 🚀 Run Admin + Teacher Setup) first: it makes it.";
+    return "The Ledger has no " + CONFIG_TAB_NAME + " tab yet. Run the setup wizard in the Unified Manual first: it makes it. " +
+      "In the Manual's menu, ⚙️ Assignment System, that is 🚀 Run Admin + Teacher Setup, or 🔄 Re-Run Setup (Advanced) once it has run.";
   }
   return "";
 }

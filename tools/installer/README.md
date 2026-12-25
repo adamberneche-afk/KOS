@@ -22,7 +22,8 @@ About 50 MB, 5,100 files.
 
 `.github/workflows/installer.yml` builds the package on Windows, unzips it
 and runs what a laptop runs (the bundled `node.exe`, `clasp.cmd`, `kos
-help`, `kos whoami`, and `kos start` refusing with no one signed in). A pull
+help`, `kos whoami`, `kos start` refusing with no one signed in, and `Set up
+KOS.cmd` up to its sign-in). A pull
 request that touches the installer stops there. To publish: push a tag
 `installer-<name>` (`git tag installer-2026-12-20 && git push origin
 installer-2026-12-20`), or **Actions → Installer package → Run workflow**
@@ -34,12 +35,27 @@ release page with no account.
 
 | Path | What |
 |---|---|
+| `KOS/Set up KOS.cmd` | the setup walkthrough, `kos setup` |
 | `KOS/Open KOS.cmd` | a command window in the folder, where `kos` works |
 | `KOS/kos.cmd` | the launcher: `node\node.exe code\tools\installer\kos.js` |
 | `KOS/node/` | `node.exe` and its license |
 | `KOS/clasp/` | clasp's packages and `clasp.cmd`, which `run.js` calls (`KOS_RUN_CLASP`) |
 | `KOS/code/` | the repo |
 | `KOS/README.txt` | what to do, and the versions inside |
+
+## The walkthrough: `kos setup`
+
+[`setup.js`](./setup.js) runs the setup guide's steps 1 to 7 in one window. It
+calls the commands below for what a computer can do, opens each Google page a
+person must click on, and says what to click. Every step is checked before the
+next: against the install's folder, against Google (the permissions the
+sign-in was given, the account's Apps Script API, the wizard's last page; all
+only read), or, for what only the person can see, by the word `done` typed. Those last go in
+`KOS-install\setup-progress.json` (step names and times), so it can be closed
+at any point and carries on when opened again. A command that fails is tried
+again on Enter, or after `signin`, with a new sign-in; its step isn't passed.
+
+## The commands
 
 `kos login`, `kos start "<name>"`, `kos bind`, `kos push`, `kos verify`,
 `kos notebooks` ([the notebooks' Docs](../notebook-publish/README.md)):
@@ -56,4 +72,5 @@ the same install; `KOS_REGISTRY` points elsewhere.
   `npm install --package-lock-only --ignore-scripts`. If googleapis changed
   its index files' form, the trim stops the build and says which line.
 
-Tests: `tests/tools/installer.test.js`.
+Tests: `tests/tools/installer.test.js`, and the walkthrough's,
+`tests/tools/installer-setup.test.js`.

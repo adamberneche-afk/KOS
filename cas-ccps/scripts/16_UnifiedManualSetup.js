@@ -86,11 +86,17 @@ function detectRole_() {
 // ---------------------------------------------------------------------------
 function runSetupWizard() {
   if (detectRole_() === "ADMIN") runAdminSetup_(); else runTeacherSetup_();
-  // Step 4: the Ledger's _CONFIG tab from what the wizard wrote (adds rows, never overwrites), so 🏁 Finish Setup comes next.
-  if (PropertiesService.getScriptProperties().getProperty("CENTRAL_LEDGER_SS_ID")) {
-    try { _seedLedgerConfigTab_(); } catch (e) { Logger.log("[SETUP] _CONFIG not seeded (" + e.message + "): run seedLedgerConfigTab()."); }
-    ensureDeployReportJob_(); // 43b: this project's 6-hour report
-  }
+  // Here too for a run that stopped at the teacher's questions: the Ledger is made by then.
+  if (PropertiesService.getScriptProperties().getProperty("CENTRAL_LEDGER_SS_ID")) _seedLedgerAndReport_();
+}
+
+// The Ledger's _CONFIG tab from what the wizard wrote (adds rows, never
+// overwrites), which 🏁 Finish Setup needs, and this project's 6-hour report.
+// Teacher setup runs it before it writes its last page: kos setup goes on when
+// it sees that page, and a closing box nobody clicks OK on stops the script.
+function _seedLedgerAndReport_() {
+  try { _seedLedgerConfigTab_(); } catch (e) { Logger.log("[SETUP] _CONFIG not seeded (" + e.message + "): run seedLedgerConfigTab()."); }
+  ensureDeployReportJob_(); // 43b: this project's 6-hour report
 }
 
 // ---------------------------------------------------------------------------
@@ -659,6 +665,8 @@ function runTeacherSetup_() {
 
     persistTeacherProperties_(result, teacherName, teacherEmail, subject);
 
+    _seedLedgerAndReport_();
+
     writeTeacherSummaryPage_(result, teacherName, teacherEmail, subject);
 
     props.setProperty("SETUP_COMPLETE", "true");
@@ -666,9 +674,10 @@ function runTeacherSetup_() {
     ui.alert(
       "✅ The Wizard Is Done",
       "Your files are made, and each one was checked.\n\n" +
-      "Setup isn't finished: this was step 2 of the setup guide. " +
-      "Go back to the guide and carry on from step 3.\n\n" +
-      "The last page of this document has the two commands step 3 starts with: kos bind, then kos push.",
+      "Setup isn't finished. Click OK, then go back to the KOS setup window: it carries on by itself. " +
+      "If you closed it, double-click Set up KOS in the KOS folder.\n\n" +
+      "Setting up by hand? This was step 2 of the setup guide. The last page of this document has the two " +
+      "commands step 3 starts with.",
       ui.ButtonSet.OK
     );
 
@@ -955,9 +964,8 @@ function writeTeacherSummaryPage_(result, teacherName, teacherEmail, subject) {
   body.appendParagraph("What to do next")
     .setHeading(DocumentApp.ParagraphHeading.HEADING2);
   [
-    "Go back to the setup guide and carry on from step 3. This wizard was step 2, and students can't use anything yet.",
-    "The guide is SETUP_GUIDE.md. In the installer's KOS folder, it is in code\\cas-ccps\\docs.",
-    "Step 3 starts with two commands. In the window that Open KOS.cmd opens, type each and press Enter. The first finds the files this wizard made; the second puts the code in place:"
+    "Go back to the KOS setup window: it carries on by itself. If you closed it, double-click Set up KOS in the KOS folder. Students can't use anything yet.",
+    "Setting up by hand? Carry on from step 3 of the setup guide, SETUP_GUIDE.md (in the KOS folder, code\\cas-ccps\\docs). It starts with two commands. In the window that Open KOS.cmd opens, type each and press Enter. The first finds the files this wizard made; the second puts the code in place:"
   ].forEach(line => body.appendParagraph(line));
   ["kos bind", "kos push"].forEach(line => body.appendParagraph(line).setBold(true));
   [

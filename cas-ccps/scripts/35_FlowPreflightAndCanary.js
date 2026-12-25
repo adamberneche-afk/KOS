@@ -1111,7 +1111,7 @@ const SETUP_CHECKLIST_SETTINGS = [
   { step: 4, key: "TEACHER_NAME",          fix: "🏁 Finish Setup (step 7) asks for it; by hand, a Script Property here", prop: true },
   { step: 4, key: "MARKING_PERIOD_ENDS",   fix: "optional: on the _CONFIG tab, or in the Teacher Dashboard's ⚙ Settings, if your marking periods aren't the built-in ones", optional: true },
   { step: 4, key: "SUPPORT_CONTACT",       fix: "optional: on the _CONFIG tab, who helps with this copy of KOS (a name or an address); leave it out if that's you", optional: true },
-  { step: 5, key: "TEACHER_DASHBOARD_URL", fix: "kos push makes the address and builds it in (run it once more if this push was the dashboard's first); without the installer, a Script Property here" },
+  { step: 5, key: "TEACHER_DASHBOARD_URL", fix: "kos push makes the address and builds it in; without the installer, a Script Property here" },
   { step: 5, key: "STUDENT_DASHBOARD_URL", fix: "kos push makes the address and builds it in; without the installer, put it on the _CONFIG tab",
     form: /^https:\/\/script\.google\.com\/a\/macros\//, // a student's doc uses no other (01's isSchoolServiceUrl_)
     badForm: "a student's doc uses only the school-account form, https://script.google.com/a/macros/<your domain>/s/<id>/exec. With the installer, delete the one typed here or on the _CONFIG tab: kos push builds the right one in" },

@@ -256,7 +256,7 @@ The layout each system needs, which hasn't changed:
   and `gas-lint`'s existing OAuth-scope check now validates all of
   them, not just `kos-personal`'s main project.
 - **Setting up a second account** is `cas-ccps/docs/SETUP_GUIDE.md`: the
-  installer (`kos start`) or `run.js --init`, then `run.js --bind`, which
+  installer (`kos setup`, or `kos start`) or `run.js --init`, then `run.js --bind`, which
   makes each project bound to the file the setup wizard made and records
   its script ID in that install's registry
   (`tools/clasp-sync/INSTALLS.md`). It runs at the operator's (or the

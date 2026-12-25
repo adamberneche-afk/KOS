@@ -14,6 +14,7 @@ on:
       - 'tools/installer/**'
       - 'tools/lib/zip.js'
       - 'tools/clasp-sync/run.js'
+      - 'tools/clasp-sync/install-files.js'
       - 'tools/notebook-publish/**'
       - '.github/workflows/installer.yml'
   workflow_dispatch:
@@ -60,6 +61,16 @@ jobs:
           findstr /c:"Not logged in" who.txt || exit /b 1
           call smoke\KOS\kos.cmd start "Smoke" && exit /b 1
           echo kos start refused with no one signed in, as it should
+          rem The walkthrough, with no input: it must reach its first step, then stop.
+          call "smoke\KOS\Set up KOS.cmd" < nul > setup.txt
+          type setup.txt
+          findstr /c:"Step 1 of 8: Sign in to Google" setup.txt || exit /b 1
+          findstr /c:"and it carries on from here" setup.txt || exit /b 1
+          rem Opened inside the zip, Windows unpacks that one file by itself.
+          mkdir alone || exit /b 1
+          copy "smoke\KOS\Set up KOS.cmd" alone || exit /b 1
+          call "alone\Set up KOS.cmd" < nul > alone.txt
+          findstr /c:"Unzip the whole KOS folder first" alone.txt || exit /b 1
           rem echo keeps the refusal's exit code; end the step on success.
           exit /b 0
 
@@ -72,7 +83,7 @@ jobs:
         run: |
           if ! [[ "$TAG" =~ ^installer-[A-Za-z0-9._-]+$ ]]; then echo "Tag must look like installer-<name>: $TAG"; exit 1; fi
           {
-            echo "The teacher's installer: unzip in your user folder, double-click Open KOS.cmd, then kos login."
+            echo "The teacher's installer: unzip in your user folder, then double-click Set up KOS.cmd."
             echo "If Windows warns about the zip: right-click it, Properties, Unblock, then unzip."
             echo "Setup guide: code\\cas-ccps\\docs\\SETUP_GUIDE.md in the package."
             echo
