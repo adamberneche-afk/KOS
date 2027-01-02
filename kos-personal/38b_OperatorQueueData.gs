@@ -97,7 +97,7 @@ const OPERATOR_QUEUE_ROWS = [
     "title": "Put both merge rulesets on the new KOS repo",
     "function": null,
     "due": null,
-    "done": null,
+    "done": "2027-01-02",
     "batch": "before-school"
   },
   {
@@ -415,14 +415,6 @@ const OPERATOR_QUEUE_ROWS = [
   {
     "id": "runbook-tabletop",
     "title": "The runbook tabletop",
-    "function": null,
-    "due": null,
-    "done": null,
-    "batch": "any-time"
-  },
-  {
-    "id": "sandbox-secrets-new-repo",
-    "title": "Add the two sandbox secrets to the new KOS repo",
     "function": null,
     "due": null,
     "done": null,
