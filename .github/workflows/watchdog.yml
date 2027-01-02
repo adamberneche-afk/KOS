@@ -1,0 +1,34 @@
+name: Watchdog
+
+# codeql.yml's only schedule fires Monday 20:15 UTC - this runs the
+# following day so that run has already landed. See tools/watchdog/check.js's
+# header comment for the full rationale.
+on:
+  schedule:
+    - cron: '0 6 * * 2'  # Weekly, Tuesday 06:00 UTC
+  workflow_dispatch:
+
+jobs:
+  watchdog:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      issues: write
+      pull-requests: read  # check 3 lists open PRs to find ones that have gone quiet
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '20'
+
+      - name: Install actionlint
+        # The same pinned file gas-lint.yml uses.
+        run: bash tools/watchdog/get-actionlint.sh
+
+      - name: Check workflow validity, scheduled-run health, and open PRs that have gone quiet
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          export PATH="$PWD:$PATH"
+          node tools/watchdog/check.js

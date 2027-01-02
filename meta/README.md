@@ -1,0 +1,134 @@
+# meta
+
+Cross-cutting design/governance docs that don't belong to any single
+system in this repo — including, notably, the actual design rationale for
+why this repo exists at all.
+
+## Contents
+
+Older handoffs and finished plans are in `archive/` (`node tools/archive/search.js`,
+or `archive/INDEX.md`); the 2026-12-28 closing list filed the last batch.
+
+- **`RUNBOOK.md`** — for a second operator (6.5): the first five minutes'
+  checks, each priority job's schedule, proof it ran, what breaks first and
+  how to restart it, and every trigger in the code (generated).
+- **`PLAN_2027-01.md`** — the plan of record from 2026-12-28: what January is
+  for, the next 14 days, what is still open from the sprints, the decisions
+  (D33 on, and what waits), what is on hold and for whom, and the RTP session
+  logs' items. The queue wins on dates.
+- **`AUDIT_ACCESSIBILITY_2026-12.md`** — sprint 8.1 (2026-12-05): both
+  dashboards against WCAG 2.1 AA with the CAS brand applied; the method, what
+  failed, the brand package's wrong contrast claims, and what is left.
+- **`SPRINTS_2027-02.md`** — proposed, and conditional on 5.2 naming a sponsor, except its accessibility items; reviewed against the code 12-12. The pilot's sprints, February to July 2027: closing the
+  gaps the VDOE pilot audit found in CAS against Va. Code § 22.1-20.2:1 (the
+  training claim, a division administrator, the audit trail, guardrail
+  controls, professional development, the evaluation plan), with a crosswalk
+  from each adopted proposal to its item, the decisions it waits on, and
+  four design packages in `design/`.
+- **`STATE.md`** — where the repo stands, one generated page: the newest
+  handoff and plans, the queue's open steps and decisions, the pilot's
+  documents by state, and what is near a size budget
+  (`tools/state-page/`; never edited by hand).
+- **`PILOT_DOCUMENT_REGISTER.md`** — the documents the pilot application
+  and its sponsor are likely to need, what each proves, its state, who
+  writes it and the sprint that produces it. Part E (the application
+  package) is an assumption until the Department publishes its guidelines.
+- **`PILOT_EVALUATION_PLAN.md`** — the draft evaluation plan for the pilot
+  (7.4): what is measured, the baseline, the unaided task, the workload
+  sample and the equity check, each with its source and what it waits on.
+- **`PLAN_COURSE_LIBRARY_2026-12.md`** — packaging steps 4 and 5 (from
+  2026-12-19; phases 1–5, 5b and 7 built by 12-20): lessons in each install's Central Ledger, the builder in Apps
+  Script, a course started in the Ledger, a designer kit (Claude Project and
+  Gemini skills), and a course library that teachers who share can use.
+- **`OPERATOR_QUEUE.json`** — the operator's queue, one row per step with
+  its due date and its batch; read by the daily primer (`tools/operator-queue/`).
+- **`QUEUE.md`** — generated from it: the page the operator reads. The batch
+  they are on in full, dates to keep in the others, the rest folded.
+- **`CI_FLOOR.md`** — the CI checks copied from the Mothership hub's floor
+  (doc-link-check, doc-placeholder-check, secrets-doctor) and how the hub
+  reads this repo; moved out of the root README 2026-11-21.
+- **`HANDOFF_2026-12-21.md`** — the repo-wide session handoff: what is
+  live (through #850; the rest waits for the next push), what merged since 12-12
+  in short, the operator's queue and its decisions (generated), what the
+  operator decided on 12-20, 12-27 and 12-28 (the closing list), what is open
+  in the code, and notes for an agent.
+- **`BACKLOG.md`** — ideas for later, by system, and what was dropped, with
+  why. Nothing in it is committed work; `PLAN_2027-01.md` wins. Last reviewed
+  2026-12-28.
+- **`FLOW2_VERSIONS_2026-11.md`** — what changed in Flow 2 and when it was
+  live (the grader, students' behavior, Studio and its model), for reading a
+  grading against the version that made it; `reportGradingByVersion` (69)
+  groups the data the same way.
+- **`CLASP_AND_APPS_SCRIPT.md`** — supporting technical background on
+  `clasp`, referenced by the PSD.
+- **`FLOW_INVENTORY.md`** — a single reference listing every "Flow"
+  dependency (a human-built Google Workspace Studio/Flow or Gemini Gem
+  conversation this repo's own code hands off to and cannot see or
+  control) across all three systems, where to check whether each is
+  actually built, and the shared three-state signal semantics ("no jobs
+  yet" / "never completed a job" / "healthy") every system's own health
+  panel renders to. Say/Do Ledger cross-portfolio Flow Health & Inventory
+  extension.
+
+- **`SMP_PROCESS.md`** — where System Modification Proposals are stored
+  (the `SMP_REGISTER` tab and `01.3_SMP_PROPOSALS` in Drive, read by the
+  KOS Project as `KOS_SMP_REGISTER`), how a new one is filed and numbered,
+  and the 2026-10-12 renumbering table.
+- **`FLOW_DOCTRINE.md`** — the seventeen rules this repo's Flow deployments
+  produced, each with the incident behind it, a pointer to where the
+  reasoning already lives, and an explicit statement of whether anything
+  **enforces** it. That last part is why it exists: a practice that is only
+  prose gets rediscovered, and six of the seventeen still have nothing
+  behind them. It deliberately does not re-transcribe the file headers it
+  points at — a rule restated in two places becomes two rules. Where
+  `FLOW_INVENTORY.md` answers *what* the Flow dependencies are, this answers
+  *how to build one*. Rules 4, 5, 7, 9 and 12 are enforced by `gas-lint`
+  Checks H through K, configured in `tools/gas-lint/flow-map.json`; rule 15
+  is now partly enforced too, by Check L
+  (`checkPlausibilityGateDrift`).
+- **`design/`** — designs and test plans behind sprint items, each with its
+  status at the top; the sprint file that schedules one wins where they
+  differ. The RTP on any LLM
+  (`RTP_ANY_HARNESS_DESIGN.md`, 12-05, approved and built 12-07): one core, generated
+  Claude, Gemini and generic harnesses, sessions catalogued by harness. And
+  the day-21 readout carried forward as the operator's working profile
+  (`RTP_WORKING_PROFILE_DESIGN.md`, L18 4B, approved and built switched off 12-27, waiting for its SMP). Filed 12-09:
+  three pilot packages (`PILOT_AUDIT_TRAIL_`, `PILOT_RELIABILITY_`,
+  `PILOT_DIVISION_ADMIN_`; scheduled in `SPRINTS_2027-02.md`) and
+  `SAFETY_HOLD_` (7.3), each as a `_DESIGN.md` and a `_TESTS.md`. The papers
+  whose items are built are archived.
+- **`ecosystem/`** — the ecosystem map: `Ecosystem.json` (the source) and the
+  generated `ECOSYSTEM.md`. KOS is the whole repo; RTP (`kos-personal/`), CAS and
+  LeaderHub are its three systems; what connects them (two interfaces, each with
+  what it carries and never carries), what they share, and the known naming
+  inconsistencies. `tools/ecosystem/build-ecosystem.js` writes it, and
+  `tests/tools/ecosystem.test.js` keeps it true.
+
+- **`notebook-codebase/`** — the whole repo as Gemini notebook sources,
+  generated by `tools/notebook-codebase/build.js`: Markdown sources, for a separate "KOS Codebase" notebook. Only the README is
+  committed; the sources are generated locally (gitignored). The README has
+  the build and upload steps and suggested notebook instructions.
+- **`notebook-context/`** — the "KOS Context" notebook, generated by
+  `tools/notebook-context/build.js`: `GUIDE.md` (written for the notebook,
+  committed, edited here) and copies of the North Star, value proposition,
+  system and direction documents. The README lists the sources and when to
+  rebuild.
+
+- **`AUDIT_STRUCTURE_2026-11-20.md`** — structural debt across the repo: what to fold together, what is redundant, how navigable it is; ranked proposals with effort and risk (findings only)
+- **`AGENT_NOTES.md`** — the traps and conventions from the archived
+  handoffs' agent notes (10-05 to 11-08) that still hold, merged by topic,
+  each citing its date(s). The handoffs keep the originals; the live
+  handoffs keep their own.
+- **Archived** — superseded handoffs, finished plans, sprints and audits
+  are in [`archive/`](../archive/INDEX.md), filed by school quarter and
+  kept at their old paths inside it, out of everyday search;
+  `archive/INDEX.md` has a row per quarter and links each quarter's index.
+
+## Why these are here and not under a system subtree
+
+Everything else filed during this repo's reconciliation passes went under
+`kos-personal/`, `cas-ccps/`, or a system-specific new top-level directory
+(`leader-hub/`, `drive-curation/`) because it was clearly scoped to one
+system. The documents listed above are explicitly about the relationship
+between systems, or about the repo's own existence — putting them under
+one system's directory would misfile them.

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base target="_top">
+<style>
+  body { font: 13px Arial, sans-serif; margin: 12px; color: #202124; }
+  h2 { font-size: 14px; margin: 14px 0 6px; }
+  button { display: block; width: 100%; text-align: left; margin: 4px 0; padding: 8px; font-size: 13px; cursor: pointer; }
+  .out { font-size: 12px; color: #5f6368; margin: 0 0 6px 8px; white-space: pre-wrap; word-break: break-word; }
+  .err { color: #b3261e; }
+</style>
+</head>
+<body>
+<p>Run them in order. Each only reports or previews; its own dialog or the log (Executions) has the full report.</p>
+<? var group = ''; for (var i = 0; i < checks.length; i++) { var c = checks[i]; if (c.group !== group) { group = c.group; ?>
+<h2><?= group ?></h2>
+<? } ?>
+<button type="button" data-check="<?= c.name ?>" onclick="run(this)"><?= c.label ?></button>
+<div class="out" id="out-<?= c.name ?>" role="status" aria-live="polite"></div>
+<? } ?>
+<script>
+function run(btn) {
+  var name = btn.getAttribute('data-check');
+  var out = document.getElementById('out-' + name);
+  btn.disabled = true;
+  out.className = 'out';
+  out.textContent = 'Running…';
+  google.script.run
+    .withSuccessHandler(function (res) {
+      btn.disabled = false;
+      out.className = res && res.ok ? 'out' : 'out err';
+      out.textContent = res && res.ok ? res.summary : 'Failed: ' + ((res && res.error) || 'no answer');
+    })
+    .withFailureHandler(function (e) {
+      btn.disabled = false;
+      out.className = 'out err';
+      out.textContent = 'Failed: ' + (e && e.message ? e.message : e);
+    })
+    .runRoutineCheck(name);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+{
+  "_doctrine": [
+    "GCP AVAILABILITY IS NOT AN ARCHITECTURAL ASSUMPTION IN THIS REPO.",
+    "",
+    "Every system here reaches Gemini the same way by default: a hand-built Google Workspace Flow / Studio flow makes the model call using the Workspace account's own built-in Gemini access. No API key, no standard Cloud project, nothing for an operator to provision. GAS orchestrates state deterministically and never calls a model itself. leader-hub/EmailBridge.gs calls this the Bifurcation Boundary; cas-ccps and kos-personal call it the Walled Garden. Same rule, three names.",
+    "",
+    "That default exists because the alternative is not reliably available. A Workspace Studio custom-step add-on, a Gemini API key, and Vertex all require a standard (non-default) Cloud project, and whether an account can have one is a Workspace-admin decision nobody in this repo controls. cas-ccps hit exactly that: GCP access is disabled for the ccpsnet.net account, confirmed directly, which left all 8 custom steps in cas-ccps/studio-steps/ (2,113 lines, written and unit-tested) permanently unreachable and took the DIRECT_GEMINI escape hatch built to work around it down at the same time -- it needs a key, a key needs a project.",
+    "",
+    "UNIFORM CONSTRUCTION, WHICH IS WHY A FINDING ON ONE ACCOUNT IS EVIDENCE ABOUT THE OTHERS. Every GCP project in this repo was built the same way: the default project Apps Script creates on its own. The only console work any deployment doc here describes is configuring that project's OAuth consent screen (kos-personal/DEPLOYMENT_GUIDE.md Phase 1, whose step 2 is literally \"select your existing Apps Script project\") and enabling an API inside it (line 255). Neither establishes a standard project, and nothing in this repo -- no doc, script, or manifest -- records one ever being created or linked through Project Settings for any of the 11 Apps Script projects. That matters twice. It means the ccpsnet.net org policy is the SECOND block on cas-ccps's custom steps, not the only one: there was no standard project to lose. And it means a deployment doc saying a deploy \"uses an established GCP project\" is describing the default project, so consent-screen setup and an enabled API are NOT evidence of availability. Check the linked project in Project Settings, and nothing else.",
+    "",
+    "AND DO NOT ASSUME AN ACCOUNT BOUNDARY YOU HAVE NOT SEEN. The other half of how this went wrong: kos-personal was read as safe because SMP-004 describes it as living on a personal Google account, off the district domain, so the ccpsnet.net org policy could not reach it. It is deployed on the same ccpsnet.net account. A documented account separation is a policy someone intends, not a fact about a deployment -- the same mistake as reading a consent screen as a standard project, one level up. When a declaration here turns on WHICH account something runs on, that is the thing to confirm with the operator, because nothing in this repo can observe it.",
+    "",
+    "THE RULE: no code path may depend on GCP without an entry in `surfaces` below. gas-lint's Check G scans every file in project-map.json for the technical surfaces that actually require a project and errors on any undeclared LIVE one. That is the whole point -- a GCP dependency should be a decision someone made on purpose and wrote down, not something discovered when a push silently no-ops or a step never appears in a picker.",
+    "",
+    "A declaration is not approval. It records that the dependency exists, whether it currently works, and what happens if it doesn't. `status` is the honest current state, not an aspiration:",
+    "  live-blocked   — depends on GCP, and GCP is confirmed unavailable on the target account. Dead code today. Do not build on it.",
+    "  live-unverified— depends on GCP, has not been confirmed unavailable, and has not been confirmed to work either. Given uniform construction above, the default reading is \"un-provisioned\", NOT \"probably fine\". Treat as a risk, not a foundation.",
+    "  live-ok        — depends on GCP, confirmed working on the target account.",
+    "  latent         — the dependency is present but commented out or otherwise not executed. Uncommenting it is a real decision; this entry is what makes that visible.",
+    "",
+    "If you are adding a feature and find yourself wanting a key: check whether a native Flow step can do it instead. That is how all five cas-ccps flows, both kos-personal flows, and all six leader-hub flows work. cas-ccps/scripts/37_FlowInputBuilder.js is the worked example of pushing everything except the model call into Apps Script so the Flow needs no capability beyond keyless Gemini."
+  ],
+  "_scanned": "Check G scans the files, html and manifest of every entry in project-map.json. Non-GAS surfaces (a standalone service, as kos-personal/inference-service/ was until it was archived 2026-11-17) can be declared here for completeness but are not scanned — see their own entries.",
+  "_patterns": {
+    "studio-custom-step": "A `workflowElements` key in an appsscript.json manifest — a Workspace Add-on exposing custom Studio steps. Publishing/deploying one requires a standard Cloud project. Scoped to .json manifests so prose in a .gs header that merely mentions the key is not a finding.",
+    "gemini-api-endpoint": "generativelanguage.googleapis.com — the Gemini API. Reaching it needs an API key, which needs a project.",
+    "vertex-endpoint": "aiplatform.googleapis.com — Vertex AI. Needs a project.",
+    "google-oauth-client": "oauth2.googleapis.com/tokeninfo or accounts.google.com/gsi/client — Google sign-in checked against this repo's own OAuth client ID. Both endpoints are keyless, but the client ID is created in Cloud Console and belongs to a standard Cloud project; an Apps Script default project can't hold one."
+  },
+  "surfaces": {
+    "cas-ccps/scripts/07_TeacherDashboard.js": {
+      "pattern": "google-oauth-client",
+      "status": "live-unverified",
+      "why": "doPost()'s leader-hub JSON API verifies each request's Google ID token at oauth2.googleapis.com/tokeninfo and requires its audience to equal LEADER_HUB_OAUTH_CLIENT_ID. The client ID (Script Property LEADER_HUB_OAUTH_CLIENT_ID on the cas-ccps side, the Client ID field in leader-hub Settings on the other) has to be registered in Cloud Console, per step 1 of cas-ccps/docs/LEADERHUB_CONNECTION_SETUP.md. That can't happen inside the ccpsnet.net organization, where GCP access is confirmed disabled (see studio-steps above). What hasn't been tested is a client registered in a project OUTSIDE the organization, which would also need the district to allow that third-party app to sign in ccpsnet.net users. Never provisioned so far: runLeaderHubConnectionCheck on the live teacher-dashboard reported the property unset on 2026-09-26.",
+      "if_unavailable": "leader-hub's connection to cas-ccps (live pacing guide, competency registry, and roster email linking for the SCR grid) stays off. doPost rejects every request before it reaches an action, and leader-hub keeps working from its own local pacing data, as it did before D1. Nothing else in either system depends on it.",
+      "revisit": "Try console.cloud.google.com with the ccpsnet.net account. If the organization block shows, this is live-blocked. If a Workspace admin enables GCP, or approves a client from outside the org, register one client for the whole district and move this to live-ok once runLeaderHubConnectionCheck passes 5/5."
+    },
+    "leader-hub/student-leader-hub.html": {
+      "pattern": "google-oauth-client",
+      "status": "live-unverified",
+      "why": "The 'Connect to cas-ccps' setting loads Google Identity Services (accounts.google.com/gsi/client) to obtain the ID token that cas-ccps's doPost() verifies, using the same OAuth client ID. Same dependency as the cas-ccps/scripts/07_TeacherDashboard.js entry, seen from the browser side. The client ID (Script Property LEADER_HUB_OAUTH_CLIENT_ID on the cas-ccps side, the Client ID field in leader-hub Settings on the other) has to be registered in Cloud Console, per step 1 of cas-ccps/docs/LEADERHUB_CONNECTION_SETUP.md. That can't happen inside the ccpsnet.net organization, where GCP access is confirmed disabled (see studio-steps above). What hasn't been tested is a client registered in a project OUTSIDE the organization, which would also need the district to allow that third-party app to sign in ccpsnet.net users. Never provisioned so far: runLeaderHubConnectionCheck on the live teacher-dashboard reported the property unset on 2026-09-26.",
+      "if_unavailable": "leader-hub's connection to cas-ccps (live pacing guide, competency registry, and roster email linking for the SCR grid) stays off. doPost rejects every request before it reaches an action, and leader-hub keeps working from its own local pacing data, as it did before D1. Nothing else in either system depends on it.",
+      "revisit": "Try console.cloud.google.com with the ccpsnet.net account. If the organization block shows, this is live-blocked. If a Workspace admin enables GCP, or approves a client from outside the org, register one client for the whole district and move this to live-ok once runLeaderHubConnectionCheck passes 5/5. Or skip the client: leader-hub/Diagnostics.gs checkCasServerSignIn() tests whether Apps Script's own OpenID token (ScriptApp.getIdentityToken, openid scope) verifies at tokeninfo and is accepted by CAS, a route with no Cloud Console client (2026-10-23)."
+    },
+    "leader-hub/Diagnostics.gs": {
+      "pattern": "google-oauth-client",
+      "status": "live-unverified",
+      "why": "?diag=1 loads Google Identity Services (accounts.google.com/gsi/client) only to report whether it loads on the web app's page, next to the page's own origin, which is what the CAS connection's OAuth client must list under Authorized JavaScript origins (cas-ccps/docs/LEADERHUB_CONNECTION_SETUP.md step 4). It signs nobody in and needs no client ID. The sign-in itself is the leader-hub/student-leader-hub.html entry above.",
+      "if_unavailable": "The Google sign-in library row reads FAILED; every other ?diag=1 row is unaffected.",
+      "revisit": "Same as the leader-hub/student-leader-hub.html entry: once an OAuth client exists, compare its Authorized JavaScript origins with the Page origin row."
+    }
+  }
+}

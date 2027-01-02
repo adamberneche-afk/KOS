@@ -1,0 +1,28 @@
+version: 2
+updates:
+  # Root package.json: the browser tests' two libraries (Playwright, axe-core),
+  # used only by gas-lint.yml's browser-tests job, which proves an update.
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    ignore:
+      # Held at the version Claude Code's cloud sessions have installed, whose
+      # browser no other version finds. Security updates still come.
+      - dependency-name: "playwright"
+        update-types: ["version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch"]
+
+  # kos-personal/inference-service was archived 2026-11-17 (clean-up C3;
+  # archive/2026-27-Q2/kos-personal/archive/inference-service/): no entry here.
+
+  # GitHub Actions itself (actions/checkout, actions/setup-node, etc.) —
+  # covers .github/workflows/*.yml.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      # The code scan's steps refuse to run at two versions, so one pull
+      # request updates them all.
+      codeql-action:
+        patterns: ["github/codeql-action*"]

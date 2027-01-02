@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAS: what it does, who decides, and what isn’t known yet</title>
+<!-- One page for an administrator. Every sentence comes from a file named at
+     the foot of the page, and says only what docs/compliance/VOCABULARY.md
+     allows. "next update" marks what is merged and tested but not pushed:
+     take a mark off once the push that carries it is live. The numbers under
+     "Measured so far" are from meta/PILOT_EVALUATION_PLAN.md and the handoff
+     of 2026-12-06 (counts only). -->
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1A2621;--paper:#F6F4EE;--line:#d8d2c4;--soft:#ECE8DD;--quiet:#56615b;--ochre-wash:#FDF3E7;--ochre-text:#7A460E;--jade:#184A34;
+  --serif:"Fraunces",Georgia,serif;--sans:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 var(--sans)}
+header{background:var(--ink);color:var(--paper)}
+.wrap{max-width:880px;margin:0 auto;padding:0 24px}
+header .wrap{padding-top:36px;padding-bottom:32px}
+.brand{display:flex;align-items:center;gap:10px;margin:0 0 20px;font-weight:600}
+.emblem{width:26px;height:29px;flex:none}
+h1,h2{font-family:var(--serif);font-weight:600;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(28px,5vw,40px);margin:0 0 14px;max-width:20em}
+h2{font-size:25px;margin:0 0 14px}
+h3{font-size:16px;margin:26px 0 6px}
+p{margin:0 0 12px;max-width:44em}
+header p{margin:0;font-size:17px}
+section{padding:32px 0;border-top:1px solid var(--line)}
+section:first-of-type{border-top:0}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin:0;padding:22px 0 0}
+.facts dt{font-size:14px;color:var(--quiet)}
+.facts dd{margin:2px 0 0;font-weight:600;line-height:1.4}
+ol,ul{margin:0;padding-left:22px;max-width:46em}
+li{margin:0 0 9px}
+li::marker{color:var(--quiet);font-weight:600}
+table{width:100%;border-collapse:collapse;margin:6px 0 0}
+th,td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-bottom:1px solid var(--line)}
+thead th{font-size:14px;color:var(--quiet);font-weight:600;padding-top:0}
+tbody th{font-weight:600;width:25%}
+td{width:37%}
+th small{display:block;font-size:14px;font-weight:400;color:var(--quiet)}
+.next{display:inline-block;background:var(--ochre-wash);color:var(--ochre-text);border:1px solid #e9c79a;border-radius:4px;padding:0 6px;font-size:13px;font-weight:600;line-height:1.5;white-space:nowrap}
+.measured{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:4px 0 18px;padding:0;list-style:none;max-width:none}
+.measured li{margin:0;font-size:15px}
+.measured b{display:block;font-family:var(--serif);font-size:34px;line-height:1.15;margin-bottom:4px}
+.pairs{margin:0}
+.pairs>div{display:grid;grid-template-columns:25% 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.pairs>div:last-child{border-bottom:0}
+.pairs dt{font-weight:600}
+.pairs dd{margin:0;max-width:40em}
+.open{background:var(--ochre-wash);border-left:4px solid #E08E36;padding:16px 20px;margin:22px 0 0}
+.open p:last-child,.note:last-child{margin-bottom:0}
+.note{color:var(--quiet);font-size:15px}
+a{color:var(--jade)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:15px;color:var(--quiet)}
+/* the record: shown once something is entered, and the form that enters it */
+.keeper{border-top:1px solid var(--line);padding:18px 0}
+summary{cursor:pointer;font-weight:600;padding:6px 0}
+.entry{border:1px solid var(--line);border-radius:6px;padding:14px 16px;margin:0 0 12px;background:#fff}
+.entry h4{margin:0 0 4px;font-size:16px}
+.entry p{margin:0 0 6px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;margin:12px 0 16px}
+.fields .full{grid-column:1/-1}
+label{display:block;font-size:15px;font-weight:600;margin-bottom:4px}
+input,select,textarea{width:100%;font:inherit;color:inherit;background:#fff;border:1px solid #77807b;border-radius:6px;padding:9px 11px;min-height:44px}
+textarea{min-height:88px}
+button{font:inherit;font-weight:600;min-height:44px;padding:0 18px;border-radius:6px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer}
+button.plain{background:transparent;color:var(--ink)}
+code{overflow-wrap:anywhere}
+@media (max-width:700px){
+  .facts,.measured,.fields{grid-template-columns:1fr 1fr}
+  .measured{grid-template-columns:1fr;gap:18px}
+  .fields{grid-template-columns:1fr}
+  .pairs>div{grid-template-columns:1fr;gap:2px}
+  table,tbody,tr,th,td{display:block;width:auto}
+  thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  tbody th{width:auto;border:0;padding:14px 0 2px}
+  td{width:auto;border:0;padding:4px 0}
+  td::before{content:attr(data-who) ": ";color:var(--quiet);font-weight:600}
+  tr{border-bottom:1px solid var(--line);padding-bottom:10px}
+}
+@media print{
+  @page{margin:14mm}
+  body{font-size:9.5pt;line-height:1.4;background:#fff}
+  p,ol,ul,.pairs dd{max-width:none}
+  p,li{margin-bottom:5px}
+  h3{margin:10px 0 3px;font-size:10pt}
+  h2{margin-bottom:6px}
+  header p{font-size:10.5pt}
+  .brand{margin-bottom:8px}
+  .facts{padding:0}
+  .facts dt,thead th,th small,.next,.measured li,.note,footer{font-size:8.5pt}
+  .measured{margin-bottom:8px}
+  .measured b{font-size:17pt}
+  .open{margin-top:8px;padding:8px 12px}
+  footer{padding:10px 0 0}
+  header{background:none;color:var(--ink);border-bottom:2px solid var(--ink)}
+  header .wrap{padding-top:0;padding-bottom:12px}
+  .wrap{max-width:none;padding:0}
+  .emblem path:first-child{stroke:#1A2621}
+  h1{font-size:19pt;max-width:none;margin-bottom:6px}
+  h2{font-size:13.5pt}
+  section{padding:10px 0}
+  tr,li,.pairs>div,.open{break-inside:avoid}
+  h2,h3{break-after:avoid}
+  th,td{padding-top:4px;padding-bottom:4px}
+  .pairs>div{padding:4px 0}
+  .keeper{display:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <p class="brand"><svg class="emblem" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220" fill="none"><path d="M100 16 L176 48 V112 C176 160 140 192 100 206 C60 192 24 160 24 112 V48 L100 16 Z" stroke="#F6F4EE" stroke-width="10" stroke-linejoin="round" fill="#1A2621"/><g stroke="#F6F4EE" stroke-width="10" stroke-linecap="round"><line x1="100" y1="16" x2="100" y2="54"/><line x1="100" y1="98" x2="100" y2="206"/><line x1="100" y1="166" x2="54" y2="120"/><line x1="100" y1="166" x2="146" y2="120"/></g><path d="M54 120 C34 120 26 106 26 92 C40 92 54 100 54 120 Z" fill="#2E7D5B" stroke="#F6F4EE" stroke-width="8" stroke-linejoin="round"/><path d="M146 120 C166 120 174 106 174 92 C160 92 146 100 146 120 Z" fill="#2E7D5B" stroke="#F6F4EE" stroke-width="8" stroke-linejoin="round"/><circle cx="100" cy="76" r="22" fill="#E08E36" stroke="#F6F4EE" stroke-width="10"/></svg><span>CAS, the Classroom Agency System</span></p>
+    <h1>What CAS does, who decides, and what isn’t known yet</h1>
+    <p>CAS is an AI system built to protect student and teacher agency. Students get feedback on a draft while they can still use it. The teacher decides every competency rating and every summative grade.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section aria-label="At a glance">
+  <dl class="facts">
+    <div><dt>In use since</dt><dd>October 15, 2026</dd></div>
+    <div><dt>Where</dt><dd>One teacher’s marketing classes (8175 and 8177)</dd></div>
+    <div><dt>Runs in</dt><dd>The district’s Google Workspace</dd></div>
+    <div><dt>This page is as of</dt><dd>December 26, 2026</dd></div>
+  </dl>
+</section>
+
+<section>
+  <h2>What it does</h2>
+  <ol>
+    <li><strong>Warm-up.</strong> A short daily question the AI writes from the lesson and the student’s progress so far. If it doesn’t pass CAS’s checks, the lesson’s own question goes out instead.</li>
+    <li><strong>Draft.</strong> The student works in a Google Doc and presses Submit for Feedback.</li>
+    <li><strong>Feedback.</strong> The AI reads the draft against the lesson’s written criteria, comments on the Doc, and marks it Passed or Revise. The student can revise and submit again as often as they like.</li>
+    <li><strong>Turn in.</strong> The student answers one question about the feedback, gets a turn-in code, and pastes it into Canvas, where the teacher grades.</li>
+  </ol>
+  <h3>For the teacher</h3>
+  <p>One dashboard shows where each student stands, the evidence behind each suggested rating, and a weekly family report to read and send.</p>
+  <h3>Why it exists</h3>
+  <p>The goal isn’t efficiency. It is more of a teacher’s time and attention for the parts of teaching that only a person can do. Whether CAS gives any of that time back hasn’t been measured yet.</p>
+</section>
+
+<section>
+  <h2>Who decides</h2>
+  <p><span class="next">next update</span> after a sentence means that part is built and tested but not in use yet. It comes with the next version.</p>
+  <table>
+    <thead><tr><th scope="col">Decision</th><th scope="col">The AI</th><th scope="col">The teacher</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Summative grades</th><td data-who="The AI">Has no part in them.</td><td data-who="The teacher">Decides each one, in Canvas.</td></tr>
+      <tr><th scope="row">Competency ratings <small>The state’s scale of 1 to 5; 1 is the highest</small></th><td data-who="The AI">Suggests a 2, 3 or 4, with the evidence it found.</td><td data-who="The teacher">Decides each one: confirms the suggestion or gives a different rating. Can change or take back a rating later. <span class="next">next update</span></td></tr>
+      <tr><th scope="row">Passed or Revise <small>Formative</small></th><td data-who="The AI">Decides it. Students usually see it before the teacher does.</td><td data-who="The teacher">Can review any feedback. Can change the result, with the reason logged. <span class="next">next update</span></td></tr>
+      <tr><th scope="row">Warm-up points <small>Part of one practice grade</small></th><td data-who="The AI">Scores each answer.</td><td data-who="The teacher">Sets the goal for the term. Can change any score, with the reason logged. <span class="next">next update</span></td></tr>
+      <tr><th scope="row">Turn-in check <small>Completion credit</small></th><td data-who="The AI">Decides whether the answer addresses the feedback.</td><td data-who="The teacher">Can give the code themselves, with the reason logged.</td></tr>
+      <tr><th scope="row">What families hear</th><td data-who="The AI">Supplies where each piece of work stands. Sends nothing.</td><td data-who="The teacher">Reads each weekly report and sends it from their own email.</td></tr>
+    </tbody>
+  </table>
+  <h3>What keeps a person in charge</h3>
+  <ul>
+    <li><strong>A hold.</strong> Each day CAS sends made-up answers to the same AI and compares the results with earlier ones. When fewer than 80% agree, new feedback waits for the teacher to read and release it.</li>
+    <li><strong>A pause switch.</strong> Each AI step can be paused on its own without losing any work.</li>
+    <li><strong>A conversation.</strong> A student whose work came back Revise two or more times can sign up to talk about it with the teacher, in person.</li>
+    <li><strong>A label.</strong> Feedback on a student’s Doc begins “CAS feedback (AI)”. The Student Dashboard labels the AI’s results and warm-up scores too. <span class="next">next update</span></li>
+  </ul>
+</section>
+
+<section>
+  <h2>Student privacy</h2>
+  <dl class="pairs">
+    <div><dt>Where work is kept</dt><dd>In the district’s Google Workspace: Docs and Sheets under the teacher’s school account.</dd></div>
+    <div><dt>Which AI reads it</dt><dd>Gemini, through Google Workspace Studio. Google Translate makes the home-language family reports. No other AI company processes student work.</dd></div>
+    <div><dt>What the AI is given</dt><dd>For feedback: the draft, the student’s reflection answers, and their earlier parts of the same lesson. The grade level they write at goes too. <span class="next">next update</span> For warm-ups: the lesson, a short summary of the student’s progress, the grade level they write at, and their last warm-up answer. The warm-up step also gets the student’s name today; that comes out. <span class="next">next update</span></dd></div>
+    <div><dt>Who can see it</dt><dd>CAS shows a student only their own work and feedback. A teacher sees their own students’.</dd></div>
+    <div><dt>Email</dt><dd>Gemini also sorts the teacher’s mail from students and families, after names, addresses and phone numbers are taken out, so the teacher sees what needs an answer.</dd></div>
+    <div><dt>What goes outside Google</dt><dd>Files the teacher moves to and from Canvas, and the family reports the teacher sends. The teacher’s own AI tools (a Claude Project and Claude Code) read only documents made to hold no student names, by instruction rather than by permission.</dd></div>
+    <div><dt>How long it is kept</dt><dd>Five years for records a grade or rating rests on, and one year for working data, until the district’s records officer confirms or changes those periods.</dd></div>
+  </dl>
+  <div class="open">
+    <h3 style="margin-top:0">Not settled with the district yet</h3>
+    <p>Five questions are drafted for the district: whether student work may be used to train AI models under its Google agreement, which Google and Canvas services are approved for this, how long records are kept, students’ ages and consent, and access logs.</p>
+    <p>A notice telling students and families how CAS uses AI is written and hasn’t been sent.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Measured so far</h2>
+  <ul class="measured">
+    <li><b>5 minutes</b>Usual time from Submit to feedback. Nine in ten came back within 10 minutes. Week of November 30: 95 drafts checked, none lost.</li>
+    <li><b>1.7 drafts</b>Average per student per lesson, second marking period through December 6. More than half of the time it was one.</li>
+    <li><b>4 in 10</b>Pieces of work revised and submitted again, over the same weeks.</li>
+  </ul>
+  <p class="note">There is nothing from before CAS to compare these with yet, so they don’t show a gain.</p>
+</section>
+
+<section>
+  <h2>What isn’t known, and what CAS doesn’t do</h2>
+  <dl class="pairs">
+    <div><dt>Do students learn more?</dt><dd>Not known. A check is drafted: three times this year, students do one short task on paper without the AI, and the teacher compares it with what they showed with its feedback. Using the results in a pilot waits for the division’s rules.</dd></div>
+    <div><dt>Does it save time?</dt><dd>Not known. No teacher hours have been recorded.</dd></div>
+    <div><dt>Is the AI right?</dt><dd>It can be wrong, and students usually see its feedback before the teacher does. CAS checks whether the AI agrees with itself. No one has yet compared its results with a teacher’s. A plan is drafted: each marking period the teacher marks 20 pieces before the AI reads them, and the two are compared.</dd></div>
+    <div><dt>Is it fair to every writer?</dt><dd>Not proven. The daily test includes answers rewritten in dialect, in a second-language writer’s English, and shorter. It can show a difference in how they are marked. It doesn’t prove there is none.</dd></div>
+    <div><dt>Do the warm-ups work?</dt><dd>They are the least proven part. In the week of November 30 most of the AI’s questions failed or were set aside, and students answered 4 of 64. The cause was found and fixed. A full, normal week hasn’t been measured since.</dd></div>
+    <div><dt>Would it notice a student in danger?</dt><dd>No. CAS doesn’t screen student work for that today. A word check is built and switched off. It waits for a counselor to review the words, a backup person, and the division’s procedure.</dd></div>
+    <div><dt>Who runs it?</dt><dd>One person builds it, runs it and teaches with it. Administrators have no view of their own yet. A weekly page of what the safety checks did, counts only, is built for them. <span class="next">next update</span></dd></div>
+    <div><dt>Is it matched to the standards?</dt><dd>In 8175, 101 of 113 competencies have Standards of Learning correlations; in 8177, 96 of 108. The other 12 in each are assessed through program participation. In 8110, a third course that isn’t in classes, it’s 86 of 101; the state’s 2022 document lists none for the other 15.</dd></div>
+    <div><dt>Can everyone use it?</dt><dd>Both dashboards are checked against accessibility rules by software. No one has tested them with a screen reader yet.</dd></div>
+  </dl>
+</section>
+
+<section id="recorded" hidden>
+  <h2>Recorded by teachers</h2>
+  <p class="note">Reported by each teacher in their own words and numbers. Not independently checked.</p>
+  <dl class="facts" id="totals"></dl>
+  <h3>Averages</h3>
+  <dl class="pairs" id="averages"></dl>
+  <h3>Each teacher’s record, oldest first</h3>
+  <div id="entries"></div>
+</section>
+
+<details class="keeper">
+  <summary>For the person who keeps the record</summary>
+  <p>Add what a teacher reports here and it appears above. This page keeps nothing: entries are gone when it is reloaded. Keep a Google Sheet as the record, with the columns below, and paste its rows in as JSON when you need the page.</p>
+  <p class="note">Columns: <code id="columns"></code></p>
+  <form id="add">
+    <div class="fields" id="fields"></div>
+    <button type="submit">Add to the page</button>
+  </form>
+  <form id="import">
+    <div class="fields"><div class="full"><label for="f-json">Or paste a JSON list of records</label><textarea id="f-json"></textarea></div></div>
+    <button type="submit">Add the list</button>
+  </form>
+  <p id="said" role="status"></p>
+</details>
+
+<footer>
+  <p>Where this comes from: <a href="compliance/HIGH_STAKES_STATEMENT.md">the high-stakes statement</a>, <a href="FERPA_DATA_MAP.md">the student data map</a>, <a href="compliance/PROCESSOR_REGISTER.md">the processor register</a>, <a href="compliance/GUARDRAILS_CARD.md">the guardrails card</a>, <a href="compliance/SOL_ALIGNMENT.md">the standards record</a> and <a href="compliance/READINESS_REVIEW.md">the readiness review</a>.</p>
+</footer>
+</main>
+
+<script>
+// Nothing is stored: entries last until the page is reloaded.
+const FIELDS = [
+  ["teacher_name", "Teacher", "text"], ["building", "School", "text"], ["subject", "Subject", "text"], ["grade_level", "Grades taught", "text"],
+  ["date_deployed", "Date they started", "date"], ["status", "Status", ["Active", "Pending", "Complete"]],
+  ["student_count", "Students", "number"], ["assignments_created", "Assignments set up", "number"],
+  ["hours_saved_weekly", "Hours saved a week, by the teacher’s estimate", "number"], ["would_recommend", "Would they recommend it?", ["", "Yes", "No"]],
+  ["avg_drafts_before", "Average drafts before CAS", "number"], ["avg_drafts_after", "Average drafts with CAS", "number"],
+  ["quote", "One sentence for an administrator to read", "text", "full"], ["challenges", "What was harder than expected", "area", "full"],
+  ["observations", "What they noticed about students’ work", "area", "full"], ["deployer_notes", "Your notes", "area", "full"],
+];
+const records = [];
+const $ = (id) => document.getElementById(id);
+
+// Every value goes in as text, never as HTML.
+function el(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  Object.entries(attrs || {}).forEach(([k, v]) => { if (v || v === "") e.setAttribute(k, v); });
+  e.append(...kids.filter((k) => k !== ""));
+  return e;
+}
+const pair = (term, text) => el("div", {}, el("dt", {}, term), el("dd", {}, text));
+const num = (v) => parseFloat(v) || 0;
+const mean = (rows, key) => (rows.reduce((a, r) => a + num(r[key]), 0) / rows.length).toFixed(1);
+const text = (r, key) => String(r[key] == null ? "" : r[key]).trim();
+
+function day(v) {
+  const d = new Date(v + "T12:00:00");
+  return isNaN(d) ? v : d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+}
+
+function render() {
+  $("recorded").hidden = !records.length;
+  if (!records.length) return;
+  const students = records.reduce((a, r) => a + num(r.student_count), 0);
+  const schools = new Set(records.map((r) => text(r, "building")).filter(Boolean));
+  const subjects = [...new Set(records.map((r) => text(r, "subject")).filter(Boolean))];
+  $("totals").replaceChildren(pair("Teachers", String(records.length)), pair("Students", students.toLocaleString()),
+    pair("Schools", [...schools].join(", ") || "Not entered"), pair("Subjects", subjects.join(", ") || "Not entered"));
+
+  const hours = records.filter((r) => num(r.hours_saved_weekly));
+  const drafts = records.filter((r) => num(r.avg_drafts_before) && num(r.avg_drafts_after));
+  const asked = records.filter((r) => text(r, "would_recommend"));
+  const of = (rows) => " (" + rows.length + " of " + records.length + " answered)";
+  $("averages").replaceChildren(
+    pair("Hours saved a week", hours.length ? mean(hours, "hours_saved_weekly") + of(hours) : "None entered"),
+    pair("Drafts per student", drafts.length ? mean(drafts, "avg_drafts_before") + " before, " + mean(drafts, "avg_drafts_after") + " with CAS" + of(drafts) : "None entered"),
+    pair("Would recommend it", asked.length ? asked.filter((r) => text(r, "would_recommend") === "Yes").length + of(asked) : "None entered"));
+
+  const byDate = records.slice().sort((a, b) => text(a, "date_deployed").localeCompare(text(b, "date_deployed")));
+  $("entries").replaceChildren(...byDate.map((r) => {
+    const remove = el("button", { type: "button", class: "plain" }, "Remove " + (text(r, "teacher_name") || "this record"));
+    remove.addEventListener("click", () => { records.splice(records.indexOf(r), 1); render(); say("Removed."); });
+    const line = [text(r, "building"), text(r, "subject"), text(r, "grade_level") && "grades " + text(r, "grade_level"),
+      text(r, "student_count") && text(r, "student_count") + " students", text(r, "assignments_created") && text(r, "assignments_created") + " assignments",
+      text(r, "date_deployed") && "since " + day(text(r, "date_deployed")), text(r, "status")].filter(Boolean).join(" · ");
+    return el("div", { class: "entry" }, el("h4", {}, text(r, "teacher_name") || "No name entered"), el("p", { class: "note" }, line),
+      text(r, "quote") && el("p", {}, "“" + text(r, "quote") + "”"),
+      ...["observations", "challenges", "deployer_notes"].map((k) => text(r, k) && el("p", {}, FIELDS.find((f) => f[0] === k)[1] + ": " + text(r, k))), remove);
+  }));
+}
+
+function say(words) { $("said").textContent = words; }
+
+FIELDS.forEach(([key, label, kind, width]) => {
+  const id = "f-" + key;
+  const input = Array.isArray(kind) ? el("select", { id }, ...kind.map((o) => el("option", { value: o }, o || "Not asked")))
+    : kind === "area" ? el("textarea", { id }) : el("input", { id, type: kind, min: kind === "number" && "0", step: kind === "number" && "any" });
+  $("fields").append(el("div", { class: width }, el("label", { for: id }, label), input));
+});
+$("columns").textContent = FIELDS.map((f) => f[0]).join(", ");
+
+$("add").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const r = Object.fromEntries(FIELDS.map(([key]) => [key, $("f-" + key).value.trim()]));
+  if (!r.teacher_name) { say("Enter the teacher’s name first."); $("f-teacher_name").focus(); return; }
+  records.push(r); e.target.reset(); render(); say("Added " + r.teacher_name + ".");
+});
+$("import").addEventListener("submit", (e) => {
+  e.preventDefault();
+  let list;
+  try { list = JSON.parse($("f-json").value); } catch (err) { say("That isn’t JSON: " + err.message); return; }
+  if (!Array.isArray(list) || !list.length || list.some((r) => !r || typeof r !== "object")) { say("That isn’t a list of records."); return; }
+  records.push(...list); e.target.reset(); render(); say("Added " + list.length + (list.length === 1 ? " record." : " records."));
+});
+</script>
+</body>
+</html>

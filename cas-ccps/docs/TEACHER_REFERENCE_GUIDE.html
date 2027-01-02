@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teacher Reference Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f9f8f5;--white:#ffffff;--ink:#18170f;--mid:#4d4c44;--dim:#6b6a60;--rule:#e5e3da;
+  --teal:#0f6b6b;--teal-l:#e6f5f5;--teal-b:#7ecece;
+  --gold:#7a5c00;--gold-l:#fdf5db;--gold-b:#f0c83a;
+  --rose:#8b1a1a;--rose-l:#fdf0f0;
+  --slate:#1a2840;--slate-l:#edf2f8;
+  --serif:'Fraunces',Georgia,serif;--sans:'Inter',system-ui,sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);font-size:15px;line-height:1.65}
+
+/* ── LAYOUT ── */
+.shell{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+
+/* ── SIDEBAR ── */
+.sidebar{position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--slate);padding:0;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,0.1) transparent}
+.sb-brand{padding:28px 24px 20px;border-bottom:1px solid rgba(255,255,255,0.08)}
+.sb-brand h2{font-family:var(--serif);font-size:16px;font-weight:500;color:white;line-height:1.3}
+.sb-brand p{font-size:12px;color:rgba(255,255,255,0.7);margin-top:4px}
+.sb-section{padding:20px 0 4px}
+.sb-section-label{font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.65);padding:0 24px 8px;display:block}
+.sb-link{display:block;padding:8px 24px;color:rgba(255,255,255,0.78);font-size:13px;text-decoration:none;border-left:2px solid transparent;transition:all 0.15s;line-height:1.3}
+.sb-link:hover{color:white;background:rgba(255,255,255,0.05)}
+.sb-link.active{color:var(--teal-b);border-left-color:var(--teal-b);background:rgba(126,206,206,0.08)}
+
+/* ── MAIN ── */
+.main{min-width:0}
+
+/* ── HERO ── */
+.hero{padding:56px 64px 48px;background:var(--white);border-bottom:1px solid var(--rule)}
+.hero-kicker{font-size:12px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--teal);margin-bottom:16px}
+.hero h1{font-family:var(--serif);font-size:42px;font-weight:300;line-height:1.1;letter-spacing:-0.5px;margin-bottom:16px;max-width:580px}
+.hero h1 em{font-style:italic;color:var(--teal)}
+.hero-desc{font-size:16px;color:var(--mid);max-width:520px;line-height:1.75;margin-bottom:32px}
+.hero-pills{display:flex;gap:8px;flex-wrap:wrap}
+.hero-pill{font-size:12px;color:var(--mid);background:var(--bg);border:1px solid var(--rule);border-radius:20px;padding:5px 14px}
+
+/* ── CONTENT ── */
+.content{padding:0 64px 80px}
+
+/* ── TOPIC SECTIONS ── */
+.topic{padding-top:56px}
+.topic-anchor{display:block;height:1px;margin-top:-56px;visibility:hidden}
+
+.topic-header{display:flex;align-items:center;gap:16px;margin-bottom:28px;padding-bottom:20px;border-bottom:2px solid var(--rule)}
+.topic-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.icon-teal{background:var(--teal-l)}.icon-gold{background:var(--gold-l)}.icon-rose{background:var(--rose-l)}.icon-slate{background:var(--slate-l)}
+.topic-header h2{font-family:var(--serif);font-size:26px;font-weight:500;letter-spacing:-0.2px}
+
+/* ── STEPS ── */
+.steps{margin:20px 0}
+.step{display:grid;grid-template-columns:32px 1fr;gap:0 14px;position:relative}
+.step:not(:last-child)::before{content:"";position:absolute;left:15px;top:32px;bottom:0;width:1px;background:var(--rule)}
+.step-n{width:32px;height:32px;border-radius:50%;background:var(--teal);color:white;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;flex-shrink:0;position:relative;z-index:1}
+.step-body{padding:4px 0 24px}
+.step-body > strong{display:block;font-size:15px;font-weight:600;margin-bottom:5px}
+.step-body p{font-size:14px;color:var(--mid);line-height:1.7}
+
+/* ── CALLOUTS ── */
+.callout{border-radius:8px;padding:14px 18px;margin:16px 0;display:flex;gap:12px;font-size:14px;line-height:1.65}
+.callout-icon{font-size:16px;flex-shrink:0;margin-top:1px}
+.callout-teal{background:var(--teal-l);color:var(--teal)}.callout-gold{background:var(--gold-l);color:var(--gold)}.callout-rose{background:var(--rose-l);color:var(--rose)}.callout-slate{background:var(--slate-l);color:var(--slate)}
+.callout-body strong{font-weight:600}
+
+/* ── TABLES ── */
+.ref-table{width:100%;border-collapse:collapse;background:white;border:1px solid var(--rule);border-radius:10px;overflow:hidden;margin:16px 0}
+.ref-table th{background:#f5f4f0;padding:10px 16px;text-align:left;font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--dim);border-bottom:1px solid var(--rule)}
+.ref-table td{padding:12px 16px;border-bottom:1px solid var(--rule);font-size:14px;vertical-align:top}
+.ref-table tr:last-child td{border-bottom:none}
+.ref-table tr:hover td{background:#fafaf8}
+.td-label{font-weight:500;color:var(--ink)}
+.td-action{color:var(--teal);font-size:13px}
+
+/* ── STATUS TABLE ── */
+.status-row{display:flex;gap:16px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--rule)}
+.status-row:last-child{border-bottom:none}
+.status-badge{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:12px;flex-shrink:0;min-width:100px;max-width:220px;text-align:center}
+.s-active{background:#f1f5f9;color:#475569}.s-staged{background:#dbeafe;color:#1e40af}.s-evaluated{background:#f3e8fd;color:#6b21a8}.s-compliant{background:#dcfce7;color:#166534}.s-archived{background:#f1f5f9;color:#6b7280}.s-error{background:#fee2e2;color:#991b1b}
+.status-desc{font-size:14px;color:var(--mid);line-height:1.6}
+
+/* ── CODE ── */
+.inline-code{font-family:monospace;font-size:12.5px;background:#f0efe8;border:1px solid var(--rule);border-radius:4px;padding:2px 6px;color:var(--ink)}
+
+/* ── DIVIDER ── */
+hr{border:none;border-top:1px solid var(--rule);margin:40px 0}
+
+/* ── FOOTER ── */
+footer{background:var(--slate);color:rgba(255,255,255,0.72);text-align:center;padding:28px;font-size:12px}
+
+/* ── WORDS YOU'LL SEE ── */
+.terms{background:white;border:1px solid var(--rule);border-radius:10px;overflow:hidden;margin:16px 0}
+.terms div{padding:12px 16px;border-bottom:1px solid var(--rule)}
+.terms div:last-child{border-bottom:none}
+.terms dt{font-weight:600;font-size:14.5px}
+.terms dd{font-size:14px;color:var(--mid);margin:2px 0 0}
+.content a{color:var(--teal)}
+.ref-table td{overflow-wrap:anywhere}
+.sb-link:focus-visible{outline:2px solid var(--teal-b);outline-offset:-2px}
+
+@media(max-width:900px){.shell{grid-template-columns:1fr}.sidebar{display:none}.hero,.content{padding:36px 24px 60px}}
+@media(max-width:600px){.hero,.content{padding:28px 16px 48px}.hero h1{font-size:32px}.ref-table th,.ref-table td{padding:10px 8px;font-size:13px}.status-row{flex-direction:column;gap:6px}}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<!-- SIDEBAR -->
+<nav class="sidebar" aria-label="Sections">
+  <div class="sb-brand">
+    <h2>Teacher Reference Guide</h2>
+    <p>Assignment System</p>
+  </div>
+  <div class="sb-section">
+    <span class="sb-section-label">Getting Started</span>
+    <a class="sb-link" href="#setup">What's Where</a>
+    <a class="sb-link" href="#workspace">Student Documents</a>
+  </div>
+  <div class="sb-section">
+    <span class="sb-section-label">Day to Day</span>
+    <a class="sb-link" href="#dashboard">Your Dashboard</a>
+    <a class="sb-link" href="#status">Understanding Status</a>
+    <a class="sb-link" href="#create">Lessons and Start Dates</a>
+    <a class="sb-link" href="#register">How Students Get Their Documents</a>
+    <a class="sb-link" href="#settings">Settings</a>
+    <a class="sb-link" href="#module2">Warm-ups and Lesson Logs</a>
+    <a class="sb-link" href="#parent-reports">Parent Reports</a>
+    <a class="sb-link" href="#turnin-codes">Turn-in Codes</a>
+  </div>
+  <div class="sb-section">
+    <span class="sb-section-label">Student Support</span>
+    <a class="sb-link" href="#problems">When Students Have Problems</a>
+    <a class="sb-link" href="#turnin">Grading and Competency Ratings</a>
+  </div>
+  <div class="sb-section">
+    <span class="sb-section-label">Through the Year</span>
+    <a class="sb-link" href="#term">Marking Periods and the School Year</a>
+    <a class="sb-link" href="#limits">What You Can Change</a>
+    <a class="sb-link" href="#words">Words You'll See</a>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main class="main">
+
+<div class="hero">
+  <div class="hero-kicker">Teacher Reference</div>
+  <h1>Your guide to the<br><em>Assignment System</em></h1>
+  <p class="hero-desc">CAS, the Classroom Agency System, is an AI system built to protect student and teacher agency. It gives students feedback, scores their warm-ups, finds evidence for competencies and suggests ratings. You decide every rating and every summative grade, and can change any result it gives. Look things up here when you have a question. Each section starts with what to do. The words match the Teacher Dashboard and its ❓ Terms panel.</p>
+  <div class="hero-pills">
+    <span class="hero-pill">Reading your dashboard</span>
+    <span class="hero-pill">Lessons and dates</span>
+    <span class="hero-pill">Feedback</span>
+    <span class="hero-pill">Handling problems</span>
+    <span class="hero-pill">Competency ratings</span>
+  </div>
+</div>
+
+<div class="content">
+
+<!-- WHAT'S WHERE -->
+<div class="topic" id="setup">
+  <a class="topic-anchor"></a>
+  <div class="topic-header">
+    <div class="topic-icon icon-teal" aria-hidden="true">⚙️</div>
+    <h2>What's Where</h2>
+  </div>
+
+  <p style="color:var(--mid);margin-bottom:20px">Work from the Teacher Dashboard. You rarely need anything else.</p>
+
+  <table class="ref-table">
+    <thead><tr><th>Thing</th><th>What it's for</th><th>Where to find it</th></tr></thead>
+    <tbody>
+      <tr><td class="td-label">Teacher Dashboard</td><td>Your students' progress, lessons, feedback setting and competency ratings</td><td>Its link (setup prints it, and whoever set up your copy of KOS has it), or <span class="inline-code">⚙️ Assignment System → 📊 Open My Dashboard</span> in your Teacher Manual</td></tr>
+      <tr><td class="td-label">Student Dashboard</td><td>Where students press Submit for Feedback, answer warm-ups and see where each assignment stands</td><td>The “Your dashboard” link in every student document's page header, and in each Canvas assignment</td></tr>
+      <tr><td class="td-label">Student documents</td><td>One Google Doc per student per lesson, where the student writes</td><td>“Open document ↗” on the student's row</td></tr>
+      <tr><td class="td-label">Canvas assignment</td><td>Where students paste their turn-in code (or their document's link, where the assignment's instructions say so) and where you grade</td><td>Your Canvas course</td></tr>
+      <tr><td class="td-label">Teacher Manual</td><td>The ⚙️ Assignment System menu and your setup details</td><td>Your Google Drive</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout callout-rose">
+    <span class="callout-icon" aria-hidden="true">🚫</span>
+    <div class="callout-body"><strong>Don't edit the system's spreadsheets by hand</strong> (the Central Ledger, the Teacher Matrix). The dashboard changes what you need. The exceptions are a step a timeout email asks for, and your agenda announcements.</div>
+  </div>
+</div>
+
+<!-- STUDENT DOCUMENTS -->
+<div class="topic" id="workspace">
+  <a class="topic-anchor"></a>
+  <div class="topic-header">
+    <div class="topic-icon icon-teal" aria-hidden="true">📁</div>
+    <h2>Student Documents</h2>
+  </div>
+
+  <p style="color:var(--mid);margin-bottom:20px">Open a student's document from their row. Each document is shared with that student (they can edit) and with you (you can comment). The student can’t share it with anyone else. A survey form is the exception, because students send it out. Classmates have no access.</p>
+
+  <p style="color:var(--mid);margin-bottom:8px"><strong>What the student sees, top to bottom:</strong></p>
+  <ul style="color:var(--mid);margin:0 0 20px 20px;font-size:14px;line-height:1.8">
+    <li>A small grey page header: who and where (name, class, teacher, block, period), then the lesson and a “Your dashboard” link on their own line, and a “Feedback:” line that says where the work stands.</li>
+    <li>The lesson title, a “↓ Go to your response” link, and the assignment in a two-row box (9 pt): “The assignment” (the task, with its headings and bullets), then “What your work needs to show” (the student’s “I can” objectives as a checklist).</li>
+    <li>A “Your response” heading, “Write your answer under the grey line below.” and “↑ Back to the assignment”.</li>
+    <li>The grey “── YOUR RESPONSE BEGINS HERE ──” line, then the student's writing space (10 pt).</li>
+    <li>A last line, “↑ Write your response above. Nothing below this is checked.” Only the text between the grey line and the end of the writing space is checked. The assignment code is in the page footer. (Older docs end on a grey “[CONFIG_ID: …] Do not delete this line.” line instead.)</li>
+  </ul>
+
+  <div class="callout callout-teal">
+    <span class="callout-icon" aria-hidden="true">💬</span>
+    <div class="callout-body"><strong>Feedback is a comment, not text in the document.</strong> With feedback as a comment (the setting is on for every course), each check adds a new comment. Click Comments (top right) to read them. A student who presses Resolve doesn't delete it.</div>
+  </div>
+</div>
+
+<!-- YOUR DASHBOARD -->
+<div class="topic" id="dashboard">
+  <a class="topic-anchor"></a>
+  <div class="topic-header">
+    <div class="topic-icon icon-teal" aria-hidden="true">📊</div>
+    <h2>Your Dashboard</h2>
+  </div>
+
+  <p style="color:var(--mid);margin-bottom:20px">Open it, read the summary cards, act on Needs attention. Press <strong>↻ Refresh</strong> to see the latest. Only the waiting strip and the Talk to list update by themselves.</p>
+
+  <p style="color:var(--mid);margin-bottom:20px"><strong>Course, Period, Student (the filters).</strong> Above the lesson picker. Pick a course, then a period, then a student; each list shows only what the one before it allows, and changing a course or period starts the narrower ones over. The lesson picker, the summary cards, the list and the warm-up readiness numbers all follow the filters. <strong>Clear filters</strong> shows everyone. They start over each time you open the dashboard.</p>
+
+  <p style="color:var(--mid);margin-bottom:20px"><strong>One student's page.</strong> Pick a student in the Student filter, or click a student's name in the list. A panel opens above their assignments (all of them, not just the current lesson) with:</p>
+  <ul style="color:var(--mid);margin:0 0 20px 20px;line-height:1.7">
+    <li><strong>🎓 Competencies done</strong> for each of your courses they take: the competencies you've rated 1 to 3, out of every competency in the course (for example “8175: 12 of 113 competencies done”). See <a href="#turnin">Grading and Competency Ratings</a>.</li>
+    <li><strong>This week's parent report</strong>, with Copy subject and Copy report, the same as in ✉ Parent Reports. Under it, <strong>Past reports</strong>: each earlier week's report exactly as you copied it, with <strong>‹ Older</strong> and <strong>Newer ›</strong>. A report is kept once you press Copy report (from 2026-10-28 on); a week you never copied isn't there.</li>
+    <li><strong>Student Context</strong>, one week at a time: <strong>‹ Older</strong> and <strong>Newer ›</strong> move between weeks, and <strong>Open this week ↗</strong> opens the doc at that week. (A week from before 2026-10-28 shows <strong>Open the doc ↗</strong>.)</li>
+    <li><strong>Re-ratings</strong>: see <a href="#turnin">Grading and Competency Ratings</a>.</li>
+    <li><strong>Show feedback history</strong>: every feedback the student has had, read live from their documents.</li>
+    <li><strong>Family contacts</strong>, with <strong>Log this contact</strong>; and, with ⚙ Settings › Home language on, the student's <strong>Home language</strong>.</li>
+    <li><strong>Records held</strong>: <strong>Count the records</strong> opens 📇 Student records for them.</li>
+    <li><strong>DECA and work-based learning</strong> ratings, and <strong>Last week's report</strong>.</li>
+  </ul>
+
+  <p style="color:var(--mid);margin-bottom:20px"><strong>Also on the dashboard.</strong> <strong>Where the class is shakiest</strong>: the three competencies each course has met least. <strong>✓ Done for you this week</strong>: what the system did for you this week. An <strong>Unenrolled</strong> tag on a row: the student left the course; their work stays, and they get no new lessons or warm-ups. Two emails reach you each school day: the <strong>CAS morning notice</strong> at 6:15 and the <strong>CAS afternoon notice</strong> at 3:45, each with what needs you, or that all is clear. Each course also has a <strong>Covered So Far — &lt;course&gt;</strong> doc, rewritten each night, listing what has been taught: a source for your course notebook and the students' notebook. The <strong>CAS guardrails report</strong> doc, in your CAS folder in Drive, is rewritten each Monday with what the safety checks around the AI did, in counts only; share it as Viewer with an administrator who asks. A check that timed out restarts by itself, up to twice, 12 minutes apart.</p>
+
+  <p style="color:var(--mid);margin-bottom:12px"><strong>Student writing that may mean someone is in danger.</strong> <em>This is switched off until your school has approved it.</em> When it is on, a word list reads what students submit and type, and a match puts a red-edged box at the very top of the page and emails you. The box shows only a count, because your screen may be on a projector.</p>
+  <ul style="color:var(--mid);margin:0 0 20px 20px">
+    <li>Press <strong>Read now</strong> to see the student, the assignment and what they wrote. If someone may be in danger, follow your school's procedure first.</li>
+    <li>Then pick what you did (<strong>Handed to a counselor or administrator</strong>, <strong>I acted on it myself</strong> or <strong>Not a concern</strong>) and press <strong>Close this alert</strong>. It stays until you do.</li>
+    <li>If you haven't opened it an hour after the email, on a school day, a second email goes to you and the backup person your school named. Outside school hours the second email waits for the next school day to start.</li>
+    <li>In some lessons ordinary answers match: <em>My Cause My Cleats</em> (8175 L20 and L22), where students write about causes like suicide prevention, and lessons about venue or workplace safety. Expect more alerts those days, and read each one.</li>
+    <li>It matches words, so some alerts will be nothing, and it can miss things. No alert doesn't mean everyone is fine. It never replies to the student or contacts a family.</li>
+    <li><strong>More ▾ › 🔔 Send a test alert</strong> sends you a made-up one, marked TEST, at any time.</li>
+  </ul>
+
+  <p style="color:var(--mid);margin-bottom:20px"><strong>Showing (the lesson picker).</strong> It opens on the <strong>current lesson</strong> for each course: the lesson whose start date in 📅 Lessons is the latest on or before today. Pick another lesson, or <strong>All assignments</strong> at the bottom.</p>
+
+  <p style="color:var(--mid);margin-bottom:20px"><strong>Summary cards.</strong> Students, ✅ Passed, ↩️ Passed before, now revising, ✏️ Checked, not passing yet, ⚪ Not checked yet, and Needs attention. Click a card to show only those students; <strong>Clear filter</strong> shows everyone again. In All assignments the first card counts assignments, since a student has one row per assignment. Under the cards, <strong>📭 n haven't submitted yet</strong> shows only the students with no Submit on record for the work in view (they're among the ⚪ Not checked yet); click it again to show everyone.</p>
+
+  <p style="color:var(--mid);margin-bottom:20px"><strong>Each student's row.</strong> Name; block, period and course; “N checks · last &lt;date&gt;” or “No checks yet”, with “· submitted &lt;time&gt;” once they've submitted; “First passed &lt;date&gt;”; the AI's suggested rating from the last check (“SCR 3 — Limited supervision”); <strong>Open document ↗</strong>; and badges on the right. Rows are grouped by lesson. In each lesson, rows that need you (Couldn&rsquo;t be checked ⚠, or Waiting for your review) come first, then the rest by period and name, which follows SpeedGrader. A Couldn&rsquo;t be checked ⚠ row also says why and what to do next.</p>
+
+  <p style="color:var(--mid);margin-bottom:20px"><strong>Warm-up readiness strip</strong> (under the header, when warm-ups are on). The pacing guide unit, then “x of N students have had work checked”, “y answered a warm-up”, “building a personalized learning profile” and “ready for fully personalized feedback”. Click a number to show those students.</p>
+
+  <p style="color:var(--mid);margin-bottom:20px"><strong>An update to KOS is ready</strong> (under the header, only when there is one). Says what is new. When no class is using KOS, go to the laptop you set it up on, open the KOS folder and double-click <strong>Update KOS</strong>. The strip goes away once the update is in. KOS then finishes setting itself up, and there is nothing else to do. A task document you edited yourself keeps your words. Between updates, better wording of the AI&rsquo;s instructions can come in by itself overnight. The overnight email says so, and there is nothing to do.</p>
+  <p style="color:var(--mid);margin-bottom:20px"><strong>Settings strip</strong> (under the header, only when something is wrong). Names a school setting that can’t be read as it was typed, such as the course list or the student ID pattern, what KOS is doing instead, and where to fix it.</p>
+  <p style="color:var(--mid);margin-bottom:20px"><strong>Waiting strip</strong> (under the header). Who is waiting longest for something only the system or you can give. A light for each checker, the <strong>Feedback checker</strong> and the <strong>Turn-in checker</strong>, says how much work it has; it turns red only when the oldest work and the silence are both 10 minutes old, and then the checker has stopped: open its flow in Google Workspace Studio and check that it is turned on. A checker that was switched off shows as <strong>Paused on purpose</strong>. Under the lights: “No one waiting for a check”, or how many of your students have waited more than 10 minutes, with <strong>Show</strong> to list them, longest first, each with what they wait for (feedback, a turn-in answer, or a check that stopped) and <strong>Give a code</strong>, which opens 🎟 Turn-in codes on that student and assignment for you to add a reason. It checks every minute while the page is open and says when it last checked, or that it couldn't.</p>
+
+  <p style="color:var(--mid);margin-bottom:20px"><strong>Talk to</strong> (above the list, only when someone asked). A student whose work came back Revise twice can ask to talk with you about that feedback. It is a sign-up for a conversation in class, not a message: they pick a reason (“I don't understand it”, “I think it's wrong” or “Something else”) and type nothing. One request at a time, 3 per marking period. Each student shows their period, the assignment, the attempt, their reason, when they asked and how many requests they've used, with <strong>Open document ↗</strong> to read the work first. After you talk, pick how it came out (<strong>The feedback stands</strong>, <strong>The feedback was wrong</strong> or <strong>Reteach</strong>), tick <strong>Concern</strong> if you want to follow up, and press <strong>Talked</strong>; their card then says you talked. The list starts on <strong>Choose…</strong> and won't save until you pick, because how often the feedback was wrong is part of the pilot's record. If the feedback was wrong, <strong>Change the result →</strong> appears once you mark it; otherwise nothing about their work changes. The list checks for new requests every 5 minutes and on ↻ Refresh.</p>
+
+  <p style="color:var(--mid);margin-bottom:12px"><strong>Change result.</strong> If the AI got a result wrong, press <strong>Change result</strong> on that student's row. Pick <strong>Passed</strong> or <strong>Revise</strong>, set what the work shows for each goal (Shown, Partly shown, Not shown yet), choose why, and press <strong>Save change</strong>. What the AI said stays beside anything you change, and <strong>Put back the AI&rsquo;s result</strong> undoes it. A pass needs the main goal shown and the rest at least partly, so choosing Passed raises the goals that fall short, and the panel tells you.</p>
+  <ul style="color:var(--mid);margin:0 0 20px 20px">
+    <li>The student's card shows the new result and says you changed it. The AI's written feedback stays in their document as it was.</li>
+    <li>Suggested competency ratings are worked out again right away. A rating you already confirmed stays as you set it, and the panel names it.</li>
+    <li>If the change meets the main goal of one part of a lesson, the next part opens within about 15 minutes. A part that is already open stays open.</li>
+    <li>If you had marked the work Done, changing it to Revise takes that mark off, so the student can submit again. Changing it back to Passed marks it Done again.</li>
+    <li>If the student submits again, the new check gives a new result.</li>
+    <li>The button isn't there while work is being checked or its feedback is held for you.</li>
+  </ul>
+
+  <p style="color:var(--mid);margin-bottom:20px"><strong>Feedback held for you.</strong> When the feedback checker grades the same work differently on re-checks, new feedback waits for you instead of reaching the student. So does one student’s feedback that quotes words we couldn’t find in their work, after the AI was asked a second time; the box lists those quotes, so check them against the work first. A line above the list counts it across all your lessons; <strong>Show them</strong> lists only those rows. Your <strong>Needs attention</strong> count includes them. See <a href="#status">Understanding Status</a>.</p>
+
+  <h3 style="font-size:15px;font-weight:600;margin:24px 0 12px">Header buttons</h3>
+  <p style="color:var(--mid);margin-bottom:12px">The header keeps what you use every day. The other tools are under <strong>More ▾</strong>.</p>
+  <table class="ref-table">
+    <thead><tr><th style="width:32%">Button</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td class="td-label">+ Log today's lesson</td><td>Opens “Log a lesson”: the day's objective, activity, vocabulary and the competencies taught, for one or more periods. It appears once you save your first class in 🕘 Class schedule. Not the same as 📅 Lessons' “+ New lesson”</td></tr>
+      <tr><td class="td-label">Student Context</td><td>One document per student that gathers their lessons, checks and warm-ups, updated weekly. A lesson or part the student can't open yet isn't listed; if it opens after that week's update, it appears once they turn it in. Course and Student pickers narrow the list; each student shows their competencies done, <strong>By week →</strong> opens their page, and “← Back to dashboard” returns to the roster</td></tr>
+      <tr><td class="td-label">🎟 Turn-in codes</td><td>Answers the turn-in check couldn't decide, giving a code yourself, opening an assignment after its marking period, and checking the codes students pasted in Canvas. See <a href="#turnin-codes">Turn-in Codes</a></td></tr>
+      <tr><td class="td-label">More ▾</td><td>Opens the menu of the tools below. Arrow keys move through it, Enter opens one, Escape or a click elsewhere closes it</td></tr>
+      <tr><td class="td-label">↻ Refresh</td><td>Loads the latest</td></tr>
+      <tr><td class="td-label">Whole school year</td><td>The year menu. Pick a marking period to see only that part of the year</td></tr>
+    </tbody>
+  </table>
+
+  <h3 style="font-size:15px;font-weight:600;margin:24px 0 12px">Under More ▾</h3>
+  <table class="ref-table">
+    <thead><tr><th style="width:32%">Menu item</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td class="td-label">✉ Parent Reports</td><td>This week's report for each student, to copy into an email you send yourself. Course and Student pickers show one course or one student. See <a href="#parent-reports">Parent Reports</a></td></tr>
+      <tr><td class="td-label">🎓 Competency ratings</td><td>Confirm or set each student's SCR rating, with the work behind it, and change one you gave. See <a href="#turnin">Grading and Competency Ratings</a></td></tr>
+      <tr><td class="td-label">📅 Lessons</td><td>Start dates, rollout status, and lesson edits. See <a href="#create">Lessons and Start Dates</a>. The tools for building a course (Lesson map, Use pacing, Course starts, Start a course, Paste from your designer, Canvas-course drafts) are in <code>cas-ccps/docs/BUILD_YOUR_COURSE.md</code></td></tr>
+      <tr><td class="td-label">✏ Warm-up points</td><td>Each student's warm-up points for a marking period and course, against the term's goal. Set the goal for the term here (<strong>Save goal</strong>); until you do, it is 100. Students see their points out of this goal. A student in two of your courses has a row for each, with its own points and the whole goal. Choose a student to see each warm-up with its question, answer and score, and press <strong>Change score</strong> to give it your own: pick 0 to 10 and why, then <strong>Save score</strong>. It counts right away, the AI never writes over it, and you can put the AI&rsquo;s score back. No answer counts 0. A warm-up the AI couldn&rsquo;t check doesn&rsquo;t: it is left out of the points, and the panel names the student at the top until you give it a score, or says there are some in another marking period. The same goes for one whose Google Doc couldn&rsquo;t be read, or that was answered but never checked</td></tr>
+      <tr><td class="td-label">🗺 Class map</td><td>Per course, each student against each competency with evidence this school year: Shown, Partly shown or Not shown yet, with the counts. A blank cell means no evidence yet, not a gap</td></tr>
+      <tr><td class="td-label">⚙ Settings</td><td>Each feature on or off per course, the marking period dates, and activity and delay days. See <a href="#settings">Settings</a></td></tr>
+      <tr><td class="td-label">🕘 Class schedule</td><td>The classes you teach: each one’s period, the days it meets and its course, picked from lists. Changes wait for <strong>Save changes</strong>. It also counts any students on your roster whose period and course aren’t on the list, so none miss their lesson docs or warm-ups</td></tr>
+      <tr><td class="td-label">📇 Student records</td><td>How many records and files there are about one student, with dates, a link to each file and the Central Ledger tab each record is in. For a family’s records request, an opt-out or a transfer, and for a student from an earlier year too. Type their school account or ID number and press <strong>Count the records</strong>; it changes nothing. It also lists what it can’t count: student-writing safety alerts (ask the division), your email, Canvas and LeaderHub</td></tr>
+      <tr><td class="td-label">🔔 Send a test alert</td><td>Sends a made-up student-writing alert, marked TEST, to this page and your email, to see that alerts reach you. Works while the alert itself is switched off. Press <strong>Read now</strong>, then <strong>Close this test</strong></td></tr>
+      <tr><td class="td-label">👁 View as a student</td><td>Opens the Student Dashboard in a new tab as a made-up student, “Demo Student”, on your own lessons, in every card state. Press its buttons to see what a student sees; nothing is saved and no document opens. Bookmark that tab to come back to it. Only you can open it: anyone else gets their own page</td></tr>
+      <tr><td class="td-label">❓ Terms</td><td>What each word and number on the dashboard means. Escape closes it</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- STATUS -->
+<div class="topic" id="status">
+  <a class="topic-anchor"></a>
+  <div class="topic-header">
+    <div class="topic-icon icon-teal" aria-hidden="true">🔍</div>
+    <h2>Understanding Status</h2>
+  </div>
+
+  <p style="color:var(--mid);margin-bottom:20px">Each student's work for a lesson is in one of four states:</p>
+  <div style="margin-top:4px">
+    <div class="status-row">
+      <div><span class="status-badge" style="background:#f1f3f4;color:#3c4043;">⚪ Not checked yet</span></div>
+      <div class="status-desc">No check has come back. The student hasn't pressed Submit for Feedback, or the first check is still running.</div>
+    </div>
+    <div class="status-row">
+      <div><span class="status-badge" style="background:#fef3e2;color:#8a4500;">✏️ Checked · not passing yet</span></div>
+      <div class="status-desc">One or more checks came back, and none passed. The student is working on it.</div>
+    </div>
+    <div class="status-row">
+      <div><span class="status-badge" style="background:#e6f4ea;color:#137333;">✅ Passed</span></div>
+      <div class="status-desc">The latest check met the assignment's criteria. The student can turn it in on Canvas, or keep improving it.</div>
+    </div>
+    <div class="status-row">
+      <div><span class="status-badge" style="background:#e0f2f1;color:#00594f;">↩️ Passed before · latest needs revision</span></div>
+      <div class="status-desc">An earlier check passed, and the latest one needs revision.</div>
+    </div>
+  </div>
+  <p style="color:var(--mid);margin:20px 0">A second badge shows while a check is on its way, or when it failed:</p>
+  <div style="margin-top:4px">
+    <div class="status-row">
+      <div><span class="status-badge" style="background:#fef3e2;color:#8a4500;">Waiting to be checked</span></div>
+      <div class="status-desc">Submitted and in line for its check. The student's card says “Waiting for feedback…”.</div>
+    </div>
+    <div class="status-row">
+      <div><span class="status-badge" style="background:#dbeafe;color:#1e40af;">Being checked now</span></div>
+      <div class="status-desc">The check is running. The student sees the same words.</div>
+    </div>
+    <div class="status-row">
+      <div><span class="status-badge" style="background:#ECE8DD;color:#1A2621;">Feedback held for you</span></div>
+      <div class="status-desc">The check came back, but the feedback waits for you: the feedback checker has been grading the same work differently on re-checks, or this feedback quotes words that aren’t in the student’s work. The box says which. The student's card says “your teacher may be reviewing this feedback”. Press <strong>Read and release →</strong> to read what the student will read, in a box. Change any words you want, then release it: it reaches their document within a few minutes. If you changed it, the student sees a line saying so. The words don't change the result: if Passed or Revise is wrong, use <strong>Change result</strong> once it is posted. The system never releases it on its own. If the student submits again first, the newer work is checked, gets its own feedback, and this one is set aside. If what you release can't be put in the student's work, you get an email, the row says “Couldn't be checked”, and the student can submit again. These rows come first in their lesson.</div>
+    </div>
+    <div class="status-row">
+      <div><span class="status-badge" style="background:#fce8e6;color:#b3261e;">Couldn't be checked ⚠</span></div>
+      <div class="status-desc">The check failed or timed out. This isn't the student's work. A check still running after 12 minutes is stopped and lands here (the student&rsquo;s card then says “Check stopped ⚠”, with a Try again button that puts it back in line). These rows are counted under Needs attention. See <a href="#problems">When Students Have Problems</a>.</div>
+    </div>
+  </div>
+  <div class="callout callout-teal">
+    <span class="callout-icon" aria-hidden="true">💡</span>
+    <div class="callout-body">Passing isn't required before a student turns in on Canvas. A Canvas submission from a student who is ⚪ or ✏️ here hasn't passed a check yet.</div>
+  </div>
+</div>
+
+<!-- LESSONS -->
+<div class="topic" id="create">
+  <a class="topic-anchor"></a>
+  <div class="topic-header">
+    <div class="topic-icon icon-gold" aria-hidden="true">📅</div>
+    <h2>Lessons and Start Dates</h2>
+  </div>
+
+  <p style="color:var(--mid);margin-bottom:24px">Give each lesson a start date in 📅 Lessons. To change what a lesson says, or add one, write a draft there. You don't upload rubrics or forms to make assignments.</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-n">1</div>
+      <div class="step-body">
+        <strong>Open 📅 Lessons</strong>
+        <p>One table per course: Lesson, Status (Current, Upcoming, Taught or No date), Starts, and Last rollout. Next to each course name: whether the rollout is on, or “a trial run (changes nothing)”.</p>
+        <p><strong>Make lesson doc</strong> makes your teacher doc for that lesson, in a <em>Lesson Plans</em> folder: the plan (with the due date and links to this dashboard and the agenda), an <strong>itinerary</strong> (what happens when, with minutes for your blocks on Schedule A and B, drafted from the lesson; change any minutes or words there), look-fors, for a lesson in parts a <strong>Parts</strong> section (each part's task, whether it is a doc, a form or slides, what Submit checks before feedback, and what opens it), <strong>What the feedback checks</strong> (what the automatic feedback grades against, your grading notes, and what it takes to pass), a section for each day it runs with room for notes, and <strong>Class status</strong> per period (documents made, shared, not started, submitted, waiting for feedback, to revise, passed), then <strong>Not shown yet</strong>: each goal with how many students' checked work hasn't shown it, most first, so you know what to reteach. The dashboard says who. Once made, it shows <strong>Lesson doc ↗</strong>, and the button reads <strong>Refresh status</strong>: it updates Class status only, so your edits stay. With the nightly rollout on, the doc is made for you before the lesson starts.</p>
+        <p><strong>Today's agenda</strong> (next to each course name) adds the day's slide to your agenda deck and opens it there. There is one deck for the school year, in an <em>Agendas</em> folder, with a slide for each day, newest first, so the deck becomes your record of what each day took. Every course that meets that day is on the same slide: a column each with its lesson, its plan (each part's title with its minutes under it) and its learning targets, the bell schedule with the periods meeting in each block marked (“· P1”), and what is due and your announcements. On a day only one course meets, the slide is that course's: the lesson and the day, the schedule, today's plan with its modes, the bell schedule, what is due and your announcements, and up to three learning targets. Any course's button makes the same day's slide. To add an announcement, add a row to the Central Ledger's <em>AgendaAnnouncements</em> tab: the first date, the last date (blank for one day), the course or <em>all</em>, and the text. The slide's speaker notes hold each part's script and a <strong>YOUR NOTES</strong> section for how the day went; it is kept when the slide is remade. The plan reads your lesson doc's itinerary, so change the minutes there and press it again to remake the day's slide. On a day with no class it makes the next class day's. With the nightly rollout on, tomorrow's slide is made for you each night.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-n">2</div>
+      <div class="step-body">
+        <strong>Set a start date</strong>
+        <p>Each course's list starts at the current lesson. <strong>Show earlier lessons</strong> opens the ones already taught; a taught lesson with a warning stays in the list. Type or pick a date in Starts, then press Enter or leave the box. The row says <strong>Saved ✓</strong>, or <strong>Not saved</strong> and why. A date in the next 2 days, in the past, or on the current lesson asks you to confirm first. <strong>Clear</strong> removes it. A lesson runs from its start date until the next one starts. <strong>Hold</strong> (under the status) keeps the nightly rollout from making or sharing that lesson's student documents, whatever its date, until you press <strong>Release</strong>. A held lesson also gets no lesson doc and no agenda slide: a day it would be taught is left off the agenda; the row says <strong>Held: no student docs</strong>. Documents students already have stay shared, so holding a lesson that has started asks first.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-n">3</div>
+      <div class="step-body">
+        <strong>Edit a lesson, or add one</strong>
+        <p><strong>Edit</strong> opens the lesson's fields as a draft. <strong>+ New lesson</strong> (next to the course name) starts an empty one: title, objective, activity, the student task, a warm-up anchor, vocabulary, and competencies with a tier each.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-n">4</div>
+      <div class="step-body">
+        <strong>Save draft, then Submit for import</strong>
+        <p>Submit only works once every required field is filled. The lesson is built at once, with the same rules as the built-in lessons, and comes back as a proposal: the student task with its “What your work needs to show” list.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-n">5</div>
+      <div class="step-body">
+        <strong>Review the proposal</strong>
+        <p>Open it under Lesson drafts. Choose <strong>Accept the proposal</strong>, or <strong>Return with my note</strong> to send it back. An accepted lesson is live at once; a new one is added to 📅 Lessons without a start date. A task left as a brief, or an edit to a lesson in parts, can't be built here; the screen says so.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout callout-gold">
+    <span class="callout-icon" aria-hidden="true">💡</span>
+    <div class="callout-body"><strong>Competency tiers.</strong> Each lesson's competencies are primary (must be shown to pass), secondary or tertiary (credited when shown). The draft won't submit unless the tiers follow those rules.</div>
+  </div>
+</div>
+
+<!-- ENROLLMENT -->
+<div class="topic" id="register">
+  <a class="topic-anchor"></a>
+  <div class="topic-header">
+    <div class="topic-icon icon-gold" aria-hidden="true">👥</div>
+    <h2>How Students Get Their Documents</h2>
+  </div>
+
+  <p style="color:var(--mid);margin-bottom:24px">Nothing to do. You don't register students one at a time. The nightly rollout (about 9 p.m.) does it from the Canvas roster.</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-n">1</div>
+      <div class="step-body">
+        <strong>Enroll</strong>
+        <p>For the current lesson and any lesson starting within 2 days, the rollout enrolls every student on the Canvas roster export.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-n">2</div>
+      <div class="step-body">
+        <strong>Make the documents</strong>
+        <p>Each student gets their own document for the lesson. Until the lesson's release night, it isn't shared yet.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-n">3</div>
+      <div class="step-body">
+        <strong>Share them the night before</strong>
+        <p>The night before a lesson starts, each document is shared with its student and appears on their dashboard. A student who joins late gets theirs after the next run.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout callout-teal">
+    <span class="callout-icon" aria-hidden="true">💡</span>
+    <div class="callout-body"><strong>A student is missing?</strong> Check they're in the Canvas section. A late joiner only appears once a fresh Canvas roster export is in place; an old export shows as a ⚠ line in 📅 Lessons' Last rollout column, and a fresh one in your Drive (export the gradebook again, and don’t open the file first) fixes it that night.</div>
+  </div>
+</div>
+
+<!-- FEEDBACK PLACEMENT -->
+<div class="topic" id="settings">
+  <a class="topic-anchor"></a>
+  <div class="topic-header">
+    <div class="topic-icon icon-teal" aria-hidden="true">⚙️</div>
+    <h2>Settings</h2>
+  </div>
+
+  <p style="color:var(--mid);margin-bottom:20px"><strong>⚙ Settings</strong> turns each feature on or off for each course, and sets the marking period dates. Each feature says what on and off do. Tick or untick a course's box and change any dates; the bar at the bottom lists what isn't saved yet and what each change does (“Turn Nightly lesson rollout on for 8175: …”). Nothing changes until you press <strong>Save changes</strong>, which saves them all at once; <strong>Discard</strong> puts them back. Closing the panel or leaving the page with changes not saved asks first. A saved change shows on your dashboard at once and reaches students and the overnight jobs within about 10 minutes. Every change is kept in the <strong>SettingsLog</strong> tab, and the panel lists the recent ones.</p>
+
+  <table class="ref-table">
+    <thead><tr><th style="width:30%">Feature</th><th>On</th><th>Off</th></tr></thead>
+    <tbody>
+      <tr><td class="td-label">Feedback as a comment</td><td>A checked submission's feedback goes on the student's document as a comment; new documents are made without a feedback section</td><td>Feedback goes into the document's feedback section</td></tr>
+      <tr><td class="td-label">Warm-ups on the Student Dashboard</td><td>Students answer warm-ups in a text box on their dashboard</td><td>Each warm-up is a Google Doc</td></tr>
+      <tr><td class="td-label">Nightly lesson rollout</td><td>Each night it makes the next lesson's documents and shares them the night before the lesson starts</td><td>It only records what it would do (📅 Lessons shows each run)</td></tr>
+      <tr><td class="td-label">Reflection on Submit</td><td>Submit for Feedback asks one or two short questions about how the student worked; the answers go with the work</td><td>Submit sends the work straight away</td></tr>
+      <tr><td class="td-label">Warm-up style lock (research)</td><td>Keeps the warm-up style the system is confident works for a student; its email goes out only when every course is on</td><td>The style is chosen fresh each time</td></tr>
+      <tr><td class="td-label">Parent reports ready on Fridays</td><td>Each Friday at 5 a.m. the week's reports for that course's students are logged in ParentReportLog as ready, not yet copied; nothing is sent</td><td>A report is built when you open ✉ Parent Reports; only the ones you copy are logged</td></tr>
+      <tr><td class="td-label">Home language</td><td>A student's page has a Home language field, and with one set, a machine-translated copy of this week's parent report on request, labeled as not checked by you. The English report is unchanged</td><td>No home language field and no translations</td></tr>
+      <tr><td class="td-label">Canvas cartridge on Fridays</td><td>Each Friday night a Canvas cartridge with the coming week's assignments and due dates goes in your teacher folder, to import in Canvas</td><td>No weekly cartridge; Canvas assignments are posted by hand</td></tr>
+    </tbody>
+  </table>
+
+  <p style="color:var(--mid);margin-bottom:20px"><strong>Marking periods.</strong> The last day of each marking period, as dates. The term on both dashboards and in the reports changes the day after. Until you change one, they're the district calendar's. They save with <strong>Save changes</strong>.</p>
+  <p style="color:var(--mid);margin-bottom:20px"><strong>Activity and delay days.</strong> A day that runs a different bell schedule from usual: an activity day, a 2-hour delay, an early release that isn't on the district calendar, or an A or B day swapped. Press <strong>+ Add a day</strong>, pick the date and the schedule, and save. The lesson doc and the daily agenda then use that day's minutes. An agenda already made for the day changes when you press <strong>Today's agenda</strong> in 📅 Lessons again. The district calendar's early release days are already known, so you don't need to add them.</p>
+
+  <p style="color:var(--mid);margin-bottom:20px"><strong>What a feedback comment says.</strong> “CAS feedback (AI), &lt;date and time&gt;”, then “Result: ✅ Passed. Your work meets the standard.” or “Result: ✏️ Revise, then submit again.”, then the report (overall assessment, each competency and task requirement MET / PARTIALLY MET / NOT MET, and required revisions, which on a pass are “TO MAKE IT STRONGER (optional)”) and what to do next. It ends by saying that resolving the comment only hides it. With <strong>Feedback as a comment</strong> off, the feedback in the document starts with the same “CAS feedback (AI)”.</p>
+</div>
+
+<!-- MODULE 2 -->
+<div class="topic" id="module2">
+  <a class="topic-anchor"></a>
+  <div class="topic-header">
+    <div class="topic-icon icon-gold" aria-hidden="true">🧭</div>
+    <h2>Warm-ups and Lesson Logs</h2>
+  </div>
+
+  <p style="color:var(--mid);margin-bottom:20px">Log the lessons you teach. That's what lets warm-ups fit each student over time. This part of the system is Module 2.</p>
+
+  <p style="color:var(--mid);margin-bottom:8px"><strong>Log a lesson</strong> (the header's <strong>+ Log today's lesson</strong>). Enter the date, one or more periods, the objective, what students did, vocabulary, and tick the competencies you taught. Teaching the same lesson to several periods? List them with commas: one log is made for each. Each log records which competencies you taught, for coverage reports, and feeds warm-up personalization.</p>
+
+  <div class="callout callout-teal" style="margin-bottom:20px">
+    <span class="callout-icon" aria-hidden="true">💡</span>
+    <div class="callout-body">Competency ratings come from checks of student work, not from lesson logs. A lesson you don't log just isn't counted toward coverage or personalization.</div>
+  </div>
+
+  <p style="color:var(--mid);margin-bottom:8px"><strong>Warm-ups.</strong> A short question at the start of class. Students answer it on their dashboard, and it's scored overnight out of 10 (length, grammar and engagement). Students can earn an extra point by replying to the feedback in at least 10 words by the date shown.</p>
+
+  <p style="color:var(--mid);margin-bottom:20px"><strong>Warm-up readiness</strong> (the strip under the header) shows how much the system knows about each student, from checks and warm-up answers. Click a number to see those students. “Building a personalized learning profile” means the system is still learning what kind of warm-up works for them; “ready for fully personalized feedback” means it's confident.</p>
+</div>
+
+<!-- PARENT REPORTS -->
+<div class="topic" id="parent-reports">
+  <a class="topic-anchor"></a>
+  <div class="topic-header">
+    <div class="topic-icon icon-teal" aria-hidden="true">✉️</div>
+    <h2>Parent Reports</h2>
+  </div>
+
+  <p style="color:var(--mid);margin-bottom:12px">KOS writes a weekly report for each student on your roster. It never sends one: you copy it and email it to the family from your own school account.</p>
+
+  <ol style="color:var(--mid);margin:0 0 16px 20px;line-height:1.7">
+    <li>Press <strong>✉ Parent Reports</strong>. Each student has a Subject line and a Report. Use the Course and Student pickers to show one course or one student; one student's page on the dashboard has their report too.</li>
+    <li>Press <strong>Copy subject</strong> and paste it into a new email, then <strong>Copy report</strong> and paste it into the body. If the copy is refused, the text is selected for you: press Ctrl+C (⌘C on a Mac).</li>
+    <li>Address and send the email yourself. Read it first; you can edit it in your email before you send.</li>
+  </ol>
+
+  <p style="color:var(--mid);margin-bottom:12px"><strong>What the report says:</strong> each item assigned, due or turned in this week by its lesson title, with where it stands (Passed, Revising, Turned in and waiting for feedback, Not turned in yet, or couldn’t be checked, so it needs to be submitted again); a score only where you confirmed one; everything the student still has to finish, from any week this marking period, with its due date; and the competencies rated so far this marking period, in words, on Virginia's 1 to 5 scale where 1 is the highest. If the system has no wording for one, the report counts it without naming it, and that student's card tells you which. Work a student can't open yet (a later lesson, a locked part) is never listed. In the week a marking period ends, work left unfinished is named, so a family isn't told all is done. Students with nothing due this week still get a report. It ends with your name and email.</p>
+
+  <div class="callout callout-gold">
+    <span class="callout-icon" aria-hidden="true">⚠️</span>
+    <div class="callout-body"><strong>Who it goes to is your call.</strong> KOS has no guardian list. Send only to the student's parents or guardians on file with the school, and not to the family of a student who is 18 or older, or whose family asked not to get these, unless the school says otherwise.</div>
+  </div>
+
+  <p style="color:var(--mid);margin-bottom:20px">Copying a report records the time and your account, so the panel shows “Copied” next to it. It doesn't record who you sent it to, or whether you did.</p>
+</div>
+
+<!-- TURN-IN CODES -->
+<div class="topic" id="turnin-codes">
+  <a class="topic-anchor"></a>
+  <div class="topic-header">
+    <div class="topic-icon icon-teal" aria-hidden="true">🎟</div>
+    <h2>Turn-in Codes</h2>
+  </div>
+
+  <p style="color:var(--mid);margin-bottom:12px">A turn-in code is what a student pastes into the Canvas assignment for completion credit. The Student Dashboard gives it once they answer one question about their feedback and the check says the answer addresses it. Codes follow the marking periods in ⚙ Settings. Setup (🏁 Finish Setup) turns codes on for every course; if they are off, the panel says so. Press <strong>🎟 Turn-in codes</strong> for the four parts below; they work even before students see codes.</p>
+
+  <table class="ref-table">
+    <thead><tr><th style="width:28%">Tab</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td class="td-label">Review answers</td><td>Answers the check couldn't run on, and, if you tick the box, answers it said don't address the feedback yet. You see the student, the assignment, the competency, the question, their answer and the check's reason. <strong>Issue code</strong> gives the code with your reason (that is how you overrule the check). <strong>Leave it</strong> changes nothing; the student can answer again. A student's “Not yet” says AI checked the answer and to ask you if they think the check is wrong, so tick the box when one asks</td></tr>
+      <tr><td class="td-label">Give a code</td><td>One student, one assignment, with your reason: for an exception or an outage. If they already have a code, you see that one. Copy it if you need to</td></tr>
+      <tr><td class="td-label">Open an assignment</td><td>After its marking period, an assignment gives no codes. Open one for every student on it, with a reason and an optional end date, and close it when you're done. Students still answer the question; opening gives no code by itself</td></tr>
+      <tr><td class="td-label">Check Canvas</td><td>Reads the codes students pasted in Canvas, checks each against the codes CAS gave out, and makes a report; with a gradebook export, also a file that gives completion for each valid one (below)</td></tr>
+    </tbody>
+  </table>
+
+  <h3 style="font-size:15px;font-weight:600;margin:24px 0 12px">Each week: checking the codes in Canvas</h3>
+  <ol style="color:var(--mid);margin:0 0 16px 20px;line-height:1.7">
+    <li>In Canvas, open the assignment and choose <strong>Download Submissions</strong> (a ZIP).</li>
+    <li>In <strong>🎟 Turn-in codes</strong>, open <strong>Check Canvas</strong> and drop the ZIP on it (or choose it). It is read for the check and isn't saved in Drive.</li>
+    <li>Pick the CAS assignment and press <strong>Run the check</strong>.</li>
+    <li>Read the result and the report. Each submission is one of: valid code, no code, someone else's code, their code for another assignment, a code that doesn't check out (likely a typo), not matched to a student, not a text entry, or a file that couldn't be read.</li>
+    <li>To fill the gradebook too: in Canvas Grades, <strong>Export</strong> the entire gradebook (a CSV, fresh, so it lists everyone on the roster today), drop it beside the ZIP, and pick the column to fill (the closest name is picked for you) before you run the check. Then in Canvas Grades, choose <strong>Import</strong> and upload the upload file.</li>
+    <li><strong>Delete the ZIP</strong> from your computer's Downloads folder. It holds students' work and names.</li>
+  </ol>
+
+  <div class="callout callout-gold">
+    <span class="callout-icon" aria-hidden="true">⚠️</span>
+    <div class="callout-body"><strong>The upload file only adds.</strong> It fills one column: full points for each valid code, and a blank cell for everyone else. Canvas leaves a grade as it is when the cell is blank, so nothing you entered by hand is changed. The first time, run it on one assignment and read the report and the file before you upload anything.</div>
+  </div>
+
+  <p style="color:var(--mid);margin-bottom:20px">Students are matched by the ID in each file's name, never by the name in it. Canvas names files by the SIS ID, not the student ID in the school account; CAS keeps the link between the two from the gradebook exports it reads each night, so the ZIP alone is enough. A student it hasn't seen in an export yet shows as Not matched to a student: drop the export beside the ZIP once and they match. The report shows them the way your dashboard does. Nothing from the ZIP is kept; each run adds one line with the counts to the TurnInCanvasRuns tab.</p>
+</div>
+
+<!-- STUDENT PROBLEMS -->
+<div class="topic" id="problems">
+  <a class="topic-anchor"></a>
+  <div class="topic-header">
+    <div class="topic-icon icon-rose" aria-hidden="true">🙋</div>
+    <h2>When Students Have Problems</h2>
+  </div>
+
+  <table class="ref-table">
+    <thead><tr><th style="width:30%">Student says…</th><th>What's happening</th><th>What to do</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="td-label">“My card says Check stopped ⚠” or “Couldn't be checked ⚠”</td>
+        <td>The check timed out, or its result could not be used. Not their fault; their work is safe</td>
+        <td>Follow the email you got. A timeout (“Feedback didn&rsquo;t finish”) gives the steps to restart the check; the student can also press Try again on the card (once every 10 minutes), which puts it back in line. A result that could not be used (“Feedback couldn&rsquo;t be made”) asks you to have the student press Submit for Feedback again. The row on your dashboard says which. If it keeps happening, look at the Feedback checker light in the waiting strip</td>
+      </tr>
+      <tr>
+        <td class="td-label">“I submitted but there's no feedback”</td>
+        <td>The check may still be in line or running</td>
+        <td>Feedback is a comment: have them open the document and click Comments. Their card says “Waiting for feedback…” or “Being checked now…” while it's on its way</td>
+      </tr>
+      <tr>
+        <td class="td-label">“It says Write a little more first”</td>
+        <td>Fewer than 25 words below the grey line</td>
+        <td>Ask them to write more under “── YOUR RESPONSE BEGINS HERE ──”, above the last line of the page</td>
+      </tr>
+      <tr>
+        <td class="td-label">“My assignment isn't on my dashboard”</td>
+        <td>Wrong Google account, the lesson hasn't been released, or they're not enrolled</td>
+        <td>Have them sign into their school account. Check the lesson has a start date in 📅 Lessons. If they're not on your roster either, see <a href="#register">How Students Get Their Documents</a></td>
+      </tr>
+      <tr>
+        <td class="td-label">“I don't see the 📊 menu in my document”</td>
+        <td>Expected: that menu doesn't run for student accounts</td>
+        <td>Send them to their dashboard to press <strong>Submit for Feedback</strong></td>
+      </tr>
+      <tr>
+        <td class="td-label">“I deleted part of my document”</td>
+        <td>They changed the assignment, the grey line or the bottom line</td>
+        <td>File → Version history → See version history to restore. If the grey line or the last line (“↑ Write your response above…”) is gone for good, read the work and grade it yourself</td>
+      </tr>
+      <tr>
+        <td class="td-label">“My Info is wrong”</td>
+        <td>Their name, class, period or teacher is wrong on file</td>
+        <td>They can press ✉ Request a correction in My Info, which opens an email to you. They come from the Canvas roster: new lessons use a fresh export, and work already made is corrected in the student’s rows on the Central Ledger’s <span class="inline-code">Ledger</span> tab</td>
+      </tr>
+      <tr>
+        <td class="td-label">“How do I turn it in?”</td>
+        <td>They turn in on Canvas, with a turn-in code</td>
+        <td>Once feedback is ready, their card asks one question about it. When the answer is checked, the card shows a code to copy and paste into the Canvas assignment's text entry. Where the Canvas instructions ask for the document's link instead, they paste that. See <a href="#turnin-codes">Turn-in Codes</a></td>
+      </tr>
+      <tr>
+        <td class="td-label">“My card says my teacher may be reviewing this feedback”</td>
+        <td>The feedback is held for you</td>
+        <td>Find the row that says <strong>Feedback held for you</strong> and press <strong>Read and release →</strong>. See <a href="#status">Understanding Status</a></td>
+      </tr>
+      <tr>
+        <td class="td-label">“It says AI feedback is paused” (or turn-in checks or warm-up scoring are paused)</td>
+        <td>That checker was switched off for now, on purpose. The waiting strip says <strong>Paused on purpose</strong></td>
+        <td>Nothing is lost: their work waits and goes once it is switched back on. Look at their work yourself if they need it now; for a turn-in answer, you can <strong>Give a code</strong></td>
+      </tr>
+      <tr>
+        <td class="td-label">“I asked to talk with you”</td>
+        <td>They're on your <strong>Talk to</strong> list</td>
+        <td>Talk in class, then mark it <strong>Talked</strong> with how it came out. See <a href="#dashboard">Your Dashboard</a></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- GRADING AND SCR -->
+<div class="topic" id="turnin">
+  <a class="topic-anchor"></a>
+  <div class="topic-header">
+    <div class="topic-icon icon-rose" aria-hidden="true">🎓</div>
+    <h2>Grading and Competency Ratings</h2>
+  </div>
+
+  <p style="color:var(--mid);margin-bottom:20px"><strong>Grade in Canvas.</strong> Each Canvas assignment takes the student's turn-in code for completion credit (see <a href="#turnin-codes">Turn-in Codes</a>), or their document's link where its instructions say so. The system doesn't send grades to Canvas. The AI's suggested rating on a passing check, SCR 2, 3 or 4 (1 is the highest), is a reference only.</p>
+
+  <p style="color:var(--mid);margin-bottom:20px"><strong>Rate competencies in 🎓 Competency ratings.</strong> Each item shows the student, the competency, “Evidence so far: n met, n not met, n partially met”, each piece of work with its result and a link to open it, and the AI-suggested rating. The AI judged each piece, so open the work before you decide; if a result is wrong, change it first with <strong>Change result</strong> on the student's row. Press <strong>Confirm</strong> to accept the suggestion, or type 1–5 under “Or enter an SCR rating 1–5” and press <strong>Submit</strong>. The item then says “Recorded” and has an <strong>Undo</strong>. If the evidence changed after you opened the list, Confirm says so and saves nothing. The list shows items with a suggestion. Items with too little evidence are counted under it (“N more have too little evidence for a suggestion yet”); <strong>Show them</strong> lists them, and you can still enter a rating.</p>
+
+  <table class="ref-table">
+    <thead><tr><th style="width:20%">Rating</th><th>Meaning (1 is the highest)</th></tr></thead>
+    <tbody>
+      <tr><td class="td-label">1</td><td>Can teach others</td></tr>
+      <tr><td class="td-label">2</td><td>Without supervision</td></tr>
+      <tr><td class="td-label">3</td><td>Limited supervision</td></tr>
+      <tr><td class="td-label">4</td><td>With supervision</td></tr>
+      <tr><td class="td-label">5</td><td>Cannot perform</td></tr>
+    </tbody>
+  </table>
+
+  <p style="color:var(--mid);margin:20px 0"><strong>Change a rating you gave, or take it back.</strong> In 🎓 Competency ratings, open <strong>Ratings you gave</strong> at the bottom, or press it on a student's page. Pick a student to see all of theirs, press <strong>Change</strong>, then choose the new rating and why, or <strong>Take it back</strong>. A rating taken back is no longer shown to the student as yours, and the competency waits on your review again. You can change any rating of your own at any time. Every change is kept, with the rating before it.</p>
+
+  <p style="color:var(--mid);margin:20px 0"><strong>Re-rate a 3 or a 4.</strong> A student's page shows <strong>Re-ratings: n ready of n rated 3 or 4</strong>. A rating of 3 or 4 can be re-rated once the student has 5 pieces of work meeting that competency or a linked one, with 2 linked pieces for each primary piece not met. Each row says what is still needed; a ready one has a <strong>Re-rate</strong> button with the rating the evidence now gives. The student's Competencies tab tells them what would unlock a re-rating.</p>
+
+  <p style="color:var(--mid);margin-bottom:20px"><strong>Lessons in parts.</strong> Some lessons run as parts, each its own document. A student's next part opens on its own once their latest check of the part before meets its main competency. On the Teacher Dashboard, a student's row shows their part, and <strong>Open Part n now</strong> opens the next one by hand. If a check didn't finish (it timed out or came back unusable) and the next part has stayed locked for a school day, the row says so in red: open the part, or ask the student to submit again. The overnight email counts these students. In Canvas a lesson in parts is still one assignment and one grade: the student turns in the link to their last part.</p>
+
+  <div class="callout callout-rose">
+    <span class="callout-icon" aria-hidden="true">⚠️</span>
+    <div class="callout-body"><strong>One scale, 1 is the highest.</strong> Competency ratings and the AI's rating of a passing check both use the SCR scale, shown as “SCR 3 — Limited supervision”. Changing a suggested rating from 2 to 4 lowers it.</div>
+  </div>
+
+  <p style="color:var(--mid);margin-bottom:20px"><strong>Competencies done.</strong> For each course, a student's competencies you have rated 1 to 3 (limited supervision or better), out of every competency in the course: 113 for 8175, 108 for 8177, 101 for 8110. Only your confirmed ratings count, not the AI's suggestions, and a later rating replaces an earlier one. It shows on the student's page and in Student Context; students see their own on their dashboard, counting every teacher's ratings.</p>
+
+  <p style="color:var(--mid);margin-bottom:20px"><strong>How the AI suggests a rating</strong> (updated weekly). Every check records evidence for the competencies it grades. One assignment counts once, at its best result, so drafts don't count against a student. With 3 or more assignments, it averages the 3 best (Met = 2, Partially met = 3, Not met = 4) and rounds. With fewer than 3, there's no suggestion yet. It only ever suggests 2, 3 or 4: 1 and 5 are yours alone.</p>
+</div>
+
+<!-- TERM -->
+<div class="topic" id="term">
+  <a class="topic-anchor"></a>
+  <div class="topic-header">
+    <div class="topic-icon icon-slate" aria-hidden="true">📅</div>
+    <h2>Marking Periods and the School Year</h2>
+  </div>
+
+  <p style="color:var(--mid);margin-bottom:20px">Use the year menu in the header. It starts on <strong>Whole school year</strong>. Pick a marking period, such as “Marking period 1, 2026–27”, to see only that part. A student's work belongs to the marking period it was made in. The dates each marking period ends are in <a href="#settings">⚙ Settings</a>.</p>
+
+  <div class="callout callout-slate">
+    <span class="callout-icon" aria-hidden="true">📋</span>
+    <div class="callout-body"><strong>Archive a year when it ends.</strong> In the Central Ledger, <span class="inline-code">⚙️ Admin Controls → 📦 Archive a Completed School Year</span>. Archived work no longer shows on the dashboard. It's kept, not deleted, and <span class="inline-code">♻️ Reactivate an Archived School Year</span> brings it back.</div>
+  </div>
+
+  <div class="callout callout-gold">
+    <span class="callout-icon" aria-hidden="true">💡</span>
+    <div class="callout-body"><strong>Before a marking period ends:</strong> click ⚪ Not checked yet and ✏️ Checked, not passing yet, and reach out to those students.</div>
+  </div>
+</div>
+
+<!-- WHAT YOU CAN CHANGE -->
+<div class="topic" id="limits">
+  <a class="topic-anchor"></a>
+  <div class="topic-header">
+    <div class="topic-icon icon-slate" aria-hidden="true">🔒</div>
+    <h2>What You Can Change</h2>
+  </div>
+
+  <table class="ref-table">
+    <thead><tr><th style="width:30%">Item</th><th>Can you change it?</th><th>How</th></tr></thead>
+    <tbody>
+      <tr><td class="td-label">Lesson start dates</td><td class="td-action">✅ Yes</td><td>📅 Lessons → Starts. Saves when you press Enter or leave the box</td></tr>
+      <tr><td class="td-label">A lesson's text, task and competencies</td><td class="td-action">✅ Through a draft</td><td>📅 Lessons → Edit. Submit it, then accept the proposal it builds; it is live at once</td></tr>
+      <tr><td class="td-label">A new lesson</td><td class="td-action">✅ Through a draft</td><td>📅 Lessons → + New lesson</td></tr>
+      <tr><td class="td-label">Features (feedback as a comment, warm-ups, the rollout, the reflection, the warm-up style lock, parent reports, home language, the Canvas cartridge)</td><td class="td-action">✅ Yes</td><td>⚙ Settings, per course</td></tr>
+      <tr><td class="td-label">The warm-up points goal</td><td class="td-action">✅ Yes</td><td>✏ Warm-up points → Goal for the term</td></tr>
+      <tr><td class="td-label">A warm-up score the AI gave</td><td class="td-action">✅ Yes</td><td>✏ Warm-up points → the student → Change score. Don't type it into a sheet: the score is kept in two places, and this sets both</td></tr>
+      <tr><td class="td-label">Marking period dates</td><td class="td-action">✅ Yes</td><td>⚙ Settings → Marking periods</td></tr>
+      <tr><td class="td-label">Activity and delay days</td><td class="td-action">✅ Yes</td><td>⚙ Settings → Activity and delay days</td></tr>
+      <tr><td class="td-label">Student details (name, class, period)</td><td class="td-action">❌ In Canvas</td><td>They come from the Canvas roster. New lessons use a fresh export; work already made is corrected on the Central Ledger’s <span class="inline-code">Ledger</span> tab</td></tr>
+      <tr><td class="td-label">A student's document</td><td class="td-action">💬 Comment only</td><td>The student edits; you can comment</td></tr>
+      <tr><td class="td-label">Grades</td><td class="td-action">✅ In Canvas</td><td>The suggested rating is a reference; the grade is yours</td></tr>
+      <tr><td class="td-label">Competency ratings</td><td class="td-action">✅ Yes</td><td>🎓 Competency ratings: confirm, or enter 1–5; change one later in Ratings you gave</td></tr>
+      <tr><td class="td-label">The system's spreadsheets</td><td class="td-action">❌ Don't edit</td><td>Except a step a timeout email asks for, and your agenda announcements (the Central Ledger's <em>AgendaAnnouncements</em> tab)</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- WORDS (the same words and meanings as CAS_TEACHER_TERMS in scripts/00d_TeacherDashboardShared.js; dashboard-plain-words.test.js holds them equal) -->
+<div class="topic" id="words">
+  <a class="topic-anchor"></a>
+  <div class="topic-header">
+    <div class="topic-icon icon-slate" aria-hidden="true">❓</div>
+    <h2>Words You'll See</h2>
+  </div>
+  <p style="color:var(--mid);margin-bottom:16px">The same list as <strong>❓ Terms</strong> on your dashboard.</p>
+  <dl class="terms">
+    <div><dt>CAS</dt><dd>The Classroom Agency System: an AI system built to protect student and teacher agency. It gives students feedback, scores their warm-ups, finds evidence for competencies and suggests ratings. You decide every rating and every summative grade, and can change any result it gives.</dd></div>
+    <div><dt>Competencies done</dt><dd>For each course, the competencies you have rated 1 to 3 (limited supervision or better) in Competency ratings, out of every competency in the course (the CompetencyRegistry tab). Only your own confirmed ratings count.</dd></div>
+    <div><dt>Check</dt><dd>One AI evaluation of a submission against the assignment’s criteria (Flow 2). A student can be checked many times.</dd></div>
+    <div><dt>Feedback checker</dt><dd>The AI step that checks a submission and writes its feedback (Flow 2 in Studio). Its light on the waiting strip turns red when it has work and hasn’t answered for a while.</dd></div>
+    <div><dt>Turn-in checker</dt><dd>The AI step that reads a student’s answer about their feedback and decides on a turn-in code (Flow 6 in Studio).</dd></div>
+    <div><dt>Passed / Not passing yet</dt><dd>Whether the latest check met the assignment’s criteria. “Passed before” means an earlier check passed and the latest needs revision.</dd></div>
+    <div><dt>Waiting to be checked</dt><dd>Submitted and in line for its check.</dd></div>
+    <div><dt>Being checked now</dt><dd>The check is running.</dd></div>
+    <div><dt>Couldn’t be checked</dt><dd>The check failed or timed out, not the student’s work. The timeout email says what to do.</dd></div>
+    <div><dt>Waiting strip</dt><dd>The line under the header: your students who have waited more than 10 minutes for a check or a turn-in answer, longest first, each with Give a code, and a light for each checker. It checks every minute by itself while the page is open.</dd></div>
+    <div><dt>Feedback held for you</dt><dd>New feedback waits for you instead of reaching the student, either because the feedback checker is grading the same work differently on re-checks, or because this feedback quotes words that aren’t in the student’s work. Read and release → says which, and shows what the student will read. Change any words you want, then release it: the student gets it within a few minutes, with a line saying you changed it if you did. Nothing is released without you.</dd></div>
+    <div><dt>Paused on purpose</dt><dd>An AI checker that was switched off for now, in the Central Ledger’s settings. Nothing new goes to it and nothing waiting fails or times out; the work goes once it is switched back on. Students see a line that says it is paused and what happens instead.</dd></div>
+    <div><dt>Talk to</dt><dd>Students who asked to talk with you about their feedback after it said Revise twice on the same work: a sign-up for a conversation in class, not a message, one at a time and 3 per marking period. Open document ↗ opens their work; after you talk, mark it Talked with how it came out.</dd></div>
+    <div><dt>AI’s suggested rating</dt><dd>On a passing check, the AI rates the work on the SCR scale, where 1 is the highest: 2 (Without supervision), 3 (Limited supervision) or 4 (With supervision). It never suggests 1 or 5.</dd></div>
+    <div><dt>Competency rating (SCR)</dt><dd>The Virginia CTE Student Competency Record, 1 to 5, where 1 is the highest: 1 Can teach others, 2 Without supervision, 3 Limited supervision, 4 With supervision, 5 Cannot perform. The AI suggests 2 to 4 once there are 3 pieces of evidence; 1 and 5 are yours alone.</dd></div>
+    <div><dt>Competency tiers</dt><dd>Each assignment’s competencies are primary (must be shown to pass), secondary or tertiary (credited when shown).</dd></div>
+    <div><dt>Warm-up readiness</dt><dd>How much the system knows about each student, from checks and warm-up answers. Click a number to see those students.</dd></div>
+    <div><dt>Personalized learning profile</dt><dd>The system’s growing guess of what kind of warm-up works for a student; “ready for fully personalized feedback” means it’s confident.</dd></div>
+    <div><dt>Student Context</dt><dd>One document per student that gathers their lessons, checks and warm-ups, updated weekly.</dd></div>
+    <div><dt>More ▾</dt><dd>The header’s menu of the tools used less often: ✉ Parent Reports, 🎓 Competency ratings, 📅 Lessons, ✏ Warm-up points, 🗺 Class map, ⚙ Settings, 🕘 Class schedule, 📇 Student records, 🔔 Send a test alert, 👁 View as a student and ❓ Terms. Student Context, 🎟 Turn-in codes, ↻ Refresh and the year menu stay in the header.</dd></div>
+    <div><dt>Current lesson</dt><dd>The lesson whose start date in 📅 Lessons is the latest on or before today, per course.</dd></div>
+    <div><dt>Rollout</dt><dd>The nightly job that makes and shares each lesson’s student documents from its start date (2 days ahead). As a trial run (its ⚙ Settings switch off) it only reports what it would do and changes nothing.</dd></div>
+    <div><dt>Feedback as a comment</dt><dd>Where a student’s feedback goes: a comment on the document, or written into it. Set per course in ⚙ Settings.</dd></div>
+    <div><dt>⚙ Settings</dt><dd>Turns each feature on or off per course (feedback as a comment, warm-ups on the Student Dashboard, the nightly lesson rollout, the reflection on Submit, the warm-up style lock, parent reports ready on Fridays, home language, the Canvas cartridge on Fridays) and sets the marking period end dates. Changes wait for Save changes, closing with unsaved changes asks first, and each saved change is kept in the SettingsLog tab.</dd></div>
+    <div><dt>Class schedule</dt><dd>Which periods you teach, the days each meets and its course. Each class’s warm-ups are written overnight for the days it meets. Set it under More ▾ › 🕘 Class schedule.</dd></div>
+    <div><dt>3-Odd / 3-Even</dt><dd>The two halves of period 3, which meet on alternate (odd or even) calendar dates.</dd></div>
+    <div><dt>Marking period</dt><dd>A term code like 2627_MP1 is marking period 1 of 2026–27.</dd></div>
+    <div><dt>Turn-in code</dt><dd>The code a student pastes into the Canvas assignment for completion credit. The Student Dashboard gives it once they answer one question about their feedback and the check says the answer addresses it. In 🎟 Turn-in codes you can give one yourself (with a reason), open an assignment after its marking period, and check the codes in a Canvas submissions download.</dd></div>
+  </dl>
+</div>
+
+</div><!-- /content -->
+</main>
+</div><!-- /shell -->
+
+<footer>
+  Assignment System — Teacher Reference Guide · For anything not covered here, ask whoever set up your copy of KOS. If that was you, the setup guide has more.
+</footer>
+
+<script>
+const links = document.querySelectorAll('.sb-link');
+const sections = document.querySelectorAll('.topic');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      links.forEach(l => l.classList.remove('active'));
+      const id = e.target.id;
+      const match = document.querySelector('.sb-link[href="#'+id+'"]');
+      if (match) match.classList.add('active');
+    }
+  });
+}, { rootMargin: '-20% 0px -70% 0px' });
+sections.forEach(s => obs.observe(s));
+</script>
+</body>
+</html>

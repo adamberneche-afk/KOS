@@ -1,0 +1,21 @@
+<!-- Data quality (32_DataQuality.gs): the primer's flags on a "Needs you"
+     item and a banner over Topic focus. Nothing shows when there are none. -->
+<script>
+function renderDataQuality(res) {
+  needsState.dataQuality = res && res.success ? res : null;
+  renderNeedsYou();
+  const old = document.getElementById('dq-banner');
+  if (old) old.parentNode.removeChild(old);
+  const list = document.getElementById('vec-list');
+  if (!res || !res.success || !res.flagged || !list) return;
+  const box = document.createElement('div');
+  box.id = 'dq-banner';
+  box.setAttribute('role', 'note');
+  box.style.cssText = 'margin:0 0 10px;padding:8px 12px;border-radius:8px;background:#fef7e0;border:1px solid #f9d77e;font-size:13px;color:#5f4300';
+  box.innerHTML = '<strong>Read these numbers with care.</strong> ' +
+    (res.flags.length === 1 ? 'One data-quality flag:' : res.flags.length + ' data-quality flags:') +
+    '<ul style="margin:4px 0 0;padding-left:18px">' + res.flags.map(f => '<li>' + esc(f) + '</li>').join('') + '</ul>';
+  list.parentNode.insertBefore(box, list);
+}
+callServer('getDataQuality', [], renderDataQuality, function () { renderDataQuality(null); });
+</script>

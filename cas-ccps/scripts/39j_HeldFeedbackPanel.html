@@ -1,0 +1,205 @@
+<!-- Held feedback (39i): a student's Flow 2 result held while the re-grades
+     disagree (7.2, 39g) or for quotes that aren't in the work (37c), opened
+     from their row's "Read and release" button. Shows why it waits and the
+     result, with its words in a box the teacher can change, and
+     Release, which posts what the box says at the Ledger's next harvest.
+     Closing with a change not sent asks first. The row's own look ("held") is styled here
+     too, since 07's page is at its size budget. heldBannerHtml puts the
+     count across every lesson above the list, whatever the list is showing. -->
+<style>
+.hf-banner{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--color-sunlit-parchment,#ECE8DD);color:var(--color-deep-canopy,#1A2621);border-left:4px solid var(--color-deep-canopy,#1A2621);border-radius:8px;padding:12px 16px;margin-bottom:16px;font-size:14px}
+.hf-banner button{background:var(--color-deep-canopy,#1A2621);color:var(--color-warm-alabaster,#F6F4EE);border:none;border-radius:6px;padding:9px 16px;font-size:14px;font-weight:600;cursor:pointer}
+.student-row.held{border-left-color:var(--color-deep-canopy,#1A2621)}
+.badge-held{background:var(--color-sunlit-parchment,#ECE8DD);color:var(--color-deep-canopy,#1A2621)}
+#hf-backdrop .hf-text{white-space:pre-wrap;font-size:13px;line-height:1.5;background:var(--color-warm-alabaster,#F6F4EE);border:1px solid var(--neutral-200);border-radius:6px;padding:12px;max-height:340px;overflow-y:auto}
+#hf-backdrop label{display:block;font-size:13px;font-weight:600;margin:0 0 4px}
+#hf-words{display:block;width:100%;box-sizing:border-box;min-height:300px;max-height:60vh;resize:vertical;font:inherit;font-size:14px;line-height:1.5;color:var(--neutral-800);background:#fff;border:1px solid var(--neutral-500);border-radius:6px;padding:12px}
+#hf-words:focus-visible,#hf-undo:focus-visible{outline:2px solid #1A2621;outline-offset:2px}
+#hf-changed{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:13px;margin:8px 0 0}
+#hf-changed[hidden]{display:none}
+#hf-undo{background:#fff;color:#1A2621;border:1px solid var(--neutral-500);border-radius:6px;padding:5px 12px;font-size:13px;cursor:pointer}
+#hf-backdrop .hf-note{font-size:13px;color:var(--neutral-800);margin:0 0 12px}
+#hf-backdrop .hf-why{font-size:13px;line-height:1.5;color:var(--neutral-800);background:var(--color-warm-alabaster,#F6F4EE);border-left:4px solid var(--color-deep-canopy,#1A2621);border-radius:6px;padding:10px 12px;margin:0 0 12px}
+#hf-backdrop .hf-why ul{margin:6px 0;padding-left:20px}
+#hf-backdrop .hf-old{font-size:12px;color:var(--neutral-700);margin:8px 0 0}
+#hf-close{background:none;border:none;color:var(--text-secondary);font-size:14px;cursor:pointer;padding:9px 14px}
+#hf-release{background:var(--color-deep-canopy,#1A2621);color:var(--color-warm-alabaster,#F6F4EE);border:none;padding:9px 22px;border-radius:6px;font-size:14px;font-weight:500;cursor:pointer}
+#hf-release:disabled{background:var(--neutral-300);color:var(--text-secondary);cursor:not-allowed}
+</style>
+<div class="modal-backdrop" id="hf-backdrop" onclick="if(event.target===this)closeHeldFeedback()">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="hf-title">
+    <div class="modal-header">
+      <h2 id="hf-title">Held feedback</h2>
+      <button class="modal-close" type="button" onclick="closeHeldFeedback()" aria-label="Close">×</button>
+    </div>
+    <div class="modal-body" id="hf-body"></div>
+    <div class="modal-footer">
+      <span id="hf-msg" role="status" aria-live="polite" style="margin-right:auto;font-size:13px"></span>
+      <button type="button" id="hf-close" onclick="closeHeldFeedback()">Close</button>
+      <button type="button" id="hf-release" onclick="releaseHeldFeedbackNow()" hidden>Release to the student</button>
+    </div>
+  </div>
+</div>
+<script>
+// item: the held result the box shows ({ row, words }); start: the box's text as first shown.
+let _hf = { configId: "", name: "", opener: null, released: false, item: null, start: "" };
+// The row's next step (07's renderStudents): what a held row shows instead of the score review.
+// Held feedback on a row: its own, or that of any open part of its lesson
+// (68's heldParts), as [{ n (0: not a part), configId }]. A result released
+// from this page is left out for as long as its harvest should take, since
+// the row stays HELD until then; after that it shows again.
+const HF_RELEASE_SHOWN_MS = 15 * 60 * 1000;
+let _hfReleased = {}; // configId -> when this page released it
+function heldOf(s) {
+  const all = s.heldParts || (s.statusClass === "held" ? [{ n: s.part ? s.part.n : 0, configId: s.configId }] : []);
+  return all.filter(function (h) { return !(Date.now() - _hfReleased[h.configId] < HF_RELEASE_SHOWN_MS); });
+}
+// Rows that need the teacher: couldn't be checked, or held for them.
+function needsTeacher(s) { return s.statusClass === "flagged" || heldOf(s).length > 0; }
+function heldBadgeWords(s) { return s.statusClass === "held" && !heldOf(s).length ? "Feedback released" : ""; }
+// The count across every lesson, whatever the filters show. "" when none.
+function heldBannerHtml(students) {
+  const n = (students || []).reduce(function (sum, s) { return sum + heldOf(s).length; }, 0);
+  if (!n) return "";
+  return '<div class="hf-banner"><span><b>' + escNum(n) + (n === 1 ? " piece" : " pieces") + ' of feedback held for you</b>, across all lessons. ' +
+    (n === 1 ? "The student gets it" : "Students get it") + ' after you read and release it.</span>' +
+    (_evalFilter === "HELD" ? "" : '<button type="button" onclick="showHeldRows()">Show ' + (n === 1 ? "it" : "them") + '</button>') + '</div>';
+}
+function showHeldRows() {
+  _courseFilter = _periodFilter = _studentFilter = "";
+  _activeWrFilter = null;
+  _lessonView = "ALL";
+  _evalFilter = "HELD";
+  if (_lastDashData) render(_lastDashData);
+  const first = document.querySelector("[data-held]");
+  if (first) first.focus();
+}
+function heldRowStep(s) {
+  const items = heldOf(s);
+  if (!items.length) return s.statusClass === "held" ? '<div style="font-size:12px;color:#1A2621;margin-top:4px">Released. It reaches the student within a few minutes.</div>' : "";
+  return '<div style="font-size:12px;color:#1A2621;margin-top:4px">This feedback waits for you. Open it to see why.</div>' +
+    items.map(function (h) {
+      const part = h.n ? "Part " + escNum(h.n) : "";
+      return '<button type="button" data-held onclick="openHeldFeedback(\'' + jsAttr(h.configId) + '\', \'' + jsAttr(s.name + (part ? ", " + part : "")) + '\', this)" style="margin:6px 8px 0 0;background:#1A2621;color:#fff;border:none;border-radius:4px;padding:4px 10px;font-size:12px;font-weight:600;cursor:pointer">Read and release' + (part ? " " + part : "") + ' →</button>';
+    }).join("");
+}
+// Why it waits: the quotes the check couldn't find in the work (37c), or the re-grades.
+function heldReasonHtml(quotes) {
+  if (!quotes.length) return '<p class="hf-note"><b>Why it waits:</b> the feedback checker is grading the same work differently on re-checks.</p>';
+  return '<div class="hf-why"><b>Why it waits:</b> it quotes words we couldn\'t find in the student\'s work:' +
+    '<ul>' + quotes.map(function (q) { return "<li>“" + esc(q) + "”</li>"; }).join("") + '</ul>' +
+    'Check ' + (quotes.length === 1 ? "it" : "them") + ' against the work. If the student didn\'t write ' + (quotes.length === 1 ? "it" : "them") + ', change or take out those words below before you release.</div>';
+}
+function heldFeedbackBodyHtml(d) {
+  const items = d.items || [];
+  if (!items.length) {
+    return '<p class="hf-note">' + esc(d.released ? "This feedback was released; it reaches the student's doc at the next harvest, within a few minutes."
+      : "Nothing is held for this work now. Refresh to see its current state.") + '</p>';
+  }
+  const cur = items.filter(function (x) { return !x.superseded; });
+  const show = cur.length ? cur[cur.length - 1] : items[items.length - 1];
+  let h = (cur.length ? heldReasonHtml(show.quotes || []) : "") + '<p class="hf-note">' + (cur.length
+    ? "The feedback checker wrote this. Change any of the words if you want to. The student gets what the box says, within a few minutes of Release."
+    : "The student has submitted again since, so this result won't be posted: releasing clears it, and the newer work gets its own feedback.") + '</p>';
+  if (!cur.length) {
+    h += '<div class="hf-text" tabindex="0" aria-label="The held feedback">' + esc(show.words || "(The checker returned no text.)") + '</div>';
+  } else {
+    if (show.result) h += '<p class="hf-note"><b>Result: ' + esc(show.result) + '.</b> Changing the words doesn\'t change it. If it is wrong, release this, then use <b>Change result</b> on the student\'s row once it is posted.</p>';
+    h += '<label for="hf-words">What the student will read</label>' +
+      '<textarea id="hf-words" oninput="_hfShowChanged()">' + esc(show.words) + '</textarea>' +
+      '<p id="hf-changed" hidden><span>You changed the words. The student sees a line saying so.</span>' +
+      '<button type="button" id="hf-undo" onclick="undoHeldChange()">Undo my changes</button></p>';
+  }
+  if (items.length > 1) h += '<p class="hf-old">' + escNum(items.length - 1) + ' earlier held result(s) for this work are cleared with it.</p>';
+  return h;
+}
+// Whether the box says something the student hasn't been sent.
+function _hfChangedNow() {
+  const box = document.getElementById("hf-words");
+  return !!(_hf.item && !_hf.released && box && box.value !== _hf.start);
+}
+function _hfShowChanged() {
+  const changed = _hfChangedNow();
+  document.getElementById("hf-changed").hidden = !changed;
+  document.getElementById("hf-release").textContent = changed ? "Release with my changes" : "Release to the student";
+}
+function undoHeldChange() {
+  const box = document.getElementById("hf-words");
+  box.value = _hf.start;
+  _hfShowChanged();
+  document.getElementById("hf-msg").textContent = "";
+  box.focus();
+}
+function openHeldFeedback(configId, name, opener) {
+  _hf = { configId: configId, name: name, opener: opener || null, released: false, item: null, start: "" };
+  document.getElementById("hf-title").textContent = "Held feedback: " + name;
+  document.getElementById("hf-body").innerHTML = '<p class="hf-note">Loading…</p>';
+  document.getElementById("hf-msg").textContent = "";
+  document.getElementById("hf-release").hidden = true;
+  document.getElementById("hf-release").textContent = "Release to the student";
+  document.getElementById("hf-backdrop").classList.add("open");
+  document.querySelector("#hf-backdrop .modal-close").focus();
+  google.script.run.withSuccessHandler(function (d) {
+    if (_hf.configId !== configId) return; // another student's was opened since
+    if (!d || !d.success) {
+      document.getElementById("hf-body").innerHTML = '<p class="hf-note">' + esc((d && d.error) || "The held feedback could not be read.") + '</p>';
+      return;
+    }
+    document.getElementById("hf-body").innerHTML = heldFeedbackBodyHtml(d);
+    const box = document.getElementById("hf-words");
+    if (box) {
+      _hf.item = d.items.filter(function (x) { return !x.superseded; }).pop();
+      _hf.start = box.value;
+      box.style.height = Math.min(box.scrollHeight + 4, 460) + "px";
+      _hfShowChanged();
+    }
+    document.getElementById("hf-release").hidden = !(d.items || []).length;
+  }).withFailureHandler(function () {
+    if (_hf.configId !== configId) return;
+    document.getElementById("hf-body").innerHTML = '<p class="hf-note">The held feedback could not be read. Try again.</p>';
+  }).getHeldFeedback(configId);
+}
+function releaseHeldFeedbackNow() {
+  const btn = document.getElementById("hf-release");
+  const box = document.getElementById("hf-words");
+  const shown = _hf.item ? { row: _hf.item.row, was: _hf.item.words } : null;
+  if (_hfChangedNow()) shown.words = box.value;
+  const label = btn.textContent;
+  document.getElementById("hf-msg").textContent = "";
+  btn.disabled = true; btn.textContent = "Releasing…";
+  if (box) box.readOnly = true;
+  const done = function (res) {
+    btn.disabled = false; btn.textContent = label;
+    if (box) box.readOnly = !!(res && res.success);
+    if (res && res.success) {
+      _hf.released = true;
+      if (box) document.getElementById("hf-changed").hidden = true;
+      _hfReleased[_hf.configId] = Date.now();
+      btn.hidden = true;
+      document.getElementById("hf-close").focus();
+      document.getElementById("hf-msg").textContent = res.note || "Released.";
+      showToast(res.note || "Released.");
+    } else {
+      document.getElementById("hf-msg").textContent = (res && res.error) || "It could not be released. Try again.";
+    }
+  };
+  google.script.run.withSuccessHandler(done).withFailureHandler(function () { done(null); }).releaseHeldFeedbackFor(_hf.configId, shown);
+}
+function closeHeldFeedback() {
+  const el = document.getElementById("hf-backdrop");
+  if (!el.classList.contains("open")) return;
+  if (_hfChangedNow() && !window.confirm("Close without sending? Your changes to this feedback will be lost, and it stays held.")) return;
+  el.classList.remove("open");
+  document.getElementById("hf-body").innerHTML = "";
+  if (_hf.opener && _hf.opener.focus) _hf.opener.focus();
+  if (_hf.released) loadData();
+}
+// Escape closes it wherever focus is (Release hides its own button, which drops focus to the page).
+document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeHeldFeedback(); });
+// Leaving or reloading the page with a change not sent asks first.
+window.addEventListener("beforeunload", function (ev) {
+  if (!_hfChangedNow()) return;
+  ev.preventDefault();
+  ev.returnValue = "";
+});
+</script>

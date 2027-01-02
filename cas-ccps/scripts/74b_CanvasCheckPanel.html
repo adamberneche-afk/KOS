@@ -1,0 +1,249 @@
+<!-- Check Canvas (74_TurnInCanvasCheck.js): the Turn-in codes panel's fourth
+     tab. The teacher drops the submissions ZIP Canvas downloads (and, for an
+     upload file, a gradebook export) on the drop area or chooses it; the page
+     reads it and sends it to runTurnInCanvasCheckFromPanel, which checks each
+     submission against the codes CAS issued and makes the report. Nothing
+     dropped is saved in Drive. 07's page draws the panel (_ticCanvasPane is
+     called from its renderTurnInPanel) and keeps its tabs; this file keeps
+     the tab's state, its listeners and its look, since 07's page is at its
+     size budget. Uses the page's esc(), escNum(), _tic, _ticSay() and
+     renderTurnInPanel(). -->
+<style>
+#turnin-modal-body .tcc-drop{margin:8px 0 4px;padding:16px;border:2px dashed var(--neutral-500);border-radius:8px;background:var(--neutral-50);text-align:center;font-size:13px;color:var(--neutral-800)}
+#turnin-modal-body .tcc-drop.tcc-over{border-color:var(--color-deep-canopy);background:var(--color-jade-wash)}
+#turnin-modal-body .tcc-drop p{margin:0 0 8px}
+#turnin-modal-body .tcc-file{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;margin:6px 0}
+#turnin-modal-body .tcc-file b{font-weight:600}
+</style>
+<script>
+const TCC_ZIP_MAX = 20 * 1024 * 1024;  // 74's TCC_ZIP_MAX_BYTES
+const TCC_CSV_MAX = 5 * 1024 * 1024;   // 74's TCC_EXPORT_MAX_CHARS
+// zip: { name, size, b64 }; exp: { name, text }: the dropped files, this visit only.
+let _ticC = { zip: null, exp: null, reading: 0, assignmentId: "", columns: null, column: "", points: "",
+  busy: "", msg: null, result: null };
+
+function _tccSize(n) {
+  return n >= 1024 * 1024 ? (Math.round(n / 104857.6) / 10) + " MB" : Math.max(1, Math.round(n / 1024)) + " KB";
+}
+
+function _ticCanvasPane() {
+  const c = _ticC;
+  const assignments = (_tic && _tic.assignments) || [];
+  let h = '<ol class="tic-steps">' +
+    '<li>In Canvas, open the assignment and choose <b>Download Submissions</b> (a ZIP).</li>' +
+    '<li>Drop the ZIP below, or choose it. The page reads it for the check; it isn’t saved in Drive.</li>' +
+    '<li>Pick the CAS assignment and press <b>Run the check</b>. The report checks each submission’s code against the codes CAS gave out.</li>' +
+    '<li>To fill the gradebook too: in Canvas Grades, <b>Export</b> the entire gradebook (a CSV), drop it here as well and pick the column. After the check, in Canvas Grades, choose <b>Import</b> and upload the upload file.</li>' +
+    '<li>Delete the ZIP from your computer’s Downloads folder: it holds students’ work and names.</li></ol>' +
+    '<div class="tcc-drop" data-tic="c-drop"><p>Drop the submissions ZIP here (and the gradebook export, for an upload file).</p>' +
+    '<label class="tic-label" for="tic-c-files" style="margin-top:0">Or choose the files</label>' +
+    '<input type="file" id="tic-c-files" data-tic="c-files" accept=".zip,.csv" multiple' + (c.busy ? ' disabled' : '') + '></div>';
+  if (c.reading) h += '<p class="tic-muted">Reading the file…</p>';
+  if (c.zip) h += '<div class="tcc-file">Submissions ZIP: <b>' + esc(c.zip.name) + '</b> (' + esc(_tccSize(c.zip.size)) + ')' +
+    '<button type="button" class="tic-btn" data-tic="c-clear-zip">Remove</button></div>';
+  if (c.exp) h += '<div class="tcc-file">Gradebook export: <b>' + esc(c.exp.name) + '</b>' +
+    '<button type="button" class="tic-btn" data-tic="c-clear-export">Remove</button></div>';
+  h += '<label class="tic-label" for="tic-c-assignment">CAS assignment</label><select id="tic-c-assignment" data-tic="c-assignment"><option value="">Choose the assignment</option>' +
+    assignments.map(function (a) {
+      return '<option value="' + esc(a.id) + '"' + (a.id === c.assignmentId ? ' selected' : '') + '>' + esc(a.name + " (" + a.id + ")") + '</option>';
+    }).join('') + '</select>';
+  let chosen = null;
+  if (c.exp) {
+    const cols = c.columns || [];
+    h += '<label class="tic-label" for="tic-c-column">Gradebook column to fill</label><select id="tic-c-column" data-tic="c-column"' + (cols.length ? '' : ' disabled') + '>' +
+      '<option value="">' + (c.busy === "columns" ? 'Reading the export…' : cols.length ? 'Choose the column' : 'Choose the assignment first') + '</option>' +
+      cols.map(function (col) {
+        return '<option value="' + esc(col.header) + '"' + (col.header === c.column ? ' selected' : '') + '>' + esc(col.header + (col.points ? " · " + col.points + " points" : "")) + '</option>';
+      }).join('') + '</select>';
+    chosen = cols.filter(function (col) { return col.header === c.column; })[0];
+    if (chosen && !chosen.points) {
+      h += '<label class="tic-label" for="tic-c-points">Full points for this column (the export doesn’t say)</label>' +
+        '<input type="number" min="0" step="any" class="tic-input" id="tic-c-points" data-tic="c-points" value="' + esc(c.points) + '" style="max-width:160px">';
+    } else if (chosen) {
+      h += '<p class="tic-muted" style="margin-top:6px">A valid code gets ' + esc(chosen.points) + ' points (from the export’s Points Possible row).</p>';
+    }
+  }
+  h += '<div class="tic-actions"><button type="button" class="tic-btn tic-primary" data-tic="c-run"' + (_ticCanvasReady() && !c.busy ? '' : ' disabled') + '>' + (c.busy === "run" ? 'Checking…' : 'Run the check') + '</button></div>';
+  if (c.msg) h += '<div class="tic-msg ' + (c.msg.ok ? 'tic-ok' : 'tic-err') + '">' + esc(c.msg.text) + '</div>';
+  if (c.result) h += _ticCanvasResult(c.result);
+  return h;
+}
+
+// A ZIP and an assignment; with an export, its column and the points too.
+function _ticCanvasReady() {
+  const c = _ticC;
+  if (!c.zip || !c.assignmentId || c.reading) return false;
+  if (!c.exp) return true;
+  const chosen = (c.columns || []).filter(function (col) { return col.header === c.column; })[0];
+  return !!(chosen && (chosen.points || Number(c.points) > 0));
+}
+
+function _ticCanvasResult(r) {
+  const LABELS = r.labels || {}; // 74's TCC_LABELS, sent with the result
+  let h = '<h3 class="tic-h3">Result: ' + esc(r.assignmentId) + ', ' + escNum(r.files) + ' file' + (r.files === 1 ? '' : 's') + '</h3>' +
+    '<table class="tic-table"><caption class="tic-sr">Submissions by result</caption><thead><tr><th scope="col">Result</th><th scope="col">Submissions</th></tr></thead><tbody>' +
+    Object.keys(LABELS).map(function (k) { return '<tr><td>' + esc(LABELS[k]) + '</td><td>' + escNum(r.counts[k]) + '</td></tr>'; }).join('') +
+    (r.noFile === null || r.noFile === undefined ? '' : '<tr><td>On the export, no file</td><td>' + escNum(r.noFile) + '</td></tr>') + '</tbody></table>';
+  (r.warnings || []).forEach(function (w) { h += '<p class="tic-note">' + esc(w) + '</p>'; });
+  h += '<div class="tic-links"><a href="' + esc(r.reportUrl) + '" target="_blank" rel="noopener">Open the report ↗</a>' +
+    (r.uploadUrl ? '<a href="' + esc(r.uploadUrl) + '" target="_blank" rel="noopener">Open the upload file ↗</a>' : '') + '</div>';
+  if (r.uploadUrl) {
+    h += '<p class="tic-muted">The upload file (' + esc(r.uploadName) + ', in ' + esc(r.folderName) + ') fills only “' + esc(r.column) + '”: ' + escNum(r.points) + ' points for each valid code, and a blank cell for everyone else. Canvas leaves a grade as it is when the cell is blank, so the file only adds completion for valid codes. Upload it in Canvas Grades with Import.</p>';
+  } else {
+    h += '<p class="tic-muted">The report is in ' + esc(r.folderName) + '. For a file that fills the gradebook, drop a gradebook export too and run the check again.</p>';
+  }
+  h += '<p class="tic-note">When you’re done, delete the ZIP from your computer’s Downloads folder: it holds students’ work and names.</p>';
+  const rows = r.rows || [];
+  if (rows.length) {
+    h += '<table class="tic-table"><caption class="tic-sr">Each submission</caption><thead><tr><th scope="col">Student</th><th scope="col">Period</th><th scope="col">Result</th><th scope="col">Note</th></tr></thead><tbody>' +
+      rows.map(function (x) { return '<tr><td>' + esc(x.student) + '</td><td>' + esc(x.period) + '</td><td>' + esc(LABELS[x.outcome] || x.outcome) + '</td><td>' + esc(x.note) + '</td></tr>'; }).join('') +
+      '</tbody></table>';
+  }
+  return h;
+}
+
+// The dropped or chosen files: a .zip is the submissions, a .csv the export.
+function _ticCanvasTake(files) {
+  const c = _ticC;
+  const skipped = [];
+  Array.prototype.forEach.call(files || [], function (f) {
+    const isZip = /\.zip$/i.test(f.name), isCsv = /\.csv$/i.test(f.name);
+    if (!isZip && !isCsv) { skipped.push(f.name + " (not a .zip or .csv)"); return; }
+    if (f.size > (isZip ? TCC_ZIP_MAX : TCC_CSV_MAX)) { skipped.push(f.name + " (over " + _tccSize(isZip ? TCC_ZIP_MAX : TCC_CSV_MAX) + ")"); return; }
+    const reader = new FileReader();
+    c.reading++;
+    reader.onload = function () {
+      c.reading--;
+      c.result = null;
+      if (isZip) {
+        c.zip = { name: f.name, size: f.size, b64: String(reader.result).split(",")[1] || "" };
+        _ticSay("Submissions ZIP ready: " + f.name + ".");
+        renderTurnInPanel();
+      } else {
+        c.exp = { name: f.name, text: String(reader.result) };
+        c.columns = null; c.column = "";
+        _ticSay("Gradebook export ready: " + f.name + ".");
+        _ticCanvasColumns();
+      }
+    };
+    reader.onerror = function () {
+      c.reading--;
+      c.msg = { ok: false, text: "Couldn’t read " + f.name + ". Try choosing it again." };
+      _ticSay(c.msg.text);
+      renderTurnInPanel();
+    };
+    if (isZip) reader.readAsDataURL(f); else reader.readAsText(f);
+  });
+  c.msg = skipped.length ? { ok: false, text: "Left out: " + skipped.join("; ") + "." } : null;
+  if (c.msg) _ticSay(c.msg.text);
+  renderTurnInPanel();
+}
+
+function _ticCanvasColumns() {
+  if (!_ticC.exp || !_ticC.assignmentId) { renderTurnInPanel(); return; }
+  _ticC.busy = "columns";
+  renderTurnInPanel();
+  google.script.run
+    .withSuccessHandler(function (res) {
+      _ticC.busy = "";
+      if (res && res.success) {
+        _ticC.columns = res.columns;
+        _ticC.column = res.preselect || "";
+        if (!res.columns.length) _ticC.msg = { ok: false, text: "That export has no assignment columns." };
+      } else {
+        _ticC.columns = null;
+        _ticC.msg = { ok: false, text: (res && res.error) || "Couldn’t read that export." };
+        _ticSay(_ticC.msg.text);
+      }
+      renderTurnInPanel();
+    })
+    .withFailureHandler(function (e) {
+      _ticC.busy = "";
+      _ticC.msg = { ok: false, text: "The page didn’t answer: " + (e && e.message ? e.message : "try again") };
+      renderTurnInPanel();
+    })
+    .getTurnInCanvasColumns(_ticC.exp.text, _ticC.assignmentId);
+}
+
+function _ticCanvasRun() {
+  const c = _ticC;
+  c.busy = "run";
+  c.msg = null;
+  c.result = null;
+  renderTurnInPanel();
+  _ticSay("Checking the submissions…");
+  google.script.run
+    .withSuccessHandler(function (res) {
+      c.busy = "";
+      if (res && res.success) {
+        c.result = res;
+        _ticSay("Done: " + res.counts.VALID + " valid code" + (res.counts.VALID === 1 ? "" : "s") + " in " + res.files + " file" + (res.files === 1 ? "" : "s") + ".");
+      } else {
+        c.msg = { ok: false, text: (res && res.error) || "The check didn’t finish." };
+        _ticSay(c.msg.text);
+      }
+      renderTurnInPanel();
+    })
+    .withFailureHandler(function (e) {
+      c.busy = "";
+      c.msg = { ok: false, text: "The check didn’t finish: " + (e && e.message ? e.message : "try again") };
+      renderTurnInPanel();
+      _ticSay(c.msg.text);
+    })
+    .runTurnInCanvasCheckFromPanel({ assignmentId: c.assignmentId, zipName: c.zip.name, zipBase64: c.zip.b64,
+      exportText: c.exp ? c.exp.text : "", column: c.column, points: c.points });
+}
+
+// The tab's listeners (the panel's body is re-rendered, so they sit on the document).
+function _tccEl(e) { return e.target.closest && e.target.closest("#turnin-modal-body [data-tic^='c-']"); }
+document.addEventListener("click", function (e) {
+  const el = _tccEl(e);
+  if (!el || el.tagName !== "BUTTON") return;
+  const what = el.getAttribute("data-tic");
+  if (what === "c-run") _ticCanvasRun();
+  else if (what === "c-clear-zip") { _ticC.zip = null; _ticC.result = null; renderTurnInPanel(); _ticSay("ZIP removed."); }
+  else if (what === "c-clear-export") { _ticC.exp = null; _ticC.columns = null; _ticC.column = ""; _ticC.result = null; renderTurnInPanel(); _ticSay("Export removed."); }
+});
+document.addEventListener("change", function (e) {
+  const el = _tccEl(e);
+  if (!el) return;
+  const what = el.getAttribute("data-tic");
+  if (what === "c-files") { _ticCanvasTake(el.files); return; }
+  if (what === "c-assignment") {
+    _ticC.assignmentId = el.value; _ticC.columns = null; _ticC.column = ""; _ticC.msg = null;
+    _ticCanvasColumns();
+  } else if (what === "c-column") { _ticC.column = el.value; renderTurnInPanel(); }
+  else return;
+  const again = document.getElementById(el.id);
+  if (again) again.focus();
+});
+document.addEventListener("input", function (e) {
+  const el = _tccEl(e);
+  if (!el || el.getAttribute("data-tic") !== "c-points") return;
+  _ticC.points = el.value;
+  const run = document.querySelector('#turnin-modal-body [data-tic="c-run"]');
+  if (run) run.disabled = !_ticCanvasReady() || !!_ticC.busy;
+});
+// A file dropped anywhere in the panel is not opened by the browser; only
+// the drop area takes it.
+["dragenter", "dragover"].forEach(function (type) {
+  document.addEventListener(type, function (e) {
+    if (!(e.target.closest && e.target.closest("#turnin-modal-body"))) return;
+    e.preventDefault();
+    const zone = e.target.closest('#turnin-modal-body [data-tic="c-drop"]');
+    if (zone) zone.classList.add("tcc-over");
+  });
+});
+document.addEventListener("dragleave", function (e) {
+  const zone = e.target.closest && e.target.closest('#turnin-modal-body [data-tic="c-drop"]');
+  if (zone && !zone.contains(e.relatedTarget)) zone.classList.remove("tcc-over");
+});
+document.addEventListener("drop", function (e) {
+  if (!(e.target.closest && e.target.closest("#turnin-modal-body"))) return;
+  e.preventDefault();
+  const zone = e.target.closest('#turnin-modal-body [data-tic="c-drop"]');
+  if (!zone) return;
+  zone.classList.remove("tcc-over");
+  if (!_ticC.busy) _ticCanvasTake(e.dataTransfer && e.dataTransfer.files);
+});
+</script>

@@ -1,0 +1,27 @@
+[
+  {
+    "file": "kos-personal/11_Registrar_CogRelay.gs",
+    "function": "runRegistrarIntake",
+    "reason": "Pre-existing gap surfaced when this check was introduced — genuinely untested today. Flagged for follow-up, not fixed as part of introducing this check."
+  },
+  {
+    "file": "kos-personal/2_Ingestion_Sensors.gs",
+    "function": "sensor3_externalTelemetry",
+    "reason": "Pre-existing gap surfaced when this check was introduced — genuinely untested today. Notably the same file as Sensor 1, the incident that motivated this whole check; worth prioritizing over the others in this list precisely because of that."
+  },
+  {
+    "file": "cas-ccps/scripts/25_WarmUpWriter.js",
+    "function": "registerDeliveredWarmUps",
+    "reason": "Pre-existing gap surfaced when this check was introduced — genuinely untested today. Flagged for follow-up."
+  },
+  {
+    "file": "cas-ccps/scripts/29_StudentContextAggregator.js",
+    "function": "runWeeklyStudentAggregation_",
+    "reason": "Pre-existing gap surfaced when this check was introduced — genuinely untested today. Shared by 2 of cas-ccps's 8 sub-projects (central-ledger, teacher-dashboard); one allowlist entry covers both. Flagged for follow-up."
+  },
+  {
+    "file": "cas-ccps/scripts/30_SCRSuggestionEngine.js",
+    "function": "runWeeklySCRSuggestionUpdate_",
+    "reason": "Pre-existing gap surfaced when this check was introduced — genuinely untested today. Flagged for follow-up."
+  }
+]

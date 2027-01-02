@@ -1,0 +1,378 @@
+name: gas-lint
+
+# tools/gas-lint/check.js is a repo-owned static analyzer for the
+# Google Apps Script systems in this repo (kos-personal, cas-ccps). It
+# already exits non-zero on any error-level finding — this workflow is
+# the only thing missing to make "run before trusting any change" an
+# enforced gate instead of a README instruction someone has to remember.
+# Push runs on main only (2026-11-20, audit 1.2): a PR's commits run once,
+# under pull_request; main still runs on push (the sandbox-deploy jobs need it).
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# Read-only by default; a job that needs more says so itself.
+permissions:
+  contents: read
+
+jobs:
+  gas-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '20'
+      - name: Run gas-lint
+        run: node tools/gas-lint/check.js
+      - name: Check documentation currency
+        # The docs-check job below asks whether a README was *touched*; it
+        # cannot catch a README that says something false. Every finding in
+        # the sweep that motivated this tool passed docs-check — including a
+        # deployment guide telling operators to run two functions that exist
+        # nowhere in the repo. See tools/doc-currency/README.md for what this
+        # does and, more importantly, what it still doesn't check.
+        #
+        # Runs after gas-lint on purpose: doc-currency requires gas-lint's
+        # stripCommentsAndStrings(), so a gas-lint failure is the more
+        # informative one to see first.
+        run: node tools/doc-currency/check.js
+      - name: Check the CAS setup guide's reference is current
+        # Packaging step 2: cas-ccps/docs/SETUP_GUIDE_REFERENCE.md is
+        # generated from the code (projects, manifests, Script Properties,
+        # triggers, Studio Flows). A change to any of those without
+        # regenerating it fails here. Fix: node tools/setup-guide/build.js.
+        # See tools/setup-guide/README.md.
+        run: node tools/setup-guide/build.js --check
+      - name: Check the archive's catalog and indexes
+        # archive/catalog.jsonl holds one record per archived file; the
+        # indexes, the by-system and by-#N views and entries.jsonl are
+        # generated from it. Fails on a file with no record, a record with
+        # no file, a record in the wrong school quarter for its date, or a
+        # stale generated file. Fix: node tools/archive/build.js. See
+        # tools/archive/README.md.
+        run: node tools/archive/build.js --check
+      - name: Release check (Drive IDs and links, exports, LICENSE, secrets, student data)
+        # Plan item L1. Prints every finding, values redacted. The gate is
+        # ON (the operator, 2026-11-20): any finding in a failing bucket
+        # fails the build. What it lets through is named, with why, in
+        # tools/release-check/allow.json. See tools/release-check/README.md.
+        # Its student-data bucket is student-data-scan's own rules and
+        # allowlist (decision #3, 2026-10-19), where never what; CI ran
+        # that scan as a separate step until 2026-11-21 (structure audit
+        # 3.10). Roster names need a Canvas export, which never comes near
+        # CI: the operator runs student-data-scan --roster locally.
+        run: node tools/release-check/check.js --gate
+      - name: Data axioms (bell schedules, early-release dates, lesson data)
+        # SPRINTS_2027-01 B.1. Gates from the start: its first run over the
+        # repo was clean. See tools/data-axioms/README.md.
+        run: node tools/data-axioms/check.js
+      - name: Release record (a changed prompt or flow says which release it needs)
+        # tools/kos-library/README.md: "When a prompt or a flow changes".
+        run: node tools/kos-library/release.js --check
+      - name: Verify cas-ccps clasp-sync builds cleanly
+        run: node tools/clasp-sync/sync.js
+      - name: Run the leader-hub + tooling regression suite (tests/)
+        # Rebuilds the coverage leader-hub/README.md describes past
+        # sessions getting from ad hoc, never-committed Node harnesses
+        # (verify_ee2.js, verify_gg1.js, etc.) as a permanent, CI-enforced
+        # asset instead — see tests/leaderhub/*.test.js and
+        # tests/harness/*.js. Zero dependencies (Node's built-in test
+        # runner + vm module only), so no install step is needed here.
+        #
+        # FIXED: a quoted "tests/**/*.test.js" left glob expansion to
+        # Node's own --test path handling, which behaves differently
+        # across Node versions - it silently found nothing ("Could not
+        # find '.../tests/**/*.test.js'", exit 1) on the Node 20.20.2
+        # this workflow actually pins, despite passing locally on a
+        # newer Node during development. Unquoted, explicit per-directory
+        # globs are expanded by the shell BEFORE node ever sees them, so
+        # this doesn't depend on any Node version's own glob support.
+        #
+        # FIXED (doc-currency sweep, Round 16): this step inlined its own
+        # copy of the glob and omitted tests/kos-personal/ entirely, which
+        # package.json's own `npm test` includes. Six files never ran in
+        # CI, including all four added to cover the council-sequestration
+        # fix (BRIDGE_FIDELITY_001) — exactly the regression coverage the
+        # deleted triggerCouncilSimulation() needed. `npm run` scripts
+        # execute through a shell like any other `run:` step, so this
+        # keeps the same unquoted-glob fix above while collapsing back to
+        # one definition of "the test suite" instead of two that drift.
+        # Once, with coverage on (2026-11-20, audit 1.2): the coverage-gaps step
+        # below reads this run's coverage instead of running the suite again.
+        env:
+          NODE_V8_COVERAGE: ${{ runner.temp }}/coverage
+        run: npm test
+      - name: Check for scheduled trigger handlers with zero test coverage
+        # tools/coverage-gaps/ (process-hardening sprint, Phase 0a) — not
+        # gas-lint (source-only, no execution): this actually re-runs the
+        # test suite under Node's built-in V8 coverage instrumentation to
+        # answer "did any test ever call this ScriptApp.newTrigger()
+        # handler at all." sensor1_scanInboundSessions had ZERO coverage of
+        # this kind for most of this repo's life; nothing caught that until
+        # an incident forced discovering it mid-fix. Scoped to scheduled/
+        # triggered handlers specifically, not every function — see this
+        # tool's own header for why that scope, not "every function."
+        run: node tools/coverage-gaps/check.js --coverage-dir "${{ runner.temp }}/coverage"
+      - name: Syntax-check student-leader-hub.html's inline <script> blocks
+        # The enforced version of the "Verified with node --check on both
+        # <script> blocks" note leader-hub/README.md repeats after nearly
+        # every round of changes to this file — see tools/html-lint/.
+        #
+        # leader-hub/archived/ (including the EARLY_PROTOTYPE file this
+        # command used to also check) was deleted repo-wide as confirmed
+        # dead code - recover it with `git fetch origin pre-archive-cleanup`
+        # then `git show origin/pre-archive-cleanup:<path>` (a fresh clone
+        # does not have that branch locally; there is no tag of that name).
+        run: |
+          node tools/html-lint/check.js \
+            leader-hub/student-leader-hub.html
+      - name: Lint this repo's own GitHub Actions workflow files
+        # Catches exactly the class of bug that broke this file once already
+        # (a bare `secrets.X` reference inside an `if:` conditional, which
+        # GitHub rejects at parse time with zero jobs ever running — a
+        # generic YAML parser like PyYAML/js-yaml doesn't catch this, since
+        # it's a GitHub Actions expression-context rule, not a YAML syntax
+        # error). The script holds the pinned version and its checksum, and
+        # tries a failed download again. No third-party marketplace action.
+        run: |
+          bash tools/watchdog/get-actionlint.sh
+          ./actionlint
+
+  # The tests that open a page in a real browser: both dashboards against
+  # WCAG 2.1 A and AA, the Teacher Dashboard's layout, and the warm-up score
+  # panel. The gas-lint job skips them (tests/harness/browser.js); here a
+  # missing browser or library is an error. On its own runner so the browser
+  # doesn't share one with the whole suite.
+  browser-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '20'
+      - name: Install Playwright, axe-core (package-lock.json) and Chromium
+        run: |
+          npm ci --ignore-scripts
+          npx playwright install --with-deps --only-shell chromium
+      - name: Run the browser tests
+        env:
+          KOS_REQUIRE_BROWSER: '1'
+        run: npm run test:browser
+
+  # This repo has six READMEs, not one (root plus one per top-level system) —
+  # a straight port of a single-README docs-check would be wrong here: a new
+  # file under cas-ccps/ needs cas-ccps/README.md touched, not just any
+  # README in the repo. Ported from Mothership's own docs-check job
+  # (.github/workflows/ci.yml there) with that mapping added.
+  docs-check:
+    runs-on: ubuntu-latest
+    # Only meaningful against a PR's own diff - the "did docs come along
+    # with this new file" question doesn't apply to a push run, which has
+    # no base to diff against.
+    if: github.event_name == 'pull_request'
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Full history, not the default shallow clone - needed to diff
+          # reliably against the PR's base sha below.
+          fetch-depth: 0
+
+      - name: Require the matching system's README updated alongside new capability files
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          set -e
+          if echo "$PR_TITLE $PR_BODY" | grep -qi '\[skip-docs-check\]'; then
+            echo "Skip marker found - not requiring a README update for this PR."
+            exit 0
+          fi
+
+          added_files=$(git diff --diff-filter=A --name-only "$BASE_SHA" "$HEAD_SHA")
+          changed_files=$(git diff --name-only "$BASE_SHA" "$HEAD_SHA")
+
+          fail=0
+          for dir in cas-ccps kos-personal leader-hub drive-curation meta tests tools; do
+            new_in_dir=$(echo "$added_files" | grep -E "^${dir}/" | grep -v "^${dir}/README\.md$" || true)
+            if [ -z "$new_in_dir" ]; then continue; fi
+            if echo "$changed_files" | grep -qx "${dir}/README.md"; then
+              echo "New file(s) under $dir/ and $dir/README.md was updated in the same PR:"
+              echo "$new_in_dir"
+              continue
+            fi
+            echo "::error::This PR adds new file(s) under $dir/ but never touches $dir/README.md:"
+            echo "$new_in_dir"
+            fail=1
+          done
+
+          # tests/ and tools/ have their own READMEs since 2026-11-21 (the
+          # root README's test and tool inventories moved there).
+          # A new top-level file (not inside any of the folders above)
+          # is checked against the root README instead. archive/ is left out:
+          # an archived file is documented by its record in
+          # archive/catalog.jsonl and the generated indexes, which
+          # `node tools/archive/build.js --check` (gas-lint job) enforces.
+          new_at_root=$(echo "$added_files" | grep -vE "^(cas-ccps|kos-personal|leader-hub|drive-curation|meta|tests|tools|archive)/" | grep -v '^README\.md$' || true)
+          if [ -n "$new_at_root" ]; then
+            if echo "$changed_files" | grep -qx 'README.md'; then
+              echo "New top-level file(s) and README.md was updated in the same PR:"
+              echo "$new_at_root"
+            else
+              echo "::error::This PR adds new top-level file(s) but never touches README.md:"
+              echo "$new_at_root"
+              fail=1
+            fi
+          fi
+
+          if [ "$fail" = "1" ]; then
+            echo ""
+            echo "Update the matching README to describe what this adds, or add '[skip-docs-check]' to the PR title/description if this genuinely needs no documentation."
+            exit 1
+          fi
+
+  # ── Sandbox deploy (R10 — tools/clasp-sync/DEPLOYMENT_RUNBOOK.md §3.5) ──
+  # Pushes HEAD to disconnected *sandbox* copies of the cas-ccps/kos-personal
+  # projects — never the real district-owned production projects (see the
+  # runbook's own "practice field vs. real stadium" framing). Chained after
+  # gas-lint via `needs:` (only possible because this job lives in the same
+  # workflow file, not a separate one) so a lint failure blocks a sandbox
+  # push. Only fires on a push to main — not every branch/PR, to avoid
+  # sandbox-pushing work-in-progress code.
+  #
+  # Needs two repo secrets, NEITHER of which exists yet as of this commit —
+  # see the sandbox-deploy-not-configured job below for the visible status
+  # this shows in the meantime:
+  #   CLASP_SANDBOX_CREDENTIALS — the *contents* of a sandbox-only Google
+  #     account's ~/.clasprc.json (from running `clasp login` on that
+  #     account, never the district/production account). Treat like a
+  #     password; rotate periodically (re-run clasp login, update the
+  #     secret).
+  #   CAS_SANDBOX_SCRIPT_IDS — one JSON object mapping every project this
+  #     job pushes to its own *sandbox* Script ID, e.g.:
+  #       {"central-ledger":"...", "unified-manual":"...",
+  #        "master-student-template":"...", "rubric-response-sheet":"...",
+  #        "teacher-matrix-sheet":"...", "teacher-dashboard":"...",
+  #        "student-dashboard":"...", "kos-personal":"..."}
+  #     Each ID comes from the runbook's §3.2 sandbox-copy process (Drive →
+  #     Make a copy → Extensions → Apps Script → Project Settings → Script
+  #     ID) — none of these sandbox copies exist yet either; build them
+  #     before this secret means anything. A project missing from this map
+  #     is skipped (logged, not a failure) rather than blocking the rest.
+  #     One combined secret instead of one-per-project purely to keep repo
+  #     secrets management from growing to 9+ entries — the runbook's own
+  #     illustrative job didn't spell out where these files come from in
+  #     CI (cas-ccps/clasp/local/ is gitignored, so a fresh checkout never
+  #     has them); this fills that gap. (studio-steps was archived
+  #     2026-11-17, clean-up C1, and is no longer pushed.)
+  #
+  # GitHub Actions does not allow a bare `secrets.X` reference inside an
+  # `if:` conditional (only inside `env:`/step bodies) — an earlier version
+  # of this file tried that directly and GitHub rejected the whole workflow
+  # at parse time (0 jobs ever ran, both pushes showed "failure" with no
+  # job list). This job below reads the secrets into a plain string output
+  # instead, and every `if:` downstream compares against that output, never
+  # against `secrets.*` directly.
+  check-sandbox-secrets:
+    needs: [gas-lint]
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    outputs:
+      configured: ${{ steps.check.outputs.configured }}
+    steps:
+      - id: check
+        run: |
+          if [ -n "$HAS_CREDS" ] && [ -n "$HAS_IDS" ]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+          fi
+        env:
+          HAS_CREDS: ${{ secrets.CLASP_SANDBOX_CREDENTIALS }}
+          HAS_IDS: ${{ secrets.CAS_SANDBOX_SCRIPT_IDS }}
+
+  sandbox-deploy:
+    needs: [gas-lint, check-sandbox-secrets]
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push' && needs.check-sandbox-secrets.outputs.configured == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '20'
+      # Pinned: this job holds the sandbox clasp credentials, so a new
+      # clasp release must not run with them until someone chooses it.
+      # 3.x is what run.js and SANDBOX_CI_SETUP.md are written for (the
+      # .clasprc.json format, show-authorized-user); this job only runs
+      # `clasp push --force`. Bump it on purpose, in its own PR.
+      - run: npm install -g @google/clasp@3.4.1
+      - name: Restore sandbox-account clasp credentials
+        run: echo "$CLASP_SANDBOX_CREDENTIALS" > "$HOME/.clasprc.json"
+        env:
+          CLASP_SANDBOX_CREDENTIALS: ${{ secrets.CLASP_SANDBOX_CREDENTIALS }}
+      - name: Materialize sandbox .clasp.json files from the ID map secret
+        run: |
+          node -e '
+            const fs = require("fs");
+            const path = require("path");
+            const ids = JSON.parse(process.env.CAS_SANDBOX_SCRIPT_IDS);
+            const casNames = ["central-ledger","unified-manual","master-student-template","rubric-response-sheet","teacher-matrix-sheet","teacher-dashboard","student-dashboard"];
+            fs.mkdirSync("cas-ccps/clasp/local", { recursive: true });
+            for (const name of casNames) {
+              if (!ids[name]) { console.warn("No sandbox Script ID for " + name + " in CAS_SANDBOX_SCRIPT_IDS — that project will be skipped."); continue; }
+              fs.writeFileSync(
+                path.join("cas-ccps/clasp/local", name + ".clasp.json"),
+                JSON.stringify({ scriptId: ids[name], rootDir: "." }, null, 2)
+              );
+            }
+            if (ids["kos-personal"]) {
+              fs.writeFileSync("kos-personal/.clasp.json", JSON.stringify({ scriptId: ids["kos-personal"], rootDir: "." }, null, 2));
+            } else {
+              console.warn("No sandbox Script ID for kos-personal in CAS_SANDBOX_SCRIPT_IDS — that push will be skipped.");
+            }
+          '
+        env:
+          CAS_SANDBOX_SCRIPT_IDS: ${{ secrets.CAS_SANDBOX_SCRIPT_IDS }}
+      - name: Rebuild and push HEAD-safe web apps (teacher-dashboard, student-dashboard)
+        run: |
+          for p in teacher-dashboard student-dashboard; do
+            if [ ! -f "cas-ccps/clasp/local/$p.clasp.json" ]; then echo "Skipping $p — no sandbox Script ID configured."; continue; fi
+            node tools/clasp-sync/sync.js "$p"
+            (cd "cas-ccps/.clasp-build/$p" && clasp push --force)
+          done
+      - name: Rebuild and push sandbox copies of the five trigger-driven projects
+        run: |
+          for p in central-ledger unified-manual master-student-template rubric-response-sheet teacher-matrix-sheet; do
+            if [ ! -f "cas-ccps/clasp/local/$p.clasp.json" ]; then echo "Skipping $p — no sandbox Script ID configured."; continue; fi
+            node tools/clasp-sync/sync.js "$p"
+            (cd "cas-ccps/.clasp-build/$p" && clasp push --force)
+          done
+      - name: kos-personal (no live audience — safe to fold in here too)
+        run: |
+          if [ -f "kos-personal/.clasp.json" ]; then
+            (cd kos-personal && clasp push --force)
+          else
+            echo "Skipping kos-personal — no sandbox Script ID configured."
+          fi
+
+  # A visible, always-green placeholder so "the sandbox-deploy job doesn't
+  # even show up" doesn't get mistaken for "it's broken" — runs only when
+  # the real job above would be skipped for lack of configuration, and
+  # just says so plainly, with a pointer to what to add.
+  sandbox-deploy-not-configured:
+    needs: [gas-lint, check-sandbox-secrets]
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push' && needs.check-sandbox-secrets.outputs.configured == 'false'
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "sandbox-deploy is not configured yet — two repo secrets are missing:"
+          echo "  CLASP_SANDBOX_CREDENTIALS  (a sandbox-only account's clasp login)"
+          echo "  CAS_SANDBOX_SCRIPT_IDS     (a JSON map of project name -> sandbox Script ID)"
+          echo "See this workflow file's own comment above the sandbox-deploy job, and"
+          echo "tools/clasp-sync/DEPLOYMENT_RUNBOOK.md sections 3.2 and 3.5, for how to set these up."

@@ -1,0 +1,1167 @@
+{
+  "_note": "Competency tiers per assignment (decided 2026-10-20). primary must be MET; secondary (1-2) at least PARTIALLY MET; tertiary never required, noted under ALSO SHOWN when the work shows one. Read by tools/cas-ccps/build-lesson-assignments.js. Every assignment (terms 1-4 and the 8177 lessons placed in no quarter) drafted from each task text and approved as drafted 2026-10-20; tweak entries as lessons are taught. why says which part of the task evidences the primary and secondaries.",
+  "8175-L01": {
+    "primary": "8175-39",
+    "secondary": [
+      "8175-43",
+      "8175-41"
+    ],
+    "tertiary": [
+      "8175-11",
+      "8175-45",
+      "8175-47"
+    ],
+    "why": "Part 1 (time period and focus of each of the seven eras, from the Trade Era to the Collaboration Era) evidences explaining marketing as it relates to the industry (39); Part 4 naming the seven functions with two sports/entertainment examples evidences marketing functions (43) and Part 2 contrasting the Selling and Marketing Company eras evidences the marketing concept (41). Revised 2026-10-20: 45 (the industry's past, present and future) was primary, but the task traces marketing's eras, not the industry's history."
+  },
+  "8175-L02": {
+    "primary": "8175-107",
+    "secondary": [
+      "8175-3"
+    ],
+    "tertiary": [],
+    "why": "Naming something the student does out of intrinsic motivation and explaining why they enjoy it evidences personal interests (107); describing what drives them to do it without reward evidences initiative and self-direction (3)."
+  },
+  "8175-L03": {
+    "primary": "8175-64",
+    "secondary": [
+      "8175-107"
+    ],
+    "tertiary": [
+      "8175-12",
+      "8175-56"
+    ],
+    "why": "Question 2 (the USP and why a team should pick you over 100 other applicants) and Question 3 (who you serve) evidence positioning relative to competitors and as seen by the audience (64); Question 1 (the value your strengths and attributes provide) evidences personal skills (107)."
+  },
+  "8175-L04": {
+    "primary": "8175-56",
+    "secondary": [
+      "8175-105",
+      "8175-2"
+    ],
+    "tertiary": [
+      "8175-57",
+      "8175-86"
+    ],
+    "why": "Sections 1 and 3 (what makes the figure known, how others describe them) evidence explaining a brand and its personality (56); Section 2 (a strength, weakness, opportunity and threat) evidences SWOT components (105) and judging whether the public reputation matches who they really seem to be evidences critical thinking (2). Opportunity and threat added 2026-10-20."
+  },
+  "8175-L05": {
+    "primary": "8175-12",
+    "secondary": [
+      "8175-3"
+    ],
+    "tertiary": [
+      "8175-109"
+    ],
+    "why": "The 5-sentence reflection on current support communities, what they have done for the student and which ones hinder success evidences life-management skills (12); explaining how the student will join new communities that offer support evidences initiative and self-direction (3). Revised 2026-10-20: 109 (an industry networking plan) was secondary, but the task is about personal support, not industry contacts."
+  },
+  "8175-L06": {
+    "primary": "8175-20",
+    "secondary": [
+      "8175-112",
+      "8175-21"
+    ],
+    "tertiary": [
+      "8175-5"
+    ],
+    "why": "The 100-word plan to practice soft skills (patience, face-to-face communication, resilience) before a new job evidences professionalism (20); the specific action for an interview setting evidences the interview process (112) and the written plan itself evidences writing (21)."
+  },
+  "8175-L07": {
+    "primary": "8175-4",
+    "secondary": [
+      "8175-51",
+      "8175-20"
+    ],
+    "tertiary": [
+      "8175-6",
+      "8175-49"
+    ],
+    "why": "The initial post outlining how the student would react to the chosen scenario evidences integrity (4); naming what is unethical in the scenario (favoritism, fudged numbers, derogatory comments, intimidation) evidences ethical vs. unethical practices (51) and the required professional tone of the planned response evidences professionalism (20). Peer replies are not evidence."
+  },
+  "8175-L08": {
+    "primary": "8175-50",
+    "secondary": [
+      "8175-48",
+      "8175-18"
+    ],
+    "tertiary": [
+      "8175-7"
+    ],
+    "why": "The 3-5 slide deck following the Rule of Six with a speaker-notes script evidences presentation skills (50); labeling verbal, nonverbal and visual communication in the notes evidences types of communication (48) and the high-contrast slide build in PowerPoint/Google Slides evidences technology proficiency (18)."
+  },
+  "8175-L09": {
+    "primary": "8175-56",
+    "secondary": [
+      "8175-54",
+      "8175-21"
+    ],
+    "tertiary": [
+      "8175-2",
+      "8175-57"
+    ],
+    "why": "Defining branding (what it is not, the real-brand example, the brand as a promise) evidences explaining branding (56); writing it for someone with no business background evidences translating technical language (54) and the 250-word structured response evidences writing (21)."
+  },
+  "8175-L10": {
+    "primary": "8175-52",
+    "secondary": [
+      "8175-55",
+      "8175-21"
+    ],
+    "tertiary": [
+      "8175-9",
+      "8175-11",
+      "8175-46",
+      "8175-53"
+    ],
+    "why": "The Action, Emotion and Value questions (what set the company apart, how it felt, what it did to perceived value) evidence the importance of customer service (52); the Recovery question applying the LAST steps evidences complaint-handling procedures (55) and the 10-sentence reflection evidences writing (21)."
+  },
+  "8175-L11": {
+    "primary": "8175-57",
+    "secondary": [
+      "8175-42",
+      "8175-59"
+    ],
+    "tertiary": [
+      "8175-21",
+      "8175-47"
+    ],
+    "why": "Section 2 assessing the Cavalier brand (logo, colors, reputation) evidences branding in this context (57); Section 1 demographics and psychographics evidences target marketing (42) and the areas for improvement plus Section 3 trends affecting rebranding evidence reasons for rebranding (59)."
+  },
+  "8175-L12": {
+    "primary": "8175-105",
+    "secondary": [
+      "8175-101"
+    ],
+    "tertiary": [
+      "8175-102"
+    ],
+    "why": "Two internal strengths and weaknesses and two external opportunities and threats evidence SWOT components (105); placing the team against rivals and competitor threats evidences competition in the industry (101)."
+  },
+  "8175-L13": {
+    "primary": "8175-103",
+    "secondary": [
+      "8175-50",
+      "8175-1"
+    ],
+    "tertiary": [
+      "8175-85"
+    ],
+    "why": "The three open, unbiased focus-group questions (the slide the teacher grades first) evidence the importance of research (103); the 5-7 slide deck evidences presentation skills (50) and the new tagline/theme and desired-future vision evidence creativity (1)."
+  },
+  "8175-L14": {
+    "primary": "8175-69",
+    "secondary": [
+      "8175-47",
+      "8175-50"
+    ],
+    "tertiary": [
+      "8175-7",
+      "8175-10",
+      "8175-15",
+      "8175-23",
+      "8175-24",
+      "8175-25",
+      "8175-26",
+      "8175-27",
+      "8175-28",
+      "8175-30",
+      "8175-44",
+      "8175-68",
+      "8175-106"
+    ],
+    "why": "The Ownership point (the business's ownership type and how it changes who decides and who takes risk) evidences business ownership (69); the 5-year Future Forecast based on AI and trends evidences trends and innovations (47) and the minimal-text slide deck built from the script evidences presentation skills (50)."
+  },
+  "8177-the-business-of-the-game": {
+    "primary": "8177-86",
+    "secondary": [
+      "8177-52",
+      "8177-50"
+    ],
+    "tertiary": [
+      "8177-15",
+      "8177-24",
+      "8177-53",
+      "8177-94"
+    ],
+    "why": "Part 3 (top three revenue sources, each with how it brings in money) evidences revenue sources (86); Part 2 (owner and ownership type with how you know) evidences organizational structures (52) and Part 4 (one specific effect on the home city) evidences local economic impact (50)."
+  },
+  "8177-brand-board": {
+    "primary": "8177-1",
+    "secondary": [
+      "8177-45",
+      "8177-42"
+    ],
+    "tertiary": [
+      "8177-11",
+      "8177-21",
+      "8177-93",
+      "8177-97"
+    ],
+    "why": "Inventing the event or venue and building the brand board (palette, font, two logo versions, three words, four images) evidences creativity (1); Part 4 (how colors and logo show up inside the venue) evidences facilities management/atmospherics (45) and setting the visual identity every campaign for the event will use evidences the manager's decision-making for campaigns (42). Revised 2026-10-20: 93 (what motivates attendance) was secondary; 42 is closer to branding. The 8177 task list has no branding competency."
+  },
+  "8177-the-4-ps-of-the-fan-experience": {
+    "primary": "8177-97",
+    "secondary": [
+      "8177-46"
+    ],
+    "tertiary": [
+      "8177-10",
+      "8177-47"
+    ],
+    "why": "Parts 1-5 (product, price, place, promotion and how changing one P affects the others) evidence a marketing plan (97); Part 2 (price, cost to make and profit per item for an item sold only at the venue) evidences on-site revenue streams (46)."
+  },
+  "8177-chhs-school-store-company-description": {
+    "primary": "8177-21",
+    "secondary": [
+      "8177-56",
+      "8177-23"
+    ],
+    "tertiary": [
+      "8177-11",
+      "8177-93"
+    ],
+    "why": "The 5-sentence company description in a professional voice evidences writing (21); naming what the shop is, how it is run, its customers and its USP evidences business-start-up steps (customer segments, value proposition) (56), and writing the company description as the first section of the store's business plan evidences planning within an organization (23). Revised 2026-10-20: 93 (what motivates people to attend events) was secondary; the task is about the store, not an event. The 8177 task list has no branding competency."
+  },
+  "8177-what-is-branding-reflection-essay": {
+    "primary": "8177-21",
+    "secondary": [
+      "8177-2"
+    ],
+    "tertiary": [
+      "8177-11",
+      "8177-97"
+    ],
+    "why": "The 500-word essay with a plain definition, three example paragraphs and plain-language term explanations evidences writing (21); Part 1 (what each project taught about branding) and Part 3 (finding and rewriting sentences a beginner wouldn't understand) evidence critical thinking (2)."
+  },
+  "8177-employee-handbook-operations": {
+    "primary": "8177-25",
+    "secondary": [
+      "8177-95",
+      "8177-58"
+    ],
+    "tertiary": [
+      "8177-4",
+      "8177-5",
+      "8177-10",
+      "8177-14",
+      "8177-20",
+      "8177-45",
+      "8177-72",
+      "8177-73"
+    ],
+    "why": "Part 2's Z-Out (what is counted, the float subtracted, checked against the daily sales report) and Part 3's Two-Person and scan-everything rules against shrink evidence financial responsibility (25); Part 1 (each role's responsibility and what goes wrong without it) evidences personnel needs (95) and Part 4 (what you say to the waiting line) evidences customer-service techniques (58)."
+  },
+  "8175-L15": {
+    "primary": "8175-98",
+    "secondary": [
+      "8175-15",
+      "8175-21"
+    ],
+    "tertiary": [
+      "8175-29",
+      "8175-99",
+      "8175-100"
+    ],
+    "why": "The 200-word persuasive essay on whether hosting is a smart investment (cost, revenue, white elephants) evidences economic concepts (98); Part 1 research with at least 3 cited sources evidences information literacy (15) and the essay itself evidences writing (21)."
+  },
+  "8175-L16": {
+    "primary": "8175-19",
+    "secondary": [
+      "8175-67",
+      "8175-95"
+    ],
+    "tertiary": [
+      "8175-40",
+      "8175-66",
+      "8175-97",
+      "8175-101"
+    ],
+    "why": "Part 1 break-even calculations for Scenarios A and B with shown work evidence math (19); choosing and justifying skimming vs. penetration evidences pricing strategies (67) and the priced combo with a fan rationale evidences bundling (95)."
+  },
+  "8175-L17": {
+    "primary": "8175-70",
+    "secondary": [
+      "8175-51",
+      "8175-71"
+    ],
+    "tertiary": [
+      "8175-100"
+    ],
+    "why": "Identifying producer, intermediary and consumer in the ticket chain evidences distribution (70); the 100-word opinion piece on bot scalping evidences ethical vs. unethical practices (51) and the stadium-vs-club venue question evidences distribution challenges (71)."
+  },
+  "8175-L18": {
+    "primary": "8175-60",
+    "secondary": [
+      "8175-42",
+      "8175-87"
+    ],
+    "tertiary": [
+      "8175-10",
+      "8175-65",
+      "8175-76"
+    ],
+    "why": "Section 1 (name, concept, rules, appeal of the new sport) evidences product planning (60); Section 2 demographics/psychographics evidences target marketing (42) and Section 3 sponsor selection and rationale evidences sponsorship (87)."
+  },
+  "8175-L19": {
+    "primary": "8175-93",
+    "secondary": [
+      "8175-73",
+      "8175-104"
+    ],
+    "tertiary": [
+      "8175-22",
+      "8175-42",
+      "8175-60",
+      "8175-61",
+      "8175-75",
+      "8175-77",
+      "8175-84"
+    ],
+    "why": "The two-month hype-cycle timeline and pitch (customer profile, branding message, ad mockup, PR points, metrics) evidence promotional campaign elements (93); the weekly mix of public appearance, fan interaction and interview evidences promotional roles (73) and the cost/payoff estimate evidences ROI analysis (104)."
+  },
+  "8175-L20": {
+    "primary": "8175-83",
+    "secondary": [
+      "8175-11",
+      "8175-90"
+    ],
+    "tertiary": [
+      "8175-2",
+      "8175-8"
+    ],
+    "why": "The Impact question (how the partnership helps the athlete's personal brand and the non profit) evidences public relations (83); explaining the athlete-cause connection and benefit to both sides evidences big-picture thinking (11), and the cause co-branding partnership evidences a sponsorship trend (90)."
+  },
+  "8175-L21": {
+    "primary": "8175-87",
+    "secondary": [
+      "8175-88",
+      "8175-58"
+    ],
+    "tertiary": [
+      "8175-89",
+      "8175-91"
+    ],
+    "why": "The 5-sentence naming-rights proposal evidences sponsorship (87); the sponsor-vs-endorser explanation with a reason for each evidences 88, and defining and judging ambush marketing evidences brand protection (58)."
+  },
+  "8175-L22": {
+    "primary": "8175-93",
+    "secondary": [
+      "8175-92",
+      "8175-1"
+    ],
+    "tertiary": [
+      "8175-50",
+      "8175-74",
+      "8175-87"
+    ],
+    "why": "The Strategy slides (awareness, fundraising idea, chosen promotion) plus visuals evidence a promotional campaign (93); the sales promotion with one advantage and one disadvantage evidences 92, and the original cleat design and three-brand merch item evidence creativity (1)."
+  },
+  "8175-L23": {
+    "primary": "8175-1",
+    "secondary": [
+      "8175-75",
+      "8175-82"
+    ],
+    "tertiary": [
+      "8175-10",
+      "8175-14",
+      "8175-50",
+      "8175-81"
+    ],
+    "why": "The finished publication (eye-catching cover, articles, layout) evidences creativity (1); the colorful advertisements evidence advertisement elements (75) and 'Going Digital' (two ways to make money online) evidences digital revenue (82)."
+  },
+  "8177-school-store-planogram-customer-experience": {
+    "primary": "8177-45",
+    "secondary": [
+      "8177-22",
+      "8177-95"
+    ],
+    "tertiary": [
+      "8177-1",
+      "8177-11",
+      "8177-72",
+      "8177-73",
+      "8177-92"
+    ],
+    "why": "The top-down map with traffic flow, bottleneck fix and merchandise/hot/impulse zones evidences facilities management (45); Part 4 marking exits and 36-inch walkways evidences workplace safety (22) and placing each staff member with a reason evidences personnel needs (95)."
+  },
+  "8177-product-pitch-financial-analysis": {
+    "primary": "8177-19",
+    "secondary": [
+      "8177-96",
+      "8177-93"
+    ],
+    "tertiary": [
+      "8177-2",
+      "8177-7"
+    ],
+    "why": "Part 5 calculations (cost per item, profit, margin, batch cost, break-even, expected profit, turnover) evidence math (19); Part 3 real-supplier materials costing and production capacity evidences financial resources required (96), and Part 2 (who buys it and when) evidences consumer motivation (93)."
+  },
+  "8177-the-economics-of-the-arena": {
+    "primary": "8177-19",
+    "secondary": [
+      "8177-94",
+      "8177-2"
+    ],
+    "tertiary": [
+      "8177-86"
+    ],
+    "why": "Part 1 revenue calculations at every price for three games evidence math (19); Part 3 explaining why the playoff game outprices Snowy Tuesday evidences popularity/competitive factors and attendance (94), and Parts 2 and 4 (choosing a price from the math, taking a side on fairness) evidence critical thinking (2)."
+  },
+  "8175-L24": {
+    "primary": "8175-94",
+    "secondary": [
+      "8175-96"
+    ],
+    "tertiary": [
+      "8175-7",
+      "8175-10"
+    ],
+    "why": "Part 1 (define personal and non-personal selling with two benefits and two negatives of each) evidences types of selling (94); Part 2 (the six steps of the selling process in order) evidences the selling process (96)."
+  },
+  "8175-L25": {
+    "primary": "8175-15",
+    "secondary": [
+      "8175-1",
+      "8175-8"
+    ],
+    "tertiary": [],
+    "why": "The step-up from 8110's journey and Valentine: researching how one Black entrepreneur in sports, entertainment or events built a brand, in credible sources, is information literacy (15); the card in the business's own brand style is creativity (1); planning a tribute that honors their real impact with care and accurate facts is respect for diversity (8)."
+  },
+  "8175-L26": {
+    "primary": "8175-12",
+    "secondary": [
+      "8175-7",
+      "8175-109"
+    ],
+    "tertiary": [],
+    "why": "The step-up from 8110's product pitch: the product is the student. Choosing what they bring for one organization is career management (12); the recorded 30-second pitch is speaking (7); where to use it, what to ask and how to follow up is a networking plan (109)."
+  },
+  "8175-L27": {
+    "primary": "8175-72",
+    "secondary": [
+      "8175-79",
+      "8175-104"
+    ],
+    "tertiary": [
+      "8175-2",
+      "8175-78",
+      "8175-80"
+    ],
+    "why": "Part 1 (specific marketing examples noticed over break) and the reverse engineering of how the campaign went from idea to ad evidence promotion and the promotional mix (72); Keeping You (follow, email sign-up, loyalty app, discount code) evidences attracting and keeping customers (79) and Was It Worth It (how the company could tell the campaign earned back its cost) evidences ROI (104)."
+  },
+  "8175-L28": {
+    "primary": "8175-62",
+    "secondary": [
+      "8175-2",
+      "8175-17"
+    ],
+    "tertiary": [
+      "8175-103"
+    ],
+    "why": "Writing two quantitative and one qualitative question meant to find out what customers want from a new service evidences the role of market research (62); the Bias Check (spotting and rewriting leading questions) evidences critical thinking (2) and building and sending the survey in Google Forms evidences IT tools (17)."
+  },
+  "8175-L29": {
+    "primary": "8175-105",
+    "secondary": [
+      "8175-10"
+    ],
+    "tertiary": [
+      "8175-103"
+    ],
+    "why": "The Strengths, Weaknesses, Opportunities and Threats critique of the class draft survey evidences a SWOT analysis (105); The Fix (specific, actionable changes to the shared class survey) evidences contributing to the team's product (10). Opportunities and threats added 2026-10-20."
+  },
+  "8175-L30": {
+    "primary": "8175-63",
+    "secondary": [
+      "8175-17"
+    ],
+    "tertiary": [
+      "8175-103"
+    ],
+    "why": "The 10 closed and 2 open questions designed to verify the class market segments and how to reach them evidence creating a survey for primary research (63); building and sending it in Google Forms evidences IT tools (17)."
+  },
+  "8175-L31": {
+    "primary": "8175-2",
+    "secondary": [
+      "8175-103",
+      "8175-16"
+    ],
+    "tertiary": [
+      "8175-19"
+    ],
+    "why": "Part 2 (one concrete suggestion for running the league/event differently) evidences critical thinking and decision-making (2); Part 3 (citing the survey data to justify it) evidences using research to build the plan (103) and Protect the Data (no names or emails plus one sentence on why survey data stays private) evidences information security (16)."
+  },
+  "8175-L32": {
+    "primary": "8175-13",
+    "secondary": [
+      "8175-15"
+    ],
+    "tertiary": [],
+    "why": "The 200-word essay on predicted workforce changes and how the student will prepare for them, plus naming one job to research further, evidences continuous learning and adaptability (13); researching the five fastest-growing industries and citing three different sources evidences information literacy (15)."
+  },
+  "8175-L33": {
+    "primary": "8175-110",
+    "secondary": [
+      "8175-108",
+      "8175-111"
+    ],
+    "tertiary": [
+      "8175-34"
+    ],
+    "why": "The step-up from 8110's future-self résumé: a real résumé and cover letter tailored to a real posting's keywords is developing a résumé and cover letter (110); finding the posting and its keywords is job-search resources (108); the application with matching facts is completing a job application (111); leaving the home address, email and phone off the copy in CAS is Internet safety (34)."
+  },
+  "8175-L34": {
+    "primary": "8175-112",
+    "secondary": [
+      "8175-3"
+    ],
+    "tertiary": [],
+    "why": "The step-up from 8110's practice plan: the stages of a real hiring process for one role, and research into the organization to ask good questions, are the job interview process (112); a dated practice plan the student carries out on their own is initiative and self-direction (3)."
+  },
+  "8175-L35": {
+    "primary": "8175-112",
+    "secondary": [
+      "8175-7",
+      "8175-13"
+    ],
+    "tertiary": [
+      "8175-113"
+    ],
+    "why": "Rebuilt on the interview simulation (D20 decision 4), the step-up from 8110's five common questions: knowing what one role asks for and answering its behavioral and scenario questions in STAR form is the interview process (112); answering as aloud is speaking (7); revising from the interviewer's follow-ups is adaptability (13); the simulation itself is a mock interview (113)."
+  },
+  "8175-L36": {
+    "primary": "8175-1",
+    "secondary": [
+      "8175-106",
+      "8175-20"
+    ],
+    "tertiary": [],
+    "why": "Designing the course brochure with a creative logo and a showcased project evidences creativity (1); Panel Three (three careers the class prepares you for) evidences occupations in the industry (106) and Panel Four (pros and cons of the teaching approach, phrased respectfully) evidences professionalism (20)."
+  },
+  "8177-market-research-survey-design": {
+    "primary": "8177-83",
+    "secondary": [
+      "8177-2",
+      "8177-79"
+    ],
+    "tertiary": [
+      "8177-18",
+      "8177-81",
+      "8177-93"
+    ],
+    "why": "Part 2 (building the three-question Google Form with email collection off) and Part 3 (whether each question collects quantitative or qualitative data and what the store learns) evidence developing a market research project (83); Part 4 (explaining and rewriting three biased questions) evidences critical thinking (2) and Part 5 (one more primary and one secondary source and what each tells the store) evidences sources of market research data (79)."
+  },
+  "8177-survey-deployment-statistical-significance": {
+    "primary": "8177-83",
+    "secondary": [
+      "8177-14",
+      "8177-4"
+    ],
+    "tertiary": [
+      "8177-7",
+      "8177-82"
+    ],
+    "why": "The fieldwork itself, Part 1 (why 323 responses instead of a few friends) and Part 4 (the running log of dates, places and response counts) evidence carrying out a market research project (83); Part 3 (when, where and whom to ask beyond close friends) and the log evidence managing time and resources (14), and Part 5 (why every response must be real) with the no-names log evidences integrity (4)."
+  },
+  "8177-survey-results-analysis": {
+    "primary": "8177-84",
+    "secondary": [
+      "8177-2",
+      "8177-78"
+    ],
+    "tertiary": [
+      "8177-21",
+      "8177-45",
+      "8177-77"
+    ],
+    "why": "Part 1 (three findings stated with their numbers and what each means for the store) evidences evaluating market research results (84); Parts 2-3 (one specific change backed by the numbers) evidence critical thinking (2) and Part 4 (how the results help three marketing functions, or what a future survey should ask) evidences research for all functions of marketing (78)."
+  },
+  "8177-promotional-flyer-design": {
+    "primary": "8177-1",
+    "secondary": [
+      "8177-18",
+      "8177-21"
+    ],
+    "tertiary": [
+      "8177-14",
+      "8177-97"
+    ],
+    "why": "Designing the black-and-white flyer with a stop-walking headline, logo, hours, location and three real items with prices evidences creativity (1); building it in Canva, Adobe Express or Google Slides with a grayscale logo check and PDF export evidences occupational design tools (18) and Part 2 (explaining hierarchy, contrast and negative space) with the short flyer copy evidences writing (21)."
+  },
+  "8177-the-hype-machine": {
+    "primary": "8177-97",
+    "secondary": [
+      "8177-42"
+    ],
+    "tertiary": [],
+    "why": "Parts 1-3 (a paid ad mockup with audience, placement and cost, an earned PR stunt, and a sales promotion with a deadline) evidence a marketing plan for the playoff game (97); Part 4 (allocating the $5,000 item by item) and Part 5 (checking every promise will hold up on game night) evidence the manager's decision-making for a campaign (42)."
+  },
+  "8177-the-richmond-festival-blueprint": {
+    "primary": "8177-92",
+    "secondary": [
+      "8177-95",
+      "8177-67"
+    ],
+    "tertiary": [
+      "8177-1",
+      "8177-68",
+      "8177-87",
+      "8177-96",
+      "8177-97"
+    ],
+    "why": "Working through all three phases (vision, logistics with a justified Richmond location, business) evidences the event planning process (92); The Team (five specific jobs and what each does) evidences personnel needs (95) and Risk Management (one thing that could go wrong and exactly how to prepare) evidences risk assessment and management (67)."
+  },
+  "8177-game-day-takeover": {
+    "primary": "8177-99",
+    "secondary": [
+      "8177-95"
+    ],
+    "tertiary": [
+      "8177-10",
+      "8177-58",
+      "8177-100",
+      "8177-101"
+    ],
+    "why": "Part 3 (listing everyone who helped and what they did, a specific thank-you note to one staff member, and a public thank-you to customers) evidences follow-up to recognize and thank participants (99); Part 2's staffing chart (every role, who fills it and who backs them up) evidences personnel needs (95)."
+  },
+  "8177-tournament-sponsorship-proposal": {
+    "primary": "8177-21",
+    "secondary": [
+      "8177-15",
+      "8177-97"
+    ],
+    "tertiary": [
+      "8177-20",
+      "8177-96"
+    ],
+    "why": "Part 2's one-page formal business letter (hook, connection, value, call to action) proofread in Part 3 evidences writing (21); Part 1 (a real local business, its sponsorship decision-maker and address, and why its customers match the crowd) evidences information literacy (15) and the Value paragraph (exactly what the sponsor gets) evidences sponsorship as part of an event marketing plan (97)."
+  },
+  "8177-the-millionaire-s-strike": {
+    "primary": "8177-28",
+    "secondary": [
+      "8177-70",
+      "8177-50"
+    ],
+    "tertiary": [
+      "8177-49",
+      "8177-69",
+      "8177-71"
+    ],
+    "why": "Part 1 (each side's position on the four issues), Part 2 (the final deal and what each side gave up) and Part 4 (why owners cannot replace players and why overseas options add leverage) evidence labor issues (28); Part 5 (the NLRA right and why owners want the draft and cap inside a CBA) evidences labor and antitrust law (70) and Part 3 (three local businesses or hourly jobs hurt by a lost season) evidences local economic impact (50)."
+  },
+  "8177-the-stadium-economy": {
+    "primary": "8177-49",
+    "secondary": [
+      "8177-50",
+      "8177-45"
+    ],
+    "tertiary": [
+      "8177-29",
+      "8177-66"
+    ],
+    "why": "Part 2 (consumer spending and GDP, and which new-spending estimate to trust) and Part 3 (how the interest rate and inflation raise the county's cost, with numbers) evidence economic indicators (49); the verdict comparing yearly loan payments with taxes on truly new spending evidences the stadium's effect on the local economy (50) and Part 4 (a seating capacity justified by diminishing returns) evidences facilities management (45)."
+  },
+  "8177-the-cloud-behind-the-game": {
+    "primary": "8177-65",
+    "secondary": [
+      "8177-64",
+      "8177-44"
+    ],
+    "tertiary": [
+      "8177-15",
+      "8177-48",
+      "8177-55",
+      "8177-57"
+    ],
+    "why": "Part 3 (how two accurate stories leave opposite impressions through selection, framing, headline, word choice and quotes, plus a balanced rewrite) evidences media bias and public perception (65); Part 2 (the economic, social and environmental T-chart and the AI option) with Part 5 (the evidence-backed recommendation) evidences social and environmental concerns in decisions (64) and Part 4's org chart (at least five roles at launch and how it changes by year three) evidences documenting roles with an organizational chart (44)."
+  },
+  "8177-the-global-expansion": {
+    "primary": "8177-74",
+    "secondary": [
+      "8177-80"
+    ],
+    "tertiary": [
+      "8177-51"
+    ],
+    "why": "Part 1 (why the foreign market exists), Part 2 (local currency and the real exchange-rate conversion with its source) and Part 4 (one real problem of going overseas and how to handle it) evidence the outside factors a brand meets abroad (74); Part 3 (one specific change to the event or marketing to fit the local culture) evidences external factors shaping the marketing process (80)."
+  },
+  "8177-secure-the-perimeter": {
+    "primary": "8177-90",
+    "secondary": [
+      "8177-91",
+      "8177-89"
+    ],
+    "tertiary": [
+      "8177-27",
+      "8177-30",
+      "8177-68"
+    ],
+    "why": "Part 1 (where fans go and why) and Part 2 (the map with routes and how the main gate avoids a bottleneck) evidence a venue's security needs such as evacuation, capacity and clear egress (90); the written plan with Part 4 (the three-sentence PA announcement) and Part 5 (a school drill as an EAP) evidences emergency preparedness plans (91), and Part 3 (where police, guest services and trainers go and each group's job) evidences types of security and partner agencies (89)."
+  },
+  "8177-the-back-room": {
+    "primary": "8177-41",
+    "secondary": [
+      "8177-14",
+      "8177-26"
+    ],
+    "tertiary": [
+      "8177-27"
+    ],
+    "why": "Part 1 (the discrepancy log comparing purchase order, packing slip and count for every item) evidences the controlling function of managing the shop (41); Part 2 (the inventory table of usable items and why the rest can't be used) evidences managing resources (14), and Part 3 (the professional supplier email with PO number and credit amount) evidences job-related technical skills in math and communication (26)."
+  },
+  "8177-the-battle-for-the-entertainment-dollar": {
+    "primary": "8177-93",
+    "secondary": [
+      "8177-94"
+    ],
+    "tertiary": [
+      "8177-2"
+    ],
+    "why": "Part 1 (the persona, their week and budget) and Part 2 (their top motivator and why it fits) evidence factors that motivate consumers to attend (93); Part 3 (a specific local indirect competitor and why it is a threat) and Part 4 (a promotion that wins the persona over that competitor) evidence how competitive factors and event attractiveness relate to attendance (94)."
+  },
+  "8177-the-bottom-line": {
+    "primary": "8177-98",
+    "secondary": [
+      "8177-85",
+      "8177-88"
+    ],
+    "tertiary": [
+      "8177-16",
+      "8177-34",
+      "8177-87"
+    ],
+    "why": "Parts 1 to 3 (projected revenue from fees, tickets and concessions, every expense line, and a budget that reaches a 15% margin) evidence developing an event budget (98); Part 2 (labeling each expense fixed or variable) evidences budget components (85), and Part 3 (net profit and profit margin, revised if under 15%) with Part 4 (the CFO memo on the two biggest risks) evidences analyzing an income statement (88)."
+  },
+  "8177-the-final-whistle": {
+    "primary": "8177-108",
+    "secondary": [
+      "8177-43",
+      "8177-104"
+    ],
+    "tertiary": [
+      "8177-12",
+      "8177-13",
+      "8177-32",
+      "8177-101",
+      "8177-102",
+      "8177-103",
+      "8177-105",
+      "8177-106",
+      "8177-107"
+    ],
+    "why": "Parts 2 to 6 together (career paths, resume bullets, STAR stories, network and barrier strategies) evidence developing a career plan (108); Part 2 (three jobs with what each involves and which class project prepared you) evidences evaluating career opportunities (43), and Part 2 (the education and training each job requires) evidences education and training needs (104)."
+  },
+  "8177-the-franchise-evolution": {
+    "primary": "8177-86",
+    "secondary": [
+      "8177-46",
+      "8177-23"
+    ],
+    "tertiary": [
+      "8177-54",
+      "8177-76"
+    ],
+    "why": "Parts 1 to 3 (a priced bundle, a brand extension and a naming-rights deal as three new ways to make money) evidence revenue sources (86); Part 1 (the bundle of tickets, food and extras with savings) and Part 3 (a named stadium area and sponsor fit) evidence on-site revenue streams (46), and Part 4 (the Kickers' life-cycle stage and how the three ideas help them grow) evidences planning from a review of past performance (23)."
+  },
+  "8177-the-front-lines": {
+    "primary": "8177-9",
+    "secondary": [
+      "8177-60",
+      "8177-61"
+    ],
+    "tertiary": [
+      "8177-41",
+      "8177-59"
+    ],
+    "why": "Part 2 (the T.H.A.N.K.S. service script for the fan behind the pillar) evidences customer service skills (9); Part 1 (the six-step sales script with open-ended questions and three features turned into benefits) evidences responding to customer inquiries (60), and Part 2 (the solution offered and why it is fair to both the fan and the team) evidences explaining company policy to a customer (61)."
+  },
+  "8177-the-nil-deal": {
+    "primary": "8177-42",
+    "secondary": [
+      "8177-75"
+    ],
+    "tertiary": [
+      "8177-20"
+    ],
+    "why": "Part 1 (choosing the public figure and why their audience beats someone with more followers), Part 2 (macro or micro with one advantage and one risk) and Part 4 (the numbers that show whether the deal worked) evidence the manager's role in campaign decision-making (42); Part 3 (the mockup with a clear #ad or #sponsored FTC disclosure) evidences the effect of national law on the industry (75)."
+  },
+  "8177-the-sponsorship-negotiation": {
+    "primary": "8177-6",
+    "secondary": [
+      "8177-8",
+      "8177-17"
+    ],
+    "tertiary": [
+      "8177-3",
+      "8177-41",
+      "8177-86"
+    ],
+    "why": "Part 2 (Feel, Felt, Found answers to the two most likely objections) and Part 3 (how the student stayed calm and pivoted after a no) evidence conflict-resolution skills (6); Part 1 (at least two prospects owned by women or minority-group members or serving Richmond's diverse communities) evidences respect for diversity (8), and Part 1 (the CRM tracker built in Google Sheets with a status pipeline) evidences working knowledge of IT systems (17)."
+  },
+  "8177-the-ticket-office": {
+    "primary": "8177-41",
+    "secondary": [
+      "8177-19",
+      "8177-63"
+    ],
+    "tertiary": [
+      "8177-39",
+      "8177-40",
+      "8177-42",
+      "8177-62"
+    ],
+    "why": "Parts 1, 2 and 4 together (setting quotas, designing a contest and supporting a struggling rep) evidence the planning, leading and controlling functions of a manager (41); Part 1 (plans needed for $60,000 and each rep's quota with the math shown) evidences job-specific math (19), and Part 3 (the three-rule code of ethics and the problem each rule prevents) evidences ethical issues in the industry (63)."
+  },
+  "8110-value-is-personal": {
+    "primary": "8110-39",
+    "secondary": [
+      "8110-63",
+      "8110-66"
+    ],
+    "tertiary": [
+      "8110-2",
+      "8110-11",
+      "8110-41",
+      "8110-42",
+      "8110-47",
+      "8110-48",
+      "8110-65"
+    ],
+    "why": "Defining marketing as creating value (39) anchors the lesson; telling goods from services through their features and benefits (63) and the five utilities (66) are the secondary milestones, supported by the marketing concept (47) and how it came about (48, optional), marketing's service to the public (41), the organization (42) and the economy (65), critical thinking (2) and the big picture (11)."
+  },
+  "8110-fix-these-slides": {
+    "primary": "8110-50",
+    "secondary": [
+      "8110-21",
+      "8110-7"
+    ],
+    "tertiary": [
+      "8110-1",
+      "8110-3"
+    ],
+    "why": "Using presentation software to do a marketing task (50) anchors the lesson; written speaker notes (21) and presenting a slide (7) are the secondary milestones, with creative fixes (1) and working through the whole deck independently (3) as bonuses."
+  },
+  "8110-functions-of-marketing": {
+    "primary": "8110-44",
+    "secondary": [
+      "8110-43",
+      "8110-40"
+    ],
+    "tertiary": [
+      "8110-2",
+      "8110-10"
+    ],
+    "why": "Identifying the seven marketing functions in the case (44) anchors the lesson; connecting them to the marketing mix (43) and to one marketing process (40) are the secondary milestones, with the what-if analysis as critical thinking (2) and the partner check as collaboration (10)."
+  },
+  "8110-the-failure-presentation": {
+    "primary": "8110-44",
+    "secondary": [
+      "8110-49",
+      "8110-45"
+    ],
+    "tertiary": [
+      "8110-2",
+      "8110-3",
+      "8110-7",
+      "8110-13",
+      "8110-14"
+    ],
+    "why": "Explaining which marketing functions failed (44) anchors the project; the trend (49) and technology (45) behind the failure are the secondary milestones, supported by the evidence-based lesson drawn (2), adaptability (13), independent research (3), meeting the checkpoint (14) and presenting (7)."
+  },
+  "8110-deca-leadership-and-digital-safety": {
+    "primary": "8110-34",
+    "secondary": [
+      "8110-16",
+      "8110-22"
+    ],
+    "tertiary": [],
+    "why": "Internet safety and acceptable use (34) anchors the lesson; information security (16) and workplace safety (22) are the secondary milestones. DECA (31-33) is rated outside CAS (the operator, 2026-11-29), so the lesson teaches it but does not rate it."
+  },
+  "8110-economics-basics": {
+    "primary": "8110-69",
+    "secondary": [
+      "8110-62",
+      "8110-67"
+    ],
+    "tertiary": [
+      "8110-11",
+      "8110-19",
+      "8110-68"
+    ],
+    "why": "Supply and demand (69), worked through the granola bar market, anchors the lesson; scarcity and opportunity cost as the nature of economics (62) and private enterprise (67) are the secondary milestones, supported by profit worked out as revenue minus costs (68), the math (19) and the business cycle as the big picture (11)."
+  },
+  "8110-boycott-case-studies": {
+    "primary": "8110-70",
+    "secondary": [
+      "8110-2",
+      "8110-11"
+    ],
+    "tertiary": [
+      "8110-8",
+      "8110-21",
+      "8110-65"
+    ],
+    "why": "The effect of buyers' choices and competition on sellers (70) anchors the lesson; analyzing each case (2) and its third parties (11) are the secondary milestones, supported by reading the cases closely and writing clear answers (21), respect for the people and histories involved (8) and what buyers gain when sellers compete (65)."
+  },
+  "8110-company-valuation-journal": {
+    "primary": "8110-19",
+    "secondary": [
+      "8110-64",
+      "8110-68"
+    ],
+    "tertiary": [
+      "8110-2",
+      "8110-3",
+      "8110-14",
+      "8110-69"
+    ],
+    "why": "The journal's daily dollar and percent changes (19) anchor the project; consumer versus capital goods (64) and profit (68) are the secondary milestones, supported by explaining the biggest move through supply and demand for shares (69, 2) and keeping the journal every day (3, 14)."
+  },
+  "8110-whats-in-a-name": {
+    "primary": "8110-46",
+    "secondary": [
+      "8110-72"
+    ],
+    "tertiary": [
+      "8110-1"
+    ],
+    "why": "Explaining branding by building one (46) anchors the lesson; fitting the brand to its target market (72) is the secondary milestone, with an original name, logo and tagline as creativity (1)."
+  },
+  "8110-product-development-and-the-mousetrap": {
+    "primary": "8110-43",
+    "secondary": [
+      "8110-91"
+    ],
+    "tertiary": [
+      "8110-1",
+      "8110-2"
+    ],
+    "why": "The product decisions of the marketing mix (43), from development steps to placing the new mousetrap in price, place and promotion, anchor the lesson; products in different marketing areas (91) are the secondary milestone, with analyzing today's traps (2) and an original design (1) as bonuses."
+  },
+  "8110-the-taste-test": {
+    "primary": "8110-46",
+    "secondary": [
+      "8110-2"
+    ],
+    "tertiary": [
+      "8110-72"
+    ],
+    "why": "Branding (46), national versus private-label, anchors the lesson; evaluating the samples and reasoning to a guess (2) is the secondary milestone, with each brand's customers as the target market (72)."
+  },
+  "8110-the-revolutionary-product": {
+    "primary": "8110-45",
+    "secondary": [
+      "8110-49"
+    ],
+    "tertiary": [
+      "8110-3",
+      "8110-7",
+      "8110-21"
+    ],
+    "why": "The effect of a product's technology on its market (45) anchors the project; the trend that grew from it (49) is the secondary milestone, supported by independent research (3), clear writing from sources (21) and presenting (7)."
+  },
+  "8110-channel-it": {
+    "primary": "8110-44",
+    "secondary": [
+      "8110-43"
+    ],
+    "tertiary": [
+      "8110-2",
+      "8110-10"
+    ],
+    "why": "The distribution function (44), channels and physical distribution, anchors the lesson; place in the marketing mix (43) is the secondary milestone, with weighing the Ortegas' trade-offs (2) and the partner discussion (10) as bonuses."
+  },
+  "8110-anatomy-of-an-ad": {
+    "primary": "8110-71",
+    "secondary": [
+      "8110-74"
+    ],
+    "tertiary": [
+      "8110-1",
+      "8110-21"
+    ],
+    "why": "Advertising as a type of promotion, its parts and what each does (71), anchors the lesson; fitting the zoo ad to its audience (74) is the secondary milestone, with an original ad (1) and clear copy (21) as bonuses."
+  },
+  "8110-the-promotional-mix": {
+    "primary": "8110-71",
+    "secondary": [
+      "8110-75",
+      "8110-72"
+    ],
+    "tertiary": [
+      "8110-15",
+      "8110-43"
+    ],
+    "why": "The six promotion types and their benefits (71) anchor the lesson; telling mass marketing (75) from promotion to a target market (72) are the secondary milestones, supported by finding and citing real examples (15) and promotion's place among the four Ps (43)."
+  },
+  "8110-the-media-plan": {
+    "primary": "8110-74",
+    "secondary": [
+      "8110-19",
+      "8110-72"
+    ],
+    "tertiary": [
+      "8110-1",
+      "8110-10",
+      "8110-18",
+      "8110-71"
+    ],
+    "why": "Choosing promotional methods for the concert's target market (74) anchors the project; the budget's math (19) and the target market itself (72) are the secondary milestones, supported by original mock-ups (1) made with design tools (18), working as partners (10) and the media as types of promotion (71)."
+  },
+  "8110-selling-and-the-elevator-pitch": {
+    "primary": "8110-83",
+    "secondary": [
+      "8110-78",
+      "8110-85"
+    ],
+    "tertiary": [
+      "8110-7",
+      "8110-76",
+      "8110-77",
+      "8110-80",
+      "8110-81",
+      "8110-82",
+      "8110-84"
+    ],
+    "why": "Presenting features as customer benefits (83) anchors the lesson; the product knowledge sheet (78) and closing the sale (85) are the secondary milestones, supported by the script's other steps (80, 81, 82, 84), why selling matters (77), a salesperson's traits (76) and the recorded pitch (7)."
+  },
+  "8110-customer-service-and-payment": {
+    "primary": "8110-79",
+    "secondary": [
+      "8110-86",
+      "8110-89"
+    ],
+    "tertiary": [
+      "8110-6",
+      "8110-8",
+      "8110-9",
+      "8110-19",
+      "8110-87",
+      "8110-88"
+    ],
+    "why": "Customer service and why it brings customers back (79) anchors the lesson; suggestion selling (86) and processing a cash purchase (89) are the secondary milestones, supported by the LAST recovery script (9, 6, 8), the follow-up message (87), payment methods (88) and the tax and change math (19)."
+  },
+  "8110-pricing-strategy-scavenger-hunt": {
+    "primary": "8110-68",
+    "secondary": [
+      "8110-19",
+      "8110-43"
+    ],
+    "tertiary": [
+      "8110-2",
+      "8110-69"
+    ],
+    "why": "Price and profit (68) anchor the lesson; the markup and markdown math (19) and price as one of the four Ps, through the strategies (43), are the secondary milestones, supported by demand's effect on price (69) and the reasoned recommendation (2)."
+  },
+  "8110-workplace-communication-and-etiquette": {
+    "primary": "8110-51",
+    "secondary": [
+      "8110-56",
+      "8110-58"
+    ],
+    "tertiary": [
+      "8110-6",
+      "8110-7",
+      "8110-20",
+      "8110-52",
+      "8110-57",
+      "8110-61"
+    ],
+    "why": "Identifying elements of effective communication (51) anchors the lesson; nonverbal communication (56) and online etiquette (58) are the secondary milestones, supported by addressing others professionally (52), mobile etiquette (57), constructive criticism (61), conflict resolution (6), listening/speaking (7), and professionalism (20)."
+  },
+  "8110-phone-conferencing-and-business-writing": {
+    "primary": "8110-59",
+    "secondary": [
+      "8110-53",
+      "8110-55"
+    ],
+    "tertiary": [
+      "8110-7",
+      "8110-20",
+      "8110-21",
+      "8110-54",
+      "8110-60"
+    ],
+    "why": "Composing an email message (59) anchors the business communication lab; handling incoming/outgoing phone calls (53) and teleconferencing/web conferencing (55) are the secondary milestones, supported by transcribing a message (54), elements of effective business writing (60), listening/speaking (7), professionalism (20), and reading/writing (21); the resignation letter (Part 4) adds business writing (60) and professionalism (20)."
+  },
+  "8110-personality-trading-cards": {
+    "primary": "8110-92",
+    "secondary": [
+      "8110-90",
+      "8110-93"
+    ],
+    "tertiary": [
+      "8110-1",
+      "8110-12"
+    ],
+    "why": "Identifying one's own interests, traits and skills (92) anchors the lesson; marketing career opportunities (90) and analyzing two of them (93) are the secondary milestones, with original cards (1) and a next step this year (12) as bonuses."
+  },
+  "8110-dream-job-resume-and-cover-letter": {
+    "primary": "8110-96",
+    "secondary": [
+      "8110-97",
+      "8110-95"
+    ],
+    "tertiary": [
+      "8110-12",
+      "8110-15",
+      "8110-21",
+      "8110-98"
+    ],
+    "why": "The résumé (96) anchors the project; the cover letter (97) and the research with job search resources (95) are the secondary milestones, supported by the sample application (98), citing sources (15), clear writing (21) and planning a path (12)."
+  },
+  "8110-interview-skills": {
+    "primary": "8110-100",
+    "secondary": [
+      "8110-99",
+      "8110-101"
+    ],
+    "tertiary": [
+      "8110-4",
+      "8110-5",
+      "8110-7",
+      "8110-20",
+      "8110-21",
+      "8110-94"
+    ],
+    "why": "Taking part in the mock interview, answering and revising five questions (100), anchors the lesson; the characteristics of a successful interview (99) and the follow-up (101) are the secondary milestones, supported by ethical work behavior (94), honesty (4) and work ethic (5) in the answers, professionalism (20), clear writing (21) and the spoken partner round (7)."
+  },
+  "8110-bhm-entrepreneur": {
+    "primary": "8110-72",
+    "secondary": [
+      "8110-15",
+      "8110-21"
+    ],
+    "tertiary": [
+      "8110-1",
+      "8110-8",
+      "8110-49"
+    ],
+    "why": "The business's target market (72), in the infographic, anchors the lesson; researching with sources (15) and telling the journey clearly (21) are the secondary milestones, supported by an original card and infographic (1), respect for the entrepreneur's history (8) and the trend the business started (49)."
+  },
+  "8110-the-business-plan": {
+    "primary": "8110-23",
+    "secondary": [
+      "8110-25",
+      "8110-73"
+    ],
+    "tertiary": [
+      "8110-1",
+      "8110-3",
+      "8110-12",
+      "8110-13",
+      "8110-17",
+      "8110-18",
+      "8110-19",
+      "8110-20",
+      "8110-24",
+      "8110-26",
+      "8110-27",
+      "8110-28",
+      "8110-29",
+      "8110-30",
+      "8110-71"
+    ],
+    "why": "Planning a business within its industry (23) anchors the project; its financial responsibility, from start-up costs to projected profit (25), and the target customer's profile (73) are the secondary milestones. The other sections carry the rest of the industry competencies (management 24, skills and technology 26–27, labor 28, community 29, health, safety and the environment 30) and the year's skills: the idea and its pitch (1, 13), the promotional mix (71), the spreadsheet's math and tools (19, 17, 18), working section by section (3) and the professional final presentation (20, 12)."
+  }
+}

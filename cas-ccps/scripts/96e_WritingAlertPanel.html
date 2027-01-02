@@ -1,0 +1,152 @@
+<!-- Student writing that may mean someone is in danger (96d_WritingAlertTeacher.js):
+     a strip above everything else on the page, with a count only. "Read now"
+     shows the student, the work and the writing, since a dashboard is often on
+     a projector. Each alert is closed with one of three choices; there is
+     nowhere to type. Nothing shows when nothing waits. It loads with the page
+     and on ↻ Refresh, and every WA_RELOAD_MS while the check is on or an alert
+     waits. More ▾'s "Send a test alert" adds a made-up one. Styled here, in the
+     brand palette with the page's red for a problem, since 07's page is at its
+     size budget. -->
+<style>
+#writing-alerts{margin:0;padding:12px 24px;background:#fef7f7;border-bottom:1px solid var(--color-sunlit-parchment);border-left:6px solid #b3261e;font-size:14px;line-height:1.45;color:var(--color-deep-canopy)}
+#writing-alerts h2{font:inherit;font-weight:600;margin:0}
+#writing-alerts p{margin:6px 0 0;max-width:72ch}
+#writing-alerts .wa-sub{color:var(--text-secondary)}
+#writing-alerts ul{margin:10px 0 0;padding:0;list-style:none}
+#writing-alerts li{padding:12px 0;border-top:1px solid var(--color-sunlit-parchment)}
+#writing-alerts .wa-text{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0;padding:12px;max-height:340px;overflow-y:auto;background:var(--color-warm-alabaster);border:1px solid var(--color-sunlit-parchment);border-radius:6px}
+#writing-alerts fieldset{border:none;margin:8px 0 0;padding:0}
+#writing-alerts legend{padding:0;font-weight:600}
+#writing-alerts label{display:block;padding:4px 0}
+#writing-alerts input{width:16px;height:16px;margin-right:6px;vertical-align:middle;accent-color:var(--color-deep-canopy)}
+#writing-alerts button,#writing-alerts .wa-open{display:inline-flex;align-items:center;font:inherit;font-weight:600;min-height:32px;margin-top:8px;padding:4px 14px;border:1px solid var(--color-deep-canopy);border-radius:6px;color:var(--color-deep-canopy);background:var(--color-warm-alabaster);text-decoration:none;cursor:pointer}
+#writing-alerts .wa-main{background:var(--color-deep-canopy);color:var(--color-warm-alabaster)}
+#writing-alerts button:disabled{opacity:.6;cursor:default}
+#writing-alerts :focus-visible{outline:2px solid var(--color-deep-canopy);outline-offset:2px}
+@media (pointer: coarse), (max-width:600px){#writing-alerts button,#writing-alerts .wa-open,#writing-alerts label{min-height:44px}#writing-alerts label{padding:10px 0}}
+</style>
+<script>
+const WA_RELOAD_MS = 5 * 60 * 1000;
+const WA_ON = <?!= checkOn ? "true" : "false" ?>; // the check on student writing (STUDENT_WRITING_CHECK)
+// data: the last count; list: the opened alerts (null while closed); msg: what just happened.
+let _wa = { data: null, list: null, msg: "", failed: false, busy: false };
+function waWatching() { return WA_ON || !!(_wa.data && _wa.data.watch); }
+function waHead(d) {
+  const n = d.count, t = d.tests;
+  if (n) return escNum(n) + (n === 1 ? " piece" : " pieces") + " of student writing may mean someone is in danger";
+  return t ? "A test alert is waiting" : "";
+}
+function waHtml() {
+  const d = _wa.data || { count: 0, tests: 0 };
+  const waiting = d.count + d.tests > 0;
+  let h = "";
+  if (_wa.failed) h += '<p>' + esc("Couldn't load the alerts about student writing, so one may be missing. Press ↻ Refresh to try again.") + '</p>';
+  if (waiting) {
+    h += '<h2>' + waHead(d) + '</h2>';
+    if (!_wa.list) {
+      h += '<p>' + (d.count ? "Please read " + (d.count === 1 ? "it" : "them") + " now. " : "") + "Waiting since " + esc(d.oldest) + '.</p>' +
+        '<button type="button" id="wa-read" class="wa-main" onclick="openWritingList()"' + (_wa.busy ? ' disabled' : '') + '>' + (_wa.busy ? "Opening…" : "Read now") + '</button>' +
+        '<p class="wa-sub">' + esc("This shows the student's name and words. Check who can see your screen.") + '</p>';
+    } else {
+      h += '<p>' + esc("If someone may be in danger, follow your school's procedure first. CAS has not replied to the student. It matches words, so this may be nothing.") + '</p>' +
+        '<button type="button" id="wa-hide" onclick="hideWritingList()">Hide</button>' +
+        '<ul>' + _wa.list.alerts.map(function (a, i) { return waItemHtml(a, i, _wa.list.outcomes); }).join("") + '</ul>';
+    }
+  }
+  return h + '<p id="wa-msg" role="status" aria-live="polite">' + esc(_wa.msg) + '</p>';
+}
+function waItemHtml(a, i, outcomes) {
+  const url = safeDocUrl(a.workUrl);
+  return '<li><b id="wa-name-' + i + '" tabindex="-1">' + esc(a.name) + '</b>' + (a.period ? ' · Period ' + esc(a.period) : '') + (a.what ? ' · ' + esc(a.what) : '') +
+    ' · ' + esc(a.foundAt) +
+    (a.answer ? '<div class="wa-text" tabindex="0" role="group" aria-label="' + esc("What " + (a.test ? "the test says" : a.name + " wrote")) + '">' + esc(a.answer) + '</div>' : '') +
+    (url ? '<div><a class="wa-open" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(a.answer ? "Open the assignment" : "Open the writing") + ' ↗<span class="tk-sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)"> (new tab)</span></a></div>' : '') +
+    (a.test ? '' : '<fieldset><legend>What did you do?</legend>' + outcomes.map(function (o) {
+      return '<label><input type="radio" name="wa-out-' + i + '" value="' + esc(o.key) + '">' + esc(o.label) + '</label>';
+    }).join("") + '</fieldset>') +
+    '<button type="button" class="wa-main" data-wa="' + i + '" onclick="closeWritingItem(this)">' + (a.test ? 'Close this test' : 'Close this alert') + '</button>' +
+    '<p class="wa-sub">' + esc(a.emails) + '</p></li>';
+}
+function renderWritingAlerts() {
+  const d = _wa.data;
+  let el = document.getElementById("writing-alerts");
+  const show = !!(d && d.count + d.tests > 0) || _wa.failed || !!_wa.msg;
+  if (!show) { if (el) el.hidden = true; return; }
+  if (!el) {
+    el = document.createElement("section");
+    el.id = "writing-alerts";
+    el.setAttribute("aria-label", "Student writing that needs you now");
+    const head = document.querySelector("header");
+    if (!head) return;
+    head.parentNode.insertBefore(el, head.nextSibling); // the first thing on the page
+  }
+  el.hidden = false;
+  el.innerHTML = waHtml();
+}
+function waFocus(id) {
+  const el = document.getElementById(id);
+  if (el && el.focus) el.focus();
+}
+// A load never closes a list being read, and keeps the count it had when it fails.
+function loadWritingAlerts() {
+  google.script.run.withSuccessHandler(function (d) {
+    const ok = !!(d && d.success);
+    _wa.failed = !ok && waWatching();
+    if (ok) { _wa.data = d; if (!_wa.list) _wa.msg = ""; }
+    if (!_wa.list) renderWritingAlerts();
+  }).withFailureHandler(function () { _wa.failed = waWatching(); if (!_wa.list) renderWritingAlerts(); }).getWritingAlertCount();
+}
+function openWritingList() {
+  if (_wa.busy) return;
+  _wa.busy = true; _wa.msg = "";
+  renderWritingAlerts();
+  const done = function (res) {
+    _wa.busy = false;
+    if (res && res.success) { _wa.data = _wa.list = res; _wa.failed = false; }
+    else _wa.msg = (res && res.error) || "The writing couldn't be opened. Try again.";
+    renderWritingAlerts();
+    waFocus(_wa.list ? "wa-name-0" : "wa-read");
+  };
+  google.script.run.withSuccessHandler(done).withFailureHandler(function () { done(null); }).openWritingAlerts();
+}
+function hideWritingList() {
+  _wa.list = null; _wa.msg = "";
+  renderWritingAlerts();
+  waFocus("wa-read");
+}
+function closeWritingItem(btn) {
+  const i = Number(btn.getAttribute("data-wa"));
+  const a = _wa.list && _wa.list.alerts[i];
+  if (!a) return;
+  const picked = a.test ? { value: "NO_CONCERN" } : document.querySelector('input[name="wa-out-' + i + '"]:checked');
+  const say = function (text) { _wa.msg = text; const m = document.getElementById("wa-msg"); if (m) m.textContent = text; };
+  if (!picked) { say("Choose what you did first."); waFocus("wa-name-" + i); return; }
+  const label = btn.textContent;
+  btn.disabled = true; btn.textContent = "Closing…";
+  const done = function (res) {
+    if (res && res.success) {
+      _wa.data = res; _wa.list = res.alerts.length ? res : null; _wa.msg = res.note || "";
+      renderWritingAlerts();
+      waFocus(_wa.list ? "wa-name-0" : "more-btn");
+    } else {
+      btn.disabled = false; btn.textContent = label;
+      say((res && res.error) || "It couldn't be closed. Try again.");
+    }
+  };
+  google.script.run.withSuccessHandler(done).withFailureHandler(function () { done(null); }).closeWritingAlert(a.id, picked.value);
+}
+// More ▾ › Send a test alert.
+function sendTestAlert() {
+  if (!window.confirm("Send a test alert? A made-up alert, marked TEST, appears on this page and is emailed to you. " +
+    "If you don't open it within five minutes, the second email goes too, to you and your backup person if one is named.")) return;
+  const done = function (res) {
+    if (res && res.success) { _wa.data = res; _wa.failed = false; }
+    _wa.msg = (res && (res.note || res.error)) || "The test couldn't be sent. Try again.";
+    if (!_wa.list) renderWritingAlerts();
+  };
+  google.script.run.withSuccessHandler(done).withFailureHandler(function () { done(null); }).sendTestWritingAlert();
+}
+loadWritingAlerts();
+document.addEventListener("click", function (e) { if (e.target && e.target.closest && e.target.closest("#refresh-btn")) loadWritingAlerts(); });
+setInterval(function () { if (!document.hidden && waWatching()) loadWritingAlerts(); }, WA_RELOAD_MS);
+</script>

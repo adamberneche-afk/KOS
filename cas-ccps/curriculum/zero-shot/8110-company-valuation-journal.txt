@@ -1,0 +1,60 @@
+Company Valuation Journal: The Coca-Cola Company (KO)
+
+Part 1: The Company
+
+Company: The Coca-Cola Company
+Stock symbol: KO (New York Stock Exchange)
+
+The Coca-Cola Company sells more than 200 beverage brands around the world, including Coca-Cola, Sprite, Dasani water, Minute Maid juice, Powerade and Smartwater. Its products are consumer goods, because people buy them for their own use and enjoyment. Coca-Cola makes a profit mainly by selling drink concentrate and syrups to bottling partners, who mix, bottle and distribute the drinks to stores and restaurants. Because its brand is so well known and its costs to make concentrate are low, it earns a high profit on each sale.
+
+Part 2: The Journal
+
+Monday
+- Opening price: $70.12
+- Closing price: $70.58
+- Change: $70.58 − $70.12 = +$0.46
+- Percent change: $0.46 ÷ $70.12 × 100 = +0.66%
+- News: Coca-Cola announced a new limited-edition holiday flavor launching in stores next month.
+- Prediction for Tuesday's close: $70.80
+
+Tuesday
+- Opening price: $70.60
+- Closing price: $71.24
+- Change: $71.24 − $70.60 = +$0.64
+- Percent change: $0.64 ÷ $70.60 × 100 = +0.91%
+- News: An analyst at a major investment bank raised its price target for KO, citing strong sales in Latin America.
+- How close was my prediction? I predicted $70.80; the actual close was $71.24, so I was $0.44 too low.
+- Prediction for Wednesday's close: $71.50
+
+Wednesday
+- Opening price: $71.30
+- Closing price: $69.85
+- Change: $69.85 − $71.30 = −$1.45
+- Percent change: −$1.45 ÷ $71.30 × 100 = −2.03%
+- News: A report showed soft drink sales volume in North America fell slightly last quarter as more consumers cut back on sugary drinks.
+- How close was my prediction? I predicted $71.50; the actual close was $69.85, so I was $1.65 too high.
+- Prediction for Thursday's close: $70.10
+
+Thursday
+- Opening price: $69.80
+- Closing price: $70.02
+- Change: $70.02 − $69.80 = +$0.22
+- Percent change: $0.22 ÷ $69.80 × 100 = +0.32%
+- News: Coca-Cola confirmed it will keep paying its quarterly dividend and expand its zero-sugar product line.
+- How close was my prediction? I predicted $70.10; the actual close was $70.02, so I was only $0.08 too high.
+- Prediction for Friday's close: $70.30
+
+Friday
+- Opening price: $70.05
+- Closing price: $70.41
+- Change: $70.41 − $70.05 = +$0.36
+- Percent change: $0.36 ÷ $70.05 × 100 = +0.51%
+- News: The overall stock market rose as investors reacted to a positive jobs report.
+- How close was my prediction? I predicted $70.30; the actual close was $70.41, so I was $0.11 too low.
+- Prediction for next Monday's close: $70.60
+
+Week summary: KO opened the week at $70.12 and closed Friday at $70.41, a gain of $0.29, or $0.29 ÷ $70.12 × 100 = 0.41% for the week.
+
+Part 3: What Moved the Price
+
+The biggest price move of my week was on Wednesday, when Coca-Cola's stock fell $1.45, or 2.03%. The cause was the report that soft drink sales volume in North America had dropped as more consumers cut back on sugary drinks. Investors worried that lower sales in one of Coca-Cola's biggest markets could mean lower profits in future quarters, so the company's shares suddenly looked less valuable. As a result, more shareholders wanted to sell their shares than investors wanted to buy them, and when supply is greater than demand, the price has to fall until enough buyers are willing to step in. By Thursday, the news about the dividend and new zero-sugar drinks reassured investors, demand for the shares rose again, and the price began to recover.

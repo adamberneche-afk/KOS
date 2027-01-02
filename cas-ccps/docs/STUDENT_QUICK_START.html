@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Assignment — Quick Start</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --cream:   #faf7f2;
+  --paper:   #f4f0e8;
+  --ink:     #1a1612;
+  --ink-mid: #4a4540;
+  --ink-dim: #6b645c;
+  --rule:    #ddd8ce;
+  --green:   #2d6a4f;
+  --green-bg:#edf7f1;
+  --amber:   #b45309;
+  --amber-bg:#fef3c7;
+  --red:     #9b1c1c;
+  --red-bg:  #fef2f2;
+  --blue:    #1e40af;
+  --blue-bg: #eff6ff;
+  --serif:   'DM Serif Display', Georgia, serif;
+  --sans:    'DM Sans', system-ui, sans-serif;
+}
+
+body {
+  font-family: var(--sans);
+  background: var(--cream);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* ── COVER ── */
+.cover {
+  background: var(--ink);
+  color: var(--cream);
+  padding: 64px 48px 56px;
+  position: relative;
+  overflow: hidden;
+}
+
+.cover::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(255,255,255,0.03) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(255,220,100,0.06) 0%, transparent 40%);
+  pointer-events: none;
+}
+
+.cover-tag {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.72);
+  margin-bottom: 20px;
+  display: block;
+}
+
+.cover h1 {
+  font-family: var(--serif);
+  font-size: 52px;
+  line-height: 1.05;
+  letter-spacing: -0.5px;
+  margin-bottom: 16px;
+  max-width: 600px;
+}
+
+.cover h1 em {
+  font-style: italic;
+  color: #f5c842;
+}
+
+.cover-sub {
+  font-size: 17px;
+  color: rgba(255,255,255,0.75);
+  max-width: 480px;
+  line-height: 1.6;
+  margin-bottom: 40px;
+}
+
+.cover-steps {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cover-step {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-size: 13px;
+  color: rgba(255,255,255,0.82);
+}
+
+/* ── MAIN ── */
+.main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 32px 80px;
+}
+
+/* ── SECTION ── */
+.section {
+  padding: 52px 0 0;
+  border-top: 1px solid var(--rule);
+  margin-top: 52px;
+}
+
+.section:first-child {
+  border-top: none;
+  margin-top: 0;
+  padding-top: 52px;
+}
+
+.section-num {
+  font-family: var(--serif);
+  font-size: 72px;
+  line-height: 1;
+  color: var(--rule);
+  margin-bottom: -8px;
+  display: block;
+  letter-spacing: -2px;
+}
+
+.section h2 {
+  font-family: var(--serif);
+  font-size: 30px;
+  line-height: 1.2;
+  margin-bottom: 16px;
+  color: var(--ink);
+  letter-spacing: -0.3px;
+}
+
+.section p {
+  font-size: 16px;
+  color: var(--ink-mid);
+  margin-bottom: 16px;
+  line-height: 1.75;
+}
+
+.section p:last-child { margin-bottom: 0; }
+
+/* ── STEPS ── */
+.steps { margin: 24px 0; }
+
+.step {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 0 16px;
+  position: relative;
+  margin-bottom: 0;
+}
+
+.step:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 17px; top: 36px;
+  height: calc(100% - 4px);
+  width: 1px;
+  background: var(--rule);
+}
+
+.step-n {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 600;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.step-body {
+  padding: 6px 0 28px;
+}
+
+.step-body > strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--ink);
+}
+
+.step-body p {
+  font-size: 15px;
+  color: var(--ink-mid);
+  margin: 0;
+}
+
+/* ── DOCUMENT ZONES ── */
+.doc-diagram {
+  background: white;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 24px 0;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+
+.zone {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--rule);
+  display: grid;
+  grid-template-columns: 4px 1fr auto;
+  gap: 0 16px;
+  align-items: center;
+}
+
+.zone:last-child { border-bottom: none; }
+
+.zone-bar {
+  height: 100%;
+  min-height: 32px;
+  border-radius: 2px;
+  align-self: stretch;
+}
+
+.zone-green  .zone-bar { background: #2d6a4f; }
+.zone-blue   .zone-bar { background: #1e40af; }
+.zone-amber  .zone-bar { background: #b45309; }
+.zone-grey   .zone-bar { background: #9ca3af; }
+
+.zone-body { }
+.zone-label {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  margin-bottom: 2px;
+}
+.zone-desc {
+  font-size: 13px;
+  color: var(--ink-dim);
+}
+
+.zone-green  .zone-label { color: #2d6a4f; }
+.zone-blue   .zone-label { color: #1e40af; }
+.zone-amber  .zone-label { color: #b45309; }
+.zone-grey   .zone-label { color: #4b5563; }
+
+.zone-tag {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 10px;
+  white-space: nowrap;
+}
+
+.tag-write   { background: var(--amber-bg); color: var(--amber); }
+.tag-read    { background: var(--blue-bg);  color: var(--blue);  }
+.tag-system  { background: #f3f4f6;          color: #4b5563;      }
+
+/* ── CALLOUTS ── */
+.callout {
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin: 20px 0;
+  display: flex;
+  gap: 14px;
+}
+
+.callout-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+
+.callout-tip   { background: var(--green-bg); color: #1a4731; }
+.callout-warn  { background: var(--amber-bg); color: #78350f; }
+.callout-info  { background: var(--blue-bg);  color: #1e3a8a; }
+.callout-rule  { background: var(--red-bg);   color: var(--red); }
+
+.callout-body { font-size: 14.5px; line-height: 1.65; }
+.callout-body strong { font-weight: 600; }
+.callout-body p { margin-top: 6px; }
+
+/* ── EVALUATION SAMPLE ── */
+.eval-sample {
+  background: white;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 24px 0;
+  font-size: 14px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+
+.eval-header {
+  background: var(--ink);
+  color: var(--cream);
+  padding: 12px 20px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.eval-section {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.eval-section:last-child { border-bottom: none; }
+
+.eval-section-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  margin-bottom: 6px;
+}
+
+.eval-section p { color: var(--ink-mid); font-size: 14px; }
+
+.stamp-approved {
+  display: inline-block;
+  background: var(--green-bg);
+  color: var(--green);
+  font-weight: 700;
+  font-size: 13px;
+  padding: 4px 12px;
+  border-radius: 6px;
+  border: 1px solid #a7f3d0;
+}
+
+.stamp-revision {
+  display: inline-block;
+  background: var(--amber-bg);
+  color: var(--amber);
+  font-weight: 700;
+  font-size: 13px;
+  padding: 4px 12px;
+  border-radius: 6px;
+  border: 1px solid #fcd34d;
+}
+
+/* ── FAQ ── (native <details>/<summary>, so the keyboard opens them) */
+.faq { margin: 24px 0; }
+
+.faq-item {
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  margin-bottom: 10px;
+  background: white;
+  overflow: hidden;
+}
+
+.faq-q {
+  padding: 14px 20px;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  list-style: none;
+}
+
+.faq-q::-webkit-details-marker { display: none; }
+.faq-q:hover { background: var(--paper); }
+.faq-q:focus-visible { outline: 3px solid var(--blue); outline-offset: -3px; }
+
+.faq-arrow {
+  color: var(--ink-dim);
+  transition: transform 0.2s;
+  flex-shrink: 0;
+  font-size: 18px;
+}
+
+.faq-item[open] .faq-arrow { transform: rotate(180deg); }
+
+.faq-a {
+  padding: 14px 20px 16px;
+  color: var(--ink-mid);
+  font-size: 15px;
+  line-height: 1.7;
+  border-top: 1px solid var(--rule);
+}
+
+/* ── STATUS LIST ── */
+.status-list { margin: 20px 0; border: 1px solid var(--rule); border-radius: 12px; background: white; overflow: hidden; }
+.status-item { padding: 14px 20px; border-bottom: 1px solid var(--rule); }
+.status-item:last-child { border-bottom: none; }
+.status-pill { display: inline-block; font-size: 13px; font-weight: 600; padding: 3px 10px; border-radius: 10px; margin-bottom: 6px; }
+.pill-grey  { background: #f3f4f6; color: #374151; }
+.pill-amber { background: var(--amber-bg); color: #78350f; }
+.pill-green { background: var(--green-bg); color: #1a4731; }
+.pill-purple{ background: #f3e8fd; color: #5b2192; }
+.pill-red   { background: var(--red-bg); color: var(--red); }
+.status-item p { font-size: 15px; color: var(--ink-mid); margin: 0; }
+
+/* ── WORDS YOU'LL SEE ── */
+.terms { margin: 24px 0; border: 1px solid var(--rule); border-radius: 12px; background: white; overflow: hidden; }
+.terms div { padding: 12px 20px; border-bottom: 1px solid var(--rule); }
+.terms div:last-child { border-bottom: none; }
+.terms dt { font-weight: 600; font-size: 15px; color: var(--ink); }
+.terms dd { font-size: 15px; color: var(--ink-mid); margin: 2px 0 0; }
+
+/* ── FOOTER ── */
+.footer {
+  background: var(--ink);
+  color: rgba(255,255,255,0.72);
+  text-align: center;
+  padding: 32px;
+  font-size: 13px;
+  margin-top: 80px;
+}
+
+code { font-family: ui-monospace, Menlo, monospace; font-size: 13px; background: var(--paper); border: 1px solid var(--rule); border-radius: 4px; padding: 1px 5px; overflow-wrap: anywhere; }
+
+@media (max-width: 600px) {
+  .cover { padding: 48px 24px 40px; }
+  .cover h1 { font-size: 36px; }
+  .main { padding: 0 16px 60px; }
+  .section-num { font-size: 52px; }
+  .zone { grid-template-columns: 4px 1fr; }
+  .zone-tag { grid-column: 2; justify-self: start; margin-top: 6px; }
+}
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <span class="cover-tag">Student Guide</span>
+  <h1>Your Assignment,<br><em>Step by Step</em></h1>
+  <p class="cover-sub">
+    Write in your document. Press Submit for Feedback. Answer one question
+    about your feedback. Paste your turn-in code into Canvas. Here's how each
+    step works. Your class uses an AI feedback helper: it reads your work,
+    leaves feedback on your document and scores your warm-ups. Your teacher
+    decides your ratings and summative grades, and can change any result the
+    helper gives.
+  </p>
+  <div class="cover-steps">
+    <span class="cover-step">📄 Open the assignment</span>
+    <span class="cover-step">✍️ Write under the grey line</span>
+    <span class="cover-step">📊 Submit for Feedback</span>
+    <span class="cover-step">💬 Answer the question about your feedback</span>
+    <span class="cover-step">✅ Paste your turn-in code into Canvas</span>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- SECTION 1: YOUR DOCUMENT -->
+<div class="section">
+  <span class="section-num" aria-hidden="true">01</span>
+  <h2>Open Your Document</h2>
+  <p>Every lesson has its own Google Doc, made just for you. You don't make it. It shows up the night before the lesson.</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-n">1</div>
+      <div class="step-body">
+        <strong>Sign in with your school Google account</strong>
+        <p>Your document and your dashboard only work with your school account.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-n">2</div>
+      <div class="step-body">
+        <strong>Open it from your dashboard</strong>
+        <p>On your dashboard, find the assignment and press <strong>Open My Document ↗</strong>. The Canvas assignment also has a link to your dashboard.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-n">3</div>
+      <div class="step-body">
+        <strong>Or find it in Google Drive</strong>
+        <p>Go to drive.google.com and click <strong>Shared with me</strong>. The document's name starts with the lesson's name and ends with your name.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout callout-warn">
+    <span class="callout-icon">⚠️</span>
+    <div class="callout-body"><strong>Use that document. Don't make a copy.</strong> The system only reads the one made for you.</div>
+  </div>
+</div>
+
+<!-- SECTION 2: DOCUMENT LAYOUT -->
+<div class="section">
+  <span class="section-num" aria-hidden="true">02</span>
+  <h2>What's in Your Document</h2>
+  <p>Write in one place: under the grey line. Here's everything on the page, top to bottom.</p>
+
+  <div class="doc-diagram">
+    <div class="zone zone-grey">
+      <div class="zone-bar"></div>
+      <div class="zone-body">
+        <div class="zone-label">Page header (small grey text)</div>
+        <div class="zone-desc">Your name, class, teacher, block and period. On the next line, the lesson and a <strong>Your dashboard</strong> link. A <strong>Feedback:</strong> line that says where your work stands.</div>
+      </div>
+      <span class="zone-tag tag-system">System writes here</span>
+    </div>
+    <div class="zone zone-blue">
+      <div class="zone-bar"></div>
+      <div class="zone-body">
+        <div class="zone-label">📋 The lesson title and the assignment</div>
+        <div class="zone-desc">The assignment is in a box: <strong>The assignment</strong> says what to do, and <strong>What your work needs to show</strong> lists your “I can” goals as a checklist. <strong>↓ Go to your response</strong> jumps down to where you write.</div>
+      </div>
+      <span class="zone-tag tag-read">Read this</span>
+    </div>
+    <div class="zone zone-blue">
+      <div class="zone-bar"></div>
+      <div class="zone-body">
+        <div class="zone-label">“Your response” heading</div>
+        <div class="zone-desc">At the top of a new page, so your writing never starts at the bottom of the assignment's page. Under it: “Write your answer under the grey line below.” and <strong>↑ Back to the assignment</strong>.</div>
+      </div>
+      <span class="zone-tag tag-read">Read this</span>
+    </div>
+    <div class="zone zone-amber">
+      <div class="zone-bar"></div>
+      <div class="zone-body">
+        <div class="zone-label">✍️ ── YOUR RESPONSE BEGINS HERE ──</div>
+        <div class="zone-desc">The grey line. Write under it, in the bigger text.</div>
+      </div>
+      <span class="zone-tag tag-write">You write here</span>
+    </div>
+    <div class="zone zone-grey">
+      <div class="zone-bar"></div>
+      <div class="zone-body">
+        <div class="zone-label">“↑ Write your response above. Nothing below this is checked.”</div>
+        <div class="zone-desc">The last line of the page. Your assignment code is in the page footer. (Older documents have a grey “[CONFIG_ID: …] Do not delete this line.” line here instead: write above it.)</div>
+      </div>
+      <span class="zone-tag tag-system">Do not edit</span>
+    </div>
+  </div>
+
+  <div class="callout callout-rule">
+    <span class="callout-icon">🚫</span>
+    <div class="callout-body"><strong>Keep your writing under the grey line and above the last line of the page.</strong> Anything above the grey line or below the last line is not checked. Do not change the assignment, the grey line or the last line.</div>
+  </div>
+
+  <div class="callout callout-info">
+    <span class="callout-icon">💡</span>
+    <div class="callout-body"><strong>Your feedback isn't in the document text.</strong> It's a comment on the document. Click <strong>Comments</strong> (top right) to see it.</div>
+  </div>
+</div>
+
+<!-- SECTION 3: GETTING FEEDBACK -->
+<div class="section">
+  <span class="section-num" aria-hidden="true">03</span>
+  <h2>Get Feedback</h2>
+  <p>Submit as many times as you like. Revising is the point, and there's no penalty.</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-n">1</div>
+      <div class="step-body">
+        <strong>Write at least 25 words</strong>
+        <p>Write under the grey line. With fewer than 25 words, the dashboard says “Write a little more first.” and tells you about how many words it found.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-n">2</div>
+      <div class="step-body">
+        <strong>Press Submit for Feedback on your dashboard</strong>
+        <p>Open your dashboard (the <strong>Your dashboard</strong> link at the top of your document). Find the assignment and press <strong>Submit for Feedback</strong>. You'll see: “✅ Submitted. In a few minutes your feedback will be a comment on your document: open it and click Comments (top right).”</p>
+        <p>Your card may first ask one or two short questions about how you worked, such as where your work shows a skill, or the hardest choice you made. Answer each in at least 10 words, then press <strong>Submit for Feedback</strong> again. Your answers are not part of your work: they come back to you as a comment on your document, so you can look at them while you revise.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-n">3</div>
+      <div class="step-body">
+        <strong>Wait a few minutes</strong>
+        <p>Keep your dashboard open. While your work waits, the card shows a line of where it is: <strong>Submitted → In line → Being checked → Feedback ready</strong>, with the time of each step it knows. Being checked may say how long a check usually takes. Sometimes the line adds “With your teacher” before Feedback ready: your work is checked, and your teacher may be reviewing the feedback before you get it. There's nothing for you to do. The page checks for news by itself, and when your feedback is ready it tells you at the top of the page and moves to that card. The message goes away when you open that card, or press ✕.</p>
+        <p>If a step takes more than about 8 minutes, the card says “Taking a while. Your work is saved.” with a <strong>Check again</strong> button. Check again only asks for the latest news; it doesn't send your work again, so you don't need to submit again.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-n">4</div>
+      <div class="step-body">
+        <strong>Open your document and click Comments</strong>
+        <p>Your feedback is a comment. Each time you submit, you get a new one. The newest is the one to read.</p>
+      </div>
+    </div>
+  </div>
+
+  <h2 style="font-size:24px;margin-top:32px">What your card says</h2>
+  <p>Each assignment has a card on your dashboard. The coloured label says where it stands in a word or two; the line under the title says what to do. The filled button is the next step.</p>
+  <p>Cards that need you are listed first, under <strong>Do next</strong>, at the top of the page. Click one to jump to its card.</p>
+
+  <div class="status-list">
+    <div class="status-item">
+      <span class="status-pill pill-grey">Not started</span>
+      <p>You haven't submitted this one. Open your document, write, then press Submit for Feedback.</p>
+    </div>
+    <div class="status-item">
+      <span class="status-pill pill-amber">Waiting for feedback</span>
+      <p>Your work is in line to be checked. Nothing to do yet. Check back in a few minutes.</p>
+    </div>
+    <div class="status-item">
+      <span class="status-pill pill-amber">Being checked</span>
+      <p>Your work is being read right now.</p>
+    </div>
+    <div class="status-item">
+      <span class="status-pill pill-green">Passed ✓</span>
+      <p>Your work meets the standard. The line under the title says where your feedback is. The card asks one question about your feedback: answer it to get your turn-in code (section 06). You can also keep improving your work and submit again.</p>
+    </div>
+    <div class="status-item">
+      <span class="status-pill pill-purple">Revise</span>
+      <p>Read the feedback, change your work, then press Submit for Feedback again. A <strong>Not yet:</strong> line names the part of the assignment your last check didn't find yet: start there. The card also asks one question about that feedback. You can answer it and get your turn-in code now, before you pass (section 06).</p>
+    </div>
+    <div class="status-item">
+      <span class="status-pill pill-green">Done ✓</span>
+      <p>Your teacher marked this assignment done.</p>
+    </div>
+    <div class="status-item">
+      <span class="status-pill pill-red">Check stopped ⚠</span>
+      <p>The check took more than 12 minutes and was stopped. Your work is saved and your teacher has been told. Press <strong>Try again</strong> on the card to put the same work back in line; you don't need to submit again. You can press it once every 10 minutes: if you press it sooner, the card says how many minutes to wait. If the feedback arrives late, the card changes to show it.</p>
+    </div>
+    <div class="status-item">
+      <span class="status-pill pill-red">Couldn&rsquo;t be checked ⚠</span>
+      <p>Something went wrong on our side, not with your work. The line under the title says whether you can submit again or should tell your teacher; the card has a link to email them.</p>
+    </div>
+  </div>
+
+  <p>The card also shows <strong>Last submitted</strong> (when you last pressed Submit for Feedback) and <strong>Last checked</strong> (when you last got feedback), or “Not checked yet”. Beside a Passed or Revise it says <strong>AI feedback and result. Your teacher can change the result.</strong></p>
+
+  <div class="callout callout-info">
+    <span class="callout-icon">⏱️</span>
+    <div class="callout-body"><strong>Most checks take a few minutes.</strong> While you wait, the card shows where your work is (Submitted, In line, Being checked) and this page shows your feedback when it’s ready. If a check takes longer than 12 minutes, the system stops it, your card says “Check stopped ⚠”, and your teacher is told by email. Press Try again on the card; you do not need to submit again.</div>
+  </div>
+
+  <div class="callout callout-info">
+    <span class="callout-icon">🔔</span>
+    <div class="callout-body"><strong>The page checks for news while you wait.</strong> It pauses while you're on another tab and starts again when you come back. After many checks on one visit it stops and says so: then press <strong>↻ Refresh</strong> to see what’s ready.</div>
+  </div>
+</div>
+
+<!-- SECTION 4: READING YOUR FEEDBACK -->
+<div class="section">
+  <span class="section-num" aria-hidden="true">04</span>
+  <h2>Read Your Feedback</h2>
+  <p>Open your document and click <strong>Comments</strong> (top right). Each comment starts with the date and a result line. Here's the shape of one. Your own will talk about your work.</p>
+
+  <div class="eval-sample">
+    <div class="eval-header">Example comment: passed</div>
+    <div class="eval-section">
+      <p>CAS feedback (AI), Oct 22, 10:41 AM</p>
+      <p style="margin-top:8px"><span class="stamp-approved">Result: ✅ Passed. Your work meets the standard. Formative feedback: your teacher can review this.</span></p>
+    </div>
+    <div class="eval-section">
+      <div class="eval-section-label">Overall assessment</div>
+      <p>A few sentences on what your work does well and what would make it stronger.</p>
+    </div>
+    <div class="eval-section">
+      <div class="eval-section-label">Competency breakdown</div>
+      <p>Each competency, and each task requirement (a part of the task, like “Completes every part of the task”), marked MET, PARTIALLY MET or NOT MET, with a reason.</p>
+    </div>
+    <div class="eval-section">
+      <div class="eval-section-label">To make it stronger (optional)</div>
+      <p>What you could add or sharpen. On a pass, nothing here is required.</p>
+    </div>
+    <div class="eval-section">
+      <div class="eval-section-label">What to do next</div>
+      <p>1. Get your turn-in code: on your dashboard, answer the one question on this assignment's card. 2. Copy the code and paste it into the Canvas assignment. Want to make it stronger? (optional) Revise it, then press Submit for Feedback again. Your turn-in code stays the same. (If a Canvas assignment asks for your document's link instead, the comment says so: follow the Canvas instructions.) Resolving this comment only hides it. You can find it again with the Comments button.</p>
+    </div>
+  </div>
+
+  <p>If your work needs more, the result line is different, and there's a list of what to fix:</p>
+
+  <div class="eval-sample">
+    <div class="eval-header">Example comment: revise</div>
+    <div class="eval-section">
+      <p><span class="stamp-revision">Result: ✏️ Revise, then submit again. Formative feedback: your teacher can review this.</span></p>
+    </div>
+    <div class="eval-section">
+      <div class="eval-section-label">Required revisions</div>
+      <p>A numbered list of the changes to make.</p>
+    </div>
+    <div class="eval-section">
+      <div class="eval-section-label">What to do next</div>
+      <p>Change your work under the “Your response” heading, then press Submit for Feedback on your dashboard again. Repeat until you see ✅.</p>
+    </div>
+  </div>
+
+  <div class="callout callout-tip">
+    <span class="callout-icon">✅</span>
+    <div class="callout-body"><strong>Revising is normal.</strong> Feedback is a coach, not a grade. Your teacher grades your work in Canvas.</div>
+  </div>
+
+  <div class="callout callout-info">
+    <span class="callout-icon">💬</span>
+    <div class="callout-body"><strong>Resolving a comment doesn't delete it.</strong> If you click Resolve, the comment is still in the document's comment history, and your teacher can still see it.</div>
+  </div>
+</div>
+
+<!-- SECTION 5: WARM-UPS -->
+<div class="section">
+  <span class="section-num" aria-hidden="true">05</span>
+  <h2>Warm-ups</h2>
+  <p>A warm-up is a short question at the start of class. AI helps write the questions from your lesson and your earlier work. You answer it on your dashboard, in the <strong>Warm-ups</strong> card at the top. If you take two classes that use this dashboard, each class has its own card with its name on it: answer both.</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-n">1</div>
+      <div class="step-body">
+        <strong>Type your answer and press Save answer</strong>
+        <p>Find <strong>Today's warm-up</strong>. Type in the box, then press <strong>Save answer</strong>. You can change it until the end of the day: the button then says <strong>Update answer</strong>.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-n">2</div>
+      <div class="step-body">
+        <strong>Read your score and feedback</strong>
+        <p>AI checks your warm-up overnight. Next time, <strong>Last warm-up</strong> shows your score out of 10 (Length, Grammar and Engagement) and your feedback, marked <strong>AI feedback</strong>. Length is about word count: 30 words or more gets the full length points. AI scores Grammar and Engagement. Your teacher can change a score; the card then says your teacher set it. If the AI couldn't check your answer, the card says so, and it doesn't count against you: your teacher can score it.</p>
+        <p>Warm-ups are practice. Your points count up to your teacher's goal for the marking period, so you don't have to answer every one, and extra credit adds on top. The <strong>✏️ Warm-ups</strong> tab shows your points out of the goal. If you take two classes that use this dashboard, each has its own points and goal.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-n">3</div>
+      <div class="step-body">
+        <strong>Earn extra credit</strong>
+        <p>Under the feedback, reply to it in <strong>at least 10 words</strong> by the date shown (the end of your next class day), and press <strong>Save reply</strong>. Replies are checked overnight. Once it counts, you'll see “✓ Extra credit earned” and “+1 extra credit”.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-n">4</div>
+      <div class="step-body">
+        <strong>Missed a warm-up?</strong>
+        <p>If you didn't answer last class's warm-up, <strong>Last warm-up</strong> shows it with a box until the end of your next class day. A late answer is scored, but you don't get feedback on it or a chance at extra credit.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout callout-info">
+    <span class="callout-icon">📄</span>
+    <div class="callout-body"><strong>Some classes use a warm-up document instead.</strong> If the card shows <strong>Open warm-up ↗</strong>, answer in that document, and reply under the feedback there for extra credit.</div>
+  </div>
+</div>
+
+<!-- SECTION 6: TURNING IN -->
+<div class="section" id="turn-in">
+  <span class="section-num" aria-hidden="true">06</span>
+  <h2>Turn It In: Your Turn-in Code</h2>
+  <p>You turn in on Canvas. That's where your teacher grades it. For most assignments, what you paste into Canvas is a <strong>turn-in code</strong> from your dashboard. You earn the code by using your feedback. Here's the whole path.</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-n">1</div>
+      <div class="step-body">
+        <strong>Open the assignment</strong>
+        <p>Open your document from your dashboard with <strong>Open My Document ↗</strong> (sections 01 and 02).</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-n">2</div>
+      <div class="step-body">
+        <strong>Write under the grey line</strong>
+        <p>At least 25 words, under “── YOUR RESPONSE BEGINS HERE ──”.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-n">3</div>
+      <div class="step-body">
+        <strong>Submit for feedback</strong>
+        <p>Press <strong>Submit for Feedback</strong> on your dashboard and wait for your feedback (section 03).</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-n">4</div>
+      <div class="step-body">
+        <strong>Answer the one question built from your feedback</strong>
+        <p>When your feedback is ready, the card has a <strong>Turn-in code</strong> box with one question. It is made from your own feedback. If your feedback says <strong>Not yet</strong>, it asks what you will change. If you passed on your first try, it asks how you would explain the skill to someone outside this class: use everyday words, not the lesson's terms. If you passed after revising, it asks what you changed that made it work. Write at least 10 words in your own words, then press <strong>Send answer</strong>.</p>
+        <p>The card says “Checking your answer…”. This takes a few minutes, and the page shows your code when it's ready. If it says turn-in checks are paused, ask your teacher for a code. If the card says <strong>Not yet:</strong>, it tells you why in one line: rewrite your answer and send it again, as many times as you need. AI does this check. If you think it's wrong, ask your teacher, who can give you the code.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-n">5</div>
+      <div class="step-body">
+        <strong>Copy your turn-in code and paste it into the Canvas assignment</strong>
+        <p>Press <strong>Copy</strong> beside the code. Press <strong>Open Canvas ↗</strong> beside it (or <strong>Canvas ↗</strong> at the top of your dashboard) to open Canvas in a new tab. Open the same assignment, choose <strong>Start Assignment</strong> → <strong>Text Entry</strong>, paste the code and press <strong>Submit Assignment</strong>. Paste only the code: your teacher reads your work in your document.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout callout-warn">
+    <span class="callout-icon">📌</span>
+    <div class="callout-body"><strong>Read the Canvas instructions first.</strong> Each Canvas assignment says whether to paste a turn-in code or a link to your document. If it asks for a link, copy your document's address from the browser's address bar and choose <strong>Start Assignment</strong> → <strong>Website URL</strong> instead. For a lesson in parts, finish every part; the Canvas instructions say what to paste.</div>
+  </div>
+
+  <h2 style="font-size:24px;margin-top:32px">What the code means</h2>
+  <div class="status-list">
+    <div class="status-item">
+      <span class="status-pill pill-green">Used your feedback</span>
+      <p>The code shows you read your feedback and did something with it. It does not say your work is good or finished. Your teacher still reads your work.</p>
+    </div>
+    <div class="status-item">
+      <span class="status-pill pill-purple">Revise is fine</span>
+      <p>You can earn the code on a <strong>Revise</strong> card: the question asks what you will change. The code turns in this round; it isn't a pass. Revise and submit for feedback as many times as you need. In a lesson in parts, the next part opens when this part meets its goal.</p>
+    </div>
+    <div class="status-item">
+      <span class="status-pill pill-green">Passed</span>
+      <p>On a <strong>Passed</strong> card, the question asks how you would explain it to someone outside this class (a pass on the first try), or what you changed that made it work (a pass after revising).</p>
+    </div>
+    <div class="status-item">
+      <span class="status-pill pill-amber">Yours alone</span>
+      <p>The code belongs to you and this one assignment. Someone else's code won't work for you, and yours won't work for them, so don't share it. It stays the same if you submit again, and you can copy it again any time.</p>
+    </div>
+    <div class="status-item">
+      <span class="status-pill pill-grey">After it's in</span>
+      <p>Once your code is in Canvas, you can keep revising and submitting for feedback. That revising is for your learning and your final grade; you don't need a new code.</p>
+    </div>
+  </div>
+
+  <h2 style="font-size:24px;margin-top:32px">What a good answer does</h2>
+  <p>There is no answer to copy: the question comes from your own feedback. A good answer:</p>
+  <div class="steps">
+    <div class="step">
+      <div class="step-n">→</div>
+      <div class="step-body">
+        <strong>Names the specific part</strong>
+        <p>Says which sentence, paragraph, example or choice in your work it means, not just “my work”.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-n">→</div>
+      <div class="step-body">
+        <strong>Says where</strong>
+        <p>Says where that part is in your document, or where the change will go.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-n">→</div>
+      <div class="step-body">
+        <strong>Says why</strong>
+        <p>Explains why that part shows the skill, or why the change will fix what the feedback found.</p>
+      </div>
+    </div>
+  </div>
+  <p>An answer that is too short, or that mostly copies the feedback or the question, is sent back straight away with the reason. Use your own words.</p>
+
+  <div class="callout callout-info">
+    <span class="callout-icon">💡</span>
+    <div class="callout-body"><strong>If the card says “We couldn’t check your answer.”</strong> That's a problem on our side, not with your answer. Your teacher can see it, and you can send it again. <strong>If it says this marking period has ended,</strong> the dashboard can't give a code for it any more: ask your teacher.</div>
+  </div>
+</div>
+
+<!-- SECTION 7: YOUR DASHBOARD -->
+<div class="section">
+  <span class="section-num" aria-hidden="true">07</span>
+  <h2>Your Dashboard</h2>
+  <p>Your dashboard is called <strong>📚 My Assignments</strong>. Open it from the <strong>Your dashboard</strong> link at the top of any of your documents.</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-n">→</div>
+      <div class="step-body">
+        <strong>This marking period</strong>
+        <p>Assignments shows this marking period's work, named at the top, in the order your teacher assigned it in each class. Each card has the assignment's name, its lesson number (like L05), one line on what you do, and what the lesson checks in your own words (“I can …”) with what your checked work showed: Shown, Partly shown, Not shown yet, or Not checked yet. A lesson in parts is one card on the part to work on now, with dots for its parts (● done); <strong>All parts</strong> shows the rest. <strong>Sort</strong> changes the order (Assigned order, Needs attention first, Recently checked, Not yet shown first), and the buttons beside it show only the work that needs action, is in progress, is not started or is done. <strong>Do next</strong> above it lists what needs you. Work from earlier marking periods leaves the page; what it showed stays in <strong>🎓 Competencies</strong>.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-n">→</div>
+      <div class="step-body">
+        <strong>The tabs</strong>
+        <p><strong>📋 Assignments</strong> is your work and today's warm-up. Some lessons come in parts, each with its own document: a locked part (🔒) opens when the check finds the part before meets its main goal, or when your teacher opens it. A card&rsquo;s <strong>What this lesson checks</strong> opens to show the lesson&rsquo;s main &ldquo;I can&rdquo; goals and what your checked work showed for each. On a lesson in parts, that is your best so far across its parts, and each mark names the part that showed it (&ldquo;Shown in Part 2&rdquo;), so a part you haven&rsquo;t submitted yet can show marks from earlier parts. For a lesson in parts, the Canvas instructions say what to turn in. <strong>🎓 Competencies</strong> lists every competency in your course by area (or by rating, or by your most recent evidence), with your teacher's rating as its number and words (or “Not rated yet”), what your latest checked work showed, what it means in your own words, the lessons where you practice it, what you showed this marking period and this year, and what to practice next; <strong>Review</strong> on a competency shows a short recap from each lesson, its key terms and any video and each piece of evidence your checked work gave: the assignment, the date, and Shown, Partly shown or Not shown yet. A rating of 3 or 4 also says what more work would let your teacher re-rate it, or that it is ready for a re-rating; your teacher decides. <strong>✏️ Warm-ups</strong> has every past warm-up with its score, feedback, the question and your answer. <strong>🗂️ My Context</strong> shows what the system has gathered about your work, one week at a time, with a link straight to that week in the document.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-n">→</div>
+      <div class="step-body">
+        <strong>🎓 Competencies done</strong>
+        <p>At the top, one line per course: how many of the course's competencies your teacher has rated you able to do with limited supervision or better, out of all of them (for example “12 of 113”). It goes up as your teacher rates your work.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-n">→</div>
+      <div class="step-body">
+        <strong>ℹ️ My Info</strong>
+        <p>In the <strong>More ▾</strong> menu at the top. What the system has on file for you: your name, class, period and teacher. If something is wrong, press <strong>✉ Request a correction</strong> or tell your teacher.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-n">→</div>
+      <div class="step-body">
+        <strong>❓ What do these mean?</strong>
+        <p>Also in <strong>More ▾</strong>. Opens a list of the words on the page and what they mean. Press Escape or Close to shut it.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-n">→</div>
+      <div class="step-body">
+        <strong>↻ Refresh</strong>
+        <p>While a card is waiting for feedback or a turn-in code, the page checks for news by itself. Everything else updates when you press Refresh.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-n">→</div>
+      <div class="step-body">
+        <strong>Canvas ↗</strong>
+        <p>Beside Refresh at the top. Opens Canvas in a new tab, so your dashboard stays open.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 8: FAQ -->
+<div class="section">
+  <span class="section-num" aria-hidden="true">08</span>
+  <h2>Common Questions</h2>
+
+  <div class="faq">
+
+    <details class="faq-item">
+      <summary class="faq-q">I pressed Submit for Feedback. Where's my feedback?<span class="faq-arrow" aria-hidden="true">⌄</span></summary>
+      <div class="faq-a">
+        Keep your dashboard open: the card shows where your work is (Submitted, In line, Being checked) and the page checks for news by itself. If it's taking a while, press <strong>Check again</strong> on the card, or ↻ Refresh. When it's ready, open your document and click <strong>Comments</strong> (top right). If the card says “Couldn't be checked ⚠”, tell your teacher.
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q">I revised and it still says Revise. Can I talk to my teacher?<span class="faq-arrow" aria-hidden="true">⌄</span></summary>
+      <div class="faq-a">
+        Yes. Once you have revised and the feedback still says Revise, the card offers <strong>Talk with my teacher about this</strong>. Pick why you want to talk, then press <strong>Put me on the list</strong>, and bring the work to class. You can be on the list for one assignment at a time, and you have 3 requests each marking period. If your teacher changes the result, the card says so.
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q">It says something is paused.<span class="faq-arrow" aria-hidden="true">⌄</span></summary>
+      <div class="faq-a">
+        Your teacher can pause one of the checks. “AI feedback is paused; your teacher will look at your work.” means your work is saved and your teacher will read it. “Turn-in checks are paused; your teacher can give you a code.” means ask your teacher for your code. “Warm-up scoring is paused; your answer is saved.” means your warm-up answer is saved.
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q">How do I get a tour of my dashboard?<span class="faq-arrow" aria-hidden="true">⌄</span></summary>
+      <div class="faq-a">
+        Open <strong>More ▾</strong> and press <strong>🧭 Show me around</strong>. The same menu shows which account you are <strong>signed in as</strong>.
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q">It says “Write a little more first.”<span class="faq-arrow" aria-hidden="true">⌄</span></summary>
+      <div class="faq-a">
+        You need at least 25 words under the grey line. The message says about how many words it found. If it says you have not written anything under “Your response” yet, check that you wrote under the “── YOUR RESPONSE BEGINS HERE ──” line and above the last line of the page.
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q">It says “This is already waiting for feedback.”<span class="faq-arrow" aria-hidden="true">⌄</span></summary>
+      <div class="faq-a">
+        You already submitted, and it's in line. You don't need to press it again. Check back in a few minutes.
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q">It says my response “has text copied from a feedback block.”<span class="faq-arrow" aria-hidden="true">⌄</span></summary>
+      <div class="faq-a">
+        Your writing has a line the system uses itself, like one starting with <code>[SYSTEM:</code>. The message shows which. Delete that line and submit again. Your own words are fine.
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q">Do I have to pass before I get my turn-in code?<span class="faq-arrow" aria-hidden="true">⌄</span></summary>
+      <div class="faq-a">
+        No. You can earn your code on a Revise card: answer the question about your feedback. The code shows you used your feedback, not that your work is done. Keep revising after that if you want your work to meet the standard.
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q">My answer says “Not yet”.<span class="faq-arrow" aria-hidden="true">⌄</span></summary>
+      <div class="faq-a">
+        AI checked your answer. Read the one-line reason, then rewrite your answer and send it again. There is no limit. If you think the check is wrong, ask your teacher, who can give you the code. Name the specific part of your work, say where it is, and say why. Use your own words: an answer that mostly copies the feedback or the question comes back right away.
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q">Copy didn't work.<span class="faq-arrow" aria-hidden="true">⌄</span></summary>
+      <div class="faq-a">
+        The card selects the code for you: press Ctrl+C (⌘C on a Mac), then paste it into Canvas. You can also type it: it doesn't matter if you get capitals or dashes wrong.
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q">Can I submit more than once? Will it hurt my grade?<span class="faq-arrow" aria-hidden="true">⌄</span></summary>
+      <div class="faq-a">
+        Submit as often as you need. There's no penalty. Write, get feedback, improve, repeat.
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q">I changed my work after I turned it in on Canvas. What now?<span class="faq-arrow" aria-hidden="true">⌄</span></summary>
+      <div class="faq-a">
+        Nothing to turn in again. Your code stays the same, and your teacher reads your work in your document as it is when they open it. Keep pressing Submit for Feedback to get your changes checked: that revising is for your learning and your final grade. If you're not sure, ask your teacher.
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q">My assignment isn't on my dashboard.<span class="faq-arrow" aria-hidden="true">⌄</span></summary>
+      <div class="faq-a">
+        Check that you're signed into your school Google account. A lesson's document shows up the night before the lesson. Work from an earlier marking period leaves the page. If it's still missing, tell your teacher.
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q">I don’t see a “📊 Feedback” menu in my document.<span class="faq-arrow" aria-hidden="true">⌄</span></summary>
+      <div class="faq-a">
+        That's normal. That menu doesn't work for student accounts. Use <strong>Submit for Feedback</strong> on your dashboard instead.
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q">I deleted part of my document by accident.<span class="faq-arrow" aria-hidden="true">⌄</span></summary>
+      <div class="faq-a">
+        Try <strong>File → Version history → See version history</strong> and restore an earlier version. If you deleted the grey line or the end of the page and cannot get it back, tell your teacher.
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q">Something in My Info is wrong.<span class="faq-arrow" aria-hidden="true">⌄</span></summary>
+      <div class="faq-a">
+        Open <strong>More ▾</strong>, then <strong>ℹ️ My Info</strong>, and press <strong>✉ Request a correction</strong>, or tell your teacher.
+      </div>
+    </details>
+
+  </div>
+</div>
+
+<!-- SECTION 9: WORDS (same words and meanings as the dashboard's "What do these mean?" panel, CAS_STUDENT_TERMS in scripts/00_SharedConfig.js) -->
+<div class="section" id="words">
+  <span class="section-num" aria-hidden="true">09</span>
+  <h2>Words You'll See</h2>
+  <p>The same list as <strong>❓ What do these mean?</strong> on your dashboard.</p>
+  <dl class="terms">
+    <div><dt>AI feedback helper</dt><dd>The AI in this class. It reads your work, leaves feedback on your document, says Passed or Revise, and scores your warm-ups. Your teacher decides your ratings and summative grades, and can change any result the helper gives.</dd></div>
+    <div><dt>Competencies done</dt><dd>Competencies in your course that your teacher has rated you able to do with limited supervision or better (1 to 3 on the state's 5-point scale), out of every competency in the course.</dd></div>
+    <div><dt>Competency rating</dt><dd>Your teacher's rating of a competency on Virginia's 1 to 5 scale, where 1 is the highest: 1 Can teach others, 2 Without supervision, 3 Limited supervision, 4 With supervision, 5 Cannot perform. “Not rated yet” until your teacher decides.</dd></div>
+    <div><dt>Evidence</dt><dd>What a checked piece of your work showed for a competency: Shown, Partly shown or Not shown yet. Each assignment counts once, at its best result, so an early draft doesn't count against you.</dd></div>
+    <div><dt>My Context</dt><dd>What the system has gathered about your work, week by week: your checked assignments and your warm-up answers. The same document your teacher sees.</dd></div>
+    <div><dt>Submit for Feedback</dt><dd>Sends what you wrote under “Your response” to be checked. Press it when you’re ready; you can submit again after you revise.</dd></div>
+    <div><dt>Do next</dt><dd>The list at the top of your assignments: the ones waiting on you. Click one to jump to it.</dd></div>
+    <div><dt>Not started</dt><dd>You haven’t submitted this one yet. Open your document, write under “Your response”, then press Submit for Feedback.</dd></div>
+    <div><dt>Waiting for feedback</dt><dd>Your work is in line to be checked. Nothing to do yet: the card shows where it is, and this page shows your feedback when it's ready. “With your teacher” means it has been checked and your teacher may be reviewing the feedback before you get it.</dd></div>
+    <div><dt>Being checked</dt><dd>Your work is being read right now.</dd></div>
+    <div><dt>Passed ✓</dt><dd>The AI’s check found that your work meets the standard for this assignment. You can still improve it and submit again. This is formative feedback: your teacher can review it and change the result.</dd></div>
+    <div><dt>Revise</dt><dd>The AI’s check found something to improve. Read the feedback, change your work, then press Submit for Feedback again. This is formative feedback: your teacher can review it and change the result.</dd></div>
+    <div><dt>Not yet</dt><dd>The part of the assignment your last check didn’t find in your work yet. Start your revision there.</dd></div>
+    <div><dt>Done ✓</dt><dd>Your teacher marked this assignment done.</dd></div>
+    <div><dt>Check stopped</dt><dd>The check took too long and was stopped. Your work is saved. Press Try again on the card to put it back in line.</dd></div>
+    <div><dt>Couldn’t be checked</dt><dd>Something went wrong on our side, not with your work. Tell your teacher.</dd></div>
+    <div><dt>Comments</dt><dd>Your feedback appears as a comment on your document. Open the document and click the Comments button (top right). Resolving a comment doesn’t delete it.</dd></div>
+    <div><dt>Last submitted</dt><dd>When you last pressed Submit for Feedback on this assignment.</dd></div>
+    <div><dt>Last checked</dt><dd>When your work was last checked and given feedback.</dd></div>
+    <div><dt>Warm-up</dt><dd>A short question at the start of class. AI helps write the question, scores your answer and writes the feedback; your teacher can change the score. Type your answer here and save it before the end of the day. Missed one? You can answer it late until the end of your next class day, for points but no feedback or extra credit.</dd></div>
+    <div><dt>Extra credit</dt><dd>After a warm-up is checked, reply to its feedback in at least 10 words by the date shown (the end of your next class day) for an extra point.</dd></div>
+    <div><dt>Marking period</dt><dd>Part of the school year. Your dashboard shows this marking period’s work.</dd></div>
+    <div><dt>Block and period</dt><dd>When your class meets. 3-Odd and 3-Even are the two halves of period 3 that meet on alternate days.</dd></div>
+    <div><dt>My Info</dt><dd>What the system has on file for you: your name, class, period and teacher. Tell your teacher if something is wrong.</dd></div>
+  </dl>
+</div>
+
+</div><!-- /main -->
+
+<div class="footer">
+  Assignment System — Student Guide · Ask your teacher if you need help with anything not covered here.
+</div>
+
+</body>
+</html>

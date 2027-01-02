@@ -1,0 +1,49 @@
+The Better Mousetrap
+
+Part 1: The Steps
+
+1. Idea generation: A company collects as many new product ideas as possible from customers, employees, competitors and research.
+2. Idea screening: The company removes ideas that are too expensive, too hard to make or unlikely to sell, and keeps the most promising ones.
+3. Concept testing: The company describes the idea to real customers and asks what they think and whether they would buy it.
+4. Business analysis: The company estimates how much the product will cost to make, how many it could sell and how much profit it could earn.
+5. Product development: The company builds a working prototype and tests it to make sure it works safely and the way customers expect.
+6. Test marketing: The company sells the product in a few locations first to see how customers react and to fix problems before a full launch.
+7. Commercialization: The company launches the product everywhere with full production, distribution and advertising.
+
+Product from a different marketing area: The Chipotle Chicken al Pastor (food). Chipotle came up with the idea from customer demand for new flavors, tested it in a small number of restaurants in select cities to see how customers liked it, and then launched it nationwide with a large advertising campaign.
+
+Part 2: Today's Mousetraps
+
+1. Snap traps
+- Benefit: They are cheap (often less than $1 each), easy to find in any hardware store and kill the mouse quickly.
+- Drawback: They can snap fingers or pets' paws when setting them, and customers have to touch and dispose of a dead mouse.
+
+2. Glue traps
+- Benefit: They are very easy to use: just unwrap and place them along a wall.
+- Drawback: They are considered inhumane because the mouse suffers for a long time, and they are messy if a pet or child steps on one.
+
+3. Electronic traps
+- Benefit: They kill the mouse instantly with a high-voltage shock, and the customer never has to see or touch it.
+- Drawback: They are expensive (around $20 to $40) and need batteries that must be replaced.
+
+4. Live-catch traps
+- Benefit: They are humane and reusable, so the mouse can be released outside unharmed.
+- Drawback: The customer has to check them often and drive the mouse far away, or it can find its way back inside.
+
+Part 3: A Better Mousetrap
+
+My product: The CatchCam Smart Live Trap
+
+Description: The CatchCam is a reusable, humane live-catch trap made of clear, sturdy plastic about the size of a shoebox. When a mouse walks inside toward the bait, a sensor gently closes the door behind it. A small camera and Wi-Fi chip inside the trap send an alert to the owner's phone through a free app ("Mouse caught in the kitchen!") with a photo. The trap has a sealed, ventilated design so the mouse stays safe, and a one-touch release door at the far end so the owner can let it out outdoors without touching it. It is powered by a rechargeable USB-C battery that lasts about three months.
+
+[Sketch: a clear rectangular box with a hinged door on one end, a small camera dome on top, a release lever on the other end and a phone showing an alert notification beside it]
+
+Drawback it solves: Traditional live-catch traps have to be checked constantly, and if the owner forgets, the mouse can suffer or die inside. The CatchCam solves this by alerting the owner the moment a mouse is caught, so it can be released quickly and humanely. It also avoids the mess and cruelty of glue traps and the finger-snapping danger of snap traps.
+
+Who would buy it: Pet owners and families with young children who want a safe trap, animal lovers who want a humane option, and busy homeowners or apartment renters who don't want to check traps every day. It would also appeal to small businesses like restaurants and bakeries that need to monitor several areas.
+
+Price: $34.99 for one trap, or $89.99 for a three-pack. This uses psychological pricing and puts it in line with electronic traps, but customers save money over time because it is reusable and never needs replacement bait boards or new traps.
+
+Place: I would sell it online through Amazon and my own website, and in stores like Home Depot, Lowe's, Target and pet stores like Petco, where humane-minded customers already shop.
+
+Promotion: I would promote it with short TikTok and Instagram videos showing a real catch-and-release, with the phone alert popping up and a mouse running free in a field. I would also partner with pet influencers and animal welfare groups, run a launch discount of 15% off the three-pack, and use in-store displays with the slogan "Catch it. Know it. Free it."

@@ -1,0 +1,268 @@
+<!-- 🎓 Competency ratings (95): the ratings waiting on the teacher, each with
+     the work behind it, and Ratings you gave, where one can be changed or
+     taken back. A card stays where it is once decided, with Undo, so the
+     next one never moves under the pointer. Opened from More, and from a
+     student's page for that student's ratings. -->
+<style>
+#scr-review-modal-body p{font-size:13px;line-height:1.5;color:var(--text-secondary);margin:0 0 12px}
+#scr-review-modal-body .cr-card{border:1px solid var(--neutral-200);border-radius:8px;padding:14px;margin-bottom:12px;font-size:13px;line-height:1.5}
+#scr-review-modal-body .cr-name{font-weight:600;font-size:14px}
+#scr-review-modal-body .cr-sub{font-size:12.5px;color:var(--text-secondary)}
+#scr-review-modal-body .cr-work{margin:8px 0 10px;padding:0;list-style:none}
+#scr-review-modal-body .cr-work li{padding:3px 0}
+#scr-review-modal-body .cr-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+#scr-review-modal-body .cr-msg{font-size:12.5px;margin-top:8px}
+#scr-review-modal-body .cr-msg.bad{color:#b3261e}
+#scr-review-modal-body button{font:inherit;font-size:13px;background:none;border:1px solid var(--color-deep-canopy,#1A2621);color:var(--color-deep-canopy,#1A2621);border-radius:4px;padding:5px 13px;cursor:pointer}
+#scr-review-modal-body button.cr-main{background:var(--color-heliotrope-ochre,#E08E36);border-color:var(--color-heliotrope-ochre,#E08E36);font-weight:600}
+#scr-review-modal-body button:disabled{opacity:.6;cursor:default}
+#scr-review-modal-body select,#scr-review-modal-body input[type=number]{font:inherit;font-size:13px;padding:5px 8px;border:1px solid var(--neutral-700);border-radius:4px;background:#fff;color:var(--color-deep-canopy,#1A2621);max-width:100%}
+#scr-review-modal-body h3{font-size:15px;margin:20px 0 8px}
+@media (pointer: coarse),(max-width:600px){#scr-review-modal-body button,#scr-review-modal-body select,#scr-review-modal-body input[type=number]{min-height:44px}}
+</style>
+<div class="modal-backdrop" id="scr-review-modal-backdrop" onclick="if(event.target===this)closeScrReviewModal()">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="scr-review-modal-title" style="max-width:720px">
+    <div class="modal-header">
+      <h2 id="scr-review-modal-title">Competency ratings (SCR)</h2>
+      <button class="modal-close" onclick="closeScrReviewModal()" aria-label="Close">×</button>
+    </div>
+    <div class="modal-body" id="scr-review-modal-body"></div>
+  </div>
+</div>
+<script>
+const CR_OUTCOMES = { MET: "met", PARTIALLY_MET: "partially met", NOT_MET: "not met" };
+// queue: the cards. given: "Ratings you gave" as last loaded, or null. An item
+// carries its own state: busy, msg, bad, done (the rating saved), open.
+let _cr = { queue: [], works: [], retries: [], showAll: false, givenOpen: false, given: null, student: "", saved: false };
+
+function openScrReviewModal() { _crOpen(""); }
+// From a student's page: their ratings, open.
+function openRatingsGiven(email) { _crOpen(String(email || "").toLowerCase()); }
+function _crOpen(student) {
+  _cr = { queue: [], works: [], retries: [], showAll: false, givenOpen: !!student, given: null, student: student, saved: false };
+  _openPanel("scr-review-modal-backdrop", closeScrReviewModal);
+  const body = document.getElementById("scr-review-modal-body");
+  body.innerHTML = '<p>Loading…</p>';
+  const failed = function (e) { body.innerHTML = '<p class="cr-msg bad">' + esc("Could not load: " + ((e && e.message) || "unknown error")) + '</p>'; };
+  if (student) { body.innerHTML = '<section id="cr-given" aria-label="Ratings you gave"></section>'; return loadRatingsGiven(); }
+  google.script.run.withSuccessHandler(renderScrReviewModal).withFailureHandler(failed).getScrReviewQueue();
+}
+function closeScrReviewModal() {
+  _closePanel("scr-review-modal-backdrop");
+  // The student's page behind it counts their ratings.
+  if (_cr.saved && typeof _studentDetail !== "undefined" && _studentDetail) _loadStudentDetail(_studentDetail.key);
+}
+function toggleScrShowAll() {
+  _cr.showAll = !_cr.showAll;
+  renderScrReviewModal({ success: true, suggestions: _cr.queue });
+  const b = document.getElementById("scr-show-all-btn");
+  if (b && b.focus) b.focus();
+}
+
+function crScr(n) { return esc("SCR " + scrLabel(n)); }
+function crWaiting(suggested) { return _cr.queue.filter(function (q) { return !q.done && !!q.suggestedRating === suggested; }).length; }
+function crCountText() {
+  const n = crWaiting(true), more = crWaiting(false);
+  return (n ? n + ' competenc' + (n === 1 ? 'y' : 'ies') + ' waiting on your review.' : 'No competency ratings are waiting on your review right now.') +
+    (more ? ' ' + more + ' more ' + (more === 1 ? 'has' : 'have') + ' too little evidence for a suggestion yet. ' : '');
+}
+
+function renderScrReviewModal(data) {
+  const body = document.getElementById("scr-review-modal-body");
+  if (!data || !data.success) {
+    body.innerHTML = '<p class="cr-msg bad">' + esc((data && data.error) || "Could not load competency ratings.") + '</p>';
+    return;
+  }
+  _cr.queue = data.suggestions || [];
+  _cr.works = data.works || _cr.works;
+  _cr.retries = data.retries || _cr.retries;
+  // Only rows with a suggestion are shown by default; the rest (too little
+  // evidence yet, often hundreds early in the year) are behind a button.
+  let html = '<p><span id="cr-count">' + esc(crCountText()) + '</span>' + (_cr.showAll || crWaiting(false)
+    ? '<button type="button" id="scr-show-all-btn" onclick="toggleScrShowAll()">' + (_cr.showAll ? 'Hide them' : 'Show them') + '</button>' : '') + '</p>' +
+    (_cr.queue.length ? '<p>The AI judged each piece of work. Open it before you decide. If a result is wrong, change it first with <strong>Change result</strong> on the student’s row.</p>' : '');
+  if (_cr.retries.length) {
+    html += '<h3>Re-ratings ready (' + escNum(_cr.retries.length) + ')</h3><p>Ratings of 3 or 4 whose evidence now gives a better one. Open the student to see why and to re-rate.</p>' +
+      _cr.retries.map(function (r) {
+        return '<div class="cr-card"><strong>' + esc(r.studentName) + '</strong> · ' + esc(r.competencyId) + ' ' + esc(r.competencyText) + '<br>' +
+          'Rated ' + crScr(r.currentRating) + '; the evidence now gives ' + crScr(r.newRating) + '. ' +
+          '<button type="button" onclick="closeScrReviewModal()" data-student="' + esc(String(r.studentEmail).toLowerCase()) + '">Open student</button></div>';
+      }).join("");
+  }
+  html += _cr.queue.map(function (q, i) {
+    return _cr.showAll || q.suggestedRating || q.done ? '<div class="cr-card" id="cr-q-' + i + '">' + crCardHtml(q, i) + '</div>' : '';
+  }).join("");
+  body.innerHTML = html + '<section id="cr-given" aria-label="Ratings you gave">' + crGivenHtml() + '</section>';
+}
+
+function crHeadHtml(q) {
+  return '<div class="cr-name">' + esc(q.studentName) + '</div><div class="cr-sub">' + esc(q.competencyText) + ' (' + esc(q.competencyId) + ')</div>';
+}
+function crMsgHtml(q) { return '<div class="cr-msg' + (q.bad ? ' bad' : '') + '" role="status" aria-live="polite" tabindex="-1">' + esc(q.msg || "") + '</div>'; }
+// The pieces of work a rating rests on: q.work is [[index in works, outcome]].
+function crWorkHtml(q, works) {
+  const pieces = (q.work || []).map(function (w) { return { w: works[w[0]] || {}, outcome: w[1] }; });
+  if (!pieces.length) return q.outside ? '<div class="cr-sub">No lesson measures this one, so there is no work to list.</div>' : '';
+  return '<ul class="cr-work">' + pieces.map(function (p) {
+    const url = safeDocUrl(p.w.url), what = workTypeShort(p.w.type) || "document";
+    return '<li>' + esc(p.w.name) + ' · <strong>' + esc(CR_OUTCOMES[p.outcome]) + '</strong>' + (p.w.changed ? ' (you changed this result)' : '') +
+      (url ? ' · <a href="' + esc(url) + '" target="_blank" rel="noopener" aria-label="' + esc("Open " + q.studentName + "'s " + what + ", " + p.w.name + " (new tab)") + '">Open ' + esc(what) + ' ↗</a>' : '') + '</li>';
+  }).join("") + '</ul>';
+}
+function crCardHtml(q, i) {
+  if (q.done) {
+    return crHeadHtml(q) + crMsgHtml(q) + '<div class="cr-row"><button type="button" onclick="undoScrDecision(' + i + ')"' + (q.busy ? ' disabled' : '') + '>Undo</button></div>';
+  }
+  const off = q.busy ? ' disabled' : '';
+  return crHeadHtml(q) +
+    '<div class="cr-sub" style="margin-top:8px">Evidence so far: ' + escNum(q.metCount) + ' met, ' + escNum(q.notMetCount) + ' not met, ' + escNum(q.partialCount) + ' partially met.</div>' +
+    crWorkHtml(q, _cr.works) +
+    (q.suggestedRating
+      ? '<div>AI-suggested SCR rating: <strong>' + crScr(q.suggestedRating) + '</strong></div><div class="cr-row"><button type="button" class="cr-main" onclick="submitScrConfirm(' + i + ')"' + off + '>Confirm ' + crScr(q.suggestedRating) + '</button></div>'
+      : '<div class="cr-sub">Not enough evidence yet for an AI suggestion. Enter a rating below if you’re ready to decide.</div>') +
+    '<div class="cr-row"><label for="scr-override-' + i + '">Or enter an SCR rating 1–5</label>' +
+    '<input id="scr-override-' + i + '" type="number" min="1" max="5" step="1" value="' + esc(q.typed || "") + '" style="width:70px" aria-describedby="cr-hint-' + i + '">' +
+    '<button type="button" onclick="submitScrOverride(' + i + ')"' + off + '>Submit</button></div>' +
+    '<div class="cr-sub" id="cr-hint-' + i + '" style="margin-top:4px">1 is the highest (can teach others), 5 the lowest (cannot perform). The AI suggests only 2 to 4; 1 and 5 are yours to give.</div>' + crMsgHtml(q);
+}
+
+// One card again, in place. Its message takes focus: the button pressed is gone or disabled.
+function crRedraw(q, focus) {
+  const i = _cr.queue.indexOf(q), el = document.getElementById("cr-q-" + i), count = document.getElementById("cr-count");
+  if (count) count.textContent = crCountText();
+  if (!el) return;
+  el.innerHTML = crCardHtml(q, i);
+  const m = focus && el.querySelector ? el.querySelector(".cr-msg") : null;
+  if (m) m.focus();
+}
+// Runs one save for an item, which can't be saved twice at once. redraw draws it.
+function crSave(q, redraw, fn, args, then) {
+  if (q.busy) return;
+  q.busy = true; q.bad = false; q.msg = "Saving…";
+  redraw(q, true);
+  const settle = function (res) {
+    q.busy = false;
+    if (res && res.success) { _cr.saved = true; q.msg = ""; then(res); }
+    else { q.bad = true; q.msg = (res && res.error) || "Could not save. Try again."; }
+    redraw(q, true);
+  };
+  const run = google.script.run.withSuccessHandler(settle).withFailureHandler(function (e) { settle({ error: (e && e.message) || "" }); });
+  run[fn].apply(run, args);
+}
+function crRecorded(q, res) {
+  q.done = res.finalRating;
+  q.msg = "Recorded: SCR " + scrLabel(res.finalRating) + ". You can change it later in Ratings you gave.";
+  _cr.given = null; _cr.givenOpen = false;
+  crRedrawGiven();
+}
+function submitScrConfirm(i) {
+  const q = _cr.queue[i];
+  if (q) crSave(q, crRedraw, "teacherConfirmScrRating", [q.studentEmail, q.competencyId, q.suggestedRating], function (res) { crRecorded(q, res); });
+}
+function submitScrOverride(i) {
+  const q = _cr.queue[i], input = document.getElementById("scr-override-" + i), val = input ? Number(input.value) : NaN;
+  if (!q) return;
+  if (!Number.isInteger(val) || val < 1 || val > 5) {
+    q.bad = true; q.msg = "Enter a whole number from 1 to 5.";
+    const m = document.getElementById("cr-q-" + i).querySelector(".cr-msg");
+    m.className = "cr-msg bad"; m.textContent = q.msg;
+    return;
+  }
+  q.typed = val;
+  crSave(q, crRedraw, "teacherOverrideScrRating", [q.studentEmail, q.competencyId, val], function (res) { crRecorded(q, res); });
+}
+function undoScrDecision(i) {
+  const q = _cr.queue[i];
+  if (q) crSave(q, crRedraw, "teacherChangeScrRating", [q.studentEmail, q.competencyId, q.done, null, ""], function (res) {
+    Object.assign(q, res.item || {}, { done: null, typed: "", msg: "Undone. This one is waiting on your review again." });
+  });
+}
+
+// ── Ratings you gave ─────────────────────────────────────────────────────────
+function crRedrawGiven(q, focus) {
+  const el = document.getElementById("cr-given");
+  if (!el) return;
+  el.innerHTML = crGivenHtml();
+  const i = q && _cr.given ? _cr.given.ratings.indexOf(q) : -1;
+  const m = focus && i !== -1 ? document.querySelector("#cr-g-" + i + " .cr-msg") : null;
+  if (m) m.focus();
+}
+function toggleRatingsGiven() {
+  _cr.givenOpen = !_cr.givenOpen;
+  if (_cr.givenOpen && !_cr.given) loadRatingsGiven(); else crRedrawGiven();
+  const b = document.getElementById("cr-given-btn");
+  if (b) b.focus();
+}
+function setRatingsGivenStudent(email) { _cr.student = email; loadRatingsGiven(true); }
+function loadRatingsGiven(fromSelect) {
+  const student = _cr.student;
+  _cr.given = null;
+  crRedrawGiven();
+  const got = function (d) {
+    if (_cr.student !== student) return; // another was picked meanwhile
+    _cr.given = d && d.success ? d : { error: (d && d.error) || "Your ratings could not be read. Try again.", ratings: [], students: [] };
+    crRedrawGiven();
+    const s = fromSelect && document.getElementById("cr-student");
+    if (s) s.focus();
+  };
+  google.script.run.withSuccessHandler(got).withFailureHandler(function () { got(null); }).getRatingsGiven(student);
+}
+function crGivenHtml() {
+  const head = '<h3>Ratings you gave</h3>', d = _cr.given;
+  const btn = '<button type="button" id="cr-given-btn" aria-expanded="' + _cr.givenOpen + '" onclick="toggleRatingsGiven()">' + (_cr.givenOpen ? 'Hide them' : 'Show them') + '</button>';
+  if (!_cr.givenOpen) return head + '<p>Change a rating, or take it back. ' + btn + '</p>';
+  if (!d) return head + '<p role="status">Loading…</p>';
+  if (d.error) return head + '<p class="cr-msg bad">' + esc(d.error) + '</p>';
+  if (!d.students.length) return head + '<p>You haven’t rated a competency yet. ' + btn + '</p>';
+  return head + '<p>Every change is kept in the decision log, with the rating before it. ' + btn + '</p>' +
+    '<div class="cr-row" style="margin-bottom:12px"><label for="cr-student">Student</label><select id="cr-student" onchange="setRatingsGivenStudent(this.value)"><option value="">All students</option>' +
+    d.students.map(function (s) { return '<option value="' + esc(s.email) + '"' + (s.email === _cr.student ? ' selected' : '') + '>' + esc(s.name) + '</option>'; }).join("") + '</select></div>' +
+    (d.ratings.length ? '' : '<p>You haven’t rated a competency for this student yet.</p>') +
+    (d.total > d.ratings.length ? '<p>The newest ' + escNum(d.ratings.length) + ' of ' + escNum(d.total) + '. Pick a student to see all of theirs.</p>' : '') +
+    d.ratings.map(function (q, i) { return '<div class="cr-card" id="cr-g-' + i + '">' + crGivenCardHtml(q, i, d) + '</div>'; }).join("");
+}
+function crGivenCardHtml(q, i, d) {
+  const off = q.busy ? ' disabled' : '';
+  if (q.takenBack) return crHeadHtml(q) + crMsgHtml(q);
+  return crHeadHtml(q) + '<div style="margin-top:6px">You gave <strong>' + crScr(q.rating) + '</strong>' + (q.decidedAt ? ' · ' + esc(q.decidedAt) : '') +
+    (q.suggestedRating ? ' · the AI suggested ' + crScr(q.suggestedRating) : '') + '</div>' + crWorkHtml(q, d.works) +
+    (q.open
+      ? '<div class="cr-row"><label>New rating <select id="cr-to-' + i + '"><option value="">Choose</option>' + [1, 2, 3, 4, 5].filter(function (n) { return n !== q.rating; })
+          .map(function (n) { return '<option value="' + n + '">' + crScr(n) + '</option>'; }).join("") + '</select></label>' +
+        '<label>Why <select id="cr-why-' + i + '"><option value="">Choose</option>' + d.reasons.map(function (r) { return '<option value="' + esc(r.key) + '">' + esc(r.label) + '</option>'; }).join("") + '</select></label></div>' +
+        '<div class="cr-row"><button type="button" class="cr-main" onclick="changeGivenRating(' + i + ')"' + off + '>Save change</button>' +
+        '<button type="button" onclick="takeBackRating(' + i + ')"' + off + '>Take it back</button></div>' +
+        '<div class="cr-sub" style="margin-top:4px">Taking it back leaves this competency not rated. The student stops seeing the rating' + (q.outside ? '.' : ', and it waits on your review again.') + '</div>'
+      : '<div class="cr-row"><button type="button" aria-label="' + esc("Change " + q.studentName + "'s rating for " + q.competencyId) + '" onclick="openGivenRating(' + i + ')">Change</button></div>') + crMsgHtml(q);
+}
+function openGivenRating(i) {
+  const q = _cr.given && _cr.given.ratings[i];
+  if (!q) return;
+  q.open = true; q.msg = "";
+  crRedrawGiven();
+  const s = document.getElementById("cr-to-" + i);
+  if (s) s.focus();
+}
+function changeGivenRating(i) {
+  const q = _cr.given && _cr.given.ratings[i];
+  if (!q) return;
+  const to = Number(document.getElementById("cr-to-" + i).value), why = document.getElementById("cr-why-" + i).value;
+  if (!to || !why) {
+    const m = document.querySelector("#cr-g-" + i + " .cr-msg");
+    m.className = "cr-msg bad"; m.textContent = "Choose the new rating and why.";
+    return;
+  }
+  const from = q.rating;
+  crSave(q, crRedrawGiven, "teacherChangeScrRating", [q.studentEmail, q.competencyId, from, to, why], function (res) {
+    q.rating = res.finalRating; q.decidedAt = "just now"; q.open = false;
+    q.msg = "Changed from SCR " + from + " to SCR " + scrLabel(res.finalRating) + ".";
+  });
+}
+function takeBackRating(i) {
+  const q = _cr.given && _cr.given.ratings[i];
+  if (q) crSave(q, crRedrawGiven, "teacherChangeScrRating", [q.studentEmail, q.competencyId, q.rating, null, ""], function (res) {
+    q.takenBack = true;
+    q.msg = "Taken back: not rated. " + (res.item ? "It waits on your review the next time you open Competency ratings." : "Rate it again on the student’s page.");
+  });
+}
+</script>

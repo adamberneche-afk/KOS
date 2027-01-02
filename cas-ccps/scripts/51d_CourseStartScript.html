@@ -1,0 +1,59 @@
+<script>
+// The 📅 Lessons panel's "Start a course" (51d): the course's code, word,
+// title and CTE Resource Center export; a preview, then the start. Runs in
+// the page's main script (07c's pageScriptJs_); renderLessonSchedule (07)
+// puts csStartHtml() below the schedule and _ldAction sends cs-* here.
+let _csDone = "";   // the last start's message, shown again once the schedule reloads
+
+function csStartHtml() {
+  const done = _csDone;
+  _csDone = "";
+  const field = function(id, label, hint, size) {
+    return '<label style="display:block;margin:6px 0">' + label + ' <input id="' + id + '" size="' + size + '"> ' +
+      '<span style="color:var(--text-secondary)">' + hint + '</span></label>';
+  };
+  return '<details style="margin:18px 0 6px;font-size:13px"' + (done ? ' open' : '') + '><summary><strong>Start a course</strong></summary>' +
+    '<p style="font-size:12px;color:var(--text-secondary);margin:4px 0">For a course CAS doesn\u2019t have yet. In the CTE Resource Center, ' +
+    'download the course\u2019s export (an .imscc file); starting reads its tasks into CAS as the course\u2019s competencies. ' +
+    'Then the course is listed above with + New lesson.</p>' +
+    field("cs-code", "Course code", "four digits, like 8120", 6) +
+    field("cs-word", "Word", "the word your class names use for the course, like Finance", 14) +
+    field("cs-title", "Title", "the course\u2019s name", 30) +
+    '<label style="display:block;margin:6px 0">Export <input type="file" id="cs-file" accept=".imscc,.zip"></label>' +
+    '<button data-ld="cs-preview">Preview</button> <button data-ld="cs-start">Start the course</button>' +
+    '<div id="cs-msg" role="status" style="font-size:12px;margin-top:6px">' + done + '</div></details>';
+}
+
+function csStartAction(act) {
+  const msg = document.getElementById("cs-msg");
+  const say = function(ok, html) { if (msg) { msg.style.color = ok ? "" : "#b3261e"; msg.innerHTML = html; } };
+  const val = function(id) { const el = document.getElementById(id); return el ? el.value.trim() : ""; };
+  const input = document.getElementById("cs-file");
+  const file = input && input.files && input.files[0];
+  if (!file) return say(false, "Choose the course\u2019s export first.");
+  const apply = act === "cs-start";
+  if (apply && !confirm("Start " + val("cs-code") + " " + val("cs-title") + "? Its competencies are written into CAS from this export.")) return;
+  say(true, "Reading it…");
+  const reader = new FileReader();
+  reader.onload = function() {
+    const b64 = String(reader.result || "").replace(/^data:[^,]*,/, "");
+    google.script.run.withSuccessHandler(function(res) {
+      if (!res || !res.success) return say(false, esc((res && res.error) || "Not read."));
+      const what = res.competencies + ' competencies in ' + res.dutyAreas + ' duty areas' +
+        (res.optional.length ? '; optional: ' + esc(res.optional.join(", ")) : '') +
+        (res.withoutQuestions.length ? '; tasks with no skill questions: ' + esc(res.withoutQuestions.join(", ")) : '') + '.';
+      if (!apply) {
+        return say(true, '<strong>' + esc(res.code + " " + res.title) + ':</strong> ' + what +
+          (res.again ? ' It is started already; starting it again replaces its competencies.' : ' Nothing is written until you start it.'));
+      }
+      _csDone = '<strong>Started ' + esc(res.code + " " + res.title) + ':</strong> ' + what +
+        ' Choose + New lesson beside it to write its first lesson.';
+      google.script.run.withSuccessHandler(renderLessonSchedule).withFailureHandler(_lessonScheduleFailed).getLessonSchedule();
+    }).withFailureHandler(function(e) { say(false, esc(e && e.message ? e.message : "Not read.")); })
+      .startCourseFromDashboard({ code: val("cs-code"), word: val("cs-word"), title: val("cs-title"),
+        name: file.name, base64: b64, apply: apply });
+  };
+  reader.onerror = function() { say(false, "Couldn't read that file."); };
+  reader.readAsDataURL(file);
+}
+</script>

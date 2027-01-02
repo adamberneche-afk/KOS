@@ -1,0 +1,39 @@
+/**
+ * PURPOSE: The Student Dashboard project's deploy-version marker: the commit it was last pushed from, reported by 00's _reportDeployVersion_.
+ * cas-ccps:student-dashboard's deploy-version marker + trigger (process-hardening sprint
+ * Phase 3b — meta/PROCESS_HARDENING_SPRINT.md). See
+ * 00_SharedConfig.js's _reportDeployVersion_() for the shared reporting
+ * logic every cas-ccps project in this rollout calls into, and
+ * kos-personal/18_DeployVersionMarker.gs for why the marker lives in its
+ * own dedicated, never-shared file — a commit can't embed its own SHA
+ * (the SHA is a hash of the commit's content), so it's stamped in a
+ * SEPARATE commit, after the fact, by
+ * `node tools/deploy-drift/stamp.js cas-ccps:student-dashboard`.
+ *
+ * Since 2026-10-28 tools/clasp-sync/run.js stamps the copy it pushes with
+ * the commit its GitHub zip was cut from, so the value committed here is
+ * not what goes live from run.js (tools/deploy-drift/README.md, "run.js
+ * stamps the push"). The steps below are only for a push made another way.
+ *
+ * NEVER hand-edit DEPLOY_VERSION_SHA. Always:
+ *   1. Commit your real student-dashboard code change(s) normally.
+ *   2. node tools/deploy-drift/stamp.js cas-ccps:student-dashboard
+ *   3. Commit ONLY the resulting change to this file, by itself.
+ *   4. node tools/clasp-sync/sync.js student-dashboard, then from
+ *      cas-ccps/.clasp-build/student-dashboard/: clasp push, clasp version, and
+ *      clasp update-deployment <id> --versionNumber <n> to actually promote
+ *      it (tools/clasp-sync/DEPLOYMENT_RUNBOOK.md §3.6, or run.js) — pushing
+ *      HEAD alone does not update a live web app's /exec deployment.
+ *
+ * Opening the dashboard sets up the 6-hour job (43b). The operator's
+ * install also reports to GitHub: Script Properties → DEPLOY_DRIFT_GITHUB_TOKEN,
+ * a fine-grained PAT scoped to only adamberneche-afk/KOS (tools/deploy-drift/README.md).
+ */
+const DEPLOY_VERSION_SHA = '965b94dd60050772502dad7095c39887fd820821'; // stamped by tools/deploy-drift/stamp.js — never hand-edit
+
+function reportDeployVersion(e) {
+  requireScriptOwner_();
+  deployReportRan_(e); // 43b
+  publishConfigFingerprints_('student-dashboard'); // 88c: this project's settings, for the Ledger's change log
+  return _reportDeployVersion_('cas-ccps:student-dashboard', DEPLOY_VERSION_SHA);
+}

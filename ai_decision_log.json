@@ -1,0 +1,2122 @@
+[
+  {
+    "timestamp": "2026-08-24T00:00:00.000Z",
+    "mode": "debug",
+    "commitSha": "cbf0e0f0c909bc3e504e35afbc71cabc70815e48",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": "Docs-only commit (4 hand-converted NotebookLM markdown sources + a README cross-reference) - no source logic in the diff to review."
+  },
+  {
+    "timestamp": "2026-08-24T00:10:00.000Z",
+    "mode": "hunt",
+    "commitSha": "cbf0e0f0c909bc3e504e35afbc71cabc70815e48",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": "Same docs-only commit as the debug pass - no executable logic, so no silent logic errors are possible to find."
+  },
+  {
+    "timestamp": "2026-08-24T00:10:00.000Z",
+    "mode": "refactor",
+    "commitSha": "cbf0e0f0c909bc3e504e35afbc71cabc70815e48",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": "Same docs-only commit - the new files are hand-converted content with no redundancy against each other or the source .html files worth flagging."
+  },
+  {
+    "timestamp": "2026-09-03T00:00:00.000Z",
+    "mode": "debug",
+    "commitSha": "e015b86",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": "MAX_DIFF_CHARS/PER_FILE_MAX_CHARS truncation left tools/watchdog/check.js and tests/tools/watchdog-check.test.js visible only as header comments + 2 lines of real code each - nothing substantive to review in what fit. gas-lint.yml's new docs-check job and the full watchdog.yml were both visible and clean."
+  },
+  {
+    "timestamp": "2026-09-03T00:00:00.000Z",
+    "mode": "hunt",
+    "commitSha": "e015b86",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": "Same truncated diff as the debug pass - the two files carrying this commit's actual logic are almost entirely cut off, leaving no executable logic to check for silent wrong-result bugs."
+  },
+  {
+    "timestamp": "2026-09-03T00:00:00.000Z",
+    "mode": "refactor",
+    "commitSha": "e015b86",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": "Same truncated diff - nothing complex or redundant visible in the header comments, partial imports, and the one fully-visible file (watchdog.yml)."
+  },
+  {
+    "timestamp": "2026-09-03T00:05:00.000Z",
+    "mode": "debug",
+    "commitSha": "0b5bbd0",
+    "outcome": "dry_run_would_create",
+    "issueUrl": null,
+    "summary": "README.md's new tools/watchdog/ section says the watchdog checks every on.schedule workflow \"(currently codeql.yml)\" - but watchdog.yml itself also carries an on.schedule trigger (it's weekly too), and check.js's hasScheduleTrigger has no self-exclusion, so it already watches two workflows, not one, as of this exact commit."
+  },
+  {
+    "timestamp": "2026-09-03T00:05:00.000Z",
+    "mode": "hunt",
+    "commitSha": "0b5bbd0",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": "Pure Markdown documentation addition - no executable logic for a silent-logic-error pass to find anything in."
+  },
+  {
+    "timestamp": "2026-09-03T00:05:00.000Z",
+    "mode": "refactor",
+    "commitSha": "0b5bbd0",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": "New section reads clean and matches this README's existing per-tool section style - nothing redundant or overly complex to simplify."
+  },
+  {
+    "timestamp": "2026-11-02T19:43:47.763Z",
+    "mode": "debug",
+    "commitSha": "909098138f8bc0fc456252b1a763b63f379fab8c",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-02T22:59:02.565Z",
+    "mode": "debug",
+    "commitSha": "a129da0cd126e8b16785e7f97efadecb0ab54a1d",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-03T00:28:40.555Z",
+    "mode": "debug",
+    "commitSha": "bd854acffce8e985c2ad5f593630230573cd23f6",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-03T06:28:42.811Z",
+    "mode": "debug",
+    "commitSha": "855c5ce799d86185131f9addf01118c10dd08830",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-03T12:28:48.172Z",
+    "mode": "debug",
+    "commitSha": "6abf0a86ab43772fdb90e31a027a702612fe1941",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-03T18:28:40.779Z",
+    "mode": "debug",
+    "commitSha": "3f9122b94aa4e3d262c5aaf1c1580be5fe3f431a",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-04T00:28:38.503Z",
+    "mode": "debug",
+    "commitSha": "d99eb0389eddccaa4dc1109c2724022c4fffa8cc",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-04T06:28:38.928Z",
+    "mode": "debug",
+    "commitSha": "3b04485d5f2fa42a37695fa23efab4ba74b72b1c",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-04T12:28:40.828Z",
+    "mode": "debug",
+    "commitSha": "caadbb406e95cf82d3ebf8cff3b554e4e21032af",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-04T13:03:39.543Z",
+    "mode": "hunt",
+    "commitSha": "1597fd4b0e92aefb736354f25195cfe2ccf88f2a",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-04T18:28:42.120Z",
+    "mode": "debug",
+    "commitSha": "a2fb2a5be345cdb38e55e8f40231f8ad147d5e8e",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-05T00:28:43.573Z",
+    "mode": "debug",
+    "commitSha": "d574fb5c80f66aa18429f8d5f119864f61edf694",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-05T06:28:42.998Z",
+    "mode": "debug",
+    "commitSha": "ab9446f80fbbb2734c5996260892588631b496ef",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-05T12:28:42.847Z",
+    "mode": "debug",
+    "commitSha": "b240293bc33a4b8ebc13a0904217b5c1a7069fa6",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-05T18:28:55.331Z",
+    "mode": "debug",
+    "commitSha": "2f53babba8e710acb38d8b6a7b4e4bcc2855cb60",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-06T00:28:39.827Z",
+    "mode": "debug",
+    "commitSha": "ba68de71815ace477db501cf8573a584562bf0aa",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-06T06:28:41.665Z",
+    "mode": "debug",
+    "commitSha": "98a1abbde0fc8c5411846241a7a56475bc109ff1",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-06T12:28:40.068Z",
+    "mode": "debug",
+    "commitSha": "64b73d5dba3b7812b14080b06c943d0e6e3f4c73",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-06T18:28:40.496Z",
+    "mode": "debug",
+    "commitSha": "02fe54db037bbc05466bfbf7e71dcdd4eafc4b90",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-07T00:28:39.659Z",
+    "mode": "debug",
+    "commitSha": "e4ec732bc5fc936d2d3e08c6989f31846430c570",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-07T06:28:40.484Z",
+    "mode": "debug",
+    "commitSha": "80c41b8131ab0b905c51b71c67303075565a4ca3",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-07T12:28:41.455Z",
+    "mode": "debug",
+    "commitSha": "c62ab6aaa6748914d6c63bafa6625638c5cdac72",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-07T18:28:38.612Z",
+    "mode": "debug",
+    "commitSha": "b47b01007aba1da5b7b46b3a977be20d5c6bdfe1",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-08T00:28:38.624Z",
+    "mode": "refactor",
+    "commitSha": "e17c6f3e9474966db773d2984d8fbaac07043c50",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-08T00:28:51.268Z",
+    "mode": "debug",
+    "commitSha": "e17c6f3e9474966db773d2984d8fbaac07043c50",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-08T06:28:39.124Z",
+    "mode": "debug",
+    "commitSha": "e0d5b7494eb1061d3c9853d941dd58c6f6bbedf0",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-08T12:28:42.080Z",
+    "mode": "debug",
+    "commitSha": "007ef8a739fb995c4a2d4bb6259b1c741fdb9ba9",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-08T18:28:38.216Z",
+    "mode": "debug",
+    "commitSha": "45942826e31c7b8f413ca5e1d5e48ab8242853e4",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-09T00:28:51.989Z",
+    "mode": "debug",
+    "commitSha": "7ccaaf8c852adaaa3258319099bc35632405ce78",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-09T06:28:40.089Z",
+    "mode": "debug",
+    "commitSha": "c73ce4ecb621aa2b4634b01ac49deba5707b5959",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-09T12:28:39.687Z",
+    "mode": "debug",
+    "commitSha": "e0a4168f970629f49e19d30421624f8694873041",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-09T18:28:40.022Z",
+    "mode": "debug",
+    "commitSha": "43f3f3a00b8e82afb305b5526fde731a961136da",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-10T00:28:38.484Z",
+    "mode": "debug",
+    "commitSha": "aad6f3abd5dce961d30ea03f0721ca5187cfa69a",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-10T06:28:43.926Z",
+    "mode": "debug",
+    "commitSha": "058bd3aedb90f0cd76ca069eba19ffc6c024b20d",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-10T12:28:45.571Z",
+    "mode": "debug",
+    "commitSha": "9eee57e8428d6daf9dcffe9e7857177e80a70d1d",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-10T18:28:41.031Z",
+    "mode": "debug",
+    "commitSha": "e7d7fb2c1a379c1b2dbeca5a8d9bed45768e74dd",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-11T00:28:40.606Z",
+    "mode": "debug",
+    "commitSha": "98df28f8af15a2077ebc2dc3a0a0dc6e390feb4b",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-11T06:28:39.051Z",
+    "mode": "debug",
+    "commitSha": "702edb0134578eb8ba6089516db9e7dc073d15d2",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-11T12:28:43.934Z",
+    "mode": "debug",
+    "commitSha": "4e30c51c2beb20fd8484372928daa3e8e1bed4e5",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-11T13:03:49.384Z",
+    "mode": "hunt",
+    "commitSha": "cf2d9233d9f146c4ca46d67fe54fad2844707388",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-11T18:28:41.525Z",
+    "mode": "debug",
+    "commitSha": "64ec96477fb78e3164bf4c468d0fff0b6d6b8d76",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-12T00:28:38.581Z",
+    "mode": "debug",
+    "commitSha": "b6eaf27ee6bbe6db03e3c7c86aea850ab8b5b459",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-12T06:28:41.078Z",
+    "mode": "debug",
+    "commitSha": "f26ae5ac8af40e8c2a6a3627377a35e50b012145",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-12T12:28:44.423Z",
+    "mode": "debug",
+    "commitSha": "56661f352b6cd85197efd96262b6b956827ece09",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-14T12:28:44.532Z",
+    "mode": "debug",
+    "commitSha": "c6691de3971bd16b0b8d7359e7c5634528e5bcb8",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-14T12:28:55.473Z",
+    "mode": "debug",
+    "commitSha": "0226c14b877bcb89d8cee664bc370255c94bc0ad",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-14T18:28:40.101Z",
+    "mode": "debug",
+    "commitSha": "59d078e4275a3f7e3d03ea255267bb464024eecb",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-15T00:28:44.299Z",
+    "mode": "refactor",
+    "commitSha": "0a5651138208d0b564b48413529e7f72813632e7",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-15T00:28:56.879Z",
+    "mode": "debug",
+    "commitSha": "0a5651138208d0b564b48413529e7f72813632e7",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-15T06:28:58.610Z",
+    "mode": "debug",
+    "commitSha": "62194ebe4ff1ec9edf3c8cb16ae613e282b6d3e8",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-15T12:28:41.742Z",
+    "mode": "debug",
+    "commitSha": "00fc18377fabd56fd7ba7b53dd36f748dc39c2e9",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-15T18:28:46.520Z",
+    "mode": "debug",
+    "commitSha": "f5858ded139f95e4f2ef279f6c8b6ea574f00a5b",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-16T00:28:39.341Z",
+    "mode": "debug",
+    "commitSha": "ff6fb40dc03dfe4b1502aceff6fb613ef9d4bf67",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-16T06:28:41.748Z",
+    "mode": "debug",
+    "commitSha": "745bfa871ecc43c4d420e33b2749a5fa349cee41",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-16T12:28:41.853Z",
+    "mode": "debug",
+    "commitSha": "b377895f5fbdc896777375883b581cb61416fa0c",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-16T18:28:45.199Z",
+    "mode": "debug",
+    "commitSha": "be02d5d3ffd8849a11eb8521313877de67cb7ea7",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-17T00:28:44.919Z",
+    "mode": "debug",
+    "commitSha": "34a8d4c067059dd7e71def439d30e72a2724140f",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-17T06:28:45.765Z",
+    "mode": "debug",
+    "commitSha": "f1b3bd6de25cfd9b94783215ce931ab41dbc1764",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-17T12:28:42.079Z",
+    "mode": "debug",
+    "commitSha": "ed709f89b17b4f8d916e9fc5f22d27e457161a7d",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-17T18:28:40.218Z",
+    "mode": "debug",
+    "commitSha": "f8d682d5a0dc532640038a5f3f51c220153a9c9a",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-18T00:28:45.117Z",
+    "mode": "debug",
+    "commitSha": "df6d923b54e1f2eb4f111cada5196bd4603b09da",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-18T06:28:43.341Z",
+    "mode": "debug",
+    "commitSha": "0be70827ec93b579444d0f193cf78de518aeafb1",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-18T12:28:39.833Z",
+    "mode": "debug",
+    "commitSha": "ffd7135987e4a508bbf5117fb15d182526bd8cee",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-18T13:03:48.931Z",
+    "mode": "hunt",
+    "commitSha": "6a93840fc4272a9aa0071ce689a8a87153193593",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-18T18:28:41.488Z",
+    "mode": "debug",
+    "commitSha": "bc9854173313e43650ef7c872eedeb8bf879e72e",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-19T00:28:47.087Z",
+    "mode": "debug",
+    "commitSha": "af669639b367a6c8380b101e317d29c2607d5803",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-19T06:28:41.623Z",
+    "mode": "debug",
+    "commitSha": "45c32024ba2dee03577dab95ac3bbd0ade8f0307",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-19T12:28:41.100Z",
+    "mode": "debug",
+    "commitSha": "fe96789acfcc429dbd4ebf38b11c71c728de5565",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-19T18:28:48.880Z",
+    "mode": "debug",
+    "commitSha": "faa8f73bb7d58150903f0fc9ae0b77a75c05bff5",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-20T00:28:40.076Z",
+    "mode": "debug",
+    "commitSha": "b4edacdf53d4f3f9c349686e97cf0f9737fe1d9f",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-20T06:28:40.640Z",
+    "mode": "debug",
+    "commitSha": "b10c54e91c2151bdbda3fedd5fb15ede0e7a6a3a",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-20T12:28:54.561Z",
+    "mode": "debug",
+    "commitSha": "cbb018f99e31b3bee56d22ed7c0c714d23db12bd",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-20T18:28:48.342Z",
+    "mode": "debug",
+    "commitSha": "b529bfcfc12bf307fdca4fb85a5b12bed8596402",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-21T00:28:43.758Z",
+    "mode": "debug",
+    "commitSha": "e3cee72912edb2cff702476f9de26ff71c0b8add",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-21T06:28:39.691Z",
+    "mode": "debug",
+    "commitSha": "4e013ebd432c63f07858385a7efd35f6f4c90022",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-21T12:28:42.237Z",
+    "mode": "debug",
+    "commitSha": "825c519916019ec7614378bf3be2b8ed12a85f5f",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-21T18:28:45.021Z",
+    "mode": "debug",
+    "commitSha": "4e78fbc3388daacc1072b46ff506f51264ce1079",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-22T00:28:42.068Z",
+    "mode": "refactor",
+    "commitSha": "ad7d3eb79f16df937830f53953852b8a0840cfb5",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-22T00:28:57.861Z",
+    "mode": "debug",
+    "commitSha": "ad7d3eb79f16df937830f53953852b8a0840cfb5",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-22T06:29:00.596Z",
+    "mode": "debug",
+    "commitSha": "4d5bf434059fd27bc857ab9daad0ae976b129803",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-22T12:28:42.669Z",
+    "mode": "debug",
+    "commitSha": "3ee9b8a2a136e22a33e8a333e11b804f15767bec",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-22T18:28:41.067Z",
+    "mode": "debug",
+    "commitSha": "8fbb9a717a289cf5fc79ebcaaf3539a640505164",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-23T00:28:40.780Z",
+    "mode": "debug",
+    "commitSha": "7ff01819aef982b69eb9efa76480784dd8354f74",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-23T06:28:39.313Z",
+    "mode": "debug",
+    "commitSha": "52bf0b19cafbd25471ca4857f8feaa49e5501fb0",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-23T12:28:40.983Z",
+    "mode": "debug",
+    "commitSha": "7dda25b6eb83275f4f37dabc51628309187a03f0",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-23T18:28:41.649Z",
+    "mode": "debug",
+    "commitSha": "b2c9dab4f210dca9475732123380a990905667c6",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-24T00:28:36.765Z",
+    "mode": "debug",
+    "commitSha": "745e882eecd06104d2bf5b94ed24fd60855783cf",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-24T06:28:39.546Z",
+    "mode": "debug",
+    "commitSha": "c61bee28a5ccf2fdc764228861fcbb1a9db204a1",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-24T12:28:41.149Z",
+    "mode": "debug",
+    "commitSha": "b38b93ebd51c2745e17d7806ba5d418019427fa7",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-24T18:28:42.356Z",
+    "mode": "debug",
+    "commitSha": "dd194a84809ad8a2220666a0958bdc43b19e41b3",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-25T00:28:40.579Z",
+    "mode": "debug",
+    "commitSha": "88506eb1bc1eca65a245d9666801a68be82b1f27",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-25T06:28:41.346Z",
+    "mode": "debug",
+    "commitSha": "0e117e56cac55846c2b3d05ef58eeb5edb824812",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-25T12:28:43.828Z",
+    "mode": "debug",
+    "commitSha": "ebc01a5a1744ed7cd1f22eb935656423a3faca20",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-25T13:03:44.366Z",
+    "mode": "hunt",
+    "commitSha": "ab60d756f211959f2fe833822b0e10904ef001f2",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-25T18:28:40.212Z",
+    "mode": "debug",
+    "commitSha": "43a5caf483479f2df1e4d4d84f5716a01a476dd6",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-26T00:28:41.061Z",
+    "mode": "debug",
+    "commitSha": "d64c156371caca677951b5033321bd54d594f24c",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-26T06:28:42.420Z",
+    "mode": "debug",
+    "commitSha": "4a7cc4eaf52ac1b979efbcd7ab45571f77ce0d19",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-26T12:28:41.979Z",
+    "mode": "debug",
+    "commitSha": "d18eaad32c096967c95eb3ab3b9a63995a814041",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-26T18:28:42.898Z",
+    "mode": "debug",
+    "commitSha": "3a22a74fabe5b0e43f301134dbe1a8ddd59a6154",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-27T00:28:39.381Z",
+    "mode": "debug",
+    "commitSha": "5862266772fc53e44beb51e7bd7872631e1cbdaf",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-27T06:28:39.810Z",
+    "mode": "debug",
+    "commitSha": "4a84c2a3e4a85d0ddf57f30a2d29934ad46de8da",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-27T12:28:52.774Z",
+    "mode": "debug",
+    "commitSha": "4797b3e874d2b81fb233f3f430d6c7f0720c26c7",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-27T18:28:44.766Z",
+    "mode": "debug",
+    "commitSha": "ba682eaaad5cb763eb2066560a203f7ba751bdcc",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-28T00:28:42.161Z",
+    "mode": "debug",
+    "commitSha": "bb2ccae9cfd43f3c3a67fce8ec33543b0e42e221",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-28T06:28:44.431Z",
+    "mode": "debug",
+    "commitSha": "fe2e2f82fc97bc3ce99d7bf77d3388eae07e5d25",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-28T12:28:42.076Z",
+    "mode": "debug",
+    "commitSha": "526bc096f3e9d09573a9e3ab9a05570da4122d5e",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-28T18:28:42.624Z",
+    "mode": "debug",
+    "commitSha": "cd9f29c103cd117d8110f7d91b1c1ba2e8f0de82",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-29T00:28:55.723Z",
+    "mode": "refactor",
+    "commitSha": "690071c4a8e1527f4186198b9b5630d3b6066b71",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-29T00:29:25.353Z",
+    "mode": "debug",
+    "commitSha": "690071c4a8e1527f4186198b9b5630d3b6066b71",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-29T06:28:47.392Z",
+    "mode": "debug",
+    "commitSha": "04d23a08efc03a6a4bf9703eda551dc7c96fbbd6",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-29T12:28:41.358Z",
+    "mode": "debug",
+    "commitSha": "1f0fa65e60877f9cd45b8e0645d8be7f091bbe16",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-29T18:28:44.946Z",
+    "mode": "debug",
+    "commitSha": "d4e7ef5c2b7c542161175d785a638fa05f4af4f9",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-30T00:28:42.371Z",
+    "mode": "debug",
+    "commitSha": "bc0baa0039fd1b1ebeb5d5ae06c09c61325a6f52",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-30T06:28:45.792Z",
+    "mode": "debug",
+    "commitSha": "db57d2ae673d38af2f92f80d3c5f2326325b37f6",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-30T12:28:41.181Z",
+    "mode": "debug",
+    "commitSha": "e74b4fe1ebfd9a38a5e9335592a3825b0bce2521",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-11-30T18:33:42.705Z",
+    "mode": "debug",
+    "commitSha": "dea7321a5e501678d3a352e331185dbf722054c8",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-01T00:33:38.575Z",
+    "mode": "debug",
+    "commitSha": "3afdce966f550d0a06821249da9bb1147dca8bab",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-01T06:28:40.203Z",
+    "mode": "debug",
+    "commitSha": "ee7172e11efb58f610b30a3e1098231885baba23",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-01T12:28:41.611Z",
+    "mode": "debug",
+    "commitSha": "48bf172c4c899de646bfa08e28ca4e35276aeb77",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-01T18:28:52.954Z",
+    "mode": "debug",
+    "commitSha": "2aed94e728e846f7bb824198d809b9a2148f473b",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-02T00:28:45.018Z",
+    "mode": "debug",
+    "commitSha": "e153c1b68b9456d245c206e41a9da0501f92dc2c",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-02T06:28:44.866Z",
+    "mode": "debug",
+    "commitSha": "48f58b58a50b5cec8652a58ffe1b55e1e4857cf7",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-02T12:28:42.701Z",
+    "mode": "debug",
+    "commitSha": "712ac95af3f17344e25d7c09b420ebcba7c0fb59",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-02T13:03:47.023Z",
+    "mode": "hunt",
+    "commitSha": "e90fed68d27534074f78fa5e934a27392d0eea89",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-02T18:33:40.087Z",
+    "mode": "debug",
+    "commitSha": "be7a2866f9515f6315ce7ad895f9f502c0e07eaf",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-03T00:28:40.014Z",
+    "mode": "debug",
+    "commitSha": "2200148197ad7673cf1ce3683c9bc0b7a7287f0e",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-03T06:28:40.706Z",
+    "mode": "debug",
+    "commitSha": "b1e559ec208c2c1172b0718d242aff40051747f1",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-03T12:28:46.823Z",
+    "mode": "debug",
+    "commitSha": "8d15e8e666b42066b9398f35847cd399edabf9dc",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-03T18:28:43.229Z",
+    "mode": "debug",
+    "commitSha": "0e33dccb05723b102fe43071879b0f72e66c54af",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-04T00:28:42.696Z",
+    "mode": "debug",
+    "commitSha": "1f9f0fa89c1b97e5e57eb651d859d1ffc9517f16",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-04T06:28:41.312Z",
+    "mode": "debug",
+    "commitSha": "32ef575849fd642e211648d919fe79dc960b02d8",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-04T12:28:45.289Z",
+    "mode": "debug",
+    "commitSha": "509843d63250cbabbbed7a502d858c8400b28cfb",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-04T18:28:40.546Z",
+    "mode": "debug",
+    "commitSha": "00cf4ae17f4b844bd2f7f5cc464d081c5e1df2b2",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-05T00:28:40.765Z",
+    "mode": "debug",
+    "commitSha": "78c473006d3abdc8bc16b61db903ecbea05ffcfa",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-05T06:28:53.893Z",
+    "mode": "debug",
+    "commitSha": "46a8fb26dc4b7b8c6a8e696cc2a96e9e75569d99",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-05T12:28:54.557Z",
+    "mode": "debug",
+    "commitSha": "46ea04e18c3bce758fbe80dd318101209a662cfc",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-05T18:28:53.796Z",
+    "mode": "debug",
+    "commitSha": "d6daaec1f92e180d6b62835c92135f2ed9501a66",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-06T00:28:43.372Z",
+    "mode": "refactor",
+    "commitSha": "6447ed19ff4527b1737fc8fbfd6517c9e08580fc",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-06T00:29:03.439Z",
+    "mode": "debug",
+    "commitSha": "6447ed19ff4527b1737fc8fbfd6517c9e08580fc",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-06T06:28:43.570Z",
+    "mode": "debug",
+    "commitSha": "d1b337786cf80e2700bc1b4eb86170d45045eaaa",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-06T12:28:43.041Z",
+    "mode": "debug",
+    "commitSha": "c18f8796cbae3dc47ec3663f5c74341b7d1f2a5c",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-06T18:28:41.109Z",
+    "mode": "debug",
+    "commitSha": "51eea394b8afa2bfd9a06b1a9c7265a690cafb1c",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-07T00:28:42.304Z",
+    "mode": "debug",
+    "commitSha": "2459e3e56fcad142ddff9c0ad792206e2656eb59",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-07T06:28:46.299Z",
+    "mode": "debug",
+    "commitSha": "ae55f8431318b097fbfe77c21edeb137d69c6461",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-07T12:28:43.320Z",
+    "mode": "debug",
+    "commitSha": "4355d49d0727d0776a10edbad3d133034c813b56",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-07T18:28:47.598Z",
+    "mode": "debug",
+    "commitSha": "ecdeaaff5394e3081d943f5dcff0a4bd584544ad",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-08T00:28:40.015Z",
+    "mode": "debug",
+    "commitSha": "09fd1f625febbf29e591c272bd44d14e9acd64f2",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-08T06:28:44.880Z",
+    "mode": "debug",
+    "commitSha": "149e17c784c615a02248a5b30df1b97432b50e26",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-08T12:28:52.156Z",
+    "mode": "debug",
+    "commitSha": "ae13397fffb2bb376aedb69f690c3b06e6d18854",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-08T18:28:42.794Z",
+    "mode": "debug",
+    "commitSha": "55cabd1c108f36ae840160e9c6053712d353288a",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-09T00:28:42.448Z",
+    "mode": "debug",
+    "commitSha": "c694c363d6aa8fd95f7378b80af29eb67748ad95",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-09T06:28:46.390Z",
+    "mode": "debug",
+    "commitSha": "0bf434fb1d3ee5debe6450d4c881f6a11f003d14",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-09T13:03:53.425Z",
+    "mode": "hunt",
+    "commitSha": "68221dd1a72e1315527ef0a4d86265bc67359ee0",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-09T18:29:01.395Z",
+    "mode": "debug",
+    "commitSha": "4c97d6998f1275465437a1a79b90a24232604c1d",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-10T00:28:43.776Z",
+    "mode": "debug",
+    "commitSha": "c7ec70af278faef2d030f2097dbdc3b7c981e78a",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-10T06:28:59.961Z",
+    "mode": "debug",
+    "commitSha": "257950be4356ec8d356ef8adc6bfac3bc738c76c",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-10T12:33:42.318Z",
+    "mode": "debug",
+    "commitSha": "a3abb4dc9113631b819f7db660b806cbd3f1afa3",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-10T12:35:16.894Z",
+    "mode": "debug",
+    "commitSha": "a3abb4dc9113631b819f7db660b806cbd3f1afa3",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-10T18:28:47.721Z",
+    "mode": "debug",
+    "commitSha": "777640d7c5c33e2642534454fe2c5963f5e1b44e",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-11T00:28:47.628Z",
+    "mode": "debug",
+    "commitSha": "57dcc28575aeac4b013a5eaab829a905daa478c9",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-11T06:28:48.650Z",
+    "mode": "debug",
+    "commitSha": "2f295ace9565ec79561e79ada206215f95af508b",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-11T12:28:42.334Z",
+    "mode": "debug",
+    "commitSha": "a215af2548a2d77648fe458374a96b09f6ec40e5",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-11T18:28:41.326Z",
+    "mode": "debug",
+    "commitSha": "733e3d1d2c63d836af7de23055f58ff55e5a8bc9",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-12T00:28:57.184Z",
+    "mode": "debug",
+    "commitSha": "9fd25fa75b8e8af560ce2294dccaeff20ed7b122",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-12T06:28:41.263Z",
+    "mode": "debug",
+    "commitSha": "5347eec4a67c5cc8aea139ba0ac0d75c5fc7c05a",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-12T12:28:43.927Z",
+    "mode": "debug",
+    "commitSha": "3f7580c49022e30ff62964c79afa6218023a61ed",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-12T18:28:42.128Z",
+    "mode": "debug",
+    "commitSha": "3ce8f865470cb31c125c7edbd884af3614e97bd0",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-13T00:28:43.764Z",
+    "mode": "refactor",
+    "commitSha": "86213d9e9c1302cc71a6a8f7dcc0fa590b300350",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-13T00:29:01.039Z",
+    "mode": "debug",
+    "commitSha": "86213d9e9c1302cc71a6a8f7dcc0fa590b300350",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-13T06:28:43.184Z",
+    "mode": "debug",
+    "commitSha": "d518fdad50c6917dd4727827f38aa0419b08d34f",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-13T12:28:41.275Z",
+    "mode": "debug",
+    "commitSha": "a4b441440a5947016ac61d8d1174a7fe96c0b6df",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-13T18:28:45.627Z",
+    "mode": "debug",
+    "commitSha": "c2c2733ccada4eef32af1dcf7f26e9d793ca4dd6",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-14T00:28:41.950Z",
+    "mode": "debug",
+    "commitSha": "23485287af5236135239e6ab7d4199b2075736da",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-14T06:28:54.717Z",
+    "mode": "debug",
+    "commitSha": "662f1d161743dd9f8190d825932d3eef76f444ee",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-14T12:29:09.039Z",
+    "mode": "debug",
+    "commitSha": "3430ba4af721b03a281eb67539e2d2150e448d3e",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-14T18:28:48.582Z",
+    "mode": "debug",
+    "commitSha": "775103f20171ee090cc0d147922df228d84286e7",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-15T00:28:42.975Z",
+    "mode": "debug",
+    "commitSha": "8a4338ae8a9508a2bd2b1dce3c34332f516f5e81",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-15T06:28:39.389Z",
+    "mode": "debug",
+    "commitSha": "e9d4275d8c5c8bf0aa11482a2bd2777976eee758",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-15T12:28:42.014Z",
+    "mode": "debug",
+    "commitSha": "778657059349c2af2cd2bcdb0bdcdd723ed7a2cb",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-15T18:28:46.978Z",
+    "mode": "debug",
+    "commitSha": "beff974c4ed745588a55ef4cf0878433b621d11c",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-16T00:28:41.325Z",
+    "mode": "debug",
+    "commitSha": "36029dd339aa96066f9fe8aaa408508ad6219f60",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-16T06:28:54.942Z",
+    "mode": "debug",
+    "commitSha": "f8bc82f0b5eb6fb3ce0086f1a9c5ecd8a6d07d41",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-16T12:28:42.261Z",
+    "mode": "debug",
+    "commitSha": "761ec9e7c55afdcc2744c2283ba7b0f82a0e148a",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-16T13:04:00.479Z",
+    "mode": "hunt",
+    "commitSha": "5a3933fc3209d8ccbae77f5cb0928fcbec4cad32",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-16T18:28:42.016Z",
+    "mode": "debug",
+    "commitSha": "7cb63f7d0032089076487fbc370bf79bce6b73bf",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-17T00:29:00.616Z",
+    "mode": "debug",
+    "commitSha": "2a5cf0358232c49cea5a967a1ed6ca613faeae86",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-17T06:28:45.769Z",
+    "mode": "debug",
+    "commitSha": "d4e8aabe1d52cf0ff992a8850378c822d6574cd0",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-17T12:28:44.839Z",
+    "mode": "debug",
+    "commitSha": "a22dc6fd20262beb7e29526933ec4ff993160ed8",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-17T18:28:42.083Z",
+    "mode": "debug",
+    "commitSha": "bf2b650521fea148afc0d1c1d685248fac80a8f9",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-18T00:28:41.863Z",
+    "mode": "debug",
+    "commitSha": "b9a1233525eeab14c6517190b62d8e534a0a4619",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-18T06:28:45.530Z",
+    "mode": "debug",
+    "commitSha": "d2bfebf95dc8ddf0b492cd89b44600beffe2e084",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-18T12:28:48.971Z",
+    "mode": "debug",
+    "commitSha": "ad856d7a8d8161bf4e49a4193e0edf3e67c5cad9",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-18T18:29:05.520Z",
+    "mode": "debug",
+    "commitSha": "767594e83be869d5fcc9254186bf51681d645299",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-19T00:28:41.216Z",
+    "mode": "debug",
+    "commitSha": "729a19665dea53219ad1bde6e1e756804ae21eb5",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-19T06:28:40.769Z",
+    "mode": "debug",
+    "commitSha": "f1fb7159b695edbd3b3a4059ebeb98971cf93767",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-19T12:28:50.789Z",
+    "mode": "debug",
+    "commitSha": "a3e793426470d48733846ca80d0f90438a0d5f2d",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-20T00:28:43.984Z",
+    "mode": "refactor",
+    "commitSha": "7923da4cf7989d96eb12468518ff440cd4b2f835",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-20T06:28:41.785Z",
+    "mode": "debug",
+    "commitSha": "abfbe3e42db296b8b942136478acdd61567f8c4b",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-20T12:28:45.449Z",
+    "mode": "debug",
+    "commitSha": "afbc372df638ae6f54cc1b1afb3e7251c9a74e44",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-20T18:28:41.894Z",
+    "mode": "debug",
+    "commitSha": "daa80981b6d0d97804e88f933b9846891ee97e5a",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-21T00:28:52.275Z",
+    "mode": "debug",
+    "commitSha": "ba71bef52756453bb18078b1c641dd601d5eb391",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-21T06:28:46.398Z",
+    "mode": "debug",
+    "commitSha": "8a58ffa584abaad4523b5c5a5a7723b67f265e64",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-21T12:28:46.271Z",
+    "mode": "debug",
+    "commitSha": "950ce8824678fa1e99ee43791ae5e9a3dd6e4dbc",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-21T18:29:56.564Z",
+    "mode": "debug",
+    "commitSha": "a2990781fe5604b1772cae1caa855c81f80a0676",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-22T06:28:38.860Z",
+    "mode": "debug",
+    "commitSha": "d0b713cf63ef208d536c98b4061802fca9d3ca78",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-22T12:28:45.064Z",
+    "mode": "debug",
+    "commitSha": "51f29c66040cefa184ae3526f11eab5b86d3cf56",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-22T18:28:44.057Z",
+    "mode": "debug",
+    "commitSha": "d658f98b035641a8bfa1199ba6970712823fb6c2",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-23T00:28:40.858Z",
+    "mode": "debug",
+    "commitSha": "a24289348c3584dc205f95e8cc247c3fe7c0e760",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-23T06:28:42.600Z",
+    "mode": "debug",
+    "commitSha": "f8e1e2d384d3068cff727d8e1f556f59cfd669ff",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-23T12:28:43.754Z",
+    "mode": "debug",
+    "commitSha": "bccd34fd421557aca2e4f46945ce339c4c0524dd",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-23T13:03:45.130Z",
+    "mode": "hunt",
+    "commitSha": "89abba51d544c1e7d1d67be54f01ef19507dedc5",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-23T18:28:42.662Z",
+    "mode": "debug",
+    "commitSha": "d28fb74fadf86e53481d0137a0b503c4f093f4a6",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-24T00:28:52.153Z",
+    "mode": "debug",
+    "commitSha": "c861a485da359dc21a57b1aedf3f502bd49bb429",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-24T06:28:41.499Z",
+    "mode": "debug",
+    "commitSha": "98e3909178ee778767ff0a7df895d8643a6bef0b",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-24T12:28:43.737Z",
+    "mode": "debug",
+    "commitSha": "3b306ec31f38dadbc06c1d29bea16815d883ac90",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-24T18:28:46.291Z",
+    "mode": "debug",
+    "commitSha": "10afa6df8aba3b493a20d0266368ed18844a43a1",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-25T00:28:46.075Z",
+    "mode": "debug",
+    "commitSha": "e071611ba3ba6fbae7cb40329187a702f8750ab9",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-25T06:28:41.653Z",
+    "mode": "debug",
+    "commitSha": "2d1c18f7c004e523a0a5ec99798c67c7da8e6e5a",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-25T12:28:41.814Z",
+    "mode": "debug",
+    "commitSha": "4e0dbd058b371cf3562acbb2e0d59befbe70403f",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-25T18:28:44.369Z",
+    "mode": "debug",
+    "commitSha": "c4d87d46751dd9e52eafe68193ec26f3fb1a36fc",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-26T00:28:42.635Z",
+    "mode": "debug",
+    "commitSha": "57cf1ba5670278a7239ee112b1930e624fd46784",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-26T06:28:42.133Z",
+    "mode": "debug",
+    "commitSha": "449b7206dfb5387c3c7298e32abf3c7b84159ebb",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-26T12:28:43.902Z",
+    "mode": "debug",
+    "commitSha": "ae1bb86013cd24addc3969f20dbcbaadab0e2d6d",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-26T18:28:44.726Z",
+    "mode": "debug",
+    "commitSha": "47472a13619efca865bf331626171b752327e481",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-27T00:28:41.464Z",
+    "mode": "refactor",
+    "commitSha": "59bc7327826aae63c7119207ec04c1c9fca11656",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-27T00:28:58.793Z",
+    "mode": "debug",
+    "commitSha": "59bc7327826aae63c7119207ec04c1c9fca11656",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-27T06:28:44.421Z",
+    "mode": "debug",
+    "commitSha": "1b6fd2ce4b54426536d101626556b66357c5ca46",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-27T12:28:42.434Z",
+    "mode": "debug",
+    "commitSha": "c98ab34d27eacfeee8874b1e2e179d3171915f38",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-27T18:28:52.697Z",
+    "mode": "debug",
+    "commitSha": "7beeaac2341043acd3bc19f3b12f005fbf698784",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-28T00:28:42.465Z",
+    "mode": "debug",
+    "commitSha": "fcfad97bc2ee403c60783ed02082c28b5830672c",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-28T06:28:47.549Z",
+    "mode": "debug",
+    "commitSha": "049baf324a0be890d019d1b00c65796bdb9d6f5b",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-28T12:28:45.172Z",
+    "mode": "debug",
+    "commitSha": "d6c9b1b5015951b9a595e1e5eceb86f30adeb2ba",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-28T18:28:47.987Z",
+    "mode": "debug",
+    "commitSha": "0575673fc381c2264d0916ee32c33a40500239ae",
+    "outcome": "invalid_ai_response",
+    "issueUrl": null,
+    "summary": "AI did not return valid JSON"
+  },
+  {
+    "timestamp": "2026-12-29T00:28:39.859Z",
+    "mode": "debug",
+    "commitSha": "1c63b838521d9dd2b93272c8c170d3d9258f7f23",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-29T06:28:42.310Z",
+    "mode": "debug",
+    "commitSha": "96664dc7afe743b8da1588c93843fce91e09f56e",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-29T13:11:12.982Z",
+    "mode": "debug",
+    "commitSha": "a8988463fff12fdb29748499991c57ae4be1328b",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-29T13:11:12.983Z",
+    "mode": "hunt",
+    "commitSha": "a8988463fff12fdb29748499991c57ae4be1328b",
+    "outcome": "dry_run_would_create",
+    "issueUrl": null,
+    "summary": "Close a retired project's issue only when some project reported; reopen the issue closed last, not the highest number."
+  },
+  {
+    "timestamp": "2026-12-29T13:11:12.984Z",
+    "mode": "refactor",
+    "commitSha": "a8988463fff12fdb29748499991c57ae4be1328b",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-29T12:28:42.009Z",
+    "mode": "debug",
+    "commitSha": "0ce01d7963cffaa270b5703a591d6283a226ecdd",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-29T18:28:45.196Z",
+    "mode": "debug",
+    "commitSha": "acc85eaf5b369c34445f4d0324c3cfad63f622fd",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-30T00:28:43.303Z",
+    "mode": "debug",
+    "commitSha": "c3e28e7e1ac46332feb57e4ed30cb0511377352c",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-30T06:28:42.205Z",
+    "mode": "debug",
+    "commitSha": "15f341a1d2dcd9e36039872d8ba0220183e80042",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-30T12:29:00.106Z",
+    "mode": "debug",
+    "commitSha": "1e213aad2bf18dee4bdf46d4a885581e99253636",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-30T13:03:45.363Z",
+    "mode": "hunt",
+    "commitSha": "8e1515ad279cfbd5db5fd828cd9b6ad50290c3f5",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-30T18:28:47.221Z",
+    "mode": "debug",
+    "commitSha": "77d6d94dadc38bb0f5f1c071501c9d1c9ec70667",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-31T00:28:49.097Z",
+    "mode": "debug",
+    "commitSha": "f6029c0720e3fd69fd6c0bfaafe1b0b1b8ad9c1a",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-31T06:28:49.307Z",
+    "mode": "debug",
+    "commitSha": "785ce1ccc64913c08f865b66986bf793f531f1f7",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-31T12:28:41.291Z",
+    "mode": "debug",
+    "commitSha": "f00c26571ac706cae90e4821373b613faf65d965",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2026-12-31T18:28:43.581Z",
+    "mode": "debug",
+    "commitSha": "e06226350007d8b0b7d8d4a8f0d586b46d1645ec",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2027-01-01T00:28:42.638Z",
+    "mode": "debug",
+    "commitSha": "c3b34ac549cccc0d17ddba2531a23c0f0f7c15ba",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2027-01-01T06:28:42.270Z",
+    "mode": "debug",
+    "commitSha": "7689ea598b0d818f139b3b7fc5b450dfba4f8cb3",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2027-01-01T12:28:49.750Z",
+    "mode": "debug",
+    "commitSha": "2f7b99fed27cd7bb5d6dad727141c53e721bb4e5",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2027-01-01T18:28:45.354Z",
+    "mode": "debug",
+    "commitSha": "7248b4a27cbd6e6e9c417e33694d760e56d9a970",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2027-01-02T00:29:04.403Z",
+    "mode": "debug",
+    "commitSha": "5d80f75eb39fb821b0019920a2e62251a2477079",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2027-01-02T06:28:45.246Z",
+    "mode": "debug",
+    "commitSha": "b782e007163d431821e822204a6f88bdc55c2f3d",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  },
+  {
+    "timestamp": "2027-01-02T12:28:45.187Z",
+    "mode": "debug",
+    "commitSha": "11af201b6b4529bb5149479a8444e9790d888854",
+    "outcome": "no_findings",
+    "issueUrl": null,
+    "summary": null
+  }
+]

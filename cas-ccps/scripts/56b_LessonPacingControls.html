@@ -1,0 +1,118 @@
+<!-- The pacing controls in the 📅 Lessons panel (56_LessonPacing.js): per
+     course, turn pacing on, re-date from a start date, or update dates a
+     calendar change left out of step; per lesson, its
+     length in school days. Each course's list starts at the current lesson:
+     taught ones are folded behind a button. renderLessonSchedule (07's page)
+     calls the _lp* functions; the server re-dates and sends the schedule back. -->
+<script>
+const LP_DEFAULT_DAYS = <?= LP_DEFAULT_DAYS ?>;
+
+// A taught lesson with nothing wrong. One with a warning or a rollout problem stays in the list.
+function _lpFolds(l) {
+  return l.status === "taught" && !l.warnings.length && !(l.rollout && l.rollout.problems.length);
+}
+// The button's own state is the panel's: a freshly opened panel has none yet, so it opens folded.
+function _lpEarlierOpen(code) {
+  const btn = document.getElementById("lp-earlier-" + code);
+  return !!btn && btn.getAttribute("aria-expanded") === "true";
+}
+// A lesson's row: its attributes. A row already on screen stays there, so a
+// date that turns its lesson "taught" doesn't hide the row that says Saved.
+function _lpRowAttrs(c, l) {
+  if (!_lpFolds(l)) return "";
+  const open = _lpEarlierOpen(c.code), box = document.getElementById("ls-" + l.key), was = box && box.closest("tr");
+  if (!open && was && !was.hidden) return "";
+  return ' data-lp-earlier="' + esc(c.code) + '"' + (open ? "" : " hidden");
+}
+function _lpEarlierHtml(c) {
+  const n = c.lessons.filter(function(l) { return !!_lpRowAttrs(c, l); }).length;
+  if (!n) return "";
+  const open = _lpEarlierOpen(c.code);
+  return '<p style="font-size:12.5px;margin:0 0 6px"><button type="button" style="font-size:12px" id="lp-earlier-' + esc(c.code) + '" data-n="' + n + '" aria-expanded="' + open + '" ' +
+    'onclick="lpToggleEarlier(\'' + jsAttr(c.code) + '\')">' + _lpEarlierWords(n, open) + '</button></p>';
+}
+function _lpEarlierWords(n, open) {
+  return (open ? "Hide " : "Show ") + n + " earlier lesson" + (n === 1 ? "" : "s");
+}
+function lpToggleEarlier(code) {
+  const btn = document.getElementById("lp-earlier-" + code);
+  const open = btn.getAttribute("aria-expanded") !== "true";
+  btn.setAttribute("aria-expanded", String(open));
+  btn.textContent = _lpEarlierWords(Number(btn.getAttribute("data-n")), open);
+  document.querySelectorAll("#lesson-schedule-modal-body tr[data-lp-earlier]").forEach(function(tr) {
+    if (tr.getAttribute("data-lp-earlier") === code) tr.hidden = !open;
+  });
+}
+
+function _lpCourseHtml(c) {
+  return _lpPacingHtml(c) + _lpEarlierHtml(c);
+}
+
+function _lpPacingHtml(c) {
+  const code = esc(c.code);
+  if (!c.pacing) {
+    return '<p style="font-size:12.5px;margin:0 0 6px">Dates are set one by one. ' +
+      '<button style="font-size:12px" onclick="lpSetCourse(\'' + jsAttr(c.code) + '\', false)">Use pacing</button> ' +
+      '<span style="color:var(--text-secondary)">Each lesson then starts when the one before it ends, so moving one date moves the undated lessons after it.</span> ' +
+      '<span id="lp-msg-' + code + '" role="status" aria-live="polite"></span></p>';
+  }
+  const first = c.lessons.length ? c.lessons[0].start : "";
+  return '<p style="font-size:12.5px;margin:0 0 6px"><label>Course starts <input type="date" id="lp-start-' + code + '" value="' + esc(first) + '"></label> ' +
+    '<button style="font-size:12px" onclick="lpSetCourse(\'' + jsAttr(c.code) + '\', true)">Re-date the course from this</button> ' +
+    '<span style="color:var(--text-secondary)">Pacing is on: a lesson starts when the one before it ends (its school days, skipping days off). A date you set stays.</span> ' +
+    '<span id="lp-msg-' + code + '" role="status" aria-live="polite"></span></p>' +
+    (c.stale ? '<p class="lp-stale" style="font-size:12.5px;margin:0 0 6px;padding:4px 8px;background:var(--color-ochre-wash);color:var(--color-ochre-text)">⚠ A day off was added or removed since these dates were set. ' + esc(c.stale) + ' ' +
+      '<button style="font-size:12px" onclick="lpSetCourse(\'' + jsAttr(c.code) + '\', false)">Update the dates</button></p>' : '');
+}
+
+function _lpDaysHtml(l) {
+  const id = 'lp-days-' + esc(l.key);
+  const from = l.source === "PACING" && l.start ? ' · from pacing' : l.source === "TYPED" && l.start ? ' · set by you' : '';
+  return '<div style="font-size:12px;margin-top:4px"><input type="number" min="1" max="60" step="1" id="' + id + '" value="' + esc(String(l.days || "")) + '" ' +
+    'placeholder="' + LP_DEFAULT_DAYS + '" style="width:4em" aria-label="School days for ' + esc(l.lesson) + '" ' +
+    'onchange="lpSaveDays(\'' + jsAttr(l.key) + '\', this.value)"> school days' + esc(from) + '</div>';
+}
+
+function _lpMsg(code, ok, text) {
+  const el = document.getElementById("lp-msg-" + code);
+  if (!el) return;
+  el.style.color = ok ? "#2E7D5B" : "#b3261e";
+  el.textContent = text;
+}
+
+function lpSetCourse(code, fromStart, confirmed) {
+  const box = document.getElementById("lp-start-" + code);
+  const start = fromStart && box ? box.value : "";
+  if (fromStart && !_lsWholeDate(start)) { _lpMsg(code, false, "Type the whole start date first."); return; }
+  _lpMsg(code, true, "Working…");
+  google.script.run
+    .withSuccessHandler(function(res) {
+      if (res && res.confirm) {
+        if (window.confirm(res.confirm)) { lpSetCourse(code, fromStart, true); return; }
+        _lpMsg(code, true, "Not changed.");
+        return;
+      }
+      _lsShow(res, null);
+      _lpMsg(code, !!(res && res.success), res && res.success ? "Dates updated ✓" : "Not changed: " + ((res && res.error) || "unknown error"));
+    })
+    .withFailureHandler(function(e) { _lpMsg(code, false, "Not changed: " + (e && e.message ? e.message : "unknown error") + ". Try again."); })
+    .setCoursePacing(code, start, !!confirmed);
+}
+
+function lpSaveDays(key, value, confirmed) {
+  _lsMsg(key, true, "Saving…");
+  google.script.run
+    .withSuccessHandler(function(res) {
+      if (res && res.confirm) {
+        if (window.confirm(res.confirm)) { lpSaveDays(key, value, true); return; }
+        const box = document.getElementById("lp-days-" + key);
+        if (box) box.value = box.defaultValue;
+        _lsMsg(key, true, "Not changed.");
+        return;
+      }
+      _lsShow(res, key);
+    })
+    .withFailureHandler(function(e) { _lsMsg(key, false, "Not saved: " + (e && e.message ? e.message : "unknown error") + ". Try again."); })
+    .setLessonDays(key, value, !!confirmed);
+}
+</script>

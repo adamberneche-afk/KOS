@@ -1,0 +1,19 @@
+{
+  "name": "kos-monorepo",
+  "private": true,
+  "description": "Root-level test runner for the code-level regression suite under tests/ — kos-personal, cas-ccps, and leader-hub each stay independently versioned Apps Script / static-HTML systems, not npm packages; this file exists only to give the repo a single `npm test` entry point, matching the convention tools/gas-lint and tools/clasp-sync already use (plain CommonJS, no build step, no framework beyond Node's own built-in test runner). The two devDependencies are for the tests that open a page in a real browser (tests/harness/browser.js); nothing else needs an install.",
+  "scripts": {
+    "test": "node --test tests/leaderhub/*.test.js tests/tools/*.test.js tests/cas-ccps/*.test.js tests/kos-personal/*.test.js",
+    "test:browser": "node --test tests/cas-ccps/dashboard-a11y.test.js tests/cas-ccps/impact-page.test.js tests/cas-ccps/teacher-dashboard-layout.test.js tests/cas-ccps/warmup-score-changes.test.js",
+    "test:changed": "node tools/test-changed/run.js",
+    "check": "node tools/check-all.js",
+    "check:fast": "node tools/check-all.js --fast"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "playwright": "1.63.0"
+  }
+}

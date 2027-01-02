@@ -1,0 +1,194 @@
+<!-- The class schedule (97_ClassSchedule.js): the teacher's classes, each a
+     period, the days it meets and its course, all picked from lists. Opened
+     from More ▾. Changes wait for Save, like ⚙ Settings. -->
+<div class="modal-backdrop" id="csch-modal-backdrop" onclick="if(event.target===this)closeClassSchedule()">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="csch-modal-title" style="max-width:760px">
+    <div class="modal-header">
+      <h2 id="csch-modal-title">Class schedule</h2>
+      <button class="modal-close" onclick="closeClassSchedule()" aria-label="Close">×</button>
+    </div>
+    <p id="csch-status" class="tic-sr" role="status"></p>
+    <div class="modal-body" id="csch-modal-body"></div>
+  </div>
+</div>
+<script>
+// One object for each opening: a reply that comes after the panel was closed
+// or opened again finds a different one and leaves it alone.
+function _cschNew() { return { data: null, draft: [], busy: false, msg: "", bad: false }; }
+let _csch = _cschNew();
+
+function openClassSchedule() {
+  const asked = _csch = _cschNew();
+  const loaded = function (d) { if (_csch === asked) { _cschTake(d); renderClassSchedule(); } };
+  _openPanel("csch-modal-backdrop", closeClassSchedule);
+  renderClassSchedule();
+  google.script.run.withSuccessHandler(loaded).withFailureHandler(function () { loaded(null); }).getClassSchedule();
+}
+// What the server sent becomes the list on screen.
+function _cschTake(d) {
+  _csch.data = d || { success: false, error: "Could not load the class schedule. Try again." };
+  _csch.draft = (_csch.data.classes || []).map(function (c) {
+    return { period: c.period, days: _cschSplit(c.period) || c.days, course: c.course };
+  });
+}
+function closeClassSchedule() {
+  const n = _csch.busy ? 0 : _cschChanges().length;
+  if (n && !window.confirm("Leave Class schedule without saving? " + n + (n === 1 ? " change" : " changes") + " will be lost.")) return;
+  _csch = _cschNew();
+  _closePanel("csch-modal-backdrop");
+}
+
+// ── What each thing is called ──
+function _cschFind(list, field, v) { return (list || []).filter(function (x) { return x[field] === v; })[0] || null; }
+function _cschSplit(period) { const p = _cschFind(_csch.data.periods, "period", period); return p ? p.split : ""; }
+function _cschPeriodName(period) {
+  const s = _cschSplit(period);
+  return "Period " + period + (s ? " (" + s.toLowerCase() + " dates)" : "");
+}
+function _cschCourseName(key) { const c = _cschFind(_csch.data.courses, "key", key); return c ? c.title : key; }
+function _cschClassName(c) { return _cschPeriodName(c.period) + ", " + _cschCourseName(c.course); }
+function _cschDaysName(code) { const d = _cschFind(_csch.data.days, "code", code); return d ? d.label.toLowerCase() : "no days chosen"; }
+function _cschKey(c) { return c.period + "|" + c.course; }
+function _cschCount(c) {
+  const s = _csch.data.students.filter(function (x) { return _cschKey(x) === _cschKey(c); })[0];
+  return s ? s.count : 0;
+}
+function _cschStudents(n) { return n + (n === 1 ? " student" : " students"); }
+
+// The changes not saved yet, each one line.
+function _cschChanges() {
+  if (!_csch.data || !_csch.data.success) return [];
+  const out = [], was = {}, now = {};
+  _csch.data.classes.forEach(function (c) { was[_cschKey(c)] = was[_cschKey(c)] || c; });
+  _csch.draft.forEach(function (c) {
+    const k = _cschKey(c), name = _cschClassName(c);
+    if (!c.period || !c.course || !c.days) {
+      out.push("Not finished: choose the " + (!c.period ? "period" : !c.days ? "days" : "course") + " for class " + (_csch.draft.indexOf(c) + 1));
+      return;
+    }
+    now[k] = (now[k] || 0) + 1;
+    if (!was[k]) out.push("Add " + name + (_cschSplit(c.period) ? "" : ": " + _cschDaysName(c.days)));
+    else if (was[k].days !== c.days) out.push(name + ": " + _cschDaysName(c.days));
+  });
+  _csch.data.classes.forEach(function (c) {
+    const k = _cschKey(c), n = _cschCount(c);
+    if (now[k]) { now[k]--; return; } // a second row for the same class can go
+    out.push("Remove " + _cschClassName(c) + (n && !_csch.draft.some(function (x) { return _cschKey(x) === k; })
+      ? ": its " + _cschStudents(n) + " stay on your roster but get no new lesson docs or warm-ups for it" : ""));
+  });
+  return out;
+}
+
+// ── The panel ──
+function _cschOption(value, label, picked) {
+  return '<option value="' + esc(value) + '"' + (value === picked ? ' selected' : '') + '>' + esc(label) + '</option>';
+}
+function _cschSelect(i, field, options) {
+  return '<select style="max-width:100%" id="csch-' + field + '-' + i + '" onchange="_cschSet(' + i + ',\'' + field + '\',this.value)">' +
+    '<option value="">Choose…</option>' + options + '</select>';
+}
+function _cschRowHtml(c, i) {
+  const d = _csch.data, split = _cschSplit(c.period), n = _cschCount(c);
+  const whole = d.periods.filter(function (p) { return !p.split; }), halves = d.periods.filter(function (p) { return p.split; });
+  const opt = function (p) { return _cschOption(p.period, _cschPeriodName(p.period).replace("Period ", ""), c.period); };
+  return '<fieldset class="setting-row" style="min-width:0"' + (_csch.busy ? ' disabled' : '') + '><legend>Class ' + (i + 1) + '</legend><div class="setting-switches">' +
+    '<label style="min-width:0">Period ' + _cschSelect(i, "period", whole.map(opt).join("") +
+      '<optgroup label="Two groups on alternate dates">' + halves.map(opt).join("") + '</optgroup>') + '</label>' +
+    (split ? '<span>Meets on ' + split.toLowerCase() + ' dates</span>'
+      : '<label style="min-width:0">Meets ' + _cschSelect(i, "days", d.days.map(function (x) { return _cschOption(x.code, x.label, c.days); }).join("")) + '</label>') +
+    '<label style="min-width:0">Course ' + _cschSelect(i, "course", d.courses.map(function (x) { return _cschOption(x.key, x.title, c.course); }).join("")) + '</label>' +
+    '</div><div class="setting-switches"><span style="color:var(--text-secondary)">' + (c.period && c.course ? _cschStudents(n) + ' on your roster' : '') + '</span>' +
+    '<button type="button" onclick="removeClassRow(' + i + ')" aria-label="Remove class ' + (i + 1) + '">Remove</button></div></fieldset>';
+}
+// Students whose period and course no class on the list has: the usual cause is
+// a period named one way here and another in the roster. New lessons enroll
+// only the listed classes (52); warm-ups match the period alone, and the
+// course too when two share it (24).
+function _cschUnlisted() {
+  const here = _csch.draft.map(_cschKey);
+  return _csch.data.students.filter(function (s) { return here.indexOf(_cschKey(s)) === -1; });
+}
+function renderClassSchedule() {
+  const body = document.getElementById("csch-modal-body"), d = _csch.data;
+  if (!body) return;
+  const said = document.getElementById("csch-status"); // outside what is drawn again, so a screen reader hears it
+  if (said) said.textContent = _csch.busy ? "Saving…" : _csch.msg;
+  if (!d) { body.innerHTML = '<p style="font-size:13px;color:var(--text-secondary)">Loading…</p>'; return; }
+  if (!d.success) { body.innerHTML = '<p role="alert" style="color:#b3261e;font-size:13px">' + esc(d.error || "Could not load.") + '</p>'; return; }
+  const extra = _csch.draft.length ? _cschUnlisted() : [], changes = _cschChanges();
+  body.innerHTML = '<div class="setting-help">Every class you teach: its period, the days it meets and its course. ' +
+    'Warm-ups are written overnight for the days each class meets. If two groups meet in one period on alternate dates, add one class for the odd dates and one for the even dates, and use that name (3-Odd, for example) for the Canvas section and when you log a lesson. ' +
+    'If two courses share a room, add the period once for each course. A course not on the list? Once 🏁 Finish Setup has run in the Central Ledger, start it first: 📅 Lessons › Start a course.</div>' +
+    (_csch.draft.length ? _csch.draft.map(_cschRowHtml).join("") : '<p style="font-size:13px">No classes yet. Add one for each class you teach.</p>') +
+    '<p><button type="button" id="csch-add" onclick="addClassRow()"' + (_csch.busy ? ' disabled' : '') + '>+ Add a class</button></p>' +
+    (extra.length ? '<p style="font-size:12.5px;color:#7a4f01">On your roster but not on this list: ' + extra.map(function (s) {
+      return esc(_cschStudents(s.count) + ' in period ' + s.period + ', ' + _cschCourseName(s.course)); }).join("; ") + '. Without their class here they get no new lesson docs, and either no warm-ups or another course\'s warm-ups.</p>' : '') +
+    '<div class="setting-savebar">' +
+    (_csch.msg ? '<p style="margin:0 0 6px' + (_csch.bad ? ';color:#b3261e' : '') + '">' + esc(_csch.msg) + '</p>' : '') +
+    (changes.length ? '<strong>Not saved yet:</strong><ul>' + changes.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join("") + '</ul>' +
+      '<button type="button" class="st-yes" id="csch-save" onclick="saveClassScheduleChanges()"' + (_csch.busy ? ' disabled' : '') + '>' + (_csch.busy ? 'Saving…' : 'Save changes') + '</button> ' +
+      '<button type="button" onclick="discardClassSchedule()"' + (_csch.busy ? ' disabled' : '') + '>Discard</button>'
+      : '<span class="st-none">All changes saved.</span>' + (d.lessonsOff ? '<p style="margin:6px 0 0">+ Log today\'s lesson is off. ' +
+        '<button type="button" id="csch-save" onclick="saveClassScheduleChanges()"' + (_csch.busy ? ' disabled' : '') + '>Turn it on</button></p>' : '')) + '</div>';
+}
+// Drawn again with the keyboard left on the same control.
+function _cschRedraw(focusId) {
+  renderClassSchedule();
+  const el = document.getElementById(focusId);
+  if (el && el.focus) el.focus();
+}
+function _cschSet(i, field, value) {
+  const c = _csch.draft[i];
+  if (!c || _csch.busy) return;
+  const was = field === "period" ? _cschSplit(c.period) : "";
+  c[field] = value;
+  if (field === "period") c.days = _cschSplit(value) || (was ? "" : c.days);
+  _csch.msg = "";
+  _cschRedraw("csch-" + field + "-" + i);
+}
+function addClassRow() {
+  if (_csch.busy) return;
+  _csch.draft.push({ period: "", days: "", course: _csch.data.courses.length === 1 ? _csch.data.courses[0].key : "" });
+  _csch.msg = "";
+  _cschRedraw("csch-period-" + (_csch.draft.length - 1));
+}
+function removeClassRow(i) {
+  if (_csch.busy) return;
+  _csch.draft.splice(i, 1);
+  _csch.msg = "";
+  _cschRedraw("csch-add");
+}
+function discardClassSchedule() {
+  _cschTake(_csch.data);
+  _csch.msg = "";
+  _cschRedraw("csch-add");
+}
+function saveClassScheduleChanges() {
+  if (_csch.busy) return;
+  _csch.busy = true; _csch.msg = "";
+  renderClassSchedule();
+  const asked = _csch;
+  const done = function (d) {
+    asked.busy = false;
+    asked.bad = !(d && d.success);
+    if (asked.bad) asked.msg = (d && d.error) || "The class schedule could not be saved. Close this, open it again and check the list.";
+    else {
+      asked.msg = "Saved." + (d.lessonsOn ? " + Log today's lesson is now at the top of the page." : "");
+      if (d.lessonsOn) {
+        _m2Enabled = true;
+        const btn = document.getElementById("new-lesson-btn");
+        if (btn) btn.style.display = "";
+      }
+    }
+    if (_csch !== asked) { showToast("Class schedule: " + asked.msg, asked.bad); return; } // closed, or opened again, while saving
+    if (!asked.bad) _cschTake(d);
+    _cschRedraw(asked.bad ? "csch-save" : "csch-add");
+  };
+  google.script.run.withSuccessHandler(done).withFailureHandler(function () { done(null); }).saveClassSchedule(asked.draft, asked.data.stamp);
+}
+window.addEventListener("beforeunload", function (ev) {
+  if (!_cschChanges().length) return;
+  ev.preventDefault();
+  ev.returnValue = "";
+});
+</script>

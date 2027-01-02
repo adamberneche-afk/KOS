@@ -1,0 +1,54 @@
+DECA Leadership Plan and Workplace/Digital Safety Audit
+
+Part 1: DECA Mission, Benefits and Leadership
+
+DECA's purpose: DECA prepares emerging leaders and entrepreneurs in marketing, finance, hospitality and management in high schools and colleges around the globe. As a Career and Technical Student Organization (CTSO), it helps students become academically prepared, community oriented, professionally responsible and experienced leaders.
+
+Two benefits of CTSO and adult professional membership:
+1. Real-world skills and competition: DECA members compete in role-plays, written projects and presentations judged by business professionals, which builds public speaking, problem-solving and critical thinking skills that employers value. Adult professional organizations, like the American Marketing Association, offer similar training and certifications throughout a career.
+2. Networking and opportunities: Members meet business leaders, college recruiters and students from other schools at district, state and international conferences. These connections can lead to internships, scholarships and jobs, just as adult professional memberships lead to referrals and career growth.
+
+Two responsibilities of membership:
+1. Professional conduct: Members must follow the DECA dress code and code of ethics at every event, represent their school with respect, and act honestly in competition.
+2. Active participation: Members are expected to pay dues on time, attend meetings, meet deadlines for competitive events and give back through community service projects. Adult professionals have the same duty to stay current in their field and contribute to their organization.
+
+Leadership role: Vice President of Community Service for our chapter's annual canned food drive
+As Vice President of Community Service, I would lead our chapter's "Cans for the Community" food drive in November. I would set a goal of 2,000 cans, partner with a local food bank, and divide members into teams for marketing, collection and counting. I would create a promotional plan with posters, morning announcements and social media posts, and organize a friendly competition between homerooms with a pizza party prize. I would hold weekly check-ins, track progress on a chart in the hallway, and write a thank-you post for the school and the food bank at the end. This role shows leadership through planning, delegation, communication and citizenship.
+
+Part 2: Physical Workplace Safety Check
+
+Setting: a busy retail store during the holiday season
+
+Hazard 1: Wet or slippery floors (spilled drinks, melted snow at the entrance)
+Prevention procedure:
+1. Place absorbent mats at all entrances during bad weather.
+2. When a spill is reported, immediately place a yellow "Caution: Wet Floor" sign at the spill.
+3. Clean and dry the area completely with a mop and dry towel.
+4. Remove the sign only after the floor is fully dry, and report any repeated leaks to the manager.
+
+Hazard 2: Blocked aisles and emergency exits (stacked boxes, shipping carts)
+Prevention procedure:
+1. Keep at least 36 inches of clear space in aisles and in front of all exits and fire extinguishers, following OSHA guidelines.
+2. Unpack and move all stock to the back room within one hour of delivery.
+3. Assign the opening and closing manager to walk the store and check every exit at the start and end of each shift.
+
+Hazard 3: Improper lifting and ladder use when stocking high shelves
+Prevention procedure:
+1. Use a step ladder or rolling stairs, never a chair, box or shelf, to reach high items.
+2. Lift with your legs, keep the load close to your body, and do not twist while carrying.
+3. Ask a coworker for help or use a hand truck for any item over 50 pounds.
+4. Report any injury to a supervisor immediately and complete an incident report.
+
+Part 3: Internet Safety, Acceptable Use and Information Security
+
+Risk 1: Phishing emails and texts
+Example: an email that looks like it came from the company's payroll department asks employees to "verify" their login on a fake website.
+AUP-compliant safeguard: Never click links or open attachments in unexpected messages. Check the sender's real email address, hover over links before clicking, and report suspicious messages to the IT department using the "Report Phishing" button. Never enter a company password on a site you reached through an email link.
+
+Risk 2: Weak or shared passwords
+Example: an employee uses "Store123" as a password and writes it on a sticky note at the register.
+AUP-compliant safeguard: Create strong passwords of at least 12 characters with uppercase and lowercase letters, numbers and symbols. Use a different password for every account, turn on multi-factor authentication, and never share passwords with coworkers or write them where others can see them.
+
+Risk 3: Unlocked point-of-sale (POS) screens
+Example: a cashier walks away from the register while still logged in, and another person could process a fake refund or see customer payment data.
+AUP-compliant safeguard: Always log out or lock the POS screen before leaving the register, even for a minute. Set the system to auto-lock after 2 minutes of inactivity, use only your own employee login, and never allow customers or unauthorized people to touch the terminal. This protects customer credit card data and keeps the store in compliance with the company's Acceptable Use Policy.

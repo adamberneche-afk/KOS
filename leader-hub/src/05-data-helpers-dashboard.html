@@ -1,0 +1,1749 @@
+<script>
+// ── Where the app's data lives (no browser storage, Phases 3 and 5,
+// 2026-10-22, archive/2026-27-Q1/meta/LEADERHUB_NO_BROWSER_STORAGE_PLAN_2026-10.md) ─────────
+// doGet() writes the server's copy of every domain into the page
+// (window.__LH_BOOT__, Data.gs's lhBootData_). The app keeps it in page
+// memory (_lhStore) and saves every change to the server: nothing is read
+// from or written to browser storage, apart from a one-time move of what an
+// earlier version left there (lhMigrateFromBrowser_). Without the boot data
+// (the file opened from disk) the app doesn't start: src/00's guard shows
+// the retired-file page instead.
+if (typeof window !== 'undefined' && window.__LH_RETIRED__) throw new Error('LeaderHub: open the web app, not this file');
+const LH_BOOT = (typeof window !== 'undefined' && window.__LH_BOOT__) || null;
+const LH_SERVED = !!LH_BOOT;
+// The server's data couldn't be read: the page says so and refuses to
+// save, rather than starting empty and overwriting the server.
+const LH_BOOT_FAILED = LH_SERVED && LH_BOOT.ok === false;
+
+// A link to a Google Doc whose ID the server keeps (Data.gs's lhDocIds_),
+// or the label alone when it has none (release check, 2026-11-20).
+function lhDocLink(key, label){
+  const id=(typeof LH_BOOT!=='undefined'&&LH_BOOT&&LH_BOOT.docIds||{})[key];
+  return id?`<a href="https://docs.google.com/document/d/${id}/edit" target="_blank" style="color:var(--blue)">${label}</a>`:label;
+}
+const _lhMem = {};
+const _lhStore = {
+  getItem: (k) => (Object.prototype.hasOwnProperty.call(_lhMem, k) ? _lhMem[k] : null),
+  setItem: (k, v) => { _lhMem[k] = String(v); },
+  removeItem: (k) => { delete _lhMem[k]; },
+  keys: () => Object.keys(_lhMem),
+};
+
+// The Gemini API key a browser may still hold from before AI moved to
+// Workspace Flows (no code reads it since); lhMigrateFromBrowser_ deletes it
+// with the rest (Phase 1). Never imported.
+const LH_RETIRED_SECRET_KEYS = ['lh_api_key'];
+// Tracks whether a save-failed warning has already been shown this page
+// load — a full quota means EVERY subsequent LS.set() call fails too, and
+// nothing here should spam a toast on every single one of them.
+let _lsWriteFailWarned = false;
+let _lsReadFailWarned = false;
+// No browser storage, Phase 2 (2026-10-22,
+// archive/2026-27-Q1/meta/LEADERHUB_NO_BROWSER_STORAGE_PLAN_2026-10.md). Drafts, view state and
+// the cached CAS pacing units live in this page's memory only: a reload
+// opens on the dashboard with default filters and loses an unsaved draft
+// (the operator's decision). Copies an earlier version left in the browser
+// are removed by lhMigrateFromBrowser_.
+const LH_PAGE_MEMORY_KEYS = [
+  'lh_trip_draft', 'lh_journal_draft',
+  'lh_last_view', 'lh_active_org', 'lh_lp_filter', 'lh_unit_expanded',
+  'lh_scr_active_course', 'lh_scr_active_period', 'lh_scr_view_mode', 'lh_brag_last_tab',
+  'lh_cas_ccps_live_pacing_units', 'lh_cas_ccps_pacing_synced_at',
+];
+const _lhPageMemory = {};
+
+// Logs whose entries had no id, so neither server mechanism could hold them
+// (Phase 8 left them local). Each entry gets one as it is saved: random,
+// not derived from a timestamp, so two entries made in the same
+// millisecond stay two. Existing entries get theirs on their next save.
+const LH_ID_LOG_KEYS = ['lh_daily_log', 'lh_sub_plan_log', 'lh_brag_log', 'lh_wbl_hours_log', 'lh_scr_session_log'];
+function _lhNewId_() {
+  let rand = '';
+  try {
+    const a = new Uint32Array(2);
+    crypto.getRandomValues(a);
+    rand = a[0].toString(36) + a[1].toString(36);
+  } catch (e) {
+    rand = Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2);
+  }
+  return 'L' + Date.now().toString(36) + '-' + rand;
+}
+function _lhWithLogIds_(key, v) {
+  if (LH_ID_LOG_KEYS.indexOf(key) === -1 || !Array.isArray(v)) return v;
+  v.forEach(e => { if (e && typeof e === 'object' && e.id == null) e.id = _lhNewId_(); });
+  return v;
+}
+
+const LS = {
+  // FIXED: this used to swallow every read failure silently — no
+  // console log, no distinction between "key never existed" (normal,
+  // returns def) and "key exists but is corrupted JSON" (a real
+  // problem). If any of the 78+ persisted keys gets truncated (quota
+  // pressure mid-write, a bad hand-edited import, a browser crash),
+  // the app silently falls back to the default and looks exactly like
+  // the user's trips/journal/roster vanished, with no indication why —
+  // the same failure mode LS.set()'s fix (below) was written to close,
+  // just on the read side. Own sentinel, not LS.set's: a read failure
+  // and a write failure are different problems (corrupted data vs.
+  // inaccessible storage) worth telling apart in the log even though
+  // both use the same one-toast-per-page-load convention.
+  get: (k, def=null) => {
+    if (LH_PAGE_MEMORY_KEYS.indexOf(k) !== -1) {
+      return Object.prototype.hasOwnProperty.call(_lhPageMemory, k) && _lhPageMemory[k] != null
+        ? JSON.parse(_lhPageMemory[k]) : def;
+    }
+    try { const v=_lhStore.getItem(k); return v?JSON.parse(v):def; }
+    catch (e) {
+      console.error('[LS.get] read failed for key', k, e);
+      if (!_lsReadFailWarned && typeof _showToast === 'function') {
+        _lsReadFailWarned = true;
+        _showToast('⚠ Could not read saved data — some information may not have loaded.', 6000, '#991b1b');
+      }
+      return def;
+    }
+  },
+  // FIXED: this used to swallow every write failure (including a full
+  // storage quota) with an empty catch block — no return value, no
+  // console log, no user-visible sign anything went wrong. With 78+ keys
+  // that only grow (trip history, journal entries, daily logs...), a full
+  // quota meant silent, permanent data loss with zero indication. Now
+  // returns whether the write actually succeeded, and surfaces one toast
+  // per page load if it didn't — callers that care can still check the
+  // return value, but the common case (fire-and-forget) is no longer silent.
+  set: (k, v) => {
+    if (LH_PAGE_MEMORY_KEYS.indexOf(k) !== -1) {
+      _lhPageMemory[k] = v == null ? null : JSON.stringify(v);
+      return true;
+    }
+    if (LH_BOOT_FAILED) {
+      // Nothing loaded, so nothing may be saved over the server's copy.
+      if (typeof _lhRenderUnsavedBar_ === 'function') _lhRenderUnsavedBar_();
+      return false;
+    }
+    v = _lhWithLogIds_(k, v);
+    try {
+      _lhStore.setItem(k, JSON.stringify(v));
+      _lhSyncConfigKeyToServer_(k, v);
+      _lhSyncDataKeyToServer_(k, v);
+      return true;
+    } catch (e) {
+      console.error('[LS.set] write failed for key', k, e);
+      if (!_lsWriteFailWarned && typeof _showToast === 'function') {
+        _lsWriteFailWarned = true;
+        _showToast('⚠ Could not save that change. Export a backup soon.', 6000, '#991b1b');
+      }
+      return false;
+    }
+  },
+};
+
+// ── Server write-through for singleton config domains (server-migration
+// Phase 3) ───────────────────────────────────────────────────────────────
+// A "singleton config domain" is a small settings object kept in one
+// localStorage key (Profile, Modules, Schedule Config, ...) as opposed to
+// a growing multi-record list (trips, roster, scores, ...), which gets its
+// own real Spreadsheet tab with proper conflict handling in a later phase
+// — this list is deliberately NOT those. Every key here also exists in
+// Config.gs's LH_CONFIG_KEYS; kept as two lists (not one shared file)
+// because the client can't require() the .gs file — if you add a domain
+// to one, add it to the other too, or lhSaveConfig_() will just reject it.
+//
+// This hooks LS.set() itself rather than each domain's own
+// getX()/persistX() wrapper (or the many call sites for domains that have
+// no single wrapper — several of these are read/written inline at their
+// point of use throughout the file) so every existing call site gets the
+// write-through automatically, with no per-call-site changes anywhere.
+const LH_SERVER_SYNCED_CONFIG_KEYS = [
+  'lh_profile', 'lh_modules', 'lh_schedule_config', 'lh_custom_orgs',
+  'lh_custom_courses', 'lh_keyContacts', 'lh_chapter_reference', 'lh_student_id_map',
+  'lh_cas_ccps_api_url', 'lh_cas_ccps_oauth_client_id', 'lh_sub_settings',
+  'lh_sub_period_assignments', 'lh_sbe_status', 'lh_deca_season',
+  'lh_deca_approvals', 'lh_ftp_overrides', 'lh_conf_leave', 'lh_mk8_check',
+  'lh_ssbu_check', 'lh_obs_prep', 'lh_sync_tracker', 'lh_sub_student_notes',
+  // Phase 5: map-shaped (keyed by tripId / orgId), not a flat list of
+  // independent records — see LH_SERVER_SYNCED_DATA_KEYS below for that
+  // distinction, and Config.gs for why these two live here.
+  'lh_slip_rosters', 'lh_org_results',
+  // Phase 6: Course Catalog / SCR support data, all map-shaped. The real
+  // SCR scores are NOT here — see LH_SERVER_SYNCED_DATA_KEYS/
+  // leader-hub/SCR.gs for why that domain needs a different shape.
+  'lh_custom_pacing_units', 'lh_cas_pacing_notes', 'lh_scr_student_emails',
+  // Phase 7: map-shaped (keyed by purchase-order id). lh_wbl_hours_log
+  // is not here: its entries have no `id` field, so it syncs through
+  // LH_ID_LOG_KEYS above, which gives each entry an id, rather than this
+  // map-shaped list.
+  'lh_receiving_status',
+  // Phase 8: the Horizon system uses its own bucketed {short,mid,long}
+  // shape, not a flat record list — see LH_SERVER_SYNCED_DATA_KEYS for the
+  // id-less logs (lh_daily_log, lh_sub_plan_log, lh_brag_log) deliberately
+  // left out of both mechanisms.
+  'lh_horizon',
+  // Phase 9: Lesson Plan content edits, both keyed by a lesson/unit
+  // identifier rather than a flat record list.
+  'lh_lp_edits', 'lh_lp_edit_meta',
+  // Phase 10 final audit: Unit Plans notes, keyed by unit id — missed in
+  // Phase 9. lh_scr_session_log was found the same audit pass but stays
+  // excluded (its entries key off a composite `key` field, not `id`,
+  // same class of gap as the other id-less capped logs already listed
+  // above).
+  'lh_unit_notes',
+  // No browser storage, Phase 2: the small state that was local-only (see
+  // Config.gs). lh_next_id and lh_next_slip_id merge by the larger value at
+  // load, so two devices never hand out the same id.
+  'lh_brag_done_date', 'lh_brag_journal_includes', 'lh_brag_prompt_date',
+  'lh_comms_done_date', 'lh_comms_triage_date', 'lh_cron_pending',
+  'lh_cron_result', 'lh_deca_tomorrow_date', 'lh_deposit_done_date',
+  'lh_deposit_reminder_date', 'lh_esports_match_banner_date', 'lh_first_use_date',
+  'lh_journal_autoprompt_date', 'lh_journal_avoided', 'lh_journal_last',
+  'lh_last_backup', 'lh_next_id', 'lh_next_slip_id',
+  'lh_notify_enabled', 'lh_org_sync', 'lh_org_welcome_seen',
+  'lh_plc_banner_date', 'lh_snoozed', 'lh_student_id_map_updated',
+  'lh_workday_done_date', 'lh_workday_reminder_date',
+];
+
+// ── LH_SYNC_PENDING_BEGIN ────────────────────────────────────────────────
+// Unsaved-change bookkeeping, so a load never overwrites an edit the server
+// hasn't accepted yet. Every write-through marks its key pending (with a
+// sequence number, so an older reply can't clear a newer save) and only a
+// server success clears it. The boot refresh skips pending keys and pushes
+// them again instead of replacing them with the server's copy. It used to
+// replace them unconditionally, so a failed save (a setting past Script
+// Properties' ~9KB limit, a conflict, a dropped connection) was silently
+// undone the next time the app loaded.
+// Raw localStorage: this is bookkeeping about sync, not a synced key.
+const LH_SYNC_PENDING_KEY = 'lh_sync_pending';
+
+function _lhPendingAll_() {
+  try {
+    const v = JSON.parse(_lhStore.getItem(LH_SYNC_PENDING_KEY) || 'null');
+    return (v && typeof v === 'object') ? { config: v.config || {}, data: v.data || {} } : { config: {}, data: {} };
+  } catch (e) { return { config: {}, data: {} }; }
+}
+
+function _lhPendingSave_(all) {
+  try { _lhStore.setItem(LH_SYNC_PENDING_KEY, JSON.stringify(all)); } catch (e) {}
+}
+
+// Marks `key` pending and returns this save's sequence number.
+function _lhPendingMark_(kind, key) {
+  const all = _lhPendingAll_();
+  const seq = (Number(all[kind][key]) || 0) + 1;
+  all[kind][key] = seq;
+  _lhPendingSave_(all);
+  return seq;
+}
+
+// Clears `key` only if no newer save has been made since `seq`.
+function _lhPendingClear_(kind, key, seq) {
+  const all = _lhPendingAll_();
+  if (Number(all[kind][key]) === seq) {
+    delete all[kind][key];
+    _lhPendingSave_(all);
+    _lhMigratedSaved_(key);
+    _lhRenderUnsavedBar_();
+  }
+}
+
+function _lhPendingKeys_(kind) { return Object.keys(_lhPendingAll_()[kind]); }
+
+function _lhIsLatestSave_(kind, key, seq) { return Number(_lhPendingAll_()[kind][key]) === seq; }
+
+// Server records plus this browser's unsaved ones, by id: a record edited
+// here wins over the server's copy of the same id, and records only one
+// side has are all kept. Records with no id come from this browser only,
+// since they can't be matched. A record deleted on one side can come back;
+// that is the price of never dropping an edit.
+function _lhMergeById_(serverArr, localArr) {
+  const out = [];
+  const at = {};
+  (serverArr || []).forEach(r => {
+    if (!r || r.id == null) return;
+    at[String(r.id)] = out.length;
+    out.push(r);
+  });
+  (localArr || []).forEach(r => {
+    if (!r) return;
+    if (r.id == null) { out.push(r); return; }
+    const id = String(r.id);
+    if (id in at) out[at[id]] = r;
+    else { at[id] = out.length; out.push(r); }
+  });
+  return out;
+}
+// ── LH_SYNC_PENDING_END ──────────────────────────────────────────────────
+
+let _lhSyncFailWarned = {};
+function _lhWarnSyncFailedOnce_(key, message) {
+  console.warn('[LeaderHub] ' + key + ' was not saved to the server: ' + message);
+  // Served, nothing is kept on this device: the "Not saved yet" bar says so
+  // and retries, instead of a toast promising the edit is safe here.
+  if (LH_SERVED) { _lhSaveFailed_ = true; _lhRenderUnsavedBar_(); return; }
+  if (_lhSyncFailWarned[key]) return;
+  _lhSyncFailWarned[key] = true;
+  if (typeof _showToast === 'function') {
+    _showToast('⚠ ' + key + ' is saved on this device but not on the server (' + message +
+      '). It stays safe here and will be retried.', 8000, '#b45309');
+  }
+}
+
+// Fire-and-forget — never blocks or throws back into the LS.set() caller.
+// Same-origin only (google.script.run doesn't exist for a locally-opened
+// file); a failed sync just logs a warning, since localStorage already has
+// the value regardless of whether the server copy lands.
+function _lhSyncConfigKeyToServer_(key, value) {
+  if (LH_SERVER_SYNCED_CONFIG_KEYS.indexOf(key) === -1) return;
+  if (!(typeof google !== 'undefined' && google.script && google.script.run)) return;
+  const seq = _lhPendingMark_('config', key);
+  google.script.run
+    .withSuccessHandler(res => {
+      if (res && res.ok === false) { _lhWarnSyncFailedOnce_(key, res.error || 'refused'); return; }
+      _lhPendingClear_('config', key, seq);
+    })
+    .withFailureHandler(err => _lhWarnSyncFailedOnce_(key, (err && err.message) || String(err)))
+    .lhSaveConfig(key, value);
+}
+
+// ── Server write-through for row-shaped data domains (server-migration
+// Phase 5+) ──────────────────────────────────────────────────────────────
+// A row-shaped domain is a growing flat list of independent records with
+// their own `id` (trips, trip archive, DECA results, ...) — as opposed to
+// the map-shaped domains just above, and the small singleton settings
+// objects further up. Synced automatically, same as the config domains —
+// see leader-hub/Data.gs's own header comment for why that's safe here
+// (a private, owner-only Spreadsheet, not Organization Sync's deliberate
+// co-advisor-sharing one).
+//
+// Each record is pushed/pulled as one [Id, RecordJSON] row rather than
+// flattening every field into its own column — this domain list already
+// covers records as structurally different as a ~50-field trip (with a
+// nested `ap` approvals object) and a 6-field DECA result, and a
+// schema-agnostic row shape means adding a field to a record's own object
+// literal never requires a matching server-side or sync-layer change.
+// leader-hub/Data.gs's tab is still real per-record ROWS, not one giant
+// blob for the whole domain — same "a stray corrupt record can't corrupt
+// its neighbors" property flat columns would give, just JSON per cell
+// instead of JSON per field.
+const LH_SERVER_SYNCED_DATA_KEYS = {
+  lh_trips: 'trips',
+  lh_trip_archive: 'trip_archive',
+  lh_deca_results: 'deca_results',
+  lh_wbl_students: 'wbl_roster',
+  lh_inventory: 'store_inventory',
+  lh_sales_log: 'store_sales_log',
+  lh_purchase_orders: 'store_purchase_orders',
+  lh_es_players: 'esports_players',
+  lh_es_matches: 'esports_matches',
+  lh_goals: 'goals',
+  lh_events: 'events',
+  lh_tasks: 'tasks',
+  lh_deadlines: 'deadlines',
+  lh_journal_history: 'journal_entries',
+  lh_obs_history: 'observation_history',
+  lh_brag_manual_wins: 'brag_manual_wins',
+  // No browser storage, Phase 2: the member roster and the logs that now
+  // carry ids (LH_ID_LOG_KEYS above).
+  lh_students: 'members',
+  lh_daily_log: 'daily_log',
+  lh_sub_plan_log: 'sub_plan_log',
+  lh_brag_log: 'brag_log',
+  lh_wbl_hours_log: 'wbl_hours_log',
+  lh_scr_session_log: 'scr_session_log',
+};
+
+// Keys an earlier version left in this browser, waiting for the server to
+// accept them before they are deleted here.
+const _lhMigrating = new Set();
+function _lhMigratedSaved_(key) {
+  if (!_lhMigrating.has(key)) return;
+  _lhMigrating.delete(key);
+  try { localStorage.removeItem(key); } catch (e) {}
+  if (!_lhMigrating.size) _lhDropBrowserBookkeeping_();
+}
+function _lhDropBrowserBookkeeping_() {
+  try {
+    const all = [];
+    for (let i = 0; i < localStorage.length; i++) all.push(localStorage.key(i));
+    all.filter(k => k === LH_SYNC_PENDING_KEY || k.indexOf('lh_data_sync_') === 0).forEach(k => localStorage.removeItem(k));
+  } catch (e) {}
+}
+
+// One time, served: what an earlier version kept in this browser goes to
+// the server, then is deleted here. A key the server lacks, or that this
+// browser had not finished saving (its lh_sync_pending), is taken into page
+// memory and pushed; it is deleted here once the server accepts it. A key
+// the server already has is deleted now: the server's copy is current. The
+// id counters take the larger value. Nothing is deleted before the server
+// holds it.
+function lhMigrateFromBrowser_() {
+  let keys = [];
+  try { for (let i = 0; i < localStorage.length; i++) keys.push(localStorage.key(i)); } catch (e) { return; }
+  keys = keys.filter(k => k && k.indexOf('lh_') === 0);
+  if (!keys.length) return;
+  let pending = { config: {}, data: {} };
+  try {
+    const v = JSON.parse(localStorage.getItem(LH_SYNC_PENDING_KEY) || 'null');
+    if (v && typeof v === 'object') pending = { config: v.config || {}, data: v.data || {} };
+  } catch (e) {}
+  const read = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return undefined; } };
+  const drop = (k) => { try { localStorage.removeItem(k); } catch (e) {} };
+  const pushConfig = [], pushData = [];
+  let pushScr = null;
+  keys.forEach(k => {
+    if (k === LH_SYNC_PENDING_KEY || k.indexOf('lh_data_sync_') === 0) return; // after the rest
+    const local = read(k);
+    if (local === undefined || local === null) { drop(k); return; }
+    if (LH_SERVER_SYNCED_CONFIG_KEYS.indexOf(k) !== -1) {
+      if (k === 'lh_next_id' || k === 'lh_next_slip_id') {
+        const server = _lhMem[k] != null ? JSON.parse(_lhMem[k]) : null;
+        let merged = local, ahead = server == null;
+        if (server != null && k === 'lh_next_slip_id') { ahead = Number(local) > Number(server); merged = Math.max(Number(local) || 0, Number(server) || 0); }
+        if (server != null && k === 'lh_next_id') {
+          merged = Object.assign({}, server);
+          Object.keys(local || {}).forEach(c => { if (!(Number(merged[c]) >= Number(local[c]))) { merged[c] = local[c]; ahead = true; } });
+        }
+        _lhMem[k] = JSON.stringify(merged);
+        if (ahead) { pushConfig.push(k); _lhMigrating.add(k); } else drop(k);
+        return;
+      }
+      if (_lhMem[k] == null || pending.config[k]) {
+        _lhMem[k] = JSON.stringify(local);
+        pushConfig.push(k); _lhMigrating.add(k);
+      } else drop(k);
+      return;
+    }
+    if (k in LH_SERVER_SYNCED_DATA_KEYS) {
+      if (!Array.isArray(local)) { drop(k); return; }
+      if (_lhMem[k] == null) {
+        _lhMem[k] = JSON.stringify(_lhWithLogIds_(k, local));
+        pushData.push(k); _lhMigrating.add(k);
+      } else if (pending.data[k]) {
+        _lhMem[k] = JSON.stringify(_lhMergeById_(JSON.parse(_lhMem[k]), _lhWithLogIds_(k, local)));
+        pushData.push(k); _lhMigrating.add(k);
+      } else drop(k);
+      return;
+    }
+    if (k === 'lh_scr_scores') {
+      if (_lhMem.lh_scr_scores == null && local && typeof local === 'object') {
+        _lhMem.lh_scr_scores = JSON.stringify(local);
+        pushScr = local; _lhMigrating.add(k);
+      } else drop(k);
+      return;
+    }
+    // Anything else (the standalone file's Email Bridge URL, a retired or
+    // unknown key): not needed when served.
+    drop(k);
+  });
+  if (!_lhMigrating.size) _lhDropBrowserBookkeeping_();
+  // Pushed once every fragment has loaded (the sync functions need the
+  // in-memory variables the pages declare).
+  setTimeout(() => {
+    pushConfig.forEach(k => _lhSyncConfigKeyToServer_(k, JSON.parse(_lhMem[k])));
+    pushData.forEach(k => _lhSyncDataKeyToServer_(k, JSON.parse(_lhMem[k])));
+    if (pushScr) {
+      Object.keys(pushScr).forEach(course => Object.keys(pushScr[course] || {}).forEach(period =>
+        Object.keys(pushScr[course][period] || {}).forEach(student =>
+          Object.keys(pushScr[course][period][student] || {}).forEach(comp =>
+            _lhQueueScrScoreSync_(course, period, student, comp, pushScr[course][period][student][comp])))));
+      _lhScrMigrationPending_ = true;
+    }
+  }, 0);
+}
+
+// ── Import a backup into the server (served; no browser storage, Phase 4) ──
+// How the standalone file's data reaches the web app: Export there, Import
+// here. An import adds to what the server has rather than replacing it, so
+// nothing made in the web app is lost: records merge by id (the imported
+// copy winning), the id counters take the larger value, SCR cells are
+// queued one by one, and settings take the imported value. Drafts, view
+// state and sync bookkeeping are skipped. Returns the keys that failed.
+function lhImportIntoServer_(data) {
+  const failed = [];
+  Object.keys(data || {}).forEach(k => {
+    if (k.indexOf('lh_') !== 0 || k.indexOf('lh_data_sync_') === 0 || k === LH_SYNC_PENDING_KEY ||
+        LH_PAGE_MEMORY_KEYS.indexOf(k) !== -1 || LH_RETIRED_SECRET_KEYS.indexOf(k) !== -1) return;
+    let v;
+    try { v = typeof data[k] === 'string' ? JSON.parse(data[k]) : data[k]; } catch (e) { failed.push(k); return; }
+    if (v == null) return;
+    if (k === 'lh_scr_scores') {
+      if (typeof v !== 'object') { failed.push(k); return; }
+      const cur = LS.get('lh_scr_scores', {}) || {};
+      Object.keys(v).forEach(course => Object.keys(v[course] || {}).forEach(period =>
+        Object.keys(v[course][period] || {}).forEach(student =>
+          Object.keys(v[course][period][student] || {}).forEach(comp => {
+            const score = v[course][period][student][comp];
+            ((cur[course] = cur[course] || {})[period] = cur[course][period] || {})[student] =
+              Object.assign(cur[course][period][student] || {}, { [comp]: score });
+            _lhQueueScrScoreSync_(course, period, student, comp, score);
+          }))));
+      _lhStore.setItem('lh_scr_scores', JSON.stringify(cur));
+      return;
+    }
+    if (k in LH_SERVER_SYNCED_DATA_KEYS) {
+      if (!Array.isArray(v)) { failed.push(k); return; }
+      const cur = LS.get(k, []);
+      v = _lhMergeById_(Array.isArray(cur) ? cur : [], _lhWithLogIds_(k, v));
+    } else if (k === 'lh_next_id' && v && typeof v === 'object') {
+      const cur = LS.get(k, {}) || {};
+      Object.keys(cur).forEach(c => { if (!(Number(v[c]) >= Number(cur[c]))) v[c] = cur[c]; });
+    } else if (k === 'lh_next_slip_id') {
+      v = Math.max(Number(v) || 0, Number(LS.get(k, 0)) || 0);
+    }
+    if (LS.set(k, v) === false) failed.push(k);
+  });
+  return failed;
+}
+
+// ── "Not saved yet" (served) ─────────────────────────────────────────────
+// A change the server hasn't accepted exists only in this page. The bar says
+// how many, retries every 30 seconds and on Retry, and leaving the page asks
+// first while any are unsaved.
+let _lhSaveFailed_ = false;
+let _lhScrMigrationPending_ = false;
+let _lhRetryTimer_ = null;
+function _lhUnsavedCount_() {
+  return _lhPendingKeys_('config').length + _lhPendingKeys_('data').length +
+    (typeof _scrSyncQueue !== 'undefined' ? _scrSyncQueue.length : 0);
+}
+function _lhRenderUnsavedBar_() {
+  if (!LH_SERVED || typeof document === 'undefined' || !document.body) return;
+  let bar = document.getElementById('lh-unsaved-bar');
+  const count = _lhUnsavedCount_();
+  const show = LH_BOOT_FAILED || (_lhSaveFailed_ && count > 0);
+  if (!show) {
+    if (bar) bar.remove();
+    if (!count) { _lhSaveFailed_ = false; if (_lhRetryTimer_) { clearInterval(_lhRetryTimer_); _lhRetryTimer_ = null; } }
+    return;
+  }
+  if (!bar) {
+    bar = document.createElement('div');
+    bar.id = 'lh-unsaved-bar';
+    bar.setAttribute('role', 'alert');
+    bar.style.cssText = 'background:#7f1d1d;color:#fff;padding:.55rem 1rem;font-size:.85rem;font-weight:600;display:flex;gap:.75rem;align-items:center;flex-wrap:wrap';
+    const host = document.getElementById('lh-banners');
+    if (host) host.prepend(bar); else document.body.prepend(bar);
+  }
+  if (LH_BOOT_FAILED) {
+    bar.textContent = '⚠ Your data couldn\'t be loaded from the server (' + (LH_BOOT.error || 'no answer') +
+      '). Reload the page. Nothing you change now will be saved.';
+    return;
+  }
+  bar.innerHTML = '';
+  const msg = document.createElement('span');
+  msg.textContent = '⚠ ' + count + ' change' + (count === 1 ? '' : 's') + ' not saved yet — retrying. ' +
+    'Keep this page open until this goes away.';
+  const btn = document.createElement('button');
+  btn.textContent = 'Retry now';
+  btn.style.cssText = 'background:#fff;color:#7f1d1d;border:none;border-radius:5px;padding:.25rem .7rem;font-weight:700;cursor:pointer';
+  btn.onclick = lhRetryUnsaved;
+  bar.appendChild(msg);
+  bar.appendChild(btn);
+  if (!_lhRetryTimer_) _lhRetryTimer_ = setInterval(lhRetryUnsaved, 30000);
+}
+// Pushes every unsaved change again from page memory.
+function lhRetryUnsaved() {
+  _lhPendingKeys_('config').forEach(k => {
+    const raw = _lhStore.getItem(k);
+    if (raw != null) _lhSyncConfigKeyToServer_(k, JSON.parse(raw));
+  });
+  _lhPendingKeys_('data').forEach(k => {
+    const raw = _lhStore.getItem(k);
+    if (raw != null) _lhSyncDataKeyToServer_(k, JSON.parse(raw));
+  });
+  if (typeof _scrSyncQueue !== 'undefined' && _scrSyncQueue.length && typeof _lhFlushScrScoreSync_ === 'function') _lhFlushScrScoreSync_();
+}
+// ── Served: load the boot data, then move anything left in this browser ──
+// (no browser storage, Phase 3). Runs before any other fragment reads LS,
+// so every `let x = LS.get(...)` further down starts from the server's copy.
+if (LH_SERVED && !LH_BOOT_FAILED) {
+  const cfg = LH_BOOT.config || {};
+  LH_SERVER_SYNCED_CONFIG_KEYS.forEach(k => { if (cfg[k] != null) _lhMem[k] = JSON.stringify(cfg[k]); });
+  Object.entries(LH_SERVER_SYNCED_DATA_KEYS).forEach(([key, domain]) => {
+    const d = (LH_BOOT.data || {})[domain];
+    if (!d || !d.found) return;
+    const arr = (d.rows || []).map(r => { try { return JSON.parse(r[1]); } catch (e) { return null; } }).filter(Boolean);
+    _lhMem[key] = JSON.stringify(arr);
+    _lhMem[_lhDataTrackerKey_(domain)] = JSON.stringify({ lastKnownRemoteUpdatedAt: d.updatedAt });
+  });
+  if (LH_BOOT.scr && LH_BOOT.scr.found) _lhMem.lh_scr_scores = JSON.stringify(LH_BOOT.scr.scores || {});
+  lhMigrateFromBrowser_();
+}
+
+if (LH_SERVED && typeof window !== 'undefined' && window.addEventListener) {
+  window.addEventListener('beforeunload', (e) => {
+    if (_lhUnsavedCount_() > 0) { e.preventDefault(); e.returnValue = ''; }
+  });
+  if (LH_BOOT_FAILED) window.addEventListener('DOMContentLoaded', _lhRenderUnsavedBar_);
+}
+
+function _lhDataTrackerKey_(domain) { return 'lh_data_sync_' + domain; }
+function _lhGetDataTracker_(domain) { return LS.get(_lhDataTrackerKey_(domain), { lastKnownRemoteUpdatedAt: null }); }
+// Raw localStorage, not LS.set() — a tracker key is bookkeeping about a
+// sync, not itself a synced domain, and must never recursively trigger
+// this same hook.
+function _lhSetDataTracker_(domain, tracker) {
+  try { _lhStore.setItem(_lhDataTrackerKey_(domain), JSON.stringify(tracker)); } catch (e) {}
+}
+
+// One-warning-per-domain-per-page-load, same convention as LS.set/LS.get's
+// own _lsWriteFailWarned/_lsReadFailWarned — a background sync hitting a
+// real conflict (this browser's edit is safe locally, just not yet
+// pushed) shouldn't spam a toast on every subsequent write.
+let _lhDataConflictWarned = {};
+
+// Fire-and-forget — never blocks or throws back into the LS.set() caller.
+// A rejected (conflicting) push never overwrites the server; the edit
+// stays in page memory (_lhStore), the conflict is merged by id, and the
+// "not saved yet" bar shows until it saves. No interactive
+// dialog here (contrast with Organization Sync's button-triggered push,
+// which does show one) — this runs in the background on every save, not
+// in response to a deliberate "sync now" click.
+// Pushes for one domain run one at a time. Two saves inside one round trip
+// used to send the same expectedUpdatedAt, so the second was rejected as a
+// conflict with this browser's own first save.
+const _lhDataPushChain = {};
+
+function _lhSyncDataKeyToServer_(key, value) {
+  const domain = LH_SERVER_SYNCED_DATA_KEYS[key];
+  if (!domain) return;
+  if (!(typeof google !== 'undefined' && google.script && google.script.run)) return;
+  const seq = _lhPendingMark_('data', key);
+  const prev = _lhDataPushChain[domain] || Promise.resolve();
+  const next = prev.then(() => _lhPushDataNow_(key, domain, value, seq)).catch(() => {});
+  _lhDataPushChain[domain] = next;
+  return next;
+}
+
+async function _lhMergeConflict_(key, domain, seq) {
+  let pulled;
+  try {
+    pulled = await new Promise((resolve, reject) => {
+      google.script.run.withSuccessHandler(resolve)
+        .withFailureHandler(err => reject(new Error((err && err.message) || String(err))))
+        .lhPullData({ domain });
+    });
+  } catch (e) { return false; }
+  if (!pulled || !pulled.ok || !pulled.found) return false;
+  const server = (pulled.rows || []).map(r => { try { return JSON.parse(r[1]); } catch (e) { return null; } }).filter(Boolean);
+  let mine = [];
+  try { mine = JSON.parse(_lhStore.getItem(key) || '[]'); } catch (e) { mine = []; }
+  const merged = _lhMergeById_(server, mine);
+  if (LH_DATA_APPLY[domain]) LH_DATA_APPLY[domain](merged); else _lhStore.setItem(key, JSON.stringify(merged));
+  _lhSetDataTracker_(domain, { lastKnownRemoteUpdatedAt: pulled.updatedAt });
+  if (typeof _showToast === 'function') _showToast('Merged with changes from another device.', 5000, '#1e3a5f');
+  _lhSyncDataKeyToServer_(key, merged);
+  return true;
+}
+
+async function _lhPushDataNow_(key, domain, value, seq) {
+  // A newer save of this key is queued behind this one and carries a newer
+  // value; let that one push instead.
+  if (!_lhIsLatestSave_('data', key, seq)) return;
+  const tracker = _lhGetDataTracker_(domain);
+  const rows = (Array.isArray(value) ? value : []).map(rec => [
+    (rec && rec.id != null) ? String(rec.id) : '',
+    JSON.stringify(rec),
+  ]);
+  let res;
+  try {
+    res = await new Promise((resolve, reject) => {
+      google.script.run
+        .withSuccessHandler(resolve)
+        .withFailureHandler(err => reject(new Error((err && err.message) || String(err))))
+        .lhPushData({ domain, headers: ['Id', 'RecordJSON'], rows, expectedUpdatedAt: tracker.lastKnownRemoteUpdatedAt });
+    });
+  } catch (e) {
+    console.warn('[LeaderHub] Sync failed for ' + domain + ':', (e && e.message) || e);
+    if (LH_SERVED) { _lhSaveFailed_ = true; _lhRenderUnsavedBar_(); }
+    return;
+  }
+  if (res && res.ok) {
+    _lhSetDataTracker_(domain, { lastKnownRemoteUpdatedAt: res.updatedAt });
+    _lhPendingClear_('data', key, seq);
+    return;
+  }
+  // Served, a conflict is merged now: nothing on this device would survive
+  // a reload to merge later. The server's records plus this page's, by id,
+  // this page's edit winning (_lhMergeById_), then pushed against the
+  // server's version.
+  if (res && res.conflict && LH_SERVED) {
+    if (await _lhMergeConflict_(key, domain, seq)) return;
+  }
+  if (LH_SERVED) { _lhSaveFailed_ = true; _lhRenderUnsavedBar_(); return; }
+  if (res && res.conflict && !_lhDataConflictWarned[domain]) {
+    _lhDataConflictWarned[domain] = true;
+    console.warn('[LeaderHub] ' + domain + ' has changes from elsewhere this browser hasn\'t synced yet — this edit stayed safe locally but wasn\'t pushed to the server.');
+    if (typeof _showToast === 'function') {
+      _showToast('⚠ ' + domain + ' also changed on another device. Your edit is safe here and will be merged when the app next loads.', 8000, '#b45309');
+    }
+  }
+}
+
+// What applying a domain's records means: the store, any in-memory copy
+// the page renders from, and a re-render if that view is open. Used by the
+// boot refresh (standalone file) and by a conflict merge (served).
+const LH_DATA_APPLY = {
+  trips: arr => {
+    trips = arr;
+    _lhStore.setItem('lh_trips', JSON.stringify(trips));
+    if (typeof renderTrips === 'function') renderTrips();
+    if (typeof renderDashboard === 'function') renderDashboard();
+  },
+  trip_archive: arr => {
+    tripArchive = arr;
+    _lhStore.setItem('lh_trip_archive', JSON.stringify(tripArchive));
+    if (typeof renderArchive === 'function') renderArchive();
+  },
+  deca_results: arr => {
+    // No persistent in-memory variable — every reader already calls
+    // LS.get('lh_deca_results', []) fresh, so the localStorage write is
+    // the whole refresh; re-render only if that view happens to be open.
+    _lhStore.setItem('lh_deca_results', JSON.stringify(arr));
+    // renderDecaResults() only returns an HTML string; the hub repaints
+    // through renderOrgHub(), the same way switching org tabs does.
+    if (typeof renderOrgHub === 'function' && document.getElementById('view-deca')?.classList.contains('active')) renderOrgHub();
+  },
+  wbl_roster: arr => {
+    WBL_STUDENTS = arr;
+    _lhStore.setItem('lh_wbl_students', JSON.stringify(WBL_STUDENTS));
+    if (typeof renderWBLTracker === 'function') renderWBLTracker();
+  },
+  store_inventory: arr => {
+    INVENTORY = arr;
+    _lhStore.setItem('lh_inventory', JSON.stringify(INVENTORY));
+    if (typeof renderProcurement === 'function') renderProcurement();
+  },
+  store_sales_log: arr => {
+    SALES_LOG = arr;
+    _lhStore.setItem('lh_sales_log', JSON.stringify(SALES_LOG));
+    if (typeof renderFinance === 'function') renderFinance();
+  },
+  store_purchase_orders: arr => {
+    PURCHASE_ORDERS = arr;
+    _lhStore.setItem('lh_purchase_orders', JSON.stringify(PURCHASE_ORDERS));
+    if (typeof renderProcurement === 'function') renderProcurement();
+  },
+  esports_players: arr => {
+    ES_PLAYERS = arr;
+    _lhStore.setItem('lh_es_players', JSON.stringify(ES_PLAYERS));
+    if (typeof renderESRoster === 'function') renderESRoster();
+  },
+  esports_matches: arr => {
+    ES_MATCHES = arr;
+    _lhStore.setItem('lh_es_matches', JSON.stringify(ES_MATCHES));
+    if (typeof renderMatchLog === 'function') renderMatchLog();
+  },
+  goals: arr => {
+    goals = arr;
+    _lhStore.setItem('lh_goals', JSON.stringify(goals));
+    if (typeof renderGoals === 'function') renderGoals();
+  },
+  events: arr => {
+    otherEvents = arr;
+    _lhStore.setItem('lh_events', JSON.stringify(otherEvents));
+    if (typeof renderEvents === 'function') renderEvents();
+    if (typeof renderDECAPipeline === 'function') renderDECAPipeline();
+  },
+  tasks: arr => {
+    // No persistent in-memory variable — every reader already calls
+    // LS.get('lh_tasks', []) fresh, so the localStorage write is the
+    // whole refresh; refreshNextAction() re-derives the action queue
+    // that reads from it.
+    _lhStore.setItem('lh_tasks', JSON.stringify(arr));
+    if (typeof refreshNextAction === 'function') refreshNextAction();
+  },
+  deadlines: arr => {
+    // The server copy can still hold last spring's built-ins
+    // (RETIRED_DEFAULT_DEADLINES, src/10).
+    DEADLINES = typeof dropRetiredDefaultDeadlines === 'function' ? dropRetiredDefaultDeadlines(arr) : arr;
+    _lhStore.setItem('lh_deadlines', JSON.stringify(DEADLINES));
+    if (typeof renderDeadlines === 'function') renderDeadlines();
+  },
+  journal_entries: arr => {
+    // No persistent in-memory variable (lh_journal_last, a single most-
+    // recent entry, is separate and untouched) — every reader calls
+    // LS.get('lh_journal_history', []) fresh.
+    _lhStore.setItem('lh_journal_history', JSON.stringify(arr));
+  },
+  observation_history: arr => {
+    _lhStore.setItem('lh_obs_history', JSON.stringify(arr));
+    if (typeof renderObsChecklist === 'function') renderObsChecklist();
+  },
+  brag_manual_wins: arr => {
+    _lhStore.setItem('lh_brag_manual_wins', JSON.stringify(arr));
+  },
+  // Phase 2 (no browser storage).
+  members: arr => {
+    students = arr;
+    _lhStore.setItem('lh_students', JSON.stringify(students));
+    if (typeof renderStudents === 'function' && document.getElementById('view-students')?.classList.contains('active')) renderStudents();
+  },
+  // The logs have no in-memory variable: every reader calls LS.get fresh.
+  daily_log: arr => { _lhStore.setItem('lh_daily_log', JSON.stringify(arr)); },
+  sub_plan_log: arr => { _lhStore.setItem('lh_sub_plan_log', JSON.stringify(arr)); },
+  brag_log: arr => { _lhStore.setItem('lh_brag_log', JSON.stringify(arr)); },
+  wbl_hours_log: arr => { _lhStore.setItem('lh_wbl_hours_log', JSON.stringify(arr)); },
+  scr_session_log: arr => { _lhStore.setItem('lh_scr_session_log', JSON.stringify(arr)); },
+};
+
+// ── SCR score sync — debounced, per-cell (server-migration Phase 6) ────────
+// scrScores is a course→period→student→competency matrix that can span
+// thousands of cells, and setScore() (leader-hub/src/09-...-esports.html)
+// fires on every single grid click — orders of magnitude past a Script
+// Property's ~9KB value limit if pushed whole (Config.gs's model), and a
+// wholesale-tab-rewrite per click (Data.gs's model) would both be slow and
+// rewrite the entire gradebook on every keystroke of a fast grading pass.
+// See leader-hub/SCR.gs for the server side (one real row per cell,
+// upserted by composite key). This queues each change and flushes a whole
+// batch in one call after a short pause in clicking, rather than one round
+// trip per click.
+const SCR_SYNC_DEBOUNCE_MS = 2000;
+let _scrSyncQueue = []; // [{course, period, studentKey, compNum, score}]
+let _scrSyncTimer = null;
+
+function _lhQueueScrScoreSync_(course, period, studentKey, compNum, score) {
+  if (!(typeof google !== 'undefined' && google.script && google.script.run)) return; // local-file mode: nothing to sync to
+  // Replace any already-queued change to this exact cell rather than
+  // appending a duplicate — a fast clicker cycling a score 0→1→2→3 should
+  // sync once with the final value, not four separate stale writes.
+  _scrSyncQueue = _scrSyncQueue.filter(c => !(c.course === course && c.period === period && c.studentKey === studentKey && c.compNum === compNum));
+  _scrSyncQueue.push({ course, period, studentKey, compNum, score });
+  if (_scrSyncTimer) clearTimeout(_scrSyncTimer);
+  _scrSyncTimer = setTimeout(_lhFlushScrScoreSync_, SCR_SYNC_DEBOUNCE_MS);
+}
+
+async function _lhFlushScrScoreSync_() {
+  _scrSyncTimer = null;
+  if (!_scrSyncQueue.length) return;
+  if (!(typeof google !== 'undefined' && google.script && google.script.run)) { _scrSyncQueue = []; return; }
+  const batch = _scrSyncQueue;
+  _scrSyncQueue = [];
+  try {
+    await new Promise((resolve, reject) => {
+      google.script.run
+        .withSuccessHandler(resolve)
+        .withFailureHandler(err => reject(new Error((err && err.message) || String(err))))
+        .lhSaveScrScores(batch);
+    });
+    if (_lhScrMigrationPending_ && !_scrSyncQueue.length) {
+      _lhScrMigrationPending_ = false;
+      _lhMigratedSaved_('lh_scr_scores');
+    }
+    _lhRenderUnsavedBar_();
+  } catch (e) {
+    // Served, nothing else holds these cells across a reload: put them back
+    // in the queue (unless a newer change to the same cell is already there)
+    // and show the "Not saved yet" bar, which retries.
+    if (LH_SERVED) {
+      batch.forEach(c => {
+        if (!_scrSyncQueue.some(q => q.course === c.course && q.period === c.period && q.studentKey === c.studentKey && q.compNum === c.compNum)) _scrSyncQueue.push(c);
+      });
+      _lhSaveFailed_ = true;
+      _lhRenderUnsavedBar_();
+    }
+    // Standalone: not re-queued automatically — the edit is already safe in scrScores/
+    // localStorage via persistSCR() (setScore() calls that first, before
+    // this ever runs); the next real edit to any cell queues and flushes
+    // again, so a transient failure here doesn't strand an edit forever.
+    console.warn('[LeaderHub] SCR score sync failed for ' + batch.length + ' cell(s):', (e && e.message) || e);
+  }
+}
+
+
+// ============================================================
+// DATA
+// ============================================================
+// No built-in trips (2026-11-07). This used to seed two example trips and
+// last season's real DECA trips, with colleagues' and family members'
+// names, a phone number and PO numbers, which also showed on a fresh start
+// as overdue. A new install starts empty; trips come from the store
+// (lh_trips, overlaid below) or the New Trip form.
+let trips = [];
+
+// No built-in events either (2026-11-07), for the same reason as trips
+// above: the 25-26 season list carried real people's names and dates that
+// read as urgent long after they passed. The DECA calendar's dates live in
+// DECA_DEADLINES_DEFAULT (10-command-engine), with no names.
+const _otherEventsDefault = [];
+let otherEvents = LS.get('lh_events', _otherEventsDefault);
+
+// ─── DECA CHAPTER REFERENCE DATA ─────────────────────────────────────────
+// FIXED (external product review, Finding 9 / "this month" hardcoded-
+// credentials cleanup): this object used to duplicate real identifying
+// contact info (advisor name/phone/email, coordinator name/phone) that
+// was never actually read by anything in the app (confirmed — nothing in
+// this file referenced decaChapterInfo) and had already drifted out of
+// sync with PROFILE below, the object that's actually wired into email
+// templates, sub plans, and Brag Board. Deleted outright rather than
+// scrubbed in place — dead code plus a stale, duplicate copy of contact
+// info that's a real credentials-exposure risk sitting in committed
+// source for no functional benefit.
+
+// ─── TEACHER / SCHOOL PROFILE — Settings → My Profile & School ─────────────
+// Every outbound email template, sub-plan header, and Brag Board recipient
+// below reads from this instead of a name baked into the source, so a
+// different teacher can make LeaderHub theirs by filling in Settings once
+// instead of hand-editing dozens of strings in this file.
+//
+// FIXED (external product review, Finding 9): email/phone fields below
+// used to ship as real contact info (Adam's own, plus three other real
+// people's district emails — supervisor/admin/attendance-coordinator) —
+// committed to source control for anyone with repo access to read,
+// regardless of whether the live app ever exposes them. Blanked to ''
+// here; getProfile() below still works identically for a live deployment
+// once Settings → My Profile & School is filled in once (persisted to
+// localStorage, never committed) — this is exactly the same "fresh
+// adopter fills in Settings" path already documented for `name` below,
+// just extended to cover the fields that are actual reach-this-person
+// credentials rather than a display name/title. Names/titles are left
+// as illustrative defaults; they identify a role, not a way to contact
+// someone. (2026-11-07: colleagues' names are gone from these defaults
+// too; supervisor/admin/attendance default to a role or blank, so the
+// repo carries no colleague's name. Settings fills in the real ones.)
+const PROFILE_DEFAULTS = {
+  name: 'Adam Berneche',
+  courtesyName: 'Mr. Berneche',        // casual mid-email references ("see Mr. Berneche")
+  title: 'DECA Advisor',                // signature line + BRAG_AUDIENCE-adjacent copy
+  classroomTitle: 'CTE Business & Marketing', // non-DECA templates (Email Composer, Brag Board)
+  school: 'Clover Hill High School',
+  phone: '',                            // fill in via Settings → My Profile & School
+  email: '',                            // fill in via Settings → My Profile & School
+  emailDomain: 'ccpsnet.net',           // AI-privacy ID substitution + placeholder examples
+  chapterName: 'Clover Hill DECA',      // "payable to ___" dues lines
+  supervisorName: 'Supervisor',         // Brag Board "green" tab recipient; a role, fill in the name via Settings
+  supervisorEmail: '',                  // fill in via Settings → My Profile & School
+  adminName: 'Administration',          // Brag Board "admin" tab recipient; a role, fill in via Settings
+  adminEmail: '',                       // fill in via Settings → My Profile & School
+  attendanceCoordFirstName: '',         // sub-plan email greeting ("Hi there," while blank)
+  attendanceCoordEmail: '',             // fill in via Settings → My Profile & School
+};
+function getProfile() { return Object.assign({}, PROFILE_DEFAULTS, LS.get('lh_profile', {})); }
+function saveProfile(updates) {
+  const merged = Object.assign({}, LS.get('lh_profile', {}), updates);
+  LS.set('lh_profile', merged);
+  Object.assign(PROFILE, PROFILE_DEFAULTS, merged); // live-update the in-memory object, no reload needed
+  _applyProfileToStaticDOM();
+}
+let PROFILE = getProfile();
+
+// ─── KEY CONTACTS and the CHAPTER REFERENCE (DECA hub) ─────────────────
+// The advisor's own lists, edited on the DECA hub (openDecaListEditor) and
+// saved to the server's copy like every setting; never in source.
+const KEY_CONTACTS_DEFAULTS = [];
+function getKeyContacts() { return LS.get('lh_keyContacts', KEY_CONTACTS_DEFAULTS); }
+function saveKeyContacts(list) { LS.set('lh_keyContacts', list || []); }
+function getChapterReference() { return LS.get('lh_chapter_reference', []); }
+function saveChapterReference(list) { LS.set('lh_chapter_reference', list || []); }
+
+// A couple of subtitle strings are static page HTML (not JS-rendered), so
+// PROFILE changes can't reach them just by reading PROFILE at generation
+// time the way every email template does. Patch them by id instead — once
+// at boot (see renderStaticEmbeddedContent) and again on every Settings save.
+function _applyProfileToStaticDOM() {
+  const decaSub = document.getElementById('deca-hub-subtitle');
+  if (decaSub && (typeof activeOrgId === 'undefined' || activeOrgId === 'deca')) {
+    decaSub.textContent = `${PROFILE.school} · ${(typeof DECA_SEASON !== 'undefined' && DECA_SEASON.year) || DECA_SEASON_YEAR} Season · All data sourced from Google Drive`;
+  }
+  // Only DECA's own subtitle is PROFILE-bound here — a non-DECA org's
+  // subtitle is set by _populateMemberFormForOrg() instead, and would be
+  // clobbered by this running unconditionally on every Settings save.
+  const addStuSub = document.getElementById('addstu-modal-subtitle');
+  if (addStuSub && (typeof activeOrgId === 'undefined' || activeOrgId === 'deca')) {
+    addStuSub.textContent = `${PROFILE.school} DECA · Chapter 4280`;
+  }
+}
+
+// ─── MODULE VISIBILITY — Settings → Modules ─────────────────────────────────
+// The nav + sidebar previously showed all 7 sections unconditionally, no
+// matter which of them a given teacher actually uses — no toggle existed
+// anywhere. DECA/WBL-Store/E-Sports are singled out as optional since
+// they're role-specific extras on top of the core classroom/trips/tools
+// surface; Dashboard, Classroom, Field Trips, and Tools stay always-on.
+const MODULES_DEFAULT = { orgs: true, wbl: true, esports: true };
+function getModules() {
+  const saved = LS.get('lh_modules', {});
+  // One-time migration: this flag used to be named `deca` (back when DECA
+  // was the only organization the app could show). Carry an existing
+  // teacher's on/off preference over to the new generic name instead of
+  // silently resetting it to the default.
+  if (saved.deca !== undefined && saved.orgs === undefined) { saved.orgs = saved.deca; delete saved.deca; LS.set('lh_modules', saved); }
+  return Object.assign({}, MODULES_DEFAULT, saved);
+}
+function saveModules(updates) {
+  const merged = Object.assign({}, LS.get('lh_modules', {}), updates);
+  LS.set('lh_modules', merged);
+  Object.assign(MODULES, MODULES_DEFAULT, merged);
+  _applyModuleVisibility();
+}
+let MODULES = getModules();
+
+// Hides the nav button + whole sidebar section (header+body+its trailing
+// separator, see the HTML — each is wrapped in a side-sec-<key> div) for
+// any disabled module, and re-filters the Dashboard pulse row to match.
+// (The DOM ids stay nav-deca/side-sec-deca/acc-deca — internal hooks, not
+// user-visible — while the flag/label they're driven by is now generic;
+// see _applyOrgNavLabels() for the visible "DECA" → org-name(s) text.)
+function _applyModuleVisibility() {
+  [['orgs', 'nav-deca', 'side-sec-deca'], ['wbl', 'nav-wbl', 'side-sec-wbl'], ['esports', 'nav-esports', 'side-sec-esports']].forEach(([key, navId, sideId]) => {
+    const show = MODULES[key] !== false;
+    const navEl = document.getElementById(navId);
+    if (navEl) navEl.style.display = show ? '' : 'none';
+    const sideEl = document.getElementById(sideId);
+    if (sideEl) sideEl.style.display = show ? '' : 'none';
+  });
+  if (typeof renderPulseRow === 'function') renderPulseRow();
+  if (typeof _applyOrgNavLabels === 'function') _applyOrgNavLabels();
+}
+
+// Keeps the nav button and sidebar accordion header's visible "DECA" text
+// honest once other organizations can be added: shows the one configured
+// organization's own name/icon, or "Organizations" once there's more than
+// one. Called at boot and after any org import/removal.
+//
+// Also refreshes a handful of narrower, lower-value spots elsewhere in the
+// app that still show a literal "DECA" string rather than reading it from
+// config — the sub-plan absence-reason dropdown, the trip-archive filter
+// button, and the permission-slip roster-source button. Those three are
+// specifically about DECA's own built-in config (ORGANIZATIONS.deca —
+// there is no UI to rename the built-in org today, but a teacher forking
+// this file for their own club/CTSO can hand-edit ORG_DEFAULTS.deca once
+// and have every one of these follow, instead of hunting down each
+// hardcoded string individually). They intentionally do NOT track custom
+// imported organizations — those are covered by the separate, fully
+// generic ORG_RESULTS/renderOrgResults() system.
+function _applyOrgNavLabels() {
+  const ids = Object.keys(ORGANIZATIONS);
+  const single = ids.length === 1 ? ORGANIZATIONS[ids[0]] : null;
+  const icon = single ? (single.icon || '🏆') : '🏆';
+  const name = single ? single.name : 'Organizations';
+  const navBtn = document.getElementById('nav-deca');
+  if (navBtn) navBtn.textContent = `${icon} ${name}`;
+  const accHd = document.getElementById('acc-deca');
+  if (accHd) {
+    const arrowTxt = accHd.querySelector('.acc-arrow')?.textContent || '▶';
+    accHd.innerHTML = `<span>${escH(icon)}</span> ${escH(name)} <span class="acc-arrow">${escH(arrowTxt)}</span>`;
+  }
+
+  const decaOrg  = ORGANIZATIONS.deca;
+  const decaIcon = decaOrg ? (decaOrg.icon || '🏆') : '🏆';
+  const decaName = decaOrg ? decaOrg.name : 'DECA';
+
+  const reasonOpt = document.getElementById('sp-reason-deca-opt');
+  if (reasonOpt) reasonOpt.textContent = `${decaIcon} ${decaName} Trip`;
+
+  const archiveBtn = document.getElementById('af-deca');
+  if (archiveBtn) archiveBtn.textContent = `${decaIcon} ${decaName}`;
+
+  const slipSrcBtn = document.getElementById('as-src-deca');
+  if (slipSrcBtn) slipSrcBtn.textContent = `${decaIcon} ${decaName} Members`;
+}
+
+// ── Extracurricular Organizations — Settings → Organizations ─────────────────
+// Adam's own DECA chapter is the seeded built-in organization below — its
+// content is unchanged from what this file always shipped. A teacher running
+// a different club/CTSO (FBLA, HOSA, SkillsUSA, NHS, Key Club, Robotics, ...)
+// adds it via Settings → Organizations → Import Organization (JSON) instead
+// of editing this file — same additive-overlay pattern as the Course
+// Catalog. Officer titles and competition/achievement levels are now
+// per-organization config instead of hardcoded DECA-only constants, so a
+// non-competitive club can leave `levels` empty and a differently-tiered
+// CTSO can name its own levels instead of inheriting DECA's DLC → SLC → ICDC
+// structure. (This replaces DECA_POSITIONS/COMPETITIVE_EVENTS/
+// MEMBERSHIP_STATUSES, three richer constants that were defined here but
+// never actually referenced anywhere in the file — the app always ran on
+// the plainer OFFICER_POSITIONS array + MEMBER_STATUS_MAP defined further
+// down instead.)
+const ORG_DEFAULTS = {
+  deca: {
+    id: 'deca',
+    name: 'DECA',
+    // No `subtitle` here — DECA's subtitle is kept live off PROFILE.school
+    // by _applyProfileToStaticDOM(), not a fixed string (see there).
+    icon: '🏆',
+    officerPositions: ['President','Executive Vice President','Vice President of Finance',
+      'Vice President of Marketing','Vice President of Community','Vice President of Competition',
+      'Secretary','Treasurer','Parliamentarian','Reporter','Sergeant at Arms','Webmaster'],
+    levels: [
+      { key:'dlc',  label:'DLC — District' },
+      { key:'slc',  label:'SLC — State' },
+      { key:'icdc', label:'ICDC — International' },
+    ],
+    placeOptions: ['1st','2nd','3rd','4th','5th','6th','7th','8th','Top 10','Top 12','Finalist','Award','Qualified','Did Not Place'],
+    custom: false,
+  },
+};
+let CUSTOM_ORGS = LS.get('lh_custom_orgs', {});
+const ORGANIZATIONS = Object.assign({}, ORG_DEFAULTS, CUSTOM_ORGS);
+function persistCustomOrgs() { LS.set('lh_custom_orgs', CUSTOM_ORGS); }
+// Which organization's roster/results/officers the Members and Org Hub
+// views currently show — mirrors scrActiveCourse in the SCR tracker.
+let activeOrgId = LS.get('lh_active_org', 'deca');
+if (!ORGANIZATIONS[activeOrgId]) activeOrgId = Object.keys(ORGANIZATIONS)[0] || 'deca';
+
+const _studentsDefault = [
+  {id:1, first:'Jordan',  last:'Rivera',    grade:12, position:'President',       competEvent:'Business Management',      memberStatus:'slc',    paid:true,  duesDate:'2025-10-15', email:'jrivera@student.ccpsnet.net',    phone:'(804) 555-0101', parentEmail:'mrivera@email.com',   parentPhone:'(804) 555-0100', shirtSize:'M', ev:5, notes:'SLC placer — potential ICDC qualifier'},
+  {id:2, first:'Aaliyah', last:'Thompson',  grade:11, position:'Vice President of Marketing', competEvent:'Marketing Communications', memberStatus:'slc', paid:true, duesDate:'2025-10-15', email:'athompson@student.ccpsnet.net', phone:'(804) 555-0103', parentEmail:'lthompson@email.com', parentPhone:'(804) 555-0102', shirtSize:'S', ev:5, notes:'Strong communicator, led marketing push'},
+  {id:3, first:'Marcus',  last:'Chen',      grade:12, position:'Treasurer',        competEvent:'Business Finance',         memberStatus:'active', paid:true,  duesDate:'2025-10-20', email:'mchen@student.ccpsnet.net',    phone:'(804) 555-0105', parentEmail:'jchen@email.com',     parentPhone:'(804) 555-0104', shirtSize:'L', ev:5, notes:'Handles chapter budget, strong analyst'},
+  {id:4, first:'Priya',   last:'Patel',     grade:11, position:'Vice President of Competition', competEvent:'Sports & Entertainment Marketing Management', memberStatus:'slc', paid:true, duesDate:'2025-10-15', email:'ppatel@student.ccpsnet.net', phone:'(804) 555-0107', parentEmail:'rpatel@email.com', parentPhone:'(804) 555-0106', shirtSize:'XS', ev:5, notes:'Competitive powerhouse, organized'},
+  {id:5, first:'Darius',  last:'Washington',grade:10, position:'Vice President of Community', competEvent:'Principles of Marketing', memberStatus:'active', paid:true, duesDate:'2025-11-01', email:'dwashington@student.ccpsnet.net', phone:'(804) 555-0109', parentEmail:'cwashington@email.com', parentPhone:'(804) 555-0108', shirtSize:'XL', ev:5, notes:'Passion for service, future leader'},
+  {id:6, first:'Sofia',   last:'Martinez',  grade:11, position:'Secretary',        competEvent:'Entrepreneurship',         memberStatus:'active', paid:true,  duesDate:'2025-10-22', email:'smartinez@student.ccpsnet.net', phone:'(804) 555-0111', parentEmail:'emartinez@email.com', parentPhone:'(804) 555-0110', shirtSize:'S', ev:5, notes:'Detail-oriented, keeps chapter on track'},
+  {id:7, first:'Devon',   last:'Harris',    grade:10, position:'Reporter',          competEvent:'Marketing Management',     memberStatus:'active', paid:true,  duesDate:'2025-11-03', email:'dharris@student.ccpsnet.net',  phone:'(804) 555-0113', parentEmail:'tharris@email.com',   parentPhone:'(804) 555-0112', shirtSize:'M', ev:null, notes:'Social media lead, creative eye'},
+  {id:8, first:'Imani',   last:'Brooks',    grade:9,  position:'Member',            competEvent:'Job Interview',            memberStatus:'unpaid', paid:false, duesDate:'', email:'ibrooks@student.ccpsnet.net',   phone:'(804) 555-0115', parentEmail:'kbrooks@email.com',   parentPhone:'(804) 555-0114', shirtSize:'S', ev:null, notes:'Prospective competitor — dues pending'},
+  {id:9, first:'Tyler',   last:'Nguyen',    grade:12, position:'President',          competEvent:'Business Management',     memberStatus:'alumni', paid:true,  duesDate:'2024-10-10', email:'tnguyen24@example.com',          phone:'(804) 555-0117', parentEmail:'mnguyen@email.com',   parentPhone:'(804) 555-0116', shirtSize:'M', ev:null, notes:'24-25 President — graduated May 2025. ICDC placer.', alumniYear:2025, alumniPref:'mentoring'},
+  {id:10,first:'Chloe',   last:'Davis',     grade:12, position:'Vice President of Finance', competEvent:'Financial Consulting', memberStatus:'alumni', paid:true, duesDate:'2024-10-12', email:'cdavis24@example.com', phone:'(804) 555-0119', parentEmail:'ndavis@email.com', parentPhone:'(804) 555-0118', shirtSize:'S', ev:null, notes:'24-25 VP Finance — graduated May 2025. SLC placer.', alumniYear:2025, alumniPref:'newsletter'},
+];
+let students = LS.get('lh_students', _studentsDefault);
+// Backfill `org` on every roster row (built-in seed rows and anything saved
+// before Organizations existed) so the roster views can filter by
+// activeOrgId universally instead of assuming every row is DECA.
+students.forEach(s => { if (!s.org) s.org = 'deca'; });
+
+// No built-in goals (2026-11-07): last season's carried real dates and a
+// colleague's name. Goals come from the store (lh_goals) or the Goals view.
+let goals = [];
+
+function persistGoals() { LS.set('lh_goals', goals); }
+{ const saved = LS.get('lh_goals', null); if (saved && Array.isArray(saved)) goals = saved; }
+
+// Note: the standalone task list (add/resolve/pause a flat to-do) that used
+// to live here was replaced by the Horizon system (This Week/Month/Semester)
+// — its UI was removed but the dead functions lingered pointing at hidden
+// stub elements. Removed for real; the 'lh_tasks' storage key itself is still
+// live (Horizon's own check-off flow writes completed items into it, and the
+// Brag Board reads them back out), so that key and its readers are untouched.
+
+const TRIPS_SEED = null; // no built-in trips (see `let trips` above)
+function persistEvents()       { LS.set('lh_events', otherEvents); }
+function persistStudents()     { LS.set('lh_students', students); }
+function persistTrips() { LS.set('lh_trips', trips); }
+function persistTripArchive() { LS.set('lh_trip_archive', tripArchive); }
+// Load persisted trips if available; else keep seed. Array.isArray (not
+// saved.length) so that deleting every trip and reloading actually shows
+// zero trips instead of silently resurrecting the seed — same bug class
+// fixed below for WBL_STUDENTS/INVENTORY, and the reason "Clear Sample
+// Data" in Settings works at all (see lhClearSampleData()).
+{ const saved = LS.get('lh_trips', null); if (saved && Array.isArray(saved)) trips = saved; }
+let nextId = LS.get('lh_next_id', {trip:24, ev:30, st:11, gl:14, tk:11});
+function persistNextId() { LS.set('lh_next_id', nextId); }
+let currentTripId = null;
+let currentFilter = 'all';
+
+// ============================================================
+// REQUIRED FIELDS DEFINITION (maps to Permission Request Attachment)
+// ============================================================
+const REQUIRED_FIELDS = [
+  {key:'name',       label:'Trip Name',                        section:'Basic Info'},
+  {key:'date',       label:'Trip Date',                        section:'Basic Info'},
+  {key:'reason',     label:'Reason for Trip',                  section:'Basic Info'},
+  {key:'origin',     label:'Origin School',                    section:'Schedule'},
+  {key:'depTime',    label:'Departure Time (from school)',      section:'Schedule'},
+  {key:'retTime',    label:'Return Time (to school)',           section:'Schedule'},
+  {key:'dest1',      label:'Destination #1 Full Address',      section:'Destinations'},
+  {key:'stuAtt',     label:'# Students Attending',             section:'Attendees', check: v=>v>0},
+  {key:'adultAtt',   label:'# Adults Attending',               section:'Attendees', check: v=>v>0},
+  {key:'stuMF',      label:'Students M/F Split',               section:'Attendees'},
+  {key:'adultMF',    label:'Adults M/F Split',                 section:'Attendees'},
+  {key:'chap',       label:'# Adult Chaperones (M/F)',         section:'Attendees'},
+  {key:'med',        label:'Medically Trained Staff (Y/N)',     section:'Medical'},
+  {key:'allergy',    label:'Allergy/Medical Provisions (Y/N)', section:'Medical'},
+  {key:'med1',       label:'Medical Staff #1 — Name & Cell',   section:'Medical'},
+  {key:'med2',       label:'Medical Staff #2 — Name & Cell',   section:'Medical'},
+  {key:'fund',       label:'Funding Source / SAF Code',        section:'Billing'},
+  {key:'sponsor',    label:'Trip Sponsor Name',                 section:'Billing'},
+  {key:'cell',       label:'Sponsor Contact Cell Phone',        section:'Billing'},
+  {key:'why',        label:'Educational Justification',         section:'Instructional'},
+  {key:'pre',        label:'Pre-Trip Activities',               section:'Instructional'},
+  {key:'post',       label:'Post-Trip Activities',              section:'Instructional'},
+];
+
+function getMissingFields(trip) {
+  return REQUIRED_FIELDS.filter(f => {
+    const v = trip[f.key];
+    if(f.check) return !f.check(v);
+    return !v || v === '' || v === 0;
+  });
+}
+
+function getReadinessPct(trip) {
+  const missing = getMissingFields(trip).length;
+  return Math.round(((REQUIRED_FIELDS.length - missing) / REQUIRED_FIELDS.length) * 100);
+}
+
+// ============================================================
+// HELPERS
+// ============================================================
+const fd = d => { if(!d) return '—'; const dt=new Date(d+'T00:00:00'); return dt.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}); };
+const du = d => { if(!d) return ''; const diff=Math.ceil((new Date(d+'T00:00:00')-new Date())/86400000); if(diff<0)return'Past'; if(diff===0)return'Today!'; return diff+' day'+(diff===1?'':'s')+' away'; };
+const dn = d => { if(!d) return 9999; return Math.ceil((new Date(d+'T00:00:00')-new Date())/86400000); };
+// 'out-of-state'/'overnight'/'grant'/'rental' are pre-wizard trip-type
+// strings — no trip made through the current wizard (same-day/overnight-is/
+// overnight-oos/multi-day/international) can ever produce them, so every
+// wizard-created overnight/multi-day trip was silently getting the 30-day
+// same-day lead time instead of the intended 45.
+const leadDays = sub => { if(sub==='international')return 365; if(['overnight-is','overnight-oos','multi-day'].includes(sub))return 45; return 30; };
+// Shared "is this trip overnight/multi-day/international" check — the same
+// dead-string list ('overnight'/'out-of-state') was duplicated inline in
+// several email templates below; centralizing it means the next taxonomy
+// change only needs to happen once.
+const isOvernightTrip = t => ['overnight-is','overnight-oos','multi-day','international'].includes(t?.sub || '');
+const subDeadline = t => { const lead=leadDays(t.sub||'same-day'); if(!t.date)return null; const d=new Date(t.date+'T00:00:00'); d.setDate(d.getDate()-lead); return d; };
+const fmtDeadline = t => { const dl=subDeadline(t); if(!dl)return null; return dl.toISOString().split('T')[0]; };
+const tagClass = {fieldtrip:'tag-ft',deca:'tag-deca',leadership:'tag-lead',community:'tag-comm'};
+const tagEmoji = {fieldtrip:'🚌',deca:'🏆',leadership:'⭐',community:'🤝'};
+const rcColors = {'President':'#0f2044','Vice President':'#1a5fb4','Treasurer':'#d63d2f','Chapter Officer':'#6b21a8','Event Lead':'#c9962a','Community Lead':'#0369a1','Secretary':'#2a7a4b','Member':'#555'};
+const gcColors = {'DECA Competition':'#92400e','Community Service':'var(--green)','Leadership Development':'var(--navy)','Field Trip':'var(--blue)','Fundraising':'var(--red)','Membership Growth':'var(--purple)'};
+
+// ============================================================
+// VIEWS
+// ============================================================
+function showView(name, btn) {
+  try {
+    document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+    const viewEl = document.getElementById('view-'+name);
+    if (!viewEl) { console.warn('showView: no view-'+name); return; }
+    viewEl.classList.add('active');
+    // Remembered on next boot — see the restore call at the bottom of the
+    // script. A deep session in, say, Lessons used to always get thrown
+    // back to the Dashboard on every refresh.
+    if (!window._appBooting) LS.set('lh_last_view', name);
+    document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.si').forEach(b=>b.classList.remove('active'));
+    if(btn && btn.classList) btn.classList.add('active');
+    // ── Render the active view ────────────────────────────────────────────
+    if(name==='dashboard')  { renderDashboard(); refreshNextAction(); }
+    if(name==='trips')      renderTrips();
+    if(name==='archive')    renderArchive();
+    if(name==='students')   renderStudents();
+    if(name==='deca')       renderOrgHub();
+    if(name==='competency') renderCompetencyView();
+    if(name==='lessons') {
+      const lf = LS.get('lh_lp_filter', null);
+      if (lf) {
+        const cs = document.getElementById('lp-filter-course'); if(cs&&lf.course) cs.value=lf.course;
+        const qs = document.getElementById('lp-filter-q');      if(qs&&lf.q)      qs.value=lf.q;
+      }
+      renderLessonPlans(); renderObsChecklist(); setTimeout(()=>lpSetView(_lpCurrentView),50);
+    }
+    if(name==='wbl')     renderWBLTracker();
+    if(name==='esports') { renderESRoster(); renderSSBUChecklist(); renderMK8Checklist(); renderMatchLog(); }
+    if(name==='events')  { renderEvents(); renderDECAPipeline(); }
+    if(name==='goals')   renderGoals();
+    if(name==='tripflow') initTripFlowView();
+    if(name==='forms')   initFormsView();
+    if(name==='slips')   initSlipView();
+    // ── Accordion: open the section that owns this view ───────────────────
+    const _accKeys = ['dashboard','class','trips','deca','wbl','esports','tools'];
+    const _accMap  = {
+      dashboard:'dashboard', competency:'class', lessons:'class',
+      trips:'trips', tripflow:'trips', slips:'trips', forms:'trips', archive:'trips',
+      deca:'deca', events:'deca', students:'deca', goals:'deca',
+      wbl:'wbl', esports:'esports',
+    };
+    const accKey = _accMap[name];
+    if(accKey && !window._appBooting) {
+      // FIXED: this only ever toggled the .open class — toggleAcc() (a
+      // direct sidebar-header click) also syncs aria-expanded and each
+      // section's .si buttons' tabindex via _setAccBodyTabbable(). Any
+      // navigation that reaches showView() another way (Dashboard's Next
+      // Action "Go" button, Current-Class/Lessons shortcuts, inline
+      // showView() links elsewhere) used to visually open the owning
+      // section while leaving its links untabbable and its header still
+      // announced as collapsed to a screen reader.
+      _accKeys.forEach(k=>{
+        const h=document.getElementById('acc-'+k), b=document.getElementById('accb-'+k);
+        if(h&&b){ h.classList.remove('open'); b.classList.remove('open'); h.setAttribute('aria-expanded','false'); _setAccBodyTabbable(b, false); }
+      });
+      const th=document.getElementById('acc-'+accKey), tb=document.getElementById('accb-'+accKey);
+      if(th&&tb){ th.classList.add('open'); tb.classList.add('open'); th.setAttribute('aria-expanded','true'); _setAccBodyTabbable(tb, true); }
+    }
+  } catch(e) {
+    console.error('showView('+name+') crashed:', e);
+    const eb = document.createElement('div');
+    eb.style.cssText='position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);background:#b91c1c;color:#fff;padding:.75rem 1.25rem;border-radius:8px;font-family:monospace;font-size:.75rem;z-index:9999;max-width:80vw;';
+    eb.textContent='Nav error ('+name+'): '+e.message;
+    document.body.appendChild(eb);
+    setTimeout(()=>eb.remove(),8000);
+  }
+}
+
+// ============================================================
+// DASHBOARD
+// ============================================================
+function renderDashboard() {
+  // Guard all IDs — some were removed in dashboard redesign
+  const safeSet = (id, val) => { const el=document.getElementById(id); if(el) el.textContent=val; };
+
+  safeSet('live-date', new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'}));
+
+  // ── STATS ──
+  safeSet('d-trips', trips.length);
+  const totalMissing = trips.reduce((sum, t) => sum + getMissingFields(t).length, 0);
+  const readyCount = trips.filter(t => getMissingFields(t).length === 0).length;
+  safeSet('d-ready', readyCount);
+  safeSet('d-miss', totalMissing);
+
+  // ── SIDEBAR BADGES ──
+  safeSet('cnt-ft', trips.length);
+  safeSet('cnt-deca', otherEvents.filter(e=>e.type==='deca').length);
+  safeSet('cnt-lead', otherEvents.filter(e=>e.type==='leadership').length);
+  safeSet('cnt-comm', otherEvents.filter(e=>e.type==='community').length);
+  const deadlineSoon = trips.filter(t=>{ const dl=subDeadline(t); if(!dl)return false; const d=Math.ceil((dl-new Date())/86400000); return d>=0&&d<=14&&t.status==='planned'; });
+  const missingTrips = trips.filter(t=>getMissingFields(t).length>0);
+  safeSet('cnt-miss', missingTrips.length);
+  safeSet('cnt-dl', deadlineSoon.length);
+
+  // ── PRIORITY ALERTS ──
+  const alts = [];
+  trips.forEach(t => {
+    const dl = subDeadline(t); if(!dl) return;
+    const dtd = Math.ceil((dl-new Date())/86400000);
+    const miss = getMissingFields(t).length;
+    // FIXED: was dtd<=7 here — the sidebar's own "deadlines soon" badge
+    // count (cnt-dl, above) and the Trips Hub/readiness-card urgency
+    // signals all use a 14-day window. The same trip 8-14 days out used to
+    // count toward that badge without ever appearing in this alert list,
+    // and separately showed "urgent" on its readiness card while this
+    // banner (and the Trip Detail header, below) stayed calm — unified to
+    // 14 days everywhere so one trip can't read as urgent on one screen and
+    // fine on another.
+    if(dtd < 0 && t.status==='planned') alts.push(`<div class="alert ad"><span class="aico">🚨</span><div><strong>${escH(t.name)}</strong> — TripTracker deadline <strong>OVERDUE</strong> by ${Math.abs(dtd)} day${Math.abs(dtd)===1?'':'s'}. Submit immediately.</div></div>`);
+    else if(dtd<=14 && dtd>=0 && t.status==='planned') alts.push(`<div class="alert aw"><span class="aico">⚠️</span><div><strong>${escH(t.name)}</strong> — TripTracker submission in <strong>${dtd} day${dtd===1?'':'s'}</strong> (${fd(fmtDeadline(t))}). ${miss>0?`<strong>${miss} fields still missing!</strong>`:''}</div></div>`);
+    if(miss > 0 && dtd > 14) alts.push(`<div class="alert aw"><span class="aico">📋</span><strong>${escH(t.name)}</strong> — <strong>${miss} required field${miss===1?'':'s'}</strong> missing. <button class="btn btn-outline btn-xs" onclick="openEditModal(${t.id})" style="margin-left:.5rem">Fill In →</button></div>`);
+  });
+  const dashAlerts = document.getElementById('dash-alerts');
+  if(dashAlerts) dashAlerts.innerHTML = alts.slice(0,4).join('');
+
+  // ── UPCOMING STRIP ──
+  const allEvs = [...trips.map(t=>({name:t.name,date:t.date,type:'fieldtrip'})), ...otherEvents.map(e=>({name:e.name,date:e.date,type:e.type}))].sort((a,b)=>new Date(a.date)-new Date(b.date)).slice(0,6);
+  const stripEvs = document.getElementById('strip-evs');
+  if(stripEvs) stripEvs.innerHTML = allEvs.map(e=>{ const d=dn(e.date);const w=d<=7&&d>=0; return`<div class="se${w?' warn':''}"><strong>${escH(e.name)}</strong><span>${fd(e.date)} · ${du(e.date)}</span></div>`; }).join('');
+
+  // ── FORM COMPLETION HUB ──
+  renderFormHub();
+
+  // ── PRIORITY ACTIONS ──
+  renderDashPriorityActions();
+
+  // ── SLIP STATUS PANEL ──
+  renderDashSlips();
+}
+
+// ─── FORM COMPLETION HUB — the main dashboard workhorse ───────────────────
+function renderFormHub() {
+  const hub = document.getElementById('dash-form-hub');
+  if(!hub) return;
+  if(!trips.length) {
+    hub.innerHTML = `<div class="card" style="text-align:center;padding:2rem;color:var(--muted)">No field trips yet. <button class="btn btn-primary btn-sm" onclick="openModal('newTrip')" style="margin-left:.75rem">+ Add Trip</button></div>`;
+    return;
+  }
+
+  hub.innerHTML = trips.map(t => {
+    const today = new Date();
+    const tripDate = t.date ? new Date(t.date+'T00:00:00') : null;
+    const dl = subDeadline(t);
+    const dtd = dl ? Math.ceil((dl-today)/86400000) : 999;
+    const daysToTrip = tripDate ? Math.ceil((tripDate-today)/86400000) : 999;
+    const lead = leadDays(t.sub||'same-day');
+
+    // ── FORM 1: TripTracker Permission Request Attachment ──
+    const rfMissing = getMissingFields(t);
+    const rfPct = getReadinessPct(t);
+    const rfDone = rfMissing.length === 0;
+
+    // ── FORM 2: FT Permission Form (parent/student) ──
+    const fpMissing = getMissingFTPermFields(t.id);
+    const fpDone = fpMissing.length === 0;
+    const fpPct = Math.round(((5-fpMissing.length)/5)*100);
+
+    // ── FORM 3: Conference/Leave Request ──
+    const clKey = 't'+t.id;
+    const clRec = confLeaveRecords[clKey] || {};
+    const clMissing = CONF_REQUIRED.filter(k => !clRec[k] && !(k==='conf' && t.name));
+    const clDone = clMissing.length === 0;
+    const clPct = Math.round(((CONF_REQUIRED.length-clMissing.length)/CONF_REQUIRED.length)*100);
+
+    // ── SLIPS ──
+    const slips = getSlipStats(t.id);
+    const slipPct = slips.total ? Math.round((slips.returned/slips.total)*100) : 0;
+
+    // ── OVERALL TRIP READINESS ──
+    const allFormsTotal = 3; // TripTracker + FT Perm + Conf Leave
+    const allFormsDone = (rfDone?1:0) + (fpDone?1:0) + (clDone?1:0);
+    const overallPct = Math.round((allFormsDone/allFormsTotal)*100);
+
+    // ── PACING PHASES ──
+    // Each phase has: label, dueDate, status (done|active|warn|future), action
+    const phases = [];
+
+    // Phase 1: Fill TripTracker form
+    const p1Done = rfDone;
+    phases.push({
+      n:'1', icon:'📋',
+      label:'Complete TripTracker Form',
+      sub: p1Done ? `All ${REQUIRED_FIELDS.length} required fields filled` : `${rfMissing.length} field${rfMissing.length===1?'':'s'} still missing`,
+      dueLabel: dl ? `Submit by ${fd(fmtDeadline(t))}` : 'No date set',
+      // FIXED: was dtd<=7 — out of step with this same card's header banner
+      // (urgColor/urgLabel below), which Round 6 unified to a 14-day
+      // cutoff for the identical TripTracker submit deadline. A trip 8-14
+      // days out showed an orange "urgent" header while this tile — for
+      // the step most directly tied to that same deadline — stayed gray
+      // "future" right underneath it.
+      state: p1Done ? 'done' : dtd<0 ? 'warn' : dtd<=14 ? 'active' : 'future',
+      action: p1Done ? null : {label:'✏️ Fill In', fn:`openEditModal(${t.id})`},
+      action2: p1Done ? {label:'📄 Preview', fn:`generateFormPreview(${t.id})`} : null,
+      badge: p1Done ? '✓ Complete' : rfMissing.length+' missing',
+      badgeCls: p1Done ? 'st-approved' : dtd<=14 ? 'st-urgent' : 'st-pending',
+    });
+
+    // Phase 2: Fill FT Permission Form (parent handout)
+    phases.push({
+      n:'2', icon:'👨‍👩‍👧',
+      label:'Print & Distribute Field Trip Permission Forms',
+      sub: fpDone ? `Header complete — print ${t.stuAtt||'?'} copies for parents` : `Missing: ${fpMissing.join(' · ')}`,
+      dueLabel: dl ? `Complete before notifying students (${fd(fmtDeadline(t))})` : 'Complete before submission',
+      state: fpDone ? 'done' : dtd<=14 ? 'active' : 'future',
+      action: {label: fpDone ? '🖨 Print' : '✏️ Fill & Print', fn:`openFTPermFromTrip(${t.id})`},
+      badge: fpDone ? '✓ Ready' : fpMissing.length+' missing',
+      badgeCls: fpDone ? 'st-approved' : 'st-pending',
+    });
+
+    // Phase 3: Conf/Leave Request
+    const clCatNote = clRec.cat==='I' ? 'Principal + Director' : clRec.cat==='II' ? 'Principal' : clRec.cat==='IV' ? 'Principal + Director + CAO' : 'Principal only';
+    phases.push({
+      n:'3', icon:'✈️',
+      label:'Submit Conference/Leave Request (PR3)',
+      sub: clDone ? `Category ${clRec.cat||'III'} — needs ${clCatNote} signature` : `Missing: ${clMissing.map(k=>({emp:'Employee Name',pos:'Position',school:'School',conf:'Conference Name',city:'Location',dates:'Date(s)',cat:'Category'})[k]||k).join(' · ')}`,
+      dueLabel: 'Submit in advance to Principal',
+      state: clDone ? 'done' : dtd<=21 ? 'active' : 'future',
+      action: {label: clDone ? '🖨 Print' : '✏️ Fill In', fn:`openConfFromTrip(${t.id})`},
+      badge: clDone ? '✓ Ready' : clMissing.length+' missing',
+      badgeCls: clDone ? 'st-approved' : 'st-pending',
+    });
+
+    // Phase 4: Submit to TripTracker
+    phases.push({
+      n:'4', icon:'🖥',
+      label:'Submit to TripTracker System',
+      sub: dtd<0&&t.status==='planned' ? '⚠ OVERDUE — submit immediately' : rfDone ? `Ready to submit — deadline ${fd(fmtDeadline(t))}` : 'Complete form first',
+      dueLabel: dl ? fd(fmtDeadline(t)) + ` (${lead}-day rule)` : 'No date set',
+      // FIXED: same 7-day-vs-14-day mismatch as Phase 1 above.
+      state: t.status==='active'||t.status==='approved'||t.status==='complete' ? 'done' : !rfDone ? 'future' : dtd<0 ? 'warn' : dtd<=14 ? 'active' : 'future',
+      action: null,
+      badge: t.status==='active'||t.status==='approved' ? '✓ Submitted' : dtd<0&&t.status==='planned' ? 'OVERDUE' : dtd<=14&&t.status==='planned' ? dtd+'d left' : rfDone ? 'Ready' : 'Waiting',
+      badgeCls: t.status==='active'||t.status==='approved' ? 'st-approved' : dtd<0&&t.status==='planned' ? 'st-urgent' : dtd<=14&&t.status==='planned' ? 'st-urgent' : 'st-planned',
+    });
+
+    // Phase 5: Collect Permission Slips
+    const slipState = slips.total===0?'future':slips.returned===slips.total?'done':daysToTrip<=7?'warn':'active';
+    phases.push({
+      n:'5', icon:'📝',
+      label:'Collect Signed Permission Slips',
+      sub: slips.total===0 ? 'No students added yet' : `${slips.returned}/${slips.total} returned · ${slips.missing} missing · ${slips.pending} pending`,
+      dueLabel: tripDate ? `Due before trip (${fd(t.date)})` : 'Before trip date',
+      state: slipState,
+      action: {label:'📝 Manage Slips', fn:`showView('slips');setTimeout(()=>{document.getElementById('slip-trip-sel').value=${t.id};renderSlipView();},60)`},
+      badge: slips.total===0 ? '—' : slipPct+'%',
+      badgeCls: slips.total===0?'st-complete':slipPct===100?'st-approved':slipPct>=50?'st-pending':'st-urgent',
+    });
+
+    // Phase 6: Trip Day
+    const tripDone = daysToTrip < 0;
+    phases.push({
+      n:'6', icon:'🚌',
+      label:'Trip Departs',
+      sub: t.depTime&&t.retTime ? `Depart ${t.depTime} — Return ${t.retTime}` : 'Times TBD',
+      dueLabel: t.date ? fd(t.date) : 'Date TBD',
+      state: tripDone ? 'done' : daysToTrip===0 ? 'active' : 'future',
+      action: null,
+      badge: tripDone ? '✓ Complete' : daysToTrip>0 ? daysToTrip+'d away' : 'Today!',
+      badgeCls: tripDone ? 'st-complete' : daysToTrip<=1 ? 'st-urgent' : 'st-planned',
+    });
+
+    // Urgency color for the trip card header. FIXED: was a 7-day cutoff,
+    // out of step with the Dashboard alert banner and readiness card, which
+    // both flag the same trip's deadline urgency at 14 days — see the fix
+    // note above renderDashboard()'s alert-banner logic.
+    const urgColor = dtd<0&&t.status==='planned' ? 'var(--red)' : dtd<=14&&t.status==='planned' ? 'var(--orange)' : 'var(--green)';
+    const urgLabel = dtd<0&&t.status==='planned' ? '🚨 OVERDUE' : dtd<=14&&t.status==='planned' ? `⏰ ${dtd}d to submit` : rfDone&&fpDone&&clDone ? '✅ Forms Ready' : `${lead}d lead rule`;
+
+    return `<div class="card" style="border-left:4px solid ${urgColor};padding:0;overflow:hidden">
+      <!-- Trip header -->
+      <div style="background:var(--navy);color:#fff;padding:.7rem 1.1rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem">
+        <div>
+          <div style="font-family:'Bebas Neue',Impact,'Arial Narrow',sans-serif;font-size:1.25rem;letter-spacing:2px">${escH(t.name)}</div>
+          <div style="font-size:.75rem;color:rgba(255,255,255,.75)">📅 ${fd(t.date)} &nbsp;·&nbsp; ${du(t.date)} &nbsp;·&nbsp; ${t.sub?.replace('-',' ')||'same day'} &nbsp;·&nbsp; ${escH(t.dest1||'Destination TBD')}</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:.6rem;flex-wrap:wrap">
+          <span style="font-size:.75rem;font-weight:700;padding:3px 9px;border-radius:20px;background:${dtd<0&&t.status==='planned'?'var(--red)':dtd<=14&&t.status==='planned'?'var(--orange)':'rgba(255,255,255,.15)'};color:#fff">${urgLabel}</span>
+          <div style="font-size:.75rem;text-align:center"><div style="font-family:'Bebas Neue',Impact,'Arial Narrow',sans-serif;font-size:1.5rem;line-height:1;color:${overallPct===100?'#4ade80':'var(--gold)'}">${overallPct}%</div><div style="color:rgba(255,255,255,.75)">forms done</div></div>
+        </div>
+      </div>
+
+      <!-- Overall progress bar -->
+      <div style="height:4px;background:rgba(0,0,0,.12)"><div style="height:100%;background:${overallPct===100?'var(--green)':'var(--gold)'};width:${overallPct}%;transition:width .5s"></div></div>
+
+      <!-- Phases grid -->
+      <div style="padding:.85rem 1.1rem">
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.65rem">
+          ${phases.map(p => {
+            const stateColor = p.state==='done'?'var(--green)':p.state==='warn'?'var(--red)':p.state==='active'?'var(--gold)':'#ccc';
+            const stateBg = p.state==='done'?'#f0fdf4':p.state==='warn'?'#fef2f2':p.state==='active'?'#fffbeb':'#f9f9f9';
+            const iconBg = p.state==='done'?'var(--green)':p.state==='warn'?'var(--red)':p.state==='active'?'var(--gold)':'#ccc';
+            return `<div style="background:${stateBg};border:1px solid ${stateColor};border-radius:8px;padding:.6rem .75rem">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.3rem">
+                <div style="display:flex;align-items:center;gap:.35rem">
+                  <div style="width:22px;height:22px;border-radius:50%;background:${iconBg};color:${p.state==='active'?'var(--navy)':'#fff'};display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;flex-shrink:0">${p.state==='done'?'✓':p.n}</div>
+                  <span style="font-size:.75rem;font-weight:700;color:${p.state==='done'?'var(--green)':p.state==='warn'?'var(--red)':p.state==='active'?'#7a5900':'#888'}">${p.icon}</span>
+                </div>
+                <span class="status ${p.badgeCls}" style="font-size:.75rem">${p.badge}</span>
+              </div>
+              <div style="font-size:.77rem;font-weight:600;color:var(--ink);line-height:1.3;margin-bottom:.2rem">${p.label}</div>
+              <div style="font-size:.75rem;color:#666;line-height:1.4;margin-bottom:.35rem">${p.sub}</div>
+              <div style="font-size:.75rem;color:var(--muted);margin-bottom:.4rem">📅 ${p.dueLabel}</div>
+              <div style="display:flex;gap:.3rem;flex-wrap:wrap">
+                ${p.action?`<button class="btn btn-primary btn-xs" onclick="${p.action.fn}">${p.action.label}</button>`:''}
+                ${p.action2?`<button class="btn btn-outline btn-xs" onclick="${p.action2.fn}">${p.action2.label}</button>`:''}
+              </div>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ─── PRIORITY ACTION ENGINE ────────────────────────────────────────────────────
+// Surfaces the highest-urgency actions across all trips, sorted by deadline proximity
+function renderDashPriorityActions() {
+  const el = document.getElementById('dash-priority-actions');
+  if(!el) return;
+  const today = new Date();
+  const actions = [];
+
+  trips.forEach(t => {
+    const dl = subDeadline(t);
+    const dtd = dl ? Math.ceil((dl-today)/86400000) : 999;
+    const daysToTrip = t.date ? Math.ceil((new Date(t.date+'T00:00:00')-today)/86400000) : 999;
+    const lead = leadDays(t.sub||'same-day');
+
+    // ── FORM 1: TripTracker Permission Request Attachment ──
+    const rfMissing = getMissingFields(t);
+    if(rfMissing.length > 0) {
+      const urgency = dtd < 0 ? 0 : dtd <= 3 ? 1 : dtd <= 7 ? 2 : dtd <= 14 ? 3 : 10;
+      const sev = dtd < 0 ? 'ad' : dtd <= 7 ? 'aw' : 'ai';
+      const sevIcon = dtd < 0 ? '🚨' : dtd <= 7 ? '⚠️' : '📋';
+      actions.push({
+        urgency, sev, icon: sevIcon,
+        trip: t.name,
+        title: `Complete TripTracker Form — ${rfMissing.length} field${rfMissing.length===1?'':'s'} missing`,
+        detail: `Missing: ${rfMissing.slice(0,3).map(f=>f.label).join(', ')}${rfMissing.length>3?' + '+(rfMissing.length-3)+' more':''}`,
+        deadline: dl ? `Submit by ${fd(dl.toISOString().split('T')[0])} (${lead}-day rule · ${dtd<0?Math.abs(dtd)+' day'+(Math.abs(dtd)===1?'':'s')+' OVERDUE':dtd+'d left'})` : 'No trip date set',
+        btnLabel: '✏️ Fill In Form',
+        btnFn: `openEditModal(${t.id})`,
+        btn2Label: rfMissing.length < 5 ? '📄 Preview' : null,
+        btn2Fn: `generateFormPreview(${t.id})`,
+      });
+    }
+
+    // ── FORM 2: FT Permission/Risk Form (parent handout) ──
+    const fpMissing = getMissingFTPermFields(t.id);
+    if(fpMissing.length > 0) {
+      const urgency = dtd < 0 ? 1 : dtd <= 7 ? 3 : dtd <= 14 ? 4 : 11;
+      actions.push({
+        urgency, sev: dtd <= 14 ? 'aw' : 'ai', icon: '👨‍👩‍👧',
+        trip: t.name,
+        title: `Print Field Trip Permission & Risk Form — ${fpMissing.length} header field${fpMissing.length===1?'':'s'} missing`,
+        detail: `Missing: ${fpMissing.join(', ')}. Print one per student for parents to sign.`,
+        deadline: `Complete before notifying students (after all approvals received)`,
+        btnLabel: '✏️ Fill & Print',
+        btnFn: `openFTPermFromTrip(${t.id})`,
+      });
+    }
+
+    // ── FORM 3: Conference/Leave Request ──
+    const clKey = 't'+t.id;
+    const clRec = confLeaveRecords[clKey] || {};
+    const clMissing = CONF_REQUIRED.filter(k => !clRec[k] && !(k==='conf' && t.name));
+    if(clMissing.length > 0) {
+      const clLabels = {emp:'Employee Name',pos:'Position',school:'School',conf:'Conference Name',city:'Location',dates:'Date(s)',cat:'Leave Category'};
+      const urgency = dtd <= 21 ? 2 : 12;
+      actions.push({
+        urgency, sev: 'ai', icon: '✈️',
+        trip: t.name,
+        title: `Submit Conference/Leave Request (PR3) — ${clMissing.length} field${clMissing.length===1?'':'s'} needed`,
+        detail: `Missing: ${clMissing.map(k=>clLabels[k]||k).join(', ')}. Submit in advance to Principal.`,
+        deadline: `Submit before trip — Category III (Field Trips) requires Principal signature only`,
+        btnLabel: '✏️ Fill In',
+        btnFn: `openConfFromTrip(${t.id})`,
+      });
+    }
+
+    // ── SLIPS: Missing permission slips close to trip ──
+    const slips = getSlipStats(t.id);
+    if(slips.missing > 0 && daysToTrip <= 14 && daysToTrip >= 0) {
+      actions.push({
+        urgency: daysToTrip <= 3 ? 1 : daysToTrip <= 7 ? 2 : 4,
+        sev: daysToTrip <= 3 ? 'ad' : 'aw', icon: '📝',
+        trip: t.name,
+        title: `${slips.missing} signed permission slip${slips.missing===1?'':'s'} not returned`,
+        detail: `${slips.returned}/${slips.total} returned · ${slips.pending} pending · Trip in ${daysToTrip} day${daysToTrip===1?'':'s'}`,
+        deadline: `Slips due before trip departs (${fd(t.date)})`,
+        btnLabel: '📝 Manage Slips',
+        btnFn: `showView('slips');setTimeout(()=>{document.getElementById('slip-trip-sel').value=${t.id};renderSlipView();},60)`,
+      });
+    }
+
+    // ── APPROVALS pending ──
+    // Same dead-string bug as leadDays() above — 'out-of-state'/'overnight'
+    // never match anything the wizard can produce, so no wizard-created
+    // overnight/multi-day trip ever got the Director/Chief-of-Schools
+    // approval steps added.
+    const apSteps = ['overnight-is','overnight-oos','multi-day','international'].includes(t.sub||'same-day')
+      ? ['coord','principal','bookkeeper','risk','director','chief','transport']
+      : ['coord','principal','bookkeeper','risk','transport'];
+    const pendingAp = apSteps.filter(k => !t.ap?.[k]);
+    if(pendingAp.length > 0 && dtd <= 21) {
+      const apLabels = {coord:'Coordinator',principal:'Principal',bookkeeper:'Bookkeeper',risk:'Risk Mgmt',director:'Level Director',chief:'Chief of Schools',transport:'Transportation'};
+      actions.push({
+        urgency: dtd <= 7 ? 3 : 6, sev: 'aw', icon: '✅',
+        trip: t.name,
+        title: `${pendingAp.length} approval${pendingAp.length===1?'':'s'} still needed`,
+        detail: `Awaiting: ${pendingAp.map(k=>apLabels[k]).join(' → ')}`,
+        deadline: dl ? `TripTracker deadline: ${fd(dl.toISOString().split('T')[0])}` : '',
+        btnLabel: '📋 View Details',
+        btnFn: `openTripDetail(${t.id})`,
+      });
+    }
+  });
+
+  // Sort by urgency (lower = more urgent)
+  actions.sort((a,b) => a.urgency - b.urgency);
+
+  if(!actions.length) {
+    el.innerHTML = `<div class="alert as"><span class="aico">✅</span><strong>All caught up!</strong> No urgent actions needed right now. All forms are complete and slips are on track.</div>`;
+    return;
+  }
+
+  // Group into: Do Now (urgency < 4) vs Coming Up (4–8) vs Later (>8)
+  const doNow = actions.filter(a=>a.urgency < 4);
+  const soonish = actions.filter(a=>a.urgency >= 4 && a.urgency <= 8);
+  const later = actions.filter(a=>a.urgency > 8);
+
+  const renderGroup = (items, label, collapsed) => {
+    if(!items.length) return '';
+    return `
+      <div style="margin-bottom:.85rem">
+        <div style="font-size:.75rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:.45rem">${label}</div>
+        <div style="display:flex;flex-direction:column;gap:.5rem">
+          ${items.map(a=>`
+            <div class="alert ${a.sev}" style="padding:.6rem .85rem;align-items:flex-start;gap:.6rem">
+              <span class="aico" style="font-size:1rem">${a.icon}</span>
+              <div style="flex:1">
+                <div style="font-size:.75rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:inherit;opacity:.7;margin-bottom:.1rem">${escH(a.trip)}</div>
+                <div style="font-weight:700;font-size:.81rem;margin-bottom:.18rem">${a.title}</div>
+                <div style="font-size:.75rem;opacity:.85;line-height:1.45;margin-bottom:.28rem">${a.detail}</div>
+                <div style="font-size:.75rem;opacity:.7;margin-bottom:.35rem">📅 ${a.deadline}</div>
+                <div style="display:flex;gap:.35rem;flex-wrap:wrap">
+                  <button class="btn btn-primary btn-xs" onclick="${a.btnFn}">${a.btnLabel}</button>
+                  ${a.btn2Label&&a.btn2Fn?`<button class="btn btn-outline btn-xs" onclick="${a.btn2Fn}">${a.btn2Label}</button>`:''}
+                </div>
+              </div>
+            </div>`).join('')}
+        </div>
+      </div>`;
+  };
+
+  el.innerHTML =
+    renderGroup(doNow,    '🔴 Do Now') +
+    renderGroup(soonish,  '🟡 Do Soon — Within 3 Weeks') +
+    renderGroup(later,    '🔵 On the Horizon — Complete When Ready');
+}
+
+// ─── OPEN FORMS DIRECTLY FROM A TRIP ID ──────────────────────────────────────
+function openFTPermFromTrip(tripId) {
+  showView('forms');
+  setTimeout(() => {
+    fTab('ftperm', document.getElementById('ftab-ftperm'));
+    const sel = document.getElementById('ftperm-trip');
+    if(sel) { sel.value = tripId; renderFTPermForm(); }
+    openFTPermFill();
+  }, 80);
+}
+
+function openConfFromTrip(tripId) {
+  showView('forms');
+  setTimeout(() => {
+    fTab('confleave', document.getElementById('ftab-confleave'));
+    const sel = document.getElementById('conf-event');
+    if(sel) { sel.value = 't'+tripId; renderConfLeaveForm(); }
+    openConfFill();
+  }, 80);
+}
+
+// ─── DASHBOARD SLIP STATUS PANEL ─────────────────────────────────────────────
+function renderDashSlips() {
+  const el = document.getElementById('dash-slips');
+  if(!el) return;
+  if(!trips.length) { el.innerHTML = '<div style="color:var(--muted);font-size:.82rem">No trips yet.</div>'; return; }
+  el.innerHTML = trips.map(t => {
+    const s = getSlipStats(t.id);
+    const pct = s.total ? Math.round(s.returned/s.total*100) : 0;
+    const cls = pct===100?'pf-ok':pct>=50?'pf-warn':'pf-danger';
+    return `<div style="margin-bottom:.7rem">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.18rem">
+        <span style="font-size:.79rem;font-weight:600">${escH(t.name)}</span>
+        <button class="btn btn-outline btn-xs" onclick="showView('slips');setTimeout(()=>{document.getElementById('slip-trip-sel').value=${t.id};renderSlipView();},60)">Manage</button>
+      </div>
+      ${s.total ? `
+        <div style="display:flex;align-items:center;gap:.5rem;margin-bottom:.1rem">
+          <div class="pbar" style="flex:1"><div class="pfill ${cls}" style="width:${pct}%"></div></div>
+          <span style="font-size:.75rem;font-family:'DM Mono',monospace;min-width:60px;text-align:right;color:${pct===100?'var(--green)':pct<50?'var(--red)':'var(--orange)'}">${s.returned}/${s.total} back</span>
+        </div>
+        <div style="display:flex;gap:.35rem;flex-wrap:wrap">
+          ${s.missing>0?`<span class="status st-urgent">⚠ ${s.missing} missing</span>`:''}
+          ${s.pending>0?`<span class="status st-pending">⏳ ${s.pending} pending</span>`:''}
+          ${s.parent>0?`<span class="status st-planned">🚗 ${s.parent} own transport</span>`:''}
+          ${pct===100?`<span class="status st-approved">✅ All returned</span>`:''}
+        </div>` :
+        `<div style="font-size:.75rem;color:var(--muted)">No students added yet. <button class="btn btn-outline btn-xs" onclick="showView('slips')">Add →</button></div>`
+      }
+    </div>`;
+  }).join('');
+}
+
+function renderReadinessCard(t, compact=false) {
+  const pct = getReadinessPct(t);
+  const missing = getMissingFields(t);
+  const dl = subDeadline(t);
+  const dtd = dl ? Math.ceil((dl-new Date())/86400000) : 999;
+  const pclass = pct===100?'pf-ok':pct>=60?'pf-blue':'pf-danger';
+  return `<div class="rcard">
+    <div class="rcard-top">
+      <div>
+        <div class="rcard-name">${escH(t.name)}${t.archived?' <span title="This trip has an Archive snapshot — editing it does not update the snapshot" style="font-size:.75rem;font-weight:700;color:#7c3aed;background:#ede9fe;padding:.1rem .4rem;border-radius:4px;vertical-align:middle">📦 ARCHIVED</span>':''}</div>
+        <div style="font-size:.75rem;color:var(--muted);margin-top:.15rem">📅 ${fd(t.date)} &nbsp;·&nbsp; ${du(t.date)}</div>
+        ${dtd<0&&t.status==='planned'?`<div class="alert ad" style="margin-top:.4rem;padding:.3rem .6rem;font-size:.75rem"><span class="aico">🚨</span>Deadline OVERDUE</div>`:dtd<=14&&dtd>=0&&t.status==='planned'?`<div class="alert aw" style="margin-top:.4rem;padding:.3rem .6rem;font-size:.75rem"><span class="aico">⚠️</span>Submit in ${dtd} day${dtd===1?'':'s'}</div>`:''}
+      </div>
+      <div style="text-align:center">
+        <div class="rcard-pct">${pct}%</div>
+        <div style="font-size:.75rem;color:var(--muted)">complete</div>
+      </div>
+    </div>
+    <div class="pbar" style="margin-bottom:.65rem"><div class="pfill ${pclass}" style="width:${pct}%"></div></div>
+    ${missing.length ? `
+      <div style="margin-bottom:.5rem">
+        <div style="font-size:.75rem;font-weight:700;color:var(--red);margin-bottom:.3rem">⚠ ${missing.length} Required Field${missing.length===1?'':'s'} Missing</div>
+        ${missing.slice(0,4).map(f=>`<div class="field-row"><div class="field-dot fd-miss"></div><div class="field-name">${f.label}</div><span style="font-size:.75rem;color:var(--muted)">${f.section}</span></div>`).join('')}
+        ${missing.length>4?`<div style="font-size:.75rem;color:var(--muted);padding:.2rem .4rem">+${missing.length-4} more...</div>`:''}
+      </div>` : `<div class="alert as" style="font-size:.75rem"><span class="aico">✅</span>All required fields complete! Ready for TripTracker.</div>`}
+    <div style="display:flex;gap:.4rem;margin-top:.55rem;flex-wrap:wrap">
+      <button class="btn btn-primary btn-xs" onclick="openTripDetail(${t.id})">📋 View Details</button>
+      <button class="btn btn-outline btn-xs" onclick="openEditModal(${t.id})">✏️ Fill In</button>
+      <button class="btn btn-outline btn-xs" onclick="showView('slips');setTimeout(()=>{document.getElementById('slip-trip-sel').value=${t.id};renderSlipView();},60)">📝 Slips</button>
+      <button class="btn btn-outline btn-xs" onclick="openEmailComposerForTrip(${t.id},'parents')">✉️ Email</button>
+      <button class="btn btn-outline btn-xs" onclick="openArchiveModal(${t.id})" style="color:#7c3aed;border-color:#c4b5fd">${t.archived?'🔄 Update Archive':'📦 Archive'}</button>
+      ${pct===100?`<button class="btn btn-green btn-xs" onclick="generateFormPreview(${t.id})">📄 Preview Form</button>`:''}
+      <button class="btn btn-xs" onclick="deleteTrip(${t.id})" style="color:#b91c1c;border-color:#fecaca;background:#fff;border:1px solid #fecaca;border-radius:5px;font-size:.75rem;padding:.18rem .5rem;cursor:pointer;font-weight:700">✕ Delete</button>
+    </div>
+  </div>`;
+}
+

@@ -1,0 +1,129 @@
+<!-- One student's records (57b_StudentRecords.js): how many records and files
+     the system holds on them, and where. Opened from More ▾ for any account, or
+     from a student's page. Read-only: it counts, and changes nothing. -->
+<style>
+#sr-backdrop .modal{max-width:760px}
+#sr-form{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 12px;margin:0 0 6px}
+#sr-form label{font-size:13px;font-weight:600;flex:1 1 260px}
+#sr-who{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:8px 10px;font:inherit;font-size:14px;font-weight:400;border:1px solid var(--neutral-500);border-radius:6px}
+.sr-go{background:#1A2621;color:#F6F4EE;border:none;border-radius:6px;padding:9px 18px;font-size:14px;font-weight:500;cursor:pointer}
+.sr-go:disabled{background:var(--neutral-300);color:var(--text-secondary);cursor:not-allowed}
+#sr-who:focus-visible,.sr-go:focus-visible{outline:2px solid #1A2621;outline-offset:2px}
+#sr-body{font-size:13px;line-height:1.5}
+#sr-body h3{font-size:16px;margin:16px 0 2px}
+#sr-body h4{font-size:13px;margin:16px 0 4px}
+#sr-body p,#sr-body ul{margin:0 0 8px}
+#sr-body ul{padding-left:20px}
+#sr-body table{width:100%;border-collapse:collapse;table-layout:fixed}
+#sr-body th,#sr-body td{text-align:left;vertical-align:top;padding:5px 8px 5px 0;border-top:1px solid var(--neutral-200);overflow-wrap:anywhere}
+#sr-body th[scope=col]{font-size:12px;font-weight:600;color:var(--text-secondary);border-top:none}
+#sr-body th[scope=row]{font-weight:400}
+#sr-body .sr-n{width:64px;text-align:right;padding-right:16px;font-variant-numeric:tabular-nums}
+#sr-body .sr-when{width:32%}
+#sr-body small{display:block;font-size:12px;color:var(--text-secondary)}
+#sr-body .sr-bad{color:#b3261e}
+#sr-body summary{cursor:pointer}
+</style>
+<div class="modal-backdrop" id="sr-backdrop" onclick="if(event.target===this)closeStudentRecords()">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="sr-title">
+    <div class="modal-header">
+      <h2 id="sr-title">Student records</h2>
+      <button class="modal-close" type="button" onclick="closeStudentRecords()" aria-label="Close">×</button>
+    </div>
+    <div class="modal-body">
+      <form id="sr-form" onsubmit="countStudentRecords();return false">
+        <label for="sr-who">Student's school account or ID number
+          <input id="sr-who" type="text" autocomplete="off" spellcheck="false"></label>
+        <button type="submit" class="sr-go" id="sr-go">Count the records</button>
+      </form>
+      <p id="sr-status" role="status" style="font-size:13px;margin:0"></p>
+      <div id="sr-body"></div>
+    </div>
+  </div>
+</div>
+<script>
+let _srAsk = 0; // only the newest request's answer is shown
+// On a student's page (07's studentPanelInner).
+function studentRecordsHtml(data) {
+  const key = data && data.studentEmail;
+  if (!key) return "";
+  return '<div style="margin-top:14px"><h4>Records held</h4>' +
+    '<p style="font-size:12.5px;color:var(--text-secondary);margin:0 0 6px">How many records and files there are about this student, and where. For a family\'s records request, an opt-out or a transfer.</p>' +
+    '<button type="button" class="btn" onclick="openStudentRecords(\'' + jsAttr(key) + '\')">Count the records</button></div>';
+}
+// who: an account to count at once, or nothing to have one typed.
+function openStudentRecords(who) {
+  _srAsk++;
+  _openPanel("sr-backdrop", closeStudentRecords);
+  const box = document.getElementById("sr-who");
+  box.value = who || "";
+  document.getElementById("sr-body").innerHTML = "";
+  document.getElementById("sr-go").disabled = false;
+  _srSay("Reads every list and changes nothing. For a student from an earlier year too.");
+  if (who) countStudentRecords();
+  else box.focus();
+}
+function closeStudentRecords() {
+  _srAsk++;
+  document.getElementById("sr-body").innerHTML = "";
+  _closePanel("sr-backdrop");
+}
+function _srSay(words, bad) {
+  const el = document.getElementById("sr-status");
+  el.textContent = words;
+  el.style.color = bad ? "#b3261e" : "var(--text-secondary)";
+}
+function countStudentRecords() {
+  const ask = ++_srAsk, go = document.getElementById("sr-go");
+  document.getElementById("sr-body").innerHTML = "";
+  go.disabled = true;
+  _srSay("Counting. This opens every list, so it can take a minute or two…");
+  const done = function (d) {
+    if (ask !== _srAsk) return;
+    go.disabled = false;
+    if (!d || !d.success) { _srSay((d && d.error) || "The records could not be counted. Try again.", true); return; }
+    _srSay("Counted " + d.countedAt + ".");
+    document.getElementById("sr-body").innerHTML = studentRecordsBodyHtml(d);
+  };
+  google.script.run.withSuccessHandler(done).withFailureHandler(function () { done(null); })
+    .getStudentRecords(document.getElementById("sr-who").value);
+}
+function _srMany(n, one) { return Number(n).toLocaleString("en-US") + " " + one + (n === 1 ? "" : "s"); }
+function _srWhen(r) { return !r.from ? "" : r.from === r.to ? r.from : r.from + " to " + r.to; }
+function studentRecordsBodyHtml(d) {
+  const nFiles = d.files.reduce(function (n, f) { return n + f.items.length; }, 0);
+  let h = '<h3>' + esc(d.name || d.account) + '</h3><p>' + esc(d.account) + '<br><b>' + esc(_srMany(d.total, "record")) + ' and ' +
+    esc(_srMany(nFiles, "file")) + '</b></p>';
+  if (d.notCounted.length) {
+    h += '<p class="sr-bad"><b>Not counted.</b> These could not be read, so there may be more. Count again, or look in them yourself:</p><ul>' +
+      d.notCounted.map(function (r) { return '<li>' + esc(r.label) + ' (' + esc(r.tab) + ')</li>'; }).join("") + '</ul>';
+  }
+  if (nFiles) {
+    h += '<h4>Files</h4>' + d.files.map(function (f) {
+      return '<details><summary>' + esc(f.kind) + ': ' + escNum(f.items.length) + '</summary><ul>' + f.items.map(function (x) {
+        const url = safeDocUrl(x.url);
+        return '<li>' + (url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(x.label) + '</a>' : esc(x.label)) + '</li>';
+      }).join("") + '</ul></details>';
+    }).join("");
+  }
+  h += d.groups.map(function (g) {
+    return '<h4>' + esc(g.title) + '</h4><table><thead><tr><th scope="col" class="sr-n">Count</th><th scope="col">What it is, and its tab in the Central Ledger</th>' +
+      '<th scope="col" class="sr-when">Dates</th></tr></thead><tbody>' + g.records.map(function (r) {
+        return '<tr><td class="sr-n">' + esc(Number(r.count).toLocaleString("en-US")) + '</td><th scope="row">' + esc(r.label) + '<small>' + esc(r.tab) + '</small></th>' +
+          '<td class="sr-when">' + esc(_srWhen(r)) + '</td></tr>';
+      }).join("") + '</tbody></table>';
+  }).join("");
+  if (d.elsewhere.length) {
+    h += '<h4>Their account or ID number also appears in</h4><ul>' + d.elsewhere.map(function (e) {
+      return '<li>' + esc(e.tab) + ': ' + esc(_srMany(e.count, "cell")) + '</li>';
+    }).join("") + '</ul>';
+  }
+  if (d.none.length) h += '<h4>Nothing held</h4><p>' + esc(d.none.join("; ")) + '.</p>';
+  return h + '<h4>Not in this count</h4><p>The same list for every student. For a records request, check these too:</p><ul>' +
+    '<li><b>Student-writing safety alerts.</b> This count never says whether there are any. Ask the division how to handle them before you answer a request.</li>' +
+    '<li><b>Family email.</b> Your Gmail, and your private Family Mail Sentinel sheet if you use it (family addresses, nicknames and its log).</li>' +
+    '<li><b>Canvas and downloads.</b> Canvas itself, and any gradebooks, submissions, Canvas check reports or rating exports you saved.</li>' +
+    '<li><b>LeaderHub,</b> if you use it: its own roster, notes and plans.</li>' +
+    '<li><b>Comments inside the files.</b> Open each file, or press Show feedback history on the student\'s page.</li></ul>';
+}
+</script>

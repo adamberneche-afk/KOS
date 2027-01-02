@@ -1,0 +1,63 @@
+The Pricing Strategy Scavenger Hunt
+
+[Link to my scavenger hunt slides]
+
+Part 1: What Sets a Price
+
+A business must set its price high enough to cover its costs, like materials, labor and shipping, or it will lose money on every sale. Demand also matters: when lots of customers want a product, the business can charge more, but if demand is low, it may need to lower the price to attract buyers. Competition keeps prices in check, because if a competitor sells a similar product for less, customers will often switch. Profit is what is left after costs are subtracted from the price, so the right price balances what customers are willing to pay with what the business needs to make money.
+
+Part 2: The Hunt
+
+1. Psychological pricing
+Where I found it: A Dollar General weekly ad flyer.
+The ad lists a box of cereal for $2.99, which feels closer to $2 than $3 even though it is only one cent away from $3.
+
+2. Prestige pricing
+Where I found it: The Apple website, advertising the iPhone Pro Max.
+Apple prices its top phone well over $1,000 to signal that it is a premium, high-quality, luxury product.
+
+3. Penetration pricing
+Where I found it: A streaming service ad on YouTube offering the first three months for $1.99 per month.
+The very low starting price is designed to win new subscribers quickly before the price goes up to the regular rate.
+
+4. Price skimming
+Where I found it: A Best Buy ad for a new video game console at launch.
+The console launched at its highest price for early buyers who wanted it first, and the price usually drops later once demand from those customers is met.
+
+5. Bundle pricing
+Where I found it: A McDonald's app ad for an Extra Value Meal.
+The burger, fries and drink cost less together as a meal than if you bought each item separately.
+
+6. Discount pricing
+Where I found it: A Target Black Friday ad on Instagram.
+The ad shows "30% off all toys" with the original price crossed out, a clear markdown to attract shoppers during a sale.
+
+Part 3: Markup Math
+
+Formulas:
+Retail price = cost + (cost × markup percent)
+Sale price = retail price - (retail price × markdown percent)
+
+(1) Phone case
+Cost = $8.00, markup = 75%, markdown = 20%
+Markup amount: $8.00 × 0.75 = $6.00
+Retail price: $8.00 + $6.00 = $14.00
+Markdown amount: $14.00 × 0.20 = $2.80
+Sale price: $14.00 - $2.80 = $11.20
+
+Retail price = $14.00; Sale price = $11.20
+
+(2) Water bottle
+Cost = $10.00, markup = 60%, markdown = 25%
+Markup amount: $10.00 × 0.60 = $6.00
+Retail price: $10.00 + $6.00 = $16.00
+Markdown amount: $16.00 × 0.25 = $4.00
+Sale price: $16.00 - $4.00 = $12.00
+
+Retail price = $16.00; Sale price = $12.00
+
+Note: even after the markdowns, both items still sell above cost. The phone case still earns $3.20 per sale ($11.20 - $8.00), and the water bottle earns $2.00 ($12.00 - $10.00).
+
+Recommendation: launching a new snack at the school store
+
+I recommend penetration pricing for launching a new snack at our school store. For example, if the snack would normally sell for $1.50, we could launch it at $1.00 for the first two weeks. Students are price-sensitive and usually stick with snacks they already know, so a low starting price lowers the risk of trying something new. Once students try it and like it, the store can raise the price to the regular $1.50, and many customers will keep buying it out of habit. We could also combine this with psychological pricing later by setting the regular price at $1.49 so it still feels like a deal.

@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classroom Agency System — User Experience Reference</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink:       #0f0e0d;
+    --paper:     #faf9f6;
+    --cream:     #f2efe8;
+    --rule:      #e0dbd0;
+    --accent:    #c84b1f;
+    --accent-lt: #f5e8e3;
+    --blue:      #1a4fa3;
+    --blue-lt:   #e8eef8;
+    --green:     #1a6b3c;
+    --green-lt:  #e6f2ec;
+    --gold:      #8a6a00;
+    --gold-lt:   #fdf3d0;
+    --purple:    #5b21b6;
+    --purple-lt: #ede8f8;
+    --muted:     #6b6560;
+    --mono:      'DM Mono', monospace;
+    --serif:     'DM Serif Display', serif;
+    --sans:      'Instrument Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  .page-wrap {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    min-height: 100vh;
+  }
+
+  .sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    background: var(--ink);
+    color: #d4cfc7;
+    padding: 32px 0;
+  }
+
+  .sidebar-logo {
+    padding: 0 24px 28px;
+    border-bottom: 1px solid #2a2825;
+    margin-bottom: 20px;
+  }
+
+  .sidebar-logo h2 {
+    font-family: var(--serif);
+    font-size: 18px;
+    color: #faf9f6;
+    line-height: 1.3;
+    font-weight: 400;
+  }
+
+  .sidebar-logo span {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: #7a746e;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    display: block;
+    margin-top: 4px;
+  }
+
+  .nav-section { padding: 0 16px 8px; }
+
+  .nav-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #5a5550;
+    padding: 12px 8px 6px;
+    display: block;
+  }
+
+  .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 8px;
+    border-radius: 6px;
+    text-decoration: none;
+    color: #9c9690;
+    font-size: 13px;
+    transition: all 0.15s;
+  }
+
+  .nav-link:hover { background: #1e1c1a; color: #faf9f6; }
+  .nav-link.active { background: var(--accent); color: #faf9f6; }
+
+  .content { max-width: 900px; }
+
+  .hero {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 64px 56px 56px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: 36px;
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 16px;
+    max-width: 600px;
+  }
+
+  .hero-sub {
+    font-size: 15px;
+    color: #9c9690;
+    max-width: 560px;
+    line-height: 1.6;
+  }
+
+  .callout {
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin: 16px 0 0;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    font-size: 13px;
+    line-height: 1.6;
+    background: var(--blue-lt);
+    border-left: 3px solid var(--blue);
+  }
+  .callout strong { font-weight: 700; color: var(--ink); }
+
+  .section {
+    padding: 48px 56px 40px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .section:last-child { border-bottom: none; }
+
+  .section-eyebrow {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .section h2 {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 400;
+    margin-bottom: 6px;
+    line-height: 1.2;
+  }
+
+  .section-intro {
+    color: var(--muted);
+    font-size: 14px;
+    max-width: 620px;
+    margin-bottom: 28px;
+    line-height: 1.7;
+  }
+
+  .role-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+    padding: 18px 22px;
+    border-radius: 12px;
+    border: 1px solid var(--rule);
+  }
+  .role-header.admin   { background: #f5f0eb; border-color: #d4c9b8; }
+  .role-header.teacher { background: var(--blue-lt); border-color: #c0cfe8; }
+  .role-header.student { background: var(--green-lt); border-color: #b0d4c0; }
+  .role-icon { font-size: 32px; flex-shrink: 0; }
+  .role-header h3 { font-family: var(--serif); font-size: 20px; font-weight: 400; margin-bottom: 2px; }
+  .role-header p { font-size: 13px; color: var(--muted); }
+
+  .journey { position: relative; padding-left: 40px; margin-bottom: 12px; }
+  .journey::before {
+    content: ""; position: absolute; left: 15px; top: 0; bottom: 0;
+    width: 2px; background: var(--rule);
+  }
+  .journey-step {
+    position: relative; margin-bottom: 18px; padding: 14px 18px;
+    background: white; border-radius: 10px; border: 1px solid var(--rule);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .journey-step::before {
+    content: ""; position: absolute; left: -32px; top: 18px;
+    width: 14px; height: 14px; background: var(--paper);
+    border: 2px solid var(--rule); border-radius: 50%; z-index: 1;
+  }
+  .journey-step.highlight::before { background: var(--accent); border-color: var(--accent); }
+  .journey-step.success::before   { background: var(--green);  border-color: var(--green);  }
+  .journey-step.system::before    { background: var(--blue);   border-color: var(--blue);   }
+  .journey-step.studio::before    { background: var(--purple); border-color: var(--purple); }
+  .journey-step h4 { font-size: 13px; font-weight: 700; margin-bottom: 5px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .journey-step p { font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+
+  .tag { display: inline-block; font-family: var(--mono); font-size: 10px; padding: 2px 7px; border-radius: 4px; font-weight: 400; }
+  .tag-auto    { background: var(--blue-lt);   color: var(--blue);   }
+  .tag-manual  { background: var(--cream);      color: var(--muted);  }
+  .tag-studio  { background: var(--purple-lt);  color: var(--purple); }
+  .tag-instant { background: var(--green-lt);   color: var(--green);  }
+  .tag-once    { background: var(--accent-lt);  color: var(--accent); }
+
+  .pipeline { display: flex; align-items: stretch; gap: 0; margin: 16px 0 24px; overflow-x: auto; padding-bottom: 4px; }
+  .pipe-node { flex: 1; min-width: 110px; background: white; border: 1px solid var(--rule); border-radius: 10px; padding: 14px 12px; text-align: center; position: relative; font-size: 12px; }
+  .pipe-node + .pipe-node { margin-left: 24px; }
+  .pipe-node + .pipe-node::before { content: "→"; position: absolute; left: -18px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 14px; }
+  .pipe-node .pipe-icon  { font-size: 20px; margin-bottom: 5px; }
+  .pipe-node .pipe-label { font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 3px; color: var(--ink); }
+  .pipe-node .pipe-sub   { color: var(--muted); font-size: 11px; }
+  .pipe-node.highlight   { border-color: var(--accent); background: var(--accent-lt); }
+  .pipe-node.system      { border-color: var(--blue);   background: var(--blue-lt);   }
+  .pipe-node.studio-node { border-color: var(--purple); background: var(--purple-lt); }
+  .pipe-node.success     { border-color: var(--green);  background: var(--green-lt);  }
+
+  @media (max-width: 768px) {
+    .page-wrap { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+    .hero, .section { padding: 32px 22px; }
+  }
+  @media print {
+    .sidebar { display: none; }
+    .page-wrap { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="page-wrap">
+
+<nav class="sidebar">
+  <div class="sidebar-logo">
+    <h2>Classroom Agency<br>System</h2>
+    <span>UX &amp; Reference Guide</span>
+  </div>
+  <div class="nav-section">
+    <span class="nav-label">User Experience</span>
+    <a class="nav-link" href="#ux-teacher">Teacher Experience</a>
+    <a class="nav-link" href="#ux-student">Student Experience</a>
+    <a class="nav-link" href="#ux-admin">Admin Experience</a>
+  </div>
+  <div class="nav-section">
+    <span class="nav-label">Reference</span>
+    <a class="nav-link" href="#doc-anatomy">The Student Document</a>
+    <a class="nav-link" href="#pipeline">Full Pipeline</a>
+  </div>
+</nav>
+
+<main class="content">
+
+<div class="hero" id="overview">
+  <div class="hero-eyebrow">Classroom Agency System</div>
+  <h1>User Experience &amp; Reference Guide</h1>
+  <p class="hero-sub">
+    Each role&rsquo;s path through the system on one page, and the pipeline
+    behind it. The step-by-step guides are <code>12_TeacherQuickStartGuide.html</code>,
+    <code>TEACHER_REFERENCE_GUIDE.html</code> and <code>STUDENT_QUICK_START.html</code>;
+    this page shows how the pieces fit, not every button.
+  </p>
+  <div class="callout">
+    <div>
+      <strong>Where each kind of work happens:</strong> students write in their own
+      Google document and do everything else on the Student Dashboard; teachers work
+      from the Teacher Dashboard and grade in Canvas; the AI&rsquo;s work runs in
+      Workspace Studio flows the Central Ledger feeds. Each AI flow can be paused,
+      and the AI&rsquo;s feedback is held for the teacher while its grading isn&rsquo;t
+      consistent.
+    </div>
+  </div>
+</div>
+
+<div class="section" id="ux-teacher">
+  <div class="section-eyebrow">User Experience</div>
+  <h2>The Teacher Experience</h2>
+  <div class="role-header teacher">
+    <div class="role-icon">👩‍🏫</div>
+    <div>
+      <h3>Teacher</h3>
+      <p>Works from the Teacher Dashboard. Sets lesson dates, reads what needs a person, and grades in Canvas. Students are enrolled and their documents made and shared without them.</p>
+    </div>
+  </div>
+  <div class="journey">
+    <div class="journey-step highlight">
+      <h4>Set lesson start dates <span class="tag tag-manual">📅 Lessons</span></h4>
+      <p>A lesson runs from its start date until the next one starts. <strong>Hold</strong>
+      keeps the nightly rollout from making or sharing a lesson&rsquo;s documents
+      (&ldquo;Held: no student docs&rdquo;), its lesson doc and its agenda slides until
+      the teacher presses Release. Lesson
+      drafts are written in the same panel; features are switched on or off per course in ⚙ Settings.</p>
+    </div>
+    <div class="journey-step system">
+      <h4>Students and documents, overnight <span class="tag tag-auto">Automatic</span></h4>
+      <p>The nightly rollout (<code>58_LessonRollout.js</code>, about 9 p.m.) enrolls the
+      Canvas roster, makes each student&rsquo;s document and shares it the night before the
+      lesson. No one registers students or uploads rubrics one at a time.</p>
+    </div>
+    <div class="journey-step highlight">
+      <h4>The morning check <span class="tag tag-manual">Each day</span></h4>
+      <p>The summary cards (Passed, Checked, not passing yet, Not checked yet, Needs
+      attention) filter the class list; Needs attention comes first. On school days a notice at
+      6:15 names what waits on the teacher, in counts.</p>
+    </div>
+    <div class="journey-step">
+      <h4>Who is waiting <span class="tag tag-instant">Live</span></h4>
+      <p>The waiting strip under the header lists the teacher&rsquo;s own students who
+      have waited more than 10 minutes for a check, longest first, each with
+      <strong>Give a code</strong>, which opens 🎟 Turn-in codes on that student and assignment.
+      A light for each checker turns red only when the oldest work and the silence are
+      both 10 minutes old, and a paused flow shows as &ldquo;Paused on purpose&rdquo;.
+      It says when it last checked, and says so when it couldn&rsquo;t.</p>
+    </div>
+    <div class="journey-step">
+      <h4>Students who asked to talk <span class="tag tag-manual">In person</span></h4>
+      <p>A student whose work has come back Revise twice can ask to
+      talk about that feedback: a sign-up, not a message, one open at a time, three per
+      marking period. &ldquo;Students to talk to&rdquo; lists them, each with a button that
+      opens the work they asked about; after the conversation
+      the teacher marks it <strong>Talked</strong> with an outcome. After &ldquo;The feedback
+      was wrong&rdquo; the list offers <strong>Change the result</strong>.</p>
+    </div>
+    <div class="journey-step">
+      <h4>Correcting an AI result <span class="tag tag-manual">When it happens</span></h4>
+      <p><strong>Change result</strong> on a checked row sets Passed or Revise and what the
+      work shows for each goal, with a reason from a list. It reaches the roster, the
+      student&rsquo;s card (which says the teacher changed it), the evidence, the suggested
+      ratings not yet confirmed and the document&rsquo;s feedback line. The AI&rsquo;s written
+      feedback stays as it was, every change is logged with what the AI said, and it can be
+      put back. A new submission gets a new result.</p>
+      <p>A warm-up score is changed in <strong>✏ Warm-up points</strong>: choose the student,
+      read the question and the answer, and press <strong>Change score</strong>. It counts in
+      their points right away, and the nightly scoring never writes over it. A warm-up the AI
+      couldn't check is left out of the student's points, not counted as 0; the panel names the
+      student at the top until it has a score. A student in two of your courses has
+      separate points in each.</p>
+    </div>
+    <div class="journey-step">
+      <h4>Held feedback <span class="tag tag-manual">When it happens</span></h4>
+      <p>While re-grades of the same work disagree, new AI feedback waits for the teacher
+      instead of posting. So does feedback that twice quotes words the student&rsquo;s work
+      doesn&rsquo;t have; the panel lists those quotes. A line above the list counts it across every lesson, and
+      <strong>Show them</strong> lists only those rows, each saying &ldquo;Feedback held for you&rdquo;;
+      the panel shows the words the student will read in a box the teacher can change
+      (the student is told when they did), and <strong>Release</strong> posts it at
+      the Ledger&rsquo;s next harvest. The system never releases it on its own, and a held
+      result the student has since replaced is never posted over the newer work. The
+      student&rsquo;s card says the work is checked and &ldquo;With your teacher&rdquo;.</p>
+    </div>
+    <div class="journey-step success">
+      <h4>Turn-in codes and grading <span class="tag tag-manual">Each week</span></h4>
+      <p>Each student&rsquo;s code is checked from a Canvas submissions download in
+      🎟 Turn-in codes; a code can be given by hand, with a reason. Grading is in Canvas.
+      Competency ratings are confirmed in 🎓 Competency ratings: each one lists the work
+      behind it, the AI suggests, the teacher decides, and a rating can be changed or
+      taken back later.</p>
+    </div>
+  </div>
+</div>
+
+<div class="section" id="ux-student">
+  <div class="section-eyebrow">User Experience</div>
+  <h2>The Student Experience</h2>
+  <div class="role-header student">
+    <div class="role-icon">🎒</div>
+    <div>
+      <h3>Student</h3>
+      <p>Opens everything from the Student Dashboard (📚 My Assignments). The district turns Apps Script off for student accounts, so the document has no menu for them: every button is on the dashboard.</p>
+    </div>
+  </div>
+  <div class="journey">
+    <div class="journey-step highlight">
+      <h4>Open and write <span class="tag tag-manual">Each lesson</span></h4>
+      <p>Opens the document from its card, writes under the grey line, and presses
+      <strong>Submit for Feedback</strong> on the dashboard.</p>
+    </div>
+    <div class="journey-step studio">
+      <h4>Wait for feedback <span class="tag tag-studio">Flow 2</span></h4>
+      <p>The card shows each stage (Submitted, In line, Being checked) and checks for news
+      by itself while the page is open. Feedback arrives as a comment on the document. While
+      feedback is paused the card says &ldquo;AI feedback is paused; your teacher will look at
+      your work.&rdquo;, and while it is held, that the teacher may be reviewing it.</p>
+    </div>
+    <div class="journey-step highlight">
+      <h4>Revise, or ask to talk <span class="tag tag-manual">If it says Revise</span></h4>
+      <p>Revises and submits again. After a second Revise on the same work, the card
+      offers <strong>Talk with my teacher about this</strong>.</p>
+    </div>
+    <div class="journey-step success">
+      <h4>Turn it in <span class="tag tag-manual">Canvas</span></h4>
+      <p>The Canvas assignment takes a turn-in code for every lesson (setup turns codes on for
+      every course; a course with them off takes the document&rsquo;s link). Once
+      feedback is ready, the card asks one question built from that feedback, the answer is
+      checked, and the card shows a code to copy and paste into the Canvas assignment&rsquo;s
+      text entry (the Canvas instructions say whether to paste a code or the document&rsquo;s link).</p>
+    </div>
+    <div class="journey-step">
+      <h4>Warm-ups and the record <span class="tag tag-instant">Each day</span></h4>
+      <p>Answers the day&rsquo;s warm-up in the dashboard&rsquo;s text box. The record
+      tabs show competencies with the teacher&rsquo;s confirmed rating, past warm-ups and
+      the student&rsquo;s own context doc.</p>
+    </div>
+  </div>
+</div>
+
+<div class="section" id="ux-admin">
+  <div class="section-eyebrow">User Experience</div>
+  <h2>The Admin Experience</h2>
+  <div class="role-header admin">
+    <div class="role-icon">🔧</div>
+    <div>
+      <h3>Operator</h3>
+      <p>Deploys, watches the overnight runs, and pauses a flow when it needs to stop.</p>
+    </div>
+  </div>
+  <div class="journey">
+    <div class="journey-step system">
+      <h4>Deploy <span class="tag tag-once">Each change</span></h4>
+      <p>Pushes with <code>tools/clasp-sync/run.js</code> and follows
+      <code>cas-ccps/DEPLOYMENT_HANDOFF.md</code>; <code>cas-ccps/docs/SETUP_GUIDE.md</code>
+      is the install guide.</p>
+    </div>
+    <div class="journey-step highlight">
+      <h4>The morning check <span class="tag tag-manual">Each day</span></h4>
+      <p>The CAS signal&rsquo;s LAST NIGHT section and the daily email
+      (<code>34c_OvernightHealth.js</code>) say what ran overnight and what needs a person.</p>
+    </div>
+    <div class="journey-step">
+      <h4>Pause a flow <span class="tag tag-manual">When needed</span></h4>
+      <p>One switch per AI flow (<code>FLOW_2_PAUSED</code>, 3, 4 and 6): &ldquo;all&rdquo;
+      pauses it, blank runs it. Nothing new is sent, nothing waiting fails or times out,
+      and it all goes once the switch is cleared (<code>00k_FlowPause.js</code>). The
+      morning lines and the waiting strip name a paused flow.</p>
+    </div>
+  </div>
+</div>
+
+<div class="section" id="doc-anatomy">
+  <div class="section-eyebrow">Reference</div>
+  <h2>The Student Document</h2>
+  <p class="section-intro">Made and stamped by <code>stampDocument_</code> in
+  <code>02_Form1_IntakeAndWorkspaceGenerator.js</code>. From the top:</p>
+  <div class="journey">
+    <div class="journey-step"><h4>Page header</h4><p>Who and what, the &ldquo;Your dashboard&rdquo; link, and a &ldquo;Feedback:&rdquo; status line.</p></div>
+    <div class="journey-step"><h4>Title and assignment</h4><p>The lesson&rsquo;s title, then the assignment in small text, then a page break.</p></div>
+    <div class="journey-step"><h4>Your response</h4><p>A &ldquo;Your response&rdquo; heading at the top of the next page, the grey response line, and the writing space below it.</p></div>
+    <div class="journey-step"><h4>Last line and footer</h4><p>“↑ Write your response above. Nothing below this is checked.” ends the writing space; the page footer carries the assignment code that ties the document to its lesson. Feedback arrives as comments, so the document has no feedback zone.</p></div>
+  </div>
+</div>
+
+<div class="section" id="pipeline">
+  <div class="section-eyebrow">Reference</div>
+  <h2>Full Pipeline</h2>
+  <p class="section-intro">As the code runs it. The Central Ledger&rsquo;s frequent jobs run from one every-minute trigger, <code>runLedgerCycle()</code>, each at its own cadence.</p>
+  <p style="font-weight:700; font-size:13px; text-transform:uppercase; letter-spacing:0.5px; color:var(--muted); margin: 0 0 10px;">Lessons and Assignments</p>
+  <div class="pipeline">
+    <div class="pipe-node highlight"><div class="pipe-icon">📅</div><div class="pipe-label">Teacher</div><div class="pipe-sub">Sets start dates in 📅 Lessons; edits or writes lessons as drafts</div></div>
+    <div class="pipe-node system"><div class="pipe-icon">📥</div><div class="pipe-label">Script 65</div><div class="pipe-sub">Saves the draft to LessonDrafts and builds it at once (65b); Accept puts it live in the Lessons tab</div></div>
+    <div class="pipe-node system"><div class="pipe-icon">🗂️</div><div class="pipe-label">Script 55</div><div class="pipe-sub">LessonSchedule tab: each lesson&rsquo;s start date</div></div>
+    <div class="pipe-node system"><div class="pipe-icon">🌙</div><div class="pipe-label">Script 58</div><div class="pipe-sub">Nightly rollout seeds each lesson in the TeacherMatrix as LIVE</div></div>
+  </div>
+  <p style="font-weight:700; font-size:13px; text-transform:uppercase; letter-spacing:0.5px; color:var(--muted); margin: 24px 0 10px;">Students and Documents</p>
+  <div class="pipeline">
+    <div class="pipe-node system"><div class="pipe-icon">👥</div><div class="pipe-label">Scripts 58 + 52</div><div class="pipe-sub">Enroll the Canvas roster for lessons starting within 2 days</div></div>
+    <div class="pipe-node system"><div class="pipe-icon">📄</div><div class="pipe-label">Script 02</div><div class="pipe-sub">Makes and stamps each student&rsquo;s document</div></div>
+    <div class="pipe-node system"><div class="pipe-icon">🔓</div><div class="pipe-label">Script 58</div><div class="pipe-sub">Shares it with the student the night before the lesson</div></div>
+    <div class="pipe-node"><div class="pipe-icon">🎒</div><div class="pipe-label">Student</div><div class="pipe-sub">Opens it from the Student Dashboard</div></div>
+  </div>
+  <p style="font-weight:700; font-size:13px; text-transform:uppercase; letter-spacing:0.5px; color:var(--muted); margin: 24px 0 10px;">Evaluation Cycle</p>
+  <div class="pipeline">
+    <div class="pipe-node highlight"><div class="pipe-icon">✍️</div><div class="pipe-label">Student</div><div class="pipe-sub">Writes, presses Submit for Feedback on the dashboard</div></div>
+    <div class="pipe-node system"><div class="pipe-icon">📥</div><div class="pipe-label">Script 13</div><div class="pipe-sub">Checks the account, document and length → ReviewQueue</div></div>
+    <div class="pipe-node system"><div class="pipe-icon">🌉</div><div class="pipe-label">Script 03</div><div class="pipe-sub">Bridges to STAGING_PIPELINE</div></div>
+    <div class="pipe-node system"><div class="pipe-icon">🚦</div><div class="pipe-label">Script 06</div><div class="pipe-sub">One row per teacher lane → IN_PROCESS</div></div>
+    <div class="pipe-node system"><div class="pipe-icon">🧾</div><div class="pipe-label">Script 37</div><div class="pipe-sub">Writes a resolved FlowInput row (READY)</div></div>
+    <div class="pipe-node studio-node"><div class="pipe-icon">⚡</div><div class="pipe-label">Flow 2</div><div class="pipe-sub">Gemini evaluates → GeminiFullOutput, EVALUATED</div></div>
+    <div class="pipe-node system"><div class="pipe-icon">📝</div><div class="pipe-label">Script 37</div><div class="pipe-sub">Checks it; posts the comment; Ledger result, EvaluationLog</div></div>
+    <div class="pipe-node"><div class="pipe-icon">💬</div><div class="pipe-label">Student</div><div class="pipe-sub">Feedback as a comment on the doc</div></div>
+  </div>
+  <p style="font-weight:700; font-size:13px; text-transform:uppercase; letter-spacing:0.5px; color:var(--muted); margin: 24px 0 10px;">Warm-ups</p>
+  <div class="pipeline">
+    <div class="pipe-node system"><div class="pipe-icon">🌙</div><div class="pipe-label">Script 24</div><div class="pipe-sub">3:30 a.m.: builds the WarmUpQueue</div></div>
+    <div class="pipe-node studio-node"><div class="pipe-icon">⚡</div><div class="pipe-label">Flow 3</div><div class="pipe-sub">Warm-up text, with a returning student&rsquo;s lead-in, through Flow3Input (Script 41)</div></div>
+    <div class="pipe-node highlight"><div class="pipe-icon">✍️</div><div class="pipe-label">Student</div><div class="pipe-sub">Answers in the dashboard&rsquo;s text box</div></div>
+    <div class="pipe-node studio-node"><div class="pipe-icon">⚡</div><div class="pipe-label">Flow 4</div><div class="pipe-sub">Scores it overnight, through Flow4Input (Script 41)</div></div>
+  </div>
+  <p style="font-weight:700; font-size:13px; text-transform:uppercase; letter-spacing:0.5px; color:var(--muted); margin: 24px 0 10px;">Turning In (the turn-in code)</p>
+  <div class="pipeline">
+    <div class="pipe-node highlight"><div class="pipe-icon">💬</div><div class="pipe-label">Student</div><div class="pipe-sub">Answers the one question built from their feedback, on the dashboard card (a Revise card too)</div></div>
+    <div class="pipe-node system"><div class="pipe-icon">🧹</div><div class="pipe-label">Script 71</div><div class="pipe-sub">Screens it at once: too short, or mostly the feedback pasted back, comes straight back</div></div>
+    <div class="pipe-node studio-node"><div class="pipe-icon">⚡</div><div class="pipe-label">Flow 6</div><div class="pipe-sub">Does the answer address the feedback? ADDRESSES or NOT_YET, one line of reason (Script 72)</div></div>
+    <div class="pipe-node system"><div class="pipe-icon">🎟</div><div class="pipe-label">Script 71</div><div class="pipe-sub">Issues the student&rsquo;s one code for the assignment, the same on every resubmission</div></div>
+    <div class="pipe-node highlight"><div class="pipe-icon">📬</div><div class="pipe-label">Student</div><div class="pipe-sub">Copies the code and pastes it into the Canvas assignment&rsquo;s text entry</div></div>
+    <div class="pipe-node success"><div class="pipe-icon">✅</div><div class="pipe-label">Teacher</div><div class="pipe-sub">Checks the codes from a Canvas submissions download in 🎟 Turn-in codes (Script 74) and grades in Canvas; can grant a code by hand, with a reason</div></div>
+  </div>
+  <p style="font-size:13px;color:var(--muted);margin-top:8px">The code shows the student used the feedback, never that the work is good: it earns completion credit only. Revising after the code is in is for learning and the final grade. Where a Canvas assignment still asks for a link, the student pastes the document&rsquo;s link as before.</p>
+</div>
+
+</main>
+</div>
+</body>
+</html>

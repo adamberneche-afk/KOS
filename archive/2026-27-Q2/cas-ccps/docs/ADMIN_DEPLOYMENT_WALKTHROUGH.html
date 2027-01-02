@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin Deployment (retired)</title>
+<style>
+:root {
+  --bg: #ffffff;
+  --surface: #f4f5f7;
+  --border: #d5d9de;
+  --text: #1c1f23;
+  --text-dim: #4a525c;
+  --warn-bg: #fff4e5;
+  --warn-border: #b35c00;
+  --link: #0b57d0;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d0f10;
+    --surface: #17191b;
+    --border: #2f3438;
+    --text: #e2e6eb;
+    --text-dim: #a3adb8;
+    --warn-bg: #2b1d0c;
+    --warn-border: #f0a040;
+    --link: #8ab4f8;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d0f10;
+  --surface: #17191b;
+  --border: #2f3438;
+  --text: #e2e6eb;
+  --text-dim: #a3adb8;
+  --warn-bg: #2b1d0c;
+  --warn-border: #f0a040;
+  --link: #8ab4f8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+main { max-width: 46rem; margin: 0 auto; padding: 2rem 16px 4rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; margin: 0 0 1rem; }
+h2 { font-size: 1.15rem; margin: 2rem 0 .5rem; }
+p, li { color: var(--text); }
+.dim { color: var(--text-dim); }
+a { color: var(--link); }
+code { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: .9em; overflow-wrap: anywhere; }
+.warning {
+  background: var(--warn-bg);
+  border: 2px solid var(--warn-border);
+  border-radius: 8px;
+  padding: 1rem 1.1rem;
+}
+.warning p { margin: .4rem 0; }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; margin: .5rem 0; }
+th, td { border: 1px solid var(--border); padding: .45rem .6rem; text-align: left; vertical-align: top; }
+th { background: var(--surface); }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Admin Deployment walkthrough: retired</h1>
+
+<div class="warning" role="note">
+  <p><strong>Do not follow any older copy of this page.</strong> It was
+  retired on 2026-10-22 because it had fallen years behind the code
+  (it described 7 scripts; there are now about 70 script files across 9 projects) and one of its steps was
+  unsafe.</p>
+  <p>It told you to deploy the Student Dashboard as <em>"User accessing
+  the web app"</em> with access <em>"Anyone with a Google account"</em>.
+  That setup only works if every student can open the whole Central
+  Ledger, which holds every student's records. The real setting is below.</p>
+</div>
+
+<h2>The web-app settings, from the manifests</h2>
+<p>The manifests in <code>cas-ccps/clasp/manifests/</code> are the
+source of truth. <code>run.js</code> pushes them as written, so you never
+choose these settings by hand.</p>
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr><th>Project</th><th>Execute as</th><th>Who has access</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>student-dashboard</td><td><code>USER_DEPLOYING</code> (Me, the deploying admin)</td><td><code>DOMAIN</code> (anyone in your Workspace domain)</td></tr>
+    <tr><td>teacher-dashboard</td><td><code>USER_DEPLOYING</code></td><td><code>DOMAIN</code></td></tr>
+  </tbody>
+</table>
+</div>
+<p>The other cas-ccps projects have no web app. The Student Dashboard
+runs as the admin and shows only the rows that match the signed-in
+student, so students need no access to the Ledger. If students were
+given Ledger access under the old instructions, run
+<code>previewStudentDataAccessRepair()</code> in the Central Ledger
+project: its log says how many student accounts the Ledger is shared
+with (a count; the log names no student). Remove those by hand (Share,
+in the Ledger).
+Each Teacher Dashboard opens only for the account in its
+<code>TEACHER_EMAIL</code> Script Property. Both dashboards need
+<code>CENTRAL_LEDGER_SS_ID</code>; <code>ADMIN_SS_ID</code>, when unset,
+defaults to the same spreadsheet (<code>00_SharedConfig.js</code>).</p>
+
+<h2>How deployment works now</h2>
+<ul>
+  <li><code>tools/clasp-sync/run.js</code> pushes every project. A
+  registry folder outside the repo holds each project's real
+  <code>.clasp.json</code> and, for a web app, a
+  <code>deployments.txt</code> listing the deployment IDs to keep live.</li>
+  <li>For a web app, <code>run.js</code> pushes, cuts one version and
+  points every deployment in <code>deployments.txt</code> at it. Do not
+  make a web-app version or a new deployment by hand: the deployment IDs,
+  and so every <code>/exec</code> link, stay the same.</li>
+  <li>To roll back one project:
+  <code>node run.js --rollback-to &lt;version&gt; --only &lt;project&gt;</code>.</li>
+  <li><code>studio-steps</code> is not deployed.</li>
+</ul>
+
+<h2>Read these instead</h2>
+<ul>
+  <li><code>tools/clasp-sync/run.js</code>: its header comment and
+  <code>node run.js --help</code> are the current procedure.</li>
+  <li><code>cas-ccps/DEPLOYMENT_HANDOFF.md</code>: the live system's
+  state, the setup steps, and the gotchas for a from-scratch account.</li>
+  <li>The newest <code>meta/HANDOFF_*.md</code>: what is pushed and
+  what is waiting.</li>
+  <li><code>tools/clasp-sync/README.md</code> and
+  <code>tools/clasp-sync/DEPLOYMENT_RUNBOOK.md</code>: background on the
+  clasp setup. Parts of the runbook predate <code>run.js</code>; where
+  they disagree, <code>run.js</code> is right.</li>
+</ul>
+<p class="dim">The old page is in git history if you need it for
+reference. A walkthrough rebuilt from <code>run.js</code> is on the
+plan (<code>archive/2026-27-Q1/meta/UX_AUDIT_2026-10-22.md</code>, order of work item 13).</p>
+
+</main>
+</body>
+</html>
