@@ -5,7 +5,7 @@
       "id": "before-school",
       "title": "Before school opens",
       "when": "by Sunday 01-03, on your phone or in any browser",
-      "how": "Four small things, each with its own date."
+      "how": "Small things, most with their own date."
     },
     {
       "id": "laptop",
@@ -116,6 +116,19 @@
       "batch": "before-school"
     },
     {
+      "id": "merge-rules-new-repo",
+      "title": "Put both merge rulesets on the new KOS repo",
+      "project": "Repo",
+      "file": null,
+      "function": null,
+      "due": null,
+      "after": null,
+      "kind": "manual",
+      "note": "A phone's browser will do: KOS on GitHub › Settings › Rules › Rulesets. Two, both Active, on the default branch. (1) \"Checks before merging\" was made 01-02 with its rules; it still needs Repository admin on its bypass list, set to Always, or the hub can't save ai_decision_log.json to main. (2) \"Protect main history\": restrict deletions and block force pushes, with an empty bypass list, so the exception in (1) never covers deleting or force-pushing main.",
+      "done": null,
+      "batch": "before-school"
+    },
+    {
       "id": "dashboard-load-times",
       "title": "Read the dashboards' load times, just before the next push",
       "project": "Teacher Dashboard",
@@ -129,6 +142,19 @@
       "batch": "laptop"
     },
     {
+      "id": "deploy-drift-token",
+      "title": "Give the deploy-report token the new KOS repo, and say which kind it is (5.19)",
+      "project": "Repo",
+      "file": null,
+      "function": null,
+      "due": null,
+      "after": null,
+      "kind": "manual",
+      "note": "Before the push; a phone will do. github.com › Settings › Developer settings › Personal access tokens › Fine-grained tokens › the token › Edit: under repository access choose the new KOS, then Update. Don't regenerate it: the value in each project stays the same. The repo was started again on 01-02, so until this is done every project's report fails. If the token is under Tokens (classic) instead, change nothing and say so. Say its expiry date. The Mothership hub's token needs the new KOS the same way.",
+      "done": null,
+      "batch": "laptop"
+    },
+    {
       "id": "push-851-887",
       "title": "Push every project (#851 on)",
       "project": "Repo",
@@ -137,7 +163,7 @@
       "due": null,
       "after": null,
       "kind": "manual",
-      "note": "Outside class time. First, on GitHub: Code › Download ZIP. Then one line in cmd, in the folder you push from: node run.js --latest && node run.js --notebooks (the first half pushes every project together, the second writes the notebooks). If it stops with \"This run.js differs from the one in the checkout\", copy the new one as it says and run the line again. What follows in the Ledger runs by itself (35e), and one email says how it went. Tell Claude Code when it is done: the \"next update\" marks on the administrators' page (IMPACT_DASHBOARD.html) then come off.",
+      "note": "Outside class time. First, on GitHub: Code › Download ZIP, from the new KOS (not an older download, and not KOS-archive). Then one line in cmd, in the folder you push from: node run.js --latest && node run.js --notebooks (the first half pushes every project together, the second writes the notebooks). If it stops with \"This run.js differs from the one in the checkout\", copy the new one as it says and run the line again. What follows in the Ledger runs by itself (35e), and one email says how it went. Tell Claude Code when it is done: the \"next update\" marks on the administrators' page (IMPACT_DASHBOARD.html) then come off.",
       "done": null,
       "batch": "laptop"
     },
@@ -584,19 +610,6 @@
       "batch": "any-time"
     },
     {
-      "id": "deploy-drift-token",
-      "title": "Confirm the deploy-drift token is fine-grained (5.19)",
-      "project": "Repo",
-      "file": null,
-      "function": null,
-      "due": null,
-      "after": null,
-      "kind": "manual",
-      "note": "github.com › Settings › Developer settings › Personal access tokens. It should be under Fine-grained tokens, for this repository only. Say which kind it is and its expiry date; only look, since a new token would stop every project's report. The code side is done (#651).",
-      "done": null,
-      "batch": "any-time"
-    },
-    {
       "id": "designer-repaste",
       "title": "Re-paste the lesson designer and add its Gemini skill (#814, #817)",
       "project": "Claude Project",
@@ -632,6 +645,19 @@
       "after": null,
       "kind": "manual",
       "note": "Read meta/RUNBOOK.md on GitHub as a colleague would on days 1, 3, 7 and 14 of your absence: what ran, what stopped, what to do. Send each line that is unclear, wrong or missing. It also describes changes from #852 on, which aren't live until the next push.",
+      "done": null,
+      "batch": "any-time"
+    },
+    {
+      "id": "sandbox-secrets-new-repo",
+      "title": "Add the two sandbox secrets to the new KOS repo",
+      "project": "Repo",
+      "file": null,
+      "function": null,
+      "due": null,
+      "after": null,
+      "kind": "manual",
+      "note": "KOS on GitHub › Settings › Secrets and variables › Actions: CAS_SANDBOX_SCRIPT_IDS and CLASP_SANDBOX_CREDENTIALS, as tools/clasp-sync/SANDBOX_CI_SETUP.md says. Secrets don't move with the files. Without them only the sandbox deploy is skipped.",
       "done": null,
       "batch": "any-time"
     },
@@ -840,6 +866,19 @@
       "after": null,
       "kind": "manual",
       "note": "After this year's last school day and before August 2027 (earlier, it would replace this year's dates): the next year's school days, early releases, marking-period ends (SCHOOL_YEAR_DAYS, EARLY_RELEASE_DAYS, MARKING_PERIOD_ENDS) and the NoSchoolDays tab (archive/2026-27-Q2/meta/AUDIT_CURRICULUM_PLANNING_2026-12.md, Needs the operator).",
+      "done": null,
+      "batch": "later"
+    },
+    {
+      "id": "kos-archive-delete",
+      "title": "Delete KOS-archive once its old pull requests are no longer needed",
+      "project": "Repo",
+      "file": null,
+      "function": null,
+      "due": null,
+      "after": null,
+      "kind": "manual",
+      "note": "It is private and holds the old history. Keep it private until then. Anything worth keeping from a pull request is copied out first.",
       "done": null,
       "batch": "later"
     },
@@ -1693,9 +1732,8 @@
       "due": null,
       "after": null,
       "kind": "decide",
-      "note": "The archived November plan, D11 and L1.",
-      "done": null,
-      "hold": true
+      "note": "Done by starting the repo again: the files went to a new public KOS as one commit, and the old repo, with its history and pull requests #1 to #952, is private as KOS-archive.",
+      "done": "2027-01-02"
     }
   ]
 }

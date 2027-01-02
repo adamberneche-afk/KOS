@@ -93,8 +93,24 @@ const OPERATOR_QUEUE_ROWS = [
     "batch": "before-school"
   },
   {
+    "id": "merge-rules-new-repo",
+    "title": "Put both merge rulesets on the new KOS repo",
+    "function": null,
+    "due": null,
+    "done": null,
+    "batch": "before-school"
+  },
+  {
     "id": "dashboard-load-times",
     "title": "Read the dashboards' load times, just before the next push",
+    "function": null,
+    "due": null,
+    "done": null,
+    "batch": "laptop"
+  },
+  {
+    "id": "deploy-drift-token",
+    "title": "Give the deploy-report token the new KOS repo, and say which kind it is (5.19)",
     "function": null,
     "due": null,
     "done": null,
@@ -381,14 +397,6 @@ const OPERATOR_QUEUE_ROWS = [
     "batch": "any-time"
   },
   {
-    "id": "deploy-drift-token",
-    "title": "Confirm the deploy-drift token is fine-grained (5.19)",
-    "function": null,
-    "due": null,
-    "done": null,
-    "batch": "any-time"
-  },
-  {
     "id": "designer-repaste",
     "title": "Re-paste the lesson designer and add its Gemini skill (#814, #817)",
     "function": null,
@@ -407,6 +415,14 @@ const OPERATOR_QUEUE_ROWS = [
   {
     "id": "runbook-tabletop",
     "title": "The runbook tabletop",
+    "function": null,
+    "due": null,
+    "done": null,
+    "batch": "any-time"
+  },
+  {
+    "id": "sandbox-secrets-new-repo",
+    "title": "Add the two sandbox secrets to the new KOS repo",
     "function": null,
     "due": null,
     "done": null,
@@ -537,6 +553,14 @@ const OPERATOR_QUEUE_ROWS = [
     "title": "Enter the 2027-28 school calendar",
     "function": null,
     "due": "2027-07-30",
+    "done": null,
+    "batch": "later"
+  },
+  {
+    "id": "kos-archive-delete",
+    "title": "Delete KOS-archive once its old pull requests are no longer needed",
+    "function": null,
+    "due": null,
     "done": null,
     "batch": "later"
   },
@@ -1090,6 +1114,14 @@ const OPERATOR_QUEUE_ROWS = [
     "function": null,
     "due": "2027-01-15",
     "done": "2026-12-20",
+    "batch": null
+  },
+  {
+    "id": "history-rewrite",
+    "title": "The repo's history rewrite",
+    "function": null,
+    "due": null,
+    "done": "2027-01-02",
     "batch": null
   }
 ];

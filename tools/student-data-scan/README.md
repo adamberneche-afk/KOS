@@ -40,9 +40,9 @@ addresses that may stay: the operator's own (the RTP's calendar sharing and
 the email-compose prompt's signature need it) and a few synthetic test
 ones. A colleague's address is replaced by a role label ("the bookkeeper",
 "colleague A"), never allowlisted. The rule can't see a bare name: the
-names in the 2026-11-07 scrub were found by hand. Names removed that day
-remain in git history; `--history` reports their addresses as
-`staff-email` findings until the operator decides on a history rewrite.
+names in the 2026-11-07 scrub were found by hand. This repo's history starts on
+2027-01-02, after every scrub described here, so it holds none of what they
+removed.
 
 **CI gate (since 2026-10-20).** A new student-shaped address fails the build
 on every pull request and every push to main. Since 2026-11-21 (structure

@@ -68,7 +68,8 @@ shapes only.
 
 **History** (`--history`) reads `git log --all -p` and counts matching
 *added* lines per rule and the commits they came in: counts only, no paths,
-no values. A history rewrite is the operator's call.
+no values. This repo's history starts on 2027-01-02, from a tree
+that passed this check.
 
 **The allow list** (`allow.json`, the operator's decisions of 2026-11-20).
 Two kinds, each entry with its reason:
