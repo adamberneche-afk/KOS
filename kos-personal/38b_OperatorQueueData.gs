@@ -97,7 +97,7 @@ const OPERATOR_QUEUE_ROWS = [
     "title": "Put both merge rulesets on the new KOS repo",
     "function": null,
     "due": null,
-    "done": null,
+    "done": "2027-01-02",
     "batch": "before-school"
   },
   {

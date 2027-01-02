@@ -12,7 +12,7 @@ is in the daily primer and the weekly review, and what the running system does i
 
 ## Waiting on the operator
 
-- 62 open steps (run 3, record 2, paste 2, manual 51, decide 4): 28 wait on a push, 3 on another step, 31 on nothing. Each step, by batch, is in [`QUEUE.md`](./QUEUE.md), which starts with the batch the operator is on.
+- 61 open steps (run 3, record 2, paste 2, manual 50, decide 4): 28 wait on a push, 3 on another step, 30 on nothing. Each step, by batch, is in [`QUEUE.md`](./QUEUE.md), which starts with the batch the operator is on.
 - The decisions waiting (the handoff's "Decisions waiting on the operator" is written from the same rows):
   - Read the six compliance drafts and the RTP disclosure (`compliance-drafts`)
   - The pilot's picks in SPRINTS_2027-02.md (`pilot-picks`)

@@ -3,7 +3,7 @@
 
 Tell Claude Code what is done, in any words, and this page moves on.
 
-## Now: Before school opens (5 steps)
+## Now: Before school opens (4 steps)
 
 **When:** by Sunday 01-03, on your phone or in any browser. Small things, most with their own date.
 
@@ -15,8 +15,6 @@ Tell Claude Code what is done, in any words, and this page moves on.
    On the Ledger's _CONFIG tab: FLOW_2_PAUSED = all and FLOW_3_PAUSED = all (add a row if one isn't there). By Saturday, because Monday's warm-ups start building at 3:30 Sunday morning. Students then get your own warm-up question. Work they submit waits, their card says you will look at it, and nothing is lost. Both come off right after the push.
 4. **Bring the Ledger under Google's daily time limit (three _CONFIG cells)**, due Sun 01-03 `warmup-sender-every-5`<br>
    On the Ledger's _CONFIG tab. Copy the three present values somewhere first: they are the undo. LEDGER_CYCLE_QUIET = {"from":17} (add the row if it isn't there), LEDGER_CYCLE_BACKSTOP = 60, and in LEDGER_CYCLE_EVERY change "buildWarmUpFlowInputs":30 to 10. Straight quotes: with curly ones the whole cell is ignored. After the push, showSetupStatus() (35) shows all three and where each comes from; a Script Property of the same name wins over the tab. By 12-21's averages, about 4.5 of the 6 hours on a school day, from 5.8. From 5 p.m. feedback is then checked every 5 minutes instead of every minute, and warm-ups go out hourly; they are built a day ahead.
-5. **Put both merge rulesets on the new KOS repo** `merge-rules-new-repo`<br>
-   A phone's browser will do: KOS on GitHub › Settings › Rules › Rulesets. Two, both Active, on the default branch. (1) "Checks before merging" was made 01-02 with its rules; it still needs Repository admin on its bypass list, set to Always, or the hub can't save ai_decision_log.json to main. (2) "Protect main history": restrict deletions and block force pushes, with an empty bypass list, so the exception in (1) never covers deleting or force-pushing main.
 
 ## Dates to keep in the other batches
 
