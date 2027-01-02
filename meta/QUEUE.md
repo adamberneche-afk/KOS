@@ -3,9 +3,9 @@
 
 Tell Claude Code what is done, in any words, and this page moves on.
 
-## Now: Before school opens (4 steps)
+## Now: Before school opens (5 steps)
 
-**When:** by Sunday 01-03, on your phone or in any browser. Four small things, each with its own date.
+**When:** by Sunday 01-03, on your phone or in any browser. Small things, most with their own date.
 
 1. **The overnight email's safety alert line**, due Mon 12-28 `safety-record-check`<br>
    The latest CAS overnight email has a "Safety alert" line, and the Ledger's SafetyAlertRecord tab has four columns: LastAlertAt, Test, Email, ReportedAt, with a recent time under ReportedAt. "Nothing recorded yet" or a fifth column called Push means the Sentinel didn't get the 12-21 push: tell Claude Code that day. After the next push there is a fifth column, MailReadAt, and the line ends "new mail last read" with a time. The CAS signal says it too from then on, so your RTP does at start.
@@ -15,6 +15,8 @@ Tell Claude Code what is done, in any words, and this page moves on.
    On the Ledger's _CONFIG tab: FLOW_2_PAUSED = all and FLOW_3_PAUSED = all (add a row if one isn't there). By Saturday, because Monday's warm-ups start building at 3:30 Sunday morning. Students then get your own warm-up question. Work they submit waits, their card says you will look at it, and nothing is lost. Both come off right after the push.
 4. **Bring the Ledger under Google's daily time limit (three _CONFIG cells)**, due Sun 01-03 `warmup-sender-every-5`<br>
    On the Ledger's _CONFIG tab. Copy the three present values somewhere first: they are the undo. LEDGER_CYCLE_QUIET = {"from":17} (add the row if it isn't there), LEDGER_CYCLE_BACKSTOP = 60, and in LEDGER_CYCLE_EVERY change "buildWarmUpFlowInputs":30 to 10. Straight quotes: with curly ones the whole cell is ignored. After the push, showSetupStatus() (35) shows all three and where each comes from; a Script Property of the same name wins over the tab. By 12-21's averages, about 4.5 of the 6 hours on a school day, from 5.8. From 5 p.m. feedback is then checked every 5 minutes instead of every minute, and warm-ups go out hourly; they are built a day ahead.
+5. **Put the merge rules on the new KOS repo** `merge-rules-new-repo`<br>
+   A phone's browser will do. KOS on GitHub › Settings › Rules › New branch ruleset, named "Checks before merging", Active, on the default branch: restrict deletions, block force pushes, require a pull request (0 approvals), and require the checks gas-lint, browser-tests and docs-check. Until then nothing stops a merge with a failing check.
 
 ## Dates to keep in the other batches
 
@@ -38,27 +40,29 @@ Tell Claude Code what is done, in any words, and this page moves on.
 
 Open one to see its steps.
 
-<details><summary><b>One sitting at your laptop</b>: 9 steps, after school, the first day you have it back</summary>
+<details><summary><b>One sitting at your laptop</b>: 10 steps, after school, the first day you have it back</summary>
 
 In this order. The push is one pasted line, and what it used to leave you to run now runs by itself.
 
 1. **Read the dashboards' load times, just before the next push** `dashboard-load-times`<br>
    On the day of the push, before it: open the Teacher Dashboard twice and note how long each takes to show the roster. In its Apps Script project, Executions: the getDashboardDataPacked runs' "[S07] page data" lines (ms to build and pack, rows, sizes). They are the "before". The Student Dashboard's "[S13] page data" lines need students, so after 01-04. Numbers only.
-2. **Push every project (#851 on)** `push-851-887`<br>
-   Outside class time. First, on GitHub: Code › Download ZIP. Then one line in cmd, in the folder you push from: node run.js --latest && node run.js --notebooks (the first half pushes every project together, the second writes the notebooks). If it stops with "This run.js differs from the one in the checkout", copy the new one as it says and run the line again. What follows in the Ledger runs by itself (35e), and one email says how it went. Tell Claude Code when it is done: the "next update" marks on the administrators' page (IMPACT_DASHBOARD.html) then come off.
-3. **Turn AI feedback and warm-ups back on, right after the push** `unpause-ai-after-push`<br>
+2. **Give the deploy-report token the new KOS repo, and say which kind it is (5.19)** `deploy-drift-token`<br>
+   Before the push; a phone will do. github.com › Settings › Developer settings › Personal access tokens › Fine-grained tokens › the token › Edit: under repository access choose the new KOS, then Update. Don't regenerate it: the value in each project stays the same. The repo was started again on 01-02, so until this is done every project's report fails. If the token is under Tokens (classic) instead, change nothing and say so. Say its expiry date. The Mothership hub's token needs the new KOS the same way.
+3. **Push every project (#851 on)** `push-851-887`<br>
+   Outside class time. First, on GitHub: Code › Download ZIP, from the new KOS (not an older download, and not KOS-archive). Then one line in cmd, in the folder you push from: node run.js --latest && node run.js --notebooks (the first half pushes every project together, the second writes the notebooks). If it stops with "This run.js differs from the one in the checkout", copy the new one as it says and run the line again. What follows in the Ledger runs by itself (35e), and one email says how it went. Tell Claude Code when it is done: the "next update" marks on the administrators' page (IMPACT_DASHBOARD.html) then come off.
+4. **Turn AI feedback and warm-ups back on, right after the push** `unpause-ai-after-push`<br>
    As soon as the push finishes, before its email comes: clear the FLOW_2_PAUSED and FLOW_3_PAUSED cells on the _CONFIG tab. The steps after the push test the grader, and they leave that test out while feedback is paused. The work that waited is then checked. Read the first real piece of feedback: it should answer what the student wrote. If it doesn't, set FLOW_2_PAUSED = all again and tell Claude Code.
-4. **Add the new notebook Docs to their notebooks (once)** `notebooks-first-write`<br>
+5. **Add the new notebook Docs to their notebooks (once)** `notebooks-first-write`<br>
    The second half of the push's line did the writing: it starts notebooks.txt in the registry folder with guides, context, code and one teacher notebook per course (course-8110, course-8175, course-8177), and every full push keeps them current after that. Paste its Notebooks lines. It lists each new Doc with its link: add each to its notebook once (Add source > Drive): the user-guide notebook (then remove its four uploaded .md sources), a KOS Context notebook, a KOS Codebase notebook, and a notebook per course for you (never for students: theirs is the Ledger's Covered So Far doc). Paste the output to Claude Code.
-5. **Delete the Teacher Matrix sheet's triggers (08 retired)** `matrix-sheet-triggers`<br>
+6. **Delete the Teacher Matrix sheet's triggers (08 retired)** `matrix-sheet-triggers`<br>
    The confirm form (08) and the Teacher Matrix sheet's Apps Script project are retired, but the code already there still runs on its triggers (seen in its version reports, 12-25). In each Teacher Matrix sheet, the MASTER included: Extensions › Apps Script › Triggers, delete pollForNewDrafts, abandonStaleDrafts and reportDeployVersion. Only there: other projects need their own reportDeployVersion. Leave the sheets: the Ledger reads them. The teacher-matrix-sheet folder in your registry can go too.
-6. **Turn on version reports in LeaderHub and the Family Mail Sentinel** `version-reports-on`<br>
+7. **Turn on version reports in LeaderHub and the Family Mail Sentinel** `version-reports-on`<br>
    Neither tells GitHub what is live, so nothing would notice an old version there. LeaderHub's Apps Script project: run installDeployVersionReportTrigger, then reportDeployVersion. The Sentinel's: only reportDeployVersion (it sets its own timer after the push). Each log should say "Reported ... successfully". If it says no DEPLOY_DRIFT_GITHUB_TOKEN, copy that Script Property's value from kos-personal (Project Settings › Script Properties) and run it again; never paste the value to Claude Code.
-7. **Flow 2’s probe changed: check Studio, then confirm** `flow2-studio-confirm`<br>
+8. **Flow 2’s probe changed: check Studio, then confirm** `flow2-studio-confirm`<br>
    Run `confirmStudioConfig()` (Central Ledger, `39b_Flow2Provenance`). afterPush() 12-14 warned that Flow 2's daily probe changed shape with no change of ours. Compare Studio's Ask Gemini step for Flow 2 with the last rows of the Ledger's StudioConfig tab. Nothing changed: confirmStudioConfig(). Something changed: add one row by hand at the bottom of that tab (recordStudioChange() needs details the Run button can't give).
-8. **Run the ten Apps Script probes once, in a new project (6.6)** `contract-suite-run`<br>
+9. **Run the ten Apps Script probes once, in a new project (6.6)** `contract-suite-run`<br>
    Browser only; it pushes nothing. The steps are in tools/contract-suite/README.md: open script.new, paste ContractSuite.gs, run runContractSuite, and give Claude Code the whole log. Never in the Ledger or another KOS project. Then delete the project and the spreadsheet "KOS contract suite (delete me)".
-9. **Read the email "CAS after the push"** `after-push-email`<br>
+10. **Read the email "CAS after the push"** `after-push-email`<br>
    It comes within about an hour of the push. "All done" means nothing needs you. Otherwise the first lines say what to do. Two repairs of stored data run that night, and the next morning's notice says what they did. Tell Claude Code the email came: it reads the numbers in the run results Doc.
 
 </details>
@@ -140,14 +144,14 @@ None waits for anything, and nothing waits for them.
 
 1. **Copy Flow 2 once in Studio, to see what a copy keeps** `flow2-copy-test`<br>
    In a browser, no push: make a copy of Flow 2 from its link and leave it off. Can you switch its spreadsheet without redoing the steps? Does Ask Gemini still show the PromptText chip? Say both, then delete the copy. It decides how a new teacher gets the flows.
-2. **Confirm the deploy-drift token is fine-grained (5.19)** `deploy-drift-token`<br>
-   github.com › Settings › Developer settings › Personal access tokens. It should be under Fine-grained tokens, for this repository only. Say which kind it is and its expiry date; only look, since a new token would stop every project's report. The code side is done (#651).
-3. **Re-paste the lesson designer and add its Gemini skill (#814, #817)** `designer-repaste`<br>
+2. **Re-paste the lesson designer and add its Gemini skill (#814, #817)** `designer-repaste`<br>
    No computer with the repo needed: copy cas-ccps/lesson-designer/claude-project/PROJECT_INSTRUCTIONS.md from GitHub's site into the designer's Claude Project (not the RTP's). In Gemini, add the skill from cas-ccps/lesson-designer/gemini-skill/design-cas-lesson.zip, still zipped (More → Replace skill when it changes).
-4. **The RTP's Drive cleanup** `rtp-drive-cleanup`<br>
+3. **The RTP's Drive cleanup** `rtp-drive-cleanup`<br>
    Trash the one raw copy that isn't a session log, with its chunks and its inbound copy, and clear the FIDELITY_AUDIT rows still REQUESTED for pastes that weren't logs. Open each before trashing it. Say how many.
-5. **The runbook tabletop** `runbook-tabletop`<br>
+4. **The runbook tabletop** `runbook-tabletop`<br>
    Read meta/RUNBOOK.md on GitHub as a colleague would on days 1, 3, 7 and 14 of your absence: what ran, what stopped, what to do. Send each line that is unclear, wrong or missing. It also describes changes from #852 on, which aren't live until the next push.
+5. **Add the two sandbox secrets to the new KOS repo** `sandbox-secrets-new-repo`<br>
+   KOS on GitHub › Settings › Secrets and variables › Actions: CAS_SANDBOX_SCRIPT_IDS and CLASP_SANDBOX_CREDENTIALS, as tools/clasp-sync/SANDBOX_CI_SETUP.md says. Secrets don't move with the files. Without them only the sandbox deploy is skipped.
 
 </details>
 
@@ -196,7 +200,7 @@ In this order.
 
 </details>
 
-<details><summary><b>Later this year</b>: 4 steps, each on its date</summary>
+<details><summary><b>Later this year</b>: 5 steps, each on its date</summary>
 
 Nothing to do before February.
 
@@ -208,7 +212,9 @@ Nothing to do before February.
    After "Push every project (#851 on)". Run `applyStudentDataAccessRepair()` (Central Ledger, `50_StudentDataAccess`). After the last school day: ⚙️ Admin Controls › Set Current Term to 2728_MP1, then previewStudentDataAccessRepair(), then this until it says every file is checked. Before the new calendar goes in (calendar-2027-28).
 4. **Enter the 2027-28 school calendar**, due Fri 07-30 `calendar-2027-28`<br>
    After this year's last school day and before August 2027 (earlier, it would replace this year's dates): the next year's school days, early releases, marking-period ends (SCHOOL_YEAR_DAYS, EARLY_RELEASE_DAYS, MARKING_PERIOD_ENDS) and the NoSchoolDays tab (archive/2026-27-Q2/meta/AUDIT_CURRICULUM_PLANNING_2026-12.md, Needs the operator).
+5. **Delete KOS-archive once its old pull requests are no longer needed** `kos-archive-delete`<br>
+   It is private and holds the old history. Keep it private until then. Anything worth keeping from a pull request is copied out first.
 
 </details>
 
-On hold, with no date: Student-writing alert: get a counselor’s and an administrator’s answers; The repo's history rewrite.
+On hold, with no date: Student-writing alert: get a counselor’s and an administrator’s answers.

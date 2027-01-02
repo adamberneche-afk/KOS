@@ -12,13 +12,13 @@ is in the daily primer and the weekly review, and what the running system does i
 
 ## Waiting on the operator
 
-- 59 open steps (run 3, record 2, paste 2, manual 48, decide 4): 28 wait on a push, 3 on another step, 28 on nothing. Each step, by batch, is in [`QUEUE.md`](./QUEUE.md), which starts with the batch the operator is on.
+- 62 open steps (run 3, record 2, paste 2, manual 51, decide 4): 28 wait on a push, 3 on another step, 31 on nothing. Each step, by batch, is in [`QUEUE.md`](./QUEUE.md), which starts with the batch the operator is on.
 - The decisions waiting (the handoff's "Decisions waiting on the operator" is written from the same rows):
   - Read the six compliance drafts and the RTP disclosure (`compliance-drafts`)
   - The pilot's picks in SPRINTS_2027-02.md (`pilot-picks`)
   - Decide about the warm-ups sent late and scored 0 (`late-warmup-zeros-count`)
   - REGISTRAR_EVIDENCE_MODE to enforce, if the counts hold (`registrar-evidence-enforce`)
-- On hold, with no date: Student-writing alert: get a counselor’s and an administrator’s answers (`writing-alert-answers`); The repo's history rewrite (`history-rewrite`).
+- On hold, with no date: Student-writing alert: get a counselor’s and an administrator’s answers (`writing-alert-answers`).
 
 ## The pilot's documents
 

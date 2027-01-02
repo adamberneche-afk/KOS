@@ -200,6 +200,8 @@ reasons in [`archive/2026-27-Q2/meta/PLAN_2026-11.md`](archive/2026-27-Q2/meta/P
   1.0.0 for cas-ccps and kos-personal; the root's and leader-hub's) still
   apply.
 
-Still open: rewriting git history to drop what the 2026-11-08 release audit
-found in it.
+**The repo was started again on 2027-01-02.** Its files came over as one
+commit, and the earlier repo, with its history and pull requests #1 to #952, is
+private as `KOS-archive`. So a number up to #952 in these docs means a pull
+request there, not one here; a pull request in this repo is cited as `new #N`.
 
