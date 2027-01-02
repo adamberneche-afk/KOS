@@ -94,7 +94,7 @@ const OPERATOR_QUEUE_ROWS = [
   },
   {
     "id": "merge-rules-new-repo",
-    "title": "Put the merge rules on the new KOS repo",
+    "title": "Put both merge rulesets on the new KOS repo",
     "function": null,
     "due": null,
     "done": null,

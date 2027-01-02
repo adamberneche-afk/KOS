@@ -117,14 +117,14 @@
     },
     {
       "id": "merge-rules-new-repo",
-      "title": "Put the merge rules on the new KOS repo",
+      "title": "Put both merge rulesets on the new KOS repo",
       "project": "Repo",
       "file": null,
       "function": null,
       "due": null,
       "after": null,
       "kind": "manual",
-      "note": "A phone's browser will do. KOS on GitHub › Settings › Rules › New branch ruleset, named \"Checks before merging\", Active, on the default branch: restrict deletions, block force pushes, require a pull request (0 approvals), and require the checks gas-lint, browser-tests and docs-check. Until then nothing stops a merge with a failing check.",
+      "note": "A phone's browser will do: KOS on GitHub › Settings › Rules › Rulesets. Two, both Active, on the default branch. (1) \"Checks before merging\" was made 01-02 with its rules; it still needs Repository admin on its bypass list, set to Always, or the hub can't save ai_decision_log.json to main. (2) \"Protect main history\": restrict deletions and block force pushes, with an empty bypass list, so the exception in (1) never covers deleting or force-pushing main.",
       "done": null,
       "batch": "before-school"
     },
