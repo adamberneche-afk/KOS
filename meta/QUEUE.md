@@ -136,7 +136,7 @@ The two marking rounds go on different days, and their minutes stay out of the b
 
 </details>
 
-<details><summary><b>Any computer, any time</b>: 5 steps, when you have half an hour</summary>
+<details><summary><b>Any computer, any time</b>: 4 steps, when you have half an hour</summary>
 
 None waits for anything, and nothing waits for them.
 
@@ -148,8 +148,6 @@ None waits for anything, and nothing waits for them.
    Trash the one raw copy that isn't a session log, with its chunks and its inbound copy, and clear the FIDELITY_AUDIT rows still REQUESTED for pastes that weren't logs. Open each before trashing it. Say how many.
 4. **The runbook tabletop** `runbook-tabletop`<br>
    Read meta/RUNBOOK.md on GitHub as a colleague would on days 1, 3, 7 and 14 of your absence: what ran, what stopped, what to do. Send each line that is unclear, wrong or missing. It also describes changes from #852 on, which aren't live until the next push.
-5. **Add the two sandbox secrets to the new KOS repo** `sandbox-secrets-new-repo`<br>
-   KOS on GitHub › Settings › Secrets and variables › Actions: CAS_SANDBOX_SCRIPT_IDS and CLASP_SANDBOX_CREDENTIALS, as tools/clasp-sync/SANDBOX_CI_SETUP.md says. Secrets don't move with the files. Without them only the sandbox deploy is skipped.
 
 </details>
 

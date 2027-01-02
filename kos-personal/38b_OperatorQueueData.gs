@@ -421,14 +421,6 @@ const OPERATOR_QUEUE_ROWS = [
     "batch": "any-time"
   },
   {
-    "id": "sandbox-secrets-new-repo",
-    "title": "Add the two sandbox secrets to the new KOS repo",
-    "function": null,
-    "due": null,
-    "done": null,
-    "batch": "any-time"
-  },
-  {
     "id": "rtp-notebook-setup",
     "title": "Set up the RTP notebook, then disconnect the Claude Project (D33)",
     "function": null,

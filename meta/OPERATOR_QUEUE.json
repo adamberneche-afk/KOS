@@ -649,19 +649,6 @@
       "batch": "any-time"
     },
     {
-      "id": "sandbox-secrets-new-repo",
-      "title": "Add the two sandbox secrets to the new KOS repo",
-      "project": "Repo",
-      "file": null,
-      "function": null,
-      "due": null,
-      "after": null,
-      "kind": "manual",
-      "note": "KOS on GitHub › Settings › Secrets and variables › Actions: CAS_SANDBOX_SCRIPT_IDS and CLASP_SANDBOX_CREDENTIALS, as tools/clasp-sync/SANDBOX_CI_SETUP.md says. Secrets don't move with the files. Without them only the sandbox deploy is skipped.",
-      "done": null,
-      "batch": "any-time"
-    },
-    {
       "id": "rtp-notebook-setup",
       "title": "Set up the RTP notebook, then disconnect the Claude Project (D33)",
       "project": "Drive",
